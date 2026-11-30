@@ -203,6 +203,40 @@
    "r": 1.48,
    "risk": 241.0,
    "strategy": "ORB"
+  },
+  {
+   "how": "stopped out",
+   "stop": 733.42,
+   "target": 721.52,
+   "date": "2026-11-30",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 143.0,
+   "entry": 729.91,
+   "entry_time": "15:15",
+   "exit": 733.4293,
+   "exit_time": "16:19",
+   "pnl": -503.26,
+   "r": -1.01,
+   "risk": 497.0,
+   "strategy": "ORB"
+  },
+  {
+   "how": "stopped out",
+   "stop": 658.28,
+   "target": 641.96,
+   "date": "2026-11-30",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 60.0,
+   "entry": 653.9165,
+   "entry_time": "15:15",
+   "exit": 658.2768,
+   "exit_time": "16:17",
+   "pnl": -261.62,
+   "r": -1.05,
+   "risk": 248.0,
+   "strategy": "ORB"
   }
  ],
  "days": [
@@ -233,6 +267,10 @@
   {
    "date": "2026-11-25",
    "equity": 98236.05
+  },
+  {
+   "date": "2026-11-30",
+   "equity": 97468.65
   }
  ],
  "start": "2026-11-17",

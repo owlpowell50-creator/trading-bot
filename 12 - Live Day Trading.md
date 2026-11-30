@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-11-25
+updated: 2026-11-30
 tags:
   - type/live-day-trading
   - department/trading
@@ -17,29 +17,33 @@ tags:
 # 12 - Live Day Trading
 
 > [!success] Real orders in a separate Alpaca paper account
-> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York.
+> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open).
+
+**Entry rule (since 27 Nov 2026):** trade only when SPY **and** QQQ have both broken out of their 09:30-09:45 range the same way, and only in the direction of each one's 20-day trend. Target: 3x the opening range (stop: the far side of it). Over 2016-2026 this beat the original rule in both halves of the history - see [[17 - Day Trader Research]].
 
 ## Account
 
 | | |
 |---|---|
 | Started | 2026-11-17 with $100,000.00 |
-| **Equity** | **$98,236.05** (-1.76%) |
-| Trades | 14 (7 winners) |
-| Average R | -0.18 |
+| **Equity** | **$97,468.65** (-2.53%) |
+| Trades | 16 (7 winners) |
+| Average R | -0.29 |
 
 ## One-month trial
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 9 of 30) |
-| Result so far | -1.76% |
+| Trial | 2026-11-17 → 2026-12-17 (day 14 of 30) |
+| Result so far | -2.53% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
 ## Ledger
 
 | Date | Strategy | Sym | Dir | Qty | Entry (UTC) | Exit (UTC) | P&L $ | R |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | ORB | QQQ | SHORT | 60 | 653.92 (15:15) | 658.28 (16:17) | -261.62 | -1.05 |
+| 2026-11-30 | ORB | SPY | SHORT | 143 | 729.91 (15:15) | 733.43 (16:19) | -503.26 | -1.01 |
 | 2026-11-25 | ORB | QQQ | LONG | 25 | 617.73 (15:00) | 632.00 (18:46) | +356.69 | +1.48 |
 | 2026-11-25 | ORB | SPY | LONG | 66 | 703.19 (15:00) | 714.55 (18:20) | +750.21 | +1.50 |
 | 2026-11-24 | ORB | QQQ | LONG | 39 | 642.39 (15:00) | 635.73 (15:25) | -259.60 | -1.04 |
@@ -59,7 +63,7 @@ tags:
 
 | Strategy | Trades | Winners | P&L $ | Avg R |
 |---|---|---|---|---|
-| ORB | 14 | 7 | -2,040.73 | -0.18 |
+| ORB | 16 | 7 | -2,805.61 | -0.29 |
 | Skill pack | 0 | 0 | +0.00 | — |
 
 ## Skill pack decisions
@@ -68,6 +72,12 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-11-30 | MSFT | 10:40 AM @ 495.5 | 492.88 / 500.74 | — | skipped: news: risk (Microsoft Threat Intelligence Reports on AI-Powered Hacking Framework) |
+| 2026-11-30 | GOOGL | 10:15 AM @ 284.24 | 281.1 / 290.52 | target 4% / stop 52%, avg R -0.34 | skipped: time machine: strongly toward the stop |
+| 2026-11-30 | NFLX | 10:05 AM @ 60.78 | 60.24 / 61.86 | target 8% / stop 60%, avg R -0.30 | skipped: time machine: strongly toward the stop |
+| 2026-11-30 | CAT | 9:50 AM @ 580.05 | 574.75 / 590.65 | target 22% / stop 67%, avg R -0.19 | skipped: time machine: leans toward the stop |
+| 2026-11-30 | ORCL | 9:50 AM @ 111.04 | 109.56 / 114.0 | target 24% / stop 64%, avg R -0.11 | skipped: time machine: leans toward the stop |
+| 2026-11-30 | AMZN | 9:50 AM @ 258.01 | 256.92 / 260.19 | target 34% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
 | 2026-11-25 | ADBE | 10:05 AM @ 233.75 | 230.66 / 239.93 | target 5% / stop 43%, avg R -0.15 | skipped: time machine: strongly toward the stop |
 | 2026-11-25 | CAT | 10:00 AM @ 524.07 | 516.77 / 538.67 | target 8% / stop 48%, avg R -0.16 | skipped: time machine: strongly toward the stop |
 | 2026-11-25 | BA | 10:00 AM @ 162.13 | 160.53 / 165.33 | — | skipped: news: deal (Philippines Expresses Intent to Acquire Six Boeing CH-47 Chinook Helicopters) |
@@ -102,15 +112,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-11-24 | BAC | 9:50 AM @ 48.51 | 48.16 / 49.21 | target 12% / stop 60%, avg R -0.24 | skipped: time machine: strongly toward the stop |
 | 2026-11-24 | JPM | 9:50 AM @ 317.18 | 315.44 / 320.66 | target 18% / stop 67%, avg R -0.25 | skipped: time machine: leans toward the stop |
 | 2026-11-24 | NFLX | 9:50 AM @ 58.58 | 57.91 / 59.92 | target 3% / stop 50%, avg R -0.31 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | AMZN | 9:50 AM @ 254.0 | 251.97 / 258.06 | — | skipped: news: deal (AWS CEO Matt Garman Advocates for Architectural Containment in AI Security) |
-| 2026-11-24 | MSFT | 9:50 AM @ 494.18 | 490.95 / 500.64 | target 20% / stop 66%, avg R -0.20 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | AAPL | 9:50 AM @ 352.9 | 349.13 / 360.44 | target 3% / stop 35%, avg R -0.13 | skipped: time machine: strongly toward the stop |
-| 2026-11-23 | BAC | 11:15 AM @ 48.51 | 48.06 / 49.41 | target 1% / stop 26%, avg R -0.09 | skipped: time machine: strongly toward the stop |
-| 2026-11-23 | WMT | 10:35 AM @ 128.21 | 126.89 / 130.85 | — | skipped: news: deal (Walmart and Other Retailers Contacted Regarding Potential Grubhub Acquisition) |
-| 2026-11-23 | PLTR | 10:25 AM @ 160.47 | 157.99 / 165.43 | target 7% / stop 44%, avg R -0.12 | skipped: time machine: strongly toward the stop |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]
