@@ -20,6 +20,10 @@ on:
         description: "Only check the account connection"
         required: false
         default: "no"
+      report:
+        description: "Only rebuild today's report from the broker's fills (no trading)"
+        required: false
+        default: "no"
 permissions:
   contents: write
 concurrency:
@@ -27,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   morning:
-    if: github.event_name == 'workflow_dispatch' || endsWith(github.event.schedule, '13 * * 1-5') || endsWith(github.event.schedule, '14 * * 1-5')
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.report != 'yes') || endsWith(github.event.schedule, '13 * * 1-5') || endsWith(github.event.schedule, '14 * * 1-5')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -48,9 +52,9 @@ jobs:
           git add state/daytrade_live.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Day trader morning decisions $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 5; done
   close:
-    if: endsWith(github.event.schedule, '18 * * 1-5') || endsWith(github.event.schedule, '19 * * 1-5')
+    if: endsWith(github.event.schedule, '18 * * 1-5') || endsWith(github.event.schedule, '19 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.report == 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -63,7 +67,7 @@ jobs:
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python run.py daytrade-live --until 15:57 --flatten 15:55 --gate-hour 14,15 --report
+        run: python run.py daytrade-live ${{ github.event.inputs.report == 'yes' && '--report-only' || '--until 15:57 --flatten 15:55 --gate-hour 14,15 --report' }}
       - name: Refresh the Bot Brain with today's day-trading results
         if: steps.dt.outputs.active == '1'
         continue-on-error: true
@@ -77,4 +81,4 @@ jobs:
           git add state/daytrade_live.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Day trader report $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 5; done
