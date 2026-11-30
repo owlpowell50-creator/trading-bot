@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-11-27
+updated: 2026-11-30
 tags:
   - type/day-trading-simulator
   - department/trading
@@ -25,7 +25,7 @@ tags:
 |---|---|
 | Started with | $25,000.00 on 2026-10-26 |
 | **Equity now** | **$25,166.01** (+0.66%) |
-| Days processed through | 2026-11-26 |
+| Days processed through | 2026-11-29 |
 | Instruments | SPY, QQQ |
 
 ## Ledger
@@ -98,6 +98,7 @@ tags:
 
 | Date | Trades | Day P&L | Equity |
 |---|---|---|---|
+| 2026-11-27 | 0 | +0.00 | $25,166.01 | skipped - incomplete session data
 | 2026-11-25 | 2 | +184.94 | $25,166.01 |
 | 2026-11-24 | 2 | -44.39 | $24,981.07 |
 | 2026-11-23 | 2 | -54.43 | $25,025.46 |
