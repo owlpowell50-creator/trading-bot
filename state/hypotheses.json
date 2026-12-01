@@ -216,6 +216,18 @@
    "why": "costs 0.6-1.4 pts/yr, bootstrap 0%",
    "evidence": "risk review",
    "updated": "2026-12-01"
+  },
+  {
+   "id": "H-019",
+   "idea": "Bar real estate and long bonds from entering while T-bill yields are rising (hiking-cycle filter)",
+   "key": "are bar bill bonds cycle entering estate filter from hiking long real rising t while yields",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-01",
+   "status": "dead",
+   "why": "passed the three breaker tests but failed the both-halves rule: it cost 0.5 pt/yr in 1997-2018 (REITs boomed in the 2004-06 hiking cycle; -8.1 pts in 2006); the gain is concentrated in 2018-2022 and shrinks at other thresholds - looks fitted to the recent regime",
+   "evidence": "CORE vs filter (IRX +0.25pt over 6m bars REIT/LONGBONDS), 1997-2026: full CAGR 9.93% vs 9.70%; first 70% 10.11% vs 9.61%; last 30% (from 2018-01-23) 9.53% vs 9.94%, maxDD -14.4% vs -12.1%; last 30% at 2x costs 8.94% vs 9.38%; 2008 +20.0% both; 2020 +9.3% both; 2022 -7.2% vs -6.4% (2x costs); thresholds 0.5pt/12m: last-30% gain only +0.05-0.06 pt",
+   "updated": "2026-12-01"
   }
  ]
 }
