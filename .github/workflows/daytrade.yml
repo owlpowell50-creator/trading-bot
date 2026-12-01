@@ -2,7 +2,7 @@
 # plus the day-trader-skill pack pipeline (vendor/day-trader-skill) on 30 liquid stocks.
 #
 # Kept short to stay inside GitHub's free Actions minutes (private repo: 2,000 min/month):
-#   morning job   09:35 -> 10:45 New York   (opening range, breakouts, skill-pack entries)
+#   morning job   ~08:50 -> 10:45 New York  (starts early and waits: on 1 Dec GitHub delivered the 09:35 run 66 minutes late and the day was missed)
 #   close job     ~14:20 -> 15:57 New York  (waits, flattens at 15:55, report, commit; starts early because
 #                 GitHub's scheduled runs often arrive 45-60 minutes late)
 # Open trades in between are protected by their bracket orders, which sit at the broker.
@@ -10,8 +10,8 @@
 name: Day trader
 on:
   schedule:
-    - cron: "35 13 * * 1-5"
-    - cron: "35 14 * * 1-5"
+    - cron: "50 12 * * 1-5"   # 08:50 New York in summer; the script waits for the open
+    - cron: "50 13 * * 1-5"   # 08:50 New York in winter
     - cron: "20 18 * * 1-5"     # close job starts ~14:20 New York and waits for 15:55 -
     - cron: "20 19 * * 1-5"     # GitHub's scheduled runs were arriving 45-60 min late, after the market closed
   workflow_dispatch:
@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   morning:
-    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.report != 'yes') || endsWith(github.event.schedule, '13 * * 1-5') || endsWith(github.event.schedule, '14 * * 1-5')
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.report != 'yes') || endsWith(github.event.schedule, '12 * * 1-5') || endsWith(github.event.schedule, '13 * * 1-5')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -44,7 +44,7 @@ jobs:
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python run.py daytrade-live --until 10:45 ${{ github.event_name == 'schedule' && '--gate' || '' }} ${{ github.event.inputs.check == 'yes' && '--check' || '' }}
+        run: python run.py daytrade-live --until 10:45 ${{ github.event_name == 'schedule' && '--gate-hour 8,9' || '' }} ${{ github.event.inputs.check == 'yes' && '--check' || '' }}
       - name: Save the skill pack's decisions
         if: steps.dt.outputs.active == '1'
         run: |
