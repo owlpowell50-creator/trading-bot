@@ -1,8 +1,8 @@
 {
  "start": "2026-10-26",
  "capital": 25000.0,
- "equity": 25166.01,
- "last_day": "2026-11-29",
+ "equity": 25114.03,
+ "last_day": "2026-11-30",
  "trades": [
   {
    "symbol": "SPY",
@@ -839,6 +839,44 @@
    "reason": "Target",
    "date": "2026-11-25",
    "n": 44
+  },
+  {
+   "symbol": "SPY",
+   "side": "SHORT",
+   "entry_time": "10:15",
+   "exit_time": "11:15",
+   "range_high": 733.42,
+   "range_low": 730.61,
+   "entry": 729.837,
+   "stop": 733.42,
+   "target": 725.622,
+   "exit": 733.4933,
+   "shares": 6,
+   "risk": 21.5,
+   "pnl": -21.94,
+   "r": -1.02,
+   "reason": "Stop",
+   "date": "2026-11-30",
+   "n": 45
+  },
+  {
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "entry_time": "10:15",
+   "exit_time": "11:15",
+   "range_high": 658.28,
+   "range_low": 654.22,
+   "entry": 654.0546,
+   "stop": 658.28,
+   "target": 647.9646,
+   "exit": 658.3458,
+   "shares": 7,
+   "risk": 29.58,
+   "pnl": -30.04,
+   "r": -1.02,
+   "reason": "Stop",
+   "date": "2026-11-30",
+   "n": 46
   }
  ],
  "days": [
@@ -986,6 +1024,12 @@
    "trades": 0,
    "pnl": 0.0,
    "note": "skipped - incomplete session data"
+  },
+  {
+   "date": "2026-11-30",
+   "equity": 25114.03,
+   "trades": 2,
+   "pnl": -51.98
   }
  ],
  "stopped": false,
