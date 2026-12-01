@@ -231,6 +231,10 @@ class SkillTrader:
             if "skip" in d:
                 self.log(f"skill {s}: breakout {d['time']} at {d['price']} - skipped ({d['skip']})")
             else:
+                g = getattr(self, "guard", None)
+                ok, why = g(d["risk"]) if g else (False, "no kill-switch check attached - order refused")
+                if not ok:
+                    self.log(f"skill {s}: order blocked by the kill switch - {why}"); continue
                 try:
                     o = self.api.call("POST", "/v2/orders", order_body(d, self.day))
                     self.done.add(s); d["order"] = (o.get("id") or "")[:8]

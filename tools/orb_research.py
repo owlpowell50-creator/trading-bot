@@ -208,7 +208,7 @@ def confirmed_trade(bars, me, other, target_x=1.5, last_entry="15:00", stop_mid=
     if exit_ is None:
         exit_ = bars[-1][4]
     r = ((exit_ - entry) * side - COST * entry) / risk
-    return dict(side=side, entry=entry, hi=hi, lo=lo, width=h, bar=bars[k][0], r=r, how=how, open=bars[0][1],
+    return dict(side=side, entry=entry, hi=hi, lo=lo, width=h, bar=bars[k][0], r=r, how=how, open=bars[0][1], risk=risk,
                 waited=bars[k][0] != bars[min(i + 1, len(bars) - 1)][0])
 
 
@@ -234,6 +234,27 @@ def features(cache):
             ctx[(s, d)] = f
             closes.append(bs[-1][4]); ranges.append(max(b[2] for b in bs) - min(b[3] for b in bs))
     return ctx
+
+
+def try_to_kill(tr, sealed_frac=0.30, crisis_years=("2020", "2022")):
+    """Breaker tests for the live rule: the last 30% of history on its own, the same at double costs,
+    and the worst market years. Honest caveat: the rule was chosen while looking at all the history, so the
+    'sealed' 30% here is a robustness slice, not a true out-of-sample test - the true sealed holdout is the
+    live paper period that started on 30 Nov 2026."""
+    tr = sorted(tr, key=lambda t: t["date"])
+    cut = tr[int(len(tr) * (1 - sealed_frac))]["date"] if tr else ""
+    sealed = [t for t in tr if t["date"] >= cut]
+    r2 = [t["r"] - COST * t["entry"] / t["risk"] for t in sealed if t.get("risk")]
+    out = dict(sealed_from=cut, insample=stats([t["r"] for t in tr if t["date"] < cut]), sealed=stats([t["r"] for t in sealed]),
+               sealed_2x=stats(r2), crisis={y: stats([t["r"] - COST * t["entry"] / t["risk"] for t in tr if t["date"][:4] == y and t.get("risk")])
+                                           for y in crisis_years})
+    failed = []
+    if out["sealed"].get("avg", -1) <= 0: failed.append("loses in the last 30% of history")
+    if out["sealed_2x"].get("avg", -1) <= 0: failed.append("loses there at double costs")
+    for y, st in out["crisis"].items():
+        if st.get("n") and st["total"] < -20: failed.append(f"{y} at double costs worse than -20R")
+    out.update(passed=not failed, failed=failed)
+    return out
 
 
 def stats(rs):
@@ -346,6 +367,7 @@ def run(http=None):
             al, a, b = split(tr)
             if tx == 3.0 and not mid:
                 adopted_years = {}
+                adopted_tr = list(tr)
                 for t in tr:
                     adopted_years.setdefault(t["date"][:4], []).append(t["r"])
             rows.append(dict(kind="adopted", name=f"Live rule now, target {name}" + (", stop at the range middle" if mid else ""),
@@ -369,6 +391,15 @@ def run(http=None):
                              all=al, first=a, second=b, kept=al.get("n", 0) / b_all["n"]))
     except Exception as e:  # noqa: BLE001
         print("extra symbols failed:", e)
+    kill_it = try_to_kill(adopted_tr)
+    try:
+        from bot import ledger as L
+        L.record("Live rule: SPY+QQQ confirmed breakout, 20-day trend, 3x target", "day trader",
+                 "alive" if kill_it["passed"] else "dead",
+                 "survived the breaker tests" if kill_it["passed"] else "failed: " + "; ".join(kill_it["failed"]),
+                 f"last 30%: {kill_it['sealed']['avg']:+.3f}R; at 2x costs {kill_it['sealed_2x']['avg']:+.3f}R")
+    except Exception as e:  # noqa: BLE001
+        print("ledger update failed:", e)
     years_c = {}
     for t in cb:
         years_c.setdefault(t["date"][:4], []).append(t["r"])
@@ -379,6 +410,7 @@ def run(http=None):
                rows=rows + combos, years={y: stats(v) for y, v in sorted(years.items())},
                years_confirmed={y: stats(v) for y, v in sorted(years_c.items())},
                years_adopted={y: stats(v) for y, v in sorted(adopted_years.items())},
+               kill_it=kill_it,
                exits={k: sum(1 for t in base if t["how"] == k) for k in ("stop", "target", "close")},
                recommended=sorted(good + combos, key=lambda r: -min(r["first"]["avg"], r["second"]["avg"]))[:3])
     OUT.write_text(json.dumps(res, indent=1, default=str))
@@ -429,6 +461,17 @@ def write_note(res):
               f"{live_row['second']['avg']:+.3f} in 2021-now), profitable in {pos} of {len(ya)} calendar years. "
               "Chosen from the tests above, so expect live results somewhat below these numbers. The Bot Brain compares the two every day.",
               "", "Plain-English summary: [[13 - The Live Rules and the Evidence]]."]
+    k = res.get("kill_it")
+    if k:
+        f = lambda st: f"{st.get('n', 0)} trades, {st.get('avg', 0):+.3f}R avg, {st.get('total', 0):+.1f}R total" if st.get("n") else "no trades"
+        L += ["", "## Try to kill it (breaker tests on the live rule)", "",
+              f"- Before {k['sealed_from']}: {f(k['insample'])}",
+              f"- Last 30% of history (from {k['sealed_from']}): {f(k['sealed'])}",
+              f"- Same, at double costs: {f(k['sealed_2x'])}"] + \
+             [f"- {y} at double costs: {f(st)}" for y, st in k["crisis"].items()] + \
+             ["", f"**Verdict: {'survived' if k['passed'] else 'FAILED - ' + '; '.join(k['failed'])}.** "
+              "The rule was chosen with all of this history in view, so this is a robustness check, not a true holdout; "
+              "the real sealed test is the live paper period since 30 Nov 2026. Result logged in the hypothesis ledger (state/hypotheses.json)."]
     L += ["", "Back to [[12 - Live Day Trading]] · [[16 - Bot Brain]]", ""]
     _write(ROOT / "17 - Day Trader Research.md", "\n".join(L))
 

@@ -302,6 +302,14 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                            "Day trading needs a separate paper account - refusing to trade.")
     equity = float(acct["equity"]); start_eq = float(acct.get("last_equity") or equity)
     log(f"day-trading account equity ${equity:,.2f}; running until {until} New York")
+    from . import killswitch as KS
+    peak = KS.peak_equity(equity)
+    ks = KS.status(equity, start_eq, peak)
+    log(f"kill switch: today {ks['daily_pnl_pct']:+.2%} (limit -{KS.MAX_DAILY_LOSS:.0%}), "
+        f"{ks['drawdown_pct']:+.2%} from peak ${peak:,.0f} (limit -{KS.MAX_DRAWDOWN:.0%})")
+    h = KS.halted()
+    if h and not flatten_at:
+        log(f"TRADING HALTED since {h.get('at')}: {h.get('reason')} - no new trades until a person deletes state/halt.json")
     if pos and not flatten_at and not todays_orb_orders(api, day, both=True):
         # a day trader must start flat: anything still open was left over from an earlier session
         log("left-over positions from an earlier session: " + ", ".join(f"{p['symbol']} {p['qty']}" for p in pos) + " - closing them first")
@@ -379,6 +387,9 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                     body = {"symbol": s, "qty": str(p["qty"]), "side": p["side"], "type": "market", "time_in_force": "gtc",
                             "order_class": "bracket", "client_order_id": cid,
                             "take_profit": {"limit_price": f"{p['target']:.2f}"}, "stop_loss": {"stop_price": f"{p['stop']:.2f}"}}
+                    ok, why = KS.guard(p["risk"], eq, start_eq, max(peak, eq))
+                    if not ok:
+                        log(f"{s}: order blocked by the kill switch - {why}"); skipped.add(s); continue
                     try:
                         o = api.call("POST", "/v2/orders", body)
                         log(f"{s}: {'LONG' if p['side'] == 'buy' else 'SHORT'} {p['qty']} - SPY and QQQ both broke the same way by {p['bar']}, with the 20-day trend; price "
@@ -390,6 +401,7 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                 if skill:
                     try:
                         eq2 = float(api.call("GET", "/v2/account")["equity"])
+                        skill.guard = lambda r, _e=eq2: KS.guard(r, _e, start_eq, max(peak, _e))
                         skill.poll(eq2, et_now(), risk_left(api, start_eq, eq2))
                     except Exception as e:  # noqa: BLE001
                         log(f"skill poll: {e}")

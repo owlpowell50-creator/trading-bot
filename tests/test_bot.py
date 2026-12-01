@@ -522,3 +522,58 @@ class TailRisk(unittest.TestCase):
         self.assertLess(c["var95"], 0.005)            # cash almost never loses money over a month
         rc = brain.risk_contrib(s, {"US": 0.5, "BONDS": 0.5}, i)
         self.assertAlmostEqual(sum(rc.values()), 1.0, places=6)
+
+
+class KillSwitch(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        self.p = Path(tempfile.mkdtemp()) / "halt.json"
+
+    def test_allows_normal_order(self):
+        from bot import killswitch as K
+        self.assertEqual(K.guard(500, 97000, 97500, 100000, self.p), (True, ""))
+
+    def test_drawdown_halts_and_stays_halted(self):
+        from bot import killswitch as K
+        ok, why = K.guard(500, 91900, 92000, 100000, self.p)
+        self.assertFalse(ok); self.assertIn("drawdown", why)
+        ok2, why2 = K.guard(10, 99000, 99000, 99000, self.p)       # even a recovered account stays halted
+        self.assertFalse(ok2); self.assertIn("HALTED", why2)
+
+    def test_daily_loss_halts(self):
+        from bot import killswitch as K
+        ok, why = K.guard(500, 97900, 100000, 100000, self.p)
+        self.assertFalse(ok); self.assertIn("daily loss", why)
+
+    def test_trade_risk_cap_does_not_halt(self):
+        from bot import killswitch as K
+        ok, why = K.guard(1500, 100000, 100000, 100000, self.p)
+        self.assertFalse(ok); self.assertIsNone(K.halted(self.p))
+
+
+class Ledger(unittest.TestCase):
+    def test_dead_ideas_blocked_and_rewrite_budget(self):
+        import tempfile
+        from pathlib import Path
+        from bot import ledger as L
+        p = Path(tempfile.mkdtemp()) / "h.json"
+        L.record("Gap fade", "day trader", "dead", "costs beat edge", path=p)
+        self.assertFalse(L.check("gap fade", p)[0])
+        self.assertTrue(L.check("Overnight drift", p)[0])
+        for i in range(L.MAX_REWRITES + 1):
+            e = L.record("Vol breakout", "day trader", "testing", f"rewrite {i}", path=p, rewrite=True)
+        self.assertEqual(e["status"], "dead"); self.assertFalse(L.check("Vol breakout", p)[0])
+        self.assertEqual(e["id"], "H-002")
+
+
+class TryToKill(unittest.TestCase):
+    def test_breaker(self):
+        import importlib.util, sys
+        spec = importlib.util.spec_from_file_location("orbr", "tools/orb_research.py"); m = importlib.util.module_from_spec(spec)
+        sys.modules["orbr"] = m; spec.loader.exec_module(m)
+        good = [dict(date=f"20{16 + i // 50}-01-{1 + i % 28:02d}", r=0.3, entry=500.0, risk=2.0) for i in range(300)]
+        k = m.try_to_kill(good)
+        self.assertTrue(k["passed"]); self.assertLess(k["sealed_2x"]["avg"], k["sealed"]["avg"])
+        bad = good[:200] + [dict(t, r=-0.2) for t in good[200:]]
+        self.assertFalse(m.try_to_kill(bad)["passed"])
