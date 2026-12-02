@@ -7,6 +7,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py ledger         hypothesis ledger valid; one up-to-date note per idea in Hypotheses/
     python tools/check_done.py wiki           evergreen notes: claim titles, Idea / Why it matters / Related, links resolve
     python tools/check_done.py vault-kit      categories, templates and bases of the Obsidian kit parse and fit together
+    python tools/check_done.py evolution      the survival ecosystem: simulated only, numbers add up, notes link up
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -367,6 +368,34 @@ def check_vault_kit(r: Report):
          "PLAYBOOK.md and CLAUDE.md (repo and vault) exist and point to the playbook")
 
 
+def check_evolution(r: Report):
+    r.head("evolution")
+    ev = ROOT / "evolution"
+    if not ev.exists():
+        r.warn("evolution/ not present"); return
+    code = "\n".join(f.read_text() for f in ev.glob("*.py"))
+    banned = [w for w in ("alpaca", "paper-api", "api.alpaca", "submit_order", "requests.post", "ALPACA_") if w.lower() in code.lower()]
+    r.ok(not banned, "Simulated only: the engine has no broker, order or key code" + (f" (found: {', '.join(banned)})" if banned else ""))
+    st = ROOT / "state" / "evolution.json"
+    if not r.ok(st.exists(), "state/evolution.json exists", "run: python -m evolution.analysis --seed 7"):
+        return
+    S = json.loads(st.read_text()); t = S["totals"]
+    r.ok(t["alive"] + t["dead"] == t["bots_created"] == sum(S["categories"].values()),
+         f"Counts add up: {t['alive']:,} alive + {t['dead']:,} dead = {t['bots_created']:,} created = sum of categories")
+    r.ok(S["compute"].get("llm_calls") == 0, "No language-model calls inside the simulation")
+    ho = S.get("holdout") or {}
+    r.ok(S["audit"].get("freeze_date", "9999") < (ho.get("from") or "9999") or S["audit"].get("freeze_date") == ho.get("from"),
+         f"Sealed test starts after the freeze ({S['audit'].get('freeze_date')} → {ho.get('from')})")
+    tracked = subprocess.run(["git", "ls-files", "evolution"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    r.ok(not any(f.endswith((".db", ".npz", ".pkl")) for f in tracked), "Bulk data (database, equity, checkpoints) is not committed")
+    notes = list((ROOT / "Evolution").rglob("*.md"))
+    names = link_targets()
+    broken = sorted({l for f in notes for l in wikilinks(f.read_text()) if not resolves(l, names)})
+    r.ok(bool(notes) and not broken, f"{len(notes)} Evolution notes; every [[link]] resolves" + (f" (broken: {', '.join(broken[:8])})" if broken else ""))
+    untagged = [f.stem for f in (ROOT / "Evolution" / "Bots").glob("*.md") if not re.search(r'"bot/(elite|thriving|stable|struggling|critical|bankrupt|archived)"', f.read_text())]
+    r.ok(not untagged, "Every bot note carries a colour tag" + (f" (missing: {', '.join(untagged[:5])})" if untagged else ""))
+
+
 def check_tests(r: Report):
     r.head("tests")
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
@@ -376,7 +405,7 @@ def check_tests(r: Report):
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
-          "vault-kit": check_vault_kit, "tests": check_tests}
+          "vault-kit": check_vault_kit, "evolution": check_evolution, "tests": check_tests}
 
 
 def main(argv):

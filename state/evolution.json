@@ -1,0 +1,4137 @@
+{
+ "generated": "2026-12-02",
+ "seed": 7,
+ "totals": {
+  "bots_created": 16391,
+  "initial_population": 10000,
+  "alive": 13619,
+  "dead": 2772,
+  "bankrupt": 0,
+  "eliminated": 2772,
+  "generations": 10,
+  "species_simulated": 27,
+  "species_not_simulated": 3,
+  "hybrids_ever": 1338,
+  "experimental_ever": 316,
+  "capital_alive": 8495647036.333221,
+  "start": "1995-01-03",
+  "end": "2026-12-01",
+  "bot_days_simulated": 114785270,
+  "survival_rate": 0.8308828015374291,
+  "birth_rate_per_year": 200.53940978707507,
+  "death_rate_per_year": 86.98094882330967
+ },
+ "categories": {
+  "Elite": 0,
+  "Thriving": 11573,
+  "Stable": 1099,
+  "Struggling": 752,
+  "Critical": 195,
+  "Bankrupt": 0,
+  "Eliminated": 2772
+ },
+ "groups": {
+  "All active": 13619,
+  "Elite": 0,
+  "Newborn (last generation)": 357,
+  "Hybrid": 1257,
+  "Experimental": 215,
+  "Endangered (struggling or critical)": 947,
+  "Dead": 2772
+ },
+ "population": [
+  {
+   "date": "1995-01-31",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1002471776.7136853
+  },
+  {
+   "date": "1995-04-28",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1051124300.681713
+  },
+  {
+   "date": "1995-07-31",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1116938150.7845373
+  },
+  {
+   "date": "1995-10-31",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1130795464.3972888
+  },
+  {
+   "date": "1996-01-31",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1161230953.9516084
+  },
+  {
+   "date": "1996-04-30",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1176576914.9506192
+  },
+  {
+   "date": "1996-07-31",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1145174812.6320395
+  },
+  {
+   "date": "1996-10-31",
+   "alive": 10000,
+   "dead": 0,
+   "ever": 10000,
+   "capital": 1195261754.6865385
+  },
+  {
+   "date": "1997-01-31",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1570660602.795704
+  },
+  {
+   "date": "1997-04-30",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1544548272.9668286
+  },
+  {
+   "date": "1997-07-31",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1682056133.776939
+  },
+  {
+   "date": "1997-10-31",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1654124438.8319376
+  },
+  {
+   "date": "1998-01-30",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1680518623.504577
+  },
+  {
+   "date": "1998-04-30",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1771707505.9826643
+  },
+  {
+   "date": "1998-07-31",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1739721020.0701542
+  },
+  {
+   "date": "1998-10-30",
+   "alive": 13000,
+   "dead": 0,
+   "ever": 13000,
+   "capital": 1719061650.5650501
+  },
+  {
+   "date": "1999-01-29",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2048553260.2800395
+  },
+  {
+   "date": "1999-04-30",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2081913742.7539918
+  },
+  {
+   "date": "1999-07-30",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2103587592.2429135
+  },
+  {
+   "date": "1999-10-29",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2130216343.781866
+  },
+  {
+   "date": "2000-01-31",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2248509747.5639534
+  },
+  {
+   "date": "2000-04-28",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2346264010.7984
+  },
+  {
+   "date": "2000-07-31",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2330388667.2467113
+  },
+  {
+   "date": "2000-10-31",
+   "alive": 15000,
+   "dead": 19,
+   "ever": 15019,
+   "capital": 2337590923.5961123
+  },
+  {
+   "date": "2001-01-31",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2352462082.630711
+  },
+  {
+   "date": "2001-04-30",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2311237429.5113516
+  },
+  {
+   "date": "2001-07-31",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2288431329.5842943
+  },
+  {
+   "date": "2001-10-31",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2206712163.757155
+  },
+  {
+   "date": "2002-01-31",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2239101567.637398
+  },
+  {
+   "date": "2002-04-30",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2270288261.305282
+  },
+  {
+   "date": "2002-07-31",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2132893185.2677839
+  },
+  {
+   "date": "2002-10-31",
+   "alive": 15000,
+   "dead": 147,
+   "ever": 15147,
+   "capital": 2101284839.6719685
+  },
+  {
+   "date": "2003-01-31",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2093239978.4297347
+  },
+  {
+   "date": "2003-04-30",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2112400222.134655
+  },
+  {
+   "date": "2003-07-31",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2213465098.279774
+  },
+  {
+   "date": "2003-10-31",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2335417046.2186747
+  },
+  {
+   "date": "2004-01-30",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2436799673.317839
+  },
+  {
+   "date": "2004-04-30",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2358211791.859893
+  },
+  {
+   "date": "2004-07-30",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2351337593.354377
+  },
+  {
+   "date": "2004-10-29",
+   "alive": 15000,
+   "dead": 213,
+   "ever": 15213,
+   "capital": 2416761587.840946
+  },
+  {
+   "date": "2005-01-31",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2481118214.188081
+  },
+  {
+   "date": "2005-04-29",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2469790451.329461
+  },
+  {
+   "date": "2005-07-29",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2610766777.165347
+  },
+  {
+   "date": "2005-10-31",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2578861496.734805
+  },
+  {
+   "date": "2006-01-31",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2775157486.811541
+  },
+  {
+   "date": "2006-04-28",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2825252509.946643
+  },
+  {
+   "date": "2006-07-31",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2756044061.749494
+  },
+  {
+   "date": "2006-10-31",
+   "alive": 15000,
+   "dead": 355,
+   "ever": 15355,
+   "capital": 2840343576.213725
+  },
+  {
+   "date": "2007-01-31",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 2929021328.8969793
+  },
+  {
+   "date": "2007-04-30",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 3006777637.2940593
+  },
+  {
+   "date": "2007-07-31",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 2998495966.848219
+  },
+  {
+   "date": "2007-10-31",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 3182219605.702278
+  },
+  {
+   "date": "2008-01-31",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 2983896827.486677
+  },
+  {
+   "date": "2008-04-30",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 3030742558.520567
+  },
+  {
+   "date": "2008-07-31",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 2927399322.471753
+  },
+  {
+   "date": "2008-10-31",
+   "alive": 15000,
+   "dead": 488,
+   "ever": 15488,
+   "capital": 2592172159.8121176
+  },
+  {
+   "date": "2009-01-30",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2562851098.7107916
+  },
+  {
+   "date": "2009-04-30",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2595487797.036968
+  },
+  {
+   "date": "2009-07-31",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2731837567.376582
+  },
+  {
+   "date": "2009-10-30",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2777943243.1885138
+  },
+  {
+   "date": "2010-01-29",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2838133360.7869725
+  },
+  {
+   "date": "2010-04-30",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 3026005536.731847
+  },
+  {
+   "date": "2010-07-30",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2876370257.2466025
+  },
+  {
+   "date": "2010-10-29",
+   "alive": 15000,
+   "dead": 574,
+   "ever": 15574,
+   "capital": 2995752816.833705
+  },
+  {
+   "date": "2011-01-31",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3148015415.969069
+  },
+  {
+   "date": "2011-04-29",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3276233813.75441
+  },
+  {
+   "date": "2011-07-29",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3150123505.7133994
+  },
+  {
+   "date": "2011-10-31",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3028532063.01688
+  },
+  {
+   "date": "2012-01-31",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3063719878.701842
+  },
+  {
+   "date": "2012-04-30",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3129282867.427121
+  },
+  {
+   "date": "2012-07-31",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3087838445.155964
+  },
+  {
+   "date": "2012-10-31",
+   "alive": 15000,
+   "dead": 787,
+   "ever": 15787,
+   "capital": 3098490861.0846367
+  },
+  {
+   "date": "2013-01-31",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3200972901.1353097
+  },
+  {
+   "date": "2013-04-30",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3314206643.0641174
+  },
+  {
+   "date": "2013-07-31",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3397294608.221714
+  },
+  {
+   "date": "2013-10-31",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3484769083.9319696
+  },
+  {
+   "date": "2014-01-31",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3543228542.729706
+  },
+  {
+   "date": "2014-04-30",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3661452406.354433
+  },
+  {
+   "date": "2014-07-31",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3739213966.7146726
+  },
+  {
+   "date": "2014-10-31",
+   "alive": 15000,
+   "dead": 1028,
+   "ever": 16028,
+   "capital": 3796192464.181995
+  },
+  {
+   "date": "2015-01-30",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3855797150.1369123
+  },
+  {
+   "date": "2015-04-30",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3933466551.7258573
+  },
+  {
+   "date": "2015-07-31",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3918167765.5752454
+  },
+  {
+   "date": "2015-10-30",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3802080121.9100924
+  },
+  {
+   "date": "2016-01-29",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3632292759.8875036
+  },
+  {
+   "date": "2016-04-29",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3746893136.784436
+  },
+  {
+   "date": "2016-07-29",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3886731202.388403
+  },
+  {
+   "date": "2016-10-31",
+   "alive": 15000,
+   "dead": 1391,
+   "ever": 16391,
+   "capital": 3825780516.4940443
+  },
+  {
+   "date": "2017-01-31",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 3957950196.8795776
+  },
+  {
+   "date": "2017-04-28",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4071877674.794756
+  },
+  {
+   "date": "2017-07-31",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4194712375.6490498
+  },
+  {
+   "date": "2017-10-31",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4355598640.615669
+  },
+  {
+   "date": "2018-01-31",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4608687695.687879
+  },
+  {
+   "date": "2018-04-30",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4399716498.144035
+  },
+  {
+   "date": "2018-07-31",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4519259955.791901
+  },
+  {
+   "date": "2018-10-31",
+   "alive": 14735,
+   "dead": 1656,
+   "ever": 16391,
+   "capital": 4328799839.370125
+  },
+  {
+   "date": "2019-01-31",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4312287620.536949
+  },
+  {
+   "date": "2019-04-30",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4511128908.297358
+  },
+  {
+   "date": "2019-07-31",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4522512598.878155
+  },
+  {
+   "date": "2019-10-31",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4594923429.375356
+  },
+  {
+   "date": "2020-01-31",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4782326764.948909
+  },
+  {
+   "date": "2020-04-30",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4368669178.441943
+  },
+  {
+   "date": "2020-07-31",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4676400023.726009
+  },
+  {
+   "date": "2020-10-30",
+   "alive": 14369,
+   "dead": 2022,
+   "ever": 16391,
+   "capital": 4682249864.896216
+  },
+  {
+   "date": "2021-01-29",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5175962933.410143
+  },
+  {
+   "date": "2021-04-30",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5527984258.516728
+  },
+  {
+   "date": "2021-07-30",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5635126371.795228
+  },
+  {
+   "date": "2021-10-29",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5810224090.377283
+  },
+  {
+   "date": "2022-01-31",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5730488698.396913
+  },
+  {
+   "date": "2022-04-29",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5524445103.952404
+  },
+  {
+   "date": "2022-07-29",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5470980726.139292
+  },
+  {
+   "date": "2022-10-31",
+   "alive": 14080,
+   "dead": 2311,
+   "ever": 16391,
+   "capital": 5287678335.391075
+  },
+  {
+   "date": "2023-01-31",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 5492540338.843252
+  },
+  {
+   "date": "2023-04-28",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 5472019139.662685
+  },
+  {
+   "date": "2023-07-31",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 5904427164.038803
+  },
+  {
+   "date": "2023-10-31",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 5435530344.488445
+  },
+  {
+   "date": "2024-01-31",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 6023226135.530972
+  },
+  {
+   "date": "2024-04-30",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 6274313367.644329
+  },
+  {
+   "date": "2024-07-31",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 6718586815.66126
+  },
+  {
+   "date": "2024-10-31",
+   "alive": 13857,
+   "dead": 2534,
+   "ever": 16391,
+   "capital": 6774139496.079319
+  },
+  {
+   "date": "2025-01-31",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 6909266250.574646
+  },
+  {
+   "date": "2025-04-30",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 6583769871.335578
+  },
+  {
+   "date": "2025-07-31",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 7055764480.092237
+  },
+  {
+   "date": "2025-10-31",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 7669494099.075758
+  },
+  {
+   "date": "2026-01-30",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 7983960089.386905
+  },
+  {
+   "date": "2026-04-30",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 8548064368.740362
+  },
+  {
+   "date": "2026-07-31",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 8737137037.477905
+  },
+  {
+   "date": "2026-10-30",
+   "alive": 13619,
+   "dead": 2772,
+   "ever": 16391,
+   "capital": 8769068863.540022
+  }
+ ],
+ "generations": [
+  {
+   "generation": 0,
+   "born": "1995-01-03",
+   "bots": 10000,
+   "alive_now": 7768,
+   "survival_rate": 0.7768,
+   "hybrids": 0,
+   "experimental": 0,
+   "first_2y_median_return": 0.2231882195989927,
+   "incumbents_same_2y": null,
+   "median_life_cagr": 0.0328684770060409
+  },
+  {
+   "generation": 1,
+   "born": "1997-01-02",
+   "bots": 3000,
+   "alive_now": 2747,
+   "survival_rate": 0.9156666666666666,
+   "hybrids": 600,
+   "experimental": 150,
+   "first_2y_median_return": 0.19299952554885402,
+   "incumbents_same_2y": 0.1152023109761906,
+   "median_life_cagr": 0.04485704924415057
+  },
+  {
+   "generation": 2,
+   "born": "1999-01-04",
+   "bots": 2019,
+   "alive_now": 1816,
+   "survival_rate": 0.8994551758296186,
+   "hybrids": 425,
+   "experimental": 100,
+   "first_2y_median_return": 0.09265497271485201,
+   "incumbents_same_2y": 0.0808815333046553,
+   "median_life_cagr": 0.035554521119682825
+  },
+  {
+   "generation": 3,
+   "born": "2001-01-02",
+   "bots": 128,
+   "alive_now": 115,
+   "survival_rate": 0.8984375,
+   "hybrids": 26,
+   "experimental": 6,
+   "first_2y_median_return": -0.13986291345934404,
+   "incumbents_same_2y": -0.10317590312178887,
+   "median_life_cagr": 0.030357690103560597
+  },
+  {
+   "generation": 4,
+   "born": "2003-01-02",
+   "bots": 66,
+   "alive_now": 58,
+   "survival_rate": 0.8787878787878788,
+   "hybrids": 13,
+   "experimental": 3,
+   "first_2y_median_return": 0.1495743936203422,
+   "incumbents_same_2y": 0.15734631817022426,
+   "median_life_cagr": 0.04843231196204556
+  },
+  {
+   "generation": 5,
+   "born": "2005-01-03",
+   "bots": 142,
+   "alive_now": 134,
+   "survival_rate": 0.9436619718309859,
+   "hybrids": 29,
+   "experimental": 7,
+   "first_2y_median_return": 0.18966166251569683,
+   "incumbents_same_2y": 0.13560318241146707,
+   "median_life_cagr": 0.04357322194377178
+  },
+  {
+   "generation": 6,
+   "born": "2007-01-03",
+   "bots": 133,
+   "alive_now": 116,
+   "survival_rate": 0.8721804511278195,
+   "hybrids": 32,
+   "experimental": 6,
+   "first_2y_median_return": -0.13851593017363872,
+   "incumbents_same_2y": -0.11634710694655226,
+   "median_life_cagr": 0.029160531645782584
+  },
+  {
+   "generation": 7,
+   "born": "2009-01-02",
+   "bots": 86,
+   "alive_now": 81,
+   "survival_rate": 0.9418604651162791,
+   "hybrids": 20,
+   "experimental": 4,
+   "first_2y_median_return": 0.17392253751757902,
+   "incumbents_same_2y": 0.16622860789485394,
+   "median_life_cagr": 0.04178308448563495
+  },
+  {
+   "generation": 8,
+   "born": "2011-01-03",
+   "bots": 213,
+   "alive_now": 197,
+   "survival_rate": 0.9248826291079812,
+   "hybrids": 48,
+   "experimental": 10,
+   "first_2y_median_return": -0.06456002869360644,
+   "incumbents_same_2y": -0.0004212978533947309,
+   "median_life_cagr": 0.026198155357618713
+  },
+  {
+   "generation": 9,
+   "born": "2013-01-02",
+   "bots": 241,
+   "alive_now": 230,
+   "survival_rate": 0.9543568464730291,
+   "hybrids": 59,
+   "experimental": 12,
+   "first_2y_median_return": 0.17209179578154443,
+   "incumbents_same_2y": 0.1259111568326292,
+   "median_life_cagr": 0.03264503863877066
+  },
+  {
+   "generation": 10,
+   "born": "2015-01-02",
+   "bots": 363,
+   "alive_now": 357,
+   "survival_rate": 0.9834710743801653,
+   "hybrids": 86,
+   "experimental": 18,
+   "first_2y_median_return": -0.05199964340706709,
+   "incumbents_same_2y": 0.002329285067900644,
+   "median_life_cagr": 0.026866077762757845
+  }
+ ],
+ "census": [
+  {
+   "date": "1997-01-02",
+   "generation": 0,
+   "alive": 10000,
+   "born": 0,
+   "died": 0,
+   "total_ever": 10000,
+   "capital": 1222751517.6974454
+  },
+  {
+   "date": "1999-01-04",
+   "generation": 1,
+   "alive": 12981,
+   "born": 0,
+   "died": 19,
+   "total_ever": 13000,
+   "capital": 1812273935.0851364
+  },
+  {
+   "date": "2001-01-02",
+   "generation": 2,
+   "alive": 14872,
+   "born": 0,
+   "died": 128,
+   "total_ever": 15019,
+   "capital": 2325853738.5180216
+  },
+  {
+   "date": "2003-01-02",
+   "generation": 3,
+   "alive": 14934,
+   "born": 0,
+   "died": 66,
+   "total_ever": 15147,
+   "capital": 2114350434.4505577
+  },
+  {
+   "date": "2005-01-03",
+   "generation": 4,
+   "alive": 14858,
+   "born": 0,
+   "died": 142,
+   "total_ever": 15213,
+   "capital": 2493352599.6704745
+  },
+  {
+   "date": "2007-01-03",
+   "generation": 5,
+   "alive": 14867,
+   "born": 0,
+   "died": 133,
+   "total_ever": 15355,
+   "capital": 2886774635.685605
+  },
+  {
+   "date": "2009-01-02",
+   "generation": 6,
+   "alive": 14914,
+   "born": 0,
+   "died": 86,
+   "total_ever": 15488,
+   "capital": 2616425136.1478972
+  },
+  {
+   "date": "2011-01-03",
+   "generation": 7,
+   "alive": 14787,
+   "born": 0,
+   "died": 213,
+   "total_ever": 15574,
+   "capital": 3112763926.686942
+  },
+  {
+   "date": "2013-01-02",
+   "generation": 8,
+   "alive": 14759,
+   "born": 0,
+   "died": 241,
+   "total_ever": 15787,
+   "capital": 3132716356.33646
+  },
+  {
+   "date": "2015-01-02",
+   "generation": 9,
+   "alive": 14637,
+   "born": 0,
+   "died": 363,
+   "total_ever": 16028,
+   "capital": 3834516701.9747043
+  },
+  {
+   "date": "2017-01-03",
+   "generation": 10,
+   "alive": 14735,
+   "born": 0,
+   "died": 265,
+   "total_ever": 16391,
+   "capital": 3923993341.432428
+  },
+  {
+   "date": "2019-01-02",
+   "generation": 10,
+   "alive": 14369,
+   "born": 0,
+   "died": 366,
+   "total_ever": 16391,
+   "capital": 4163589872.534108
+  },
+  {
+   "date": "2021-01-04",
+   "generation": 10,
+   "alive": 14080,
+   "born": 0,
+   "died": 289,
+   "total_ever": 16391,
+   "capital": 5145472895.328829
+  },
+  {
+   "date": "2023-01-03",
+   "generation": 10,
+   "alive": 13857,
+   "born": 0,
+   "died": 223,
+   "total_ever": 16391,
+   "capital": 5332320500.96306
+  },
+  {
+   "date": "2025-01-02",
+   "generation": 10,
+   "alive": 13619,
+   "born": 0,
+   "died": 238,
+   "total_ever": 16391,
+   "capital": 6829940666.551761
+  }
+ ],
+ "species": [
+  {
+   "key": "value",
+   "title": "Value investors (price proxy)",
+   "ever": 877,
+   "alive": 856,
+   "dead": 21,
+   "survival_rate": 0.976054732041049,
+   "elite": 0,
+   "median_cagr": 0.04394701832488401,
+   "median_sharpe": 0.24521448012000985,
+   "median_maxdd": -0.35296088424678995,
+   "median_score": 0.5116732763880415,
+   "best_bot": 277
+  },
+  {
+   "key": "growth",
+   "title": "Growth investors",
+   "ever": 962,
+   "alive": 954,
+   "dead": 8,
+   "survival_rate": 0.9916839916839917,
+   "elite": 0,
+   "median_cagr": 0.07180261935629662,
+   "median_sharpe": 0.4535824621302036,
+   "median_maxdd": -0.3181649333457535,
+   "median_score": 0.7450211800529865,
+   "best_bot": 636
+  },
+  {
+   "key": "momentum",
+   "title": "Momentum traders",
+   "ever": 876,
+   "alive": 869,
+   "dead": 7,
+   "survival_rate": 0.9920091324200914,
+   "elite": 0,
+   "median_cagr": 0.06770931811073932,
+   "median_sharpe": 0.4435357713633418,
+   "median_maxdd": -0.2647965980037753,
+   "median_score": 0.7649702562538132,
+   "best_bot": 15504
+  },
+  {
+   "key": "quant",
+   "title": "Quantitative traders",
+   "ever": 665,
+   "alive": 534,
+   "dead": 131,
+   "survival_rate": 0.8030075187969925,
+   "elite": 0,
+   "median_cagr": 0.02600651038025026,
+   "median_sharpe": 0.09684364711933881,
+   "median_maxdd": -0.3956413424225472,
+   "median_score": 0.368026235509457,
+   "best_bot": 1449
+  },
+  {
+   "key": "statarb",
+   "title": "Statistical arbitrage",
+   "ever": 384,
+   "alive": 20,
+   "dead": 364,
+   "survival_rate": 0.052083333333333336,
+   "elite": 0,
+   "median_cagr": -0.04418746225476583,
+   "median_sharpe": -1.3996791794357764,
+   "median_maxdd": -0.5571619594592,
+   "median_score": -0.3354758999389872,
+   "best_bot": 10895
+  },
+  {
+   "key": "meanrev",
+   "title": "Mean reversion traders",
+   "ever": 381,
+   "alive": 45,
+   "dead": 336,
+   "survival_rate": 0.11811023622047244,
+   "elite": 0,
+   "median_cagr": -0.047522870675812845,
+   "median_sharpe": -1.492317327818273,
+   "median_maxdd": -0.5531592482983083,
+   "median_score": -0.3440268456375839,
+   "best_bot": 1859
+  },
+  {
+   "key": "macro",
+   "title": "Macroeconomic traders",
+   "ever": 442,
+   "alive": 353,
+   "dead": 89,
+   "survival_rate": 0.7986425339366516,
+   "elite": 0,
+   "median_cagr": 0.032160076924054204,
+   "median_sharpe": 0.15401811251621217,
+   "median_maxdd": -0.34661533530934424,
+   "median_score": 0.4347915261477617,
+   "best_bot": 2295
+  },
+  {
+   "key": "dividend",
+   "title": "Dividend investors",
+   "ever": 876,
+   "alive": 876,
+   "dead": 0,
+   "survival_rate": 1.0,
+   "elite": 0,
+   "median_cagr": 0.04625369697659354,
+   "median_sharpe": 0.333203997248381,
+   "median_maxdd": -0.2540267208914756,
+   "median_score": 0.6091605878751774,
+   "best_bot": 2678
+  },
+  {
+   "key": "smallcap",
+   "title": "Small-cap specialists",
+   "ever": 399,
+   "alive": 393,
+   "dead": 6,
+   "survival_rate": 0.9849624060150376,
+   "elite": 0,
+   "median_cagr": 0.03107407696781972,
+   "median_sharpe": 0.13490884903688177,
+   "median_maxdd": -0.2644271951133105,
+   "median_score": 0.36099492739839906,
+   "best_bot": 2992
+  },
+  {
+   "key": "largecap",
+   "title": "Large-cap specialists",
+   "ever": 403,
+   "alive": 358,
+   "dead": 45,
+   "survival_rate": 0.8883374689826302,
+   "elite": 0,
+   "median_cagr": 0.03391883366019677,
+   "median_sharpe": 0.19024897540147503,
+   "median_maxdd": -0.2224966396690914,
+   "median_score": 0.43210660181118127,
+   "best_bot": 3554
+  },
+  {
+   "key": "tech",
+   "title": "Technology specialists",
+   "ever": 404,
+   "alive": 402,
+   "dead": 2,
+   "survival_rate": 0.995049504950495,
+   "elite": 0,
+   "median_cagr": 0.0770834568724259,
+   "median_sharpe": 0.5112858330258258,
+   "median_maxdd": -0.2373703773366314,
+   "median_score": 0.7167114093959731,
+   "best_bot": 3862
+  },
+  {
+   "key": "semis",
+   "title": "Semiconductor specialists",
+   "ever": 434,
+   "alive": 425,
+   "dead": 9,
+   "survival_rate": 0.9792626728110599,
+   "elite": 0,
+   "median_cagr": 0.08302388413890416,
+   "median_sharpe": 0.5307633584547604,
+   "median_maxdd": -0.264026911265612,
+   "median_score": 0.7340926003885617,
+   "best_bot": 15894
+  },
+  {
+   "key": "energy",
+   "title": "Energy specialists",
+   "ever": 389,
+   "alive": 380,
+   "dead": 9,
+   "survival_rate": 0.9768637532133676,
+   "elite": 0,
+   "median_cagr": 0.03833186199194305,
+   "median_sharpe": 0.20803726996986688,
+   "median_maxdd": -0.2989989720074221,
+   "median_score": 0.40138625144024265,
+   "best_bot": 4472
+  },
+  {
+   "key": "health",
+   "title": "Healthcare specialists",
+   "ever": 595,
+   "alive": 583,
+   "dead": 12,
+   "survival_rate": 0.9798319327731092,
+   "elite": 0,
+   "median_cagr": 0.04312287757582034,
+   "median_sharpe": 0.3186830341736564,
+   "median_maxdd": -0.22001702548030588,
+   "median_score": 0.5315131849812464,
+   "best_bot": 5016
+  },
+  {
+   "key": "financials",
+   "title": "Financial sector specialists",
+   "ever": 584,
+   "alive": 509,
+   "dead": 75,
+   "survival_rate": 0.8715753424657534,
+   "elite": 0,
+   "median_cagr": 0.014434335779134666,
+   "median_sharpe": -0.050521624559077404,
+   "median_maxdd": -0.3598264657947643,
+   "median_score": 0.16970544929039183,
+   "best_bot": 5420
+  },
+  {
+   "key": "commodity",
+   "title": "Commodity traders",
+   "ever": 382,
+   "alive": 258,
+   "dead": 124,
+   "survival_rate": 0.675392670157068,
+   "elite": 0,
+   "median_cagr": 0.002642371297652324,
+   "median_sharpe": -0.15028467677738439,
+   "median_maxdd": -0.5154520649126244,
+   "median_score": -0.015308877364246506,
+   "best_bot": 14919
+  },
+  {
+   "key": "currency",
+   "title": "Currency traders",
+   "ever": 378,
+   "alive": 7,
+   "dead": 371,
+   "survival_rate": 0.018518518518518517,
+   "elite": 0,
+   "median_cagr": -0.03642957531031865,
+   "median_sharpe": -1.0359304404986434,
+   "median_maxdd": -0.5916945785446024,
+   "median_score": -0.3163479733322091,
+   "best_bot": 6052
+  },
+  {
+   "key": "volatility",
+   "title": "Volatility traders",
+   "ever": 384,
+   "alive": 355,
+   "dead": 29,
+   "survival_rate": 0.9244791666666666,
+   "elite": 0,
+   "median_cagr": 0.0292451807600399,
+   "median_sharpe": 0.1145607473235881,
+   "median_maxdd": -0.35193840827197503,
+   "median_score": 0.3003467120307664,
+   "best_bot": 16027
+  },
+  {
+   "key": "neutral",
+   "title": "Market-neutral traders",
+   "ever": 392,
+   "alive": 305,
+   "dead": 87,
+   "survival_rate": 0.7780612244897959,
+   "elite": 0,
+   "median_cagr": -0.0003277467356719299,
+   "median_sharpe": -0.2483461789266369,
+   "median_maxdd": -0.5210796436023233,
+   "median_score": -0.0844958816351434,
+   "best_bot": 7006
+  },
+  {
+   "key": "defensive",
+   "title": "Defensive investors",
+   "ever": 387,
+   "alive": 384,
+   "dead": 3,
+   "survival_rate": 0.9922480620155039,
+   "elite": 0,
+   "median_cagr": 0.008586868295805239,
+   "median_sharpe": -0.3608155064124177,
+   "median_maxdd": -0.21731441992398148,
+   "median_score": 0.26326723611958514,
+   "best_bot": 7274
+  },
+  {
+   "key": "compounder",
+   "title": "Long-term compounders",
+   "ever": 855,
+   "alive": 847,
+   "dead": 8,
+   "survival_rate": 0.9906432748538012,
+   "elite": 0,
+   "median_cagr": 0.05933507960593043,
+   "median_sharpe": 0.40381813057469956,
+   "median_maxdd": -0.3606864378764366,
+   "median_score": 0.7226799877974375,
+   "best_bot": 15915
+  },
+  {
+   "key": "shortseller",
+   "title": "Short-selling specialists",
+   "ever": 388,
+   "alive": 33,
+   "dead": 355,
+   "survival_rate": 0.08505154639175258,
+   "elite": 0,
+   "median_cagr": -0.03398463906150895,
+   "median_sharpe": -0.5610526210858561,
+   "median_maxdd": -0.6393173129820247,
+   "median_score": -0.2592190359975595,
+   "best_bot": 8024
+  },
+  {
+   "key": "ml",
+   "title": "Machine learning traders",
+   "ever": 395,
+   "alive": 101,
+   "dead": 294,
+   "survival_rate": 0.25569620253164554,
+   "elite": 0,
+   "median_cagr": -0.042811272792994126,
+   "median_sharpe": -0.4316334230003319,
+   "median_maxdd": -0.7207373254251512,
+   "median_score": -0.24300793166564982,
+   "best_bot": 8223
+  },
+  {
+   "key": "sentiment",
+   "title": "Sentiment analysts (VIX proxy)",
+   "ever": 452,
+   "alive": 393,
+   "dead": 59,
+   "survival_rate": 0.8694690265486725,
+   "elite": 0,
+   "median_cagr": 0.02768320923868184,
+   "median_sharpe": 0.09761328471142494,
+   "median_maxdd": -0.40379122989640953,
+   "median_score": 0.421272879804759,
+   "best_bot": 8570
+  },
+  {
+   "key": "technical",
+   "title": "Technical analysts",
+   "ever": 883,
+   "alive": 707,
+   "dead": 176,
+   "survival_rate": 0.8006795016987542,
+   "elite": 0,
+   "median_cagr": 0.02187755406618619,
+   "median_sharpe": 0.050979893233689885,
+   "median_maxdd": -0.2466214359542961,
+   "median_score": 0.4107748627211714,
+   "best_bot": 9003
+  },
+  {
+   "key": "multifactor",
+   "title": "Multi-factor investors",
+   "ever": 1081,
+   "alive": 1046,
+   "dead": 35,
+   "survival_rate": 0.967622571692877,
+   "elite": 0,
+   "median_cagr": 0.06094185830138188,
+   "median_sharpe": 0.40055676458142725,
+   "median_maxdd": -0.3558352294788276,
+   "median_score": 0.7093608907870652,
+   "best_bot": 15548
+  },
+  {
+   "key": "portopt",
+   "title": "Portfolio optimization",
+   "ever": 405,
+   "alive": 369,
+   "dead": 36,
+   "survival_rate": 0.9111111111111111,
+   "elite": 0,
+   "median_cagr": 0.01227810296363141,
+   "median_sharpe": -0.21202583322514687,
+   "median_maxdd": -0.2561380688863031,
+   "median_score": 0.30534014643075047,
+   "best_bot": 9915
+  },
+  {
+   "key": "hybrid",
+   "title": "Hybrids",
+   "ever": 1338,
+   "alive": 1257,
+   "dead": 81,
+   "survival_rate": 0.9394618834080718,
+   "elite": 0,
+   "median_cagr": 0.03805467039824528,
+   "median_sharpe": 0.22580227891818738,
+   "median_maxdd": -0.3076983056699401,
+   "median_score": 0.5234388346552776,
+   "best_bot": 15978
+  },
+  {
+   "key": "earnings",
+   "title": "Earnings traders",
+   "ever": 0,
+   "alive": 0,
+   "dead": 0,
+   "not_simulated": "Earnings traders: needs point-in-time earnings dates, estimates and surprises (not available)"
+  },
+  {
+   "key": "news",
+   "title": "News-driven traders",
+   "ever": 0,
+   "alive": 0,
+   "dead": 0,
+   "not_simulated": "News-driven traders: needs a timestamped news archive (not available)"
+  },
+  {
+   "key": "fundamental",
+   "title": "Fundamental analysts",
+   "ever": 0,
+   "alive": 0,
+   "dead": 0,
+   "not_simulated": "Fundamental analysts: needs point-in-time company financial statements (not available)"
+  }
+ ],
+ "most_profitable_species": [
+  "semis",
+  "tech",
+  "growth",
+  "momentum",
+  "multifactor"
+ ],
+ "most_resilient_species": [
+  "dividend",
+  "tech",
+  "defensive",
+  "momentum",
+  "growth"
+ ],
+ "regimes": {
+  "Bear market": {
+   "months": 68,
+   "species": {
+    "value": -0.003858370408932483,
+    "growth": -0.004427050787267497,
+    "momentum": -0.0018433985114171634,
+    "quant": -0.00363035410925287,
+    "statarb": -0.004413825904053915,
+    "meanrev": -0.004864054077179567,
+    "macro": -0.0013275997695886197,
+    "dividend": -0.00329381561012596,
+    "smallcap": 0.0005191013128905734,
+    "largecap": -0.00047599593979361614,
+    "tech": 0.0027550936612871584,
+    "semis": 0.000736283281822402,
+    "energy": 0.0004487954147733701,
+    "health": -0.00036383064574330046,
+    "financials": -0.002368672732765786,
+    "commodity": -0.00015589809634039453,
+    "currency": -0.0025474141835040466,
+    "volatility": -0.005203247295026645,
+    "neutral": -0.0014036557717440805,
+    "defensive": -0.0005886878715182732,
+    "compounder": -0.0038989618973595546,
+    "shortseller": 0.00027489950415273865,
+    "ml": -0.010307748344499481,
+    "sentiment": -0.006124624370958559,
+    "technical": -0.0004930832782301522,
+    "multifactor": -0.0031453321676406364,
+    "portopt": -0.0018633136916560596,
+    "hybrid": -0.004147957870705226
+   },
+   "sp500": -0.006350119604726763
+  },
+  "Bull market": {
+   "months": 211,
+   "species": {
+    "value": 0.009340177114493914,
+    "growth": 0.013868329017402153,
+    "momentum": 0.012438873123760455,
+    "quant": 0.007449226915767346,
+    "statarb": -0.003071186855677132,
+    "meanrev": -0.0031302206670193707,
+    "macro": 0.005869862124375436,
+    "dividend": 0.00914478836416569,
+    "smallcap": 0.005534440758531763,
+    "largecap": 0.005955782329694128,
+    "tech": 0.011669733261180886,
+    "semis": 0.012764129752471124,
+    "energy": 0.005683121776586261,
+    "health": 0.007525655601633719,
+    "financials": 0.004966267716277306,
+    "commodity": 0.001971782078731656,
+    "currency": -0.001864815956770553,
+    "volatility": 0.007940456578663567,
+    "neutral": 0.002137773033454313,
+    "defensive": 0.0011776659852036208,
+    "compounder": 0.010671962235325187,
+    "shortseller": -0.0029017904454297695,
+    "ml": 0.0061321506832445975,
+    "sentiment": 0.0076586186489228025,
+    "technical": 0.005431303456251556,
+    "multifactor": 0.010300804172414989,
+    "portopt": 0.003052703990904703,
+    "hybrid": 0.008995117003613632
+   },
+   "sp500": 0.01849085297901834
+  },
+  "Falling rates": {
+   "months": 92,
+   "species": {
+    "value": 0.0016137684587674075,
+    "growth": 0.006336789838173866,
+    "momentum": 0.00736257827933573,
+    "quant": 0.002535200047502895,
+    "statarb": -0.0031149482286915125,
+    "meanrev": -0.004674197099551113,
+    "macro": 0.003033174560025787,
+    "dividend": 0.0022337412818160944,
+    "smallcap": 0.002686428247448373,
+    "largecap": 0.0032895213528292364,
+    "tech": 0.007243481306532878,
+    "semis": 0.005983977322237036,
+    "energy": 0.00039731836505124945,
+    "health": 0.004693173209337178,
+    "financials": 0.00030061130624988857,
+    "commodity": 0.0012413387938355824,
+    "currency": -0.0034443019310736924,
+    "volatility": 0.0012566748262423236,
+    "neutral": 0.002753486264257555,
+    "defensive": 0.003786352500424004,
+    "compounder": 0.004174148721327713,
+    "shortseller": -0.0007850910467122306,
+    "ml": -0.004078304189006942,
+    "sentiment": 0.00028089515945983826,
+    "technical": 0.0033136926836467157,
+    "multifactor": 0.004361431709567062,
+    "portopt": 0.00339193735930453,
+    "hybrid": 0.0032610930155145094
+   },
+   "sp500": 0.008154789538760823
+  },
+  "Financial crisis": {
+   "months": 32,
+   "species": {
+    "value": -0.010137165385779844,
+    "growth": -0.006780301049430071,
+    "momentum": -0.0029827200319881898,
+    "quant": -0.005229592858910063,
+    "statarb": -0.0041958619908976065,
+    "meanrev": -0.0036313197684023535,
+    "macro": -0.005880407003461875,
+    "dividend": -0.006131694234321397,
+    "smallcap": -0.005712873042842966,
+    "largecap": -0.0022586172919624938,
+    "tech": 0.0026660426899760333,
+    "semis": 0.0012563688927158848,
+    "energy": -0.0028583217764765177,
+    "health": -0.002737882408985698,
+    "financials": -0.006689482496573279,
+    "commodity": 0.0024096948215467555,
+    "currency": -0.003580363467122552,
+    "volatility": -0.00723329612999107,
+    "neutral": -0.002006109225697314,
+    "defensive": -0.00038186433324127164,
+    "compounder": -0.007376101269276903,
+    "shortseller": -0.000599121602331976,
+    "ml": -0.016794282532235465,
+    "sentiment": -0.008283045283489809,
+    "technical": -0.0027675744273958462,
+    "multifactor": -0.00789499365166623,
+    "portopt": -0.0030387575945676126,
+    "hybrid": -0.0070242119443977265
+   },
+   "sp500": -0.010431716728588565
+  },
+  "High volatility": {
+   "months": 73,
+   "species": {
+    "value": -0.005374722052032496,
+    "growth": -0.006055281518105365,
+    "momentum": -0.0043213898229709025,
+    "quant": -0.0038466209563165115,
+    "statarb": -0.002488641566355622,
+    "meanrev": -0.00495953750965133,
+    "macro": -0.0035951712731138396,
+    "dividend": -0.0032114181149784844,
+    "smallcap": -0.002932087928704947,
+    "largecap": -0.0014755888271402245,
+    "tech": 0.000744867179246158,
+    "semis": 0.002026545090558557,
+    "energy": -0.0033183936433847363,
+    "health": -0.0006269227592834941,
+    "financials": -0.004232852295370072,
+    "commodity": -0.003678471207322251,
+    "currency": -0.0035474052864146125,
+    "volatility": -0.005320273019461309,
+    "neutral": -0.004057175138448322,
+    "defensive": -0.000745002884115086,
+    "compounder": -0.0037093717058285522,
+    "shortseller": -0.003292066004137296,
+    "ml": -0.012798969344797307,
+    "sentiment": -0.007025075519353086,
+    "technical": -0.0024612443358432287,
+    "multifactor": -0.004826366159321517,
+    "portopt": -0.0025599152012960665,
+    "hybrid": -0.00566720837225581
+   },
+   "sp500": -0.0028477151510347093
+  },
+  "Inflation": {
+   "months": 30,
+   "species": {
+    "value": -0.003239892024370155,
+    "growth": -0.003945550724300479,
+    "momentum": -0.0034022475591630797,
+    "quant": -0.0042070126610945086,
+    "statarb": -0.004449062810278424,
+    "meanrev": -0.004610608156765391,
+    "macro": -0.00484676705237273,
+    "dividend": -0.0011475685633209715,
+    "smallcap": -0.005987148448993637,
+    "largecap": -0.0022329187394815736,
+    "tech": -7.262365122166875e-05,
+    "semis": 0.0036523982615901313,
+    "energy": 0.00011193643076350084,
+    "health": -0.0021604828191182177,
+    "financials": -0.0071123805222107735,
+    "commodity": -0.003680050373128358,
+    "currency": -0.004586880316757428,
+    "volatility": -0.003922834223513926,
+    "neutral": -0.002858009771205733,
+    "defensive": -0.005493187339406624,
+    "compounder": -0.0041143281617539345,
+    "shortseller": 0.005230643740307636,
+    "ml": -0.011556260829917796,
+    "sentiment": -0.005567452788291642,
+    "technical": -0.004728065516096574,
+    "multifactor": -0.0024628655403098505,
+    "portopt": -0.006124977628870827,
+    "hybrid": -0.004984529564871293
+   },
+   "sp500": -0.0030214090329061193
+  },
+  "Liquidity crisis": {
+   "months": 12,
+   "species": {
+    "value": -0.021778598830951967,
+    "growth": -0.020567782396078794,
+    "momentum": -0.011971332610584568,
+    "quant": -0.019083420296023872,
+    "statarb": -0.004648752531095971,
+    "meanrev": -0.014148066356206947,
+    "macro": -0.008413478491628271,
+    "dividend": -0.01360564598153484,
+    "smallcap": -0.008572486238608143,
+    "largecap": -0.0055471686814718086,
+    "tech": -0.006746520281674447,
+    "semis": -0.0035485688576461227,
+    "energy": -0.0073721547455152,
+    "health": -0.0045267242589259885,
+    "financials": -0.012946517865998165,
+    "commodity": -0.004320751287163802,
+    "currency": -0.0017423758510040483,
+    "volatility": -0.014805936729862156,
+    "neutral": -0.000892207986502142,
+    "defensive": -0.007982593035497811,
+    "compounder": -0.024342640004837806,
+    "shortseller": 0.0076833339676814945,
+    "ml": -0.03297254418544399,
+    "sentiment": -0.02683720915868123,
+    "technical": -0.007620565695037899,
+    "multifactor": -0.02405143485416478,
+    "portopt": -0.012817731072392107,
+    "hybrid": -0.019122083089955406
+   },
+   "sp500": -0.034640445631297916
+  },
+  "Market crash": {
+   "months": 15,
+   "species": {
+    "value": -0.05479153659626988,
+    "growth": -0.05210611797964414,
+    "momentum": -0.04143674822139986,
+    "quant": -0.05473973679091479,
+    "statarb": -0.013155193599194348,
+    "meanrev": -0.03165415379899518,
+    "macro": -0.032049362212517314,
+    "dividend": -0.038628513267497375,
+    "smallcap": -0.023874217792244624,
+    "largecap": -0.017757888947440424,
+    "tech": -0.022549645157657065,
+    "semis": -0.022018732337094803,
+    "energy": -0.01999726556403729,
+    "health": -0.020993493649996538,
+    "financials": -0.027467303890259524,
+    "commodity": 0.0011000105864183301,
+    "currency": 0.0008897676391807309,
+    "volatility": -0.04294663494862073,
+    "neutral": 0.0180261887429006,
+    "defensive": -0.02018025310124373,
+    "compounder": -0.06520084376791568,
+    "shortseller": 0.06337497980119905,
+    "ml": -0.066093897642631,
+    "sentiment": -0.06272678190277149,
+    "technical": -0.02571287438506877,
+    "multifactor": -0.061855282689713485,
+    "portopt": -0.032648466360709845,
+    "hybrid": -0.050863067161321794
+   },
+   "sp500": -0.10114714175853144
+  },
+  "Normal market": {
+   "months": 75,
+   "species": {
+    "value": 0.0007674276876194178,
+    "growth": 0.0005111212623588919,
+    "momentum": -0.0008629964846424969,
+    "quant": -9.415921098205284e-05,
+    "statarb": -0.003050791076502292,
+    "meanrev": -0.002864106087783503,
+    "macro": 0.0004829594661518863,
+    "dividend": 0.0010035524919205906,
+    "smallcap": -0.0001773567044161826,
+    "largecap": -0.0007286981232876278,
+    "tech": -3.037259089035255e-05,
+    "semis": 0.002296178453024899,
+    "energy": 0.002101767936019164,
+    "health": 0.0012329807634455317,
+    "financials": -0.0007156212691371383,
+    "commodity": -0.001681118473637479,
+    "currency": -0.00556096238430407,
+    "volatility": -0.0016756163276014813,
+    "neutral": -0.0018536850330168476,
+    "defensive": 0.0009376526738932351,
+    "compounder": 0.0017795412962343412,
+    "shortseller": -0.003154081370131633,
+    "ml": -0.005358621478962483,
+    "sentiment": -0.0011624374483436457,
+    "technical": -0.0008603110857136181,
+    "multifactor": 0.0022254242763592963,
+    "portopt": 0.0007436521684901332,
+    "hybrid": -0.000730170546869563
+   },
+   "sp500": 0.0033141395081576503
+  },
+  "Recession": {
+   "months": 31,
+   "species": {
+    "value": -0.01345828565571085,
+    "growth": -0.011851914018238612,
+    "momentum": -0.0077887746785353035,
+    "quant": -0.00903209897357643,
+    "statarb": -0.0029387877473288568,
+    "meanrev": -0.005286564308581113,
+    "macro": -0.006738656401516411,
+    "dividend": -0.010944697218684537,
+    "smallcap": -0.00476857384143187,
+    "largecap": -0.0033902773940999806,
+    "tech": -0.0016298562062721724,
+    "semis": -0.0023289016327911194,
+    "energy": -0.003092811886833561,
+    "health": -0.004817968942503445,
+    "financials": -0.0074622213775694685,
+    "commodity": -0.0012973225124360318,
+    "currency": -0.002805034265634645,
+    "volatility": -0.010700516701488094,
+    "neutral": -0.003264653748593282,
+    "defensive": -0.0035491063160962917,
+    "compounder": -0.011611327293094305,
+    "shortseller": 0.0013296313082924519,
+    "ml": -0.019554720099319522,
+    "sentiment": -0.013108121991354795,
+    "technical": -0.006211931207767749,
+    "multifactor": -0.011972604697844284,
+    "portopt": -0.006316189068993979,
+    "hybrid": -0.010883866836442274
+   },
+   "sp500": -0.017038244965848937
+  },
+  "Rising rates": {
+   "months": 63,
+   "species": {
+    "value": 0.003211467789570506,
+    "growth": 0.00514523625643181,
+    "momentum": 0.0026265581150124403,
+    "quant": 0.0009289176084093523,
+    "statarb": -0.0034853216485490643,
+    "meanrev": -0.0022061576193738094,
+    "macro": 0.0001034897816375393,
+    "dividend": 0.0014540763888868848,
+    "smallcap": 0.0016026339012885046,
+    "largecap": 0.0005984000456794098,
+    "tech": 0.007935391434506034,
+    "semis": 0.010875407585875435,
+    "energy": 0.0020625259239596115,
+    "health": 0.0022104862227653745,
+    "financials": -7.941623627786889e-05,
+    "commodity": -0.004212983682570321,
+    "currency": -0.002265944381693911,
+    "volatility": 0.0014725461008599874,
+    "neutral": 0.0010698804546394167,
+    "defensive": -0.002706469400230454,
+    "compounder": 0.0026235902316073356,
+    "shortseller": -0.002765786828676309,
+    "ml": 0.004665885308634534,
+    "sentiment": 0.0013759025070424237,
+    "technical": -0.0004143855858425115,
+    "multifactor": 0.0027432333364703783,
+    "portopt": -0.0017838100288951465,
+    "hybrid": 0.0004465400499446296
+   },
+   "sp500": 0.006483722849455672
+  },
+  "Sideways market": {
+   "months": 29,
+   "species": {
+    "value": -0.005645629526427528,
+    "growth": -0.003151763224339985,
+    "momentum": -0.0011009057662591506,
+    "quant": -0.0016425109401288266,
+    "statarb": -0.0024278314006058307,
+    "meanrev": -0.0034828126819032817,
+    "macro": -0.0049731855028659925,
+    "dividend": -0.003907220240871161,
+    "smallcap": -0.0036773391313374977,
+    "largecap": -0.0032732142668466294,
+    "tech": -0.0041267110448000134,
+    "semis": -0.003912555820415509,
+    "energy": -0.0005250599197226843,
+    "health": -0.00584125660370829,
+    "financials": -0.004861338407282494,
+    "commodity": 0.0050310657314116625,
+    "currency": -0.004060705602345682,
+    "volatility": -0.005498021586294586,
+    "neutral": -0.002027054750434388,
+    "defensive": 0.0014331237089716732,
+    "compounder": -0.001324850250077477,
+    "shortseller": -0.005694927595305261,
+    "ml": -0.009383142996182477,
+    "sentiment": -0.004850329511416882,
+    "technical": -0.004038229775965729,
+    "multifactor": -0.0017030420595355881,
+    "portopt": -0.000611311269670481,
+    "hybrid": -0.003698715924945785
+   },
+   "sp500": -0.0012773314638147935
+  },
+  "Technology bubble": {
+   "months": 18,
+   "species": {
+    "value": 0.012580767335997757,
+    "growth": 0.030519910959441055,
+    "momentum": 0.02539883151367723,
+    "quant": 0.014598545258033486,
+    "statarb": -0.0037188924348156393,
+    "meanrev": -0.0026045674582367167,
+    "macro": 0.009078795684296318,
+    "dividend": 0.0024619811041359644,
+    "smallcap": 0.00872618168313022,
+    "largecap": 0.005563552977423165,
+    "tech": 0.04082943051271108,
+    "semis": 0.038412688330874314,
+    "energy": 0.0027284054555452913,
+    "health": 0.006982419166316523,
+    "financials": -0.0023336119175273676,
+    "commodity": -0.0038375333382904726,
+    "currency": -0.0007702666038755758,
+    "volatility": 0.009464876798331351,
+    "neutral": 0.01770565012631749,
+    "defensive": -0.0011088450981950218,
+    "compounder": 0.015410016503171791,
+    "shortseller": -0.005467785074861746,
+    "ml": 0.021693001457677986,
+    "sentiment": 0.012942284851613585,
+    "technical": 0.008169422443228581,
+    "multifactor": 0.011701926260578883,
+    "portopt": 0.0024219198925567796,
+    "hybrid": 0.013539660180109341
+   },
+   "sp500": 0.0238478130280425
+  }
+ },
+ "mutations": [
+  {
+   "gene": "conf",
+   "children": 169,
+   "beat_parent": 0.378698224852071,
+   "median_diff": -0.05217434718493008
+  },
+  {
+   "gene": "wm",
+   "children": 267,
+   "beat_parent": 0.3707865168539326,
+   "median_diff": -0.03185164267047935
+  },
+  {
+   "gene": "wv",
+   "children": 241,
+   "beat_parent": 0.35269709543568467,
+   "median_diff": -0.037102855730224205
+  },
+  {
+   "gene": "alt",
+   "children": 200,
+   "beat_parent": 0.33,
+   "median_diff": -0.034089156623101025
+  },
+  {
+   "gene": "always",
+   "children": 181,
+   "beat_parent": 0.3259668508287293,
+   "median_diff": -0.04034792270783627
+  },
+  {
+   "gene": "wr",
+   "children": 254,
+   "beat_parent": 0.3228346456692913,
+   "median_diff": -0.0367374979772892
+  },
+  {
+   "gene": "b",
+   "children": 87,
+   "beat_parent": 0.3103448275862069,
+   "median_diff": -0.06915512752602515
+  },
+  {
+   "gene": "ivol",
+   "children": 359,
+   "beat_parent": 0.298050139275766,
+   "median_diff": -0.042348131346246154
+  },
+  {
+   "gene": "absf",
+   "children": 365,
+   "beat_parent": 0.2958904109589041,
+   "median_diff": -0.05226780588125024
+  },
+  {
+   "gene": "seed",
+   "children": 478,
+   "beat_parent": 0.28661087866108786,
+   "median_diff": -0.0618600719658593
+  },
+  {
+   "gene": "L",
+   "children": 909,
+   "beat_parent": 0.28602860286028603,
+   "median_diff": -0.041014496543736345
+  },
+  {
+   "gene": "band",
+   "children": 1319,
+   "beat_parent": 0.28582259287338896,
+   "median_diff": -0.04225040151862702
+  },
+  {
+   "gene": "universe",
+   "children": 1437,
+   "beat_parent": 0.2797494780793319,
+   "median_diff": -0.049007639201985476
+  },
+  {
+   "gene": "k",
+   "children": 1069,
+   "beat_parent": 0.27970065481758655,
+   "median_diff": -0.04763362166214424
+  },
+  {
+   "gene": "gross",
+   "children": 1186,
+   "beat_parent": 0.275716694772344,
+   "median_diff": -0.04897782448874144
+  },
+  {
+   "gene": "hybrid",
+   "children": 1274,
+   "beat_parent": 0.2731554160125589,
+   "median_diff": -0.07732508577748509
+  },
+  {
+   "gene": "w3",
+   "children": 22,
+   "beat_parent": 0.2727272727272727,
+   "median_diff": -0.07752633138250298
+  },
+  {
+   "gene": "thr",
+   "children": 375,
+   "beat_parent": 0.272,
+   "median_diff": -0.04627553126803541
+  },
+  {
+   "gene": "a",
+   "children": 107,
+   "beat_parent": 0.27102803738317754,
+   "median_diff": -0.08229180066045227
+  },
+  {
+   "gene": "rel",
+   "children": 187,
+   "beat_parent": 0.26737967914438504,
+   "median_diff": -0.052799845136084045
+  },
+  {
+   "gene": "rebalance",
+   "children": 727,
+   "beat_parent": 0.2627235213204952,
+   "median_diff": -0.05167521452689139
+  },
+  {
+   "gene": "maxpos",
+   "children": 1264,
+   "beat_parent": 0.2626582278481013,
+   "median_diff": -0.0469980760963824
+  },
+  {
+   "gene": "ds",
+   "children": 1174,
+   "beat_parent": 0.2504258943781942,
+   "median_diff": -0.05505145109484305
+  },
+  {
+   "gene": "L2",
+   "children": 100,
+   "beat_parent": 0.25,
+   "median_diff": -0.07547972662817992
+  },
+  {
+   "gene": "Lr",
+   "children": 24,
+   "beat_parent": 0.25,
+   "median_diff": -0.0491651343241607
+  },
+  {
+   "gene": "c",
+   "children": 97,
+   "beat_parent": 0.23711340206185566,
+   "median_diff": -0.08229180066045227
+  },
+  {
+   "gene": "L1",
+   "children": 90,
+   "beat_parent": 0.23333333333333334,
+   "median_diff": -0.0969351968012303
+  },
+  {
+   "gene": "trend",
+   "children": 164,
+   "beat_parent": 0.23170731707317074,
+   "median_diff": -0.03015410574265376
+  },
+  {
+   "gene": "slow",
+   "children": 177,
+   "beat_parent": 0.22598870056497175,
+   "median_diff": -0.05846643319546385
+  },
+  {
+   "gene": "rule",
+   "children": 178,
+   "beat_parent": 0.2247191011235955,
+   "median_diff": -0.08286868719416984
+  },
+  {
+   "gene": "near",
+   "children": 167,
+   "beat_parent": 0.20958083832335328,
+   "median_diff": -0.06924534654021341
+  },
+  {
+   "gene": "vt",
+   "children": 1159,
+   "beat_parent": 0.20362381363244175,
+   "median_diff": -0.06690875266124152
+  },
+  {
+   "gene": "w4",
+   "children": 20,
+   "beat_parent": 0.2,
+   "median_diff": -0.07571339783133069
+  },
+  {
+   "gene": "fast",
+   "children": 184,
+   "beat_parent": 0.1956521739130435,
+   "median_diff": -0.05713992027025555
+  },
+  {
+   "gene": "D",
+   "children": 179,
+   "beat_parent": 0.19553072625698323,
+   "median_diff": -0.06244014650832996
+  },
+  {
+   "gene": "gold",
+   "children": 22,
+   "beat_parent": 0.18181818181818182,
+   "median_diff": -0.05227934765192366
+  },
+  {
+   "gene": "hi",
+   "children": 23,
+   "beat_parent": 0.17391304347826086,
+   "median_diff": -0.07040391585611849
+  },
+  {
+   "gene": "(none)",
+   "children": 96,
+   "beat_parent": 0.16666666666666666,
+   "median_diff": -0.031639629562000615
+  },
+  {
+   "gene": "Lz",
+   "children": 211,
+   "beat_parent": 0.15639810426540285,
+   "median_diff": -0.062434596531002695
+  },
+  {
+   "gene": "w1",
+   "children": 23,
+   "beat_parent": 0.08695652173913043,
+   "median_diff": -0.05686266765486847
+  },
+  {
+   "gene": "lo",
+   "children": 26,
+   "beat_parent": 0.07692307692307693,
+   "median_diff": -0.07310898736500782
+  }
+ ],
+ "heritability": 0.6912939227010599,
+ "hybrid_children": 1274,
+ "hybrids_beat_parent": 0.2731554160125589,
+ "persistence": [
+  {
+   "from": "1999-01-04",
+   "to": "2001-01-02",
+   "bots": 12981,
+   "rank_corr": 0.32204538385393083,
+   "top_decile_below_median_next": 0.3140877598152425
+  },
+  {
+   "from": "2001-01-02",
+   "to": "2003-01-02",
+   "bots": 12853,
+   "rank_corr": -0.1990707502668423,
+   "top_decile_below_median_next": 0.6220839813374806
+  },
+  {
+   "from": "2003-01-02",
+   "to": "2005-01-03",
+   "bots": 14806,
+   "rank_corr": 0.3518598486615853,
+   "top_decile_below_median_next": 0.3362592842673869
+  },
+  {
+   "from": "2005-01-03",
+   "to": "2007-01-03",
+   "bots": 14792,
+   "rank_corr": 0.5134442804136872,
+   "top_decile_below_median_next": 0.20270270270270271
+  },
+  {
+   "from": "2007-01-03",
+   "to": "2009-01-02",
+   "bots": 14725,
+   "rank_corr": -0.03750927069758035,
+   "top_decile_below_median_next": 0.3985064494229464
+  },
+  {
+   "from": "2009-01-02",
+   "to": "2011-01-03",
+   "bots": 14781,
+   "rank_corr": 0.4380989950123198,
+   "top_decile_below_median_next": 0.3204868154158215
+  },
+  {
+   "from": "2011-01-03",
+   "to": "2013-01-02",
+   "bots": 14701,
+   "rank_corr": 0.39842118745031246,
+   "top_decile_below_median_next": 0.41332426920462273
+  },
+  {
+   "from": "2013-01-02",
+   "to": "2015-01-02",
+   "bots": 14546,
+   "rank_corr": 0.5972121748589975,
+   "top_decile_below_median_next": 0.17388316151202748
+  },
+  {
+   "from": "2015-01-02",
+   "to": "2017-01-03",
+   "bots": 14396,
+   "rank_corr": 0.49244557912896963,
+   "top_decile_below_median_next": 0.3902777777777778
+  },
+  {
+   "from": "2017-01-03",
+   "to": "2019-01-02",
+   "bots": 14372,
+   "rank_corr": 0.6629738462446116,
+   "top_decile_below_median_next": 0.15507649513212796
+  },
+  {
+   "from": "2019-01-02",
+   "to": "2021-01-04",
+   "bots": 14369,
+   "rank_corr": 0.5314853189712577,
+   "top_decile_below_median_next": 0.28114126652748783
+  },
+  {
+   "from": "2021-01-04",
+   "to": "2023-01-03",
+   "bots": 14080,
+   "rank_corr": 0.390509190889114,
+   "top_decile_below_median_next": 0.3742897727272727
+  },
+  {
+   "from": "2023-01-03",
+   "to": "2025-01-02",
+   "bots": 13857,
+   "rank_corr": 0.5488858869448415,
+   "top_decile_below_median_next": 0.2554112554112554
+  }
+ ],
+ "audit": {
+  "evaluated_at_freeze": 14735,
+  "trials": 16391,
+  "bh_significant": 2700,
+  "dsr_above_95": 0,
+  "candidates": 0,
+  "watchlist": 20,
+  "max_dsr_at_freeze": 0.7532705218558478,
+  "freeze_date": "2016-12-30",
+  "control_group": {
+   "random_traders": 2000,
+   "died": 0,
+   "pass_candidate_test": 0,
+   "pass_rate": 0.0,
+   "best_sharpe": 0.7294248356069212,
+   "median_sharpe": 0.26458811941735755,
+   "share_significant_uncorrected": 0.3185,
+   "share_bh_significant": 0.0,
+   "best_dsr": 0.27350479229320046
+  }
+ },
+ "holdout": {
+  "from": "2016-12-30",
+  "to": "2026-12-01",
+  "candidates": 20,
+  "survived": 20,
+  "median_cagr": 0.06520429611534972,
+  "median_sharpe": 0.3628392141410804,
+  "median_maxdd": -0.20546872945623773,
+  "beat_sp500": 1,
+  "beat_sp500_with_same_costs": 1,
+  "positive": 20,
+  "sp500_cagr": 0.14378225000415035,
+  "sp500_cagr_with_costs": 0.13870082218745705,
+  "pre_median_cagr": 0.12158854875917424,
+  "tier": "watchlist",
+  "rows": [
+   {
+    "id": 15504,
+    "species": "momentum",
+    "pre_cagr": 0.15078420925897484,
+    "pre_sharpe": 1.0439732800276984,
+    "dsr": 0.13415624359617812,
+    "hold_cagr": 0.1786909774669505,
+    "hold_sharpe": 0.8496863430914892,
+    "hold_maxdd": -0.171348844322875,
+    "alive": true
+   },
+   {
+    "id": 15548,
+    "species": "multifactor",
+    "pre_cagr": 0.14386647317146384,
+    "pre_sharpe": 1.0171906202020107,
+    "dsr": 0.11948305985012853,
+    "hold_cagr": 0.1329644757058137,
+    "hold_sharpe": 0.7326275240077383,
+    "hold_maxdd": -0.2039716489841641,
+    "alive": true
+   },
+   {
+    "id": 1481,
+    "species": "quant",
+    "pre_cagr": 0.1383264643051898,
+    "pre_sharpe": 0.8593117254957324,
+    "dsr": 0.4930431555569058,
+    "hold_cagr": 0.11056919278588806,
+    "hold_sharpe": 0.6498067858626583,
+    "hold_maxdd": -0.1991110350905595,
+    "alive": true
+   },
+   {
+    "id": 987,
+    "species": "momentum",
+    "pre_cagr": 0.15782116600391616,
+    "pre_sharpe": 0.8748880965012303,
+    "dsr": 0.5208092610288733,
+    "hold_cagr": 0.12742032541770976,
+    "hold_sharpe": 0.641421940887726,
+    "hold_maxdd": -0.2435926915656308,
+    "alive": true
+   },
+   {
+    "id": 496,
+    "species": "growth",
+    "pre_cagr": 0.13449903410949537,
+    "pre_sharpe": 0.8997204435264841,
+    "dsr": 0.5647184055934552,
+    "hold_cagr": 0.10343927033943334,
+    "hold_sharpe": 0.5886638446422462,
+    "hold_maxdd": -0.18879980665777563,
+    "alive": true
+   },
+   {
+    "id": 15547,
+    "species": "multifactor",
+    "pre_cagr": 0.10472967144151113,
+    "pre_sharpe": 0.9217928881761802,
+    "dsr": 0.07622196719428143,
+    "hold_cagr": 0.08981641987699307,
+    "hold_sharpe": 0.555975253207229,
+    "hold_maxdd": -0.16990983370552193,
+    "alive": true
+   },
+   {
+    "id": 1406,
+    "species": "quant",
+    "pre_cagr": 0.12142913785086917,
+    "pre_sharpe": 0.9216919406142795,
+    "dsr": 0.602835182053173,
+    "hold_cagr": 0.08423842154948824,
+    "hold_sharpe": 0.5312455874416492,
+    "hold_maxdd": -0.20869998456640626,
+    "alive": true
+   },
+   {
+    "id": 1348,
+    "species": "quant",
+    "pre_cagr": 0.10973132292511378,
+    "pre_sharpe": 0.8949258709577642,
+    "dsr": 0.5562946090775479,
+    "hold_cagr": 0.0646793739963143,
+    "hold_sharpe": 0.4349849845691394,
+    "hold_maxdd": -0.1622829142405965,
+    "alive": true
+   },
+   {
+    "id": 1064,
+    "species": "momentum",
+    "pre_cagr": 0.14545846469993418,
+    "pre_sharpe": 0.9757338706698764,
+    "dsr": 0.6914960251587176,
+    "hold_cagr": 0.07851227653922921,
+    "hold_sharpe": 0.43338906270742344,
+    "hold_maxdd": -0.240654098408566,
+    "alive": true
+   },
+   {
+    "id": 4880,
+    "species": "health",
+    "pre_cagr": 0.1350605433873424,
+    "pre_sharpe": 1.0103251565583389,
+    "dsr": 0.7429745344909263,
+    "hold_cagr": 0.06572921823438516,
+    "hold_sharpe": 0.3792782934894206,
+    "hold_maxdd": -0.19000563812859128,
+    "alive": true
+   },
+   {
+    "id": 969,
+    "species": "momentum",
+    "pre_cagr": 0.15273543268236955,
+    "pre_sharpe": 0.8243026550742216,
+    "dsr": 0.43080144280290367,
+    "hold_cagr": 0.06603955760697922,
+    "hold_sharpe": 0.3464001347927402,
+    "hold_maxdd": -0.20696580992831137,
+    "alive": true
+   },
+   {
+    "id": 4864,
+    "species": "health",
+    "pre_cagr": 0.1184681031877084,
+    "pre_sharpe": 0.9259910268443765,
+    "dsr": 0.6101810800805806,
+    "hold_cagr": 0.04838983436860311,
+    "hold_sharpe": 0.26548090905693916,
+    "hold_maxdd": -0.2261468382208972,
+    "alive": true
+   },
+   {
+    "id": 5176,
+    "species": "health",
+    "pre_cagr": 0.12174795966747931,
+    "pre_sharpe": 0.9525254363294423,
+    "dsr": 0.6544875565606254,
+    "hold_cagr": 0.04937823066852731,
+    "hold_sharpe": 0.2583360204542748,
+    "hold_maxdd": -0.25345212053948174,
+    "alive": true
+   },
+   {
+    "id": 5085,
+    "species": "health",
+    "pre_cagr": 0.1228802478492812,
+    "pre_sharpe": 0.9976984760848283,
+    "dsr": 0.7247358862127486,
+    "hold_cagr": 0.037804614464633124,
+    "hold_sharpe": 0.1665480637881524,
+    "hold_maxdd": -0.2299845528672365,
+    "alive": true
+   },
+   {
+    "id": 9050,
+    "species": "technical",
+    "pre_cagr": 0.11175304330534219,
+    "pre_sharpe": 1.0176669513105912,
+    "dsr": 0.7532705218558474,
+    "hold_cagr": 0.030051821817787205,
+    "hold_sharpe": 0.10332094001371933,
+    "hold_maxdd": -0.1787635072743431,
+    "alive": true
+   },
+   {
+    "id": 4878,
+    "species": "health",
+    "pre_cagr": 0.11597483274248632,
+    "pre_sharpe": 1.0274955623981044,
+    "dsr": 0.7666868605322746,
+    "hold_cagr": 0.018675342285202845,
+    "hold_sharpe": -0.0042019974859418404,
+    "hold_maxdd": -0.1769594697541217,
+    "alive": true
+   },
+   {
+    "id": 13927,
+    "species": "health",
+    "pre_cagr": 0.09732969709475925,
+    "pre_sharpe": 0.9773681575004612,
+    "dsr": 0.5307785898031497,
+    "hold_cagr": 0.014319579769380253,
+    "hold_sharpe": -0.06355535243154042,
+    "hold_maxdd": -0.21267545539877242,
+    "alive": true
+   },
+   {
+    "id": 5171,
+    "species": "health",
+    "pre_cagr": 0.11757803597304939,
+    "pre_sharpe": 1.1421649258113586,
+    "dsr": 0.8901986269731452,
+    "hold_cagr": 0.012030215528038735,
+    "hold_sharpe": -0.0959895271368817,
+    "hold_maxdd": -0.1933592537198776,
+    "alive": true
+   },
+   {
+    "id": 4980,
+    "species": "health",
+    "pre_cagr": 0.1047532887083864,
+    "pre_sharpe": 0.970414857006332,
+    "dsr": 0.6831759436539564,
+    "hold_cagr": 0.011301605560216643,
+    "hold_sharpe": -0.09813393718059991,
+    "hold_maxdd": -0.24865852248880382,
+    "alive": true
+   },
+   {
+    "id": 15532,
+    "species": "health",
+    "pre_cagr": 0.10142205074452648,
+    "pre_sharpe": 1.0007633757771284,
+    "dsr": 0.11104240937302595,
+    "hold_cagr": 0.006638500632325295,
+    "hold_sharpe": -0.15880890683716437,
+    "hold_maxdd": -0.24725670807508648,
+    "alive": true
+   }
+  ],
+  "diversified10": {
+   "ids": [
+    15548,
+    1348,
+    13927,
+    969,
+    4878,
+    15504,
+    9050,
+    4864,
+    496,
+    5171
+   ],
+   "avg_abs_corr": 0.5258737737717663,
+   "pre": {
+    "cagr": 0.12831436553986464,
+    "sharpe": 1.316758864976601
+   },
+   "holdout": {
+    "cagr": 0.0696840508611909,
+    "sharpe": 0.5198410828737757
+   }
+  },
+  "near_duplicates": 7,
+  "monte_carlo": {
+   "paths": 5000,
+   "block_months": 12,
+   "p_loss_10y": 0.0,
+   "median_10y_multiple": 3.300837764096136,
+   "p5_10y_multiple": 2.1591843369381265
+  }
+ },
+ "graveyard": {
+  "reasons": {
+   "markets were not the problem: costs and expenses ate it": 2434,
+   "operating expenses": 2633,
+   "concentration": 425,
+   "trading costs": 284,
+   "lost money in the markets": 338,
+   "short exposure": 557,
+   "leverage": 24
+  },
+  "regimes": {
+   "Inflation": 223,
+   "Normal market": 578,
+   "Rising rates": 223,
+   "Bull market": 1548,
+   "Sideways market": 494,
+   "Falling rates": 662,
+   "Bear market": 152,
+   "Financial crisis": 86,
+   "High volatility": 299,
+   "Liquidity crisis": 86,
+   "Market crash": 86,
+   "Recession": 86,
+   "Technology bubble": 19
+  }
+ },
+ "best": [
+  {
+   "id": 15504,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 7,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2009-01-02",
+   "died": null,
+   "equity": 1569263.9189145728,
+   "cagr": 0.16627758895542977,
+   "sharpe": 0.9182112453241655,
+   "sortino": 2.081099520784235,
+   "maxdd": -0.20368830923602166,
+   "winrate": 0.6558139534883721,
+   "profit_factor": 2.1016376714866376,
+   "consistency": 0.8284313725490197,
+   "exposure": 0.9900110987791343,
+   "luck": 0.1529634999654351,
+   "score": 0.9990024405125075,
+   "dsr": 0.4365425513322964,
+   "months": 215,
+   "parents": [
+    920,
+    -1
+   ]
+  },
+  {
+   "id": 15548,
+   "species": "multifactor",
+   "title": "Multi-factor investors",
+   "generation": 7,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2009-01-02",
+   "died": null,
+   "equity": 1006772.1883361933,
+   "cagr": 0.1377687658165352,
+   "sharpe": 0.8531613170422689,
+   "sortino": 1.8299199983989511,
+   "maxdd": -0.2039716489841641,
+   "winrate": 0.6372093023255814,
+   "profit_factor": 1.9825476073905701,
+   "consistency": 0.7794117647058824,
+   "exposure": 0.9683610887707169,
+   "luck": 0.14882163337241183,
+   "score": 0.9942617449664428,
+   "dsr": 0.3364716374022813,
+   "months": 215,
+   "parents": [
+    9354,
+    -1
+   ]
+  },
+  {
+   "id": 816,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 15691369.028027415,
+   "cagr": 0.1727348364329493,
+   "sharpe": 0.8203999126595268,
+   "sortino": 1.3516616283412837,
+   "maxdd": -0.3156902221443437,
+   "winrate": 0.6475195822454308,
+   "profit_factor": 2.0449625491028876,
+   "consistency": 0.771505376344086,
+   "exposure": 0.9970355016496963,
+   "luck": 0.10559904580547665,
+   "score": 0.9930109823062843,
+   "dsr": 0.7228566710085078,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 1064,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4184051.2795364563,
+   "cagr": 0.12404785686492259,
+   "sharpe": 0.7878184665674575,
+   "sortino": 1.3067251751291207,
+   "maxdd": -0.240654098408566,
+   "winrate": 0.639686684073107,
+   "profit_factor": 2.0613563095658343,
+   "consistency": 0.7876344086021505,
+   "exposure": 0.9775423265732294,
+   "luck": 0.10825423778349019,
+   "score": 0.9922788285539964,
+   "dsr": 0.6607376321715677,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 1449,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 2956060.0275417715,
+   "cagr": 0.1117300811302282,
+   "sharpe": 0.8264459874444513,
+   "sortino": 1.3185757012530344,
+   "maxdd": -0.19838257507686008,
+   "winrate": 0.6292428198433421,
+   "profit_factor": 2.101782207639168,
+   "consistency": 0.8064516129032258,
+   "exposure": 0.7800428159191813,
+   "luck": 0.07165807972542733,
+   "score": 0.9922086638194021,
+   "dsr": 0.7337217135350886,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 1108,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4497042.277851829,
+   "cagr": 0.12608685939436648,
+   "sharpe": 0.7460851938302347,
+   "sortino": 1.2344723825267871,
+   "maxdd": -0.1731330155072467,
+   "winrate": 0.618798955613577,
+   "profit_factor": 1.9911478334653858,
+   "consistency": 0.793010752688172,
+   "exposure": 0.8476717817192158,
+   "luck": 0.10764500534545109,
+   "score": 0.992146125686394,
+   "dsr": 0.5742155645981009,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 636,
+   "species": "growth",
+   "title": "Growth investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 14112998.826516742,
+   "cagr": 0.1664307191402028,
+   "sharpe": 0.8296678165601791,
+   "sortino": 1.4269075618674882,
+   "maxdd": -0.24806419793380063,
+   "winrate": 0.6449086161879896,
+   "profit_factor": 2.112074868924013,
+   "consistency": 0.7526881720430108,
+   "exposure": 0.9372509512172706,
+   "luck": 0.10816082749860415,
+   "score": 0.99089841366687,
+   "dsr": 0.7394194823630611,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 1000,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4533710.198687652,
+   "cagr": 0.1266394660058483,
+   "sharpe": 0.8094080921072447,
+   "sortino": 1.308631420593467,
+   "maxdd": -0.2081164851073244,
+   "winrate": 0.618798955613577,
+   "profit_factor": 2.064033665299211,
+   "consistency": 0.7661290322580645,
+   "exposure": 0.8294214491928046,
+   "luck": 0.08019266302617209,
+   "score": 0.990486577181208,
+   "dsr": 0.7025475905610882,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 496,
+   "species": "growth",
+   "title": "Growth investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4316374.40626972,
+   "cagr": 0.12467460616011672,
+   "sharpe": 0.7904213442569525,
+   "sortino": 1.245017745365785,
+   "maxdd": -0.23586963482996715,
+   "winrate": 0.6579634464751958,
+   "profit_factor": 2.0862230114468185,
+   "consistency": 0.771505376344086,
+   "exposure": 0.925585618760619,
+   "luck": 0.08309439860370188,
+   "score": 0.9902471018913972,
+   "dsr": 0.6659029163189807,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 15915,
+   "species": "compounder",
+   "title": "Long-term compounders",
+   "generation": 9,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2013-01-02",
+   "died": null,
+   "equity": 602759.684402442,
+   "cagr": 0.13800966038991613,
+   "sharpe": 0.7484048415956763,
+   "sortino": 1.8327814492436294,
+   "maxdd": -0.294421361206461,
+   "winrate": 0.6107784431137725,
+   "profit_factor": 1.911526709724658,
+   "consistency": 0.7948717948717948,
+   "exposure": 0.9371248928265219,
+   "luck": 0.2137735280769436,
+   "score": 0.9901433801098231,
+   "dsr": 0.11124670624340066,
+   "months": 167,
+   "parents": [
+    7520,
+    -1
+   ]
+  },
+  {
+   "id": 1481,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4845057.056254711,
+   "cagr": 0.12955584333948478,
+   "sharpe": 0.792865769421181,
+   "sortino": 1.278571756214167,
+   "maxdd": -0.1991110350905595,
+   "winrate": 0.6553524804177546,
+   "profit_factor": 2.033038532374359,
+   "consistency": 0.760752688172043,
+   "exposure": 0.9982569721115537,
+   "luck": 0.09320273103920969,
+   "score": 0.9891153142159854,
+   "dsr": 0.6707241665992724,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 877,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 2764973.036425525,
+   "cagr": 0.10955649216047081,
+   "sharpe": 0.7770610798513293,
+   "sortino": 1.3179866243922544,
+   "maxdd": -0.16987809558365852,
+   "winrate": 0.6266318537859008,
+   "profit_factor": 2.1200940413692058,
+   "consistency": 0.771505376344086,
+   "exposure": 0.8920385765981171,
+   "luck": 0.0943899790629344,
+   "score": 0.9890268456375839,
+   "dsr": 0.639063557321622,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 15863,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 9,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2013-01-02",
+   "died": null,
+   "equity": 412898.09147294424,
+   "cagr": 0.1075452579326559,
+   "sharpe": 0.8429116645309521,
+   "sortino": 2.273951590113633,
+   "maxdd": -0.15051866604788156,
+   "winrate": 0.6287425149700598,
+   "profit_factor": 2.12076891972212,
+   "consistency": 0.7564102564102564,
+   "exposure": 0.7001622195481546,
+   "luck": 0.1829888142050619,
+   "score": 0.98839841366687,
+   "dsr": 0.18919046328678885,
+   "months": 167,
+   "parents": [
+    936,
+    -1
+   ]
+  },
+  {
+   "id": 2295,
+   "species": "macro",
+   "title": "Macroeconomic traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 3790496.391125928,
+   "cagr": 0.1205329720366417,
+   "sharpe": 0.8348540615967905,
+   "sortino": 1.3642228040592177,
+   "maxdd": -0.30998123532166955,
+   "winrate": 0.6527415143603134,
+   "profit_factor": 2.193889962406723,
+   "consistency": 0.8333333333333334,
+   "exposure": 0.9420118486400711,
+   "luck": 0.08359238905747814,
+   "score": 0.988163514338011,
+   "dsr": 0.7484538549691435,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 918,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 3021350.1178911394,
+   "cagr": 0.11263993030432062,
+   "sharpe": 0.7556427354251274,
+   "sortino": 1.1744189432309413,
+   "maxdd": -0.2225221522840476,
+   "winrate": 0.639686684073107,
+   "profit_factor": 2.0440088781528996,
+   "consistency": 0.7876344086021505,
+   "exposure": 0.9219938034466734,
+   "luck": 0.09529449933368031,
+   "score": 0.9880964002440512,
+   "dsr": 0.5945495318043358,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 15881,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 9,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2013-01-02",
+   "died": null,
+   "equity": 578063.9446638022,
+   "cagr": 0.13468818470833255,
+   "sharpe": 0.7232233014579702,
+   "sortino": 1.7230954102949712,
+   "maxdd": -0.27740231332269816,
+   "winrate": 0.6167664670658682,
+   "profit_factor": 1.8515636031597904,
+   "consistency": 0.8012820512820513,
+   "exposure": 0.9155612557741308,
+   "luck": 0.19869421945774285,
+   "score": 0.9873505186089078,
+   "dsr": 0.09496726079393752,
+   "months": 167,
+   "parents": [
+    1151,
+    -1
+   ]
+  },
+  {
+   "id": 1406,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 2807702.7589238235,
+   "cagr": 0.1096414833345567,
+   "sharpe": 0.7870034518097226,
+   "sortino": 1.3655217035445637,
+   "maxdd": -0.20869998456640626,
+   "winrate": 0.6214099216710183,
+   "profit_factor": 2.148835143228401,
+   "consistency": 0.7661290322580645,
+   "exposure": 0.9820996162958416,
+   "luck": 0.1048774053598043,
+   "score": 0.987179682733374,
+   "dsr": 0.6591137214086809,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 9487,
+   "species": "multifactor",
+   "title": "Multi-factor investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 6623245.538949707,
+   "cagr": 0.14012557416389604,
+   "sharpe": 0.8137610134430056,
+   "sortino": 1.3043881496065972,
+   "maxdd": -0.36788638099658866,
+   "winrate": 0.6501305483028721,
+   "profit_factor": 2.0277114141464323,
+   "consistency": 0.7903225806451613,
+   "exposure": 1.0825755756678472,
+   "luck": 0.08933187488746434,
+   "score": 0.9867678462477121,
+   "dsr": 0.7106740221287161,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 973,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 3159463.9607405155,
+   "cagr": 0.11379587518414613,
+   "sharpe": 0.7403661919710341,
+   "sortino": 1.1754731495378137,
+   "maxdd": -0.2170419973212785,
+   "winrate": 0.6449086161879896,
+   "profit_factor": 2.0034899381233755,
+   "consistency": 0.7795698924731183,
+   "exposure": 0.9806347006783201,
+   "luck": 0.09407274139728405,
+   "score": 0.9865863331299574,
+   "dsr": 0.5619408583040117,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 1139,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 3133726.3659919603,
+   "cagr": 0.114427763588828,
+   "sharpe": 0.6935764867457984,
+   "sortino": 1.2073752510323685,
+   "maxdd": -0.186471092462546,
+   "winrate": 0.5926892950391645,
+   "profit_factor": 1.9571679623104694,
+   "consistency": 0.7876344086021505,
+   "exposure": 1.146273249394021,
+   "luck": 0.13395197731793546,
+   "score": 0.986430750457596,
+   "dsr": 0.46010369810092067,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 1080,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4742329.722097217,
+   "cagr": 0.12939720748835914,
+   "sharpe": 0.7749288256925848,
+   "sortino": 1.2141808235923552,
+   "maxdd": -0.33235026721383076,
+   "winrate": 0.6318537859007833,
+   "profit_factor": 1.9938717921020672,
+   "consistency": 0.8198924731182796,
+   "exposure": 0.9827563280973638,
+   "luck": 0.07718323123413257,
+   "score": 0.9858160463697375,
+   "dsr": 0.6347085533187534,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 15160,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 4,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2003-01-02",
+   "died": null,
+   "equity": 1306779.1076422152,
+   "cagr": 0.11385640303962385,
+   "sharpe": 0.7550807539125395,
+   "sortino": 1.3942274860557426,
+   "maxdd": -0.27997143558580473,
+   "winrate": 0.6202090592334495,
+   "profit_factor": 1.9405739578492716,
+   "consistency": 0.7971014492753623,
+   "exposure": 0.9023627031360745,
+   "luck": 0.11922451910638043,
+   "score": 0.9855887736424649,
+   "dsr": 0.3706125484711682,
+   "months": 287,
+   "parents": [
+    10644,
+    -1
+   ]
+  },
+  {
+   "id": 1063,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 3885458.258946333,
+   "cagr": 0.12105643045023129,
+   "sharpe": 0.8330775241554109,
+   "sortino": 1.3290387557978016,
+   "maxdd": -0.3297614037403692,
+   "winrate": 0.6579634464751958,
+   "profit_factor": 2.126076221377478,
+   "consistency": 0.793010752688172,
+   "exposure": 0.9450105094608966,
+   "luck": 0.07593795347095485,
+   "score": 0.9852730323367906,
+   "dsr": 0.7453784297396608,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 822,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 4870966.921691021,
+   "cagr": 0.1287289116308088,
+   "sharpe": 0.7574307360798339,
+   "sortino": 1.2034183997213639,
+   "maxdd": -0.3094769364113362,
+   "winrate": 0.6370757180156658,
+   "profit_factor": 1.945098835808432,
+   "consistency": 0.7849462365591398,
+   "exposure": 0.9996207143400835,
+   "luck": 0.08285763704533493,
+   "score": 0.9851418547895058,
+   "dsr": 0.5983251575085284,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 15877,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 9,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "2013-01-02",
+   "died": null,
+   "equity": 574410.7473885317,
+   "cagr": 0.132269159495074,
+   "sharpe": 0.7146103538676536,
+   "sortino": 1.7381538278435436,
+   "maxdd": -0.23622926523312715,
+   "winrate": 0.6287425149700598,
+   "profit_factor": 1.8469753474651667,
+   "consistency": 0.7692307692307693,
+   "exposure": 0.9631402940225307,
+   "luck": 0.23102820147472752,
+   "score": 0.9849832214765101,
+   "dsr": 0.08981537472718759,
+   "months": 167,
+   "parents": [
+    1246,
+    -1
+   ]
+  }
+ ],
+ "worst": [
+  {
+   "id": 15018,
+   "species": "volatility",
+   "title": "Volatility traders",
+   "generation": 2,
+   "kind": 2,
+   "category": "Eliminated",
+   "born": "1999-01-04",
+   "died": "2013-01-02",
+   "equity": 49787.971453643484,
+   "cagr": -0.048616083108873775,
+   "sharpe": -2.1302126389087683,
+   "sortino": -2.9265155272363614,
+   "maxdd": -0.5208892556743947,
+   "winrate": 0.2976190476190476,
+   "profit_factor": 0.3172298845363859,
+   "consistency": 0.0,
+   "exposure": 0.2091813035357886,
+   "luck": 1.0,
+   "score": -0.5158272607880998,
+   "dsr": 0.0,
+   "months": 168,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 8433,
+   "species": "ml",
+   "title": "Machine learning traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2009-01-02",
+   "equity": 39731.57488645578,
+   "cagr": -0.060436399202717594,
+   "sharpe": -1.804608438796172,
+   "sortino": -2.6318213936920776,
+   "maxdd": -0.6538554182648528,
+   "winrate": 0.32142857142857145,
+   "profit_factor": 0.3980557151754495,
+   "consistency": 0.05732484076433121,
+   "exposure": 0.30528006534852326,
+   "luck": 1.0,
+   "score": -0.5078263402708956,
+   "dsr": 0.0,
+   "months": 168,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 5801,
+   "species": "commodity",
+   "title": "Commodity traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2001-01-02",
+   "equity": 41457.04245031069,
+   "cagr": -0.15674037409686836,
+   "sharpe": -1.0559640433701487,
+   "sortino": -2.6081955299495965,
+   "maxdd": -0.6404429202992253,
+   "winrate": 0.375,
+   "profit_factor": 0.5114383969143885,
+   "consistency": 0.03278688524590164,
+   "exposure": 0.6090911467713395,
+   "luck": 1.0,
+   "score": -0.5017904664662958,
+   "dsr": 3.799416337102457e-11,
+   "months": 72,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 5639,
+   "species": "commodity",
+   "title": "Commodity traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2001-01-02",
+   "equity": 46958.94604568591,
+   "cagr": -0.127332461002994,
+   "sharpe": -1.1240929773413615,
+   "sortino": -2.8215985157584664,
+   "maxdd": -0.5587017707842767,
+   "winrate": 0.4027777777777778,
+   "profit_factor": 0.5484658507522587,
+   "consistency": 0.03278688524590164,
+   "exposure": 0.6020578977241277,
+   "luck": 1.0,
+   "score": -0.5004908291625147,
+   "dsr": 1.3364975792740097e-11,
+   "months": 72,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 8481,
+   "species": "ml",
+   "title": "Machine learning traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2007-01-03",
+   "equity": 47167.609223320535,
+   "cagr": -0.059199521454523674,
+   "sharpe": -1.3827562540373062,
+   "sortino": -2.4918008338375586,
+   "maxdd": -0.5300613441144755,
+   "winrate": 0.2847222222222222,
+   "profit_factor": 0.5074640023668083,
+   "consistency": 0.09774436090225563,
+   "exposure": 0.25409611172435187,
+   "luck": 1.0,
+   "score": -0.4970303264760691,
+   "dsr": 0.0,
+   "months": 144,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 5671,
+   "species": "commodity",
+   "title": "Commodity traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2001-01-02",
+   "equity": 28390.497837288385,
+   "cagr": -0.20231217520400868,
+   "sharpe": -0.8987453059147451,
+   "sortino": -2.305932314633895,
+   "maxdd": -0.7589679792264703,
+   "winrate": 0.4305555555555556,
+   "profit_factor": 0.560638905554863,
+   "consistency": 0.01639344262295082,
+   "exposure": 0.8537501099841988,
+   "luck": 1.0,
+   "score": -0.4941727572156908,
+   "dsr": 3.9940484253264685e-10,
+   "months": 72,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 8250,
+   "species": "ml",
+   "title": "Machine learning traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2007-01-03",
+   "equity": 46013.65065945343,
+   "cagr": -0.06259510295315296,
+   "sharpe": -1.407155096582119,
+   "sortino": -2.358565971637508,
+   "maxdd": -0.6025565438775531,
+   "winrate": 0.4236111111111111,
+   "profit_factor": 0.5085893965611865,
+   "consistency": 0.12781954887218044,
+   "exposure": 0.31212424659036686,
+   "luck": 1.0,
+   "score": -0.49258713095876505,
+   "dsr": 0.0,
+   "months": 144,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 8380,
+   "species": "ml",
+   "title": "Machine learning traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2003-01-02",
+   "equity": 21041.96576700557,
+   "cagr": -0.17669558777478078,
+   "sharpe": -1.0723820351312467,
+   "sortino": -2.299757589918111,
+   "maxdd": -0.7970215049177971,
+   "winrate": 0.4375,
+   "profit_factor": 0.5081904265132563,
+   "consistency": 0.11764705882352941,
+   "exposure": 0.864620632411898,
+   "luck": 1.0,
+   "score": -0.4902927253116012,
+   "dsr": 1.921629522172452e-12,
+   "months": 96,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 13475,
+   "species": "quant",
+   "title": "Quantitative traders",
+   "generation": 2,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1999-01-04",
+   "died": "2009-01-02",
+   "equity": 35804.957425078464,
+   "cagr": -0.09668236163179855,
+   "sharpe": -1.0352917752327537,
+   "sortino": -2.17410246779055,
+   "maxdd": -0.6838814834240197,
+   "winrate": 0.35833333333333334,
+   "profit_factor": 0.545325088342605,
+   "consistency": 0.09174311926605505,
+   "exposure": 0.782058343397942,
+   "luck": 1.0,
+   "score": -0.489800559061737,
+   "dsr": 3.410605131648481e-13,
+   "months": 120,
+   "parents": [
+    1174,
+    -1
+   ]
+  },
+  {
+   "id": 8244,
+   "species": "ml",
+   "title": "Machine learning traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2009-01-02",
+   "equity": 33073.88784261277,
+   "cagr": -0.07417110800944171,
+   "sharpe": -1.2890289321933035,
+   "sortino": -2.1610112979771587,
+   "maxdd": -0.7298528083105661,
+   "winrate": 0.32142857142857145,
+   "profit_factor": 0.4987770270490648,
+   "consistency": 0.12101910828025478,
+   "exposure": 0.3313601893468872,
+   "luck": 1.0,
+   "score": -0.4894486747660729,
+   "dsr": 0.0,
+   "months": 168,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 10685,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 1,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1997-01-02",
+   "died": "2021-01-04",
+   "equity": 52543.361092990934,
+   "cagr": -0.026443582940468335,
+   "sharpe": -2.2984896076160735,
+   "sortino": -2.218614020165193,
+   "maxdd": -0.5063014696423439,
+   "winrate": 0.24305555555555555,
+   "profit_factor": 0.2234364563941122,
+   "consistency": 0.0,
+   "exposure": 0.04402884122826109,
+   "luck": 1.0,
+   "score": -0.48772061797768135,
+   "dsr": 0.0,
+   "months": 288,
+   "parents": [
+    1034,
+    -1
+   ]
+  },
+  {
+   "id": 5893,
+   "species": "commodity",
+   "title": "Commodity traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2001-01-02",
+   "equity": 24417.281649217275,
+   "cagr": -0.23207747971752735,
+   "sharpe": -0.7970359642631983,
+   "sortino": -2.1936811322672454,
+   "maxdd": -0.7949289174574151,
+   "winrate": 0.3888888888888889,
+   "profit_factor": 0.6086999335416691,
+   "consistency": 0.03278688524590164,
+   "exposure": 1.092009391788767,
+   "luck": 1.0,
+   "score": -0.48652201009045676,
+   "dsr": 1.7437888355509301e-09,
+   "months": 72,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 14065,
+   "species": "volatility",
+   "title": "Volatility traders",
+   "generation": 2,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1999-01-04",
+   "died": "2013-01-02",
+   "equity": 50651.419725659005,
+   "cagr": -0.04749413895354071,
+   "sharpe": -1.1975578958251685,
+   "sortino": -1.9295861309784057,
+   "maxdd": -0.5294000802844574,
+   "winrate": 0.40476190476190477,
+   "profit_factor": 0.513308300160707,
+   "consistency": 0.07006369426751592,
+   "exposure": 0.3256964880803393,
+   "luck": 1.0,
+   "score": -0.48537424065387164,
+   "dsr": 5.551115123125783e-17,
+   "months": 168,
+   "parents": [
+    6315,
+    -1
+   ]
+  },
+  {
+   "id": 8237,
+   "species": "ml",
+   "title": "Machine learning traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2009-01-02",
+   "equity": 39059.24257742087,
+   "cagr": -0.06533738150906676,
+   "sharpe": -1.6000026662309141,
+   "sortino": -2.631023939721787,
+   "maxdd": -0.688933748717762,
+   "winrate": 0.2857142857142857,
+   "profit_factor": 0.4200894362541567,
+   "consistency": 0.07643312101910828,
+   "exposure": 0.18332654230142686,
+   "luck": 1.0,
+   "score": -0.48469022201778905,
+   "dsr": 0.0,
+   "months": 168,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 5569,
+   "species": "commodity",
+   "title": "Commodity traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Eliminated",
+   "born": "1995-01-03",
+   "died": "2001-01-02",
+   "equity": 38401.475806877985,
+   "cagr": -0.1639394912494584,
+   "sharpe": -0.7821425064063875,
+   "sortino": -2.143803304652923,
+   "maxdd": -0.6584720429142055,
+   "winrate": 0.3888888888888889,
+   "profit_factor": 0.6303374535318343,
+   "consistency": 0.03278688524590164,
+   "exposure": 0.7984087669160262,
+   "luck": 1.0,
+   "score": -0.4835171290654415,
+   "dsr": 2.1564411367691605e-09,
+   "months": 72,
+   "parents": [
+    -1,
+    -1
+   ]
+  }
+ ],
+ "richest": [
+  {
+   "id": 4182,
+   "species": "semis",
+   "title": "Semiconductor specialists",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 24293122.347448956,
+   "cagr": 0.1884987437896819,
+   "sharpe": 0.7790197943696571,
+   "sortino": 1.4068802852288251,
+   "maxdd": -0.37825045329385687,
+   "winrate": 0.6109660574412533,
+   "profit_factor": 2.069327292914857,
+   "consistency": 0.7150537634408602,
+   "exposure": 0.9518010019066063,
+   "luck": 0.1328709393252136,
+   "score": 0.8244744283998843,
+   "dsr": 0.6430475357167023,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 4129,
+   "species": "semis",
+   "title": "Semiconductor specialists",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 22340493.802955326,
+   "cagr": 0.1853465538302741,
+   "sharpe": 0.7693265216561993,
+   "sortino": 1.368507011783066,
+   "maxdd": -0.3000089100313055,
+   "winrate": 0.618798955613577,
+   "profit_factor": 2.043886586035253,
+   "consistency": 0.6881720430107527,
+   "exposure": 0.9222761788227454,
+   "luck": 0.13231256416051587,
+   "score": 0.8130515692720272,
+   "dsr": 0.6231801898762186,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 4307,
+   "species": "semis",
+   "title": "Semiconductor specialists",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 22149998.72564647,
+   "cagr": 0.18516666821375516,
+   "sharpe": 0.7759452738099354,
+   "sortino": 1.4209601037549267,
+   "maxdd": -0.34873942531823643,
+   "winrate": 0.6161879895561357,
+   "profit_factor": 2.101869533131856,
+   "consistency": 0.7258064516129032,
+   "exposure": 0.964868010912252,
+   "luck": 0.13717331665883462,
+   "score": 0.830097687726823,
+   "dsr": 0.6367869056417768,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 4110,
+   "species": "semis",
+   "title": "Semiconductor specialists",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 20085242.61270908,
+   "cagr": 0.18222473547789186,
+   "sharpe": 0.801074676442553,
+   "sortino": 1.4446586258058454,
+   "maxdd": -0.324988985478053,
+   "winrate": 0.6240208877284595,
+   "profit_factor": 2.2086210259740793,
+   "consistency": 0.7231182795698925,
+   "exposure": 0.903178847627419,
+   "luck": 0.1328039047231134,
+   "score": 0.8304753704826818,
+   "dsr": 0.6866964179749295,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 816,
+   "species": "momentum",
+   "title": "Momentum traders",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 15691369.028027415,
+   "cagr": 0.1727348364329493,
+   "sharpe": 0.8203999126595268,
+   "sortino": 1.3516616283412837,
+   "maxdd": -0.3156902221443437,
+   "winrate": 0.6475195822454308,
+   "profit_factor": 2.0449625491028876,
+   "consistency": 0.771505376344086,
+   "exposure": 0.9970355016496963,
+   "luck": 0.10559904580547665,
+   "score": 0.9930109823062843,
+   "dsr": 0.7228566710085078,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 4210,
+   "species": "semis",
+   "title": "Semiconductor specialists",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 15410392.736164214,
+   "cagr": 0.17169672395875146,
+   "sharpe": 0.7431685301869103,
+   "sortino": 1.374570016598989,
+   "maxdd": -0.2891911237545245,
+   "winrate": 0.6109660574412533,
+   "profit_factor": 2.1052328125879503,
+   "consistency": 0.7043010752688172,
+   "exposure": 0.9680628080808428,
+   "luck": 0.14888051545561604,
+   "score": 0.8209966980765163,
+   "dsr": 0.5679645280943922,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 636,
+   "species": "growth",
+   "title": "Growth investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 14112998.826516742,
+   "cagr": 0.1664307191402028,
+   "sharpe": 0.8296678165601791,
+   "sortino": 1.4269075618674882,
+   "maxdd": -0.24806419793380063,
+   "winrate": 0.6449086161879896,
+   "profit_factor": 2.112074868924013,
+   "consistency": 0.7526881720430108,
+   "exposure": 0.9372509512172706,
+   "luck": 0.10816082749860415,
+   "score": 0.99089841366687,
+   "dsr": 0.7394194823630611,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 374,
+   "species": "growth",
+   "title": "Growth investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 13693289.887254782,
+   "cagr": 0.16658324720092588,
+   "sharpe": 0.7353915759694338,
+   "sortino": 1.2026076820854021,
+   "maxdd": -0.43716401716715225,
+   "winrate": 0.6684073107049608,
+   "profit_factor": 1.92704235629708,
+   "consistency": 0.7473118279569892,
+   "exposure": 0.9971364541832669,
+   "luck": 0.12896666378605035,
+   "score": 0.9748505186089078,
+   "dsr": 0.5512095078208749,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 653,
+   "species": "growth",
+   "title": "Growth investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 13115070.25892778,
+   "cagr": 0.1648565796605035,
+   "sharpe": 0.7291881426944704,
+   "sortino": 1.271652220710596,
+   "maxdd": -0.4478246111905182,
+   "winrate": 0.6240208877284595,
+   "profit_factor": 1.9438989498169403,
+   "consistency": 0.7204301075268817,
+   "exposure": 0.9976344621513944,
+   "luck": 0.15156640999007212,
+   "score": 0.9644768151311776,
+   "dsr": 0.5377687911021968,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "id": 521,
+   "species": "growth",
+   "title": "Growth investors",
+   "generation": 0,
+   "kind": 0,
+   "category": "Thriving",
+   "born": "1995-01-03",
+   "died": null,
+   "equity": 12913423.36154825,
+   "cagr": 0.16444009634883505,
+   "sharpe": 0.6845788738436424,
+   "sortino": 1.1515605318801887,
+   "maxdd": -0.4847205561487722,
+   "winrate": 0.6109660574412533,
+   "profit_factor": 1.8664587350338804,
+   "consistency": 0.739247311827957,
+   "exposure": 0.9033269139166051,
+   "luck": 0.14993359001043316,
+   "score": 0.8345368525896415,
+   "dsr": 0.44056682542815945,
+   "months": 383,
+   "parents": [
+    -1,
+    -1
+   ]
+  }
+ ],
+ "compute": {
+  "simulation_wall_s": 478,
+  "analysis_wall_s": 17,
+  "cpu_cores": 2,
+  "peak_rss_gb_analysis": 0.8,
+  "db_mb": 8.4,
+  "equity_npz_mb": 19.7,
+  "llm_calls": 0,
+  "api_cost_usd": 0,
+  "limits": {
+   "max_active": 15000,
+   "max_total": 80000,
+   "max_births": 3000,
+   "max_seconds": 14400.0,
+   "max_rss_gb": 6.0
+  }
+ },
+ "colors": {
+  "Elite": "gold",
+  "Thriving": "green",
+  "Stable": "green",
+  "Newborn": "blue",
+  "Hybrid": "purple",
+  "Experimental": "cyan",
+  "Struggling": "yellow",
+  "Critical": "orange",
+  "Bankrupt": "red",
+  "Eliminated": "gray"
+ },
+ "benchmarks": {
+  "sp500_cagr_full": 0.10902259422295457,
+  "sp500_with_median_expenses_final": 1814631.3885658914,
+  "median_bot_expense_month": 327.5
+ }
+}

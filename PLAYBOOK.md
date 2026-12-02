@@ -147,6 +147,21 @@ No real money before a **full quarter of paper trading: 1 Dec 2026 to 26 Feb 202
 
 Passing means "safe to try small", not "proven": a quarter is about 55 day trades.
 
+## 11. Survival ecosystem run (evolution engine)
+
+`python -m evolution.run --population 10000 --seed 7` then `python -m evolution.analysis --seed 7` then `python -m evolution.notes`. Simulated money only; nothing in `evolution/` may touch a broker or keys.
+
+- [ ] `auto: evolution` The engine has no broker, order or key code
+- [ ] `auto: tests` Engine tests pass: no look-ahead (prices after a date changed, nothing before it changes), costs and expenses charged, death is final, a resumed run matches an unbroken one
+- [ ] `auto: evolution` Counts add up (alive + dead = created = sum of categories) and no language-model calls were used
+- [ ] `auto: evolution` The sealed test starts after the freeze, and nothing is bred during it
+- [ ] The random-trader control group ran and its pass rate is reported next to the bots'
+- [ ] Holdout numbers are reported even when they are bad; nothing is called skill unless it passed the deflated Sharpe bar
+- [ ] `auto: evolution` Bulk data stays in the database (not committed); notes only for dashboards, species, generations and about 100 notable bots, each with a colour tag
+- [ ] `auto: evolution` Every [[link]] in `Evolution/` resolves
+- [ ] Any idea taken from the ecosystem is logged in the hypothesis ledger with `variants` = bots tried
+- [ ] The report gives actual counts, compute time and memory, and the limitations
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

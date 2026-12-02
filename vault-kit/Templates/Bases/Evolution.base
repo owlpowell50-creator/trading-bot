@@ -1,0 +1,58 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - categories.contains(link("Evolution"))
+properties:
+  file.name:
+    displayName: "Note"
+  note.category:
+    displayName: "Status"
+  note.species:
+    displayName: "Species"
+  note.generation:
+    displayName: "Generation"
+  note.cagr:
+    displayName: "Annual return"
+  note.sharpe:
+    displayName: "Sharpe"
+  note.maxdd:
+    displayName: "Worst fall"
+views:
+  - type: table
+    name: Bots
+    filters:
+      and:
+        - file.inFolder("Bot/Evolution/Bots")
+    order:
+      - file.name
+      - category
+      - species
+      - generation
+      - cagr
+      - sharpe
+      - maxdd
+    sort:
+      - property: note.sharpe
+        direction: DESC
+  - type: table
+    name: Species
+    filters:
+      and:
+        - file.inFolder("Bot/Evolution/Species")
+    order:
+      - file.name
+      - bots_ever
+      - alive
+      - survival_rate
+      - median_cagr
+  - type: table
+    name: Dashboards
+    filters:
+      and:
+        - file.inFolder("Bot/Evolution")
+        - '!file.inFolder("Bot/Evolution/Bots")'
+        - '!file.inFolder("Bot/Evolution/Species")'
+        - '!file.inFolder("Bot/Evolution/Generations")'
+    order:
+      - file.name
+      - updated
