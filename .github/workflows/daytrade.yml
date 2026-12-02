@@ -47,12 +47,7 @@ jobs:
         run: python run.py daytrade-live --until 10:45 ${{ github.event_name == 'schedule' && '--gate-hour 8,9' || '' }} ${{ github.event.inputs.check == 'yes' && '--check' || '' }}
       - name: Save the skill pack's decisions
         if: steps.dt.outputs.active == '1'
-        run: |
-          git config user.name "trading-bot"; git config user.email "trading-bot@users.noreply.github.com"
-          git add state/daytrade_live.json state/halt.json 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -m "Day trader morning decisions $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 5; done
+        run: bash tools/save.sh "Day trader morning decisions $(date -u +%F)" state/daytrade_live.json state/halt.json
   close:
     if: endsWith(github.event.schedule, '18 * * 1-5') || endsWith(github.event.schedule, '19 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.report == 'yes')
     runs-on: ubuntu-latest
@@ -76,9 +71,4 @@ jobs:
         run: python -c "from bot import data, brain; data.update_history(); brain.think()"
       - name: Save the report to the repo
         if: steps.dt.outputs.active == '1'
-        run: |
-          git config user.name "trading-bot"; git config user.email "trading-bot@users.noreply.github.com"
-          git add state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -m "Day trader report $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 5; done
+        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain
