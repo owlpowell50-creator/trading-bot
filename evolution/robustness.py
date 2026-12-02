@@ -26,7 +26,7 @@ def row(S, label):
             "persist_pos": sum(p["rank_corr"] > 0 for p in S["persistence"]), "persist_n": len(S["persistence"]),
             "persist_neg": [f"{p['from'][:4]}-{p['to'][:4]}" for p in S["persistence"] if p["rank_corr"] < 0],
             "profitable": S["most_profitable_species"][:3], "resilient": S["most_resilient_species"][:3],
-            "random_sig_uncorrected": cg.get("share_significant_uncorrected"), "random_sig_corrected": cg.get("share_bh_significant"),
+            "random_sig_uncorrected": cg.get("share_significant_uncorrected"), "random_sig_corrected": cg.get("share_bh_significant"), "random_best_dsr": cg.get("best_dsr"),
             "deaths_from_costs": S["graveyard"]["reasons"].get("markets were not the problem: costs and expenses ate it", 0),
             "sim_seconds": S["compute"]["simulation_wall_s"], "peak_gb": S["compute"].get("peak_rss_gb_analysis"),
             "run_peak_gb": S["compute"].get("run_rss_gb"), "bot_days": t["bot_days_simulated"]}

@@ -36,7 +36,7 @@ def main():
     ck = out / "checkpoint.pkl"
     if a.resume and ck.exists():
         e = engine.Ecosystem.load(ck, m, F); e.lim = lim
-        print(f"resumed at {m.dates[e.t]} with {e.bots.n} bots", flush=True)
+        print(f"resumed at {m.dates[e.t] if e.t < m.T else 'the end (run already finished)'} with {e.bots.n} bots", flush=True)
     else:
         e = engine.Ecosystem(m, F, seed=a.seed, limits=lim)
         e.seed_population(a.population)

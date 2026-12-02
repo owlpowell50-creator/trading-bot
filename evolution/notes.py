@@ -283,7 +283,9 @@ def build():
                "the resampled history cannot contain the decay that selection causes.", ""]
     rf += ["## 3. Random traders look skilled without correction",
            f"{cg.get('random_traders', 0):,} bots that pick random weights at every rebalance: none died, median Sharpe {f2(cg.get('median_sharpe'))}, best {f2(cg.get('best_sharpe'))}. "
-           f"{pc(cg.get('share_significant_uncorrected'), 0)} of them were 'significant' at p < 0.05 because owning assets earns the market's return; after correction {pc(cg.get('share_bh_significant'), 0)}.", "",
+           f"{pc(cg.get('share_significant_uncorrected'), 0)} of them were 'significant' at p < 0.05 because owning assets earns the market's return; after correction {pc(cg.get('share_bh_significant'), 0)}. "
+           f"The best random trader scored {pc(cg.get('best_dsr'), 0)} on the deflated Sharpe test against {pc(au.get('max_dsr_at_freeze'), 0)} for the best bot: "
+           f"selection found something better than chance, though part of the gap is only that the best of {au.get('evaluated_at_freeze'):,} bots is drawn from a bigger pool than the best of {cg.get('random_traders', 0):,}. Either way it is not enough to clear the 95% bar.", "",
            "## 4. Rankings hold in calm markets and break in crashes",
            f"A bot's score predicted its next two years in {len(pers) - len(neg)} of {len(pers)} windows (rank correlation up to {f2(max(p['rank_corr'] for p in pers))}). "
            "It failed in " + ", ".join(f"{p['from'][:4]}-{p['to'][:4]} ({f2(p['rank_corr'])})" for p in neg) + ": the windows of the dot-com crash and the financial crisis.", "",
@@ -345,11 +347,12 @@ def build():
             line("Hybrids that beat their first parent", lambda r: pc(r["hybrids_beat_parent"], 0)),
             line("Most profitable species", lambda r: ", ".join(TITLE.get(k, k) for k in r["profitable"])),
             line("Random traders significant before / after correction", lambda r: "not run" if r["random_sig_uncorrected"] is None else f"{pc(r['random_sig_uncorrected'], 0)} / {pc(r['random_sig_corrected'], 0)}"),
+            line("Best deflated Sharpe: bots / random traders", lambda r: f"{pc(r['max_dsr'], 0)} / {pc(r.get('random_best_dsr'), 0)}"),
             line("Deaths where costs, not markets, were the problem", lambda r: f"{n(r['deaths_from_costs'])} of {n(r['dead'])}"),
             line("Simulation time / peak memory", lambda r: f"{r['sim_seconds']:,} s / {r['run_peak_gb'] or '—'} GB" if r.get("sim_seconds") else "—"),
             line("Bot-days simulated", lambda r: n(r["bot_days"])), "",
             "Set-up differences: the two 10,000-bot runs could grow to 15,000 bots alive; the 100,000-bot run started at its cap of 100,000, so new bots only replaced "
-            "dead ones and up to 10,000 were born per census. The random-trader control group was not run at 100,000 bots.", "",
+            "dead ones and up to 10,000 were born per census. Its random-trader control group (20,000 traders) was run afterwards as a separate step.", "",
             "Only the main run feeds the other dashboards and the bot notes. The extra runs stay in `evolution/runs/<seed>/` (not committed).", "",
             "Related: [[06 - False Intelligence Audit]] · [[05 - Research Findings]] · [[00 - Survival Dashboard]]", ""]
         write("10 - Robustness.md", "\n".join(rb))

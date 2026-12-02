@@ -31,12 +31,13 @@ The same engine, rules and prices, run again with a different random starting po
 | Mutated children that beat their parent | 16%-38% | 16%-36% | 5%-30% |
 | Hybrids that beat their first parent | 27% | 30% | 22% |
 | Most profitable species | Semiconductor specialists, Technology specialists, Growth investors | Semiconductor specialists, Technology specialists, Growth investors | Semiconductor specialists, Growth investors, Technology specialists |
-| Random traders significant before / after correction | 32% / 0% | 34% / 0% | not run |
+| Random traders significant before / after correction | 32% / 0% | 34% / 0% | 33% / 0% |
+| Best deflated Sharpe: bots / random traders | 75% / 27% | 68% / 28% | 66% / 20% |
 | Deaths where costs, not markets, were the problem | 2,434 of 2,772 | 2,451 of 2,767 | 20,165 of 23,100 |
 | Simulation time / peak memory | 478 s / 0.54 GB | 431 s / 0.52 GB | 1,782 s / 2.71 GB |
 | Bot-days simulated | 114,785,270 | 114,661,464 | 785,347,421 |
 
-Set-up differences: the two 10,000-bot runs could grow to 15,000 bots alive; the 100,000-bot run started at its cap of 100,000, so new bots only replaced dead ones and up to 10,000 were born per census. The random-trader control group was not run at 100,000 bots.
+Set-up differences: the two 10,000-bot runs could grow to 15,000 bots alive; the 100,000-bot run started at its cap of 100,000, so new bots only replaced dead ones and up to 10,000 were born per census. Its random-trader control group (20,000 traders) was run afterwards as a separate step.
 
 Only the main run feeds the other dashboards and the bot notes. The extra runs stay in `evolution/runs/<seed>/` (not committed).
 

@@ -21,7 +21,7 @@ Because no bot passed, a watchlist was fixed before 2017 was looked at: the 20 b
 The Monte Carlo on their pre-2017 returns gave a 0% chance of losing money over 10 years. That number is too comfortable: the resampled history cannot contain the decay that selection causes.
 
 ## 3. Random traders look skilled without correction
-2,000 bots that pick random weights at every rebalance: none died, median Sharpe 0.26, best 0.73. 32% of them were 'significant' at p < 0.05 because owning assets earns the market's return; after correction 0%.
+2,000 bots that pick random weights at every rebalance: none died, median Sharpe 0.26, best 0.73. 32% of them were 'significant' at p < 0.05 because owning assets earns the market's return; after correction 0%. The best random trader scored 27% on the deflated Sharpe test against 75% for the best bot: selection found something better than chance, though part of the gap is only that the best of 14,735 bots is drawn from a bigger pool than the best of 2,000. Either way it is not enough to clear the 95% bar.
 
 ## 4. Rankings hold in calm markets and break in crashes
 A bot's score predicted its next two years in 11 of 13 windows (rank correlation up to 0.66). It failed in 2001-2003 (-0.20), 2007-2009 (-0.04): the windows of the dot-com crash and the financial crisis.
