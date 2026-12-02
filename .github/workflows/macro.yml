@@ -1,0 +1,24 @@
+# Recession watch for the vault's home page: five FRED series -> state/macro.json, every weekday after the close.
+name: Macro data
+on:
+  schedule:
+    - cron: "37 22 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: macro
+  cancel-in-progress: false
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download the five series
+        run: python tools/macro.py
+      - name: Save
+        run: bash tools/save.sh "Macro data $(date -u +%F)" state/macro.json
