@@ -451,6 +451,47 @@ class Playbook(unittest.TestCase):
             fn(r)
         self.assertEqual(r.failed, 0, r.text())
 
+class NextSteps(unittest.TestCase):
+    """Combined risk, cost measurement, deflated expectation, heartbeat (2 Dec 2026)."""
+
+    def test_combined_risk(self):
+        from bot import combined as C
+        lt_us = {"equity": 100000.0, "us_stock_value": 60000.0, "us_stock_share": 0.6}
+        lt_none = {"equity": 100000.0, "us_stock_value": 0.0, "us_stock_share": 0.0}
+        hist = [("2026-12-01", 200000.0)]
+        self.assertEqual(C.check("buy", 100000.0, lt_us, hist)[:2], (True, 0.5))     # same bet: half risk
+        self.assertEqual(C.check("sell", 100000.0, lt_us, hist)[:2], (True, 1.0))    # a short hedges it
+        self.assertEqual(C.check("buy", 100000.0, lt_none, hist)[:2], (True, 1.0))
+        ok, _, why = C.check("sell", 79000.0, lt_none, hist)                          # 179k vs 200k peak = -10.5%
+        self.assertFalse(ok); self.assertIn("combined peak", why)
+
+    def test_costs_from_fills(self):
+        import importlib.util, sys
+        spec = importlib.util.spec_from_file_location("costs", "tools/costs.py"); m = importlib.util.module_from_spec(spec)
+        sys.modules["costs"] = m; spec.loader.exec_module(m)
+        # long: stop 99, planned risk $100 on 100 shares -> planned entry 100; filled at 100.02 (2 bp worse)
+        e, x, r = m.trade_costs({"side": "LONG", "qty": 100, "risk": 100.0, "stop": 99.0, "entry": 100.02, "how": "stopped out", "exit": 98.99})
+        self.assertAlmostEqual(e, 2.0, places=3); self.assertAlmostEqual(x, 1.0, places=3); self.assertAlmostEqual(r, 0.03, places=6)
+        e2, _, _ = m.trade_costs({"side": "SHORT", "qty": 10, "risk": 10.0, "stop": 101.0, "entry": 99.99})
+        self.assertAlmostEqual(e2, 1.0, places=3)                                    # sold 1 bp below the planned 100
+
+    def test_deflated_expectation_is_below_the_backtest(self):
+        import json
+        from tools import scoreboard as SB
+        d = SB.deflate(json.loads(open("state/orb_research.json").read()))
+        self.assertEqual(d["variants_tested"], 57)
+        self.assertLess(d["deflated_avg_r"], d["backtest_avg_r"]); self.assertGreater(d["luck_from_choosing_r"], 0)
+        v = SB.day_trader({"trades": [{"date": "2026-12-02", "r": 1.0}] * 5}, d)
+        self.assertEqual(v["tone"], "wait")                                          # 5 trades: too early to judge
+        bad = SB.day_trader({"trades": [{"date": "2026-12-02", "r": -1.0}] * 40}, d)
+        self.assertEqual(bad["tone"], "bad")
+
+    def test_heartbeat_finds_missed_day(self):
+        from tools import heartbeat as HB
+        res = dict(HB.checks("2026-12-01"))
+        self.assertFalse(res["Day trader's close job saved today's report (state/daytrade_live.json)"])
+        self.assertEqual(HB.main(["x", "2026-12-05"]), 0)                            # Saturday: nothing expected
+
 
 if __name__ == "__main__":
     unittest.main()

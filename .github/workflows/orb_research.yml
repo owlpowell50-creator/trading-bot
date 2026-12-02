@@ -26,5 +26,11 @@ jobs:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python -m tools.orb_research
+      - name: Test independent new edges on the same bars (pre-registered, one version each)
+        continue-on-error: true
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.new_edges
       - name: Save the results
-        run: bash tools/save.sh "Day trader research $(date -u +%F)" state/orb_research.json state/hypotheses.json "17 - Day Trader Research.md" Hypotheses
+        run: bash tools/save.sh "Day trader research $(date -u +%F)" state/orb_research.json state/hypotheses.json "17 - Day Trader Research.md" Hypotheses state/new_edges.json "20 - New Edges Research.md"

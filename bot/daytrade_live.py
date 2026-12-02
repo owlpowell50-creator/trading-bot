@@ -303,10 +303,18 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
     equity = float(acct["equity"]); start_eq = float(acct.get("last_equity") or equity)
     log(f"day-trading account equity ${equity:,.2f}; running until {until} New York")
     from . import killswitch as KS
+    from . import combined as CR
     peak = KS.peak_equity(equity)
     ks = KS.status(equity, start_eq, peak)
     log(f"kill switch: today {ks['daily_pnl_pct']:+.2%} (limit -{KS.MAX_DAILY_LOSS:.0%}), "
         f"{ks['drawdown_pct']:+.2%} from peak ${peak:,.0f} (limit -{KS.MAX_DRAWDOWN:.0%})")
+    try:
+        cs = CR.status(equity)
+        log(f"combined risk: both bots ${cs['combined_equity'] or 0:,.0f}, {cs['drawdown']:+.2%} from their combined peak "
+            f"(limit -{CR.COMBINED_MAX_DRAWDOWN:.0%}); long-term bot in US stocks {cs['lt_us_stock_share']:.0%}"
+            + (" - long day trades at half risk" if cs["same_direction_halving"] else ""))
+    except Exception as e:  # noqa: BLE001
+        log(f"combined risk status unavailable: {e}")
     h = KS.halted()
     if h and not flatten_at:
         log(f"TRADING HALTED since {h.get('at')}: {h.get('reason')} - no new trades until a person deletes state/halt.json")
@@ -383,6 +391,14 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                             log(f"{s}: same direction as {twin[0]} - half-size trade rounds to nothing, skipped"); skipped.add(s); continue
                         log(f"{s}: same direction as {twin[0]} already open today - risk halved to ${p2['risk']:.0f}")
                         p = p2
+                    ok_c, fac, why_c = CR.check(p["side"], eq)          # one risk budget across both bots
+                    if not ok_c:
+                        log(f"{s}: order blocked by the combined risk limit - {why_c}"); skipped.add(s); continue
+                    if fac < 1:
+                        p3 = plan_pair(bars, s, eq, min(left, p["risk"] * fac), sma)
+                        if not p3 or "skip" in p3 or "wait" in p3:
+                            log(f"{s}: {why_c}; the smaller trade rounds to nothing, skipped"); skipped.add(s); continue
+                        log(f"{s}: {why_c} - ${p3['risk']:.0f}"); p = p3
                     cid = f"orb-{day:%Y%m%d}-{s}-{'L' if p['side'] == 'buy' else 'S'}-r{p['risk']:.0f}"
                     body = {"symbol": s, "qty": str(p["qty"]), "side": p["side"], "type": "market", "time_in_force": "gtc",
                             "order_class": "bracket", "client_order_id": cid,
@@ -401,7 +417,10 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                 if skill:
                     try:
                         eq2 = float(api.call("GET", "/v2/account")["equity"])
-                        skill.guard = lambda r, _e=eq2: KS.guard(r, _e, start_eq, max(peak, _e))
+                        def _guard(r, _e=eq2):
+                            ok_c, _, why_c = CR.check("sell", _e)      # combined drawdown only (direction unknown here)
+                            return KS.guard(r, _e, start_eq, max(peak, _e)) if ok_c else (False, why_c)
+                        skill.guard = _guard
                         skill.poll(eq2, et_now(), risk_left(api, start_eq, eq2))
                     except Exception as e:  # noqa: BLE001
                         log(f"skill poll: {e}")

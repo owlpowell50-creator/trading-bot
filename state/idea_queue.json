@@ -1,0 +1,47 @@
+{
+ "about": "Ideas waiting for the research desk. Take the first 'queued' one that the ledger allows when you have no better idea; record the verdict in the ledger (with variants tried) and set its status here to its ledger id. Daily-data ideas can be tested from data/history.csv (daily open/close for SPY, QQQ, EFA, IEF, TLT, VNQ, GLD, DBC, BIL); intraday ideas need the GitHub research job (tools/new_edges.py).",
+ "ideas": [
+  {
+   "idea": "Turn of the month: hold SPY from the last trading day of the month to the third trading day of the next",
+   "data": "daily",
+   "why": "Month-end pension and payroll flows",
+   "kill_if": "not positive in both halves of 1993-now, or worse than buy-and-hold per day held at 2x costs",
+   "status": "queued"
+  },
+  {
+   "idea": "Pre-holiday drift: hold SPY on the trading day before US market holidays",
+   "data": "daily",
+   "why": "Documented pre-holiday returns",
+   "kill_if": "fewer than 100 cases or not positive in both halves",
+   "status": "queued"
+  },
+  {
+   "idea": "Volatility-scaled day-trading risk: halve the risk per trade when the 20-day volatility of SPY is above 25%",
+   "data": "intraday",
+   "why": "Same edge, smaller losses in violent markets",
+   "kill_if": "lower total R/max drawdown ratio than the live rule in both halves",
+   "status": "queued"
+  },
+  {
+   "idea": "Treasury momentum overlay: hold TLT only when its 6-month return beats T-bills (long-term bot add-on)",
+   "data": "daily",
+   "why": "Bonds trend too; check it is not already inside CORE",
+   "kill_if": "duplicates CORE's absolute-momentum rule or fails both halves",
+   "status": "queued"
+  },
+  {
+   "idea": "Friday afternoon flat: skip new day trades after 13:00 on Fridays",
+   "data": "intraday",
+   "why": "Weekend risk-off flows",
+   "kill_if": "fails both halves",
+   "status": "queued"
+  },
+  {
+   "idea": "Intraday momentum, overnight drift and gap fade (E1-E3)",
+   "data": "intraday",
+   "why": "Independent of opening-range breakouts",
+   "kill_if": "see 20 - New Edges Research",
+   "status": "running in tools/new_edges.py on GitHub"
+  }
+ ]
+}

@@ -397,7 +397,8 @@ def run(http=None):
         L.record("Live rule: SPY+QQQ confirmed breakout, 20-day trend, 3x target", "day trader",
                  "alive" if kill_it["passed"] else "dead",
                  "survived the breaker tests" if kill_it["passed"] else "failed: " + "; ".join(kill_it["failed"]),
-                 f"last 30%: {kill_it['sealed']['avg']:+.3f}R; at 2x costs {kill_it['sealed_2x']['avg']:+.3f}R")
+                 f"last 30%: {kill_it['sealed']['avg']:+.3f}R; at 2x costs {kill_it['sealed_2x']['avg']:+.3f}R",
+                 variants=len(rows) + len(combos))
     except Exception as e:  # noqa: BLE001
         print("ledger update failed:", e)
     years_c = {}

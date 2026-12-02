@@ -55,7 +55,9 @@ def check(idea: str, path: Path = PATH):
     return True, e
 
 
-def record(idea: str, area: str, status: str, why: str, evidence: str = "", path: Path = PATH, rewrite: bool = False):
+def record(idea: str, area: str, status: str, why: str, evidence: str = "", path: Path = PATH, rewrite: bool = False,
+           variants: int | None = None):
+    """variants: how many versions of the idea were tried before this verdict (for the luck haircut)."""
     assert status in STATUSES
     d = load(path); e = find(d, idea)
     if e is None:
@@ -67,6 +69,8 @@ def record(idea: str, area: str, status: str, why: str, evidence: str = "", path
         if e["rewrites"] > MAX_REWRITES:
             status, why = "dead", f"rewrite budget used ({MAX_REWRITES}) - {why}"
     e.update(status=status, why=why, evidence=evidence or e.get("evidence", ""), updated=date.today().isoformat())
+    if variants:
+        e["variants"] = int(variants)
     save(d, path)
     try:
         export_notes(path)
@@ -91,11 +95,12 @@ def note_text(e: dict) -> str:
     rel = RELATED.get(e.get("area", ""), ["17 - Day Trader Research", "18 - Long-Term Research"])
     lines = ["---", "categories:", '  - "[[Hypotheses]]"', f"id: {e['id']}", f"idea: {_q(e['idea'])}", f"area: {_q(e.get('area', ''))}",
              f"status: {st}", f"rewrites: {e.get('rewrites', 0)}", f"created: {e.get('created', '')}", f"updated: {e.get('updated', '')}",
-             f"why: {_q(e.get('why', ''))}", "tags:", "  - hypotheses", GENERATED, "---", "",
+             f"why: {_q(e.get('why', ''))}"] + ([f"variants: {e['variants']}"] if e.get("variants") else []) + ["tags:", "  - hypotheses", GENERATED, "---", "",
              f"# {e['id']} {e['idea']}", "",
              f"> [!{CALLOUT.get(st, 'info')}] {st.capitalize()}" + (f" — {e['why']}" if e.get("why") else ""), "",
              f"**Evidence:** {e.get('evidence') or 'none recorded'}", "",
              f"**Area:** {e.get('area', '')} · **Rule changes used:** {e.get('rewrites', 0)} of {MAX_REWRITES} · "
+             + (f"**Variants tried:** {e['variants']} · " if e.get("variants") else "") +
              f"**First tested:** {e.get('created', '')} · **Last updated:** {e.get('updated', '')}", "",
              "## Related", "", "- [[Every trading idea is logged before it is tested]]"]
     lines += [f"- [[{r}]]" for r in rel]

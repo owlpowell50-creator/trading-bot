@@ -131,6 +131,22 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 - [ ] `auto: safety` No secrets or personal data, no orders placed, no real money
 - [ ] The final report lists this checklist with the result of each item
 
+## 10. Go-live gate: real money (owner's rule, 2 Dec 2026)
+
+No real money before a **full quarter of paper trading: 1 Dec 2026 to 26 Feb 2027, reviewed on 1 Mar 2027**. `tools/scoreboard.py` tracks each condition every trading day in [[19 - Scoreboard]].
+
+- [ ] `auto: scoreboard` The full quarter has passed
+- [ ] `auto: scoreboard` Both bots ran every trading day (at most 2 missed days, each explained)
+- [ ] `auto: scoreboard` The kill switch never tripped
+- [ ] `auto: scoreboard` The day trader is not worse than its (deflated) backtest, and made money over the quarter after costs
+- [ ] `auto: scoreboard` Measured trading costs stay within the double-cost test (4 bp a round trip)
+- [ ] `auto: scoreboard` The long-term bot's worst fall stays inside its backtest's worst (-17.6%)
+- [ ] `auto: scoreboard` Both bots together never fell 10% below their combined peak
+- [ ] The owner reads the review and writes a decision note (`categories: [[Decisions]]`)
+- [ ] If yes: start small (a fraction of the paper size), live keys added by the owner only, and the same gate repeated
+
+Passing means "safe to try small", not "proven": a quarter is about 55 day trades.
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

@@ -1,0 +1,32 @@
+# Every weekday evening: did each scheduled job leave today's record in the repo? If not, open an Issue
+# (GitHub emails it and pushes it to the GitHub app). Catches late, skipped and "green but saved nothing" runs.
+# 23:20 UTC = 18:20 New York in winter (19:20 in summer): after the close job, the research desk (22:41 Rome)
+# and the macro job (22:37 UTC).
+name: Heartbeat
+on:
+  schedule:
+    - cron: "20 23 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+  actions: read
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check today's records
+        id: hb
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/heartbeat.py
+      - name: Open an Issue when something is missing
+        if: failure() && steps.hb.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Heartbeat: a scheduled job missed its work on $(TZ=America/New_York date +%F)" --body-file heartbeat.md

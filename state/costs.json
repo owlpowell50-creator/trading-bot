@@ -1,0 +1,42 @@
+{
+ "generated": "2026-12-02",
+ "assumed_round_trip_bp": 2.0,
+ "all": {
+  "n": 2,
+  "avg_entry_bp": 2.0,
+  "avg_stop_exit_bp": 0.04,
+  "avg_round_trip_bp": 2.04,
+  "avg_cost_r": 0.034
+ },
+ "new_rules": {
+  "n": 2,
+  "avg_entry_bp": 2.0,
+  "avg_stop_exit_bp": 0.04,
+  "avg_round_trip_bp": 2.04,
+  "avg_cost_r": 0.034
+ },
+ "verdict": "costs 2.04 bp a round trip: above the 2 bp assumed but within the double-cost test",
+ "trades": [
+  {
+   "date": "2026-11-30",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "how": "stopped out",
+   "entry_bp": 0.47,
+   "exit_bp": 0.13,
+   "cost_r": 0.013,
+   "new_rules": true
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "how": "stopped out",
+   "entry_bp": 3.52,
+   "exit_bp": -0.05,
+   "cost_r": 0.055,
+   "new_rules": true
+  }
+ ],
+ "note": "Market orders on paper: Alpaca's paper fills are simulated, so real-money slippage is usually worse."
+}

@@ -69,6 +69,10 @@ jobs:
         # refresh prices first so the evening Brain uses today's CLOSE, not the 11:00 prices from the daily run
         # (history.csv is only updated in this job's copy, not committed - the daily job owns that file)
         run: python -c "from bot import data, brain; data.update_history(); brain.think()"
+      - name: Measure real trading costs and update the scoreboard (verdict + go-live gate)
+        if: steps.dt.outputs.active == '1'
+        continue-on-error: true
+        run: python tools/costs.py && python tools/scoreboard.py
       - name: Save the report to the repo
         if: steps.dt.outputs.active == '1'
-        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain
+        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain state/costs.json state/scoreboard.json "19 - Scoreboard.md"

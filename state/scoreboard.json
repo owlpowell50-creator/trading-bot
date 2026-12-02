@@ -1,0 +1,107 @@
+{
+ "generated": "2026-12-02",
+ "deflation": {
+  "variants_tested": 57,
+  "backtest_avg_r": 0.0839,
+  "trade_sd_r": 1.186,
+  "backtest_trades": 2364,
+  "luck_from_choosing_r": 0.0568,
+  "deflated_avg_r": 0.0271,
+  "prob_edge_real": 0.867
+ },
+ "day_trader": {
+  "since": "2026-11-30",
+  "trades": 2,
+  "avg_r": -1.03,
+  "total_r": -2.06,
+  "wins": 0,
+  "pnl": -764.88,
+  "expected_r": 0.0271,
+  "band_r": 1.6437,
+  "trades_for_firm_verdict": 250,
+  "trades_to_prove_edge": 7358,
+  "verdict": "too early: 2 trades under the current rules; a verdict needs 30+, a firm one about 250",
+  "tone": "wait"
+ },
+ "long_term": {
+  "since": "2026-11-12",
+  "as_of": "2026-12-01",
+  "return": -0.0281,
+  "worst_fall": -0.0703,
+  "benchmarks": {
+   "S&P 500": -0.0252,
+   "Nasdaq": -0.0247,
+   "Dow": -0.0247
+  },
+  "vs_sp500": -0.0029
+ },
+ "costs": {
+  "all": {
+   "n": 2,
+   "avg_entry_bp": 2.0,
+   "avg_stop_exit_bp": 0.04,
+   "avg_round_trip_bp": 2.04,
+   "avg_cost_r": 0.034
+  },
+  "verdict": "costs 2.04 bp a round trip: above the 2 bp assumed but within the double-cost test"
+ },
+ "combined": {
+  "combined_equity": 194660.3,
+  "combined_peak": 197394.92308600002,
+  "drawdown": -0.013853563421226539,
+  "limit": -0.1,
+  "lt_us_stock_share": 0.0,
+  "same_direction_halving": false
+ },
+ "gate": {
+  "quarter": [
+   "2026-12-01",
+   "2027-02-26"
+  ],
+  "review_on": "2027-03-01",
+  "conditions": [
+   {
+    "condition": "A full quarter of paper trading",
+    "status": "pending",
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 1 trading days so far"
+   },
+   {
+    "condition": "Both bots ran every trading day (2 missed days at most)",
+    "status": "pending",
+    "detail": "day trader missed 1 (2026-12-01); long-term bot missed 0 (none)"
+   },
+   {
+    "condition": "Kill switch never tripped",
+    "status": "pending",
+    "detail": "never tripped"
+   },
+   {
+    "condition": "Day trader not worse than its backtest",
+    "status": "pending",
+    "detail": "too early: 2 trades under the current rules; a verdict needs 30+, a firm one about 250"
+   },
+   {
+    "condition": "Day trader made money over the quarter, after costs",
+    "status": "pending",
+    "detail": "0 trades, +0.0R"
+   },
+   {
+    "condition": "Real trading costs within the double-cost test (4 bp a round trip)",
+    "status": "pending",
+    "detail": "measured 2.04 bp"
+   },
+   {
+    "condition": "Long-term bot's worst fall inside its backtest's worst (-17.6%)",
+    "status": "pending",
+    "detail": "worst fall so far -7.0%"
+   },
+   {
+    "condition": "Both bots together never 10% below their combined peak",
+    "status": "pending",
+    "detail": "now -1.4% from the combined peak"
+   }
+  ],
+  "verdict": "On track so far; the decision waits for the full quarter",
+  "note": "Passing means 'safe to try small', not 'proven': a quarter is about 55 day trades, far short of the thousands needed to prove the edge. The owner decides; no agent ever switches on real money."
+ }
+}
