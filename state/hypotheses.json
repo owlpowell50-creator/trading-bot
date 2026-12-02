@@ -70,8 +70,8 @@
    "created": "2026-12-01",
    "status": "alive",
    "why": "survived the breaker tests",
-   "evidence": "last 30%: +0.147R; at 2x costs +0.092R",
-   "updated": "2026-12-01",
+   "evidence": "last 30%: +0.144R; at 2x costs +0.089R",
+   "updated": "2026-12-02",
    "variants": 57
   },
   {
@@ -229,6 +229,45 @@
    "why": "passed the three breaker tests but failed the both-halves rule: it cost 0.5 pt/yr in 1997-2018 (REITs boomed in the 2004-06 hiking cycle; -8.1 pts in 2006); the gain is concentrated in 2018-2022 and shrinks at other thresholds - looks fitted to the recent regime",
    "evidence": "CORE vs filter (IRX +0.25pt over 6m bars REIT/LONGBONDS), 1997-2026: full CAGR 9.93% vs 9.70%; first 70% 10.11% vs 9.61%; last 30% (from 2018-01-23) 9.53% vs 9.94%, maxDD -14.4% vs -12.1%; last 30% at 2x costs 8.94% vs 9.38%; 2008 +20.0% both; 2020 +9.3% both; 2022 -7.2% vs -6.4% (2x costs); thresholds 0.5pt/12m: last-30% gain only +0.05-0.06 pt",
    "updated": "2026-12-01"
+  },
+  {
+   "id": "H-020",
+   "idea": "Intraday momentum: the move to 10:00 sets the direction of the last half hour (SPY/QQQ)",
+   "key": "00 10 direction half hour intraday last momentum move qqq sets spy to",
+   "area": "day trader",
+   "rewrites": 0,
+   "created": "2026-12-02",
+   "status": "dead",
+   "why": "failed: not positive in both halves; loses in the last 30% of history; loses there at double costs; 2022 at double costs worse than -20R",
+   "evidence": "5476 trades 2016-now, -0.022R (1R = 1% of price), 2016-20 -0.011R, 2021-now -0.031R; last 30% -0.024R, at 2x costs -0.044R; correlation with the live rule -0.01528904137308697",
+   "updated": "2026-12-02",
+   "variants": 1
+  },
+  {
+   "id": "H-021",
+   "idea": "Overnight drift: hold SPY/QQQ from the close to the next open",
+   "key": "close drift from hold next open overnight qqq spy to",
+   "area": "day trader",
+   "rewrites": 0,
+   "created": "2026-12-02",
+   "status": "dead",
+   "why": "failed: 2022 at double costs worse than -20R",
+   "evidence": "5482 trades 2016-now, +0.022R (1R = 1% of price), 2016-20 +0.027R, 2021-now +0.018R; last 30% +0.052R, at 2x costs +0.032R; correlation with the live rule -0.025344230027073276",
+   "updated": "2026-12-02",
+   "variants": 1
+  },
+  {
+   "id": "H-022",
+   "idea": "Gap fade: trade against opening gaps over 0.5% from 09:35 to 11:00 (SPY/QQQ)",
+   "key": "0 00 09 11 35 5 against fade from gap gaps opening over qqq spy to trade",
+   "area": "day trader",
+   "rewrites": 0,
+   "created": "2026-12-02",
+   "status": "dead",
+   "why": "failed: not positive in both halves; loses in the last 30% of history; loses there at double costs; 2022 at double costs worse than -20R",
+   "evidence": "1884 trades 2016-now, -0.033R (1R = 1% of price), 2016-20 -0.015R, 2021-now -0.045R; last 30% -0.013R, at 2x costs -0.033R; correlation with the live rule -0.15773806975011534",
+   "updated": "2026-12-02",
+   "variants": 1
   }
  ]
 }
