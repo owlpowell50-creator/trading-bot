@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-11-30
+updated: 2026-12-02
 tags:
   - type/live-day-trading
   - department/trading
@@ -26,7 +26,7 @@ tags:
 | | |
 |---|---|
 | Started | 2026-11-17 with $100,000.00 |
-| **Equity** | **$97,468.65** (-2.53%) |
+| **Equity** | **$97,465.68** (-2.53%) |
 | Trades | 16 (7 winners) |
 | Average R | -0.29 |
 
@@ -34,7 +34,7 @@ tags:
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 14 of 30) |
+| Trial | 2026-11-17 → 2026-12-17 (day 16 of 30) |
 | Result so far | -2.53% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
@@ -115,6 +115,6 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 ## Daily reviews
 
-[[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]
