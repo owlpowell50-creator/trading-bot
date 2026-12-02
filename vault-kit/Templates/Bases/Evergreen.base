@@ -1,0 +1,30 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Bot/Wiki")
+        - categories.contains(link("Evergreen"))
+formulas:
+  links_out: 'file.links.length'
+properties:
+  file.name:
+    displayName: "Idea"
+  note.created:
+    displayName: "Created"
+  note.source:
+    displayName: "Source"
+  formula.links_out:
+    displayName: "Links"
+views:
+  - type: table
+    name: Evergreen
+    order:
+      - file.name
+      - formula.links_out
+      - created
+      - source
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC

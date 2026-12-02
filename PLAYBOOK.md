@@ -1,0 +1,136 @@
+---
+categories:
+  - "[[Bot docs]]"
+type: playbook
+updated: 2026-12-02
+tags:
+  - playbook
+  - trading-bot
+---
+
+# PLAYBOOK
+
+How work gets done on the two paper-trading bots, by the owner, by Claude in a chat, and by the scheduled research desk. Every recurring task below has a **Done looks like** checklist.
+
+**The rule:** nobody, human or AI, says a task is done or shows a result until every box on its checklist is checked. Boxes marked `auto` are checked by code:
+
+```
+python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | tests
+```
+
+It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if anything is wrong. GitHub runs the same checks on every push that touches code, notes or the ledger (workflow *Checks*).
+
+## Golden rules (every task)
+
+1. **Paper money only.** Live trading needs a `*-live` mode **and** `live_trading_confirmed: true` in [[02 - Risk Limits]]; nobody but the owner ever sets either. `auto: safety`
+2. **No secrets, no personal data.** API keys live only in GitHub secrets. No keys, tokens, account numbers, emails or personal details in notes, code, commits or chat. The repo is public. `auto: safety`
+3. **The kill switch is only ever tightened.** 2% daily loss, 8% drawdown, 1% risk per order ([[A kill switch belongs in code, not in a prompt]]). Only the owner deletes `state/halt.json`. `auto: safety`
+4. **Ideas go through the ledger.** Check it before testing; record every verdict ([[Every trading idea is logged before it is tested]]). Only the owner marks an idea *alive* and adopts it as a rule.
+5. **Try to kill it.** No rule trades until it survives the last 30% of history on its own, double costs, and the worst years ([[A rule must survive the try-to-kill-it tests before it trades]]).
+6. **Evidence over opinion.** Every number in a note comes from a file, a run or a linked source, with its date.
+7. **Fail loudly.** A step that cannot do its job turns red; it never hides an error ([[A save step must fail loudly]]).
+8. **Check your own work against the checklist before showing anything.**
+
+## Who does what
+
+| Who | Does | Never |
+|---|---|---|
+| Owner | Approves rule changes, deletes `halt.json`, sets risk limits, decides on real money | — |
+| Bots (GitHub Actions) | Trade on paper, write state and reports, run checks | Change their own rules |
+| Research desk (scheduled, 22:41 Rome) | Reviews the day, tests one idea, writes a desk note and wiki lessons | Change rules, limits, workflows, schedules, config or keys; touch `halt.json`; place orders |
+| Claude in a chat | Builds and fixes what the owner asks, following this playbook | Enable real money; type or paste keys |
+
+---
+
+## 1. Research desk note (every weekday evening)
+
+- [ ] `auto: desk` The note exists at `Research Desk/Desk Note YYYY-MM-DD.md` with frontmatter `type: desk-note`, the date, and the `research-desk` tag
+- [ ] `auto: desk` Sections: Morning-report summary, Market today, Four angles, Our positions, Bot health, Brain alerts explained, Day trader review, Idea tested today, Lessons for the wiki, Watch list, Needs the owner
+- [ ] `auto: desk` Every hypothesis id the note mentions (H-001 …) exists in the ledger, and the idea section names one (or says no idea was tested)
+- [ ] `auto: desk` Every `[[link]]` in the note resolves
+- [ ] `auto: safety` No keys, account numbers or personal details
+- [ ] Every scheduled workflow run of the day is listed as ok or failed; the kill switch status is stated
+- [ ] Numbers about the bots match `state/` files (equity, positions, trades)
+- [ ] Four independent angles (price, fundamentals, macro, skeptic) were run without seeing each other, with sources
+- [ ] Anything broken is explained with the file, the cause and the fix, under *Needs the owner*, and not fixed by the desk if it touches rules, workflows, schedules or config
+- [ ] `auto: wiki` Anything new that was learned is captured as an evergreen note in `Wiki/` (see 5)
+- [ ] `auto: ledger` The ledger and its notes are committed together
+
+## 2. Test a new trading idea
+
+- [ ] Ledger checked first: `python -c "from bot import ledger; print(ledger.check('<idea>'))"`; dead ideas and ideas out of their 5-rewrite budget are not retested
+- [ ] The hypothesis is written down before the test: what, why it should work, what result would kill it, how many variants will be tried
+- [ ] No look-ahead: the rule only uses what was known at the moment of entry
+- [ ] Judged on both halves of the history, then the breaker tests: last 30% alone, double costs, worst years (2020, 2022; 2008 for daily data)
+- [ ] `auto: ledger` Verdict recorded with `ledger.record(...)` (status, why, numbers); the note `Hypotheses/H-xxx.md` is regenerated
+- [ ] The number of variants tried is stated, and the result is read as optimistic by that much ([[A rule picked from many tests will do worse live]])
+- [ ] Nothing is marked *alive*; the owner decides
+
+## 3. Change a live trading rule (owner approval required)
+
+- [ ] The idea is in the ledger and survived the breaker tests
+- [ ] The owner approved it in writing (in the chat or the commit message)
+- [ ] `auto: tests` All self-tests pass, with a new test for the rule
+- [ ] `auto: safety` Paper only; kill switch unchanged or tighter
+- [ ] The rule's note ([[12 - Live Day Trading]] or [[01 - How the Bot Works]]) says what changed, when and why
+- [ ] The ledger entry is updated (*alive*, adopted on date)
+- [ ] The first live run after the change is checked
+
+## 4. Fix a bug
+
+- [ ] Reproduced: a failing test, a log line or a run that shows it
+- [ ] Root cause found and written in the commit message, not just the symptom
+- [ ] `auto: tests` A test that fails before the fix and passes after; all tests pass
+- [ ] The failed job is re-run, or the next scheduled run is checked
+- [ ] If the bug could recur in a new form, an evergreen note says how to spot it (see 5)
+
+## 5. Capture a lesson (evergreen wiki note)
+
+- [ ] `auto: wiki` One note per idea in `Wiki/`, titled as a full claim ("A save step must fail loudly"), not a topic
+- [ ] `auto: wiki` Frontmatter: `categories: [[Evergreen]]`, `created`, `source`
+- [ ] `auto: wiki` Three sections: Idea, Why it matters, Related
+- [ ] `auto: wiki` At least two links under Related, and every link resolves
+- [ ] The source (file, note, run or URL) is named; numbers carry their date
+- [ ] An existing note is updated instead of writing a near-duplicate
+
+## 6. Dashboard or vault change
+
+- [ ] Rendered in the test harness at desktop and narrow widths and looked at
+- [ ] No stretched or blurry charts (canvas pixels = CSS size × screen density)
+- [ ] With no network every panel shows a dash or a short message, never an error or 0.00%
+- [ ] The GitHub token and account details are never written into notes or logs
+- [ ] Files deployed to the Mac and their hashes checked; Obsidian reloaded; the Home page opens and each changed section is checked
+- [ ] The plugin's health file (`diag.json` in the plugin folder) shows quotes, recession lights and thoughts loaded
+
+## 7. Data work (bulk notes, warehouses, imports)
+
+- [ ] Backup or undo log written before anything changes
+- [ ] Counts before and after reported
+- [ ] Ten random records spot-checked against the source
+- [ ] Nothing deleted outright: questionable records are quarantined first
+
+## 8. Weekly review (Friday or weekend)
+
+- [ ] Both bots against the S&P 500, Dow and Nasdaq, for the week and since the start
+- [ ] Day trader: trades, win rate and average R under the current rules, against the research expectation and the sample sizes in [[A small sample cannot tell skill from luck]]
+- [ ] Kill switch: any halt or near miss
+- [ ] Ledger: ideas killed or kept this week
+- [ ] One decision for next week, or "no change", written as a note with `categories: [[Decisions]]`
+
+## 9. Second-brain vault setup (2 Dec 2026)
+
+- [ ] Vault laid out bottom-up (kepano style): Categories, Templates, Daily, Notes, References, Clippings, Attachments; the Home page still opens on start
+- [ ] `auto: vault-kit` Every base parses, every category embeds its base, and every category filter points at a category that exists
+- [ ] `auto: vault-kit` Templates have valid frontmatter and use existing categories; evergreen notes use Idea / Why it matters / Related
+- [ ] `auto: vault-kit` The official Obsidian agent skills (obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, defuddle) are installed unmodified, with their licence, in the vault and the repo
+- [ ] The bot's notes are mirrored read-only into the vault's `Bot/` folder and appear in the category bases
+- [ ] This playbook and `CLAUDE.md` (repo and vault) exist and point to each other
+- [ ] `auto: all` The checks run in code and in GitHub; all tests pass
+- [ ] Wiki loop: the research desk writes evergreen notes, and the ledger writes a note per hypothesis
+- [ ] Nothing broke: notes parse, links resolve, the Home page renders
+- [ ] `auto: safety` No secrets or personal data, no orders placed, no real money
+- [ ] The final report lists this checklist with the result of each item
+
+---
+
+See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

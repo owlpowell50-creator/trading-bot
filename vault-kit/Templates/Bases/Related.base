@@ -1,0 +1,27 @@
+filters:
+  and:
+    - file.path != this.file.path
+    - '!file.inFolder("Templates")'
+formulas:
+  Shared: 'list(this.file.links).filter(list(file.links).containsAny(value)).unique()'
+  SharedCount: 'formula.Shared.length'
+properties:
+  file.name:
+    displayName: "Note"
+  formula.Shared:
+    displayName: "Shared links"
+views:
+  - type: table
+    name: Related
+    filters:
+      or:
+        - file.hasLink(this.file)
+        - this.file.hasLink(file)
+        - formula.SharedCount > 1
+    order:
+      - file.name
+      - formula.Shared
+    sort:
+      - property: formula.SharedCount
+        direction: DESC
+    limit: 20

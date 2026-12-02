@@ -1,0 +1,402 @@
+"""
+check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
+
+    python tools/check_done.py all            every check below
+    python tools/check_done.py safety         paper only, kill switch never loosened, no secrets or account numbers
+    python tools/check_done.py desk [DATE]    the research desk note for DATE (default: the newest one)
+    python tools/check_done.py ledger         hypothesis ledger valid; one up-to-date note per idea in Hypotheses/
+    python tools/check_done.py wiki           evergreen notes: claim titles, Idea / Why it matters / Related, links resolve
+    python tools/check_done.py vault-kit      categories, templates and bases of the Obsidian kit parse and fit together
+    python tools/check_done.py tests          the self-tests pass
+
+Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
+Never prints a secret it finds: only the file, the line and the kind of match.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+try:
+    import yaml  # type: ignore
+except Exception:  # noqa: BLE001
+    yaml = None
+
+PLAYBOOK_START = "2026-12-03"            # desk notes from this date follow the 2 Dec 2026 playbook in full
+CATEGORIES_DIR = ROOT / "vault-kit" / "Categories"
+SKIP_DIRS = {".git", "vendor", "data", "__pycache__", "node_modules"}
+
+
+class Report:
+    def __init__(self):
+        self.lines, self.failed, self.warned = [], 0, 0
+
+    def head(self, title):
+        self.lines.append(f"\n## check_done: {title}")
+
+    def ok(self, cond, text, fix=""):
+        self.lines.append(f"- {'✅' if cond else '❌'} {text}" + ("" if cond or not fix else f" → {fix}"))
+        if not cond:
+            self.failed += 1
+        return cond
+
+    def warn(self, text):
+        self.lines.append(f"- ⚠️ {text}"); self.warned += 1
+
+    def text(self):
+        tail = f"\n**{'FAILED' if self.failed else 'PASSED'}**: {self.failed} failed, {self.warned} warnings"
+        return "\n".join(self.lines) + "\n" + tail
+
+
+# ------------------------------------------------------------------ helpers
+def frontmatter(text: str):
+    """(properties dict or None, body). Uses PyYAML when installed, else a small parser for simple keys and lists."""
+    if not text.startswith("---\n"):
+        return None, text
+    end = text.find("\n---", 4)
+    if end < 0:
+        return None, text
+    raw, body = text[4:end], text[end + 4:].lstrip("\n")
+    raw = raw.replace("{{date}}", "2026-01-01").replace("{{title}}", "Title")
+    if yaml is not None:
+        try:
+            d = yaml.safe_load(raw)
+            return (d if isinstance(d, dict) else {}), body
+        except Exception:  # noqa: BLE001
+            return None, body
+    d, key = {}, None
+    for line in raw.splitlines():
+        if re.match(r"^\s+-\s*", line) and key:
+            d.setdefault(key, [])
+            if isinstance(d[key], list):
+                d[key].append(line.split("-", 1)[1].strip().strip('"').strip("'"))
+        elif re.match(r"^[A-Za-z_][\w -]*:", line):
+            key, v = line.split(":", 1)
+            key, v = key.strip(), v.strip().split(" #")[0].strip()
+            d[key] = [] if v == "" else v.strip('"').strip("'")
+    return d, body
+
+
+WIKILINK = re.compile(r"!?\[\[([^\]\|#\^]+)(?:[#\^][^\]\|]*)?(?:\|[^\]]*)?\]\]")
+
+
+def wikilinks(text: str):
+    out = []
+    for m in WIKILINK.finditer(re.sub(r"```.*?```", "", text, flags=re.S)):
+        out.append(m.group(1).strip())
+    return out
+
+
+def md_files(base: Path):
+    for p in base.rglob("*"):
+        if p.is_file() and not (set(p.relative_to(ROOT).parts) & SKIP_DIRS):
+            yield p
+
+
+def link_targets():
+    """Names a [[link]] can resolve to in the repo or in the vault the kit builds."""
+    names = set()
+    for p in md_files(ROOT):
+        names.add(p.name)
+        if p.suffix == ".md":
+            names.add(p.stem)
+    return names
+
+
+def resolves(link: str, names: set) -> bool:
+    return link in names or Path(link).name in names or (Path(link).name + ".md") in names
+
+
+def cats(v):
+    v = v or []
+    v = v if isinstance(v, list) else [v]
+    return [re.sub(r"^\[\[|\]\]$", "", str(x).strip()) for x in v]
+
+
+def tracked_text_files():
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0")
+        files = [ROOT / f for f in out if f]
+    except Exception:  # noqa: BLE001
+        files = list(md_files(ROOT))
+    extra = [p for p in md_files(ROOT) if p not in files]          # new files not yet committed
+    keep = (".md", ".py", ".yml", ".yaml", ".json", ".sh", ".txt", ".toml", ".cfg", ".ini", ".base", ".canvas", ".csv")
+    return [f for f in files + extra if f.suffix in keep and f.exists() and not (set(f.relative_to(ROOT).parts) & SKIP_DIRS)
+            and f.stat().st_size < 3_000_000]
+
+
+SECRET_PATTERNS = {
+    "Alpaca key id": re.compile(r"\b(?:PK|AK)[A-Z0-9]{18}\b"),
+    "Alpaca secret": re.compile(r"(?i)(?:APCA_API_SECRET_KEY|secret_key)\s*[:=]\s*['\"]?[A-Za-z0-9/+]{30,}"),
+    "GitHub token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
+    "Anthropic key": re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}"),
+    "private key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
+    "email address": re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+}
+SAFE_EMAIL = re.compile(r"@(users\.noreply\.github\.com|example\.(com|org|net)|[a-z0-9.-]+\.example|anthropic\.com)$", re.I)
+
+
+def scan_secrets(files):
+    hits = []
+    for f in files:
+        try:
+            lines = f.read_text(errors="ignore").splitlines()
+        except Exception:  # noqa: BLE001
+            continue
+        for i, line in enumerate(lines, 1):
+            for kind, rx in SECRET_PATTERNS.items():
+                for m in rx.finditer(line):
+                    if kind == "email address" and (SAFE_EMAIL.search(m.group(0)) or "noreply@" in m.group(0)):
+                        continue
+                    hits.append(f"{f.relative_to(ROOT) if ROOT in f.parents else f.name}:{i} ({kind})")
+    return hits
+
+
+# ------------------------------------------------------------------ checks
+def check_safety(r: Report):
+    r.head("safety")
+    from bot import config, killswitch as K
+    cfg = config.load()
+    mode, live_ok = str(cfg.get("mode", "")), bool(cfg.get("live_trading_confirmed"))
+    r.ok(not mode.endswith("-live") and not live_ok, f"Paper only: mode `{mode}`, live_trading_confirmed {str(live_ok).lower()}",
+         "only the owner may change this, never an agent")
+    dl = (ROOT / "bot" / "daytrade_live.py").read_text()
+    r.ok("https://paper-api.alpaca.markets" in dl and "https://api.alpaca.markets" not in dl,
+         "Day trader talks to Alpaca's paper endpoint only")
+    r.ok(K.MAX_DAILY_LOSS <= 0.02 and K.MAX_DRAWDOWN <= 0.08 and K.MAX_TRADE_RISK <= 0.01,
+         f"Kill switch not loosened: daily loss {K.MAX_DAILY_LOSS:.0%}, drawdown {K.MAX_DRAWDOWN:.0%}, risk per order {K.MAX_TRADE_RISK:.0%}")
+    st = (ROOT / "bot" / "skill_trader.py").read_text()
+    r.ok("KS.guard(" in dl and re.search(r"getattr\(self, \"guard\"|self\.guard\(", st) is not None and "no kill-switch check attached - order refused" in st,
+         "Kill switch is called before every day-trading order (and the skill trader refuses to trade without it)")
+    try:
+        snap = json.loads((ROOT / "state" / "alpaca_snapshot.json").read_text())
+        acct = str((snap.get("account") or {}).get("account_number") or "")
+        r.ok(not re.search(r"\d{5,}", acct), "Broker account number is masked in state/alpaca_snapshot.json")
+    except FileNotFoundError:
+        r.ok(True, "No broker snapshot committed")
+    files = tracked_text_files()
+    hits = scan_secrets(files)
+    r.ok(not hits, f"No keys, tokens or personal emails in {len(files)} committed text files"
+         + (": " + "; ".join(hits[:8]) + (" …" if len(hits) > 8 else "") if hits else ""), "remove them and rotate any real key")
+
+
+def desk_sections(d: str):
+    req = [("Market today",), ("Our positions",), ("Bot health",), ("Day trader review",),
+           ("Idea tested today", "One idea worth testing"), ("Watch list",), ("Needs the owner",)]
+    if d >= "2026-12-01":
+        req = [("Morning-report summary",), ("Four angles",)] + req
+    if d >= PLAYBOOK_START:
+        req += [("Lessons for the wiki",), ("Brain alerts explained",)]
+    return req
+
+
+def check_desk(r: Report, day: str | None = None):
+    r.head("desk")
+    notes = sorted((ROOT / "Research Desk").glob("Desk Note *.md"))
+    if day:
+        f = ROOT / "Research Desk" / f"Desk Note {day}.md"
+    else:
+        f = notes[-1] if notes else None
+    if not r.ok(bool(f and f.exists()), f"Desk note exists: {f.relative_to(ROOT) if f else 'Research Desk/ is empty'}"):
+        return
+    d = re.search(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
+    text = f.read_text()
+    fm, body = frontmatter(text)
+    r.ok(bool(fm) and fm.get("type") == "desk-note" and str(fm.get("date")) == d and "research-desk" in (fm.get("tags") or []),
+         "Frontmatter: type desk-note, date, tag research-desk")
+    heads = re.findall(r"^##\s+(.+?)\s*$", body, flags=re.M)
+    missing = [" / ".join(alts) for alts in desk_sections(d) if not any(h.startswith(a) for h in heads for a in alts)]
+    r.ok(not missing, f"Sections present ({len(heads)} found)" + (f"; missing: {', '.join(missing)}" if missing else ""))
+    ledger = json.loads((ROOT / "state" / "hypotheses.json").read_text())
+    ids = {e["id"] for e in ledger["entries"]}
+    used = set(re.findall(r"\bH-\d{3}\b", text))
+    r.ok(used <= ids, f"Hypothesis ids mentioned exist in the ledger ({', '.join(sorted(used)) or 'none'})"
+         + (f"; unknown: {', '.join(sorted(used - ids))}" if used - ids else ""))
+    if d >= PLAYBOOK_START:
+        sec = re.search(r"^## Idea tested today\s*\n(.*?)(?=^## |\Z)", body, flags=re.M | re.S)
+        sec = sec.group(1) if sec else ""
+        r.ok(bool(re.search(r"\bH-\d{3}\b", sec)) or re.search(r"(?i)no idea (was )?tested", sec) is not None,
+             "The idea section names its ledger id (or says no idea was tested)")
+        names = link_targets()
+        bad = [l for l in wikilinks(text) if not resolves(l, names)]
+        r.ok(not bad, "Every [[link]] resolves" + (f"; broken: {', '.join(bad[:6])}" if bad else ""))
+    hits = scan_secrets([f])
+    r.ok(not hits, "No keys, account numbers or personal emails" + (f": {'; '.join(hits)}" if hits else ""))
+
+
+def check_ledger(r: Report):
+    r.head("ledger")
+    from bot import ledger as L
+    d = L.load()
+    es = d.get("entries", [])
+    ids = [e.get("id") for e in es]
+    r.ok(ids == [f"H-{i:03d}" for i in range(1, len(es) + 1)], f"{len(es)} ideas with unique ids H-001…H-{len(es):03d} in order")
+    bad = [e.get("id") for e in es if e.get("status") not in L.STATUSES or not e.get("idea") or not e.get("area") or not e.get("why")]
+    r.ok(not bad, "Every idea has a status (alive/testing/dead), an area and a reason" + (f"; check {', '.join(bad)}" if bad else ""))
+    over = [e["id"] for e in es if e.get("rewrites", 0) > L.MAX_REWRITES and e.get("status") != "dead"]
+    r.ok(not over, f"No idea is past its {L.MAX_REWRITES}-rewrite budget and still alive" + (f": {', '.join(over)}" if over else ""))
+    stale, missing = [], []
+    for e in es:
+        f = L.NOTES / f"{e['id']}.md"
+        if not f.exists():
+            missing.append(e["id"])
+        elif f.read_text() != L.note_text(e):
+            stale.append(e["id"])
+    r.ok(not missing and not stale, "One up-to-date note per idea in Hypotheses/"
+         + (f"; missing {', '.join(missing)}" if missing else "") + (f"; stale {', '.join(stale)}" if stale else ""),
+         "run: python -m bot.ledger export")
+    orphans = [f.name for f in L.NOTES.glob("H-*.md") if f.stem not in set(ids)]
+    r.ok(not orphans, "No hypothesis notes without a ledger entry" + (f": {', '.join(orphans)}" if orphans else ""))
+    counts = {s: sum(e.get("status") == s for e in es) for s in L.STATUSES}
+    r.lines.append(f"- ℹ️ {counts['alive']} alive, {counts['testing']} testing, {counts['dead']} dead")
+
+
+def check_wiki(r: Report):
+    r.head("wiki")
+    notes = sorted((ROOT / "Wiki").glob("*.md"))
+    if not r.ok(len(notes) > 0, f"{len(notes)} evergreen notes in Wiki/"):
+        return
+    names = link_targets()
+    inbound = {n.stem: 0 for n in notes}
+    for p in md_files(ROOT):
+        if p.suffix != ".md":
+            continue
+        for l in set(wikilinks(p.read_text(errors="ignore"))):
+            if l in inbound and p.stem != l:
+                inbound[l] += 1
+    problems = []
+    for n in notes:
+        text = n.read_text(); fm, body = frontmatter(text); why = []
+        if not fm or "Evergreen" not in cats(fm.get("categories")):
+            why.append("categories must include [[Evergreen]]")
+        if not fm or not fm.get("created") or not fm.get("source"):
+            why.append("needs created and source")
+        h1 = re.search(r"^# (.+)$", body, flags=re.M)
+        if not h1 or h1.group(1).strip() != n.stem:
+            why.append("H1 must equal the file name")
+        heads = re.findall(r"^## (.+?)\s*$", body, flags=re.M)
+        if heads[:3] != ["Idea", "Why it matters", "Related"]:
+            why.append("sections must be Idea / Why it matters / Related")
+        rel = re.search(r"^## Related\s*\n(.*)", body, flags=re.M | re.S)
+        if not rel or len(wikilinks(rel.group(1))) < 2:
+            why.append("at least two links under Related")
+        bad = [l for l in wikilinks(text) if not resolves(l, names)]
+        if bad:
+            why.append("broken links: " + ", ".join(bad))
+        if len(n.stem.split()) < 4 or n.stem.endswith("?"):
+            why.append("title should be a full claim")
+        if why:
+            problems.append(f"{n.stem}: {'; '.join(why)}")
+    r.ok(not problems, "Every note: claim title, [[Evergreen]] category, Idea / Why it matters / Related, ≥2 related links, links resolve"
+         + ("".join(f"\n    - {p}" for p in problems)))
+    lonely = [k for k, v in inbound.items() if v == 0]
+    if lonely:
+        r.warn(f"Not linked from any other note yet: {', '.join(lonely)}")
+
+
+BASE_VIEWS = {"table", "cards", "list", "map", "kanban"}
+
+
+def check_vault_kit(r: Report):
+    r.head("vault-kit")
+    kit = ROOT / "vault-kit"
+    if not r.ok(kit.exists(), "vault-kit/ exists"):
+        return
+    categories = {p.stem for p in CATEGORIES_DIR.glob("*.md")}
+    bases = {p.name: p for p in (kit / "Templates" / "Bases").glob("*.base")}
+    if yaml is None:
+        r.warn("PyYAML not installed: base files only checked for basic structure (pip install pyyaml)")
+    base_problems = []
+    for name, p in sorted(bases.items()):
+        raw = p.read_text()
+        try:
+            d = yaml.safe_load(raw) if yaml else {"views": [{"type": t} for t in re.findall(r"^\s*-\s*type:\s*(\w+)", raw, flags=re.M)]}
+        except Exception as e:  # noqa: BLE001
+            base_problems.append(f"{name}: YAML error {str(e).splitlines()[0]}"); continue
+        views = (d or {}).get("views") or []
+        if not views or any((v or {}).get("type") not in BASE_VIEWS for v in views):
+            base_problems.append(f"{name}: needs views of type {'/'.join(sorted(BASE_VIEWS))}")
+        for c in re.findall(r'link\("([^"]+)"\)', raw):
+            if c not in categories:
+                base_problems.append(f"{name}: filter uses category {c} that does not exist")
+        defined = set(((d or {}).get("formulas") or {}).keys()) if yaml else set(re.findall(r"^\s{2}(\w+):", raw, flags=re.M))
+        for f in set(re.findall(r"formula\.(\w+)", raw)):
+            if f not in defined:
+                base_problems.append(f"{name}: formula.{f} is used but not defined")
+    r.ok(bool(bases) and not base_problems, f"{len(bases)} bases parse, use known categories and defined formulas"
+         + "".join(f"\n    - {x}" for x in base_problems))
+    cat_problems = []
+    for c in sorted(categories):
+        fm, body = frontmatter((CATEGORIES_DIR / f"{c}.md").read_text())
+        if not fm or "categories" not in (fm.get("tags") or []):
+            cat_problems.append(f"{c}: needs tags: [categories]")
+        emb = [l for l in wikilinks(body) if l.endswith(".base")]
+        if not emb or any(e not in bases for e in emb):
+            cat_problems.append(f"{c}: must embed a base that exists ({', '.join(emb) or 'none'})")
+    r.ok(bool(categories) and not cat_problems, f"{len(categories)} categories, each embedding its base"
+         + "".join(f"\n    - {x}" for x in cat_problems))
+    tpl_problems = []
+    tpls = sorted((kit / "Templates").glob("*.md"))
+    for t in tpls:
+        fm, body = frontmatter(t.read_text())
+        if fm is None:
+            tpl_problems.append(f"{t.stem}: frontmatter does not parse"); continue
+        for c in cats(fm.get("categories")):
+            if c not in categories:
+                tpl_problems.append(f"{t.stem}: unknown category {c}")
+    ev = kit / "Templates" / "Evergreen Template.md"
+    if not ev.exists() or re.findall(r"^## (.+?)\s*$", ev.read_text(), flags=re.M)[:3] != ["Idea", "Why it matters", "Related"]:
+        tpl_problems.append("Evergreen Template must have Idea / Why it matters / Related")
+    r.ok(bool(tpls) and not tpl_problems, f"{len(tpls)} templates with valid frontmatter and known categories"
+         + "".join(f"\n    - {x}" for x in tpl_problems))
+    skills = ["obsidian-markdown", "obsidian-bases", "json-canvas", "obsidian-cli", "defuddle"]
+    have = [s for s in skills if (kit / ".claude" / "skills" / s / "SKILL.md").exists() and (ROOT / ".claude" / "skills" / s / "SKILL.md").exists()]
+    lic = (kit / ".claude" / "skills" / "LICENSE-obsidian-skills").exists() and (ROOT / ".claude" / "skills" / "LICENSE-obsidian-skills").exists()
+    same = all((kit / ".claude" / "skills" / s / "SKILL.md").read_bytes() == (ROOT / ".claude" / "skills" / s / "SKILL.md").read_bytes() for s in have)
+    r.ok(len(have) == len(skills) and lic and same, f"Official Obsidian skills in the vault kit and the repo, with licence ({len(have)}/{len(skills)})")
+    r.ok((kit / "CLAUDE.md").exists() and (ROOT / "CLAUDE.md").exists() and (ROOT / "PLAYBOOK.md").exists()
+         and "PLAYBOOK" in (kit / "CLAUDE.md").read_text() and "PLAYBOOK" in (ROOT / "CLAUDE.md").read_text(),
+         "PLAYBOOK.md and CLAUDE.md (repo and vault) exist and point to the playbook")
+
+
+def check_tests(r: Report):
+    r.head("tests")
+    p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
+    m = re.search(r"Ran (\d+) tests?", p.stderr)
+    r.ok(p.returncode == 0, f"Self-tests pass ({m.group(1) if m else '?'} tests)",
+         "see: python run.py test\n" + "\n".join("      " + l for l in p.stderr.strip().splitlines()[-8:]) if p.returncode else "")
+
+
+CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
+          "vault-kit": check_vault_kit, "tests": check_tests}
+
+
+def main(argv):
+    what = argv[1] if len(argv) > 1 else "all"
+    r = Report()
+    if what == "all":
+        for name, fn in CHECKS.items():
+            try:
+                fn(r)
+            except Exception as e:  # noqa: BLE001
+                r.ok(False, f"{name} check crashed: {type(e).__name__}: {e}")
+    elif what in CHECKS:
+        try:
+            CHECKS[what](r, argv[2]) if what == "desk" and len(argv) > 2 else CHECKS[what](r)
+        except Exception as e:  # noqa: BLE001
+            r.ok(False, f"{what} check crashed: {type(e).__name__}: {e}")
+    else:
+        print(__doc__); return 2
+    print(f"# Done-checks {date.today().isoformat()}" + r.text())
+    return 1 if r.failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

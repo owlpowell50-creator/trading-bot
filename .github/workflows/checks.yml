@@ -1,0 +1,47 @@
+# The PLAYBOOK's "done looks like" checks, run on every push that touches code, notes, the ledger or the vault kit.
+# A failure turns the run red and GitHub emails the owner. Pushes made by the bots' own workflows do not trigger it
+# (GitHub never starts workflows from GITHUB_TOKEN pushes); the research desk's pushes and the owner's do.
+name: Checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bot/**"
+      - "tools/**"
+      - "tests/**"
+      - "run.py"
+      - "02 - Risk Limits.md"
+      - "PLAYBOOK.md"
+      - "CLAUDE.md"
+      - "Wiki/**"
+      - "Hypotheses/**"
+      - "Research Desk/**"
+      - "state/hypotheses.json"
+      - "vault-kit/**"
+      - ".claude/**"
+      - ".github/workflows/**"
+  pull_request: {}
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: PyYAML for the base-file checks
+        run: pip install -q pyyaml
+      - name: Done-checks (safety, desk, ledger, wiki, vault kit, tests)
+        run: |
+          python tools/check_done.py all | tee checks.md
+          exit ${PIPESTATUS[0]}
+      - name: Show the checklist on the run page
+        if: always()
+        run: cat checks.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

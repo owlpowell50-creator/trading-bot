@@ -1,0 +1,20 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Bot/Brain")
+        - categories.contains(link("Brain"))
+properties:
+  file.name:
+    displayName: "Self-review"
+  file.mtime:
+    displayName: "Updated"
+views:
+  - type: table
+    name: Bot brain
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: DESC

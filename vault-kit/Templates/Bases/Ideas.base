@@ -1,0 +1,24 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - categories.contains(link("Ideas"))
+properties:
+  file.name:
+    displayName: "Idea"
+  note.created:
+    displayName: "Written"
+  note.status:
+    displayName: "Status"
+  note.ledger:
+    displayName: "Ledger id"
+views:
+  - type: table
+    name: Ideas to test
+    order:
+      - file.name
+      - status
+      - created
+      - ledger
+    sort:
+      - property: created
+        direction: DESC

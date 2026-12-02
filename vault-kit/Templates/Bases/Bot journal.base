@@ -1,0 +1,20 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Bot/Journal")
+        - categories.contains(link("Bot journal"))
+properties:
+  file.name:
+    displayName: "Run"
+  file.mtime:
+    displayName: "Updated"
+views:
+  - type: table
+    name: Journal
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: DESC

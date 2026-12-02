@@ -1,0 +1,24 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - categories.contains(link("Decisions"))
+properties:
+  file.name:
+    displayName: "Decision"
+  note.date:
+    displayName: "Date"
+  note.status:
+    displayName: "Status"
+  note.review:
+    displayName: "Review on"
+views:
+  - type: table
+    name: Decisions
+    order:
+      - file.name
+      - date
+      - status
+      - review
+    sort:
+      - property: date
+        direction: DESC

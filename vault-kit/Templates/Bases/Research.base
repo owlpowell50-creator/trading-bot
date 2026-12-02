@@ -1,0 +1,23 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Bot/Research Desk")
+        - categories.contains(link("Research"))
+properties:
+  file.name:
+    displayName: "Note"
+  note.date:
+    displayName: "Date"
+  note.type:
+    displayName: "Type"
+views:
+  - type: table
+    name: Research
+    order:
+      - file.name
+      - date
+      - type
+    sort:
+      - property: file.name
+        direction: DESC

@@ -1,0 +1,58 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Bot/Hypotheses")
+        - categories.contains(link("Hypotheses"))
+formulas:
+  verdict: 'if(status == "alive", "🟢 alive", if(status == "testing", "🟡 testing", "🔴 dead"))'
+properties:
+  file.name:
+    displayName: "Id"
+  formula.verdict:
+    displayName: "Verdict"
+  note.idea:
+    displayName: "Idea"
+  note.area:
+    displayName: "Area"
+  note.why:
+    displayName: "Why"
+  note.rewrites:
+    displayName: "Rule changes"
+  note.updated:
+    displayName: "Updated"
+views:
+  - type: table
+    name: All ideas
+    order:
+      - file.name
+      - formula.verdict
+      - idea
+      - area
+      - why
+      - rewrites
+      - updated
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Alive and testing
+    filters:
+      and:
+        - 'status != "dead"'
+    order:
+      - file.name
+      - formula.verdict
+      - idea
+      - area
+      - why
+  - type: table
+    name: By area
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.name
+      - formula.verdict
+      - idea
+      - why

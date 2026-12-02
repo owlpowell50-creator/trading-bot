@@ -1,0 +1,20 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - 'file.folder == "Bot"'
+        - categories.contains(link("Bot docs"))
+properties:
+  file.name:
+    displayName: "Document"
+  file.mtime:
+    displayName: "Updated"
+views:
+  - type: table
+    name: Bot docs
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC

@@ -407,6 +407,50 @@ class Brain(unittest.TestCase):
         # GOLD drops out once it falls below REIT's 4%
         self.assertAlmostEqual(f["GOLD"]["move"], 1.04 / 1.05 - 1, places=6)
 
+class Playbook(unittest.TestCase):
+    """PLAYBOOK.md checks: ledger notes, secret scan, link parsing (tools/check_done.py)."""
+
+    def _cd(self):
+        import importlib.util, sys
+        spec = importlib.util.spec_from_file_location("check_done", "tools/check_done.py"); m = importlib.util.module_from_spec(spec)
+        sys.modules["check_done"] = m; spec.loader.exec_module(m)
+        return m
+
+    def test_ledger_writes_one_note_per_idea_and_removes_stale_ones(self):
+        import tempfile
+        from pathlib import Path
+        from bot import ledger as L
+        p = Path(tempfile.mkdtemp()) / "h.json"
+        L.record("Gap fade", "day trader", "dead", "costs beat edge", "n=100, -0.1R", path=p)
+        f = p.parent / "Hypotheses" / "H-001.md"
+        self.assertTrue(f.exists()); t = f.read_text()
+        self.assertIn('categories:\n  - "[[Hypotheses]]"', t); self.assertIn("status: dead", t); self.assertIn("## Related", t)
+        own = p.parent / "Hypotheses" / "H-009.md"; own.write_text("a note written by hand")
+        d = L.load(p); d["entries"] = []; L.save(d, p); L.export_notes(p)
+        self.assertFalse(f.exists()); self.assertTrue(own.exists())          # generated note removed, hand-written kept
+
+    def test_secret_scan_flags_keys_and_private_emails_only(self):
+        import tempfile
+        from pathlib import Path
+        m = self._cd(); f = Path(tempfile.mkdtemp()) / "x.md"
+        key, mail = "PK" + "ABCDEFGHIJKLMNOPQR", "someone" + "@" + "gmail.com"      # built at run time so the repo scan stays clean
+        f.write_text(f"id {key}\nwrite to {mail}\nbot trading-bot@users.noreply.github.com\n"
+                     "token gh" + "p_" + "a" * 36 + "\nsafe: research@tradingbot-research.example\n")
+        kinds = sorted(h.split("(")[1].rstrip(")") for h in m.scan_secrets([f]))
+        self.assertEqual(kinds, ["Alpaca key id", "GitHub token", "email address"])
+
+    def test_wikilinks_and_desk_sections(self):
+        m = self._cd()
+        self.assertEqual(m.wikilinks("[[A]] [[B|b]] [[C#h]] ![[D.base]] `x` ```\n[[E]]\n```"), ["A", "B", "C", "D.base"])
+        self.assertTrue(any("Lessons for the wiki" in s for s in m.desk_sections("2026-12-10")))
+        self.assertFalse(any("Lessons for the wiki" in s for s in m.desk_sections("2026-11-30")))
+
+    def test_repo_passes_its_own_playbook_checks(self):
+        m = self._cd(); r = m.Report()
+        for fn in (m.check_safety, m.check_ledger, m.check_wiki, m.check_vault_kit):
+            fn(r)
+        self.assertEqual(r.failed, 0, r.text())
+
 
 if __name__ == "__main__":
     unittest.main()

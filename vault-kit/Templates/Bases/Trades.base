@@ -1,0 +1,20 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Bot/Day Trades")
+        - categories.contains(link("Trades"))
+properties:
+  file.name:
+    displayName: "Review"
+  file.mtime:
+    displayName: "Updated"
+views:
+  - type: table
+    name: Trade reviews
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: DESC

@@ -1,0 +1,26 @@
+filters:
+  and:
+    - '!file.inFolder("Templates")'
+    - or:
+        - file.inFolder("Clippings")
+        - categories.contains(link("Clippings"))
+properties:
+  file.name:
+    displayName: "Title"
+  note.author:
+    displayName: "Author"
+  note.created:
+    displayName: "Clipped"
+  note.published:
+    displayName: "Published"
+views:
+  - type: table
+    name: Clippings
+    order:
+      - file.name
+      - author
+      - created
+      - published
+    sort:
+      - property: created
+        direction: DESC

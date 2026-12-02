@@ -1,0 +1,28 @@
+filters:
+  or:
+    - file.name.contains(this.file.name)
+    - created.toString().contains(this.file.name)
+    - date.toString().contains(this.file.name)
+    - file.links.contains(this.file)
+properties:
+  file.name:
+    displayName: "Entry"
+  note.categories:
+    displayName: "Categories"
+  note.created:
+    displayName: "Created"
+views:
+  - type: table
+    name: On this day
+    filters:
+      and:
+        - '!file.tags.contains("daily")'
+        - file.name != this.file.name
+        - '!file.inFolder("Templates")'
+    order:
+      - file.name
+      - categories
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
