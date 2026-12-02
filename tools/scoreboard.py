@@ -134,7 +134,7 @@ def gate(today: str, dtv: dict, lt: dict, costs: dict, halt: dict, dt: dict, run
         st = ("met" if ok else "not met") if done else ("pending" if ok else "not met so far")
         return {"condition": name, "status": st, "detail": detail}
     conds = [
-        c("A full quarter of paper trading", done, f"{q0} to {q1}; review on {REVIEW_ON}; {len(days)} trading days so far", final=False),
+        c("A full quarter of paper trading", done, f"{q0} to {q1}; review on {REVIEW_ON}; {len(days)} trading day{"s" if len(days) != 1 else ""} so far", final=False),
         c("Both bots ran every trading day (2 missed days at most)", len(miss_dt) <= 2 and len(miss_lt) <= 2,
           f"day trader missed {len(miss_dt)} ({', '.join(miss_dt[-4:]) or 'none'}); long-term bot missed {len(miss_lt)} ({', '.join(miss_lt[-4:]) or 'none'})"),
         c("Kill switch never tripped", not halt.get("halted"), "halted: " + halt.get("reason", "") if halt.get("halted") else "never tripped"),
