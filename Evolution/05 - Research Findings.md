@@ -38,6 +38,9 @@ The most profitable species (Semiconductor specialists, Technology specialists, 
 ## 8. Crash insurance has a price
 Short sellers had the best months in crashes and liquidity crises (see [[07 - Market Regimes]]), but their median Sharpe over a whole life was -0.56.
 
+## 9. The same in every run
+A second random seed and a run ten times the size gave the same answers: no bot passed the deflated Sharpe bar, the best 20 picked before 2017 roughly halved afterwards and lost to the S&P 500, rankings broke in the same two crashes, and costs killed most of the dead. See [[10 - Robustness]].
+
 ## What this means for the trading bots
 Nothing here is adopted. The [[Every trading idea is logged before it is tested|hypothesis ledger]] records the watchlist as a dead idea: it lost to the index after costs. Any future candidate would need to pass the deflated Sharpe bar and then the same breaker tests as every other idea.
 

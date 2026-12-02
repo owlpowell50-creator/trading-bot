@@ -20,7 +20,7 @@ tags:
 | Overfitting | Does a high score predict the next two years? Rank correlation per census | 0.32, -0.20, 0.35, 0.51, -0.04, 0.44, 0.40, 0.60, 0.49, 0.66, 0.53, 0.39, 0.55 |
 | Monte Carlo | 5,000 ten-year paths from 12-month blocks of the diversified candidates' pre-2017 returns | 0% chance of losing money |
 | Realistic costs | Spread and slippage by asset class (1-4 bp), $1 commission per asset traded, 1% a year to short, T-bill + 1% to borrow, monthly operating expenses | median $328 a month |
-| Reproducibility | Fixed random seed, checkpoint after every census, resume tested | test passes |
+| Reproducibility | Fixed random seed, checkpoint after every census, resume tested including a crash right after a census ([[A checkpoint must be saved after the step it records]]) | tests pass; a second seed agrees ([[10 - Robustness]]) |
 | Survivorship bias | Every dead bot is kept and counted | the asset list itself is funds that still exist today (a known bias, see limitations) |
 
 ## The sealed test (2017 onward)
@@ -60,6 +60,6 @@ Near-duplicates among candidates (monthly correlation above 0.9 with another can
 - Earnings, news and fundamental species are not simulated: there is no point-in-time data for them here. Value and sentiment are price and VIX proxies.
 - Currency bots earn spot moves only (no interest carry); gold uses front-month futures prices; mutual funds are traded at their daily close as if they were ETFs.
 - Daily closes only: no intraday prices, no order book, market impact is not modelled beyond the cost per unit traded (all bots are small).
-- One run with one random seed. A second seed would show how much of the result is the luck of the starting population.
+- Checked against a second random seed and a 100,000-bot run: see [[10 - Robustness]].
 
 Related: [[05 - Research Findings]] · [[00 - Survival Dashboard]] · [[A rule picked from many tests will do worse live]]

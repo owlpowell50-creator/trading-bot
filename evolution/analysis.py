@@ -433,7 +433,8 @@ def analyze(seed=7, side=False):
     compute = {"simulation_wall_s": runinfo.get("wall_s"), "analysis_wall_s": round(time.time() - t_start), "cpu_cores": os.cpu_count(),
                "peak_rss_gb_analysis": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2),
                "db_mb": round(db.stat().st_size / 1e6, 1), "equity_npz_mb": round((OUT / "equity_monthly.npz").stat().st_size / 1e6, 1),
-               "llm_calls": 0, "api_cost_usd": 0, "limits": runinfo.get("limits")}
+               "llm_calls": 0, "api_cost_usd": 0, "limits": runinfo.get("limits"),
+               "run_rss_gb": max([c.get("rss_gb", 0) for c in e.census_log] or [0])}
     resil = sorted([s for s in species if s.get("ever")], key=lambda s: -s["survival_rate"])
     prof = sorted([s for s in species if s.get("ever")], key=lambda s: -s["median_cagr"])
     summary = {"generated": time.strftime("%Y-%m-%d"), "seed": seed, "totals": totals, "categories": cats, "groups": groups, "population": pop,

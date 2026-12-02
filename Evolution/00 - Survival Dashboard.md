@@ -97,7 +97,7 @@ Simulated money only, 1995-01-03 to 2026-12-01, real daily prices of 33 assets. 
 
 ## Computing
 
-Simulation 478 s and analysis 17 s on 2 CPU cores; database 8.4 MB; 0 language-model calls; API cost $0.
+Simulation 478 s and analysis 18 s on 2 CPU cores; database 8.4 MB; 0 language-model calls; API cost $0.
 
 ## Dashboards
 
@@ -110,3 +110,4 @@ Simulation 478 s and analysis 17 s on 2 CPU cores; database 8.4 MB; 0 language-m
 - [[07 - Market Regimes]]
 - [[08 - Graveyard]]
 - [[09 - Hierarchy]]
+- [[10 - Robustness]]

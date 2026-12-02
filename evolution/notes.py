@@ -177,7 +177,8 @@ def build():
         ["", "## Computing", "", f"Simulation {S['compute']['simulation_wall_s']} s and analysis {S['compute']['analysis_wall_s']} s on {S['compute']['cpu_cores']} CPU cores; "
          f"database {S['compute']['db_mb']} MB; {S['compute']['llm_calls']} language-model calls; API cost $0.", "",
          "## Dashboards", "", "- [[01 - Evolutionary History]]", "- [[02 - Financial Genetics]]", "- [[03 - Strategy Performance]]", "- [[04 - Risk]]",
-         "- [[05 - Research Findings]]", "- [[06 - False Intelligence Audit]]", "- [[07 - Market Regimes]]", "- [[08 - Graveyard]]", "- [[09 - Hierarchy]]", ""]
+         "- [[05 - Research Findings]]", "- [[06 - False Intelligence Audit]]", "- [[07 - Market Regimes]]", "- [[08 - Graveyard]]", "- [[09 - Hierarchy]]"] \
+        + (["- [[10 - Robustness]]"] if (ROOT / "state" / "evolution_robustness.json").exists() else []) + [""]
     write("00 - Survival Dashboard.md", "\n".join(dash))
     hist = head("01 - Evolutionary History", ["dashboard"]) + ["| Generation | Born | Bots | Hybrids | Alive now | Survival | First 2 years (median) | Incumbents, same 2 years |", "|---|---|---|---|---|---|---|---|"] + \
         [f"| [[{gen_note(g['generation'])}]] | {g['born']} | {g['bots']:,} | {g['hybrids']} | {g['alive_now']:,} | {pc(g['survival_rate'], 0)} | {pc(g['first_2y_median_return'])} | {pc(g.get('incumbents_same_2y'))} |" for g in S["generations"]] + \
@@ -237,7 +238,7 @@ def build():
         f"| Overfitting | Does a high score predict the next two years? Rank correlation per census | {', '.join(f2(p['rank_corr']) for p in S['persistence'])} |",
         f"| Monte Carlo | 5,000 ten-year paths from 12-month blocks of the diversified candidates' pre-2017 returns | {pc((ho.get('monte_carlo') or {}).get('p_loss_10y'), 0)} chance of losing money |",
         f"| Realistic costs | Spread and slippage by asset class (1-4 bp), $1 commission per asset traded, 1% a year to short, T-bill + 1% to borrow, monthly operating expenses | median ${S['benchmarks']['median_bot_expense_month']:,.0f} a month |",
-        "| Reproducibility | Fixed random seed, checkpoint after every census, resume tested | test passes |",
+        "| Reproducibility | Fixed random seed, checkpoint after every census, resume tested including a crash right after a census ([[A checkpoint must be saved after the step it records]]) | tests pass; a second seed agrees ([[10 - Robustness]]) |",
         "| Survivorship bias | Every dead bot is kept and counted | the asset list itself is funds that still exist today (a known bias, see limitations) |", "",
         "## The sealed test (2017 onward)", ""]
     if ho:
@@ -256,7 +257,8 @@ def build():
             "- Earnings, news and fundamental species are not simulated: there is no point-in-time data for them here. Value and sentiment are price and VIX proxies.",
             "- Currency bots earn spot moves only (no interest carry); gold uses front-month futures prices; mutual funds are traded at their daily close as if they were ETFs.",
             "- Daily closes only: no intraday prices, no order book, market impact is not modelled beyond the cost per unit traded (all bots are small).",
-            "- One run with one random seed. A second seed would show how much of the result is the luck of the starting population.", "",
+            ("- Checked against a second random seed and a 100,000-bot run: see [[10 - Robustness]]." if (ROOT / "state" / "evolution_robustness.json").exists()
+             else "- One run with one random seed. A second seed would show how much of the result is the luck of the starting population."), "",
             "Related: [[05 - Research Findings]] · [[00 - Survival Dashboard]] · [[A rule picked from many tests will do worse live]]", ""]
     write("06 - False Intelligence Audit.md", "\n".join(aud))
     pers = S["persistence"]
@@ -297,6 +299,10 @@ def build():
            "The asset list was chosen today, so this partly measures that choice, not the bots' skill.", "",
            "## 8. Crash insurance has a price",
            f"Short sellers had the best months in crashes and liquidity crises (see [[07 - Market Regimes]]), but their median Sharpe over a whole life was {f2(shorts.get('median_sharpe'))}.", "",
+           *(["## 9. The same in every run",
+              "A second random seed and a run ten times the size gave the same answers: no bot passed the deflated Sharpe bar, the best 20 picked before 2017 "
+              "roughly halved afterwards and lost to the S&P 500, rankings broke in the same two crashes, and costs killed most of the dead. See [[10 - Robustness]].", ""]
+             if (ROOT / "state" / "evolution_robustness.json").exists() else []),
            "## What this means for the trading bots",
            "Nothing here is adopted. The [[Every trading idea is logged before it is tested|hypothesis ledger]] records the watchlist as a dead idea: it lost to the index after costs. "
            "Any future candidate would need to pass the deflated Sharpe bar and then the same breaker tests as every other idea.", "",
@@ -313,6 +319,40 @@ def build():
          "Bots that pass the sealed test become research candidates for the trading bots: they are recorded in the [[Every trading idea is logged before it is tested|hypothesis ledger]] "
          "and go through the same breaker tests before the owner would ever consider one.", "", "Related: [[00 - Survival Dashboard]]", ""]
     write("09 - Hierarchy.md", "\n".join(hier))
+    rob = ROOT / "state" / "evolution_robustness.json"
+    if rob.exists():
+        R = json.loads(rob.read_text())["runs"]
+        n = lambda v: "—" if v is None else f"{v:,}"  # noqa: E731
+        cols = " | ".join(f"{r['label']} (seed {r['seed']})" for r in R)
+        line = lambda label, f: f"| {label} | " + " | ".join(f(r) for r in R) + " |"  # noqa: E731
+        rb = head("10 - Robustness", ["dashboard", "audit"]) + [
+            "The same engine, rules and prices, run again with a different random starting population and at ten times the size. "
+            "A finding that shows up in only one run is luck of that run, not a property of the markets or the rules.", "",
+            f"| Measure | {cols} |", "|---" * (len(R) + 1) + "|",
+            line("Bots at the start", lambda r: n(r["initial"])), line("Bots ever created", lambda r: n(r["created"])),
+            line("Alive / dead", lambda r: f"{n(r['alive'])} / {n(r['dead'])}"), line("Survival", lambda r: pc(r["survival"], 0)),
+            line("Generations", lambda r: str(r["generations"])),
+            line("Significant before counting all tries (Benjamini-Hochberg)", lambda r: f"{n(r['bh_significant'])} of {n(r['evaluated'])}"),
+            line("Passed the deflated Sharpe bar (95%)", lambda r: f"{n(r['dsr_above_95'])} (best {pc(r['max_dsr'], 0)})"),
+            line("Watchlist (20 best, chosen before 2017): before 2017", lambda r: pc(r["watch_pre"])),
+            line("Watchlist: 2017 to 2026", lambda r: pc(r["watch_hold"])),
+            line("S&P 500 fund, 2017 to 2026", lambda r: pc(r["sp500_hold"])),
+            line("Watchlist bots that beat it", lambda r: f"{r['beat_sp500']} of {r['watch_n']}"),
+            line("Diversified 10: Sharpe before → after", lambda r: f"{f2(r['div_pre_sharpe'])} → {f2(r['div_hold_sharpe'])}"),
+            line("Score predicted the next 2 years", lambda r: f"{r['persist_pos']} of {r['persist_n']} windows (failed {', '.join(r['persist_neg'])})"),
+            line("Parent-child return correlation", lambda r: f2(r["heritability"])),
+            line("Mutated children that beat their parent", lambda r: f"{pc(r['mut_beat_min'], 0)}-{pc(r['mut_beat_max'], 0)}"),
+            line("Hybrids that beat their first parent", lambda r: pc(r["hybrids_beat_parent"], 0)),
+            line("Most profitable species", lambda r: ", ".join(TITLE.get(k, k) for k in r["profitable"])),
+            line("Random traders significant before / after correction", lambda r: "not run" if r["random_sig_uncorrected"] is None else f"{pc(r['random_sig_uncorrected'], 0)} / {pc(r['random_sig_corrected'], 0)}"),
+            line("Deaths where costs, not markets, were the problem", lambda r: f"{n(r['deaths_from_costs'])} of {n(r['dead'])}"),
+            line("Simulation time / peak memory", lambda r: f"{r['sim_seconds']:,} s / {r['run_peak_gb'] or '—'} GB" if r.get("sim_seconds") else "—"),
+            line("Bot-days simulated", lambda r: n(r["bot_days"])), "",
+            "Set-up differences: the two 10,000-bot runs could grow to 15,000 bots alive; the 100,000-bot run started at its cap of 100,000, so new bots only replaced "
+            "dead ones and up to 10,000 were born per census. The random-trader control group was not run at 100,000 bots.", "",
+            "Only the main run feeds the other dashboards and the bot notes. The extra runs stay in `evolution/runs/<seed>/` (not committed).", "",
+            "Related: [[06 - False Intelligence Audit]] · [[05 - Research Findings]] · [[00 - Survival Dashboard]]", ""]
+        write("10 - Robustness.md", "\n".join(rb))
     con.close()
     return len(list(OUT.rglob("*.md")))
 

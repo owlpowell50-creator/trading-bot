@@ -159,6 +159,7 @@ Passing means "safe to try small", not "proven": a quarter is about 55 day trade
 - [ ] Holdout numbers are reported even when they are bad; nothing is called skill unless it passed the deflated Sharpe bar
 - [ ] `auto: evolution` Bulk data stays in the database (not committed); notes only for dashboards, species, generations and about 100 notable bots, each with a colour tag
 - [ ] `auto: evolution` Every [[link]] in `Evolution/` resolves
+- [ ] Before a finding is called a property of the markets, a second seed (`python -m evolution.run --seed 11`, then `analysis --seed 11 --side` and `robustness 11`) gives the same answer
 - [ ] Any idea taken from the ecosystem is logged in the hypothesis ledger with `variants` = bots tried
 - [ ] The report gives actual counts, compute time and memory, and the limitations
 

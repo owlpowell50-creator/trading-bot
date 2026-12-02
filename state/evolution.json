@@ -4102,7 +4102,7 @@
  ],
  "compute": {
   "simulation_wall_s": 478,
-  "analysis_wall_s": 17,
+  "analysis_wall_s": 18,
   "cpu_cores": 2,
   "peak_rss_gb_analysis": 0.8,
   "db_mb": 8.4,
@@ -4115,7 +4115,8 @@
    "max_births": 3000,
    "max_seconds": 14400.0,
    "max_rss_gb": 6.0
-  }
+  },
+  "run_rss_gb": 0.54
  },
  "colors": {
   "Elite": "gold",
