@@ -45,7 +45,7 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 ## 1. Research desk note (every weekday evening)
 
 - [ ] `auto: desk` The note exists at `Research Desk/Desk Note YYYY-MM-DD.md` with frontmatter `type: desk-note`, the date, and the `research-desk` tag
-- [ ] `auto: desk` Sections: Morning-report summary, Market today, Four angles, Our positions, Bot health, Brain alerts explained, Day trader review, Idea tested today, Lessons for the wiki, Watch list, Needs the owner
+- [ ] `auto: desk` Sections: Morning-report summary, Market today, Four angles, Our positions, Bot health, Brain alerts explained, Day trader review, Idea tested today, Lessons for the wiki, Watch list, Needs the owner, Self-check (this checklist with results)
 - [ ] `auto: desk` Every hypothesis id the note mentions (H-001 …) exists in the ledger, and the idea section names one (or says no idea was tested)
 - [ ] `auto: desk` Every `[[link]]` in the note resolves
 - [ ] `auto: safety` No keys, account numbers or personal details

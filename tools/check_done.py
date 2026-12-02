@@ -89,7 +89,8 @@ WIKILINK = re.compile(r"!?\[\[([^\]\|#\^]+)(?:[#\^][^\]\|]*)?(?:\|[^\]]*)?\]\]")
 
 def wikilinks(text: str):
     out = []
-    for m in WIKILINK.finditer(re.sub(r"```.*?```", "", text, flags=re.S)):
+    text = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))      # links inside code are not links
+    for m in WIKILINK.finditer(text):
         out.append(m.group(1).strip())
     return out
 
@@ -193,7 +194,7 @@ def desk_sections(d: str):
     if d >= "2026-12-01":
         req = [("Morning-report summary",), ("Four angles",)] + req
     if d >= PLAYBOOK_START:
-        req += [("Lessons for the wiki",), ("Brain alerts explained",)]
+        req += [("Lessons for the wiki",), ("Brain alerts explained",), ("Self-check",)]
     return req
 
 
