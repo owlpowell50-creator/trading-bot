@@ -82,6 +82,29 @@ class Evolution(unittest.TestCase):
         self.assertEqual(a.bots.n, c.bots.n)
         np.testing.assert_allclose(a.bots.equity[:a.bots.n], c.bots.equity[:c.bots.n], rtol=0, atol=1e-6)
 
+    def test_resume_after_a_crash_at_a_census(self):
+        # a crash right after a census checkpoint: resuming must not repeat that day or that census
+        m, F = market()
+        a = eco(m, F, n=135, end="1998-12-31"); a.run(verbose=False)
+        with tempfile.TemporaryDirectory() as d:
+            b = eco(m, F, n=135, end="1998-12-31")
+            first = Path(d) / "first_census.pkl"
+            orig = engine.Ecosystem.save
+            def save(self, path):
+                orig(self, path)
+                if not first.exists():
+                    orig(self, first)                # keep the very first in-loop (census) checkpoint
+            from unittest import mock
+            with mock.patch.object(engine.Ecosystem, "save", save):
+                b.run(checkpoint_dir=Path(d), verbose=False)
+            c = engine.Ecosystem.load(first, m, F)
+            self.assertEqual(len(c.census_log), 1)
+            self.assertNotIn(c.t, set(c.census_t[:1]))   # resumes on the day after the census
+            c.run(verbose=False)
+        self.assertEqual(len(a.census_log), len(c.census_log))
+        self.assertEqual(a.bots.n, c.bots.n)
+        np.testing.assert_allclose(a.bots.equity[:a.bots.n], c.bots.equity[:c.bots.n], rtol=0, atol=1e-6)
+
     def test_reproduction_inherits_and_mutates(self):
         m, F = market()
         e = eco(m, F, n=270, end="1999-03-31"); e.run(verbose=False)

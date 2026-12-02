@@ -119,7 +119,8 @@ def benchmark(m, mes, weights, exp_month=0.0, a=None, b=None):
     return out
 
 
-def analyze(seed=7):
+def analyze(seed=7, side=False):
+    """side=True: write the database, equity and summary into runs/<seed>/ (for extra runs), not the main files."""
     t_start = time.time()
     m = data.load(); F = features.Features(m); features.build_ml(F)
     run = HERE / "runs" / str(seed)
@@ -379,7 +380,8 @@ def analyze(seed=7):
     worst = [row(i) for i in np.flatnonzero(life["months"] >= 24)[np.argsort(sc[life["months"] >= 24])][:15]]
     richest = [row(i) for i in np.argsort(-B.equity[:n])[:10]]
     # ---------------------------------------------------------------- database + equity
-    db = HERE / "ecosystem.db"
+    OUT = run if side else HERE
+    db = OUT / "ecosystem.db"
     if db.exists():
         db.unlink()
     con = sqlite3.connect(db)
@@ -417,7 +419,7 @@ def analyze(seed=7):
     con.executemany("insert into census values (?,?,?,?,?,?,?,?,?)", [(c["date"], c["generation"], c["alive"], c["born"], c["died"], c["total_ever"],
                                                                      c["capital"], c["eligible"], json.dumps(c)) for c in e.census_log])
     con.commit(); con.close()
-    np.savez_compressed(HERE / "equity_monthly.npz", months=np.array([m.dates[t] for t in mes]), equity=M.astype(np.float32))
+    np.savez_compressed(OUT / "equity_monthly.npz", months=np.array([m.dates[t] for t in mes]), equity=M.astype(np.float32))
     # ---------------------------------------------------------------- summary
     totals = {"bots_created": int(n), "initial_population": int((B.gen[:n] == 0).sum()), "alive": int(alive.sum()), "dead": int((~alive).sum()),
               "bankrupt": cats["Bankrupt"], "eliminated": cats["Eliminated"], "generations": int(B.gen[:n].max()), "species_simulated": len(set(sp_key)) - (1 if "hybrid" in sp_key else 0),
@@ -430,7 +432,7 @@ def analyze(seed=7):
     runinfo = json.loads((run / "run.json").read_text()) if (run / "run.json").exists() else {}
     compute = {"simulation_wall_s": runinfo.get("wall_s"), "analysis_wall_s": round(time.time() - t_start), "cpu_cores": os.cpu_count(),
                "peak_rss_gb_analysis": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2),
-               "db_mb": round(db.stat().st_size / 1e6, 1), "equity_npz_mb": round((HERE / "equity_monthly.npz").stat().st_size / 1e6, 1),
+               "db_mb": round(db.stat().st_size / 1e6, 1), "equity_npz_mb": round((OUT / "equity_monthly.npz").stat().st_size / 1e6, 1),
                "llm_calls": 0, "api_cost_usd": 0, "limits": runinfo.get("limits")}
     resil = sorted([s for s in species if s.get("ever")], key=lambda s: -s["survival_rate"])
     prof = sorted([s for s in species if s.get("ever")], key=lambda s: -s["median_cagr"])
@@ -447,11 +449,11 @@ def analyze(seed=7):
     summary["benchmarks"] = {"sp500_cagr_full": float((sp_bm[-1] / sp_bm[0]) ** (1 / y_all) - 1),
                              "sp500_with_median_expenses_final": float(benchmark(m, mes, {"VFINX": 1.0}, float(np.median(B.exp_m[:n])))[-1]),
                              "median_bot_expense_month": float(np.median(B.exp_m[:n]))}
-    (ROOT / "state" / "evolution.json").write_text(json.dumps(summary, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    (run / "summary.json" if side else ROOT / "state" / "evolution.json").write_text(json.dumps(summary, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     return summary, e, sp_key, cat, life, sc
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=7)
-    s = analyze(ap.parse_args().seed)[0]
+    ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=7); ap.add_argument("--side", action="store_true")
+    a = ap.parse_args(); s = analyze(a.seed, a.side)[0]
     print(json.dumps(s["totals"], indent=1)); print(json.dumps(s["audit"], indent=1))

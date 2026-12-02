@@ -467,9 +467,9 @@ class Ecosystem:
                 if verbose:
                     print(f"census {rec['date']}: alive {rec['alive']}, born {rec['born']}, died {rec['died']}, total {rec['total_ever']}, "
                           f"gen {rec['generation']}, {rec['wall_s']}s, rss {rec['rss_gb']}GB", flush=True)
-                if checkpoint_dir:
-                    self.save(Path(checkpoint_dir) / "checkpoint.pkl")
-            self.t += 1
+            self.t += 1                                      # advance before saving, so a resume starts on the next day
+            if t in cs and checkpoint_dir:
+                self.save(Path(checkpoint_dir) / "checkpoint.pkl")
             self.wall += time.time() - tick; tick = time.time()
             if self.wall > self.lim.max_seconds:
                 print("time limit reached - checkpoint saved, resume with --resume"); break
