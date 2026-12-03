@@ -30,6 +30,25 @@ class Features:
         self.vol = {L: f32(R.rolling(L, min_periods=L).std() * np.sqrt(252)) for L in VOL}
         self.hi = {L: f32(P / P.rolling(L, min_periods=L).max() - 1) for L in DON}         # 0 at a new L-day high
         self.lo = {L: f32(P / P.rolling(L, min_periods=L).min() - 1) for L in DON}         # 0 at a new L-day low
+        # oscillators on daily closes (total-return levels; the data has no daily highs/lows, so the stochastic is
+        # the close-only version: where today's close sits in the last n closes)
+        d = P.diff()
+        self.rsi = {}
+        for n in (2, 5, 14, 21):
+            up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+            dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+            self.rsi[n] = f32(100 - 100 / (1 + up / dn.where(dn > 0)))
+        self.stoch_k, self.stoch_d = {}, {}
+        for n in (5, 14, 21):
+            lo_, hi_ = P.rolling(n, min_periods=n).min(), P.rolling(n, min_periods=n).max()
+            k = 100 * (P - lo_) / (hi_ - lo_).where(hi_ > lo_)
+            self.stoch_k[n] = f32(k); self.stoch_d[n] = f32(k.rolling(3, min_periods=3).mean())
+        self.macd, self.macd_hist = {}, {}
+        for fsg in ((12, 26, 9), (6, 13, 5), (24, 52, 18)):
+            f_, s_, g_ = fsg
+            line = (P.ewm(span=f_, adjust=False, min_periods=s_).mean() - P.ewm(span=s_, adjust=False, min_periods=s_).mean()) / P
+            sig = line.ewm(span=g_, adjust=False, min_periods=g_).mean()
+            self.macd[fsg] = f32(line); self.macd_hist[fsg] = f32(line - sig)
         vix = pd.Series(m.signals["^VIX"])
         self.vix = f32(vix)
         self.vix_z = {L: f32((vix - vix.rolling(L).mean()) / vix.rolling(L).std()) for L in (20, 63, 252)}

@@ -52,6 +52,144 @@ def write(rel, text):
     p.write_text(text)
 
 
+def _rank_row(S, side, key):
+    return next((r for r in ((S.get("ranking") or {}).get(side) or {}).get("rows", []) if r["family"] == key), None)
+
+
+def species_tax_lines(S, s):
+    """After-tax results and the walk-forward family rank for one species note (empty for older summaries)."""
+    out = []
+    if s.get("median_cagr_after_tax") is not None:
+        out += ["## After tax", "",
+                f"Median annual return after tax **{pc(s['median_cagr_after_tax'])}** (before tax {pc(s['median_cagr'])}); bots alive 4+ years, "
+                f"closed out and taxed at the end: {pc(s.get('median_liquidated_cagr_alive4y'))}. Median tax paid ${s.get('median_taxes_paid') or 0:,.0f}, "
+                f"losses realised ${s.get('median_harvested') or 0:,.0f}, losses disallowed by the wash-sale rule ${s.get('median_wash_disallowed') or 0:,.0f} "
+                "(per bot, over its life, on $100,000 to start). Rates: 29% short-term, 20% long-term, $3,000 a year of net losses against salary.", ""]
+    pre, at = _rank_row(S, "pre_tax", s["key"]), _rank_row(S, "after_tax", s["key"])
+    if pre:
+        n = len(S["ranking"]["pre_tax"]["rows"])
+        out += [f"Walk-forward family rank: **{pre['rank']} of {n}** before tax (Sharpe {f2(pre['sharpe'])}, {pc(pre['cagr'])} a year, worst fall {pc(pre['maxdd'])})"
+                + (f", **{at['rank']} of {n}** after tax (Sharpe {f2(at['sharpe'])}, {pc(at['cagr'])} a year)" if at else "")
+                + ". See [[11 - Family Ranking]].", ""]
+    return out
+
+
+def family_ranking_note(S, head):
+    rk = S.get("ranking")
+    if not rk:
+        return None
+    rob = ROOT / "state" / "evolution_robustness.json"
+    other = []
+    if rob.exists():
+        other = [r for r in json.loads(rob.read_text())["runs"][1:] if r.get("family_sharpe_pre_tax")]
+    o = other[0] if other else None
+    L = head("11 - Family Ranking", ["dashboard", "ranking"]) + [
+        f"Which strategy family would have done best if, at every census, you had picked its 10 best bots using only the data up to that "
+        f"day and held them until the next census? Chaining those holding periods gives every family a track record in which each month "
+        f"is out of sample. Selection: {rk['selection']}. Benchmark: {rk['benchmark']}.", "",
+        f"> [!info] The rule, written before the results were seen: {rk['pre_tax']['rule']}", ""]
+    for side, label in (("pre_tax", "before tax"), ("after_tax", "after tax")):
+        picks = rk[side]["picks"]
+        L.append(f"**Picks {label}:** " + ", ".join(f"{i + 1}. [[{TITLE.get(k, k)}]]" for i, k in enumerate(picks))
+                 + (f" · second seed (seed {o['seed']}): " + ", ".join(TITLE.get(k, k) for k in (o.get('picks_' + side) or [])) if o else ""))
+        L.append("")
+    best_dsr = max((r["deflated_sharpe"] for r in rk["pre_tax"]["rows"]), default=0)
+    L += [f"> [!warning] No family clears the deflated Sharpe bar of 95% (best {pc(best_dsr, 0)} before tax, with {rk['pre_tax']['families_tried']} families "
+          "tried). The top three are separated by a few hundredths of Sharpe: treat them as a near-tie, not a proven order.", ""]
+    for side, label in (("pre_tax", "Before tax"), ("after_tax", "After tax (bots pay 29% short-term, 20% long-term; wash-sale rule; benchmark's dividends taxed at 20%)")):
+        rows = rk[side]["rows"]
+        L += [f"## {label}", "",
+              "| Rank | Family | Sharpe | Annual return | Worst fall | Deflated Sharpe | Sharpe to 2016 | Sharpe 2017-26 | Return 2017-26 | vs S&P a year"
+              + (f" | Sharpe, seed {o['seed']}" if o else "") + " |",
+              "|---|---|---|---|---|---|---|---|---|---" + ("|---" if o else "") + "|"]
+        for r in rows:
+            b, a = r.get("before") or {}, r.get("after") or {}
+            nm = f"**[[{TITLE.get(r['family'], r['family'])}]]**" if r["picked"] else f"[[{TITLE.get(r['family'], r['family'])}]]"
+            L.append(f"| {r['rank']} | {nm} | {f2(r['sharpe'])} | {pc(r['cagr'])} | {pc(r['maxdd'])} | {pc(r['deflated_sharpe'], 0)} | "
+                     f"{f2(b.get('sharpe'))} | {f2(a.get('sharpe'))} | {pc(a.get('cagr'))} | {pc(r.get('excess_vs_bench_pa'))}"
+                     + (f" | {f2((o.get('family_sharpe_' + side) or {}).get(r['family']))}" if o else "") + " |")
+        L += ["", "In-sample references (not ranked: the live rule was chosen on this history):", ""]
+        for r in rk[side].get("reference", []):
+            a = r.get("after") or {}
+            L.append(f"- {r['title']}: Sharpe {f2(r['sharpe'])}, {pc(r['cagr'])} a year, worst fall {pc(r['maxdd'])}; 2017-26 Sharpe {f2(a.get('sharpe'))}, {pc(a.get('cagr'))} a year")
+        L.append("")
+    L += ["Related: [[03 - Strategy Performance]] · [[06 - False Intelligence Audit]] · [[10 - Robustness]] · [[00 - Survival Dashboard]]", ""]
+    return "\n".join(L)
+
+
+def daytrade_note(head):
+    """Evolution/12 - Day-Trading Ecosystem.md from state/daytrade_ecosystem.json (evolution/daytrade.py)."""
+    p = ROOT / "state" / "daytrade_ecosystem.json"
+    if not p.exists():
+        return None
+    from .daytrade import TITLES as DT
+    D = json.loads(p.read_text())
+    t, rk, cg, tx = D["totals"], D["ranking"], D["control_group"], D["tax"]
+    o = (D.get("other_seeds") or [None])[0]
+    L = head("12 - Day-Trading Ecosystem", ["dashboard", "day-trading"]) + [
+        f"Simulated money only. {t['bots_ever']:,} day-trading bots lived and died on real 5-minute bars of {len(t['symbols'])} symbols "
+        f"(4 index ETFs and the skill pack's 30 stocks), {t['from']} to {t['to']} ({t['sessions']:,} sessions). Each bot is one of "
+        f"{t['genotypes']} strategy settings in {t['families']} families, traded on its own symbols with its own leverage (0.5x-4x), kill switch "
+        "and wash-sale habit. Entries at the next bar's open, stops and targets inside the bar, flat by 15:55, 2 bp a round trip on ETFs "
+        "and 4 bp on stocks. Every bot starts with $100,000 and dies below $25,000 (the pattern-day-trader minimum), 50% below its peak, "
+        "when its live-style kill switch trips, or in the bottom 10% at a yearly census. Children of the top 20% are born at each census "
+        f"until {t['freeze']}; after that nothing is bred and the years to {t['to'][:4]} are the sealed test.", "",
+        f"> [!info] The rule, written before the results were seen: {rk['pre_tax']['rule']}", "",
+        f"**Picks before tax:** {', '.join(DT.get(k, k) for k in rk['pre_tax']['picks']) or 'none'}"
+        + (f" · second seed (seed {o['seed']}): {', '.join(DT.get(k, k) for k in o['picks_pre_tax']) or 'none'}" if o else ""), "",
+        f"**Picks after tax:** {', '.join(DT.get(k, k) for k in rk['after_tax']['picks']) or 'none: no family beat cash after tax'}"
+        + (f" · second seed: {', '.join(DT.get(k, k) for k in o['picks_after_tax']) or 'none'}" if o else ""), "",
+        "## Walk-forward family ranking, before tax", "",
+        "| Rank | Family | Sharpe | Annual return | Worst fall | Deflated Sharpe | Sharpe 2017-22 | Sharpe 2023-26 | Return 2023-26"
+        + (f" | Sharpe, seed {o['seed']}" if o else "") + " |", "|---|---|---|---|---|---|---|---|---" + ("|---" if o else "") + "|"]
+    for r in rk["pre_tax"]["rows"]:
+        b, a = r.get("before") or {}, r.get("after") or {}
+        nm = f"**{DT.get(r['family'], r['family'])}**" if r["picked"] else DT.get(r["family"], r["family"])
+        L.append(f"| {r['rank']} | {nm} | {f2(r['sharpe'])} | {pc(r['cagr'])} | {pc(r['maxdd'])} | {pc(r['deflated_sharpe'], 0)} | "
+                 f"{f2(b.get('sharpe'))} | {f2(a.get('sharpe'))} | {pc(a.get('cagr'))}"
+                 + (f" | {f2((o['family'].get(r['family']) or {}).get('sharpe'))}" if o else "") + " |")
+    L += ["", "The live day-trading strategies, replayed exactly on the same bars (in-sample: they were designed on this history, "
+          "so they are references, not picks; same 2017-2026 window):", ""]
+    for r in rk["pre_tax"].get("reference", []):
+        a = r.get("after") or {}
+        L.append(f"- {r['title']}: Sharpe {f2(r['sharpe'])}, {pc(r['cagr'])} a year, worst fall {pc(r['maxdd'])}; 2023-26 Sharpe {f2(a.get('sharpe'))}, {pc(a.get('cagr'))} a year")
+    L += ["", "## After tax (all day-trading gains are short-term: 29%; wash-sale rule)", "",
+          "| Family | Sharpe | Annual return | Worst fall" + (f" | Sharpe, seed {o['seed']}" if o else "") + " |", "|---|---|---|---" + ("|---" if o else "") + "|"]
+    for r in rk["after_tax"]["rows"]:
+        L.append(f"| {DT.get(r['family'], r['family'])} | {f2(r['sharpe'])} | {pc(r['cagr'])} | {pc(r['maxdd'])}"
+                 + (f" | {f2((o['family'].get(r['family']) or {}).get('after_tax_sharpe'))}" if o else "") + " |")
+    L += [""] + [f"- {r['title']} after tax: Sharpe {f2(r['sharpe'])}, {pc(r['cagr'])} a year" for r in rk["after_tax"].get("reference", [])] + [""]
+    L += ["## Families", "", "| Family | Bots ever | Alive | Died: drawdown / kill switch / census | Median annual return | After tax | Trades a year |",
+          "|---|---|---|---|---|---|---|"]
+    for f in D["families"]:
+        d = f["deaths"]
+        L.append(f"| {f['title']} | {f['ever']:,} | {f['alive']:,} | {d['drawdown']:,} / {d['kill switch']:,} / {d['eliminated']:,} | "
+                 f"{pc(f['median_cagr'])} | {pc(f['median_cagr_after_tax'])} | {f['median_trades_per_year'] or 0:.0f} |")
+    g = D["genes"]
+    L += ["", "## Genes", "", "| Gene | Value | Bots | Alive | Median annual return | After tax |", "|---|---|---|---|---|---|"]
+    for name in ("wash habit", "kill switch"):
+        for lab, v in g[name].items():
+            L.append(f"| {name} | {lab} | {v['bots']:,} | {v['alive']:,} | {pc(v['median_cagr'])} | {pc(v['median_cagr_after_tax'])} |")
+    for lab, v in g["leverage"].items():
+        L.append(f"| leverage | {lab} | {v['bots']:,} | {v['alive']:,} | {pc(v['median_cagr'])} | — |")
+    wn = g["wash habit"]["none"]
+    L += ["", f"Without a wash-sale habit the median bot had ${wn.get('median_loss_moved_to_next_year') or 0:,.0f} of losses pushed into a later tax year "
+          "by the wash-sale rule. The *always* habit (skip a symbol for 21 sessions after any loss) did best mainly because it trades less: "
+          "for strategies that lose money, fewer trades lose less. It is not an edge.", "",
+          "## Control group and checks", "",
+          f"- Random-entry bots (same costs): {cg['random_bots']:,} ever, {pc(cg['random_survival'], 0)} survived (other families {pc(cg['others_survival'], 0)}); "
+          f"best random bot {pc(cg['random_best_cagr'])} a year, median {pc(cg['random_median_cagr'])}.",
+          f"- Counts add up: {t['alive']:,} alive + {sum(t['deaths'].values()):,} dead = {t['bots_ever']:,} ({'yes' if t['counts_add_up'] else 'NO'}); "
+          f"deaths: drawdown {t['deaths']['drawdown']:,}, kill switch {t['deaths']['kill switch']:,}, census {t['deaths']['eliminated']:,}, below $25,000 {t['deaths']['pdt']:,}.",
+          f"- Taxes paid by all bots ${tx['taxes_paid_all_bots']:,.0f}; losses moved into a later year by wash sales ${tx['losses_moved_to_next_year_all_bots']:,.0f}. {tx['note']}.",
+          f"- Compute: {D['compute']['simulation_seconds']} s for the main run, peak memory {D['compute']['max_rss_gb']} GB, "
+          f"{D['compute']['language_model_calls']} language-model calls" + (f"; second seed {o['simulation_seconds']} s." if o else "."), "",
+          "## Limits", ""] + [f"- {x}" for x in D["limitations"]] + [
+          "", "Code: `evolution/daytrade.py` (ecosystem), `tools/daytrade_kernels.py` (strategy returns, built in GitHub Actions; raw bars never committed).", "",
+          "Related: [[11 - Family Ranking]] · [[21 - Best Strategies]] · [[17 - Day Trader Research]] · [[Most simple day-trading rules lose after costs]] · [[00 - Survival Dashboard]]", ""]
+    return "\n".join(L)
+
+
 def build():
     S = json.loads((ROOT / "state" / "evolution.json").read_text())
     con = sqlite3.connect(ROOT / "evolution" / "ecosystem.db"); con.row_factory = sqlite3.Row
@@ -138,8 +276,8 @@ def build():
                 "| Bots ever | Alive | Dead | Survival | Elite | Median annual return | Median Sharpe | Median worst fall |", "|---|---|---|---|---|---|---|---|",
                 f"| {s['ever']:,} | {s['alive']:,} | {s['dead']:,} | {pc(s['survival_rate'], 0)} | {s['elite']} | {pc(s['median_cagr'])} | {f2(s['median_sharpe'])} | {pc(s['median_maxdd'])} |", "",
                 "## Market regimes (average monthly return of its living bots)", "",
-                "Best: " + ", ".join(f"{k} {pc(v, 2)}" for k, v in reg[:3]) + " · Worst: " + ", ".join(f"{k} {pc(v, 2)}" for k, v in reg[-3:]), "",
-                "## Best bots", ""] + [f"- [[{bot_name(r['id'])}]]" if r["id"] in noted else f"- {bot_name(r['id'])} (in the database)" for r in best] + \
+                "Best: " + ", ".join(f"{k} {pc(v, 2)}" for k, v in reg[:3]) + " · Worst: " + ", ".join(f"{k} {pc(v, 2)}" for k, v in reg[-3:]), ""] + \
+               species_tax_lines(S, s) + ["## Best bots", ""] + [f"- [[{bot_name(r['id'])}]]" if r["id"] in noted else f"- {bot_name(r['id'])} (in the database)" for r in best] + \
                ["", "## Related", "", "- [[03 - Strategy Performance]]", "- [[07 - Market Regimes]]", "- [[00 - Survival Dashboard]]", ""]
         write(f"Species/{t}.md", "\n".join(body))
     # ------------------------------------------------ generations
@@ -178,7 +316,9 @@ def build():
          f"database {S['compute']['db_mb']} MB; {S['compute']['llm_calls']} language-model calls; API cost $0.", "",
          "## Dashboards", "", "- [[01 - Evolutionary History]]", "- [[02 - Financial Genetics]]", "- [[03 - Strategy Performance]]", "- [[04 - Risk]]",
          "- [[05 - Research Findings]]", "- [[06 - False Intelligence Audit]]", "- [[07 - Market Regimes]]", "- [[08 - Graveyard]]", "- [[09 - Hierarchy]]"] \
-        + (["- [[10 - Robustness]]"] if (ROOT / "state" / "evolution_robustness.json").exists() else []) + [""]
+        + (["- [[10 - Robustness]]"] if (ROOT / "state" / "evolution_robustness.json").exists() else []) \
+        + (["- [[11 - Family Ranking]]"] if S.get("ranking") else []) \
+        + (["- [[12 - Day-Trading Ecosystem]]"] if (ROOT / "state" / "daytrade_ecosystem.json").exists() else []) + [""]
     write("00 - Survival Dashboard.md", "\n".join(dash))
     hist = head("01 - Evolutionary History", ["dashboard"]) + ["| Generation | Born | Bots | Hybrids | Alive now | Survival | First 2 years (median) | Incumbents, same 2 years |", "|---|---|---|---|---|---|---|---|"] + \
         [f"| [[{gen_note(g['generation'])}]] | {g['born']} | {g['bots']:,} | {g['hybrids']} | {g['alive_now']:,} | {pc(g['survival_rate'], 0)} | {pc(g['first_2y_median_return'])} | {pc(g.get('incumbents_same_2y'))} |" for g in S["generations"]] + \
@@ -331,6 +471,9 @@ def build():
             "The same engine, rules and prices, run again with a different random starting population and at ten times the size. "
             "A finding that shows up in only one run is luck of that run, not a property of the markets or the rules.", "",
             f"| Measure | {cols} |", "|---" * (len(R) + 1) + "|",
+            line("Engine version", lambda r: r.get("version") or "earlier version (no taxes)"),
+            line("Best 3 families, walk-forward (before tax)", lambda r: ", ".join(TITLE.get(k, k) for k in (r.get("picks_pre_tax") or [])) or "not ranked in this version"),
+            line("Best 3 families, walk-forward (after tax)", lambda r: ", ".join(TITLE.get(k, k) for k in (r.get("picks_after_tax") or [])) or "not ranked in this version"),
             line("Bots at the start", lambda r: n(r["initial"])), line("Bots ever created", lambda r: n(r["created"])),
             line("Alive / dead", lambda r: f"{n(r['alive'])} / {n(r['dead'])}"), line("Survival", lambda r: pc(r["survival"], 0)),
             line("Generations", lambda r: str(r["generations"])),
@@ -351,11 +494,20 @@ def build():
             line("Deaths where costs, not markets, were the problem", lambda r: f"{n(r['deaths_from_costs'])} of {n(r['dead'])}"),
             line("Simulation time / peak memory", lambda r: f"{r['sim_seconds']:,} s / {r['run_peak_gb'] or '—'} GB" if r.get("sim_seconds") else "—"),
             line("Bot-days simulated", lambda r: n(r["bot_days"])), "",
+            "The 100,000-bot column is the earlier engine (27 species, 2 Dec 2026): it has no RSI, stochastic, MACD, Rip Van Winkle, "
+            "tax-loss harvester or live-CORE species, no after-tax book and no walk-forward family ranking, so it cannot confirm or "
+            "contradict the picks. The two 10,000-bot runs use the current engine.", "",
             "Set-up differences: the two 10,000-bot runs could grow to 15,000 bots alive; the 100,000-bot run started at its cap of 100,000, so new bots only replaced "
             "dead ones and up to 10,000 were born per census. Its random-trader control group (20,000 traders) was run afterwards as a separate step.", "",
             "Only the main run feeds the other dashboards and the bot notes. The extra runs stay in `evolution/runs/<seed>/` (not committed).", "",
             "Related: [[06 - False Intelligence Audit]] · [[05 - Research Findings]] · [[00 - Survival Dashboard]]", ""]
         write("10 - Robustness.md", "\n".join(rb))
+    fr = family_ranking_note(S, head)
+    if fr:
+        write("11 - Family Ranking.md", fr)
+    dt = daytrade_note(head)
+    if dt:
+        write("12 - Day-Trading Ecosystem.md", dt)
     con.close()
     return len(list(OUT.rglob("*.md")))
 

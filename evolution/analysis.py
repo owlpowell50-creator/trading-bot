@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from . import data, features
-from .engine import CAUSES, CRITICAL, START_CAPITAL, Ecosystem
+from .engine import CAUSES, CRITICAL, START_CAPITAL, TAX_LT, TAX_OFFSET, TAX_ST, Ecosystem
 from .metrics import bh_fdr, bot_metrics, deflated_sharpe, score_bots
 from .species import NOT_SIMULATED, SPECIES
 
@@ -81,17 +81,53 @@ def regime_labels(m, mes):
     return out
 
 
-def life_matrix(e):
+def life_matrix(e, after_tax=False):
     """Monthly equity of every bot over its life, with the equity at death added as its final month."""
     B = e.bots
     ids = np.arange(B.n)
-    mes, M = e.monthly(ids, e.t_end)
+    mes, M = e.monthly(ids, e.t_end, after_tax=after_tax)
     for i in np.flatnonzero(B.died[:B.n] >= 0):
         k = np.searchsorted(mes, B.died[i])
         if k < len(mes):
-            M[k, i] = B.equity[i]
+            M[k, i] = B.equity[i] * (B.tx_rho[i] if after_tax else 1.0)
             M[k + 1:, i] = np.nan
     return mes, M
+
+
+def account_returns(r, exp_month, start=100_000.0):
+    """Monthly returns of an account that earns r and pays a fixed dollar expense every month (NaN until r starts)."""
+    out = np.full(len(r), np.nan)
+    a = None
+    for k, x in enumerate(r):
+        if not np.isfinite(x):
+            continue
+        if a is None:
+            a = start
+        b = a * (1 + x) - exp_month
+        out[k] = b / a - 1 if a > 0 else np.nan
+        a = max(b, 0.0)
+    return out
+
+
+def live_core_tracks(m, mes):
+    """The long-term bot's own backtest (its real instruments, bot/backtest.py) as monthly returns on these month-ends,
+    before and after its US tax model. In-sample for its rules, so shown for reference only, never picked."""
+    from bot import backtest as bbt, config as bcfg, data as bdata, strategies as bst
+    cfg = bcfg.load(); s = bdata.build_series()
+    core = bst.by_name(cfg["strategy"], vol_cap=cfg["vol_cap"], max_weight=cfg["max_single_asset"])
+    dates_m = np.array([m.dates[t] for t in mes])
+    out = {}
+    for tag, tax in (("pre", None), ("after", bbt.USTax(cfg["us_short_term_rate"], cfg["us_long_term_rate"]))):
+        r = bbt.run(s, core, cost_bps=cfg["cost_bps"], band=cfg["no_trade_band"], tax=tax)
+        d = np.array(r.dates); eq = np.array(r.equity, float)
+        ix = np.searchsorted(d, dates_m, side="right") - 1
+        lv = np.where(ix >= 0, eq[np.maximum(ix, 0)], np.nan)
+        lv[dates_m < d[0]] = np.nan
+        ret = np.full(len(mes), np.nan)
+        with np.errstate(all="ignore"):
+            ret[1:] = lv[1:] / lv[:-1] - 1
+        out[tag] = ret
+    return out
 
 
 def cash_monthly(m, mes):
@@ -445,6 +481,60 @@ def analyze(seed=7, side=False):
                "persistence": persistence, "audit": audit, "holdout": hold, "graveyard": {"reasons": why_counts, "regimes": death_regimes},
                "best": best, "worst": worst, "richest": richest, "compute": compute, "colors": COLORS,
                "benchmarks": {"sp500_1995_2016_cagr": None}}
+    # ---------------------------------------------------------------- after tax, walk-forward ranking
+    from .ranking import family_tracks, rank
+    mes_dates = [m.dates[t] for t in mes]
+    _, M_at = life_matrix(e, after_tax=True)
+    life_at = bot_metrics(M_at, cm, extra)
+    alive_ix = np.flatnonzero(alive)
+    liq = np.full(n, np.nan)
+    liq[alive_ix] = e.liquidation_value(alive_ix)
+    yrs_life = np.maximum((e.t_end - B.born[:n]) / 252, 1e-9)
+    liq_cagr = np.where(np.isfinite(liq) & (liq > 0), (liq / START_CAPITAL) ** (1 / yrs_life) - 1, np.nan)
+    for sp_row in species:
+        if sp_row.get("not_simulated"):
+            continue
+        sel = sp_key == sp_row["key"]
+        old_alive = sel & alive & (yrs_life >= 4)
+        sp_row.update(median_cagr_after_tax=float(np.median(life_at["cagr"][sel])),
+                      median_liquidated_cagr_alive4y=float(np.nanmedian(liq_cagr[old_alive])) if old_alive.any() else None,
+                      median_taxes_paid=float(np.median(B.tx_paid[:n][sel])), median_harvested=float(np.median(B.tx_harv[:n][sel])),
+                      median_wash_disallowed=float(np.median(B.tx_wash[:n][sel])))
+    census_k = [int(np.searchsorted(mes, t, side="right") - 1) for t in e.census_t if t < e.t_hold]
+    titles = sp_title | {"live_core_backtest": "Live long-term bot (CORE), its own backtest",
+                         "live_core_backtest_with_expenses": "Live long-term bot (CORE), its own backtest, paying the ecosystem's expenses"}
+    exp_med = float(np.median(B.exp_m[:n]))
+    spm = benchmark(m, mes, {"VFINX": 1.0})
+    sp_r = np.r_[np.nan, spm[1:] / spm[:-1] - 1]
+    j_sp = m.symbols.index("VFINX")
+    dist_m = np.r_[0.0, [m.dist[mes[k - 1] + 1: mes[k] + 1, j_sp].sum() for k in range(1, len(mes))]]
+    bench_pre = account_returns(sp_r, exp_med)
+    bench_at = account_returns(sp_r - TAX_LT * dist_m, exp_med)
+    tr_pre, picks = family_tracks(M, sp_key, census_k, cm, families=[s_["key"] for s_ in species if not s_.get("not_simulated")])
+    tr_at, _ = family_tracks(M_at, sp_key, census_k, cm, fixed_picks=picks)
+    live = {}
+    try:
+        lc = live_core_tracks(m, mes)
+        live = {"pre": {"live_core_backtest": lc["pre"], "live_core_backtest_with_expenses": account_returns(lc["pre"], exp_med)},
+                "after": {"live_core_backtest": lc["after"], "live_core_backtest_with_expenses": account_returns(lc["after"], exp_med)}}
+    except Exception as ex:  # noqa: BLE001
+        print("live CORE backtest unavailable:", ex)
+    ranking = {"pre_tax": rank(tr_pre, cm, mes_dates, bench_pre, "2017-01-01", titles, live.get("pre")),
+               "after_tax": rank(tr_at, cm, mes_dates, bench_at, "2017-01-01", titles, live.get("after")),
+               "selection": "each census up to 2016, 10 best bots per family by the survival score on data up to that day",
+               "benchmark": "S&P 500 fund bought and held, paying the median bot's operating expenses (after tax: its dividends taxed at 20%)",
+               "picks_bots": {f: [[mes_dates[k0], ids[:10]] for k0, ids in v] for f, v in picks.items()}}
+    tracks_out = {"months": mes_dates, "pre": {f: [None if not np.isfinite(x) else round(float(x), 6) for x in v] for f, v in tr_pre.items()},
+                  "after": {f: [None if not np.isfinite(x) else round(float(x), 6) for x in v] for f, v in tr_at.items()},
+                  "bench_pre": [None if not np.isfinite(x) else round(float(x), 6) for x in bench_pre]}
+    (OUT / ("tracks.json")).write_text(json.dumps(tracks_out))
+    tax_summary = {"rates": {"short_term": TAX_ST, "long_term": TAX_LT, "salary_offset_usd": TAX_OFFSET, "wash_sale_days": 30},
+                   "taxes_paid_all_bots": float(B.tx_paid[:n].sum()), "losses_harvested_all_bots": float(B.tx_harv[:n].sum()),
+                   "wash_sale_disallowed_all_bots": float(B.tx_wash[:n].sum()),
+                   "bots_with_wash_sales": int((B.tx_wash[:n] > 0).sum()),
+                   "median_life_cagr_pre": float(np.median(life["cagr"])), "median_life_cagr_after": float(np.median(life_at["cagr"]))}
+    summary["tax"] = tax_summary
+    summary["ranking"] = ranking
     sp_bm = benchmark(m, mes, {"VFINX": 1.0})
     y_all = (len(mes) - 1) / 12
     summary["benchmarks"] = {"sp500_cagr_full": float((sp_bm[-1] / sp_bm[0]) ** (1 / y_all) - 1),

@@ -3,10 +3,10 @@ categories:
   - "[[Evolution]]"
 species: "Portfolio optimization"
 simulated: true
-bots_ever: 405
-alive: 369
-survival_rate: 0.911
-median_cagr: 0.0123
+bots_ever: 339
+alive: 310
+survival_rate: 0.914
+median_cagr: 0.0145
 elite: 0
 tags:
   - "evolution"
@@ -19,19 +19,25 @@ Risk parity, minimum variance or a shrunk mean-variance tilt toward momentum, ov
 
 | Bots ever | Alive | Dead | Survival | Elite | Median annual return | Median Sharpe | Median worst fall |
 |---|---|---|---|---|---|---|---|
-| 405 | 369 | 36 | 91% | 0 | +1.2% | -0.21 | -25.6% |
+| 339 | 310 | 29 | 91% | 0 | +1.5% | -0.16 | -24.6% |
 
 ## Market regimes (average monthly return of its living bots)
 
-Best: Falling rates +0.34%, Bull market +0.31%, Technology bubble +0.24% · Worst: Recession -0.63%, Liquidity crisis -1.28%, Market crash -3.26%
+Best: Falling rates +0.36%, Bull market +0.31%, Technology bubble +0.26% · Worst: Recession -0.63%, Liquidity crisis -1.28%, Market crash -3.26%
+
+## After tax
+
+Median annual return after tax **+0.1%** (before tax +1.5%); bots alive 4+ years, closed out and taxed at the end: +0.3%. Median tax paid $53,277, losses realised $49,924, losses disallowed by the wash-sale rule $0 (per bot, over its life, on $100,000 to start). Rates: 29% short-term, 20% long-term, $3,000 a year of net losses against salary.
+
+Walk-forward family rank: **10 of 34** before tax (Sharpe 0.47, +5.2% a year, worst fall -21.1%), **16 of 34** after tax (Sharpe 0.17, +3.0% a year). See [[11 - Family Ranking]].
 
 ## Best bots
 
-- BOT-09915 (in the database)
-- BOT-09949 (in the database)
-- BOT-09645 (in the database)
-- BOT-09825 (in the database)
-- BOT-09965 (in the database)
+- BOT-07899 (in the database)
+- BOT-08151 (in the database)
+- BOT-07937 (in the database)
+- BOT-07961 (in the database)
+- BOT-07893 (in the database)
 
 ## Related
 

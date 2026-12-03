@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Evolution]]"
-updated: "2026-12-02"
+updated: "2026-12-03"
 tags:
   - "evolution"
   - "dashboard"
@@ -13,28 +13,28 @@ Simulated money only, 1995-01-03 to 2026-12-01, real daily prices of 33 assets. 
 
 | Measure | Value |
 |---|---|
-| Bots ever created | 16,391 |
+| Bots ever created | 16,313 |
 | Initial population | 10,000 |
-| Alive now | 13,619 |
-| Dead (bankrupt + eliminated) | 2,772 (0 + 2,772) |
-| Survival rate | 83% |
-| Births per year / deaths per year | 201 / 87 |
+| Alive now | 13,458 |
+| Dead (bankrupt + eliminated) | 2,855 (0 + 2,855) |
+| Survival rate | 82% |
+| Births per year / deaths per year | 198 / 90 |
 | Generations completed | 10 |
-| Species simulated / not simulated | 27 / 3 |
-| Capital held by living bots | $8,495,647,036 |
-| Bot-days simulated | 114,785,270 |
+| Species simulated / not simulated | 33 / 3 |
+| Capital held by living bots | $8,172,959,843 |
+| Bot-days simulated | 114,497,849 |
 
 ## Survival categories
 
 | Category | Colour | Bots |
 |---|---|---|
 | Elite | gold | 0 |
-| Thriving | green | 11,573 |
-| Stable | green | 1,099 |
-| Struggling | yellow | 752 |
-| Critical | orange | 195 |
+| Thriving | green | 11,355 |
+| Stable | green | 1,080 |
+| Struggling | yellow | 837 |
+| Critical | orange | 186 |
 | Bankrupt | red | 0 |
-| Eliminated | gray | 2,772 |
+| Eliminated | gray | 2,855 |
 
 ## Population over time
 
@@ -42,62 +42,62 @@ Simulated money only, 1995-01-03 to 2026-12-01, real daily prices of 33 assets. 
 |---|---|---|---|
 | 1995-01-31 | 10,000 | 0 | 10,000 |
 | 1997-01-31 | 13,000 | 0 | 13,000 |
-| 1999-01-29 | 15,000 | 19 | 15,019 |
-| 2001-01-31 | 15,000 | 147 | 15,147 |
-| 2003-01-31 | 15,000 | 213 | 15,213 |
-| 2005-01-31 | 15,000 | 355 | 15,355 |
-| 2007-01-31 | 15,000 | 488 | 15,488 |
-| 2009-01-30 | 15,000 | 574 | 15,574 |
-| 2011-01-31 | 15,000 | 787 | 15,787 |
-| 2013-01-31 | 15,000 | 1,028 | 16,028 |
-| 2015-01-30 | 15,000 | 1,391 | 16,391 |
-| 2017-01-31 | 14,735 | 1,656 | 16,391 |
-| 2019-01-31 | 14,369 | 2,022 | 16,391 |
-| 2021-01-29 | 14,080 | 2,311 | 16,391 |
-| 2023-01-31 | 13,857 | 2,534 | 16,391 |
-| 2025-01-31 | 13,619 | 2,772 | 16,391 |
+| 1999-01-29 | 15,000 | 9 | 15,009 |
+| 2001-01-31 | 15,000 | 106 | 15,106 |
+| 2003-01-31 | 15,000 | 193 | 15,193 |
+| 2005-01-31 | 15,000 | 319 | 15,319 |
+| 2007-01-31 | 15,000 | 419 | 15,419 |
+| 2009-01-30 | 15,000 | 508 | 15,508 |
+| 2011-01-31 | 15,000 | 776 | 15,776 |
+| 2013-01-31 | 15,000 | 982 | 15,982 |
+| 2015-01-30 | 15,000 | 1,313 | 16,313 |
+| 2017-01-31 | 14,688 | 1,625 | 16,313 |
+| 2019-01-31 | 14,259 | 2,054 | 16,313 |
+| 2021-01-29 | 13,944 | 2,369 | 16,313 |
+| 2023-01-31 | 13,732 | 2,581 | 16,313 |
+| 2025-01-31 | 13,458 | 2,855 | 16,313 |
 
-**Most profitable species** (median annual return): [[Semiconductor specialists]], [[Technology specialists]], [[Growth investors]], [[Momentum traders]], [[Multi-factor investors]]
-**Most resilient species** (survival rate): [[Dividend investors]], [[Technology specialists]], [[Defensive investors]], [[Momentum traders]], [[Growth investors]]
+**Most profitable species** (median annual return): [[Semiconductor specialists]], [[Growth investors]], [[Technology specialists]], [[Momentum traders]], [[Live long-term rule (CORE) on proxy funds]]
+**Most resilient species** (survival rate): [[Dividend investors]], [[Long-term compounders]], [[Growth investors]], [[Defensive investors]], [[Technology specialists]]
 
 ## Best bots (living, 4+ years, by survival score)
 
 | Bot | Species | Annual return | Sharpe | Worst fall | Score |
 |---|---|---|---|---|---|
-| [[BOT-15504]] | Momentum traders | +16.6% | 0.92 | -20.4% | 0.999 |
-| [[BOT-15548]] | Multi-factor investors | +13.8% | 0.85 | -20.4% | 0.994 |
-| [[BOT-00816]] | Momentum traders | +17.3% | 0.82 | -31.6% | 0.993 |
-| [[BOT-01064]] | Momentum traders | +12.4% | 0.79 | -24.1% | 0.992 |
-| [[BOT-01449]] | Quantitative traders | +11.2% | 0.83 | -19.8% | 0.992 |
-| [[BOT-01108]] | Momentum traders | +12.6% | 0.75 | -17.3% | 0.992 |
-| [[BOT-00636]] | Growth investors | +16.6% | 0.83 | -24.8% | 0.991 |
-| [[BOT-01000]] | Momentum traders | +12.7% | 0.81 | -20.8% | 0.990 |
-| [[BOT-00496]] | Growth investors | +12.5% | 0.79 | -23.6% | 0.990 |
-| [[BOT-15915]] | Long-term compounders | +13.8% | 0.75 | -29.4% | 0.990 |
-| [[BOT-01481]] | Quantitative traders | +13.0% | 0.79 | -19.9% | 0.989 |
-| [[BOT-00877]] | Momentum traders | +11.0% | 0.78 | -17.0% | 0.989 |
-| [[BOT-15863]] | Momentum traders | +10.8% | 0.84 | -15.1% | 0.988 |
-| [[BOT-02295]] | Macroeconomic traders | +12.1% | 0.83 | -31.0% | 0.988 |
-| [[BOT-00918]] | Momentum traders | +11.3% | 0.76 | -22.3% | 0.988 |
+| [[BOT-00357]] | Growth investors | +16.3% | 0.88 | -23.9% | 0.999 |
+| [[BOT-10420]] | Momentum traders | +13.2% | 0.86 | -21.1% | 0.997 |
+| [[BOT-00784]] | Momentum traders | +14.7% | 0.94 | -27.6% | 0.997 |
+| [[BOT-00403]] | Growth investors | +14.2% | 0.87 | -25.7% | 0.996 |
+| [[BOT-15126]] | Momentum traders | +13.5% | 0.79 | -24.3% | 0.995 |
+| [[BOT-00635]] | Momentum traders | +11.3% | 0.83 | -20.1% | 0.994 |
+| [[BOT-00653]] | Momentum traders | +16.1% | 0.74 | -26.4% | 0.992 |
+| [[BOT-15804]] | Momentum traders | +11.4% | 0.79 | -14.7% | 0.992 |
+| [[BOT-00916]] | Quantitative traders | +11.5% | 0.83 | -24.5% | 0.991 |
+| [[BOT-07277]] | Technical analysts | +11.4% | 0.85 | -15.6% | 0.991 |
+| [[BOT-15860]] | Multi-factor investors | +11.6% | 0.76 | -22.1% | 0.990 |
+| [[BOT-10524]] | Momentum traders | +13.3% | 0.73 | -23.8% | 0.989 |
+| [[BOT-09906]] | Live long-term rule (CORE) on proxy funds | +9.7% | 0.81 | -11.4% | 0.989 |
+| [[BOT-15803]] | Momentum traders | +9.8% | 0.79 | -11.6% | 0.988 |
+| [[BOT-10406]] | Growth investors | +13.0% | 0.79 | -28.0% | 0.988 |
 
 ## Worst bots
 
 | Bot | Species | Annual return | Worst fall | Status |
 |---|---|---|---|---|
-| [[BOT-15018]] | Volatility traders | -4.9% | -52.1% | Eliminated |
-| [[BOT-08433]] | Machine learning traders | -6.0% | -65.4% | Eliminated |
-| [[BOT-05801]] | Commodity traders | -15.7% | -64.0% | Eliminated |
-| [[BOT-05639]] | Commodity traders | -12.7% | -55.9% | Eliminated |
-| [[BOT-08481]] | Machine learning traders | -5.9% | -53.0% | Eliminated |
-| [[BOT-05671]] | Commodity traders | -20.2% | -75.9% | Eliminated |
-| [[BOT-08250]] | Machine learning traders | -6.3% | -60.3% | Eliminated |
-| [[BOT-08380]] | Machine learning traders | -17.7% | -79.7% | Eliminated |
-| [[BOT-13475]] | Quantitative traders | -9.7% | -68.4% | Eliminated |
-| [[BOT-08244]] | Machine learning traders | -7.4% | -73.0% | Eliminated |
+| [[BOT-06803]] | Machine learning traders | -6.6% | -56.7% | Eliminated |
+| [[BOT-14702]] | Hybrids | -13.2% | -77.2% | Eliminated |
+| [[BOT-06892]] | Machine learning traders | -11.2% | -65.1% | Eliminated |
+| [[BOT-10604]] | Quantitative traders | -3.1% | -54.6% | Eliminated |
+| [[BOT-04825]] | Commodity traders | -15.3% | -63.1% | Eliminated |
+| [[BOT-13194]] | Momentum traders | -3.2% | -53.6% | Eliminated |
+| [[BOT-04678]] | Commodity traders | -10.6% | -50.3% | Eliminated |
+| [[BOT-10869]] | Financial sector specialists | -2.5% | -51.3% | Eliminated |
+| [[BOT-06707]] | Machine learning traders | -15.5% | -80.5% | Eliminated |
+| [[BOT-04847]] | Commodity traders | -11.5% | -52.0% | Eliminated |
 
 ## Computing
 
-Simulation 478 s and analysis 18 s on 2 CPU cores; database 8.4 MB; 0 language-model calls; API cost $0.
+Simulation 633 s and analysis 19 s on 2 CPU cores; database 8.6 MB; 0 language-model calls; API cost $0.
 
 ## Dashboards
 
@@ -111,3 +111,5 @@ Simulation 478 s and analysis 18 s on 2 CPU cores; database 8.4 MB; 0 language-m
 - [[08 - Graveyard]]
 - [[09 - Hierarchy]]
 - [[10 - Robustness]]
+- [[11 - Family Ranking]]
+- [[12 - Day-Trading Ecosystem]]

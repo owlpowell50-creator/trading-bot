@@ -1,0 +1,2990 @@
+{
+ "generated": "2026-12-03",
+ "totals": {
+  "bots_ever": 46673,
+  "alive": 17788,
+  "deaths": {
+   "pdt": 1,
+   "drawdown": 8179,
+   "kill switch": 8810,
+   "eliminated": 11895
+  },
+  "sessions": 2745,
+  "from": "2016-01-04",
+  "to": "2026-12-02",
+  "freeze": "2022-12-30",
+  "symbols": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "AAPL",
+   "MSFT",
+   "NVDA",
+   "AMZN",
+   "META",
+   "GOOGL",
+   "TSLA",
+   "AMD",
+   "AVGO",
+   "NFLX",
+   "JPM",
+   "BAC",
+   "XOM",
+   "COST",
+   "WMT",
+   "LLY",
+   "UNH",
+   "V",
+   "MA",
+   "ORCL",
+   "CRM",
+   "ADBE",
+   "INTC",
+   "MU",
+   "QCOM",
+   "PLTR",
+   "UBER",
+   "DIS",
+   "BA",
+   "CAT"
+  ],
+  "genotypes": 160,
+  "families": 11,
+  "counts_add_up": true
+ },
+ "families": [
+  {
+   "family": "ORB",
+   "title": "Opening-range breakout, one symbol",
+   "ever": 4995,
+   "alive": 1836,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 1138,
+    "kill switch": 902,
+    "eliminated": 1119
+   },
+   "median_cagr": -0.03617367988372444,
+   "median_cagr_after_tax": -0.03522700532999068,
+   "median_trades_per_year": 224.0,
+   "median_taxes_paid": 1011.8422863249285,
+   "median_wash_disallowed_1099b": 1837160.2742540492,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.6580580580580581,
+   "share_with_loss_moved_to_next_year": 0.3105105105105105
+  },
+  {
+   "family": "ORB_PAIR",
+   "title": "ORB pair: SPY and QQQ break the same way (the live rule's family)",
+   "ever": 5524,
+   "alive": 3673,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 405,
+    "kill switch": 931,
+    "eliminated": 515
+   },
+   "median_cagr": 0.00928861231208078,
+   "median_cagr_after_tax": 0.006627353579909734,
+   "median_trades_per_year": 99.69482136188225,
+   "median_taxes_paid": 4620.368146782666,
+   "median_wash_disallowed_1099b": 120496.65839616141,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.527335264301231,
+   "share_with_loss_moved_to_next_year": 0.25995655322230266
+  },
+  {
+   "family": "SKILL_CORE",
+   "title": "Skill-pack core: 15-minute breakout, long only (the live skill pack's family)",
+   "ever": 4253,
+   "alive": 1931,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 735,
+    "kill switch": 784,
+    "eliminated": 803
+   },
+   "median_cagr": -0.025934710487016344,
+   "median_cagr_after_tax": -0.024005933071939822,
+   "median_trades_per_year": 158.47001620745542,
+   "median_taxes_paid": 1049.5513914263774,
+   "median_wash_disallowed_1099b": 1958827.1985415956,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.692687514695509,
+   "share_with_loss_moved_to_next_year": 0.34399247589936516
+  },
+  {
+   "family": "VWAP_REVERT",
+   "title": "VWAP reversion",
+   "ever": 6191,
+   "alive": 2975,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 746,
+    "kill switch": 1040,
+    "eliminated": 1430
+   },
+   "median_cagr": -0.020934628961509993,
+   "median_cagr_after_tax": -0.01664099946594433,
+   "median_trades_per_year": 66.30686406460296,
+   "median_taxes_paid": 723.6142284898491,
+   "median_wash_disallowed_1099b": 324790.13644840947,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.7144241641091907,
+   "share_with_loss_moved_to_next_year": 0.27346147633661766
+  },
+  {
+   "family": "VWAP_TREND",
+   "title": "VWAP trend",
+   "ever": 5837,
+   "alive": 2159,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 1443,
+    "kill switch": 996,
+    "eliminated": 1239
+   },
+   "median_cagr": -0.03649905443612339,
+   "median_cagr_after_tax": -0.03650348531963654,
+   "median_trades_per_year": 246.4,
+   "median_taxes_paid": 1375.7179406226633,
+   "median_wash_disallowed_1099b": 2432088.8545879633,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.717663183142025,
+   "share_with_loss_moved_to_next_year": 0.32876477642624635
+  },
+  {
+   "family": "RSI",
+   "title": "RSI (intraday)",
+   "ever": 3196,
+   "alive": 783,
+   "deaths": {
+    "pdt": 1,
+    "drawdown": 614,
+    "kill switch": 668,
+    "eliminated": 1130
+   },
+   "median_cagr": -0.0601915301574511,
+   "median_cagr_after_tax": -0.054354713221383244,
+   "median_trades_per_year": 140.03529403465205,
+   "median_taxes_paid": 0.0,
+   "median_wash_disallowed_1099b": 310119.1955241585,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.7118272841051314,
+   "share_with_loss_moved_to_next_year": 0.25062578222778475
+  },
+  {
+   "family": "STOCHASTIC",
+   "title": "Stochastic (intraday)",
+   "ever": 2280,
+   "alive": 139,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 563,
+    "kill switch": 608,
+    "eliminated": 970
+   },
+   "median_cagr": -0.12870600147410216,
+   "median_cagr_after_tax": -0.12227257513030787,
+   "median_trades_per_year": 252.0,
+   "median_taxes_paid": 0.0,
+   "median_wash_disallowed_1099b": 1230386.2702442894,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.6714912280701755,
+   "share_with_loss_moved_to_next_year": 0.1482456140350877
+  },
+  {
+   "family": "MACD",
+   "title": "MACD (intraday)",
+   "ever": 2165,
+   "alive": 127,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 565,
+    "kill switch": 560,
+    "eliminated": 913
+   },
+   "median_cagr": -0.13898084843295427,
+   "median_cagr_after_tax": -0.13265921812473858,
+   "median_trades_per_year": 248.14678899082568,
+   "median_taxes_paid": 0.0,
+   "median_wash_disallowed_1099b": 1787767.7184362249,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.7006928406466513,
+   "share_with_loss_moved_to_next_year": 0.1741339491916859
+  },
+  {
+   "family": "GAP",
+   "title": "Opening gap: fade or go",
+   "ever": 7650,
+   "alive": 3336,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 1454,
+    "kill switch": 1259,
+    "eliminated": 1601
+   },
+   "median_cagr": -0.02434326691937122,
+   "median_cagr_after_tax": -0.021987016995431874,
+   "median_trades_per_year": 91.02554744525548,
+   "median_taxes_paid": 1498.5828296557684,
+   "median_wash_disallowed_1099b": 622345.1779120001,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.7619607843137255,
+   "share_with_loss_moved_to_next_year": 0.3456209150326797
+  },
+  {
+   "family": "INTRADAY_MOMENTUM",
+   "title": "Intraday momentum (first half hour)",
+   "ever": 2087,
+   "alive": 333,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 168,
+    "kill switch": 476,
+    "eliminated": 1110
+   },
+   "median_cagr": -0.06759702790113842,
+   "median_cagr_after_tax": -0.06067871660866608,
+   "median_trades_per_year": 250.30872483221475,
+   "median_taxes_paid": 0.0,
+   "median_wash_disallowed_1099b": 1018165.4083123958,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.7163392429324389,
+   "share_with_loss_moved_to_next_year": 0.1763296597987542
+  },
+  {
+   "family": "RANDOM",
+   "title": "Random entries (control group)",
+   "ever": 2495,
+   "alive": 496,
+   "deaths": {
+    "pdt": 0,
+    "drawdown": 348,
+    "kill switch": 586,
+    "eliminated": 1065
+   },
+   "median_cagr": -0.059970674775474686,
+   "median_cagr_after_tax": -0.05472118401134329,
+   "median_trades_per_year": 251.16900247320694,
+   "median_taxes_paid": 20.807005943816904,
+   "median_wash_disallowed_1099b": 1077166.4737721032,
+   "median_loss_moved_to_next_year": 0.0,
+   "share_with_wash_sales": 0.6460921843687375,
+   "share_with_loss_moved_to_next_year": 0.27294589178356715
+  }
+ ],
+ "genes": {
+  "wash habit": {
+   "none": {
+    "bots": 20707,
+    "alive": 6107,
+    "median_cagr": -0.05502797802004655,
+    "median_cagr_after_tax": -0.05585215332758586,
+    "median_loss_moved_to_next_year": 15861.535187049229,
+    "median_taxes_paid": 1186.7581665970565
+   },
+   "december": {
+    "bots": 12265,
+    "alive": 4156,
+    "median_cagr": -0.04659468593222571,
+    "median_cagr_after_tax": -0.040278446474149465,
+    "median_loss_moved_to_next_year": 0.0,
+    "median_taxes_paid": 0.0
+   },
+   "always": {
+    "bots": 13701,
+    "alive": 7525,
+    "median_cagr": -0.01067146291950749,
+    "median_cagr_after_tax": -0.00782964275510456,
+    "median_loss_moved_to_next_year": 0.0,
+    "median_taxes_paid": 687.1941469247565
+   }
+  },
+  "kill switch": {
+   "none": {
+    "bots": 20245,
+    "alive": 9269,
+    "median_cagr": -0.03638357894084926,
+    "median_cagr_after_tax": -0.03358959322419147,
+    "median_loss_moved_to_next_year": 0.0,
+    "median_taxes_paid": 1163.2970829401788
+   },
+   "pause": {
+    "bots": 16109,
+    "alive": 7825,
+    "median_cagr": -0.03484905798562482,
+    "median_cagr_after_tax": -0.03205317230204585,
+    "median_loss_moved_to_next_year": 0.0,
+    "median_taxes_paid": 1387.6940400617832
+   },
+   "live": {
+    "bots": 10319,
+    "alive": 694,
+    "median_cagr": -0.015948246281408673,
+    "median_cagr_after_tax": -0.013162716844699052,
+    "median_loss_moved_to_next_year": 0.0,
+    "median_taxes_paid": 0.0
+   }
+  },
+  "leverage": {
+   "0.5x": {
+    "bots": 10515,
+    "alive": 5049,
+    "median_cagr": -0.013139858170336138
+   },
+   "1x": {
+    "bots": 11440,
+    "alive": 5214,
+    "median_cagr": -0.02171914627655036
+   },
+   "2x": {
+    "bots": 12380,
+    "alive": 4672,
+    "median_cagr": -0.0415987667558847
+   },
+   "4x": {
+    "bots": 12338,
+    "alive": 2853,
+    "median_cagr": -0.09605405928079402
+   }
+  }
+ },
+ "control_group": {
+  "random_bots": 2495,
+  "random_alive": 496,
+  "random_survival": 0.19879759519038076,
+  "others_survival": 0.391416542170311,
+  "random_best_cagr": 0.09802600459158683,
+  "random_median_cagr": -0.059970674775474686
+ },
+ "tax": {
+  "rates": {
+   "short_term": 0.29,
+   "salary_offset_usd": 3000.0,
+   "wash_sale_sessions": 21
+  },
+  "taxes_paid_all_bots": 196382713.31460673,
+  "salary_offset_refunds_all_bots": 89627174.68412131,
+  "wash_sale_disallowed_all_bots_1099b": 237103148898.65518,
+  "losses_moved_to_next_year_all_bots": 1147171723.6361728,
+  "bots_with_wash_sales": 32017,
+  "note": "1099-B style totals count a loss again each time a chain of wash sales carries it forward; 'moved to next year' is the part that changes the tax year, which is what costs money",
+  "median_cagr_pre": -0.030129141886484856,
+  "median_cagr_after": -0.026758245057726393
+ },
+ "ranking": {
+  "pre_tax": {
+   "rule": "Rank families by the Sharpe ratio of their walk-forward (out-of-sample) monthly returns over the whole test. A family qualifies only if it beat cash and its worst fall was smaller than 50%. The top three qualifiers are the picks. Ties and near-ties are reported, not broken by looking at the sealed period.",
+   "families_tried": 11,
+   "rows": [
+    {
+     "family": "ORB_PAIR",
+     "title": "ORB pair: SPY and QQQ break the same way (the live rule's family)",
+     "months": 120,
+     "cagr": 0.04281790677086206,
+     "vol": 0.10907233882746463,
+     "sharpe": 0.21807054559986616,
+     "maxdd": -0.3584593764753433,
+     "win_months": 0.48333333333333334,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.09909481573118147,
+     "t_vs_bench": -1.6436568513181034,
+     "p_vs_bench": 0.9498764482409431,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.015113454084884848,
+      "vol": 0.10127464415859179,
+      "sharpe": -0.21915872067686162,
+      "maxdd": -0.3584593764753433,
+      "win_months": 0.375,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.13177578370910548,
+      "t_vs_bench": -1.697586048451733,
+      "p_vs_bench": 0.9552070410754745,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.13616627252897873,
+      "vol": 0.11642554978104024,
+      "sharpe": 0.7920222238857034,
+      "maxdd": -0.08488213882815532,
+      "win_months": 0.6458333333333334,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.050073363764295456,
+      "t_vs_bench": -0.520124920644778,
+      "p_vs_bench": 0.6985117449483915,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.17533695464486693,
+     "rank": 1,
+     "picked": true
+    },
+    {
+     "family": "ORB",
+     "title": "Opening-range breakout, one symbol",
+     "months": 120,
+     "cagr": 0.03950830334894451,
+     "vol": 0.15094352850065165,
+     "sharpe": 0.16827533756460394,
+     "maxdd": -0.2652526437093382,
+     "win_months": 0.475,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.09722961222740584,
+     "t_vs_bench": -1.4930767464321553,
+     "p_vs_bench": 0.932291450661221,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": 0.04093051807140524,
+      "vol": 0.17094035455720033,
+      "sharpe": 0.2453184768927043,
+      "maxdd": -0.21313298708873152,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.0676923841959103,
+      "t_vs_bench": -0.7346084150244611,
+      "p_vs_bench": 0.7687109942021086,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.0373786238607563,
+      "vol": 0.11635941807758866,
+      "sharpe": 0.005685293374026763,
+      "maxdd": -0.20272377276925468,
+      "win_months": 0.5,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.1415354542746492,
+      "t_vs_bench": -1.6308152117603583,
+      "p_vs_bench": 0.9485353416545022,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.13777275051826116,
+     "rank": 2,
+     "picked": true
+    },
+    {
+     "family": "GAP",
+     "title": "Opening gap: fade or go",
+     "months": 120,
+     "cagr": 0.014643014117708741,
+     "vol": 0.09903984300053412,
+     "sharpe": -0.049414511181628706,
+     "maxdd": -0.22253422154684577,
+     "win_months": 0.4,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.12761727649838014,
+     "t_vs_bench": -2.199764650887399,
+     "p_vs_bench": 0.9860882014108587,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": 0.06519826105952098,
+      "vol": 0.12146598434039436,
+      "sharpe": 0.48026149229641685,
+      "maxdd": -0.17612694892752911,
+      "win_months": 0.4722222222222222,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.05119622789761952,
+      "t_vs_bench": -0.5916886470154828,
+      "p_vs_bench": 0.7229704498585307,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.05672678873135706,
+      "vol": 0.041390386373382555,
+      "sharpe": -2.414974073316104,
+      "maxdd": -0.20858111899495346,
+      "win_months": 0.2916666666666667,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.24224884939952107,
+      "t_vs_bench": -3.8924574710017694,
+      "p_vs_bench": 0.999950383050322,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.03766459415608808,
+     "rank": 3,
+     "picked": false
+    },
+    {
+     "family": "RSI",
+     "title": "RSI (intraday)",
+     "months": 120,
+     "cagr": 0.010778890903087923,
+     "vol": 0.06757447508998046,
+     "sharpe": -0.1677327573448463,
+     "maxdd": -0.20868641479607575,
+     "win_months": 0.48333333333333334,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.13390735998489336,
+     "t_vs_bench": -2.4545983758394967,
+     "p_vs_bench": 0.992947896640321,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.014855913715350555,
+      "vol": 0.06281152975410241,
+      "sharpe": -0.39673566434620805,
+      "maxdd": -0.20868641479607575,
+      "win_months": 0.5138888888888888,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.13458746402075963,
+      "t_vs_bench": -1.810457512564347,
+      "p_vs_bench": 0.9648875662903751,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.05048722874922551,
+      "vol": 0.07339109499843872,
+      "sharpe": 0.12745937897425877,
+      "maxdd": -0.07720344420474934,
+      "win_months": 0.4375,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.13288720393109393,
+      "t_vs_bench": -1.672131391508112,
+      "p_vs_bench": 0.952750792140616,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.015686580419708662,
+     "rank": 4,
+     "picked": false
+    },
+    {
+     "family": "VWAP_REVERT",
+     "title": "VWAP reversion",
+     "months": 120,
+     "cagr": 0.00473727431575055,
+     "vol": 0.05648299778704399,
+     "sharpe": -0.3204572748647043,
+     "maxdd": -0.1459218538335899,
+     "win_months": 0.4583333333333333,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.14058098601256694,
+     "t_vs_bench": -2.7347850399967832,
+     "p_vs_bench": 0.996878948755352,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.015108042990802928,
+      "vol": 0.04559121134012461,
+      "sharpe": -0.5757816675506713,
+      "maxdd": -0.1459218538335899,
+      "win_months": 0.3888888888888889,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.13578130186431406,
+      "t_vs_bench": -1.8411123321422858,
+      "p_vs_bench": 0.9671974505791113,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.03525753315759661,
+      "vol": 0.06930811707320585,
+      "sharpe": -0.08076924487969375,
+      "maxdd": -0.0789967982103843,
+      "win_months": 0.5625,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.1477805122349462,
+      "t_vs_bench": -2.227936552027021,
+      "p_vs_bench": 0.9870576268529025,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.00422656058003118,
+     "rank": 5,
+     "picked": false
+    },
+    {
+     "family": "VWAP_TREND",
+     "title": "VWAP trend",
+     "months": 120,
+     "cagr": -0.03396424985825297,
+     "vol": 0.12771670516402772,
+     "sharpe": -0.396068956600298,
+     "maxdd": -0.4647063413503161,
+     "win_months": 0.43333333333333335,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.17337932990806634,
+     "t_vs_bench": -3.4307655186446087,
+     "p_vs_bench": 0.9996990596910484,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.02905174824970025,
+      "vol": 0.15528541928876388,
+      "sharpe": -0.19044883065379056,
+      "maxdd": -0.4647063413503161,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.1392477358964913,
+      "t_vs_bench": -1.9702703897582738,
+      "p_vs_bench": 0.9755963049512825,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.04128643894505413,
+      "vol": 0.0696253535666251,
+      "sharpe": -1.1794283490974777,
+      "maxdd": -0.2150455356935157,
+      "win_months": 0.3958333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.22457672092542885,
+      "t_vs_bench": -3.256841632717333,
+      "p_vs_bench": 0.9994367036549641,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.0020484223069245355,
+     "rank": 6,
+     "picked": false
+    },
+    {
+     "family": "SKILL_CORE",
+     "title": "Skill-pack core: 15-minute breakout, long only (the live skill pack's family)",
+     "months": 120,
+     "cagr": -0.05608610570381778,
+     "vol": 0.12291937645577106,
+     "sharpe": -0.6073079204467875,
+     "maxdd": -0.5420184693965517,
+     "win_months": 0.4,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.19707649027888363,
+     "t_vs_bench": -3.7621090038694844,
+     "p_vs_bench": 0.9999157567089756,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.08328401527688001,
+      "vol": 0.15272404903898368,
+      "sharpe": -0.5721621746160845,
+      "maxdd": -0.5171938531730353,
+      "win_months": 0.3611111111111111,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.1969143083148524,
+      "t_vs_bench": -2.5478743816691045,
+      "p_vs_bench": 0.9945809254940918,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.013768792284316045,
+      "vol": 0.05308899460473832,
+      "sharpe": -1.0389639952576233,
+      "maxdd": -0.11926516930842668,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.1973197632249305,
+      "t_vs_bench": -3.186269983912877,
+      "p_vs_bench": 0.9992793998156921,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 0.0002092865098695107,
+     "rank": 7,
+     "picked": false
+    },
+    {
+     "family": "STOCHASTIC",
+     "title": "Stochastic (intraday)",
+     "months": 120,
+     "cagr": -0.05445133674364777,
+     "vol": 0.058402478782996384,
+     "sharpe": -1.3522065677570623,
+     "maxdd": -0.4430292502252441,
+     "win_months": 0.35833333333333334,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.20105457532772109,
+     "t_vs_bench": -3.904521929223165,
+     "p_vs_bench": 0.9999527940842536,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.06628647990192438,
+      "vol": 0.061833176455516184,
+      "sharpe": -1.2736044944410803,
+      "maxdd": -0.34831375803010955,
+      "win_months": 0.375,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.18809649334112782,
+      "t_vs_bench": -2.6283651447628738,
+      "p_vs_bench": 0.9957101817057464,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.03641675144830614,
+      "vol": 0.053025567105249895,
+      "sharpe": -1.4857214903281553,
+      "maxdd": -0.1659021999661079,
+      "win_months": 0.3333333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.22049169830761106,
+      "t_vs_bench": -3.067968854714639,
+      "p_vs_bench": 0.9989224046052161,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 4.620048066339422e-09,
+     "rank": 8,
+     "picked": false
+    },
+    {
+     "family": "MACD",
+     "title": "MACD (intraday)",
+     "months": 120,
+     "cagr": -0.06566528862428245,
+     "vol": 0.05260719037107541,
+     "sharpe": -1.7402928181677226,
+     "maxdd": -0.4847500748772089,
+     "win_months": 0.325,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.21324381199775813,
+     "t_vs_bench": -4.20865595336168,
+     "p_vs_bench": 0.9999871552902897,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.07784078708026831,
+      "vol": 0.06444143331463735,
+      "sharpe": -1.4202332438181422,
+      "maxdd": -0.39945845975812144,
+      "win_months": 0.3611111111111111,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.20031050997081212,
+      "t_vs_bench": -2.7194563399692484,
+      "p_vs_bench": 0.9967305336627328,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.04709996097133751,
+      "vol": 0.026174647485681442,
+      "sharpe": -3.4120640816164016,
+      "maxdd": -0.16302939958298623,
+      "win_months": 0.2708333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.23264376503817713,
+      "t_vs_bench": -3.7050689292344434,
+      "p_vs_bench": 0.9998943333727063,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 4.94815299845186e-12,
+     "rank": 9,
+     "picked": false
+    },
+    {
+     "family": "RANDOM",
+     "title": "Random entries (control group)",
+     "months": 120,
+     "cagr": -0.025738913159713994,
+     "vol": 0.027569106699312108,
+     "sharpe": -1.7624081669930072,
+     "maxdd": -0.2273751895247782,
+     "win_months": 0.325,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.17255856703120503,
+     "t_vs_bench": -3.5924262452415396,
+     "p_vs_bench": 0.9998361933021755,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.01910274220476027,
+      "vol": 0.02987187346546183,
+      "sharpe": -1.0404792876467264,
+      "maxdd": -0.11858444426673076,
+      "win_months": 0.3194444444444444,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.14042336439113978,
+      "t_vs_bench": -2.029527952928455,
+      "p_vs_bench": 0.9787977275857964,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.03560908382435646,
+      "vol": 0.023695627425213934,
+      "sharpe": -3.232093286916873,
+      "maxdd": -0.1518676978454372,
+      "win_months": 0.3333333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.22076137099130294,
+      "t_vs_bench": -3.641950840571352,
+      "p_vs_bench": 0.9998647101242097,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 3.2922553572234392e-12,
+     "rank": 10,
+     "picked": false
+    },
+    {
+     "family": "INTRADAY_MOMENTUM",
+     "title": "Intraday momentum (first half hour)",
+     "months": 120,
+     "cagr": -0.0336190054654526,
+     "vol": 0.030489604335239062,
+     "sharpe": -1.8846814666034408,
+     "maxdd": -0.2958396311028869,
+     "win_months": 0.36666666666666664,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.18057223417387053,
+     "t_vs_bench": -3.7743047670282333,
+     "p_vs_bench": 0.9999197727459483,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.04112913610576252,
+      "vol": 0.03661671768047953,
+      "sharpe": -1.4342725035641306,
+      "maxdd": -0.23332540720980222,
+      "win_months": 0.3888888888888889,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.16285091905357707,
+      "t_vs_bench": -2.384864399820096,
+      "p_vs_bench": 0.991457291153186,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.02224337567645407,
+      "vol": 0.017605583796453137,
+      "sharpe": -3.7229266445104616,
+      "maxdd": -0.09365547641630734,
+      "win_months": 0.3333333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.20715420685431066,
+      "t_vs_bench": -3.3182392454082787,
+      "p_vs_bench": 0.999547065710556,
+      "bench_cagr": 0.1926106084463124
+     },
+     "deflated_sharpe": 3.3689717682250375e-13,
+     "rank": 11,
+     "picked": false
+    }
+   ],
+   "picks": [
+    "ORB_PAIR",
+    "ORB"
+   ],
+   "reference": [
+    {
+     "family": "live_orb_pair",
+     "title": "Live ORB pair rule, exact replay (0.5% risk, 2x cap)",
+     "months": 120,
+     "cagr": 0.0784128061789906,
+     "vol": 0.0822041767682607,
+     "sharpe": 0.6687267949980079,
+     "maxdd": -0.07459289228167654,
+     "win_months": 0.5666666666666667,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.06784955138409371,
+     "t_vs_bench": -1.2085188741838286,
+     "p_vs_bench": 0.8865761298411332,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": 0.06453254830532762,
+      "vol": 0.07821421287932842,
+      "sharpe": 0.6867203928189567,
+      "maxdd": -0.07459289228167654,
+      "win_months": 0.5555555555555556,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.0558967827605194,
+      "t_vs_bench": -0.7420457591122163,
+      "p_vs_bench": 0.770970194233781,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.09957327105837721,
+      "vol": 0.08838204055377097,
+      "sharpe": 0.6405226545514928,
+      "maxdd": -0.07420951977303403,
+      "win_months": 0.5833333333333334,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.08577870431945514,
+      "t_vs_bench": -1.0192693484252342,
+      "p_vs_bench": 0.8459624442298941,
+      "bench_cagr": 0.1926106084463124
+     }
+    },
+    {
+     "family": "live_skill_core",
+     "title": "Live skill pack core, exact replay (no news or Monte Carlo filter)",
+     "months": 120,
+     "cagr": -0.15350974480137602,
+     "vol": 0.18733104431556669,
+     "sharpe": -0.9176990823640936,
+     "maxdd": -0.8452262656412302,
+     "win_months": 0.4083333333333333,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.29496738600784045,
+     "t_vs_bench": -4.642443503492559,
+     "p_vs_bench": 0.9999982784359842,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.1569664478770877,
+      "vol": 0.18866838861026142,
+      "sharpe": -0.8665903401919095,
+      "maxdd": -0.7058300925515408,
+      "win_months": 0.3888888888888889,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.2736900108753888,
+      "t_vs_bench": -3.056272093419991,
+      "p_vs_bench": 0.998879461092743,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.1482980965896471,
+      "vol": 0.18728270914080344,
+      "sharpe": -0.9857875182466234,
+      "maxdd": -0.4966874168413703,
+      "win_months": 0.4375,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.3268834487065181,
+      "t_vs_bench": -3.8139592443156203,
+      "p_vs_bench": 0.9999316209845066,
+      "bench_cagr": 0.1926106084463124
+     }
+    },
+    {
+     "family": "live_day_trader",
+     "title": "Live day trader as run: ORB pair + skill core in one account",
+     "months": 120,
+     "cagr": -0.08830937284893337,
+     "vol": 0.19584971367468368,
+     "sharpe": -0.49668256090214263,
+     "maxdd": -0.6837291985683207,
+     "win_months": 0.4083333333333333,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.2200641875207659,
+     "t_vs_bench": -3.3086463373283044,
+     "p_vs_bench": 0.9995312591113252,
+     "bench_cagr": 0.143782250004151,
+     "before": {
+      "months": 72,
+      "cagr": -0.10371829188653825,
+      "vol": 0.19371823205099362,
+      "sharpe": -0.5281833320399696,
+      "maxdd": -0.5867133294998403,
+      "win_months": 0.375,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.21229212842392514,
+      "t_vs_bench": -2.372989363785437,
+      "p_vs_bench": 0.9911776139892877,
+      "bench_cagr": 0.11234577321440664
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.06469786617691664,
+      "vol": 0.20082225763958544,
+      "sharpe": -0.4459562206674205,
+      "maxdd": -0.3996622242469413,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.231722276166027,
+      "t_vs_bench": -2.3334233944691847,
+      "p_vs_bench": 0.9901870326963511,
+      "bench_cagr": 0.1926106084463124
+     }
+    }
+   ]
+  },
+  "after_tax": {
+   "rule": "Rank families by the Sharpe ratio of their walk-forward (out-of-sample) monthly returns over the whole test. A family qualifies only if it beat cash and its worst fall was smaller than 50%. The top three qualifiers are the picks. Ties and near-ties are reported, not broken by looking at the sealed period.",
+   "families_tried": 11,
+   "rows": [
+    {
+     "family": "ORB_PAIR",
+     "title": "ORB pair: SPY and QQQ break the same way (the live rule's family)",
+     "months": 120,
+     "cagr": -0.0018377321882544484,
+     "vol": 0.11985475215900032,
+     "sharpe": -0.15945150718975878,
+     "maxdd": -0.4883418468356783,
+     "win_months": 0.45,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.1387051269854082,
+     "t_vs_bench": -2.2649404441851866,
+     "p_vs_bench": 0.9882418327760714,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.05397644765598919,
+      "vol": 0.11608597881667979,
+      "sharpe": -0.5236092253773217,
+      "maxdd": -0.4883418468356783,
+      "win_months": 0.3472222222222222,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.16687356263831402,
+      "t_vs_bench": -2.0921135863351785,
+      "p_vs_bench": 0.9817858219609048,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.08180740227035677,
+      "vol": 0.12283140368481506,
+      "sharpe": 0.35476741352482677,
+      "maxdd": -0.0848821388281561,
+      "win_months": 0.6041666666666666,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.09645247350604957,
+      "t_vs_bench": -1.0023662914124978,
+      "p_vs_bench": 0.8419166418791011,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 0.016744827444085897,
+     "rank": 1,
+     "picked": false
+    },
+    {
+     "family": "ORB",
+     "title": "Opening-range breakout, one symbol",
+     "months": 120,
+     "cagr": -0.02258612807941507,
+     "vol": 0.1454024432299854,
+     "sharpe": -0.2506106586720412,
+     "maxdd": -0.47464639439535794,
+     "win_months": 0.45,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.15619241684450288,
+     "t_vs_bench": -2.4591519718070214,
+     "p_vs_bench": 0.9930367174113293,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.03267399895800138,
+      "vol": 0.15292031904477435,
+      "sharpe": -0.21872221333528638,
+      "maxdd": -0.3283541257220405,
+      "win_months": 0.4444444444444444,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.13976194217408083,
+      "t_vs_bench": -1.6108447991706971,
+      "p_vs_bench": 0.94639322301379,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.0072567246216876935,
+      "vol": 0.13481919335381545,
+      "sharpe": -0.30334630980689475,
+      "maxdd": -0.2884326071430212,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.18083812885013592,
+      "t_vs_bench": -1.966580755554771,
+      "p_vs_bench": 0.9753842180547214,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 0.007896467780183603,
+     "rank": 2,
+     "picked": false
+    },
+    {
+     "family": "GAP",
+     "title": "Opening gap: fade or go",
+     "months": 120,
+     "cagr": -0.03664317795114724,
+     "vol": 0.124391144315995,
+     "sharpe": -0.43056665931396926,
+     "maxdd": -0.34121189674500774,
+     "win_months": 0.38333333333333336,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.1734935846503504,
+     "t_vs_bench": -2.79184258211963,
+     "p_vs_bench": 0.9973795576950186,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.017888243930217373,
+      "vol": 0.15520535717389622,
+      "sharpe": -0.11566876929770023,
+      "maxdd": -0.27126325604961565,
+      "win_months": 0.4444444444444444,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.12427840079642098,
+      "t_vs_bench": -1.3107221211219973,
+      "p_vs_bench": 0.9050241688881089,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.06410618214437447,
+      "vol": 0.05109892814770101,
+      "sharpe": -2.0977001229225154,
+      "maxdd": -0.23752361107773023,
+      "win_months": 0.2916666666666667,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.24731636043124444,
+      "t_vs_bench": -3.9707299936223066,
+      "p_vs_bench": 0.9999641736261866,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 0.0014481108575385426,
+     "rank": 3,
+     "picked": false
+    },
+    {
+     "family": "RSI",
+     "title": "RSI (intraday)",
+     "months": 120,
+     "cagr": -0.038901386954497075,
+     "vol": 0.08993652573610754,
+     "sharpe": -0.669667968487333,
+     "maxdd": -0.38674301352486695,
+     "win_months": 0.45,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.17942593791265155,
+     "t_vs_bench": -3.1232516209689636,
+     "p_vs_bench": 0.9991056761894959,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.07636020844321634,
+      "vol": 0.09545028152817003,
+      "sharpe": -0.9066241867199387,
+      "maxdd": -0.38674301352486695,
+      "win_months": 0.4861111111111111,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.19267664471526033,
+      "t_vs_bench": -2.396292560544498,
+      "p_vs_bench": 0.9917190674254097,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.020154440790304706,
+      "vol": 0.07894326516038178,
+      "sharpe": -0.25006675077728857,
+      "maxdd": -0.0772034442047489,
+      "win_months": 0.3958333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.1595498777087384,
+      "t_vs_bench": -2.0219550214140583,
+      "p_vs_bench": 0.9784095006237605,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 9.946777730374112e-05,
+     "rank": 4,
+     "picked": false
+    },
+    {
+     "family": "VWAP_TREND",
+     "title": "VWAP trend",
+     "months": 120,
+     "cagr": -0.08664412307225366,
+     "vol": 0.1391027708498447,
+     "sharpe": -0.7521833157910323,
+     "maxdd": -0.6198630990413948,
+     "win_months": 0.4166666666666667,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.22436913852129914,
+     "t_vs_bench": -4.299744658250898,
+     "p_vs_bench": 0.9999914502494808,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.10337633712951211,
+      "vol": 0.16775098420019813,
+      "sharpe": -0.6331193983620496,
+      "maxdd": -0.5837495386748975,
+      "win_months": 0.4444444444444444,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.21253694093373354,
+      "t_vs_bench": -2.872765811284776,
+      "p_vs_bench": 0.9979655219061273,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.06095852438956073,
+      "vol": 0.08012523809099834,
+      "sharpe": -1.2719791344996982,
+      "maxdd": -0.2799631865186155,
+      "win_months": 0.375,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.24211743490264748,
+      "t_vs_bench": -3.4867692410563436,
+      "p_vs_bench": 0.9997555535005312,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 3.544747847994412e-05,
+     "rank": 5,
+     "picked": false
+    },
+    {
+     "family": "VWAP_REVERT",
+     "title": "VWAP reversion",
+     "months": 120,
+     "cagr": -0.0391019079883318,
+     "vol": 0.06669882539646457,
+     "sharpe": -0.941310026286523,
+     "maxdd": -0.39669373104064465,
+     "win_months": 0.4166666666666667,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.18155109661605284,
+     "t_vs_bench": -3.51812887406013,
+     "p_vs_bench": 0.9997826993770127,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.07155387333723584,
+      "vol": 0.06420957101027319,
+      "sharpe": -1.3172360127170573,
+      "maxdd": -0.39669373104064465,
+      "win_months": 0.3333333333333333,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.1901802858191435,
+      "t_vs_bench": -2.5387221001913254,
+      "p_vs_bench": 0.9944370920416342,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.01171517573150771,
+      "vol": 0.06825887157862034,
+      "sharpe": -0.42160581429798005,
+      "maxdd": -0.07867869458106913,
+      "win_months": 0.5416666666666666,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.16860731281141678,
+      "t_vs_bench": -2.6222430644523094,
+      "p_vs_bench": 0.9956323446910498,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 2.741400941141947e-06,
+     "rank": 6,
+     "picked": false
+    },
+    {
+     "family": "SKILL_CORE",
+     "title": "Skill-pack core: 15-minute breakout, long only (the live skill pack's family)",
+     "months": 120,
+     "cagr": -0.11142864157285892,
+     "vol": 0.12988295117306414,
+     "sharpe": -1.033965083044784,
+     "maxdd": -0.7074886339995675,
+     "win_months": 0.36666666666666664,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.2530687306847886,
+     "t_vs_bench": -4.785961480878836,
+     "p_vs_bench": 0.9999991491465292,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.16812703599186485,
+      "vol": 0.15966362612982296,
+      "sharpe": -1.1423985279793079,
+      "maxdd": -0.6835496549583715,
+      "win_months": 0.3055555555555556,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.28825075875144385,
+      "t_vs_bench": -3.7013142509892,
+      "p_vs_bench": 0.9998927571790981,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.019053637388182887,
+      "vol": 0.05494549960611761,
+      "sharpe": -1.098102869003033,
+      "maxdd": -0.12925187375599656,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.2002956885848058,
+      "t_vs_bench": -3.225373790434526,
+      "p_vs_bench": 0.9993709585380174,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 7.127467011036615e-07,
+     "rank": 7,
+     "picked": false
+    },
+    {
+     "family": "STOCHASTIC",
+     "title": "Stochastic (intraday)",
+     "months": 120,
+     "cagr": -0.0692132532855857,
+     "vol": 0.06209152002469716,
+     "sharpe": -1.5304470140961708,
+     "maxdd": -0.5219472131088926,
+     "win_months": 0.35,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.2135577420637896,
+     "t_vs_bench": -4.126346475331807,
+     "p_vs_bench": 0.99998157140724,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.09169663636129344,
+      "vol": 0.06567143739665422,
+      "sharpe": -1.6183943977210042,
+      "maxdd": -0.4423953093553543,
+      "win_months": 0.3611111111111111,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.21190527162732672,
+      "t_vs_bench": -2.9424740019587494,
+      "p_vs_bench": 0.9983719943796063,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.034440383971604316,
+      "vol": 0.05533269052255599,
+      "sharpe": -1.3813656647084815,
+      "maxdd": -0.160607497934792,
+      "win_months": 0.3333333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.21603644771848385,
+      "t_vs_bench": -2.9951774220769605,
+      "p_vs_bench": 0.9986285737605299,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 2.1638496550124842e-10,
+     "rank": 8,
+     "picked": false
+    },
+    {
+     "family": "MACD",
+     "title": "MACD (intraday)",
+     "months": 120,
+     "cagr": -0.08097628153602965,
+     "vol": 0.05908670773130236,
+     "sharpe": -1.8320130062118962,
+     "maxdd": -0.5656640269129913,
+     "win_months": 0.30833333333333335,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.22636896770466758,
+     "t_vs_bench": -4.412068176182591,
+     "p_vs_bench": 0.9999948806069903,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.10409003498893887,
+      "vol": 0.07144876353515901,
+      "sharpe": -1.679275668156454,
+      "maxdd": -0.4930145013460262,
+      "win_months": 0.3194444444444444,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.22513207715717354,
+      "t_vs_bench": -3.0067058920333474,
+      "p_vs_bench": 0.9986795242969561,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.04518276627543838,
+      "vol": 0.03060464582182234,
+      "sharpe": -2.8426467235764696,
+      "maxdd": -0.16098964657411896,
+      "win_months": 0.2916666666666667,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.22822430352590867,
+      "t_vs_bench": -3.627550405175365,
+      "p_vs_bench": 0.9998569385351777,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 9.041101201034962e-13,
+     "rank": 9,
+     "picked": false
+    },
+    {
+     "family": "RANDOM",
+     "title": "Random entries (control group)",
+     "months": 120,
+     "cagr": -0.04211285814923138,
+     "vol": 0.03441474531912073,
+     "sharpe": -1.9233753511689091,
+     "maxdd": -0.3506496941917948,
+     "win_months": 0.31666666666666665,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.18632981478368693,
+     "t_vs_bench": -3.8580801379881002,
+     "p_vs_bench": 0.9999428594097921,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.04305689969789439,
+      "vol": 0.0383328005514399,
+      "sharpe": -1.4533781963741055,
+      "maxdd": -0.23884944280310882,
+      "win_months": 0.3055555555555556,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.1614611367008793,
+      "t_vs_bench": -2.3118938745320574,
+      "p_vs_bench": 0.9896082338122221,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.04069504932552981,
+      "vol": 0.027906480097895644,
+      "sharpe": -2.9286355151493546,
+      "maxdd": -0.1732038736087651,
+      "win_months": 0.3333333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.22363283190789823,
+      "t_vs_bench": -3.695213820100155,
+      "p_vs_bench": 0.999890149091136,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 1.6237011735142914e-13,
+     "rank": 10,
+     "picked": false
+    },
+    {
+     "family": "INTRADAY_MOMENTUM",
+     "title": "Intraday momentum (first half hour)",
+     "months": 120,
+     "cagr": -0.04085684349835539,
+     "vol": 0.03312917730408531,
+     "sharpe": -1.9728558790242452,
+     "maxdd": -0.34368719853110996,
+     "win_months": 0.36666666666666664,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.185067483807409,
+     "t_vs_bench": -3.8302704508697647,
+     "p_vs_bench": 0.9999359987526357,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.05321658574455013,
+      "vol": 0.03940172929891634,
+      "sharpe": -1.6538791587124524,
+      "maxdd": -0.28238985275512296,
+      "win_months": 0.375,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.17204985859744412,
+      "t_vs_bench": -2.4856629988667263,
+      "p_vs_bench": 0.9935344822917145,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.02201404226562287,
+      "vol": 0.019549784164067583,
+      "sharpe": -3.2803864243574488,
+      "maxdd": -0.09317688440682204,
+      "win_months": 0.3541666666666667,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.2045939216223563,
+      "t_vs_bench": -3.27299135488757,
+      "p_vs_bench": 0.9994679213382668,
+      "bench_cagr": 0.18990499817410367
+     },
+     "deflated_sharpe": 6.350475700855895e-14,
+     "rank": 11,
+     "picked": false
+    }
+   ],
+   "picks": [],
+   "reference": [
+    {
+     "family": "live_orb_pair",
+     "title": "Live ORB pair rule, exact replay (0.5% risk, 2x cap)",
+     "months": 120,
+     "cagr": 0.05958186711791713,
+     "vol": 0.08817197944261342,
+     "sharpe": 0.4269933347026992,
+     "maxdd": -0.09255240832943279,
+     "win_months": 0.525,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.08213532843510535,
+     "t_vs_bench": -1.4393003492627192,
+     "p_vs_bench": 0.9249672780307543,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": 0.05767822427063951,
+      "vol": 0.08442631768630525,
+      "sharpe": 0.565914647921216,
+      "maxdd": -0.09255240832943279,
+      "win_months": 0.5416666666666666,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.05854464998095034,
+      "t_vs_bench": -0.7748618817630498,
+      "p_vs_bench": 0.7807893608006768,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": 0.0624437575095409,
+      "vol": 0.09441870744601849,
+      "sharpe": 0.23790442739435794,
+      "maxdd": -0.07420951977303403,
+      "win_months": 0.5,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.11752134611633791,
+      "t_vs_bench": -1.3451006626614037,
+      "p_vs_bench": 0.9107036353695369,
+      "bench_cagr": 0.18990499817410367
+     }
+    },
+    {
+     "family": "live_skill_core",
+     "title": "Live skill pack core, exact replay (no news or Monte Carlo filter)",
+     "months": 120,
+     "cagr": -0.13220597772210774,
+     "vol": 0.19281449888961114,
+     "sharpe": -0.760016809091764,
+     "maxdd": -0.8066625387569669,
+     "win_months": 0.4166666666666667,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.26656555695051326,
+     "t_vs_bench": -4.111663814819981,
+     "p_vs_bench": 0.9999803590995745,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.14312639338629862,
+      "vol": 0.19020676849153959,
+      "sharpe": -0.7739075813039037,
+      "maxdd": -0.6839894958473991,
+      "win_months": 0.4027777777777778,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.254015870810562,
+      "t_vs_bench": -2.8181474710204357,
+      "p_vs_bench": 0.9975849190233511,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.11556384748850146,
+      "vol": 0.19854973972184156,
+      "sharpe": -0.7324195869982959,
+      "maxdd": -0.43856999604057156,
+      "win_months": 0.4375,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.2853900861604402,
+      "t_vs_bench": -3.154939052397373,
+      "p_vs_bench": 0.9991973418170397,
+      "bench_cagr": 0.18990499817410367
+     }
+    },
+    {
+     "family": "live_day_trader",
+     "title": "Live day trader as run: ORB pair + skill core in one account",
+     "months": 120,
+     "cagr": -0.07006474414036967,
+     "vol": 0.19959215843870073,
+     "sharpe": -0.38565848332326264,
+     "maxdd": -0.6424872098698527,
+     "win_months": 0.4166666666666667,
+     "cash_cagr": 0.024475216557688917,
+     "excess_vs_bench_pa": -0.19681491311119031,
+     "t_vs_bench": -2.922711707664308,
+     "p_vs_bench": 0.998265011824695,
+     "bench_cagr": 0.14043970719211263,
+     "before": {
+      "months": 72,
+      "cagr": -0.08864764211594411,
+      "vol": 0.19567491805267256,
+      "sharpe": -0.4369580741618375,
+      "maxdd": -0.5564410952606456,
+      "win_months": 0.3888888888888889,
+      "cash_cagr": 0.012001865801658074,
+      "excess_vs_bench_pa": -0.19209304706814645,
+      "t_vs_bench": -2.1326182308232955,
+      "p_vs_bench": 0.9835219717216716,
+      "bench_cagr": 0.10861059293334119
+     },
+     "after": {
+      "months": 48,
+      "cagr": -0.04147752524083337,
+      "vol": 0.20708215858151807,
+      "sharpe": -0.30910712075555996,
+      "maxdd": -0.3847958107376235,
+      "win_months": 0.4583333333333333,
+      "cash_cagr": 0.043474095165410453,
+      "excess_vs_bench_pa": -0.20389771217575597,
+      "t_vs_bench": -2.007384920641447,
+      "p_vs_bench": 0.9776456534057283,
+      "bench_cagr": 0.18990499817410367
+     }
+    }
+   ]
+  },
+  "selection": "each yearly census up to 2022-12-30, the 10 best bots per family by the survival score on data up to that day, held until the next census (the last picks are held through the sealed years)",
+  "benchmark": "S&P 500 fund (VFINX) bought and held; after tax its dividends are taxed at 20%",
+  "picks_bots": {
+   "ORB": [
+    [
+     "2016-12-30",
+     [
+      1310,
+      1812,
+      1288,
+      1714,
+      54,
+      1663,
+      1144,
+      743,
+      882,
+      1879
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      1812,
+      1714,
+      778,
+      883,
+      345,
+      482,
+      818,
+      1425,
+      25381,
+      22098
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      30461,
+      778,
+      1879,
+      1288,
+      834,
+      1714,
+      79,
+      54,
+      1144,
+      1319
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      884,
+      1714,
+      79,
+      54,
+      1144,
+      25381,
+      1319,
+      271,
+      108,
+      1743
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      31114,
+      884,
+      54,
+      1714,
+      108,
+      580,
+      1144,
+      1319,
+      860,
+      37768
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      31114,
+      580,
+      28207,
+      24025,
+      26650,
+      884,
+      1714,
+      1144,
+      79,
+      203
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      39936,
+      43319,
+      41387,
+      41190,
+      34155,
+      33487,
+      32210,
+      1714,
+      884,
+      1674
+     ]
+    ]
+   ],
+   "ORB_PAIR": [
+    [
+     "2016-12-30",
+     [
+      3566,
+      3445,
+      2569,
+      2651,
+      2138,
+      2382,
+      3495,
+      3831,
+      2493,
+      3530
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      3566,
+      2569,
+      3445,
+      2651,
+      2961,
+      2189,
+      3923,
+      2223,
+      3176,
+      2378
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      29326,
+      28084,
+      28116,
+      28609,
+      31899,
+      31611,
+      30399,
+      30458,
+      29834,
+      31535
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      33700,
+      32460,
+      33371,
+      35630,
+      35372,
+      34463,
+      32642,
+      34464,
+      33252,
+      35432
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      36388,
+      37981,
+      38207,
+      38979,
+      37457,
+      36161,
+      37418,
+      37181,
+      38229,
+      37652
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      42823,
+      40502,
+      41826,
+      43194,
+      42223,
+      41170,
+      42251,
+      42038,
+      42545,
+      42591
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      42774,
+      39096,
+      34588,
+      25768,
+      24161,
+      24383,
+      26980,
+      22713,
+      31775,
+      27733
+     ]
+    ]
+   ],
+   "SKILL_CORE": [
+    [
+     "2016-12-30",
+     [
+      5094,
+      5705,
+      4190,
+      5453,
+      4152,
+      5517,
+      4963,
+      5821,
+      4406,
+      4756
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      4658,
+      22541,
+      23090,
+      27886,
+      25383,
+      25345,
+      22220,
+      24158,
+      25858,
+      24710
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      24994,
+      24762,
+      24158,
+      28639,
+      25722,
+      25772,
+      22155,
+      30824,
+      31550,
+      22220
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      33276,
+      32619,
+      35381,
+      33781,
+      33717,
+      34324,
+      34988,
+      32537,
+      35232,
+      32396
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      25772,
+      36134,
+      37123,
+      37769,
+      36839,
+      38430,
+      37316,
+      38832,
+      36499,
+      36759
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      31354,
+      4190,
+      4152,
+      40521,
+      40119,
+      42306,
+      42941,
+      39327,
+      43036,
+      42111
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      31354,
+      4190,
+      4152,
+      44741,
+      45686,
+      43012,
+      40654,
+      40328,
+      43071,
+      46554
+     ]
+    ]
+   ],
+   "VWAP_REVERT": [
+    [
+     "2016-12-30",
+     [
+      7451,
+      6543,
+      6117,
+      7288,
+      7756,
+      7374,
+      7614,
+      7291,
+      7786,
+      7594
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      25342,
+      27364,
+      26798,
+      26342,
+      25954,
+      26601,
+      26119,
+      7751,
+      24192,
+      26845
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      7730,
+      31736,
+      28982,
+      30768,
+      29365,
+      29630,
+      31423,
+      26218,
+      6205,
+      31382
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      6205,
+      7730,
+      33189,
+      35653,
+      32968,
+      32729,
+      34667,
+      35107,
+      32007,
+      33522
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      36902,
+      36038,
+      37893,
+      35884,
+      38177,
+      37373,
+      35896,
+      37850,
+      36633,
+      37230
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      40931,
+      40012,
+      42864,
+      43548,
+      42135,
+      36902,
+      41245,
+      40413,
+      42610,
+      39163
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      42135,
+      43798,
+      44404,
+      39163,
+      43548,
+      40012,
+      45842,
+      44850,
+      46214,
+      44492
+     ]
+    ]
+   ],
+   "VWAP_TREND": [
+    [
+     "2016-12-30",
+     [
+      8066,
+      9709,
+      9655,
+      9264,
+      9333,
+      9294,
+      8425,
+      8948,
+      8263,
+      9594
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      8948,
+      9188,
+      8525,
+      8606,
+      25732,
+      23525,
+      25923,
+      26812,
+      24955,
+      23852
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      8733,
+      8762,
+      8633,
+      9556,
+      9339,
+      29482,
+      28511,
+      31391,
+      30781,
+      30236
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      30253,
+      23882,
+      23056,
+      35689,
+      33989,
+      32598,
+      32972,
+      33045,
+      34624,
+      33081
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      9097,
+      9843,
+      8596,
+      30253,
+      8631,
+      9590,
+      9078,
+      8477,
+      26212,
+      36366
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      30897,
+      9097,
+      9843,
+      8631,
+      8596,
+      27200,
+      31593,
+      9590,
+      30253,
+      8477
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      38641,
+      40523,
+      46469,
+      39056,
+      37765,
+      35955,
+      33103,
+      36366,
+      31939,
+      32205
+     ]
+    ]
+   ],
+   "RSI": [
+    [
+     "2016-12-30",
+     [
+      10104,
+      10357,
+      10454,
+      11181,
+      10647,
+      11321,
+      10396,
+      11288,
+      11508,
+      11969
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      23919,
+      26167,
+      26246,
+      26269,
+      10645,
+      24620,
+      11747,
+      11743,
+      26397,
+      23206
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      11781,
+      28837,
+      29560,
+      11687,
+      25121,
+      31314,
+      31594,
+      10621,
+      31351,
+      11527
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      11527,
+      11781,
+      32274,
+      34318,
+      33427,
+      32117,
+      34040,
+      34380,
+      25121,
+      35708
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      34318,
+      28767,
+      34562,
+      10020,
+      11527,
+      33676,
+      11594,
+      11781,
+      37070,
+      38386
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      11527,
+      37071,
+      11767,
+      34168,
+      10020,
+      11662,
+      40410,
+      41126,
+      41689,
+      37070
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      11527,
+      11767,
+      35583,
+      35419,
+      38922,
+      10645,
+      11128,
+      11519,
+      11662,
+      27780
+     ]
+    ]
+   ],
+   "STOCHASTIC": [
+    [
+     "2016-12-30",
+     [
+      13328,
+      13222,
+      13171,
+      12001,
+      13999,
+      13408,
+      13647,
+      13416,
+      12051,
+      13662
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      13647,
+      12001,
+      12051,
+      13171,
+      13754,
+      24035,
+      23312,
+      13578,
+      27980,
+      13385
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      30945,
+      13647,
+      12001,
+      13486,
+      22116,
+      23312,
+      29786,
+      13864,
+      13408,
+      13385
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      34042,
+      32873,
+      29786,
+      12001,
+      13486,
+      13437,
+      13647,
+      27980,
+      13171,
+      13864
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      33910,
+      38233,
+      29786,
+      33845,
+      29711,
+      30885,
+      30770,
+      13647,
+      13948,
+      12250
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      33910,
+      39094,
+      30770,
+      36752,
+      29786,
+      13647,
+      30885,
+      29711,
+      36265,
+      12607
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      36265,
+      43503,
+      45674,
+      13647,
+      29786,
+      33910,
+      22700,
+      12250,
+      30770,
+      29711
+     ]
+    ]
+   ],
+   "MACD": [
+    [
+     "2016-12-30",
+     [
+      15727,
+      14773,
+      15189,
+      14291,
+      14988,
+      14927,
+      14895,
+      14443,
+      15544,
+      15099
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      14291,
+      24641,
+      25450,
+      15164,
+      14457,
+      26084,
+      26130,
+      14788,
+      25776,
+      27366
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      30911,
+      31814,
+      30117,
+      28537,
+      24474,
+      14484,
+      14788,
+      25450,
+      14250,
+      14715
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      30911,
+      32233,
+      28537,
+      25450,
+      14788,
+      14421,
+      24474,
+      14004,
+      30075,
+      14484
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      36013,
+      37568,
+      35780,
+      36972,
+      30911,
+      38829,
+      30117,
+      25975,
+      14312,
+      14484
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      39792,
+      30911,
+      30117,
+      15714,
+      25975,
+      35780,
+      30075,
+      14509,
+      14312,
+      24490
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      39143,
+      35780,
+      30911,
+      34859,
+      30117,
+      39792,
+      15714,
+      25975,
+      24490,
+      30075
+     ]
+    ]
+   ],
+   "GAP": [
+    [
+     "2016-12-30",
+     [
+      17717,
+      17890,
+      17488,
+      16845,
+      17834,
+      17190,
+      17394,
+      17282,
+      16587,
+      17603
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      17277,
+      25676,
+      25925,
+      22921,
+      24985,
+      26781,
+      22706,
+      17282,
+      22341,
+      25857
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      29851,
+      30490,
+      30433,
+      30569,
+      24874,
+      30315,
+      22923,
+      31143,
+      29666,
+      29329
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      31143,
+      17394,
+      17450,
+      22923,
+      30433,
+      30490,
+      35392,
+      33095,
+      35266,
+      24624
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      36758,
+      22923,
+      31143,
+      30433,
+      30490,
+      24624,
+      17394,
+      16002,
+      17778,
+      17151
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      37632,
+      36610,
+      36758,
+      31143,
+      22923,
+      32220,
+      26787,
+      34983,
+      17394,
+      16002
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      37992,
+      38406,
+      36758,
+      37569,
+      38230,
+      37632,
+      36814,
+      37263,
+      38853,
+      35785
+     ]
+    ]
+   ],
+   "INTRADAY_MOMENTUM": [
+    [
+     "2016-12-30",
+     [
+      18521,
+      19058,
+      19359,
+      18568,
+      19190,
+      19906,
+      18924,
+      18033,
+      18484,
+      18872
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      19991,
+      18568,
+      18924,
+      19636,
+      18624,
+      19359,
+      19058,
+      18055,
+      18521,
+      18791
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      28938,
+      24912,
+      28272,
+      18924,
+      18331,
+      19503,
+      18791,
+      19602,
+      19712,
+      19744
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      18924,
+      24912,
+      18791,
+      19521,
+      19379,
+      18911,
+      19712,
+      18331,
+      19744,
+      19334
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      36698,
+      33869,
+      34710,
+      18294,
+      19712,
+      28938,
+      19689,
+      19334,
+      19085,
+      19817
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      41295,
+      40557,
+      39194,
+      42449,
+      33869,
+      42881,
+      34710,
+      19689,
+      36698,
+      18521
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      41295,
+      45957,
+      39194,
+      33869,
+      18521,
+      18392,
+      19207,
+      18575,
+      19521,
+      18230
+     ]
+    ]
+   ],
+   "RANDOM": [
+    [
+     "2016-12-30",
+     [
+      21999,
+      21446,
+      20714,
+      20914,
+      20257,
+      20518,
+      21946,
+      20608,
+      20633,
+      20205
+     ]
+    ],
+    [
+     "2017-12-29",
+     [
+      27469,
+      25643,
+      27523,
+      21543,
+      20633,
+      20881,
+      23185,
+      20257,
+      27703,
+      21936
+     ]
+    ],
+    [
+     "2018-12-31",
+     [
+      31701,
+      24139,
+      30231,
+      27469,
+      30064,
+      30362,
+      28194,
+      31006,
+      28509,
+      31917
+     ]
+    ],
+    [
+     "2019-12-31",
+     [
+      30064,
+      31701,
+      32695,
+      35085,
+      24139,
+      27469,
+      34925,
+      30362,
+      20633,
+      23496
+     ]
+    ],
+    [
+     "2020-12-31",
+     [
+      38393,
+      37743,
+      37740,
+      37094,
+      39066,
+      38097,
+      36553,
+      38923,
+      32695,
+      32439
+     ]
+    ],
+    [
+     "2021-12-31",
+     [
+      38097,
+      43043,
+      43013,
+      32695,
+      39228,
+      43051,
+      41125,
+      37740,
+      33619,
+      41712
+     ]
+    ],
+    [
+     "2022-12-30",
+     [
+      36204,
+      37740,
+      39228,
+      43051,
+      45362,
+      24139,
+      39264,
+      20633,
+      41125,
+      29370
+     ]
+    ]
+   ]
+  }
+ },
+ "census": [
+  {
+   "date": "2016-12-30",
+   "alive_before": 17502,
+   "eligible": 17502,
+   "eliminated": 1750,
+   "born": 6000,
+   "alive_after": 21752
+  },
+  {
+   "date": "2017-12-29",
+   "alive_before": 20076,
+   "eligible": 20076,
+   "eliminated": 2007,
+   "born": 3931,
+   "alive_after": 22000
+  },
+  {
+   "date": "2018-12-31",
+   "alive_before": 20072,
+   "eligible": 20072,
+   "eliminated": 2007,
+   "born": 3935,
+   "alive_after": 22000
+  },
+  {
+   "date": "2019-12-31",
+   "alive_before": 20868,
+   "eligible": 20868,
+   "eliminated": 2086,
+   "born": 3218,
+   "alive_after": 22000
+  },
+  {
+   "date": "2020-12-31",
+   "alive_before": 19270,
+   "eligible": 19270,
+   "eliminated": 1927,
+   "born": 4657,
+   "alive_after": 22000
+  },
+  {
+   "date": "2021-12-31",
+   "alive_before": 21186,
+   "eligible": 21186,
+   "eliminated": 2118,
+   "born": 2932,
+   "alive_after": 22000
+  },
+  {
+   "date": "2022-12-30",
+   "alive_before": 20656,
+   "eligible": 20656,
+   "eliminated": 0,
+   "born": 0,
+   "alive_after": 20656
+  }
+ ],
+ "rule": "Rank families by the Sharpe ratio of their walk-forward (out-of-sample) monthly returns over the whole test. A family qualifies only if it beat cash and its worst fall was smaller than 50%. The top three qualifiers are the picks. Ties and near-ties are reported, not broken by looking at the sealed period.",
+ "limitations": [
+  "Kernel returns are per symbol and per day; a bot's day is the sum over its symbols, so intraday interaction between its symbols (shared buying power, order of fills) is not modelled.",
+  "Costs are 2 bp per round trip on ETFs and 4 bp on stocks; no borrow fees on shorts, no data or platform fees.",
+  "The live skill pack's news filter and Monte Carlo check cannot be replayed on history.",
+  "The live strategies were designed on this same 2016-2026 history, so their rows are in-sample references, not out-of-sample picks.",
+  "Wash-sale rule: forward window only, longs and shorts alike, no trader (Section 475) election.",
+  "Survivorship: the 30 stocks are today's large companies, which favours long stock strategies before 2020."
+ ],
+ "compute": {
+  "seconds": 193.6,
+  "simulation_seconds": 95.4,
+  "max_rss_gb": 0.67,
+  "seed": 7,
+  "population_start": 22000,
+  "language_model_calls": 0
+ },
+ "other_seeds": [
+  {
+   "seed": 11,
+   "totals": {
+    "bots_ever": 46769,
+    "alive": 17861,
+    "deaths": {
+     "pdt": 1,
+     "drawdown": 7994,
+     "kill switch": 9022,
+     "eliminated": 11891
+    },
+    "counts_add_up": true
+   },
+   "picks_pre_tax": [
+    "ORB_PAIR",
+    "VWAP_REVERT"
+   ],
+   "picks_after_tax": [],
+   "family": {
+    "ORB_PAIR": {
+     "sharpe": 0.068,
+     "cagr": 0.026,
+     "maxdd": -0.3258,
+     "before": -0.845,
+     "after": 0.87,
+     "after_tax_sharpe": -0.327
+    },
+    "VWAP_REVERT": {
+     "sharpe": 0.064,
+     "cagr": 0.0267,
+     "maxdd": -0.104,
+     "before": 0.382,
+     "after": -0.963,
+     "after_tax_sharpe": -0.399
+    },
+    "VWAP_TREND": {
+     "sharpe": -0.162,
+     "cagr": -0.0068,
+     "maxdd": -0.2809,
+     "before": -0.013,
+     "after": -0.358,
+     "after_tax_sharpe": -0.492
+    },
+    "GAP": {
+     "sharpe": -0.539,
+     "cagr": -0.0204,
+     "maxdd": -0.2738,
+     "before": -0.149,
+     "after": -1.133,
+     "after_tax_sharpe": -0.991
+    },
+    "STOCHASTIC": {
+     "sharpe": -0.544,
+     "cagr": -0.0379,
+     "maxdd": -0.3842,
+     "before": -0.328,
+     "after": -1.461,
+     "after_tax_sharpe": -0.757
+    },
+    "ORB": {
+     "sharpe": -0.553,
+     "cagr": -0.0296,
+     "maxdd": -0.3367,
+     "before": -0.274,
+     "after": -1.269,
+     "after_tax_sharpe": -0.922
+    },
+    "SKILL_CORE": {
+     "sharpe": -0.576,
+     "cagr": -0.0335,
+     "maxdd": -0.3616,
+     "before": -0.493,
+     "after": -0.929,
+     "after_tax_sharpe": -0.994
+    },
+    "RSI": {
+     "sharpe": -1.097,
+     "cagr": -0.0232,
+     "maxdd": -0.2262,
+     "before": -0.642,
+     "after": -1.843,
+     "after_tax_sharpe": -1.329
+    },
+    "RANDOM": {
+     "sharpe": -1.505,
+     "cagr": -0.0317,
+     "maxdd": -0.2881,
+     "before": -1.227,
+     "after": -2.028,
+     "after_tax_sharpe": -1.759
+    },
+    "MACD": {
+     "sharpe": -1.863,
+     "cagr": -0.0746,
+     "maxdd": -0.5567,
+     "before": -1.641,
+     "after": -2.347,
+     "after_tax_sharpe": -1.954
+    },
+    "INTRADAY_MOMENTUM": {
+     "sharpe": -2.305,
+     "cagr": -0.0219,
+     "maxdd": -0.2024,
+     "before": -1.8,
+     "after": -4.449,
+     "after_tax_sharpe": -2.311
+    }
+   },
+   "control_group": {
+    "random_bots": 2428,
+    "random_alive": 469,
+    "random_survival": 0.19316309719934102,
+    "others_survival": 0.39223292212624883,
+    "random_best_cagr": 0.09240181679241832,
+    "random_median_cagr": -0.060520357690191706
+   },
+   "simulation_seconds": 90.9
+  }
+ ]
+}

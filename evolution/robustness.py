@@ -29,7 +29,14 @@ def row(S, label):
             "random_sig_uncorrected": cg.get("share_significant_uncorrected"), "random_sig_corrected": cg.get("share_bh_significant"), "random_best_dsr": cg.get("best_dsr"),
             "deaths_from_costs": S["graveyard"]["reasons"].get("markets were not the problem: costs and expenses ate it", 0),
             "sim_seconds": S["compute"]["simulation_wall_s"], "peak_gb": S["compute"].get("peak_rss_gb_analysis"),
-            "run_peak_gb": S["compute"].get("run_rss_gb"), "bot_days": t["bot_days_simulated"]}
+            "run_peak_gb": S["compute"].get("run_rss_gb"), "bot_days": t["bot_days_simulated"],
+            "species": t.get("species_simulated"),
+            "version": (f"{t.get('species_simulated')} species, after-tax book (3 Dec 2026)" if "ranking" in S
+                        else f"earlier version: {t.get('species_simulated')} species, no taxes, no walk-forward ranking"),
+            "picks_pre_tax": (S.get("ranking") or {}).get("pre_tax", {}).get("picks"),
+            "picks_after_tax": (S.get("ranking") or {}).get("after_tax", {}).get("picks"),
+            "family_sharpe_pre_tax": {r["family"]: round(r["sharpe"], 3) for r in (S.get("ranking") or {}).get("pre_tax", {}).get("rows", [])},
+            "family_sharpe_after_tax": {r["family"]: round(r["sharpe"], 3) for r in (S.get("ranking") or {}).get("after_tax", {}).get("rows", [])}}
 
 
 def main(extra):

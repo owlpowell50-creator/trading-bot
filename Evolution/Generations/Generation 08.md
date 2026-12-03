@@ -3,8 +3,8 @@ categories:
   - "[[Evolution]]"
 generation: 8
 born: "2011-01-03"
-bots: 213
-alive_now: 197
+bots: 268
+alive_now: 248
 tags:
   - "evolution"
   - "generation"
@@ -12,19 +12,19 @@ tags:
 
 # Generation 08
 
-Born 2011-01-03: 213 bots (48 hybrids, 10 experimental). Still alive: 197 (92%).
+Born 2011-01-03: 268 bots (61 hybrids, 13 experimental). Still alive: 248 (93%).
 
-First two years, median return: -6.5%; the bots already alive over the same two years: -0.0%
+First two years, median return: -3.5%; the bots already alive over the same two years: +0.7%
 
-Median annual return over each bot's life: +2.6%
+Median annual return over each bot's life: +2.2%
 
 ## Best of this generation
 
-- BOT-15596 (Growth investors)
-- BOT-15591 (Growth investors)
-- BOT-15724 (Multi-factor investors)
-- BOT-15680 (Long-term compounders)
-- BOT-15729 (Multi-factor investors)
+- [[BOT-15766]] (Dividend investors)
+- BOT-15526 (Growth investors)
+- BOT-15559 (Momentum traders)
+- BOT-15557 (Momentum traders)
+- BOT-15535 (Growth investors)
 
 ## Related
 

@@ -51,6 +51,8 @@ class Market:
     signals: dict               # name -> T array (VIX level, 10y yield, 3m yield), forward-filled, nan before start
     cls: list                   # asset class per symbol
     cost: np.ndarray            # A cost per unit turnover (fraction)
+    dist: np.ndarray = None     # T x A distribution paid on day t as a fraction of price (adjusted vs price-only close)
+    qualified: np.ndarray = None  # A bool: distributions taxed as qualified dividends (stock funds except real estate)
 
     @property
     def T(self):
@@ -116,4 +118,20 @@ def load(start: str = "1990-01-01", end: str | None = None) -> Market:
     cash = (1 + irx / 100.0) ** (1 / 252) - 1
     cls = [ASSETS[s][0] for s in syms]
     cost = np.array([COST_BP[c] / 1e4 for c in cls])
-    return Market(cal, syms, P, R, avail, cash, sig, cls, cost)
+    # Distributions: Yahoo's "close" is price-only (split-adjusted), "adjclose" adds distributions back, so on a day
+    # with a payment the two returns differ by the payment. Used only for taxes (prices above are total return).
+    raw = _read(ROOT / "data" / "universe.csv", val_col="close")
+    Pc = np.full((T, A), np.nan)
+    for j, s in enumerate(syms):
+        for d, v in raw.get(s, {}).items():
+            i = idx.get(d)
+            if i is not None and v > 0:
+                Pc[i, j] = v
+    with np.errstate(all="ignore"):
+        rc = Pc[1:] / Pc[:-1] - 1
+        dist = np.zeros((T, A))
+        dist[1:] = np.where(np.isfinite(rc) & np.isfinite(R[1:]), (1 + R[1:]) / (1 + rc) - 1, 0.0)
+    dist = np.clip(np.nan_to_num(dist), 0.0, 0.25)
+    dist[dist < 1e-5] = 0.0                                       # rounding noise, not a payment
+    qualified = np.array([c in ("broad", "style", "dividend", "sector") and s != "VGSIX" for s, c in zip(syms, cls)])
+    return Market(cal, syms, P, R, avail, cash, sig, cls, cost, dist, qualified)

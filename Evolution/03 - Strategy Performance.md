@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Evolution]]"
-updated: "2026-12-02"
+updated: "2026-12-03"
 tags:
   - "evolution"
   - "dashboard"
@@ -11,37 +11,43 @@ tags:
 
 | Species | Bots ever | Alive | Survival | Elite | Median annual return | Median Sharpe | Median worst fall |
 |---|---|---|---|---|---|---|---|
-| [[Semiconductor specialists]] | 434 | 425 | 98% | 0 | +8.3% | 0.53 | -26.4% |
-| [[Technology specialists]] | 404 | 402 | 100% | 0 | +7.7% | 0.51 | -23.7% |
-| [[Growth investors]] | 962 | 954 | 99% | 0 | +7.2% | 0.45 | -31.8% |
-| [[Momentum traders]] | 876 | 869 | 99% | 0 | +6.8% | 0.44 | -26.5% |
-| [[Multi-factor investors]] | 1,081 | 1,046 | 97% | 0 | +6.1% | 0.40 | -35.6% |
-| [[Long-term compounders]] | 855 | 847 | 99% | 0 | +5.9% | 0.40 | -36.1% |
-| [[Dividend investors]] | 876 | 876 | 100% | 0 | +4.6% | 0.33 | -25.4% |
-| [[Value investors (price proxy)]] | 877 | 856 | 98% | 0 | +4.4% | 0.25 | -35.3% |
-| [[Healthcare specialists]] | 595 | 583 | 98% | 0 | +4.3% | 0.32 | -22.0% |
-| [[Energy specialists]] | 389 | 380 | 98% | 0 | +3.8% | 0.21 | -29.9% |
-| [[Hybrids]] | 1,338 | 1,257 | 94% | 0 | +3.8% | 0.23 | -30.8% |
-| [[Large-cap specialists]] | 403 | 358 | 89% | 0 | +3.4% | 0.19 | -22.2% |
-| [[Macroeconomic traders]] | 442 | 353 | 80% | 0 | +3.2% | 0.15 | -34.7% |
-| [[Small-cap specialists]] | 399 | 393 | 98% | 0 | +3.1% | 0.13 | -26.4% |
-| [[Volatility traders]] | 384 | 355 | 92% | 0 | +2.9% | 0.11 | -35.2% |
-| [[Sentiment analysts (VIX proxy)]] | 452 | 393 | 87% | 0 | +2.8% | 0.10 | -40.4% |
-| [[Quantitative traders]] | 665 | 534 | 80% | 0 | +2.6% | 0.10 | -39.6% |
-| [[Technical analysts]] | 883 | 707 | 80% | 0 | +2.2% | 0.05 | -24.7% |
-| [[Financial sector specialists]] | 584 | 509 | 87% | 0 | +1.4% | -0.05 | -36.0% |
-| [[Portfolio optimization]] | 405 | 369 | 91% | 0 | +1.2% | -0.21 | -25.6% |
-| [[Defensive investors]] | 387 | 384 | 99% | 0 | +0.9% | -0.36 | -21.7% |
-| [[Commodity traders]] | 382 | 258 | 68% | 0 | +0.3% | -0.15 | -51.5% |
-| [[Market-neutral traders]] | 392 | 305 | 78% | 0 | -0.0% | -0.25 | -52.1% |
-| [[Short-selling specialists]] | 388 | 33 | 9% | 0 | -3.4% | -0.56 | -63.9% |
-| [[Currency traders]] | 378 | 7 | 2% | 0 | -3.6% | -1.04 | -59.2% |
-| [[Machine learning traders]] | 395 | 101 | 26% | 0 | -4.3% | -0.43 | -72.1% |
-| [[Statistical arbitrage]] | 384 | 20 | 5% | 0 | -4.4% | -1.40 | -55.7% |
-| [[Mean reversion traders]] | 381 | 45 | 12% | 0 | -4.8% | -1.49 | -55.3% |
+| [[Semiconductor specialists]] | 348 | 334 | 96% | 0 | +7.9% | 0.52 | -26.7% |
+| [[Growth investors]] | 721 | 719 | 100% | 0 | +7.5% | 0.48 | -30.6% |
+| [[Technology specialists]] | 321 | 319 | 99% | 0 | +7.5% | 0.50 | -24.4% |
+| [[Momentum traders]] | 673 | 668 | 99% | 0 | +7.1% | 0.47 | -26.5% |
+| [[Live long-term rule (CORE) on proxy funds]] | 559 | 554 | 99% | 0 | +6.4% | 0.51 | -19.4% |
+| [[Tax-loss harvesters (wash-sale aware)]] | 724 | 709 | 98% | 0 | +6.2% | 0.36 | -41.0% |
+| [[Multi-factor investors]] | 877 | 850 | 97% | 0 | +6.0% | 0.40 | -33.7% |
+| [[Long-term compounders]] | 580 | 579 | 100% | 0 | +6.0% | 0.40 | -34.8% |
+| [[Rip Van Winkle investors (buy and sleep)]] | 340 | 292 | 86% | 0 | +4.6% | 0.28 | -47.3% |
+| [[Value investors (price proxy)]] | 607 | 590 | 97% | 0 | +4.5% | 0.26 | -36.8% |
+| [[Dividend investors]] | 803 | 803 | 100% | 0 | +4.4% | 0.31 | -24.9% |
+| [[Healthcare specialists]] | 439 | 421 | 96% | 0 | +4.0% | 0.30 | -21.1% |
+| [[Energy specialists]] | 311 | 303 | 97% | 0 | +3.6% | 0.18 | -28.4% |
+| [[Volatility traders]] | 313 | 288 | 92% | 0 | +3.5% | 0.19 | -35.2% |
+| [[Large-cap specialists]] | 340 | 308 | 91% | 0 | +3.1% | 0.16 | -23.1% |
+| [[Macroeconomic traders]] | 340 | 262 | 77% | 0 | +3.1% | 0.14 | -35.7% |
+| [[Small-cap specialists]] | 327 | 322 | 98% | 0 | +3.0% | 0.12 | -25.7% |
+| [[Sentiment analysts (VIX proxy)]] | 368 | 335 | 91% | 0 | +2.9% | 0.11 | -39.1% |
+| [[Hybrids]] | 1,300 | 1,106 | 85% | 0 | +2.6% | 0.11 | -32.5% |
+| [[Quantitative traders]] | 472 | 364 | 77% | 0 | +2.4% | 0.07 | -41.4% |
+| [[Technical analysts]] | 634 | 493 | 78% | 0 | +2.2% | 0.04 | -24.7% |
+| [[Financial sector specialists]] | 474 | 414 | 87% | 0 | +1.7% | -0.02 | -37.2% |
+| [[MACD traders]] | 593 | 422 | 71% | 0 | +1.5% | -0.03 | -36.6% |
+| [[Portfolio optimization]] | 339 | 310 | 91% | 0 | +1.5% | -0.16 | -24.6% |
+| [[Stochastic traders]] | 531 | 439 | 83% | 0 | +1.1% | -0.11 | -36.3% |
+| [[Defensive investors]] | 328 | 327 | 100% | 0 | +0.9% | -0.34 | -20.7% |
+| [[Commodity traders]] | 319 | 212 | 66% | 0 | +0.5% | -0.11 | -51.4% |
+| [[Market-neutral traders]] | 315 | 256 | 81% | 0 | -0.0% | -0.26 | -51.3% |
+| [[RSI traders]] | 434 | 289 | 67% | 0 | -0.1% | -0.32 | -42.1% |
+| [[Short-selling specialists]] | 311 | 25 | 8% | 0 | -3.4% | -0.57 | -62.2% |
+| [[Currency traders]] | 317 | 10 | 3% | 0 | -3.6% | -1.03 | -59.4% |
+| [[Machine learning traders]] | 329 | 85 | 26% | 0 | -4.0% | -0.46 | -72.4% |
+| [[Mean reversion traders]] | 314 | 38 | 12% | 0 | -4.5% | -1.38 | -55.0% |
+| [[Statistical arbitrage]] | 312 | 12 | 4% | 0 | -4.7% | -1.41 | -57.0% |
 
 Not simulated (no point-in-time data, so no bots rather than invented ones): [[Earnings traders]], [[News-driven traders]], [[Fundamental analysts]]
 
-Benchmark: the S&P 500 fund returned +10.9% a year over the whole period with no costs; paying the median bot's $328 a month in expenses, $100,000 would have become $1,814,631.
+Benchmark: the S&P 500 fund returned +10.9% a year over the whole period with no costs; paying the median bot's $338 a month in expenses, $100,000 would have become $1,787,029.
 
 Related: [[07 - Market Regimes]] · [[00 - Survival Dashboard]]

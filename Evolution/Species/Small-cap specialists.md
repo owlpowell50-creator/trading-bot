@@ -3,10 +3,10 @@ categories:
   - "[[Evolution]]"
 species: "Small-cap specialists"
 simulated: true
-bots_ever: 399
-alive: 393
+bots_ever: 327
+alive: 322
 survival_rate: 0.985
-median_cagr: 0.0311
+median_cagr: 0.0299
 elite: 0
 tags:
   - "evolution"
@@ -19,19 +19,25 @@ US small caps when their trend is up, else cash or bonds.
 
 | Bots ever | Alive | Dead | Survival | Elite | Median annual return | Median Sharpe | Median worst fall |
 |---|---|---|---|---|---|---|---|
-| 399 | 393 | 6 | 98% | 0 | +3.1% | 0.13 | -26.4% |
+| 327 | 322 | 5 | 98% | 0 | +3.0% | 0.12 | -25.7% |
 
 ## Market regimes (average monthly return of its living bots)
 
-Best: Technology bubble +0.87%, Bull market +0.55%, Falling rates +0.27% · Worst: Inflation -0.60%, Liquidity crisis -0.86%, Market crash -2.39%
+Best: Technology bubble +0.82%, Bull market +0.55%, Falling rates +0.27% · Worst: Inflation -0.59%, Liquidity crisis -0.86%, Market crash -2.36%
+
+## After tax
+
+Median annual return after tax **+2.0%** (before tax +3.0%); bots alive 4+ years, closed out and taxed at the end: +2.0%. Median tax paid $47,147, losses realised $171,886, losses disallowed by the wash-sale rule $65,530 (per bot, over its life, on $100,000 to start). Rates: 29% short-term, 20% long-term, $3,000 a year of net losses against salary.
+
+Walk-forward family rank: **25 of 34** before tax (Sharpe 0.26, +3.7% a year, worst fall -22.2%), **26 of 34** after tax (Sharpe 0.03, +1.9% a year). See [[11 - Family Ranking]].
 
 ## Best bots
 
-- BOT-02992 (in the database)
-- BOT-03100 (in the database)
-- BOT-03167 (in the database)
-- BOT-02972 (in the database)
-- BOT-03301 (in the database)
+- BOT-02719 (in the database)
+- BOT-02652 (in the database)
+- BOT-02544 (in the database)
+- BOT-02613 (in the database)
+- BOT-02624 (in the database)
 
 ## Related
 

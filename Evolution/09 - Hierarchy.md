@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Evolution]]"
-updated: "2026-12-02"
+updated: "2026-12-03"
 tags:
   - "evolution"
   - "dashboard"
@@ -11,13 +11,13 @@ tags:
 
 | Group | Bots | Where |
 |---|---|---|
-| All active | 13,619 | `evolution/ecosystem.db` |
+| All active | 13,458 | `evolution/ecosystem.db` |
 | Elite | 0 | `evolution/ecosystem.db` |
-| Newborn (last generation) | 357 | `evolution/ecosystem.db` |
-| Hybrid | 1,257 | `evolution/ecosystem.db` |
-| Experimental | 215 | `evolution/ecosystem.db` |
-| Endangered (struggling or critical) | 947 | `evolution/ecosystem.db` |
-| Dead | 2,772 | `evolution/ecosystem.db` |
+| Newborn (last generation) | 325 | `evolution/ecosystem.db` |
+| Hybrid | 1,106 | `evolution/ecosystem.db` |
+| Experimental | 231 | `evolution/ecosystem.db` |
+| Endangered (struggling or critical) | 1,023 | `evolution/ecosystem.db` |
+| Dead | 2,855 | `evolution/ecosystem.db` |
 
 | Department | What it does | Note |
 |---|---|---|

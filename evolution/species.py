@@ -493,6 +493,244 @@ class Sentiment(Species):
         return np.divide(eq * e[:, None], cnt, out=np.zeros(eq.shape), where=cnt > 0)
 
 
+
+# ------------------------------------------------------------------ oscillator species (added 3 Dec 2026)
+def _bits_to_mask(bits, A):
+    return ((np.asarray(bits, np.int64)[:, None] >> np.arange(A)) & 1).astype(bool)
+
+
+def _mask_to_bits(mask):
+    return (mask.astype(np.int64) << np.arange(mask.shape[1])).sum(1).astype(np.float64)
+
+
+def _choose(cand, keep, score, k):
+    """Up to k assets per bot: kept holdings first, then the best new candidates by score (higher = better)."""
+    s = np.where(cand, score, -np.inf) + np.where(keep & cand, 1e6, 0.0)
+    order = np.argsort(-s, axis=1)
+    sel = np.zeros_like(cand)
+    rows = np.arange(len(cand))
+    for j in range(int(np.max(k)) if len(k) else 0):
+        col = order[:, j]
+        ok = (j < k) & np.isfinite(s[rows, col])
+        sel[rows[ok], col[ok]] = True
+    cnt = sel.sum(1, keepdims=True)
+    return sel, np.divide(sel.astype(float), cnt, out=np.zeros(sel.shape), where=cnt > 0)
+
+
+class RSITrader(Species):
+    key, title = "rsi", "RSI traders"; classes = ("broad", "style", "sector", "bond", "commodity", "dividend"); rebal = (1, 5)
+    desc = ("Relative Strength Index on daily closes. Reversion: buy oversold assets (RSI below a level, optionally only above "
+            "their 200-day average, as in Connors' RSI-2) and sell once RSI recovers; momentum: hold the strongest RSI readings.")
+
+    def sample(self, rng, n):
+        return {"n": _pick(rng, [2, 5, 14, 21], n), "mode": rng.integers(0, 2, n), "level": _pick(rng, [10, 20, 30], n),
+                "exit": _pick(rng, [50, 70], n), "trend": rng.random(n) < 0.6, "k": rng.integers(1, 6, n), "state": np.zeros(n)}
+
+    def target(self, F, t, allowed, p):
+        A = allowed.shape[1]
+        r = _panel(F.rsi, p["n"], t).astype(np.float64)
+        trend = np.where(p["trend"][:, None], F.ma[200][t][None, :] > 0, True)
+        held = _bits_to_mask(p["state"], A)
+        lvl, ex = p["level"][:, None].astype(float), p["exit"][:, None].astype(float)
+        fin = np.isfinite(r) & allowed
+        rev = p["mode"][:, None] == 0
+        keep = held & fin & np.where(rev, r <= ex, r > 50)
+        new = fin & trend & np.where(rev, r < lvl, r > 100 - lvl)
+        sel, w = _choose(keep | new, keep, np.where(rev, -r, r), p["k"])
+        p["state"] = _mask_to_bits(sel)
+        return w
+
+
+class StochasticTrader(Species):
+    key, title = "stochastic", "Stochastic traders"; classes = ("broad", "style", "sector", "bond", "commodity", "dividend"); rebal = (1, 5)
+    desc = ("Stochastic oscillator (%K/%D) on daily closes (close-only: the data has no daily highs and lows). Reversion: buy "
+            "when %K crosses up through %D from oversold, sell when overbought; momentum: hold assets pinned near the top of their range.")
+
+    def sample(self, rng, n):
+        return {"n": _pick(rng, [5, 14, 21], n), "mode": rng.integers(0, 2, n), "level": _pick(rng, [10, 20, 30], n),
+                "trend": rng.random(n) < 0.5, "k": rng.integers(1, 6, n), "state": np.zeros(n)}
+
+    def target(self, F, t, allowed, p):
+        A = allowed.shape[1]
+        K, D = _panel(F.stoch_k, p["n"], t).astype(float), _panel(F.stoch_d, p["n"], t).astype(float)
+        Kp, Dp = _panel(F.stoch_k, p["n"], t - 1).astype(float), _panel(F.stoch_d, p["n"], t - 1).astype(float)
+        trend = np.where(p["trend"][:, None], F.ma[200][t][None, :] > 0, True)
+        held = _bits_to_mask(p["state"], A)
+        lvl = p["level"][:, None].astype(float)
+        fin = np.isfinite(K) & np.isfinite(D) & allowed
+        rev = p["mode"][:, None] == 0
+        cross_up = (Kp <= Dp) & (K > D)
+        keep = held & fin & np.where(rev, K < 100 - lvl, K > 50)
+        new = fin & trend & np.where(rev, cross_up & (K < lvl + 10), K > 100 - lvl)
+        sel, w = _choose(keep | new, keep, np.where(rev, -K, K), p["k"])
+        p["state"] = _mask_to_bits(sel)
+        return w
+
+
+class MACDTrader(Species):
+    key, title = "macd", "MACD traders"; classes = ("broad", "style", "sector", "bond", "commodity", "dividend"); rebal = (1, 5, 21)
+    desc = ("Moving Average Convergence Divergence on daily closes, as a percent of price so assets compare. Hold assets whose "
+            "MACD is above its signal line, or above zero, or turning up while still below zero; strongest first.")
+    SETS = ((12, 26, 9), (6, 13, 5), (24, 52, 18))
+
+    def sample(self, rng, n):
+        return {"set": rng.integers(0, 3, n), "mode": rng.integers(0, 3, n), "trend": rng.random(n) < 0.5, "k": rng.integers(1, 6, n),
+                "ivol": rng.random(n) < 0.4}
+
+    def target(self, F, t, allowed, p):
+        n, A = len(p["set"]), allowed.shape[1]
+        line, hist = np.full((n, A), np.nan), np.full((n, A), np.nan)
+        for i, fsg in enumerate(self.SETS):
+            m = p["set"] == i
+            line[m] = F.macd[fsg][t]; hist[m] = F.macd_hist[fsg][t]
+        trend = np.where(p["trend"][:, None], F.ma[200][t][None, :] > 0, True)
+        mode = p["mode"][:, None]
+        cand = allowed & np.isfinite(hist) & trend & np.where(mode == 0, hist > 0, np.where(mode == 1, line > 0, (hist > 0) & (line < 0)))
+        _, w = _choose(cand, np.zeros_like(cand), np.where(mode == 1, line, hist), p["k"])
+        return np.where(p["ivol"][:, None], _invvol(w, F, t), w)
+
+
+# ------------------------------------------------------------------ buy-and-sleep, tax-loss harvesting, the live rule
+CORES = {   # slot weights; anything not allocated stays in T-bills
+    "S&P 500 only": {"VFINX": 1.0},
+    "60/40": {"VFINX": 0.6, "VBMFX": 0.4},
+    "Three-fund (US, international, bonds)": {"VFINX": 0.5, "VGTSX": 0.3, "VBMFX": 0.2},
+    "Growth tilt": {"VFINX": 0.4, "QQQ": 0.4, "NAESX": 0.2},
+    "Permanent portfolio (stocks, long bonds, gold, cash)": {"VFINX": 0.25, "VUSTX": 0.25, "GC=F": 0.25},
+    "Equal world (US, international, bonds, real estate)": {"VFINX": 0.25, "VGTSX": 0.25, "VBMFX": 0.25, "VGSIX": 0.25},
+}
+CORE_NAMES = list(CORES)
+# Tax-loss substitutes: correlated but not identical funds. Where both funds existed before 1995 the partner is the most
+# correlated fund on 1990-1994 daily returns (S&P 500 <-> US growth 0.94, value <-> equity income 0.92, total bonds <->
+# 5-10y Treasuries 0.86, long Treasuries -> total bonds 0.84); younger funds get a same-class partner by judgement.
+SUBSTITUTE = {"VFINX": "VIGRX", "VIGRX": "VFINX", "VIVAX": "VEIPX", "VEIPX": "VIVAX", "NAESX": "VIMSX", "VIMSX": "NAESX",
+              "VGTSX": "VEIEX", "VEIEX": "VGTSX", "VBMFX": "VFITX", "VFITX": "VBMFX", "VUSTX": "VBMFX", "QQQ": "VIGRX",
+              "GC=F": "VGPMX", "VGPMX": "GC=F", "VGSIX": "VEIPX"}
+PURE = dict(gross=1.0, vt=0.0, ds=0.0, maxpos=1.0, band=0.0)
+
+
+def _core_weights(m, core_idx, allowed_row):
+    """Weights of one core on today's tradable assets: a missing fund's slot goes to its substitute, else stays in cash."""
+    w = np.zeros(m.A)
+    for sym, x in CORES[CORE_NAMES[int(core_idx)]].items():
+        for cand in (sym, SUBSTITUTE.get(sym)):
+            if cand in m.symbols and allowed_row[m.symbols.index(cand)]:
+                w[m.symbols.index(cand)] += x
+                break
+    return w
+
+
+class RipVanWinkle(Species):
+    key, title = "ripvanwinkle", "Rip Van Winkle investors (buy and sleep)"
+    classes = (); rebal = (252, 756, 1260, 2520, 30000); complexity = 3
+    full_universe = True; fixed_generic = PURE
+    desc = ("Buy a fixed mix once and go to sleep: rebalance back to it every 1, 3, 5 or 10 years, or never. No signals, no "
+            "volatility target, no stops. The benchmark every active species has to beat after its costs.")
+
+    def sample(self, rng, n):
+        return {"core": rng.integers(0, len(CORES), n)}
+
+    def mutate(self, p, rng):
+        q = dict(p); q["core"] = int(rng.integers(0, len(CORES)))
+        return q, ["core"]
+
+    def target(self, F, t, allowed, p):
+        return np.stack([_core_weights(F.m, c, allowed[i]) for i, c in enumerate(p["core"])])
+
+
+class TaxLossHarvester(Species):
+    key, title = "taxloss", "Tax-loss harvesters (wash-sale aware)"
+    classes = (); rebal = (5, 21); complexity = 12
+    full_universe = True; fixed_generic = PURE; needs_tax = True
+    desc = ("Hold a fixed mix; when a holding falls a set percentage below its cost, sell it to realise the loss and buy its "
+            "substitute fund so the market exposure stays. Never buys a fund back within 30 days of selling it at a loss (the "
+            "wash-sale rule), optionally swaps back later. Winners are never sold. Its edge, if any, is after tax.")
+
+    def sample(self, rng, n):
+        return {"core": rng.integers(0, len(CORES), n), "h": _pick(rng, [0.05, 0.10, 0.15, 0.20, 0.30], n),
+                "back": rng.random(n) < 0.5, "swap_t": np.full(n, -10 ** 6, dtype=np.float64)}
+
+    def target(self, F, t, allowed, p, ctx=None):
+        m = F.m
+        n = len(p["core"])
+        W = np.zeros((n, m.A))
+        for b in range(n):
+            w = ctx["w"][b].copy() if ctx is not None else np.zeros(m.A)
+            if np.abs(w).sum() < 1e-9:                               # new bot: buy the core
+                W[b] = _core_weights(m, p["core"][b], allowed[b]); continue
+            E = ctx["E"][b]; C = ctx["C"][b]; lossday = ctx["loss_day"][b]
+            for sym in CORES[CORE_NAMES[int(p["core"][b])]]:
+                sub = SUBSTITUTE.get(sym)
+                if sym not in m.symbols or sub not in m.symbols:
+                    continue
+                i, j = m.symbols.index(sym), m.symbols.index(sub)
+                cur, oth = (i, j) if w[i] >= w[j] else (j, i)
+                V = w[cur] * E
+                if V <= 0 or C[cur] <= 0:
+                    continue
+                gain = V / C[cur] - 1
+                can_buy = allowed[b, oth] and (t - lossday[oth]) > 21          # wash-sale rule: not within 30 days of a loss sale
+                if gain < -p["h"][b] and can_buy:
+                    w[oth] += w[cur]; w[cur] = 0.0; p["swap_t"][b] = t
+                elif p["back"][b] and cur == j and can_buy and t - p["swap_t"][b] > 22 and gain < 0.02:
+                    w[oth] += w[cur]; w[cur] = 0.0; p["swap_t"][b] = t         # back to the original fund, little gain realised
+            W[b] = w
+        return W
+
+
+LIVE_MAP = {"US": "VFINX", "INTL": "VGTSX", "BONDS": "VFITX", "LONGBONDS": "VUSTX", "REIT": "VGSIX", "GOLD": "GC=F", "COMMOD": "DBC"}
+
+
+class LiveCore(Species):
+    key, title = "livecore", "Live long-term rule (CORE) on proxy funds"
+    classes = (); rebal = (21,); complexity = 20
+    full_universe = True; fixed_generic = dict(gross=1.0, vt=0.0, ds=0.0, maxpos=1.0, band=0.10)
+    desc = ("The long-term bot's live rule on the ecosystem's funds: average of 3/6/12-month returns over US, international, "
+            "Treasuries, long Treasuries, real estate, gold and commodities; keep the top 3 that beat T-bills; inverse-volatility "
+            "weights; scale to the volatility cap; at most 80% in one asset; the rest in T-bills. The first bot of each batch is the "
+            "exact live setting, the others are neighbours (2-4 picks, other lookbacks, other caps).")
+    LBS = ((63, 126, 252), (20, 63, 126), (126, 252, 378), (63, 252), (20, 126, 252))
+
+    def sample(self, rng, n):
+        p = {"k": rng.integers(2, 5, n), "lb": rng.integers(0, len(self.LBS), n), "cap": rng.uniform(0.10, 0.30, n),
+             "maxw": _pick(rng, [0.6, 0.8, 1.0], n)}
+        p["k"][:1] = 3; p["lb"][:1] = 0; p["cap"][:1] = 0.2234; p["maxw"][:1] = 0.8      # the exact live setting
+        return p
+
+    def target(self, F, t, allowed, p):
+        m = F.m
+        n = len(p["k"])
+        idx = [m.symbols.index(s) for s in LIVE_MAP.values() if s in m.symbols]
+        W = np.zeros((n, m.A))
+        S = F.cov_at(63, t)
+        for b in range(n):
+            lbs = self.LBS[int(p["lb"][b])]
+            sc, ok = {}, []
+            for i in idx:
+                if not allowed[b, i]:
+                    continue
+                v = [F.mom[L][t][i] for L in lbs]
+                if all(np.isfinite(v)):
+                    sc[i] = float(np.mean(v))
+            cash = float(np.mean([np.prod(1 + m.cash[max(0, t - L + 1):t + 1]) - 1 for L in lbs]))
+            picks = [i for i, v in sorted(sc.items(), key=lambda kv: -kv[1])[: int(p["k"][b])] if v > cash]
+            if not picks:
+                continue
+            vols = np.array([F.vol[63][t][i] for i in picks], float)
+            if not np.all(np.isfinite(vols)) or np.any(vols <= 0):
+                continue
+            iv = 1 / vols
+            w = np.zeros(m.A)
+            w[picks] = (len(picks) / p["k"][b]) * iv / iv.sum()
+            if S is not None:
+                Sx = np.nan_to_num(S.astype(float))
+                pv = float(np.sqrt(max(w @ Sx @ w, 0)))
+                if pv > 0:
+                    w *= min(1.0, p["cap"][b] / pv)
+            W[b] = np.minimum(w, p["maxw"][b])
+        return W
+
+
 SPECIES = [Value(), Growth(), Momentum(), Quant(), StatArb(), MeanReversion(), Macro(), Dividend(),
            _spec("smallcap", "Small-cap specialists", "NAESX", "US small caps when their trend is up, else cash or bonds."),
            _spec("largecap", "Large-cap specialists", "VFINX", "US large caps (S&P 500) when their trend is up, else cash or bonds."),
@@ -502,7 +740,8 @@ SPECIES = [Value(), Growth(), Momentum(), Quant(), StatArb(), MeanReversion(), M
            _spec("health", "Healthcare specialists", "VGHCX", "Health care when its trend is up, else cash or bonds."),
            _spec("financials", "Financial sector specialists", "FSRBX", "Banks when their trend is up, else cash or bonds."),
            Commodity(), Currency(), Volatility(), MarketNeutral(), Defensive(), Compounder(), ShortSeller(), MachineLearning(),
-           Sentiment(), Technical(), MultiFactor(), PortfolioOpt()]
+           Sentiment(), Technical(), MultiFactor(), PortfolioOpt(),
+           RSITrader(), StochasticTrader(), MACDTrader(), RipVanWinkle(), TaxLossHarvester(), LiveCore()]
 BY_KEY = {s.key: s for s in SPECIES}
 for _s in SPECIES:
     if isinstance(_s, Specialist):

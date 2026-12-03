@@ -132,5 +132,70 @@ class Evolution(unittest.TestCase):
         self.assertGreater(s[0], s[1])                                          # leverage is penalised
 
 
+class Taxes(unittest.TestCase):
+    """The after-tax shadow book: realised gains, the wash-sale rule, year-end tax, the $3,000 offset."""
+
+    def setUp(self):
+        m, F = market()
+        self.e = engine.Ecosystem(m, F, seed=1, end="1998-12-31", limits=engine.Limits(max_active=50, max_births=10))
+        self.i = self.e.spawn("ripvanwinkle", 1, self.e.t0)[0]
+        self.B = self.e.bots; self.B.equity[self.i] = 100_000.0
+        self.a = m.symbols.index("VFINX")
+
+    def trade(self, w_from, w_to, t, equity=None):
+        if equity is not None:
+            self.B.equity[self.i] = equity
+        W0 = np.zeros((1, self.e.m.A)); W1 = np.zeros((1, self.e.m.A))
+        W0[0, self.a] = w_from; W1[0, self.a] = w_to
+        self.e._tax_trades(np.array([self.i]), W0, W1, t)
+
+    def test_gain_short_and_long_term(self):
+        self.trade(0.0, 1.0, 100)                       # buy $100k
+        self.trade(1.0, 0.5, 200, equity=120_000)      # sell half after 100 days at +20%: short-term gain 10k
+        self.assertAlmostEqual(self.B.tx_st[self.i], 10_000, places=6)
+        self.trade(0.5, 0.0, 400, equity=120_000)      # the rest after 300 days: long-term gain 10k
+        self.assertAlmostEqual(self.B.tx_lt[self.i], 10_000, places=6)
+
+    def test_wash_sale_buy_back_within_30_days_disallows_the_loss(self):
+        self.trade(0.0, 1.0, 100)
+        self.trade(1.0, 0.0, 150, equity=90_000)       # loss 10k recognised
+        self.assertAlmostEqual(self.B.tx_st[self.i], -10_000, places=6)
+        self.trade(0.0, 1.0, 160, equity=90_000)       # bought back 10 trading days later -> loss disallowed
+        self.assertAlmostEqual(self.B.tx_st[self.i], 0.0, places=6)
+        self.assertAlmostEqual(self.B.tx_C[self.i, self.a], 90_000 + 10_000, places=6)   # added to the new cost basis
+        self.assertAlmostEqual(self.B.tx_wash[self.i], 10_000, places=6)
+
+    def test_buy_back_after_30_days_keeps_the_loss(self):
+        self.trade(0.0, 1.0, 100)
+        self.trade(1.0, 0.0, 150, equity=90_000)
+        self.trade(0.0, 1.0, 150 + engine.WASH_DAYS + 1, equity=90_000)
+        self.assertAlmostEqual(self.B.tx_st[self.i], -10_000, places=6)
+
+    def test_selling_part_soon_after_a_buy_defers_the_loss(self):
+        self.trade(0.0, 1.0, 100)
+        self.trade(1.0, 0.5, 110, equity=90_000)       # half sold 10 days after buying: shares still held -> wash sale
+        self.assertAlmostEqual(self.B.tx_st[self.i], 0.0, places=6)
+        self.assertGreater(self.B.tx_C[self.i, self.a], 45_000)
+
+    def test_year_end_tax_and_the_3000_offset(self):
+        B, i = self.B, self.i
+        B.tx_st[i] = 10_000.0; B.tx_rho[i] = 1.0; B.equity[i] = 100_000.0
+        self.e._tax_year(self.e.t0 + 300)
+        self.assertAlmostEqual(B.tx_rho[i], 1 - 0.29 * 10_000 / 100_000, places=9)
+        B.tx_st[i] = -10_000.0; rho0 = B.tx_rho[i]
+        self.e._tax_year(self.e.t0 + 560)
+        self.assertAlmostEqual(B.tx_rho[i], rho0 + 0.29 * 3_000 / 100_000, places=9)     # $3,000 offsets salary
+        self.assertAlmostEqual(B.tx_cst[i], -(10_000 - 3_000 / rho0), places=6)           # the rest carries forward
+
+    def test_harvester_never_buys_back_inside_30_days(self):
+        m, F = market()
+        e = engine.Ecosystem(m, F, seed=2, end="1999-12-31", limits=engine.Limits(max_active=200, max_births=10))
+        e.spawn("taxloss", 60, e.t0)
+        e.run(verbose=False)
+        B = e.bots
+        self.assertGreater(float(B.tx_harv[:B.n].sum()), 0.0)          # it did harvest losses
+        self.assertAlmostEqual(float(B.tx_wash[:B.n].sum()), 0.0, places=6)   # and never triggered a wash sale
+
+
 if __name__ == "__main__":
     unittest.main()

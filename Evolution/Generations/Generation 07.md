@@ -3,8 +3,8 @@ categories:
   - "[[Evolution]]"
 generation: 7
 born: "2009-01-02"
-bots: 86
-alive_now: 81
+bots: 89
+alive_now: 84
 tags:
   - "evolution"
   - "generation"
@@ -12,19 +12,19 @@ tags:
 
 # Generation 07
 
-Born 2009-01-02: 86 bots (20 hybrids, 4 experimental). Still alive: 81 (94%).
+Born 2009-01-02: 89 bots (26 hybrids, 4 experimental). Still alive: 84 (94%).
 
-First two years, median return: +17.4%; the bots already alive over the same two years: +16.6%
+First two years, median return: +11.9%; the bots already alive over the same two years: +16.7%
 
-Median annual return over each bot's life: +4.2%
+Median annual return over each bot's life: +3.2%
 
 ## Best of this generation
 
-- [[BOT-15504]] (Momentum traders)
-- [[BOT-15548]] (Multi-factor investors)
-- [[BOT-15547]] (Multi-factor investors)
-- BOT-15493 (Growth investors)
-- [[BOT-15553]] (Hybrids)
+- [[BOT-15452]] (Quantitative traders)
+- [[BOT-15429]] (Growth investors)
+- BOT-15462 (Multi-factor investors)
+- BOT-15448 (Momentum traders)
+- [[BOT-15461]] (Multi-factor investors)
 
 ## Related
 

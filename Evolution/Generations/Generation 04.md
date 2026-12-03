@@ -3,8 +3,8 @@ categories:
   - "[[Evolution]]"
 generation: 4
 born: "2003-01-02"
-bots: 66
-alive_now: 58
+bots: 87
+alive_now: 77
 tags:
   - "evolution"
   - "generation"
@@ -12,19 +12,19 @@ tags:
 
 # Generation 04
 
-Born 2003-01-02: 66 bots (13 hybrids, 3 experimental). Still alive: 58 (88%).
+Born 2003-01-02: 87 bots (17 hybrids, 4 experimental). Still alive: 77 (89%).
 
-First two years, median return: +15.0%; the bots already alive over the same two years: +15.7%
+First two years, median return: +19.2%; the bots already alive over the same two years: +15.5%
 
-Median annual return over each bot's life: +4.8%
+Median annual return over each bot's life: +5.5%
 
 ## Best of this generation
 
-- [[BOT-15160]] (Momentum traders)
-- [[BOT-15205]] (Hybrids)
-- BOT-15149 (Growth investors)
-- BOT-15151 (Growth investors)
-- BOT-15198 (Hybrids)
+- [[BOT-15126]] (Momentum traders)
+- BOT-15167 (Live long-term rule (CORE) on proxy funds)
+- BOT-15165 (Live long-term rule (CORE) on proxy funds)
+- BOT-15164 (Live long-term rule (CORE) on proxy funds)
+- BOT-15121 (Momentum traders)
 
 ## Related
 

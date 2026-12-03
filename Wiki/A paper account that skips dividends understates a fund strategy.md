@@ -1,0 +1,26 @@
+---
+categories:
+  - "[[Evergreen]]"
+created: 2026-12-03
+source: "Alpaca paper-trading docs (https://docs.alpaca.markets/us/v1.1/docs/paper-trading: the paper account does not simulate dividends), state/alpaca_snapshot.json (PDBC 1,280.76 shares), the revert of the 3 Dec catch-up run (commit 49d148c), bot/distributions.py, Alpaca corporate-actions API"
+tags:
+  - evergreen
+---
+
+# A paper account that skips dividends understates a fund strategy
+
+## Idea
+
+Alpaca's paper accounts do not simulate dividends or fund distributions ([Alpaca's paper-trading docs](https://docs.alpaca.markets/us/v1.1/docs/paper-trading) say so plainly). On the ex-date the fund's price drops by the payout, but no cash arrives. On 3 Dec 2026 PDBC went ex with a payout of about $4.30 a share; on the long-term bot's 1,280.76 shares that is about $5,500, 5.7% of the account, which the paper broker will never pay. Smaller payouts from the T-bill fund (monthly) and the real-estate fund (quarterly) are missing in the same way. A real account would receive all of them, so the paper equity is a floor, not the strategy's true result. From 4 Dec 2026 the daily run keeps a ledger of these payouts (`state/distributions.json`, from Alpaca's corporate-actions data and the account's own fills) and the notes show both figures.
+
+## Why it matters
+
+Judging the long-term bot on its paper equity alone would penalise any fund that pays out, and a commodity fund with a large year-end distribution looks like a crash on its ex-date. The adjusted figure is for judging the strategy only: the kill switch, the combined limit and the drawdown halt keep using the broker's own equity, because loosening a risk input to match a payout that never arrived would be loosening the kill switch. The same ex-date drop also fooled a run made before the open, which valued the account at the next morning's prices ([[Before the open, a price change must use the last full session]]).
+
+## Related
+
+- [[Momentum across asset classes is the long-term bot's edge]]
+- [[A kill switch belongs in code, not in a prompt]]
+- [[Before the open, a price change must use the last full session]]
+- [[10 - Live Paper Account]]
+- [[19 - Scoreboard]]
