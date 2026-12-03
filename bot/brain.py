@@ -163,20 +163,27 @@ def edge_check(dt, research, since=RULES_SINCE):
     row = next((r for r in research.get("rows", []) if r.get("name") == EXPECTED_ROW), None)
     if not row:
         return out
-    exp = row["second"]["avg"]                  # recent-half average: the most relevant expectation
+    # The same bar as the scoreboard: the backtest average minus the luck of picking the best of all variants tested
+    # (deflated). The raw 2021-now average is only a fallback when the scoreboard has not been built yet.
+    exp, how = row["second"]["avg"], "2021-now average, not deflated"
+    try:
+        d = json.loads((STATE / "scoreboard.json").read_text())["deflation"]
+        exp, how = float(d["deflated_avg_r"]), f"deflated for {d.get('variants_tested', '?')} variants tested"
+    except Exception:  # noqa: BLE001
+        pass
     rs = [t["r"] for t in (dt or {}).get("trades", []) if t["date"] >= since and t.get("strategy", "ORB") == "ORB"
           and t.get("exit") is not None and t.get("r") is not None]
     n = len(rs)
     if n == 0:
-        out.append(("thought", f"day trader's current rules expect about {exp:+.2f}R a trade (2021-now) - no live trades under them yet"))
+        out.append(("thought", f"day trader's current rules expect about {exp:+.3f}R a trade ({how}) - no live trades under them yet"))
         return out
     avg = sum(rs) / n
     sd = (sum((x - avg) ** 2 for x in rs) / max(1, n - 1)) ** 0.5 or 1.0
     z = (avg - exp) / (sd / n ** 0.5)
-    out.append(("thought", f"day trader under the current rules: {n} trades, average {avg:+.2f}R vs {exp:+.2f}R expected"
+    out.append(("thought", f"day trader under the current rules: {n} trades, average {avg:+.2f}R vs {exp:+.3f}R expected ({how})"
                            + (" - far too few trades to judge yet" if n < 30 else "")))
     if n >= 30 and z < -2:
-        out.append(("alert", "red", f"day trader is running well below its tested results ({avg:+.2f}R vs {exp:+.2f}R over {n} trades, "
+        out.append(("alert", "red", f"day trader is running well below its tested results ({avg:+.2f}R vs {exp:+.3f}R over {n} trades, "
                                     f"{abs(z):.1f} standard errors) - the edge may have gone; consider pausing it"))
     elif n >= 15 and z < -1.5:
         out.append(("alert", "amber", f"day trader is behind its tested results ({avg:+.2f}R vs {exp:+.2f}R over {n} trades) - watch it"))

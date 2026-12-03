@@ -29,4 +29,5 @@ jobs:
         if: failure() && steps.hb.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Heartbeat: a scheduled job missed its work on $(TZ=America/New_York date +%F)" --body-file heartbeat.md
+        run: |
+          gh issue create --title "Heartbeat: a scheduled job missed its work on $(TZ=America/New_York date +%F)" --body-file heartbeat.md

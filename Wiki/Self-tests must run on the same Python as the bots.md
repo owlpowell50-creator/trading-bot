@@ -26,6 +26,14 @@ python3.11 -m py_compile <file>
 
 Then run the tests in an environment that has only the packages the workflow installs. A test that needs an optional package should skip itself when that package is missing.
 
+**Fixed on 3 Dec 2026:**
+- The f-string now uses single quotes inside.
+- `tests/test_evolution.py` skips itself when numpy is missing. The Checks workflow installs numpy, so those tests still run there.
+- `python tools/check_done.py tests` now does both steps above automatically whenever `python3.11` exists:
+  - it compiles `bot`, `tools`, `tests`, `evolution` and `run.py` with Python 3.11;
+  - it runs the self-tests on bare 3.11 (`python3.11 -S run.py test`, no extra packages), the same as the daily run.
+- With the old f-string put back, that check fails while the normal suite on 3.13 still passes. This is exactly the blind spot it closes.
+
 ## Why it matters
 
 The self-tests guard the trading step, so a test-environment bug stops the bot from trading. That costs a day on the go-live gate, which allows 2 missed days in the quarter. "Passes on my machine" proves nothing about the runner.

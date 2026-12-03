@@ -5,7 +5,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
+# The evolution engine is research-only and needs numpy. The bots' daily workflows run on plain Python 3.11 without
+# numpy, so this module is skipped there (the Checks workflow installs numpy and runs it).
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - depends on the environment
+    raise unittest.SkipTest("numpy not installed: evolution tests skipped (research-only engine)")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from evolution import data, engine, features, metrics  # noqa: E402

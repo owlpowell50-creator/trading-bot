@@ -19,6 +19,17 @@ An hour of slack was not enough on 2 Dec 2026, the first day of the 08:50 start:
 
 Delays of 1-2 hours are now normal around the US open. Source: GitHub Actions runs 46909475562, 46921145004 and 46962908984.
 
+**Changed on 3 Dec 2026** (`.github/workflows/daytrade.yml`, `bot/daytrade_live.py`). The repo is public, so waiting in Actions costs nothing.
+- **Morning:** five start times between 07:05 and 08:50 New York (11:20, 12:05, 12:50, 13:05 and 13:50 UTC cover winter and summer time).
+  - Any start from 07:00 to 10:59 New York proceeds.
+  - The first run to arrive writes `last_morning` in `state/daytrade_live.json`, and any later trigger that day exits after reading only the clock.
+  - A late start still trades the rest of the window to 10:45. It cannot double-trade (today's orders are matched by their IDs at the broker) or chase a breakout that has already passed.
+- **Close:** three start times from 12:20 New York.
+  - It opens no new trades before 14:20, its old start time, so the live entry window is exactly what it was.
+  - After a checked flatten it writes `last_close`, so a later trigger exits.
+  - A close run that crashes before the flatten leaves no mark, so the next trigger still flattens.
+- **Tests:** a second morning trigger exits, a close run after a checked flatten exits, and there are no entries before 14:20 in the close job.
+
 ## Why it matters
 
 Anything time-critical needs slack, a backup trigger, and something that notices when a day was missed. A missed day should raise an alert, not just leave a gap in the record.

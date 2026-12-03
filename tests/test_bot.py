@@ -311,6 +311,68 @@ class LiveDayTrader(unittest.TestCase):
                 dl.run("15:57", gate=False, log=lambda *a: None, api=dl.Alpaca(http=fake))
 
 
+class MorningTriggers(unittest.TestCase):
+    """Several scheduled start times per morning: only the first to arrive may run the session."""
+
+    def test_second_trigger_same_day_exits(self):
+        import tempfile
+        from bot import daytrade_live as dl
+        calls = []
+        def fake(method, path, body=None):
+            calls.append(path)
+            if path == "/v2/clock": return {"is_open": False, "next_open": dl.et_now().strftime("%Y-%m-%dT23:59:00-05:00")}
+            raise RuntimeError("stop here")          # past the guard: the session would start
+        with tempfile.TemporaryDirectory() as d:
+            old = dl.STATE
+            dl.STATE = Path(d) / "daytrade_live.json"
+            try:
+                hour = dl.et_now().hour
+                with self.assertRaises(RuntimeError):     # first trigger passes the guard and marks the day
+                    dl.run("10:45", gate=(hour,), log=lambda *a: None, api=dl.Alpaca(http=fake))
+                self.assertEqual(json.loads(dl.STATE.read_text())["last_morning"], dl.et_now().date().isoformat())
+                n = len(calls)
+                self.assertFalse(dl.run("10:45", gate=(hour,), log=lambda *a: None, api=dl.Alpaca(http=fake)))
+                self.assertEqual(calls[n:], ["/v2/clock"])   # only the clock was read: nothing else touched
+            finally:
+                dl.STATE = old
+
+    def test_close_already_flattened_today_exits(self):
+        import tempfile
+        from bot import daytrade_live as dl
+        calls = []
+        def fake(method, path, body=None):
+            calls.append(path)
+            if path == "/v2/clock": return {"is_open": True, "next_open": "2099-01-01T14:30:00Z"}
+            raise RuntimeError("should not get here")
+        with tempfile.TemporaryDirectory() as d:
+            old = dl.STATE
+            dl.STATE = Path(d) / "daytrade_live.json"
+            dl.STATE.write_text(json.dumps({"trades": [], "days": [], "last_close": dl.et_now().date().isoformat()}))
+            try:
+                self.assertFalse(dl.run("15:57", "15:55", gate=(dl.et_now().hour,), log=lambda *a: None, api=dl.Alpaca(http=fake)))
+                self.assertEqual(calls, ["/v2/clock"])
+            finally:
+                dl.STATE = old
+
+    def test_close_job_opens_nothing_before_1420(self):
+        from datetime import date as D
+        from bot import daytrade_live as dl
+        d = D(2026, 12, 3)
+        self.assertFalse(dl.entries_open(dl.at(d, "12:30"), d, "14:20"))
+        self.assertTrue(dl.entries_open(dl.at(d, "14:20"), d, "14:20"))
+        self.assertTrue(dl.entries_open(dl.at(d, "10:00"), d))           # morning job: no floor
+        self.assertFalse(dl.entries_open(dl.at(d, "15:00"), d))          # nobody enters from 15:00
+
+    def test_wrong_hour_exits_before_any_call(self):
+        from bot import daytrade_live as dl
+        calls = []
+        def fake(method, path, body=None):
+            calls.append(path); return {}
+        other = (dl.et_now().hour + 12) % 24
+        self.assertFalse(dl.run("10:45", gate=(other,), log=lambda *a: None, api=dl.Alpaca(http=fake)))
+        self.assertEqual(calls, [])
+
+
 class SkillPack(unittest.TestCase):
     """The vendored day-trader-skill pipeline: scanner -> exit -> news -> time machine -> sizing."""
 

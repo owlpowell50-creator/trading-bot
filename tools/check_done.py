@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 from datetime import date
@@ -396,12 +397,32 @@ def check_evolution(r: Report):
     r.ok(not untagged, "Every bot note carries a colour tag" + (f" (missing: {', '.join(untagged[:5])})" if untagged else ""))
 
 
+CODE_DIRS = ["bot", "tools", "tests", "evolution", "run.py"]
+
+
 def check_tests(r: Report):
     r.head("tests")
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
     m = re.search(r"Ran (\d+) tests?", p.stderr)
     r.ok(p.returncode == 0, f"Self-tests pass ({m.group(1) if m else '?'} tests)",
          "see: python run.py test\n" + "\n".join("      " + l for l in p.stderr.strip().splitlines()[-8:]) if p.returncode else "")
+    # GitHub runs the bots on Python 3.11 with no extra packages. Code that only works on a newer Python, or tests that
+    # need numpy, block the daily run (2 Dec 2026). Reproduce that environment when python3.11 is available.
+    py311 = shutil.which("python3.11")
+    if sys.version_info[:2] == (3, 11) or not py311:
+        exe = sys.executable if sys.version_info[:2] == (3, 11) else None
+    else:
+        exe = py311
+    if not exe:
+        r.warn("python3.11 not found: cannot reproduce GitHub's Python here"); return
+    c = subprocess.run([exe, "-m", "compileall", "-q", *[d for d in CODE_DIRS if (ROOT / d).exists()]], cwd=ROOT, capture_output=True, text=True)
+    r.ok(c.returncode == 0, "All code compiles on Python 3.11 (the version GitHub runs)",
+         "\n".join("      " + l for l in (c.stdout + c.stderr).strip().splitlines()[-6:]) if c.returncode else "")
+    if exe != sys.executable:      # plain 3.11 without site-packages = the bots' workflow environment (no numpy, no pip installs)
+        b = subprocess.run([exe, "-S", "run.py", "test"], cwd=ROOT, capture_output=True, text=True)
+        m2 = re.search(r"Ran (\d+) tests?", b.stderr)
+        r.ok(b.returncode == 0, f"Self-tests pass on bare Python 3.11 like the daily run ({m2.group(1) if m2 else '?'} tests)",
+             "\n".join("      " + l for l in b.stderr.strip().splitlines()[-8:]) if b.returncode else "")
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,

@@ -275,8 +275,13 @@ def flatten(api: Alpaca, log, tries: int = 8, wait: float = 4.0):
     return False
 
 
+def entries_open(now, day, entries_from=None) -> bool:
+    """New trades only before 15:00 New York and, for a job given entries_from, not before that time."""
+    return now < at(day, "15:00") and (not entries_from or now >= at(day, entries_from))
+
+
 def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int = 20, log=print, api=None,
-        skills: bool = True):
+        skills: bool = True, entries_from: str | None = None):
     try:
         api = api or Alpaca()
     except MissingKeys:
@@ -292,6 +297,20 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
     nxt = datetime.fromisoformat(clock["next_open"].replace("Z", "+00:00")).astimezone(NY)
     if not clock.get("is_open") and nxt.date() != day:
         log("market closed today"); return False
+    if gate and flatten_at:
+        st = json.loads(STATE.read_text()) if STATE.exists() else {"trades": [], "days": []}
+        if st.get("last_close") == day.isoformat():
+            log(f"{now:%H:%M} New York - today's close was already flattened and checked ({day}); duplicate trigger, exiting")
+            return False
+    if gate and not flatten_at:
+        # Scheduled mornings have several start times (GitHub delivers some runs 1-2 hours late), so the first one
+        # to arrive runs the session and marks the day; a later trigger the same day exits without touching anything.
+        st = json.loads(STATE.read_text()) if STATE.exists() else {"trades": [], "days": []}
+        if st.get("last_morning") == day.isoformat():
+            log(f"{now:%H:%M} New York - the morning session already ran today ({day}); duplicate trigger, exiting")
+            return False
+        st["last_morning"] = day.isoformat()
+        STATE.write_text(json.dumps(st, indent=1))
     close_t = datetime.fromisoformat(clock["next_close"].replace("Z", "+00:00")).astimezone(NY) if clock.get("next_close") else None
     early = bool(close_t and close_t.date() == day and (close_t.hour, close_t.minute) < (16, 0) and not flatten_at)
     acct = api.call("GET", "/v2/account")
@@ -356,10 +375,16 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
             if not flatten(api, log):
                 global NOT_FLAT
                 NOT_FLAT = True
+            elif gate:
+                st = json.loads(STATE.read_text()) if STATE.exists() else {"trades": [], "days": []}
+                st["last_close"] = day.isoformat()        # flat and checked: a later close trigger today has nothing to do
+                STATE.write_text(json.dumps(st, indent=1))
             break
         if now >= end:
             break
-        if now < at(day, "15:00"):
+        # entries_from: the close job may now start as early as 12:20 New York so it is sure to reach the 15:55 flatten,
+        # but it opens nothing before 14:20, its old start time, so the live entry window is unchanged.
+        if entries_open(now, day, entries_from):
             eq = float(api.call("GET", "/v2/account")["equity"])
             left = risk_left(api, start_eq, eq)
             if left < MIN_TRADE_RISK:
