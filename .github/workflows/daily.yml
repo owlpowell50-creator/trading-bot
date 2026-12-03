@@ -5,13 +5,10 @@ on:
   schedule:
     - cron: "5 15 * * 1-5"
     - cron: "35 18 * * 1-5"     # backup: GitHub sometimes skips a scheduled run (it missed 2026-11-14)
-  workflow_dispatch:           # "Run workflow" button for a manual run
-    inputs:
-      today:
-        description: "Catch-up only: the missed trading day to record (YYYY-MM-DD), run before the next session. Empty = a normal run."
-        required: false
-        default: ""
-  # (no push trigger: a run on push records today's date and then today's scheduled run skips itself)
+  workflow_dispatch: {}        # "Run workflow" button for a manual run
+  # No push trigger: a run on push records today's date, and then today's scheduled run skips itself.
+  # No catch-up input either: a run before the open values the account at pre-market prices (on 3 Dec 2026 that was
+  # PDBC's ex-distribution price), so it cannot record the previous day's close. A missed day stays missed.
 permissions:
   contents: write              # lets the run save the updated notes back to the repo
   issues: write                # trade / problem alerts arrive as Issues -> email + GitHub app push
@@ -43,15 +40,9 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}         # only used in alpaca modes
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-          CATCHUP: ${{ github.event.inputs.today }}
         run: |
           set +e
-          args=""
-          if [ -n "$CATCHUP" ]; then
-            if [[ "$CATCHUP" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]]; then args="--today $CATCHUP"; echo "Catch-up run for $CATCHUP";
-            else echo "today must look like 2026-12-02, got '$CATCHUP'"; exit 2; fi
-          fi
-          python run.py daily $args
+          python run.py daily
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ $code -ge 2 ]; then

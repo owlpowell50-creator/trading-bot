@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-02
+updated: 2026-12-01
 tags:
   - type/trade-log
   - department/trading

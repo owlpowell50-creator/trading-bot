@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-02
+updated: 2026-12-01
 tags:
   - type/dashboard
   - department/trading
@@ -15,42 +15,41 @@ tags:
 
 # Trading Bot — Dashboard
 
-> [!info] 🤖 Bot is ACTIVE — last run 2026-12-02 at 10:04: **HOLD**
-> No rebalance due (signal of 2026-11-30 already acted on).
+> [!success] 🤖 Bot is ACTIVE — last run 2026-12-01 at 16:57: **TRADED**
+> Rebalanced on the 2026-11-30 signal: 4 orders.
 > Next scheduled rebalance: **2027-01-01** (first trading day of the month). Every other weekday it checks prices and risk, and writes a journal.
 
-**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `CORE` · **Data through:** 2026-12-02
+**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `CORE` · **Data through:** 2026-12-01
 
 ## Account
 
 | | |
 |---|---|
-| Equity | 92,070 |
+| Equity | 97,192 |
 | Started with | 100,000 |
-| Return since start | -7.9% |
+| Return since start | -2.8% |
 | Peak | 99,989 |
-| Drawdown | -7.9% (halt at -25%) |
+| Drawdown | -2.8% (halt at -25%) |
 
 ## Holdings now
 
 | Asset | Weight | Instrument |
 |---|---|---|
-| Cash (T-bills) | 43.1% | SGOV (US-listed) |
-| US real estate | 37.9% | VNQ (US-listed) |
-| Commodities | 19.0% | PDBC (US-listed) |
+| Cash (T-bills) | 40.8% | SGOV (US-listed) |
+| US real estate | 35.7% | VNQ (US-listed) |
+| Commodities | 23.5% | PDBC (US-listed) |
 
 ```mermaid
 pie showData title What the bot holds now
-    "Cash (T-bills) (SGOV)" : 43.1
-    "US real estate (VNQ)" : 37.9
-    "Commodities (PDBC)" : 19.0
+    "Cash (T-bills) (SGOV)" : 40.8
+    "US real estate (VNQ)" : 35.7
+    "Commodities (PDBC)" : 23.5
 ```
 
 ## Recent runs
 
 | Date | Status | Equity |
 |---|---|---|
-| [[2026-12-02]] | HOLD | 92,070 |
 | [[2026-12-01]] | TRADED | 97,192 |
 | [[2026-11-30]] | HOLD | 96,242 |
 | [[2026-11-27]] | HOLD | 95,944 |
@@ -62,14 +61,15 @@ pie showData title What the bot holds now
 | [[2026-11-19]] | HOLD | 95,889 |
 | [[2026-11-18]] | HOLD | 96,244 |
 | [[2026-11-17]] | HOLD | 97,159 |
+| [[2026-11-16]] | HOLD | 99,231 |
 
 ## Equity
 ```mermaid
 xychart-beta
     title "Paper account value"
-    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-02"]
-    y-axis "Value" 91278 --> 100781
-    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 92069.8]
+    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01"]
+    y-axis "Value" 92266 --> 100691
+    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6]
 ```
 
 ## Notes
