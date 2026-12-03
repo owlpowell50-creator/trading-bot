@@ -115,6 +115,20 @@ def long_term(runs: dict, bm: dict, trial: dict) -> dict:
             out["benchmarks"][nm] = round(upto[-1][1] / upto[0][1] - 1, 4)
     sp = out["benchmarks"].get("S&P 500")
     out["vs_sp500"] = round(out["return"] - sp, 4) if sp is not None else None
+    try:                    # fund payouts the paper broker never credits (bot/distributions.py): reported, never a risk input
+        from bot import distributions as DIST
+        led = DIST.load()
+        ow = DIST.owed(d_last, led=led)
+        if ow:
+            pk_a, worst_a = start_eq, 0.0
+            for d in sorted(rr):
+                v = rr[d] + DIST.owed(d, led=led)
+                pk_a = max(pk_a, v); worst_a = min(worst_a, v / pk_a - 1)
+            out["payouts_owed"] = round(ow, 2)
+            out["return_with_payouts"] = round((eq + ow) / start_eq - 1, 4)
+            out["worst_fall_with_payouts"] = round(worst_a, 4)
+    except Exception:  # noqa: BLE001
+        pass
     return out
 
 
@@ -189,7 +203,12 @@ def write_note(r: dict):
          f"{(dv['trades_to_prove_edge'] or 0) / 217:.0f} years at ~217 trades a year): the day trader can be watched for damage, not proven.", "",
          "## Long-term bot", "",
          f"- Since {lt.get('since')}: {pc(lt.get('return'))} (to {lt.get('as_of')}), worst fall {pc(lt.get('worst_fall'))}; "
-         + ", ".join(f"{k} {pc(v)}" for k, v in lt.get("benchmarks", {}).items()), "",
+         + ", ".join(f"{k} {pc(v)}" for k, v in lt.get("benchmarks", {}).items()), ""]
+    if lt.get("payouts_owed"):
+        L[-1:] = [f"- With the fund payouts the paper broker never credits (${lt['payouts_owed']:,.0f} owed, `state/distributions.json`): "
+                  f"{pc(lt.get('return_with_payouts'))}, worst fall {pc(lt.get('worst_fall_with_payouts'))}. Alpaca's paper accounts do not "
+                  "pay dividends; a real account would. Risk limits and the gate below use the broker's own figure.", ""]
+    L += [
          "## Real trading costs", "", f"- {r['costs'].get('verdict') or 'not measured yet'} (from the day trader's fills; `tools/costs.py`)", "",
          "## Both bots together", "",
          f"- Combined equity ${r['combined'].get('combined_equity') or 0:,.0f}, {pc(r['combined'].get('drawdown'))} from the combined peak (limit -10%). "

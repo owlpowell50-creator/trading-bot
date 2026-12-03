@@ -34,6 +34,7 @@ on:
         default: "no"
 permissions:
   contents: write
+  issues: write              # blocked or skipped orders are sent to the owner as an Issue (email / GitHub app)
 concurrency:
   group: daytrade
   cancel-in-progress: false
@@ -44,6 +45,9 @@ jobs:
     timeout-minutes: 300          # a 07:05 start waits for the open and trades until 10:45 (public repo: minutes are free)
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # the newest state, not the commit from when this run was queued (a run that waited behind
+                               # the morning session on 3 Dec checked out an old commit and missed that the day had run)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -56,12 +60,21 @@ jobs:
       - name: Save the skill pack's decisions
         if: steps.dt.outputs.active == '1'
         run: bash tools/save.sh "Day trader morning decisions $(date -u +%F)" state/daytrade_live.json state/halt.json
+      - name: Tell the owner about blocked or skipped orders
+        if: always() && hashFiles('state/dt_alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Day trader $(date -u +%F): orders blocked or skipped - please review" --body-file state/dt_alert.md
   close:
     if: endsWith(github.event.schedule, '17 * * 1-5') || endsWith(github.event.schedule, '18 * * 1-5') || endsWith(github.event.schedule, '19 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.report == 'yes')
     runs-on: ubuntu-latest
     timeout-minutes: 270          # a 12:20 start waits until the 15:55 flatten, then reports
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # the newest state, not the commit from when this run was queued (a run that waited behind
+                               # the morning session on 3 Dec checked out an old commit and missed that the day had run)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -86,6 +99,12 @@ jobs:
       - name: Save the report to the repo
         if: steps.dt.outputs.active == '1'
         run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain state/costs.json state/scoreboard.json "19 - Scoreboard.md"
+      - name: Tell the owner about blocked or skipped orders
+        if: always() && hashFiles('state/dt_alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Day trader $(date -u +%F): orders blocked or skipped - please review" --body-file state/dt_alert.md
       - name: Mark the run red if the Brain or scoreboard step failed (the report above was still saved)
         if: steps.brain.outcome == 'failure' || steps.sb.outcome == 'failure'
         run: |

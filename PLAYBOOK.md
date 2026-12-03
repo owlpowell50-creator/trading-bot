@@ -2,7 +2,7 @@
 categories:
   - "[[Bot docs]]"
 type: playbook
-updated: 2026-12-02
+updated: 2026-12-03
 tags:
   - playbook
   - trading-bot
@@ -25,6 +25,7 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 1. **Paper money only.** Live trading needs a `*-live` mode **and** `live_trading_confirmed: true` in [[02 - Risk Limits]]; nobody but the owner ever sets either. `auto: safety`
 2. **No secrets, no personal data.** API keys live only in GitHub secrets. No keys, tokens, account numbers, emails or personal details in notes, code, commits or chat. The repo is public. `auto: safety`
 3. **The kill switch is only ever tightened.** 2% daily loss, 8% drawdown, 1% risk per order ([[A kill switch belongs in code, not in a prompt]]). Only the owner deletes `state/halt.json`. `auto: safety`
+   The owner also has an **off switch** (`python run.py off "why"` / `on`, or Actions → *Off switch*): while it is off neither bot opens or changes a position. Only the owner flips it; agents never do.
 4. **Ideas go through the ledger.** Check it before testing; record every verdict ([[Every trading idea is logged before it is tested]]). Only the owner marks an idea *alive* and adopts it as a rule.
 5. **Try to kill it.** No rule trades until it survives the last 30% of history on its own, double costs, and the worst years ([[A rule must survive the try-to-kill-it tests before it trades]]).
 6. **Evidence over opinion.** Every number in a note comes from a file, a run or a linked source, with its date.
@@ -35,9 +36,9 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 
 | Who | Does | Never |
 |---|---|---|
-| Owner | Approves rule changes, deletes `halt.json`, sets risk limits, decides on real money | — |
+| Owner | Approves rule changes, deletes `halt.json`, flips the off switch, sets risk limits, decides on real money | — |
 | Bots (GitHub Actions) | Trade on paper, write state and reports, run checks | Change their own rules |
-| Research desk (scheduled, 22:41 Rome) | Reviews the day, tests one idea, writes a desk note and wiki lessons | Change rules, limits, workflows, schedules, config or keys; touch `halt.json`; place orders |
+| Research desk (scheduled, 22:41 Rome) | Reviews the day, tests one idea, writes a desk note and wiki lessons | Change rules, limits, workflows, schedules, config or keys; touch `halt.json` or the off switch; place orders |
 | Claude in a chat | Builds and fixes what the owner asks, following this playbook | Enable real money; type or paste keys |
 
 ---
@@ -151,6 +152,8 @@ Passing means "safe to try small", not "proven": a quarter is about 55 day trade
 
 `python -m evolution.run --population 10000 --seed 7` then `python -m evolution.analysis --seed 7` then `python -m evolution.notes`. Simulated money only; nothing in `evolution/` may touch a broker or keys.
 
+Day-trading ecosystem (3 Dec 2026): GitHub builds the strategy returns from 5-minute bars (Actions → *Day-trading research data*; raw bars stay in the Actions cache, derived returns go to the `research-data` branch). Then `git fetch origin research-data && git show FETCH_HEAD:daytrade_kernels.npz > out/daytrade_kernels.npz`, `python -m evolution.daytrade` (seed 7, plus seed 11 as the check) and `python -m evolution.notes`. Picks go to [[21 - Best Strategies]] and the ledger.
+
 - [ ] `auto: evolution` The engine has no broker, order or key code
 - [ ] `auto: tests` Engine tests pass: no look-ahead (prices after a date changed, nothing before it changes), costs and expenses charged, death is final, a resumed run matches an unbroken one
 - [ ] `auto: evolution` Counts add up (alive + dead = created = sum of categories) and no language-model calls were used
@@ -162,6 +165,7 @@ Passing means "safe to try small", not "proven": a quarter is about 55 day trade
 - [ ] Before a finding is called a property of the markets, a second seed (`python -m evolution.run --seed 11`, then `analysis --seed 11 --side` and `robustness 11`) gives the same answer
 - [ ] Any idea taken from the ecosystem is logged in the hypothesis ledger with `variants` = bots tried
 - [ ] The report gives actual counts, compute time and memory, and the limitations
+- [ ] Picks use the walk-forward family ranking's rule (written before the results); live strategies appear only as in-sample references over the same months; after-tax results are shown next to before-tax ones
 
 ---
 

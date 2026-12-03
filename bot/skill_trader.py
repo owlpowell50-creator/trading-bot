@@ -234,7 +234,15 @@ class SkillTrader:
                 g = getattr(self, "guard", None)
                 ok, why = g(d["risk"]) if g else (False, "no kill-switch check attached - order refused")
                 if not ok:
-                    self.log(f"skill {s}: order blocked by the kill switch - {why}"); continue
+                    self.log(f"skill {s}: order blocked by the kill switch - {why}")
+                    from .daytrade_live import alert
+                    alert(f"skill pack {s} order blocked by the kill switch - {why}"); continue
+                from .daytrade_live import STALE_MIN
+                age = (now_utc - (datetime.fromisoformat(bs[-1]["t"].replace("Z", "+00:00")) + timedelta(minutes=5))).total_seconds() / 60
+                if age > STALE_MIN:
+                    self.log(f"skill {s}: newest bar closed {age:.0f} minutes ago - data too old, no trade (fresh-data rule)")
+                    from .daytrade_live import alert
+                    alert(f"skill pack {s} trade skipped: the data was {age:.0f} minutes old"); continue
                 try:
                     o = self.api.call("POST", "/v2/orders", order_body(d, self.day))
                     self.done.add(s); d["order"] = (o.get("id") or "")[:8]

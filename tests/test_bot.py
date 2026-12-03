@@ -373,6 +373,125 @@ class MorningTriggers(unittest.TestCase):
         self.assertEqual(calls, [])
 
 
+class OffSwitchAndFreshData(unittest.TestCase):
+    """The owner's off switch, the fresh-data rule and the blocked-order alert (video checklist, 3 Dec 2026)."""
+
+    def test_switch_round_trip_and_fail_safe(self):
+        import tempfile
+        from bot import offswitch as OFF
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "off.json"
+            self.assertIsNone(OFF.status(f))
+            OFF.set_off("testing", path=f)
+            self.assertEqual(OFF.status(f)["reason"], "testing")
+            OFF.set_on(path=f)
+            self.assertIsNone(OFF.status(f))
+            self.assertTrue(f.exists())                       # ON is written, not deleted: save.sh only commits files that exist
+            f.write_text("{broken")
+            self.assertTrue(OFF.status(f)["off"])            # unreadable file = OFF, never silently ON
+
+    def test_off_switch_stops_the_morning_session_before_any_order(self):
+        import tempfile
+        from bot import daytrade_live as dl, offswitch as OFF
+        calls = []
+        def fake(method, path, body=None):
+            calls.append((method, path))
+            if path == "/v2/clock": return {"is_open": True, "next_open": "2099-01-01T14:30:00Z"}
+            if path == "/v2/account": return {"equity": "100000", "last_equity": "100000"}
+            if path == "/v2/positions": return []
+            return []
+        with tempfile.TemporaryDirectory() as d:
+            old_off, old_state = OFF.FILE, dl.STATE
+            OFF.FILE = Path(d) / "off.json"; dl.STATE = Path(d) / "dt.json"
+            try:
+                OFF.set_off("owner is changing the rules")
+                self.assertFalse(dl.run("10:45", log=lambda *a: None, api=dl.Alpaca(http=fake), skills=False))
+                self.assertFalse(any(m == "POST" for m, _ in calls))
+            finally:
+                OFF.FILE, dl.STATE = old_off, old_state
+
+    def test_run_py_off_and_on_commands(self):
+        import argparse, contextlib, io, tempfile
+        import run as R
+        from bot import offswitch as OFF
+        with tempfile.TemporaryDirectory() as d:
+            old = OFF.FILE
+            OFF.FILE = Path(d) / "off.json"
+            try:
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(R.cmd_off(argparse.Namespace(reason="checking the rules", by="owner")), 0)
+                    self.assertEqual(OFF.status()["reason"], "checking the rules")
+                    self.assertEqual(R.cmd_on(argparse.Namespace()), 0)
+                self.assertIsNone(OFF.status()); self.assertIn("it was off since", out.getvalue())
+            finally:
+                OFF.FILE = old
+
+    def test_fresh_data_rule(self):
+        from datetime import date as D
+        from bot import daytrade_live as dl
+        d = D(2026, 12, 3)
+        self.assertTrue(dl.fresh("10:00", d, now=dl.at(d, "10:06"))[0])           # bar closed 10:05, 1 minute old
+        ok, age = dl.fresh("10:00", d, now=dl.at(d, "10:20"))
+        self.assertFalse(ok); self.assertAlmostEqual(age, 15.0)
+
+    def test_alert_file_collects_lines(self):
+        import tempfile
+        from bot import daytrade_live as dl
+        with tempfile.TemporaryDirectory() as d:
+            old = dl.ALERT
+            dl.ALERT = Path(d) / "a.md"
+            try:
+                dl.alert("SPY order blocked by the kill switch - test"); dl.alert("QQQ trade skipped: the data was 12 minutes old")
+                txt = dl.ALERT.read_text()
+                self.assertIn("things to review", txt); self.assertEqual(txt.count("\n- "), 2)
+            finally:
+                dl.ALERT = old
+
+
+class FundPayouts(unittest.TestCase):
+    """Payouts the paper broker never credits are tracked for reporting only (PDBC, 3 Dec 2026)."""
+
+    ORDERS = [{"symbol": "PDBC", "side": "buy", "filled_qty": "100", "filled_at": "2026-11-13T15:00:00Z"},
+              {"symbol": "PDBC", "side": "sell", "filled_qty": "30", "filled_at": "2026-12-01T15:00:00Z"},
+              {"symbol": "PDBC", "side": "buy", "filled_qty": "10", "filled_at": "2026-12-03T15:00:00Z"},
+              {"symbol": "SGOV", "side": "buy", "filled_qty": "50", "filled_at": "2026-12-02T20:30:00Z"}]
+
+    def fake(self, calls):
+        def call(method, path, body=None):
+            calls.append(path)
+            if "capital_gains" in path:
+                raise RuntimeError("Alpaca GET /v1/corporate-actions: HTTP 400 unknown type")
+            return {"corporate_actions": {"cash_dividends": [
+                {"id": "a", "symbol": "PDBC", "ex_date": "2026-12-03", "payable_date": "2026-12-04", "rate": 4.3, "special": False},
+                {"id": "b", "symbol": "PDBC", "ex_date": "2026-12-21", "payable_date": "2026-12-28", "rate": 0.5, "special": False},
+                {"id": "c", "symbol": "SGOV", "ex_date": "2026-12-01", "payable_date": "2026-12-05", "rate": 0.35, "special": False},
+                {"id": "d", "symbol": "VOO", "ex_date": "2026-12-02", "payable_date": "2026-12-06", "rate": 1.8, "special": False}]},
+                "next_page_token": None}
+        return call
+
+    def test_shares_on_ex_date_come_from_fills_before_it(self):
+        from bot import distributions as DI
+        self.assertEqual(DI.shares_on(self.ORDERS, "PDBC", "2026-12-03"), 70.0)     # the 3 Dec buy does not qualify
+        self.assertEqual(DI.shares_on(self.ORDERS, "SGOV", "2026-12-01"), 0.0)      # bought after its ex-date
+
+    def test_ledger_is_idempotent_and_reporting_only(self):
+        import tempfile
+        from bot import distributions as DI
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "dist.json"
+            calls = []
+            snap = {"orders": self.ORDERS, "positions": [{"symbol": "PDBC"}, {"symbol": "SGOV"}]}
+            new = DI.update(self.fake(calls), snap, "2026-12-03", path=f)
+            self.assertEqual([(e["symbol"], e["ex_date"], e["amount"]) for e in new], [("PDBC", "2026-12-03", 301.0)])
+            self.assertTrue(any("types=cash_dividend&" in c for c in calls))           # fell back after the HTTP 400
+            self.assertEqual(DI.update(self.fake([]), snap, "2026-12-03", path=f), [])  # never added twice
+            self.assertAlmostEqual(DI.owed("2026-12-02", path=f), 0.0)
+            self.assertAlmostEqual(DI.owed("2026-12-03", path=f), 301.0)
+            self.assertEqual(DI.adjusted_series([("2026-12-03", 1000.0)], path=f), [("2026-12-03", 1301.0)])
+        src = (Path(__file__).resolve().parents[1] / "bot" / "killswitch.py").read_text()
+        self.assertNotIn("distributions", src)                                       # never a risk input
+
+
 class SkillPack(unittest.TestCase):
     """The vendored day-trader-skill pipeline: scanner -> exit -> news -> time machine -> sizing."""
 
@@ -599,10 +718,66 @@ class FlattenChecks(unittest.TestCase):
         self.assertTrue(any("still open" in l for l in logs))
 
     def test_reports_when_not_flat(self):
+        import tempfile
         from bot import daytrade_live as dl
         logs = []
-        self.assertFalse(dl.flatten(self._api(99), logs.append, tries=3, wait=0))
+        with tempfile.TemporaryDirectory() as d:
+            old = dl.ALERT
+            dl.ALERT = Path(d) / "alert.md"
+            try:
+                self.assertFalse(dl.flatten(self._api(99), logs.append, tries=3, wait=0))
+                self.assertIn("NOT FLAT", dl.ALERT.read_text())           # the owner gets an Issue, not just a red run
+            finally:
+                dl.ALERT = old
         self.assertTrue(any("NOT FLAT" in l for l in logs))
+
+    def test_cancels_bracket_legs_that_hold_the_shares_and_lets_the_close_fill(self):
+        """3 Dec 2026: QQQ's bracket legs held all 106 shares at 15:55 and every close was refused."""
+        from bot import daytrade_live as dl
+
+        class Api:
+            def __init__(self):
+                self.legs = [{"id": "tp", "symbol": "QQQ", "type": "limit", "status": "new"},
+                             {"id": "sl", "symbol": "QQQ", "type": "stop", "status": "held"}]
+                self.pos = [{"symbol": "QQQ", "qty": "106"}]
+                self.close, self.fill_rounds, self.calls = None, 2, []
+
+            def call(self, m, p, b=None):
+                self.calls.append((m, p))
+                if m == "DELETE" and p == "/v2/orders":                  # accepted, but the legs are slow to go
+                    return [{"id": o["id"], "status": 200} for o in self.legs]
+                if m == "GET" and p == "/v2/orders?status=open":
+                    return list(self.legs)
+                if m == "GET" and p.startswith("/v2/orders?status=open&symbols="):
+                    return list(self.legs) + ([self.close] if self.close else [])
+                if m == "DELETE" and p.startswith("/v2/orders/"):
+                    oid = p.rsplit("/", 1)[1]
+                    self.legs = [o for o in self.legs if o["id"] != oid]
+                    if oid == "mc":
+                        self.close = None
+                    return {}
+                if m == "DELETE" and p.startswith("/v2/positions"):
+                    if self.legs:
+                        raise RuntimeError('HTTP 403 {"held_for_orders":"106","message":"insufficient qty available"}')
+                    if self.pos and not self.close:
+                        self.close = {"id": "mc", "symbol": "QQQ", "type": "market", "status": "partially_filled"}
+                    return {}
+                if m == "GET" and p == "/v2/positions":
+                    if self.close:
+                        self.fill_rounds -= 1
+                        if self.fill_rounds <= 0:
+                            self.pos, self.close = [], None
+                    held = bool(self.legs or self.close)
+                    return [dict(x, qty_available="0" if held else x["qty"]) for x in self.pos]
+                return {}
+
+        api, logs = Api(), []
+        self.assertTrue(dl.flatten(api, logs.append, wait=0))
+        deleted = [p for m, p in api.calls if m == "DELETE" and p.startswith("/v2/orders/")]
+        self.assertEqual(sorted(deleted), ["/v2/orders/sl", "/v2/orders/tp"])    # legs cancelled one by one
+        self.assertNotIn("/v2/orders/mc", deleted)                                # our own close is never cancelled
+        self.assertTrue(any("close order filling" in l for l in logs))
+        self.assertTrue(any("flat: all orders cancelled" in l for l in logs))
 
 
 class PairRule(unittest.TestCase):

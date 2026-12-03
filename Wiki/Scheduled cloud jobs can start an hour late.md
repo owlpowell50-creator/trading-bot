@@ -2,7 +2,7 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml"
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026)"
 tags:
   - evergreen
 ---
@@ -30,6 +30,8 @@ Delays of 1-2 hours are now normal around the US open. Source: GitHub Actions ru
   - A close run that crashes before the flatten leaves no mark, so the next trigger still flattens.
 - **Tests:** a second morning trigger exits, a close run after a checked flatten exits, and there are no entries before 14:20 in the close job.
 
+**First day, 3 Dec 2026:** the morning run started at 13:27 UTC (08:27 New York, the 11:20 UTC cron about 2 hours late) and traded the session: one ORB pair trade (QQQ long) and one skill-pack trade (V long). Later triggers queued behind it. One of them started at 10:45 New York and did **not** see the day marker, because a queued run checks out the commit from when it was queued, not the newest one, so it read the state from before the morning session saved it. It did no harm (10:45 had passed, so it opened nothing, and its state commit turned out empty when rebased), but the marker only works if the run reads fresh state. Both day-trader jobs now check out `main` itself (`ref: main`).
+
 ## Why it matters
 
 Anything time-critical needs slack, a backup trigger, and something that notices when a day was missed. A missed day should raise an alert, not just leave a gap in the record.
@@ -37,4 +39,5 @@ Anything time-critical needs slack, a backup trigger, and something that notices
 ## Related
 
 - [[A save step must fail loudly]]
+- [[A close is refused while bracket legs still hold the shares]]
 - [[12 - Live Day Trading]]

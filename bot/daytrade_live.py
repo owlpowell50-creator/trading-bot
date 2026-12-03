@@ -40,6 +40,8 @@ NY = ZoneInfo("America/New_York")
 PAPER = "https://paper-api.alpaca.markets"
 DATA = "https://data.alpaca.markets"
 STATE = ROOT / "state" / "daytrade_live.json"
+ALERT = ROOT / "state" / "dt_alert.md"          # blocked orders and off-switch days -> an Issue (not committed)
+STALE_MIN = 8.0              # an order needs a signal bar that closed at most this many minutes ago (fresh data)
 DAY_RISK_USD = 5000.0        # the most the day trader may lose in one day (both strategies together)
 TRADE_RISK_USD = 500.0       # risk per trade: what one trade loses if its stop is hit
 CORRELATED_RISK_FACTOR = 0.5  # second same-direction SPY/QQQ trade on the same day gets half the risk
@@ -241,38 +243,81 @@ def risk_left(api: Alpaca, start_eq: float, equity: float) -> float:
 NOT_FLAT = False
 
 
-def flatten(api: Alpaca, log, tries: int = 8, wait: float = 4.0):
+def flatten(api: Alpaca, log, tries: int = 12, wait: float = 4.0, max_wait: float = 15.0):
     """Close everything and CHECK it worked. Alpaca's bulk close can silently skip a position while its
-    bracket legs are still being cancelled (that is how SPY was carried overnight on 2026-11-24), so we
-    cancel, wait for the orders to clear, close, then re-check positions and retry symbol by symbol."""
+    bracket legs are still being cancelled (that is how SPY was carried overnight on 2026-11-24), and on
+    2026-12-03 the legs of a QQQ trade took over a minute to clear at 15:55: every close in the first half
+    minute was refused ("held for orders"), the job gave up, and a second trigger closed it at 15:56.
+    So: cancel everything once, then look at each position that is still open. Bracket legs (limit or stop
+    orders) still holding its shares are cancelled one by one; a market order means our close is still
+    filling and is left alone (cancelling it, as the old loop did every round, restarts the close); with
+    neither, the position is closed again. Checks repeat with longer waits for about 2.5 minutes, so the
+    last close is sent well before 16:00."""
     def safe(m, p):
         try:
             return api.call(m, p)
         except Exception as e:  # noqa: BLE001
             log(f"{m} {p}: {e}")
             return None
-    safe("DELETE", "/v2/orders")
-    for _ in range(tries):
-        if not (safe("GET", "/v2/orders?status=open") or []):
+
+    r = safe("DELETE", "/v2/orders")
+    bad = [x for x in (r if isinstance(r, list) else []) if isinstance(x, dict) and int(x.get("status") or 200) >= 300]
+    if bad:
+        log(f"cancel refused for {len(bad)} order(s): " + "; ".join(str(x.get("body") or x)[:120] for x in bad[:3]))
+    still = []
+    for _ in range(8):
+        still = safe("GET", "/v2/orders?status=open") or []
+        if not still:
             break
         time.sleep(wait)
+    if still:
+        log(f"{len(still)} order(s) still open after cancelling: "
+            + ", ".join(f"{o.get('symbol')} {o.get('type')} {o.get('status')}" for o in still[:6]))
     safe("DELETE", "/v2/positions?cancel_orders=true")
-    left = []
+    left, delay = [], wait
     for k in range(tries):
-        time.sleep(wait if k else wait / 2)
+        time.sleep(wait / 2 if k == 0 else delay)
+        if k:
+            delay = min(max_wait, delay * 1.5)
         left = safe("GET", "/v2/positions")
         if left is None:
             continue
         if not left:
             log("flat: all orders cancelled, all positions closed (checked)")
             return True
-        log("still open after close: " + ", ".join(f"{p['symbol']} {p['qty']}" for p in left) + f" - retry {k + 1}")
-        safe("DELETE", "/v2/orders")
+        notes = []
         for p in left:
-            safe("DELETE", f"/v2/positions/{p['symbol']}")
+            sym = p["symbol"]
+            opn = safe("GET", f"/v2/orders?status=open&symbols={sym}") or []
+            legs = [o for o in opn if o.get("type") != "market"]
+            if legs:                                   # bracket legs still hold the shares: cancel them first
+                for o in legs:
+                    safe("DELETE", f"/v2/orders/{o['id']}")
+                notes.append(f"{sym} {p['qty']} (cancelling {len(legs)} leg(s) still holding it)")
+            elif opn:                                  # our market close is filling: give it time
+                notes.append(f"{sym} {p['qty']} (close order filling)")
+            else:
+                safe("DELETE", f"/v2/positions/{sym}")
+                notes.append(f"{sym} {p['qty']}")
+        log("still open after close: " + ", ".join(notes) + f" - retry {k + 1}")
     log("WARNING: NOT FLAT - could not close " + ", ".join(f"{p['symbol']} {p['qty']}" for p in (left or [])) +
         ". Close them by hand in the Alpaca paper account.")
+    alert("NOT FLAT after the 15:55 close: " + ", ".join(f"{p['symbol']} {p['qty']}" for p in (left or [])) +
+          " - check the Alpaca paper account (a later close trigger retries)")
     return False
+
+
+def alert(line: str):
+    """Add a line to today's alert; the workflow turns the file into a GitHub Issue (email / app push)."""
+    head = "" if ALERT.exists() else f"Day trader {et_now():%Y-%m-%d}: things to review\n\n"
+    with ALERT.open("a") as f:
+        f.write(head + f"- {et_now():%H:%M} New York: {line}\n")
+
+
+def fresh(bar_hm: str, day, now=None, limit=STALE_MIN):
+    """(ok, minutes since the signal bar closed). No order on data older than `limit` minutes."""
+    age = ((now or et_now()) - (at(day, bar_hm) + timedelta(minutes=5))).total_seconds() / 60
+    return age <= limit, age
 
 
 def entries_open(now, day, entries_from=None) -> bool:
@@ -337,6 +382,12 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
     h = KS.halted()
     if h and not flatten_at:
         log(f"TRADING HALTED since {h.get('at')}: {h.get('reason')} - no new trades until a person deletes state/halt.json")
+    from . import offswitch as OFF
+    off = OFF.status()
+    if off:
+        log(f"OFF: {OFF.describe(off)} - no new trades" + ("; open positions are still closed at the flatten" if flatten_at else ""))
+        if not flatten_at and not pos:
+            return False                     # nothing to trade and nothing to close: the close job flattens if needed
     if pos and not flatten_at and not todays_orb_orders(api, day, both=True):
         # a day trader must start flat: anything still open was left over from an earlier session
         log("left-over positions from an earlier session: " + ", ".join(f"{p['symbol']} {p['qty']}" for p in pos) + " - closing them first")
@@ -363,7 +414,7 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
         except Exception as e:  # noqa: BLE001
             log(f"trend lines unavailable ({e}) - the opening-range strategy will not trade today")
     skill = None
-    if skills:
+    if skills and not off:
         from .skill_trader import SkillTrader
         try:
             skill = SkillTrader(api, day, log)
@@ -384,7 +435,7 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
             break
         # entries_from: the close job may now start as early as 12:20 New York so it is sure to reach the 15:55 flatten,
         # but it opens nothing before 14:20, its old start time, so the live entry window is unchanged.
-        if entries_open(now, day, entries_from):
+        if not off and entries_open(now, day, entries_from):
             eq = float(api.call("GET", "/v2/account")["equity"])
             left = risk_left(api, start_eq, eq)
             if left < MIN_TRADE_RISK:
@@ -418,7 +469,8 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                         p = p2
                     ok_c, fac, why_c = CR.check(p["side"], eq)          # one risk budget across both bots
                     if not ok_c:
-                        log(f"{s}: order blocked by the combined risk limit - {why_c}"); skipped.add(s); continue
+                        log(f"{s}: order blocked by the combined risk limit - {why_c}"); skipped.add(s)
+                        alert(f"{s} order blocked by the combined risk limit - {why_c}"); continue
                     if fac < 1:
                         p3 = plan_pair(bars, s, eq, min(left, p["risk"] * fac), sma)
                         if not p3 or "skip" in p3 or "wait" in p3:
@@ -430,7 +482,12 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                             "take_profit": {"limit_price": f"{p['target']:.2f}"}, "stop_loss": {"stop_price": f"{p['stop']:.2f}"}}
                     ok, why = KS.guard(p["risk"], eq, start_eq, max(peak, eq))
                     if not ok:
-                        log(f"{s}: order blocked by the kill switch - {why}"); skipped.add(s); continue
+                        log(f"{s}: order blocked by the kill switch - {why}"); skipped.add(s)
+                        alert(f"{s} order blocked by the kill switch - {why}"); continue
+                    ok_f, age = fresh(p["bar"], day)
+                    if not ok_f:
+                        log(f"{s}: newest bar ({p['bar']}) closed {age:.0f} minutes ago - data too old, no trade (fresh-data rule)")
+                        skipped.add(s); alert(f"{s} trade skipped: the data was {age:.0f} minutes old"); continue
                     try:
                         o = api.call("POST", "/v2/orders", body)
                         log(f"{s}: {'LONG' if p['side'] == 'buy' else 'SHORT'} {p['qty']} - SPY and QQQ both broke the same way by {p['bar']}, with the 20-day trend; price "

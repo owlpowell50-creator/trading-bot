@@ -147,8 +147,12 @@ def cmd_daily(args):
     status, headline = "HOLD", f"No rebalance due (signal of {sig_date} already acted on)."
     if target is None:
         run["problems"].append("strategy could not compute a target (missing history)")
+    from bot import offswitch
+    off = offswitch.status()
     if state.get("halted"):
         status, headline = "HALTED", "Trading paused by the drawdown rule. Nothing was sent."
+    elif off and due:
+        status, headline = "OFF", f"Rebalance was due, but {offswitch.describe(off)}. Nothing was sent."
     elif run["problems"] and due:
         status, headline = "BLOCKED", "Rebalance was due but data/download problems blocked it. Nothing was sent."
     elif due and target is not None:
@@ -217,6 +221,10 @@ def cmd_daily(args):
     refresh_extras(cfg, s, today)
     if cfg["mode"].startswith("alpaca"):
         live_notes(cfg, broker, today, run)
+        if run.get("distributions_owed") is not None:   # reporting only: the raw equity above stays what risk uses
+            state["runs"][-1]["distributions_owed"] = run["distributions_owed"]
+            state["runs"][-1]["equity_with_distributions"] = round(run["equity"] + run["distributions_owed"], 2)
+            save_state(state)
     try:                                    # the bot reviews itself and writes what it is thinking
         from bot import brain
         brain.think(today)
@@ -226,7 +234,7 @@ def cmd_daily(args):
     for pr in run["problems"]:
         print("  !", pr)
     print(f"Journal: {p}")
-    if status in ("TRADED", "BLOCKED", "HALTED") or run["problems"]:
+    if status in ("TRADED", "BLOCKED", "HALTED", "OFF") or run["problems"]:
         write_alert(status if status != "HOLD" else "WARNING", headline, run, p)
     return 1 if status in ("BLOCKED", "HALTED") else 0
 
@@ -234,7 +242,7 @@ def cmd_daily(args):
 def write_alert(status, headline, run, journal_path):
     """state/alert.md -> the GitHub workflow turns it into an Issue, which GitHub
     emails / pushes to your phone. Not committed (see .gitignore)."""
-    icon = {"TRADED": "🟢", "BLOCKED": "🔴", "HALTED": "🛑", "WARNING": "⚠️"}.get(status, "ℹ️")
+    icon = {"TRADED": "🟢", "BLOCKED": "🔴", "HALTED": "🛑", "WARNING": "⚠️", "OFF": "⏸️"}.get(status, "ℹ️")
     lines = [f"{icon} **{status}** — {headline}", "",
              f"Equity {run['equity']:,.0f} · drawdown {run['drawdown']:.1%} · data through {run['data_through']}", ""]
     if run.get("orders"):
@@ -295,7 +303,15 @@ def live_notes(cfg, broker, today, run):
     from bot import live, daytrade
     try:
         snap = live.snapshot(broker)
-        live.write_live_account(snap, cfg["instruments"], run["start_capital"], equity_history(), today)
+        try:                    # fund payouts the paper broker never credits: reporting only, never a risk input
+            from bot import distributions as DIST
+            for e in DIST.update(broker.data_http, snap, today):
+                print(f"payout owed: {e['symbol']} ex {e['ex_date']} ${e['rate']:.4f} x {e['shares']:,.3f} = ${e['amount']:,.2f}")
+            run["distributions_owed"] = round(DIST.owed(today), 2)
+        except Exception as e:  # noqa: BLE001
+            print("distributions skipped:", e)
+        live.write_live_account(snap, cfg["instruments"], run["start_capital"], equity_history(), today,
+                                owed=run.get("distributions_owed"))
     except Exception as e:  # noqa: BLE001
         run.setdefault("problems", [])
         print("live account note skipped:", e)
@@ -525,6 +541,22 @@ def cmd_daytrade_live(args):
     return 0
 
 
+def cmd_off(args):
+    """The owner's off switch: no bot opens or changes a position until `run.py on`."""
+    from bot import offswitch
+    rec = offswitch.set_off(args.reason, args.by)
+    print(f"OFF since {rec['since']}: {rec['reason']} - both bots stop trading (open day trades are still closed at 15:55)")
+    return 0
+
+
+def cmd_on(args):
+    from bot import offswitch
+    was = offswitch.status()
+    offswitch.set_on()
+    print("ON: the bots may trade again" + (f" (it was off since {was['since']}: {was['reason']})" if was else " (it was not off)"))
+    return 0
+
+
 def cmd_daytrade_month(args):
     from datetime import timedelta
     from bot import daytrade_live as dl, daytrade_month as dm
@@ -562,12 +594,16 @@ def main():
     dl.add_argument("--report", action="store_true"); dl.add_argument("--check", action="store_true")
     dl.add_argument("--report-only", action="store_true")
     dl.add_argument("--entries-from", help="open no new trades before this New York time (HH:MM)")
+    of = sub.add_parser("off", help="owner's off switch: both bots stop trading")
+    of.add_argument("reason", nargs="?", default="switched off by the owner"); of.add_argument("--by", default="owner")
+    sub.add_parser("on", help="switch the bots back on")
     dm = sub.add_parser("daytrade-month", help="simulate one month of the live day-trader on real 5-minute bars")
     dm.add_argument("--start"); dm.add_argument("--end"); dm.add_argument("--capital", type=float, default=100000.0)
     args = ap.parse_args()
     fn = {"daily": cmd_daily, "signal": cmd_signal, "backtest": cmd_backtest, "update-data": cmd_update,
           "status": cmd_status, "resume": cmd_resume, "test": cmd_test,
-          "start-trial": cmd_start_trial, "notes": cmd_notes, "daytrade-live": cmd_daytrade_live, "daytrade-month": cmd_daytrade_month}[args.cmd]
+          "start-trial": cmd_start_trial, "notes": cmd_notes, "daytrade-live": cmd_daytrade_live, "daytrade-month": cmd_daytrade_month,
+          "off": cmd_off, "on": cmd_on}[args.cmd]
     try:
         return fn(args)
     except Exception:  # noqa: BLE001

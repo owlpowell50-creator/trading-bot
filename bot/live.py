@@ -121,7 +121,7 @@ def stats(rows: List[tuple], start_capital: float) -> dict:
 
 
 def write_live_account(snap: dict, instruments: Dict[str, dict], start_capital: float,
-                       local_equity: List[tuple], today: str):
+                       local_equity: List[tuple], today: str, owed: float | None = None):
     by_sym = {v["symbol"]: a for a, v in instruments.items()}
     a = snap["account"]
     equity, last = _f(a.get("equity")), _f(a.get("last_equity"))
@@ -146,8 +146,14 @@ def write_live_account(snap: dict, instruments: Dict[str, dict], start_capital: 
          f"| Invested | ${_f(a.get('long_market_value')):,.2f} |",
          f"| Cash | ${_f(a.get('cash')):,.2f} |",
          f"| Unrealised P&L (open positions) | {unreal:+,.2f} |",
-         f"| Realised P&L (closed lots) | {sum(real.values()):+,.2f} |",
-         "", "## Positions", ""]
+         f"| Realised P&L (closed lots) | {sum(real.values()):+,.2f} |"]
+    if owed:
+        L += [f"| Fund payouts the paper broker never credited | +{owed:,.2f} (`state/distributions.json`) |",
+              f"| Equity with those payouts | ${equity + owed:,.2f} ({((equity + owed) / start_capital - 1) * 100:+.2f}% since start) |",
+              "", "> [!info] Alpaca's paper accounts do not pay dividends: a fund's price drops on its ex-date but no cash "
+              "arrives. A real account would get it, so the second figure is the fairer score. The kill switch and every "
+              "risk limit still use the broker's own equity."]
+    L += ["", "## Positions", ""]
     if not snap["positions"]:
         L.append("No open positions.")
     else:

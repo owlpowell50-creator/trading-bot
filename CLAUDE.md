@@ -7,6 +7,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 - Enable real money: never set a `*-live` mode or `live_trading_confirmed: true` in `02 - Risk Limits.md`.
 - Type, paste, print or commit API keys, tokens, account numbers, emails or personal details. Keys live only in GitHub secrets. The repo is public.
 - Loosen the kill switch (`bot/killswitch.py`: 2% daily loss, 8% drawdown, 1% risk per order) or delete or edit `state/halt.json`.
+- Flip the owner's off switch: never run `python run.py off` / `on`, the *Off switch* workflow, or edit `state/off_switch.json`. Only the owner turns the bots off and back on.
 - Place, cancel or change orders outside the bots' own code.
 - Mark a hypothesis *alive* or adopt a rule. Only the owner does that.
 - Run `install_schedule.sh` on the Mac while the GitHub schedule is active (the bots would run twice).
@@ -33,6 +34,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 python run.py test                         # self-tests
 python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | tests)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
+python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea
 python -c "from bot import ledger; ledger.record('<idea>', '<day trader|long-term>', '<dead|testing>', '<why>', '<numbers>')"
 ```

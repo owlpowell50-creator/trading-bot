@@ -1,0 +1,41 @@
+# The owner's off switch for both bots (from the GitHub app: Actions -> Off switch -> Run workflow).
+# "off" writes state/off_switch.json: neither bot opens or changes a position until it is switched back "on".
+# Open day trades are still closed at 15:55. Only the owner runs this; agents never do (CLAUDE.md).
+name: Off switch
+on:
+  workflow_dispatch:
+    inputs:
+      switch:
+        description: "off = stop both bots trading, on = allow trading again"
+        required: true
+        type: choice
+        options: ["off", "on"]
+      reason:
+        description: "Why (shown in the bots' notes and alerts)"
+        required: false
+        default: "switched off by the owner"
+permissions:
+  contents: write
+concurrency:
+  group: off-switch
+  cancel-in-progress: false
+jobs:
+  flip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Flip the switch
+        env:
+          SWITCH: ${{ github.event.inputs.switch }}
+          REASON: ${{ github.event.inputs.reason }}
+        run: |
+          if [ "$SWITCH" = "off" ]; then python run.py off "$REASON" --by "owner (GitHub Actions)"; else python run.py on; fi
+      - name: Save it
+        env:
+          SWITCH: ${{ github.event.inputs.switch }}
+        run: |
+          bash tools/save.sh "Off switch: $SWITCH (owner, GitHub Actions)" state/off_switch.json

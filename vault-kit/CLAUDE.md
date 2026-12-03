@@ -28,4 +28,4 @@ The owner's second brain for two **paper-trading** bots. The bots live in the Gi
 
 - Write API keys, tokens, account numbers, emails or personal details anywhere in the vault.
 - Edit anything in `Bot/` (it is overwritten from GitHub).
-- Switch anything to real money, place orders, or change the bots' rules, limits, schedules or kill switch from here. Ideas go to the hypothesis ledger in the repo; only the owner adopts a rule.
+- Switch anything to real money, place orders, or change the bots' rules, limits, schedules, kill switch or off switch from here. Ideas go to the hypothesis ledger in the repo; only the owner adopts a rule.
