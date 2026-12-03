@@ -1,8 +1,8 @@
 {
  "start": "2026-10-26",
  "capital": 25000.0,
- "equity": 25114.03,
- "last_day": "2026-11-30",
+ "equity": 25079.61,
+ "last_day": "2026-12-02",
  "trades": [
   {
    "symbol": "SPY",
@@ -877,6 +877,82 @@
    "reason": "Stop",
    "date": "2026-11-30",
    "n": 46
+  },
+  {
+   "symbol": "SPY",
+   "side": "LONG",
+   "entry_time": "09:50",
+   "exit_time": "10:10",
+   "range_high": 736.6,
+   "range_low": 734.45,
+   "entry": 737.8738,
+   "stop": 734.45,
+   "target": 741.0988,
+   "exit": 734.3766,
+   "shares": 6,
+   "risk": 20.54,
+   "pnl": -20.98,
+   "r": -1.02,
+   "reason": "Stop",
+   "date": "2026-12-01",
+   "n": 47
+  },
+  {
+   "symbol": "QQQ",
+   "side": "LONG",
+   "entry_time": "09:50",
+   "exit_time": "14:00",
+   "range_high": 662.445,
+   "range_low": 659.61,
+   "entry": 664.9865,
+   "stop": 659.61,
+   "target": 669.239,
+   "exit": 669.1721,
+   "shares": 7,
+   "risk": 37.64,
+   "pnl": 29.3,
+   "r": 0.78,
+   "reason": "Target",
+   "date": "2026-12-01",
+   "n": 48
+  },
+  {
+   "symbol": "SPY",
+   "side": "LONG",
+   "entry_time": "09:50",
+   "exit_time": "15:55",
+   "range_high": 739.19,
+   "range_low": 736.775,
+   "entry": 740.324,
+   "stop": 736.775,
+   "target": 743.9465,
+   "exit": 739.1961,
+   "shares": 6,
+   "risk": 21.29,
+   "pnl": -6.77,
+   "r": -0.32,
+   "reason": "Time (15:55)",
+   "date": "2026-12-02",
+   "n": 49
+  },
+  {
+   "symbol": "QQQ",
+   "side": "LONG",
+   "entry_time": "09:50",
+   "exit_time": "10:20",
+   "range_high": 667.205,
+   "range_low": 663.41,
+   "entry": 668.4818,
+   "stop": 663.41,
+   "target": 674.1743,
+   "exit": 663.3437,
+   "shares": 7,
+   "risk": 35.5,
+   "pnl": -35.97,
+   "r": -1.01,
+   "reason": "Stop",
+   "date": "2026-12-02",
+   "n": 50
   }
  ],
  "days": [
@@ -1030,6 +1106,18 @@
    "equity": 25114.03,
    "trades": 2,
    "pnl": -51.98
+  },
+  {
+   "date": "2026-12-01",
+   "equity": 25122.35,
+   "trades": 2,
+   "pnl": 8.32
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 25079.61,
+   "trades": 2,
+   "pnl": -42.74
   }
  ],
  "stopped": false,
