@@ -36,8 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: PyYAML for the base-file checks, numpy for the evolution engine's tests
-        run: pip install -q pyyaml numpy
+      - name: PyYAML for the base-file checks, numpy and pandas for the evolution engine's tests
+        run: pip install -q pyyaml numpy pandas
       - name: Done-checks (safety, desk, ledger, wiki, vault kit, tests)
         run: |
           python tools/check_done.py all | tee checks.md

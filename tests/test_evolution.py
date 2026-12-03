@@ -9,8 +9,9 @@ from pathlib import Path
 # numpy, so this module is skipped there (the Checks workflow installs numpy and runs it).
 try:
     import numpy as np
+    import pandas  # noqa: F401  (evolution/data.py reads the price file with it)
 except ImportError:  # pragma: no cover - depends on the environment
-    raise unittest.SkipTest("numpy not installed: evolution tests skipped (research-only engine)")
+    raise unittest.SkipTest("numpy/pandas not installed: evolution tests skipped (research-only engine)")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from evolution import data, engine, features, metrics  # noqa: E402
