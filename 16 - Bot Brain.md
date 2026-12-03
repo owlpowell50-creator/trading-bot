@@ -20,42 +20,42 @@ tags:
 
 - if the month ended today I would hold real estate 36%, cash 33%, commodities 31%
 - that would mean cash 1% → 33%; commodities 19% → 31% at the next rebalance (1 Jan)
-- US stocks would get in after a 0.1% rise (others unchanged)
-- foreign stocks would get in after a 0.6% rise (others unchanged)
-- 7-10y Treasuries would get in after a 3.3% rise (others unchanged)
+- US stocks would get in after a 0.2% rise (others unchanged)
+- foreign stocks would get in after a 0.5% rise (others unchanged)
+- 7-10y Treasuries would get in after a 3.2% rise (others unchanged)
 - portfolio volatility 5.9% against a cap of 22.3%
-- S&P 500 is +1.0% vs its 200-day average and -5.1% from its 1-year high
+- S&P 500 is +0.9% vs its 200-day average and -5.2% from its 1-year high
 - live account -8.3% from its high
 - worst stress scenario for today's holdings: credit crisis -16.1%
-- since 2026-11-12 the live account is -8.3% with US stocks -2.3%; in the 40-year backtest, 14-day stretches with a similar market move left the bot between -2.8% and +1.8% (middle -0.4%) - today's result is worse than most
-- tracking: live -8.3% vs -2.3% for the rules' own mix over the same days (gap -6.0%)
+- since 2026-11-12 the live account is -8.3% with US stocks -2.4%; in the 40-year backtest, 14-day stretches with a similar market move left the bot between -2.8% and +1.8% (middle -0.4%) - today's result is worse than most
+- tracking: live -8.3% vs -2.4% for the rules' own mix over the same days (gap -5.8%)
 - tail risk of today's holdings (history since 1987): a 1-in-20 bad day loses -1.0%, a 1-in-20 bad month -3.8%; the average of the worst 1% of months is -14.6%
-- after the next rebalance the 1-in-20 bad month would be -4.1% (worst 1% of months -16.3%)
+- after the next rebalance the 1-in-20 bad month would be -4.0% (worst 1% of months -16.4%)
 - where the risk comes from: real estate 70%, commodities 30% of the portfolio's swings (last year of data)
 - unrealised P&L -6,063 USD: commodities -6,224, cash +6, real estate +156
-- day trader last 8 sessions: 16 closed trades, 7 winners, avg R -0.29
-- skill pack looked at 90 breakouts; most common decision: time machine (81)
-- day trader under the current rules: 2 trades, average -1.03R vs +0.027R expected (deflated for 57 variants tested) - far too few trades to judge yet
+- day trader last 9 sessions: 18 closed trades, 9 winners, avg R -0.10
+- skill pack looked at 102 breakouts; most common decision: time machine (90)
+- day trader under the current rules: 3 trades, average -0.45R vs +0.027R expected (deflated for 57 variants tested) - far too few trades to judge yet
 
 ## Alerts
 
-- 🟠 US stocks is within 0.1% of entering the portfolio
-- 🟠 foreign stocks is within 0.6% of entering the portfolio
+- 🟠 US stocks is within 0.2% of entering the portfolio
+- 🟠 foreign stocks is within 0.5% of entering the portfolio
 - 🟠 live long-term account is -8.3% below its high — the backtest's worst was −17.6% at month-end and −14% to −29% depending on the rebalance day (see 18 - Long-Term Research)
 - 🟠 live result -8.3% is in the worst 5% of similar stretches in the backtest - check execution
-- 🟠 live account is -6.0% away from what the rules' mix returned since 2026-11-12 - look for a missed trade, odd fills or idle cash
+- 🟠 live account is -5.8% away from what the rules' mix returned since 2026-11-12 - look for a missed trade, odd fills or idle cash
 
 ## If the month ended today
 
 | Asset | Score (avg 3/6/12-month return) | Held now | Would hold | Move that flips it |
 |---|---|---|---|---|
-| commodities | +13.5% (beats T-bills) | 19% | 31% | 10.2% fall → drop out |
-| real estate | +5.4% (beats T-bills) | 38% | 36% | 3.3% fall → drop out |
-| US stocks | +1.9% | 0% | 0% | 0.1% rise → get in |
-| foreign stocks | +1.3% | 0% | 0% | 0.6% rise → get in |
-| 7-10y Treasuries | -1.3% | 0% | 0% | 3.3% rise → get in |
-| 20y+ Treasuries | -2.6% | 0% | 0% | 4.7% rise → get in |
-| gold | -10.2% | 0% | 0% | 13.5% rise → get in |
+| commodities | +12.9% (beats T-bills) | 19% | 31% | 9.8% fall → drop out |
+| real estate | +6.0% (beats T-bills) | 38% | 36% | 3.8% fall → drop out |
+| US stocks | +1.8% | 0% | 0% | 0.2% rise → get in |
+| foreign stocks | +1.4% | 0% | 0% | 0.5% rise → get in |
+| 7-10y Treasuries | -1.2% | 0% | 0% | 3.2% rise → get in |
+| 20y+ Treasuries | -2.3% | 0% | 0% | 4.3% rise → get in |
+| gold | -10.1% | 0% | 0% | 13.4% rise → get in |
 | cash (T-bills) | +1.9% | 1% | 33% | — |
 
 *Flip moves assume the other assets stand still; the score is the average of the 3-, 6- and 12-month returns, and the bot holds up to three assets that beat T-bills.*
@@ -88,9 +88,9 @@ Portfolio volatility now **5.9%**, planned **6.7%**, cap 22.3%.
 
 ## Day trader
 
-- Sessions reviewed: 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-30
-- Closed trades 16, winners 7, P&L $-2,805.61, average R -0.29
-- Skill pack decisions: time machine (81), news (9)
+- Sessions reviewed: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-30, 2026-12-03
+- Closed trades 18, winners 9, P&L $-1,724.83, average R -0.10
+- Skill pack decisions: time machine (90), news (11), bought (1)
 
 ---
 

@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-02
+updated: 2026-12-03
 tags:
   - type/live-day-trading
   - department/trading
@@ -26,22 +26,24 @@ tags:
 | | |
 |---|---|
 | Started | 2026-11-17 with $100,000.00 |
-| **Equity** | **$97,465.68** (-2.53%) |
-| Trades | 16 (7 winners) |
-| Average R | -0.29 |
+| **Equity** | **$98,546.46** (-1.45%) |
+| Trades | 18 (9 winners) |
+| Average R | -0.10 |
 
 ## One-month trial
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 16 of 30) |
-| Result so far | -2.53% |
+| Trial | 2026-11-17 → 2026-12-17 (day 17 of 30) |
+| Result so far | -1.45% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
 ## Ledger
 
 | Date | Strategy | Sym | Dir | Qty | Entry (UTC) | Exit (UTC) | P&L $ | R |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | ORB | QQQ | LONG | 106 | 668.29 (15:00) | 671.65 (20:56) | +355.74 | +0.72 |
+| 2026-12-03 | Skill pack | V | LONG | 228 | 427.13 (14:50) | 430.31 (16:17) | +725.04 | +1.98 |
 | 2026-11-30 | ORB | QQQ | SHORT | 60 | 653.92 (15:15) | 658.28 (16:17) | -261.62 | -1.05 |
 | 2026-11-30 | ORB | SPY | SHORT | 143 | 729.91 (15:15) | 733.43 (16:19) | -503.26 | -1.01 |
 | 2026-11-25 | ORB | QQQ | LONG | 25 | 617.73 (15:00) | 632.00 (18:46) | +356.69 | +1.48 |
@@ -63,8 +65,8 @@ tags:
 
 | Strategy | Trades | Winners | P&L $ | Avg R |
 |---|---|---|---|---|
-| ORB | 16 | 7 | -2,805.61 | -0.29 |
-| Skill pack | 0 | 0 | +0.00 | — |
+| ORB | 17 | 8 | -2,449.87 | -0.23 |
+| Skill pack | 1 | 1 | +725.04 | +1.98 |
 
 ## Skill pack decisions
 
@@ -72,6 +74,18 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-03 | QCOM | 10:25 AM @ 166.56 | 165.26 / 169.16 | target 29% / stop 70%, avg R -0.11 | skipped: time machine: close to break-even |
+| 2026-12-03 | INTC | 10:20 AM @ 62.48 | 61.68 / 64.08 | target 26% / stop 66%, avg R -0.10 | skipped: time machine: leans toward the stop |
+| 2026-12-03 | ORCL | 10:20 AM @ 106.18 | 105.37 / 107.8 | target 28% / stop 71%, avg R -0.14 | skipped: time machine: close to break-even |
+| 2026-12-03 | AMD | 10:20 AM @ 478.25 | 471.5 / 491.75 | target 25% / stop 64%, avg R -0.07 | skipped: time machine: close to break-even |
+| 2026-12-03 | WMT | 10:15 AM @ 126.06 | 125.53 / 127.12 | target 33% / stop 55%, avg R +0.17 | skipped: time machine: close to break-even |
+| 2026-12-03 | CAT | 9:55 AM @ 594.89 | 592.3 / 600.07 | target 27% / stop 73%, avg R -0.19 | skipped: time machine: leans toward the stop |
+| 2026-12-03 | ADBE | 9:55 AM @ 217.02 | 215.09 / 220.88 | target 20% / stop 62%, avg R -0.13 | skipped: time machine: leans toward the stop |
+| 2026-12-03 | CRM | 9:55 AM @ 172.66 | 170.25 / 177.48 | — | skipped: news: earnings (Analysts Adjust Price Targets for Salesforce Following Q3 Earnings) |
+| 2026-12-03 | BAC | 9:55 AM @ 47.64 | 47.32 / 48.28 | target 15% / stop 60%, avg R -0.20 | skipped: time machine: leans toward the stop |
+| 2026-12-03 | TSLA | 9:55 AM @ 424.98 | 420.45 / 434.04 | target 25% / stop 49%, avg R +0.12 | skipped: time machine: close to break-even |
+| 2026-12-03 | V | 9:50 AM @ 427.05 | 425.44 / 430.27 | target 39% / stop 55%, avg R +0.26 | **bought 228** (risk $367) |
+| 2026-12-03 | COST | 9:50 AM @ 1102.54 | 1093.23 / 1121.16 | — | skipped: news: earnings (Analysts Adjust Price Targets for Costco Wholesale Corporation) |
 | 2026-11-30 | MSFT | 10:40 AM @ 495.5 | 492.88 / 500.74 | — | skipped: news: risk (Microsoft Threat Intelligence Reports on AI-Powered Hacking Framework) |
 | 2026-11-30 | GOOGL | 10:15 AM @ 284.24 | 281.1 / 290.52 | target 4% / stop 52%, avg R -0.34 | skipped: time machine: strongly toward the stop |
 | 2026-11-30 | NFLX | 10:05 AM @ 60.78 | 60.24 / 61.86 | target 8% / stop 60%, avg R -0.30 | skipped: time machine: strongly toward the stop |
@@ -100,21 +114,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-11-24 | LLY | 9:55 AM @ 1407.41 | 1388.76 / 1444.71 | target 4% / stop 45%, avg R -0.23 | skipped: time machine: strongly toward the stop |
 | 2026-11-24 | WMT | 9:55 AM @ 131.32 | 130.5 / 132.96 | target 21% / stop 47%, avg R +0.10 | skipped: time machine: close to break-even |
 | 2026-11-24 | XOM | 9:55 AM @ 159.01 | 157.99 / 161.05 | target 17% / stop 58%, avg R -0.13 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | DIS | 9:50 AM @ 121.26 | 120.13 / 123.52 | — | skipped: news: deal (Disney Secures Bundesliga Highlight Rights in Sublicensing Deal with RTL) |
-| 2026-11-24 | UBER | 9:50 AM @ 64.74 | 64.11 / 66.0 | target 14% / stop 53%, avg R -0.10 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | PLTR | 9:50 AM @ 161.76 | 159.77 / 165.74 | target 18% / stop 64%, avg R -0.19 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | ADBE | 9:50 AM @ 231.68 | 226.15 / 242.74 | target 0% / stop 16%, avg R -0.07 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | CRM | 9:50 AM @ 192.07 | 187.57 / 201.07 | target 0% / stop 23%, avg R -0.16 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | MA | 9:50 AM @ 641.98 | 637.49 / 650.96 | target 13% / stop 43%, avg R -0.00 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | V | 9:50 AM @ 412.7 | 409.74 / 418.62 | target 13% / stop 37%, avg R +0.09 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | UNH | 9:50 AM @ 336.63 | 332.44 / 345.01 | target 8% / stop 49%, avg R -0.14 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | COST | 9:50 AM @ 1079.15 | 1073.36 / 1090.73 | target 27% / stop 48%, avg R +0.18 | skipped: time machine: close to break-even |
-| 2026-11-24 | BAC | 9:50 AM @ 48.51 | 48.16 / 49.21 | target 12% / stop 60%, avg R -0.24 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | JPM | 9:50 AM @ 317.18 | 315.44 / 320.66 | target 18% / stop 67%, avg R -0.25 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | NFLX | 9:50 AM @ 58.58 | 57.91 / 59.92 | target 3% / stop 50%, avg R -0.31 | skipped: time machine: strongly toward the stop |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]

@@ -1,54 +1,54 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "deflation": {
   "variants_tested": 57,
-  "backtest_avg_r": 0.0839,
+  "backtest_avg_r": 0.0838,
   "trade_sd_r": 1.186,
-  "backtest_trades": 2364,
+  "backtest_trades": 2366,
   "luck_from_choosing_r": 0.0568,
   "deflated_avg_r": 0.0271,
-  "prob_edge_real": 0.867
+  "prob_edge_real": 0.866
  },
  "day_trader": {
   "since": "2026-11-30",
-  "trades": 2,
-  "avg_r": -1.03,
-  "total_r": -2.06,
-  "wins": 0,
-  "pnl": -764.88,
+  "trades": 4,
+  "avg_r": 0.16,
+  "total_r": 0.64,
+  "wins": 2,
+  "pnl": 315.9,
   "expected_r": 0.0271,
-  "band_r": 1.6437,
+  "band_r": 1.1623,
   "trades_for_firm_verdict": 250,
   "trades_to_prove_edge": 7358,
-  "verdict": "too early: 2 trades under the current rules; a verdict needs 30+, a firm one about 250",
+  "verdict": "too early: 4 trades under the current rules; a verdict needs 30+, a firm one about 250",
   "tone": "wait"
  },
  "long_term": {
   "since": "2026-11-12",
-  "as_of": "2026-12-01",
-  "return": -0.0281,
-  "worst_fall": -0.0703,
+  "as_of": "2026-12-03",
+  "return": -0.0827,
+  "worst_fall": -0.0827,
   "benchmarks": {
-   "S&P 500": -0.0252,
-   "Nasdaq": -0.0247,
-   "Dow": -0.0247
+   "S&P 500": -0.0247,
+   "Nasdaq": -0.0235,
+   "Dow": -0.0218
   },
-  "vs_sp500": -0.0029
+  "vs_sp500": -0.058
  },
  "costs": {
   "all": {
-   "n": 2,
-   "avg_entry_bp": 2.0,
+   "n": 4,
+   "avg_entry_bp": 2.03,
    "avg_stop_exit_bp": 0.04,
-   "avg_round_trip_bp": 2.04,
-   "avg_cost_r": 0.034
+   "avg_round_trip_bp": 2.05,
+   "avg_cost_r": 0.037
   },
-  "verdict": "costs 2.04 bp a round trip: above the 2 bp assumed but within the double-cost test"
+  "verdict": "costs 2.05 bp a round trip: above the 2 bp assumed but within the double-cost test"
  },
  "combined": {
-  "combined_equity": 194660.3,
+  "combined_equity": 190274.57,
   "combined_peak": 197394.92308600002,
-  "drawdown": -0.013853563421226539,
+  "drawdown": -0.03607161204899813,
   "limit": -0.1,
   "lt_us_stock_share": 0.0,
   "same_direction_halving": false
@@ -63,12 +63,12 @@
    {
     "condition": "A full quarter of paper trading",
     "status": "pending",
-    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 1 trading day so far"
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 2 trading days so far"
    },
    {
     "condition": "Both bots ran every trading day (2 missed days at most)",
     "status": "pending",
-    "detail": "day trader missed 1 (2026-12-01); long-term bot missed 0 (none)"
+    "detail": "day trader missed 1 (2026-12-01); long-term bot missed 1 (2026-12-02)"
    },
    {
     "condition": "Kill switch never tripped",
@@ -78,27 +78,27 @@
    {
     "condition": "Day trader not worse than its backtest",
     "status": "pending",
-    "detail": "too early: 2 trades under the current rules; a verdict needs 30+, a firm one about 250"
+    "detail": "too early: 4 trades under the current rules; a verdict needs 30+, a firm one about 250"
    },
    {
     "condition": "Day trader made money over the quarter, after costs",
     "status": "pending",
-    "detail": "0 trades, +0.0R"
+    "detail": "2 trades, +2.7R"
    },
    {
     "condition": "Real trading costs within the double-cost test (4 bp a round trip)",
     "status": "pending",
-    "detail": "measured 2.04 bp"
+    "detail": "measured 2.05 bp"
    },
    {
     "condition": "Long-term bot's worst fall inside its backtest's worst (-17.6%)",
     "status": "pending",
-    "detail": "worst fall so far -7.0%"
+    "detail": "worst fall so far -8.3%"
    },
    {
     "condition": "Both bots together never 10% below their combined peak",
     "status": "pending",
-    "detail": "now -1.4% from the combined peak"
+    "detail": "now -3.6% from the combined peak"
    }
   ],
   "verdict": "On track so far; the decision waits for the full quarter",
