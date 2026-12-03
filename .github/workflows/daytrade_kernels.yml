@@ -1,0 +1,75 @@
+# Research data for the day-trading survival ecosystem. Never trades.
+# Builds the net daily returns of 160 strategy variants x 34 symbols from 5-minute bars, plus the two live day-trading
+# strategies replayed, and publishes those DERIVED returns (no prices) to the research-data branch, where the evolution
+# engine reads them. Raw bars stay in GitHub's Actions cache only: the repo is public and exchange data must not be
+# redistributed.
+name: Day-trading research data
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "40 23 * * 0"      # Sundays, after the weekly day-trader research
+permissions:
+  contents: write
+concurrency:
+  group: daytrade-kernels
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Restore the 5-minute bars (34 symbols)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/dt5
+          key: dt5-bars-${{ github.run_id }}
+          restore-keys: dt5-bars-
+      - name: Restore the day-trader research's SPY/QQQ bars (exact replay of the live rule)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/orb_5min.json.gz
+          key: orb-bars-${{ github.run_id }}
+          restore-keys: orb-bars-
+      - name: Top up the bars from Alpaca (SIP, split-adjusted)
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.daytrade_kernels --fetch-only
+      - name: Save the bars right away (a later failure must not lose the download)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/dt5
+          key: dt5-bars-${{ github.run_id }}
+      - name: Build the strategy returns and replay the live strategies
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.daytrade_kernels
+      - name: Save the SPY/QQQ bars too
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/orb_5min.json.gz
+          key: orb-bars-${{ github.run_id }}
+      - name: Publish the derived returns to the research-data branch (replaced each run, no history)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p /tmp/rd && cp out/daytrade_kernels.npz /tmp/rd/
+          printf '%s\n' "Derived research data: daily strategy returns, no prices." "Rebuilt by .github/workflows/daytrade_kernels.yml and force-pushed (no history)." > /tmp/rd/README.md
+          cd /tmp/rd
+          git init -q
+          git checkout -q -b research-data
+          git add -A
+          git -c user.name="trading-bot" -c user.email="trading-bot@users.noreply.github.com" commit -qm "Day-trading research data $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" research-data
+      - name: Save the summary to main
+        run: bash tools/save.sh "Day-trading research data $(date -u +%F)" state/daytrade_kernels.json
