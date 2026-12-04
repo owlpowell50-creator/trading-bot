@@ -1,16 +1,16 @@
 {
- "taken_at": "2026-12-03T17:03:20+00:00",
+ "taken_at": "2026-12-04T16:06:22+00:00",
  "environment": "ALPACA-PAPER",
  "account": {
   "account_number": "\u2022\u2022\u2022PJMU",
   "status": "ACTIVE",
   "currency": "USD",
-  "equity": "91728.11",
-  "last_equity": "97579.06120971814",
+  "equity": "91954.69",
+  "last_equity": "91843.52381162052",
   "cash": "865.28",
-  "buying_power": "257877.05",
-  "portfolio_value": "91728.11",
-  "long_market_value": "90862.83",
+  "buying_power": "258511.46",
+  "portfolio_value": "91954.69",
+  "long_market_value": "91089.41",
   "created_at": "2026-11-12T15:57:43.300894Z",
   "pattern_day_trader": null,
   "daytrade_count": null
@@ -20,40 +20,40 @@
    "symbol": "PDBC",
    "qty": "1280.758601856",
    "avg_entry_price": "18.31",
-   "current_price": "13.45",
-   "market_value": "17226.203195",
+   "current_price": "13.235",
+   "market_value": "16950.840096",
    "cost_basis": "23450.69",
-   "unrealized_pl": "-6224.486805",
-   "unrealized_plpc": "-0.26543",
-   "unrealized_intraday_pl": "-5763.413708",
-   "change_today": "-0.2507",
-   "lastday_price": "17.95"
+   "unrealized_pl": "-6499.849904",
+   "unrealized_plpc": "-0.27717",
+   "unrealized_intraday_pl": "-185.709997",
+   "change_today": "-0.01084",
+   "lastday_price": "13.38"
   },
   {
    "symbol": "SGOV",
    "qty": "386.375622385",
    "avg_entry_price": "100.42",
-   "current_price": "100.435",
-   "market_value": "38805.635634",
+   "current_price": "100.46",
+   "market_value": "38815.295025",
    "cost_basis": "38799.84",
-   "unrealized_pl": "5.795634",
-   "unrealized_plpc": "0.00015",
-   "unrealized_intraday_pl": "5.795634",
-   "change_today": "0.00015",
-   "lastday_price": "100.42"
+   "unrealized_pl": "15.455025",
+   "unrealized_plpc": "0.0004",
+   "unrealized_intraday_pl": "7.727513",
+   "change_today": "0.0002",
+   "lastday_price": "100.44"
   },
   {
    "symbol": "VNQ",
    "qty": "366.006333122",
    "avg_entry_price": "94.74",
-   "current_price": "95.165",
-   "market_value": "34830.992692",
+   "current_price": "96.51",
+   "market_value": "35323.27121",
    "cost_basis": "34675.44",
-   "unrealized_pl": "155.552692",
-   "unrealized_plpc": "0.00449",
-   "unrealized_intraday_pl": "-93.331615",
-   "change_today": "-0.00267",
-   "lastday_price": "95.42"
+   "unrealized_pl": "647.83121",
+   "unrealized_plpc": "0.01868",
+   "unrealized_intraday_pl": "289.145004",
+   "change_today": "0.00825",
+   "lastday_price": "95.72"
   }
  ],
  "orders": [
@@ -144,7 +144,6 @@
  ],
  "history": {
   "timestamp": [
-   1764810000,
    1764896400,
    1764982800,
    1765242000,
@@ -394,10 +393,10 @@
    1795816800,
    1796086800,
    1796173200,
-   1796259600
+   1796259600,
+   1796346000
   ],
   "equity": [
-   0.0,
    0.0,
    0.0,
    0.0,
@@ -647,7 +646,8 @@
    96133.48,
    96122.8,
    97256.6,
-   97579.06
+   97579.06,
+   91843.52
   ]
  }
 }
