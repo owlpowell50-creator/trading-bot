@@ -144,6 +144,21 @@ def cmd_daily(args):
     sig_date, target, scores = current_signal(s, strat, today)
     run["signal"] = {"date": sig_date, "scores": scores}
     due = state.get("last_signal") != sig_date or not broker_has_positions(values)
+    # Financial Brain 40.0: the owner's paper policy for this bot (state/strategy_config.json)
+    from bot import strategy_config as SC
+    lt_cfg = SC.get("long-term")
+    run["strategy"] = SC.describe("long-term")
+    cash_policy = lt_cfg["mode"] == "cash"
+    if "core@v1" in (lt_cfg.get("shadow") or []) or cash_policy:
+        run["shadow_signal"] = {"strategy": "core@v1", "date": sig_date, "target": target, "scores": scores,
+                                "note": "experimental shadow decision: computed and journaled, not traded"}
+        try:
+            from bot import shadow
+            shadow.update_long_term(s, target, sig_date)
+        except Exception as e:  # noqa: BLE001 - the shadow record must never block the real run
+            run["risk_notes"].append(f"shadow record not updated: {type(e).__name__}")
+    target, force_due, cash_policy = SC.long_term_policy(target, values, equity, lt_cfg)
+    due = due or force_due                  # under the cash policy: move to the cash fund at the first run after it starts
     status, headline = "HOLD", f"No rebalance due (signal of {sig_date} already acted on)."
     if target is None:
         run["problems"].append("strategy could not compute a target (missing history)")
@@ -160,7 +175,7 @@ def cmd_daily(args):
         run["risk_notes"] += notes
         first = not broker_has_positions(values)
         final, orders, notes2 = risk.plan_orders(values, tgt, equity,
-                                                 0.0 if first else cfg["no_trade_band"],
+                                                 0.0 if (first or cash_policy) else cfg["no_trade_band"],
                                                  cfg["min_trade_value"])
         run["risk_notes"] += notes2
         run["weights_target"] = final
@@ -185,7 +200,8 @@ def cmd_daily(args):
                     old = json.loads(bf.read_text()) if bf.exists() else []
                     bf.write_text(json.dumps(old + run["fills"], indent=1))
                 status = "TRADED"
-                headline = f"Rebalanced on the {sig_date} signal: {len(orders)} orders."
+                headline = (f"Moved to the cash fund under the owner's cash paper policy: {len(orders)} orders." if cash_policy
+                            else f"Rebalanced on the {sig_date} signal: {len(orders)} orders.")
             else:
                 status, headline = "NO CHANGE", "Rebalance due, but holdings are already within the no-trade band."
             state["last_signal"] = sig_date

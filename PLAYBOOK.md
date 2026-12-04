@@ -2,7 +2,7 @@
 categories:
   - "[[Bot docs]]"
 type: playbook
-updated: 2026-12-03
+updated: 2026-12-04
 tags:
   - playbook
   - trading-bot
@@ -15,7 +15,7 @@ How work gets done on the two paper-trading bots, by the owner, by Claude in a c
 **The rule:** nobody, human or AI, says a task is done or shows a result until every box on its checklist is checked. Boxes marked `auto` are checked by code:
 
 ```
-python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | tests
+python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | tests
 ```
 
 It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if anything is wrong. GitHub runs the same checks on every push that touches code, notes or the ledger (workflow *Checks*).
@@ -166,6 +166,33 @@ Day-trading ecosystem (3 Dec 2026): GitHub builds the strategy returns from 5-mi
 - [ ] Any idea taken from the ecosystem is logged in the hypothesis ledger with `variants` = bots tried
 - [ ] The report gives actual counts, compute time and memory, and the limitations
 - [ ] Picks use the walk-forward family ranking's rule (written before the results); live strategies appear only as in-sample references over the same months; after-tax results are shown next to before-tax ones
+
+## 12. Learning journal (Financial Brain 39.0, 4 Dec 2026)
+
+The bots' learning system: `bot/learn` (see [[00 - Financial Brain 39.0 Self-Improving Trading Intelligence]]). The close job and the daily run call `python -m bot.learn run`; challengers are tested with `python -m tools.learn_challengers`. It records, reviews, tests and proposes; it never trades, never changes a rule, limit or switch, and never approves.
+
+- [ ] `auto: learning` bot/learn has no order, kill-switch or off-switch code
+- [ ] `auto: learning` Every log's hash chain is intact (`python -m bot.learn verify`); corrections are amendments, never edits
+- [ ] `auto: learning` No synthetic demonstration record is in the real journal
+- [ ] `auto: learning` No lesson is APPROVED and no version is champion without the owner's approval record
+- [ ] `auto: learning` Every challenger evaluation has its acceptance criteria recorded before it; no recommendation rests on a reused holdout
+- [ ] `auto: learning` Type C model training is not claimed; the Command Center, overview and checkpoint exist; every [[link]] resolves
+- [ ] Decision quality is judged separately from the outcome; groups under 20 trades and forecasts under 30 get no verdict
+- [ ] Every look at a test period is in the holdout register, including exploratory looks
+- [ ] A lesson moves to the other bot only with its own validation (a transfer record says how)
+- [ ] The report gives counts, what was measured on real records and what on synthetic fixtures, and what was not done
+
+## 13. Strategy competition and activation (Financial Brain 40.0, 4 Dec 2026)
+
+Which strategy each bot runs on paper lives in `state/strategy_config.json`, changed only with `python -m bot.strategy_config set|rollback` (every change is an `activation` record with the previous configuration). Competitions: `python -m tools.fb40_daytrade`, `python -m tools.fb40_longterm`; the dashboard is [[00 - Financial Brain 40.0 Strategy Optimization]].
+
+- [ ] The activation standard and the research budget are written to the challengers log before any test (`FB40-PROTOCOL`)
+- [ ] Every candidate is judged on the same data, costs, out-of-sample window and luck adjustment; data of a different quality is reported apart, not ranked with the rest
+- [ ] Blocked comparisons (missing data) are marked BLOCKED with the reason, never filled in
+- [ ] A strategy is activated only if it meets the standard and passes the independent risk review; otherwise the bot runs the cash / no-trade paper policy and the candidates run as shadow experiments (no orders)
+- [ ] `auto: learning` The configuration is paper only, every activation names the owner's approval, and the previous configuration is kept
+- [ ] `auto: tests` The end-to-end tests pass: a synthetic session in paper mode sends bracket orders to the paper API only; in no-trade mode it sends nothing and journals shadow decisions; rollback restores the old policy
+- [ ] The report answers the twelve questions of the request, with a before-and-after table only where comparable data exist
 
 ---
 

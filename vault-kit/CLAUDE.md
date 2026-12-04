@@ -7,7 +7,7 @@ The owner's second brain for two **paper-trading** bots. The bots live in the Gi
 | Folder | What goes there |
 |---|---|
 | Home page | The plugin view that opens on start (Vault Galaxy). Do not edit `.obsidian/plugins` unless asked. |
-| `Bot/` | **Read-only** mirror of the repo's notes (docs, Research Desk, Day Trades, Brain, Journal, Hypotheses, Wiki), refreshed from GitHub every 15 minutes. Never edit it: change the repo instead, or write your own note that links to it. |
+| `Bot/` | **Read-only** mirror of the repo's notes (docs, Research Desk, Day Trades, Brain, Journal, Hypotheses, Wiki, and `Company/`: the learning system's Command Center, lessons, reviews and challengers), refreshed from GitHub every 15 minutes. Never edit it: change the repo instead, or write your own note that links to it. |
 | `Categories/` | One note per category, each embedding its base. A note joins a category through its `categories` property. |
 | `Templates/` | Note templates; `Templates/Bases/` holds the `.base` files. |
 | `Daily/` | Daily notes (`YYYY-MM-DD`). |

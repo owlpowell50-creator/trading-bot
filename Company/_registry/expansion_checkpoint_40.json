@@ -1,0 +1,166 @@
+{
+ "last_learning_run": "2026-12-04T21:33:28Z",
+ "version": "40.0",
+ "updated": "2026-12-04T21:33:28Z",
+ "active": {
+  "day-trader": "CASH / NO-TRADE paper policy; experimental shadow trials (no orders): orb-pair@v1, skill-pack@v1",
+  "long-term": "CASH paper policy (T-bill fund); experimental shadow trials (no orders): core@v1"
+ },
+ "phases": [
+  {
+   "phase": "1 audit",
+   "status": "done",
+   "where": "Company/Learning/Strategy Audit (Financial Brain 40.0).md"
+  },
+  {
+   "phase": "2 day-trading test",
+   "status": "done",
+   "result": "21 tracks, 29 trials, eligible: none",
+   "blocked": [
+    "statistical arbitrage",
+    "liquidity-aware sizing"
+   ]
+  },
+  {
+   "phase": "3 long-term test",
+   "status": "done",
+   "result": "37 tracks, 37 trials, eligible: none",
+   "blocked": [
+    "single-stock factor investing (quality, value, quality at a reasonable price, earnings quality, free cash flow, return on capital, leverage, revenue growth)"
+   ]
+  },
+  {
+   "phase": "4 fair competition",
+   "status": "done",
+   "protocol": "FB40-PROTOCOL (challengers.jsonl, written before the tests)"
+  },
+  {
+   "phase": "5 combinations",
+   "status": "done",
+   "result": "7 pre-listed combinations incl. a trained model filter; none eligible"
+  },
+  {
+   "phase": "6 strongest candidates",
+   "status": "done",
+   "day_trader": {
+    "best_historical": "live ORB pair rule exact replay (in-sample, Sharpe 0.93)",
+    "best_out_of_sample": "RSI (walk-forward)",
+    "best_prospective": "none yet (shadow trials start 7 Dec)",
+    "approved_for_paper": "none"
+   },
+   "long_term": {
+    "best_historical": "live CORE rule backtest (in-sample, Sharpe 0.83)",
+    "best_out_of_sample": "tech (family walk-forward)",
+    "best_prospective": "too short (paper since 12 Nov)",
+    "approved_for_paper": "none"
+   }
+  },
+  {
+   "phase": "7 activation",
+   "status": "done: ACT-day-trader-1 and ACT-long-term-1 (4 Dec 2026 21:31 UTC), effective from the 7 Dec runs"
+  },
+  {
+   "phase": "8 continuous improvement",
+   "status": "done: decisions, shadow outcomes, entry checks and prospective criteria feed the 39.0 journal"
+  },
+  {
+   "phase": "9 dashboard",
+   "status": "done",
+   "where": "Company/00 - Financial Brain 40.0 Strategy Optimization.md"
+  },
+  {
+   "phase": "10 end-to-end tests",
+   "status": "done",
+   "where": "tests/test_e2e.py (synthetic data, 10 tests)"
+  },
+  {
+   "phase": "11 report",
+   "status": "done: chat report 4 Dec 2026"
+  }
+ ],
+ "protocol": "FB40-PROTOCOL",
+ "real_money": "never: paper only",
+ "answers": {
+  "1_current_day_trading": "Until 4 Dec 2026: the ORB pair rule (orb-pair@v1, SPY and QQQ breaking their 09:30-09:45 range the same way, with the 20-day trend, 3x target, $500 risk) plus the skill pack paper trial (skill-pack@v1). From 7 Dec: cash / no-trade, both run as experimental shadow trials.",
+  "2_current_long_term": "Until 4 Dec 2026: the momentum rotation core@v1 (7 asset-class ETFs, top 3 by 3/6/12-month momentum above T-bills, inverse-volatility weights). From 7 Dec: cash (T-bill fund), the rotation runs as a shadow portfolio.",
+  "3_demonstrably_superior": "No. Neither current strategy nor any alternative cleared the 95% luck-adjusted bar; the long-term rotation's family is not significantly different from the S&P 500 (p 0.66 for beating it).",
+  "4_compared": "Day trading: 21 tracks (11 families walk-forward, 7 combinations incl. a trained filter, no-trade, live replays). Long-term: 37 tracks (34 families walk-forward, S&P 500, 60/40, equal-weight 7).",
+  "5_evidence": "state/fb40_daytrade.json, state/fb40_longterm.json, challengers log FB40-DT@2026-12-02 and FB40-LT@2026-12-01, holdout register, the 39.0 risk review RR-orb-pair@v1.",
+  "6_strongest_day_trading": {
+   "best_historical": "live ORB pair rule (in-sample Sharpe 0.93)",
+   "best_out_of_sample": "RSI walk-forward (Sharpe 0.4434, loses at double costs)",
+   "best_cost_robust": "C5 breakout + trend (Sharpe 0.4292)",
+   "approved_for_paper": "none"
+  },
+  "7_strongest_long_term": {
+   "best_out_of_sample": "technology family (Sharpe 0.6261, deflated 0.87)",
+   "live_rule_family": "Sharpe 0.6128, deflated 0.855",
+   "approved_for_paper": "none"
+  },
+  "8_passed_activation": "No candidate for either bot.",
+  "9_configured_now": {
+   "day-trader": "CASH / NO-TRADE paper policy; shadow: orb-pair@v1, skill-pack@v1 (ACT-day-trader-1)",
+   "long-term": "CASH paper policy (T-bill fund); shadow: core@v1 (ACT-long-term-1)"
+  },
+  "10_can_execute_paper_trades": "Yes: both Alpaca paper accounts placed and closed orders on 4 Dec (3 day trades; flat at 15:55 checked). Under the new policy they place no new orders except the long-term move into the cash fund and the 15:55 close.",
+  "11_blockers": [
+   "single-stock factor tests: warehouse prices only since Nov 2024, no delisted companies, no index history",
+   "statistical arbitrage: no pair-spread kernel; needs the raw bars in the GitHub research job",
+   "intraday data reachable only from GitHub (keys are secrets)",
+   "every 2016-2026 test period has been looked at: only new sessions can validate a day-trading rule"
+  ],
+  "12_next_tests": [
+   "prospective shadow results of orb-pair@v1 at 100 trades (PC-orb-pair@v1)",
+   "skill pack shadow vs its core's -0.054R",
+   "rotation shadow NAV at 12 months (PC-core@v1)",
+   "a pair-spread (statistical arbitrage) kernel",
+   "point-in-time stock prices with delistings, then quality + value + free cash flow"
+  ]
+ },
+ "before_after": {
+  "day_trader": {
+   "before_live_rule_replay_in_sample": {
+    "sharpe": 0.93,
+    "cagr_1x": 0.0793,
+    "maxdd_1x": -0.0892
+   },
+   "before_family_out_of_sample": {
+    "sharpe": 0.3685,
+    "cagr": 0.0241,
+    "maxdd": -0.2215,
+    "sharpe_double_costs": -0.043
+   },
+   "after_no_trade": {
+    "sharpe": null,
+    "cagr": 0.0,
+    "maxdd": 0.0
+   },
+   "paper_before": "21 trades 17 Nov-4 Dec 2026, -$1,982.52 on trades, account $98,285.27",
+   "paper_after": "none yet"
+  },
+  "long_term": {
+   "before_family_out_of_sample": {
+    "sharpe": 0.6128,
+    "cagr": 0.0794,
+    "maxdd": -0.1688
+   },
+   "after_cash_tbills_1999_2026": {
+    "sharpe": 0.0,
+    "cagr": 0.02,
+    "maxdd": 0.0
+   },
+   "benchmark_sp500": {
+    "sharpe": 0.4826,
+    "cagr": 0.0843,
+    "maxdd": -0.5097
+   },
+   "paper_before": "-8.05% broker, -2.30% with uncredited payouts, 12 Nov-4 Dec 2026 (S&P 500 -3.87%)",
+   "paper_after": "none yet"
+  }
+ },
+ "activation_records": [
+  "ACT-day-trader-1",
+  "ACT-long-term-1"
+ ],
+ "rollback": "python -m bot.strategy_config rollback <day-trader|long-term> --why '...'"
+}

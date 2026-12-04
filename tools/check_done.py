@@ -8,6 +8,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py wiki           evergreen notes: claim titles, Idea / Why it matters / Related, links resolve
     python tools/check_done.py vault-kit      categories, templates and bases of the Obsidian kit parse and fit together
     python tools/check_done.py evolution      the survival ecosystem: simulated only, numbers add up, notes link up
+    python tools/check_done.py learning       the learning journal: chains intact, no trading code, approval gates, notes
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -93,7 +94,7 @@ def wikilinks(text: str):
     out = []
     text = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))      # links inside code are not links
     for m in WIKILINK.finditer(text):
-        out.append(m.group(1).strip())
+        out.append(m.group(1).strip().rstrip("\\").strip())     # [[Note\|alias]] inside a table escapes the pipe
     return out
 
 
@@ -397,6 +398,70 @@ def check_evolution(r: Report):
     r.ok(not untagged, "Every bot note carries a colour tag" + (f" (missing: {', '.join(untagged[:5])})" if untagged else ""))
 
 
+def check_learning(r: Report):
+    """Financial Brain 39.0 (bot/learn): records intact, no trading code, gates in place, notes link up."""
+    r.head("learning")
+    lp = ROOT / "bot" / "learn"
+    if not lp.exists():
+        r.warn("bot/learn not present"); return
+    code = "\n".join(f.read_text() for f in lp.glob("*.py"))
+    banned = [w for w in ('"POST"', "/v2/orders", "submit_order", "live_trading_confirmed", "halt.json", "off_switch")
+              if w in code]
+    r.ok(not banned, "Never trades: no order, kill-switch or off-switch code in bot/learn" + (f" (found: {', '.join(banned)})" if banned else ""))
+    from bot.learn import core as LC
+    from bot.learn import training as TR
+    logs = [LC.journal(), LC.lessons_log(), LC.strategies_log(), LC.challengers_log(), LC.holdout_log()]
+    for lg in logs:
+        if lg.path.exists():
+            ok, probs = lg.verify()
+            r.ok(ok, f"{lg.path.name}: {len(lg.load())} records, hash chain intact" + (f" ({probs[0]})" if probs else ""))
+    demo_ids = {x["id"] for x in LC.journal(demo=True).load()} if LC.journal(demo=True).path.exists() else set()
+    leaked = [x["id"] for x in LC.journal().load() if x["id"] in demo_ids or (x.get("data") or {}).get("synthetic")]
+    r.ok(not leaked, "No synthetic demonstration record in the real journal" + (f" (found: {', '.join(leaked[:5])})" if leaked else ""))
+    les = LC.fold_lessons(LC.lessons_log())
+    bad = [k for k, x in les.items() if x["status"] == "APPROVED" and not any(
+        (h.get("approval") or {}).get("by") == "owner" and (h.get("approval") or {}).get("ref") for h in x["history"])]
+    r.ok(not bad, f"{len(les)} lessons; none APPROVED without an owner approval record" + (f" ({', '.join(bad)})" if bad else ""))
+    vers = LC.versions(LC.strategies_log())
+    badv = [k for k, v in vers.items() if v.get("role") == "champion" and (v.get("approval") or {}).get("by") != "owner"
+            and not any((x.get("approval") or {}).get("by") == "owner" for x in v.get("roles", []))]
+    r.ok(not badv, f"{len(vers)} strategy versions; every champion has the owner's approval" + (f" ({', '.join(badv)})" if badv else ""))
+    C = LC.challengers_log()
+    crit = {x["id"]: x["seq"] for x in C.load() if x["kind"] == "criteria"}
+    late = [x["id"] for x in C.load() if x["kind"] == "evaluation" and not (x.get("ref") in crit and crit[x["ref"]] < x["seq"])]
+    r.ok(not late, "Every challenger evaluation has acceptance criteria recorded before it" + (f" ({', '.join(late[:3])})" if late else ""))
+    rec = [x["data"]["challenger"] for x in C.load() if x["kind"] == "evaluation" and x["data"]["decision"].startswith("RECOMMEND")
+           and (x["data"].get("prior_test_touches") or 0) > 0]
+    r.ok(not rec, "No recommendation rests on a reused holdout" + (f" ({', '.join(rec)})" if rec else ""))
+    r.ok(not TR.available(), "Type C model training is not deployed (bot/learn/training.py)")
+    from bot import strategy_config as SC
+    cfg_ok = True
+    try:
+        if SC.FILE.exists():
+            SC.validate(json.loads(SC.FILE.read_text()))
+    except Exception:  # noqa: BLE001
+        cfg_ok = False
+    r.ok(cfg_ok, "state/strategy_config.json is valid and paper only (or absent: the pre-4-Dec configuration)")
+    acts = [x for x in LC.strategies_log().load() if x["kind"] == "activation"]
+    r.ok(all(a["data"].get("approval") and "previous" in a["data"] for a in acts),
+         f"{len(acts)} strategy activations; each names its approval and keeps the previous configuration")
+    if SC.FILE.exists() and acts:
+        cur = json.loads(SC.FILE.read_text())["bots"]
+        latest = {}
+        for a in acts:
+            latest[a["data"]["bot"]] = a["data"]["config"]
+        r.ok(all(cur[b]["mode"] == c["mode"] for b, c in latest.items()), "The configuration matches its latest activation record")
+    notes = [ROOT / "Company" / "00 - Financial Brain 39.0 Trading Learning Command Center.md",
+             ROOT / "Company" / "00 - Financial Brain 39.0 Self-Improving Trading Intelligence.md"]
+    r.ok(all(n.exists() for n in notes), "Command Center and overview notes exist", "run: python -m bot.learn run")
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_39.json"
+    r.ok(cp.exists() and json.loads(cp.read_text()).get("version") == "39.0", "Checkpoint 39 exists")
+    names = link_targets()
+    files = list((ROOT / "Company").rglob("*.md")) if (ROOT / "Company").exists() else []
+    broken = sorted({l for f in files for l in wikilinks(f.read_text()) if not resolves(l, names)})
+    r.ok(files and not broken, f"{len(files)} learning notes; every [[link]] resolves" + (f" (broken: {', '.join(broken[:8])})" if broken else ""))
+
+
 CODE_DIRS = ["bot", "tools", "tests", "evolution", "run.py"]
 
 
@@ -426,7 +491,7 @@ def check_tests(r: Report):
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
-          "vault-kit": check_vault_kit, "evolution": check_evolution, "tests": check_tests}
+          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "tests": check_tests}
 
 
 def main(argv):

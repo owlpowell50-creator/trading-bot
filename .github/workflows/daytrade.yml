@@ -44,11 +44,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300          # a 07:05 start waits for the open and trades until 10:45 (public repo: minutes are free)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main            # the newest state, not the commit from when this run was queued (a run that waited behind
                                # the morning session on 3 Dec checked out an old commit and missed that the day had run)
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Trade the open (until 10:45 New York)
@@ -71,11 +71,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 270          # a 12:20 start waits until the 15:55 flatten, then reports
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main            # the newest state, not the commit from when this run was queued (a run that waited behind
                                # the morning session on 3 Dec checked out an old commit and missed that the day had run)
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Flatten at 15:55 and write the report
@@ -96,17 +96,31 @@ jobs:
         if: steps.dt.outputs.active == '1'
         continue-on-error: true
         run: python tools/costs.py && python tools/scoreboard.py
+      - name: Learning journal (record, review, replay skipped candidates, notes - never trades)
+        id: learn
+        if: steps.dt.outputs.active == '1'
+        continue-on-error: true
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}         # read-only market data for the skipped-candidate replay
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: |
+          # start from the newest journal on main so two runs never append to different copies
+          git fetch -q origin main || true
+          git checkout -q FETCH_HEAD -- state/learn 2>/dev/null || true
+          git checkout -q FETCH_HEAD -- Company 2>/dev/null || true
+          python -m bot.learn run --broker
+          python -m bot.learn verify
       - name: Save the report to the repo
         if: steps.dt.outputs.active == '1'
-        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain state/costs.json state/scoreboard.json "19 - Scoreboard.md"
+        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain state/costs.json state/scoreboard.json "19 - Scoreboard.md" state/learn Company
       - name: Tell the owner about blocked or skipped orders
         if: always() && hashFiles('state/dt_alert.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create --title "Day trader $(date -u +%F): orders blocked or skipped - please review" --body-file state/dt_alert.md
-      - name: Mark the run red if the Brain or scoreboard step failed (the report above was still saved)
-        if: steps.brain.outcome == 'failure' || steps.sb.outcome == 'failure'
+      - name: Mark the run red if the Brain, scoreboard or learning step failed (the report above was still saved)
+        if: steps.brain.outcome == 'failure' || steps.sb.outcome == 'failure' || steps.learn.outcome == 'failure'
         run: |
-          echo "Brain step: ${{ steps.brain.outcome }}; costs and scoreboard step: ${{ steps.sb.outcome }}. See their logs above."
+          echo "Brain step: ${{ steps.brain.outcome }}; costs and scoreboard step: ${{ steps.sb.outcome }}; learning step: ${{ steps.learn.outcome }}. See their logs above."
           exit 1

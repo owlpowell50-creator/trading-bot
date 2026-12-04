@@ -20,8 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Skip if today's run already happened (backup schedule / setup pushes)
@@ -50,6 +50,16 @@ jobs:
             echo "🔴 Bot crashed $(date -u +%Y-%m-%d)" > state/alert_title.txt
           fi
           exit 0
+      - name: Learning journal (record the long-term bot's run; never trades)
+        id: learn
+        if: steps.gate.outputs.skip != '1'
+        continue-on-error: true
+        run: |
+          git fetch -q origin main || true
+          git checkout -q FETCH_HEAD -- state/learn 2>/dev/null || true
+          git checkout -q FETCH_HEAD -- Company 2>/dev/null || true
+          python -m bot.learn run
+          python -m bot.learn verify
       - name: Send alert (trade or problem)
         if: hashFiles('state/alert.md') != ''
         env:
@@ -67,4 +77,9 @@ jobs:
         if: steps.gate.outputs.skip != '1' && steps.bot.outputs.code != '0'
         run: |
           echo "Bot exit code ${{ steps.bot.outputs.code }} - see the journal / alert issue"
+          exit 1
+      - name: Mark the run red if the learning step failed (the run itself was saved)
+        if: steps.learn.outcome == 'failure'
+        run: |
+          echo "Learning step failed - see its log above (bot/learn never trades; the daily run is unaffected)"
           exit 1

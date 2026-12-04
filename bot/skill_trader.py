@@ -175,8 +175,9 @@ def order_body(d, day):
 class SkillTrader:
     """Stateful helper the live loop calls once per poll."""
 
-    def __init__(self, api, day, log=print, mods=None):
+    def __init__(self, api, day, log=print, mods=None, shadow=False):
         self.api, self.day, self.log = api, day, log
+        self.shadow = shadow          # True: decisions are journaled as an experiment, no order is sent (FB 40.0)
         self.mods = mods or pack()
         self.hist = {}
         self.done, self.seen = set(), set()
@@ -243,6 +244,15 @@ class SkillTrader:
                     self.log(f"skill {s}: newest bar closed {age:.0f} minutes ago - data too old, no trade (fresh-data rule)")
                     from .daytrade_live import alert
                     alert(f"skill pack {s} trade skipped: the data was {age:.0f} minutes old"); continue
+                if self.shadow:
+                    self.done.add(s); d["shadow"] = True
+                    if risk_left is not None:
+                        risk_left -= d["risk"]
+                    self.log(f"skill {s}: SHADOW LONG {d['qty']} at ~{d['price']} after the {d['time']} close; stop {d['stop']} "
+                             f"target {d['target']} - not sent (no-trade paper policy); {d['verdict']}")
+                    d["date"] = self.day.isoformat()
+                    self.decisions.append(d)
+                    continue
                 try:
                     o = self.api.call("POST", "/v2/orders", order_body(d, self.day))
                     self.done.add(s); d["order"] = (o.get("id") or "")[:8]

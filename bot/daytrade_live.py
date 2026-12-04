@@ -100,7 +100,7 @@ def bars_today(api: Alpaca, day: date):
                                 "start": start, "limit": 10000, "adjustment": "raw"})
     r = api.call("GET", "/v2/stocks/bars?" + q, data=True)
     out = {}
-    now = datetime.now(timezone.utc)
+    now = et_now().astimezone(timezone.utc)          # the one clock of this module (tests can drive it)
     for s, bs in (r.get("bars") or {}).items():
         done = []
         for b in bs:
@@ -181,6 +181,45 @@ def plan_pair(bars_by_sym, s, equity, max_risk=None, sma=None):
         return {"skip": "size rounds to zero"}
     return {"side": side, "qty": qty, "ref": ref, "stop": round(stop, 2), "target": round(target, 2),
             "risk": round(per * qty, 2), "hi": hi, "lo": lo, "bar": last["hm"], "confirmed": conf}
+
+def _orb_range(bars):
+    rng = [b for b in bars if b["hm"] < "09:45"]
+    return [round(min(b["l"] for b in rng), 4), round(max(b["h"] for b in rng), 4)] if len(rng) >= 3 else None
+
+
+def orb_evidence(bars_by_sym, s, sma=None):
+    """What the ORB pair rule saw for one symbol when it decided: both opening ranges, each symbol's first break,
+    the newest completed bar and the 20-day trend line (for the learning journal's review, lesson L-008)."""
+    try:
+        other = next(x for x in SYMBOLS if x != s)
+        out = {}
+        for key, sym in (("mine", s), ("other", other)):
+            bs = bars_by_sym.get(sym) or []
+            fb = first_break(bs) if bs else None
+            out[key] = {"symbol": sym, "range": _orb_range(bs), "break": {"bar": fb["bar"], "side": fb["side"]} if fb else None,
+                        "last_bar": bs[-1]["hm"] if bs else None, "last_close": bs[-1]["c"] if bs else None}
+        out["sma20"] = round(sma[s], 4) if sma and s in sma else None
+        return out
+    except Exception as e:  # noqa: BLE001 - evidence is for the journal; it must never stop a trade
+        return {"error": f"{type(e).__name__}: {str(e)[:80]}"}
+
+
+def orb_log(day: date, s: str, decision: str, why: str, evidence=None, plan=None, log=None, **extra):
+    """Append one ORB decision (entered, skipped or blocked) to state/daytrade_live.json `orb_log`. Logging only:
+    any failure here is reported and swallowed, so it can never change or stop a trade."""
+    try:
+        st = json.loads(STATE.read_text()) if STATE.exists() else {"trades": [], "days": []}
+        rec = {"date": day.isoformat(), "time": et_now().strftime("%H:%M:%S"), "symbol": s, "decision": decision, "why": why,
+               "evidence": evidence}
+        if plan:
+            rec["plan"] = {k: plan.get(k) for k in ("side", "qty", "ref", "stop", "target", "risk", "hi", "lo", "bar", "confirmed")}
+        rec.update(extra)
+        st["orb_log"] = (st.get("orb_log") or [])[-399:] + [rec]
+        STATE.write_text(json.dumps(st, indent=1))
+    except Exception as e:  # noqa: BLE001 - the decision log must never interfere with trading
+        if log:
+            log(f"orb decision log not written: {type(e).__name__}")
+
 
 def todays_orb_orders(api: Alpaca, day: date, both: bool = False):
     after = at(day, "04:00").astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -382,6 +421,14 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
     h = KS.halted()
     if h and not flatten_at:
         log(f"TRADING HALTED since {h.get('at')}: {h.get('reason')} - no new trades until a person deletes state/halt.json")
+    from . import strategy_config as SC
+    dt_cfg = SC.get("day-trader")
+    no_trade = dt_cfg["mode"] == "no-trade"
+    orb_live = (not no_trade) and "orb-pair@v1" in (dt_cfg.get("active") or [])
+    skill_live = (not no_trade) and "skill-pack@v1" in (dt_cfg.get("active") or [])
+    orb_shadow = "orb-pair@v1" in (dt_cfg.get("shadow") or [])
+    skill_shadow = "skill-pack@v1" in (dt_cfg.get("shadow") or [])
+    log(f"strategy: {SC.describe('day-trader')}")
     from . import offswitch as OFF
     off = OFF.status()
     if off:
@@ -414,10 +461,10 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
         except Exception as e:  # noqa: BLE001
             log(f"trend lines unavailable ({e}) - the opening-range strategy will not trade today")
     skill = None
-    if skills and not off:
+    if skills and not off and (skill_live or skill_shadow):
         from .skill_trader import SkillTrader
         try:
-            skill = SkillTrader(api, day, log)
+            skill = SkillTrader(api, day, log, shadow=not skill_live)
         except Exception as e:  # noqa: BLE001
             log(f"skill pack unavailable: {e}")
     while True:
@@ -459,22 +506,27 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                             log(f"{s}: {p['wait']}"); waits[s] = p["wait"]
                         continue
                     if "skip" in p:
-                        log(f"{s}: {p['skip']}"); skipped.add(s); continue
+                        log(f"{s}: {p['skip']}"); skipped.add(s)
+                        orb_log(day, s, "skip", p["skip"], orb_evidence(bars, s, sma), log=log); continue
                     twin = [x for x, sd in sides.items() if x != s and sd == p["side"]]
                     if twin:                 # SPY and QQQ move together: a second same-direction trade gets half the risk
                         p2 = plan_pair(bars, s, eq, min(left, TRADE_RISK_USD * CORRELATED_RISK_FACTOR), sma)
                         if not p2 or "skip" in p2:
-                            log(f"{s}: same direction as {twin[0]} - half-size trade rounds to nothing, skipped"); skipped.add(s); continue
+                            log(f"{s}: same direction as {twin[0]} - half-size trade rounds to nothing, skipped"); skipped.add(s)
+                            orb_log(day, s, "skip", "half-size trade rounds to nothing", orb_evidence(bars, s, sma), p, log=log); continue
                         log(f"{s}: same direction as {twin[0]} already open today - risk halved to ${p2['risk']:.0f}")
                         p = p2
                     ok_c, fac, why_c = CR.check(p["side"], eq)          # one risk budget across both bots
                     if not ok_c:
                         log(f"{s}: order blocked by the combined risk limit - {why_c}"); skipped.add(s)
+                        orb_log(day, s, "blocked", f"combined risk limit: {why_c}", orb_evidence(bars, s, sma), p, log=log)
                         alert(f"{s} order blocked by the combined risk limit - {why_c}"); continue
                     if fac < 1:
                         p3 = plan_pair(bars, s, eq, min(left, p["risk"] * fac), sma)
                         if not p3 or "skip" in p3 or "wait" in p3:
-                            log(f"{s}: {why_c}; the smaller trade rounds to nothing, skipped"); skipped.add(s); continue
+                            log(f"{s}: {why_c}; the smaller trade rounds to nothing, skipped"); skipped.add(s)
+                            orb_log(day, s, "skip", f"{why_c}; the smaller trade rounds to nothing", orb_evidence(bars, s, sma), p,
+                                    log=log); continue
                         log(f"{s}: {why_c} - ${p3['risk']:.0f}"); p = p3
                     cid = f"orb-{day:%Y%m%d}-{s}-{'L' if p['side'] == 'buy' else 'S'}-r{p['risk']:.0f}"
                     body = {"symbol": s, "qty": str(p["qty"]), "side": p["side"], "type": "market", "time_in_force": "gtc",
@@ -483,19 +535,36 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                     ok, why = KS.guard(p["risk"], eq, start_eq, max(peak, eq))
                     if not ok:
                         log(f"{s}: order blocked by the kill switch - {why}"); skipped.add(s)
+                        orb_log(day, s, "blocked", f"kill switch: {why}", orb_evidence(bars, s, sma), p, log=log)
                         alert(f"{s} order blocked by the kill switch - {why}"); continue
                     ok_f, age = fresh(p["bar"], day)
                     if not ok_f:
                         log(f"{s}: newest bar ({p['bar']}) closed {age:.0f} minutes ago - data too old, no trade (fresh-data rule)")
-                        skipped.add(s); alert(f"{s} trade skipped: the data was {age:.0f} minutes old"); continue
+                        skipped.add(s)
+                        orb_log(day, s, "skip", f"fresh-data rule: the newest bar was {age:.0f} minutes old", orb_evidence(bars, s, sma),
+                                p, log=log)
+                        alert(f"{s} trade skipped: the data was {age:.0f} minutes old"); continue
+                    if not orb_live:
+                        # no-trade paper policy (Financial Brain 40.0): the decision is journaled as an experiment, not sent
+                        done.add(s); sides[s] = p["side"]; left -= p["risk"]
+                        if orb_shadow:
+                            log(f"{s}: SHADOW {'LONG' if p['side'] == 'buy' else 'SHORT'} {p['qty']} at ~{p['ref']:.2f}, stop {p['stop']}, "
+                                f"target {p['target']} - not sent ({SC.describe('day-trader').split(';')[0]})")
+                            orb_log(day, s, "shadow-enter", "SPY and QQQ broke the same way, with the 20-day trend (experiment: no order)",
+                                    orb_evidence(bars, s, sma), p, log=log, would_be_order=body, half_risk=bool(twin))
+                        continue
                     try:
                         o = api.call("POST", "/v2/orders", body)
                         log(f"{s}: {'LONG' if p['side'] == 'buy' else 'SHORT'} {p['qty']} - SPY and QQQ both broke the same way by {p['bar']}, with the 20-day trend; price "
                             f"{p['ref']:.2f} (range {p['lo']:.2f}-{p['hi']:.2f}); stop {p['stop']}, target {p['target']}, "
                             f"risk ${p['risk']:.0f} - order {o.get('id', '')[:8]}")
                         done.add(s); sides[s] = p["side"]; left -= p["risk"]
+                        orb_log(day, s, "enter", "SPY and QQQ broke the same way, with the 20-day trend",
+                                orb_evidence(bars, s, sma), p, log=log, order_id=o.get("id"), client_order_id=cid,
+                                half_risk=bool(twin))
                     except Exception as e:  # noqa: BLE001
                         log(f"{s}: order rejected - {e}"); skipped.add(s)
+                        orb_log(day, s, "blocked", f"order rejected: {str(e)[:120]}", orb_evidence(bars, s, sma), p, log=log)
                 if skill:
                     try:
                         eq2 = float(api.call("GET", "/v2/account")["equity"])

@@ -1,0 +1,230 @@
+{
+ "journal_records": 296,
+ "journal_chain_ok": true,
+ "lessons": 12,
+ "strategy_versions": 10,
+ "challenger_evaluations": 4,
+ "holdout_touches": 7,
+ "recurring_mistakes": [
+  {
+   "category": "execution",
+   "kind": "position carried overnight",
+   "trades": [
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-24-orb-SPY-1450"
+   ],
+   "count": 4
+  },
+  {
+   "category": "risk",
+   "kind": "risk-limit violation",
+   "trades": [
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-SPY-1450"
+   ],
+   "count": 2
+  }
+ ],
+ "scorecard": {
+  "process": {
+   "trades_reviewed": 21,
+   "trades_with_a_mistake": 5,
+   "mistakes_by_category": {
+    "execution": 5,
+    "risk": 2
+   },
+   "recurring_mistake_share": 0.57,
+   "rule_compliance": 0.76,
+   "carried_overnight_before_27_nov": "4 of 14",
+   "carried_overnight_since_27_nov": "0 of 7",
+   "lessons_by_status": {
+    "DISCOVERED": 0,
+    "UNDER INVESTIGATION": 1,
+    "HYPOTHESIS PROPOSED": 3,
+    "BACKTESTED": 1,
+    "OUT-OF-SAMPLE TESTED": 5,
+    "PAPER VALIDATED": 2,
+    "APPROVED": 0,
+    "REJECTED": 0,
+    "SUPERSEDED": 0,
+    "INSUFFICIENT EVIDENCE": 0
+   },
+   "lessons_total": 12,
+   "challengers_evaluated": 4,
+   "challengers_rejected": 4,
+   "challengers_recommended": 0,
+   "forecasts_registered": 97,
+   "forecasts_scored": 2,
+   "skipped_candidates_replayed": 0
+  },
+  "performance": {
+   "day_trades": 21,
+   "avg_r": -0.121,
+   "ci95": [
+    -0.71,
+    0.46
+   ],
+   "win_rate": 0.52,
+   "pnl_usd": -1982.52,
+   "by_version": [
+    {
+     "group": "orb-pair@v1",
+     "n": 5,
+     "avg_r": -0.164,
+     "ci95": [
+      -0.88,
+      0.55
+     ],
+     "win_rate": 0.6,
+     "enough": false
+    },
+    {
+     "group": "orb@v0",
+     "n": 14,
+     "avg_r": -0.181,
+     "ci95": [
+      -0.96,
+      0.6
+     ],
+     "win_rate": 0.5,
+     "enough": false
+    },
+    {
+     "group": "skill-pack@v1",
+     "n": 2,
+     "avg_r": 0.4,
+     "ci95": [
+      -2.7,
+      3.5
+     ],
+     "win_rate": 0.5,
+     "enough": false
+    }
+   ],
+   "note": "21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
+  },
+  "forecasts": {
+   "registered": 97,
+   "scored": 2,
+   "min_to_judge": 30,
+   "brier": 0.5349,
+   "brier_reference": 0.5,
+   "log_loss": 0.8149,
+   "skill_score": -0.07,
+   "base_rates": {
+    "target": 0.5,
+    "stop": 0.5,
+    "neither": 0.0
+   },
+   "calibration": [
+    {
+     "p_target": "0.30-0.35",
+     "n": 1,
+     "mean_forecast": 0.342,
+     "observed_target_first": 0.0
+    },
+    {
+     "p_target": "0.35-0.40",
+     "n": 1,
+     "mean_forecast": 0.393,
+     "observed_target_first": 1.0
+    }
+   ],
+   "verdict": "too few scored forecasts to judge"
+  },
+  "opportunities": {
+   "skipped_replayed": 0,
+   "skipped_with_outcome": 0,
+   "unknown": 0,
+   "skipped_avg_r": null,
+   "skipped_ci95": null,
+   "taken_n": 2,
+   "taken_avg_r": 0.4,
+   "taken_ci95": [
+    -2.697,
+    3.497
+   ],
+   "by_reason": {},
+   "min_to_judge": 30,
+   "verdict": "too few outcomes to judge the filter"
+  },
+  "distinction": "Process measures (mistakes, compliance, lessons) can improve without any change in returns; they are reported separately and neither is used to claim the other."
+ },
+ "queue": [
+  {
+   "item": "L-001: An open day trade must be closed, and checked, before 16:00: four were carried overnight",
+   "status": "HYPOTHESIS PROPOSED",
+   "next": "pass when 10 sessions in a row with a position open at 15:55 are closed by the first close job",
+   "impact": "high",
+   "reliability": 3,
+   "score": 9
+  },
+  {
+   "item": "L-009: The live ORB pair rule has no untouched history left: only new sessions can validate it",
+   "status": "UNDER INVESTIGATION",
+   "next": "PC-orb-pair@v1@from-2026-12-07: first review at 100 trades",
+   "impact": "medium",
+   "reliability": 3,
+   "score": 6
+  },
+  {
+   "item": "L-010: The best of a large search mostly fades out of sample",
+   "status": "OUT-OF-SAMPLE TESTED",
+   "next": "out of sample 2021-2022 (holdout sealed)",
+   "impact": "medium",
+   "reliability": 3,
+   "score": 6
+  },
+  {
+   "item": "L-012: No day-trading or long-term candidate cleared the 95% luck-adjusted bar",
+   "status": "OUT-OF-SAMPLE TESTED",
+   "next": "out of sample, both bots",
+   "impact": "medium",
+   "reliability": 3,
+   "score": 6
+  },
+  {
+   "item": "Most entries cannot be checked against their rule (no stored signal evidence)",
+   "status": "fix proposed",
+   "next": "L-008: log every ORB decision with its evidence",
+   "impact": "medium",
+   "reliability": 3,
+   "score": 6
+  },
+  {
+   "item": "L-004: A leftover cash weight must add to the cash fund, not replace it",
+   "status": "HYPOTHESIS PROPOSED",
+   "next": "tests.test_bot.BrainWeights passes; first live check at the next daily run after the push",
+   "impact": "medium",
+   "reliability": 2,
+   "score": 4
+  },
+  {
+   "item": "L-005: The skill pack's mechanical core loses money on history; its filters are unproven",
+   "status": "BACKTESTED",
+   "next": "needs 100 scored time-machine forecasts before any verdict",
+   "impact": "medium",
+   "reliability": 2,
+   "score": 4
+  },
+  {
+   "item": "Score the time machine: too few forecasts with outcomes",
+   "status": "collecting",
+   "next": "2 of 30 scored forecasts; the close job replays skipped candidates daily",
+   "impact": "medium",
+   "reliability": 2,
+   "score": 4
+  },
+  {
+   "item": "L-008: Day-trading decisions must store their evidence at decision time",
+   "status": "HYPOTHESIS PROPOSED",
+   "next": "the first session after the change logs every SPY/QQQ decision",
+   "impact": "low",
+   "reliability": 2,
+   "score": 2
+  }
+ ],
+ "notes_written": 29
+}

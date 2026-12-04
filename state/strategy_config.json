@@ -1,0 +1,33 @@
+{
+ "paper_only": true,
+ "bots": {
+  "day-trader": {
+   "mode": "no-trade",
+   "active": [],
+   "shadow": [
+    "orb-pair@v1",
+    "skill-pack@v1"
+   ],
+   "since": "2026-12-04T21:31:54Z",
+   "why": "Financial Brain 40.0: no day-trading candidate met the pre-registered standard (FB40-PROTOCOL). Best out-of-sample deflated Sharpe 0.26 against the 0.95 bar; the live ORB pair rule failed the independent risk review (3 of 11 checks) and its walk-forward family track loses at double costs; the skill pack core loses on history. The ORB pair and the skill pack continue every session as experimental shadow trials (decisions journaled, no orders).",
+   "approval": "owner's written instruction, Financial Brain 40.0 (chat, 4 Dec 2026 18:17 Rome): if no strategy demonstrates sufficient evidence, activate a safe CASH / NO-TRADE paper policy and label research candidates as experimental; the owner was told this outcome at 19:08 and 19:26 Rome with the option to reply keep, and had not replied by 22:33 Rome",
+   "evidence": "FB40-DT@2026-12-02",
+   "validated": null,
+   "activation_record": "ACT-day-trader-1"
+  },
+  "long-term": {
+   "mode": "cash",
+   "active": [],
+   "shadow": [
+    "core@v1"
+   ],
+   "since": "2026-12-04T21:31:54Z",
+   "why": "Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) and 0.855 for the live rule's family against the 0.95 bar; the S&P 500 fund fell 51% (outside the 25% limit). The bot holds its T-bill cash fund; the momentum rotation continues as an experimental shadow portfolio (simulated from closing prices, no orders).",
+   "approval": "owner's written instruction, Financial Brain 40.0 (chat, 4 Dec 2026 18:17 Rome): if no strategy demonstrates sufficient evidence, activate a safe CASH / NO-TRADE paper policy and label research candidates as experimental; the owner was told this outcome at 19:08 and 19:26 Rome with the option to reply keep, and had not replied by 22:33 Rome",
+   "evidence": "FB40-LT@2026-12-01",
+   "validated": null,
+   "activation_record": "ACT-long-term-1"
+  }
+ },
+ "updated": "2026-12-04T21:31:54Z"
+}

@@ -448,6 +448,29 @@ class OffSwitchAndFreshData(unittest.TestCase):
                 dl.ALERT = old
 
 
+class BrainWeights(unittest.TestCase):
+    """Research desk, 3 Dec 2026: the T-bill fund vanished from the Brain's held weights and GLDM was not mapped."""
+
+    def test_cash_fund_and_gold_fund_are_counted(self):
+        from bot import brain
+        snap = {"account": {"equity": "100000"},
+                "positions": [{"symbol": "SGOV", "market_value": "42000"}, {"symbol": "GLDM", "market_value": "10000"},
+                              {"symbol": "VNQ", "market_value": "47000"}]}
+        w, eq = brain.account_weights(snap)
+        self.assertAlmostEqual(sum(w.values()), 1.0)
+        self.assertAlmostEqual(w["CASH"], 0.43)          # SGOV 42% + 1% uninvested
+        self.assertAlmostEqual(w["GOLD"], 0.10)
+
+    def test_comparisons_count_uncredited_payouts(self):
+        from bot import brain
+        led = {"entries": [{"symbol": "PDBC", "ex_date": "2026-12-03", "amount": 5746.87}]}
+        curve = [("2026-12-02", 97500.0), ("2026-12-03", 91728.11)]
+        adj = brain.adjusted_curve(curve, led)
+        self.assertEqual(adj[0], curve[0])
+        self.assertAlmostEqual(adj[1][1], 91728.11 + 5746.87)
+        self.assertEqual(brain.adjusted_curve(curve, {"entries": []}), curve)
+
+
 class FundPayouts(unittest.TestCase):
     """Payouts the paper broker never credits are tracked for reporting only (PDBC, 3 Dec 2026)."""
 

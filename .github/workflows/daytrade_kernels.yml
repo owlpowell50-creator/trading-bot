@@ -18,20 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: numpy
         run: pip install -q numpy
       - name: Restore the 5-minute bars (34 symbols)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: data/dt5
           key: dt5-bars-${{ github.run_id }}
           restore-keys: dt5-bars-
       - name: Restore the day-trader research's SPY/QQQ bars (exact replay of the live rule)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: data/orb_5min.json.gz
           key: orb-bars-${{ github.run_id }}
@@ -43,7 +43,7 @@ jobs:
         run: python -m tools.daytrade_kernels --fetch-only
       - name: Save the bars right away (a later failure must not lose the download)
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: data/dt5
           key: dt5-bars-${{ github.run_id }}
@@ -54,7 +54,7 @@ jobs:
         run: python -m tools.daytrade_kernels
       - name: Save the SPY/QQQ bars too
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: data/orb_5min.json.gz
           key: orb-bars-${{ github.run_id }}

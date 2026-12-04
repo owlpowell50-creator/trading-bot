@@ -34,7 +34,7 @@ DIARY = ROOT / "Brain"
 SHORT = {"US": "US stocks", "INTL": "foreign stocks", "BONDS": "7-10y Treasuries", "LONGBONDS": "20y+ Treasuries",
          "REIT": "real estate", "GOLD": "gold", "COMMOD": "commodities", "CASH": "cash"}
 ETF = {"VOO": "US", "SPY": "US", "IEFA": "INTL", "IEF": "BONDS", "TLT": "LONGBONDS", "VNQ": "REIT", "GLD": "GOLD", "IAU": "GOLD",
-       "PDBC": "COMMOD", "DBC": "COMMOD", "BIL": "CASH", "SGOV": "CASH"}
+       "GLDM": "GOLD", "PDBC": "COMMOD", "DBC": "COMMOD", "BIL": "CASH", "SGOV": "CASH"}
 # hypothetical one-month shocks (see Independent Risk Committee/26 - Stress Scenario Library)
 SCENARIOS = {
     "Equity crash": {"US": -.25, "INTL": -.20, "LONGBONDS": .08, "BONDS": .03, "REIT": -.25, "GOLD": -.03, "COMMOD": -.15},
@@ -113,8 +113,8 @@ def account_weights(snap):
         a = ETF.get(p["symbol"])
         if a:
             w[a] = w.get(a, 0) + float(p["market_value"]) / eq
-    w["CASH"] = max(0.0, 1 - sum(w.values()))
-    return w, eq
+    w["CASH"] = w.get("CASH", 0.0) + max(0.0, 1 - sum(w.values()))     # the T-bill fund plus uninvested cash
+    return w, eq                                                         # (it used to overwrite the fund: research desk, 3 Dec 2026)
 
 
 def equity_curve():
@@ -130,6 +130,20 @@ def equity_curve():
             except ValueError:
                 pass
     return rows
+
+
+def adjusted_curve(curve, led=None):
+    """The live curve plus every fund payout the paper broker never credited (bot/distributions.py). The backtest's
+    prices include payouts, so the Brain's comparisons with it use this curve. Reporting only: the halt and every
+    risk limit keep using the broker's own equity."""
+    try:
+        from . import distributions as DIST
+        led = led if led is not None else DIST.load()
+        if not led.get("entries"):
+            return curve
+        return [(d, e + DIST.owed(d, led=led)) for d, e in curve]
+    except Exception:  # noqa: BLE001
+        return curve
 
 
 def day_trader_view(dt, n_days=10):
@@ -319,9 +333,12 @@ def think(today: str | None = None):
     pv_target = st.portfolio_vol(s, {a: w for a, w in target.items() if a != "CASH"}, i) if target else None
     pv_now = st.portfolio_vol(s, {a: w for a, w in held.items() if a != "CASH"}, i) if held else None
     fl = flips(scores)
-    curve = equity_curve()
+    raw_curve = equity_curve()
+    curve = adjusted_curve(raw_curve)          # payouts the paper broker never credited, so it compares with the backtest
     peak = max((v for _, v in curve), default=None); last = curve[-1][1] if curve else None
     dd = (last / peak - 1) if (peak and last) else None
+    rpeak = max((v for _, v in raw_curve), default=None); rlast = raw_curve[-1][1] if raw_curve else None
+    raw_dd = (rlast / rpeak - 1) if (rpeak and rlast) else None
     stress = {k: sum(held.get(a, 0) * x for a, x in sc.items()) for k, sc in SCENARIOS.items()} if held else {}
     dt = day_trader_view(_load("daytrade_live.json"))
     crisis = _load("crisis.json", {})
@@ -332,6 +349,11 @@ def think(today: str | None = None):
     nxt_month = (date.fromisoformat(s.dates[i]).replace(day=1) + timedelta(days=32)).replace(day=1)
 
     thoughts, alerts = [], []
+    try:                                       # Financial Brain 40.0: the owner's paper policy for the long-term bot
+        from . import strategy_config as _SC
+        cash_policy = _SC.get("long-term")["mode"] == "cash"
+    except Exception:  # noqa: BLE001
+        cash_policy = False
     # 1 rebalance preview
     chg = []
     for a in sorted(set(target) | set(held), key=lambda a: -(target.get(a, 0))):
@@ -339,8 +361,14 @@ def think(today: str | None = None):
         if abs(d) >= 0.03:
             chg.append((a, held.get(a, 0), target.get(a, 0)))
     tgt_txt = ", ".join(f"{SHORT[a]} {w * 100:.0f}%" for a, w in sorted(target.items(), key=lambda kv: -kv[1]) if w >= 0.01)
-    thoughts.append(f"if the month ended today I would hold {tgt_txt}")
-    if chg:
+    if cash_policy:
+        thoughts.append("the bot holds its T-bill fund under the owner's cash paper policy (Financial Brain 40.0); the experimental "
+                        f"rotation, run as a shadow portfolio without orders, would hold {tgt_txt} if the month ended today")
+    else:
+        thoughts.append(f"if the month ended today I would hold {tgt_txt}")
+    if cash_policy:
+        pass                                   # no rebalance happens under the cash policy
+    elif chg:
         thoughts.append("that would mean " + "; ".join(f"{SHORT[a]} {o * 100:.0f}% → {n * 100:.0f}%" for a, o, n in chg[:4]) +
                         f" at the next rebalance ({nxt_month:%-d %b})")
     else:
@@ -364,9 +392,11 @@ def think(today: str | None = None):
     if ma200:
         thoughts.append(f"S&P 500 is {pct(lastp / ma200 - 1)} vs its 200-day average and {pct(lastp / hi52 - 1)} from its 1-year high")
     if dd is not None:
-        thoughts.append(f"live account {pct(dd)} from its high")
+        adj = raw_dd is not None and abs(raw_dd - dd) > 0.0005
+        thoughts.append(f"live account {pct(raw_dd if adj else dd)} from its high"
+                        + (f" ({pct(dd)} counting the fund payouts the paper broker never credited)" if adj else ""))
         if dd < -0.08:
-            alerts.append(("amber", f"live long-term account is {pct(dd)} below its high — the backtest's worst was −17.6% at month-end and −14% to −29% depending on the rebalance day (see 18 - Long-Term Research)"))
+            alerts.append(("amber", f"live long-term account is {pct(dd)} below its high{' counting fund payouts' if adj else ''} — the backtest's worst was −17.6% at month-end and −14% to −29% depending on the rebalance day (see 18 - Long-Term Research)"))
     if stress:
         worst = min(stress.items(), key=lambda kv: kv[1])
         thoughts.append(f"worst stress scenario for today's holdings: {worst[0].lower()} {pct(worst[1])}")
@@ -380,7 +410,9 @@ def think(today: str | None = None):
                             f"(middle {pct(ctx['p50'])}) - today's result is {where}")
             if ctx["rank"] < 0.05:
                 alerts.append(("amber", f"live result {pct(ctx['live'])} is in the worst 5% of similar stretches in the backtest - check execution"))
-        trk = tracking_check(s, strat, curve, _load("trial.json"))
+        trk = None if cash_policy else tracking_check(s, strat, curve, _load("trial.json"))
+        if cash_policy:
+            thoughts.append("tracking check paused: the bot holds cash by the owner's policy, so it is meant to differ from the rotation's mix")
         if trk:
             thoughts.append(f"tracking: live {pct(trk['live'])} vs {pct(trk['model'])} for the rules' own mix over the same days (gap {pct(trk['gap'])})")
             if abs(trk["gap"]) > 0.015:
@@ -439,7 +471,7 @@ def think(today: str | None = None):
     doc = {"date": today, "data_through": s.dates[i], "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "thoughts": thoughts, "alerts": [{"level": l, "text": t} for l, t in alerts], "risk": doc_risk,
            "preview": {"target": target, "held": held, "changes": chg}, "scores": scores,
-           "flips": fl, "vol": vol, "stress": stress, "drawdown": dd,
+           "flips": fl, "vol": vol, "stress": stress, "drawdown": dd, "drawdown_broker": raw_dd,
            "portfolio_vol": {"now": pv_now, "target": pv_target, "cap": cfg["vol_cap"]}}
     OUT_JSON.write_text(json.dumps(doc, indent=1, default=float))
     note = render(doc, cfg, dt, crisis)
