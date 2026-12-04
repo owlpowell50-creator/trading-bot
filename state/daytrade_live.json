@@ -271,6 +271,57 @@
    "r": 0.72,
    "risk": 496.0,
    "strategy": "ORB"
+  },
+  {
+   "how": "closed at the 15:55 flatten",
+   "stop": 663.77,
+   "target": 645.37,
+   "date": "2026-12-04",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 35.0,
+   "entry": 656.42,
+   "entry_time": "14:50",
+   "exit": 655.2414,
+   "exit_time": "20:55",
+   "pnl": 41.25,
+   "r": 0.17,
+   "risk": 249.0,
+   "strategy": "ORB"
+  },
+  {
+   "how": "closed at the 15:55 flatten",
+   "stop": 736.15,
+   "target": 721.99,
+   "date": "2026-12-04",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 94.0,
+   "entry": 730.64,
+   "entry_time": "14:50",
+   "exit": 728.8117,
+   "exit_time": "20:55",
+   "pnl": 171.86,
+   "r": 0.35,
+   "risk": 496.0,
+   "strategy": "ORB"
+  },
+  {
+   "how": "stopped out",
+   "stop": 1109.05,
+   "target": 1122.7,
+   "date": "2026-12-04",
+   "symbol": "COST",
+   "side": "LONG",
+   "qty": 88.0,
+   "entry": 1113.8,
+   "entry_time": "15:15",
+   "exit": 1108.45,
+   "exit_time": "16:52",
+   "pnl": -470.8,
+   "r": -1.18,
+   "risk": 400.0,
+   "strategy": "Skill pack"
   }
  ],
  "days": [
@@ -313,6 +364,10 @@
   {
    "date": "2026-12-03",
    "equity": 98546.46
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 98285.27
   }
  ],
  "start": "2026-11-17",
@@ -2376,5 +2431,5 @@
   }
  ],
  "last_morning": "2026-12-04",
- "last_close": "2026-12-03"
+ "last_close": "2026-12-04"
 }

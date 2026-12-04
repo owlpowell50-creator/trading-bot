@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-03
+updated: 2026-12-04
 tags:
   - type/live-day-trading
   - department/trading
@@ -26,22 +26,25 @@ tags:
 | | |
 |---|---|
 | Started | 2026-11-17 with $100,000.00 |
-| **Equity** | **$98,546.46** (-1.45%) |
-| Trades | 18 (9 winners) |
-| Average R | -0.10 |
+| **Equity** | **$98,285.27** (-1.71%) |
+| Trades | 21 (11 winners) |
+| Average R | -0.12 |
 
 ## One-month trial
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 17 of 30) |
-| Result so far | -1.45% |
+| Trial | 2026-11-17 → 2026-12-17 (day 18 of 30) |
+| Result so far | -1.71% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
 ## Ledger
 
 | Date | Strategy | Sym | Dir | Qty | Entry (UTC) | Exit (UTC) | P&L $ | R |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | Skill pack | COST | LONG | 88 | 1113.80 (15:15) | 1108.45 (16:52) | -470.80 | -1.18 |
+| 2026-12-04 | ORB | SPY | SHORT | 94 | 730.64 (14:50) | 728.81 (20:55) | +171.86 | +0.35 |
+| 2026-12-04 | ORB | QQQ | SHORT | 35 | 656.42 (14:50) | 655.24 (20:55) | +41.25 | +0.17 |
 | 2026-12-03 | ORB | QQQ | LONG | 106 | 668.29 (15:00) | 671.65 (20:56) | +355.74 | +0.72 |
 | 2026-12-03 | Skill pack | V | LONG | 228 | 427.13 (14:50) | 430.31 (16:17) | +725.04 | +1.98 |
 | 2026-11-30 | ORB | QQQ | SHORT | 60 | 653.92 (15:15) | 658.28 (16:17) | -261.62 | -1.05 |
@@ -65,8 +68,8 @@ tags:
 
 | Strategy | Trades | Winners | P&L $ | Avg R |
 |---|---|---|---|---|
-| ORB | 17 | 8 | -2,449.87 | -0.23 |
-| Skill pack | 1 | 1 | +725.04 | +1.98 |
+| ORB | 19 | 10 | -2,236.76 | -0.18 |
+| Skill pack | 2 | 1 | +254.24 | +0.40 |
 
 ## Skill pack decisions
 
@@ -74,6 +77,12 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-04 | CAT | 10:40 AM @ 590.15 | 586.46 / 597.53 | target 32% / stop 62%, avg R +0.05 | skipped: time machine: close to break-even |
+| 2026-12-04 | UBER | 10:20 AM @ 66.05 | 65.55 / 67.05 | target 22% / stop 56%, avg R -0.01 | skipped: time machine: leans toward the stop |
+| 2026-12-04 | COST | 10:15 AM @ 1113.6 | 1109.05 / 1122.7 | target 34% / stop 50%, avg R +0.27 | **bought 88** (risk $400) |
+| 2026-12-04 | WMT | 10:10 AM @ 128.2 | 127.61 / 129.38 | target 30% / stop 55%, avg R +0.14 | skipped: time machine: close to break-even |
+| 2026-12-04 | QCOM | 10:00 AM @ 165.01 | 163.61 / 167.81 | target 29% / stop 70%, avg R -0.12 | skipped: time machine: close to break-even |
+| 2026-12-04 | XOM | 9:50 AM @ 161.73 | 161.21 / 162.77 | target 34% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
 | 2026-12-03 | QCOM | 10:25 AM @ 166.56 | 165.26 / 169.16 | target 29% / stop 70%, avg R -0.11 | skipped: time machine: close to break-even |
 | 2026-12-03 | INTC | 10:20 AM @ 62.48 | 61.68 / 64.08 | target 26% / stop 66%, avg R -0.10 | skipped: time machine: leans toward the stop |
 | 2026-12-03 | ORCL | 10:20 AM @ 106.18 | 105.37 / 107.8 | target 28% / stop 71%, avg R -0.14 | skipped: time machine: close to break-even |
@@ -108,15 +117,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-11-25 | NVDA | 10:00 AM @ 145.62 | 143.12 / 150.62 | target 4% / stop 56%, avg R -0.38 | skipped: time machine: strongly toward the stop |
 | 2026-11-25 | GOOGL | 9:55 AM @ 266.01 | 264.24 / 269.55 | target 19% / stop 71%, avg R -0.29 | skipped: time machine: leans toward the stop |
 | 2026-11-25 | XOM | 9:50 AM @ 159.17 | 157.73 / 162.05 | target 7% / stop 43%, avg R -0.10 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | ORCL | 10:00 AM @ 111.82 | 110.58 / 114.3 | target 27% / stop 64%, avg R -0.06 | skipped: time machine: close to break-even |
-| 2026-11-24 | AVGO | 10:00 AM @ 308.05 | 301.02 / 322.11 | target 1% / stop 32%, avg R -0.22 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | META | 10:00 AM @ 598.96 | 592.84 / 611.2 | target 17% / stop 56%, avg R -0.14 | skipped: time machine: leans toward the stop |
-| 2026-11-24 | LLY | 9:55 AM @ 1407.41 | 1388.76 / 1444.71 | target 4% / stop 45%, avg R -0.23 | skipped: time machine: strongly toward the stop |
-| 2026-11-24 | WMT | 9:55 AM @ 131.32 | 130.5 / 132.96 | target 21% / stop 47%, avg R +0.10 | skipped: time machine: close to break-even |
-| 2026-11-24 | XOM | 9:55 AM @ 159.01 | 157.99 / 161.05 | target 17% / stop 58%, avg R -0.13 | skipped: time machine: leans toward the stop |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]

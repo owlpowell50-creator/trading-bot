@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "deflation": {
   "variants_tested": 57,
   "backtest_avg_r": 0.0838,
@@ -11,44 +11,47 @@
  },
  "day_trader": {
   "since": "2026-11-30",
-  "trades": 4,
-  "avg_r": 0.16,
-  "total_r": 0.64,
-  "wins": 2,
-  "pnl": 315.9,
+  "trades": 7,
+  "avg_r": -0.0029,
+  "total_r": -0.02,
+  "wins": 4,
+  "pnl": 58.21,
   "expected_r": 0.0271,
-  "band_r": 1.1623,
+  "band_r": 0.8786,
   "trades_for_firm_verdict": 250,
   "trades_to_prove_edge": 7358,
-  "verdict": "too early: 4 trades under the current rules; a verdict needs 30+, a firm one about 250",
+  "verdict": "too early: 7 trades under the current rules; a verdict needs 30+, a firm one about 250",
   "tone": "wait"
  },
  "long_term": {
   "since": "2026-11-12",
-  "as_of": "2026-12-03",
-  "return": -0.0827,
+  "as_of": "2026-12-04",
+  "return": -0.0805,
   "worst_fall": -0.0827,
   "benchmarks": {
-   "S&P 500": -0.0247,
-   "Nasdaq": -0.0235,
-   "Dow": -0.0218
+   "S&P 500": -0.0387,
+   "Nasdaq": -0.0463,
+   "Dow": -0.0287
   },
-  "vs_sp500": -0.058
+  "vs_sp500": -0.0418,
+  "payouts_owed": 5746.87,
+  "return_with_payouts": -0.023,
+  "worst_fall_with_payouts": -0.0703
  },
  "costs": {
   "all": {
-   "n": 4,
-   "avg_entry_bp": 2.03,
-   "avg_stop_exit_bp": 0.04,
-   "avg_round_trip_bp": 2.05,
-   "avg_cost_r": 0.037
+   "n": 7,
+   "avg_entry_bp": 2.39,
+   "avg_stop_exit_bp": 1.82,
+   "avg_round_trip_bp": 3.17,
+   "avg_cost_r": 0.058
   },
-  "verdict": "costs 2.05 bp a round trip: above the 2 bp assumed but within the double-cost test"
+  "verdict": "costs 3.17 bp a round trip: above the 2 bp assumed but within the double-cost test"
  },
  "combined": {
-  "combined_equity": 190274.57,
+  "combined_equity": 190239.96000000002,
   "combined_peak": 197394.92308600002,
-  "drawdown": -0.03607161204899813,
+  "drawdown": -0.03624694583904149,
   "limit": -0.1,
   "lt_us_stock_share": 0.0,
   "same_direction_halving": false
@@ -63,7 +66,7 @@
    {
     "condition": "A full quarter of paper trading",
     "status": "pending",
-    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 2 trading days so far"
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 3 trading days so far"
    },
    {
     "condition": "Both bots ran every trading day (2 missed days at most)",
@@ -78,17 +81,17 @@
    {
     "condition": "Day trader not worse than its backtest",
     "status": "pending",
-    "detail": "too early: 4 trades under the current rules; a verdict needs 30+, a firm one about 250"
+    "detail": "too early: 7 trades under the current rules; a verdict needs 30+, a firm one about 250"
    },
    {
     "condition": "Day trader made money over the quarter, after costs",
     "status": "pending",
-    "detail": "2 trades, +2.7R"
+    "detail": "5 trades, +2.0R"
    },
    {
     "condition": "Real trading costs within the double-cost test (4 bp a round trip)",
     "status": "pending",
-    "detail": "measured 2.05 bp"
+    "detail": "measured 3.17 bp"
    },
    {
     "condition": "Long-term bot's worst fall inside its backtest's worst (-17.6%)",
