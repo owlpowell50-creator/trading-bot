@@ -64,11 +64,19 @@ def score(J: Log) -> dict:
             cal.append({"p_target": f"{lo:.2f}-{min(hi, 1):.2f}", "n": len(sel),
                         "mean_forecast": round(fmean([f["data"]["probabilities"]["target"] for f, _ in sel]), 3),
                         "observed_target_first": round(sum(1 for _, o in sel if o["data"]["outcome"] == "target") / len(sel), 3)})
+    # paired bootstrap: is the forecast's Brier score lower than the base rates' on the same events?
+    diffs = [brier(f["data"]["probabilities"], o["data"]["outcome"]) - brier(base, o["data"]["outcome"]) for f, o in pr]
+    import random as _rnd
+    rng = _rnd.Random(11)
+    boots = [fmean([diffs[rng.randrange(len(diffs))] for _ in diffs]) for _ in range(2000)]
+    p_better = sum(1 for b in boots if b >= 0) / len(boots)
     res.update(brier=round(fmean(bs), 4), brier_reference=round(ref, 4), log_loss=round(ll, 4),
                skill_score=round(1 - fmean(bs) / ref, 3) if ref > 0 else None, base_rates={k: round(v, 3) for k, v in base.items()},
-               calibration=cal,
+               calibration=cal, p_not_better=round(p_better, 3),
                verdict=("too few scored forecasts to judge" if len(pr) < MIN_SCORED else
-                        "better than the base rates" if fmean(bs) < ref else "no better than the base rates"))
+                        f"better than the base rates (bootstrap p {p_better:.2f})" if fmean(bs) < ref and p_better <= 0.05 else
+                        f"not distinguishable from the base rates (Brier {fmean(bs):.3f} vs {ref:.3f}, bootstrap p {p_better:.2f})"
+                        if fmean(bs) < ref else "worse than the base rates"))
     return res
 
 

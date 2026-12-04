@@ -144,7 +144,8 @@
      "observed_target_first": 1.0
     }
    ],
-   "verdict": "better than the base rates"
+   "p_not_better": 0.348,
+   "verdict": "not distinguishable from the base rates (Brier 0.539 vs 0.553, bootstrap p 0.35)"
   },
   "opportunities": {
    "skipped_replayed": 106,
@@ -238,8 +239,8 @@
    "status": "HYPOTHESIS PROPOSED",
    "next": "the first session after the change logs every SPY/QQQ decision",
    "impact": "low",
-   "reliability": 2,
-   "score": 2
+   "reliability": 3,
+   "score": 3
   }
  ],
  "notes_written": 29

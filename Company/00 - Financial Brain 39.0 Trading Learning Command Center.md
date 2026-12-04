@@ -127,7 +127,7 @@ Groups below 20 trades show no verdict. The regime classification is described i
 
 ## Forecasts and skipped candidates
 
-- Time machine forecasts: 97 registered, 97 scored - better than the base rates; Brier 0.5387 vs 0.5527 for the base rates
+- Time machine forecasts: 97 registered, 97 scored - not distinguishable from the base rates (Brier 0.539 vs 0.553, bootstrap p 0.35)
 - Skipped skill-pack candidates replayed: 106 (106 with an outcome) - too few outcomes to judge the filter
 - Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.
 

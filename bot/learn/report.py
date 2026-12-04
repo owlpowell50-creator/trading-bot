@@ -287,9 +287,7 @@ def command_center(J, L, V, C, H, sc, queue, fc, opp, regimes, verify) -> str:
     for name, fn in cuts:
         L_ += [f"| {name} | {g['group']} | {g['n']} | {g['avg_r']:+.2f} | {g['win_rate']:.0%} |" for g in group_stats(rv, fn)]
     L_ += ["", "## Forecasts and skipped candidates", "",
-           f"- Time machine forecasts: {fc.get('registered', 0)} registered, {fc.get('scored', 0)} scored - {fc.get('verdict')}"
-           + (f"; Brier {fc['brier']} vs {fc['brier_reference']} for the base rates"
-              if fc.get("brier") is not None and (fc.get("scored") or 0) >= fc.get("min_to_judge", 30) else ""),
+           f"- Time machine forecasts: {fc.get('registered', 0)} registered, {fc.get('scored', 0)} scored - {fc.get('verdict')}",
            f"- Skipped skill-pack candidates replayed: {opp.get('skipped_replayed', 0)} ({opp.get('skipped_with_outcome', 0)} with an outcome) - {opp.get('verdict')}",
            "- Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.",
            "", "Details: [[Forecasts and Missed Opportunities]]", "", "## Unresolved research problems (ranked)", "",

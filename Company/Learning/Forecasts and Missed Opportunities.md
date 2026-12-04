@@ -12,7 +12,7 @@ tags:
 
 ## The skill pack's time machine
 
-Registered forecasts: 97; scored: 97 (a verdict needs 30). better than the base rates.
+Registered forecasts: 97; scored: 97 (a verdict needs 30). not distinguishable from the base rates (Brier 0.539 vs 0.553, bootstrap p 0.35).
 
 | Forecast P(target first) | Forecasts | Mean forecast | Observed target first |
 |---|---|---|---|
