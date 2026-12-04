@@ -54,6 +54,8 @@ Paper money only. This page answers one question for each bot: is its strategy t
 
 Returns are on 1x notional per position (the live sizing differs); Sharpe ratios compare across rows. The live ORB pair rule's exact replay is in-sample (chosen on this history from 57 variants), so it cannot count as out-of-sample evidence. Blocked: statistical arbitrage (no pair-spread kernel exists; it needs a new kernel built from the raw bars in the GitHub research job (the bars are not in this workspace)); liquidity-aware sizing (every symbol is a large, liquid ETF or stock; no volume-capacity model in the kernels).
 
+**Entry checks reconstructed from bars:** 19 of 19 past ORB trades followed their rule.
+
 ### Recent mistakes (from the post-trade reviews)
 
 - 2026-11-24 SPY orb@v0: execution - position carried overnight
@@ -69,7 +71,7 @@ Returns are on 1x notional per position (the live sizing differs); Sharpe ratios
 | Why | Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) and 0.855 for the live rule's family against the 0.95 bar; the S&P 500 fund fell 51% (outside the 25% limit). The bot holds its T-bill cash fund; the momentum rotation continues as an experimental shadow portfolio (simulated from closing prices, no orders). |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
 | Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none |
-| Paper record | broker equity -8.05% on 2026-12-04; -2.30% counting payouts the paper account never credited (since 12 Nov 2026; S&P 500 -3.87% to 2026-12-04) |
+| Paper record | broker equity -8.05% on 2026-12-04; -2.30% counting payouts the paper account never credited (since 12 Nov 2026; S&P 500 -3.89% to 2026-12-04) |
 | Experimental shadow NAV | starts at the next daily run |
 | Investment theses | judged at each month-end from the account's own fills (1 judged so far) |
 

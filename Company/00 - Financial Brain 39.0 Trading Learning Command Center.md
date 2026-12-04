@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 296 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 516 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (CORE) | 2026-11-12 | -8.05% broker equity on 2026-12-04; -2.30% counting fund payouts the paper account never credited | -8.3% (broker, to 2026-12-04) | S&P 500 -3.87% to 2026-12-04 |
+| Long-term (CORE) | 2026-11-12 | -8.05% broker equity on 2026-12-04; -2.30% counting fund payouts the paper account never credited | -8.3% (broker, to 2026-12-04) | S&P 500 -3.89% to 2026-12-04 |
 | Day trader | 2026-11-17 | 21 closed trades, -$1,983, average -0.12R (95% range -0.71 to +0.46) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers
@@ -127,8 +127,8 @@ Groups below 20 trades show no verdict. The regime classification is described i
 
 ## Forecasts and skipped candidates
 
-- Time machine forecasts: 97 registered, 2 scored - too few scored forecasts to judge
-- Skipped skill-pack candidates replayed: 0 (0 with an outcome) - too few outcomes to judge the filter
+- Time machine forecasts: 97 registered, 97 scored - better than the base rates; Brier 0.5387 vs 0.5527 for the base rates
+- Skipped skill-pack candidates replayed: 106 (106 with an outcome) - too few outcomes to judge the filter
 - Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.
 
 Details: [[Forecasts and Missed Opportunities]]
@@ -144,7 +144,7 @@ Details: [[Forecasts and Missed Opportunities]]
 | 5 | Most entries cannot be checked against their rule (no stored signal evidence) | fix proposed | L-008: log every ORB decision with its evidence |
 | 6 | L-004: A leftover cash weight must add to the cash fund, not replace it | HYPOTHESIS PROPOSED | tests.test_bot.BrainWeights passes; first live check at the next daily run after the push |
 | 7 | L-005: The skill pack's mechanical core loses money on history; its filters are unproven | BACKTESTED | needs 100 scored time-machine forecasts before any verdict |
-| 8 | Score the time machine: too few forecasts with outcomes | collecting | 2 of 30 scored forecasts; the close job replays skipped candidates daily |
+| 8 | L-008: Day-trading decisions must store their evidence at decision time | HYPOTHESIS PROPOSED | the first session after the change logs every SPY/QQQ decision |
 
 **Waiting for the owner's decision** (validated as far as the bots can; approval is yours): [[L-002]] paper validated; [[L-003]] paper validated; [[L-006]] out-of-sample tested; [[L-007]] out-of-sample tested; [[L-010]] out-of-sample tested; [[L-011]] out-of-sample tested; [[L-012]] out-of-sample tested
 
@@ -163,8 +163,8 @@ Details: [[Forecasts and Missed Opportunities]]
 | challengers rejected | 4 |
 | challengers recommended | 0 |
 | forecasts registered | 97 |
-| forecasts scored | 2 |
-| skipped candidates replayed | 0 |
+| forecasts scored | 97 |
+| skipped candidates replayed | 106 |
 
 Process measures (mistakes, compliance, lessons) can improve without any change in returns; they are reported separately and neither is used to claim the other.
 

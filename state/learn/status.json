@@ -1,5 +1,5 @@
 {
- "journal_records": 296,
+ "journal_records": 516,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -56,8 +56,8 @@
    "challengers_rejected": 4,
    "challengers_recommended": 0,
    "forecasts_registered": 97,
-   "forecasts_scored": 2,
-   "skipped_candidates_replayed": 0
+   "forecasts_scored": 97,
+   "skipped_candidates_replayed": 106
   },
   "performance": {
    "day_trades": 21,
@@ -107,22 +107,34 @@
   },
   "forecasts": {
    "registered": 97,
-   "scored": 2,
+   "scored": 97,
    "min_to_judge": 30,
-   "brier": 0.5349,
-   "brier_reference": 0.5,
-   "log_loss": 0.8149,
-   "skill_score": -0.07,
+   "brier": 0.5387,
+   "brier_reference": 0.5527,
+   "log_loss": 0.9097,
+   "skill_score": 0.025,
    "base_rates": {
-    "target": 0.5,
-    "stop": 0.5,
-    "neither": 0.0
+    "target": 0.134,
+    "stop": 0.598,
+    "neither": 0.268
    },
    "calibration": [
     {
+     "p_target": "0.00-0.25",
+     "n": 77,
+     "mean_forecast": 0.114,
+     "observed_target_first": 0.091
+    },
+    {
+     "p_target": "0.25-0.30",
+     "n": 12,
+     "mean_forecast": 0.274,
+     "observed_target_first": 0.417
+    },
+    {
      "p_target": "0.30-0.35",
-     "n": 1,
-     "mean_forecast": 0.342,
+     "n": 7,
+     "mean_forecast": 0.33,
      "observed_target_first": 0.0
     },
     {
@@ -132,21 +144,33 @@
      "observed_target_first": 1.0
     }
    ],
-   "verdict": "too few scored forecasts to judge"
+   "verdict": "better than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 0,
-   "skipped_with_outcome": 0,
+   "skipped_replayed": 106,
+   "skipped_with_outcome": 106,
    "unknown": 0,
-   "skipped_avg_r": null,
-   "skipped_ci95": null,
+   "skipped_avg_r": -0.147,
+   "skipped_ci95": [
+    -0.37,
+    0.076
+   ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
    "taken_ci95": [
     -2.697,
     3.497
    ],
-   "by_reason": {},
+   "by_reason": {
+    "news": {
+     "n": 11,
+     "avg_r": 0.56
+    },
+    "time machine": {
+     "n": 95,
+     "avg_r": -0.228
+    }
+   },
    "min_to_judge": 30,
    "verdict": "too few outcomes to judge the filter"
   },
@@ -205,14 +229,6 @@
    "item": "L-005: The skill pack's mechanical core loses money on history; its filters are unproven",
    "status": "BACKTESTED",
    "next": "needs 100 scored time-machine forecasts before any verdict",
-   "impact": "medium",
-   "reliability": 2,
-   "score": 4
-  },
-  {
-   "item": "Score the time machine: too few forecasts with outcomes",
-   "status": "collecting",
-   "next": "2 of 30 scored forecasts; the close job replays skipped candidates daily",
    "impact": "medium",
    "reliability": 2,
    "score": 4

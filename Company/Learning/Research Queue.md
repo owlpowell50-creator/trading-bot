@@ -21,5 +21,4 @@ Ranked by expected research value (impact: execution and risk 3, strategy and re
 | 5 | Most entries cannot be checked against their rule (no stored signal evidence) | fix proposed | medium | 3 | L-008: log every ORB decision with its evidence |
 | 6 | L-004: A leftover cash weight must add to the cash fund, not replace it | HYPOTHESIS PROPOSED | medium | 2 | tests.test_bot.BrainWeights passes; first live check at the next daily run after the push |
 | 7 | L-005: The skill pack's mechanical core loses money on history; its filters are unproven | BACKTESTED | medium | 2 | needs 100 scored time-machine forecasts before any verdict |
-| 8 | Score the time machine: too few forecasts with outcomes | collecting | medium | 2 | 2 of 30 scored forecasts; the close job replays skipped candidates daily |
-| 9 | L-008: Day-trading decisions must store their evidence at decision time | HYPOTHESIS PROPOSED | low | 2 | the first session after the change logs every SPY/QQQ decision |
+| 8 | L-008: Day-trading decisions must store their evidence at decision time | HYPOTHESIS PROPOSED | low | 2 | the first session after the change logs every SPY/QQQ decision |

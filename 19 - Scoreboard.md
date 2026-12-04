@@ -23,7 +23,7 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Long-term bot
 
-- Since 2026-11-12: -8.1% (to 2026-12-04), worst fall -8.3%; S&P 500 -3.9%, Nasdaq -4.6%, Dow -2.9%
+- Since 2026-11-12: -8.1% (to 2026-12-04), worst fall -8.3%; S&P 500 -3.9%, Nasdaq -4.7%, Dow -2.9%
 - With the fund payouts the paper broker never credits ($5,747 owed, `state/distributions.json`): -2.3%, worst fall -7.0%. Alpaca's paper accounts do not pay dividends; a real account would. Risk limits and the gate below use the broker's own figure.
 
 ## Real trading costs
