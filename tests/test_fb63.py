@@ -225,34 +225,48 @@ if __name__ == "__main__":
 
 @unittest.skipUnless(HAVE_NP, "needs numpy (tools.factor_data)")
 class EntityContinuity(unittest.TestCase):
-    """The repair after FB63: a SPAC shell's first filings must not become the operating company's history."""
+    """The repair after FB63, as revised in 63.1: the CIO no longer drops years on a 25% rule; it uses the latest
+    presentation public before the decision and never a SPAC shell's figures (tools/fb631; full tests in test_fb631)."""
 
     def doc(self):
-        def fy(y, val, filed, concept_form="10-K"):
-            return {"start": f"{y}-01-01", "end": f"{y}-12-31", "val": val, "filed": filed, "form": concept_form}
-        rev = [fy(2020, 600e3, "2023-03-16"), fy(2021, 2.9e6, "2023-03-16"), fy(2022, 11.8e6, "2023-03-16"), fy(2023, 22.8e6, "2024-03-15"),
-               fy(2024, 37.0e6, "2025-03-03")]
-        ni = [fy(2020, -112e3, "2021-03-01"), fy(2021, 3.2e6, "2022-03-01"),                    # the SYNTHETIC shell's own 10-Ks
-              fy(2020, -88e6, "2023-03-16"), fy(2021, -102e6, "2024-03-15"),                   # the operating company's later 10-Ks
-              fy(2022, -26e6, "2023-03-16"), fy(2023, -58e6, "2024-03-15"), fy(2024, -137e6, "2025-03-03")]
+        def fy(y, val, filed, accn):
+            return {"start": f"{y}-01-01", "end": f"{y}-12-31", "val": val, "filed": filed, "form": "10-K", "accn": accn}
+        rev = [fy(2020, 600e3, "2023-03-16", "o22"), fy(2021, 2.9e6, "2023-03-16", "o22"), fy(2022, 11.8e6, "2023-03-16", "o22"),
+               fy(2023, 22.8e6, "2024-03-15", "o23"), fy(2024, 37.0e6, "2025-03-03", "o24")]
+        ni = [fy(2020, -112e3, "2021-03-01", "s20"), fy(2021, 3.2e6, "2022-03-01", "s21"),          # the SYNTHETIC shell's own 10-Ks
+              fy(2020, -88e6, "2023-03-16", "o22"), fy(2021, -102e6, "2024-03-15", "o23"),          # the operating company's later 10-Ks
+              fy(2022, -26e6, "2023-03-16", "o22"), fy(2023, -58e6, "2024-03-15", "o23"), fy(2024, -137e6, "2025-03-03", "o24")]
         return {"facts": {"us-gaap": {"Revenues": {"units": {"USD": rev}}, "NetIncomeLoss": {"units": {"USD": ni}}}}}
 
-    def test_shell_years_are_excluded_and_said_so(self):
+    def sub(self):
+        acc = [("s20", "2021-03-01T21:00:00.000Z", "10-K", ""), ("s21", "2022-03-01T21:00:00.000Z", "10-K", ""),
+               ("m", "2022-05-03T20:00:00.000Z", "8-K", "2.01,5.06,9.01"), ("o22", "2023-03-16T21:00:00.000Z", "10-K", ""),
+               ("o23", "2024-03-15T21:00:00.000Z", "10-K", ""), ("o24", "2025-03-03T21:00:00.000Z", "10-K", "")]
+        return {"name": "SYNTH POWER", "formerNames": [{"name": "SYNTH ACQUISITION CORP", "from": "2020-06-01", "to": "2022-05-02"}],
+                "filings": {"recent": {"accessionNumber": [a[0] for a in acc], "acceptanceDateTime": [a[1] for a in acc],
+                                       "form": [a[2] for a in acc], "items": [a[3] for a in acc]}}}
+
+    def fetch(self, d, s):
+        return lambda url: (200, json.dumps(s if "submissions" in url else d).encode())
+
+    def test_shell_values_are_replaced_by_the_registrants_presentation(self):
         from tools.fb46 import cio
-        body = json.dumps(self.doc()).encode()
-        fd = cio.fundamentals(1, date(2025, 9, 29), fetch=lambda url: (200, body))
-        self.assertEqual(sorted(fd["excluded_years"]), ["2020-12-31", "2021-12-31"])
-        self.assertEqual([y["fiscal_year_end"] for y in fd["years"]], ["2022-12-31", "2023-12-31", "2024-12-31"])
-        v = cio.fundamental_view(fd)
-        self.assertIn("not used", v["evidence"][0])
+        fd = cio.fundamentals(1, date(2025, 9, 29), fetch=self.fetch(self.doc(), self.sub()))
+        self.assertEqual([y["fiscal_year_end"][:4] for y in fd["years"]], ["2020", "2021", "2022", "2023", "2024"])
+        self.assertEqual(fd["years"][1]["net_income"], -102e6)
+        self.assertTrue(any(x["value"] == 3.2e6 for x in fd["excluded_shell_values"]))
+        self.assertIn("2021-12-31", fd["diagnostic_63_0_entity_breaks"])            # the old filter still reports, never removes
+        self.assertIn("SPAC shell", cio.fundamental_view(fd)["evidence"][0])
 
     def test_clean_history_is_unchanged(self):
         from tools.fb46 import cio
         d = self.doc()
         d["facts"]["us-gaap"]["NetIncomeLoss"]["units"]["USD"] = [x for x in d["facts"]["us-gaap"]["NetIncomeLoss"]["units"]["USD"]
                                                                    if x["filed"] >= "2023-01-01"]
-        fd = cio.fundamentals(1, date(2025, 9, 29), fetch=lambda url: (200, json.dumps(d).encode()))
-        self.assertEqual(fd["excluded_years"], {})
+        s = self.sub()
+        s["formerNames"] = []
+        fd = cio.fundamentals(1, date(2025, 9, 29), fetch=self.fetch(d, s))
+        self.assertEqual(fd["excluded_shell_values"], [])
         self.assertEqual(len(fd["years"]), 5)
 
 
