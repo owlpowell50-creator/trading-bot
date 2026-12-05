@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2023-08-09T20:27:57.000Z: https://www.sec.gov/Archives/edgar/data/1828318/000182831823000168/envx-20230702_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 160126939.0,
+   "as_of": "2023-08-07",
+   "trading_symbol": "ENVX",
+   "title": "Common Stock, par value $0.0001 per share",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 160126939,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2023-09-29",
+ "status": "RECONCILED",
+ "market_cap": 2009593084.45,
+ "shares_used": 160126939.0,
+ "as_of": "2023-08-07",
+ "why": "one class: 160,126,939 shares (cover page, as of 2023-08-07) x 12.55",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2023-02-22T21:21:03.000Z: https://www.sec.gov/Archives/edgar/data/1469367/000146936723000030/run-20221231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 214416497.0,
+   "as_of": "2023-02-17",
+   "trading_symbol": "RUN",
+   "title": "Common Stock, $0.0001 par value per share",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 214416497,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2023-03-31",
+ "status": "RECONCILED",
+ "market_cap": 4320492414.549999,
+ "shares_used": 214416497.0,
+ "as_of": "2023-02-17",
+ "why": "one class: 214,416,497 shares (cover page, as of 2023-02-17) x 20.15",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

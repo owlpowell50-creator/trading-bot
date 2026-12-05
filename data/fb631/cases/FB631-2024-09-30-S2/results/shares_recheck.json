@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2024-08-28T20:21:27.000Z: https://www.sec.gov/Archives/edgar/data/1002047/000095017024101408/ntap-20240726_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 204782689.0,
+   "as_of": "2024-08-23",
+   "trading_symbol": "NTAP",
+   "title": "Common Stock, $0.001 Par Value",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 204782689,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2024-09-30",
+ "status": "RECONCILED",
+ "market_cap": 25292710327.95538,
+ "shares_used": 204782689.0,
+ "as_of": "2024-08-23",
+ "why": "one class: 204,782,689 shares (cover page, as of 2024-08-23) x 123.51",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2025-03-12T21:34:37.000Z: https://www.sec.gov/Archives/edgar/data/909832/000090983225000015/cost-20250216_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 443683357.0,
+   "as_of": "2025-03-05",
+   "trading_symbol": "COST",
+   "title": "Common Stock, $.005 Par Value",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 443683357,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-03-31",
+ "status": "RECONCILED",
+ "market_cap": 419626858250.27734,
+ "shares_used": 443683357.0,
+ "as_of": "2025-03-05",
+ "why": "one class: 443,683,357 shares (cover page, as of 2025-03-05) x 945.78",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

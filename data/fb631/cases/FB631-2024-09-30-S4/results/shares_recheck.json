@@ -1,0 +1,57 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2024-07-31T20:03:06.000Z: https://www.sec.gov/Archives/edgar/data/1837240/000183724024000168/sym-20240629_htm.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 103779435.0,
+   "as_of": "2024-07-29",
+   "trading_symbol": "SYM",
+   "title": "Class A common stock, par value $0.0001 per share",
+   "exchange": "NASDAQ",
+   "symbol_basis": "the registration table's only security, matched to this class by its title"
+  },
+  {
+   "class": "CommonClassV1Member",
+   "shares": 77488386.0,
+   "as_of": "2024-07-29",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassV3Member",
+   "shares": 404309196.0,
+   "as_of": "2024-07-29",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2024-09-30",
+ "status": "RECONCILED",
+ "market_cap": 2531180315.870565,
+ "listed_classes_priced": [
+  "SYM"
+ ],
+ "listed_classes_unpriced": [],
+ "unlisted_classes": [
+  {
+   "class": "CommonClassV1Member",
+   "shares": 77488386.0
+  },
+  {
+   "class": "CommonClassV3Member",
+   "shares": 404309196.0
+  }
+ ],
+ "if_exchanged": {
+  "label": "ESTIMATE (not used for any decision)",
+  "assumption": "every unlisted share exchangeable 1:1 into the listed class at its price",
+  "value": 14282222859.052982
+ },
+ "why": "1 listed and 2 unlisted classes; market cap of the listed classes priced on the decision day",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

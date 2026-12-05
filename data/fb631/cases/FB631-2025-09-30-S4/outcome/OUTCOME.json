@@ -1,0 +1,28 @@
+{
+ "case": "FB631-2025-09-30-S4",
+ "fetched": "2026-12-05T19:25:11+00:00",
+ "decision_sha256": "c08e3ab2f6a13dcb91e40ebd7cde6f5a5592e2c474feb187072431a253127073",
+ "window": [
+  "2025-09-30",
+  "2026-10-10"
+ ],
+ "series": {
+  "JOBY": {
+   "rows": 297,
+   "first": "2025-10-01",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 297,
+   "first": "2025-10-01",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_JOBY.json": "c2d9f6988b441b53678ba66a0a16afa0328998e396b7dcd77dc6782f348d16bc",
+  "actions_SPY.json": "27bb6f48ffc33387ae80bb15fc602e494dc154effc5dd483bb741320e14ea80f",
+  "prices_JOBY.csv": "d644d82f2c0faaf6a15030af36df754df0bdb1e0c762e87e141a473206060fc8",
+  "prices_SPY.csv": "005c23b64f742f4a7029098427f2ade58261ddefd486252c026f34966613799d",
+  "sec_after.json": "d74911ae97947f086cda65462844677a39f63d322de1d0c922ef1c446dab6404"
+ }
+}
