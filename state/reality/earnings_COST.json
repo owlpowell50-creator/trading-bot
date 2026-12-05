@@ -1,0 +1,691 @@
+{
+ "fetched_at": "2026-12-05T16:14:38Z",
+ "cik": 909832,
+ "symbol": "COST",
+ "releases": [
+  {
+   "accession": "0000909832-24-000075",
+   "at": "2024-12-12T21:18:05Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000075/costex9918-k121224.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-25-000012",
+   "at": "2025-03-06T21:21:08Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000012/costex9918-k3625.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-25-000031",
+   "at": "2025-05-29T20:24:57Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000031/costex9918-k52925.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-25-000093",
+   "at": "2025-09-25T20:16:57Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000093/costex9918-k92525.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-25-000164",
+   "at": "2025-12-11T21:22:04Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000164/costex9918-k121125.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-26-000025",
+   "at": "2026-03-05T21:19:07Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000025/costex9918-k3526.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-26-000046",
+   "at": "2026-05-28T20:17:32Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000046/costex9918-k52826.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  },
+  {
+   "accession": "0000909832-26-000084",
+   "at": "2026-09-24T20:17:37Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
+   "note": "no revenue or guidance sentence in the common form"
+  }
+ ],
+ "reaction_data": {
+  "bars_sha256": {
+   "COST": "07fb730402cb5b9e264b9691f0491cd6ca6290dc7e4c9ac1449dd766188c56cf",
+   "SPY": "9d6d73fe17044eac1fbc043d2041d786f4e7f56b3e4a247b9f4d4175fed96edf"
+  },
+  "adjustment": "all (splits and dividends)"
+ },
+ "reactions": {
+  "2024-12-12T21:18:05Z": {
+   "return": 0.000978144260501912,
+   "spy": -0.00020315912438417794,
+   "abnormal": 0.0011813033848860899,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-03-06T21:21:08Z": {
+   "return": -0.060688818085267826,
+   "spy": 0.005608475028932469,
+   "abnormal": -0.0662972931142003,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-05-29T20:24:57Z": {
+   "return": 0.031160686748226585,
+   "spy": -0.00110270680059954,
+   "abnormal": 0.032263393548826125,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-09-25T20:16:57Z": {
+   "return": -0.029005236751676877,
+   "spy": 0.005729646697388624,
+   "abnormal": -0.0347348834490655,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-12-11T21:22:04Z": {
+   "return": -1.169221415453503e-05,
+   "spy": -0.010751268737715924,
+   "abnormal": 0.01073957652356139,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-03-05T21:19:07Z": {
+   "return": 0.015797439616573206,
+   "spy": -0.01310650887573972,
+   "abnormal": 0.028903948492312925,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-05-28T20:17:32Z": {
+   "return": -0.03906573820774262,
+   "spy": 0.0024906766116143952,
+   "abnormal": -0.04155641481935701,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-09-24T20:17:37Z": {
+   "return": 0.029321235787297617,
+   "spy": 0.005435491019056826,
+   "abnormal": 0.02388574476824079,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  }
+ },
+ "checks": [
+  {
+   "release": "2024-12-12T21:18:05Z",
+   "accession": "0000909832-24-000075",
+   "quarter": "2024-09-02..2024-11-24",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-24-000075",
+    "event_at": "2024-12-12T21:18:05Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.000978144260501912,
+     "spy": -0.00020315912438417794,
+     "abnormal": 0.0011813033848860899,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-24-000075",
+    "event_at": "2024-12-12T21:18:05Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.000978144260501912,
+     "spy": -0.00020315912438417794,
+     "abnormal": 0.0011813033848860899,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-24-000075",
+    "event_at": "2024-12-12T21:18:05Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 57799000000,
+     "source": "SEC 10-Q 0000909832-23-000065 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2023-12-20T21:50:22Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2023-09-04..2023-11-26"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.000978144260501912,
+     "spy": -0.00020315912438417794,
+     "abnormal": 0.0011813033848860899,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-03-06T21:21:08Z",
+   "accession": "0000909832-25-000012",
+   "quarter": "2024-11-25..2025-02-16",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-25-000012",
+    "event_at": "2025-03-06T21:21:08Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.060688818085267826,
+     "spy": 0.005608475028932469,
+     "abnormal": -0.0662972931142003,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-25-000012",
+    "event_at": "2025-03-06T21:21:08Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.060688818085267826,
+     "spy": 0.005608475028932469,
+     "abnormal": -0.0662972931142003,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-25-000012",
+    "event_at": "2025-03-06T21:21:08Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 58442000000,
+     "source": "SEC 10-Q 0000909832-24-000017 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2024-03-13T21:24:57Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2023-11-27..2024-02-18"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -0.060688818085267826,
+     "spy": 0.005608475028932469,
+     "abnormal": -0.0662972931142003,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-05-29T20:24:57Z",
+   "accession": "0000909832-25-000031",
+   "quarter": "2025-02-17..2025-05-11",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-25-000031",
+    "event_at": "2025-05-29T20:24:57Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.031160686748226585,
+     "spy": -0.00110270680059954,
+     "abnormal": 0.032263393548826125,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-25-000031",
+    "event_at": "2025-05-29T20:24:57Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.031160686748226585,
+     "spy": -0.00110270680059954,
+     "abnormal": 0.032263393548826125,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-25-000031",
+    "event_at": "2025-05-29T20:24:57Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 58515000000,
+     "source": "SEC 10-Q 0000909832-24-000029 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2024-06-06T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-02-19..2024-05-12"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.031160686748226585,
+     "spy": -0.00110270680059954,
+     "abnormal": 0.032263393548826125,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-09-25T20:16:57Z",
+   "accession": "0000909832-25-000093",
+   "quarter": "2025-02-17..2025-05-11",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-25-000093",
+    "event_at": "2025-09-25T20:16:57Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.029005236751676877,
+     "spy": 0.005729646697388624,
+     "abnormal": -0.0347348834490655,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-25-000093",
+    "event_at": "2025-09-25T20:16:57Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.029005236751676877,
+     "spy": 0.005729646697388624,
+     "abnormal": -0.0347348834490655,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-25-000093",
+    "event_at": "2025-09-25T20:16:57Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 58515000000,
+     "source": "SEC 10-Q 0000909832-25-000033 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-06-05T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-02-19..2024-05-12"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -0.029005236751676877,
+     "spy": 0.005729646697388624,
+     "abnormal": -0.0347348834490655,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-12-11T21:22:04Z",
+   "accession": "0000909832-25-000164",
+   "quarter": "2025-09-01..2025-11-23",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-25-000164",
+    "event_at": "2025-12-11T21:22:04Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -1.169221415453503e-05,
+     "spy": -0.010751268737715924,
+     "abnormal": 0.01073957652356139,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-25-000164",
+    "event_at": "2025-12-11T21:22:04Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -1.169221415453503e-05,
+     "spy": -0.010751268737715924,
+     "abnormal": 0.01073957652356139,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-25-000164",
+    "event_at": "2025-12-11T21:22:04Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 62151000000,
+     "source": "SEC 10-Q 0000909832-24-000079 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2024-12-19T11:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-09-02..2024-11-24"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -1.169221415453503e-05,
+     "spy": -0.010751268737715924,
+     "abnormal": 0.01073957652356139,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2026-03-05T21:19:07Z",
+   "accession": "0000909832-26-000025",
+   "quarter": "2025-11-24..2026-02-15",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-26-000025",
+    "event_at": "2026-03-05T21:19:07Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.015797439616573206,
+     "spy": -0.01310650887573972,
+     "abnormal": 0.028903948492312925,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-26-000025",
+    "event_at": "2026-03-05T21:19:07Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.015797439616573206,
+     "spy": -0.01310650887573972,
+     "abnormal": 0.028903948492312925,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-26-000025",
+    "event_at": "2026-03-05T21:19:07Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 63723000000,
+     "source": "SEC 10-Q 0000909832-25-000015 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-03-13T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-11-25..2025-02-16"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.015797439616573206,
+     "spy": -0.01310650887573972,
+     "abnormal": 0.028903948492312925,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2026-05-28T20:17:32Z",
+   "accession": "0000909832-26-000046",
+   "quarter": "2026-02-16..2026-05-10",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-26-000046",
+    "event_at": "2026-05-28T20:17:32Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.03906573820774262,
+     "spy": 0.0024906766116143952,
+     "abnormal": -0.04155641481935701,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-26-000046",
+    "event_at": "2026-05-28T20:17:32Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.03906573820774262,
+     "spy": 0.0024906766116143952,
+     "abnormal": -0.04155641481935701,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-26-000046",
+    "event_at": "2026-05-28T20:17:32Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 63205000000,
+     "source": "SEC 10-Q 0000909832-25-000033 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-06-05T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2025-02-17..2025-05-11"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -0.03906573820774262,
+     "spy": 0.0024906766116143952,
+     "abnormal": -0.04155641481935701,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2026-09-24T20:17:37Z",
+   "accession": "0000909832-26-000084",
+   "quarter": "2026-02-16..2026-05-10",
+   "vs_consensus": {
+    "event": "ER-COST-0000909832-26-000084",
+    "event_at": "2026-09-24T20:17:37Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.029321235787297617,
+     "spy": 0.005435491019056826,
+     "abnormal": 0.02388574476824079,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-COST-0000909832-26-000084",
+    "event_at": "2026-09-24T20:17:37Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.029321235787297617,
+     "spy": 0.005435491019056826,
+     "abnormal": 0.02388574476824079,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-COST-0000909832-26-000084",
+    "event_at": "2026-09-24T20:17:37Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 63205000000,
+     "source": "SEC 10-Q 0000909832-25-000033 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-06-05T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2025-02-17..2025-05-11"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.029321235787297617,
+     "spy": 0.005435491019056826,
+     "abnormal": 0.02388574476824079,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  }
+ ],
+ "source": "SEC EDGAR 8-K item 2.02 exhibits (numbers only) + Alpaca daily bars (returns only, prices not saved)"
+}
