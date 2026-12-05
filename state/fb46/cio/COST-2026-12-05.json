@@ -1,9 +1,9 @@
 {
  "request": {
-  "id": "RES-20261205143733-9076b8",
+  "id": "RES-20261205144834-96a6d1",
   "kind": "research_request",
   "producer": "CIO",
-  "timestamp": "2026-12-05T14:37:33+00:00",
+  "timestamp": "2026-12-05T14:48:34+00:00",
   "sources": [
    "owner request (Financial Brain 46.0)"
   ],
@@ -18,7 +18,7 @@
    "instrument": "COST",
    "horizon": "3 months (63 trading days)",
    "objective": "is this a research candidate for a paper strategy?",
-   "as_of": "2026-12-05T14:37:33+00:00"
+   "as_of": "2026-12-05T14:48:34+00:00"
   }
  },
  "identity": {
@@ -32,10 +32,10 @@
  },
  "findings": {
   "fundamental": {
-   "id": "ANA-20261205143734-2e5037",
+   "id": "ANA-20261205144835-4c498d",
    "kind": "analytical_finding",
    "producer": "fundamental specialist (tools/fb46/cio.py)",
-   "timestamp": "2026-12-05T14:37:34+00:00",
+   "timestamp": "2026-12-05T14:48:35+00:00",
    "sources": [
     "SEC companyfacts CIK 909832, first-filed 10-K values (tools/factor_data.extract)"
    ],
@@ -86,10 +86,10 @@
    }
   },
   "technical": {
-   "id": "ANA-20261205143734-1be52d",
+   "id": "ANA-20261205144835-79c8e5",
    "kind": "analytical_finding",
    "producer": "technical specialist (tools/fb46/cio.py)",
-   "timestamp": "2026-12-05T14:37:34+00:00",
+   "timestamp": "2026-12-05T14:48:35+00:00",
    "sources": [
     "Alpaca SIP daily bars, adjusted"
    ],
@@ -122,10 +122,10 @@
    }
   },
   "news": {
-   "id": "ANA-20261205143734-dd0503",
+   "id": "ANA-20261205144835-d70ae0",
    "kind": "analytical_finding",
    "producer": "news specialist (tools/fb46/cio.py)",
-   "timestamp": "2026-12-05T14:37:34+00:00",
+   "timestamp": "2026-12-05T14:48:35+00:00",
    "sources": [
     "state/news/assessments.jsonl (FB43)"
    ],
@@ -148,10 +148,10 @@
    }
   },
   "quant": {
-   "id": "ANA-20261205143734-e0c1d7",
+   "id": "ANA-20261205144835-04f496",
    "kind": "analytical_finding",
    "producer": "quant specialist (tools/fb46/cio.py)",
-   "timestamp": "2026-12-05T14:37:34+00:00",
+   "timestamp": "2026-12-05T14:48:35+00:00",
    "sources": [
     "state/hypotheses.json",
     "state/fb40_*.json",
@@ -183,10 +183,10 @@
    }
   },
   "exposure": {
-   "id": "ANA-20261205143734-a90170",
+   "id": "ANA-20261205144835-ec8a4b",
    "kind": "analytical_finding",
    "producer": "exposure specialist (tools/fb46/cio.py)",
-   "timestamp": "2026-12-05T14:37:34+00:00",
+   "timestamp": "2026-12-05T14:48:35+00:00",
    "sources": [
     "Alpaca bars",
     "state/alpaca_snapshot.json"
@@ -219,10 +219,10 @@
   }
  },
  "risk_review": {
-  "id": "RIS-20261205143736-d46be8",
+  "id": "RIS-20261205144837-40bfff",
   "kind": "risk_review",
   "producer": "CRO (tools/fb46/cro.py)",
-  "timestamp": "2026-12-05T14:37:36+00:00",
+  "timestamp": "2026-12-05T14:48:37+00:00",
   "sources": [
    "state/strategy_config.json",
    "02 - Risk Limits.md",
@@ -265,7 +265,7 @@
     "stop": 939.28,
     "strategy": "cio-research-candidate",
     "equity": 98000.0,
-    "time": "2026-12-05T14:37:33.850478+00:00",
+    "time": "2026-12-05T14:48:34.247297+00:00",
     "data_as_of": "2026-12-04",
     "mode": "paper"
    },
@@ -372,14 +372,14 @@
   "status": "pending"
  },
  "timestamps": {
-  "as_of": "2026-12-05T14:37:33+00:00",
-  "decided": "2026-12-05T14:37:36+00:00"
+  "as_of": "2026-12-05T14:48:34+00:00",
+  "decided": "2026-12-05T14:48:37+00:00"
  },
  "record": {
-  "id": "INV-20261205143736-ea9c2e",
+  "id": "INV-20261205144837-70e17a",
   "kind": "investment_decision",
   "producer": "CIO (tools/fb46/cio.py)",
-  "timestamp": "2026-12-05T14:37:36+00:00",
+  "timestamp": "2026-12-05T14:48:37+00:00",
   "sources": [
    "Company/Market Intelligence/Companies/COSTCO WHOLESALE CORP NEW (COST).md (FB43: SEC ticker file + EDGAR)",
    "SEC companyfacts CIK 909832, first-filed 10-K values (tools/factor_data.extract)",
@@ -441,14 +441,14 @@
   }
  },
  "journal_entry": {
-  "seq": 1,
-  "recorded_at": "2026-12-05T14:37:36+00:00",
+  "seq": 2,
+  "recorded_at": "2026-12-05T14:48:37+00:00",
   "body": {
    "decision": {
-    "id": "INV-20261205143736-ea9c2e",
+    "id": "INV-20261205144837-70e17a",
     "kind": "investment_decision",
     "producer": "CIO (tools/fb46/cio.py)",
-    "timestamp": "2026-12-05T14:37:36+00:00",
+    "timestamp": "2026-12-05T14:48:37+00:00",
     "sources": [
      "Company/Market Intelligence/Companies/COSTCO WHOLESALE CORP NEW (COST).md (FB43: SEC ticker file + EDGAR)",
      "SEC companyfacts CIK 909832, first-filed 10-K values (tools/factor_data.extract)",
@@ -531,8 +531,8 @@
      "status": "pending"
     },
     "timestamps": {
-     "as_of": "2026-12-05T14:37:33+00:00",
-     "decided": "2026-12-05T14:37:36+00:00"
+     "as_of": "2026-12-05T14:48:34+00:00",
+     "decided": "2026-12-05T14:48:37+00:00"
     }
    },
    "stances": {
@@ -547,7 +547,7 @@
     "Market open"
    ]
   },
-  "prev": "GENESIS",
-  "hash": "021d9eac63710679c71baf8b525d148a3e894d4cf171161b22aac54b3ac81aca"
+  "prev": "021d9eac63710679c71baf8b525d148a3e894d4cf171161b22aac54b3ac81aca",
+  "hash": "8366cd1984abc159dd4e90288d2f26fade38a47f2a6a294587c8cd6e6ebcdfba"
  }
 }
