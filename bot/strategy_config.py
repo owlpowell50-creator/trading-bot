@@ -92,9 +92,22 @@ def _record(bot, new_cfg, old_cfg, why, approval, evidence, kind="activation"):
     return rec
 
 
+def _promotion(old: dict, mode: str, active) -> bool:
+    """Paper orders for a different set of strategies (or paper orders resumed) = a promotion to active paper execution."""
+    return mode == "paper" and (old.get("mode") != "paper" or sorted(old.get("active") or []) != sorted(active or []))
+
+
+def _require_owner_grant(bot: str, active, what: str, approvals_path=None) -> None:
+    """PROJECT REALITY 61.0: a promotion needs a recorded owner grant (bot/reality/approvals.py); de-risking does not."""
+    from .reality.approvals import require
+    require("PROMOTE_STRATEGY_TO_PAPER", {"bot": bot, "active": sorted(active or [])}, what=what, by="bot/strategy_config.py",
+            path=approvals_path)
+
+
 def activate(bot: str, mode: str, active=None, shadow=None, why: str = "", approval: str = "", evidence=None, path=None,
-             validated: bool = False) -> dict:
-    """Set a bot's paper policy. The previous configuration is kept in the activation record."""
+             validated: bool = False, approvals_path=None) -> dict:
+    """Set a bot's paper policy. The previous configuration is kept in the activation record. Promoting strategies to
+    active paper orders also needs the owner's recorded grant; moving to no-trade or cash never does."""
     if not why or not approval:
         raise ValueError("an activation needs a reason and an approval reference (the owner's instruction)")
     p = path or FILE
@@ -102,6 +115,8 @@ def activate(bot: str, mode: str, active=None, shadow=None, why: str = "", appro
     if cfg.get("error"):
         cfg = copy.deepcopy(DEFAULT)
     old = copy.deepcopy(cfg["bots"][bot])
+    if _promotion(old, mode, active):
+        _require_owner_grant(bot, active, f"activate {bot} {mode} {sorted(active or [])}", approvals_path)
     new = {"mode": mode, "active": list(active or []), "shadow": list(shadow or []), "since": now_utc(), "why": why,
            "approval": approval, "evidence": evidence,
            "validated": bool(validated) if mode == "paper" else None}     # paper orders for an unvalidated rule = experimental
@@ -117,7 +132,7 @@ def activate(bot: str, mode: str, active=None, shadow=None, why: str = "", appro
     return new
 
 
-def rollback(bot: str, why: str, path=None) -> dict:
+def rollback(bot: str, why: str, path=None, approvals_path=None) -> dict:
     """Restore the configuration in force before the bot's latest activation (recorded as a new activation)."""
     from .learn.core import strategies_log
     acts = [r for r in strategies_log().load() if r["kind"] == "activation" and r["data"]["bot"] == bot]
@@ -127,6 +142,9 @@ def rollback(bot: str, why: str, path=None) -> dict:
     p = path or FILE
     cfg = load(p)
     old = copy.deepcopy(cfg["bots"][bot])
+    if _promotion(old, prev.get("mode"), prev.get("active")):
+        _require_owner_grant(bot, prev.get("active"), f"rollback {bot} to {prev.get('mode')} {sorted(prev.get('active') or [])}",
+                             approvals_path)
     restored = dict(prev, since=now_utc(), why=f"rollback: {why}")
     cfg["bots"][bot] = restored
     validate(cfg)
