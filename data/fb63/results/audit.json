@@ -1,0 +1,145 @@
+{
+ "case": "FB63-CASE-1",
+ "audited": "2026-12-05T16:32:20+00:00",
+ "stages": [
+  {
+   "stage": "Company identity",
+   "result": "PASS",
+   "evidence": "SMR / CIK 1822966 / 'NUSCALE POWER Corp' in the selection record, snapshot and decision; universe order and walk re-checked (1 candidates walked); warehouse: ticker None, CIK 0001822966, 'NUSCALE POWER Corp'",
+   "discrepancies": [],
+   "numerical_checks": 4
+  },
+  {
+   "stage": "Historical decision timestamp and outcome seal",
+   "result": "PASS",
+   "evidence": "decision as of 2025-09-30T20:30:00+00:00; commits: pre-registration 2026-12-05T16:40:07+01:00, snapshot 2026-12-05T16:20:00+00:00, decision 2026-12-05T17:23:26+01:00, outcome 2026-12-05T16:23:51+00:00; decision d45e1d9209aa intact, committed, snapshot unchanged (15 files)",
+   "discrepancies": [],
+   "numerical_checks": 3
+  },
+  {
+   "stage": "Financial filing availability",
+   "result": "PASS",
+   "evidence": "5 annual reports used, all first filed before 2025-09-30; 5 of 5 accession numbers found in the snapshot's filing list (accepted before 16:30 New York)",
+   "discrepancies": [],
+   "numerical_checks": 10
+  },
+  {
+   "stage": "Data leakage prevention",
+   "result": "PASS",
+   "evidence": "every snapshot file re-scanned (prices to 2025-09-30, SEC values filed before 2025-09-30 (latest 2025-08-07), stories before 16:30, macro before the cutoffs, quant months to 2025-09); the decision record mentions no later date except its own computation time, the planned execution session (2025-10-01), the pre-registered horizon end and the estimated next report date; file guard on: True, blocked reads: 1",
+   "discrepancies": [],
+   "numerical_checks": 6
+  },
+  {
+   "stage": "Financial calculations",
+   "result": "PASS",
+   "evidence": "revenue, net income and operating cash flow for 5 fiscal years re-parsed from the raw SEC document with a separate parser; growth rates recomputed; fundamental stance re-run (NEGATIVE)",
+   "discrepancies": [],
+   "numerical_checks": 20
+  },
+  {
+   "stage": "Financial data integrity (one reporting entity)",
+   "result": "FAIL",
+   "evidence": "each first-filed annual net income and operating cash flow compared with the company's latest 10-K presentation of that year available before the decision (11 comparisons); without the affected years the fundamental stance is NEGATIVE (recorded: NEGATIVE); the owner's warehouse has the same 2025-06-30 revenue (8,054,000)",
+   "discrepancies": [
+    "FY 2020-12-31 net_income: first filed -112,171 vs -88,387,000 in the company's 10-K filed 2023-03-16",
+    "FY 2021-12-31 net_income: first filed 3,202,748 vs -102,493,000 in the company's 10-K filed 2024-03-15",
+    "FY 2021-12-31 ocf: first filed -896,234 vs -99,162,000 in the company's 10-K filed 2024-03-15"
+   ],
+   "numerical_checks": 11
+  },
+  {
+   "stage": "Technical indicator calculations",
+   "result": "PASS",
+   "evidence": "8 indicators recomputed with pandas from the frozen bars (SMA 50/200, RSI 14, MACD and signal, ATR 14, 60-day volatility, 12-month total return); FB45's stance is its own engine (ta-signal@1)",
+   "discrepancies": [],
+   "numerical_checks": 8
+  },
+  {
+   "stage": "Valuation logic",
+   "result": "NOT APPLICABLE",
+   "evidence": "no shares outstanding or no annual report",
+   "discrepancies": [],
+   "numerical_checks": 0
+  },
+  {
+   "stage": "Risk checks",
+   "result": "PASS",
+   "evidence": "order 92 shares x 36.00 = 3,312.00 USD, stop 30.6, risk 496.80 USD (limit 500); gate REJECT with 2 failed hard checks (Market data valid, No unresolved data issues); gate evaluated without today's state files (research-account set-up)",
+   "discrepancies": [],
+   "numerical_checks": 3
+  },
+  {
+   "stage": "Quantitative validation",
+   "result": "PASS WITH LIMITATIONS",
+   "evidence": "t = -0.12 over 105 months and the pass rule re-applied from the saved monthly returns (no validated edge); the portfolio returns themselves were computed in GitHub from the FB40 cache and could not be re-derived here",
+   "discrepancies": [],
+   "numerical_checks": 3
+  },
+  {
+   "stage": "Order simulation",
+   "result": "PASS",
+   "evidence": "counterfactual order (not placed): replay fills 92 shares on 2025-10-01 at 36.0560, exits on 2025-11-07 (stop) at 29.6203",
+   "discrepancies": [],
+   "numerical_checks": 4
+  },
+  {
+   "stage": "Fees",
+   "result": "PASS",
+   "evidence": "10 bp on entry and exit = 6.04 USD (re-derived 6.04); no commission",
+   "discrepancies": [],
+   "numerical_checks": 1
+  },
+  {
+   "stage": "Position quantities",
+   "result": "PASS",
+   "evidence": "bought 92 shares, 0 left after the exit (ledger sums)",
+   "discrepancies": [],
+   "numerical_checks": 2
+  },
+  {
+   "stage": "Corporate actions",
+   "result": "PASS",
+   "evidence": "SMR: 0 dividends with ex dates while held (0.00 USD), splits after the decision: 0 (Yahoo and Alpaca both list none); SPY benchmark: 4 dividends, 37.89 USD expected for 4.996969 shares, 37.89 booked (received + receivable at the end), Alpaca and Yahoo amounts agree on 4 of 4; warehouse lists 0 of 0 of these dividends",
+   "discrepancies": [],
+   "numerical_checks": 5
+  },
+  {
+   "stage": "Cash reconciliation",
+   "result": "PASS",
+   "evidence": "opening 100,000 + every cash event = 99,407.92 = the ledger's final cash 99,407.92; running balances consistent",
+   "discrepancies": [],
+   "numerical_checks": 2
+  },
+  {
+   "stage": "P&L",
+   "result": "PASS",
+   "evidence": "ledger P&L -592.08 USD; independent replay (exit value - cost + dividends) -592.08 USD",
+   "discrepancies": [],
+   "numerical_checks": 1
+  },
+  {
+   "stage": "Benchmark returns",
+   "result": "PASS",
+   "evidence": "SPY from the 2025-10-01 open to the 2026-09-30 close: total-return index +16.24%; ledger after 10 bp each way +15.91% (difference = costs and dividends held as cash)",
+   "discrepancies": [],
+   "numerical_checks": 2
+  },
+  {
+   "stage": "Final historical outcome",
+   "result": "PASS",
+   "evidence": "outcome closes vs Alpaca's as-traded closes: 304 sessions, max difference 0.000%",
+   "discrepancies": [],
+   "numerical_checks": 2
+  }
+ ],
+ "counts": {
+  "PASS": 15,
+  "PASS WITH LIMITATIONS": 1,
+  "FAIL": 1,
+  "BLOCKED": 0,
+  "NOT APPLICABLE": 1
+ },
+ "independent_numerical_checks": 87,
+ "method": "own SEC parser, pandas indicators, closed-form valuation, independent order replay, ledger sums, total-return benchmark, Alpaca and warehouse second sources; does not import the pipeline's research or simulation modules"
+}

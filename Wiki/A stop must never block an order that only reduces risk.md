@@ -24,5 +24,6 @@ The same holds when the gate itself breaks. If it cannot run, a new entry is not
 ## Related
 
 - [[A kill switch belongs in code, not in a prompt]]
+- [[A big one-day move confirmed by a second source is news, not a data error]]
 - [[A close is refused while bracket legs still hold the shares]]
 - [[02 - Risk Limits]]

@@ -1,0 +1,81 @@
+{
+ "version": "63.0",
+ "name": "Financial Brain 63.0 - Operation Proof of Intelligence",
+ "updated": "2026-12-05T16:50Z",
+ "owner_session": "claude-3",
+ "task": "T-017 (one historical investment decision, end to end)",
+ "case": {
+  "id": "FB63-CASE-1",
+  "company": "NUSCALE POWER Corp",
+  "ticker_at_decision": "SMR",
+  "cik": 1822966,
+  "decision_timestamp": "2025-09-30T20:30:00Z",
+  "horizon_end": "2026-09-30",
+  "decision": "NO TRADE",
+  "why": "no validated quantitative edge for the CIO's rule (t = -0.12, 105 months before the decision)",
+  "risk": "REJECT (two data flags on real moves)",
+  "account_end": 100000.0,
+  "counterfactual_order": "-17.8% (stopped 2025-11-07)",
+  "spy_same_notional": "+15.9%"
+ },
+ "integrity": {
+  "preregistration_sha256": "2655bfa56cb5297423c6ed87ec4027f03b0f307ba91ef6b355cb13c6150127ce",
+  "snapshot_manifest_sha256": "83da770bfeac35b5aea7d84c575cd266b447f4340ee59df92106be41d05b7fbd",
+  "decision_sha256": "d45e1d9209aafd831d0910b60f31205cf5bd884849c96a09303752fb03bc5a79",
+  "commits": {
+   "preregistration": "d443d4a",
+   "amendment_2": "4a25d2d",
+   "snapshot": "7593f59",
+   "decision": "7e457bd",
+   "outcome": "3868e14"
+  }
+ },
+ "audit": {
+  "PASS": 15,
+  "PASS WITH LIMITATIONS": 1,
+  "FAIL": 1,
+  "BLOCKED": 0,
+  "NOT APPLICABLE": 1
+ },
+ "audit_fail": [
+  "Financial data integrity (one reporting entity)"
+ ],
+ "independent_numerical_checks": 87,
+ "code": [
+  "tools/fb63/ (fetch, quant, research, decide, simulate, audit, report)",
+  "tools/fb46/cio.py entity_breaks (repair)",
+  "tests/test_fb63.py (20 tests)",
+  ".github/workflows/fb63_case.yml"
+ ],
+ "data": [
+  "data/fb63/preregistration.json",
+  "data/fb63/snapshot/",
+  "data/fb63/decision/",
+  "data/fb63/outcome/",
+  "data/fb63/results/",
+  "data/fb63/audit/warehouse_extract.json"
+ ],
+ "vault": [
+  "Company/00 - Financial Brain 63.0 Historical Investment Proof.md",
+  "Wiki (mirrored to Bot/Wiki): First-filed early years of a SPAC successor belong to the shell; A big one-day move confirmed by a second source is news, not a data error"
+ ],
+ "reproduce": [
+  "python -m tools.fb63 verify",
+  "python -m tools.fb63 simulate",
+  "python -m tools.fb63 audit",
+  "python -m unittest tests.test_fb63"
+ ],
+ "expected": "data/fb63/results/expected.json",
+ "not_done": [
+  "valuation (no share count for a multi-class filer)",
+  "historical news (the source keeps stories from May 2026 only)",
+  "FB40 factor data still uses the first-filed rule without the entity check (claude-1's area, told)",
+  "second-source confirmation for jump flags"
+ ],
+ "next": [
+  "apply entity_breaks to tools/factor_data.py and re-run FB40",
+  "jump flags cleared by a second source",
+  "class-level share counts",
+  "a dated news archive"
+ ]
+}

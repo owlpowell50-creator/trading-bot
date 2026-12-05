@@ -43,10 +43,12 @@ def fundamentals(cik: int, as_of: date, fetch=None) -> dict:
     if st_ != 200 or not body:
         return {"available": False, "why": f"SEC companyfacts HTTP {st_}"}
     from tools.factor_data import extract
-    f = extract(json.loads(body))
+    doc = json.loads(body)
+    f = extract(doc)
     cut = as_of.isoformat()
     pit = {k: [v for v in vals if v[2] <= cut] for k, vals in f.items()}
-    years = sorted({v[0] for v in pit.get("revenue", [])})[-5:]
+    shifted = entity_breaks(doc, pit, cut)
+    years = sorted({v[0] for v in pit.get("revenue", []) if v[0] not in shifted})[-5:]
     row = lambda k, end: next((v for v in pit.get(k, []) if v[0] == end), None)
     table = []
     for end in years:
@@ -54,8 +56,37 @@ def fundamentals(cik: int, as_of: date, fetch=None) -> dict:
         table.append({"fiscal_year_end": end, "filed": r[2] if r else None, "revenue": r[1] if r else None,
                       "net_income": ni[1] if ni else None, "ocf": ocf[1] if ocf else None, "gross_profit": gp[1] if gp else None,
                       "capex": cx[1] if cx else None})
-    return {"available": bool(table), "as_of": cut, "years": table,
+    return {"available": bool(table), "as_of": cut, "years": table, "excluded_years": shifted,
             "source": f"SEC companyfacts CIK {cik}, first-filed 10-K values (tools/factor_data.extract)"}
+
+
+def entity_breaks(doc: dict, pit: dict, cut: str, tol: float = 0.25) -> Dict[str, str]:
+    """Fiscal years whose FIRST-filed net income or operating cash flow differs by more than 25% from the company's own
+    latest presentation of that year filed by `cut` (a restatement, or the figures of a different reporting entity:
+    a SPAC shell's pre-merger years are first filed by the shell). Found by Financial Brain 63.0 on NuScale Power:
+    FY2021 net income first filed +3.2 million (the shell) vs -102.5 million in the company's 10-K of 2024."""
+    from tools.factor_data import FLOW
+    g = (doc.get("facts") or {}).get("us-gaap") or {}
+    out = {}
+    for label in ("net_income", "ocf"):
+        latest = {}
+        for ci, c in enumerate(FLOW[label]):
+            for v in ((g.get(c) or {}).get("units") or {}).get("USD") or []:
+                if not str(v.get("form", "")).startswith("10-K") or not v.get("start") or not v.get("filed") or v["filed"] > cut:
+                    continue
+                try:
+                    d = (date.fromisoformat(v["end"]) - date.fromisoformat(v["start"])).days
+                except ValueError:
+                    continue
+                if 330 <= d <= 400 and (v["end"] not in latest or (v["filed"], -ci) > latest[v["end"]][0]):
+                    latest[v["end"]] = ((v["filed"], -ci), float(v["val"]), v["filed"])
+        for end, val, filed in pit.get(label, []):
+            if end in latest and latest[end][2] != filed:
+                lv = latest[end][1]
+                if abs(val - lv) > tol * max(abs(val), abs(lv), 1.0):
+                    out[end] = (f"{label} first filed {val:,.0f} ({filed}) vs {lv:,.0f} in the company's 10-K of {latest[end][2]}: "
+                                "restated or a different reporting entity, year not used")
+    return out
 
 
 def bars(sym: str, start: str, fetch=None) -> Dict[str, list]:
@@ -97,7 +128,9 @@ def fundamental_view(fd: dict) -> dict:
     nm = [y["net_income"] / y["revenue"] for y in ys if y["net_income"]]
     conv = [y["ocf"] / y["net_income"] for y in ys if y["ocf"] and y["net_income"]]
     fcf = [(y["ocf"] - (y["capex"] or 0)) for y in ys if y["ocf"]]
-    ev = [f"revenue growth {', '.join(f'{x:+.1%}' for x in g)} (fiscal years to {ys[-1]['fiscal_year_end']}, filed {ys[-1]['filed']})",
+    ev = [f"revenue growth {', '.join(f'{x:+.1%}' for x in g)} (fiscal years to {ys[-1]['fiscal_year_end']}, filed {ys[-1]['filed']})"
+          + (f"; {len(fd['excluded_years'])} earlier year(s) not used: " + "; ".join(f"{k}: {v}" for k, v in sorted(fd["excluded_years"].items()))
+             if fd.get("excluded_years") else ""),
           f"net margin {', '.join(f'{x:.2%}' for x in nm)}", f"operating cash flow / net income {', '.join(f'{x:.2f}' for x in conv)}",
           f"free cash flow latest {fcf[-1] / 1e9:,.2f} bn USD" if fcf else "free cash flow n/a"]
     deteriorating = len(g) >= 2 and g[-1] < g[-2] - 0.03 and len(nm) >= 2 and nm[-1] < nm[-2]

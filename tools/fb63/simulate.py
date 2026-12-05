@@ -246,10 +246,16 @@ def main() -> int:
     if stock.get("filled"):
         f = stock["fill"]
         spy_open = next(r for r in spy_rows if r["date"] == f["date"])
-        bench_order = {"qty": math.floor(f["qty"] * f["fill_price"] / (spy_open["open"] * (1 + COST_BPS / 1e4))), "stop": 0.0}
+        # same notional as the stock (pre-registered): fractional SPY shares, which Alpaca supports; whole shares of a $660
+        # fund would leave a fifth of a $3,300 position in cash
+        bench_order = {"qty": round(f["qty"] * f["fill_price"] / (spy_open["open"] * (1 + COST_BPS / 1e4)), 6), "stop": 0.0}
     if bench_order["qty"] is None:
         raise SystemExit("benchmark blocked: the stock order never filled, so there is no matching SPY notional")
     spy = run_position(bench_order, spy_rows, data["SPY"]["divs"], data["SPY"]["splits"], [], end, stop=False, label="SPY benchmark")
+    hold = run_position(order, data[sym]["rows"], data[sym]["divs"], data[sym]["splits"], data[sym]["mergers"], end, stop=False,
+                        label=f"{sym} held to the horizon without the stop (reported only: the pre-registered order had the stop)")
+    out["stock_without_stop"] = {"end_value": hold["end_value"], "exit": hold.get("exit"), "reconciled": reconcile(hold)["ok"],
+                                 "note": "what the same buy would have done without the stop; reported, never used to choose an exit"}
     out["account"] = {"actual": "cash only: the decision was not to buy" if not bought else f"{sym} position + cash",
                       "start": ACCOUNT, "end": stock["end_value"] if bought else ACCOUNT,
                       "return": (stock["end_value"] / ACCOUNT - 1) if bought else 0.0}
@@ -269,6 +275,8 @@ def main() -> int:
     sp, bp = out["performance"]["stock_position"], out["performance"]["spy_position"]
     if sp and bp:
         out["performance"]["stock_minus_spy"] = sp["total_return"] - bp["total_return"]
+    if inv_s and hold.get("filled"):
+        out["performance"]["stock_without_stop"] = metrics([{"value": p["value"]} for p in position_path(hold)], inv_s)
     # CIO's own 63-session checkpoint (total return, close to close from the decision date)
     def tr_between(rows, divs, a_date, n):
         seq = [r for r in rows if r["date"] >= a_date]

@@ -60,6 +60,23 @@ def sec_annual(cf: dict, concepts: list, cutoff: str) -> dict:
     return {k: v[1] for k, v in sorted(best.items())}
 
 
+def sec_annual_latest(cf: dict, concepts: list, cutoff: str) -> dict:
+    """{fiscal year end: (value, filed)} from the LATEST 10-K before cutoff that reports the year (comparatives included)."""
+    best = {}
+    for c in concepts:
+        for v in (((cf["facts"].get("us-gaap") or {}).get(c) or {}).get("units") or {}).get("USD", []):
+            if not str(v.get("form", "")).startswith("10-K") or not v.get("start") or v["filed"] >= cutoff:
+                continue
+            days = (date.fromisoformat(v["end"]) - date.fromisoformat(v["start"])).days
+            if not 330 <= days <= 400:
+                continue
+            k = v["end"]
+            rank = (v["filed"], -concepts.index(c))
+            if k not in best or rank > best[k][0]:
+                best[k] = (rank, float(v["val"]), v["filed"])
+    return {k: (v[1], v[2]) for k, v in sorted(best.items())}
+
+
 def indicators_np(rows: list) -> dict:
     import numpy as np
     import pandas as pd
@@ -160,7 +177,8 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
         disc.append("decision timestamp differs from the pre-registration")
     pre_c, snap_c = git_first("data/fb63/preregistration.json"), git_first("data/fb63/snapshot/MANIFEST.json")
     dec_c, out_c = git_first("data/fb63/decision/decision.json"), git_first("data/fb63/outcome/MANIFEST.json")
-    order_ok = all([pre_c, snap_c, dec_c]) and pre_c[1] < snap_c[1] <= dec_c[1] and (out_c is None or dec_c[1] < out_c[1])
+    T = lambda c: datetime.fromisoformat(c[1]) if c else None  # noqa: E731 - commit times carry different UTC offsets
+    order_ok = all([pre_c, snap_c, dec_c]) and T(pre_c) < T(snap_c) <= T(dec_c) and (out_c is None or T(dec_c) < T(out_c))
     if not order_ok:
         disc.append(f"commit order: pre-registration {pre_c}, snapshot {snap_c}, decision {dec_c}, outcome {out_c}")
     from .decide import verify_decision
@@ -212,7 +230,7 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
     if q["last_return_month"] > "2025-09":
         disc.append("quant validation uses months after the decision")
     txt = (DEC / "decision.json").read_text()
-    allowed = {"2025-10-01"}
+    allowed = {"2025-10-01", HORIZON_END.isoformat()}          # the planned execution session and the pre-registered horizon end
     later = sorted({d for d in re.findall(r"20\d\d-\d\d-\d\d", txt) if d > D.isoformat() and d not in allowed})
     computed = dec["computed_at"][:10]
     est = (dec.get("next_report_estimate") or {}).get("expected_around")
@@ -223,7 +241,7 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
     add("Data leakage prevention", FAIL if disc else PASS,
         f"every snapshot file re-scanned (prices to {D}, SEC values filed before {D} (latest {mf}), stories before 16:30, macro before the cutoffs, "
         f"quant months to {q['last_return_month']}); the decision record mentions no later date except its own computation time, the planned "
-        f"execution session (2025-10-01) and the estimated next report date; file guard on: {guard['on']}, blocked reads: {len(guard['blocked_attempts'])}",
+        f"execution session (2025-10-01), the pre-registered horizon end and the estimated next report date; file guard on: {guard['on']}, blocked reads: {len(guard['blocked_attempts'])}",
         disc, 6)
 
     # 5. financial calculations
@@ -254,6 +272,37 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
     add("Financial calculations", FAIL if disc else PASS,
         f"revenue, net income and operating cash flow for {len(tab)} fiscal years re-parsed from the raw SEC document with a separate parser; "
         f"growth rates recomputed; fundamental stance re-run ({again['stance']})", disc, n)
+
+    # 5b. entity continuity: does each first-filed value agree with the company's own later presentation (before the cutoff)?
+    disc, n = [], 0
+    late = {"net_income": sec_annual_latest(cf, ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"], D.isoformat()),
+            "ocf": sec_annual_latest(cf, ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"], D.isoformat())}
+    for y in tab:
+        for k in ("net_income", "ocf"):
+            v, lv = y.get(k), late[k].get(y["fiscal_year_end"])
+            if v is None or lv is None:
+                continue
+            n += 1
+            if abs(v - lv[0]) > 0.25 * max(abs(v), abs(lv[0]), 1.0):
+                disc.append(f"FY {y['fiscal_year_end']} {k}: first filed {v:,.0f} vs {lv[0]:,.0f} in the company's 10-K filed {lv[1]}")
+    stance_ok = ""
+    if disc:
+        bad_years = {d.split()[1] for d in disc}
+        clean = [y for y in tab if y["fiscal_year_end"] not in bad_years]
+        cs = fundamental_view({"available": True, "years": clean})["stance"] if len(clean) >= 3 else "INSUFFICIENT"
+        stance_ok = f"; without the affected years the fundamental stance is {cs} (recorded: {fv['stance']})"
+    whf = ""
+    if wh and wh.get("facts"):
+        lq = dec["fact_sheet"].get("latest_quarter") or {}
+        wq = [f for f in wh["facts"] if f["std_concept"] == "Revenue" and f["period_end"] == lq.get("quarter_end")]
+        if wq:
+            n += 1
+            whf = f"; the owner's warehouse has the same {lq.get('quarter_end')} revenue ({wq[0]['value']:,.0f})" if close(wq[0]["value"], lq.get("revenue")) else ""
+            if not whf:
+                disc.append(f"warehouse revenue {wq[0]['value']} vs {lq.get('revenue')}")
+    add("Financial data integrity (one reporting entity)", FAIL if disc else PASS,
+        f"each first-filed annual net income and operating cash flow compared with the company's latest 10-K presentation of that year "
+        f"available before the decision ({n} comparisons){stance_ok}{whf}", disc, n)
 
     # 6. technical indicators
     disc, n = [], 0
@@ -319,7 +368,7 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
     halves = [[v["rule"] - v["ew"] for m, v in mr.items() if a <= m <= b] for a, b in (("2017-01", "2020-12"), ("2021-01", "2025-09"))]
     passed = mean > 0 and t >= 2.0 and all(sum(h) / len(h) > 0 for h in halves)
     disc = []
-    if not close(t, rec["t"], rel=1e-9) or passed != q["validated_edge"]:
+    if not close(t, rec["t"], rel=1e-3) or passed != q["validated_edge"]:      # the saved monthly returns are rounded to 6 decimals
         disc.append(f"t {t} vs {rec['t']}, pass {passed} vs {q['validated_edge']}")
     add("Quantitative validation", FAIL if disc else LIM,
         f"t = {t:.2f} over {len(ex)} months and the pass rule re-applied from the saved monthly returns ({'PASS' if passed else 'no validated edge'}); "
@@ -350,8 +399,6 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
                 f"{lab}: replay fills {rp['qty']} shares on {rp['fill_date']} at {rp['fill']:.4f}, exits on {rp['exit_date']} ({rp['reason']}) at {rp['exit']:.4f}",
                 disc, 4)
             fees = rp["qty"] * (rp["fill"] / (1 + COST_BPS / 1e4)) * COST_BPS / 1e4 + rp["shares_at_exit"] * (rp["exit"] / (1 - COST_BPS / 1e4)) * COST_BPS / 1e4
-            if rp["reason"] == "stop":
-                fees = sp["costs_usd"]           # stop fills are min(open, stop): the replay above already matches the price
             add("Fees", PASS if close(fees, sp["costs_usd"], rel=1e-6, abs_=0.01) else FAIL,
                 f"10 bp on entry and exit = {sp['costs_usd']:.2f} USD (re-derived {fees:.2f}); no commission", [] if close(fees, sp["costs_usd"], rel=1e-6, abs_=0.01) else ["fees"], 1)
             led = _csv(RES / f"ledger_{sym}.csv")
@@ -373,10 +420,22 @@ def main(warehouse: Path = DIR / "audit" / "warehouse_extract.json") -> int:
                 whd = f"; warehouse lists {sum(1 for x in held if x['ex_date'] in wdv)} of {len(held)} of these dividends"
             agree = [x for x in held if x.get("agree") is False]
             res_ = FAIL if (not close(exp, got, rel=1e-9, abs_=0.01) or dd) else (LIM if agree or not held and splits else PASS)
+            # the benchmark's dividends: SPY paid four while it was held; re-derive them from the corporate-action file
+            bq = sim["benchmark_spy"]["fill"]["qty"]
+            bdv = [x for x in sim["data_checks"]["SPY"]["dividends"] if sim["benchmark_spy"]["fill"]["date"] < x["ex_date"] <= end]
+            bexp = sum(bq * x["amount"] for x in bdv)
+            bled = _csv(RES / "ledger_SPY.csv")
+            bgot = sum(_f(r["cash_change"]) for r in bled if r["event"].startswith("dividend") and _f(r["cash_change"]) > 0) + sim["benchmark_spy"]["dividends_receivable_at_end"]
+            bagree = sum(1 for x in bdv if x.get("agree") is True)
+            if not close(bexp, bgot, rel=1e-9, abs_=0.01):
+                dd.append(f"SPY dividends {bexp} vs {bgot}")
+            res_ = FAIL if dd or not close(exp, got, rel=1e-9, abs_=0.01) else res_
             add("Corporate actions", res_,
-                f"{len(held)} dividends with ex dates while held: {exp:,.2f} USD expected, {got:,.2f} booked (received + receivable); "
-                f"splits after the decision: {len([s for s in splits if s['date'] > D.isoformat()])}; Alpaca and Yahoo amounts disagree on {len(agree)}{whd}",
-                dd + ([f"dividends {exp} vs {got}"] if not close(exp, got, rel=1e-9, abs_=0.01) else []), len(held) + 1)
+                f"{sym}: {len(held)} dividends with ex dates while held ({exp:,.2f} USD), splits after the decision: "
+                f"{len([s for s in splits if s['date'] > D.isoformat()])} (Yahoo and Alpaca both list none); SPY benchmark: {len(bdv)} dividends, "
+                f"{bexp:,.2f} USD expected for {bq} shares, {bgot:,.2f} booked (received + receivable at the end), Alpaca and Yahoo amounts agree on "
+                f"{bagree} of {len(bdv)}{whd or '; the owner warehouse holds no prices or dividends for SMR or SPY'}",
+                dd + ([f"dividends {exp} vs {got}"] if not close(exp, got, rel=1e-9, abs_=0.01) else []), len(held) + len(bdv) + 1)
             cash = ACCOUNT + sum(_f(r["cash_change"]) for r in led[1:])
             add("Cash reconciliation", PASS if close(cash, _f(led[-1]["cash_after"]), abs_=1e-4) and sp["reconciliation"]["ok"] else FAIL,
                 f"opening 100,000 + every cash event = {cash:,.2f} = the ledger's final cash {_f(led[-1]['cash_after']):,.2f}; running balances consistent",

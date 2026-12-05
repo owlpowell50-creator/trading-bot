@@ -22,5 +22,6 @@ Look-ahead from restated numbers flatters every fundamental strategy, and nothin
 ## Related
 
 - [[A test period can only be used once]]
+- [[First-filed early years of a SPAC successor belong to the shell]]
 - [[A rule picked from many tests will do worse live]]
 - [[00 - Financial Brain 40.0 Strategy Optimization]]

@@ -1,0 +1,4 @@
+seq,date,event,shares_change,price,cash_change,receivable_change,cash_after,shares_after,receivable_after,detail,source
+1,2025-09-30,opening cash,0.000000,,100000.000000,0.000000,100000.000000,0.000000,0.000000,SMR counterfactual (not placed): hypothetical research account,"pre-registration: $100,000 research account"
+2,2025-10-01,buy (market on open),92,36.056020,-3317.153840,0.000000,96682.846160,92.000000,0.000000,92 shares at the 2025-10-01 open 36.0200 + 10 bp,outcome prices 2025-10-01 open
+3,2025-11-07,sell (stop),-92.000000,29.620350,2725.072200,0.000000,99407.918360,0.000000,0.000000,"low 26.7650 <= stop 30.6000; fill min(open, stop) - 10 bp",outcome prices 2025-11-07

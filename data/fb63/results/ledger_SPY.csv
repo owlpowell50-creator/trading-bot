@@ -1,0 +1,11 @@
+seq,date,event,shares_change,price,cash_change,receivable_change,cash_after,shares_after,receivable_after,detail,source
+1,2025-09-30,opening cash,0.000000,,100000.000000,0.000000,100000.000000,0.000000,0.000000,SPY benchmark: hypothetical research account,"pre-registration: $100,000 research account"
+2,2025-10-01,buy (market on open),4.996969,663.833153,-3317.153687,0.000000,96682.846313,4.996969,0.000000,4.996969 shares at the 2025-10-01 open 663.1700 + 10 bp,outcome prices 2025-10-01 open
+3,2025-12-19,dividend declared (receivable),0.000000,,0.000000,9.960798,96682.846313,4.996969,9.960798,"4.99697 shares x 1.9934 ex 2025-12-19, paid 2026-01-30",Alpaca corporate actions
+4,2026-01-30,dividend paid (receivable settled),0.000000,,9.960798,-9.960798,96692.807111,4.996969,0.000000,paid 2026-01-30,Alpaca corporate actions
+5,2026-03-20,dividend declared (receivable),0.000000,,0.000000,8.979548,96692.807111,4.996969,8.979548,"4.99697 shares x 1.7970 ex 2026-03-20, paid 2026-04-30",Alpaca corporate actions
+6,2026-04-30,dividend paid (receivable settled),0.000000,,8.979548,-8.979548,96701.786660,4.996969,0.000000,paid 2026-04-30,Alpaca corporate actions
+7,2026-06-18,dividend declared (receivable),0.000000,,0.000000,9.511810,96701.786660,4.996969,9.511810,"4.99697 shares x 1.9035 ex 2026-06-18, paid 2026-07-31",Alpaca corporate actions
+8,2026-07-31,dividend paid (receivable settled),0.000000,,9.511810,-9.511810,96711.298470,4.996969,0.000000,paid 2026-07-31,Alpaca corporate actions
+9,2026-09-18,dividend declared (receivable),0.000000,,0.000000,9.438445,96711.298470,4.996969,9.438445,"4.99697 shares x 1.8888 ex 2026-09-18, paid 2026-10-30",Alpaca corporate actions
+10,2026-09-30,sell (horizon end),-4.996969,761.867375,3807.027655,0.000000,100518.326125,0.000000,9.438445,close 762.6300 - 10 bp,outcome prices 2026-09-30

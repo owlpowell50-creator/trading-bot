@@ -18,6 +18,13 @@ sys.path.insert(0, str(HERE))
 
 from tools.fb63 import common as C, fetch as F, simulate as SM  # noqa: E402
 
+try:
+    import numpy  # noqa: F401
+    import pandas  # noqa: F401
+    HAVE_NP = True
+except ImportError:          # the daily run's bare Python: the SEC extract and the audit need numpy/pandas
+    HAVE_NP = False
+
 
 def bars(start="2025-09-01", n=60, px=100.0, vol=1_000_000, step=0.0):
     out, d = [], date.fromisoformat(start)
@@ -214,3 +221,80 @@ class Guard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(HAVE_NP, "needs numpy (tools.factor_data)")
+class EntityContinuity(unittest.TestCase):
+    """The repair after FB63: a SPAC shell's first filings must not become the operating company's history."""
+
+    def doc(self):
+        def fy(y, val, filed, concept_form="10-K"):
+            return {"start": f"{y}-01-01", "end": f"{y}-12-31", "val": val, "filed": filed, "form": concept_form}
+        rev = [fy(2020, 600e3, "2023-03-16"), fy(2021, 2.9e6, "2023-03-16"), fy(2022, 11.8e6, "2023-03-16"), fy(2023, 22.8e6, "2024-03-15"),
+               fy(2024, 37.0e6, "2025-03-03")]
+        ni = [fy(2020, -112e3, "2021-03-01"), fy(2021, 3.2e6, "2022-03-01"),                    # the SYNTHETIC shell's own 10-Ks
+              fy(2020, -88e6, "2023-03-16"), fy(2021, -102e6, "2024-03-15"),                   # the operating company's later 10-Ks
+              fy(2022, -26e6, "2023-03-16"), fy(2023, -58e6, "2024-03-15"), fy(2024, -137e6, "2025-03-03")]
+        return {"facts": {"us-gaap": {"Revenues": {"units": {"USD": rev}}, "NetIncomeLoss": {"units": {"USD": ni}}}}}
+
+    def test_shell_years_are_excluded_and_said_so(self):
+        from tools.fb46 import cio
+        body = json.dumps(self.doc()).encode()
+        fd = cio.fundamentals(1, date(2025, 9, 29), fetch=lambda url: (200, body))
+        self.assertEqual(sorted(fd["excluded_years"]), ["2020-12-31", "2021-12-31"])
+        self.assertEqual([y["fiscal_year_end"] for y in fd["years"]], ["2022-12-31", "2023-12-31", "2024-12-31"])
+        v = cio.fundamental_view(fd)
+        self.assertIn("not used", v["evidence"][0])
+
+    def test_clean_history_is_unchanged(self):
+        from tools.fb46 import cio
+        d = self.doc()
+        d["facts"]["us-gaap"]["NetIncomeLoss"]["units"]["USD"] = [x for x in d["facts"]["us-gaap"]["NetIncomeLoss"]["units"]["USD"]
+                                                                   if x["filed"] >= "2023-01-01"]
+        fd = cio.fundamentals(1, date(2025, 9, 29), fetch=lambda url: (200, json.dumps(d).encode()))
+        self.assertEqual(fd["excluded_years"], {})
+        self.assertEqual(len(fd["years"]), 5)
+
+
+class Reproduce(unittest.TestCase):
+    """The committed case reproduces: the decision is intact and re-running the simulation and the audit gives the expected numbers."""
+
+    def setUp(self):
+        if not (C.DEC / "decision.json").exists() or not (C.OUTC / "MANIFEST.json").exists():
+            self.skipTest("the FB63 case data is not on this branch")
+
+    def test_decision_is_frozen_and_cannot_be_remade(self):
+        from tools.fb63 import decide
+        ok, why = decide.verify_decision()
+        self.assertTrue(ok, why)
+        exp = C.read_json(C.RES / "expected.json")
+        self.assertEqual(C.sha256_file(C.DEC / "decision.json"), exp["decision_sha256"])
+        r = subprocess.run([sys.executable, "-m", "tools.fb63", "decide"], cwd=HERE, capture_output=True, text=True, timeout=120)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("refusing to overwrite", r.stdout)
+
+    @unittest.skipUnless(HAVE_NP, "the audit needs pandas")
+    def test_simulation_and_audit_reproduce(self):
+        import shutil
+        from tools.fb63 import audit, simulate
+        exp = C.read_json(C.RES / "expected.json")
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            shutil.copy(C.RES / "postmortem.json", t / "postmortem.json")
+            saved = (simulate.RES, audit.RES)
+            try:
+                simulate.RES = audit.RES = t
+                import contextlib, io
+                with contextlib.redirect_stdout(io.StringIO()):
+                    simulate.main()
+                    audit.main()
+                s, a = C.read_json(t / "simulation.json"), C.read_json(t / "audit.json")
+            finally:
+                simulate.RES, audit.RES = saved
+        cf = exp["counterfactual"]
+        self.assertEqual(s["stock_position"]["fill"]["date"], cf["fill_date"])
+        self.assertAlmostEqual(s["stock_position"]["exit"]["price"], cf["exit_price"], places=5)
+        self.assertAlmostEqual(s["performance"]["stock_position"]["pnl"], cf["pnl"], places=2)
+        self.assertAlmostEqual(s["performance"]["spy_position"]["total_return"], exp["spy"]["total_return"], places=6)
+        self.assertEqual(s["account"]["end"], exp["account_end"])
+        self.assertEqual(a["counts"], exp["audit_counts"])

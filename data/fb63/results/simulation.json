@@ -1,0 +1,420 @@
+{
+ "case": "FB63-CASE-1",
+ "decision": "NO TRADE",
+ "symbol": "SMR",
+ "decision_sha256": "d45e1d9209aafd831d0910b60f31205cf5bd884849c96a09303752fb03bc5a79",
+ "horizon": {
+  "from": "2025-09-30",
+  "last_session": "2026-09-30",
+  "rule": "Hold from the execution fill to the close of the last NYSE session on or before 2026-09-30 (about 12 months), unless the stop is hit first. No other exit; the horizon is never changed after the fact."
+ },
+ "stock_without_stop": {
+  "end_value": 97408.91936,
+  "exit": {
+   "date": "2026-09-30",
+   "reason": "horizon end",
+   "price": 7.8921,
+   "cost_usd": 0.7268000000000001
+  },
+  "reconciled": true,
+  "note": "what the same buy would have done without the stop; reported, never used to choose an exit"
+ },
+ "account": {
+  "actual": "cash only: the decision was not to buy",
+  "start": 100000.0,
+  "end": 100000.0,
+  "return": 0.0
+ },
+ "stock_position": {
+  "filled": true,
+  "fill": {
+   "date": "2025-10-01",
+   "open": 36.02,
+   "fill_price": 36.05602,
+   "qty": 92,
+   "requested": 92,
+   "partial": false,
+   "cost_usd": 3.3138400000000003,
+   "session_volume": 13151400.0,
+   "waited_sessions": 0,
+   "rule": "open of the first session after the decision + 10 bp; at most 1% of the session's volume"
+  },
+  "exit": {
+   "date": "2025-11-07",
+   "reason": "stop",
+   "price": 29.62035,
+   "cost_usd": 2.7278
+  },
+  "ledger": [
+   {
+    "seq": 1,
+    "date": "2025-09-30",
+    "event": "opening cash",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 100000.0,
+    "receivable_change": 0.0,
+    "cash_after": 100000.0,
+    "shares_after": 0.0,
+    "receivable_after": 0.0,
+    "detail": "SMR counterfactual (not placed): hypothetical research account",
+    "source": "pre-registration: $100,000 research account"
+   },
+   {
+    "seq": 2,
+    "date": "2025-10-01",
+    "event": "buy (market on open)",
+    "shares_change": 92,
+    "price": 36.05602,
+    "cash_change": -3317.15384,
+    "receivable_change": 0.0,
+    "cash_after": 96682.84616,
+    "shares_after": 92.0,
+    "receivable_after": 0.0,
+    "detail": "92 shares at the 2025-10-01 open 36.0200 + 10 bp",
+    "source": "outcome prices 2025-10-01 open"
+   },
+   {
+    "seq": 3,
+    "date": "2025-11-07",
+    "event": "sell (stop)",
+    "shares_change": -92.0,
+    "price": 29.62035,
+    "cash_change": 2725.0722,
+    "receivable_change": 0.0,
+    "cash_after": 99407.91836,
+    "shares_after": 0.0,
+    "receivable_after": 0.0,
+    "detail": "low 26.7650 <= stop 30.6000; fill min(open, stop) - 10 bp",
+    "source": "outcome prices 2025-11-07"
+   }
+  ],
+  "end_value": 99407.91836,
+  "open_receivables": [],
+  "problems": [],
+  "dividends_received": 0,
+  "dividends_receivable_at_end": 0.0,
+  "costs_usd": 6.04164,
+  "counterfactual": true,
+  "reconciliation": {
+   "ok": true,
+   "cash_from_events": 99407.91836,
+   "cash_in_ledger": 99407.91836,
+   "shares_from_events": 0.0,
+   "receivable_from_events": 0.0,
+   "running_balances_consistent": true,
+   "end_value": 99407.91836
+  }
+ },
+ "benchmark_spy": {
+  "filled": true,
+  "fill": {
+   "date": "2025-10-01",
+   "open": 663.169983,
+   "fill_price": 663.8331529829999,
+   "qty": 4.996969,
+   "requested": 4.996969,
+   "partial": false,
+   "cost_usd": 3.313839846781527,
+   "session_volume": 72545400.0,
+   "waited_sessions": 0,
+   "rule": "open of the first session after the decision + 10 bp; at most 1% of the session's volume"
+  },
+  "exit": {
+   "date": "2026-09-30",
+   "reason": "horizon end",
+   "price": 761.867374995,
+   "cost_usd": 3.810838493454845
+  },
+  "ledger": [
+   {
+    "seq": 1,
+    "date": "2025-09-30",
+    "event": "opening cash",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 100000.0,
+    "receivable_change": 0.0,
+    "cash_after": 100000.0,
+    "shares_after": 0.0,
+    "receivable_after": 0.0,
+    "detail": "SPY benchmark: hypothetical research account",
+    "source": "pre-registration: $100,000 research account"
+   },
+   {
+    "seq": 2,
+    "date": "2025-10-01",
+    "event": "buy (market on open)",
+    "shares_change": 4.996969,
+    "price": 663.8331529829999,
+    "cash_change": -3317.153687,
+    "receivable_change": 0.0,
+    "cash_after": 96682.846313,
+    "shares_after": 4.996969,
+    "receivable_after": 0.0,
+    "detail": "4.996969 shares at the 2025-10-01 open 663.1700 + 10 bp",
+    "source": "outcome prices 2025-10-01 open"
+   },
+   {
+    "seq": 3,
+    "date": "2025-12-19",
+    "event": "dividend declared (receivable)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 0.0,
+    "receivable_change": 9.960798,
+    "cash_after": 96682.846313,
+    "shares_after": 4.996969,
+    "receivable_after": 9.960798,
+    "detail": "4.99697 shares x 1.9934 ex 2025-12-19, paid 2026-01-30",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 4,
+    "date": "2026-01-30",
+    "event": "dividend paid (receivable settled)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 9.960798,
+    "receivable_change": -9.960798,
+    "cash_after": 96692.807111,
+    "shares_after": 4.996969,
+    "receivable_after": 0.0,
+    "detail": "paid 2026-01-30",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 5,
+    "date": "2026-03-20",
+    "event": "dividend declared (receivable)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 0.0,
+    "receivable_change": 8.979548,
+    "cash_after": 96692.807111,
+    "shares_after": 4.996969,
+    "receivable_after": 8.979548,
+    "detail": "4.99697 shares x 1.7970 ex 2026-03-20, paid 2026-04-30",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 6,
+    "date": "2026-04-30",
+    "event": "dividend paid (receivable settled)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 8.979548,
+    "receivable_change": -8.979548,
+    "cash_after": 96701.78666,
+    "shares_after": 4.996969,
+    "receivable_after": 0.0,
+    "detail": "paid 2026-04-30",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 7,
+    "date": "2026-06-18",
+    "event": "dividend declared (receivable)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 0.0,
+    "receivable_change": 9.51181,
+    "cash_after": 96701.78666,
+    "shares_after": 4.996969,
+    "receivable_after": 9.51181,
+    "detail": "4.99697 shares x 1.9035 ex 2026-06-18, paid 2026-07-31",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 8,
+    "date": "2026-07-31",
+    "event": "dividend paid (receivable settled)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 9.51181,
+    "receivable_change": -9.51181,
+    "cash_after": 96711.29847,
+    "shares_after": 4.996969,
+    "receivable_after": 0.0,
+    "detail": "paid 2026-07-31",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 9,
+    "date": "2026-09-18",
+    "event": "dividend declared (receivable)",
+    "shares_change": 0.0,
+    "price": null,
+    "cash_change": 0.0,
+    "receivable_change": 9.438445,
+    "cash_after": 96711.29847,
+    "shares_after": 4.996969,
+    "receivable_after": 9.438445,
+    "detail": "4.99697 shares x 1.8888 ex 2026-09-18, paid 2026-10-30",
+    "source": "Alpaca corporate actions"
+   },
+   {
+    "seq": 10,
+    "date": "2026-09-30",
+    "event": "sell (horizon end)",
+    "shares_change": -4.996969,
+    "price": 761.867374995,
+    "cash_change": 3807.027655,
+    "receivable_change": 0.0,
+    "cash_after": 100518.326125,
+    "shares_after": 0.0,
+    "receivable_after": 9.438445,
+    "detail": "close 762.6300 - 10 bp",
+    "source": "outcome prices 2026-09-30"
+   }
+  ],
+  "end_value": 100527.76457011784,
+  "open_receivables": [
+   {
+    "pay_date": "2026-10-30",
+    "amount": 9.438444944146
+   }
+  ],
+  "problems": [],
+  "dividends_received": 28.452156000000002,
+  "dividends_receivable_at_end": 9.438444944146,
+  "costs_usd": 7.124678340236372,
+  "reconciliation": {
+   "ok": false,
+   "cash_from_events": 100518.326124,
+   "cash_in_ledger": 100518.326125,
+   "shares_from_events": 0.0,
+   "receivable_from_events": 9.438445,
+   "running_balances_consistent": true,
+   "end_value": 100527.76457011784
+  }
+ },
+ "performance": {
+  "stock_position": {
+   "total_return": -0.17849085950141053,
+   "pnl": -592.0816400000044,
+   "max_drawdown": -0.44562324536777165,
+   "vol_annual": 0.435874341218501,
+   "days": 251
+  },
+  "spy_position": {
+   "total_return": 0.15910163350142748,
+   "pnl": 527.7645701178462,
+   "max_drawdown": -0.08849389636619975,
+   "vol_annual": 0.12941989144716615,
+   "days": 251
+  },
+  "account_with_position": {
+   "total_return": -0.005920816400000084,
+   "pnl": -592.081640000004,
+   "max_drawdown": -0.021560257515756298,
+   "vol_annual": 0.016646002867678804,
+   "days": 251
+  },
+  "cash_baseline": {
+   "total_return": 0.0,
+   "pnl": 0.0,
+   "note": "cash earns 0 by the pre-registered rule"
+  },
+  "stock_minus_spy": -0.337592493002838,
+  "stock_without_stop": {
+   "total_return": -0.7811156084337654,
+   "pnl": -2591.0806400000006,
+   "max_drawdown": -0.8579449747332961,
+   "vol_annual": 1.0034980971479244,
+   "days": 251
+  }
+ },
+ "cio_63_session_checkpoint": {
+  "date": "2025-12-30",
+  "stock_total_return": -0.6024999999999999,
+  "spy_total_return": 0.03428831338948046,
+  "difference": -0.6367883133894804,
+  "verdict": "not costly"
+ },
+ "data_checks": {
+  "SMR": {
+   "dividends": [],
+   "splits_after_decision": [],
+   "mergers": [],
+   "crosscheck": {
+    "yahoo_vs_alpaca_raw": {
+     "days_compared": 304,
+     "median_abs_diff": 2.2196908422422723e-08,
+     "p99_abs_diff": 4.9020642434172146e-08,
+     "max_abs_diff": 5.707776473684589e-08,
+     "worst_day": "2026-10-06",
+     "days_over_0_5pct": 0,
+     "yahoo_days": 304,
+     "alpaca_days": 304,
+     "note": "Alpaca SIP as-traded closes vs the frozen Yahoo closes; Alpaca prices themselves are not saved (exchange data)"
+    },
+    "later_split_check": {
+     "factor": 1.0,
+     "raw_ratio": 1.0000000160731628,
+     "on": "2026-12-04",
+     "why": "matched a split ratio"
+    },
+    "alpaca_last_bar": "2026-12-04"
+   }
+  },
+  "SPY": {
+   "dividends": [
+    {
+     "ex_date": "2025-12-19",
+     "pay_date": "2026-01-30",
+     "amount": 1.993368,
+     "source": "Alpaca corporate actions",
+     "yahoo_amount": 1.993,
+     "agree": true
+    },
+    {
+     "ex_date": "2026-03-20",
+     "pay_date": "2026-04-30",
+     "amount": 1.796999,
+     "source": "Alpaca corporate actions",
+     "yahoo_amount": 1.797,
+     "agree": true
+    },
+    {
+     "ex_date": "2026-06-18",
+     "pay_date": "2026-07-31",
+     "amount": 1.903516,
+     "source": "Alpaca corporate actions",
+     "yahoo_amount": 1.904,
+     "agree": true
+    },
+    {
+     "ex_date": "2026-09-18",
+     "pay_date": "2026-10-30",
+     "amount": 1.888834,
+     "source": "Alpaca corporate actions",
+     "yahoo_amount": 1.889,
+     "agree": true
+    }
+   ],
+   "splits_after_decision": [],
+   "mergers": [],
+   "crosscheck": {
+    "yahoo_vs_alpaca_raw": {
+     "days_compared": 304,
+     "median_abs_diff": 2.25557877930882e-08,
+     "p99_abs_diff": 4.3790076675875866e-08,
+     "max_abs_diff": 4.6358015426406496e-08,
+     "worst_day": "2026-03-30",
+     "days_over_0_5pct": 0,
+     "yahoo_days": 304,
+     "alpaca_days": 304,
+     "note": "Alpaca SIP as-traded closes vs the frozen Yahoo closes; Alpaca prices themselves are not saved (exchange data)"
+    },
+    "later_split_check": {
+     "factor": 1.0,
+     "raw_ratio": 0.9999999765275199,
+     "on": "2026-12-04",
+     "why": "matched a split ratio"
+    },
+    "alpaca_last_bar": "2026-12-04"
+   }
+  }
+ }
+}
