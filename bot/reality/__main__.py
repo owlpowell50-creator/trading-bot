@@ -83,7 +83,13 @@ def main(argv=None) -> int:
         from . import fetch as F
         print(json.dumps({"accounts": F.accounts(), "calendar": F.calendar(), "corporate_actions": F.corporate_actions()}, default=str)[:3000])
         _print_accounting(accounting())
+        from . import events as E
         from . import notes as N
+        from . import control as C
+        cal = E.catalyst_calendar()
+        F._write("catalysts.json", cal)
+        F._write("catalyst_notice.json", E.bots_notice(cal))
+        N.CONTROL.write_text(C.control_center(), encoding="utf-8")
         N.command_center(N.load_checkpoint())
         return 0
     if c == "fetch":
@@ -200,8 +206,14 @@ def main(argv=None) -> int:
         return 1 if hits else 0
     if c == "notes":
         from . import notes as N
+        from . import control as C
+        N.CONTROL.write_text(C.control_center(), encoding="utf-8")
         N.command_center(N.load_checkpoint())
         print("notes written")
+        return 0
+    from . import control as C
+    if c in C.COMMANDS:
+        print(C.COMMANDS[c](*a.args))
         return 0
     ap.error(f"unknown command {c!r}")
     return 2

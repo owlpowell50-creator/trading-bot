@@ -26,7 +26,8 @@ ASSET_CLASS = {"US": "US equity", "INTL": "international equity", "BONDS": "Trea
                "REIT": "real estate", "GOLD": "gold", "COMMOD": "commodities", "CASH": "T-bills (cash fund)"}
 SYMBOL_OF = {k: v["symbol"] for k, v in US_INSTRUMENTS.items()}
 CLASS_OF_SYMBOL = {v["symbol"]: ASSET_CLASS[k] for k, v in US_INSTRUMENTS.items()}
-CLASS_OF_SYMBOL.update({"SPY": "US equity", "QQQ": "US equity"})
+CLASS_OF_SYMBOL.update({"SPY": "US equity", "QQQ": "US equity", "COST": "US single stocks", "V": "US single stocks",
+                        "account": "broker fees (REG, CAT)"})
 
 
 def _load(p: Path, default=None):
@@ -203,8 +204,25 @@ def dividend_audit(book: L.Book, txs: list[dict], root: Path | None = None) -> d
     return {"status": "OK" if not missing else "MISSING DIVIDENDS", "checked": checked, "missing": missing}
 
 
+def annotate(account: str, txs: list[dict], root: Path | None = None) -> list[dict]:
+    """Which strategy each fill belongs to, for attribution only (the ledger keeps the broker's records as they are):
+    the long-term account trades one strategy; a day-trader fill takes the strategy of that symbol's trade that day."""
+    if account == "long-term":
+        strat = lambda t: "core@v1"
+    else:
+        live = _load((root or ROOT) / "state" / "daytrade_live.json", {}) or {}
+        m = {(t.get("symbol"), t.get("date")): t.get("strategy") for t in live.get("trades") or []}
+        strat = lambda t: m.get((t["symbol"], t["at"][:10]))
+    out = []
+    for t in txs:
+        if t["type"] == "FILL" and not (t.get("meta") or {}).get("strategy"):
+            t = {**t, "meta": {**(t.get("meta") or {}), "strategy": strat(t)}}
+        out.append(t)
+    return out
+
+
 def verify(account: str, led: L.Ledger, data: dict, added: int = 0) -> dict:
-    txs = led.transactions()
+    txs = annotate(account, led.transactions())
     book = L.Book(led.policy).apply_all(txs)
     br = data.get("broker") or {}
     rec = L.reconcile(book, {k: br.get(k) for k in ("cash", "equity", "positions", "marks")}, txs,

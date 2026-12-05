@@ -240,9 +240,10 @@ def readiness(root: Path | None = None) -> dict:
     acc = live_status("accounting", root)
     add("Accurate portfolio ledger", "MET" if acc["status"] == "OPERATIONAL" else "NOT MET", acc["why"])
     jobs = ((_load(root / "state" / "fb46" / "health.json", {}) or {}).get("jobs") or {}).get("jobs") or []
-    bad = [j["name"] for j in jobs if j.get("status") not in ("HEALTHY",)]
+    bad = [f"{j['name']} ({j.get('last_run')})" for j in jobs if j.get("status") == "FAILED"]
+    idle = [j["name"] for j in jobs if j.get("status") in ("NOT CONFIGURED", "UNKNOWN")]
     add("Persistent scheduler", "MET" if jobs and not bad else "NOT MET",
-        f"{len(jobs)} GitHub workflows tracked by FB46 health; not healthy: {bad or 'none'}")
+        f"{len(jobs)} GitHub workflows tracked by FB46 health; failed: {bad or 'none'}; not run on main yet: {len(idle)}")
     chains = []
     for p in list((root / "state" / "learn").glob("*.jsonl")) + list((root / "state" / "reality").glob("*.jsonl")):
         try:

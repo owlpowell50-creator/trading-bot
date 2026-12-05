@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-05T16:11:10Z",
+ "checked_at": "2026-12-05T16:27:52Z",
  "accounts": {
   "long-term": {
    "transactions": 10,
@@ -241,10 +241,10 @@
      "commodities": -656.923009279998,
      "T-bills (cash fund)": 19.3187811192489,
      "real estate": 695.4120329318021,
-     "unclassified": -1.55
+     "broker fees (REG, CAT)": -1.55
     },
     "by_strategy": {
-     "unattributed": -2149.3956349175733
+     "core@v1": -2149.3956349175733
     },
     "fees": 1.55,
     "dividends": 5746.87,
@@ -324,7 +324,7 @@
     },
     "by_asset_class": {
      "US equity": -1955.1174999999794,
-     "unclassified": 254.24000000000956
+     "US single stocks": 254.24000000000956
     },
     "by_strategy": {
      "ORB": -1955.1174999999791,
@@ -403,10 +403,12 @@
     },
     "by_asset_class": {
      "US equity": -1955.11,
-     "unclassified": 236.46999999998957
+     "US single stocks": 254.23999999998955,
+     "broker fees (REG, CAT)": -17.769999999999996
     },
     "by_strategy": {
-     "unattributed": -1700.8700000000108
+     "ORB": -1955.1100000000001,
+     "Skill pack": 254.23999999998955
     },
     "fees": 17.769999999999996,
     "dividends": 0,

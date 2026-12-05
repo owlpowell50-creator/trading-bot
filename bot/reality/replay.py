@@ -317,7 +317,10 @@ def run_day_trades(api, cal: dict, fetch_bars, root: Path | None = None) -> dict
         ideal = idealized_trade(side, qty, float(ref), stop, target, after) if (stop and qty and ref and after) else None
         actual = {"entry": rt["entry"], "exit": rt["exit"], "pnl": rt["pnl"], "exit_time": rt["exit_time"]} if rt else None
         cf = counterfactuals(dec, real, sip, cal, rp) if real.get("filled") else {}
-        rows.append({"decision": dec["id"], "strategy": dec["version"], "symbol": sym, "side": dec["side"], "qty": qty,
+        rows.append({"plan_recorded": (dec.get("planned") or {}).get("stop") is not None,
+                     "planned_risk": (dec.get("planned") or {}).get("risk_usd"),
+                     "catalyst_day": bool(catalyst_day(cal, day, sym)),
+                     "decision": dec["id"], "strategy": dec["version"], "symbol": sym, "side": dec["side"], "qty": qty,
                      "decided_at": dec["decision_ts"], "decision_time_quality": dec.get("decision_ts_quality"),
                      "replay": rp, "same_decision": same, "idealized": ideal, "realistic": real, "actual": actual,
                      "counterfactuals": cf, "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"})
@@ -325,23 +328,63 @@ def run_day_trades(api, cal: dict, fetch_bars, root: Path | None = None) -> dict
             "data": "Alpaca 5-minute bars: IEX feed for the replay (what the bot read), SIP for execution and volume; prices not saved"}
 
 
-def summarize(res: dict) -> dict:
-    rows = res["rows"]
-    tot = lambda k: sum((r.get(k) or {}).get("pnl") or 0.0 for r in rows if r.get(k))
-    n_same = sum(1 for r in rows if r["same_decision"]["same"])
-    leaks = sum(1 for r in rows if not r["replay"]["leak_check"]["ok"])
-    cf = {}
+def dedupe(rows: list[dict]) -> tuple[list[dict], list[str]]:
+    """The learning journal holds some trades twice (the skill trader's own log and the trade backfill): one decision
+    per symbol, side and decision time; the duplicates are named."""
+    seen, out, dup = {}, [], []
     for r in rows:
-        for k, v in r["counterfactuals"].items():
-            cf.setdefault(k, 0.0)
-            cf[k] += v["pnl"]
-    both = [r for r in rows if r.get("idealized") and r.get("realistic", {}).get("filled") and r.get("actual")]
-    return {"decisions": len(rows), "replayed_same_as_original": n_same, "leaks": leaks,
-            "pnl_idealized": tot("idealized"), "pnl_realistic": sum(r["realistic"]["pnl"] for r in rows if r["realistic"].get("filled")),
-            "pnl_actual": tot("actual"), "compared_trades": len(both),
-            "on_compared_trades": {"idealized": sum(r["idealized"]["pnl"] for r in both), "realistic": sum(r["realistic"]["pnl"] for r in both),
-                                   "actual": sum(r["actual"]["pnl"] for r in both)},
-            "counterfactual_totals": cf, "ambiguous_bars": sum(1 for r in rows if r.get("realistic", {}).get("ambiguous"))}
+        k = (r["symbol"], r["side"], r["decided_at"])
+        if k in seen:
+            dup.append(f"{r['decision']} duplicates {seen[k]}")
+            continue
+        seen[k] = r["decision"]
+        out.append(r)
+    return out, dup
+
+
+def summarize(res: dict) -> dict:
+    """Totals that keep like with like. Execution is compared only on trades whose stop and target were RECORDED at
+    the decision (30 Nov onwards); counterfactuals are measured against the ACTUAL broker result of every trade, and
+    all of them are in-sample and inconclusive."""
+    rows, dup = dedupe(res["rows"])
+    clean = [r for r in rows if (r.get("planned_recorded") if "planned_recorded" in r else True) and r.get("idealized")
+             and r["realistic"].get("filled") and r.get("actual") and r.get("plan_recorded")]
+    tot = lambda rs, k: round(sum(r[k]["pnl"] for r in rs), 2)
+    act = [r for r in rows if r.get("actual")]
+    cf = {k: 0.0 for k in COUNTERFACTUALS}
+    unknown = {k: 0 for k in COUNTERFACTUALS}
+    for r in act:
+        a = r["actual"]["pnl"]
+        c = r.get("counterfactuals") or {}
+        cf["CF1 half size"] += a / 2
+        cf["CF2 stay in cash"] += 0.0
+        risk = r.get("planned_risk")
+        cf["CF3 original $500 risk rule"] += a if not risk or risk <= 500 else a * 500 / risk
+        if "CF4 catalyst restriction" in c:
+            cf["CF4 catalyst restriction"] += 0.0 if c["CF4 catalyst restriction"]["skipped"] else a
+        else:
+            unknown["CF4 catalyst restriction"] += 1
+            cf["CF4 catalyst restriction"] += 0.0 if r.get("catalyst_day") else a
+        if "CF5 liquidity filter" in c:
+            cf["CF5 liquidity filter"] += 0.0 if c["CF5 liquidity filter"]["skipped"] else a
+        else:
+            unknown["CF5 liquidity filter"] += 1
+            cf["CF5 liquidity filter"] += a
+        res_ = (r["replay"].get("result") or {})
+        takes = "side" in res_ and res_["side"] == ("buy" if r["side"] == "LONG" else "sell")
+        cf["CF6 current rule"] += a if takes else 0.0
+    return {"decisions_in_journal": len(res["rows"]), "duplicates_in_journal": dup, "decisions": len(rows),
+            "replayed_same_as_original": sum(1 for r in rows if r["same_decision"]["same"]),
+            "same_side_stop_target": sum(1 for r in rows if r["same_decision"]["same"] or
+                                         all(d.startswith("qty") for d in r["same_decision"].get("differences") or ["x"])),
+            "leaks": sum(1 for r in rows if not r["replay"]["leak_check"]["ok"]),
+            "execution_compared_on": [r["decision"] for r in clean], "compared_trades": len(clean),
+            "on_compared_trades": {"idealized": tot(clean, "idealized"), "realistic": tot(clean, "realistic"), "actual": tot(clean, "actual")},
+            "ambiguous_bars": sum(1 for r in clean if r["realistic"].get("ambiguous")),
+            "actual_total": round(sum(r["actual"]["pnl"] for r in act), 2), "with_actual": len(act),
+            "counterfactual_totals_vs_actual": {k: round(v, 2) for k, v in cf.items()}, "counterfactual_unknowns": unknown,
+            "status": "INCONCLUSIVE: in-sample, 2-3 weeks of trades; the 20-day trend filter in today's rule was adopted on 27 Nov AFTER "
+                      "the 17-25 Nov trades, so CF6 cannot validate it; any of these is a hypothesis to pre-register and test on new days"}
 
 
 def record(res: dict, path: Path | None = None) -> int:
