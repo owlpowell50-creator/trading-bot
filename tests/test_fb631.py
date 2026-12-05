@@ -490,6 +490,25 @@ class Shares(unittest.TestCase):
         self.assertIsNone(SH.reconcile(cls, "SMR", 10.0, date(2026, 6, 30))["market_cap"])
         self.assertEqual(SH.reconcile([], "SMR", 10.0, date(2025, 9, 30))["status"], "UNRESOLVED")
 
+    def test_a_subsidiary_co_registrant_is_not_the_parent(self):
+        from tools.fb631 import shares as SH
+        xml = (b'<xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:dei="http://xbrl.sec.gov/dei/2023" xmlns:xbrldi="http://xbrl.org/2006/xbrldi">'
+               b'<context id="p"><entity></entity><period><instant>2025-07-30</instant></period></context>'
+               b'<context id="s"><entity><segment><xbrldi:explicitMember dimension="dei:LegalEntityAxis">x:SubMember</xbrldi:explicitMember>'
+               b'</segment></entity><period><instant>2025-07-30</instant></period></context>'
+               b'<dei:EntityCommonStockSharesOutstanding contextRef="p">230,000,000</dei:EntityCommonStockSharesOutstanding>'
+               b'<dei:EntityCommonStockSharesOutstanding contextRef="s">1</dei:EntityCommonStockSharesOutstanding></xbrl>')
+        r = SH.reconcile(SH.classes(SH.parse_instance(xml)), "EVRG", 60.0, date(2025, 9, 30))
+        self.assertEqual(r["shares_used"], 230e6)
+
+    def test_the_registered_class_gets_the_symbol_by_its_title(self):
+        from tools.fb631 import shares as SH
+        xml = self.XML.replace(b'<dei:TradingSymbol contextRef="a">SMR</dei:TradingSymbol>',
+                               b'<context id="p"><entity></entity><period><instant>2025-08-01</instant></period></context>'
+                               b'<dei:TradingSymbol contextRef="p">SMR</dei:TradingSymbol><dei:Security12bTitle contextRef="p">Class A Common Stock</dei:Security12bTitle>')
+        r = SH.reconcile(SH.classes(SH.parse_instance(xml)), "SMR", 10.0, date(2025, 9, 30))
+        self.assertEqual((r["status"], r["market_cap"]), ("RECONCILED", 1.2e9))
+
     def test_two_classes_without_symbols_are_unresolved(self):
         from tools.fb631 import shares as SH
         cls = [{"class": "A", "shares": 1e6, "as_of": "2025-08-01", "trading_symbol": None}, {"class": "B", "shares": 2e6, "as_of": "2025-08-01", "trading_symbol": None}]

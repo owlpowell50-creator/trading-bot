@@ -367,7 +367,54 @@ def outcome_all() -> int:
                                           "files": {p.name: sha_file(p) for p in sorted(tmp.iterdir()) if p.is_file()}})
         os.replace(tmp, case / "outcome")
         log(f"{cid}: outcome {got}")
+    for cid in case_ids():
+        p = CASES / cid / "results" / "shares_recheck.json"
+        if not p.exists():
+            write_json(p, shares_recheck(cid))
     return 0
+
+
+def shares_recheck(cid: str) -> dict:
+    """Shares by class again with tools/fb631/shares.py version 2 (subsidiary co-registrants left out, the single
+    registered security matched to its class). The frozen snapshot's shares.json is not changed: this is a derived
+    correction, written to results/, and shares never enter a decision."""
+    from tools.fb63 import fetch as FX
+    from tools.fb631 import shares as SH
+    case = CASES / cid
+    snap = case / "snapshot"
+    idn = read_json(snap / "identity.json")
+    cik, sym = idn["cik"], idn["symbol_at_decision"]
+    d = read_json(snap / "MANIFEST.json")["decision_day"]
+    fl = read_json(snap / "sec_filings.json")["filings"]
+    per = [f for f in fl if f.get("form") in ("10-Q", "10-K", "10-K/A", "10-Q/A")]
+    if not per:
+        return {"status": "UNRESOLVED", "why": "no periodic filing before the decision"}
+    f = per[-1]
+    accn = f["accessionNumber"]
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"
+    ua = os.environ.get("SEC_USER_AGENT") or "TradingBotResearch research@example.org"
+    last = None
+    for attempt in range(3):
+        try:
+            idx = FX.sec_json(base + "index.json")
+            name = SH.instance_name((idx.get("directory") or {}).get("item") or [])
+            if not name:
+                return {"status": "UNRESOLVED", "why": f"no XBRL instance in {base}"}
+            time.sleep(0.3)
+            st_, xml = http_bytes(base + name, ua)
+            close = read_csv(snap / f"prices_{sym}.csv")[-1]["close"]
+            with gzip.open(snap / "sec_companyfacts.json.gz", "rt") as fh:
+                cf = json.load(fh)
+            so = [v for v in ((cf.get("facts") or {}).get("dei") or {}).get("EntityCommonStockSharesOutstanding", {}).get("units", {}).get("shares", [])
+                  if v.get("accn") == accn]
+            r = SH.reconcile(SH.classes(SH.parse_instance(xml)), sym, close, date.fromisoformat(d), companyfacts_value=so[0]["val"] if so else None,
+                             source=f"{f['form']} accepted {f['acceptanceDateTime']}: {base}{name}")
+            r["recheck"] = "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+            return r
+        except Exception as e:  # noqa: BLE001
+            last = f"{type(e).__name__}: {str(e)[:120]}"
+            time.sleep(5 * (attempt + 1))
+    return {"status": "UNRESOLVED", "why": last}
 
 
 # ------------------------------------------------------------------------------------------------ simulate

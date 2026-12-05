@@ -22,8 +22,9 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from typing import List, Optional
 
-VERSION = "fb631-shares-1"
+VERSION = "fb631-shares-2"
 CLASS_AXIS = ("StatementClassOfStockAxis",)
+ENTITY_AXIS = ("LegalEntityAxis",)   # a combined filing (a utility and its subsidiaries): subsidiaries' cover facts are not the parent's
 
 
 def instance_name(index_items: List[dict]) -> Optional[str]:
@@ -76,9 +77,21 @@ def _class(members: list) -> str:
     return m[0] if m else "(no class axis)"
 
 
+def _norm(member: str) -> str:
+    """CommonClassAMember -> 'class a' (for matching a registered security's title)."""
+    m = re.search(r"Class([A-Z])", member or "")
+    return f"class {m.group(1).lower()}" if m else ""
+
+
 def classes(parsed: dict) -> List[dict]:
+    """Shares per class for the parent registrant. Facts tagged with a legal-entity member belong to a co-registrant
+    subsidiary and are left out (version 1 took them: Evergy's cover page showed '1 share', a subsidiary's count).
+    When the registration table names one security without a class member (for example 'Class A Common Stock') and
+    a class member matches that title, the trading symbol is attached to that class."""
     out = {}
     for f in parsed["facts"]:
+        if any(d in ENTITY_AXIS for d, _ in f["members"]):
+            continue
         k = _class(f["members"])
         row = out.setdefault(k, {"class": k, "shares": None, "as_of": None, "trading_symbol": None, "title": None, "exchange": None})
         if f["concept"] == "EntityCommonStockSharesOutstanding":
@@ -93,6 +106,13 @@ def classes(parsed: dict) -> List[dict]:
             row["title"] = f["value"]
         elif f["concept"] == "SecurityExchangeName":
             row["exchange"] = f["value"]
+    bare = out.get("(no class axis)")
+    if bare and bare["trading_symbol"] and not bare["shares"]:
+        match = [r for k, r in out.items() if k != "(no class axis)" and r["shares"] and _norm(k) and _norm(k) in (bare["title"] or "").lower()]
+        if len(match) == 1 and not match[0]["trading_symbol"]:
+            match[0]["trading_symbol"], match[0]["title"], match[0]["exchange"] = bare["trading_symbol"], bare["title"], bare["exchange"]
+            match[0]["symbol_basis"] = "the registration table's only security, matched to this class by its title"
+            del out["(no class axis)"]
     return sorted(out.values(), key=lambda r: r["class"])
 
 
