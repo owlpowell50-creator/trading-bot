@@ -1,0 +1,1297 @@
+{
+ "case": "FB631-2025-03-31-S2",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2025-03-31T20:30:00+00:00",
+ "computed_at": "2026-12-05T19:22:40+00:00",
+ "company": {
+  "symbol": "BLDR",
+  "cik": 1316835,
+  "name": "Builders FirstSource, Inc.",
+  "sic": "5211"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "REJECTED",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "REJECTED",
+  "why": "two or more independent lines are negative (fundamental, technical)",
+  "stances": {
+   "fundamental": "NEGATIVE",
+   "technical": "NEGATIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "BLDR: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2025-03-31 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 26, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 487.24 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 487.24 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.50 USD at 10 bp a side vs planned risk 487.24"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2025: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "BLDR",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 1,872,692,000 vs net income 1,077,898,000 (ratio 1.74)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -7.5%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares -7.8% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA 1.64",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 1.77",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2024-12-31 (90 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2024-09-30 (182 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies -11.4% a year of free-cash-flow growth for 5 years vs -5.0% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "BLDR traded on 2025-03-31 (True); SEC CIK 1316835 'Builders FirstSource, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 4776 cio-631 backtest trades closed before 2025-03-31 in 95 formation months (2017-03..2025-02): mean excess over SPY -2.99% per trade, t = -3.14, halves -1.34% / -4.61%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2025-05-06 (36 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 37% a year: a 3-day 1-sigma move is 4.1% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2025-05-06",
+   "days_after_decision": 36,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2025-02-20",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2025-03-31",
+    "latest_10q": "2025-05-15",
+    "latest_10k": "2025-06-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "BLDR traded on 2025-03-31 (True); SEC CIK 1316835 'Builders FirstSource, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 124.940002,
+   "shares_outstanding": 113621373.0,
+   "shares_as_of": "2025-02-14",
+   "market_cap": 14195854569.862747,
+   "enterprise_value": 17742873569.862747,
+   "net_cash": -3547019000.0,
+   "pe_ttm": 13.169942397019707,
+   "ev_to_ebitda": 8.225039180755017,
+   "ev_to_sales_ttm": 1.0818500792453511,
+   "fcf_yield": 0.15454603237888848,
+   "earnings_yield": 0.07593047637218939,
+   "assumptions": {
+    "discount_rate": 0.0927,
+    "built_as": "10-year Treasury 4.27% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 2193913000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": -0.062338749430187024,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.07,
+     "terminal_growth": 0.015,
+     "value_per_share": 142.50803091609237,
+     "vs_price": 0.1406117227058501
+    },
+    "base": {
+     "growth_5y": -0.05,
+     "terminal_growth": 0.025,
+     "value_per_share": 178.6903607286442,
+     "vs_price": 0.43020936344025507
+    },
+    "bull": {
+     "growth_5y": 0.0,
+     "terminal_growth": 0.03,
+     "value_per_share": 246.985927560993,
+     "vs_price": 0.9768362702682922
+    },
+    "implied_growth_5y": -0.11408337160205523,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "revenue growth +132.4%, +14.2%, -24.8%, -4.1% (fiscal years to 2024-12-31, filed 2025-02-20)",
+     "net margin 3.66%, 8.67%, 12.10%, 9.01%, 6.57%",
+     "operating cash flow / net income 0.83, 1.01, 1.31, 1.50, 1.74",
+     "free cash flow latest 1.49 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      1.3243543484808864,
+      0.14238375908622247,
+      -0.24768918709494825,
+      -0.04075712406557053
+     ],
+     "net_margin": [
+      0.03663297298219369,
+      0.0867310992901527,
+      0.12097678569495642,
+      0.0901050046995642,
+      0.06572351609939507
+     ],
+     "cash_conversion": [
+      0.8294619135859563,
+      1.0105093496293067,
+      1.3091116543468702,
+      1.4974291732524967,
+      1.7373554826152382
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "weekly trend bearish, daily trend bearish (weekly bearish / daily bearish)",
+     "weekly trend: bearish - SMA30 (weekly): close 124.51 vs 163.7437, slope -3.177%; lower highs and lower lows",
+     "daily trend: bearish - SMA50 (daily): close 124.94 vs 144.9636, slope -2.699%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 35.759 falling; MACD histogram (12, 26, 9) 0.577 falling; Rate of change 21 -0.101 falling",
+     "volume: neutral - up-day share 0.484, 20/50-day volume steady, relative volume 1.21",
+     "location vs support / resistance: bearish - resistance zone 126.7384-128.1616 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.038 of price, percentile 0.587 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEGATIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 1: 2025-02-20 2.02 results, 5.02 director or officer change, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2023-11-01 (period 2023-09-30), 10-K accepted 2024-02-22 (period 2023-12-31), 10-Q accepted 2024-05-07 (period 2024-03-31), 10-Q accepted 2024-08-06 (period 2024-06-30), 10-Q accepted 2024-11-05 (period 2024-09-30), 10-K accepted 2025-02-20 (period 2024-12-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2025-02-20T12:00:32.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0000950170-25-023731"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000950170-23-057261",
+      "filingDate": "2023-11-01",
+      "reportDate": "2023-09-30",
+      "acceptanceDateTime": "2023-11-01T16:45:29.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20230930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-018584",
+      "filingDate": "2024-02-22",
+      "reportDate": "2023-12-31",
+      "acceptanceDateTime": "2024-02-22T18:08:58.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "bldr-20231231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-054249",
+      "filingDate": "2024-05-07",
+      "reportDate": "2024-03-31",
+      "acceptanceDateTime": "2024-05-07T17:27:26.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20240331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-091788",
+      "filingDate": "2024-08-06",
+      "reportDate": "2024-06-30",
+      "acceptanceDateTime": "2024-08-06T20:08:52.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20240630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-121436",
+      "filingDate": "2024-11-05",
+      "reportDate": "2024-09-30",
+      "acceptanceDateTime": "2024-11-05T21:02:16.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20240930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-25-023953",
+      "filingDate": "2025-02-20",
+      "reportDate": "2024-12-31",
+      "acceptanceDateTime": "2025-02-20T18:46:21.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "bldr-20241231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 4776 cio-631 backtest trades closed before 2025-03-31 in 95 formation months (2017-03..2025-02): mean excess over SPY -2.99% per trade, t = -3.14, halves -1.34% / -4.61%",
+    "evidence": [
+     "4776 cio-631 backtest trades closed before 2025-03-31 in 95 formation months (2017-03..2025-02): mean excess over SPY -2.99% per trade, t = -3.14, halves -1.34% / -4.61%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.34"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2025-03-31T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2020-12-31",
+     "filed": "2023-02-28",
+     "revenue": 8558874000.0,
+     "net_income": 313537000.0,
+     "ocf": 260067000.0,
+     "gross_profit": 2222584000.0,
+     "capex": 112082000.0
+    },
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2024-02-22",
+     "revenue": 19893856000.0,
+     "net_income": 1725416000.0,
+     "ocf": 1743549000.0,
+     "gross_profit": 5850956000.0,
+     "capex": 227891000.0
+    },
+    {
+     "fiscal_year_end": "2022-12-31",
+     "filed": "2025-02-20",
+     "revenue": 22726418000.0,
+     "net_income": 2749369000.0,
+     "ocf": 3599231000.0,
+     "gross_profit": 7744379000.0,
+     "capex": 340152000.0
+    },
+    {
+     "fiscal_year_end": "2023-12-31",
+     "filed": "2025-02-20",
+     "revenue": 17097330000.0,
+     "net_income": 1540555000.0,
+     "ocf": 2306872000.0,
+     "gross_profit": 6012334000.0,
+     "capex": 476335000.0
+    },
+    {
+     "fiscal_year_end": "2024-12-31",
+     "filed": "2025-02-20",
+     "revenue": 16400492000.0,
+     "net_income": 1077898000.0,
+     "ocf": 1872692000.0,
+     "gross_profit": 5383044000.0,
+     "capex": 380569000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 8558874000.0,
+      "accession": "0000950170-23-004939",
+      "form": "10-K",
+      "available_at": "2023-02-28T17:25:11Z",
+      "revision": 3,
+      "first_reported": 8558874000,
+      "class": "registrant",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "gross_profit": {
+      "value": 2222584000.0,
+      "accession": "0000950170-23-004939",
+      "form": "10-K",
+      "available_at": "2023-02-28T17:25:11Z",
+      "revision": 3,
+      "first_reported": 2222584000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 313537000.0,
+      "accession": "0000950170-23-004939",
+      "form": "10-K",
+      "available_at": "2023-02-28T17:25:11Z",
+      "revision": 3,
+      "first_reported": 313537000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 260067000.0,
+      "accession": "0000950170-23-004939",
+      "form": "10-K",
+      "available_at": "2023-02-28T17:25:11Z",
+      "revision": 3,
+      "first_reported": 260067000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 112082000.0,
+      "accession": "0000950170-23-004939",
+      "form": "10-K",
+      "available_at": "2023-02-28T17:25:11Z",
+      "revision": 3,
+      "first_reported": 112082000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 19893856000.0,
+      "accession": "0000950170-24-018584",
+      "form": "10-K",
+      "available_at": "2024-02-22T18:09:58Z",
+      "revision": 3,
+      "first_reported": 19893856000,
+      "class": "registrant",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "gross_profit": {
+      "value": 5850956000.0,
+      "accession": "0000950170-24-018584",
+      "form": "10-K",
+      "available_at": "2024-02-22T18:09:58Z",
+      "revision": 3,
+      "first_reported": 5850956000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 1725416000.0,
+      "accession": "0000950170-24-018584",
+      "form": "10-K",
+      "available_at": "2024-02-22T18:09:58Z",
+      "revision": 3,
+      "first_reported": 1725416000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 1743549000.0,
+      "accession": "0000950170-24-018584",
+      "form": "10-K",
+      "available_at": "2024-02-22T18:09:58Z",
+      "revision": 3,
+      "first_reported": 1743549000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 227891000.0,
+      "accession": "0000950170-24-018584",
+      "form": "10-K",
+      "available_at": "2024-02-22T18:09:58Z",
+      "revision": 3,
+      "first_reported": 227891000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 22726418000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 3,
+      "first_reported": 22726418000,
+      "class": "registrant",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "gross_profit": {
+      "value": 7744379000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 3,
+      "first_reported": 7744379000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 2749369000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 3,
+      "first_reported": 2749369000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 3599231000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 3,
+      "first_reported": 3599231000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 340152000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 3,
+      "first_reported": 340152000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 17097330000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 2,
+      "first_reported": 17097330000,
+      "class": "registrant",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "gross_profit": {
+      "value": 6012334000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 2,
+      "first_reported": 6012334000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 1540555000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 2,
+      "first_reported": 1540555000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 2306872000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 2,
+      "first_reported": 2306872000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 476335000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 2,
+      "first_reported": 476335000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 16400492000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 1,
+      "first_reported": 16400492000,
+      "class": "registrant",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "gross_profit": {
+      "value": 5383044000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 1,
+      "first_reported": 5383044000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 1077898000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 1,
+      "first_reported": 1077898000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 1872692000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 1,
+      "first_reported": 1872692000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 380569000.0,
+      "accession": "0000950170-25-023953",
+      "form": "10-K",
+      "available_at": "2025-02-20T18:47:21Z",
+      "revision": 1,
+      "first_reported": 380569000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2025-03-31T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [
+     "23 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 25
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2025-03-31T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "BLDR",
+   "side": "buy",
+   "qty": 26,
+   "price": 124.940002,
+   "stop": 106.2,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2025-04-01T13:30:00+00:00",
+   "data_as_of": "2025-03-31",
+   "notional": 3248.4400520000004,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "REJECTED",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "REJECTED",
+  "why": "two or more independent lines are negative (fundamental, technical)",
+  "stances": {
+   "fundamental": "NEGATIVE",
+   "technical": "NEGATIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "BLDR: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2025-03-31 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 26, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 487.24 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 487.24 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.50 USD at 10 bp a side vs planned risk 487.24"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2025: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "BLDR",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 1,872,692,000 vs net income 1,077,898,000 (ratio 1.74)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -7.5%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares -7.8% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA 1.64",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 1.77",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2024-12-31 (90 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2024-09-30 (182 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies -11.4% a year of free-cash-flow growth for 5 years vs -5.0% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "BLDR traded on 2025-03-31 (True); SEC CIK 1316835 'Builders FirstSource, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2025-05-22 (52 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 37% a year: a 3-day 1-sigma move is 4.1% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2025-02-20",
+   "median_gap_days": 91,
+   "expected_around": "2025-05-22",
+   "days_after_decision": 52
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "BLDR traded on 2025-03-31 (True); SEC CIK 1316835 'Builders FirstSource, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 124.940002,
+   "shares_outstanding": 113621373.0,
+   "shares_as_of": "2025-02-14",
+   "market_cap": 14195854569.862747,
+   "enterprise_value": 17742873569.862747,
+   "net_cash": -3547019000.0,
+   "pe_ttm": 13.169942397019707,
+   "ev_to_ebitda": 8.225039180755017,
+   "ev_to_sales_ttm": 1.0818500792453511,
+   "fcf_yield": 0.15454603237888848,
+   "earnings_yield": 0.07593047637218939,
+   "assumptions": {
+    "discount_rate": 0.0927,
+    "built_as": "10-year Treasury 4.27% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 2193913000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": -0.062338749430187024,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.07,
+     "terminal_growth": 0.015,
+     "value_per_share": 142.50803091609237,
+     "vs_price": 0.1406117227058501
+    },
+    "base": {
+     "growth_5y": -0.05,
+     "terminal_growth": 0.025,
+     "value_per_share": 178.6903607286442,
+     "vs_price": 0.43020936344025507
+    },
+    "bull": {
+     "growth_5y": 0.0,
+     "terminal_growth": 0.03,
+     "value_per_share": 246.985927560993,
+     "vs_price": 0.9768362702682922
+    },
+    "implied_growth_5y": -0.11408337160205523,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "revenue growth +132.4%, +14.2%, -24.8%, -4.1% (fiscal years to 2024-12-31, filed 2025-02-20)",
+     "net margin 3.66%, 8.67%, 12.10%, 9.01%, 6.57%",
+     "operating cash flow / net income 0.83, 1.01, 1.31, 1.50, 1.74",
+     "free cash flow latest 1.49 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      1.3243543484808864,
+      0.14238375908622247,
+      -0.24768918709494825,
+      -0.04075712406557053
+     ],
+     "net_margin": [
+      0.03663297298219369,
+      0.0867310992901527,
+      0.12097678569495642,
+      0.0901050046995642,
+      0.06572351609939507
+     ],
+     "cash_conversion": [
+      0.8294619135859563,
+      1.0105093496293067,
+      1.3091116543468702,
+      1.4974291732524967,
+      1.7373554826152382
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "weekly trend bearish, daily trend bearish (weekly bearish / daily bearish)",
+     "weekly trend: bearish - SMA30 (weekly): close 124.51 vs 163.7437, slope -3.177%; lower highs and lower lows",
+     "daily trend: bearish - SMA50 (daily): close 124.94 vs 144.9636, slope -2.699%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 35.759 falling; MACD histogram (12, 26, 9) 0.577 falling; Rate of change 21 -0.101 falling",
+     "volume: neutral - up-day share 0.484, 20/50-day volume steady, relative volume 1.21",
+     "location vs support / resistance: bearish - resistance zone 126.7384-128.1616 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.038 of price, percentile 0.587 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEGATIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 1: 2025-02-20 2.02 results, 5.02 director or officer change, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2023-11-01 (period 2023-09-30), 10-K accepted 2024-02-22 (period 2023-12-31), 10-Q accepted 2024-05-07 (period 2024-03-31), 10-Q accepted 2024-08-06 (period 2024-06-30), 10-Q accepted 2024-11-05 (period 2024-09-30), 10-K accepted 2025-02-20 (period 2024-12-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2025-02-20T12:00:32.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0000950170-25-023731"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000950170-23-057261",
+      "filingDate": "2023-11-01",
+      "reportDate": "2023-09-30",
+      "acceptanceDateTime": "2023-11-01T16:45:29.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20230930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-018584",
+      "filingDate": "2024-02-22",
+      "reportDate": "2023-12-31",
+      "acceptanceDateTime": "2024-02-22T18:08:58.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "bldr-20231231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-054249",
+      "filingDate": "2024-05-07",
+      "reportDate": "2024-03-31",
+      "acceptanceDateTime": "2024-05-07T17:27:26.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20240331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-091788",
+      "filingDate": "2024-08-06",
+      "reportDate": "2024-06-30",
+      "acceptanceDateTime": "2024-08-06T20:08:52.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20240630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-24-121436",
+      "filingDate": "2024-11-05",
+      "reportDate": "2024-09-30",
+      "acceptanceDateTime": "2024-11-05T21:02:16.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "bldr-20240930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000950170-25-023953",
+      "filingDate": "2025-02-20",
+      "reportDate": "2024-12-31",
+      "acceptanceDateTime": "2025-02-20T18:46:21.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "bldr-20241231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.34"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2025-03-30",
+   "years": [
+    {
+     "fiscal_year_end": "2020-12-31",
+     "filed": "2021-02-26",
+     "revenue": 8558874000.0,
+     "net_income": 313537000.0,
+     "ocf": 260067000.0,
+     "gross_profit": 2222584000.0,
+     "capex": 112082000.0
+    },
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2022-03-01",
+     "revenue": 19893856000.0,
+     "net_income": 1725416000.0,
+     "ocf": 1743549000.0,
+     "gross_profit": 5850956000.0,
+     "capex": 227891000.0
+    },
+    {
+     "fiscal_year_end": "2022-12-31",
+     "filed": "2023-02-28",
+     "revenue": 22726418000.0,
+     "net_income": 2749369000.0,
+     "ocf": 3599231000.0,
+     "gross_profit": 7744379000.0,
+     "capex": 340152000.0
+    },
+    {
+     "fiscal_year_end": "2023-12-31",
+     "filed": "2024-02-22",
+     "revenue": 17097330000.0,
+     "net_income": 1540555000.0,
+     "ocf": 2306872000.0,
+     "gross_profit": 6012334000.0,
+     "capex": 476335000.0
+    },
+    {
+     "fiscal_year_end": "2024-12-31",
+     "filed": "2025-02-20",
+     "revenue": 16400492000.0,
+     "net_income": 1077898000.0,
+     "ocf": 1872692000.0,
+     "gross_profit": 5383044000.0,
+     "capex": 380569000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "BLDR",
+   "side": "buy",
+   "qty": 26,
+   "price": 124.940002,
+   "stop": 106.2,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2025-04-01T13:30:00+00:00",
+   "data_as_of": "2025-03-31",
+   "notional": 3248.4400520000004,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "6f760e5144f03d6cfdbf8465a1cfe2dcf7def71858592700d22bcaf7c85e6545",
+  "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

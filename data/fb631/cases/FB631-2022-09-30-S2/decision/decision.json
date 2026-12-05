@@ -1,0 +1,1313 @@
+{
+ "case": "FB631-2022-09-30-S2",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2022-09-30T20:30:00+00:00",
+ "computed_at": "2026-12-05T19:22:32+00:00",
+ "company": {
+  "symbol": "TRMB",
+  "cik": 864749,
+  "name": "TRIMBLE INC.",
+  "sic": "3829"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEGATIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [
+   {
+    "between": "fundamental vs technical",
+    "detail": "fundamentals SUPPORTIVE, price trend NEGATIVE",
+    "investigation": "the price trend and the reported business disagree; the latest annual report may be stale for the market (it covers the past year) or the market prices something not yet in the statements. Needs the next quarterly filing or an explained catalyst.",
+    "resolved": false
+   }
+  ],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "TRMB: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2022-09-30 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 61, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 496.54 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 496.54 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.62 USD at 10 bp a side vs planned risk 496.54"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2022: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "TRMB",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 750,500,000 vs net income 492,700,000 (ratio 1.52)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -3.7%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +0.8% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA 1.61",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 1.22",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2021-12-31 (273 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2022-07-01 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "the price implies 11.1% a year of free-cash-flow growth for 5 years vs 5.6% base (3-year revenue growth)",
+    "resolution": "noted: the price already assumes faster growth than the record shows"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "TRMB traded on 2022-09-30 (True); SEC CIK 864749 'TRIMBLE INC.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 3417 cio-631 backtest trades closed before 2022-09-30 in 65 formation months (2017-03..2022-08): mean excess over SPY -2.81% per trade, t = -2.74, halves +0.45% / -5.96%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2022-11-02 (33 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 34% a year: a 3-day 1-sigma move is 3.7% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2022-11-02",
+   "days_after_decision": 33,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2022-08-05",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2022-10-31",
+    "latest_10q": "2022-12-15",
+    "latest_10k": "2023-01-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "TRMB traded on 2022-09-30 (True); SEC CIK 864749 'TRIMBLE INC.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 54.27,
+   "shares_outstanding": 247657418.0,
+   "shares_as_of": "2022-08-02",
+   "market_cap": 13440368074.86,
+   "enterprise_value": 14407868074.86,
+   "net_cash": -967500000.0,
+   "pe_ttm": 25.966708027163833,
+   "ev_to_ebitda": 23.92141470174332,
+   "ev_to_sales_ttm": 3.829537271046966,
+   "fcf_yield": 0.04552454689177402,
+   "earnings_yield": 0.03851085008364933,
+   "assumptions": {
+    "discount_rate": 0.0876,
+    "built_as": "10-year Treasury 3.76% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 611866666.6666666,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.055903739196440316,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 25.74648520572927,
+     "vs_price": -0.5255853103790442
+    },
+    "base": {
+     "growth_5y": 0.055903739196440316,
+     "terminal_growth": 0.025,
+     "value_per_share": 42.29989408087718,
+     "vs_price": -0.22056579913622298
+    },
+    "bull": {
+     "growth_5y": 0.10590373919644032,
+     "terminal_growth": 0.03,
+     "value_per_share": 57.10861719333102,
+     "vs_price": 0.05230545777282147
+    },
+    "implied_growth_5y": 0.11102673157287624,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +18.3%, +4.4%, -3.6%, +16.1% (fiscal years to 2021-12-31, filed 2022-02-23)",
+     "net margin 4.47%, 9.03%, 15.72%, 12.37%, 13.46%",
+     "operating cash flow / net income 3.63, 1.72, 1.14, 1.72, 1.52",
+     "free cash flow latest 0.70 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.18344983941054216,
+      0.04447637292464868,
+      -0.036468682175281986,
+      0.1609771573604062
+     ],
+     "net_margin": [
+      0.044738333648214626,
+      0.09029374201787994,
+      0.15721578577324,
+      0.1236992385786802,
+      0.1346395583975515
+     ],
+     "cash_conversion": [
+      3.629222972972973,
+      1.721004243281471,
+      1.137468403655454,
+      1.7235188509874326,
+      1.5232392936878425
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "weekly trend bearish, daily trend bearish (weekly bearish / daily bearish)",
+     "weekly trend: bearish - SMA30 (weekly): close 54.27 vs 64.9277, slope -1.95%; higher highs, lower lows (expanding)",
+     "daily trend: bearish - SMA50 (daily): close 54.27 vs 64.3406, slope -0.947%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 30.003 falling; MACD histogram (12, 26, 9) -0.286 rising; Rate of change 21 -0.142 rising",
+     "volume: bearish - up-day share 0.218, 20/50-day volume rising, relative volume 1.23",
+     "location vs support / resistance: bearish - resistance zone 55.35-56.03 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0345 of price, percentile 0.619 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEGATIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 1: 2022-08-05 2.02 results, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2021-05-07 (period 2021-04-02), 10-Q accepted 2021-08-06 (period 2021-07-02), 10-Q accepted 2021-11-03 (period 2021-10-01), 10-K accepted 2022-02-23 (period 2021-12-31), 10-Q accepted 2022-05-05 (period 2022-04-01), 10-Q accepted 2022-08-05 (period 2022-07-01)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2022-08-05T11:07:15.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0000864749-22-000160"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000864749-21-000050",
+      "filingDate": "2021-05-07",
+      "reportDate": "2021-04-02",
+      "acceptanceDateTime": "2021-05-07T20:39:07.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20210402.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-21-000109",
+      "filingDate": "2021-08-09",
+      "reportDate": "2021-07-02",
+      "acceptanceDateTime": "2021-08-06T22:28:20.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20210702.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-21-000137",
+      "filingDate": "2021-11-04",
+      "reportDate": "2021-10-01",
+      "acceptanceDateTime": "2021-11-03T22:23:50.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20211001.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-22-000044",
+      "filingDate": "2022-02-23",
+      "reportDate": "2021-12-31",
+      "acceptanceDateTime": "2022-02-23T01:13:12.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "trmb-20211231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-22-000088",
+      "filingDate": "2022-05-05",
+      "reportDate": "2022-04-01",
+      "acceptanceDateTime": "2022-05-05T20:33:19.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20220401.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-22-000162",
+      "filingDate": "2022-08-05",
+      "reportDate": "2022-07-01",
+      "acceptanceDateTime": "2022-08-05T20:47:47.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20220701.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 3417 cio-631 backtest trades closed before 2022-09-30 in 65 formation months (2017-03..2022-08): mean excess over SPY -2.81% per trade, t = -2.74, halves +0.45% / -5.96%",
+    "evidence": [
+     "3417 cio-631 backtest trades closed before 2022-09-30 in 65 formation months (2017-03..2022-08): mean excess over SPY -2.81% per trade, t = -2.74, halves +0.45% / -5.96%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.42"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2022-09-30T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2017-12-29",
+     "filed": "2020-02-28",
+     "revenue": 2646500000.0,
+     "net_income": 118400000.0,
+     "ocf": 429700000.0,
+     "gross_profit": 1377600000.0,
+     "capex": 43700000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-28",
+     "filed": "2021-02-26",
+     "revenue": 3132000000.0,
+     "net_income": 282800000.0,
+     "ocf": 486700000.0,
+     "gross_profit": 1681000000.0,
+     "capex": 67600000.0
+    },
+    {
+     "fiscal_year_end": "2020-01-03",
+     "filed": "2022-02-23",
+     "revenue": 3271300000.0,
+     "net_income": 514300000.0,
+     "ocf": 585000000.0,
+     "gross_profit": 1780900000.0,
+     "capex": 69000000.0
+    },
+    {
+     "fiscal_year_end": "2021-01-01",
+     "filed": "2022-02-23",
+     "revenue": 3152000000.0,
+     "net_income": 389900000.0,
+     "ocf": 672000000.0,
+     "gross_profit": 1754900000.0,
+     "capex": 56800000.0
+    },
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2022-02-23",
+     "revenue": 3659400000.0,
+     "net_income": 492700000.0,
+     "ocf": 750500000.0,
+     "gross_profit": 2034700000.0,
+     "capex": 46100000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 2646500000.0,
+      "accession": "0000864749-20-000029",
+      "form": "10-K",
+      "available_at": "2020-02-28T20:47:26Z",
+      "revision": 2,
+      "first_reported": 2646500000,
+      "class": "registrant",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "gross_profit": {
+      "value": 1377600000.0,
+      "accession": "0000864749-20-000029",
+      "form": "10-K",
+      "available_at": "2020-02-28T20:47:26Z",
+      "revision": 3,
+      "first_reported": 1392600000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 118400000.0,
+      "accession": "0000864749-20-000029",
+      "form": "10-K",
+      "available_at": "2020-02-28T20:47:26Z",
+      "revision": 3,
+      "first_reported": 121100000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 429700000.0,
+      "accession": "0000864749-20-000029",
+      "form": "10-K",
+      "available_at": "2020-02-28T20:47:26Z",
+      "revision": 1,
+      "first_reported": 429700000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 43700000.0,
+      "accession": "0000864749-20-000029",
+      "form": "10-K",
+      "available_at": "2020-02-28T20:47:26Z",
+      "revision": 3,
+      "first_reported": 43700000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3132000000.0,
+      "accession": "0000864749-21-000029",
+      "form": "10-K",
+      "available_at": "2021-02-26T21:48:39Z",
+      "revision": 1,
+      "first_reported": 3132000000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 1681000000.0,
+      "accession": "0000864749-21-000029",
+      "form": "10-K",
+      "available_at": "2021-02-26T21:48:39Z",
+      "revision": 3,
+      "first_reported": 1681000000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 282800000.0,
+      "accession": "0000864749-21-000029",
+      "form": "10-K",
+      "available_at": "2021-02-26T21:48:39Z",
+      "revision": 3,
+      "first_reported": 282800000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 486700000.0,
+      "accession": "0000864749-21-000029",
+      "form": "10-K",
+      "available_at": "2021-02-26T21:48:39Z",
+      "revision": 2,
+      "first_reported": 486700000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 67600000.0,
+      "accession": "0000864749-21-000029",
+      "form": "10-K",
+      "available_at": "2021-02-26T21:48:39Z",
+      "revision": 3,
+      "first_reported": 67600000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3271300000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 2,
+      "first_reported": 3271300000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 1780900000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 3,
+      "first_reported": 1780900000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 514300000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 3,
+      "first_reported": 514300000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 585000000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 3,
+      "first_reported": 585000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 69000000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 3,
+      "first_reported": 69000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3152000000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 2,
+      "first_reported": 3152000000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 1754900000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 2,
+      "first_reported": 1754900000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 389900000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 2,
+      "first_reported": 389900000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 672000000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 2,
+      "first_reported": 672000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 56800000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 2,
+      "first_reported": 56800000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3659400000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 1,
+      "first_reported": 3659400000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 2034700000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 1,
+      "first_reported": 2034700000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 492700000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 1,
+      "first_reported": 492700000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 750500000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 1,
+      "first_reported": 750500000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 46100000.0,
+      "accession": "0000864749-22-000044",
+      "form": "10-K",
+      "available_at": "2022-02-23T11:00:00Z",
+      "revision": 1,
+      "first_reported": 46100000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2022-09-30T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [
+     "13 merger-process filings before the cutoff (425, S-4)"
+    ],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 25
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2022-09-30T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "TRMB",
+   "side": "buy",
+   "qty": 61,
+   "price": 54.27,
+   "stop": 46.13,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2022-10-03T13:30:00+00:00",
+   "data_as_of": "2022-09-30",
+   "notional": 3310.4700000000003,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEGATIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [
+   {
+    "between": "fundamental vs technical",
+    "detail": "fundamentals SUPPORTIVE, price trend NEGATIVE",
+    "investigation": "the price trend and the reported business disagree; the latest annual report may be stale for the market (it covers the past year) or the market prices something not yet in the statements. Needs the next quarterly filing or an explained catalyst.",
+    "resolved": false
+   }
+  ],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "TRMB: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2022-09-30 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 61, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 496.54 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 496.54 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.62 USD at 10 bp a side vs planned risk 496.54"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2022: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "TRMB",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 750,500,000 vs net income 492,700,000 (ratio 1.52)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -3.7%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +0.8% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA 1.61",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 1.22",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2021-12-31 (273 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2022-07-01 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "the price implies 11.1% a year of free-cash-flow growth for 5 years vs 5.6% base (3-year revenue growth)",
+    "resolution": "noted: the price already assumes faster growth than the record shows"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "TRMB traded on 2022-09-30 (True); SEC CIK 864749 'TRIMBLE INC.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2022-11-04 (35 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 34% a year: a 3-day 1-sigma move is 3.7% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2022-08-05",
+   "median_gap_days": 91,
+   "expected_around": "2022-11-04",
+   "days_after_decision": 35
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "TRMB traded on 2022-09-30 (True); SEC CIK 864749 'TRIMBLE INC.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 54.27,
+   "shares_outstanding": 247657418.0,
+   "shares_as_of": "2022-08-02",
+   "market_cap": 13440368074.86,
+   "enterprise_value": 14407868074.86,
+   "net_cash": -967500000.0,
+   "pe_ttm": 25.966708027163833,
+   "ev_to_ebitda": 23.92141470174332,
+   "ev_to_sales_ttm": 3.829537271046966,
+   "fcf_yield": 0.04552454689177402,
+   "earnings_yield": 0.03851085008364933,
+   "assumptions": {
+    "discount_rate": 0.0876,
+    "built_as": "10-year Treasury 3.76% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 611866666.6666666,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.055903739196440316,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 25.74648520572927,
+     "vs_price": -0.5255853103790442
+    },
+    "base": {
+     "growth_5y": 0.055903739196440316,
+     "terminal_growth": 0.025,
+     "value_per_share": 42.29989408087718,
+     "vs_price": -0.22056579913622298
+    },
+    "bull": {
+     "growth_5y": 0.10590373919644032,
+     "terminal_growth": 0.03,
+     "value_per_share": 57.10861719333102,
+     "vs_price": 0.05230545777282147
+    },
+    "implied_growth_5y": 0.11102673157287624,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +17.1%, +5.0%, -3.4%, +16.1% (fiscal years to 2021-12-31, filed 2022-02-23)",
+     "net margin 4.56%, 9.10%, 15.76%, 12.37%, 13.46%",
+     "operating cash flow / net income 3.40, 1.72, 1.14, 1.72, 1.52",
+     "free cash flow latest 0.70 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.17112500941903397,
+      0.05015442028053019,
+      -0.03440247526269036,
+      0.1609771573604062
+     ],
+     "net_margin": [
+      0.04562580061788863,
+      0.09097928194569553,
+      0.1575529209937812,
+      0.1236992385786802,
+      0.1346395583975515
+     ],
+     "cash_conversion": [
+      3.4013212221304707,
+      1.721004243281471,
+      1.137468403655454,
+      1.7235188509874326,
+      1.5232392936878425
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "weekly trend bearish, daily trend bearish (weekly bearish / daily bearish)",
+     "weekly trend: bearish - SMA30 (weekly): close 54.27 vs 64.9277, slope -1.95%; higher highs, lower lows (expanding)",
+     "daily trend: bearish - SMA50 (daily): close 54.27 vs 64.3406, slope -0.947%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 30.003 falling; MACD histogram (12, 26, 9) -0.286 rising; Rate of change 21 -0.142 rising",
+     "volume: bearish - up-day share 0.218, 20/50-day volume rising, relative volume 1.23",
+     "location vs support / resistance: bearish - resistance zone 55.35-56.03 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0345 of price, percentile 0.619 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEGATIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 1: 2022-08-05 2.02 results, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2021-05-07 (period 2021-04-02), 10-Q accepted 2021-08-06 (period 2021-07-02), 10-Q accepted 2021-11-03 (period 2021-10-01), 10-K accepted 2022-02-23 (period 2021-12-31), 10-Q accepted 2022-05-05 (period 2022-04-01), 10-Q accepted 2022-08-05 (period 2022-07-01)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2022-08-05T11:07:15.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0000864749-22-000160"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000864749-21-000050",
+      "filingDate": "2021-05-07",
+      "reportDate": "2021-04-02",
+      "acceptanceDateTime": "2021-05-07T20:39:07.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20210402.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-21-000109",
+      "filingDate": "2021-08-09",
+      "reportDate": "2021-07-02",
+      "acceptanceDateTime": "2021-08-06T22:28:20.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20210702.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-21-000137",
+      "filingDate": "2021-11-04",
+      "reportDate": "2021-10-01",
+      "acceptanceDateTime": "2021-11-03T22:23:50.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20211001.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-22-000044",
+      "filingDate": "2022-02-23",
+      "reportDate": "2021-12-31",
+      "acceptanceDateTime": "2022-02-23T01:13:12.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "trmb-20211231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-22-000088",
+      "filingDate": "2022-05-05",
+      "reportDate": "2022-04-01",
+      "acceptanceDateTime": "2022-05-05T20:33:19.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20220401.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000864749-22-000162",
+      "filingDate": "2022-08-05",
+      "reportDate": "2022-07-01",
+      "acceptanceDateTime": "2022-08-05T20:47:47.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "trmb-20220701.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.42"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2022-09-29",
+   "years": [
+    {
+     "fiscal_year_end": "2017-12-29",
+     "filed": "2018-02-27",
+     "revenue": 2654200000.0,
+     "net_income": 121100000.0,
+     "ocf": 411900000.0,
+     "gross_profit": 1392600000.0,
+     "capex": 43700000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-28",
+     "filed": "2019-02-22",
+     "revenue": 3108400000.0,
+     "net_income": 282800000.0,
+     "ocf": 486700000.0,
+     "gross_profit": 1681000000.0,
+     "capex": 67600000.0
+    },
+    {
+     "fiscal_year_end": "2020-01-03",
+     "filed": "2020-02-28",
+     "revenue": 3264300000.0,
+     "net_income": 514300000.0,
+     "ocf": 585000000.0,
+     "gross_profit": 1780900000.0,
+     "capex": 69000000.0
+    },
+    {
+     "fiscal_year_end": "2021-01-01",
+     "filed": "2021-02-26",
+     "revenue": 3152000000.0,
+     "net_income": 389900000.0,
+     "ocf": 672000000.0,
+     "gross_profit": 1754900000.0,
+     "capex": 56800000.0
+    },
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2022-02-23",
+     "revenue": 3659400000.0,
+     "net_income": 492700000.0,
+     "ocf": 750500000.0,
+     "gross_profit": 2034700000.0,
+     "capex": 46100000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "TRMB",
+   "side": "buy",
+   "qty": 61,
+   "price": 54.27,
+   "stop": 46.13,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2022-10-03T13:30:00+00:00",
+   "data_as_of": "2022-09-30",
+   "notional": 3310.4700000000003,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "a3a0ec46c4f7596d5f21fd25d6ba73ae158432ff58734169bc8f172998316d87",
+  "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

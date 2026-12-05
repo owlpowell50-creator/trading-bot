@@ -1,0 +1,1247 @@
+{
+ "case": "FB631-2025-09-30-S4",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2025-09-30T20:30:00+00:00",
+ "computed_at": "2026-12-05T19:22:42+00:00",
+ "company": {
+  "symbol": "JOBY",
+  "cik": 1819848,
+  "name": "Joby Aviation, Inc.",
+  "sic": "3721"
+ },
+ "protocol_decision": "INSUFFICIENT EVIDENCE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "INSUFFICIENT EVIDENCE",
+  "spec_decision": "INSUFFICIENT EVIDENCE",
+  "cio_engine_decision": "INSUFFICIENT EVIDENCE",
+  "why": "missing evidence: fundamental",
+  "stances": {
+   "fundamental": "INSUFFICIENT",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "JOBY: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2025-09-30 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 206, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 498.52 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 498.52 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.65 USD at 10 bp a side vs planned risk 498.52"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2025: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "JOBY",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [
+     {
+      "symbol": "JOBY",
+      "date": "2024-10-02",
+      "move": 0.27916666666666656,
+      "classification": "CONFIRMED MARKET MOVE",
+      "cause": [
+       "Alpaca SIP one-day return (index) agrees",
+       "volume 14.1x median",
+       "disclosure: 8-K 1.01,3.02,9.01 at 2024-10-02T12:51; SC 13D/A  at 2024-10-02T16:34"
+      ],
+      "stages": {
+       "1 bar integrity": "pass",
+       "2 corporate actions": "none recorded or implied",
+       "3 second source": "Alpaca SIP one-day return (index): +27.92% vs +27.92% (gap 0.00%)",
+       "4 volume": "14.1x the 20-session median",
+       "5 bad-tick reversal": "no",
+       "6 stale catch-up": "no",
+       "7 halt / reopening": "no",
+       "8 disclosure": "8-K 1.01,3.02,9.01 at 2024-10-02T12:51; SC 13D/A  at 2024-10-02T16:34",
+       "9 market and sector": "SPY +0.04%, sector -0.18%"
+      },
+      "observation": {
+       "open": 5.69,
+       "high": 6.32,
+       "low": 5.19,
+       "close": 6.14,
+       "volume": 70823100.0
+      },
+      "previous_close": 4.8,
+      "series": "as traded",
+      "version": "fb631-pricecheck-1"
+     },
+     {
+      "symbol": "JOBY",
+      "date": "2025-05-28",
+      "move": 0.28779069767441845,
+      "classification": "CONFIRMED MARKET MOVE",
+      "cause": [
+       "Alpaca SIP one-day return (index) agrees",
+       "volume 9.0x median",
+       "disclosure: 8-K 1.01,3.02,7.01,9.01 at 2025-05-27T20:14; SCHEDULE 13D/A  at 2025-05-27T21:36"
+      ],
+      "stages": {
+       "1 bar integrity": "pass",
+       "2 corporate actions": "none recorded or implied",
+       "3 second source": "Alpaca SIP one-day return (index): +28.78% vs +28.78% (gap 0.00%)",
+       "4 volume": "9.0x the 20-session median",
+       "5 bad-tick reversal": "no",
+       "6 stale catch-up": "no",
+       "7 halt / reopening": "no",
+       "8 disclosure": "8-K 1.01,3.02,7.01,9.01 at 2025-05-27T20:14; SCHEDULE 13D/A  at 2025-05-27T21:36",
+       "9 market and sector": "SPY -0.58%, sector -0.50%"
+      },
+      "observation": {
+       "open": 8.02,
+       "high": 9.06,
+       "low": 7.99,
+       "close": 8.86,
+       "volume": 98587700.0
+      },
+      "previous_close": 6.88,
+      "series": "as traded",
+      "version": "fb631-pricecheck-1"
+     }
+    ],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "not computable",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -13.9%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +8.0% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt -932851000.0, EBITDA -561182000.0",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 20.14",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2024-12-31 (273 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2025-06-30 (92 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "JOBY traded on 2025-09-30 (True); SEC CIK 1819848 'Joby Aviation, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 5122 cio-631 backtest trades closed before 2025-09-30 in 101 formation months (2017-03..2025-08): mean excess over SPY -2.76% per trade, t = -3.08, halves -1.62% / -3.89%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2025-11-05 (36 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "60-day volatility 83% a year: a 3-day 1-sigma move is 9.1% vs the 15% stop",
+    "resolution": "noted: stop likely to be hit by noise"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2025-11-05",
+   "days_after_decision": 36,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2025-08-06",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2025-09-30",
+    "latest_10q": "2025-11-14",
+    "latest_10k": "2025-12-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "JOBY traded on 2025-09-30 (True); SEC CIK 1819848 'Joby Aviation, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 16.139999,
+   "shares_outstanding": 855981489.0,
+   "shares_as_of": "2025-08-04",
+   "market_cap": 13815540376.47851,
+   "enterprise_value": 12882689376.47851,
+   "net_cash": 932851000.0,
+   "pe_ttm": null,
+   "ev_to_ebitda": null,
+   "ev_to_sales_ttm": 131456.0140456991,
+   "fcf_yield": -0.026832754267878393,
+   "earnings_yield": -0.05770566899846519,
+   "assumptions": {
+    "discount_rate": 0.0915,
+    "built_as": "10-year Treasury 4.15% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -370709000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": -0.8682170542635659,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "INSUFFICIENT",
+    "evidence": [
+     "only 2 annual reports with revenue"
+    ]
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 16.11 vs 10.5823, slope 10.651%; higher highs and higher lows",
+     "daily trend: neutral - SMA50 (daily): close 16.14 vs 15.7654, slope 2.0%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 58.25 falling; MACD histogram (12, 26, 9) 0.222 falling; Rate of change 21 0.141 rising",
+     "volume: bullish - up-day share 0.599, 20/50-day volume rising, relative volume 0.72",
+     "location vs support / resistance: bearish - resistance zone 16.1737-16.4963 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0666 of price, percentile 0.405 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 5: 2025-08-01 7.01 Regulation FD disclosure, 9.01 exhibits; 2025-08-04 1.01 material agreement, 3.02 unregistered share sale, 8.01 other events, 9.01 exhibits; 2025-08-06 2.02 results, 9.01 exhibits; 2025-08-29 7.01 Regulation FD disclosure, 9.01 exhibits; 2025-08-29 8.01 other events, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2024-05-08 (period 2024-03-31), 10-Q accepted 2024-08-07 (period 2024-06-30), 10-Q accepted 2024-11-06 (period 2024-09-30), 10-K accepted 2025-02-27 (period 2024-12-31), 10-Q accepted 2025-05-07 (period 2025-03-31), 10-Q accepted 2025-08-07 (period 2025-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2025-08-01T11:59:56.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000486"
+     },
+     {
+      "accepted": "2025-08-04T10:59:43.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "3.02 unregistered share sale",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000490"
+     },
+     {
+      "accepted": "2025-08-06T20:09:27.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000497"
+     },
+     {
+      "accepted": "2025-08-29T12:30:38.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000516"
+     },
+     {
+      "accepted": "2025-08-29T20:40:11.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001628280-25-041409"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001819848-24-000270",
+      "filingDate": "2024-05-08",
+      "reportDate": "2024-03-31",
+      "acceptanceDateTime": "2024-05-08T00:02:57.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20240331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-24-000372",
+      "filingDate": "2024-08-08",
+      "reportDate": "2024-06-30",
+      "acceptanceDateTime": "2024-08-07T22:42:58.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20240630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-24-000474",
+      "filingDate": "2024-11-06",
+      "reportDate": "2024-09-30",
+      "acceptanceDateTime": "2024-11-06T21:12:23.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20240930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-25-000196",
+      "filingDate": "2025-02-27",
+      "reportDate": "2024-12-31",
+      "acceptanceDateTime": "2025-02-27T22:07:25.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "joby-20241231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-25-000338",
+      "filingDate": "2025-05-08",
+      "reportDate": "2025-03-31",
+      "acceptanceDateTime": "2025-05-07T22:53:15.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20250331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-25-000499",
+      "filingDate": "2025-08-07",
+      "reportDate": "2025-06-30",
+      "acceptanceDateTime": "2025-08-07T00:32:06.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20250630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 5122 cio-631 backtest trades closed before 2025-09-30 in 101 formation months (2017-03..2025-08): mean excess over SPY -2.76% per trade, t = -3.08, halves -1.62% / -3.89%",
+    "evidence": [
+     "5122 cio-631 backtest trades closed before 2025-09-30 in 101 formation months (2017-03..2025-08): mean excess over SPY -2.76% per trade, t = -3.08, halves -1.62% / -3.89%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.78"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2025-09-30T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2024-02-27",
+     "revenue": 0.0,
+     "net_income": -180324000.0,
+     "ocf": -195749000.0,
+     "gross_profit": null,
+     "capex": 32340000.0
+    },
+    {
+     "fiscal_year_end": "2022-12-31",
+     "filed": "2025-02-27",
+     "revenue": 0.0,
+     "net_income": -258043000.0,
+     "ocf": -235925000.0,
+     "gross_profit": null,
+     "capex": 54890000.0
+    },
+    {
+     "fiscal_year_end": "2023-12-31",
+     "filed": "2025-02-27",
+     "revenue": 1032000.0,
+     "net_income": -513050000.0,
+     "ocf": -313831000.0,
+     "gross_profit": null,
+     "capex": 30597000.0
+    },
+    {
+     "fiscal_year_end": "2024-12-31",
+     "filed": "2025-02-27",
+     "revenue": 136000.0,
+     "net_income": -608034000.0,
+     "ocf": -436267000.0,
+     "gross_profit": null,
+     "capex": 40617000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 0.0,
+      "accession": "0001819848-24-000125",
+      "form": "10-K",
+      "available_at": "2024-02-27T11:00:00Z",
+      "revision": 1,
+      "first_reported": 0,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "net_income": {
+      "value": -180324000.0,
+      "accession": "0001819848-24-000125",
+      "form": "10-K",
+      "available_at": "2024-02-27T11:00:00Z",
+      "revision": 3,
+      "first_reported": -180324000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": -195749000.0,
+      "accession": "0001819848-24-000125",
+      "form": "10-K",
+      "available_at": "2024-02-27T11:00:00Z",
+      "revision": 3,
+      "first_reported": -195749000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 32340000.0,
+      "accession": "0001819848-24-000125",
+      "form": "10-K",
+      "available_at": "2024-02-27T11:00:00Z",
+      "revision": 3,
+      "first_reported": 32340000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 0.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 2,
+      "first_reported": 0,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "net_income": {
+      "value": -258043000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 3,
+      "first_reported": -258043000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": -235925000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 3,
+      "first_reported": -235925000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 54890000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 3,
+      "first_reported": 54890000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 1032000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 2,
+      "first_reported": 1032000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "net_income": {
+      "value": -513050000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 2,
+      "first_reported": -513050000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": -313831000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 2,
+      "first_reported": -313831000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 30597000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 2,
+      "first_reported": 30597000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 136000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 1,
+      "first_reported": 136000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+     },
+     "net_income": {
+      "value": -608034000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 1,
+      "first_reported": -608034000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": -436267000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 1,
+      "first_reported": -436267000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 40617000.0,
+      "accession": "0001819848-25-000196",
+      "form": "10-K",
+      "available_at": "2025-02-27T22:08:25Z",
+      "revision": 1,
+      "first_reported": 40617000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2025-09-30T20:30:00+00:00",
+    "entity_type": "POST-COMBINATION REGISTRANT",
+    "combination_at": "2021-08-16T21:06:09.000Z",
+    "combination_accession": "0001193125-21-247915",
+    "combination_basis": "8-K 5.06",
+    "evidence": [
+     "8-K item 5.06 (change in shell company status) accepted 2021-08-16T21:06:09.000Z (0001193125-21-247915), items 1.01,2.01,3.02,3.03,5.01,5.02,5.06,7.01,9.01",
+     "72 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: 8-K item 5.06"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 16
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2025-09-30T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "JOBY",
+   "side": "buy",
+   "qty": 206,
+   "price": 16.139999,
+   "stop": 13.72,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2025-10-01T13:30:00+00:00",
+   "data_as_of": "2025-09-30",
+   "notional": 3324.839794,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "INSUFFICIENT EVIDENCE",
+  "spec_decision": "INSUFFICIENT EVIDENCE",
+  "cio_engine_decision": "INSUFFICIENT EVIDENCE",
+  "why": "missing evidence: fundamental",
+  "stances": {
+   "fundamental": "INSUFFICIENT",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "REJECT",
+   "failed": [
+    "Market data valid",
+    "No unresolved data issues"
+   ],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "JOBY: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "FAIL",
+     "detail": "price as of 2025-09-30 (1 days before the order, limit 4); data-quality FAIL on this symbol"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 206, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 498.52 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 498.52 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.65 USD at 10 bp a side vs planned risk 498.52"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2025: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "FAIL",
+     "detail": "one-day move above 25%: 2024-10-02 +27.9%; one-day move above 25%: 2025-05-28 +28.8%"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "JOBY",
+      "status": "FAIL",
+      "issues": [
+       "one-day move above 25%: 2024-10-02 +27.9%",
+       "one-day move above 25%: 2025-05-28 +28.8%"
+      ]
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "not computable",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -13.9%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +8.0% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt -932851000.0, EBITDA -561182000.0",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 20.14",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2024-12-31 (273 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2025-06-30 (92 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "JOBY traded on 2025-09-30 (True); SEC CIK 1819848 'Joby Aviation, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2025-11-06 (37 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "60-day volatility 83% a year: a 3-day 1-sigma move is 9.1% vs the 15% stop",
+    "resolution": "noted: stop likely to be hit by noise"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2025-08-07",
+   "median_gap_days": 91,
+   "expected_around": "2025-11-06",
+   "days_after_decision": 37
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "JOBY traded on 2025-09-30 (True); SEC CIK 1819848 'Joby Aviation, Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 16.139999,
+   "shares_outstanding": 855981489.0,
+   "shares_as_of": "2025-08-04",
+   "market_cap": 13815540376.47851,
+   "enterprise_value": 12882689376.47851,
+   "net_cash": 932851000.0,
+   "pe_ttm": null,
+   "ev_to_ebitda": null,
+   "ev_to_sales_ttm": 131456.0140456991,
+   "fcf_yield": -0.026832754267878393,
+   "earnings_yield": -0.05770566899846519,
+   "assumptions": {
+    "discount_rate": 0.0915,
+    "built_as": "10-year Treasury 4.15% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -370709000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": -0.8682170542635659,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "INSUFFICIENT",
+    "evidence": [
+     "only 2 annual reports with revenue"
+    ]
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 16.11 vs 10.5823, slope 10.651%; higher highs and higher lows",
+     "daily trend: neutral - SMA50 (daily): close 16.14 vs 15.7654, slope 2.0%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 58.25 falling; MACD histogram (12, 26, 9) 0.222 falling; Rate of change 21 0.141 rising",
+     "volume: bullish - up-day share 0.599, 20/50-day volume rising, relative volume 0.72",
+     "location vs support / resistance: bearish - resistance zone 16.1737-16.4963 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0666 of price, percentile 0.405 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 5: 2025-08-01 7.01 Regulation FD disclosure, 9.01 exhibits; 2025-08-04 1.01 material agreement, 3.02 unregistered share sale, 8.01 other events, 9.01 exhibits; 2025-08-06 2.02 results, 9.01 exhibits; 2025-08-29 7.01 Regulation FD disclosure, 9.01 exhibits; 2025-08-29 8.01 other events, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2024-05-08 (period 2024-03-31), 10-Q accepted 2024-08-07 (period 2024-06-30), 10-Q accepted 2024-11-06 (period 2024-09-30), 10-K accepted 2025-02-27 (period 2024-12-31), 10-Q accepted 2025-05-07 (period 2025-03-31), 10-Q accepted 2025-08-07 (period 2025-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2025-08-01T11:59:56.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000486"
+     },
+     {
+      "accepted": "2025-08-04T10:59:43.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "3.02 unregistered share sale",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000490"
+     },
+     {
+      "accepted": "2025-08-06T20:09:27.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000497"
+     },
+     {
+      "accepted": "2025-08-29T12:30:38.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0001819848-25-000516"
+     },
+     {
+      "accepted": "2025-08-29T20:40:11.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001628280-25-041409"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001819848-24-000270",
+      "filingDate": "2024-05-08",
+      "reportDate": "2024-03-31",
+      "acceptanceDateTime": "2024-05-08T00:02:57.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20240331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-24-000372",
+      "filingDate": "2024-08-08",
+      "reportDate": "2024-06-30",
+      "acceptanceDateTime": "2024-08-07T22:42:58.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20240630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-24-000474",
+      "filingDate": "2024-11-06",
+      "reportDate": "2024-09-30",
+      "acceptanceDateTime": "2024-11-06T21:12:23.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20240930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-25-000196",
+      "filingDate": "2025-02-27",
+      "reportDate": "2024-12-31",
+      "acceptanceDateTime": "2025-02-27T22:07:25.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "joby-20241231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-25-000338",
+      "filingDate": "2025-05-08",
+      "reportDate": "2025-03-31",
+      "acceptanceDateTime": "2025-05-07T22:53:15.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20250331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001819848-25-000499",
+      "filingDate": "2025-08-07",
+      "reportDate": "2025-06-30",
+      "acceptanceDateTime": "2025-08-07T00:32:06.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "joby-20250630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.78"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2025-09-29",
+   "years": [
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2024-02-27",
+     "revenue": 0.0,
+     "net_income": -180324000.0,
+     "ocf": -195749000.0,
+     "gross_profit": null,
+     "capex": 32340000.0
+    },
+    {
+     "fiscal_year_end": "2022-12-31",
+     "filed": "2024-02-27",
+     "revenue": 0.0,
+     "net_income": -258043000.0,
+     "ocf": -235925000.0,
+     "gross_profit": null,
+     "capex": 54890000.0
+    },
+    {
+     "fiscal_year_end": "2023-12-31",
+     "filed": "2024-02-27",
+     "revenue": 1032000.0,
+     "net_income": -513050000.0,
+     "ocf": -313831000.0,
+     "gross_profit": null,
+     "capex": 30597000.0
+    },
+    {
+     "fiscal_year_end": "2024-12-31",
+     "filed": "2025-02-27",
+     "revenue": 136000.0,
+     "net_income": -608034000.0,
+     "ocf": -436267000.0,
+     "gross_profit": null,
+     "capex": 40617000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "JOBY",
+   "side": "buy",
+   "qty": 206,
+   "price": 16.139999,
+   "stop": 13.72,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2025-10-01T13:30:00+00:00",
+   "data_as_of": "2025-09-30",
+   "notional": 3324.839794,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "83fc2e749939c633705f1276d9e403637ae3701b0ac762b402dac481eaad2226",
+  "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

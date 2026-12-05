@@ -1,0 +1,1348 @@
+{
+ "case": "FB631-2022-03-31-S4",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2022-03-31T20:30:00+00:00",
+ "computed_at": "2026-12-05T19:22:30+00:00",
+ "company": {
+  "symbol": "WSC",
+  "cik": 1647088,
+  "name": "WillScot Mobile Mini Holdings Corp.",
+  "sic": "7350"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "WSC: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2022-03-31 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 85, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 498.95 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 498.95 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.65 USD at 10 bp a side vs planned risk 498.95"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2022: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "WSC",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 539,902,000 vs net income 160,144,000 (ratio 3.37)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -6.7%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +34.1% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "HIGH",
+    "detail": "net debt / EBITDA 6.12",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating income / interest 3.1x",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.93",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2021-12-31 (90 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2021-09-30 (182 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies 14.7% a year of free-cash-flow growth for 5 years vs 15.0% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "WSC traded on 2022-03-31 (True); SEC CIK 1647088 'WillScot Mobile Mini Holdings Corp.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 3123 cio-631 backtest trades closed before 2022-03-31 in 59 formation months (2017-03..2022-02): mean excess over SPY -4.09% per trade, t = -3.12, halves +1.01% / -9.02%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2022-04-28 (28 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 40% a year: a 3-day 1-sigma move is 4.4% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2022-04-28",
+   "days_after_decision": 28,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2022-02-24",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2022-03-31",
+    "latest_10q": "2022-05-15",
+    "latest_10k": "2022-06-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "WSC traded on 2022-03-31 (True); SEC CIK 1647088 'WillScot Mobile Mini Holdings Corp.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 39.130001,
+   "shares_outstanding": 223277733.0,
+   "shares_as_of": "2022-02-21",
+   "market_cap": 8736857915.567734,
+   "enterprise_value": 11418477915.567734,
+   "net_cash": -2681620000.0,
+   "pe_ttm": 54.55626133709495,
+   "ev_to_ebitda": 26.051562310930414,
+   "ev_to_sales_ttm": 6.025909543140199,
+   "fcf_yield": 0.03670228699671254,
+   "earnings_yield": 0.018329701770089232,
+   "assumptions": {
+    "discount_rate": 0.07350000000000001,
+    "built_as": "10-year Treasury 2.35% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 320662666.6666667,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.36113905061369156,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 9.297539042026441,
+     "vs_price": -0.7623935904824934
+    },
+    "base": {
+     "growth_5y": 0.15,
+     "terminal_growth": 0.025,
+     "value_per_share": 39.68132128537846,
+     "vs_price": 0.014089452371300881
+    },
+    "bull": {
+     "growth_5y": 0.2,
+     "terminal_growth": 0.03,
+     "value_per_share": 57.49846869958335,
+     "vs_price": 0.46942160056636206
+    },
+    "implied_growth_5y": 0.14736780747035494,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +68.5%, +41.6%, +28.6%, +38.6% (fiscal years to 2021-12-31, filed 2022-02-25); 3 value(s) filed by a SPAC shell before its business combination not used",
+     "net margin -33.12%, -3.36%, -11.39%, 5.51%, 8.45%",
+     "operating cash flow / net income 0.01, -1.47, -1.42, 4.05, 3.37",
+     "free cash flow latest 0.51 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.6849993945400972,
+      0.4155549818208919,
+      0.2857854681690193,
+      0.38551817174778535
+     ],
+     "net_margin": [
+      -0.33121347619197117,
+      -0.03355016954746531,
+      -0.11391274508421355,
+      0.055087394755217914,
+      0.08451330072294166
+     ],
+     "cash_conversion": [
+      0.00922126985416582,
+      -1.4735819119397064,
+      -1.4242231667560765,
+      4.045818954074861,
+      3.3713532820461585
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 39.67 vs 36.281, slope 3.631%; lower highs, higher lows (contracting)",
+     "daily trend: neutral - SMA50 (daily): close 39.13 vs 37.2824, slope 0.393%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 56.457 falling; MACD histogram (12, 26, 9) 0.277 falling; Rate of change 21 0.047 falling",
+     "volume: bullish - up-day share 0.599, 20/50-day volume steady, relative volume 0.86",
+     "location vs support / resistance: bearish - resistance zone 39.639-40.19 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0309 of price, percentile 0.738 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 2: 2022-02-24 2.02 results, 9.01 exhibits; 2022-03-31 5.01, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2020-11-06 (period 2020-09-30), 10-K accepted 2021-02-26 (period 2020-12-31), 10-Q accepted 2021-05-10 (period 2021-03-31), 10-Q accepted 2021-08-06 (period 2021-06-30), 10-Q accepted 2021-11-05 (period 2021-09-30), 10-K accepted 2022-02-25 (period 2021-12-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2022-02-24T21:16:05.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001647088-22-000005"
+     },
+     {
+      "accepted": "2022-03-31T18:42:17.000Z",
+      "form": "8-K",
+      "items": [
+       "5.01",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-22-040928"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001647088-20-000043",
+      "filingDate": "2020-11-06",
+      "reportDate": "2020-09-30",
+      "acceptanceDateTime": "2020-11-06T16:26:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20200930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000015",
+      "filingDate": "2021-02-26",
+      "reportDate": "2020-12-31",
+      "acceptanceDateTime": "2021-02-26T16:08:09.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "wsc-20201231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000036",
+      "filingDate": "2021-05-10",
+      "reportDate": "2021-03-31",
+      "acceptanceDateTime": "2021-05-10T16:16:56.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20210331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000063",
+      "filingDate": "2021-08-06",
+      "reportDate": "2021-06-30",
+      "acceptanceDateTime": "2021-08-06T15:16:49.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20210630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000071",
+      "filingDate": "2021-11-05",
+      "reportDate": "2021-09-30",
+      "acceptanceDateTime": "2021-11-05T18:21:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20210930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-22-000009",
+      "filingDate": "2022-02-25",
+      "reportDate": "2021-12-31",
+      "acceptanceDateTime": "2022-02-25T16:19:04.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "wsc-20211231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 3123 cio-631 backtest trades closed before 2022-03-31 in 59 formation months (2017-03..2022-02): mean excess over SPY -4.09% per trade, t = -3.12, halves +1.01% / -9.02%",
+    "evidence": [
+     "3123 cio-631 backtest trades closed before 2022-03-31 in 59 formation months (2017-03..2022-02): mean excess over SPY -4.09% per trade, t = -3.12, halves +1.01% / -9.02%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.24"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2022-03-31T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2017-12-31",
+     "filed": "2020-03-02",
+     "revenue": 445942000.0,
+     "net_income": -147702000.0,
+     "ocf": -1362000.0,
+     "gross_profit": 165570000.0,
+     "capex": 4446000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-31",
+     "filed": "2021-05-10",
+     "revenue": 751412000.0,
+     "net_income": -25210000.0,
+     "ocf": 37149000.0,
+     "gross_profit": 289384000.0,
+     "capex": 4622000.0
+    },
+    {
+     "fiscal_year_end": "2019-12-31",
+     "filed": "2022-02-25",
+     "revenue": 1063665000.0,
+     "net_income": -121165000.0,
+     "ocf": 172566000.0,
+     "gross_profit": 413313000.0,
+     "capex": 8340000.0
+    },
+    {
+     "fiscal_year_end": "2020-12-31",
+     "filed": "2022-02-25",
+     "revenue": 1367645000.0,
+     "net_income": 75340000.0,
+     "ocf": 304812000.0,
+     "gross_profit": 659973000.0,
+     "capex": 16454000.0
+    },
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2022-02-25",
+     "revenue": 1894897000.0,
+     "net_income": 160144000.0,
+     "ocf": 539902000.0,
+     "gross_profit": 968208000.0,
+     "capex": 30498000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 445942000.0,
+      "accession": "0001647088-20-000010",
+      "form": "10-K",
+      "available_at": "2020-03-02T15:26:00Z",
+      "revision": 3,
+      "first_reported": 445942000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 165570000.0,
+      "accession": "0001647088-20-000010",
+      "form": "10-K",
+      "available_at": "2020-03-02T15:26:00Z",
+      "revision": 3,
+      "first_reported": 165570000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": -147702000.0,
+      "accession": "0001647088-20-000010",
+      "form": "10-K",
+      "available_at": "2020-03-02T15:26:00Z",
+      "revision": 3,
+      "first_reported": -147702000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": -1362000.0,
+      "accession": "0001647088-20-000010",
+      "form": "10-K",
+      "available_at": "2020-03-02T15:26:00Z",
+      "revision": 3,
+      "first_reported": -1362000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 4446000.0,
+      "accession": "0001647088-20-000010",
+      "form": "10-K",
+      "available_at": "2020-03-02T15:26:00Z",
+      "revision": 3,
+      "first_reported": 4446000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 751412000.0,
+      "accession": "0001647088-21-000034",
+      "form": "10-K/A",
+      "available_at": "2021-05-10T16:11:45Z",
+      "revision": 4,
+      "first_reported": 751412000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 289384000.0,
+      "accession": "0001647088-21-000034",
+      "form": "10-K/A",
+      "available_at": "2021-05-10T16:11:45Z",
+      "revision": 4,
+      "first_reported": 289384000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": -25210000.0,
+      "accession": "0001647088-21-000034",
+      "form": "10-K/A",
+      "available_at": "2021-05-10T16:11:45Z",
+      "revision": 4,
+      "first_reported": -49040000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 37149000.0,
+      "accession": "0001647088-21-000034",
+      "form": "10-K/A",
+      "available_at": "2021-05-10T16:11:45Z",
+      "revision": 4,
+      "first_reported": 37149000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 4622000.0,
+      "accession": "0001647088-21-000034",
+      "form": "10-K/A",
+      "available_at": "2021-05-10T16:11:45Z",
+      "revision": 4,
+      "first_reported": 4622000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 1063665000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 4,
+      "first_reported": 1063665000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 413313000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 4,
+      "first_reported": 413313000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": -121165000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 4,
+      "first_reported": -11543000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 172566000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 4,
+      "first_reported": 172566000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 8340000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 4,
+      "first_reported": 8340000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 1367645000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 3,
+      "first_reported": 1367645000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 659973000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 3,
+      "first_reported": 659973000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 75340000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 3,
+      "first_reported": 71879000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 304812000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 3,
+      "first_reported": 304812000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 16454000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 3,
+      "first_reported": 16454000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 1894897000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 1,
+      "first_reported": 1894897000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 968208000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 1,
+      "first_reported": 968208000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 160144000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 1,
+      "first_reported": 160144000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 539902000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 1,
+      "first_reported": 539902000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 30498000.0,
+      "accession": "0001647088-22-000009",
+      "form": "10-K",
+      "available_at": "2022-02-25T16:20:04Z",
+      "revision": 1,
+      "first_reported": 30498000,
+      "class": "registrant after the combination",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [
+    {
+     "label": "ocf",
+     "period_end": "2016-12-31",
+     "value": 431429,
+     "accession": "0001144204-17-015086",
+     "available_at": "2017-03-16T20:14:14Z",
+     "class": "legal predecessor (shell) filing"
+    },
+    {
+     "label": "net_income",
+     "period_end": "2016-12-31",
+     "value": 562660,
+     "accession": "0001144204-17-015086",
+     "available_at": "2017-03-16T20:14:14Z",
+     "class": "legal predecessor (shell) filing"
+    },
+    {
+     "label": "revenue",
+     "period_end": "2016-12-31",
+     "value": 0,
+     "accession": "0001144204-17-015086",
+     "available_at": "2017-03-16T20:14:14Z",
+     "class": "legal predecessor (shell) filing"
+    }
+   ],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2022-03-31T20:30:00+00:00",
+    "entity_type": "POST-COMBINATION REGISTRANT",
+    "combination_at": "2017-12-05T21:38:50.000Z",
+    "combination_accession": "0001104659-17-071934",
+    "combination_basis": "8-K 5.06",
+    "evidence": [
+     "8-K item 5.06 (change in shell company status) accepted 2017-12-05T21:38:50.000Z (0001104659-17-071934), items 5.01,5.02,5.03,5.05,5.06,8.01,9.01",
+     "former name(s) of a SPAC kind: Double Eagle Acquisition Corp. (2015-08-03..2017-11-22); Double Eagle Acquisitions Corp. (2015-07-07..2015-08-13)",
+     "33 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: 8-K item 5.06"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 25
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {
+    "2016-12-31": "ocf first filed 431,429 (2017-03-16) vs 58,731,000 in the company's 10-K of 2019-03-15: restated or a different reporting entity, year not used",
+    "2018-12-31": "net_income first filed -49,040,000 (2019-03-15) vs -25,210,000 in the company's 10-K of 2021-05-10: restated or a different reporting entity, year not used",
+    "2019-12-31": "net_income first filed -11,122,000 (2020-03-02) vs -121,165,000 in the company's 10-K of 2022-02-25: restated or a different reporting entity, year not used"
+   },
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2022-03-31T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "WSC",
+   "side": "buy",
+   "qty": 85,
+   "price": 39.130001,
+   "stop": 33.26,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2022-04-01T13:30:00+00:00",
+   "data_as_of": "2022-03-31",
+   "notional": 3326.050085,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "WSC: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2022-03-31 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 85, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 498.95 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 498.95 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.65 USD at 10 bp a side vs planned risk 498.95"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2022: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "WSC",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 539,902,000 vs net income 160,144,000 (ratio 3.37)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -6.7%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +34.1% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "HIGH",
+    "detail": "net debt / EBITDA 6.12",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating income / interest 3.1x",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.93",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2021-12-31 (90 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2021-09-30 (182 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies 14.7% a year of free-cash-flow growth for 5 years vs 15.0% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "WSC traded on 2022-03-31 (True); SEC CIK 1647088 'WillScot Mobile Mini Holdings Corp.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2022-05-27 (57 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 40% a year: a 3-day 1-sigma move is 4.4% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2022-02-25",
+   "median_gap_days": 91,
+   "expected_around": "2022-05-27",
+   "days_after_decision": 57
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "WSC traded on 2022-03-31 (True); SEC CIK 1647088 'WillScot Mobile Mini Holdings Corp.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 39.130001,
+   "shares_outstanding": 223277733.0,
+   "shares_as_of": "2022-02-21",
+   "market_cap": 8736857915.567734,
+   "enterprise_value": 11418477915.567734,
+   "net_cash": -2681620000.0,
+   "pe_ttm": 54.55626133709495,
+   "ev_to_ebitda": 26.051562310930414,
+   "ev_to_sales_ttm": 6.025909543140199,
+   "fcf_yield": 0.03670228699671254,
+   "earnings_yield": 0.018329701770089232,
+   "assumptions": {
+    "discount_rate": 0.07350000000000001,
+    "built_as": "10-year Treasury 2.35% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 320662666.6666667,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.36113905061369156,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 9.297539042026441,
+     "vs_price": -0.7623935904824934
+    },
+    "base": {
+     "growth_5y": 0.15,
+     "terminal_growth": 0.025,
+     "value_per_share": 39.68132128537846,
+     "vs_price": 0.014089452371300881
+    },
+    "bull": {
+     "growth_5y": 0.2,
+     "terminal_growth": 0.03,
+     "value_per_share": 57.49846869958335,
+     "vs_price": 0.46942160056636206
+    },
+    "implied_growth_5y": 0.14736780747035494,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +68.5%, +41.6%, +28.6%, +38.6% (fiscal years to 2021-12-31, filed 2022-02-25)",
+     "net margin -33.12%, -6.53%, -1.05%, 5.17%, 8.45%",
+     "operating cash flow / net income 0.01, -0.76, -15.52, 4.31, 3.37",
+     "free cash flow latest 0.51 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.6849993945400972,
+      0.4155549818208919,
+      0.2857854681690193,
+      0.38551817174778535
+     ],
+     "net_margin": [
+      -0.33121347619197117,
+      -0.06526379669209435,
+      -0.010456299680820558,
+      0.0516698412234169,
+      0.08451330072294166
+     ],
+     "cash_conversion": [
+      0.00922126985416582,
+      -0.7575244698205547,
+      -15.515734580111491,
+      4.31341805111369,
+      3.3713532820461585
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 39.67 vs 36.281, slope 3.631%; lower highs, higher lows (contracting)",
+     "daily trend: neutral - SMA50 (daily): close 39.13 vs 37.2824, slope 0.393%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 56.457 falling; MACD histogram (12, 26, 9) 0.277 falling; Rate of change 21 0.047 falling",
+     "volume: bullish - up-day share 0.599, 20/50-day volume steady, relative volume 0.86",
+     "location vs support / resistance: bearish - resistance zone 39.639-40.19 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0309 of price, percentile 0.738 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 2: 2022-02-24 2.02 results, 9.01 exhibits; 2022-03-31 5.01, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2020-11-06 (period 2020-09-30), 10-K accepted 2021-02-26 (period 2020-12-31), 10-Q accepted 2021-05-10 (period 2021-03-31), 10-Q accepted 2021-08-06 (period 2021-06-30), 10-Q accepted 2021-11-05 (period 2021-09-30), 10-K accepted 2022-02-25 (period 2021-12-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2022-02-24T21:16:05.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001647088-22-000005"
+     },
+     {
+      "accepted": "2022-03-31T18:42:17.000Z",
+      "form": "8-K",
+      "items": [
+       "5.01",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-22-040928"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001647088-20-000043",
+      "filingDate": "2020-11-06",
+      "reportDate": "2020-09-30",
+      "acceptanceDateTime": "2020-11-06T16:26:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20200930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000015",
+      "filingDate": "2021-02-26",
+      "reportDate": "2020-12-31",
+      "acceptanceDateTime": "2021-02-26T16:08:09.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "wsc-20201231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000036",
+      "filingDate": "2021-05-10",
+      "reportDate": "2021-03-31",
+      "acceptanceDateTime": "2021-05-10T16:16:56.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20210331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000063",
+      "filingDate": "2021-08-06",
+      "reportDate": "2021-06-30",
+      "acceptanceDateTime": "2021-08-06T15:16:49.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20210630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-21-000071",
+      "filingDate": "2021-11-05",
+      "reportDate": "2021-09-30",
+      "acceptanceDateTime": "2021-11-05T18:21:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "wsc-20210930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001647088-22-000009",
+      "filingDate": "2022-02-25",
+      "reportDate": "2021-12-31",
+      "acceptanceDateTime": "2022-02-25T16:19:04.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "wsc-20211231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.24"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2022-03-30",
+   "years": [
+    {
+     "fiscal_year_end": "2017-12-31",
+     "filed": "2018-03-16",
+     "revenue": 445942000.0,
+     "net_income": -147702000.0,
+     "ocf": -1362000.0,
+     "gross_profit": 165570000.0,
+     "capex": 4446000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-31",
+     "filed": "2019-03-15",
+     "revenue": 751412000.0,
+     "net_income": -49040000.0,
+     "ocf": 37149000.0,
+     "gross_profit": 289384000.0,
+     "capex": 4622000.0
+    },
+    {
+     "fiscal_year_end": "2019-12-31",
+     "filed": "2020-03-02",
+     "revenue": 1063665000.0,
+     "net_income": -11122000.0,
+     "ocf": 172566000.0,
+     "gross_profit": 413313000.0,
+     "capex": 8340000.0
+    },
+    {
+     "fiscal_year_end": "2020-12-31",
+     "filed": "2021-02-26",
+     "revenue": 1367645000.0,
+     "net_income": 70666000.0,
+     "ocf": 304812000.0,
+     "gross_profit": 659973000.0,
+     "capex": 16454000.0
+    },
+    {
+     "fiscal_year_end": "2021-12-31",
+     "filed": "2022-02-25",
+     "revenue": 1894897000.0,
+     "net_income": 160144000.0,
+     "ocf": 539902000.0,
+     "gross_profit": 968208000.0,
+     "capex": 30498000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "WSC",
+   "side": "buy",
+   "qty": 85,
+   "price": 39.130001,
+   "stop": 33.26,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2022-04-01T13:30:00+00:00",
+   "data_as_of": "2022-03-31",
+   "notional": 3326.050085,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "80777e77420e48535c91bcae5cc46dcf04a4cb63f15460a196114aa975e58ab2",
+  "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}
