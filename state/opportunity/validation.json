@@ -1,0 +1,35 @@
+{
+ "trend_pullback@1": {
+  "base_rate": {
+   "window": "2016-2026 (current S&P 500)",
+   "triggered": 983,
+   "t1_first_rate": 0.2568,
+   "avg_net_r": 0.0319,
+   "note": "survivorship-biased replay, not a calibrated forecast"
+  },
+  "historical_score": 0.3,
+  "supported": false
+ },
+ "compression_breakout@1": {
+  "base_rate": {
+   "window": "2016-2026 (current S&P 500)",
+   "triggered": 84,
+   "t1_first_rate": 0.0732,
+   "avg_net_r": -0.1991,
+   "note": "survivorship-biased replay, not a calibrated forecast"
+  },
+  "historical_score": 0.0,
+  "supported": false
+ },
+ "oversold_uptrend@1": {
+  "base_rate": {
+   "window": "2016-2026 (current S&P 500)",
+   "triggered": 598,
+   "t1_first_rate": 0.2463,
+   "avg_net_r": 0.1025,
+   "note": "survivorship-biased replay, not a calibrated forecast"
+  },
+  "historical_score": 0.3,
+  "supported": false
+ }
+}
