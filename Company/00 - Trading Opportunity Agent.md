@@ -16,24 +16,29 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 267 · hash chain intact |
+| Agent | operational · records 490 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-05T13:57:47Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
-| Data freshness | 0 of 34 securities had session 2026-12-04 |
+| Last completed scan | 2026-12-05T14:00:12Z · `index:sp500` · long · 1 candidate setup(s) with UNCERTAIN outcome probability; 0 qualified for paper orders |
+| Data freshness | 501 of 503 securities had session 2026-12-04 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
 
 ## Latest scan
 
-Universe `watchlist:day-kernels` (34 securities) · setups found 0 · rejected 0 · research candidates 0 · qualified for paper 0
+Universe `index:sp500` (503 securities) · setups found 167 · rejected 166 · research candidates 1 · qualified for paper 0
 
-NO QUALIFYING SETUPS in the latest scan: staying in cash.
+| Setup | Dir | Entry | Stop | T1 | T2 | R:R after costs | Status | Risk notes |
+|---|---|---|---|---|---|---|---|---|
+| STLD quality_trend | long | 234.00 | 218.78 | 287.40 | - | 3.374 | CANDIDATE | strategy supported by validation; no earnings in the holding window; scheduled macro event |
+
+Rejected, by first reason: reward-to-risk correct and above the threshold 166; levels valid 52; price is fresh 1; instrument identified 1
 
 ## Pending setups
 
 - `OPP-20261205-1357-STLD-quality_trend-1a0247` STLD entry 234.00: not evaluated yet
 - `OPP-20261205-1357-STT-quality_trend-494f85` STT entry 169.00: not evaluated yet
+- `OPP-20261205-1400-STLD-quality_trend-1a0247` STLD entry 234.00: not evaluated yet
 
 ## Completed setup outcomes (simulated from bars, not broker fills)
 
