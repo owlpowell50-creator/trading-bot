@@ -1,0 +1,1764 @@
+{
+ "rows": [
+  {
+   "decision": "DT-2026-11-17-orb-SPY-1510",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 27.0,
+   "decided_at": "2026-11-17T15:10:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 178,
+     "ref": 736.875,
+     "stop": 739.68,
+     "target": 730.31,
+     "risk": 499.29,
+     "hi": 739.68,
+     "lo": 737.49,
+     "bar": "10:05",
+     "confirmed": "10:05",
+     "at_bar": "10:05"
+    },
+    "bars_used": {
+     "SPY": 8,
+     "QQQ": 8
+    },
+    "last_bar_used": "2026-11-17T15:05:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 8
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 178 vs 27"
+    ]
+   },
+   "idealized": {
+    "entry": 736.875,
+    "exit": 730.31,
+    "exit_why": "target",
+    "pnl": 177.25500000000147
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 736.657099021433,
+    "entry_at": "2026-11-17T15:10:00Z",
+    "exit": 730.31,
+    "exit_why": "target",
+    "ambiguous": false,
+    "qty": 27.0,
+    "fees": 1.1148338185254878,
+    "pnl": 170.25683976016848,
+    "level": 3
+   },
+   "actual": {
+    "entry": 736.7781,
+    "exit": 733.3867,
+    "pnl": 91.57,
+    "exit_time": "2026-11-17T15:40:20.913631Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 85.12841988008424,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 170.25683976016848,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 170.25683976016848,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": 170.25683976016848,
+     "skipped": false,
+     "signal_bar_volume": 512534.0,
+     "order_share_of_volume": 5.267943199865765e-05
+    },
+    "CF6 current rule": {
+     "pnl": 170.25683976016848,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-17-orb-QQQ-1510",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 30.0,
+   "decided_at": "2026-11-17T15:10:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 120,
+     "ref": 659.17,
+     "stop": 663.32,
+     "target": 648.76,
+     "risk": 498.0,
+     "hi": 663.32,
+     "lo": 659.85,
+     "bar": "10:05",
+     "confirmed": "10:05",
+     "at_bar": "10:05"
+    },
+    "bars_used": {
+     "SPY": 8,
+     "QQQ": 8
+    },
+    "last_bar_used": "2026-11-17T15:05:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 8
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 120 vs 30"
+    ]
+   },
+   "idealized": {
+    "entry": 659.17,
+    "exit": 648.76,
+    "exit_why": "target",
+    "pnl": 312.29999999999905
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 658.9173465997792,
+    "entry_at": "2026-11-17T15:10:00Z",
+    "exit": 648.76,
+    "exit_why": "target",
+    "ambiguous": false,
+    "qty": 30.0,
+    "fees": 1.1090340670642158,
+    "pnl": 303.61136392631187,
+    "level": 3
+   },
+   "actual": {
+    "entry": 658.731,
+    "exit": 653.93,
+    "pnl": 144.03,
+    "exit_time": "2026-11-17T15:40:22.940809Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 151.80568196315593,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 303.61136392631187,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 303.61136392631187,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": 303.61136392631187,
+     "skipped": false,
+     "signal_bar_volume": 495850.0,
+     "order_share_of_volume": 6.0502167994353134e-05
+    },
+    "CF6 current rule": {
+     "pnl": 303.61136392631187,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-18-orb-SPY-1450",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 27.0,
+   "decided_at": "2026-11-18T14:50:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": null,
+    "bars_used": {
+     "SPY": 4,
+     "QQQ": 4
+    },
+    "last_bar_used": "2026-11-18T14:45:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 4
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: no signal by the decision time"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 728.94,
+    "exit": 717.2085,
+    "pnl": 316.75,
+    "exit_time": "2026-11-19T20:55:31.218047Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-18-orb-QQQ-1640",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 30.0,
+   "decided_at": "2026-11-18T16:40:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 31,
+     "ref": 654.4,
+     "stop": 662.28,
+     "target": 633.22,
+     "risk": 244.28,
+     "hi": 662.28,
+     "lo": 655.22,
+     "bar": "11:35",
+     "confirmed": "11:35",
+     "at_bar": "11:35"
+    },
+    "bars_used": {
+     "SPY": 26,
+     "QQQ": 26
+    },
+    "last_bar_used": "2026-11-18T16:35:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 26
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 31 vs 30"
+    ]
+   },
+   "idealized": {
+    "entry": 654.4,
+    "exit": 662.28,
+    "exit_why": "stop",
+    "pnl": -236.39999999999986
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 654.3686902611759,
+    "entry_at": "2026-11-18T16:40:00Z",
+    "exit": 662.412456,
+    "exit_why": "stop",
+    "ambiguous": false,
+    "qty": 30.0,
+    "fees": 1.1014464876778207,
+    "pnl": -242.41441865240273,
+    "level": 3
+   },
+   "actual": {
+    "entry": 654.4403,
+    "exit": 662.006,
+    "pnl": -226.97,
+    "exit_time": "2026-11-18T17:29:06.557627Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -121.20720932620137,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -242.41441865240273,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": -242.41441865240273,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": -242.41441865240273,
+     "skipped": false,
+     "signal_bar_volume": 251164.0,
+     "order_share_of_volume": 0.00011944386934433278
+    },
+    "CF6 current rule": {
+     "pnl": -242.41441865240273,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-19-orb-SPY-1515",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 27.0,
+   "decided_at": "2026-11-19T15:15:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 88,
+     "ref": 734.14,
+     "stop": 739.77,
+     "target": 721.23,
+     "risk": 495.44,
+     "hi": 739.77,
+     "lo": 735.465,
+     "bar": "10:10",
+     "confirmed": "10:10",
+     "at_bar": "10:10"
+    },
+    "bars_used": {
+     "SPY": 9,
+     "QQQ": 9
+    },
+    "last_bar_used": "2026-11-19T15:10:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 9
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 88 vs 27"
+    ]
+   },
+   "idealized": {
+    "entry": 734.14,
+    "exit": 721.23,
+    "exit_why": "target",
+    "pnl": 348.56999999999914
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 734.0026905410218,
+    "entry_at": "2026-11-19T15:15:00Z",
+    "exit": 721.23,
+    "exit_why": "target",
+    "ambiguous": false,
+    "qty": 27.0,
+    "fees": 1.110848419520091,
+    "pnl": 343.75179618806857,
+    "level": 3
+   },
+   "actual": {
+    "entry": 733.67,
+    "exit": 727.64,
+    "pnl": 162.81,
+    "exit_time": "2026-11-19T15:36:22.846872Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 171.87589809403428,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 343.75179618806857,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 343.75179618806857,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": 343.75179618806857,
+     "skipped": false,
+     "signal_bar_volume": 596702.0,
+     "order_share_of_volume": 4.524871711507587e-05
+    },
+    "CF6 current rule": {
+     "pnl": 343.75179618806857,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-19-orb-QQQ-1515",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 29.0,
+   "decided_at": "2026-11-19T15:15:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 79,
+     "ref": 668.87,
+     "stop": 675.17,
+     "target": 654.62,
+     "risk": 497.7,
+     "hi": 675.17,
+     "lo": 670.42,
+     "bar": "10:10",
+     "confirmed": "10:10",
+     "at_bar": "10:10"
+    },
+    "bars_used": {
+     "SPY": 9,
+     "QQQ": 9
+    },
+    "last_bar_used": "2026-11-19T15:10:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 9
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 79 vs 29"
+    ]
+   },
+   "idealized": {
+    "entry": 668.87,
+    "exit": 654.62,
+    "exit_why": "target",
+    "pnl": 413.25
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 668.5955347007108,
+    "entry_at": "2026-11-19T15:15:00Z",
+    "exit": 675.305034,
+    "exit_why": "stop",
+    "ambiguous": true,
+    "qty": 29.0,
+    "fees": 1.087671720075713,
+    "pnl": -195.66315139946187,
+    "level": 3
+   },
+   "actual": {
+    "entry": 667.5817,
+    "exit": 661.6945,
+    "pnl": 170.73,
+    "exit_time": "2026-11-19T15:31:24.169021Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -97.83157569973093,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -195.66315139946187,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": -195.66315139946187,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": -195.66315139946187,
+     "skipped": false,
+     "signal_bar_volume": 705768.0,
+     "order_share_of_volume": 4.108998991169903e-05
+    },
+    "CF6 current rule": {
+     "pnl": -195.66315139946187,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-20-orb-QQQ-1455",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "LONG",
+   "qty": 31.0,
+   "decided_at": "2026-11-20T14:55:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 639.76 vs average 683.33)",
+     "at_bar": "09:50"
+    },
+    "bars_used": {
+     "SPY": 5,
+     "QQQ": 5
+    },
+    "last_bar_used": "2026-11-20T14:50:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 5
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 639.76 vs average 683.33)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 640.17,
+    "exit": 633.9326,
+    "pnl": -193.36,
+    "exit_time": "2026-11-20T15:18:23.711585Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-20-orb-SPY-1455",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "LONG",
+   "qty": 28.0,
+   "decided_at": "2026-11-20T14:55:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 715.30 vs average 751.32)",
+     "at_bar": "09:50"
+    },
+    "bars_used": {
+     "SPY": 5,
+     "QQQ": 5
+    },
+    "last_bar_used": "2026-11-20T14:50:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 5
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 715.30 vs average 751.32)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 715.485,
+    "exit": 711.86,
+    "pnl": -101.5,
+    "exit_time": "2026-11-20T15:19:41.000501Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-23-orb-SPY-1525",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "LONG",
+   "qty": 39.0,
+   "decided_at": "2026-11-23T15:25:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 726.23 vs average 747.81)",
+     "at_bar": "10:20"
+    },
+    "bars_used": {
+     "SPY": 11,
+     "QQQ": 11
+    },
+    "last_bar_used": "2026-11-23T15:20:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 11
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 726.23 vs average 747.81)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 726.6849,
+    "exit": 713.5346,
+    "pnl": -512.86,
+    "exit_time": "2026-11-24T14:37:00.800971Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-23-orb-QQQ-1525",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "LONG",
+   "qty": 35.0,
+   "decided_at": "2026-11-23T15:25:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 656.15 vs average 678.53)",
+     "at_bar": "10:20"
+    },
+    "bars_used": {
+     "SPY": 11,
+     "QQQ": 11
+    },
+    "last_bar_used": "2026-11-23T15:20:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 11
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 656.15 vs average 678.53)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 656.7886,
+    "exit": 637.356,
+    "pnl": -680.14,
+    "exit_time": "2026-11-24T14:37:07.477577Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-24-orb-SPY-1450",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "LONG",
+   "qty": 84.0,
+   "decided_at": "2026-11-24T14:50:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": null,
+    "bars_used": {
+     "SPY": 4,
+     "QQQ": 4
+    },
+    "last_bar_used": "2026-11-24T14:45:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 4
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: no signal by the decision time"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 718.91,
+    "exit": 697.75,
+    "pnl": -1777.44,
+    "exit_time": "2026-11-25T14:42:02.751804Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-24-orb-QQQ-1500",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "LONG",
+   "qty": 39.0,
+   "decided_at": "2026-11-24T15:00:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 642.29 vs average 675.47)",
+     "at_bar": "09:55"
+    },
+    "bars_used": {
+     "SPY": 6,
+     "QQQ": 6
+    },
+    "last_bar_used": "2026-11-24T14:55:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 6
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 642.29 vs average 675.47)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 642.39,
+    "exit": 635.7336,
+    "pnl": -259.6,
+    "exit_time": "2026-11-24T15:25:19.132299Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-25-orb-SPY-1500",
+   "strategy": "orb@v0",
+   "symbol": "SPY",
+   "side": "LONG",
+   "qty": 66.0,
+   "decided_at": "2026-11-25T15:00:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 703.57 vs average 743.11)",
+     "at_bar": "09:55"
+    },
+    "bars_used": {
+     "SPY": 6,
+     "QQQ": 6
+    },
+    "last_bar_used": "2026-11-25T14:55:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 6
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 703.57 vs average 743.11)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 703.1868,
+    "exit": 714.5536,
+    "pnl": 750.21,
+    "exit_time": "2026-11-25T18:20:15.111476Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-25-orb-QQQ-1500",
+   "strategy": "orb@v0",
+   "symbol": "QQQ",
+   "side": "LONG",
+   "qty": 25.0,
+   "decided_at": "2026-11-25T15:00:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "skip": "breakout up is against the 20-day trend (price 618.22 vs average 671.31)",
+     "at_bar": "09:55"
+    },
+    "bars_used": {
+     "SPY": 6,
+     "QQQ": 6
+    },
+    "last_bar_used": "2026-11-25T14:55:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 6
+   },
+   "same_decision": {
+    "same": false,
+    "why": "today's rule would not enter: breakout up is against the 20-day trend (price 618.22 vs average 671.31)"
+   },
+   "idealized": null,
+   "realistic": {
+    "filled": false,
+    "why": "no plan stored and none replayed"
+   },
+   "actual": {
+    "entry": 617.73,
+    "exit": 631.9976,
+    "pnl": 356.69,
+    "exit_time": "2026-11-25T18:46:41.559985Z"
+   },
+   "counterfactuals": {},
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-30-orb-pair-SPY-1515",
+   "strategy": "orb-pair@v1",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 143.0,
+   "decided_at": "2026-11-30T15:15:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 143,
+     "ref": 729.945,
+     "stop": 733.42,
+     "target": 721.52,
+     "risk": 496.92,
+     "hi": 733.42,
+     "lo": 730.61,
+     "bar": "10:10",
+     "confirmed": "10:10",
+     "at_bar": "10:10"
+    },
+    "bars_used": {
+     "SPY": 9,
+     "QQQ": 9
+    },
+    "last_bar_used": "2026-11-30T15:10:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 9
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 729.945,
+    "exit": 733.42,
+    "exit_why": "stop",
+    "pnl": -496.924999999987
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 729.792165011314,
+    "entry_at": "2026-11-30T15:15:00Z",
+    "exit": 733.566684,
+    "exit_why": "stop",
+    "ambiguous": false,
+    "qty": 143.0,
+    "fees": 5.849907772785977,
+    "pnl": -545.6061231548917,
+    "level": 3
+   },
+   "actual": {
+    "entry": 729.91,
+    "exit": 733.4293,
+    "pnl": -503.26,
+    "exit_time": "2026-11-30T16:19:13.1991Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -272.8030615774459,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -545.6061231548917,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": -545.6061231548917,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": -545.6061231548917,
+     "skipped": false,
+     "signal_bar_volume": 443809.0,
+     "order_share_of_volume": 0.0003222106807207605
+    },
+    "CF6 current rule": {
+     "pnl": -545.6061231548917,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-11-30-orb-pair-QQQ-1515",
+   "strategy": "orb-pair@v1",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 60.0,
+   "decided_at": "2026-11-30T15:15:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 120,
+     "ref": 654.14,
+     "stop": 658.28,
+     "target": 641.96,
+     "risk": 496.8,
+     "hi": 658.28,
+     "lo": 654.22,
+     "bar": "10:10",
+     "confirmed": "10:10",
+     "at_bar": "10:10"
+    },
+    "bars_used": {
+     "SPY": 9,
+     "QQQ": 9
+    },
+    "last_bar_used": "2026-11-30T15:10:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 9
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 120 vs 60"
+    ]
+   },
+   "idealized": {
+    "entry": 654.14,
+    "exit": 658.28,
+    "exit_why": "stop",
+    "pnl": -248.39999999999918
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 653.9878500164917,
+    "entry_at": "2026-11-30T15:15:00Z",
+    "exit": 658.411656,
+    "exit_why": "stop",
+    "ambiguous": false,
+    "qty": 60.0,
+    "fees": 2.2016237338275078,
+    "pnl": -267.62998274432306,
+    "level": 3
+   },
+   "actual": {
+    "entry": 653.9165,
+    "exit": 658.2768,
+    "pnl": -261.62,
+    "exit_time": "2026-11-30T16:17:56.990352Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -133.81499137216153,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -267.62998274432306,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": -267.62998274432306,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": -267.62998274432306,
+     "skipped": false,
+     "signal_bar_volume": 589158.0,
+     "order_share_of_volume": 0.0001018402533785504
+    },
+    "CF6 current rule": {
+     "pnl": -267.62998274432306,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-12-03-skill-pack-V-1450",
+   "strategy": "skill-pack@v1",
+   "symbol": "V",
+   "side": "LONG",
+   "qty": 228.0,
+   "decided_at": "2026-12-03T14:50:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "skill-pack mechanical core",
+    "leak_check": {
+     "ok": true,
+     "violations": [],
+     "checked": 4
+    },
+    "result": {
+     "side": "buy",
+     "ref": 427.05,
+     "stop": 425.44,
+     "target": 430.27,
+     "at_bar": "09:45"
+    }
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 427.05,
+    "exit": 430.27,
+    "exit_why": "target",
+    "pnl": 734.1599999999933
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 427.18778429228047,
+    "entry_at": "2026-12-03T14:50:00Z",
+    "exit": 430.27,
+    "exit_why": "target",
+    "ambiguous": false,
+    "qty": 228.0,
+    "fees": 2.765071368,
+    "pnl": 699.9801099920489,
+    "level": 3
+   },
+   "actual": {
+    "entry": 427.13,
+    "exit": 430.31,
+    "pnl": 725.04,
+    "exit_time": "2026-12-03T16:17:53.916503Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 349.99005499602447,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 699.9801099920489,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 699.9801099920489,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": 699.9801099920489,
+     "skipped": false,
+     "signal_bar_volume": 80922.0,
+     "order_share_of_volume": 0.0028175279899162156
+    },
+    "CF6 current rule": {
+     "pnl": 699.9801099920489,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-12-03-orb-pair-QQQ-1500",
+   "strategy": "orb-pair@v1",
+   "symbol": "QQQ",
+   "side": "LONG",
+   "qty": 106.0,
+   "decided_at": "2026-12-03T15:00:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "buy",
+     "qty": 106,
+     "ref": 668.13,
+     "stop": 663.46,
+     "target": 681.31,
+     "risk": 495.55,
+     "hi": 667.85,
+     "lo": 663.455,
+     "bar": "09:55",
+     "confirmed": "09:55",
+     "at_bar": "09:55"
+    },
+    "bars_used": {
+     "SPY": 6,
+     "QQQ": 6
+    },
+    "last_bar_used": "2026-12-03T14:55:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 6
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 668.13,
+    "exit": 670.53,
+    "exit_why": "flatten",
+    "pnl": 254.3999999999976
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 668.29529176837,
+    "entry_at": "2026-12-03T15:00:00Z",
+    "exit": 670.395894,
+    "exit_why": "flattened at 15:55",
+    "ambiguous": false,
+    "qty": 106.0,
+    "fees": 1.9931186204392002,
+    "pnl": 220.67071793233845,
+    "level": 3
+   },
+   "actual": {
+    "entry": 668.2901,
+    "exit": 671.6461,
+    "pnl": 355.74,
+    "exit_time": "2026-12-03T20:56:41.473247Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 110.33535896616922,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 220.67071793233845,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 220.67071793233845,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": 220.67071793233845,
+     "skipped": false,
+     "signal_bar_volume": 635572.0,
+     "order_share_of_volume": 0.0001667789015249256
+    },
+    "CF6 current rule": {
+     "pnl": 220.67071793233845,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "SK-2026-12-03-V-0950",
+   "strategy": "skill-pack@v1",
+   "symbol": "V",
+   "side": "LONG",
+   "qty": 228.0,
+   "decided_at": "2026-12-03T14:50:00Z",
+   "decision_time_quality": "the breakout bar's time as logged",
+   "replay": {
+    "rule": "skill-pack mechanical core",
+    "leak_check": {
+     "ok": true,
+     "violations": [],
+     "checked": 4
+    },
+    "result": {
+     "side": "buy",
+     "ref": 427.05,
+     "stop": 425.44,
+     "target": 430.27,
+     "at_bar": "09:45"
+    }
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 427.05,
+    "exit": 430.27,
+    "exit_why": "target",
+    "pnl": 734.1599999999933
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 427.18778429228047,
+    "entry_at": "2026-12-03T14:50:00Z",
+    "exit": 430.27,
+    "exit_why": "target",
+    "ambiguous": false,
+    "qty": 228.0,
+    "fees": 2.765071368,
+    "pnl": 699.9801099920489,
+    "level": 3
+   },
+   "actual": {
+    "entry": 427.13,
+    "exit": 430.31,
+    "pnl": 725.04,
+    "exit_time": "2026-12-03T16:17:53.916503Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 349.99005499602447,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 699.9801099920489,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 699.9801099920489,
+     "skipped": false,
+     "catalysts": []
+    },
+    "CF5 liquidity filter": {
+     "pnl": 699.9801099920489,
+     "skipped": false,
+     "signal_bar_volume": 80922.0,
+     "order_share_of_volume": 0.0028175279899162156
+    },
+    "CF6 current rule": {
+     "pnl": 699.9801099920489,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "SK-2026-12-04-COST-1015",
+   "strategy": "skill-pack@v1",
+   "symbol": "COST",
+   "side": "LONG",
+   "qty": 88.0,
+   "decided_at": "2026-12-04T15:15:00Z",
+   "decision_time_quality": "the breakout bar's time as logged",
+   "replay": {
+    "rule": "skill-pack mechanical core",
+    "leak_check": {
+     "ok": true,
+     "violations": [],
+     "checked": 8
+    },
+    "result": {
+     "side": "buy",
+     "ref": 1113.6,
+     "stop": 1109.05,
+     "target": 1122.7,
+     "at_bar": "10:10"
+    }
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 1113.6,
+    "exit": 1109.05,
+    "exit_why": "stop",
+    "pnl": -400.399999999996
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 1113.4723816928536,
+    "entry_at": "2026-12-04T15:15:00Z",
+    "exit": 1108.82819,
+    "exit_why": "stop",
+    "ambiguous": false,
+    "qty": 88.0,
+    "fees": 2.727245284016,
+    "pnl": -411.4161142551337,
+    "level": 3
+   },
+   "actual": {
+    "entry": 1113.8,
+    "exit": 1108.45,
+    "pnl": -470.8,
+    "exit_time": "2026-12-04T16:52:07.28319Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -205.70805712756686,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -411.4161142551337,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 0.0,
+     "skipped": true,
+     "catalysts": [
+      "Employment Situation"
+     ]
+    },
+    "CF5 liquidity filter": {
+     "pnl": -411.4161142551337,
+     "skipped": false,
+     "signal_bar_volume": 26392.0,
+     "order_share_of_volume": 0.0033343437405274324
+    },
+    "CF6 current rule": {
+     "pnl": -411.4161142551337,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-12-04-orb-pair-QQQ-1450",
+   "strategy": "orb-pair@v1",
+   "symbol": "QQQ",
+   "side": "SHORT",
+   "qty": 35.0,
+   "decided_at": "2026-12-04T14:50:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 70,
+     "ref": 656.65,
+     "stop": 663.77,
+     "target": 645.37,
+     "risk": 498.4,
+     "hi": 663.77,
+     "lo": 660.01,
+     "bar": "09:45",
+     "confirmed": "09:45",
+     "at_bar": "09:45"
+    },
+    "bars_used": {
+     "SPY": 4,
+     "QQQ": 4
+    },
+    "last_bar_used": "2026-12-04T14:45:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 4
+   },
+   "same_decision": {
+    "same": false,
+    "differences": [
+     "qty 70 vs 35"
+    ]
+   },
+   "idealized": {
+    "entry": 656.65,
+    "exit": 654.74,
+    "exit_why": "flatten",
+    "pnl": 66.84999999999889
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 656.4276951034022,
+    "entry_at": "2026-12-04T14:50:00Z",
+    "exit": 654.870948,
+    "exit_why": "flattened at 15:55",
+    "ambiguous": false,
+    "qty": 35.0,
+    "fees": 1.2890281473356104,
+    "pnl": 53.19712047174295,
+    "level": 3
+   },
+   "actual": {
+    "entry": 656.42,
+    "exit": 655.2414,
+    "pnl": 41.25,
+    "exit_time": "2026-12-04T20:55:48.403202Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 26.598560235871474,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 53.19712047174295,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 0.0,
+     "skipped": true,
+     "catalysts": [
+      "Employment Situation"
+     ]
+    },
+    "CF5 liquidity filter": {
+     "pnl": 53.19712047174295,
+     "skipped": false,
+     "signal_bar_volume": 1269690.0,
+     "order_share_of_volume": 2.7565783773992076e-05
+    },
+    "CF6 current rule": {
+     "pnl": 53.19712047174295,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-12-04-orb-pair-SPY-1450",
+   "strategy": "orb-pair@v1",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "qty": 94.0,
+   "decided_at": "2026-12-04T14:50:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "bot/daytrade_live.plan_pair (current code)",
+    "result": {
+     "side": "sell",
+     "qty": 94,
+     "ref": 730.87,
+     "stop": 736.15,
+     "target": 721.99,
+     "risk": 496.32,
+     "hi": 736.15,
+     "lo": 733.19,
+     "bar": "09:45",
+     "confirmed": "09:45",
+     "at_bar": "09:45"
+    },
+    "bars_used": {
+     "SPY": 4,
+     "QQQ": 4
+    },
+    "last_bar_used": "2026-12-04T14:45:00Z",
+    "leak_check": {
+     "ok": true,
+     "violations": []
+    },
+    "steps": 4
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 730.87,
+    "exit": 728.35,
+    "exit_why": "flatten",
+    "pnl": 236.8799999999983
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 730.5925404995618,
+    "entry_at": "2026-12-04T14:50:00Z",
+    "exit": 728.49567,
+    "exit_why": "flattened at 15:55",
+    "ambiguous": false,
+    "qty": 94.0,
+    "fees": 3.8495764268334547,
+    "pnl": 193.25625053197197,
+    "level": 3
+   },
+   "actual": {
+    "entry": 730.64,
+    "exit": 728.8117,
+    "pnl": 171.86,
+    "exit_time": "2026-12-04T20:55:56.814343Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": 96.62812526598599,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": 193.25625053197197,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 0.0,
+     "skipped": true,
+     "catalysts": [
+      "Employment Situation"
+     ]
+    },
+    "CF5 liquidity filter": {
+     "pnl": 193.25625053197197,
+     "skipped": false,
+     "signal_bar_volume": 1086390.0,
+     "order_share_of_volume": 8.652509688049411e-05
+    },
+    "CF6 current rule": {
+     "pnl": 193.25625053197197,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  },
+  {
+   "decision": "DT-2026-12-04-skill-pack-COST-1515",
+   "strategy": "skill-pack@v1",
+   "symbol": "COST",
+   "side": "LONG",
+   "qty": 88.0,
+   "decided_at": "2026-12-04T15:15:00Z",
+   "decision_time_quality": "the fill time; the signal bar's time was not stored before 4 Dec 2026",
+   "replay": {
+    "rule": "skill-pack mechanical core",
+    "leak_check": {
+     "ok": true,
+     "violations": [],
+     "checked": 8
+    },
+    "result": {
+     "side": "buy",
+     "ref": 1113.6,
+     "stop": 1109.05,
+     "target": 1122.7,
+     "at_bar": "10:10"
+    }
+   },
+   "same_decision": {
+    "same": true,
+    "differences": []
+   },
+   "idealized": {
+    "entry": 1113.6,
+    "exit": 1109.05,
+    "exit_why": "stop",
+    "pnl": -400.399999999996
+   },
+   "realistic": {
+    "filled": true,
+    "entry": 1113.4723816928536,
+    "entry_at": "2026-12-04T15:15:00Z",
+    "exit": 1108.82819,
+    "exit_why": "stop",
+    "ambiguous": false,
+    "qty": 88.0,
+    "fees": 2.727245284016,
+    "pnl": -411.4161142551337,
+    "level": 3
+   },
+   "actual": {
+    "entry": 1113.8,
+    "exit": 1108.45,
+    "pnl": -470.8,
+    "exit_time": "2026-12-04T16:52:07.28319Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -205.70805712756686,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -411.4161142551337,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 0.0,
+     "skipped": true,
+     "catalysts": [
+      "Employment Situation"
+     ]
+    },
+    "CF5 liquidity filter": {
+     "pnl": -411.4161142551337,
+     "skipped": false,
+     "signal_bar_volume": 26392.0,
+     "order_share_of_volume": 0.0033343437405274324
+    },
+    "CF6 current rule": {
+     "pnl": -411.4161142551337,
+     "skipped": false,
+     "why": null
+    }
+   },
+   "status": "INCONCLUSIVE (one trade; a hypothesis to pre-register and test on other days)"
+  }
+ ],
+ "bars_sha256": {
+  "2026-11-17 QQQ 5Min iex": "ec4b6b8fe5245069092a1ca0052936b9ce1704bf189da260dae10a2bd9f8c6d6",
+  "2026-11-17 QQQ 5Min sip": "9bcdb33bcd2a242eabe28269b13bcda18112db2f304dffdb1fa30234ccd9ef0d",
+  "2026-11-17 SPY 5Min iex": "a24ac3485666c05c8ff263b8f50de479a054b980381caef0b2c02bb30d3a8e9f",
+  "2026-11-17 SPY 5Min sip": "385bc384917109e39b97fb0769d11fe9e118e022736b16197876ee1095074c83",
+  "2026-11-17 SPY 1Day sip": "51a04c8be06a847f4887fc61f16115ff6d06141242b3c70130679e84e5e5999c",
+  "2026-11-17 QQQ 1Day sip": "563d51b79e91081c6de2099e9817e00f321a925d6c67a117c3b84bb6fc08e180",
+  "2026-11-18 QQQ 5Min iex": "d43aa1368a624225d4b74341f21f3b109aa8022ee0431e8c8e17ba523f7566ef",
+  "2026-11-18 QQQ 5Min sip": "2bf8853b2c1246643270ec6fb628e6c551d4d23ba68cb83813c1bdd0875eca10",
+  "2026-11-18 SPY 5Min iex": "14f08ee027722caa81f15bb64cbf1fd3c507b9ba5ba0176c972bd02a9240fab3",
+  "2026-11-18 SPY 5Min sip": "747af25951962156f913e3b4deca26baa71268637b520dd034f4ab682a4fbc00",
+  "2026-11-18 SPY 1Day sip": "0f70d2e5e76253c4ddafb538f78c65ded498930f3c3a58d4e06d94dd8e62c754",
+  "2026-11-18 QQQ 1Day sip": "7c87edd05cc61cfc5e8a85881fcb8cf77ce83fd7a20175d8a490294ea65e1f62",
+  "2026-11-19 QQQ 5Min iex": "5b6b2a4084f8a3bb482098b701418f05a149271e1cb0b233adc0129783e730ff",
+  "2026-11-19 QQQ 5Min sip": "6beb088959ce513586e9a669f024c8f0afa8380ea6538299b803db90fcc08792",
+  "2026-11-19 SPY 5Min iex": "4544e9f1e1a57a1258b9f6a9193d088a51ee2bf9d0addc042046d2f0c08709e8",
+  "2026-11-19 SPY 5Min sip": "31662efbcca61e54c74c6fcc3938acc67fd19f6ce3459687aafd08f572a1755d",
+  "2026-11-19 SPY 1Day sip": "c28ecbcfd6bea5c913e87f1ebe2bbe5a83ed5160acde4b36c365e3cf030ad8f7",
+  "2026-11-19 QQQ 1Day sip": "4bac42cc8b16eee51ea0f20b40fca3e9961c7e40100e500eebefd1fc525d9272",
+  "2026-11-20 QQQ 5Min iex": "06ea9d178b3ef24c1f577b1bf298c2e3cef4c347f363f4c5cd14a6d71236c039",
+  "2026-11-20 QQQ 5Min sip": "69a70d1dca6fc250f2b5060b56c645addba25efac7902239b499085e5b90a5fe",
+  "2026-11-20 SPY 5Min iex": "fdd6f2874e7c84060d3db5508c3b05efa4476dee16e8b35b9f7d63157848173d",
+  "2026-11-20 SPY 5Min sip": "6606257a4d9e825f2f96d7fe5126723bb633eb3fe62c0524495953b9f6126205",
+  "2026-11-20 SPY 1Day sip": "7562fbb63e90867c9e45b4958a3e3a39f7a2cc164d6044b36af53a3f4017739b",
+  "2026-11-20 QQQ 1Day sip": "de40680cef973440a6322cef75a4539ab99250d58832da347cb787035e2d7b03",
+  "2026-11-23 QQQ 5Min iex": "a4c3194c11958e696293fbeb259bbf4135e28ad5a92c755d09bfcefa5f095646",
+  "2026-11-23 QQQ 5Min sip": "d85217300bca1a3bd8ccf64e5bebb13bae2751ceaadccea7b429ad78e87f57b8",
+  "2026-11-23 SPY 5Min iex": "16f93bcd625e5134bfdaab625739d0179bbda3c139273bf76742b0353b435336",
+  "2026-11-23 SPY 5Min sip": "38905a015047eab1d2ec68ae064a839e441396d8363b144eb16a602e595ad0e2",
+  "2026-11-23 SPY 1Day sip": "997d5789eacde525c4e54130e7636b1685b77e05a12ef0b75543bdc69ebf8fad",
+  "2026-11-23 QQQ 1Day sip": "b209bc6a067d1da50aa04ecbf2e8a1fd5146443c5ba6f8cf10ff5ffc174d1be7",
+  "2026-11-24 QQQ 5Min iex": "c1fbe344fab405e6ea915ebb471c01e3434c5cb34f1d067196c4d85c7be35e99",
+  "2026-11-24 QQQ 5Min sip": "a4f7e33a00f8fc22c74d28776b802ee51e40ada84b94aadb9da4f85179c2b37b",
+  "2026-11-24 SPY 5Min iex": "812da9aaa8472b6a5c7cf8f63ba8385321ba976d1f5a32a42aeda4d37de13a4b",
+  "2026-11-24 SPY 5Min sip": "4fb9dfd231725da6a40647583547c265194bbdc2cf92e908f0e86b473a06f8a3",
+  "2026-11-24 SPY 1Day sip": "105a08e2e47e9d37806f2f23cd827f32070c8f98a857b4b45d24624f8af04c6c",
+  "2026-11-24 QQQ 1Day sip": "e28e248bd99730c85a67cc40cf198fc101645e0d504ba1db7065967f4501729c",
+  "2026-11-25 QQQ 5Min iex": "4bf5d1dd2b9b314f9d1b7023ec836d05acb4c49aca3b194c5981a390ac67ad5d",
+  "2026-11-25 QQQ 5Min sip": "623f2f6c8e3a8687f03fcb58e39371cb5897cbc2426142250f3b91c0f0321ca8",
+  "2026-11-25 SPY 5Min iex": "5921d3c03db10dd94f49a64a21601fab3b758dc1156698077da4a400f18c43ee",
+  "2026-11-25 SPY 5Min sip": "04af888f9a31357229e017983384fa15ac54398bc4888521215e190a031c085a",
+  "2026-11-25 SPY 1Day sip": "71cf2734b478bdbb27dff3e363a17c18410e6e10f6275839ea4a8e0971723d3d",
+  "2026-11-25 QQQ 1Day sip": "8c54665d0a3c993e77c58a4252b1a3b3a9b119c775f261b3d57066c5b1db7b85",
+  "2026-11-30 QQQ 5Min iex": "d92f32378d1e80f503462800454535b6a910a31e83d5bcc799e15bd23591c484",
+  "2026-11-30 QQQ 5Min sip": "c383a6ba0a1800288916ff3795ddc1ec8c6f2353b9af5a5fbf988f4446c66ee3",
+  "2026-11-30 SPY 5Min iex": "0d3ad92c059ab34118346bf974f1eeb6fbe823f4028ff3e3f687ed47eb2fd1fe",
+  "2026-11-30 SPY 5Min sip": "f963ec0fbb4882bc3b37a66e68e445839cb0fb7e84d54f206c92892c1601af3d",
+  "2026-11-30 SPY 1Day sip": "4e23ce2e1ea20b98d8e8e65c6f69f496224870c1b6451f2963c4f74424ab22c4",
+  "2026-11-30 QQQ 1Day sip": "5145e6ee167cb981f0fa88e40bdb36a5aa5f8e6c19fba4b446e9aac148aed96c",
+  "2026-12-03 QQQ 5Min iex": "f217a94a0c0cc00dbc2f730bf92e459e5a23c56f761d25eb69e0308601cf8f03",
+  "2026-12-03 QQQ 5Min sip": "0bc7dc937324a4701c08e1b957382dc339d3bf955c3aa61cc8dd3ef4f28aa2b7",
+  "2026-12-03 SPY 5Min iex": "1e43159fba08963e4d0b991ce30d7ac21345fe09ff2d715d3aa8f9d127615a37",
+  "2026-12-03 SPY 5Min sip": "71af1dd485bd63fa1ddbd563f6a90ff21b0d0c4125736e77ad577a5e6e076d70",
+  "2026-12-03 V 5Min iex": "80c4bf3c6672073a29869a0e9e41619139fea11a8baeca529314019be01ff6ca",
+  "2026-12-03 V 5Min sip": "815ff455da52cf4d5b8f103d3d0b6c3aaed2005a9525dd75905d3de2aabdbcc8",
+  "2026-12-03 SPY 1Day sip": "2053ce2229ba404fcba2e1604238c0c74366b8b0a48af957017393d78cd8b5cb",
+  "2026-12-03 QQQ 1Day sip": "94a9cbf8935172cb07cb8900df76b828b5bd4c7fccd97d94c77663cd929ff30b",
+  "2026-12-04 COST 5Min iex": "477c6b2118bf324f221fefd470928579cbd7ecd65db538f5c1cfd2a859d6116a",
+  "2026-12-04 COST 5Min sip": "5d54556dec4556373b852bdd7cc6ec89c4d02f30e2787846a84f7fae161460f0",
+  "2026-12-04 QQQ 5Min iex": "df84413665cc6e6af9b5b671f34d3bfcc208d15fae428e59546db3864b2eae88",
+  "2026-12-04 QQQ 5Min sip": "5266f66e42d9eee794b76d887b8096da507835a80d9f2e0ba759e6e7444cc207",
+  "2026-12-04 SPY 5Min iex": "dd1fb0691c74ca1048148da32792a920935122bede85e6f3d4303da0e72a5936",
+  "2026-12-04 SPY 5Min sip": "bd44abbfa7ce2cf87eabfefdf4eb0243c5bf56ae9cefa7e6e31ddf86ff299f6e",
+  "2026-12-04 SPY 1Day sip": "8f81979df9a364b2af5eb04e521f837cab0c7ef08714d9968cf7ab244cb1c6b3",
+  "2026-12-04 QQQ 1Day sip": "e0c2f215073adb8e7492c02adae567410d90931aca879ce9ecbc25ca6ae2e722"
+ },
+ "counterfactuals_defined": {
+  "CF1 half size": "the same trade with half the shares",
+  "CF2 stay in cash": "no trade: the account stays in cash that day",
+  "CF3 original $500 risk rule": "shares cut so the planned loss at the stop is at most $500 (TRADE_RISK_USD)",
+  "CF4 catalyst restriction": "no entry on a day with an FOMC statement or a CPI / jobs / GDP / PCE release in the session, or the company's own results release within one session",
+  "CF5 liquidity filter": "no entry when the order is above 1% of the signal bar's consolidated (SIP) volume",
+  "CF6 current rule": "only if today's rule code (ORB pair: both SPY and QQQ confirm, with the 20-day trend) takes it"
+ },
+ "data": "Alpaca 5-minute bars: IEX feed for the replay (what the bot read), SIP for execution and volume; prices not saved",
+ "summary": {
+  "decisions": 23,
+  "replayed_same_as_original": 7,
+  "leaks": 0,
+  "pnl_idealized": 1495.300000000003,
+  "pnl_realistic": 610.5584043333535,
+  "pnl_actual": -1446.63,
+  "compared_trades": 14,
+  "on_compared_trades": {
+   "idealized": 1495.300000000003,
+   "realistic": 610.5584043333535,
+   "actual": 654.6200000000001
+  },
+  "counterfactual_totals": {
+   "CF1 half size": 305.2792021666767,
+   "CF2 stay in cash": 0.0,
+   "CF3 original $500 risk rule": 610.5584043333535,
+   "CF4 catalyst restriction": 1186.937261839906,
+   "CF5 liquidity filter": 610.5584043333535,
+   "CF6 current rule": 610.5584043333535
+  },
+  "ambiguous_bars": 1
+ },
+ "built": "2026-12-05T16:26:11Z"
+}
