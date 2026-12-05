@@ -466,6 +466,22 @@ class Test01FutureFilingsExcluded(unittest.TestCase):
         self.assertEqual(P.first_reported(r, "Revenues")[("CIK0000000999", "us-gaap:Revenues", "USD", "2023-01-01", "2023-12-31")]["value"], 100)
 
 
+class Test01bEntityBreaks(unittest.TestCase):
+    def test_spac_successor_first_filing_is_flagged_and_as_of_uses_the_latest(self):
+        # SYNTHETIC, modelled on a real case (claude-3, FB63): a SPAC shell files 2021 results under the CIK, then the
+        # operating company that merged into it re-presents 2021 under the same CIK with very different numbers
+        mk = lambda v, accn, filed, acc: {"entity": "CIK1", "concept": "us-gaap:NetIncomeLoss", "unit": "USD", "period_start": "2021-01-01",
+                                          "period_end": "2021-12-31", "value": v, "accession": accn, "filed": filed, "form": "10-K",
+                                          "available_at": acc}
+        recs = P.number_revisions([mk(3.2e6, "S1", "2022-03-10", "2022-03-10T22:17:36Z"), mk(-102.5e6, "N1", "2023-03-16", "2023-03-16T10:00:00Z")])
+        names = [{"name": "SHELL ACQUISITION CORP.", "from": "2020-09-02T04:00:00.000Z", "to": "2022-04-29T04:00:00.000Z"}]
+        b = P.entity_breaks(recs, names, "OPERATING CO")
+        self.assertEqual(len(b), 1)
+        self.assertEqual((b[0]["first_entity"], b[0]["later_entity"]), ("SHELL ACQUISITION CORP.", "OPERATING CO"))
+        self.assertEqual(list(P.as_of(recs, "2025-09-30T20:30:00Z").values())[0]["value"], -102.5e6)     # latest known then
+        self.assertEqual(list(P.first_reported(recs).values())[0]["value"], 3.2e6)                       # the trap, named
+
+
 class Test06EventTimestamps(unittest.TestCase):
     def test_filing_date_only_waits_for_the_next_open(self):
         # filed on Wednesday 21 Feb 2024 with no hour: usable from Thursday's open, 09:30 New York = 14:30 UTC

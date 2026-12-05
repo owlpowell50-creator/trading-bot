@@ -170,7 +170,8 @@ def current_state() -> dict:
                              "status": "VALIDATED WITH HISTORICAL DATA",
                              "evidence": f"EDGAR acceptance clock verified {clock.get('clock')} on {clock.get('pairs')} filings; "
                                          f"{sum(v.get('records', 0) for v in pits.values())} SEC values with acceptance times for {len(pits)} companies; "
-                                         "two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision",
+                                         "two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision; "
+                                         "entity breaks flagged (19 SPAC-shell values under NuScale's CIK, as claude-3 found in FB63)",
                              "tests": "1, 6, 17", "command": "python -m bot.reality pit [CIK] (GitHub); analyze-company TICKER DATE"},
         "56 security master": {"title": "Issuers vs securities, dated listings, share classes, corporate actions applied once",
                                "status": "VALIDATED WITH HISTORICAL DATA",

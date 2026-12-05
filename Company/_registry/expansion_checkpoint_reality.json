@@ -856,7 +856,7 @@
   "55 point in time": {
    "title": "Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "EDGAR acceptance clock verified utc on 6 filings; 6907 SEC values with acceptance times for 4 companies; two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision",
+   "evidence": "EDGAR acceptance clock verified utc on 6 filings; 6907 SEC values with acceptance times for 4 companies; two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision; entity breaks flagged (19 SPAC-shell values under NuScale's CIK, as claude-3 found in FB63)",
    "tests": "1, 6, 17",
    "command": "python -m bot.reality pit [CIK] (GitHub); analyze-company TICKER DATE"
   },
@@ -870,7 +870,7 @@
   "57 catalysts": {
    "title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "calendar {'historical': 677, 'confirmed': 72, 'tentative': 3, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
+   "evidence": "calendar {'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
    "tests": "7",
    "command": "python -m bot.reality events (GitHub); catalysts"
   },
@@ -891,7 +891,7 @@
   "59 accounting": {
    "title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:27:52Z); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+   "evidence": "long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:38:47Z); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
    "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23",
    "command": "python -m bot.reality verify-accounting | review-portfolio"
   },
@@ -966,7 +966,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-05T16:38:16Z",
+ "updated": "2026-12-05T16:39:47Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",

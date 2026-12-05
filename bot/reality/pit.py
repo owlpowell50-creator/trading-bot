@@ -322,3 +322,36 @@ def bar_records(symbol: str, bars: list[dict], minutes: int, source: str) -> lis
                     "bar": b, "bar_end": iso(end), "available_at": iso(end), "availability_basis": "end of the bar",
                     "source": source, "source_id": f"{symbol}|{minutes}m|{b['t']}"})
     return out
+
+
+def entity_at(former_names: list | None, current: str, when: str) -> str:
+    """The registrant's name at a date, from EDGAR's formerNames ({name, from, to}); the current name otherwise."""
+    for f in former_names or []:
+        if (f.get("from") or "")[:10] <= when[:10] <= (f.get("to") or "9999")[:10]:
+            return f["name"]
+    return current
+
+
+def entity_breaks(recs: list[dict], former_names: list | None, current: str, tol: float = 0.25) -> list[dict]:
+    """Revisions where the registrant itself changed between two filings (a SPAC that became an operating company, a
+    reorganization) and the value moved by more than `tol`: the first-filed number describes a different business.
+    as_of() uses the latest revision known at the time, so it avoids this trap; first_reported() does not.
+    (claude-3 found the case in FB63: NuScale's CIK first filed Spring Valley Acquisition Corp.'s 2021 results.)"""
+    groups = {}
+    for r in recs:
+        groups.setdefault(key(r), []).append(r)
+    out = []
+    for k, rs in groups.items():
+        rs = sorted(rs, key=lambda r: r["revision"])
+        first = rs[0]
+        e0 = entity_at(former_names, current, first.get("filed") or "")
+        for later in rs[1:]:
+            e1 = entity_at(former_names, current, later.get("filed") or "")
+            a, b = float(first["value"]), float(later["value"])
+            big = abs(b - a) > tol * max(abs(a), abs(b), 1e-9)
+            if e0 != e1 and big:
+                out.append({"concept": first["concept"], "period": f"{first.get('period_start') or ''}..{first['period_end']}",
+                            "first": a, "first_filed": first["filed"], "first_entity": e0, "later": b, "later_filed": later["filed"],
+                            "later_entity": e1, "kind": "entity change: the first filing describes another business"})
+                break
+    return out
