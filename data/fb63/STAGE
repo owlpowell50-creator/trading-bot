@@ -1,2 +1,2 @@
 snapshot
-run 3: runs 1 and 2 stalled on FRED (a bare Mozilla/5.0 user agent timed out); both picked SMR (CIK 1822966) and saved nothing
+run 4: run 3 froze the snapshot but the save step added nothing (a missing outcome folder made git add fail); runs 1-3 all picked SMR (CIK 1822966)

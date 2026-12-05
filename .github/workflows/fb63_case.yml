@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fb63/snapshot data/fb63/outcome 2>/dev/null || true
+          for d in data/fb63/snapshot data/fb63/outcome; do [ -d "$d" ] && git add -A -- "$d"; done
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -q -m "FB63 ${{ steps.st.outputs.stage }} data $(date -u +%FT%TZ)"
           git pull -q --rebase origin "$GITHUB_REF_NAME"
