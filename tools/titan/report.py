@@ -108,7 +108,7 @@ def command_center(x):
     L += ["## 4. Market regimes", "", f"- As of {rg['as_of']}: " + ", ".join(f"{k} **{v}**" for k, v in lb.items()),
           f"- SPY vs 200-day {m['trend']['spy_vs_200d']:+.1%}, 20-day vol {m['volatility']['realised_20d']:.1%} (percentile {m['volatility']['percentile_252d']:.0%}), VIX "
           f"{m['volatility']['vix']}, 10-year {m['rates']['ten_year']}% ({m['rates']['change_63d_pp']:+.2f} pp in 63 sessions), HY spread {m['credit'].get('hy_spread')}, "
-          f"Baa-Treasury spread {m['credit'].get('baa_spread')} ({m['credit'].get('baa_month')}), "
+          f"Baa-Treasury spread {m['credit'].get('baa_spread', m['credit'].get('baa_spread_cited'))} ({m['credit'].get('baa_month')}; Moody's via FRED), "
           f"NFCI {m['liquidity']['nfci']}, sector correlation {m['correlation']['avg_pairwise_63d']}, breadth {m['breadth']['share_above_200d']:.0%}",
           "- Change points (weekly volatility): " + ", ".join(f"{c['week_of']} ({c['vol_before']:.0%} -> {c['vol_after']:.0%})" for c in rg["change_points"]),
           "- Analogues: " + ", ".join(f"{a['date']} (SPY next 63 sessions {a['spy_next_63_sessions']:+.1%})" for a in rg["analogues"] if a["spy_next_63_sessions"] is not None),

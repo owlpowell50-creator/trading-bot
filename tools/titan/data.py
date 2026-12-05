@@ -57,6 +57,11 @@ def monthly_avg(rows):
     return {m: round(sum(v) / len(v), 4) for m, v in sorted(acc.items())}
 
 
+CREDIT_RUN_ONLY = ROOT / "data" / "titan_credit_history.json"     # full series: inside the GitHub run only, never committed
+CREDIT_LICENSE = ("Moody's data via FRED: Moody's forbids copying, redistributing or storing it for later use without consent, so the "
+                  "monthly series stays inside the run; the repo keeps derived credit labels and the latest month only")
+
+
 def credit_history(save=True):
     out = {"generated": now(), "source": "FRED, Federal Reserve Bank of St. Louis: Moody's Seasoned Baa / Aaa Corporate Bond Yield relative to the "
                                         "10-Year Treasury Constant Maturity (BAA10Y, AAA10Y); monthly averages of daily values",
@@ -68,8 +73,25 @@ def credit_history(save=True):
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"{type(e).__name__}: {e}")
     if save:
-        write_json(STATE / "credit_history.json", out)
+        write_json(CREDIT_RUN_ONLY, out)
+        write_json(STATE / "credit_history.json", credit_public(out))
     return out
+
+
+def credit_public(full):
+    """What may be committed: per-month credit labels (derived with regime.baa_label) and the latest month as one cited figure."""
+    from .regime import baa_label
+    pub = {"generated": full.get("generated"), "source": full.get("source"), "license": CREDIT_LICENSE, "errors": full.get("errors", []), "series": {}}
+    for sid, ser in (full.get("series") or {}).items():
+        m = ser.get("monthly") or {}
+        ks = sorted(m)
+        done = [k for k in ks if k < (ser.get("last") or "9999-99")[:7]]      # the last month is partial until it ends
+        x = {"first": ser.get("first"), "last": ser.get("last"), "days": ser.get("days"), "months": len(ks),
+             "latest": {"month": done[-1], "value": m[done[-1]], "note": "the last complete month: one cited figure"} if done else None}
+        if sid == "BAA10Y":
+            x["labels"] = {k: baa_label(m[k], m[k] - m[ks[i - 3]] if i >= 3 else None) for i, k in enumerate(ks)}
+        pub["series"][sid] = x
+    return pub
 
 
 # ------------------------------------------------------------------------------------------------ single stocks (derived only)

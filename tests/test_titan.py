@@ -3,6 +3,7 @@ Nothing here writes to the real records: every log goes to a temporary directory
 from __future__ import annotations
 
 import copy
+import json
 import math
 import shutil
 import tempfile
@@ -223,6 +224,8 @@ class Regime(unittest.TestCase):
         D2.dates = [x for x in self.D.dates if x <= d]
         D2.fred = self.D.fred
         D2.credit = {k: {m: v for m, v in ser.items() if m < d[:7]} for k, ser in self.D.credit.items()}
+        D2.credit_labels = {m: v for m, v in self.D.credit_labels.items() if m < d[:7]}
+        D2.credit_latest = self.D.credit_latest
         self.assertEqual(m1, RG.measure(D2, d))                     # data after d changes nothing
 
     def test_fred_publication_lag(self):
@@ -347,6 +350,11 @@ class Allocation(unittest.TestCase):
         self.assertTrue(all("orders" in x for x in rr))
 
 
+def committed_has_no_series():
+    p = ROOT / "state" / "titan" / "credit_history.json"
+    return not p.exists() or all("monthly" not in v for v in json.loads(p.read_text()).get("series", {}).values())
+
+
 class DataAndReality(unittest.TestCase):
     def test_derived_stock_statistics_hold_no_prices(self):
         from tools.titan import data as DT
@@ -390,6 +398,31 @@ class DataAndReality(unittest.TestCase):
              "credit": {"baa_spread": 5.0, "baa_change_3m": 2.0}, "liquidity": {}, "correlation": {"avg_pairwise_63d": None}, "inflation": {"commodities_126d": None},
              "recession": {"sahm": None}, "sector_stress": []}
         self.assertEqual(RG.classify(m)["labels"]["credit"], "stressed")
+
+    def test_moodys_series_is_not_committed_only_labels(self):
+        # Moody's data (BAA10Y, AAA10Y) may not be redistributed or stored: the full series stays in the GitHub run,
+        # the committed file keeps per-month labels and the last complete month as one cited figure
+        from tools.titan import data as DT
+        full = {"generated": "x", "source": "s", "errors": [], "series": {
+            "BAA10Y": {"monthly": {"2008-07": 3.0, "2008-08": 3.1, "2008-09": 3.4, "2008-10": 5.0, "2008-11": 6.0}, "first": "2008-07-01", "last": "2008-11-20", "days": 100},
+            "AAA10Y": {"monthly": {"2008-10": 2.0, "2008-11": 2.5}, "first": "2008-10-01", "last": "2008-11-20", "days": 40}}}
+        pub = DT.credit_public(full)
+        self.assertTrue(all("monthly" not in v for v in pub["series"].values()))
+        b = pub["series"]["BAA10Y"]
+        self.assertEqual(b["labels"], {"2008-07": "calm", "2008-08": "calm", "2008-09": "calm", "2008-10": "stressed", "2008-11": "stressed"})
+        self.assertEqual(DT.credit_public({"series": {"BAA10Y": {"monthly": {"2020-01": 2.0, "2020-02": 2.1, "2020-03": 2.2, "2020-04": 2.8}, "last": "2020-05-01"}}})
+                         ["series"]["BAA10Y"]["labels"]["2020-04"], "widening")             # +0.8 pp in 3 months, still below 3.5
+        self.assertEqual(b["latest"]["month"], "2008-10")                 # November is still partial on 20 Nov
+        self.assertNotIn("labels", pub["series"]["AAA10Y"])
+        self.assertTrue(committed_has_no_series())
+        D = RG.Data.__new__(RG.Data)
+        D.credit_labels = b["labels"]
+        self.assertEqual(D.credit_label_at("2008-11-03"), ("2008-10", "stressed"))   # point in time, like credit_at
+        self.assertEqual(D.credit_label_at("2008-10-31"), ("2008-09", "calm"))
+        m = {"trend": {"spy_vs_200d": 0, "200d_slope_20d": 0}, "volatility": {"percentile_252d": 0.5}, "rates": {"change_63d_pp": 0},
+             "credit": {"baa_label": "widening", "baa_month": "2008-10"}, "liquidity": {}, "correlation": {"avg_pairwise_63d": None},
+             "inflation": {"commodities_126d": None}, "recession": {"sahm": None}, "sector_stress": []}
+        self.assertEqual(RG.classify(m)["labels"]["credit"], "widening")
 
     def test_reality_registries_are_read_not_written(self):
         p = ROOT / "state" / "reality" / "approvals.jsonl"
