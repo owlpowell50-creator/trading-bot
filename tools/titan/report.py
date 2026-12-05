@@ -58,7 +58,9 @@ def readiness_note(reg, rel_log, sec, perf):
     L += ["- not enforceable from the repo: " + "; ".join(sec["not_enforceable_here"])]
     dq = next((c for c in reg["components"] if c["id"] == "data.prices"), {})
     L += ["", "## Critical data problems", "", f"- price files: {(dq.get('health') or {}).get('detail', 'unknown')[:240]}",
-          "- SEC warehouse: restated values, not point in time (F-004): never for backtests", ""]
+          "- SEC warehouse: restated values, not point in time (F-004): never for backtests",
+          "- licensed data (Alpaca prices, Moody's spreads) stays inside the GitHub run: [[Licensed market data stays inside the run and only derived figures are committed]]",
+          "- valuation ranks profitable companies only: [[A loss has no price-earnings ratio, so it cannot rank as expensive]]", ""]
     disc = [f"{s['strategy']}: {c['item']} (claimed {c.get('claimed')}, reproduced {c.get('reproduced')})" for s in perf["strategies"] for c in s["discrepancies"]]
     L += ["## Performance verification", ""] + [f"- {s['strategy']}: **{s['status']}** ({s['matches']} figures reproduced; {s['statistical_uncertainty']})" for s in perf["strategies"]]
     L += [f"- discrepancy: {d}" for d in disc]
