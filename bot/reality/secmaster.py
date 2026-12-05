@@ -141,18 +141,26 @@ class Master:
         return value / self.split_factor(security_id, reported_on, as_of)
 
     def classify_revision(self, security_id: str, value_then: float, value_now: float, then: str, now: str,
-                          per_share: bool, tol: float = 0.006) -> str:
-        """A revised per-share value that equals the old one divided by the splits in between is a split recast,
-        not a restatement."""
+                          per_share: bool | None = None, kind: str | None = None, tol: float = 0.006) -> str:
+        """Why a reported value changed between two filings. kind: 'per_share' (EPS), 'shares' (share counts) or
+        'amount' (dollars). Splits between the filings explain per-share and share-count changes; an exact factor of
+        1,000 is a scale (units) change in the tagging; a change under 0.1% to a rounder number is rounding; anything
+        else is a restatement or correction and stays one until a filing says otherwise."""
+        kind = kind or ("per_share" if per_share else "amount")
         if value_then == value_now:
             return "unchanged"
-        if per_share and value_now:
-            f = self.split_factor(security_id, then, now)
-            if f != 1.0 and abs(value_then / f - value_now) <= tol * abs(value_now) + 0.005:
-                return f"split recast (x{f:g})"
-            f_shares = 1 / f if f else 1.0
-            if f != 1.0 and abs(value_then / f_shares - value_now) <= tol * abs(value_now):
-                return f"split recast of a share count (x{f:g})"
+        f = self.split_factor(security_id, then, now)
+        if kind == "per_share" and f != 1.0 and value_now and abs(value_then / f - value_now) <= tol * abs(value_now) + 0.005:
+            return f"split recast (x{f:g})"
+        if kind == "shares" and f != 1.0 and value_now and abs(value_then * f - value_now) <= tol * abs(value_now):
+            return f"split recast (share count x{f:g})"
+        if value_now and value_then:
+            r = value_then / value_now
+            for k in (1000.0, 0.001, 1e6, 1e-6):
+                if abs(r - k) <= 1e-9 * k + 1e-12 * k:
+                    return f"scale change (x{1 / k:g}): the later filing tagged the number in other units"
+            if abs(value_then - value_now) <= 0.001 * abs(value_then) and (value_now % 1_000_000 == 0 or value_then % 1_000_000 == 0):
+                return "rounding (the later filing rounds to millions)"
         return "restatement or correction"
 
     # ------------------------------------------------------------------------------------------------ prices
@@ -308,3 +316,132 @@ def bots_master(ca_payload: dict | None = None) -> tuple[Master, list[str]]:
         for a in acts:
             m.add_action(a)
     return m, probs
+
+
+# ---------------------------------------------------------------------------------------------------- validation
+# Real securities used to validate the master against source data (Alpaca corporate actions 2020-2026, SEC EDGAR
+# submissions). CUSIPs and dates come from those sources, not from memory: build_validation() reads them.
+VALIDATION_SECURITIES = {
+    "30303M102": ("CIK0001326801", "common stock", "Class A", "Meta Platforms (formerly Facebook)"),
+    "53656F417": (None, "ETF", None, "Roundhill Ball Metaverse ETF"),
+    "02079K305": ("CIK0001652044", "common stock", "Class A", "Alphabet Class A"),
+    "02079K107": ("CIK0001652044", "common stock", "Class C", "Alphabet Class C"),
+    "67066G104": ("CIK0001045810", "common stock", None, "NVIDIA"),
+    "M51363113": (None, "common stock", None, "Mellanox Technologies"),
+    "90184L102": ("CIK0001418091", "common stock", None, "Twitter"),
+    "037833100": ("CIK0000320193", "common stock", None, "Apple"),
+}
+
+
+def build_validation(ca_payload: dict, issuers_payload: dict | None = None) -> tuple[Master, list[str]]:
+    """A master of the validation securities, built from the corporate-action records themselves: each CUSIP's
+    first ticker is the one it had at the start of the window; name changes move it."""
+    acts = ca_payload.get("actions") or {}
+    first_ticker = {}
+    for it in acts.get("name_changes", []):
+        first_ticker.setdefault(it["old_cusip"], (it["process_date"], it["old_symbol"]))
+    for k in ("forward_splits", "reverse_splits", "cash_dividends"):
+        for it in acts.get(k, []):
+            c, d = it.get("cusip"), it.get("ex_date")
+            if c and (c not in first_ticker or d < first_ticker[c][0]):
+                if c not in {x["old_cusip"] for x in acts.get("name_changes", [])}:
+                    first_ticker[c] = (d, it["symbol"])
+    for it in acts.get("cash_mergers", []):
+        first_ticker.setdefault(it["acquiree_cusip"], (it["effective_date"], it["acquiree_symbol"]))
+    m = Master()
+    for iss_sym, v in ((issuers_payload or {}).get("issuers") or {}).items():
+        if v.get("cik"):
+            m.add_issuer(f"CIK{int(v['cik']):010d}", v.get("name"), "SEC EDGAR submissions",
+                         former_names=v.get("formerNames") or [], tickers=v.get("tickers"))
+    for cusip, (iid, cls, share_class, name) in VALIDATION_SECURITIES.items():
+        if cusip in first_ticker:
+            m.add_security(f"CUSIP:{cusip}", iid, cls, first_ticker[cusip][1], None, "Alpaca corporate actions (ticker at the "
+                           "start of the 2020-2026 window)", share_class=share_class, name=name, cusip=cusip)
+    probs = []
+    for k, items in acts.items():
+        for it in items:
+            c = it.get("cusip") or it.get("old_cusip") or it.get("acquiree_cusip")
+            sid = f"CUSIP:{c}" if c and f"CUSIP:{c}" in m.securities else None
+            if not sid:
+                continue
+            if k in ("forward_splits", "reverse_splits"):
+                a = {"type": "reverse_split" if float(it["new_rate"]) < float(it["old_rate"]) else "forward_split",
+                     "ratio": float(it["new_rate"]) / float(it["old_rate"]), "ex_date": it["ex_date"]}
+            elif k == "cash_dividends":
+                a = {"type": "cash_dividend", "rate": float(it["rate"]), "ex_date": it["ex_date"], "payable_date": it.get("payable_date")}
+            elif k == "name_changes":
+                a = {"type": "symbol_change", "new_symbol": it["new_symbol"], "effective_date": it["process_date"]}
+            elif k == "cash_mergers":
+                a = {"type": "cash_merger", "cash_per_share": float(it["rate"]), "effective_date": it["effective_date"],
+                     "acquirer": it.get("acquirer_symbol")}
+            else:
+                probs.append(f"{k} not used in the validation")
+                continue
+            m.add_action({**a, "security_id": sid, "symbol": it.get("symbol") or it.get("old_symbol") or it.get("acquiree_symbol"),
+                          "source": "Alpaca corporate actions", "source_id": it["id"]})
+    return m, probs
+
+
+PER_SHARE_UNITS = ("USD/shares",)
+SHARE_UNITS = ("shares",)
+
+
+def validate_history(ca_payload: dict, issuers_payload: dict | None, pit_payload: dict | None) -> dict:
+    """Checks of the master against what the sources say happened (each check states its expected answer)."""
+    m, probs = build_validation(ca_payload, issuers_payload)
+    checks = []
+
+    def ck(name, got, want):
+        checks.append({"check": name, "ok": got == want, "got": got, "expected": want})
+
+    sid = lambda t, d: (m.resolve(t, d) or {}).get("name")
+    ck("META on 2021-06-01 is the Roundhill metaverse ETF (the ticker before Meta Platforms took it)", sid("META", "2021-06-01"), "Roundhill Ball Metaverse ETF")
+    ck("META on 2022-07-01 is Meta Platforms", sid("META", "2022-07-01"), "Meta Platforms (formerly Facebook)")
+    ck("FB on 2021-06-01 is Meta Platforms (then Facebook)", sid("FB", "2021-06-01"), "Meta Platforms (formerly Facebook)")
+    ck("FB on 2022-07-01 resolves to nothing", sid("FB", "2022-07-01"), None)
+    ck("META between 31 Jan and 9 Jun 2022 resolves to nothing", sid("META", "2022-03-01"), None)
+    alpha = sorted(s["share_class"] for s in m.securities_of("CIK0001652044"))
+    ck("Alphabet: one issuer, two share classes", alpha, ["Class A", "Class C"])
+    ck("GOOG and GOOGL split 20-for-1 on 2022-07-18",
+       [m.split_factor("CUSIP:02079K305", "2022-01-01", "2022-12-31"), m.split_factor("CUSIP:02079K107", "2022-01-01", "2022-12-31")], [20.0, 20.0])
+    ck("NVIDIA split factor 2021-2024 (4-for-1 then 10-for-1)", m.split_factor("CUSIP:67066G104", "2021-01-01", "2024-12-31"), 40.0)
+    ck("Apple split 4-for-1 on 2020-08-31", m.split_factor("CUSIP:037833100", "2020-01-01", "2020-12-31"), 4.0)
+    ck("Twitter in the universe on 2022-06-01", "CUSIP:90184L102" in {s["security_id"] for s in m.universe("2022-06-01")}, True)
+    ck("Twitter not listed on 2022-11-01 (cash merger 2022-10-28)", "CUSIP:90184L102" in {s["security_id"] for s in m.universe("2022-11-01")}, False)
+    ck("Mellanox delisted by NVIDIA's cash merger on 2020-04-27", m.securities.get("CUSIP:M51363113", {}).get("delisted_on"), "2020-04-27")
+    from . import ledger as L
+    tw = m.actions_for("CUSIP:90184L102", types=("cash_merger",))
+    nv = m.actions_for("CUSIP:67066G104", types=("forward_split",))
+    b = L.Book().apply_all([{"type": "DEPOSIT", "at": "2020-12-31T15:00:00Z", "amount": 10_000.0, "source_id": "d"},
+                            {"type": "FILL", "at": "2021-01-04T15:00:00Z", "symbol": "NVDA", "side": "buy", "qty": 10, "price": 500.0, "source_id": "f1"},
+                            {"type": "FILL", "at": "2022-01-04T15:00:00Z", "symbol": "TWTR", "side": "buy", "qty": 10, "price": 50.0, "source_id": "f2"}]
+                           + [m.ledger_transaction(a, "NVDA") for a in nv] + [m.ledger_transaction(a, "TWTR") for a in tw])
+    ck("10 NVIDIA shares held through both splits become 400, cost still 5,000",
+       [round(b.positions()["NVDA"]["qty"], 6), round(b.positions()["NVDA"]["qty"] * b.positions()["NVDA"]["avg"], 2)], [400.0, 5000.0])
+    ck("10 Twitter shares closed by the merger at 54.20: realised +42.00, no position", [round(b.realized["TWTR"], 2), "TWTR" in b.positions()], [42.0, False])
+    ck("Meta issuer's former name (company rename, Oct 2021) is Facebook",
+       [x.get("name") for x in m.issuers.get("CIK0001326801", {}).get("former_names", [])][:1], ["Facebook Inc"])
+    rev = {}
+    if pit_payload:
+        from . import pit as P
+        recs = pit_payload["records"]
+        groups = {}
+        for r in recs:
+            groups.setdefault(P.key(r), []).append(r)
+        for k, rs in groups.items():
+            rs.sort(key=lambda r: r["revision"])
+            for a, b2 in zip(rs, rs[1:]):
+                if not b2.get("changed_from_previous"):
+                    continue
+                unit = b2["unit"]
+                kind = "per_share" if unit in PER_SHARE_UNITS else "shares" if unit in SHARE_UNITS else "amount"
+                c = m.classify_revision("CUSIP:67066G104", float(a["value"]), float(b2["value"]), a["filed"], b2["filed"], kind=kind)
+                rev.setdefault(c, {"count": 0, "examples": []})
+                rev[c]["count"] += 1
+                if len(rev[c]["examples"]) < 3:
+                    rev[c]["examples"].append({"concept": b2["concept"], "period": f"{b2.get('period_start') or ''}..{b2['period_end']}",
+                                               "then": a["value"], "filed_then": a["filed"], "now": b2["value"], "filed_now": b2["filed"]})
+        ck("NVIDIA fiscal 2024 diluted EPS: 11.93 then 1.19 is a split recast",
+           m.classify_revision("CUSIP:67066G104", 11.93, 1.19, "2024-02-21", "2025-02-26", True), "split recast (x10)")
+    return {"checks": checks, "passed": sum(c["ok"] for c in checks), "total": len(checks), "problems": probs,
+            "nvidia_revisions_classified": rev, "securities": len(m.securities), "actions": len(m.actions)}

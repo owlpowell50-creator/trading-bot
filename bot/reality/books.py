@@ -174,6 +174,35 @@ def _from_broker(account: str, root: Path) -> dict | None:
                        "as_of": h["fetched_at"], "source": f"state/reality/broker_{account}.json"}}
 
 
+def dividend_audit(book: L.Book, txs: list[dict], root: Path | None = None) -> dict:
+    """Every cash dividend the security master knows for a symbol the account held on its ex-date must be in the
+    ledger (credited by the broker, or recorded as owed); a recorded dividend nobody was entitled to is an error too."""
+    try:
+        acts = json.loads(((root or ROOT) / "state" / "reality" / "corporate_actions.json").read_text(encoding="utf-8"))["actions"]
+    except (OSError, ValueError, KeyError):
+        return {"status": "BLOCKED", "why": "no corporate actions fetched yet", "missing": [], "checked": 0}
+    recorded = {}
+    for t in txs:
+        if t["type"] == "DIVIDEND":
+            recorded.setdefault(t["symbol"], []).append(t)
+    missing, checked = [], 0
+    held_syms = set(book.history)
+    for d in acts.get("cash_dividends", []):
+        s = d["symbol"]
+        if s not in held_syms:
+            continue
+        q = book.held_at(s, L.ex_cutoff(d["ex_date"]))
+        if q <= L.QTY_TOL:
+            continue
+        checked += 1
+        due = round(q * float(d["rate"]), 2)
+        got = [t for t in recorded.get(s, []) if abs(float(t["amount"]) - due) <= max(0.02, 1e-6 * due)]
+        if not got:
+            missing.append({"symbol": s, "ex_date": d["ex_date"], "rate": d["rate"], "shares": q, "due": due,
+                            "source_id": d.get("id")})
+    return {"status": "OK" if not missing else "MISSING DIVIDENDS", "checked": checked, "missing": missing}
+
+
 def verify(account: str, led: L.Ledger, data: dict, added: int = 0) -> dict:
     txs = led.transactions()
     book = L.Book(led.policy).apply_all(txs)
@@ -181,6 +210,12 @@ def verify(account: str, led: L.Ledger, data: dict, added: int = 0) -> dict:
     rec = L.reconcile(book, {k: br.get(k) for k in ("cash", "equity", "positions", "marks")}, txs,
                       explained=data.get("explained") or None) if br else \
         {"ok": False, "errors": ["no broker report to compare with"], "checks": [], "status": "RECONCILIATION FAILED: performance claims withheld"}
+    div = dividend_audit(book, txs)
+    if div["status"] == "MISSING DIVIDENDS":
+        rec = dict(rec, ok=False, status="RECONCILIATION FAILED: performance claims withheld",
+                   errors=rec["errors"] + [f"dividend due and not recorded: {m['symbol']} ex {m['ex_date']} {m['due']:,.2f}" for m in div["missing"]])
+    rec["checks"] = rec["checks"] + [{"check": "every dividend due on the shares held at its ex-date is recorded",
+                                      "ok": div["status"] != "MISSING DIVIDENDS", "detail": f"{div['checked']} entitlements checked ({div['status']})"}]
     marks = {k: v for k, v in (br.get("marks") or {}).items() if not k.startswith("_")}
     val = book.value(marks)
     if rec["ok"]:

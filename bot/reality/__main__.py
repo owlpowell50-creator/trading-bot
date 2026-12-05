@@ -108,6 +108,23 @@ def main(argv=None) -> int:
         res["validation_issuers"] = F.issuers(F.VALIDATION_CIKS)
         print(json.dumps(res, indent=1, default=str)[:4000])
         return 0
+    if c == "secmaster":
+        from . import secmaster as SM
+        from .fetch import _write
+        root = B.ROOT / "state" / "reality"
+        load = lambda n: json.loads((root / n).read_text(encoding="utf-8")) if (root / n).exists() else None
+        bots, probs = SM.bots_master(load("corporate_actions.json"))
+        _write("secmaster.json", {**bots.to_json(), "problems": probs,
+                                  "note": "the bots' securities with Alpaca's corporate actions; tickers are dated listings"})
+        ca, iss = load("corporate_actions_validation.json"), load("issuers_validation.json")
+        pit_nv = load("pit/CIK0001045810.json")
+        if ca:
+            v = SM.validate_history(ca, iss, pit_nv)
+            _write("secmaster_validation.json", v)
+            print(f"validation on source data: {v['passed']}/{v['total']} checks; NVIDIA revisions:",
+                  {k: x["count"] for k, x in v["nvidia_revisions_classified"].items()})
+        print(f"bots' master: {len(bots.securities)} securities, {len(bots.actions)} actions, problems {probs[:3]}")
+        return 0
     if c == "scan-secrets":
         hits = A.scan_for_account_numbers()
         print("\n".join(hits) or "no account-number-shaped tokens in the REALITY outputs")

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-05T16:04:37Z",
+ "checked_at": "2026-12-05T16:11:10Z",
  "accounts": {
   "long-term": {
    "transactions": 10,
@@ -50,6 +50,11 @@
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
       "detail": "ledger 91,956.23, broker 91,954.69, difference -1.54"
+     },
+     {
+      "check": "every dividend due on the shares held at its ex-date is recorded",
+      "ok": true,
+      "detail": "1 entitlements checked (OK)"
      }
     ],
     "errors": [],
@@ -175,6 +180,11 @@
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
       "detail": "ledger 92,102.18, broker 92,102.19, difference +0.01"
+     },
+     {
+      "check": "every dividend due on the shares held at its ex-date is recorded",
+      "ok": true,
+      "detail": "1 entitlements checked (OK)"
      }
     ],
     "errors": [],
@@ -270,6 +280,11 @@
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
       "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76"
+     },
+     {
+      "check": "every dividend due on the shares held at its ex-date is recorded",
+      "ok": true,
+      "detail": "0 entitlements checked (OK)"
      }
     ],
     "errors": [],
@@ -345,6 +360,11 @@
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
       "detail": "ledger 98,281.36, broker 98,281.36, difference -0.00"
+     },
+     {
+      "check": "every dividend due on the shares held at its ex-date is recorded",
+      "ok": true,
+      "detail": "0 entitlements checked (OK)"
      }
     ],
     "errors": [],

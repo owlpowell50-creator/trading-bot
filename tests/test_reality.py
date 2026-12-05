@@ -421,6 +421,189 @@ class Test23RecordsSurviveRestart(unittest.TestCase):
         self.assertTrue(L.Ledger("t", path=d / "l.jsonl").log.verify()[0])
 
 
+# ---------------------------------------------------------------------------------------------- 55 point in time
+from bot.reality import pit as P
+from bot.reality import secmaster as SM
+
+# A SYNTHETIC company: FY2023 revenue first reported at 100 in a 10-K accepted 2024-02-21 21:30 UTC, then restated to
+# 95 in the next 10-K (accepted 2025-02-20 21:30 UTC), which also reports FY2024 revenue of 120.
+SUB = {"filings": {"recent": {"accessionNumber": ["A1", "A2"], "acceptanceDateTime": ["2024-02-21T21:30:00.000Z", "2025-02-20T21:30:00.000Z"],
+                              "form": ["10-K", "10-K"], "filingDate": ["2024-02-21", "2025-02-20"], "reportDate": ["2023-12-31", "2024-12-31"]}}}
+CF = {"cik": 999, "facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+    {"start": "2023-01-01", "end": "2023-12-31", "val": 100, "accn": "A1", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21"},
+    {"start": "2023-01-01", "end": "2023-12-31", "val": 95, "accn": "A2", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-20"},
+    {"start": "2024-01-01", "end": "2024-12-31", "val": 120, "accn": "A2", "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-20"}]}}}}}
+CAL = P.Calendar(sessions=[{"date": d, "open": "09:30", "close": "16:00"} for d in
+                           ("2024-02-20", "2024-02-21", "2024-02-22", "2024-02-23", "2024-02-26", "2025-02-20", "2025-02-21")])
+
+
+class Test01FutureFilingsExcluded(unittest.TestCase):
+    def recs(self):
+        return P.from_companyfacts(CF, P.accession_times(SUB), "2026-12-05T00:00:00Z", CAL, "utc")
+
+    def test_only_what_was_filed_before_the_decision(self):
+        r = self.recs()
+        t = "2024-06-28T20:30:00Z"                      # a decision in mid-2024
+        known = P.as_of(r, t, "Revenues")
+        self.assertEqual([x["value"] for x in known.values()], [100])          # FY2023 as first reported; FY2024 unknown
+        self.assertEqual(len(P.known_at(r, "2024-02-21T21:30:30Z")), 0)       # 30 s after acceptance: not yet (1 min lag)
+        self.assertEqual(len(P.known_at(r, "2024-02-21T21:31:00Z")), 1)
+
+    def test_a_decision_that_used_a_later_filing_is_caught(self):
+        r = self.recs()
+        later = [x for x in r if x["accession"] == "A2" and x["period_end"] == "2024-12-31"]
+        chk = P.leak_check("2024-06-28T20:30:00Z", later)
+        self.assertFalse(chk["ok"])
+        self.assertEqual(len(chk["violations"]), 1)
+        self.assertTrue(P.leak_check("2025-03-03T20:30:00Z", later)["ok"])
+
+    def test_restatement_is_a_revision_not_an_overwrite(self):
+        r = self.recs()
+        fy23 = sorted([x for x in r if x["period_end"] == "2023-12-31"], key=lambda x: x["revision"])
+        self.assertEqual([(x["revision"], x["value"], x["original_value"]) for x in fy23], [(1, 100, 100), (2, 95, 100)])
+        eff = P.revision_effect(r, "2024-06-28T20:30:00Z", "Revenues")      # a backtest using today's numbers in mid-2024
+        self.assertEqual([(e["value_then"], e["value_now"]) for e in eff], [(100, 95)])
+        self.assertEqual(P.first_reported(r, "Revenues")[("CIK0000000999", "us-gaap:Revenues", "USD", "2023-01-01", "2023-12-31")]["value"], 100)
+
+
+class Test06EventTimestamps(unittest.TestCase):
+    def test_filing_date_only_waits_for_the_next_open(self):
+        # filed on Wednesday 21 Feb 2024 with no hour: usable from Thursday's open, 09:30 New York = 14:30 UTC
+        av, basis = P.available_at({"filed": "2024-02-21"}, CAL)
+        self.assertEqual(av, "2024-02-22T14:30:00Z")
+        self.assertIn("hour unknown", basis)
+
+    def test_unverified_clock_takes_the_later_reading(self):
+        # '16:30Z' could be 16:30 UTC or 16:30 New York (21:30 UTC): with the clock unverified, the later one, + 1 min
+        av, basis = P.available_at({"accepted_raw": "2024-02-21T16:30:00.000Z"}, CAL, clock="unverified")
+        self.assertEqual(av, "2024-02-21T21:31:00Z")
+        self.assertIn("later", basis)
+
+    def test_after_hours_acceptance(self):
+        # accepted 23:00 UTC = 18:00 New York (after 17:30): available from 06:00 New York the next business day
+        av, _ = P.available_at({"accepted_raw": "2024-02-22T23:00:00.000Z"}, CAL, clock="utc")
+        self.assertEqual(av, "2024-02-23T11:00:00Z")
+
+    def test_clock_check(self):
+        utc_pairs = [("2026-12-04T21:24:31.000Z", "2026-12-04T16:24:31-05:00")]
+        ny_pairs = [("2026-12-04T16:24:31.000Z", "2026-12-04T16:24:31-05:00")]
+        self.assertEqual(P.check_acceptance_clock(utc_pairs)["clock"], "utc")
+        self.assertEqual(P.check_acceptance_clock(ny_pairs)["clock"], "new_york")
+        self.assertEqual(P.check_acceptance_clock(utc_pairs + ny_pairs)["clock"], "unverified")
+
+    def test_bars_are_known_at_their_end(self):
+        b = P.bar_records("SPY", [{"t": "2024-02-22T14:30:00Z", "o": 1, "h": 1, "l": 1, "c": 1}], 5, "synthetic")
+        self.assertEqual(len(P.known_at(b, "2024-02-22T14:33:00Z")), 0)       # mid-bar: its close is not known
+        self.assertEqual(len(P.known_at(b, "2024-02-22T14:35:00Z")), 1)
+
+    def test_calendar_skips_weekends(self):
+        self.assertEqual(CAL.next_session(__import__("datetime").date(2024, 2, 23)).isoformat(), "2024-02-26")
+
+
+# ---------------------------------------------------------------------------------------------- 56 security master
+def _master():
+    m = SM.Master()
+    m.add_issuer("CIK-X", "Old Name Inc", "synthetic")
+    m.add_security("EQ:X", "CIK-X", "common stock", "OLDX", "2010-01-04", "synthetic")
+    m.add_action({"type": "name_change", "security_id": "EQ:X", "new_name": "New Name Platforms", "effective_date": "2021-10-28",
+                  "source": "synthetic", "source_id": "n1"})
+    m.add_action({"type": "symbol_change", "security_id": "EQ:X", "new_symbol": "NEWX", "effective_date": "2022-06-09",
+                  "source": "synthetic", "source_id": "s1"})
+    m.add_security("EQ:Y", "CIK-Y", "common stock", "OLDX", "2023-01-03", "synthetic")      # the old ticker reused
+    m.add_security("EQ:T", "CIK-T", "common stock", "TW", "2013-11-07", "synthetic")
+    m.add_action({"type": "cash_merger", "security_id": "EQ:T", "cash_per_share": 54.20, "effective_date": "2022-10-28",
+                  "source": "synthetic", "source_id": "m1"})
+    return m
+
+
+class Test04TickerChangeResolved(unittest.TestCase):
+    def test_ticker_on_a_date(self):
+        m = _master()
+        self.assertEqual(m.resolve("OLDX", "2021-01-04")["security_id"], "EQ:X")
+        self.assertIsNone(m.resolve("OLDX", "2022-06-10"))                     # changed on 9 Jun 2022, not yet reused
+        self.assertEqual(m.resolve("NEWX", "2022-06-10")["security_id"], "EQ:X")
+        self.assertIsNone(m.resolve("NEWX", "2021-01-04"))
+        self.assertEqual(m.resolve("OLDX", "2023-02-01")["security_id"], "EQ:Y")    # reused ticker, different security
+        self.assertEqual(m.ticker_on("EQ:X", "2020-01-02"), "OLDX")
+
+    def test_company_name_change_is_not_a_ticker_change(self):
+        m = _master()
+        self.assertEqual(m.issuers["CIK-X"]["name"], "New Name Platforms")
+        self.assertEqual(m.ticker_on("EQ:X", "2021-12-01"), "OLDX")             # renamed in Oct 2021, same ticker until Jun 2022
+
+    def test_same_action_twice_is_ignored(self):
+        m = _master()
+        self.assertFalse(m.add_action({"type": "symbol_change", "security_id": "EQ:X", "new_symbol": "NEWX",
+                                       "effective_date": "2022-06-09", "source": "synthetic", "source_id": "s1"}))
+        self.assertEqual(len(m.securities["EQ:X"]["listings"]), 2)
+        with self.assertRaises(ValueError):
+            m.add_action({"type": "forward_split", "security_id": "EQ:X", "ratio": 2})      # no source: refused
+
+
+class Test05DelistedInUniverse(unittest.TestCase):
+    def test_no_survivorship_filter(self):
+        m = _master()
+        on = {s["security_id"] for s in m.universe("2022-06-01")}
+        self.assertIn("EQ:T", on)                                              # delisted later: still in the June universe
+        self.assertNotIn("EQ:T", {s["security_id"] for s in m.universe("2022-11-01")})
+        self.assertEqual(m.securities["EQ:T"]["status"], "delisted")
+
+    def test_cash_merger_closes_the_position_at_the_deal_price(self):
+        # 100 shares at 40; cash merger at 54.20: cash +5,420, realised (54.20 - 40) x 100 = 1,420, no position left
+        m = _master()
+        tx = m.ledger_transaction(m.actions_for("EQ:T")[0], "TW")
+        b = L.Book().apply_all([DEP, fill("2022-01-03T15:00:00Z", "TW", "buy", 100, 40.0, "f1"), tx])
+        self.assertNotIn("TW", b.positions())
+        self.assertAlmostEqual(b.realized["TW"], 1_420.0)
+        self.assertAlmostEqual(b.cash, 100_000 - 4_000 + 5_420)
+
+
+class Test02bCorporateActionsIndependent(unittest.TestCase):
+    def test_split_and_total_return_adjustment_keep_raw_prices(self):
+        m = SM.Master()
+        m.add_security("EQ:A", None, "common stock", "A", None, "synthetic")
+        m.add_action({"type": "forward_split", "security_id": "EQ:A", "ratio": 2.0, "ex_date": "2024-01-04", "source": "s", "source_id": "1"})
+        m.add_action({"type": "cash_dividend", "security_id": "EQ:A", "rate": 1.0, "ex_date": "2024-01-03", "source": "s", "source_id": "2"})
+        raw = [{"date": "2024-01-02", "close": 100.0}, {"date": "2024-01-03", "close": 102.0}, {"date": "2024-01-04", "close": 51.5}]
+        sp = m.adjusted("EQ:A", raw, "split")
+        self.assertEqual([r["raw_close"] for r in sp], [100.0, 102.0, 51.5])           # source prices kept
+        self.assertEqual([round(r["close"], 6) for r in sp], [50.0, 51.0, 51.5])
+        tr = m.adjusted("EQ:A", raw, "total_return")
+        # 2 Jan: / 2 (split) x (1 - 1.00/100) (dividend, ex 3 Jan, prior close 100) = 49.5
+        self.assertEqual([round(r["close"], 6) for r in tr], [49.5, 51.0, 51.5])
+
+    def test_per_share_recast_is_not_a_restatement(self):
+        # LABELLED HISTORICAL EXAMPLE (SEC filings): NVIDIA diluted EPS for fiscal 2024 was 11.93 in the 10-K filed
+        # 21 Feb 2024 and 1.19 in the 10-K filed 26 Feb 2025, after the 10-for-1 split with ex-date 10 Jun 2024.
+        m = SM.Master()
+        m.add_security("EQ:N", None, "common stock", "N", None, "example")
+        m.add_action({"type": "forward_split", "security_id": "EQ:N", "ratio": 10.0, "ex_date": "2024-06-10", "source": "example", "source_id": "sp"})
+        self.assertAlmostEqual(m.recast_per_share(11.93, "EQ:N", "2024-02-21", "2025-02-26"), 1.193)
+        self.assertEqual(m.classify_revision("EQ:N", 11.93, 1.19, "2024-02-21", "2025-02-26", per_share=True), "split recast (x10)")
+        self.assertEqual(m.classify_revision("EQ:N", 100.0, 95.0, "2024-02-21", "2025-02-26", per_share=False), "restatement or correction")
+
+    def test_stock_merger_and_spin_off(self):
+        # 100 shares at 40 -> 0.5 acquirer shares each + 2.00 cash: 50 shares, cost 4,000 - 200 = 3,800 (avg 76), cash +200
+        b = L.Book().apply_all([DEP, fill("2022-01-03T15:00:00Z", "T", "buy", 100, 40.0, "f1"),
+                                {"type": "MERGER_STOCK", "at": "2022-06-01T09:00:00Z", "symbol": "T", "source_id": "sm1",
+                                 "ca": {"new_symbol": "ACQ", "ratio": 0.5, "cash_per_share": 2.0}}])
+        self.assertAlmostEqual(b.positions()["ACQ"]["qty"], 50.0)
+        self.assertAlmostEqual(b.positions()["ACQ"]["avg"], 76.0)
+        self.assertAlmostEqual(b.cash, 100_000 - 4_000 + 200)
+        # a spin-off without the issuer's cost-allocation fraction is refused (the cost basis would be invented)
+        s = L.Book().apply_all([DEP, fill("2022-01-03T15:00:00Z", "P", "buy", 10, 50.0, "f1"),
+                                {"type": "SPINOFF", "at": "2022-06-01T09:00:00Z", "symbol": "P", "source_id": "so1",
+                                 "ca": {"new_symbol": "C", "ratio": 0.25}}])
+        self.assertTrue(any("cost-allocation" in e for e in s.errors))
+        # with 20% of the cost allocated to the spun-off shares: P keeps 400 (avg 40), C gets 100 over 2.5 shares (avg 40)
+        s2 = L.Book().apply_all([DEP, fill("2022-01-03T15:00:00Z", "P", "buy", 10, 50.0, "f1"),
+                                 {"type": "SPINOFF", "at": "2022-06-01T09:00:00Z", "symbol": "P", "source_id": "so1",
+                                  "ca": {"new_symbol": "C", "ratio": 0.25, "cost_fraction": 0.2}}])
+        self.assertAlmostEqual(s2.positions()["P"]["avg"], 40.0)
+        self.assertAlmostEqual(s2.positions()["C"]["qty"], 2.5)
+        self.assertAlmostEqual(s2.positions()["C"]["avg"], 40.0)
+
+
 class TestNoAccountNumbersStored(unittest.TestCase):
     def test_broker_text_is_scrubbed_before_it_is_stored(self):
         from bot.reality import brokers as BR
