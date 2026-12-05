@@ -1,0 +1,37 @@
+{
+ "case": "FB631-2023-09-29-S3",
+ "symbol": "DK",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2024-09-27",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2023-10-02",
+  "fill": 28.478451000999996,
+  "qty": 117,
+  "exit": "2024-01-17",
+  "exit_price": 24.12585,
+  "reason": "stop",
+  "dividends": 28.08,
+  "return": -0.1444109794052909,
+  "spy_same_dates": 0.10930212851949794,
+  "excess": -0.25371310792478885,
+  "pnl_usd": -481.17431711699965
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.0834213657162971,
+  "spy": 0.11634693019599474,
+  "difference": -0.19976829591229184,
+  "cio_rule_verdict": "fine",
+  "date": "2023-12-29"
+ },
+ "corporate_events_after": [
+  "2024-10-04 8-K 2.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

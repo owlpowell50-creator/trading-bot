@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2025-03-31-S3",
+ "symbol": "FRSH",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2026-03-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2025-04-01",
+  "fill": 14.104089999999998,
+  "qty": 236,
+  "exit": "2025-04-04",
+  "exit_price": 11.97801,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15074208970589364,
+  "spy_same_dates": -0.09539790528796754,
+  "excess": -0.0553441844179261,
+  "pnl_usd": -501.75487999999933
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.07583274273564844,
+  "spy": 0.10729724769935345,
+  "difference": -0.03146450496370501,
+  "cio_rule_verdict": "fine",
+  "date": "2025-07-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

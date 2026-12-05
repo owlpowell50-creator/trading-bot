@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2022-03-31-S2",
+ "symbol": "LII",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2023-03-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-04-01",
+  "fill": 259.739491011,
+  "qty": 12,
+  "exit": "2022-04-28",
+  "exit_price": 218.96082,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15699834804586188,
+  "spy_same_dates": -0.05813850421796607,
+  "excess": -0.09885984382789581,
+  "pnl_usd": -489.3440521319999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.17385397738233788,
+  "spy": -0.1523846929285042,
+  "difference": -0.02146928445383367,
+  "cio_rule_verdict": "fine",
+  "date": "2022-07-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

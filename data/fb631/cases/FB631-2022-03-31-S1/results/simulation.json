@@ -1,0 +1,37 @@
+{
+ "case": "FB631-2022-03-31-S1",
+ "symbol": "JNJ",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2023-03-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-04-01",
+  "fill": 177.22705300299998,
+  "qty": 18,
+  "exit": "2023-03-23",
+  "exit_price": 150.49935,
+  "reason": "stop",
+  "dividends": 81.35999999999999,
+  "return": -0.12530650725554893,
+  "spy_same_dates": -0.12016499362094812,
+  "excess": -0.005141513634600803,
+  "pnl_usd": -399.7386540539995
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.019297004328770573,
+  "spy": -0.1523846929285042,
+  "difference": 0.17168169725727478,
+  "cio_rule_verdict": "costly",
+  "date": "2022-07-01"
+ },
+ "corporate_events_after": [
+  "2022-12-22 8-K 1.01,2.01,7.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

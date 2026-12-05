@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2024-03-28-S4",
+ "symbol": "RUM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2025-03-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2024-04-01",
+  "fill": 7.977969999999999,
+  "qty": 412,
+  "exit": "2024-04-03",
+  "exit_price": 6.86313,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.13973980849765033,
+  "spy_same_dates": -0.010419078683373884,
+  "excess": -0.12932072981427645,
+  "pnl_usd": -459.3140799999997
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.3131188118811882,
+  "spy": 0.04379712790529,
+  "difference": -0.3569159397864782,
+  "cio_rule_verdict": "fine",
+  "date": "2024-06-28"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

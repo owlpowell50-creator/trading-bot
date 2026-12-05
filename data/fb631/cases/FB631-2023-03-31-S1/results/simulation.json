@@ -1,0 +1,42 @@
+{
+ "case": "FB631-2023-03-31-S1",
+ "symbol": "RUN",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2024-03-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2023-04-03",
+  "fill": 20.61059,
+  "qty": 165,
+  "exit": "2023-05-04",
+  "exit_price": 17.112869999999997,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.16970499146312656,
+  "spy_same_dates": -0.011078516553673534,
+  "excess": -0.15862647490945303,
+  "pnl_usd": -577.1238000000002
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.11265513647642666,
+  "spy": 0.08802851237102094,
+  "difference": -0.2006836488474476,
+  "cio_rule_verdict": "fine",
+  "date": "2023-07-03"
+ },
+ "corporate_events_after": [
+  "2023-04-19 ABS-15G 2.01",
+  "2023-04-19 ABS-15G 2.01",
+  "2023-09-05 ABS-15G 2.01",
+  "2023-09-05 ABS-15G 2.01",
+  "2024-03-28 ABS-15G 2.01",
+  "2024-03-28 ABS-15G 2.01"
+ ],
+ "outcome_class": "positive"
+}

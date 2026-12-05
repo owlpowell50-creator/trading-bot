@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2022-09-30-S4",
+ "symbol": "AHCO",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2023-09-29",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-10-03",
+  "fill": 19.059041000999997,
+  "qty": 177,
+  "exit": "2023-02-28",
+  "exit_price": 15.944040000000001,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1634395456117943,
+  "spy_same_dates": 0.10016482992593145,
+  "excess": -0.26360437553772575,
+  "pnl_usd": -551.3551771769994
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.023429072234873782,
+  "spy": 0.07567893087449606,
+  "difference": -0.05224985863962228,
+  "cio_rule_verdict": "fine",
+  "date": "2022-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

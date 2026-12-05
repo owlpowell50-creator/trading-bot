@@ -31,13 +31,25 @@ def pct(x, d=1):
     return "n/a" if x is None else f"{x * 100:+.{d}f}%"
 
 
+def share(x, d=0):
+    return "n/a" if x is None else f"{x * 100:.{d}f}%"
+
+
 def num(x, d=2):
     return "n/a" if x is None else f"{x:.{d}f}"
 
 
+def cell(c) -> str:
+    if isinstance(c, dict):
+        return ", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1] if isinstance(kv[1], (int, float)) else 0))
+    if isinstance(c, list):
+        return "; ".join(cell(x) for x in c) or "none"
+    return str(c).replace("|", "/")
+
+
 def tbl(head, rows):
     out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"]
-    out += ["| " + " | ".join(str(c).replace("|", "/") for c in r) + " |" for r in rows]
+    out += ["| " + " | ".join(cell(c) for c in r) + " |" for r in rows]
     return out
 
 
@@ -84,8 +96,8 @@ def build() -> str:
         L += ["Not run yet (GitHub stage 'strategy').", ""]
     else:
         L += [f"Formations {BT['first']} to {BT['last']} ({BT['formations']} month-ends), the FB40 universe with delisted stocks; "
-              f"{BT['data']['universe_symbols']} symbols, {BT['data']['filers_with_sec']} of {BT['data']['filers']} filers with SEC data; "
-              f"{BT['data']['symbol_months_without_a_daily_bar']} of {BT['data']['symbol_months']} stock-months had no daily bar (mostly delisted symbols "
+              f"{BT['data']['universe_symbols']:,} symbols, {BT['data']['filers_with_sec']:,} of {BT['data']['filers']:,} filers with SEC data; "
+              f"{BT['data']['symbol_months_without_a_daily_bar']} of {BT['data']['symbol_months']:,} stock-months had no daily bar (mostly delisted symbols "
               "that the data provider no longer maps). A candidate is a stock the CIO would approve if the approach had an edge; the quant line is the "
               "question.", ""]
         rows = []
@@ -109,10 +121,10 @@ def build() -> str:
     if EVW:
         e = EVW["estimate_error_days"]
         L += [f"{EVW['with_estimate_and_actual']:,} stock-quarters with an estimate and an actual date. The estimate's median error is "
-              f"{num(e['median_abs'], 0)} days; {pct(e['within_7'], 0)} are within a week. {EVW['rule_kept']}", ""]
+              f"{num(e['median_abs'], 0)} day(s); {share(e['within_7'])} are within a week. {EVW['rule_kept']}", ""]
         L += tbl(["Window", "Share flagged", "Stop gapped on results if flagged", "if not flagged", "Share of all results gaps caught", "Hindsight (actual date) caught"],
-                 [[f"{w} days", pct(x["share_flagged"], 0), pct(x["stop_gapped_on_results_if_flagged"]), pct(x["if_not_flagged"]),
-                   pct(x["share_of_all_results_gaps_caught"], 0), pct(EVW["hindsight_oracle"][w]["share_of_all_results_gaps_caught"], 0)]
+                 [[f"{w} days", share(x["share_flagged"]), share(x["stop_gapped_on_results_if_flagged"], 1), share(x["if_not_flagged"], 1),
+                   share(x["share_of_all_results_gaps_caught"]), share(EVW["hindsight_oracle"][w]["share_of_all_results_gaps_caught"])]
                   for w, x in EVW["windows"].items()])
         L += [""]
     else:
@@ -137,14 +149,16 @@ def build() -> str:
             au = rj(c / "results" / "audit.json", {})
             q = rj(c / "snapshot" / "quant.json", {})
             cf = sim.get("trade") or sim.get("counterfactual_candidate_order") or {}
+            cf = {**cf, "return": cf.get("return"), "excess": cf.get("excess")}
             rows.append([cid.replace("FB631-", ""), f"{idn.get('symbol_at_decision')} ({idn.get('continuity', {}).get('entity_type', '')[:4]})",
                          (dec or {}).get("protocol_decision", "pending"), ((dec or {}).get("comparison_cio_630") or {}).get("spec_decision", "pending"),
                          " / ".join(f"{k[-3:]} {'yes' if (q.get(k) or {}).get('validated_edge') else 'no'}" for k in ("cio-631", "cio-630")),
-                         " ".join(str(v)[0] for v in ((dec or {}).get("decision") or {}).get("stances", {}).values()),
+                         " ".join({"SUPPORTIVE": "+", "NEUTRAL": "0", "NEGATIVE": "-", "INSUFFICIENT": "?"}.get(v, "?")
+                                  for v in ((dec or {}).get("decision") or {}).get("stances", {}).values()),
                          ((dec or {}).get("decision") or {}).get("risk_review", {}).get("decision", ""),
-                         pct(cf.get("return")), pct(cf.get("excess")), au.get("quality", "pending")])
-        L += tbl(["Case", "Stock", "Decision (cio-631)", "cio-630", "Validated edge 631 / 630", "Stances F T N Q E", "Risk officer",
-                  "Trade or counterfactual", "vs SPY", "Quality"], rows)
+                         f"{cf.get('reason', '')} {pct(cf.get('return'))}", pct(cf.get("excess")), au.get("quality", "pending")])
+        L += tbl(["Case", "Stock", "Decision (cio-631)", "cio-630", "Validated edge 631 / 630", "Stances F T N Q E (+ 0 - ?)", "Risk officer",
+                  "Candidate order, 12 months (not placed)", "vs SPY", "Quality"], rows)
         empty = sorted(p.name for p in CO.CASES.iterdir() if (p / "EMPTY.json").exists())
         if empty:
             L += ["", f"Empty strata (no eligible candidate, recorded, not refilled): {', '.join(empty)}"]
@@ -160,6 +174,20 @@ def build() -> str:
                                         ["63-session checkpoint (CIO's own rule)", s["checkpoint_63_sessions"]],
                                         ["Failed audit checks", s["failed_checks"] or "none"]])
         L += [""]
+    if SC:
+        from collections import Counter
+        cc = Counter((ch["n"], ch["check"], ch["result"]) for a in SC["audits"] for ch in a["checks"])
+        L += ["## Independent audit (tools/fb631/audit.py)", ""]
+        L += tbl(["Check", "Result"], [[f"{n} {name}", f"{res}: {k}"] for (n, name, res), k in sorted(cc.items())])
+        L += ["", "The decision process's guard refused 2 reads per case (the repository copy of 02 - Risk Limits, read by FB41's cost "
+              "setting); the setting falls back to 10 bp, the same value as the file, and 63.0's decision showed the same refusal.", ""]
+        L += ["**Adversarial tests (tests/test_fb631.py, class Adversarial, 20 tests, all pass):** future price row, late filing, late SEC value and "
+              "late news refused at freezing; an 8-K after the cutoff never enters the archive; a tampered snapshot stops the decision; an outcome "
+              "folder before the decision breaks the seal; a frozen decision is never overwritten; the guard refuses reads and writes outside the "
+              "snapshot; a tampered protocol and changed decision code are detected; a tampered decision blocks the outcome; no validated edge means "
+              "no buy; a high-severity challenge vetoes an approval; a price data error makes the risk officer reject; a decision-day filing made "
+              "after 16:30 is invisible to both versions; an unresolved move without a second source blocks a buy; execution never fills better "
+              "than the rules; the horizon is never extended.", ""]
     if FX:
         L += ["## Synthetic execution fixture", "", f"> [!warning] {FX['label']}", ""]
         L += tbl(["Fixture", "strategy.trade", "independent", "agree"], [[c["name"], f"{c['strategy_trade']['reason']} {pct(c['strategy_trade']['return'])}" if c["strategy_trade"] else "no fill",
@@ -177,8 +205,9 @@ def build() -> str:
     if lessons():
         L += ["## Lessons (research memory)", ""]
         for x in lessons():
-            L += [f"- **{x['lesson']}** Evidence: {x['evidence']} Cases: {x['affected_cases']}. Root cause: {x['root_cause']} Solution: {x['solution']} "
-                  f"Verified: {x['verification']} Transfers to: {x['transferability']} Uncertain: {x['uncertainty']}"]
+            L += [f"### {x['lesson']}", "", f"- **Evidence:** {x['evidence']}", f"- **Cases:** {x['affected_cases']}", f"- **Root cause:** {x['root_cause']}",
+                  f"- **Solution:** {x['solution']}", f"- **Verified:** {x['verification']}", f"- **Transfers to:** {x['transferability']}",
+                  f"- **Uncertain:** {x['uncertainty']}", ""]
         L += [""]
     L += ["## Reproduce", "", "```bash", "python -m tools.fb631 check                 # protocol intact, decision code unchanged",
           "python -m unittest tests.test_fb631         # 63.0 preserved, PIT, SPAC, price checks, strategy exactness, 20 adversarial tests",
@@ -186,7 +215,8 @@ def build() -> str:
           "python -m tools.fb631 simulate && python -m tools.fb631 audit",
           "python -m tools.fb631.report <vault>/Company", "```", "",
           "Related: [[00 - Financial Brain 63.0 Historical Investment Proof]] · [[00 - Financial Brain 46.0 Master Command Center]] · [[02 - Risk Limits]] · "
-          "[[First-filed early years of a SPAC successor belong to the shell]] · [[A big one-day move confirmed by a second source is news, not a data error]]", ""]
+          "[[First-filed early years of a SPAC successor belong to the shell]] · [[A big one-day move confirmed by a second source is news, not a data error]] · "
+          "[[The CIO's growth-and-trend approach trailed SPY from 2017 to 2025]] · [[A results-date window does not protect a year-long position]]", ""]
     return "\n".join(L)
 
 

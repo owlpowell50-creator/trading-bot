@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2022-03-31-S3",
+ "symbol": "SFM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2023-03-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-04-01",
+  "fill": 32.172138999,
+  "qty": 104,
+  "exit": "2022-05-05",
+  "exit_price": 26.973,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.16160377148568217,
+  "spy_same_dates": -0.08896074073088756,
+  "excess": -0.07264303075479461,
+  "pnl_usd": -540.710455896
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.1957473733583489,
+  "spy": -0.1523846929285042,
+  "difference": -0.0433626804298447,
+  "cio_rule_verdict": "fine",
+  "date": "2022-07-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}
