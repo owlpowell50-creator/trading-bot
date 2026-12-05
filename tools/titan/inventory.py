@@ -264,6 +264,14 @@ def requirements(c, ev):
     return req
 
 
+def on_main(c) -> bool:
+    """Released = the component's code is on origin/main (unknown -> treated as released, e.g. without a remote)."""
+    ref = git("rev-parse", "--verify", "--quiet", "origin/main")
+    if not ref:
+        return True
+    return all(subprocess.run(["git", "cat-file", "-e", f"origin/main:{p}"], cwd=ROOT, capture_output=True).returncode == 0 for p in c["code"])
+
+
 def shallow() -> bool:
     """A shallow clone (CI default) hides history: git-based freshness and authorship evidence would be wrong."""
     return git("rev-parse", "--is-shallow-repository") == "true"
@@ -317,6 +325,8 @@ def status(c, ev, strategies_=None):
         return "DEGRADED", f"outputs stale (cadence {c['cadence_days']} days)"
     req = ev["requirements"]
     hard = [x for x in req if x["result"] == "FAIL"]
+    if base == "INTEGRATION TESTED" and not hard and not on_main(c):
+        return "INTEGRATION TESTED", "all ten requirements met, but the code is not on main yet: release (merge) pending"
     if base == "INTEGRATION TESTED" and not hard:
         sched = bool(job and job.get("crons"))
         return ("ACTIVE" if sched else "PRODUCTION READY FOR AUTHORIZED SCOPE"), f"all release requirements met for scope: {c['scope']}"

@@ -18,11 +18,18 @@ def run_all(save=False, record=True):
     """Every module once, in dependency order; returns the bundle the dashboards and the checkpoint are built from."""
     from . import adversarial as AD, allocation as AL, inventory as INV, lab as LB, network as NW, perf as PF, pipeline as PL, regime as RG, release as RL, report as RP
     from . import security as SE
-    base_reg = INV.registry()                                   # baseline before Titan's own results feed requirements 5 and 7
-    baseline = {"counts": base_reg["counts"], "computed": base_reg["generated"]}
+    base_reg = INV.registry()                                   # baseline: the Brain before Titan (Titan's own components and evidence left out)
+    pre = [c for c in base_reg["components"] if not c["id"].startswith("titan.")]
+    counts = {}
+    for c in pre:
+        counts[c["status"]] = counts.get(c["status"], 0) + 1
+    baseline = {"counts_without_titan": counts, "requirements_unmet": sum(1 for c in pre for x in c["requirements"] if x["result"] == "FAIL"),
+                "computed": base_reg["generated"], "note": "same moment, without Titan's security scan and performance audit as evidence"}
     sec = SE.run(save=save)
     perf = PF.run(save=save)
     reg = INV.registry(security=sec, perf=PF.component_status(perf))
+    post = [c for c in reg["components"] if not c["id"].startswith("titan.")]
+    baseline["after_titan_evidence"] = {"requirements_unmet": sum(1 for c in post for x in c["requirements"] if x["result"] == "FAIL")}
     rv = AD.run(record=record, perf=perf)
     g = NW.build(save=save)
     obs = NW.observed_development()

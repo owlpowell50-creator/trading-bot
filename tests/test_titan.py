@@ -275,7 +275,7 @@ class Readiness(Tmp):
         return ev
 
     def comp(self, **k):
-        c = {"id": "x", "name": "x", "kind": "agent", "owner": "o", "scope": "research", "code": ["tools/titan"], "tests": ["t.py"],
+        c = {"id": "x", "name": "x", "kind": "agent", "owner": "o", "scope": "research", "code": ["tools/fb46"], "tests": ["t.py"],
              "evidence": {"numerical": "tools/titan/perf.py", "failure_modes": "PLAYBOOK.md", "approval": "PLAYBOOK.md"}}
         c.update(k)
         return c
@@ -285,6 +285,16 @@ class Readiness(Tmp):
         ev = self.evidence()
         ev["requirements"] = INV.requirements(c, ev)
         self.assertEqual(INV.status(c, ev)[0], "ACTIVE")
+        unreleased = self.comp(code=["tools/titan/_not_on_main_fixture.py"])
+        saved = INV.on_main
+        INV.on_main = lambda c_: False
+        try:
+            ev = self.evidence()
+            ev["code_present"] = True
+            ev["requirements"] = INV.requirements(unreleased, ev)
+            self.assertEqual(INV.status(unreleased, ev)[0], "INTEGRATION TESTED")      # not merged: never production ready
+        finally:
+            INV.on_main = saved
         ev = self.evidence(tests={"t.py": {"ok": False, "detail": "1 failed"}})
         ev["requirements"] = INV.requirements(c, ev)
         self.assertEqual(INV.status(c, ev)[0], "DEGRADED")
