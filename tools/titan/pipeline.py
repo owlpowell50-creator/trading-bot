@@ -64,7 +64,7 @@ def semis_after_fall(as_of=None, D=None, g=None, record=True, journal=None):
         np_ = AL.new_position("NVDA")
         own = ((jread(STATE / "stock_stats.json") or {}).get("stats") or {}).get("NVDA")
         own_txt = (f"; NVDA itself (state/titan/stock_stats.json, {own['as_of']}): 63-day volatility {own['vol_63']:.0%}, beta to SPY {own['beta_spy_252']} "
-                   f"over 252 sessions, {own['drawdown_252']:.0%} below its 252-session high close") if own and own.get("vol_63") is not None else ""
+                   f"over 252 sessions, {abs(own['drawdown_252']):.0%} below its 252-session high close") if own and own.get("vol_63") is not None else ""
         np_["own_stats"] = own
         stages.append(_stage("portfolio fit", "MEASURED", f"long-term paper account volatility {np_['vol_before']:.1%} -> {np_['vol_after']:.1%} with $10,000 "
                              f"({np_.get('measured_with') or 'own prices'}); correlation with holdings {np_['corr_with_holdings']}; cash hurdle {np_['cash_hurdle']:.2%}"
