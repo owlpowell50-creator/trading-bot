@@ -181,7 +181,9 @@ def write_dashboard(demo=False, path=None):
             lines += ["| Setup | Dir | Entry | Stop | T1 | T2 | R:R after costs | Status | Risk notes |", "|---|---|---|---|---|---|---|---|---|"]
             for r in sorted(rep, key=lambda r: -r["data"]["rank_score"]):
                 s, g = r["data"]["setup"], r["data"]["gate"]
-                notes = "; ".join(ch["check"] for ch in g["checks"] if ch["status"] == "WARN")[:90]
+                plain = {"strategy supported by validation": "rule not validated", "no earnings in the holding window": "possible earnings (estimate)",
+                         "scheduled macro events noted": "Fed/CPI/jobs dates in window", "simulated paper order allowed": "routing closed"}
+                notes = "; ".join(plain.get(ch["check"], ch["check"]) for ch in g["checks"] if ch["status"] == "WARN")
                 lines.append(f"| {s['symbol']} {s['setup_type']} | {s['direction']} | {_p(s['entry']['price'])} | {_p(s['stop']['price'])} | "
                              f"{_p(s['target1']['price'])} | {_p((s.get('target2') or {}).get('price'))} | {g['reward_risk_after_costs']} | {r['data']['decision']} | {notes} |")
         else:
@@ -194,8 +196,11 @@ def write_dashboard(demo=False, path=None):
     pending = [r for r in rep_all if r["id"] not in outs or outs[r["id"]]["data"]["status"] in ("PENDING", "OPEN")]
     done = [r for r in rep_all if r["id"] in outs and outs[r["id"]]["data"]["status"] not in ("PENDING", "OPEN")]
     lines += ["## Pending setups", ""]
+    amended = {r["ref"]: r["data"]["changes"] for r in recs if r["kind"] == "amendment"}
     lines += [f"- `{r['id']}` {r['data']['setup']['symbol']} entry {_p(r['data']['setup']['entry']['price'])}: " +
-              (outs[r["id"]]["data"]["status"] if r["id"] in outs else "not evaluated yet") for r in pending[-15:]] or ["- none"]
+              (outs[r["id"]]["data"]["status"] if r["id"] in outs else "not evaluated yet") +
+              (f" · amended: {amended[r['id']].get('decision')} ({amended[r['id']].get('why', '')[:80]}...)" if r["id"] in amended else "")
+              for r in pending[-15:]] or ["- none"]
     lines += ["", "## Completed setup outcomes (simulated from bars, not broker fills)", ""]
     if done:
         lines += ["| Setup | Outcome | Net R | Failure mode |", "|---|---|---|---|"]
@@ -215,6 +220,19 @@ def write_dashboard(demo=False, path=None):
             lines.append(f"- `{k}`: {len(v)} resolved, {len(nr)} with a result, average {sum(nr) / len(nr):+.2f}R" if nr else f"- `{k}`: {len(v)} resolved, none triggered")
     else:
         lines.append("- no resolved setups yet")
+    br = ROOT / "state" / "opportunity" / "base_rates.json"
+    if br.exists():
+        b = json.loads(br.read_text())
+        lines += ["", f"### Historical base rates (protocol `{b['protocol']}`, written before the replay; {b.get('symbols_with_bars')} symbols, generated {b['generated'][:10]})", "",
+                  "| Rule | Triggered | Mean net R (95% interval) | 2016-22 / 2023-26 | Double costs | Target 1 before stop | Historically supported |",
+                  "|---|---|---|---|---|---|---|"]
+        for k, v in b["rules"].items():
+            ci = v.get("ci95_mean_net_r") or [None, None]
+            lines.append(f"| `{k}@1` | {v['triggered_with_result']} | {v.get('mean_net_r', 0):+.2f} ({ci[0]:+.2f} to {ci[1]:+.2f}) | "
+                         f"{v.get('mean_net_r_2016_2022') or 0:+.2f} / {v.get('mean_net_r_2023_2026') or 0:+.2f} | {v.get('mean_net_r_double_costs') or 0:+.2f} | "
+                         f"{(v.get('t1_first_share_of_t1_or_stop') or 0):.0%} | {'yes' if v['supported'] else 'no'} |" if ci[0] is not None else
+                         f"| `{k}@1` | {v['triggered_with_result']} | - | - | - | - | no |")
+        lines += ["", f"> [!warning] {b['caveat']}. The replay uses today's S&P 500 members (survivorship bias) and no earnings dates.", ""]
     lines += ["- Calibration: no rule carries a forecast probability, so there is nothing to calibrate yet (Brier scoring starts at 30 resolved forecasts).",
               "- Lessons: groups under 20 resolved setups get no verdict. A proposed rule change goes through the ledger and a pre-registered test; only the owner adopts it.", "",
               "## Commands", "", "```bash",
@@ -229,4 +247,19 @@ def write_dashboard(demo=False, path=None):
     p = path or ((DEMO_DIR / "00 - Trading Opportunity Agent (demo).md") if demo else DASH)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text("\n".join(lines))
+    return str(p)
+
+
+def write_checkpoint(answers: dict, path=None):
+    """Company/_registry/expansion_checkpoint_41.json: the acceptance report's answers, from real records only."""
+    p = path or (COMPANY / "_registry" / "expansion_checkpoint_41.json")
+    L = LG.log(False)
+    recs = L.load()
+    ok, _ = L.verify() if L.path.exists() else (True, [])
+    doc = {"version": "41.0", "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "agent": "Trading Opportunity Analyst",
+           "records": {"total": len(recs), "scans": sum(r["kind"] == "scan" for r in recs), "setups": sum(r["kind"] == "setup" for r in recs),
+                       "outcomes": sum(r["kind"] == "outcome" for r in recs), "chain_intact": ok, "file": "state/learn/opportunities.jsonl"},
+           "real_money": "never: the agent has no order code; both bots run the owner's no-trade / cash paper policy", **answers}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc, indent=1))
     return str(p)
