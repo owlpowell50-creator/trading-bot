@@ -468,6 +468,88 @@ class Memory(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "needs numpy")
+class Routing(unittest.TestCase):
+    """Alerts, portfolio routing, regime and the graph categories of the notes."""
+    def ev(self, **kw):
+        e = {"id": "EV-X", "category": "rate decision", "materiality": "HIGH", "headline": "Fed holds rates steady",
+             "first_published": "2026-12-09T19:00:00+00:00", "entities": [], "direction_hint": None,
+             "articles": [{"source": "fed", "items": None, "url": "https://www.federalreserve.gov/x"}], "analysis": {}}
+        e.update(kw)
+        return e
+
+    def test_alert_rules_thresholds_dedupe_and_cap(self):
+        from bot.news import alerts as AL
+        now = datetime(2026, 12, 9, 21, 23, tzinfo=UTC)
+        ev = {"A": self.ev(id="A"), "B": self.ev(id="B", materiality="MEDIUM"),                       # below the rule's HIGH
+              "C": self.ev(id="C", category="analyst action", materiality="LOW"),
+              "D": self.ev(id="D", first_published="2026-12-01T10:00:00+00:00"),                      # too old
+              "E": self.ev(id="E", category="results", entities=[{"kind": "company", "ticker": "NVDA"}],
+                           analysis={"reaction": {"z": 1.2}}),                                       # no large reaction
+              "F": self.ev(id="F", category="results", analysis={"reaction": {"z": -3.1}})}
+        got = AL.evaluate(ev, now, AL.DEFAULTS, {"sent": {}})
+        self.assertEqual([x["event_id"] for x in got], ["A", "F"])
+        self.assertEqual(AL.evaluate(ev, now, AL.DEFAULTS, {"sent": {"A": {}, "F": {}}}), [])          # each event once
+        many = {str(i): self.ev(id=str(i)) for i in range(6)}
+        self.assertEqual(len(AL.evaluate(many, now, AL.DEFAULTS, {"sent": {}})), 3)                     # at most 3 a run
+        self.assertEqual(AL.evaluate(ev, now, dict(AL.DEFAULTS, enabled=False), {"sent": {}}), [])      # the owner's switch
+        sec = self.ev(id="S", category="restructuring", materiality="MEDIUM",
+                      articles=[{"source": "sec", "items": ["1.03", "9.01"], "url": "https://www.sec.gov/x"}])
+        self.assertEqual(AL.evaluate({"S": sec}, now, AL.DEFAULTS, {"sent": {}})[0]["rules"], ["filing"])
+
+    def test_alert_issue_is_written_for_the_workflow(self):
+        from bot.news import alerts as AL
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            old = (AL.SENT_FILE, AL.RULES_FILE, os.environ.get("RUNNER_TEMP"))
+            AL.SENT_FILE, AL.RULES_FILE = Path(td) / "alerts.json", Path(td) / "rules.json"
+            os.environ["RUNNER_TEMP"] = td
+            try:
+                now = datetime(2026, 12, 9, 21, 23, tzinfo=UTC)
+                self.assertIsNone(AL.deliver([], now))
+                p = AL.deliver(AL.evaluate({"A": self.ev(id="A")}, now, AL.DEFAULTS, {"sent": {}}), now)
+                self.assertIn("Fed holds rates steady", p.read_text())
+                self.assertIn("Research only", p.read_text())
+                self.assertIn("A", json.loads(AL.SENT_FILE.read_text())["sent"])
+            finally:
+                AL.SENT_FILE, AL.RULES_FILE = old[0], old[1]
+                if old[2] is None:
+                    os.environ.pop("RUNNER_TEMP", None)
+                else:
+                    os.environ["RUNNER_TEMP"] = old[2]
+
+    def test_portfolio_routing_carries_fb42_scenarios(self):
+        c = A.Context(api=None, tickers=TICKERS, now=datetime(2026, 12, 9, 21, 0, tzinfo=UTC), offline=True)
+        c.holdings = {"IEF": {"bot": "long-term", "market_value": 1000.0}, "_as_of": {"long-term": "2026-12-04"}}
+        with tempfile.TemporaryDirectory() as td:
+            old = ST.ROOT
+            ST.ROOT = Path(td)
+            (Path(td) / "state").mkdir()
+            (Path(td) / "state" / "risk42.json").write_text(json.dumps({"as_of": "2026-12-04T16:06 UTC", "scenarios": [
+                {"name": "D1. Interest-rate shock", "loss": -0.046, "loss_$": -4272.9}, {"name": "B. Technology-led crash", "loss": -0.06}]}))
+            try:
+                out = A._risk({"id": "EV-X", "category": "rate decision", "materiality": "HIGH"}, ["IEF", "SPY"], c)
+            finally:
+                ST.ROOT = old
+        self.assertEqual([r["instrument"] for r in out], ["IEF"])                 # only what the bots hold, never invented
+        self.assertEqual([x["name"] for x in out[0]["fb42_scenarios"]], ["D1. Interest-rate shock"])
+        self.assertEqual(A._risk({"id": "EV-Y", "category": "rate decision", "materiality": "HIGH"}, ["SPY"], c), [])
+
+    def test_regime_uses_only_earlier_sessions(self):
+        days, spy, _ = synthetic_bars(n=400)
+        r = M.regime(spy, days[350])
+        self.assertEqual(r["as_of"], days[349])                                  # no look-ahead
+        self.assertTrue(0 <= r["vol20_percentile_1y"] <= 1)
+        self.assertIsNone(M.regime(spy[:100], days[99]))                          # too little history: no label
+
+    def test_note_categories_exist_in_the_vault_kit(self):
+        cats = {p.stem for p in (Path(__file__).resolve().parents[1] / "vault-kit" / "Categories").glob("*.md")}
+        import re
+        src = (Path(__file__).resolve().parents[1] / "bot" / "news" / "notes.py").read_text()
+        used = set(re.findall(r"\[\[([^\]]+)\]\]", " ".join(re.findall(r"cats=\(([^)]*)\)", src)) + " [[Research]]"))
+        self.assertTrue(used and used <= cats, used - cats)
+
+
+@unittest.skipIf(np is None, "needs numpy")
 class Notes(unittest.TestCase):
     def test_offline_end_to_end_with_labelled_fixtures(self):
         with tempfile.TemporaryDirectory() as td:

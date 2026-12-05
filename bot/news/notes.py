@@ -126,7 +126,8 @@ def event_note(ev: dict) -> None:
     for c in comps:
         if not c.get("in_headline", True):
             L.append(f"- {c['name']} ({c['ticker']}): tagged by the provider, but the headline does not name this company "
-                     "(the symbol may belong to a different company abroad), so it is not used")
+                     "(the symbol may belong to a different company abroad), so it is not used ("
+                     + link("A news ticker tag is trusted only when the headline names the company", "why") + ")")
             continue
         L.append(f"- {link(company_note(c), c['name'] + ' (' + c['ticker'] + ')')}: CIK {c.get('cik')}, {c.get('exchange') or '—'}, "
                  f"sector {c.get('sector', '—')} (SIC {c.get('sic') or '—'} {c.get('sic_description') or ''}, approximate mapping)")
@@ -136,6 +137,8 @@ def event_note(ev: dict) -> None:
           f"- **Intraday / next session:** {st.get('intraday and next session') or 'no comparable sample'}",
           f"- **Next week:** {st.get('next week') or 'no comparable sample'}", f"- **Next month:** {st.get('next month')}"]
     L += [f"- **{k}:** {v}" for k, v in st.items() if k.endswith("release days")]
+    if st.get("market regime"):
+        L.append(f"- **Market regime:** {st['market regime']}")
     lt = a.get("long_term_horizons") or {}
     L += ["", "## LONG-TERM IMPLICATIONS", ""] + [f"- **{k}:** {v}" for k, v in lt.items()]
     L += ["", "## PRICE MOVEMENT SCENARIOS", ""]
@@ -166,11 +169,19 @@ def event_note(ev: dict) -> None:
         L += ["PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.", ""]
     tr = a.get("trading") or {}
     L += ["## TRADING IMPLICATIONS", "", f"- **Classification:** {tr.get('classification')}",
+          f"- **Security:** {tr.get('security', 'not applicable')}",
           f"- **Potential direction:** {tr.get('potential_direction', 'none')}",
+          f"- **Time horizon:** {tr.get('time_horizon', 'not applicable')}",
+          f"- **Verified market context:** {tr.get('verified_context', 'not applicable')}",
           f"- **Conditions required:** {tr.get('conditions_required', 'not applicable')}",
           f"- **Entry considerations:** {tr.get('entry_considerations', 'not applicable')}",
-          f"- **Risk factors:** {tr.get('risk_factors', 'not applicable')}",
           f"- **Invalidation:** {tr.get('invalidation', 'not applicable')}",
+          f"- **Exit conditions:** {tr.get('exit_conditions', 'not applicable')}",
+          f"- **Risk constraints:** {tr.get('risk_constraints', 'not applicable')}",
+          f"- **Supporting evidence:** {tr.get('supporting_evidence', 'not applicable')}",
+          f"- **Contradictory evidence:** {tr.get('contradictory_evidence', 'not applicable')}",
+          f"- **Model limitations:** {tr.get('model_limitations', 'not applicable')}",
+          f"- **Risk factors:** {tr.get('risk_factors', 'not applicable')}",
           f"- **Qualification status:** {tr.get('qualification')}", ""]
     lg = a.get("long_term") or {}
     L += ["## LONG-TERM INVESTMENT IMPLICATIONS", "",
@@ -206,8 +217,10 @@ def event_note(ev: dict) -> None:
           "- Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`", ""]
     if ev.get("versions"):
         L += ["## Revisions", ""] + [f"- {v['at']}: {v['field']} {v.get('was')} -> {v.get('now')} ({v['reason']})" for v in ev["versions"][-8:]] + [""]
-    L += ["Related: " + " · ".join([link("00 - Daily Market Intelligence"), link("Upcoming Catalysts"), link("Forecast Evaluation")]
-                                   + [link(company_note(c)) for c in comps if c.get("in_headline", True)]), ""]
+    rel = [link("00 - Daily Market Intelligence"), link("Upcoming Catalysts"), link("Forecast Evaluation")] \
+        + [link(company_note(c)) for c in comps if c.get("in_headline", True)] \
+        + [link(n) for n in a.get("knowledge_links") or [] if _exists(n)]
+    L += ["Related: " + " · ".join(rel), ""]
     _write(EVENTS_DIR / f"{ev['id']}.md", L)
 
 
@@ -287,6 +300,27 @@ def catalysts_note(cat: dict) -> None:
     _write(CATALYSTS_NOTE, L)
 
 
+def lessons(summary: dict) -> list[str]:
+    """Rule-based proposals from scored outcomes, only for groups large enough to say something."""
+    out = []
+    for k, g in sorted(summary.items()):
+        if g["band_n"] >= 20:
+            cov = g["band_in"] / g["band_n"]
+            if cov < 0.5:
+                out.append(f"- {k}: the volatility band held only {g['band_in']} of {g['band_n']} outcomes ({cov:.0%}, expected about 68%): "
+                           "it is too narrow here; propose a longer or stress-weighted volatility window, tested on the next 20 outcomes")
+            elif cov > 0.85:
+                out.append(f"- {k}: the volatility band held {g['band_in']} of {g['band_n']} outcomes ({cov:.0%}): too wide to be "
+                           "informative; propose a shorter volatility window, tested on the next 20 outcomes")
+        if g["range_n"] >= 20 and g["range_in"] / g["range_n"] < 0.4:
+            out.append(f"- {k}: the bear-to-bull range held {g['range_in']} of {g['range_n']} outcomes: the comparable-event "
+                       "scenarios understate the spread; propose widening them to the 10th-90th percentiles")
+        if g["dir_n"] >= 30 and 0.45 <= g["dir_hit"] / g["dir_n"] <= 0.55:
+            out.append(f"- {k}: the text's direction matched the price {g['dir_hit']} of {g['dir_n']} times, no better than a coin: "
+                       "propose showing headline direction as context only for this group")
+    return out
+
+
 def evaluation_note(summary: dict, n_assess: int) -> None:
     L = _front("forecast-evaluation", {"assessments": n_assess})
     L += ["# Forecast Evaluation", "", f"{n_assess} assessments recorded in `state/news/assessments.jsonl` (hash-chained; the "
@@ -301,8 +335,15 @@ def evaluation_note(summary: dict, n_assess: int) -> None:
         L.append("| — | no horizon has passed yet | — | — | — | — |")
     L += ["", "A one-standard-deviation band should contain roughly two outcomes in three if it is honest; far more means "
           "it is too wide, far fewer means too narrow. With few outcomes, none of these rates means much yet.", "",
-          "Related: " + link("00 - Daily Market Intelligence"), ""]
+          "## Lessons proposed", ""] + (lessons(summary) or ["- none yet: no group has the 20 outcomes (30 for direction) a lesson needs"])
+    L += ["", "Proposals only: a change to the agent's method is tested on later outcomes before it is adopted, and the "
+          "assessments it would change are never rewritten.", "", "Related: " + link("00 - Daily Market Intelligence"), ""]
     _write(EVAL_NOTE, L)
+
+
+def ST_load_alerts() -> dict:
+    from . import store as ST
+    return ST.load(ST.DIR / "alerts.json", {"sent": {}}).get("sent", {})
 
 
 def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str) -> None:
@@ -350,6 +391,14 @@ def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str)
                                            or ["- no material event touches the bots' current paper holdings"])
     soon = (now + timedelta(days=14)).date().isoformat() if now else "9999"
     mine = [c for c in catalysts.get("company_dates") or [] if c.get("bots_symbol") and c["date"] <= soon]
+    sent = ST_load_alerts()
+    recent_alerts = sorted(((k, v) for k, v in sent.items() if now and v.get("at", "") >= (now - timedelta(days=7)).isoformat()),
+                           key=lambda kv: kv[1]["at"], reverse=True)
+    L += ["", "## Alerts (last 7 days)", ""] + ([f"- {v['at'][:16].replace('T', ' ')} UTC: [[{k}|{v['headline'][:90]}]] ({', '.join(v['rules'])})"
+                                                 if (EVENTS_DIR / f"{k}.md").exists() else
+                                                 f"- {v['at'][:16].replace('T', ' ')} UTC: {v['headline'][:90]} ({', '.join(v['rules'])})"
+                                                 for k, v in recent_alerts[:8]]
+                                                or ["- none (rules and the off switch for alerts: `state/news/alert_rules.json`)"])
     L += ["", "## Upcoming catalysts", ""] + ([f"- {c['at_ny'][:16].replace('T', ' ')} New York: {c['name']}" for c in (catalysts.get("upcoming") or [])[:8]]
                                               or ["- none in the next 14 days"])
     L += [f"- {c['date']} (time not stated): {c['name']} ({c['symbol']}) results, date announced by the company" for c in mine[:6]]
@@ -367,6 +416,7 @@ def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str)
           "python -m bot.news macro         # macro events and the release calendar", "python -m bot.news implications",
           "python -m bot.news catalysts     # official release calendar + today's news on the bots' symbols",
           "python -m bot.news risk          # events touching the bots' paper holdings (for FB42)",
+          "python -m bot.news alerts        # important new events -> a GitHub Issue (rules: state/news/alert_rules.json)",
           "python -m bot.news review        # score past assessments whose horizon has passed",
           "python -m bot.news brief         # rewrite the briefing and this dashboard", "python -m bot.news probe          # which sources work right now",
           "```", "", "Network commands run in GitHub (Actions -> \"Market intelligence (news agent)\" -> Run workflow), where the keys are.", "",

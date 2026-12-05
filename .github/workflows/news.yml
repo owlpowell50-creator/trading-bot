@@ -10,11 +10,12 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "probe | run | scan | retype | brief | review | catalysts"
+        description: "probe | run | scan | retype | brief | review | catalysts | alerts | company TICKER | sector NAME | macro | implications | risk"
         required: false
         default: "run"
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: news
   cancel-in-progress: false
@@ -37,6 +38,16 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m bot.news ${{ github.event.inputs.command || 'run' }}
+      - name: Alert (GitHub Issue) for important new events, if any
+        if: ${{ (github.event.inputs.command || 'run') == 'run' || github.event.inputs.command == 'alerts' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s "$RUNNER_TEMP/news_alert.md" ]; then
+            gh issue create --title "$(cat "$RUNNER_TEMP/news_alert_title.txt")" --body-file "$RUNNER_TEMP/news_alert.md"
+          else
+            echo "no new alert"
+          fi
       - name: Save the research (derived data and notes only)
         if: ${{ (github.event.inputs.command || 'run') != 'probe' }}
         run: bash tools/save.sh "Market intelligence $(date -u '+%F %H:%M') UTC" state/news "Company/00 - Daily Market Intelligence.md" "Company/Market Intelligence" Company/_registry/expansion_checkpoint_43.json

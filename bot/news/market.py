@@ -193,3 +193,20 @@ def scenarios(ticker: str, bars: list, study: dict | None, react: dict | None) -
         out["estimable"] = False
         out["reason"] = "fewer than 20 daily returns: no volatility estimate"
     return out
+
+
+def regime(spy_bars: list, day: str) -> dict | None:
+    """The market's state when the event happened, from SPY closes up to the session before `day` (no look-ahead):
+    trend (close against its 200-session average) and calm or stress (20-session volatility against the past year)."""
+    d, c = series([b for b in spy_bars if b[0] < day])
+    if len(c) < 260:
+        return None
+    r = rets(c)[1:]
+    vol20 = float(np.std(r[-20:], ddof=1) * math.sqrt(252))
+    past = [float(np.std(r[i - 20:i], ddof=1) * math.sqrt(252)) for i in range(len(r) - 252, len(r) + 1)]
+    pct = sum(v <= vol20 for v in past) / len(past)
+    ma200 = float(np.mean(c[-200:]))
+    return {"as_of": d[-1], "spy_close": float(c[-1]), "above_200d": bool(c[-1] > ma200), "ma200": ma200,
+            "vol20_annual": vol20, "vol20_percentile_1y": pct,
+            "label": f"SPY {'above' if c[-1] > ma200 else 'below'} its 200-session average; 20-session volatility "
+                     f"{vol20:.0%} a year, higher than {pct:.0%} of the past year ({'stress' if pct >= 0.8 else 'calm' if pct <= 0.3 else 'normal'})"}

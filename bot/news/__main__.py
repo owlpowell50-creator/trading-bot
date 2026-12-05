@@ -1,7 +1,7 @@
 """
 python -m bot.news <command> [argument]      Financial Brain 43.0: the Global Market Intelligence Analyst (research only)
 
-  run                 the scheduled job: probe, scan, retype, catalysts, analyze, review, risk, notes, checkpoint
+  run                 the scheduled job: probe, scan, retype, catalysts, analyze, review, risk, alerts, notes, checkpoint
   probe               which sources work right now (nothing is assumed)
   scan                fetch new items (Alpaca/Benzinga news, Federal Reserve, SEC 8-K) and fold them into events
   retype              re-type stored events made under older event-type rules (headline and 8-K items; recorded)
@@ -13,6 +13,7 @@ python -m bot.news <command> [argument]      Financial Brain 43.0: the Global Ma
   catalysts           official calendars (BLS, FOMC), company-announced results dates, today's news on the bots'
                       symbols -> state/news/catalysts.json
   risk                material events touching the bots' paper holdings -> state/news/risk_feed.json (for FB42)
+  alerts              important new events by the rules in state/news/alert_rules.json -> a GitHub Issue (in the workflow)
   review              append outcomes for assessments whose horizon has passed; rewrite Forecast Evaluation
   brief               rewrite the briefing, the event notes and the dashboard from stored state
   selftest            offline run on labelled historical fixtures (no network, nothing presented as current)
@@ -24,6 +25,7 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 
+from . import alerts as AL
 from . import analysis as A
 from . import classify as K
 from . import memory as MEM
@@ -221,6 +223,13 @@ def risk(ctx) -> list:
     return feed
 
 
+def alerts(ctx) -> list:
+    new = AL.evaluate(ST.events(), ctx.now)
+    path = AL.deliver(new, ctx.now)
+    print(f"alerts: {len(new)} new" + (f" (issue body {path})" if path else "") + (": " + "; ".join(x["event_id"] for x in new) if new else ""))
+    return new
+
+
 def review(ctx) -> int:
     L = MEM.log()
     recs = [r for r in L.load() if r["kind"] == "assessment"]
@@ -299,6 +308,7 @@ def main(argv=None) -> int:
             print(f"retype: {A.amend_assessments(MEM.log(), ST.events(), changed, S.iso(ctx.now))} published assessments amended")
         review(ctx)
         risk(ctx)
+        alerts(ctx)
         status = ST.load(ST.STATUS, status)
         brief(ctx, status)
         checkpoint(ctx, status)
@@ -355,6 +365,8 @@ def main(argv=None) -> int:
         catalysts(ctx); brief(ctx, ST.load(ST.STATUS, status)); return 0
     if cmd == "risk":
         risk(ctx); return 0
+    if cmd == "alerts":
+        alerts(ctx); return 0
     if cmd == "review":
         review(ctx); return 0
     if cmd == "brief":

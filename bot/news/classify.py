@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 # ------------------------------------------------------------------------------------------------ event types
 # Version of the event-type rules below. Stored on every event; when it changes, stored events are re-classified from
 # their headline (and SEC item numbers) and analysed again, with the change recorded in each event's `versions`.
-RULES = "2026-12-05e"
+RULES = "2026-12-05f"
 
 # Words that name banks, brokers and research houses: a headline that starts with one of them followed by "expects",
 # "sees", "says"... is somebody's forecast or opinion, not news about the company or the economy.

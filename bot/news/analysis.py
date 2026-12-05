@@ -438,14 +438,16 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
                              react if primary and t == primary["ticker"] else None)
             sc["is_fund"] = t in ETFS
             scen.append(sc)
+    reg = M.regime(bars.get("SPY") or ctx.bars.get("SPY", []), react_day)
     cls, cls_why = classify_implication(ev, react, primary)
-    trading = _trading(ev, primary, react, cls)
+    trading = _trading(ev, primary, react, cls, study, reg)
     longterm = _long_term(ev, inst, primary, ctx)
     risk = _risk(ev, inst, ctx)
     analysis = {"analysed_at": now, "reaction_day": react_day, "companies": comps, "instruments": inst, "mechanisms": mech,
                 "reaction": react, "event_study": _brief_study(study), "macro_moves": macro_moves, "scenarios": scen,
                 "classification": cls, "classification_basis": cls_why, "trading": trading, "long_term": longterm,
-                "portfolio_risk": risk, "short_term": _short_term(ev, react, study, macro_moves),
+                "portfolio_risk": risk, "short_term": _short_term(ev, react, study, macro_moves, reg),
+                "knowledge_links": knowledge_links(ev, inst, ctx),
                 "long_term_horizons": _long_term_horizons(ev, primary)}
     old = (ev.get("analysis") or {}).get("classification")
     if old and old != cls:
@@ -475,8 +477,10 @@ def _macro_dates(ctx: Context, ev: dict) -> list[str]:
     return []
 
 
-def _short_term(ev, react, study, macro_moves) -> dict:
+def _short_term(ev, react, study, macro_moves, reg=None) -> dict:
     out = {}
+    if reg:
+        out["market regime"] = reg["label"] + f" (as of the {reg['as_of']} close, before the event)"
     if react:
         out["observed"] = (f"{react['ticker']} {react['total']:+.2%} from the {react['pre_event_date']} close to the "
                            f"{react['last_date']} close ({react['sessions_since']} session(s)); abnormal vs SPY {react['abnormal']:+.2%} "
@@ -508,18 +512,36 @@ def _long_term_horizons(ev, primary) -> dict:
     return {"1-3 months": "unknown", "3-6 months": "unknown", "6-12 months": "unknown"}
 
 
-def _trading(ev, primary, react, cls) -> dict:
+def _trading(ev, primary, react, cls, study=None, reg=None) -> dict:
     out = {"classification": cls, "qualification": "NOT QUALIFIED: no strategy validated under the Financial Brain 40.0 "
            "standard trades on news; a news-based setup needs its own pre-registered test first. From 7 Dec 2026 the day "
            "trader runs the owner's no-trade paper policy.", "orders": "none (research only)"}
     if cls in ("BULLISH SCENARIO", "BEARISH SCENARIO") and primary and react:
         up = cls == "BULLISH SCENARIO"
-        out.update({"security": f"{primary['name']} ({primary['ticker']})", "potential_direction": "long" if up else "short",
-                    "conditions_required": "a validated entry rule firing on its own (news is context, never the trigger)",
-                    "entry_considerations": f"reference: pre-event close {react['pre_event_close']:.2f} on {react['pre_event_date']}",
-                    "invalidation": f"a close {'below' if up else 'above'} {react['pre_event_close']:.2f} (back through the pre-event level)",
-                    "risk_factors": "earnings drift and reversal both occur; small samples; costs; the kill switch and the "
-                                    "$500-a-trade limit apply to any paper test"})
+        s5 = ((study or {}).get("stats") or {}).get(5) if study and study.get("n", 0) >= M.MIN_SAMPLE else None
+        out.update({
+            "security": f"{primary['name']} ({primary['ticker']})", "potential_direction": "long" if up else "short",
+            "time_horizon": "next session to one week (the horizons with a comparable-event sample)" if s5 else
+                            "next session only: no comparable-event sample for longer horizons",
+            "verified_context": (f"pre-event close {react['pre_event_close']:.2f} on {react['pre_event_date']}; last close "
+                                 f"{react['last_close']:.2f} on {react['last_date']}; abnormal move so far {react['abnormal']:+.2%}"
+                                 + (f"; {reg['label']}" if reg else "")),
+            "conditions_required": "a validated entry rule firing on its own (news is context, never the trigger)",
+            "entry_considerations": f"reference: pre-event close {react['pre_event_close']:.2f} on {react['pre_event_date']}",
+            "invalidation": f"a close {'below' if up else 'above'} {react['pre_event_close']:.2f} (back through the pre-event level)",
+            "exit_conditions": "the validated rule's own stop and target; otherwise the end of the horizon above",
+            "risk_constraints": "the kill switch (2% daily loss, 8% drawdown, 1% risk per order) and the $500-a-trade limit "
+                                "apply to any paper test",
+            "supporting_evidence": f"the text: {'; '.join(ev.get('direction_basis') or []) or 'direction words'}"
+                                   + (f"; past comparable events: median {s5['median']:+.2%} over 5 sessions (n={study['n']})" if s5 else ""),
+            "contradictory_evidence": ("past comparable events moved the other way more often than not"
+                                       if s5 and ((s5["median"] < 0) == up) else
+                                       "none measured; the 20th-80th range of past moves spans both directions" if s5 else
+                                       "not measured: no comparable-event sample"),
+            "model_limitations": "direction words in a headline are not a forecast; small samples, regime changes and costs; "
+                                 "no consensus data, so the surprise is unknown",
+            "risk_factors": "earnings drift and reversal both occur; small samples; costs; the kill switch and the "
+                            "$500-a-trade limit apply to any paper test"})
     return out
 
 
@@ -538,6 +560,32 @@ def _long_term(ev, inst, primary, ctx) -> dict:
     if primary:
         out["company_thesis"] = "INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures"
     return out
+
+
+KNOWLEDGE = {
+    "macro": ["Recession lights are context, not trading rules", "18 - Long-Term Research"],
+    "long-term holdings": ["10 - Live Paper Account", "Momentum across asset classes is the long-term bot's edge"],
+    "day trader": ["12 - Live Day Trading", "17 - Day Trader Research"],
+    "company": ["00 - Trading Opportunity Agent"],
+}
+
+
+def knowledge_links(ev, inst, ctx) -> list[str]:
+    """Notes of the Financial Brain this event bears on, by what it touches: the macro research for market-wide
+    releases, the long-term account for its holdings, the day trader for its symbols, the opportunity agent for a
+    company. notes.link() keeps only notes that exist."""
+    out = []
+    if ev["category"] in MACRO:
+        out += KNOWLEDGE["macro"]
+    held = set(inst) & {k for k in ctx.holdings if not k.startswith("_")}
+    if held:
+        out += KNOWLEDGE["long-term holdings"]
+    syms = {e.get("ticker") for e in ev["entities"] if e.get("in_headline", True)}
+    if syms & ctx.watch:
+        out += KNOWLEDGE["day trader"]
+    if any(e.get("kind", "").startswith("company") and e.get("in_headline", True) for e in ev["entities"]):
+        out += KNOWLEDGE["company"]
+    return list(dict.fromkeys(out))
 
 
 RISK42 = {"rate decision": ("D1.", "D2."), "inflation release": ("D1.", "D2."), "central bank": ("D1.", "D2."),
