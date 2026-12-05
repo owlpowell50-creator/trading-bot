@@ -33,6 +33,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0       # full history: the FB63 audit proves the decision was committed before its outcome (git log)
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
