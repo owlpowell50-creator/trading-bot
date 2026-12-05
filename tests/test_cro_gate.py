@@ -209,6 +209,19 @@ class LongTerm(unittest.TestCase):
         self.assertEqual(sent, [])
         self.assertIn("No unresolved data issues", b.blocked[0]["why"])
 
+    def test_broken_gate_still_lets_risk_reducing_orders_go(self):
+        old = G._cro
+        try:
+            G._cro = lambda: (_ for _ in ()).throw(ImportError("SYNTHETIC: gate missing"))
+            values = {"REIT": 50000.0, "US": 50000.0}
+            orders = [{"asset": "REIT", "side": "SELL", "value": 50000.0}, {"asset": "US", "side": "BUY", "value": 10000.0}]
+            b, sent = self.run_orders(PAPER_DT, orders, values, {"US": 0.6, "CASH": 0.4},
+                                      {"VNQ": (500.0, 50000.0), "VOO": (80.0, 50000.0)})
+        finally:
+            G._cro = old
+        self.assertEqual([(s["symbol"], s["side"]) for s in sent], [("VNQ", "sell")])
+        self.assertIn("could not run", b.blocked[0]["why"])
+
     def test_without_a_gate_the_old_behaviour_is_unchanged(self):
         b, sent = self.broker({"VOO": (2.0, 1000.0)})
         b.execute([{"asset": "US", "side": "SELL", "value": 5000.0}], "2026-12-01")

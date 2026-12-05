@@ -40,8 +40,30 @@ def check(order: dict, state_dir: Path, paths: dict, clock_open: Optional[bool],
         if p["decision"].startswith("APPROVE"):
             return True, "", rec
         return False, "; ".join(f"{c['check']}: {c['detail']}" for c in p["checks"] if c["result"] == "FAIL"), rec
-    except Exception as e:  # noqa: BLE001 - fail closed
-        return False, f"the risk-officer gate could not run ({type(e).__name__}: {str(e)[:160]}), so the order was not sent", None
+    except Exception as e:  # noqa: BLE001 - fail closed for new risk; never trap the account in a position
+        why = f"the risk-officer gate could not run ({type(e).__name__}: {str(e)[:160]})"
+        if _reduces_risk(order):
+            print(f"cro_gate: {why}; the order only reduces risk, so it was sent anyway", file=sys.stderr)
+            return True, "", None
+        return False, why + ", so the order was not sent", None
+
+
+def _reduces_risk(order: dict) -> bool:
+    """Same rule as tools/fb46/cro.reduces_risk, kept here so it still works when the gate itself cannot load."""
+    try:
+        qty, held, side = float(order.get("qty") or 0), order.get("held_qty"), order.get("side")
+        if order.get("cash_equivalent") and side == "buy":
+            return True
+        if held is None:
+            return False
+        held = float(held)
+        if side == "sell" and held > 0:
+            return qty <= held + 1e-9 if qty else bool(order.get("notional"))
+        if side == "buy" and held < 0:
+            return 0 < qty <= -held + 1e-9
+    except Exception:  # noqa: BLE001
+        return False
+    return False
 
 
 def data_quality(as_of=None) -> dict:

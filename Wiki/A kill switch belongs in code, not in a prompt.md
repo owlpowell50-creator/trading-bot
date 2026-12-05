@@ -20,5 +20,6 @@ An AI can misread instructions, be wrong, or be manipulated by text it reads. Ha
 ## Related
 
 - [[02 - Risk Limits]]
+- [[A stop must never block an order that only reduces risk]]
 - [[A small sample cannot tell skill from luck]]
 - [[PLAYBOOK]]

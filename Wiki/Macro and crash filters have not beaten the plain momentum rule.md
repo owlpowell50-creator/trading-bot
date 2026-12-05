@@ -27,3 +27,4 @@ The simple rule already captures most of what these add-ons try to add, and ever
 - [[Momentum across asset classes is the long-term bot's edge]]
 - [[Every trading idea is logged before it is tested]]
 - [[Recession lights are context, not trading rules]]
+- [[Rolling protective puts cost far more than they save in a long crash]]
