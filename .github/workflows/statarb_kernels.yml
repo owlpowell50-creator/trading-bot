@@ -29,7 +29,10 @@ jobs:
           fail-on-cache-miss: true
       - name: Self-test (early closes are closed, not dropped)
         run: python -m tools.statarb_kernels --selftest
-      - name: Build the pairs returns
+      - name: Build the pairs returns (the exchange calendar marks the 13:00 early closes; read-only)
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python -m tools.statarb_kernels
       - name: Add them to the research-data branch (single commit, no history; keeps the day-trading file)
         env:

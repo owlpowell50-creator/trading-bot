@@ -45,14 +45,23 @@ FLAT = 77                                # the 15:55 bar: exit at its open
 EARLY_BAR = 42                         # the first bar after a 13:00 early close
 
 
-def early_closes(V, sym="SPY"):
-    """Days the market closed at 13:00, found from SPY's volume: on a normal day about half of it trades after 13:00,
-    on an early close almost none (only thin after-hours prints, which are not part of the session)."""
+def early_closes(V, dates=None, sym="SPY"):
+    """Days the market closed at 13:00. From the exchange calendar (Alpaca's /v2/calendar, read-only) when the keys
+    are present; otherwise from SPY's volume, which collapses at 13:00 on an early close (the bars after it hold only
+    after-hours trades, which are not part of the session). Returns (bool array, source)."""
+    if dates is not None:
+        try:
+            from bot.daytrade_live import Alpaca
+            cal = Alpaca().call("GET", f"/v2/calendar?start={dates[0]}&end={dates[-1]}")
+            short = {c["date"] for c in cal if c.get("close") and c["close"] < "16:00"}
+            return np.array([d in short for d in dates]), "exchange calendar (Alpaca)"
+        except Exception:  # noqa: BLE001 - no keys (offline): use the volume rule
+            pass
     j = SYMBOLS.index(sym)
     with np.errstate(all="ignore"):
-        am = np.nansum(V[j, :, :EARLY_BAR], axis=1)
-        pm = np.nansum(V[j, :, EARLY_BAR:], axis=1)
-    return (am > 0) & (pm < 0.05 * am)
+        before = np.nanmean(V[j, :, EARLY_BAR - 6:EARLY_BAR], axis=1)
+        after = np.nan_to_num(np.nanmean(V[j, :, EARLY_BAR:EARLY_BAR + 6], axis=1))
+    return (before > 0) & (after < 0.1 * before), "SPY volume collapse at 13:00"
 
 
 def regular_session_only(O, C, early):
@@ -172,7 +181,7 @@ def selftest():
     dates, O, H, L, C, V = synthetic(D=300, seed=5)
     half = [d for d in range(len(dates)) if not np.isfinite(C[0, d, FLAT]) and np.isfinite(C[0, d, 41])]
     assert half, "the synthetic bars must contain early closes"
-    early = early_closes(V)
+    early, _ = early_closes(V)
     assert set(np.where(early)[0]) == set(half), "early closes must be found from SPY's volume"
     O_ah, C_ah = O.copy(), C.copy()                     # a thin after-hours print at 15:30 on every early-close day
     for d in half:
@@ -207,10 +216,10 @@ def main(argv=None):
         dates, O, H, L, C, V = synthetic(D=300)
     else:
         dates, O, H, L, C, V = align(load_cache(None))           # the cached bars only: no download here
-    early = early_closes(V)
+    early, src = early_closes(V, None if a.synthetic else dates)
     ah_days = int((np.isfinite(C[:, early, EARLY_BAR:]).any(axis=2)).any(axis=0).sum())
     O, C = regular_session_only(O, C, early)
-    print(f"{len(dates)} sessions {dates[0]}..{dates[-1]}; {int(early.sum())} early closes "
+    print(f"{len(dates)} sessions {dates[0]}..{dates[-1]}; {int(early.sum())} early closes from the {src} "
           f"({ah_days} with after-hours prints after 13:00, removed)", flush=True)
     R, N, cost = build(dates, O, C)
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -225,7 +234,8 @@ def main(argv=None):
     summ = {"generated": time.strftime("%Y-%m-%d"), "synthetic": bool(a.synthetic), "sessions": len(dates), "from": dates[0],
             "to": dates[-1], "pairs": len(PAIRS), "variants": len(GENOTYPES), "trades": int(N.sum()),
             "mean_bp_per_trade": round(float(R[N > 0].mean() * 1e4), 3) if N.sum() else None, "per_pair": per_pair,
-            "early_closes": [dates[i] for i in np.where(early)[0]], "early_close_days_with_after_hours_prints": ah_days,
+            "early_closes": [dates[i] for i in np.where(early)[0]], "early_close_source": src,
+            "early_close_days_with_after_hours_prints": ah_days,
             "rule": "tools/statarb_kernels.py docstring; protocol record FB40-PROTOCOL-A1", "seconds": round(time.time() - t0)}
     if not a.synthetic:
         (ROOT / "state" / "statarb_kernels.json").write_text(json.dumps(summ, indent=1))
