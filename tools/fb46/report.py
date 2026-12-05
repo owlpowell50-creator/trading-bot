@@ -172,8 +172,9 @@ def master(g: dict) -> str:
               [[j["id"], j["name"], j["owner"], "; ".join(j["crons"]) or ("manual" if j["manual"] else "push"), j["last_run"], j["next_run_utc"],
                 len(j["failures"]), f"{ICON[j['status']]} {j['status']}"] for j in g["jobs"]["jobs"]])
     L_ += [f"**Scheduler:** {g['jobs']['scheduler']}. Actions run time in the last 7 days: {g['jobs']['actions_minutes_7d']} minutes. {g['jobs']['cost_note']}.", "",
-           "**Outstanding engineering issues:** heartbeat time-zone bug (claude-1, M-0027); Yahoo missed PDBC's 3 Dec distribution; intraday last bar; "
-           "stale index file; canonical colour registry missing (T-014); FB41, FB44 and FB46 waiting to merge.", "", "## H. Knowledge graph", ""]
+           "**Outstanding engineering issues:** heartbeat time-zone bug found by this monitor and fixed by claude-1 in 09adfd7 (its next scheduled "
+           "run, Monday 23:20 UTC, will confirm); news company-tag collisions (claude-1, M-0034); Yahoo missed PDBC's 3 Dec distribution; intraday "
+           "last bar; stale index file; canonical colour registry missing (T-014); FB41, FB44, FB45 and FB46 waiting to merge.", "", "## H. Knowledge graph", ""]
     vm = g["vault"]
     if vm:
         L_ += tbl(["Measure", "Value"], [["Notes", vm["notes"]], ["Substantive notes (150+ words)", vm["substantive_notes"]], ["Words", f"{vm['words']:,}"],
