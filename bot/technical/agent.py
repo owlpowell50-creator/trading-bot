@@ -78,17 +78,24 @@ def risk_check(sym, notional):
         return {"source": "tools/risk42", "unavailable": f"{type(e).__name__}: {str(e)[:90]}"}
 
 
-def news_context(sym):
-    """FB43's output when it exists (claude-1). None yet: reported as such, never invented."""
-    for p in (ROOT / "state" / "news.json", ROOT / "state" / "news" / "latest.json"):
-        if p.exists():
-            try:
-                d = json.loads(p.read_text())
-                items = [x for x in d.get("items", []) if sym in (x.get("symbols") or [])][:3]
-                return {"source": str(p.relative_to(ROOT)), "items": items}
-            except Exception:  # noqa: BLE001
-                pass
-    return {"source": "Financial Brain 43.0 news agent", "note": "no news output in the repo yet"}
+def news_context(sym, now=None):
+    """Context from Financial Brain 43.0 (claude-1, bot/news): state/news/catalysts.json - recent headlines for the symbol and
+    major scheduled macro releases in the next 7 days. Context only: news is never a trigger and never changes a signal."""
+    p = ROOT / "state" / "news" / "catalysts.json"
+    if not p.exists():
+        return {"source": "Financial Brain 43.0 news agent", "note": "no state/news/catalysts.json in the repo"}
+    try:
+        d = json.loads(p.read_text())
+        now = now or datetime.now(timezone.utc)
+        soon = (now + timedelta(days=7)).isoformat()
+        items = [{k: x.get(k) for k in ("headline", "category", "materiality", "published_at", "event_id")}
+                 for x in d.get("watch_news", []) if x.get("symbol") == sym][:3]
+        macro = [{k: x.get(k) for k in ("name", "at_ny", "note")} for x in d.get("upcoming", [])
+                 if x.get("major") and now.isoformat() <= (x.get("at") or "") <= soon][:4]
+        return {"source": "state/news/catalysts.json (Financial Brain 43.0)", "generated": d.get("generated"), "items": items, "macro_next_7_days": macro,
+                "note": "context only: news never triggers or changes a technical signal"}
+    except Exception as e:  # noqa: BLE001
+        return {"source": "state/news/catalysts.json", "error": f"{type(e).__name__}: {str(e)[:80]}"}
 
 
 SPLIT_RATIOS = (2, 3, 4, 5, 8, 10, 1.5, 20)
@@ -179,7 +186,6 @@ def run(spec, provider, now=None, mode="all", held_override=None, hypothetical=F
         r["identity"] = {"symbol": s, "name": a.get("name") or (rec or {}).get("name"), "exchange": a.get("exchange"), "alpaca_asset_id": a.get("id"),
                          "status": a.get("status"), "cik": (rec or {}).get("cik"), "currency": "USD", "provider": provider.name, "label": provider.label,
                          "fetched_at": when, "adjustment": "splits and dividends (Alpaca adjustment=all); the latest bar equals the traded close"}
-        r["corporate_actions"] = corporate_actions(provider, s, (date.fromisoformat(expected) - timedelta(days=730)).isoformat()) if r.get("daily") else None
         r["fundamentals"] = {k: fm.get(k) for k in ("available", "why", "name", "revenue_growth", "operating_margin", "fcf_margin", "debt_to_assets",
                                                      "latest_period_end", "stale")}
         r["quality"] = FU.quality(fm)
@@ -188,13 +194,17 @@ def run(spec, provider, now=None, mode="all", held_override=None, hypothetical=F
                         "day_trader": "not routed: daily and weekly bars cannot validate an intraday entry; the day trader keeps its own intraday rules"}
         if r["assessment"] == S.BUY:
             r["risk_agent"] = risk_check(s, r["signal"]["levels"]["sizing"]["position_usd"])
-        r["news"] = news_context(s)
+        r["news"] = news_context(s, now)
         r["equity_basis"] = {"usd": eq, "source": eq_src}
         results.append(r)
     results = filter_mode(results, mode)
+    for r in results:                                   # after the filter: one corporate-action request per reported ticker only
+        r["corporate_actions"] = corporate_actions(provider, r["symbol"], (date.fromisoformat(expected) - timedelta(days=730)).isoformat()) if r.get("daily") else None
     out = {"version": VERSION, "time": when, "spec": spec, "mode": mode, "provider": {"name": provider.name, "label": provider.label},
            "expected_session": expected, "count": len(syms), "results": results, "demo": demo, "regime": regime}
     if record:
+        from . import history as HI
+        rule_history = HI.record_summary()
         L = M.log(demo)
         prev = {}
         if record == "changes":
@@ -221,7 +231,7 @@ def run(spec, provider, now=None, mode="all", held_override=None, hypothetical=F
                     "invalidation_price": _inval_price(sig), "forecast_horizon": "5, 20 and 60 sessions (observations); trades up to 30 sessions",
                     "data_version": {"provider": r["identity"]["provider"], "label": r["identity"]["label"], "daily_bars": D["bars"], "weekly_bars": W["bars"],
                                      "last_bar": D["as_of"], "fetched_at": when},
-                    "indicators": strip(r, full=r["assessment"] != S.NOTRADE), "identity": r["identity"], "regime": regime, "demo": demo}
+                    "indicators": strip(r, full=r["assessment"] != S.NOTRADE), "identity": r["identity"], "regime": regime, "rule_history": rule_history, "demo": demo}
             L.append("analysis", sid, data, "bot/technical analyze")
         out["log"] = str(L.path.relative_to(ROOT)) if L.path.is_relative_to(ROOT) else str(L.path)
         if not demo:
@@ -232,7 +242,7 @@ def run(spec, provider, now=None, mode="all", held_override=None, hypothetical=F
                 for r in results], "note": "For the other agents and the bots' records. No bot trades from this file."}, indent=1))
     if write_notes:
         from . import report as RP
-        many = len(results) > 25                         # a sector or index scan: notes for candidates only; the dashboard lists every ticker
+        many = len(results) > 40                         # a sector or index scan: notes for candidates only; the dashboard lists every ticker
         out["notes"] = [RP.write_report(r, out, demo=demo) for r in results if r.get("daily") and (not many or r["assessment"] != S.NOTRADE)]
         RP.write_dashboard(demo=demo)
     return out

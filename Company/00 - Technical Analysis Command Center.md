@@ -12,6 +12,9 @@ tags:
 
 > [!info] Financial Brain 45.0, the Technical Market Analyst: daily and weekly charts, support and resistance zones, trendlines, moving averages, momentum and volume, reconciled into BUY CANDIDATE / HOLD / SELL-REDUCE / NO TRADE with every step shown. Research only: it places no orders and no rule here has a validated edge. Every value below comes from `state/learn/technical_signals.jsonl`.
 
+> [!warning] History replay of the signal rules
+> replay TA-HISTORY-PROTOCOL-1 (2016-2026, today's S&P 500 members, 2026-12-05): NOT supported; BUY candidates averaged -0.0035 R per trade after costs, target 1 before the stop in 24% of trades, and -0.38% vs the same-date universe over 20 sessions. Treat the assessment as a description of the chart, not an edge. Details: [[Backtest of the technical signal rules v1]].
+
 ## Status
 
 | Item | Value |

@@ -378,6 +378,25 @@ class AgentRuns(TempState):
         self.assertLess(len(json.dumps(recs["FLAT"])), 7000)
         RP.write_dashboard(demo=True)                                          # compact records render in the dashboard
 
+    def test_news_is_context_only(self):
+        (self.t / "state" / "news").mkdir(parents=True)
+        (self.t / "state" / "news" / "catalysts.json").write_text(json.dumps({"generated": "2026-12-05T14:00:00+00:00",
+            "upcoming": [{"at": "2026-12-09T19:00:00+00:00", "at_ny": "2026-12-09T14:00:00-05:00", "name": "FOMC statement", "major": True, "note": "x"}],
+            "watch_news": [{"symbol": "TRND", "headline": "Something happened", "category": "product", "materiality": "pending",
+                            "published_at": "2026-12-04T10:00:00+00:00", "event_id": "EV-1"}]}))
+        saved = AG.ROOT
+        AG.ROOT = self.t
+        try:
+            n = AG.news_context("TRND", NOW)
+        finally:
+            AG.ROOT = saved
+        self.assertEqual(n["items"][0]["headline"], "Something happened")
+        self.assertEqual(n["macro_next_7_days"][0]["name"], "FOMC statement")
+        self.assertIn("never", n["note"])
+        self.assertIn("FOMC statement", RP._news(n))
+        import inspect
+        self.assertNotIn("news", inspect.getsource(S.decide))                 # the signal engine never reads news
+
     def test_inactive_asset_is_no_trade(self):
         assets = SY.assets(["TRND", "DOWN", "FLAT"])
         assets["TRND"] = dict(assets["TRND"], status="inactive")

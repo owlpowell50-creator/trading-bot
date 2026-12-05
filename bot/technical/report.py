@@ -108,7 +108,8 @@ def tf_section(x, label):
     tl = x["trendlines"]
     tls = "; ".join(f"{k} line now {_p(v['value_now'])} through {v['anchors'][0][0]} and {v['anchors'][1][0]}" + (f", BROKEN {v['broken_on']}" if v.get("broken_on") else "")
                     if v and v.get("valid") else f"{k}: {v['why'] if v else 'no pivots'}" for k, v in tl.items())
-    moms = "; ".join(f"{r['indicator']} {r['value']} ({r['change']}, {r['reading']}, {r['vs_trend']} the trend; {r['context']})" for r in mo["rows"])
+    fmt = lambda r: (f"{r['value']:+.1%}" if str(r["indicator"]).startswith("Rate of change") and r["value"] is not None else r["value"])  # noqa: E731
+    moms = "; ".join(f"{r['indicator']} {fmt(r)} ({r['change']}, {r['reading']}, {r['vs_trend']} the trend; {r['context']})" for r in mo["rows"])
     rg = t.get("regression") or {}
     lines = [f"## {label}", "",
              f"- **Trend:** {t['view']} - {t.get('rule', '')}. Reference {t.get('reference_ma')} {_p(t.get('ma'))}, slope {t.get('ma_slope_pct')}%; "
@@ -134,6 +135,32 @@ def tf_section(x, label):
     return lines
 
 
+def history_line(assessment=None):
+    """What the pre-registered replay found for the rule version (state/technical/backtest.json), in one sentence."""
+    p = ROOT / "state" / "technical" / "backtest.json"
+    if not p.exists():
+        return "no history replay yet: no rule here has a measured edge"
+    b = json.loads(p.read_text())
+    tb, f20 = b["buy"]["trades"], b["buy"]["forward"].get("20", {})
+    sell20 = b["sell_hypothetical_holdings"]["forward"].get("20", {})
+    base = (f"replay {b['protocol']} ({b['window'][0][:4]}-{b['window'][1][:4]}, today's S&P 500 members, {b['generated'][:10]}): "
+            + ("historically supported (not validated)" if b["supported"] else "NOT supported")
+            + f"; BUY candidates averaged {tb.get('mean_net_r')} R per trade after costs, target 1 before the stop in "
+            f"{(tb.get('target1_before_stop_share') or 0):.0%} of trades, and {f20.get('mean_excess_vs_universe', 0):+.2%} vs the same-date universe over 20 sessions")
+    if assessment and assessment.startswith(("SELL", "HOLD")):
+        base += (f"; SELL / REDUCE calls on hypothetical holdings were followed by {sell20.get('mean_excess_vs_universe', 0):+.2%} vs the universe over "
+                 f"20 sessions ({'informative' if b.get('sell_rule_informative') else 'not shown to be informative'})")
+    return base + ". Treat the assessment as a description of the chart, not an edge."
+
+
+def _news(n):
+    if n.get("error") or "items" not in n:
+        return n.get("error") or n.get("note") or "none"
+    it = "; ".join(f"{x['headline']} ({x['category']}, {str(x['published_at'])[:10]})" for x in n["items"]) or "no recent headline for this ticker"
+    mac = ", ".join(f"{x['name']} {str(x['at_ny'])[:16].replace('T', ' ')} New York" for x in n.get("macro_next_7_days", []))
+    return it + (f"; major scheduled releases in the next 7 days: {mac}" if mac else "") + f" (source generated {str(n.get('generated'))[:16]})"
+
+
 def markdown(r, run, demo=False):
     sig, D, W = r["signal"], r["daily"], r["weekly"]
     idn = r.get("identity") or {}
@@ -142,7 +169,7 @@ def markdown(r, run, demo=False):
     st = (lv or {}).get("setup")
     levels = {"entry": st["entry"]["price"], "stop": st["stop"]["price"], "t1": st["target1"]["price"]} if st else None
     head = ["---", "categories:", '  - "[[Research]]"', "type: technical-report", f"ticker: {r['symbol']}", f"created: {run['time'][:10]}",
-            f"assessment: \"{sig['assessment']}\"", f"signal: {r.get('id', '-')}", "generated: bot/technical", "tags:", "  - technical-analysis", "---", ""]
+            f"assessment: \"{sig['assessment']}\"", f"signal: {r.get('id') or 'not recorded (unchanged since the last record)'}", "generated: bot/technical", "tags:", "  - technical-analysis", "---", ""]
     b = [f"# {'DEMONSTRATION (' + run['provider']['label'] + ' DATA) - ' if demo else ''}Technical analysis report: {r['symbol']}", ""]
     if demo:
         b += ["> [!warning] Demonstration on labelled " + run["provider"]["label"].lower() + " data. Not today's market.", ""]
@@ -171,7 +198,8 @@ def markdown(r, run, demo=False):
     b += ["", f"- **Conditions required:** a BUY CANDIDATE needs both trends bullish, a breakout or held-support trigger, momentum not bearish, "
           f"not overextended and at least {2.0:.1f}:1 reward-to-risk after costs to a real level",
           f"- **Invalidation conditions:** " + ("; ".join(st["invalidation"]) if st else (sig.get("invalidation") or "not applicable (no position or candidate)")),
-          f"- **Signal expiration:** " + (st["expiry"]["rule"] if st else "re-evaluated at the next daily close"), "",
+          f"- **Signal expiration:** " + (st["expiry"]["rule"] if st else "re-evaluated at the next daily close"),
+          f"- **Historical evidence for these rules ({S.VERSION}):** " + history_line(sig["assessment"]), "",
           "## 5. Potential trade levels", ""]
     if lv:
         b += [f"- **Entry:** {st['entry']['condition']}", f"- **Stop:** {_p(st['stop']['price'])} - {st['stop']['method']}",
@@ -194,7 +222,7 @@ def markdown(r, run, demo=False):
           f"- **Fundamentals (context for the long-term bot):** " + (f"revenue growth {r['fundamentals'].get('revenue_growth')}, operating margin "
           f"{r['fundamentals'].get('operating_margin')}, FCF margin {r['fundamentals'].get('fcf_margin')}, quality score {r['quality'].get('score')} "
           f"(latest fiscal year to {r['fundamentals'].get('latest_period_end')})" if r["fundamentals"].get("available") else r["fundamentals"].get("why")),
-          f"- **News (FB43):** {r['news'].get('note') or r['news'].get('items')}",
+          "- **News and scheduled events (FB43, context only, never a trigger):** " + _news(r.get("news") or {}),
           "- **Data limitations:** daily and weekly bars only (no intraday validation); support and resistance are zones where price reacted before, "
           "not barriers; indicators describe the past; no rule here has a validated edge", "",
           "## 7. What would change the signal?", ""]
@@ -251,7 +279,10 @@ def write_dashboard(demo=False, path=None):
              "  - technical-analysis", "---", "", "# 00 - Technical Analysis Command Center", "",
              "> [!info] Financial Brain 45.0, the Technical Market Analyst: daily and weekly charts, support and resistance zones, trendlines, "
              "moving averages, momentum and volume, reconciled into BUY CANDIDATE / HOLD / SELL-REDUCE / NO TRADE with every step shown. "
-             "Research only: it places no orders and no rule here has a validated edge. Every value below comes from `state/learn/technical_signals.jsonl`.", "",
+             "Research only: it places no orders and no rule here has a validated edge. Every value below comes from `state/learn/technical_signals.jsonl`.", ""]
+    lines += (["> [!warning] History replay of the signal rules", "> " + history_line() + " Details: [[Backtest of the technical signal rules v1]].", ""]
+              if (ROOT / "state" / "technical" / "backtest.json").exists() else [])
+    lines += [
              "## Status", "", "| Item | Value |", "|---|---|",
              f"| Signal memory | {len(an)} analyses, {len(obs)} with observations · hash chain {'intact' if ok else 'BROKEN'} |",
              f"| Latest analysis | " + (f"{last['time']} ({last['data_version']['provider']}, {last['data_version']['label']})" if last else "none") + " |",

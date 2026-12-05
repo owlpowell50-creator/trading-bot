@@ -457,6 +457,18 @@ def headline(doc):
     return s
 
 
+def record_summary(path=None):
+    """The replay verdict stored with every live signal (so a signal always says how its rule version fared)."""
+    p = path or OUT
+    if not p.exists():
+        return {"replay": None, "note": "no history replay yet"}
+    b = json.loads(p.read_text())
+    tb = b["buy"]["trades"]
+    return {"replay": b["protocol"], "generated": b.get("generated"), "supported": b["supported"], "buy_mean_net_r": tb.get("mean_net_r"),
+            "buy_trades": tb.get("with_result"), "buy_excess_20_vs_universe": b["buy"]["forward"].get("20", {}).get("mean_excess_vs_universe"),
+            "weekly_condition_earns_its_place": b.get("weekly_condition_earns_its_place"), "sell_rule_informative": b.get("sell_rule_informative")}
+
+
 def write(doc):
     doc["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.parent.mkdir(parents=True, exist_ok=True)
