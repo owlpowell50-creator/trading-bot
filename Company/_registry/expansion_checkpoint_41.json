@@ -1,0 +1,105 @@
+{
+ "version": "41.0",
+ "updated": "2026-12-05T14:06:33Z",
+ "agent": "Trading Opportunity Analyst",
+ "records": {
+  "total": 492,
+  "scans": 5,
+  "setups": 484,
+  "outcomes": 0,
+  "chain_intact": true,
+  "file": "state/learn/opportunities.jsonl"
+ },
+ "real_money": "never: the agent has no order code; both bots run the owner's no-trade / cash paper policy",
+ "1_files_created": [
+  "bot/opportunity/ (agent, setups, gate, rank, ledger, marketdata, universe, fundamentals, events, indicators, history, report, synthetic, __main__)",
+  "tests/test_opportunity.py",
+  ".github/workflows/opportunity.yml",
+  "Company/00 - Trading Opportunity Agent.md",
+  "Company/Opportunities/",
+  "state/learn/opportunities.jsonl",
+  "state/opportunity/ (universes/sp500.json, base_rates.json, validation.json, handoff_*.json, request.json)",
+  "Company/_registry/expansion_checkpoint_41.json"
+ ],
+ "2_reused": [
+  "bot.daytrade_live: Alpaca client, plan_pair / first_break (the ORB pair rule), STALE_MIN, TRADE_RISK_USD, LONG_TERM",
+  "bot.skill_trader: fetch_bars, WATCH, the vendored day-trader-skill pack (trader-scanner rsi / orb_hit / NYSE calendar; trader-exit's default stop)",
+  "bot.learn.core.Log (hash-chained records), bot.learn.regime (method R1)",
+  "bot.strategy_config.get (routing), bot.killswitch.MAX_TRADE_RISK, bot.config cost_bps",
+  "SEC warehouse (sec-data branch, tools/sec_fundamentals.py)",
+  "tools/save.sh",
+  "state/runs.json, state/daytrade_live.json, state/alpaca_snapshot.json"
+ ],
+ "3_providers": {
+  "market_data": "Alpaca Market Data v2 via GitHub secrets: daily SIP bars adjusted for splits and dividends, intraday IEX 5-minute bars, assets, news - operational (GitHub runs 47527737595, 47527951832, 47528221819)",
+  "fundamentals": "SEC warehouse, latest 10-K values (not point in time, F-004)",
+  "membership": "Wikipedia S&P 500 list, 503 members, 503 matched to SEC CIKs (5 Dec 2026)",
+  "calendar": "Fed FOMC and BLS CPI / jobs dates copied 5 Dec 2026 (bot/opportunity/events.py)",
+  "language_model": "none configured"
+ },
+ "4_scanning": "swing, long and day horizons on any universe; up to 5 reported, never padded; S&P 500 scanned live twice on 5 Dec 2026; the day horizon needs market hours (not yet run live)",
+ "5_universes": [
+  "ticker:A,B",
+  "watchlist:skill-pack (30) | day-kernels (34) | long-term-etfs (8) | liquid-etfs (20)",
+  "file:path",
+  "index:sp500",
+  "sector:<GICS sector>",
+  "industry:<GICS sub-industry text>"
+ ],
+ "6_indicators": [
+  "adx",
+  "atr",
+  "avg_volume",
+  "breakout",
+  "compression",
+  "dollar_volume",
+  "ema",
+  "ma_cross",
+  "macd",
+  "pivots",
+  "range",
+  "realized_vol",
+  "regime",
+  "relative_volume",
+  "roc",
+  "rsi",
+  "sma",
+  "vwap",
+  "zscore"
+ ],
+ "7_fundamentals": "10-K metrics with provenance (growth, margins, free cash flow, accruals, debt, liquidity, ROE, coverage), seven quality checks (not applied to SIC 6000-6799), valuation with a stated share-count assumption, an estimated earnings window, dated SEC disclosures; past dates refused (not point in time)",
+ "8_setup_accuracy": "cent-rounded entry (stop orders), stop and targets with stated methods; reward-to-risk recomputed independently in the gate before and after costs; long and short conventions tested",
+ "9_ranking": "11 weighted components shown per setup (signal, regime fit, level quality, volatility, liquidity, costs, reward-to-risk, fundamental risk, catalysts, concentration, historical validation); the score is not a probability",
+ "10_risk_gate": "13 checks; REJECTED / CANDIDATE / QUALIFIED FOR PAPER; live: 53 of 53 swing and 166 of 167 long setups rejected on 5 Dec 2026",
+ "11_genuine_setups": "scan of 5 Dec 2026 (data through 4 Dec): swing 0; long 1 research candidate (STLD, entry 234.00, stop 218.78, target 287.40, 3.37 after costs); 0 qualified for paper orders. The first run's STT candidate was a bank wrongly scored; corrected by amendment and a code fix",
+ "12_outcome_tracking": "evaluate (daily) and evaluate_day (5-minute); gaps fill at the open; same-bar touches are AMBIGUOUS unless intraday bars decide; scheduled after the close; no outcomes yet (first setups made 5 Dec)",
+ "13_learning": "state/learn/opportunities.jsonl, hash-chained (protocol, scan, setup, outcome, amendment, history_result); rule audit per setup; calibration from 30 resolved forecasts; historical base rates (protocol OPP-HISTORY-PROTOCOL-1 written first): trend_pullback 983 trades, mean +0.03R, supported False; compression_breakout 84 trades, mean -0.20R, supported False; oversold_uptrend 598 trades, mean +0.10R, supported False",
+ "14_day_trader": "day horizon: the bot's own ORB pair rule (plan_pair) and the skill pack's ORB/exit components; candidates go to state/opportunity/handoff_day_trader.json; routing closed while the day trader runs the owner's no-trade policy",
+ "15_long_term": "swing and long horizons go to state/opportunity/handoff_long_term.json; routing closed while the long-term bot holds its cash fund; different rules from the day horizon",
+ "16_dashboard": "Company/00 - Trading Opportunity Agent.md and Company/Opportunities/*.md, rebuilt from the records; mirrored to the vault's Bot/Company/ once on main",
+ "17_commands": [
+  "scan --universe index:sp500 --horizon swing (SCAN MARKET)",
+  "scan --universe sector:technology (SCAN SECTOR)",
+  "scan --universe ticker:NVDA (SCAN TICKER)",
+  "scan --universe watchlist:skill-pack (SCAN WATCHLIST)",
+  "review OPP-... (REVIEW SETUP)",
+  "evaluate (EVALUATE PREVIOUS SETUPS)",
+  "history, universe refresh, dashboard, status, verify, demo, scheduled, batch, run"
+ ],
+ "18_scheduler": "GitHub Actions 'Opportunity scan': 08:40 pre-open swing + long scans, 10:10 day scan, 16:40 evaluation (New York, NYSE days); tested by 3 branch runs; schedules start only when the workflow is on main",
+ "19_tests": "tests/test_opportunity.py 40 tests; full suite and playbook checks pass (check_done all: PASSED; bare Python 3.11 suite passes)",
+ "20_missing": [
+  "no authorized language-model provider: interpretation PENDING",
+  "no confirmed earnings calendar: windows estimated from fiscal year ends",
+  "fundamentals not point in time (F-004): live scans only",
+  "S&P 500 membership current only (Wikipedia); history replay survivorship-biased",
+  "intraday scan not yet run in market hours",
+  "schedules inactive until merged into main by claude-1",
+  "IEX intraday volume is partial (relative volume approximate)"
+ ],
+ "21_how_to_run": [
+  "GitHub: Actions -> Opportunity scan -> Run workflow, args e.g. 'scan --universe sector:technology --horizon swing' (after the merge to main)",
+  "Before the merge: edit state/opportunity/request.json on branch claude-2/fb41 and push",
+  "Locally (no keys): python -m bot.opportunity demo | status | review OPP-... | dashboard"
+ ]
+}

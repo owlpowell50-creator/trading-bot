@@ -1,0 +1,16 @@
+{
+ "note": "Commands the workflow runs when this file is pushed to the claude-2/fb41 branch (testing before the merge). Run 3: the pre-registered history replay.",
+ "commands": [
+  [
+   "history",
+   "--universe",
+   "index:sp500"
+  ],
+  [
+   "dashboard"
+  ],
+  [
+   "status"
+  ]
+ ]
+}
