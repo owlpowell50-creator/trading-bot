@@ -3,7 +3,7 @@
   {
    "n": 1,
    "question": "Which companies have improving fundamentals but elevated valuation risk?",
-   "answer": "76 of 500 S&P 500 companies (price as of 2026-12-04) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of their sector (or P/E above 40): IP (Materials, P/E None, revenue +49%, quality 0.714); LITE (Information Technology, P/E None, revenue +83%, quality 0.857); BE (Industrials, P/E None, revenue +37%, quality 0.714); CRWD (Information Technology, P/E None, revenue +22%, quality 0.714); HAS (Consumer Discretionary, P/E None, revenue +13%, quality 0.714); AXON (Industrials, P/E 243.14, revenue +33%, quality 0.714); CEG (Utilities, P/E 33.52, revenue +8%, quality 1.0); CSGP (Real Estate, P/E 1671.5, revenue +19%, quality 0.714); PWR (Industrials, P/E 96.3, revenue +20%, quality 1.0); HPE (Information Technology, P/E None, revenue +14%, quality 0.714); PANW (Information Technology, P/E 1166.52, revenue +24%, quality 0.714); MA (Financials, P/E 40.44, revenue +16%, quality 1.0). Elevated valuation is a risk, not a forecast.",
+   "answer": "72 of 500 S&P 500 companies (price as of 2026-12-04) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most expensive first: CSGP (Real Estate, P/E 1671.5, revenue +19%, quality 0.714); PANW (Information Technology, P/E 1166.52, revenue +24%, quality 0.714); AXON (Industrials, P/E 243.14, revenue +33%, quality 0.714); EL (Consumer Staples, P/E 228.06, revenue +5%, quality 0.857); PWR (Industrials, P/E 96.3, revenue +20%, quality 1.0); TWLO (Information Technology, P/E 898.71, revenue +14%, quality 0.857); CEG (Utilities, P/E 33.52, revenue +8%, quality 1.0); BA (Industrials, P/E 68.34, revenue +34%, quality 0.857); COST (Consumer Staples, P/E 53.23, revenue +10%, quality 1.0); CIEN (Information Technology, P/E 327.07, revenue +19%, quality 0.857); MA (Financials, P/E 40.44, revenue +16%, quality 1.0); DASH (Consumer Discretionary, P/E 80.46, revenue +28%, quality 0.833). 30 loss-making companies have no P/E and are left out. 12 of the 72 have a P/E above 100 (CSGP, PANW, AXON, EL, TWLO, CIEN ...): that comes mostly from near-zero latest annual earnings rather than a high price, so an earnings multiple says little about them. Elevated valuation is a risk, not a forecast.",
    "status": "ANSWERED WITH LIMITATIONS",
    "tools": [
     "tools/titan/data.py valuation",
@@ -14,9 +14,9 @@
     "SEC 10-K (sec-data warehouse)",
     "Alpaca SIP closes"
    ],
-   "uncertainty": "latest annual 10-K values: right for today's snapshot, never for a past date (F-004); shares implied from net income / diluted EPS (not split-checked); financial companies (SIC 6000-6799) have no quality score",
+   "uncertainty": "latest annual 10-K values: right for today's snapshot, never for a past date (F-004); shares implied from net income / diluted EPS (not split-checked); financial companies (SIC 6000-6799) have no quality score; loss-making companies have no earnings-based valuation and are not ranked (earnings_yield_pct_in_sector is empty); revenue growth is reported growth: acquisitions count (no organic split)",
    "before_titan": "partly: FB46 CIO scores fundamentals for one ticker, no valuation model",
-   "hash": "927364965d"
+   "hash": "07afeb909e"
   },
   {
    "n": 2,
@@ -200,7 +200,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "8 workflow runs with identical stage verdicts: False; 8 review rounds with identical statuses: True"
+   "after": "9 workflow runs with identical stage verdicts: False; 9 review rounds with identical statuses: True"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
