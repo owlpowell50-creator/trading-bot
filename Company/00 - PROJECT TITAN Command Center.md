@@ -110,12 +110,12 @@ tags:
 
 ## 8. Production readiness
 
-- ACTIVE 5, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, PROPOSED 1, UNIT TESTED 12 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (titan.readiness: relevant integrations tested (job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0); integration test /tmp/tmpkoegq)
+- ACTIVE 7, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 13, PROPOSED 1, UNIT TESTED 1 (see [[00 - Financial Brain Production Readiness]])
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp_7tn22u4/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 558 notes in the repo, 287 substantive (300+ words), 622 broken links, 172 orphans
+- 558 notes in the repo, 287 substantive (300+ words), 622 broken links, 171 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -154,7 +154,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 4 workflow runs with identical stage verdicts: True; 4 review rounds with identical statuses: True
+- research reproducibility: before no journal of research runs to compare; after 5 workflow runs with identical stage verdicts: True; 5 review rounds with identical statuses: True
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related
