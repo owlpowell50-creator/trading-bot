@@ -273,8 +273,9 @@ def scan(spec, horizon, provider, now=None, cfg=None, sec=None, demo=False, reco
         rec, fm, fq, snap = x["rec"], x["fm"], x["fq"], x["snap"]
         counts["setups_found"] += 1
         hold_end = sessions_after(expected, max(1, c["expiry"]["sessions"] + c["hold_sessions"]))
-        ew = FU.earnings_window(rec, expected, hold_end) if rec else {"known": False, "why": "no SEC record (ETF): earnings dates unknown"}
-        evs = EV.between(ny.date().isoformat() if horizon == SU.DAY else expected, hold_end)
+        first = ny.date().isoformat() if horizon == SU.DAY else sessions_after(expected, 1)      # the window starts at the next session
+        ew = FU.earnings_window(rec, first, hold_end) if rec else {"known": False, "why": "no SEC record (ETF): earnings dates unknown"}
+        evs = EV.between(first, hold_end)
         rt = routing(c, cfg)
         val = validation_for(c["rule_version"])
         ctx = {"fresh": x["fr"], "asset": assets.get(s), "cik": (rec or {}).get("cik") or meta[s].get("cik"), "data_problems": x["dp"],

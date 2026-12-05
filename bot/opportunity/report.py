@@ -132,6 +132,9 @@ def scan_markdown(res, demo=False):
              "## Research limitations", "",
              "- Technical indicators describe past prices; they are not evidence that a trade will work.",
              "- No rule here has a validated edge or a calibrated success probability; the rank score is not a probability.",
+             "- The reward-to-risk threshold applies after costs to target 1. A target that is only an R-multiple projection (no market "
+             "level beyond the entry) cannot pass a 2:1 threshold after costs: an assumed multiple is not evidence of room to run.",
+             "- Financial companies (SEC SIC 6000-6799) get no quality score: industrial cash-flow, margin and debt checks do not fit banks or insurers.",
              "- Fundamentals are annual 10-K values (latest filing), not point in time; fine for today's scan, wrong for backtests (finding F-004).",
              "- The agent places no orders. Both bots run the owner's no-trade / cash paper policy from 7 Dec 2026.", "",
              f"Records: `{res.get('log', 'not recorded')}` · scan `{res['scan_id']}` · dashboard [[00 - Trading Opportunity Agent]]", ""]

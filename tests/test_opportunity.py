@@ -330,6 +330,13 @@ class Fundamentals(unittest.TestCase):
         self.assertEqual(m["free_cash_flow"], 20)
         self.assertEqual(m["provenance"]["revenue"]["filed"], "2026-02-20")
 
+    def test_financial_companies_get_no_quality_score(self):
+        bank = dict(self.rec, sic="6022", sic_desc="State commercial banks")
+        q = FU.quality(FU.metrics(bank, "2026-12-05"))
+        self.assertIsNone(q["score"])
+        self.assertIn("financial company", q["why"])
+        self.assertIsNotNone(FU.quality(FU.metrics(dict(self.rec, sic="3312"), "2026-12-05"))["score"])
+
     def test_refuses_past_dates_not_point_in_time(self):
         m = FU.metrics(self.rec, "2025-06-30")
         self.assertFalse(m["available"])

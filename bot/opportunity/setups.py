@@ -215,7 +215,7 @@ def quality_trend(sym, pk, i, fund, quality):
         return None
     q = (quality or {}).get("score")
     cond = {"fundamentals available and current": bool(fund and fund.get("available") and not fund.get("stale")),
-            "quality checks passed: at least 60% of at least 4 known": q is not None and q >= 0.6 and quality.get("known", 0) >= 4,
+            "quality checks passed: at least 60% of at least 4 known (financial companies are not scored)": q is not None and q >= 0.6 and quality.get("known", 0) >= 4,
             "close above the 200-day": c[i] > s200, "200-day rising (vs 20 sessions ago)": s200 > pk["sma200"][i - 20],
             "50-day above the 200-day": s50 > s200}
     if not all(cond.values()):

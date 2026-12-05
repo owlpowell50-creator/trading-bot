@@ -111,10 +111,22 @@ def metrics(rec: dict, as_of: str) -> dict:
     return m
 
 
+def is_financial(m: dict) -> bool:
+    """Banks, insurers, brokers and REITs (SEC SIC 6000-6799): their cash flow, debt and margins are not comparable."""
+    try:
+        return 6000 <= int(m.get("sic") or 0) <= 6799
+    except ValueError:
+        return False
+
+
 def quality(m: dict) -> dict:
-    """Financial-quality checks (pass / fail / unknown each) and a share of passes among the known ones."""
+    """Financial-quality checks (pass / fail / unknown each) and a share of passes among the known ones. Not applied to
+    financial companies (SIC 6000-6799): a bank's operating cash flow and debt mean something else (deposits, trading)."""
     if not m.get("available"):
         return {"score": None, "known": 0, "checks": {}}
+    if is_financial(m):
+        return {"score": None, "known": 0, "checks": {}, "why": f"not scored: financial company (SIC {m.get('sic')}, {m.get('sic_desc')}); "
+                "industrial cash-flow, margin and debt checks do not apply to banks, insurers or REITs"}
     tests = {
         "revenue growing": (m["revenue_growth"], lambda x: x > 0),
         "operating profit": (m["operating_margin"], lambda x: x > 0),

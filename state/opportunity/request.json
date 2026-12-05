@@ -1,6 +1,22 @@
-{"note": "Commands the workflow runs when this file is pushed to the claude-2/fb41 branch (testing before the merge).",
- "commands": [["universe", "refresh"],
-              ["scan", "--universe", "index:sp500", "--horizon", "swing"],
-              ["scan", "--universe", "index:sp500", "--horizon", "long"],
-              ["scan", "--universe", "watchlist:day-kernels", "--horizon", "day"],
-              ["status"]]}
+{
+ "note": "Commands the workflow runs when this file is pushed to the claude-2/fb41 branch (testing before the merge). Run 2: after the bank and event-window fixes.",
+ "commands": [
+  [
+   "scan",
+   "--universe",
+   "index:sp500",
+   "--horizon",
+   "swing"
+  ],
+  [
+   "scan",
+   "--universe",
+   "index:sp500",
+   "--horizon",
+   "long"
+  ],
+  [
+   "status"
+  ]
+ ]
+}
