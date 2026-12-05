@@ -344,10 +344,12 @@ def outcome_all() -> int:
         got = {}
         for s in (sym, "SPY"):
             try:
-                y = FX.yahoo(s.replace(".", "-"), d + timedelta(days=1), hz + timedelta(days=10))
+                # to the day before the fetch: Yahoo scales history for EVERY split up to today, so the split list must run
+                # to today too (outcome_rows converts back to the decision day's share basis with all of them)
+                y = FX.yahoo(s.replace(".", "-"), d + timedelta(days=1), date.today() - timedelta(days=1))
                 FX.write_csv(tmp / f"prices_{s}.csv", y["rows"], ["date", "open", "high", "low", "close", "volume"])
                 write_json(tmp / f"actions_{s}.json", {"dividends": y["dividends"], "splits": y["splits"], "fetched": now(),
-                                                       "basis": "Yahoo split-adjusted to the fetch day"})
+                                                       "basis": "Yahoo split-adjusted to the fetch day; splits listed to the day before the fetch"})
                 got[s] = {"rows": len(y["rows"]), "first": y["rows"][0]["date"] if y["rows"] else None, "last": y["rows"][-1]["date"] if y["rows"] else None}
             except Exception as e:  # noqa: BLE001
                 got[s] = {"error": f"{type(e).__name__}: {str(e)[:160]}"}

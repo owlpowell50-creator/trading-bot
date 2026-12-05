@@ -9,5 +9,16 @@
   "what": "the Alpaca daily-bar request ends on 2026-11-30 instead of today",
   "why": "the first strategy run (GitHub run 47553344362) stopped with HTTP 403 'subscription does not permit querying recent SIP data': a request ending today touches the last 15 minutes. No decision rule, date, stratum or threshold changes; no result had been produced.",
   "new_sha256": "c345b6dbee76bf7d97805075e54cdab05d9f57b71f3464b5fe0a05d798cde9e4"
+ },
+ {
+  "n": 2,
+  "made": "2026-12-05T18:56:34+00:00",
+  "files": [
+   "tools/fb631/collect.py"
+  ],
+  "kind": "data collection (not decision code)",
+  "what": "the outcome download asks Yahoo for bars and splits to the day before the fetch, not to the horizon end + 10 days",
+  "why": "found in review before any outcome was downloaded: Yahoo scales its whole history for every split up to today, so a split after the window would be missing from the list and the conversion to the decision day's share basis would be wrong. The simulation still stops at the protocol's horizon. No decision has been made yet; no case has been selected.",
+  "new_sha256": "161c8c719bf906b8edc8ca0c1cc2ef513d15d2d1a9f3bee7f3741c86cd69914a"
  }
 ]

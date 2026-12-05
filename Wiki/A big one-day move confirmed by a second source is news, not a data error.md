@@ -2,7 +2,7 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-05
-source: "Financial Brain 63.0 case on NuScale Power (data/fb63/decision/decision.json risk_review; data/fb63/snapshot/crosscheck.json)"
+source: "Financial Brain 63.0 case on NuScale Power (data/fb63/decision/decision.json risk_review; data/fb63/snapshot/crosscheck.json); data/fb631/pricecheck_validation.json (5 Dec 2026)"
 tags:
   - evergreen
 ---
@@ -16,6 +16,8 @@ A price check that flags any one-day move above 25% as a data fault cannot tell 
 The opposite case is the 3 Dec 2026 PDBC day. Yahoo showed -25.5% while the proxy fund DBC fell 0.4% and Alpaca disagreed by 25 points: that was a missed distribution, a genuine data error.
 
 The rule that separates them is to keep the flag when a second source disagrees, and clear it when a second source confirms the close within 0.5%.
+
+Financial Brain 63.1 (5 Dec 2026) turned this into `tools/fb631/pricecheck.py`. Every move of 25% or more passes nine stages, and the raw observation is kept unchanged. The stages are bar integrity, corporate actions, a second source, volume against the 20-session median, a bad-tick reversal, a stale catch-up, a halt or reopening, an SEC filing that day, and the market and sector. The move is then classified CONFIRMED MARKET MOVE, LIKELY DATA ERROR or UNRESOLVED. Only the last two stop a buy. The three real cases come out as expected: both NuScale moves are confirmed, with volume 5.4x and 2.9x the median, and the PDBC day is a likely data error.
 
 ## Why it matters
 
