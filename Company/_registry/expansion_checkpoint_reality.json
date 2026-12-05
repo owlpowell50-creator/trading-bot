@@ -1,0 +1,935 @@
+{
+ "project": "PROJECT REALITY - Financial Brain 55.0-62.0",
+ "owner_prompt": "5 Dec 2026 16:31 Rome (chat)",
+ "session": "claude-1 (task T-017)",
+ "status_words": [
+  "IMPLEMENTED",
+  "TESTED WITH SYNTHETIC DATA",
+  "VALIDATED WITH HISTORICAL DATA",
+  "PROSPECTIVELY VALIDATED",
+  "OPERATIONAL",
+  "BLOCKED"
+ ],
+ "starting_state": {
+  "inspected": "2026-12-05 15:30-16:00 UTC (repository main c97630b, GitHub workflow runs, warehouse.db read-only)",
+  "recorded_at": "2026-12-05T15:55:43Z",
+  "git_head": "c97630b77acd0e78e09b2dd1ea75a1651a8b1a4d",
+  "state_files_hashed": 86,
+  "state_sha256": {
+   "state/alpaca_snapshot.json": "83f76edcc31e6546c1bd5c5c247911da74e42fe8216234fc44d6cab98672ea4a",
+   "state/archive-before-trial-2026-11-12/equity.csv": "3305bbfe102dbfcf0edce4e093c9a017af08342c4ad77226bfec69fc41e5c902",
+   "state/archive-before-trial-2026-11-12/paper_account.json": "24442fd4b99de70e2efd9cc6fcce016540dc7ea2e9d8ea92ada8a7b59961b22e",
+   "state/archive-before-trial-2026-11-12/runs.json": "5accf296a82e8aa55835f929615f17dec6bbc51db20ce9a495c22df970713689",
+   "state/archive-paper-until-2026-11-12/equity.csv": "06edce5d16ce2d3ff4e22986d7775a6c356c652b3a1e67f28cb5fbeaf31826c0",
+   "state/archive-paper-until-2026-11-12/runs.json": "71e229a09b91489e6e65e2f1a5614e230f0812b3c41eb1dcc0175cc57c9e2970",
+   "state/archive-paper-until-2026-11-12/trial.json": "9d673a7af989750ca4f72be1cc87cbfd056843300bde1c6ee75ea2e2c57a6b1a",
+   "state/backtest_results.json": "4ae373c6661fda15d9b044086987346a91b93491704db79ab27a53c68ab1e363",
+   "state/benchmarks.json": "caed3a8947eae5f732a51452c746c8eb9c3a1ac345a832a9a47a897f2c1342a2",
+   "state/brain.json": "11b729e93a4e94b4732263515cfedb2bea4c6120372d9a8f086a1f0d1f68803a",
+   "state/broker_fills.json": "2e41cbb31c3bc9645a8009bfaf2f0ad859e573d623f6d86ff9173cd81b15ddba",
+   "state/costs.json": "da1e950b2f6ef89d8b1e6c5d6fc559c9d2fd43a606bc352c370c980d156174d0",
+   "state/crash_guard.json": "2b05e175d2b4c1511e737c43c71c6bf332176d37dfb73ff2d1ec67a9e5eeac0b",
+   "state/crisis.json": "ee6fb42523436a7347c775e541d83345527947eb35fea0d02794eacc0878ac15",
+   "state/daytrade.json": "d90fd7137f876f195052384b7e77da7fe0b70a85af1b9977ea742f56e134e5e2",
+   "state/daytrade_ecosystem.json": "6b45af0feace99e66c4a39b71389411a8aeafde0bb54fc5845c1068c1f215807",
+   "state/daytrade_kernels.json": "1078cd577e97ef4e3d801b0d2c17cc8659194bd05fcd52a09ee9b58a4c1cee39",
+   "state/daytrade_live.json": "ad7f57d96c4cc049faba8ba95a7e8b46adafff0f8ed883aada3424128f2fc204",
+   "state/daytrade_month.json": "67b2a5d79606b0d2e24b876a33179884e5ab7a4900431c248afa39ccde394505",
+   "state/daytrade_reconcile.json": "8a718f0afa2daf39cb7250b59d2de0eb8bc86dcf0dea080eb387f4329c5fa6f1",
+   "state/distributions.json": "602143ffe56169ce8979e48e478a87eb79b6e4d7a1601e87f2a82acda934a677",
+   "state/equity.csv": "255181aa45bb4c689cffc27cc80bb827af7041b6ed32dff46ee977a831fadc36",
+   "state/evolution.json": "d264715c19421e06cf926b3909966fb141ae74a95975b0f5bc4216dd29858f77",
+   "state/evolution_robustness.json": "37c59405986c698a4a27739f1f10e79a0d0eed517a79a36841619f761c7656e0",
+   "state/fb40_daytrade.json": "9496663ba0e3b535b757f02f9be2920bc3d7d31f9d764f88fc2615333f89f193",
+   "state/fb40_factors.json": "73594ab25eb9c6e4cac90fbaaa47d2f44b2bfe669a89ff83ce853b01de933f1a",
+   "state/fb40_factors_eval.json": "43feeb0dfa3361c60152556b706bea8b415bb8e0f97e6b1900e3424cc08fbe1a",
+   "state/fb40_longterm.json": "ff589f65861e6e1247f10269139a0bc9d296646cf0912bbad51a512f8c1f36d7",
+   "state/fb40_statarb.json": "bcc3a74620d64d92900b217c4c98498b0a74c7c723c572afef1210de97a5f748",
+   "state/fb46/audit_log.jsonl": "40ae4af6b3a5567c9c2f0769017ba9e3179aa84f8df007018540cec2d0624798",
+   "state/fb46/cio/COST-2026-12-05.json": "781a9aaa145423f95ca1461faafcaae4571f1f49f96d5084ed2695922235280c",
+   "state/fb46/cio_decisions.jsonl": "f18d276b8bc08537f605977daba3acbfa893a0e5e93fd41b6d9be03739c9ebe1",
+   "state/fb46/crosscheck.json": "1b2f23b8c3008a402e9cd918294e24493866ff9b1cb5f33356baf3891d394a42",
+   "state/fb46/daily_health.json": "85d74ad07ed1247ef9c0250b5d7e5c02fcad69212e33e7f4c1ab1cec4775ae05",
+   "state/fb46/dataq.json": "0293e2e62807d3f73fdfcb58832f063312c55f82f892ef4f59f0b75469eed14f",
+   "state/fb46/health.json": "1c271fa0fe084535c1bbc0df13c56c4988514fa24990914fa08816dec9921b44",
+   "state/fb46/health_log.jsonl": "e3ffb9ad508b46bc8ae4a6a6f7a5af409cce8754efa271f855313108c3bbd0b0",
+   "state/fb46/lab_registry.jsonl": "14b669dbdcedb5c45457e86a73ecc1a4df153d48fe8d1b8a4005ed1216f1083a",
+   "state/fb46/leaderboard.json": "e943ec444bb27f7f99c00abab530cfd8d562c1899bbf7358611440adc461bf78",
+   "state/fb46/qa.json": "9235a0c643f5c145ce1b1ead213bebc5248b10a45c5d775c86422f1884d011f0",
+   "state/hypotheses.json": "0d3f05f1b00d90e8c656eb4375b2a06f232af0cd302f14c51fa50fb40add2fd2",
+   "state/idea_queue.json": "664ffa7a63c6fc3f336983c354f3a4759ee63d62154e442554c6258e298a1bd8",
+   "state/last_run.json": "ec55594e6f1220a0ddfafc09ae08b4dcbd4197013160757abd573893f46a447b",
+   "state/learn/challengers.jsonl": "da48a8a755d549a33802e1e75166cfc0af6682ceb2d42a9a5c0c9cd96c142a1f",
+   "state/learn/demo/demos.json": "827166973564f532b62bac3eb93e68d6be5c8cbc8a479114390880b9a00f2363",
+   "state/learn/demo/journal.jsonl": "a4785fac279b4d970cc77194e963fb421afdbb56a746f45314dcebac30b0f605",
+   "state/learn/demo/lessons.jsonl": "bb82fea3a77960a1c974cbf14efb07d2b08b41a4c21a07577a995adf38e148b6",
+   "state/learn/demo/strategies.jsonl": "9bb952e03771ba3fd928b0276dae9feb26fb69856885c3c45391bf1506931e15",
+   "state/learn/holdout.jsonl": "a2130abd13e7d42059476ed6a99f3a1367f99c182685b22faf6091415130ff5e",
+   "state/learn/journal.jsonl": "cf3764f4b11b75494d9eabd98b08c3fda3815e62aca637028568edb246deca85",
+   "state/learn/lessons.jsonl": "0d1c1bb369aa63c1cb6bdf65272fd76763c59fa3c0914f5eecc95c5b5fc4d7dd",
+   "state/learn/models/orb-pair-regime-filter_v1.json": "adaaee5afc092a3067da6e5886428f9df229f4322fab1720d0dc3c1af7cf9e68",
+   "state/learn/opportunities.jsonl": "bca3ec5fbf40447f0bf28572499ddcbc53a245dc437be8ffd11c42fd2e565f2b",
+   "state/learn/status.json": "068a0b56f2df84d6b879aaac67b156cd27aba93d7c36555138f47065aebfa2c9",
+   "state/learn/strategies.jsonl": "8bead7644a6b5d674a71ef605d7275668917a743fd326babe315169635de2ecd",
+   "state/learn/technical_signals.jsonl": "57ea2bf005b3f08b59d115cb0bcd08fd099c5a6837f5761bd44f3dc43948027e",
+   "state/longterm_ideas.json": "fc500620677bbdf8ecc29193db902243f3d367d7db0602459c6f87b760144d30",
+   "state/macro.json": "0e8d1a9748b479fb4db2430270314932e85958993b61cc957fdd47c1162fbcfe",
+   "state/new_edges.json": "459449a8f093dca8d593f953445197b6eb31bc6adf848e45a7319d1bfd8dfecd",
+   "state/news/alert_rules.json": "886c886ff40754458dfa3ff934783ef06ebd8680b31e8ceb25b773a16c3b3647",
+   "state/news/assessments.jsonl": "9a7c41c0b55549ba59d78438fe796bbc4fa82f9e1c7695dab135bcecce0c8669",
+   "state/news/calendar.json": "0c628e3846f2c155fef4e29f0cd660b833a83fa724a4b9a2c9559102b0eabdd9",
+   "state/news/catalysts.json": "a8d25ce66cc792d6e8e4182fc9109b52aa0105efd58d96441a95d93acd982c98",
+   "state/news/events.json": "ad293d8a57bc0d7a860cb2fd7be6a78e385fb5ca78c3e49028cb42fba4e62526",
+   "state/news/risk_feed.json": "0c77e020eef0ce50cb81ddbd38f8a30b46269a46792b426e7f66a5ee425d830d",
+   "state/news/status.json": "834e0d7ea6309a45063e975a3a49a55ca6db51deac72f0a6054e26a769502695",
+   "state/news/thesis_evidence.jsonl": "cf0353da5c85ff32e96bf4e73ab793c83c95cac5bc9a3dab99d728b1661c1089",
+   "state/opportunity/base_rates.json": "688c5bde3e9bfa9812285dba87d77f5721f0f3d1795fa928cd7e320d4c308b7e",
+   "state/opportunity/handoff_day_trader.json": "9da7b6126b4f8ea6f3140e7957fe248fe46d87b64ce528eec671323154c1eefb",
+   "state/opportunity/handoff_long_term.json": "6726d2034e4b710fd1b4138ac0ca8941e880ad0d9760bd9d62bb9b84cec2eb28",
+   "state/opportunity/request.json": "3eff87c9ad3733e2be8fa1ec16aec6890995d4dd2b85467a61df1a1a554adc7a",
+   "state/opportunity/universes/sp500.json": "9f88f2585c6ea52274f0cbfaf83e87b6945c90fb1bef381d9dc9210a8fdd914c",
+   "state/opportunity/validation.json": "02c7b44425d7670cea9c3a25c098a577d77e3003a8537f1b3f144568adb4019c",
+   "state/orb_research.json": "53938f36a565883561a6b6de184ce3a771c6cdb28e1389745d58b708a3497358",
+   "state/paper_account.json": "22175d89f65b91230007b4b4c90881a8bc6263d4a0f60a37c47bc76b74ab190a",
+   "state/risk42.json": "1f83ed3383266818c97d4b37fd5afcd5a4a8331cad5a945960aefc6a9f9dc8e6",
+   "state/runs.json": "e288ccfa37ac0efe8517d607261d4ea756e497f3c0ce8942b9baad597d59f225",
+   "state/scoreboard.json": "9f38f631c3e05a6c860eb8809b9798b32a83996a6c87d065737bc9791e87e197",
+   "state/statarb_kernels.json": "1da0abd9932a04df6d0f40574848d2ce7ad8fe2039d1fbc06403b397cfad183b",
+   "state/strategy_config.json": "d74f989a6a49194b4e1968c8478cdc03bb58caa03d97eb2dc8c584fd2abbbf44",
+   "state/technical/backtest.json": "7044a4dc00af0079824453e83456af3db650ea545e26e2b7ce66980ae8bfd7e9",
+   "state/technical/latest.json": "43f3ae1f521afe40653579083a1fc3de4502979f12f8efbdbf3f9dd54ffb3a87",
+   "state/technical/request.json": "668a40d982e82b2d5665ae30733199228efea7e605b9276892a00ab34dabdf57",
+   "state/trade_review.json": "b0d539c8bc8063fa7d9e6b366f748fcd1603331dc833a57efe6ef422c361bf6d",
+   "state/tranching.json": "d2dc32a61b0fdf40754cc8a44801911cfcae0465604efc3f3f714b3c23a2248b",
+   "state/trial.json": "75f847cc31df88ba79b4ea094e496eae2967749cd1ce7a095159d93cd8a948a5"
+  },
+  "chains_intact": "11 bot.learn logs intact, 0 broken, 5 in their owners' own formats (FB46, FB43 thesis evidence)",
+  "chains": {
+   "state/fb46/audit_log.jsonl": {
+    "intact": null,
+    "problems": [
+     "not a bot.learn Log (its own format: its owner's code verifies it)"
+    ]
+   },
+   "state/fb46/cio_decisions.jsonl": {
+    "intact": null,
+    "problems": [
+     "not a bot.learn Log (its own format: its owner's code verifies it)"
+    ]
+   },
+   "state/fb46/health_log.jsonl": {
+    "intact": null,
+    "problems": [
+     "not a bot.learn Log (its own format: its owner's code verifies it)"
+    ]
+   },
+   "state/fb46/lab_registry.jsonl": {
+    "intact": null,
+    "problems": [
+     "not a bot.learn Log (its own format: its owner's code verifies it)"
+    ]
+   },
+   "state/learn/challengers.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/demo/journal.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/demo/lessons.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/demo/strategies.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/holdout.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/journal.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/lessons.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/opportunities.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/strategies.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/learn/technical_signals.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/news/assessments.jsonl": {
+    "intact": true,
+    "problems": []
+   },
+   "state/news/thesis_evidence.jsonl": {
+    "intact": null,
+    "problems": [
+     "not a bot.learn Log (its own format: its owner's code verifies it)"
+    ]
+   }
+  },
+  "warehouse": "740,298,752 bytes, modified 2026-11-28 15:09, SHA-256 7c6a4d53c915cc73553b2c5a59fac24810fbee2a10585a1153045627d92fdedf; never written by this project",
+  "tests_before": "347 tests, 0 failures, 0 errors, 46.1 s (python run.py test equivalent, this container, 5 Dec 2026 16:05 UTC)",
+  "counts": {
+   "OPERATIONAL": 12,
+   "PARTIALLY OPERATIONAL": 10,
+   "IMPLEMENTED BUT UNTESTED": 1,
+   "BLOCKED": 0,
+   "BROKEN": 0,
+   "DUPLICATED": 1,
+   "MISSING": 1
+  },
+  "capabilities": [
+   {
+    "id": "C01",
+    "area": "Financial data warehouse",
+    "upgrade": "55/56",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "10 tables: 4,510 companies (3,027 without a ticker), 2,194,544 XBRL facts with a filing DATE but no accession number, 520,127 daily prices for 1,077 tickers 2024-11-04..2026-11-04 from an unofficial public endpoint (verified = 0 on every row), 4,786 corporate actions (4,743 dividends, 43 splits, same source), 1,199 securities with no listing or delisting dates, index_membership empty, pit_facts 337 rows for ONE company (NVIDIA) with no accession numbers. Last ingest 2026-11-04 (31 days old). Its own data_limitations table records survivorship bias, no index history and an unlicensed price source.",
+    "gaps": [
+     "not reachable from GitHub or this container (on the Mac only)",
+     "no acceptance timestamps",
+     "no delistings",
+     "prices unverified and a month stale"
+    ],
+    "files": [],
+    "entry": "owner's Mac only: Desktop/Trading bot/warehouse.db (740 MB, read-only in this audit)",
+    "tests_found": [],
+    "state_evidence": []
+   },
+   {
+    "id": "C02",
+    "area": "SEC ingestion infrastructure",
+    "upgrade": "55",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "8-K filings are read live by the news agent (FB43, green in GitHub today). Company fundamentals come from companyfacts with the 'filed' date only; bot/opportunity/fundamentals.py refuses point-in-time use because the warehouse is restated (finding F-004).",
+    "gaps": [
+     "acceptance time of each filing (EDGAR acceptanceDateTime) not joined to the values",
+     "first-reported vs revised values not kept apart"
+    ],
+    "files": [
+     "tools/sec_fundamentals.py",
+     "bot/opportunity/fundamentals.py",
+     "bot/news/sources.py"
+    ],
+    "entry": "python tools/sec_fundamentals.py; bot/news sec_8k in GitHub",
+    "tests_found": [
+     "sec_8k|fundamentals"
+    ],
+    "state_evidence": []
+   },
+   {
+    "id": "C03",
+    "area": "Historical market-data storage",
+    "upgrade": "55/58",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Daily price files in the repo come from Yahoo; FB46 cross-checks them with Alpaca SIP adjusted bars (state/fb46/crosscheck.json). Intraday bars are fetched in GitHub and never stored (licensing): only derived returns are published. FB46 data quality flags PDBC failing: -25.5% on 2026-12-03 in the unadjusted file, which is the fund's 4.48708 distribution, not a loss.",
+    "gaps": [
+     "no stored intraday history: every intraday replay must re-fetch in GitHub",
+     "unadjusted and adjusted series not kept side by side"
+    ],
+    "files": [
+     "bot/data.py",
+     "tools/daytrade_kernels.py"
+    ],
+    "entry": "bot.data loaders; research-data branch (derived returns only)",
+    "tests_found": [
+     "daytrade_kernels|kernel"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/fb46/crosscheck.json",
+      "exists": true,
+      "stamp": "2026-12-05T14:48:38+00:00"
+     }
+    ]
+   },
+   {
+    "id": "C04",
+    "area": "Current market-data connections",
+    "upgrade": "55/57",
+    "verified_status": "OPERATIONAL",
+    "evidence": "FB43 probe 5 Dec 2026: alpaca_news, alpaca_bars, fed_press, sec_8k, sec_tickers, BLS (313 dates), BEA (120), FOMC (55) all answered; the bots read Alpaca SIP bars. Keys exist only as GitHub secrets.",
+    "gaps": [
+     "not reachable from the container or the Mac shell (no keys there, by rule)"
+    ],
+    "files": [
+     "bot/news/sources.py",
+     "bot/daytrade_live.py"
+    ],
+    "entry": "GitHub workflows with the Alpaca keys (secrets)",
+    "tests_found": [
+     "probe|sources"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/news/status.json",
+      "exists": true,
+      "stamp": null
+     }
+    ]
+   },
+   {
+    "id": "C05",
+    "area": "Trading bots (day trader)",
+    "upgrade": "58/60",
+    "verified_status": "OPERATIONAL",
+    "evidence": "21 paper round trips 17 Nov - 4 Dec 2026; since 4 Dec 21:31 UTC in NO-TRADE mode by the owner's FB40 instruction: the ORB pair and the skill pack run as shadow experiments (decisions journaled, no orders).",
+    "gaps": [
+     "decision timestamps before 4 Dec are fill times, not signal times (journal says so)"
+    ],
+    "files": [
+     "bot/daytrade_live.py",
+     "bot/skill_trader.py",
+     "bot/killswitch.py"
+    ],
+    "entry": "workflow daytrade.yml",
+    "tests_found": [
+     "daytrade|killswitch"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/daytrade_live.json",
+      "exists": true,
+      "stamp": "2026-11-17"
+     },
+     {
+      "file": "state/daytrade_reconcile.json",
+      "exists": true,
+      "stamp": null
+     }
+    ]
+   },
+   {
+    "id": "C06",
+    "area": "Long-term investment bot",
+    "upgrade": "59",
+    "verified_status": "OPERATIONAL",
+    "evidence": "Alpaca paper account since 12 Nov 2026 (7 fills); snapshot 4 Dec 16:06 UTC: equity 91,954.69, cash 865.28, PDBC / SGOV / VNQ. In CASH mode since 4 Dec 21:31 UTC (FB40); the momentum rotation runs as a shadow portfolio.",
+    "gaps": [
+     "the 5,746.87 PDBC distribution (ex 2026-12-03) is never credited by Alpaca paper: equity understates the fund's economics"
+    ],
+    "files": [
+     "bot/live.py",
+     "bot/strategies.py",
+     "bot/distributions.py",
+     "bot/shadow.py"
+    ],
+    "entry": "workflow daily run",
+    "tests_found": [
+     "live|distribution|shadow"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/alpaca_snapshot.json",
+      "exists": true,
+      "stamp": null
+     },
+     {
+      "file": "state/broker_fills.json",
+      "exists": true,
+      "stamp": null
+     },
+     {
+      "file": "state/distributions.json",
+      "exists": true,
+      "stamp": "2026-12-04"
+     }
+    ]
+   },
+   {
+    "id": "C07",
+    "area": "Strategy registry",
+    "upgrade": "61/62",
+    "verified_status": "OPERATIONAL",
+    "evidence": "One switch file both bots read; every change is an immutable activation record (19 records in strategies.jsonl). paper_only must be true.",
+    "gaps": [
+     "an activation needs only a free-text 'approval' string: nothing checks it against a recorded owner approval"
+    ],
+    "files": [
+     "bot/strategy_config.py",
+     "bot/learn/core.py"
+    ],
+    "entry": "python -m bot.strategy_config show",
+    "tests_found": [
+     "strategy_config|activate|rollback"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/strategy_config.json",
+      "exists": true,
+      "stamp": "2026-12-04T21:31:54Z"
+     },
+     {
+      "file": "state/learn/strategies.jsonl",
+      "exists": true,
+      "stamp": "2026-12-04T21:32:11Z"
+     }
+    ]
+   },
+   {
+    "id": "C08",
+    "area": "Portfolio accounting",
+    "upgrade": "59",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Day trader: broker round trips sum to -1,700.87 against an account change of -1,718.64 (-17.77 not explained by the round trips). Long-term: positions read from the broker snapshot; no transaction ledger, no cash reconciliation, no cost-basis recomputation, no corporate-action accounting.",
+    "gaps": [
+     "no append-only transaction ledger",
+     "performance can be reported without a reconciliation"
+    ],
+    "files": [
+     "tools/daytrade_reconcile.py",
+     "bot/broker.py"
+    ],
+    "entry": "workflow 'Day trader fill check'",
+    "tests_found": [
+     "reconcile"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/daytrade_reconcile.json",
+      "exists": true,
+      "stamp": null
+     }
+    ]
+   },
+   {
+    "id": "C09",
+    "area": "Execution simulation",
+    "upgrade": "58",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Backtests charge fixed basis-point costs at the bar price (level 1-2 at best): no order states, no partial fills, limit orders and stops not modelled. Measured paper slippage (state/costs.json, 7 trades): 3.17 bp a round trip against the 2 bp assumed.",
+    "gaps": [
+     "no order state machine",
+     "stops assumed at the stop price",
+     "no ambiguity rule for bars that hit stop and target"
+    ],
+    "files": [
+     "bot/backtest.py",
+     "bot/daytrade.py",
+     "tools/costs.py"
+    ],
+    "entry": "backtests; python tools/costs.py",
+    "tests_found": [
+     "cost|slippage"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/costs.json",
+      "exists": true,
+      "stamp": "2026-12-04"
+     }
+    ]
+   },
+   {
+    "id": "C10",
+    "area": "Corporate-action handling",
+    "upgrade": "56",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Cash distributions for the long-term account are fetched from Alpaca corporate actions and recorded as owed (PDBC 2026-12-03). Bars are requested split-adjusted. Splits, stock dividends, mergers, spin-offs, ticker changes and delistings are not handled in any accounting.",
+    "gaps": [
+     "no security master: a ticker is the identity",
+     "no ticker history",
+     "delisted names drop out"
+    ],
+    "files": [
+     "bot/distributions.py"
+    ],
+    "entry": "daily run (cash distributions owed by the paper broker)",
+    "tests_found": [
+     "distribution"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/distributions.json",
+      "exists": true,
+      "stamp": "2026-12-04"
+     }
+    ]
+   },
+   {
+    "id": "C11",
+    "area": "Market event data",
+    "upgrade": "57",
+    "verified_status": "OPERATIONAL",
+    "evidence": "FB43: 508 events typed with materiality and basis, catalysts calendar (BLS, BEA, FOMC, company dates), alerts as GitHub issues, eight runs green on 5 Dec 2026.",
+    "gaps": [
+     "no consensus expectations source: surprises cannot be measured against analysts",
+     "no Treasury auction calendar"
+    ],
+    "files": [
+     "bot/news/__main__.py",
+     "bot/news/analysis.py",
+     "bot/news/classify.py"
+    ],
+    "entry": "python -m bot.news run (GitHub)",
+    "tests_found": [
+     "class Event|class Routing|retype"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/news/calendar.json",
+      "exists": true,
+      "stamp": null
+     }
+    ]
+   },
+   {
+    "id": "C12",
+    "area": "Research memory",
+    "upgrade": "60",
+    "verified_status": "OPERATIONAL",
+    "evidence": "Hypothesis ledger (H-001..H-046), hash-chained learning journal (518 records: 145 decisions, 97 forecasts with outcomes, 21 trade reviews), 33 lesson records, Wiki notes.",
+    "gaps": [
+     "decisions do not record what information was available, only the decision"
+    ],
+    "files": [
+     "bot/ledger.py",
+     "bot/learn/core.py",
+     "bot/learn/review.py"
+    ],
+    "entry": "python -m bot.learn run | verify",
+    "tests_found": [
+     "ledger|learn"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/hypotheses.json",
+      "exists": true,
+      "stamp": null
+     },
+     {
+      "file": "state/learn/journal.jsonl",
+      "exists": true,
+      "stamp": "2026-12-05T13:15:02Z"
+     },
+     {
+      "file": "state/learn/lessons.jsonl",
+      "exists": true,
+      "stamp": "2026-12-04T21:39:13Z"
+     }
+    ]
+   },
+   {
+    "id": "C13",
+    "area": "Risk management",
+    "upgrade": "58/61",
+    "verified_status": "OPERATIONAL",
+    "evidence": "Kill switch (2% day, 8% drawdown, 1% per order) and the FB46 risk officer gate are wired into both bots (claude-3, 4 Dec); daily health check green with 3 DEGRADED components.",
+    "gaps": [],
+    "files": [
+     "bot/killswitch.py",
+     "bot/cro_gate.py",
+     "tools/fb46/cro.py"
+    ],
+    "entry": "called by both bots before every order",
+    "tests_found": [
+     "killswitch|cro"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/fb46/daily_health.json",
+      "exists": true,
+      "stamp": "2026-12-05T15:18:09+00:00"
+     }
+    ]
+   },
+   {
+    "id": "C14",
+    "area": "CIO coordination",
+    "upgrade": "Phase 10",
+    "verified_status": "OPERATIONAL",
+    "evidence": "Research-only CIO decisions (2 records, last 5 Dec 14:48 UTC); never trades.",
+    "gaps": [],
+    "files": [
+     "tools/fb46/cio.py"
+    ],
+    "entry": "workflow 'FB46 CIO research run'",
+    "tests_found": [
+     "cio"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/fb46/cio_decisions.jsonl",
+      "exists": true,
+      "stamp": "2026-12-05T14:48:37+00:00"
+     }
+    ]
+   },
+   {
+    "id": "C15",
+    "area": "Prediction evaluation",
+    "upgrade": "62",
+    "verified_status": "OPERATIONAL",
+    "evidence": "97 forecasts with 97 outcomes in the journal; FB43 evaluates its event scenarios.",
+    "gaps": [
+     "no calibration report across all predictors"
+    ],
+    "files": [
+     "bot/learn/forecast.py",
+     "bot/learn/evaluate.py",
+     "bot/news/notes.py"
+    ],
+    "entry": "python -m bot.learn run",
+    "tests_found": [
+     "forecast"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/learn/journal.jsonl",
+      "exists": true,
+      "stamp": "2026-12-05T13:15:02Z"
+     }
+    ]
+   },
+   {
+    "id": "C16",
+    "area": "Existing schedulers",
+    "upgrade": "62",
+    "verified_status": "OPERATIONAL",
+    "evidence": "Every run on 5 Dec 2026 succeeded (Checks, news, FB46 health, technical, CIO, opportunity, factor reviews, day trader fill check). The Mac schedule is not installed (GitHub runs the bots).",
+    "gaps": [],
+    "files": [
+     ".github/workflows/checks.yml"
+    ],
+    "entry": "GitHub Actions (26 workflows, 11 on a schedule)",
+    "tests_found": [
+     "heartbeat"
+    ],
+    "state_evidence": []
+   },
+   {
+    "id": "C17",
+    "area": "Production readiness infrastructure",
+    "upgrade": "62",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "FB46 health: 12 HEALTHY, 3 DEGRADED, 1 NOT CONFIGURED, 1 UNKNOWN (5 Dec 15:18 UTC). claude-2 is building FB54 production readiness (PROJECT TITAN) on its branch.",
+    "gaps": [
+     "no forward-testing readiness checklist",
+     "no evidence-level labels A-E"
+    ],
+    "files": [
+     "tools/fb46/health.py",
+     "tools/fb46/daily.py",
+     "tools/heartbeat.py",
+     "tools/check_done.py"
+    ],
+    "entry": "python -m tools.fb46 daily --no-trip; python tools/check_done.py all",
+    "tests_found": [
+     "fb46|heartbeat"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/fb46/health.json",
+      "exists": true,
+      "stamp": "2026-12-05T15:18:09+00:00"
+     }
+    ]
+   },
+   {
+    "id": "C18",
+    "area": "Active cross-session work",
+    "upgrade": "Phase 11",
+    "verified_status": "OPERATIONAL",
+    "evidence": "T-017 claude-1 PROJECT REALITY (this); T-018 claude-2 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); claude-3 FB63 historical case (branch claude-3/fb63, pre-registered 5 Dec).",
+    "gaps": [],
+    "files": [],
+    "entry": "vault Company/_coordination (coord.py)",
+    "tests_found": [],
+    "state_evidence": []
+   },
+   {
+    "id": "C19",
+    "area": "Obsidian graph and classification",
+    "upgrade": "Phase 16",
+    "verified_status": "OPERATIONAL",
+    "evidence": "Categories, bases and graph colour groups maintained by claude-3; Wikilink checks in check_done.",
+    "gaps": [],
+    "files": [
+     "vault-kit"
+    ],
+    "entry": "vault Company/_registry/knowledge_colors.json (claude-3)",
+    "tests_found": [
+     "vault|wiki"
+    ],
+    "state_evidence": []
+   },
+   {
+    "id": "C20",
+    "area": "Point-in-time decision evidence",
+    "upgrade": "55/60",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Opportunity setups and technical signals carry an as_of; the day trader stores data_as_of since 4 Dec; fundamentals use filed DATES (not acceptance times) and the warehouse is restated.",
+    "gaps": [
+     "no historical knowledge replay",
+     "no leak check that a decision used only earlier information"
+    ],
+    "files": [
+     "bot/opportunity/fundamentals.py",
+     "bot/learn/ingest.py"
+    ],
+    "entry": "-",
+    "tests_found": [
+     "point.in.time|as_of"
+    ],
+    "state_evidence": []
+   },
+   {
+    "id": "C21",
+    "area": "Security master",
+    "upgrade": "56",
+    "verified_status": "MISSING",
+    "evidence": "Tickers are identities everywhere; the warehouse securities table has no history.",
+    "gaps": [
+     "issuer vs security",
+     "share classes",
+     "ticker history",
+     "delistings"
+    ],
+    "files": [],
+    "entry": "-",
+    "tests_found": [],
+    "state_evidence": []
+   },
+   {
+    "id": "C22",
+    "area": "Decision replay and counterfactuals",
+    "upgrade": "60",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Trade post-mortems and champion/challenger records exist (21 reviews, 25 challenger records); there is no replay that rebuilds a decision from information available at the time.",
+    "gaps": [
+     "replay excluding future data",
+     "reproducible counterfactuals that keep the original decision intact"
+    ],
+    "files": [
+     "bot/learn/review.py",
+     "tools/learn_challengers.py"
+    ],
+    "entry": "python -m bot.learn run",
+    "tests_found": [
+     "review|challenger"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/learn/challengers.jsonl",
+      "exists": true,
+      "stamp": "2026-12-05T13:48:15Z"
+     }
+    ]
+   },
+   {
+    "id": "C23",
+    "area": "Human approval controls",
+    "upgrade": "61",
+    "verified_status": "PARTIALLY OPERATIONAL",
+    "evidence": "Strategy activation refuses an empty approval string; the off switch is owner-only by rule. No approval registry: risk-limit increases, new services, paid data and recurring inference are not gated in code.",
+    "gaps": [
+     "enforceable approval records",
+     "a human decision journal"
+    ],
+    "files": [
+     "bot/strategy_config.py",
+     "bot/offswitch.py"
+    ],
+    "entry": "python -m bot.strategy_config set ... --approval",
+    "tests_found": [
+     "offswitch|activate"
+    ],
+    "state_evidence": []
+   },
+   {
+    "id": "C25",
+    "area": "Daily price history (three sources)",
+    "upgrade": "55/56",
+    "verified_status": "DUPLICATED",
+    "evidence": "Three price histories for the same funds that can disagree: the repo's Yahoo files (used by the long-term bot and the risk agent), Alpaca SIP bars (used by the bots' orders and FB46's cross-check) and the warehouse's unofficial prices. They disagreed on PDBC on 2026-12-03 (-25.5% unadjusted vs -0.4% for DBC): the fund's 4.48708 distribution. FB46 cross-checks them daily; nothing records which one a decision used.",
+    "gaps": [
+     "no record of which price source and adjustment a decision used"
+    ],
+    "files": [
+     "bot/data.py",
+     "tools/fb46/dataq.py"
+    ],
+    "entry": "repo Yahoo files; Alpaca SIP bars in GitHub; warehouse prices on the Mac",
+    "tests_found": [
+     "dataq|crosscheck"
+    ],
+    "state_evidence": [
+     {
+      "file": "state/fb46/dataq.json",
+      "exists": true,
+      "stamp": "2026-12-05T15:18:09+00:00"
+     }
+    ]
+   },
+   {
+    "id": "C24",
+    "area": "Forward testing",
+    "upgrade": "62",
+    "verified_status": "IMPLEMENTED BUT UNTESTED",
+    "evidence": "Shadow trials started 4 Dec 2026 21:31 UTC; the first prospective evidence is due after Monday 7 Dec (task T-008).",
+    "gaps": [
+     "no evidence-level labels",
+     "no readiness checklist",
+     "no reality scorecard"
+    ],
+    "files": [
+     "bot/shadow.py"
+    ],
+    "entry": "daily run (shadow portfolio), day trader shadow decisions",
+    "tests_found": [
+     "shadow"
+    ],
+    "state_evidence": []
+   }
+  ]
+ },
+ "units": {
+  "55": {
+   "title": "Point-in-time financial intelligence",
+   "status": "NOT STARTED",
+   "evidence": "C02, C20: filing dates only, no acceptance times, no leak checks",
+   "tests": "—",
+   "command": "—"
+  },
+  "56": {
+   "title": "Security master and corporate actions",
+   "status": "NOT STARTED",
+   "evidence": "C10, C21: ticker = identity; cash distributions only",
+   "tests": "—",
+   "command": "—"
+  },
+  "57": {
+   "title": "Earnings and catalyst intelligence",
+   "status": "NOT STARTED",
+   "evidence": "C11: FB43 calendar and events exist; no expectations engine",
+   "tests": "—",
+   "command": "—"
+  },
+  "58": {
+   "title": "Realistic trade execution simulation",
+   "status": "IMPLEMENTED",
+   "evidence": "C09 before; bot/reality/execution.py written 5 Dec 16:38 UTC, not yet tested at the start",
+   "tests": "—",
+   "command": "—"
+  },
+  "59": {
+   "title": "Institutional portfolio accounting",
+   "status": "IMPLEMENTED",
+   "evidence": "C08 before; bot/reality/ledger.py written 5 Dec 16:37 UTC, not yet tested at the start",
+   "tests": "—",
+   "command": "—"
+  },
+  "60": {
+   "title": "Decision replay and counterfactual analysis",
+   "status": "NOT STARTED",
+   "evidence": "C22: post-mortems only",
+   "tests": "—",
+   "command": "—"
+  },
+  "61": {
+   "title": "Human Investment Control Center",
+   "status": "NOT STARTED",
+   "evidence": "C23: free-text approval string only",
+   "tests": "—",
+   "command": "—"
+  },
+  "62": {
+   "title": "Forward testing and reality verification",
+   "status": "NOT STARTED",
+   "evidence": "C24: shadow trials since 4 Dec, no checklist",
+   "tests": "—",
+   "command": "—"
+  }
+ },
+ "measurements": {
+  "Point-in-time data coverage": {
+   "before": "0 filings with an acceptance time joined to their values (warehouse: filing DATE only; pit_facts 337 rows, 1 company, no accession numbers)",
+   "after": null,
+   "how": "count of SEC values carrying accession + acceptanceDateTime"
+  },
+  "Corporate-action support": {
+   "before": "1 of 12 action types in any accounting (cash distributions, reported as owed); splits only through adjusted bars",
+   "after": null,
+   "how": "types handled by ledger + security master with a passing test"
+  },
+  "Security identity accuracy": {
+   "before": "no security master; FB43 had to reject 41 news ticker tags naming the wrong company",
+   "after": null,
+   "how": "ticker-on-date resolution tests and the bots' symbols resolved"
+  },
+  "Market catalyst coverage": {
+   "before": "BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources",
+   "after": null,
+   "how": "calendar sources and statuses"
+  },
+  "Execution simulator capabilities": {
+   "before": "fixed basis-point costs at bar prices; 0 of 4 order types, 0 of 9 order states",
+   "after": null,
+   "how": "order types/states covered by tests"
+  },
+  "Ledger reconciliation accuracy": {
+   "before": "day trader: -17.77 unexplained (account -1,718.64 vs round trips -1,700.87); long-term: no reconciliation from transactions",
+   "after": null,
+   "how": "ledger vs broker on the real paper records"
+  },
+  "Strategy performance discrepancies": {
+   "before": "paper slippage 3.17 bp a round trip vs 2.0 bp assumed (7 trades, state/costs.json)",
+   "after": null,
+   "how": "idealized vs realistic execution on the same trades"
+  },
+  "Decision replay functionality": {
+   "before": "none (post-mortems only)",
+   "after": null,
+   "how": "decisions replayed from information available at the time"
+  },
+  "Human approval enforcement": {
+   "before": "1 of 7 owner-gated actions checked in code, and only for a non-empty string",
+   "after": null,
+   "how": "actions refused in code without a recorded approval"
+  },
+  "Forward-testing readiness": {
+   "before": "shadow trials started 4 Dec; no checklist, no evidence levels",
+   "after": null,
+   "how": "12-item readiness checklist from live checks"
+  },
+  "End-to-end workflow success": {
+   "before": "no pipeline from candidate to reconciled ledger",
+   "after": null,
+   "how": "demonstrations A, B, C"
+  },
+  "Independent test results": {
+   "before": "347 tests, 0 failures",
+   "after": null,
+   "how": "full suite"
+  },
+  "System performance": {
+   "before": "full suite 46.1 s",
+   "after": null,
+   "how": "wall clock, same container"
+  },
+  "Research reproducibility": {
+   "before": "decisions record no information snapshot; intraday bars must be re-fetched",
+   "after": null,
+   "how": "content hashes of the inputs each replay used"
+  }
+ },
+ "coordination": {
+  "claude-1": "T-017 PROJECT REALITY (this project), bot/reality/ on main",
+  "claude-2": "T-018 PROJECT TITAN FB47-54 in tools/titan/ (branch claude-2/titan); does not have the REALITY prompt (M-0051); will compare its independent performance audit against bot/reality/ledger.py",
+  "claude-3": "FB63 historical case on branch claude-3/fb63; REALITY Demo A proposed to reuse it read-only (M-0053, awaiting reply)"
+ },
+ "updated": "2026-12-05T15:55:43Z"
+}
