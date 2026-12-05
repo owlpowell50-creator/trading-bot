@@ -63,7 +63,10 @@ Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Inv
 
 - **Current verified price:** 217.58 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
 - **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE for the event itself: 15 usable past comparable events (at least 8 needed)
+- **next session:** bear 204.59 (-6.0%) · base 216.82 (-0.3%) · bull 225.03 (+3.4%)
+- **one week:** bear 207.99 (-4.4%) · base 215.17 (-1.1%) · bull 225.22 (+3.5%)
+- **one month:** bear 201.50 (-7.4%) · base 218.66 (+0.5%) · bull 225.19 (+3.5%)
+- **Model:** 15 past comparable events of BDX (abnormal moves vs SPY, market model); prices are the pre-event close (217.58 on 2026-12-04) x (1 + that percentile); market moves come on top; made before the first session that can react
 - **Volatility band, next session:** 214.42 to 220.78 (+-1.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
 - **Volatility band, one week:** 210.59 to 224.81 (+-3.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
 - **Volatility band, one month:** 203.82 to 232.27 (+-6.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
