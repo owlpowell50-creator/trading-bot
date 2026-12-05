@@ -485,8 +485,8 @@
    "rewrites": 0,
    "created": "2026-12-05",
    "status": "dead",
-   "why": "Financial Brain 40.0 addendum (rules written first, FB40-PROTOCOL-A1): 16 pairs x 12 variants on 5-minute SIP bars 2016-2026, re-picked yearly on earlier data. Every track loses money after normal costs; none comes close to the bar.",
-   "evidence": "walk-forward 2017-2026: ETF pairs Sharpe -0.68, stock pairs -0.53, all pairs -0.54 (deflated 0.00, N=32); -2.9 bp a trade over 135,996 trades; 14% of pair x variant cells positive after 2-4 bp costs; positive years 2-4 of 10",
+   "why": "Financial Brain 40.0 addendum (rules written first, FB40-PROTOCOL-A1): 16 pairs x 12 variants on 5-minute SIP bars 2016-2026, re-picked yearly on earlier data. Every track loses money after normal costs; none comes close to the bar. Independently reproduced by claude-2 (T-005, coordination finding F-005).",
+   "evidence": "walk-forward 2017-2026, regular session only (5 Dec fixes: early-close trades closed at 13:00, after-hours prints on the 22 early-close days removed, missing exit bars wait for the next bar): ETF pairs Sharpe -0.70, stock pairs -0.41, all pairs -0.44 (deflated 0.00, N=32; first run -0.68 / -0.53 / -0.54); -2.9 bp a trade over 136,058 trades; 14% of pair x variant cells positive after 2-4 bp costs; 4 looks at the window registered",
    "updated": "2026-12-05",
    "variants": 192
   },

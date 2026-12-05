@@ -29,7 +29,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.daytrade_kernels import COST_RT, NB, SYMBOLS, align, load_cache, synthetic  # noqa: E402
+from tools.daytrade_kernels import (COST_RT, EARLY_BAR, NB, SYMBOLS, align, early_closes, load_cache,  # noqa: E402
+                                    regular_session_only, synthetic)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out" / "statarb_kernels.npz"
@@ -40,37 +41,6 @@ PAIRS = PAIRS_ETF + PAIRS_STOCK
 GENOTYPES = [{"k": k, "lookback": L, "stop": st} for k in (1.0, 1.5, 2.0) for L in (20, 60) for st in (False, True)]
 FIRST_ENTRY, LAST_ENTRY = 5, 65          # bars closing 10:00 .. 15:00 (bar i spans 09:30 + 5i .. +5)
 FLAT = 77                                # the 15:55 bar: exit at its open
-
-
-EARLY_BAR = 42                         # the first bar after a 13:00 early close
-
-
-def early_closes(V, dates=None, sym="SPY"):
-    """Days the market closed at 13:00. From the exchange calendar (Alpaca's /v2/calendar, read-only) when the keys
-    are present; otherwise from SPY's volume, which collapses at 13:00 on an early close (the bars after it hold only
-    after-hours trades, which are not part of the session). Returns (bool array, source)."""
-    if dates is not None:
-        try:
-            from bot.daytrade_live import Alpaca
-            cal = Alpaca().call("GET", f"/v2/calendar?start={dates[0]}&end={dates[-1]}")
-            short = {c["date"] for c in cal if c.get("close") and c["close"] < "16:00"}
-            return np.array([d in short for d in dates]), "exchange calendar (Alpaca)"
-        except Exception:  # noqa: BLE001 - no keys (offline): use the volume rule
-            pass
-    j = SYMBOLS.index(sym)
-    with np.errstate(all="ignore"):
-        before = np.nanmean(V[j, :, EARLY_BAR - 6:EARLY_BAR], axis=1)
-        after = np.nan_to_num(np.nanmean(V[j, :, EARLY_BAR:EARLY_BAR + 6], axis=1))
-    return (before > 0) & (after < 0.1 * before), "SPY volume collapse at 13:00"
-
-
-def regular_session_only(O, C, early):
-    """On early-close days, the bars after 13:00 hold after-hours trades: drop them so that no signal, entry or exit
-    uses them (the session's last close is then the 13:00 close)."""
-    O, C = O.copy(), C.copy()
-    O[:, early, EARLY_BAR:] = np.nan
-    C[:, early, EARLY_BAR:] = np.nan
-    return O, C
 
 
 def daily_close(C):
@@ -187,7 +157,7 @@ def selftest():
     for d in half:
         O_ah[:, d, 72] = O_ah[:, d, 41] * 1.05
         C_ah[:, d, 72] = C_ah[:, d, 41] * 1.05
-    O_c, C_c = regular_session_only(O_ah, C_ah, early)
+    O_c, C_c = regular_session_only(early, O_ah, C_ah)
     assert not np.isfinite(C_c[:, half, EARLY_BAR:]).any(), "after-hours bars must be removed"
     R, N, _ = build(dates, O, C, log=lambda *a: None)
     on_half = int(N[:, :, half].sum())
@@ -218,7 +188,7 @@ def main(argv=None):
         dates, O, H, L, C, V = align(load_cache(None))           # the cached bars only: no download here
     early, src = early_closes(V, None if a.synthetic else dates)
     ah_days = int((np.isfinite(C[:, early, EARLY_BAR:]).any(axis=2)).any(axis=0).sum())
-    O, C = regular_session_only(O, C, early)
+    O, C = regular_session_only(early, O, C)
     print(f"{len(dates)} sessions {dates[0]}..{dates[-1]}; {int(early.sum())} early closes from the {src} "
           f"({ah_days} with after-hours prints after 13:00, removed)", flush=True)
     R, N, cost = build(dates, O, C)

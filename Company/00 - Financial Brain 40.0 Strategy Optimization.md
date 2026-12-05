@@ -60,9 +60,9 @@ Intraday pairs on the same 5-minute bars and costs, rules and pairs written befo
 
 | Candidate | Sharpe | Annual return | Worst fall | Deflated Sharpe | Sharpe at 2x costs | Positive years | Eligible |
 |---|---|---|---|---|---|---|---|
-| S2 stock pairs (walk-forward) | -0.53 | -1.3% | -12.2% | 0.0 | -1.382 | 3/10 | no |
-| S3 all pairs (walk-forward) | -0.54 | -1.2% | -11.4% | 0.0 | -1.423 | 4/10 | no |
-| S1 ETF pairs (walk-forward) | -0.68 | -0.8% | -7.3% | 0.0 | -1.321 | 2/10 | no |
+| S2 stock pairs (walk-forward) | -0.41 | -1.0% | -9.8% | 0.0 | -1.252 | 3/10 | no |
+| S3 all pairs (walk-forward) | -0.44 | -1.0% | -9.5% | 0.0 | -1.324 | 3/10 | no |
+| S1 ETF pairs (walk-forward) | -0.70 | -0.8% | -7.8% | 0.0 | -1.389 | 2/10 | no |
 
 Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 combinations made money. Verdict: dead ([[H-039]]).
 

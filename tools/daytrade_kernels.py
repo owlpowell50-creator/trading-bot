@@ -86,6 +86,40 @@ def fetch_symbol(call, sym: str, start: str, end: str):
             return out, pages
 
 
+EARLY_BAR = 42                         # the first bar after a 13:00 early close
+
+
+def early_closes(V, dates=None, sym="SPY"):
+    """Days the market closed at 13:00. From the exchange calendar (Alpaca's /v2/calendar, read-only) when the keys
+    are present; otherwise from SPY's volume, which collapses at 13:00 on an early close (the bars after it hold only
+    after-hours trades, which are not part of the session). Returns (bool array, source)."""
+    if dates is not None:
+        try:
+            from bot.daytrade_live import Alpaca
+            cal = Alpaca().call("GET", f"/v2/calendar?start={dates[0]}&end={dates[-1]}")
+            short = {c["date"] for c in cal if c.get("close") and c["close"] < "16:00"}
+            return np.array([d in short for d in dates]), "exchange calendar (Alpaca)"
+        except Exception:  # noqa: BLE001 - no keys (offline): use the volume rule
+            pass
+    j = SYMBOLS.index(sym)
+    with np.errstate(all="ignore"):
+        before = np.nanmean(V[j, :, EARLY_BAR - 6:EARLY_BAR], axis=1)
+        after = np.nan_to_num(np.nanmean(V[j, :, EARLY_BAR:EARLY_BAR + 6], axis=1))
+    return (before > 0) & (after < 0.1 * before), "SPY volume collapse at 13:00"
+
+
+def regular_session_only(early, *arrays):
+    """On early-close days, the bars after 13:00 hold after-hours trades: drop them so that no signal, entry or exit
+    uses them (the session's last close is then the 13:00 close). Takes and returns (S, D, 78) arrays."""
+    out = []
+    for a in arrays:
+        a = a.copy()
+        a[:, early, EARLY_BAR:] = np.nan
+        out.append(a)
+    return tuple(out)
+
+
+
 def load_cache(call=None, end=None, symbols=SYMBOLS):
     """{sym: (days list, (D,78,5) array)} from data/dt5, topped up from Alpaca when call is given."""
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -644,6 +678,10 @@ def main(argv=None):
         http = lambda m, p: api.call(m, p, data=True)  # noqa: E731
         cache = load_cache(http)
         dates, O, H, L, C, V = align(cache)
+        # on 13:00 early closes the 5-minute grid holds after-hours prints after 13:00: the regular session only
+        early, src = early_closes(V, dates)
+        O, H, L, C, V = regular_session_only(early, O, H, L, C, V)
+        print(f"{int(early.sum())} early closes from the {src}: bars after 13:00 removed on those days", flush=True)
     print(f"{len(dates)} sessions {dates[0]}..{dates[-1]}, {len(SYMBOLS)} symbols, data {time.time() - t0:.0f}s", flush=True)
     G, R, N, avail = build_kernels(dates, O, H, L, C, V)
     skill, skill_tr = live_skill_core(dates, O, H, L, C)
