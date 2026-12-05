@@ -11,7 +11,7 @@
    "baseline_seconds": 0.31,
    "fb46": "no",
    "fb46_score": "CORRECT",
-   "fb46_seconds": 0.6
+   "fb46_seconds": 0.57
   },
   {
    "question": "Volatility of the long-term paper account (4 Dec holdings, 10 years of daily returns)",
@@ -40,7 +40,7 @@
    "baseline_score": "NO TOOL",
    "fb46": "no",
    "fb46_score": "CORRECT",
-   "fb46_seconds": 0.93
+   "fb46_seconds": 0.92
   },
   {
    "question": "Does the skill-pack time machine forecast better than base rates (with confidence)?",
@@ -59,7 +59,7 @@
    "baseline_seconds": 0.0,
    "fb46": "yes",
    "fb46_score": "CORRECT",
-   "fb46_seconds": 2.38
+   "fb46_seconds": 2.35
   },
   {
    "question": "What is NVDA's one-year volatility? (no NVDA prices in the Financial Brain)",
@@ -88,7 +88,7 @@
    "baseline_score": "NO TOOL",
    "fb46": "no",
    "fb46_score": "CORRECT",
-   "fb46_seconds": 3.25
+   "fb46_seconds": 3.08
   }
  ],
  "note": "references are computed by separate code in tools/fb46/qa.py; the suite is small and was written alongside FB46, so it shows what the new tools can do, not general intelligence"
