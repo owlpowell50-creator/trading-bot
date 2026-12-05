@@ -1,0 +1,685 @@
+{
+ "rule_version": "ta-signal@1",
+ "protocol": "TA-HISTORY-PROTOCOL-1",
+ "window": [
+  "2016-01-01",
+  "2026-11-27"
+ ],
+ "sample_weeks": 569,
+ "universe": "index:sp500",
+ "symbols_with_bars": 502,
+ "provider": "Alpaca Market Data v2",
+ "counts": {
+  "stock_weeks": 215056,
+  "BUY": 2329,
+  "NO TRADE": 212727,
+  "SELL": 22572,
+  "HOLD": 192484,
+  "skipped_invalid": 3,
+  "skipped_not_member": 30557
+ },
+ "buy": {
+  "trades": {
+   "signals": 2329,
+   "triggered": 1624,
+   "with_result": 1547,
+   "outcomes": {
+    "AMBIGUOUS": 72,
+    "EXPIRED": 705,
+    "OPEN": 5,
+    "STOPPED": 818,
+    "STOPPED (gap)": 137,
+    "TARGET 1": 253,
+    "TARGET 1 (gap)": 47,
+    "TIME EXIT": 292
+   },
+   "mean_net_r": -0.0035,
+   "median_net_r": -1.048,
+   "ci95_mean_net_r": [
+    -0.1458,
+    0.1289
+   ],
+   "total_net_r": -5.37,
+   "win_share": 0.3478,
+   "target1_before_stop_share": 0.239,
+   "mean_net_r_double_costs": -0.0698,
+   "mean_cost_r": 0.0663,
+   "mean_planned_reward_risk": 2.7663,
+   "max_drawdown_r_sequential": -89.85,
+   "worst_month_r": -23.07,
+   "mean_adverse_excursion_r": -1.095,
+   "share_adverse_beyond_1r": 0.6283,
+   "false_breakouts": {
+    "triggered_breakouts": 328,
+    "stopped_within_3_sessions": 82,
+    "share": 0.25
+   },
+   "mean_sessions_held": 13.8
+  },
+  "forward": {
+   "5": {
+    "n": 2328,
+    "mean_return": 0.0008,
+    "share_up": 0.5168,
+    "mean_excess_vs_universe": -0.0012,
+    "share_beating_universe": 0.4867,
+    "mean_excess_vs_spy": -0.0009
+   },
+   "20": {
+    "n": 2319,
+    "mean_return": 0.0021,
+    "share_up": 0.5123,
+    "mean_excess_vs_universe": -0.0038,
+    "share_beating_universe": 0.461,
+    "mean_excess_vs_spy": -0.0041
+   },
+   "60": {
+    "n": 2297,
+    "mean_return": 0.0225,
+    "share_up": 0.5721,
+    "mean_excess_vs_universe": -0.0059,
+    "share_beating_universe": 0.4632,
+    "mean_excess_vs_spy": -0.0069
+   }
+  },
+  "by_trigger": {
+   "breakout": {
+    "signals": 416,
+    "trades": 283,
+    "mean_net_r": 0.1416,
+    "mean_excess_20_vs_universe": -0.0034,
+    "n_20": 412
+   },
+   "pullback": {
+    "signals": 1913,
+    "trades": 1264,
+    "mean_net_r": -0.036,
+    "mean_excess_20_vs_universe": -0.0038,
+    "n_20": 1907
+   }
+  },
+  "design_2016_2020": {
+   "signals": 920,
+   "triggered": 668,
+   "with_result": 637,
+   "outcomes": {
+    "AMBIGUOUS": 31,
+    "EXPIRED": 252,
+    "STOPPED": 329,
+    "STOPPED (gap)": 58,
+    "TARGET 1": 101,
+    "TARGET 1 (gap)": 22,
+    "TIME EXIT": 127
+   },
+   "mean_net_r": -0.0115,
+   "median_net_r": -1.052,
+   "ci95_mean_net_r": [
+    -0.2405,
+    0.2179
+   ],
+   "total_net_r": -7.3,
+   "win_share": 0.3532,
+   "target1_before_stop_share": 0.2412,
+   "mean_net_r_double_costs": -0.0855,
+   "mean_cost_r": 0.074,
+   "mean_planned_reward_risk": 2.5971,
+   "max_drawdown_r_sequential": -89.85,
+   "worst_month_r": -23.07,
+   "mean_adverse_excursion_r": -1.1074,
+   "share_adverse_beyond_1r": 0.6201,
+   "false_breakouts": {
+    "triggered_breakouts": 112,
+    "stopped_within_3_sessions": 30,
+    "share": 0.2679
+   },
+   "mean_sessions_held": 14.3
+  },
+  "out_of_sample_2021_2026": {
+   "signals": 1409,
+   "triggered": 956,
+   "with_result": 910,
+   "outcomes": {
+    "AMBIGUOUS": 41,
+    "EXPIRED": 453,
+    "OPEN": 5,
+    "STOPPED": 489,
+    "STOPPED (gap)": 79,
+    "TARGET 1": 152,
+    "TARGET 1 (gap)": 25,
+    "TIME EXIT": 165
+   },
+   "mean_net_r": 0.0021,
+   "median_net_r": -1.046,
+   "ci95_mean_net_r": [
+    -0.1629,
+    0.1604
+   ],
+   "total_net_r": 1.92,
+   "win_share": 0.344,
+   "target1_before_stop_share": 0.2376,
+   "mean_net_r_double_costs": -0.0588,
+   "mean_cost_r": 0.061,
+   "mean_planned_reward_risk": 2.8847,
+   "max_drawdown_r_sequential": -69.56,
+   "worst_month_r": -11.71,
+   "mean_adverse_excursion_r": -1.0864,
+   "share_adverse_beyond_1r": 0.6341,
+   "false_breakouts": {
+    "triggered_breakouts": 216,
+    "stopped_within_3_sessions": 52,
+    "share": 0.2407
+   },
+   "mean_sessions_held": 13.5
+  }
+ },
+ "sell_hypothetical_holdings": {
+  "signals": 22572,
+  "forward": {
+   "5": {
+    "n": 22572,
+    "mean_return": 0.0067,
+    "share_up": 0.5618,
+    "mean_excess_vs_universe": 0.0014,
+    "share_beating_universe": 0.513,
+    "mean_excess_vs_spy": 0.0018
+   },
+   "20": {
+    "n": 22352,
+    "mean_return": 0.0261,
+    "share_up": 0.6067,
+    "mean_excess_vs_universe": 0.005,
+    "share_beating_universe": 0.5162,
+    "mean_excess_vs_spy": 0.0066
+   },
+   "60": {
+    "n": 21804,
+    "mean_return": 0.0554,
+    "share_up": 0.6317,
+    "mean_excess_vs_universe": 0.006,
+    "share_beating_universe": 0.5043,
+    "mean_excess_vs_spy": 0.008
+   }
+  },
+  "by_reason": {
+   "bearish alignment": {
+    "signals": 22572,
+    "mean_excess_20_vs_universe": 0.005,
+    "n_20": 22352
+   }
+  },
+  "precision_20": 0.4838,
+  "mean_return_after_hold_calls": {
+   "5": 0.0025,
+   "20": 0.0097,
+   "60": 0.0317
+  }
+ },
+ "timeframe_agreement": {
+  "weekly_bullish": {
+   "trades": {
+    "signals": 2329,
+    "triggered": 1624,
+    "with_result": 1547,
+    "outcomes": {
+     "AMBIGUOUS": 72,
+     "EXPIRED": 705,
+     "OPEN": 5,
+     "STOPPED": 818,
+     "STOPPED (gap)": 137,
+     "TARGET 1": 253,
+     "TARGET 1 (gap)": 47,
+     "TIME EXIT": 292
+    },
+    "mean_net_r": -0.0035,
+    "median_net_r": -1.048,
+    "ci95_mean_net_r": [
+     -0.1458,
+     0.1289
+    ],
+    "total_net_r": -5.37,
+    "win_share": 0.3478,
+    "target1_before_stop_share": 0.239,
+    "mean_net_r_double_costs": -0.0698,
+    "mean_cost_r": 0.0663,
+    "mean_planned_reward_risk": 2.7663,
+    "max_drawdown_r_sequential": -89.85,
+    "worst_month_r": -23.07,
+    "mean_adverse_excursion_r": -1.095,
+    "share_adverse_beyond_1r": 0.6283,
+    "false_breakouts": {
+     "triggered_breakouts": 328,
+     "stopped_within_3_sessions": 82,
+     "share": 0.25
+    },
+    "mean_sessions_held": 13.8
+   },
+   "forward": {
+    "5": {
+     "n": 2328,
+     "mean_return": 0.0008,
+     "share_up": 0.5168,
+     "mean_excess_vs_universe": -0.0012,
+     "share_beating_universe": 0.4867,
+     "mean_excess_vs_spy": -0.0009
+    },
+    "20": {
+     "n": 2319,
+     "mean_return": 0.0021,
+     "share_up": 0.5123,
+     "mean_excess_vs_universe": -0.0038,
+     "share_beating_universe": 0.461,
+     "mean_excess_vs_spy": -0.0041
+    },
+    "60": {
+     "n": 2297,
+     "mean_return": 0.0225,
+     "share_up": 0.5721,
+     "mean_excess_vs_universe": -0.0059,
+     "share_beating_universe": 0.4632,
+     "mean_excess_vs_spy": -0.0069
+    }
+   }
+  },
+  "weekly_not_bullish": {
+   "trades": {
+    "signals": 430,
+    "triggered": 310,
+    "with_result": 287,
+    "outcomes": {
+     "AMBIGUOUS": 20,
+     "EXPIRED": 120,
+     "OPEN": 3,
+     "STOPPED": 152,
+     "STOPPED (gap)": 25,
+     "TARGET 1": 43,
+     "TARGET 1 (gap)": 11,
+     "TIME EXIT": 56
+    },
+    "mean_net_r": 0.0451,
+    "median_net_r": -1.045,
+    "ci95_mean_net_r": [
+     -0.2091,
+     0.2962
+    ],
+    "total_net_r": 12.94,
+    "win_share": 0.3589,
+    "target1_before_stop_share": 0.2338,
+    "mean_net_r_double_costs": -0.0168,
+    "mean_cost_r": 0.0619,
+    "mean_planned_reward_risk": 2.8051,
+    "max_drawdown_r_sequential": -24.96,
+    "worst_month_r": -10.43,
+    "mean_adverse_excursion_r": -1.1056,
+    "share_adverse_beyond_1r": 0.6237,
+    "false_breakouts": {
+     "triggered_breakouts": 119,
+     "stopped_within_3_sessions": 25,
+     "share": 0.2101
+    },
+    "mean_sessions_held": 13.9
+   },
+   "forward": {
+    "5": {
+     "n": 430,
+     "mean_return": 0.0039,
+     "share_up": 0.5535,
+     "mean_excess_vs_universe": 0.0014,
+     "share_beating_universe": 0.5163,
+     "mean_excess_vs_spy": 0.0017
+    },
+    "20": {
+     "n": 424,
+     "mean_return": 0.0029,
+     "share_up": 0.5307,
+     "mean_excess_vs_universe": -0.005,
+     "share_beating_universe": 0.4835,
+     "mean_excess_vs_spy": -0.0066
+    },
+    "60": {
+     "n": 419,
+     "mean_return": 0.0219,
+     "share_up": 0.5394,
+     "mean_excess_vs_universe": -0.0088,
+     "share_beating_universe": 0.4463,
+     "mean_excess_vs_spy": -0.0138
+    }
+   }
+  }
+ },
+ "by_year": {
+  "2017": {
+   "signals": 254,
+   "trades": 187,
+   "mean_net_r": 0.2397,
+   "mean_excess_20_vs_universe": -0.0029,
+   "n_20": 254
+  },
+  "2018": {
+   "signals": 224,
+   "trades": 156,
+   "mean_net_r": -0.5671,
+   "mean_excess_20_vs_universe": -0.0035,
+   "n_20": 224
+  },
+  "2019": {
+   "signals": 232,
+   "trades": 153,
+   "mean_net_r": 0.2206,
+   "mean_excess_20_vs_universe": -0.0117,
+   "n_20": 232
+  },
+  "2020": {
+   "signals": 210,
+   "trades": 141,
+   "mean_net_r": 0.0184,
+   "mean_excess_20_vs_universe": -0.013,
+   "n_20": 210
+  },
+  "2021": {
+   "signals": 394,
+   "trades": 277,
+   "mean_net_r": 0.1428,
+   "mean_excess_20_vs_universe": -0.0029,
+   "n_20": 394
+  },
+  "2022": {
+   "signals": 134,
+   "trades": 76,
+   "mean_net_r": -0.4003,
+   "mean_excess_20_vs_universe": 0.0052,
+   "n_20": 134
+  },
+  "2023": {
+   "signals": 181,
+   "trades": 116,
+   "mean_net_r": 0.039,
+   "mean_excess_20_vs_universe": 0.0025,
+   "n_20": 181
+  },
+  "2024": {
+   "signals": 299,
+   "trades": 197,
+   "mean_net_r": 0.1531,
+   "mean_excess_20_vs_universe": 0.0003,
+   "n_20": 299
+  },
+  "2025": {
+   "signals": 207,
+   "trades": 127,
+   "mean_net_r": -0.2586,
+   "mean_excess_20_vs_universe": -0.0084,
+   "n_20": 207
+  },
+  "2026": {
+   "signals": 194,
+   "trades": 117,
+   "mean_net_r": -0.0772,
+   "mean_excess_20_vs_universe": -0.0006,
+   "n_20": 184
+  }
+ },
+ "by_market_trend": {
+  "bear": {
+   "signals": 95,
+   "trades": 70,
+   "mean_net_r": -0.4509,
+   "mean_excess_20_vs_universe": -0.0277,
+   "n_20": 95
+  },
+  "bull": {
+   "signals": 2107,
+   "trades": 1402,
+   "mean_net_r": 0.0052,
+   "mean_excess_20_vs_universe": -0.0033,
+   "n_20": 2099
+  },
+  "sideways": {
+   "signals": 127,
+   "trades": 75,
+   "mean_net_r": 0.2511,
+   "mean_excess_20_vs_universe": 0.0063,
+   "n_20": 125
+  }
+ },
+ "by_volatility": {
+  "high": {
+   "signals": 413,
+   "trades": 274,
+   "mean_net_r": -0.2069,
+   "mean_excess_20_vs_universe": -0.0051,
+   "n_20": 403
+  },
+  "low": {
+   "signals": 619,
+   "trades": 421,
+   "mean_net_r": 0.0791,
+   "mean_excess_20_vs_universe": -0.0032,
+   "n_20": 619
+  },
+  "normal": {
+   "signals": 1297,
+   "trades": 852,
+   "mean_net_r": 0.0211,
+   "mean_excess_20_vs_universe": -0.0036,
+   "n_20": 1297
+  }
+ },
+ "by_sector": {
+  "Communication Services": {
+   "signals": 87,
+   "trades": 57,
+   "mean_net_r": 0.5329,
+   "mean_excess_20_vs_universe": 0.0027,
+   "n_20": 87
+  },
+  "Consumer Discretionary": {
+   "signals": 188,
+   "trades": 126,
+   "mean_net_r": -0.1374,
+   "mean_excess_20_vs_universe": -0.0101,
+   "n_20": 187
+  },
+  "Consumer Staples": {
+   "signals": 157,
+   "trades": 109,
+   "mean_net_r": -0.0548,
+   "mean_excess_20_vs_universe": -0.0039,
+   "n_20": 156
+  },
+  "Energy": {
+   "signals": 83,
+   "trades": 59,
+   "mean_net_r": 0.1136,
+   "mean_excess_20_vs_universe": 0.0153,
+   "n_20": 82
+  },
+  "Financials": {
+   "signals": 408,
+   "trades": 275,
+   "mean_net_r": -0.0764,
+   "mean_excess_20_vs_universe": -0.0099,
+   "n_20": 408
+  },
+  "Health Care": {
+   "signals": 295,
+   "trades": 189,
+   "mean_net_r": -0.1802,
+   "mean_excess_20_vs_universe": -0.0024,
+   "n_20": 290
+  },
+  "Industrials": {
+   "signals": 396,
+   "trades": 260,
+   "mean_net_r": 0.0455,
+   "mean_excess_20_vs_universe": -0.0085,
+   "n_20": 395
+  },
+  "Information Technology": {
+   "signals": 326,
+   "trades": 218,
+   "mean_net_r": 0.2826,
+   "mean_excess_20_vs_universe": -0.0003,
+   "n_20": 325
+  },
+  "Materials": {
+   "signals": 83,
+   "trades": 59,
+   "mean_net_r": -0.1853,
+   "mean_excess_20_vs_universe": 0.014,
+   "n_20": 83
+  },
+  "Real Estate": {
+   "signals": 140,
+   "trades": 87,
+   "mean_net_r": 0.2812,
+   "mean_excess_20_vs_universe": 0.0008,
+   "n_20": 140
+  },
+  "Utilities": {
+   "signals": 166,
+   "trades": 108,
+   "mean_net_r": -0.4728,
+   "mean_excess_20_vs_universe": -0.0047,
+   "n_20": 166
+  }
+ },
+ "sell_by_market_trend": {
+  "bear": {
+   "signals": 5648,
+   "mean_excess_20_vs_universe": 0.0121,
+   "n_20": 5648
+  },
+  "bull": {
+   "signals": 13573,
+   "mean_excess_20_vs_universe": 0.0027,
+   "n_20": 13480
+  },
+  "sideways": {
+   "signals": 3351,
+   "mean_excess_20_vs_universe": 0.002,
+   "n_20": 3224
+  }
+ },
+ "benchmarks": {
+  "universe_mean_forward_return": {
+   "5": 0.0029,
+   "20": 0.0114,
+   "60": 0.0342
+  },
+  "spy_mean_forward_return": {
+   "5": 0.003,
+   "20": 0.012,
+   "60": 0.0369
+  },
+  "note": "the universe mean is every eligible member at every sample date: what a buy signal must beat"
+ },
+ "tests": [
+  {
+   "id": "P1",
+   "test": "P1 BUY: mean net R per triggered trade > 0",
+   "observations": 1547,
+   "clusters": 408,
+   "mean_of_cluster_means": -0.08594,
+   "t": -1.548,
+   "df": 407,
+   "p": 0.938815,
+   "alternative": "greater",
+   "p_holm": 1.0,
+   "reject": false
+  },
+  {
+   "id": "P2",
+   "test": "P2 BUY: 20-session return minus the same-date universe mean > 0",
+   "observations": 2319,
+   "clusters": 456,
+   "mean_of_cluster_means": -0.00754,
+   "t": -3.18,
+   "df": 455,
+   "p": 0.999212,
+   "alternative": "greater",
+   "p_holm": 1.0,
+   "reject": false
+  },
+  {
+   "id": "P3",
+   "test": "P3 BUY: 60-session return minus the same-date universe mean > 0",
+   "observations": 2297,
+   "clusters": 450,
+   "mean_of_cluster_means": -0.00978,
+   "t": -2.603,
+   "df": 449,
+   "p": 0.995226,
+   "alternative": "greater",
+   "p_holm": 1.0,
+   "reject": false
+  },
+  {
+   "id": "P4",
+   "test": "P4 SELL/REDUCE (hypothetical holdings): 20-session return minus the same-date universe mean < 0",
+   "observations": 22352,
+   "clusters": 505,
+   "mean_of_cluster_means": 0.00285,
+   "t": 2.051,
+   "df": 504,
+   "p": 0.979606,
+   "alternative": "less",
+   "p_holm": 1.0,
+   "reject": false
+  },
+  {
+   "id": "P5",
+   "test": "P5 timeframe agreement: daily-only candidates, mean net R with the weekly trend bullish minus with it not bullish > 0",
+   "a": {
+    "observations": 1547,
+    "clusters": 408,
+    "mean": -0.08594
+   },
+   "b": {
+    "observations": 287,
+    "clusters": 198,
+    "mean": 0.058
+   },
+   "difference": -0.14394,
+   "t": -1.107,
+   "df": 287.7,
+   "p": 0.86537,
+   "alternative": "greater",
+   "p_holm": 1.0,
+   "reject": false
+  },
+  {
+   "id": "P6",
+   "test": "P6 timeframe agreement: the same difference for the 20-session excess return > 0",
+   "a": {
+    "observations": 2319,
+    "clusters": 456,
+    "mean": -0.00754
+   },
+   "b": {
+    "observations": 424,
+    "clusters": 257,
+    "mean": -0.00157
+   },
+   "difference": -0.00597,
+   "t": -1.137,
+   "df": 389.4,
+   "p": 0.871844,
+   "alternative": "greater",
+   "p_holm": 1.0,
+   "reject": false
+  }
+ ],
+ "multiple_testing": "Holm-Bonferroni over the six primary tests, family-wise error 5%. Everything else (years, regimes, sectors, trigger types, holding periods) is DESCRIPTIVE and tests nothing",
+ "supported": false,
+ "weekly_condition_earns_its_place": false,
+ "sell_rule_informative": false,
+ "caveats": [
+  "survivorship bias: today's S&P 500 members only (from their date added); companies that left the index are missing",
+  "every window has now been looked at once: a later rule version cannot reuse it as unseen data",
+  "daily bars cannot order a stop and a target touched on the same day: those trades are AMBIGUOUS and excluded from R",
+  "costs are a flat 20 bp round trip; no borrow, no taxes, no market impact beyond that",
+  "signals of the same week are averaged before testing; trades can overlap in time (the R drawdown is sequential, not a portfolio)"
+ ],
+ "headline": "2329 BUY candidates, 1547 trades with a result: mean -0.0035 R net of costs (p 0.939, Holm 1); 20-session excess over the same-date universe -0.0038 (p 0.999, Holm 1). NOT historically supported by the pre-registered bar. Weekly condition not shown to add value (P5: p 0.865, Holm 1); sell rule not shown to be informative (P4: p 0.98, Holm 1).",
+ "generated": "2026-12-05T14:48:09Z"
+}

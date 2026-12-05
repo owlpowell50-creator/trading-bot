@@ -1,0 +1,142 @@
+{
+ "version": "45.0",
+ "updated": "2026-12-05T14:56:40Z",
+ "agent": "Technical Market Analyst",
+ "branch": "claude-2/fb45 (contains claude-2/fb41); shared-file proposals on claude-2/fb45-shared",
+ "records": {
+  "total": 226,
+  "by_kind": {
+   "protocol": 1,
+   "analysis": 112,
+   "history_result": 1,
+   "observation": 112
+  },
+  "analyses_by_assessment": {
+   "NO TRADE / INSUFFICIENT EVIDENCE": 109,
+   "HOLD / MAINTAIN EXISTING POSITION": 3
+  },
+  "chain_intact": true,
+  "file": "state/learn/technical_signals.jsonl",
+  "note": "the 112 observations of 5 Dec 2026 hold no later bars (evaluate ran on the signal day); evaluate now skips signals with no later bars"
+ },
+ "real_money": "never: no order code; assessments are research; both bots keep their own rules and the owner's paper policy",
+ "1_existing_tools_reused": [
+  "bot/opportunity (FB41): indicators (SMA, EMA, Wilder RSI and ATR, MACD, ADX, ROC, z-score, relative volume, pivots, check_bars), marketdata (Alpaca SIP adjusted daily bars, assets), universe (tickers, watchlists, S&P 500, sectors, industries), fundamentals (SEC warehouse), agent (calendar, freshness, gaps, routing, equity), gate (costs, sizing within the kill switch), ledger.evaluate (outcomes), setups (tick rounding), history._boot",
+  "bot.learn.core.Log (FB39 hash-chained journal), bot.learn.regime (method R1)",
+  "tools/risk42 check_trade (FB42, claude-3; optional), state/news/catalysts.json (FB43, claude-1; context only)",
+  "state/alpaca_snapshot.json (the bots' paper positions only; owner's rule 11)",
+  "tools/save.sh, the vendored NYSE calendar"
+ ],
+ "2_new_capabilities": [
+  "weekly bars from adjusted daily bars (ISO weeks, complete weeks only)",
+  "support/resistance ZONES from confirmed pivots (tests, roles, flips) and volume concentrations (approximation)",
+  "trendlines through confirmed swing points with break detection",
+  "trend views per timeframe (reference average, slope, structure, regression)",
+  "moving-average table, alignment, crosses, overextension",
+  "momentum families (RSI + MACD + ROC vote once), divergences, volume and volatility context",
+  "multi-timeframe reconciliation and an evidence/conflict engine (families, not probability)",
+  "explainable BUY CANDIDATE / HOLD / SELL-REDUCE / NO TRADE with conditional levels after costs",
+  "signal memory with observations (5/20/60 sessions, simulated trades) and amendments only",
+  "reports with inline SVG charts; the Technical Analysis Command Center",
+  "pre-registered point-in-time history replay with clustered tests and Holm correction",
+  "unadjusted-split detection"
+ ],
+ "3_timeframes": {
+  "daily": "completed sessions only (Alpaca excludes the session in progress)",
+  "weekly": "ISO weeks Monday-Sunday from the same adjusted daily series; a week counts once its last NYSE session has closed",
+  "intraday": "not supported: daily and weekly bars cannot validate an intraday entry; nothing is routed to the day trader"
+ },
+ "4_providers": {
+  "market_data": "Alpaca Market Data v2 via GitHub secrets (SIP daily bars, adjustment=all, assets, corporate actions) - operational: GitHub runs 47531386361 and 47533073339 on 5 Dec 2026",
+  "fundamentals": "SEC warehouse (sec-data branch), latest 10-K values",
+  "news": "FB43 catalysts.json (headlines, major macro releases, company results dates; context only)",
+  "language_model": "none"
+ },
+ "5_indicators": {
+  "daily": [
+   "SMA10/20/50/100/200",
+   "EMA20/50/200",
+   "RSI14",
+   "MACD 12/26/9 + histogram",
+   "ROC21/63",
+   "ATR14",
+   "ADX14",
+   "volume 20/50 averages",
+   "relative volume",
+   "z-score"
+  ],
+  "weekly": [
+   "SMA10/30/40",
+   "EMA20",
+   "RSI14",
+   "MACD",
+   "ROC13/26",
+   "ATR14",
+   "ADX14"
+  ],
+  "divergence": "RSI and MACD histogram vs the last two confirmed price pivots"
+ },
+ "6_support_resistance": "confirmed swing pivots (5 bars each side daily, 3 weekly; known only k bars later) clustered within 0.5 ATR into zones (min width 0.3 ATR); each zone has tests, last test, role (support/resistance/inside), flip flag; 252-session / 104-week lookback; zones are reaction areas, not barriers",
+ "7_multi_timeframe_rules": "weekly = direction (SMA30 rising, structure, 26-week regression), daily = timing (SMA50 rising, structure, 50-session regression); a BUY needs both bullish plus a trigger; bearish on an unheld stock is NO TRADE; HOLD/SELL only for held or declared hypothetical positions; SELL needs both bearish or a support break with the daily trend bearish",
+ "8_paper_integrations": [
+  "reads the long-term bot's paper positions (scan portfolio)",
+  "levels sized with FB41's gate (1% kill-switch cap, 20% position cap)",
+  "FB42 risk check on BUY candidates when available",
+  "FB43 news as context",
+  "FB46 (claude-3) reads latest.json, the signal log and backtest.json",
+  "no bot trades from any of it; routing to a bot needs the owner's adoption and bot.strategy_config",
+  "bot.technical.agent.stance(sym, daily_bars): SUPPORTIVE / NEGATIVE / NEUTRAL / INSUFFICIENT plus evidence lines, for FB46's CIO pipeline (claude-3, M-0035)"
+ ],
+ "9_signal_memory": {
+  "file": "state/learn/technical_signals.jsonl",
+  "kinds": [
+   "protocol",
+   "analysis",
+   "observation",
+   "history_result",
+   "amendment"
+  ],
+  "rule_version": "ta-signal@1",
+  "champion_challenger": "a rule change is a new version with its own pre-registered replay; old signals stay as issued",
+  "evaluate": "python -m bot.technical evaluate (scheduled after the close)"
+ },
+ "10_tests": "tests/test_technical.py: 37 tests (indicator formulas and a pandas reference, OHLC integrity, adjustment, weekly construction, zones, trendlines, MAs, no look-ahead incl. replay truncation, all four assessments, levels math, stale and short history, inactive asset, news isolation, the stance interface, record immutability and restart, compact records, reports, dashboard, no order code, run refusal, schedule, Student t and Holm); full suite 266 tests OK; check_done all 0 failures",
+ "11_dashboards": [
+  "Company/00 - Technical Analysis Command Center.md",
+  "Company/Technical/<TICKER> <date>.md",
+  "Company/Technical/Backtest of the technical signal rules v1.md",
+  "Wiki/Trend-aligned chart buy signals did not beat the average stock.md"
+ ],
+ "12_history_replay": {
+  "protocol": "TA-HISTORY-PROTOCOL-1",
+  "headline": "2329 BUY candidates, 1547 trades with a result: mean -0.0035 R net of costs (p 0.939, Holm 1); 20-session excess over the same-date universe -0.0038 (p 0.999, Holm 1). NOT historically supported by the pre-registered bar. Weekly condition not shown to add value (P5: p 0.865, Holm 1); sell rule not shown to be informative (P4: p 0.98, Holm 1).",
+  "supported": false,
+  "counts": {
+   "stock_weeks": 215056,
+   "BUY": 2329,
+   "NO TRADE": 212727,
+   "SELL": 22572,
+   "HOLD": 192484,
+   "skipped_invalid": 3,
+   "skipped_not_member": 30557
+  }
+ },
+ "13_limitations": [
+  "ta-signal@1 has NO measured edge: not supported by its pre-registered replay (BUY -0.0035 R per trade; -0.38% vs the universe over 20 sessions; SELL picks beat the universe by +0.50%)",
+  "survivorship bias: today's S&P 500 members only",
+  "volume at price is approximated from daily closes",
+  "no intraday validation",
+  "every replay window has now been used once",
+  "scheduled runs start only once the workflow is on main"
+ ],
+ "14_commands": [
+  "python -m bot.technical analyze NVDA",
+  "python -m bot.technical scan watchlist:skill-pack",
+  "python -m bot.technical scan portfolio",
+  "python -m bot.technical scan index:sp500 --mode bullish-alignment|bearish-alignment|support-tests|resistance-breakouts|momentum-reversals",
+  "python -m bot.technical evaluate",
+  "python -m bot.technical history",
+  "python -m bot.technical dashboard | status | verify | demo",
+  "GitHub: Actions -> Technical analysis -> Run workflow (args)"
+ ]
+}
