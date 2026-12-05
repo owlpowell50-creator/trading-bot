@@ -125,15 +125,31 @@ def stock_stats(provider=None, symbols=None, save=True):
         out["stats"][s] = st
     out["bars_sha256"] = h.hexdigest()
     if save:
-        write_json(STATE / "stock_stats.json", out)
-    return out
+        write_json(STATE / "stock_stats.json", public_copy(out))
+    return out                      # in memory only: still holds last_close, which valuation() needs in the same run
+
+
+def public_copy(stats):
+    """What may be committed: derived figures only. The latest close is a raw price (licensing), so it stays in memory."""
+    pub = dict(stats)
+    pub["stats"] = {s: {k: v for k, v in st.items() if k not in RAW_PRICE_FIELDS} for s, st in (stats.get("stats") or {}).items()}
+    return pub
+
+
+RAW_PRICE_FIELDS = ("last_close",)
 
 
 def valuation(stats=None, sec=None, save=True):
     """Today's valuation snapshot for S&P 500 companies: FB41 metrics + quality + valuation at the latest close."""
     from bot.opportunity import fundamentals as FU
     from bot.opportunity import universe as UV
-    stats = stats or jread(STATE / "stock_stats.json")
+    stats = stats or jread(STATE / "stock_stats.json") or {}
+    if not any("last_close" in st for st in (stats.get("stats") or {}).values()):
+        res = {"generated": now(), "available": False, "why": "needs this run's closes in memory (stock_stats() then valuation(stats=...)): "
+                                                             "closes are raw prices and are never saved"}
+        if save:
+            write_json(STATE / "valuation.json", res)
+        return res
     sec = sec if sec is not None else FU.load()
     if not sec:
         res = {"generated": now(), "available": False, "why": "SEC warehouse (data/sec_fundamentals.jsonl.gz) missing: fetched from the sec-data branch in GitHub"}
@@ -190,7 +206,12 @@ def sector_ey_percentiles(rows):
 def run_all():
     """The GitHub step: each part independently, failures recorded."""
     out = {"ran": now(), "parts": {}}
-    for name, fn in (("credit_history", credit_history), ("stock_stats", stock_stats), ("valuation", valuation)):
+    mem = {}
+
+    def _stock_stats():
+        mem["stats"] = stock_stats()
+        return mem["stats"]
+    for name, fn in (("credit_history", credit_history), ("stock_stats", _stock_stats), ("valuation", lambda: valuation(stats=mem.get("stats")))):
         try:
             res = fn()
             out["parts"][name] = {"ok": not res.get("errors") and res.get("available", True), "summary": {k: res.get(k) for k in ("companies", "symbols_requested", "errors")

@@ -358,6 +358,11 @@ class DataAndReality(unittest.TestCase):
         self.assertLessEqual(st["drawdown_252"], 0)
         self.assertEqual(set(st), {"available", "as_of", "ret_21", "ret_63", "ret_252", "drawdown_252", "vol_63", "beta_spy_252", "shock_window", "last_close"})
         self.assertFalse(DT._stats(d["AAA"][:100], d["SPY"])["available"])
+        # the saved copy holds no raw price: the latest close stays in memory for the same run's valuation
+        pub = DT.public_copy({"generated": "x", "stats": {"AAA": st}})
+        self.assertNotIn("last_close", pub["stats"]["AAA"])
+        self.assertIn("last_close", st)
+        self.assertFalse(DT.valuation(stats=pub, sec={"AAA": {}}, save=False)["available"])
         self.assertEqual(DT.monthly_avg([("2020-01-02", 1.0), ("2020-01-03", 3.0), ("2020-02-03", 5.0)]), {"2020-01": 2.0, "2020-02": 5.0})
 
     def test_loss_making_companies_are_not_ranked_most_expensive(self):
