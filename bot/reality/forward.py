@@ -320,6 +320,14 @@ def _benchmark(lt: dict, trial: dict) -> dict:
     p = lt.get("performance") or {}
     if p.get("status") != "RECONCILED":
         return {"value": "withheld: the long-term ledger does not reconcile", "evidence": "accounting.json"}
+    nav = _load(ROOT / "state" / "reality" / "nav_long-term.json")
+    if nav and nav.get("broker_view", {}).get("cumulative") is not None and nav.get("spy_same_days", {}).get("cumulative") is not None:
+        b, e, s = nav["broker_view"], nav["economic_view"], nav["spy_same_days"]
+        return {"value": f"long-term paper account {b['first'][0][:10]} to {b['last'][0][:10]} (time-weighted, from its own ledger): "
+                         f"{b['cumulative']:+.2%} broker view, {e['cumulative']:+.2%} economic (with the uncredited PDBC distribution); "
+                         f"SPY {s['cumulative']:+.2%} over the same sessions; worst drawdown {b['max_drawdown']:.2%} / {e['max_drawdown']:.2%} "
+                         f"vs SPY {s['max_drawdown']:.2%}. Three weeks: no conclusion about skill",
+                "evidence": "state/reality/nav_long-term.json"}
     return {"value": f"long-term paper account since 12 Nov 2026: {p['account_change']:+,.2f} broker view, {p['account_change_economic']:+,.2f} "
                      "with the uncredited PDBC distribution (on 100,000); SPY comparison needs SPY's level at the same time (the daily run "
                      "records it in state/trial.json)", "evidence": "accounting.json, trial.json"}

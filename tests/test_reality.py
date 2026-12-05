@@ -209,6 +209,28 @@ class Test14NavReconciles(unittest.TestCase):
         self.assertAlmostEqual(r["max_drawdown"], -0.05, places=9)
 
 
+class Test14bDailyNav(unittest.TestCase):
+    def test_nav_series_twr_and_the_uncredited_distribution(self):
+        # SYNTHETIC: 1,000 deposited, 10 shares bought at 50. Closes 50 / 49 / 55. A 1.00 dividend goes ex on the
+        # second day and is never credited by the broker. Broker view 1,000 -> 990 -> 1,050 (+5.0%, worst -1.0%);
+        # economic view counts the 10.00 from the ex-date: 1,000 -> 1,000 -> 1,060 (+6.0%, no drawdown).
+        from bot.reality import nav as NV
+        txs = [{"type": "DEPOSIT", "at": "2026-01-02T15:00:00Z", "amount": 1000.0, "source_id": "d", "id": "d"},
+               {"type": "FILL", "at": "2026-01-02T16:00:00Z", "symbol": "A", "side": "buy", "qty": 10, "price": 50.0, "source_id": "f", "id": "f"},
+               {"type": "DIVIDEND", "at": "2026-01-06T21:00:00Z", "symbol": "A", "amount": 10.0, "source_id": "v", "id": "v",
+                "broker_credited": False, "ca": {"rate": 1.0, "ex_date": "2026-01-05"}}]
+        sess = [{"date": d, "close_utc": f"{d}T21:00:00Z"} for d in ("2026-01-02", "2026-01-05", "2026-01-06")]
+        s = NV.series(txs, sess, {"A": {"2026-01-02": 50.0, "2026-01-05": 49.0, "2026-01-06": 55.0}})
+        self.assertEqual([r["nav_broker"] for r in s["rows"]], [1000.0, 990.0, 1050.0])
+        self.assertEqual([r["nav_economic"] for r in s["rows"]], [1000.0, 1000.0, 1060.0])
+        b, e = NV.returns(s["rows"], s["flows"], "nav_broker"), NV.returns(s["rows"], s["flows"], "nav_economic")
+        self.assertAlmostEqual(b["cumulative"], 0.05)
+        self.assertAlmostEqual(b["max_drawdown"], -0.01)
+        self.assertAlmostEqual(e["cumulative"], 0.06)
+        missing = NV.series(txs, sess, {"A": {"2026-01-02": 50.0}})["missing_marks"]
+        self.assertEqual([m["date"] for m in missing], ["2026-01-05", "2026-01-06"])          # never guessed
+
+
 class Test15CostBasis(unittest.TestCase):
     def test_average_cost(self):
         # buy 10 @ 100 and 10 @ 110: average 105. Sell 5 @ 120: average stays 105, realised (120-105) x 5 = 75.
