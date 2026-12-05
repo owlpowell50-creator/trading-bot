@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh:
-        description: "Download SEC and Alpaca data again even if cached (yes/no)"
+        description: "Download again even if cached: yes (SEC and Alpaca), sec (SEC only), no"
         required: false
         default: "no"
 permissions:
@@ -37,7 +37,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          if [ ! -f data/factor/sec.json.gz ] || [ "${{ github.event.inputs.refresh }}" = "yes" ]; then
+          if [ ! -f data/factor/sec.json.gz ] || [ "${{ github.event.inputs.refresh }}" = "yes" ] || [ "${{ github.event.inputs.refresh }}" = "sec" ]; then
             python -m tools.factor_data sec
           else
             echo "SEC extract restored from the cache"
