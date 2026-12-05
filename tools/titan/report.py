@@ -60,6 +60,7 @@ def readiness_note(reg, rel_log, sec, perf):
     disc = [f"{s['strategy']}: {c['item']} (claimed {c.get('claimed')}, reproduced {c.get('reproduced')})" for s in perf["strategies"] for c in s["discrepancies"]]
     L += ["## Performance verification", ""] + [f"- {s['strategy']}: **{s['status']}** ({s['matches']} figures reproduced; {s['statistical_uncertainty']})" for s in perf["strategies"]]
     L += [f"- discrepancy: {d}" for d in disc]
+    L += ["- equity is marked when the bot runs, not at the close: [[The long-term bot marks its equity when it runs, not at the close]]"]
     L += ["", "## Required approvals", "", "- any strategy activation: the owner's written approval through `python -m bot.strategy_config set` (PLAYBOOK section 13)",
           "- merging Titan to main: claude-1 or the owner", "- components with requirement 10 unmet have no approval on record: " +
           ", ".join(c["id"] for c in reg["components"] if any(x["n"] == 10 and x["result"] == "FAIL" for x in c["requirements"])), "",

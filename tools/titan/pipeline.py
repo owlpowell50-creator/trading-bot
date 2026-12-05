@@ -226,4 +226,17 @@ def before_after(qs, sec, perf, rel_demo, rv):
                          f"write scan violations {len(sec['write_scan']['violations'])}; workflow issues {len(sec['workflow_audit']['issues'])}"},
             "release reliability": {"before": "no release gate", "after": f"a deliberately failing integration test blocked promotion: {rel_demo.get('decision') == 'BLOCKED'}"},
             "operational readiness": {"before": "FB46 health words per component", "after": "a status ladder with ten evidence-backed requirements per component"},
+            "research reproducibility": reproducibility(),
             "not measured": ["research accuracy over time (needs outcomes that have not happened yet)", "trading performance (no strategy is active; no claim of improvement is made)"]}
+
+
+def reproducibility():
+    """Every full run journals the workflow and the reviews: identical verdicts across runs (local and GitHub) = reproducible."""
+    from .common import chain_read
+    dec = [x["body"] for x in chain_read(JOURNAL)]
+    sig = [[(st["stage"], st["verdict"]) for st in d["stages"]] + [d["final"]] for d in dec]
+    rv = [x["body"] for x in chain_read(STATE / "reviews.jsonl")]
+    n = len({x["thesis"] for x in rv}) or 1
+    rounds = [[(x["thesis"], x["status"]) for x in rv[i:i + n]] for i in range(0, len(rv), n)]
+    return {"before": "no journal of research runs to compare", "after": f"{len(dec)} workflow runs with identical stage verdicts: {all(x == sig[0] for x in sig) if sig else None}; "
+            f"{len(rounds)} review rounds with identical statuses: {all(x == rounds[0] for x in rounds) if rounds else None}"}
