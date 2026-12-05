@@ -1,0 +1,121 @@
+{
+ "generated": "2026-12-05T14:49:19+00:00",
+ "probability_forecasters": {
+  "skill-pack time machine": {
+   "n": 97,
+   "brier": 0.5386506094845361,
+   "climatology_brier": 0.5741014285103851,
+   "brier_skill": 0.06175009722207603,
+   "brier_skill_ci95": [
+    -0.15822240568047796,
+    0.23659851402742882
+   ],
+   "log_loss": 0.9097060816795178,
+   "argmax_accuracy": 0.6082474226804123,
+   "outcome_rates": {
+    "target": 0.13402061855670103,
+    "stop": 0.5979381443298969,
+    "neither": 0.26804123711340205
+   },
+   "mean_forecast": {
+    "target": 0.15217525773195875,
+    "stop": 0.5184061855670103,
+    "neither": 0.32941855670103093
+   },
+   "calibration_target": [
+    {
+     "p_target": "0.00-0.20",
+     "n": 64,
+     "mean_forecast": 0.09189375,
+     "observed": 0.078125
+    },
+    {
+     "p_target": "0.20-0.35",
+     "n": 32,
+     "mean_forecast": 0.265225,
+     "observed": 0.21875
+    },
+    {
+     "p_target": "0.35-0.50",
+     "n": 1,
+     "mean_forecast": 0.3926,
+     "observed": 1.0
+    }
+   ],
+   "calibration_stop": [
+    {
+     "p_stop": "0.00-0.40",
+     "n": 21,
+     "mean_forecast": 0.29150952380952383,
+     "observed": 0.47619047619047616
+    },
+    {
+     "p_stop": "0.40-0.55",
+     "n": 29,
+     "mean_forecast": 0.49215862068965516,
+     "observed": 0.5517241379310345
+    },
+    {
+     "p_stop": "0.55-0.70",
+     "n": 40,
+     "mean_forecast": 0.6220075,
+     "observed": 0.675
+    },
+    {
+     "p_stop": "0.70-1.00",
+     "n": 7,
+     "mean_forecast": 0.7158285714285714,
+     "observed": 0.7142857142857143
+    }
+   ]
+  }
+ },
+ "strategy_expectations": [
+  {
+   "version": "orb@v0",
+   "expected_avg_r": -0.021,
+   "realized_avg_r": -0.039999999999999994,
+   "n": 14,
+   "ci95": [
+    -0.890838587241118,
+    0.8108385872411179
+   ],
+   "consistent": true,
+   "source": "H-001: 5,352 trades 2016-2026, -0.021R a trade (dead)"
+  },
+  {
+   "version": "orb-pair@v1",
+   "expected_avg_r": 0.027,
+   "realized_avg_r": -0.164,
+   "n": 5,
+   "ci95": [
+    -0.8785161115048421,
+    0.550516111504842
+   ],
+   "consistent": true,
+   "source": "H-006 / 19 - Scoreboard: +0.083R a trade over 2,368 trades 2016-2026, +0.027R deflated for 57 variants"
+  },
+  {
+   "version": "skill-pack@v1",
+   "expected_avg_r": null,
+   "realized_avg_r": 0.4,
+   "n": 2,
+   "ci95": [
+    -2.6967999999999996,
+    3.4967999999999995
+   ],
+   "consistent": true,
+   "source": "H-007 testing: no validated expectation; the mechanical core replayed at -0.054R (H-033)"
+  }
+ ],
+ "news_volatility_bands": {
+  "forecasts": 142,
+  "first": "2026-12-05T14:14:16Z",
+  "matured": 0,
+  "note": "volatility bands (next session, one week) registered by FB43 on 5 Dec; none has reached its horizon yet"
+ },
+ "not_scored": [
+  "equity research, valuation and macro forecasts: none are registered with a horizon yet",
+  "technical analyst (FB45): not on main yet"
+ ]
+}

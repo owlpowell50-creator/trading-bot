@@ -1,0 +1,59 @@
+{
+ "checked": "2026-12-05T14:48:38+00:00",
+ "sources": "Yahoo (repo files) vs Alpaca SIP adjusted daily bars",
+ "results": [
+  {
+   "symbol": "VNQ",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.0012014208106978508,
+   "days_over_tolerance": [],
+   "status": "OK"
+  },
+  {
+   "symbol": "GLD",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.010924100110845325,
+   "days_over_tolerance": [
+    "2026-12-04 +1.09%"
+   ],
+   "status": "FAIL"
+  },
+  {
+   "symbol": "IEF",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.0033535335051474435,
+   "days_over_tolerance": [],
+   "status": "OK"
+  },
+  {
+   "symbol": "PDBC",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.2486525891811937,
+   "days_over_tolerance": [
+    "2026-12-03 +24.87%"
+   ],
+   "status": "FAIL"
+  },
+  {
+   "symbol": "QQQ",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.000440291935941195,
+   "days_over_tolerance": [],
+   "status": "OK"
+  },
+  {
+   "symbol": "SGOV",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.003177732470426964,
+   "days_over_tolerance": [],
+   "status": "OK"
+  },
+  {
+   "symbol": "SPY",
+   "days_compared": 60,
+   "max_abs_return_gap": 0.002813928948293909,
+   "days_over_tolerance": [],
+   "status": "OK"
+  }
+ ]
+}

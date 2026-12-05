@@ -1,0 +1,42 @@
+name: FB46 CIO research run (research only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: "Ticker with a Company/Market Intelligence identity note"
+        default: "COST"
+  push:
+    branches: [claude-3/fb46]
+    paths: [tools/fb46/cio.py, .github/workflows/fb46_cio.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  cio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy pandas pyyaml
+      - name: CIO decision and source cross-check (no orders)
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python -m tools.fb46 cio "${{ github.event.inputs.symbol || 'COST' }}"
+          python -m tools.fb46 crosscheck
+      - name: Commit the decision record to the branch this ran on
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/fb46
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "FB46 CIO research record $(date -u +%F)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

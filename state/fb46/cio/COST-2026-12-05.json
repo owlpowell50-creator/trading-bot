@@ -1,0 +1,553 @@
+{
+ "request": {
+  "id": "RES-20261205144834-96a6d1",
+  "kind": "research_request",
+  "producer": "CIO",
+  "timestamp": "2026-12-05T14:48:34+00:00",
+  "sources": [
+   "owner request (Financial Brain 46.0)"
+  ],
+  "evidence": [],
+  "version": "fb46-cio-1",
+  "validation": "VERIFIED FACT",
+  "limitations": [],
+  "consumers": [
+   "CIO"
+  ],
+  "payload": {
+   "instrument": "COST",
+   "horizon": "3 months (63 trading days)",
+   "objective": "is this a research candidate for a paper strategy?",
+   "as_of": "2026-12-05T14:48:34+00:00"
+  }
+ },
+ "identity": {
+  "ticker": "COST",
+  "cik": 909832,
+  "exchange": "Nasdaq",
+  "sic": "5331",
+  "sector": "Consumer Discretionary",
+  "note": "COSTCO WHOLESALE CORP NEW (COST)",
+  "source": "Company/Market Intelligence/Companies/COSTCO WHOLESALE CORP NEW (COST).md (FB43: SEC ticker file + EDGAR)"
+ },
+ "findings": {
+  "fundamental": {
+   "id": "ANA-20261205144835-4c498d",
+   "kind": "analytical_finding",
+   "producer": "fundamental specialist (tools/fb46/cio.py)",
+   "timestamp": "2026-12-05T14:48:35+00:00",
+   "sources": [
+    "SEC companyfacts CIK 909832, first-filed 10-K values (tools/factor_data.extract)"
+   ],
+   "evidence": [
+    "revenue growth +6.8%, +5.0%, +8.2%, +10.1% (fiscal years to 2026-08-30, filed 2026-10-07)",
+    "net margin 2.57%, 2.60%, 2.90%, 2.94%, 3.04%",
+    "operating cash flow / net income 1.26, 1.76, 1.54, 1.65, 1.71",
+    "free cash flow latest 9.38 bn USD"
+   ],
+   "version": "fb46-cio-1",
+   "validation": "VALIDATED CALCULATION",
+   "limitations": [
+    "deterministic rules; not an investment opinion"
+   ],
+   "consumers": [
+    "CIO"
+   ],
+   "payload": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +6.8%, +5.0%, +8.2%, +10.1% (fiscal years to 2026-08-30, filed 2026-10-07)",
+     "net margin 2.57%, 2.60%, 2.90%, 2.94%, 3.04%",
+     "operating cash flow / net income 1.26, 1.76, 1.54, 1.65, 1.71",
+     "free cash flow latest 9.38 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.06757316460604357,
+      0.05020017334599025,
+      0.08167323631476142,
+      0.10143695387577889
+     ],
+     "net_margin": [
+      0.025749711395260715,
+      0.025968880267448098,
+      0.028952301603832536,
+      0.029425763438516175,
+      0.03043337709546963
+     ],
+     "cash_conversion": [
+      1.264887063655031,
+      1.7590591226954864,
+      1.5391611239310439,
+      1.6464995678478824,
+      1.7143941036202037
+     ]
+    }
+   }
+  },
+  "technical": {
+   "id": "ANA-20261205144835-79c8e5",
+   "kind": "analytical_finding",
+   "producer": "technical specialist (tools/fb46/cio.py)",
+   "timestamp": "2026-12-05T14:48:35+00:00",
+   "sources": [
+    "Alpaca SIP daily bars, adjusted"
+   ],
+   "evidence": [
+    "close 1105.04 on 2026-12-04; 50-day avg 997.29, 200-day avg 955.25",
+    "12-1 month momentum +14.1%; +0.0% from the 52-week high; 20-day volatility 16%"
+   ],
+   "version": "fb46-cio-1",
+   "validation": "VALIDATED CALCULATION",
+   "limitations": [
+    "deterministic rules; not an investment opinion"
+   ],
+   "consumers": [
+    "CIO"
+   ],
+   "payload": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "close 1105.04 on 2026-12-04; 50-day avg 997.29, 200-day avg 955.25",
+     "12-1 month momentum +14.1%; +0.0% from the 52-week high; 20-day volatility 16%"
+    ],
+    "metrics": {
+     "close": 1105.04,
+     "sma50": 997.2927999999999,
+     "sma200": 955.2532,
+     "momentum_12_1": 0.14137699035658224,
+     "vol20": 0.1617811245243343,
+     "asof": "2026-12-04"
+    }
+   }
+  },
+  "news": {
+   "id": "ANA-20261205144835-d70ae0",
+   "kind": "analytical_finding",
+   "producer": "news specialist (tools/fb46/cio.py)",
+   "timestamp": "2026-12-05T14:48:35+00:00",
+   "sources": [
+    "state/news/assessments.jsonl (FB43)"
+   ],
+   "evidence": [
+    "2026-12-05 analyst action (MEDIUM): INSUFFICIENT EVIDENCE"
+   ],
+   "version": "fb46-cio-1",
+   "validation": "VALIDATED CALCULATION",
+   "limitations": [
+    "deterministic rules; not an investment opinion"
+   ],
+   "consumers": [
+    "CIO"
+   ],
+   "payload": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "2026-12-05 analyst action (MEDIUM): INSUFFICIENT EVIDENCE"
+    ]
+   }
+  },
+  "quant": {
+   "id": "ANA-20261205144835-04f496",
+   "kind": "analytical_finding",
+   "producer": "quant specialist (tools/fb46/cio.py)",
+   "timestamp": "2026-12-05T14:48:35+00:00",
+   "sources": [
+    "state/hypotheses.json",
+    "state/fb40_*.json",
+    "learning journal"
+   ],
+   "evidence": [
+    "ledger ideas marked alive: H-006, H-008; of those, trading COST: none",
+    "strategies active on paper now: none (no-trade / cash policy)",
+    "FB40 eligible strategies: day 0, long-term 0",
+    "past paper trades in COST: 2026-12-04 skill-pack@v1 -1.18R (sound decision, flawed execution / bad outcome)"
+   ],
+   "version": "fb46-cio-1",
+   "validation": "VALIDATED CALCULATION",
+   "limitations": [
+    "deterministic rules; not an investment opinion"
+   ],
+   "consumers": [
+    "CIO"
+   ],
+   "payload": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "ledger ideas marked alive: H-006, H-008; of those, trading COST: none",
+     "strategies active on paper now: none (no-trade / cash policy)",
+     "FB40 eligible strategies: day 0, long-term 0",
+     "past paper trades in COST: 2026-12-04 skill-pack@v1 -1.18R (sound decision, flawed execution / bad outcome)"
+    ],
+    "validated_edge": false
+   }
+  },
+  "exposure": {
+   "id": "ANA-20261205144835-ec8a4b",
+   "kind": "analytical_finding",
+   "producer": "exposure specialist (tools/fb46/cio.py)",
+   "timestamp": "2026-12-05T14:48:35+00:00",
+   "sources": [
+    "Alpaca bars",
+    "state/alpaca_snapshot.json"
+   ],
+   "evidence": [
+    "one-year daily beta to the S&P 500 -0.17, correlation -0.13",
+    "long-term paper account holds PDBC, SGOV, VNQ; the day-trading account is flat",
+    "a new position would be the only single stock in either account: concentration is a sizing question, not a correlation one"
+   ],
+   "version": "fb46-cio-1",
+   "validation": "VALIDATED CALCULATION",
+   "limitations": [
+    "deterministic rules; not an investment opinion"
+   ],
+   "consumers": [
+    "CIO"
+   ],
+   "payload": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to the S&P 500 -0.17, correlation -0.13",
+     "long-term paper account holds PDBC, SGOV, VNQ; the day-trading account is flat",
+     "a new position would be the only single stock in either account: concentration is a sizing question, not a correlation one"
+    ],
+    "metrics": {
+     "beta": -0.1731595937536738,
+     "corr_spy": -0.12933614944169247
+    }
+   }
+  }
+ },
+ "risk_review": {
+  "id": "RIS-20261205144837-40bfff",
+  "kind": "risk_review",
+  "producer": "CRO (tools/fb46/cro.py)",
+  "timestamp": "2026-12-05T14:48:37+00:00",
+  "sources": [
+   "state/strategy_config.json",
+   "02 - Risk Limits.md",
+   "state/halt.json",
+   "state/off_switch.json",
+   "state/fb46/kill.json",
+   "FB46 data-quality report"
+  ],
+  "evidence": [
+   "1. Instrument eligible: PASS",
+   "2. Market data valid: PASS",
+   "3. Approved strategy active: FAIL",
+   "4. Order permitted: PASS",
+   "5. Position size within limits: PASS",
+   "6. Portfolio exposure acceptable: PASS",
+   "7. Estimated execution cost reasonable: PASS",
+   "8. Market open: FAIL",
+   "9. No unresolved data issues: PASS",
+   "10. No risk rule violated (kill switches clear): PASS"
+  ],
+  "version": "fb46-cro-1",
+  "validation": "VALIDATED CALCULATION",
+  "limitations": [
+   "advisory until the bots call it before each order",
+   "New York time assumes EST (Nov-Mar)"
+  ],
+  "consumers": [
+   "day trader",
+   "long-term bot",
+   "CIO",
+   "health monitor"
+  ],
+  "payload": {
+   "order": {
+    "bot": "long-term",
+    "symbol": "COST",
+    "side": "buy",
+    "qty": 3,
+    "price": 1105.04,
+    "stop": 939.28,
+    "strategy": "cio-research-candidate",
+    "equity": 98000.0,
+    "time": "2026-12-05T14:48:34.247297+00:00",
+    "data_as_of": "2026-12-04",
+    "mode": "paper"
+   },
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "COST: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2026-12-04 (1 days before the order)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "FAIL",
+     "detail": "long-term: mode cash, active []; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 3, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 497.28 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 497.28 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.63 USD at 10 bp a side vs planned risk 497.28"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "FAIL",
+     "detail": "2026-12-05 is not a trading day"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "decision": "REJECT",
+   "failed": [
+    "Approved strategy active",
+    "Market open"
+   ]
+  }
+ },
+ "decision": {
+  "decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "SUPPORTIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "risk_veto": true,
+  "risk_failed": [
+   "Approved strategy active",
+   "Market open"
+  ],
+  "dissent": [
+   "fundamental: SUPPORTIVE",
+   "technical: SUPPORTIVE"
+  ]
+ },
+ "assumptions": [
+  "daily bars and annual first-filed statements are enough for a 3-month research view",
+  "hypothetical paper order of about 3,333 USD with a 15% stop (risk at the $500 budget), used only to exercise the CRO gate"
+ ],
+ "uncertainty": "each line of evidence is a rule on a small set of numbers; the decision is a research triage, not a forecast",
+ "evaluation": {
+  "rule": "pre-registered: after 63 trading days compare the stock's total return with SPY's over the same days; a NO TRADE / REJECTED decision is 'costly' if the stock beats SPY by more than 10 points, an APPROVED one 'wrong' if it trails by more than 10 points",
+  "due": "2027-03-07",
+  "baseline_close": 1105.04,
+  "spy_close": 728.08,
+  "status": "pending"
+ },
+ "timestamps": {
+  "as_of": "2026-12-05T14:48:34+00:00",
+  "decided": "2026-12-05T14:48:37+00:00"
+ },
+ "record": {
+  "id": "INV-20261205144837-70e17a",
+  "kind": "investment_decision",
+  "producer": "CIO (tools/fb46/cio.py)",
+  "timestamp": "2026-12-05T14:48:37+00:00",
+  "sources": [
+   "Company/Market Intelligence/Companies/COSTCO WHOLESALE CORP NEW (COST).md (FB43: SEC ticker file + EDGAR)",
+   "SEC companyfacts CIK 909832, first-filed 10-K values (tools/factor_data.extract)",
+   "Alpaca SIP daily bars, adjusted",
+   "state/news/assessments.jsonl (FB43)",
+   "state/hypotheses.json",
+   "state/fb40_*.json",
+   "learning journal",
+   "Alpaca bars",
+   "state/alpaca_snapshot.json"
+  ],
+  "evidence": [
+   "fundamental: SUPPORTIVE",
+   "technical: SUPPORTIVE",
+   "news: NEUTRAL",
+   "quant: NEGATIVE",
+   "exposure: NEUTRAL",
+   "CRO: REJECT"
+  ],
+  "version": "fb46-cio-1",
+  "validation": "VALIDATED CALCULATION",
+  "limitations": [
+   "deterministic triage rules",
+   "paper only"
+  ],
+  "consumers": [
+   "owner",
+   "leaderboard",
+   "strategy lab"
+  ],
+  "payload": {
+   "symbol": "COST",
+   "decision": "NO TRADE",
+   "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "contradictions": [],
+   "risk_veto": true,
+   "risk_failed": [
+    "Approved strategy active",
+    "Market open"
+   ],
+   "dissent": [
+    "fundamental: SUPPORTIVE",
+    "technical: SUPPORTIVE"
+   ],
+   "evaluation": {
+    "rule": "pre-registered: after 63 trading days compare the stock's total return with SPY's over the same days; a NO TRADE / REJECTED decision is 'costly' if the stock beats SPY by more than 10 points, an APPROVED one 'wrong' if it trails by more than 10 points",
+    "due": "2027-03-07",
+    "baseline_close": 1105.04,
+    "spy_close": 728.08,
+    "status": "pending"
+   }
+  }
+ },
+ "journal_entry": {
+  "seq": 2,
+  "recorded_at": "2026-12-05T14:48:37+00:00",
+  "body": {
+   "decision": {
+    "id": "INV-20261205144837-70e17a",
+    "kind": "investment_decision",
+    "producer": "CIO (tools/fb46/cio.py)",
+    "timestamp": "2026-12-05T14:48:37+00:00",
+    "sources": [
+     "Company/Market Intelligence/Companies/COSTCO WHOLESALE CORP NEW (COST).md (FB43: SEC ticker file + EDGAR)",
+     "SEC companyfacts CIK 909832, first-filed 10-K values (tools/factor_data.extract)",
+     "Alpaca SIP daily bars, adjusted",
+     "state/news/assessments.jsonl (FB43)",
+     "state/hypotheses.json",
+     "state/fb40_*.json",
+     "learning journal",
+     "Alpaca bars",
+     "state/alpaca_snapshot.json"
+    ],
+    "evidence": [
+     "fundamental: SUPPORTIVE",
+     "technical: SUPPORTIVE",
+     "news: NEUTRAL",
+     "quant: NEGATIVE",
+     "exposure: NEUTRAL",
+     "CRO: REJECT"
+    ],
+    "version": "fb46-cio-1",
+    "validation": "VALIDATED CALCULATION",
+    "limitations": [
+     "deterministic triage rules",
+     "paper only"
+    ],
+    "consumers": [
+     "owner",
+     "leaderboard",
+     "strategy lab"
+    ],
+    "payload": {
+     "symbol": "COST",
+     "decision": "NO TRADE",
+     "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+     "stances": {
+      "fundamental": "SUPPORTIVE",
+      "technical": "SUPPORTIVE",
+      "news": "NEUTRAL",
+      "quant": "NEGATIVE",
+      "exposure": "NEUTRAL"
+     },
+     "contradictions": [],
+     "risk_veto": true,
+     "risk_failed": [
+      "Approved strategy active",
+      "Market open"
+     ],
+     "dissent": [
+      "fundamental: SUPPORTIVE",
+      "technical: SUPPORTIVE"
+     ],
+     "evaluation": {
+      "rule": "pre-registered: after 63 trading days compare the stock's total return with SPY's over the same days; a NO TRADE / REJECTED decision is 'costly' if the stock beats SPY by more than 10 points, an APPROVED one 'wrong' if it trails by more than 10 points",
+      "due": "2027-03-07",
+      "baseline_close": 1105.04,
+      "spy_close": 728.08,
+      "status": "pending"
+     }
+    }
+   },
+   "detail": {
+    "identity": {
+     "ticker": "COST",
+     "cik": 909832,
+     "exchange": "Nasdaq",
+     "sic": "5331",
+     "sector": "Consumer Discretionary",
+     "note": "COSTCO WHOLESALE CORP NEW (COST)",
+     "source": "Company/Market Intelligence/Companies/COSTCO WHOLESALE CORP NEW (COST).md (FB43: SEC ticker file + EDGAR)"
+    },
+    "assumptions": [
+     "daily bars and annual first-filed statements are enough for a 3-month research view",
+     "hypothetical paper order of about 3,333 USD with a 15% stop (risk at the $500 budget), used only to exercise the CRO gate"
+    ],
+    "evaluation": {
+     "rule": "pre-registered: after 63 trading days compare the stock's total return with SPY's over the same days; a NO TRADE / REJECTED decision is 'costly' if the stock beats SPY by more than 10 points, an APPROVED one 'wrong' if it trails by more than 10 points",
+     "due": "2027-03-07",
+     "baseline_close": 1105.04,
+     "spy_close": 728.08,
+     "status": "pending"
+    },
+    "timestamps": {
+     "as_of": "2026-12-05T14:48:34+00:00",
+     "decided": "2026-12-05T14:48:37+00:00"
+    }
+   },
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "risk_failed": [
+    "Approved strategy active",
+    "Market open"
+   ]
+  },
+  "prev": "021d9eac63710679c71baf8b525d148a3e894d4cf171161b22aac54b3ac81aca",
+  "hash": "8366cd1984abc159dd4e90288d2f26fade38a47f2a6a294587c8cd6e6ebcdfba"
+ }
+}

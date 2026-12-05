@@ -14,6 +14,7 @@ TD = 252
 MKT = "SPY"
 SECTOR_FUNDS = ["FSPTX", "FSELX", "VGENX", "VGHCX", "FSRBX", "FSUTX", "FSCPX", "FDFAX", "FSDPX", "VGPMX"]
 CASHLIKE_VOL = 0.02   # annual vol below this = cash-like (T-bills, cash)
+REPAIR_DISTRIBUTIONS = True   # FB46: use the proxy's return on days a fund's adjusted price missed a distribution
 
 
 class MissingData(Exception):
@@ -109,6 +110,7 @@ class Model:
         self.full_history = {"from": full.index[0].strftime("%Y-%m-%d"), "to": full.index[-1].strftime("%Y-%m-%d")}
 
         OWN = D.prices(sorted(set(self.own.values()))).reindex(P.index) if self.own else None
+        self.replaced = {}
 
         def by_holding(px: pd.DataFrame) -> pd.DataFrame:
             r = px.pct_change().iloc[1:]
@@ -116,7 +118,11 @@ class Model:
             if OWN is not None:
                 o = OWN.reindex(px.index).pct_change(fill_method=None).iloc[1:]
                 for t, s in self.own.items():
-                    out[t] = o[s].where(o[s].notna(), out[t])
+                    # a day where the fund departs from its tracking proxy by more than 10 points is almost always a
+                    # distribution the provider has not put into the adjusted price yet: use the proxy's return there
+                    bad = ((o[s] - out[t]).abs() > 0.10) & REPAIR_DISTRIBUTIONS
+                    self.replaced.setdefault(t, sorted(set(self.replaced.get(t, [])) | {d.strftime("%Y-%m-%d") for d in o.index[bad]}))
+                    out[t] = o[s].where(o[s].notna() & ~bad, out[t])
             if D.CASH in self.w:
                 out[D.CASH] = 0.0
             return out[self.names], r[MKT]
@@ -131,6 +137,7 @@ class Model:
             own = OWN[s].dropna()
             both = pd.concat([own.pct_change(), P[self.series[t]].reindex(own.index).pct_change()], axis=1).dropna()
             both.columns = ["own", "proxy"]
+            both = both[(both["own"] - both["proxy"]).abs() <= 0.10]      # distribution misses excluded from tracking stats
             d = both["own"] - both["proxy"]
             self.splices[t] = {"own_from": own.index[0].strftime("%Y-%m-%d"), "own_to": own.index[-1].strftime("%Y-%m-%d"),
                                "proxy": self.series[t], "overlap_days": int(len(both)),
@@ -138,8 +145,11 @@ class Model:
                                "tracking_error": float(d.std() * math.sqrt(TD)), "yearly_gap": float(d.mean() * TD)}
             self.proxies = [x for x in self.proxies if not x.startswith(t + " ")]
             sp = self.splices[t]
+            sp["replaced_days"] = self.replaced.get(t, [])
             self.proxies.append(f"{t}: own prices {sp['own_from']} to {sp['own_to']}, {sp['proxy']} before that "
-                                f"(daily correlation over the overlap {sp['overlap_corr']:.2f}, tracking error {sp['tracking_error']:.1%} a year)")
+                                f"(daily correlation over the overlap {sp['overlap_corr']:.2f}, tracking error {sp['tracking_error']:.1%} a year)"
+                                + (f"; {sp['proxy']}'s return used on {', '.join(sp['replaced_days'])} where the fund's adjusted price "
+                                   "missed a distribution" if sp["replaced_days"] else ""))
         self.sources = D.source_note(sorted(set(self.series.values()) | {MKT}))
         self._stats()
 
