@@ -1,0 +1,76 @@
+# Point-in-time stock data for the stock-factor test of Financial Brain 40.0 (FB40-PROTOCOL-A1). Never trades.
+# SEC first-filed financials (all filers, delisted ones included) and Alpaca monthly bars for active and delisted stocks
+# stay in GitHub's Actions cache; only DERIVED monthly portfolio returns and counts are saved to main.
+name: Stock-factor research data
+on:
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Download SEC and Alpaca data again even if cached (yes/no)"
+        required: false
+        default: "no"
+permissions:
+  contents: write
+concurrency:
+  group: factor-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Offline self-test
+        run: python -m tools.factor_data selftest
+      - name: Restore the SEC extract
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: factor-sec-${{ github.run_id }}
+          restore-keys: factor-sec-
+      - name: SEC companyfacts (first-filed annual values, every filer)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ ! -f data/factor/sec.json.gz ] || [ "${{ github.event.inputs.refresh }}" = "yes" ]; then
+            python -m tools.factor_data sec
+          else
+            echo "SEC extract restored from the cache"
+          fi
+      - name: Save the SEC extract
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: factor-sec-${{ github.run_id }}
+      - name: Restore the monthly bars
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-${{ github.run_id }}
+          restore-keys: factor-prices-
+      - name: Alpaca assets (active and delisted) and monthly bars
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: |
+          if [ ! -f data/factor/prices.npz ] || [ "${{ github.event.inputs.refresh }}" = "yes" ]; then
+            python -m tools.factor_data prices
+          else
+            echo "monthly bars restored from the cache"
+          fi
+      - name: Save the monthly bars
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-${{ github.run_id }}
+      - name: Build the universe, factor portfolios and benchmarks (derived returns only)
+        run: python -m tools.factor_data build
+      - name: Save the derived returns to main
+        run: bash tools/save.sh "Stock-factor research data $(date -u +%F)" state/fb40_factors.json
