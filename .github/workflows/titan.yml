@@ -1,0 +1,54 @@
+# PROJECT TITAN (Financial Brain 47.0-54.0): research and paper only. Runs every Titan module on the repo's records and data,
+# writes the two dashboards, the checkpoint and the hash-chained Titan journals. It never places, changes or cancels an order,
+# never changes a strategy, the kill switch, halt.json or the off switch.
+# Schedule: weekdays 22:47 UTC, after REALITY (22:10), the FB46 health check (22:13) and the macro refresh (22:37), before the
+# heartbeat (23:20). Approved by the owner in chat on 2026-12-05 ("yes" to adding this weekday run and the data step).
+# GitHub runs schedules only from the default branch, so the slot starts when this file is on main.
+# The data step uses the day trader's Alpaca DATA keys (market data only, as technical.yml and opportunity.yml do), FRED's public
+# CSV and the SEC warehouse branch. Raw prices are used inside the run and never committed: only derived figures are saved.
+name: Titan
+on:
+  schedule:
+    - cron: "47 22 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [claude-2/titan]
+    paths:
+      - "state/titan/request.json"
+      - ".github/workflows/titan.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: titan
+  cancel-in-progress: false
+jobs:
+  titan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # full history: freshness and 'written by a workflow' evidence come from git log
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy and pandas for the FB42 risk engine (as risk42_data.yml does)
+        run: pip install --quiet numpy pandas
+      - name: SEC fundamentals from the warehouse branch (sec-data)
+        run: |
+          git fetch -q --depth=1 origin sec-data && git show FETCH_HEAD:sec_fundamentals.jsonl.gz > data/sec_fundamentals.jsonl.gz
+          ls -la data/sec_fundamentals.jsonl.gz
+      - name: Refresh Titan's derived data (credit-spread history, single-stock statistics, valuation snapshot)
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.titan data || echo "::warning::a data part failed; see state/titan/data_run.json (the rest of Titan still runs)"
+      - name: Run every Titan module and the release gate demonstration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m tools.titan all --save && python -m tools.titan verify
+      - name: Security gate (fails the run on a policy violation)
+        run: python -m tools.titan security --save
+      - name: Save the records and notes
+        run: bash tools/save.sh "Titan $(date -u +%F)" state/titan "Company/00 - PROJECT TITAN Command Center.md" "Company/00 - Financial Brain Production Readiness.md" Company/_registry/expansion_checkpoint_titan.json

@@ -1,0 +1,290 @@
+{
+ "proposals": [
+  {
+   "question": "Does CORE earn less after rising-rate month-ends? (TX-001)",
+   "origin": "regime sensitivity table (Titan 50)",
+   "scores": {
+    "importance": 3,
+    "evidence_availability": 3,
+    "research_value": 2,
+    "feasibility": 3,
+    "falsifiability": 3,
+    "cost": 0
+   },
+   "score": 14,
+   "note": "rising 0.0032 vs stable 0.009 a month"
+  },
+  {
+   "question": "Does momentum perform differently in high-volatility regimes? (TX-002)",
+   "origin": "owner's example; regime sensitivity table",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 3,
+    "research_value": 2,
+    "feasibility": 3,
+    "falsifiability": 3,
+    "cost": 0
+   },
+   "score": 13,
+   "note": ""
+  },
+  {
+   "question": "Does PDBC's unadjusted 3 Dec distribution bias the long-term bot's recorded return?",
+   "origin": "FB46 data-quality FAIL; Titan performance audit",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 3,
+    "research_value": 2,
+    "feasibility": 3,
+    "falsifiability": 3,
+    "cost": 0
+   },
+   "score": 13,
+   "note": "answered by the performance audit: the bot books 'distributions owed' separately (5,746.87 USD, reproduced within 1%)"
+  },
+  {
+   "question": "H-008: does the weakness hold on untouched data? (FB46 strategy lab: core@v1 NOT VALIDATED: overfitting / out-of-sample gate failed (deflate)",
+   "origin": "adversarial review H-008 (CONTESTED)",
+   "scores": {
+    "importance": 3,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 2,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 9,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "H-006: does the weakness hold on untouched data? (chosen from 57 variants: the best of many tries is expected to look better than it is; the)",
+   "origin": "adversarial review H-006 (CONTESTED)",
+   "scores": {
+    "importance": 3,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 1,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 8,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "H-007: does the weakness hold on untouched data? (FB46 strategy lab: skill-pack@v1 NOT VALIDATED: overfitting / out-of-sample gate failed (d)",
+   "origin": "adversarial review H-007 (CONTESTED)",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 2,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 8,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "H-043: does the weakness hold on untouched data? (the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis)",
+   "origin": "adversarial review H-043 (REJECTED)",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 2,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 8,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "H-045: does the weakness hold on untouched data? (the 95% interval of mean R (-0.075 to +0.289) includes zero: the average is not distinguis)",
+   "origin": "adversarial review H-045 (REJECTED)",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 2,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 8,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "H-025: does the weakness hold on untouched data? (chosen from 321 variants: the best of many tries is expected to look better than it is)",
+   "origin": "adversarial review H-025 (CONTESTED)",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 1,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 7,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "H-026: does the weakness hold on untouched data? (chosen from 721 variants: the best of many tries is expected to look better than it is)",
+   "origin": "adversarial review H-026 (CONTESTED)",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 1,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 7,
+   "note": "needs data the thesis did not use; the bot's paper record grows each session"
+  },
+  {
+   "question": "Does the CIO's technical view (50/200-day) agree with the FB45 analyst often enough to replace it?",
+   "origin": "contradiction found by the adversarial review (COST)",
+   "scores": {
+    "importance": 2,
+    "evidence_availability": 1,
+    "research_value": 2,
+    "feasibility": 1,
+    "falsifiability": 2,
+    "cost": 1
+   },
+   "score": 7,
+   "note": "needs both views on the same tickers and dates: FB46 CIO runs are few"
+  },
+  {
+   "question": "H-007: collect enough decisions to judge (Skill-pack time machine (third-party breakout filter))",
+   "origin": "ledger entry still 'testing'",
+   "scores": {
+    "importance": 1,
+    "evidence_availability": 1,
+    "research_value": 1,
+    "feasibility": 1,
+    "falsifiability": 2,
+    "cost": 0
+   },
+   "score": 6,
+   "note": "waits for data, not for analysis"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "TX-001",
+   "question": "Does the long-term bot's momentum rotation (CORE) earn less in months that follow a rise in 10-year yields?",
+   "decision": "INCONCLUSIVE",
+   "interpretation": "CORE averaged +0.32% a month after 'rising' rates month-ends (55 months) vs +0.86% otherwise (292); relative to SPY the difference is -0.20%. Decision INCONCLUSIVE. A regime difference in a strategy chosen on the same history is a description, not a switching rule; any switch would need its own champion/challenger test.",
+   "results": {
+    "P1": {
+     "group_months": 55,
+     "other_months": 292,
+     "group_mean": 0.0032,
+     "other_mean": 0.0086,
+     "difference": -0.0054,
+     "t": -1.577,
+     "df": 81.8,
+     "p": 0.05937,
+     "halves": {
+      "design": {
+       "group_months": 27,
+       "other_months": 153,
+       "difference": -0.0065
+      },
+      "validation": {
+       "group_months": 28,
+       "other_months": 139,
+       "difference": -0.0042
+      }
+     },
+     "permutation_p": 0.07779,
+     "p_holm": 0.11874,
+     "reject": false
+    },
+    "P2": {
+     "group_months": 55,
+     "other_months": 292,
+     "group_mean": -0.0021,
+     "other_mean": -0.0002,
+     "difference": -0.002,
+     "t": -0.331,
+     "df": 80.7,
+     "p": 0.37061,
+     "halves": {
+      "design": {
+       "group_months": 27,
+       "other_months": 153,
+       "difference": -0.0
+      },
+      "validation": {
+       "group_months": 28,
+       "other_months": 139,
+       "difference": -0.0033
+      }
+     },
+     "permutation_p": 0.37866,
+     "p_holm": 0.37061,
+     "reject": false
+    }
+   }
+  },
+  {
+   "id": "TX-002",
+   "question": "Does momentum (CORE) perform differently in high-volatility regimes?",
+   "decision": "REJECT",
+   "interpretation": "CORE averaged +0.85% a month after 'high' volatility month-ends (71 months) vs +0.76% otherwise (276); relative to SPY the difference is +0.40%. Decision REJECT. The data do not support the hypothesis.",
+   "results": {
+    "P1": {
+     "group_months": 71,
+     "other_months": 276,
+     "group_mean": 0.0085,
+     "other_mean": 0.0076,
+     "difference": 0.0009,
+     "t": 0.28,
+     "df": 117.1,
+     "p": 0.7799,
+     "halves": {
+      "design": {
+       "group_months": 36,
+       "other_months": 144,
+       "difference": 0.0005
+      },
+      "validation": {
+       "group_months": 35,
+       "other_months": 132,
+       "difference": 0.0013
+      }
+     },
+     "permutation_p": 0.78852,
+     "p_holm": 1.0,
+     "reject": false
+    },
+    "P2": {
+     "group_months": 71,
+     "other_months": 276,
+     "group_mean": 0.0027,
+     "other_mean": -0.0013,
+     "difference": 0.004,
+     "t": 0.533,
+     "df": 84.2,
+     "p": 0.59578,
+     "halves": {
+      "design": {
+       "group_months": 36,
+       "other_months": 144,
+       "difference": 0.0091
+      },
+      "validation": {
+       "group_months": 35,
+       "other_months": 132,
+       "difference": -0.001
+      }
+     },
+     "permutation_p": 0.48355,
+     "p_holm": 1.0,
+     "reject": false
+    }
+   }
+  }
+ ]
+}
