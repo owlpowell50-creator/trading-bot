@@ -1,0 +1,23 @@
+{
+ "checked": "2026-12-05T15:18:09+00:00",
+ "reference_market_day": "2026-12-04",
+ "counts": {
+  "OK": 30,
+  "WARN": 26,
+  "FAIL": 1
+ },
+ "stale": [
+  "^DJI",
+  "^GSPC",
+  "^IXIC"
+ ],
+ "failing": [
+  {
+   "symbol": "PDBC",
+   "issues": [
+    "2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fund's adjusted price",
+    "1 one-day moves above 15% to investigate (latest 2026-12-03 -25.5%)"
+   ]
+  }
+ ]
+}

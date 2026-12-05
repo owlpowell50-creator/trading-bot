@@ -1,0 +1,427 @@
+{
+ "checked": "2026-12-05T15:18:09+00:00",
+ "since": null,
+ "attention": false,
+ "summary": {
+  "HEALTHY": 12,
+  "DEGRADED": 3,
+  "NOT CONFIGURED": 1,
+  "UNKNOWN": 1
+ },
+ "components": [
+  {
+   "component": "Market data (price files)",
+   "status": "DEGRADED",
+   "detail": "30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fun); stale: ^DJI, ^GSPC, ^IXIC",
+   "evidence": "tools/fb46/dataq.py"
+  },
+  {
+   "component": "Macro data (FRED)",
+   "status": "HEALTHY",
+   "detail": "generated 2026-12-04T23:34 (0.7 days ago), errors none",
+   "evidence": "state/macro.json"
+  },
+  {
+   "component": "News intelligence (FB43)",
+   "status": "HEALTHY",
+   "detail": "source probe 2026-12-05T15:15; failing sources: none",
+   "evidence": "state/news/status.json"
+  },
+  {
+   "component": "SEC data",
+   "status": "DEGRADED",
+   "detail": "8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-data branch holds restated values (F-004) and must not feed backtests",
+   "evidence": "state/news/status.json; F-004"
+  },
+  {
+   "component": "Learning journal integrity (39.0)",
+   "status": "HEALTHY",
+   "detail": "5 hash-chained files verified intact",
+   "evidence": "python -m bot.learn verify"
+  },
+  {
+   "component": "Paper accounting (ledger vs broker fills)",
+   "status": "HEALTHY",
+   "detail": "ledger -1,700.87 vs broker -1,700.87 USD (gap -0.00) for trades to 2026-12-04; account change not explained by fills -17.77",
+   "evidence": "state/daytrade_reconcile.json"
+  },
+  {
+   "component": "Kill switches (CRO, day-trader halt, owner off switch)",
+   "status": "HEALTHY",
+   "detail": "all clear: no stop is active",
+   "evidence": "tools/fb46/cro.py kill_status"
+  },
+  {
+   "component": "Real money disabled",
+   "status": "HEALTHY",
+   "detail": "mode alpaca-paper, live_trading_confirmed false",
+   "evidence": "02 - Risk Limits.md"
+  },
+  {
+   "component": "Strategy configuration",
+   "status": "HEALTHY",
+   "detail": "day-trader: no-trade (active none, shadow orb-pair@v1, skill-pack@v1); long-term: cash (active none, shadow core@v1)",
+   "evidence": "state/strategy_config.json"
+  },
+  {
+   "component": "Self-tests and playbook checks (Checks workflow)",
+   "status": "HEALTHY",
+   "detail": "2026-12-05T15:17 push in_progress",
+   "evidence": "GitHub Actions"
+  },
+  {
+   "component": "Scheduled jobs",
+   "status": "DEGRADED",
+   "detail": "Heartbeat: FAILED (2026-12-05T00:05 schedule failure)",
+   "evidence": "job registry"
+  },
+  {
+   "component": "Portfolio risk agent (FB42)",
+   "status": "HEALTHY",
+   "detail": "ran on the long-term paper snapshot: vol 9.1%, review 0 failed / 1 warnings",
+   "evidence": "tools/risk42"
+  },
+  {
+   "component": "Trade review agent (FB44)",
+   "status": "HEALTHY",
+   "detail": "read 21 round trips and linked 21 to decisions",
+   "evidence": "tools/trade_review"
+  },
+  {
+   "component": "Trading opportunity agent (FB41)",
+   "status": "UNKNOWN",
+   "detail": "bot/opportunity present; no functional check defined yet",
+   "evidence": ""
+  },
+  {
+   "component": "Technical analyst (FB45)",
+   "status": "NOT CONFIGURED",
+   "detail": "bot/technical is not on this branch yet (pending merge)",
+   "evidence": ""
+  },
+  {
+   "component": "Strategy testing (FB40 protocol)",
+   "status": "HEALTHY",
+   "detail": "pre-registered competition record 2026-12-04T18:19:37Z",
+   "evidence": "state/fb40_*.json"
+  },
+  {
+   "component": "Paper-trading infrastructure",
+   "status": "HEALTHY",
+   "detail": "Alpaca data reachable from GitHub (2026-12-04); both bots on no-trade / cash policy",
+   "evidence": "news probe"
+  }
+ ],
+ "chains": [
+  {
+   "file": "state/fb46/audit_log.jsonl",
+   "entries": 48,
+   "intact": true,
+   "detail": "intact"
+  },
+  {
+   "file": "state/fb46/cio_decisions.jsonl",
+   "entries": 2,
+   "intact": true,
+   "detail": "intact"
+  },
+  {
+   "file": "state/fb46/lab_registry.jsonl",
+   "entries": 8,
+   "intact": true,
+   "detail": "intact"
+  }
+ ],
+ "triggers": [],
+ "tripped_now": null,
+ "kill": {
+  "stopped": false,
+  "reasons": [],
+  "sources": {
+   "cro_kill": {
+    "tripped": false
+   },
+   "halt": {
+    "halted": false
+   },
+   "off_switch": {
+    "off": false
+   },
+   "risk_limits": {
+    "mode": "alpaca-paper",
+    "live_trading_confirmed": "false",
+    "max_single_asset": "0.80",
+    "cost_bps": "10",
+    "data_max_age_days": "4"
+   }
+  },
+  "checked": "2026-12-05T15:18:09+00:00"
+ },
+ "gates": {
+  "since": "2026-12-04T15:18:09+00:00",
+  "bots": {
+   "day-trader": {
+    "reviewed": 0,
+    "approved": 0,
+    "rejected": 0,
+    "rejections": []
+   },
+   "long-term": {
+    "reviewed": 0,
+    "approved": 0,
+    "rejected": 0,
+    "rejections": []
+   }
+  }
+ },
+ "data": {
+  "reference_market_day": "2026-12-04",
+  "counts": {
+   "OK": 30,
+   "WARN": 26,
+   "FAIL": 1
+  },
+  "stale": [
+   "^DJI",
+   "^GSPC",
+   "^IXIC"
+  ],
+  "failing": [
+   {
+    "symbol": "PDBC",
+    "issues": [
+     "2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fund's adjusted price",
+     "1 one-day moves above 15% to investigate (latest 2026-12-03 -25.5%)"
+    ]
+   }
+  ]
+ },
+ "jobs": [
+  {
+   "id": "JOB-01",
+   "name": "benchmarks",
+   "file": "benchmarks.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-11-21T16:56 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-02",
+   "name": "Case data",
+   "file": "case_data.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-11-16T14:11 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-03",
+   "name": "Checks",
+   "file": "checks.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-05T15:17 push in_progress",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-04",
+   "name": "crisis",
+   "file": "crisis.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-11-22T14:05 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-05",
+   "name": "Trading bot daily run",
+   "file": "daily.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-04T19:39 schedule success",
+   "next_run_utc": "2026-12-07 15:05",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-06",
+   "name": "Day trader",
+   "file": "daytrade.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-04T21:36 workflow_dispatch success",
+   "next_run_utc": "2026-12-07 11:20",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-07",
+   "name": "Day-trading research data",
+   "file": "daytrade_kernels.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-03T10:22 workflow_dispatch success",
+   "next_run_utc": "2026-12-06 23:40",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-08",
+   "name": "Day trader month simulation",
+   "file": "daytrade_month.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-11-16T22:18 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-09",
+   "name": "Day trader fill check",
+   "file": "daytrade_reconcile.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-05T13:12 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-10",
+   "name": "Evolution data",
+   "file": "evolution_data.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-02T16:47 workflow_dispatch success",
+   "next_run_utc": "2027-01-02 06:17",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-11",
+   "name": "Stock-factor research data",
+   "file": "factor_data.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-05T13:24 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-12",
+   "name": "FB46 CIO research run (research only)",
+   "file": "fb46_cio.yml",
+   "status": "NOT CONFIGURED",
+   "last_run": "no run in the last 100 on main",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-3"
+  },
+  {
+   "id": "JOB-13",
+   "name": "FB46 daily health check",
+   "file": "fb46_health.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-05T15:17 workflow_dispatch in_progress",
+   "next_run_utc": "2026-12-05 22:13",
+   "owner": "claude-3"
+  },
+  {
+   "id": "JOB-14",
+   "name": "Heartbeat",
+   "file": "heartbeat.yml",
+   "status": "FAILED",
+   "last_run": "2026-12-05T00:05 schedule failure",
+   "next_run_utc": "2026-12-07 23:20",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-15",
+   "name": "Macro data",
+   "file": "macro.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-04T23:33 schedule success",
+   "next_run_utc": "2026-12-07 22:37",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-16",
+   "name": "Market intelligence (news agent)",
+   "file": "news.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-05T15:15 workflow_dispatch success",
+   "next_run_utc": "2026-12-07 12:47",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-17",
+   "name": "Off switch",
+   "file": "offswitch.yml",
+   "status": "NOT CONFIGURED",
+   "last_run": "no run in the last 100 on main",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-18",
+   "name": "Opportunity scan",
+   "file": "opportunity.yml",
+   "status": "UNKNOWN",
+   "last_run": "no run in the last 100 on main",
+   "next_run_utc": "2026-12-07 12:40",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-19",
+   "name": "Day trader research",
+   "file": "orb_research.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-02T12:29 workflow_dispatch success",
+   "next_run_utc": "2026-12-06 23:15",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-20",
+   "name": "Review factors (claude-2)",
+   "file": "review_factors.yml",
+   "status": "NOT CONFIGURED",
+   "last_run": "no run in the last 100 on main",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-2"
+  },
+  {
+   "id": "JOB-21",
+   "name": "Review H-039 (claude-2)",
+   "file": "review_h039.yml",
+   "status": "NOT CONFIGURED",
+   "last_run": "no run in the last 100 on main",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-2"
+  },
+  {
+   "id": "JOB-22",
+   "name": "Risk agent extra price data (PDBC, SGOV)",
+   "file": "risk42_data.yml",
+   "status": "NOT CONFIGURED",
+   "last_run": "no run in the last 100 on main",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-3"
+  },
+  {
+   "id": "JOB-23",
+   "name": "SEC company data",
+   "file": "sec_data.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-11-17T23:04 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-24",
+   "name": "SEC data fix",
+   "file": "sec_fix.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-11-24T13:24 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  },
+  {
+   "id": "JOB-25",
+   "name": "Pairs research data",
+   "file": "statarb_kernels.yml",
+   "status": "HEALTHY",
+   "last_run": "2026-12-05T13:47 workflow_dispatch success",
+   "next_run_utc": "manual / on push",
+   "owner": "claude-1"
+  }
+ ],
+ "actions_minutes_7d": 1373.1
+}
