@@ -1,0 +1,115 @@
+{
+ "case": "FB63-CASE-1",
+ "frozen": "2026-12-05T16:20:00+00:00",
+ "decision_timestamp": "2025-09-30T20:30:00+00:00",
+ "files": {
+  "corporate_actions_SMR.json": {
+   "sha256": "f16a6ebd5fcba957c64c644902865952ee59f7b3d077171e1e5c917d77a93a6d",
+   "bytes": 128,
+   "max": {
+    "max_event": null
+   }
+  },
+  "corporate_actions_SPY.json": {
+   "sha256": "e9adcc542ce627f05ae4f21005844ff142cfc3fd7b67b8761b2fbf8ea5b0eea7",
+   "bytes": 2404,
+   "max": {
+    "max_event": "2025-09-19"
+   }
+  },
+  "corporate_actions_XLI.json": {
+   "sha256": "71e080fc4644f4a388b5fad2639fd393f3d668fe83c8b3514b42f45324a029e8",
+   "bytes": 2405,
+   "max": {
+    "max_event": "2025-09-22"
+   }
+  },
+  "crosscheck.json": {
+   "sha256": "59e21964cf9d3a1849ba938e5cb720394fd90fbc1b8ed3fc25cb62877bac95b8",
+   "bytes": 1777,
+   "max": {}
+  },
+  "identity.json": {
+   "sha256": "879e4c435f5e9736c5f3ca33d7baca2061cb0ea090462132af621372b25f9d99",
+   "bytes": 636,
+   "max": {}
+  },
+  "macro.json": {
+   "sha256": "7fc9d1faaf747f41243a2fce594027da9d66e9b8a74f97d6670659f8fa25df49",
+   "bytes": 815730,
+   "max": {
+    "max_observation": "2025-09-29"
+   }
+  },
+  "news.json": {
+   "sha256": "717b7ff47d89b41154fe33079a056c0fcb99f6b93491cc7cce4c9e560d8854f3",
+   "bytes": 221,
+   "max": {
+    "max_created": null,
+    "rows": 0
+   }
+  },
+  "news_market.json": {
+   "sha256": "2b2b8a0da868410095c04c6b4c9c52b18d242bb33ce25205f4a2991351d8f1d2",
+   "bytes": 191,
+   "max": {
+    "max_created": null,
+    "rows": 0
+   }
+  },
+  "prices_SMR.csv": {
+   "sha256": "d676a39328a5a7012c4a82d80eff9a145ca70d37ebb8897feb03f1f27c2afbbc",
+   "bytes": 67266,
+   "max": {
+    "max_date": "2025-09-30",
+    "rows": 900
+   }
+  },
+  "prices_SPY.csv": {
+   "sha256": "f9ace63d4de56604a8e7e4d56e35794f21fbbba9e6291a4ca47d28f5a0f7fc6e",
+   "bytes": 224978,
+   "max": {
+    "max_date": "2025-09-30",
+    "rows": 2702
+   }
+  },
+  "prices_XLI.csv": {
+   "sha256": "7c163a9c349faa572c58e169f0b1ff28f0d74e250ef2f34dcf57b635cd4c1f41",
+   "bytes": 213468,
+   "max": {
+    "max_date": "2025-09-30",
+    "rows": 2702
+   }
+  },
+  "quant_validation.json": {
+   "sha256": "454b7a2bea7291541c3be07e768f0fd7575b6b7e0dae92d681a755595a170b67",
+   "bytes": 11936,
+   "max": {
+    "last_return_month": "2025-09"
+   }
+  },
+  "sec_companyfacts.json.gz": {
+   "sha256": "090eeaf5c21620e605275f29cf676fc440a724a2f52a69dbcf024b0821ee9d8f",
+   "bytes": 31346,
+   "max": {
+    "max_filed": "2025-08-07",
+    "values": 3670
+   }
+  },
+  "sec_filings.json": {
+   "sha256": "e830d4c2fd0e8e24a61ed867269d5e0b2c5c49146edc1581dca2788a73dba01e",
+   "bytes": 122928,
+   "max": {
+    "max_acceptance": "2025-09-26T22:19:05.000Z",
+    "rows": 400
+   }
+  },
+  "selection.json": {
+   "sha256": "16236ca4c658cc63ce71f1af90f9ec8b5b9009a63243bf50c1e03ff05fb4ac49",
+   "bytes": 47729,
+   "max": {}
+  }
+ },
+ "prereg_sha256": "2655bfa56cb5297423c6ed87ec4027f03b0f307ba91ef6b355cb13c6150127ce",
+ "no_future_data": []
+}

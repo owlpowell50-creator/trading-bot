@@ -1,0 +1,4036 @@
+{
+ "case": "FB63-CASE-1",
+ "rule": "data/fb63/preregistration.json universe_and_selection",
+ "universe": {
+  "month": "2025-09",
+  "sec_generated": "2026-12-05",
+  "rule": "tools/factor_data.py: top 1,000 by 3-month dollar volume, price >= $5, one symbol per filer, active and delisted assets"
+ },
+ "universe_size": 1000,
+ "universe_members_in_hash_order": [
+  {
+   "symbol": "SMR",
+   "cik": 1822966
+  },
+  {
+   "symbol": "CTSH",
+   "cik": 1058290
+  },
+  {
+   "symbol": "CPAY",
+   "cik": 1175454
+  },
+  {
+   "symbol": "IDXX",
+   "cik": 874716
+  },
+  {
+   "symbol": "DDOG",
+   "cik": 1561550
+  },
+  {
+   "symbol": "PPC",
+   "cik": 802481
+  },
+  {
+   "symbol": "BR",
+   "cik": 1383312
+  },
+  {
+   "symbol": "FTI",
+   "cik": 1681459
+  },
+  {
+   "symbol": "BF.B",
+   "cik": 14693
+  },
+  {
+   "symbol": "QUBT",
+   "cik": 1758009
+  },
+  {
+   "symbol": "MOD",
+   "cik": 67347
+  },
+  {
+   "symbol": "USB",
+   "cik": 36104
+  },
+  {
+   "symbol": "ED",
+   "cik": 1047862
+  },
+  {
+   "symbol": "GME",
+   "cik": 1326380
+  },
+  {
+   "symbol": "BRO",
+   "cik": 79282
+  },
+  {
+   "symbol": "CE",
+   "cik": 1306830
+  },
+  {
+   "symbol": "CPNG",
+   "cik": 1834584
+  },
+  {
+   "symbol": "ONB",
+   "cik": 707179
+  },
+  {
+   "symbol": "DJT",
+   "cik": 1849635
+  },
+  {
+   "symbol": "DINO",
+   "cik": 1915657
+  },
+  {
+   "symbol": "OKE",
+   "cik": 1039684
+  },
+  {
+   "symbol": "BX",
+   "cik": 1393818
+  },
+  {
+   "symbol": "EXC",
+   "cik": 1109357
+  },
+  {
+   "symbol": "SITM",
+   "cik": 1451809
+  },
+  {
+   "symbol": "UNM",
+   "cik": 5513
+  },
+  {
+   "symbol": "GE",
+   "cik": 40545
+  },
+  {
+   "symbol": "FLUT",
+   "cik": 1635327
+  },
+  {
+   "symbol": "IRTC",
+   "cik": 1388658
+  },
+  {
+   "symbol": "CHDN",
+   "cik": 20212
+  },
+  {
+   "symbol": "OHI",
+   "cik": 888491
+  },
+  {
+   "symbol": "LIN",
+   "cik": 1707925
+  },
+  {
+   "symbol": "C",
+   "cik": 831001
+  },
+  {
+   "symbol": "PBF",
+   "cik": 1534504
+  },
+  {
+   "symbol": "HCA",
+   "cik": 860730
+  },
+  {
+   "symbol": "ISRG",
+   "cik": 1035267
+  },
+  {
+   "symbol": "QCOM",
+   "cik": 804328
+  },
+  {
+   "symbol": "ADP",
+   "cik": 8670
+  },
+  {
+   "symbol": "LULU",
+   "cik": 1397187
+  },
+  {
+   "symbol": "PCG",
+   "cik": 1004980
+  },
+  {
+   "symbol": "AGCO",
+   "cik": 880266
+  },
+  {
+   "symbol": "MLM",
+   "cik": 916076
+  },
+  {
+   "symbol": "CNC",
+   "cik": 1071739
+  },
+  {
+   "symbol": "STX",
+   "cik": 1137789
+  },
+  {
+   "symbol": "ARWR",
+   "cik": 879407
+  },
+  {
+   "symbol": "WAB",
+   "cik": 943452
+  },
+  {
+   "symbol": "JAZZ",
+   "cik": 1232524
+  },
+  {
+   "symbol": "LAMR",
+   "cik": 1090425
+  },
+  {
+   "symbol": "NTRA",
+   "cik": 1604821
+  },
+  {
+   "symbol": "AMH",
+   "cik": 1562401
+  },
+  {
+   "symbol": "MP",
+   "cik": 1801368
+  },
+  {
+   "symbol": "FLR",
+   "cik": 1124198
+  },
+  {
+   "symbol": "SGI",
+   "cik": 1206264
+  },
+  {
+   "symbol": "KMB",
+   "cik": 55785
+  },
+  {
+   "symbol": "MRSH",
+   "cik": 62709
+  },
+  {
+   "symbol": "EEFT",
+   "cik": 1029199
+  },
+  {
+   "symbol": "M",
+   "cik": 794367
+  },
+  {
+   "symbol": "EG",
+   "cik": 1095073
+  },
+  {
+   "symbol": "ROP",
+   "cik": 882835
+  },
+  {
+   "symbol": "AAP",
+   "cik": 1158449
+  },
+  {
+   "symbol": "TFX",
+   "cik": 96943
+  },
+  {
+   "symbol": "SITE",
+   "cik": 1650729
+  },
+  {
+   "symbol": "GEHC",
+   "cik": 1932393
+  },
+  {
+   "symbol": "DIS",
+   "cik": 1744489
+  },
+  {
+   "symbol": "RYAN",
+   "cik": 1849253
+  },
+  {
+   "symbol": "CVCO",
+   "cik": 278166
+  },
+  {
+   "symbol": "SWKS",
+   "cik": 4127
+  },
+  {
+   "symbol": "ATO",
+   "cik": 731802
+  },
+  {
+   "symbol": "GDDY",
+   "cik": 1609711
+  },
+  {
+   "symbol": "SANM",
+   "cik": 897723
+  },
+  {
+   "symbol": "JPM",
+   "cik": 19617
+  },
+  {
+   "symbol": "RRX",
+   "cik": 82811
+  },
+  {
+   "symbol": "CBRL",
+   "cik": 1067294
+  },
+  {
+   "symbol": "FWONK",
+   "cik": 1560385
+  },
+  {
+   "symbol": "RYTM",
+   "cik": 1649904
+  },
+  {
+   "symbol": "DAL",
+   "cik": 27904
+  },
+  {
+   "symbol": "ULTA",
+   "cik": 1403568
+  },
+  {
+   "symbol": "INVH",
+   "cik": 1687229
+  },
+  {
+   "symbol": "AYI",
+   "cik": 1144215
+  },
+  {
+   "symbol": "URBN",
+   "cik": 912615
+  },
+  {
+   "symbol": "WAY",
+   "cik": 1990354
+  },
+  {
+   "symbol": "CCL",
+   "cik": 815097
+  },
+  {
+   "symbol": "TTAN",
+   "cik": 1638826
+  },
+  {
+   "symbol": "SNAP",
+   "cik": 1564408
+  },
+  {
+   "symbol": "AFG",
+   "cik": 1042046
+  },
+  {
+   "symbol": "NXTT",
+   "cik": 1784970
+  },
+  {
+   "symbol": "HALO",
+   "cik": 1159036
+  },
+  {
+   "symbol": "MDB",
+   "cik": 1441816
+  },
+  {
+   "symbol": "EXEL",
+   "cik": 939767
+  },
+  {
+   "symbol": "BRK.B",
+   "cik": 1067983
+  },
+  {
+   "symbol": "GPI",
+   "cik": 1031203
+  },
+  {
+   "symbol": "EVR",
+   "cik": 1360901
+  },
+  {
+   "symbol": "FAST",
+   "cik": 815556
+  },
+  {
+   "symbol": "ACM",
+   "cik": 868857
+  },
+  {
+   "symbol": "BAX",
+   "cik": 10456
+  },
+  {
+   "symbol": "HR",
+   "cik": 1360604
+  },
+  {
+   "symbol": "CZR",
+   "cik": 1590895
+  },
+  {
+   "symbol": "SAIA",
+   "cik": 1177702
+  },
+  {
+   "symbol": "FOXA",
+   "cik": 1754301
+  },
+  {
+   "symbol": "CIVI",
+   "cik": 1509589
+  },
+  {
+   "symbol": "EL",
+   "cik": 1001250
+  },
+  {
+   "symbol": "AAOI",
+   "cik": 1158114
+  },
+  {
+   "symbol": "FERG",
+   "cik": 2011641
+  },
+  {
+   "symbol": "RVTY",
+   "cik": 31791
+  },
+  {
+   "symbol": "ENVX",
+   "cik": 1828318
+  },
+  {
+   "symbol": "SCI",
+   "cik": 89089
+  },
+  {
+   "symbol": "CLS",
+   "cik": 1030894
+  },
+  {
+   "symbol": "UBER",
+   "cik": 1543151
+  },
+  {
+   "symbol": "PGY",
+   "cik": 1883085
+  },
+  {
+   "symbol": "FDS",
+   "cik": 1013237
+  },
+  {
+   "symbol": "HRI",
+   "cik": 1364479
+  },
+  {
+   "symbol": "MRVL",
+   "cik": 1835632
+  },
+  {
+   "symbol": "STE",
+   "cik": 1757898
+  },
+  {
+   "symbol": "MLI",
+   "cik": 89439
+  },
+  {
+   "symbol": "APH",
+   "cik": 820313
+  },
+  {
+   "symbol": "CHRW",
+   "cik": 1043277
+  },
+  {
+   "symbol": "CL",
+   "cik": 21665
+  },
+  {
+   "symbol": "APTV",
+   "cik": 1521332
+  },
+  {
+   "symbol": "TTWO",
+   "cik": 946581
+  },
+  {
+   "symbol": "KO",
+   "cik": 21344
+  },
+  {
+   "symbol": "U",
+   "cik": 1810806
+  },
+  {
+   "symbol": "ELAN",
+   "cik": 1739104
+  },
+  {
+   "symbol": "WHR",
+   "cik": 106640
+  },
+  {
+   "symbol": "FANG",
+   "cik": 1539838
+  },
+  {
+   "symbol": "OXY",
+   "cik": 797468
+  },
+  {
+   "symbol": "GL",
+   "cik": 320335
+  },
+  {
+   "symbol": "DELL",
+   "cik": 1571996
+  },
+  {
+   "symbol": "UPST",
+   "cik": 1647639
+  },
+  {
+   "symbol": "ALLY",
+   "cik": 40729
+  },
+  {
+   "symbol": "ALK",
+   "cik": 766421
+  },
+  {
+   "symbol": "PEN",
+   "cik": 1321732
+  },
+  {
+   "symbol": "BBY",
+   "cik": 764478
+  },
+  {
+   "symbol": "IDCC",
+   "cik": 1405495
+  },
+  {
+   "symbol": "WSM",
+   "cik": 719955
+  },
+  {
+   "symbol": "ZTS",
+   "cik": 1555280
+  },
+  {
+   "symbol": "RAL",
+   "cik": 2041385
+  },
+  {
+   "symbol": "UEC",
+   "cik": 1334933
+  },
+  {
+   "symbol": "PATH",
+   "cik": 1734722
+  },
+  {
+   "symbol": "SLB",
+   "cik": 87347
+  },
+  {
+   "symbol": "CDNS",
+   "cik": 813672
+  },
+  {
+   "symbol": "FISV",
+   "cik": 798354
+  },
+  {
+   "symbol": "TREX",
+   "cik": 1069878
+  },
+  {
+   "symbol": "ACN",
+   "cik": 1467373
+  },
+  {
+   "symbol": "VMI",
+   "cik": 102729
+  },
+  {
+   "symbol": "WU",
+   "cik": 1365135
+  },
+  {
+   "symbol": "TOST",
+   "cik": 1650164
+  },
+  {
+   "symbol": "SBET",
+   "cik": 1981535
+  },
+  {
+   "symbol": "SO",
+   "cik": 92122
+  },
+  {
+   "symbol": "CIEN",
+   "cik": 936395
+  },
+  {
+   "symbol": "NTNX",
+   "cik": 1618732
+  },
+  {
+   "symbol": "GPK",
+   "cik": 1408075
+  },
+  {
+   "symbol": "ATI",
+   "cik": 1018963
+  },
+  {
+   "symbol": "MIDD",
+   "cik": 769520
+  },
+  {
+   "symbol": "DE",
+   "cik": 315189
+  },
+  {
+   "symbol": "ADT",
+   "cik": 1703056
+  },
+  {
+   "symbol": "SPXC",
+   "cik": 88205
+  },
+  {
+   "symbol": "SOLV",
+   "cik": 1964738
+  },
+  {
+   "symbol": "GS",
+   "cik": 886982
+  },
+  {
+   "symbol": "PII",
+   "cik": 931015
+  },
+  {
+   "symbol": "AON",
+   "cik": 315293
+  },
+  {
+   "symbol": "MHK",
+   "cik": 851968
+  },
+  {
+   "symbol": "TMDX",
+   "cik": 1756262
+  },
+  {
+   "symbol": "EAT",
+   "cik": 703351
+  },
+  {
+   "symbol": "BMY",
+   "cik": 14272
+  },
+  {
+   "symbol": "TMO",
+   "cik": 97745
+  },
+  {
+   "symbol": "OWL",
+   "cik": 1823945
+  },
+  {
+   "symbol": "NXST",
+   "cik": 1142417
+  },
+  {
+   "symbol": "ODFL",
+   "cik": 878927
+  },
+  {
+   "symbol": "RBC",
+   "cik": 1324948
+  },
+  {
+   "symbol": "RUN",
+   "cik": 1469367
+  },
+  {
+   "symbol": "IQV",
+   "cik": 1478242
+  },
+  {
+   "symbol": "WK",
+   "cik": 1445305
+  },
+  {
+   "symbol": "WY",
+   "cik": 106535
+  },
+  {
+   "symbol": "BKR",
+   "cik": 1701605
+  },
+  {
+   "symbol": "CMI",
+   "cik": 26172
+  },
+  {
+   "symbol": "BNY",
+   "cik": 1390777
+  },
+  {
+   "symbol": "RELY",
+   "cik": 1782170
+  },
+  {
+   "symbol": "VLTO",
+   "cik": 1967680
+  },
+  {
+   "symbol": "LUNR",
+   "cik": 1844452
+  },
+  {
+   "symbol": "NCLH",
+   "cik": 1513761
+  },
+  {
+   "symbol": "LIF",
+   "cik": 1581760
+  },
+  {
+   "symbol": "VRSK",
+   "cik": 1442145
+  },
+  {
+   "symbol": "R",
+   "cik": 85961
+  },
+  {
+   "symbol": "BBAI",
+   "cik": 1836981
+  },
+  {
+   "symbol": "MKL",
+   "cik": 1096343
+  },
+  {
+   "symbol": "PGR",
+   "cik": 80661
+  },
+  {
+   "symbol": "KD",
+   "cik": 1867072
+  },
+  {
+   "symbol": "PVH",
+   "cik": 78239
+  },
+  {
+   "symbol": "WH",
+   "cik": 1722684
+  },
+  {
+   "symbol": "STZ",
+   "cik": 16918
+  },
+  {
+   "symbol": "DUOL",
+   "cik": 1562088
+  },
+  {
+   "symbol": "CLSK",
+   "cik": 827876
+  },
+  {
+   "symbol": "BA",
+   "cik": 12927
+  },
+  {
+   "symbol": "CRH",
+   "cik": 849395
+  },
+  {
+   "symbol": "PWR",
+   "cik": 1050915
+  },
+  {
+   "symbol": "STWD",
+   "cik": 1465128
+  },
+  {
+   "symbol": "ALGN",
+   "cik": 1097149
+  },
+  {
+   "symbol": "ABT",
+   "cik": 1800
+  },
+  {
+   "symbol": "DOCN",
+   "cik": 1582961
+  },
+  {
+   "symbol": "EMR",
+   "cik": 32604
+  },
+  {
+   "symbol": "ECL",
+   "cik": 31462
+  },
+  {
+   "symbol": "DT",
+   "cik": 1773383
+  },
+  {
+   "symbol": "EXPE",
+   "cik": 1324424
+  },
+  {
+   "symbol": "HON",
+   "cik": 773840
+  },
+  {
+   "symbol": "UHS",
+   "cik": 352915
+  },
+  {
+   "symbol": "KVYO",
+   "cik": 1835830
+  },
+  {
+   "symbol": "WELL",
+   "cik": 766704
+  },
+  {
+   "symbol": "LYFT",
+   "cik": 1759509
+  },
+  {
+   "symbol": "VZ",
+   "cik": 732712
+  },
+  {
+   "symbol": "PRU",
+   "cik": 1137774
+  },
+  {
+   "symbol": "UDR",
+   "cik": 74208
+  },
+  {
+   "symbol": "BMRN",
+   "cik": 1048477
+  },
+  {
+   "symbol": "FE",
+   "cik": 1031296
+  },
+  {
+   "symbol": "GT",
+   "cik": 42582
+  },
+  {
+   "symbol": "SRPT",
+   "cik": 873303
+  },
+  {
+   "symbol": "MOH",
+   "cik": 1179929
+  },
+  {
+   "symbol": "PPG",
+   "cik": 79879
+  },
+  {
+   "symbol": "HPE",
+   "cik": 1645590
+  },
+  {
+   "symbol": "REZI",
+   "cik": 1740332
+  },
+  {
+   "symbol": "SIG",
+   "cik": 832988
+  },
+  {
+   "symbol": "S",
+   "cik": 1583708
+  },
+  {
+   "symbol": "AOS",
+   "cik": 91142
+  },
+  {
+   "symbol": "BAM",
+   "cik": 1937926
+  },
+  {
+   "symbol": "CB",
+   "cik": 896159
+  },
+  {
+   "symbol": "XYL",
+   "cik": 1524472
+  },
+  {
+   "symbol": "IEX",
+   "cik": 832101
+  },
+  {
+   "symbol": "CEG",
+   "cik": 1868275
+  },
+  {
+   "symbol": "V",
+   "cik": 1403161
+  },
+  {
+   "symbol": "STT",
+   "cik": 93751
+  },
+  {
+   "symbol": "AXP",
+   "cik": 4962
+  },
+  {
+   "symbol": "SSNC",
+   "cik": 1402436
+  },
+  {
+   "symbol": "ON",
+   "cik": 1097864
+  },
+  {
+   "symbol": "GD",
+   "cik": 40533
+  },
+  {
+   "symbol": "VKTX",
+   "cik": 1607678
+  },
+  {
+   "symbol": "ZM",
+   "cik": 1585521
+  },
+  {
+   "symbol": "THC",
+   "cik": 70318
+  },
+  {
+   "symbol": "LII",
+   "cik": 1069202
+  },
+  {
+   "symbol": "SIRI",
+   "cik": 908937
+  },
+  {
+   "symbol": "MEDP",
+   "cik": 1668397
+  },
+  {
+   "symbol": "AMPX",
+   "cik": 1899287
+  },
+  {
+   "symbol": "PTON",
+   "cik": 1639825
+  },
+  {
+   "symbol": "GTLB",
+   "cik": 1653482
+  },
+  {
+   "symbol": "NNE",
+   "cik": 1923891
+  },
+  {
+   "symbol": "BRBR",
+   "cik": 1772016
+  },
+  {
+   "symbol": "CLX",
+   "cik": 21076
+  },
+  {
+   "symbol": "AAON",
+   "cik": 824142
+  },
+  {
+   "symbol": "SCHW",
+   "cik": 316709
+  },
+  {
+   "symbol": "OSK",
+   "cik": 775158
+  },
+  {
+   "symbol": "REXR",
+   "cik": 1571283
+  },
+  {
+   "symbol": "DPZ",
+   "cik": 1286681
+  },
+  {
+   "symbol": "SSRM",
+   "cik": 921638
+  },
+  {
+   "symbol": "CHD",
+   "cik": 313927
+  },
+  {
+   "symbol": "CRWD",
+   "cik": 1535527
+  },
+  {
+   "symbol": "CMCSA",
+   "cik": 1166691
+  },
+  {
+   "symbol": "LUMN",
+   "cik": 18926
+  },
+  {
+   "symbol": "RL",
+   "cik": 1037038
+  },
+  {
+   "symbol": "AWI",
+   "cik": 7431
+  },
+  {
+   "symbol": "MTZ",
+   "cik": 15615
+  },
+  {
+   "symbol": "JBHT",
+   "cik": 728535
+  },
+  {
+   "symbol": "AAL",
+   "cik": 6201
+  },
+  {
+   "symbol": "BDX",
+   "cik": 10795
+  },
+  {
+   "symbol": "CRDO",
+   "cik": 1807794
+  },
+  {
+   "symbol": "MRNA",
+   "cik": 1682852
+  },
+  {
+   "symbol": "MGM",
+   "cik": 789570
+  },
+  {
+   "symbol": "CRCL",
+   "cik": 1876042
+  },
+  {
+   "symbol": "IBM",
+   "cik": 51143
+  },
+  {
+   "symbol": "EXR",
+   "cik": 1289490
+  },
+  {
+   "symbol": "ACHC",
+   "cik": 1520697
+  },
+  {
+   "symbol": "HUBB",
+   "cik": 48898
+  },
+  {
+   "symbol": "NET",
+   "cik": 1477333
+  },
+  {
+   "symbol": "EMN",
+   "cik": 915389
+  },
+  {
+   "symbol": "ROIV",
+   "cik": 1635088
+  },
+  {
+   "symbol": "MTB",
+   "cik": 36270
+  },
+  {
+   "symbol": "SHOP",
+   "cik": 1594805
+  },
+  {
+   "symbol": "CAG",
+   "cik": 23217
+  },
+  {
+   "symbol": "SNOW",
+   "cik": 1640147
+  },
+  {
+   "symbol": "NXPI",
+   "cik": 1413447
+  },
+  {
+   "symbol": "REG",
+   "cik": 910606
+  },
+  {
+   "symbol": "BWXT",
+   "cik": 1486957
+  },
+  {
+   "symbol": "GMED",
+   "cik": 1237831
+  },
+  {
+   "symbol": "NI",
+   "cik": 1111711
+  },
+  {
+   "symbol": "ALSN",
+   "cik": 1411207
+  },
+  {
+   "symbol": "CROX",
+   "cik": 1334036
+  },
+  {
+   "symbol": "VRSN",
+   "cik": 1014473
+  },
+  {
+   "symbol": "CHRD",
+   "cik": 1486159
+  },
+  {
+   "symbol": "TSLA",
+   "cik": 1318605
+  },
+  {
+   "symbol": "VVV",
+   "cik": 1674910
+  },
+  {
+   "symbol": "MELI",
+   "cik": 1099590
+  },
+  {
+   "symbol": "HEI",
+   "cik": 46619
+  },
+  {
+   "symbol": "KIM",
+   "cik": 879101
+  },
+  {
+   "symbol": "VG",
+   "cik": 2007855
+  },
+  {
+   "symbol": "ASO",
+   "cik": 1817358
+  },
+  {
+   "symbol": "MRK",
+   "cik": 310158
+  },
+  {
+   "symbol": "FIX",
+   "cik": 1035983
+  },
+  {
+   "symbol": "CRWV",
+   "cik": 1769628
+  },
+  {
+   "symbol": "USAR",
+   "cik": 1970622
+  },
+  {
+   "symbol": "SNA",
+   "cik": 91440
+  },
+  {
+   "symbol": "PEP",
+   "cik": 77476
+  },
+  {
+   "symbol": "WLK",
+   "cik": 1262823
+  },
+  {
+   "symbol": "EW",
+   "cik": 1099800
+  },
+  {
+   "symbol": "CMG",
+   "cik": 1058090
+  },
+  {
+   "symbol": "VLO",
+   "cik": 1035002
+  },
+  {
+   "symbol": "JHX",
+   "cik": 1159152
+  },
+  {
+   "symbol": "SUPN",
+   "cik": 1625297
+  },
+  {
+   "symbol": "BXP",
+   "cik": 1037540
+  },
+  {
+   "symbol": "SMMT",
+   "cik": 1599298
+  },
+  {
+   "symbol": "SNPS",
+   "cik": 883241
+  },
+  {
+   "symbol": "AN",
+   "cik": 350698
+  },
+  {
+   "symbol": "PAYC",
+   "cik": 1590955
+  },
+  {
+   "symbol": "CHWY",
+   "cik": 1766502
+  },
+  {
+   "symbol": "CRUS",
+   "cik": 772406
+  },
+  {
+   "symbol": "NVDA",
+   "cik": 1045810
+  },
+  {
+   "symbol": "BAC",
+   "cik": 70858
+  },
+  {
+   "symbol": "HUT",
+   "cik": 1964789
+  },
+  {
+   "symbol": "DAVE",
+   "cik": 1841408
+  },
+  {
+   "symbol": "SCCO",
+   "cik": 1001838
+  },
+  {
+   "symbol": "RVMD",
+   "cik": 1628171
+  },
+  {
+   "symbol": "COP",
+   "cik": 1163165
+  },
+  {
+   "symbol": "MS",
+   "cik": 895421
+  },
+  {
+   "symbol": "OVV",
+   "cik": 1792580
+  },
+  {
+   "symbol": "HLI",
+   "cik": 1302215
+  },
+  {
+   "symbol": "RBRK",
+   "cik": 1943896
+  },
+  {
+   "symbol": "TPG",
+   "cik": 1880661
+  },
+  {
+   "symbol": "VFC",
+   "cik": 103379
+  },
+  {
+   "symbol": "OMC",
+   "cik": 29989
+  },
+  {
+   "symbol": "BG",
+   "cik": 1996862
+  },
+  {
+   "symbol": "ACHR",
+   "cik": 1824502
+  },
+  {
+   "symbol": "PI",
+   "cik": 1114995
+  },
+  {
+   "symbol": "PSX",
+   "cik": 1534701
+  },
+  {
+   "symbol": "CDW",
+   "cik": 1402057
+  },
+  {
+   "symbol": "OLLI",
+   "cik": 1639300
+  },
+  {
+   "symbol": "KEY",
+   "cik": 91576
+  },
+  {
+   "symbol": "Z",
+   "cik": 1617640
+  },
+  {
+   "symbol": "WTRG",
+   "cik": 78128
+  },
+  {
+   "symbol": "WM",
+   "cik": 823768
+  },
+  {
+   "symbol": "CPRT",
+   "cik": 900075
+  },
+  {
+   "symbol": "LOAR",
+   "cik": 2000178
+  },
+  {
+   "symbol": "CLH",
+   "cik": 822818
+  },
+  {
+   "symbol": "RCAT",
+   "cik": 748268
+  },
+  {
+   "symbol": "MDGL",
+   "cik": 1157601
+  },
+  {
+   "symbol": "WGS",
+   "cik": 1818331
+  },
+  {
+   "symbol": "RPRX",
+   "cik": 1802768
+  },
+  {
+   "symbol": "WWD",
+   "cik": 108312
+  },
+  {
+   "symbol": "SYY",
+   "cik": 96021
+  },
+  {
+   "symbol": "ZETA",
+   "cik": 1851003
+  },
+  {
+   "symbol": "CART",
+   "cik": 1579091
+  },
+  {
+   "symbol": "LHX",
+   "cik": 202058
+  },
+  {
+   "symbol": "POST",
+   "cik": 1530950
+  },
+  {
+   "symbol": "NEU",
+   "cik": 1282637
+  },
+  {
+   "symbol": "YUM",
+   "cik": 1041061
+  },
+  {
+   "symbol": "DAR",
+   "cik": 916540
+  },
+  {
+   "symbol": "DG",
+   "cik": 29534
+  },
+  {
+   "symbol": "MCK",
+   "cik": 927653
+  },
+  {
+   "symbol": "LDOS",
+   "cik": 1336920
+  },
+  {
+   "symbol": "HUBS",
+   "cik": 1404655
+  },
+  {
+   "symbol": "ALNY",
+   "cik": 1178670
+  },
+  {
+   "symbol": "COF",
+   "cik": 927628
+  },
+  {
+   "symbol": "BMI",
+   "cik": 9092
+  },
+  {
+   "symbol": "TT",
+   "cik": 1466258
+  },
+  {
+   "symbol": "FRPT",
+   "cik": 1611647
+  },
+  {
+   "symbol": "LCID",
+   "cik": 1811210
+  },
+  {
+   "symbol": "EXP",
+   "cik": 918646
+  },
+  {
+   "symbol": "DVN",
+   "cik": 1090012
+  },
+  {
+   "symbol": "WTW",
+   "cik": 1140536
+  },
+  {
+   "symbol": "GLPI",
+   "cik": 1575965
+  },
+  {
+   "symbol": "MNST",
+   "cik": 865752
+  },
+  {
+   "symbol": "KMX",
+   "cik": 1170010
+  },
+  {
+   "symbol": "EVRG",
+   "cik": 1711269
+  },
+  {
+   "symbol": "AEIS",
+   "cik": 927003
+  },
+  {
+   "symbol": "MMM",
+   "cik": 66740
+  },
+  {
+   "symbol": "EOG",
+   "cik": 821189
+  },
+  {
+   "symbol": "LVS",
+   "cik": 1300514
+  },
+  {
+   "symbol": "TWLO",
+   "cik": 1447669
+  },
+  {
+   "symbol": "POOL",
+   "cik": 945841
+  },
+  {
+   "symbol": "INOD",
+   "cik": 903651
+  },
+  {
+   "symbol": "VMC",
+   "cik": 1396009
+  },
+  {
+   "symbol": "MDT",
+   "cik": 1613103
+  },
+  {
+   "symbol": "LYV",
+   "cik": 1335258
+  },
+  {
+   "symbol": "MU",
+   "cik": 723125
+  },
+  {
+   "symbol": "DGX",
+   "cik": 1022079
+  },
+  {
+   "symbol": "NTAP",
+   "cik": 1002047
+  },
+  {
+   "symbol": "IRM",
+   "cik": 1020569
+  },
+  {
+   "symbol": "ROK",
+   "cik": 1024478
+  },
+  {
+   "symbol": "FIG",
+   "cik": 1579878
+  },
+  {
+   "symbol": "TEM",
+   "cik": 1717115
+  },
+  {
+   "symbol": "THO",
+   "cik": 730263
+  },
+  {
+   "symbol": "TXN",
+   "cik": 97476
+  },
+  {
+   "symbol": "DECK",
+   "cik": 910521
+  },
+  {
+   "symbol": "ALLE",
+   "cik": 1579241
+  },
+  {
+   "symbol": "O",
+   "cik": 726728
+  },
+  {
+   "symbol": "KTOS",
+   "cik": 1069258
+  },
+  {
+   "symbol": "AMGN",
+   "cik": 318154
+  },
+  {
+   "symbol": "FIS",
+   "cik": 1136893
+  },
+  {
+   "symbol": "SHW",
+   "cik": 89800
+  },
+  {
+   "symbol": "CNM",
+   "cik": 1856525
+  },
+  {
+   "symbol": "WFC",
+   "cik": 72971
+  },
+  {
+   "symbol": "CNK",
+   "cik": 1385280
+  },
+  {
+   "symbol": "CAT",
+   "cik": 18230
+  },
+  {
+   "symbol": "A",
+   "cik": 1090872
+  },
+  {
+   "symbol": "VRT",
+   "cik": 1674101
+  },
+  {
+   "symbol": "KBH",
+   "cik": 795266
+  },
+  {
+   "symbol": "AR",
+   "cik": 1433270
+  },
+  {
+   "symbol": "AMBA",
+   "cik": 1280263
+  },
+  {
+   "symbol": "ZBH",
+   "cik": 1136869
+  },
+  {
+   "symbol": "UNP",
+   "cik": 100885
+  },
+  {
+   "symbol": "HQY",
+   "cik": 1428336
+  },
+  {
+   "symbol": "FTV",
+   "cik": 1659166
+  },
+  {
+   "symbol": "APG",
+   "cik": 1796209
+  },
+  {
+   "symbol": "FSLR",
+   "cik": 1274494
+  },
+  {
+   "symbol": "KEYS",
+   "cik": 1601046
+  },
+  {
+   "symbol": "KHC",
+   "cik": 1637459
+  },
+  {
+   "symbol": "PKG",
+   "cik": 75677
+  },
+  {
+   "symbol": "XEL",
+   "cik": 72903
+  },
+  {
+   "symbol": "CLF",
+   "cik": 764065
+  },
+  {
+   "symbol": "DOCU",
+   "cik": 1261333
+  },
+  {
+   "symbol": "RIOT",
+   "cik": 1167419
+  },
+  {
+   "symbol": "CIFR",
+   "cik": 1819989
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193
+  },
+  {
+   "symbol": "LOW",
+   "cik": 60667
+  },
+  {
+   "symbol": "BOOT",
+   "cik": 1610250
+  },
+  {
+   "symbol": "CORZ",
+   "cik": 1839341
+  },
+  {
+   "symbol": "PFGC",
+   "cik": 1618673
+  },
+  {
+   "symbol": "NTLA",
+   "cik": 1652130
+  },
+  {
+   "symbol": "ARRY",
+   "cik": 1820721
+  },
+  {
+   "symbol": "IFF",
+   "cik": 51253
+  },
+  {
+   "symbol": "BSX",
+   "cik": 885725
+  },
+  {
+   "symbol": "F",
+   "cik": 37996
+  },
+  {
+   "symbol": "TW",
+   "cik": 1758730
+  },
+  {
+   "symbol": "USFD",
+   "cik": 1665918
+  },
+  {
+   "symbol": "BMNR",
+   "cik": 1829311
+  },
+  {
+   "symbol": "DBX",
+   "cik": 1467623
+  },
+  {
+   "symbol": "LNT",
+   "cik": 352541
+  },
+  {
+   "symbol": "GPN",
+   "cik": 1123360
+  },
+  {
+   "symbol": "UPS",
+   "cik": 1090727
+  },
+  {
+   "symbol": "SFM",
+   "cik": 1575515
+  },
+  {
+   "symbol": "MSTR",
+   "cik": 1050446
+  },
+  {
+   "symbol": "CHE",
+   "cik": 19584
+  },
+  {
+   "symbol": "KRMN",
+   "cik": 2040127
+  },
+  {
+   "symbol": "ADM",
+   "cik": 7084
+  },
+  {
+   "symbol": "BWA",
+   "cik": 908255
+  },
+  {
+   "symbol": "HAL",
+   "cik": 45012
+  },
+  {
+   "symbol": "WAT",
+   "cik": 1000697
+  },
+  {
+   "symbol": "MIR",
+   "cik": 1809987
+  },
+  {
+   "symbol": "MPLX",
+   "cik": 1552000
+  },
+  {
+   "symbol": "ANET",
+   "cik": 1596532
+  },
+  {
+   "symbol": "LEU",
+   "cik": 1065059
+  },
+  {
+   "symbol": "BILL",
+   "cik": 1786352
+  },
+  {
+   "symbol": "COIN",
+   "cik": 1679788
+  },
+  {
+   "symbol": "HRL",
+   "cik": 48465
+  },
+  {
+   "symbol": "JLL",
+   "cik": 1037976
+  },
+  {
+   "symbol": "PRIM",
+   "cik": 1361538
+  },
+  {
+   "symbol": "QBTS",
+   "cik": 1907982
+  },
+  {
+   "symbol": "W",
+   "cik": 1616707
+  },
+  {
+   "symbol": "BROS",
+   "cik": 1866581
+  },
+  {
+   "symbol": "NVR",
+   "cik": 906163
+  },
+  {
+   "symbol": "DTE",
+   "cik": 936340
+  },
+  {
+   "symbol": "OC",
+   "cik": 1370946
+  },
+  {
+   "symbol": "KNSL",
+   "cik": 1669162
+  },
+  {
+   "symbol": "CRM",
+   "cik": 1108524
+  },
+  {
+   "symbol": "PAYX",
+   "cik": 723531
+  },
+  {
+   "symbol": "FIVE",
+   "cik": 1177609
+  },
+  {
+   "symbol": "HIG",
+   "cik": 874766
+  },
+  {
+   "symbol": "T",
+   "cik": 732717
+  },
+  {
+   "symbol": "SPGI",
+   "cik": 64040
+  },
+  {
+   "symbol": "IBP",
+   "cik": 1580905
+  },
+  {
+   "symbol": "PEGA",
+   "cik": 1013857
+  },
+  {
+   "symbol": "KGS",
+   "cik": 1767042
+  },
+  {
+   "symbol": "WPC",
+   "cik": 1025378
+  },
+  {
+   "symbol": "AGX",
+   "cik": 100591
+  },
+  {
+   "symbol": "BTU",
+   "cik": 1064728
+  },
+  {
+   "symbol": "MCHP",
+   "cik": 827054
+  },
+  {
+   "symbol": "GNTX",
+   "cik": 355811
+  },
+  {
+   "symbol": "CSL",
+   "cik": 790051
+  },
+  {
+   "symbol": "PNC",
+   "cik": 713676
+  },
+  {
+   "symbol": "SEIC",
+   "cik": 350894
+  },
+  {
+   "symbol": "SN",
+   "cik": 1957132
+  },
+  {
+   "symbol": "WING",
+   "cik": 1636222
+  },
+  {
+   "symbol": "PTCT",
+   "cik": 1070081
+  },
+  {
+   "symbol": "CSCO",
+   "cik": 858877
+  },
+  {
+   "symbol": "KMI",
+   "cik": 1506307
+  },
+  {
+   "symbol": "NOC",
+   "cik": 1133421
+  },
+  {
+   "symbol": "HUM",
+   "cik": 49071
+  },
+  {
+   "symbol": "SF",
+   "cik": 720672
+  },
+  {
+   "symbol": "CBRE",
+   "cik": 1138118
+  },
+  {
+   "symbol": "L",
+   "cik": 60086
+  },
+  {
+   "symbol": "SEZL",
+   "cik": 1662991
+  },
+  {
+   "symbol": "ALV",
+   "cik": 1034670
+  },
+  {
+   "symbol": "RKLB",
+   "cik": 1819994
+  },
+  {
+   "symbol": "ACGL",
+   "cik": 947484
+  },
+  {
+   "symbol": "HST",
+   "cik": 1070750
+  },
+  {
+   "symbol": "FTAI",
+   "cik": 1590364
+  },
+  {
+   "symbol": "AVY",
+   "cik": 8818
+  },
+  {
+   "symbol": "PSA",
+   "cik": 1393311
+  },
+  {
+   "symbol": "HBAN",
+   "cik": 49196
+  },
+  {
+   "symbol": "JOBY",
+   "cik": 1819848
+  },
+  {
+   "symbol": "HOOD",
+   "cik": 1783879
+  },
+  {
+   "symbol": "EXPD",
+   "cik": 746515
+  },
+  {
+   "symbol": "MAR",
+   "cik": 1048286
+  },
+  {
+   "symbol": "BPOP",
+   "cik": 763901
+  },
+  {
+   "symbol": "OLED",
+   "cik": 1005284
+  },
+  {
+   "symbol": "PL",
+   "cik": 1836833
+  },
+  {
+   "symbol": "ITT",
+   "cik": 216228
+  },
+  {
+   "symbol": "LTH",
+   "cik": 1869198
+  },
+  {
+   "symbol": "SRE",
+   "cik": 1032208
+  },
+  {
+   "symbol": "INCY",
+   "cik": 879169
+  },
+  {
+   "symbol": "FDX",
+   "cik": 1048911
+  },
+  {
+   "symbol": "CFG",
+   "cik": 759944
+  },
+  {
+   "symbol": "CF",
+   "cik": 1324404
+  },
+  {
+   "symbol": "AMT",
+   "cik": 1053507
+  },
+  {
+   "symbol": "NWSA",
+   "cik": 1564708
+  },
+  {
+   "symbol": "DHI",
+   "cik": 882184
+  },
+  {
+   "symbol": "FTNT",
+   "cik": 1262039
+  },
+  {
+   "symbol": "BLDR",
+   "cik": 1316835
+  },
+  {
+   "symbol": "GEV",
+   "cik": 1996810
+  },
+  {
+   "symbol": "ZS",
+   "cik": 1713683
+  },
+  {
+   "symbol": "MKTX",
+   "cik": 1278021
+  },
+  {
+   "symbol": "AFL",
+   "cik": 4977
+  },
+  {
+   "symbol": "MKSI",
+   "cik": 1049502
+  },
+  {
+   "symbol": "MAS",
+   "cik": 62996
+  },
+  {
+   "symbol": "MANH",
+   "cik": 1056696
+  },
+  {
+   "symbol": "LUV",
+   "cik": 92380
+  },
+  {
+   "symbol": "LRN",
+   "cik": 1157408
+  },
+  {
+   "symbol": "AIZ",
+   "cik": 1267238
+  },
+  {
+   "symbol": "SRRK",
+   "cik": 1727196
+  },
+  {
+   "symbol": "FN",
+   "cik": 1408710
+  },
+  {
+   "symbol": "TDG",
+   "cik": 1260221
+  },
+  {
+   "symbol": "TRV",
+   "cik": 86312
+  },
+  {
+   "symbol": "AMSC",
+   "cik": 880807
+  },
+  {
+   "symbol": "FICO",
+   "cik": 814547
+  },
+  {
+   "symbol": "DLR",
+   "cik": 1297996
+  },
+  {
+   "symbol": "LQDA",
+   "cik": 1819576
+  },
+  {
+   "symbol": "RGEN",
+   "cik": 730272
+  },
+  {
+   "symbol": "SJM",
+   "cik": 91419
+  },
+  {
+   "symbol": "CRL",
+   "cik": 1100682
+  },
+  {
+   "symbol": "UTHR",
+   "cik": 1082554
+  },
+  {
+   "symbol": "ALAB",
+   "cik": 1736297
+  },
+  {
+   "symbol": "CTVA",
+   "cik": 1755672
+  },
+  {
+   "symbol": "RIVN",
+   "cik": 1874178
+  },
+  {
+   "symbol": "NOW",
+   "cik": 1373715
+  },
+  {
+   "symbol": "FRT",
+   "cik": 34903
+  },
+  {
+   "symbol": "P",
+   "cik": 1474432
+  },
+  {
+   "symbol": "GEN",
+   "cik": 849399
+  },
+  {
+   "symbol": "HPQ",
+   "cik": 47217
+  },
+  {
+   "symbol": "MOS",
+   "cik": 1285785
+  },
+  {
+   "symbol": "FFIV",
+   "cik": 1048695
+  },
+  {
+   "symbol": "ELS",
+   "cik": 895417
+  },
+  {
+   "symbol": "VSXY",
+   "cik": 1856437
+  },
+  {
+   "symbol": "POWL",
+   "cik": 80420
+  },
+  {
+   "symbol": "EPAM",
+   "cik": 1352010
+  },
+  {
+   "symbol": "HSY",
+   "cik": 47111
+  },
+  {
+   "symbol": "CSGP",
+   "cik": 1057352
+  },
+  {
+   "symbol": "EWBC",
+   "cik": 1069157
+  },
+  {
+   "symbol": "TYL",
+   "cik": 860731
+  },
+  {
+   "symbol": "J",
+   "cik": 52988
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088
+  },
+  {
+   "symbol": "IT",
+   "cik": 749251
+  },
+  {
+   "symbol": "TXRH",
+   "cik": 1289460
+  },
+  {
+   "symbol": "TEAM",
+   "cik": 1650372
+  },
+  {
+   "symbol": "RNR",
+   "cik": 913144
+  },
+  {
+   "symbol": "TDY",
+   "cik": 1094285
+  },
+  {
+   "symbol": "NEM",
+   "cik": 1164727
+  },
+  {
+   "symbol": "EOSE",
+   "cik": 1805077
+  },
+  {
+   "symbol": "XPO",
+   "cik": 1166003
+  },
+  {
+   "symbol": "RGLD",
+   "cik": 85535
+  },
+  {
+   "symbol": "IREN",
+   "cik": 1878848
+  },
+  {
+   "symbol": "CRSP",
+   "cik": 1674416
+  },
+  {
+   "symbol": "SWK",
+   "cik": 93556
+  },
+  {
+   "symbol": "ARMK",
+   "cik": 1584509
+  },
+  {
+   "symbol": "EQH",
+   "cik": 1333986
+  },
+  {
+   "symbol": "LNTH",
+   "cik": 1521036
+  },
+  {
+   "symbol": "ABBV",
+   "cik": 1551152
+  },
+  {
+   "symbol": "YUMC",
+   "cik": 1673358
+  },
+  {
+   "symbol": "HII",
+   "cik": 1501585
+  },
+  {
+   "symbol": "HRB",
+   "cik": 12659
+  },
+  {
+   "symbol": "ITW",
+   "cik": 49826
+  },
+  {
+   "symbol": "LRCX",
+   "cik": 707549
+  },
+  {
+   "symbol": "PANW",
+   "cik": 1327567
+  },
+  {
+   "symbol": "HL",
+   "cik": 719413
+  },
+  {
+   "symbol": "WEN",
+   "cik": 30697
+  },
+  {
+   "symbol": "MSCI",
+   "cik": 1408198
+  },
+  {
+   "symbol": "RARE",
+   "cik": 1515673
+  },
+  {
+   "symbol": "UAL",
+   "cik": 100517
+  },
+  {
+   "symbol": "ILMN",
+   "cik": 1110803
+  },
+  {
+   "symbol": "TOL",
+   "cik": 794170
+  },
+  {
+   "symbol": "META",
+   "cik": 1326801
+  },
+  {
+   "symbol": "DXCM",
+   "cik": 1093557
+  },
+  {
+   "symbol": "H",
+   "cik": 1468174
+  },
+  {
+   "symbol": "WEX",
+   "cik": 1309108
+  },
+  {
+   "symbol": "NSC",
+   "cik": 702165
+  },
+  {
+   "symbol": "MTN",
+   "cik": 812011
+  },
+  {
+   "symbol": "RMBS",
+   "cik": 917273
+  },
+  {
+   "symbol": "COLD",
+   "cik": 1455863
+  },
+  {
+   "symbol": "VRTX",
+   "cik": 875320
+  },
+  {
+   "symbol": "DUK",
+   "cik": 1326160
+  },
+  {
+   "symbol": "GLXY",
+   "cik": 1859392
+  },
+  {
+   "symbol": "LAD",
+   "cik": 1023128
+  },
+  {
+   "symbol": "ITRI",
+   "cik": 780571
+  },
+  {
+   "symbol": "DVA",
+   "cik": 927066
+  },
+  {
+   "symbol": "WSO",
+   "cik": 105016
+  },
+  {
+   "symbol": "DOC",
+   "cik": 765880
+  },
+  {
+   "symbol": "GILD",
+   "cik": 882095
+  },
+  {
+   "symbol": "CNP",
+   "cik": 1130310
+  },
+  {
+   "symbol": "HWM",
+   "cik": 4281
+  },
+  {
+   "symbol": "AXSM",
+   "cik": 1579428
+  },
+  {
+   "symbol": "FLEX",
+   "cik": 866374
+  },
+  {
+   "symbol": "PSN",
+   "cik": 275880
+  },
+  {
+   "symbol": "OSCR",
+   "cik": 1568651
+  },
+  {
+   "symbol": "AMRZ",
+   "cik": 2035989
+  },
+  {
+   "symbol": "RGTI",
+   "cik": 1838359
+  },
+  {
+   "symbol": "BAH",
+   "cik": 1443646
+  },
+  {
+   "symbol": "COLB",
+   "cik": 887343
+  },
+  {
+   "symbol": "MA",
+   "cik": 1141391
+  },
+  {
+   "symbol": "PYPL",
+   "cik": 1633917
+  },
+  {
+   "symbol": "CUBE",
+   "cik": 1298675
+  },
+  {
+   "symbol": "AI",
+   "cik": 1577526
+  },
+  {
+   "symbol": "PLD",
+   "cik": 1045609
+  },
+  {
+   "symbol": "NDSN",
+   "cik": 72331
+  },
+  {
+   "symbol": "BEN",
+   "cik": 38777
+  },
+  {
+   "symbol": "HSIC",
+   "cik": 1000228
+  },
+  {
+   "symbol": "NRG",
+   "cik": 1013871
+  },
+  {
+   "symbol": "LLY",
+   "cik": 59478
+  },
+  {
+   "symbol": "EGP",
+   "cik": 49600
+  },
+  {
+   "symbol": "ANF",
+   "cik": 1018840
+  },
+  {
+   "symbol": "RSG",
+   "cik": 1060391
+  },
+  {
+   "symbol": "SBAC",
+   "cik": 1034054
+  },
+  {
+   "symbol": "RBA",
+   "cik": 1046102
+  },
+  {
+   "symbol": "PFE",
+   "cik": 78003
+  },
+  {
+   "symbol": "IOT",
+   "cik": 1642896
+  },
+  {
+   "symbol": "FLS",
+   "cik": 30625
+  },
+  {
+   "symbol": "ONTO",
+   "cik": 704532
+  },
+  {
+   "symbol": "BRKR",
+   "cik": 1109354
+  },
+  {
+   "symbol": "MSI",
+   "cik": 68505
+  },
+  {
+   "symbol": "PNR",
+   "cik": 77360
+  },
+  {
+   "symbol": "AMZN",
+   "cik": 1018724
+  },
+  {
+   "symbol": "BYD",
+   "cik": 906553
+  },
+  {
+   "symbol": "SEDG",
+   "cik": 1419612
+  },
+  {
+   "symbol": "SMTC",
+   "cik": 88941
+  },
+  {
+   "symbol": "CACI",
+   "cik": 16058
+  },
+  {
+   "symbol": "OUST",
+   "cik": 1816581
+  },
+  {
+   "symbol": "SNX",
+   "cik": 1177394
+  },
+  {
+   "symbol": "INTC",
+   "cik": 50863
+  },
+  {
+   "symbol": "EXLS",
+   "cik": 1297989
+  },
+  {
+   "symbol": "ES",
+   "cik": 72741
+  },
+  {
+   "symbol": "REGN",
+   "cik": 872589
+  },
+  {
+   "symbol": "FUN",
+   "cik": 1999001
+  },
+  {
+   "symbol": "OTIS",
+   "cik": 1781335
+  },
+  {
+   "symbol": "AFRM",
+   "cik": 1820953
+  },
+  {
+   "symbol": "GPC",
+   "cik": 40987
+  },
+  {
+   "symbol": "LECO",
+   "cik": 59527
+  },
+  {
+   "symbol": "JCI",
+   "cik": 833444
+  },
+  {
+   "symbol": "KNX",
+   "cik": 1492691
+  },
+  {
+   "symbol": "IONS",
+   "cik": 874015
+  },
+  {
+   "symbol": "NEGG",
+   "cik": 1474627
+  },
+  {
+   "symbol": "PCTY",
+   "cik": 1591698
+  },
+  {
+   "symbol": "CVX",
+   "cik": 93410
+  },
+  {
+   "symbol": "BLK",
+   "cik": 2012383
+  },
+  {
+   "symbol": "PEG",
+   "cik": 788784
+  },
+  {
+   "symbol": "WMG",
+   "cik": 1319161
+  },
+  {
+   "symbol": "APPF",
+   "cik": 1433195
+  },
+  {
+   "symbol": "SOFI",
+   "cik": 1818874
+  },
+  {
+   "symbol": "DY",
+   "cik": 67215
+  },
+  {
+   "symbol": "ACI",
+   "cik": 1646972
+  },
+  {
+   "symbol": "AWK",
+   "cik": 1410636
+  },
+  {
+   "symbol": "CINF",
+   "cik": 20286
+  },
+  {
+   "symbol": "EIX",
+   "cik": 827052
+  },
+  {
+   "symbol": "MARA",
+   "cik": 1507605
+  },
+  {
+   "symbol": "GIS",
+   "cik": 40704
+  },
+  {
+   "symbol": "HLT",
+   "cik": 1585689
+  },
+  {
+   "symbol": "QSR",
+   "cik": 1618756
+  },
+  {
+   "symbol": "AMCR",
+   "cik": 1748790
+  },
+  {
+   "symbol": "ELV",
+   "cik": 1156039
+  },
+  {
+   "symbol": "AXS",
+   "cik": 1214816
+  },
+  {
+   "symbol": "AXON",
+   "cik": 1069183
+  },
+  {
+   "symbol": "CME",
+   "cik": 1156375
+  },
+  {
+   "symbol": "LKQ",
+   "cik": 1065696
+  },
+  {
+   "symbol": "ROL",
+   "cik": 84839
+  },
+  {
+   "symbol": "LW",
+   "cik": 1679273
+  },
+  {
+   "symbol": "VRNS",
+   "cik": 1361113
+  },
+  {
+   "symbol": "CG",
+   "cik": 1527166
+  },
+  {
+   "symbol": "CTRE",
+   "cik": 1590717
+  },
+  {
+   "symbol": "KKR",
+   "cik": 1404912
+  },
+  {
+   "symbol": "CALM",
+   "cik": 16160
+  },
+  {
+   "symbol": "RBLX",
+   "cik": 1315098
+  },
+  {
+   "symbol": "MAT",
+   "cik": 63276
+  },
+  {
+   "symbol": "PCOR",
+   "cik": 1611052
+  },
+  {
+   "symbol": "KR",
+   "cik": 56873
+  },
+  {
+   "symbol": "VISN",
+   "cik": 1517228
+  },
+  {
+   "symbol": "ENTG",
+   "cik": 1101302
+  },
+  {
+   "symbol": "METC",
+   "cik": 1687187
+  },
+  {
+   "symbol": "CHTR",
+   "cik": 1091667
+  },
+  {
+   "symbol": "AMP",
+   "cik": 820027
+  },
+  {
+   "symbol": "IR",
+   "cik": 1699150
+  },
+  {
+   "symbol": "DRI",
+   "cik": 940944
+  },
+  {
+   "symbol": "INSP",
+   "cik": 1609550
+  },
+  {
+   "symbol": "DOCS",
+   "cik": 1516513
+  },
+  {
+   "symbol": "SYK",
+   "cik": 310764
+  },
+  {
+   "symbol": "VTRS",
+   "cik": 1792044
+  },
+  {
+   "symbol": "INGR",
+   "cik": 1046257
+  },
+  {
+   "symbol": "AMD",
+   "cik": 2488
+  },
+  {
+   "symbol": "VEEV",
+   "cik": 1393052
+  },
+  {
+   "symbol": "TTD",
+   "cik": 1671933
+  },
+  {
+   "symbol": "FNF",
+   "cik": 1331875
+  },
+  {
+   "symbol": "ESTC",
+   "cik": 1707753
+  },
+  {
+   "symbol": "WRB",
+   "cik": 11544
+  },
+  {
+   "symbol": "TAP",
+   "cik": 24545
+  },
+  {
+   "symbol": "ZBRA",
+   "cik": 877212
+  },
+  {
+   "symbol": "RPM",
+   "cik": 110621
+  },
+  {
+   "symbol": "WCN",
+   "cik": 1318220
+  },
+  {
+   "symbol": "ARE",
+   "cik": 1035443
+  },
+  {
+   "symbol": "JBL",
+   "cik": 898293
+  },
+  {
+   "symbol": "VNOM",
+   "cik": 2074176
+  },
+  {
+   "symbol": "GNRC",
+   "cik": 1474735
+  },
+  {
+   "symbol": "TER",
+   "cik": 97210
+  },
+  {
+   "symbol": "MCO",
+   "cik": 1059556
+  },
+  {
+   "symbol": "IONQ",
+   "cik": 1824920
+  },
+  {
+   "symbol": "LH",
+   "cik": 920148
+  },
+  {
+   "symbol": "NUE",
+   "cik": 73309
+  },
+  {
+   "symbol": "ASTS",
+   "cik": 1780312
+  },
+  {
+   "symbol": "CELH",
+   "cik": 1341766
+  },
+  {
+   "symbol": "GAP",
+   "cik": 39911
+  },
+  {
+   "symbol": "MORN",
+   "cik": 1289419
+  },
+  {
+   "symbol": "WDC",
+   "cik": 106040
+  },
+  {
+   "symbol": "IP",
+   "cik": 51434
+  },
+  {
+   "symbol": "TRU",
+   "cik": 1552033
+  },
+  {
+   "symbol": "DKS",
+   "cik": 1089063
+  },
+  {
+   "symbol": "NE",
+   "cik": 1895262
+  },
+  {
+   "symbol": "PR",
+   "cik": 1658566
+  },
+  {
+   "symbol": "RITM",
+   "cik": 1556593
+  },
+  {
+   "symbol": "TEL",
+   "cik": 1385157
+  },
+  {
+   "symbol": "WAL",
+   "cik": 1212545
+  },
+  {
+   "symbol": "CVNA",
+   "cik": 1690820
+  },
+  {
+   "symbol": "KEX",
+   "cik": 56047
+  },
+  {
+   "symbol": "ECHO",
+   "cik": 1415404
+  },
+  {
+   "symbol": "MTSI",
+   "cik": 1493594
+  },
+  {
+   "symbol": "FITB",
+   "cik": 35527
+  },
+  {
+   "symbol": "ABNB",
+   "cik": 1559720
+  },
+  {
+   "symbol": "WULF",
+   "cik": 1083301
+  },
+  {
+   "symbol": "DASH",
+   "cik": 1792789
+  },
+  {
+   "symbol": "ROST",
+   "cik": 745732
+  },
+  {
+   "symbol": "VMRK",
+   "cik": 906107
+  },
+  {
+   "symbol": "HXL",
+   "cik": 717605
+  },
+  {
+   "symbol": "LNG",
+   "cik": 3570
+  },
+  {
+   "symbol": "DTM",
+   "cik": 1842022
+  },
+  {
+   "symbol": "CRS",
+   "cik": 17843
+  },
+  {
+   "symbol": "RHI",
+   "cik": 315213
+  },
+  {
+   "symbol": "CTAS",
+   "cik": 723254
+  },
+  {
+   "symbol": "CHYM",
+   "cik": 1795586
+  },
+  {
+   "symbol": "MPC",
+   "cik": 1510295
+  },
+  {
+   "symbol": "TTMI",
+   "cik": 1116942
+  },
+  {
+   "symbol": "BJ",
+   "cik": 1531152
+  },
+  {
+   "symbol": "LITE",
+   "cik": 1633978
+  },
+  {
+   "symbol": "PODD",
+   "cik": 1145197
+  },
+  {
+   "symbol": "ETR",
+   "cik": 65984
+  },
+  {
+   "symbol": "KLAC",
+   "cik": 319201
+  },
+  {
+   "symbol": "TKO",
+   "cik": 1973266
+  },
+  {
+   "symbol": "AA",
+   "cik": 1675149
+  },
+  {
+   "symbol": "ENSG",
+   "cik": 1125376
+  },
+  {
+   "symbol": "PTC",
+   "cik": 857005
+  },
+  {
+   "symbol": "PH",
+   "cik": 76334
+  },
+  {
+   "symbol": "RRC",
+   "cik": 315852
+  },
+  {
+   "symbol": "BSY",
+   "cik": 1031308
+  },
+  {
+   "symbol": "MO",
+   "cik": 764180
+  },
+  {
+   "symbol": "UI",
+   "cik": 1511737
+  },
+  {
+   "symbol": "MDLZ",
+   "cik": 1103982
+  },
+  {
+   "symbol": "ADC",
+   "cik": 917251
+  },
+  {
+   "symbol": "TXT",
+   "cik": 217346
+  },
+  {
+   "symbol": "AKAM",
+   "cik": 1086222
+  },
+  {
+   "symbol": "BFAM",
+   "cik": 1437578
+  },
+  {
+   "symbol": "ETSY",
+   "cik": 1370637
+  },
+  {
+   "symbol": "FHN",
+   "cik": 36966
+  },
+  {
+   "symbol": "GWW",
+   "cik": 277135
+  },
+  {
+   "symbol": "CAH",
+   "cik": 721371
+  },
+  {
+   "symbol": "TSN",
+   "cik": 100493
+  },
+  {
+   "symbol": "WDAY",
+   "cik": 1327811
+  },
+  {
+   "symbol": "MTDR",
+   "cik": 1520006
+  },
+  {
+   "symbol": "LMND",
+   "cik": 1691421
+  },
+  {
+   "symbol": "CSX",
+   "cik": 277948
+  },
+  {
+   "symbol": "CAVA",
+   "cik": 1639438
+  },
+  {
+   "symbol": "BBIO",
+   "cik": 1743881
+  },
+  {
+   "symbol": "CVS",
+   "cik": 64803
+  },
+  {
+   "symbol": "ARES",
+   "cik": 1176948
+  },
+  {
+   "symbol": "AVAV",
+   "cik": 1368622
+  },
+  {
+   "symbol": "PHM",
+   "cik": 822416
+  },
+  {
+   "symbol": "LEN",
+   "cik": 920760
+  },
+  {
+   "symbol": "BKNG",
+   "cik": 1075531
+  },
+  {
+   "symbol": "CNH",
+   "cik": 1567094
+  },
+  {
+   "symbol": "CASY",
+   "cik": 726958
+  },
+  {
+   "symbol": "RMD",
+   "cik": 943819
+  },
+  {
+   "symbol": "EFX",
+   "cik": 33185
+  },
+  {
+   "symbol": "WMS",
+   "cik": 1604028
+  },
+  {
+   "symbol": "CPB",
+   "cik": 16732
+  },
+  {
+   "symbol": "MTCH",
+   "cik": 891103
+  },
+  {
+   "symbol": "MAA",
+   "cik": 912595
+  },
+  {
+   "symbol": "COMP",
+   "cik": 1563190
+  },
+  {
+   "symbol": "KRC",
+   "cik": 1025996
+  },
+  {
+   "symbol": "CDE",
+   "cik": 215466
+  },
+  {
+   "symbol": "COHR",
+   "cik": 820318
+  },
+  {
+   "symbol": "COST",
+   "cik": 909832
+  },
+  {
+   "symbol": "GRMN",
+   "cik": 1121788
+  },
+  {
+   "symbol": "AUR",
+   "cik": 1828108
+  },
+  {
+   "symbol": "TRGP",
+   "cik": 1389170
+  },
+  {
+   "symbol": "CCI",
+   "cik": 1051470
+  },
+  {
+   "symbol": "ADSK",
+   "cik": 769397
+  },
+  {
+   "symbol": "DD",
+   "cik": 1666700
+  },
+  {
+   "symbol": "HESM",
+   "cik": 1789832
+  },
+  {
+   "symbol": "ALL",
+   "cik": 899051
+  },
+  {
+   "symbol": "VICI",
+   "cik": 1705696
+  },
+  {
+   "symbol": "MUR",
+   "cik": 717423
+  },
+  {
+   "symbol": "BALL",
+   "cik": 9389
+  },
+  {
+   "symbol": "PPL",
+   "cik": 922224
+  },
+  {
+   "symbol": "AEE",
+   "cik": 1002910
+  },
+  {
+   "symbol": "FAF",
+   "cik": 1472787
+  },
+  {
+   "symbol": "FOUR",
+   "cik": 1794669
+  },
+  {
+   "symbol": "VTR",
+   "cik": 740260
+  },
+  {
+   "symbol": "ORCL",
+   "cik": 1341439
+  },
+  {
+   "symbol": "LMT",
+   "cik": 936468
+  },
+  {
+   "symbol": "MLGO",
+   "cik": 1800392
+  },
+  {
+   "symbol": "AMAT",
+   "cik": 6951
+  },
+  {
+   "symbol": "SERV",
+   "cik": 1832483
+  },
+  {
+   "symbol": "ATR",
+   "cik": 896622
+  },
+  {
+   "symbol": "CAKE",
+   "cik": 887596
+  },
+  {
+   "symbol": "QXO",
+   "cik": 1236275
+  },
+  {
+   "symbol": "NFLX",
+   "cik": 1065280
+  },
+  {
+   "symbol": "MUSA",
+   "cik": 1573516
+  },
+  {
+   "symbol": "MCD",
+   "cik": 63908
+  },
+  {
+   "symbol": "PRMB",
+   "cik": 2042694
+  },
+  {
+   "symbol": "NDAQ",
+   "cik": 1120193
+  },
+  {
+   "symbol": "EME",
+   "cik": 105634
+  },
+  {
+   "symbol": "DKNG",
+   "cik": 1883685
+  },
+  {
+   "symbol": "NTRS",
+   "cik": 73124
+  },
+  {
+   "symbol": "STLD",
+   "cik": 1022671
+  },
+  {
+   "symbol": "SEI",
+   "cik": 1697500
+  },
+  {
+   "symbol": "AJG",
+   "cik": 354190
+  },
+  {
+   "symbol": "LSCC",
+   "cik": 855658
+  },
+  {
+   "symbol": "BOX",
+   "cik": 1372612
+  },
+  {
+   "symbol": "GH",
+   "cik": 1576280
+  },
+  {
+   "symbol": "GEO",
+   "cik": 923796
+  },
+  {
+   "symbol": "CCK",
+   "cik": 1219601
+  },
+  {
+   "symbol": "KSS",
+   "cik": 885639
+  },
+  {
+   "symbol": "HIMS",
+   "cik": 1773751
+  },
+  {
+   "symbol": "XYZ",
+   "cik": 1512673
+  },
+  {
+   "symbol": "CBOE",
+   "cik": 1374310
+  },
+  {
+   "symbol": "TLN",
+   "cik": 1622536
+  },
+  {
+   "symbol": "ELF",
+   "cik": 1600033
+  },
+  {
+   "symbol": "SHAK",
+   "cik": 1620533
+  },
+  {
+   "symbol": "NBIX",
+   "cik": 914475
+  },
+  {
+   "symbol": "WYNN",
+   "cik": 1174922
+  },
+  {
+   "symbol": "EXE",
+   "cik": 895126
+  },
+  {
+   "symbol": "DHR",
+   "cik": 313616
+  },
+  {
+   "symbol": "AVGO",
+   "cik": 1730168
+  },
+  {
+   "symbol": "LYB",
+   "cik": 1489393
+  },
+  {
+   "symbol": "RTX",
+   "cik": 101829
+  },
+  {
+   "symbol": "CI",
+   "cik": 1739940
+  },
+  {
+   "symbol": "STRL",
+   "cik": 874238
+  },
+  {
+   "symbol": "JKHY",
+   "cik": 779152
+  },
+  {
+   "symbol": "FMC",
+   "cik": 37785
+  },
+  {
+   "symbol": "RDDT",
+   "cik": 1713445
+  },
+  {
+   "symbol": "CNX",
+   "cik": 1070412
+  },
+  {
+   "symbol": "FSS",
+   "cik": 277509
+  },
+  {
+   "symbol": "NEE",
+   "cik": 753308
+  },
+  {
+   "symbol": "AZO",
+   "cik": 866787
+  },
+  {
+   "symbol": "HD",
+   "cik": 354950
+  },
+  {
+   "symbol": "INTU",
+   "cik": 896878
+  },
+  {
+   "symbol": "SYM",
+   "cik": 1837240
+  },
+  {
+   "symbol": "GM",
+   "cik": 1467858
+  },
+  {
+   "symbol": "ADBE",
+   "cik": 796343
+  },
+  {
+   "symbol": "SOC",
+   "cik": 1831481
+  },
+  {
+   "symbol": "TJX",
+   "cik": 109198
+  },
+  {
+   "symbol": "SOUN",
+   "cik": 1840856
+  },
+  {
+   "symbol": "UGI",
+   "cik": 884614
+  },
+  {
+   "symbol": "PLNT",
+   "cik": 1637207
+  },
+  {
+   "symbol": "CVLT",
+   "cik": 1169561
+  },
+  {
+   "symbol": "SUI",
+   "cik": 912593
+  },
+  {
+   "symbol": "PLTR",
+   "cik": 1321655
+  },
+  {
+   "symbol": "D",
+   "cik": 715957
+  },
+  {
+   "symbol": "TPR",
+   "cik": 1116132
+  },
+  {
+   "symbol": "EQT",
+   "cik": 33213
+  },
+  {
+   "symbol": "COR",
+   "cik": 1140859
+  },
+  {
+   "symbol": "GWRE",
+   "cik": 1528396
+  },
+  {
+   "symbol": "CPT",
+   "cik": 906345
+  },
+  {
+   "symbol": "APD",
+   "cik": 2969
+  },
+  {
+   "symbol": "CYTK",
+   "cik": 1061983
+  },
+  {
+   "symbol": "ENPH",
+   "cik": 1463101
+  },
+  {
+   "symbol": "SW",
+   "cik": 2005951
+  },
+  {
+   "symbol": "SBUX",
+   "cik": 829224
+  },
+  {
+   "symbol": "QURE",
+   "cik": 1590560
+  },
+  {
+   "symbol": "HAS",
+   "cik": 46080
+  },
+  {
+   "symbol": "WMB",
+   "cik": 107263
+  },
+  {
+   "symbol": "WMT",
+   "cik": 104169
+  },
+  {
+   "symbol": "PM",
+   "cik": 1413329
+  },
+  {
+   "symbol": "RS",
+   "cik": 861884
+  },
+  {
+   "symbol": "DLTR",
+   "cik": 935703
+  },
+  {
+   "symbol": "TSCO",
+   "cik": 916365
+  },
+  {
+   "symbol": "FCX",
+   "cik": 831259
+  },
+  {
+   "symbol": "APP",
+   "cik": 1751008
+  },
+  {
+   "symbol": "EHC",
+   "cik": 785161
+  },
+  {
+   "symbol": "APO",
+   "cik": 1858681
+  },
+  {
+   "symbol": "FND",
+   "cik": 1507079
+  },
+  {
+   "symbol": "OKTA",
+   "cik": 1660134
+  },
+  {
+   "symbol": "MKC",
+   "cik": 63754
+  },
+  {
+   "symbol": "JBTM",
+   "cik": 1433660
+  },
+  {
+   "symbol": "MSFT",
+   "cik": 789019
+  },
+  {
+   "symbol": "MET",
+   "cik": 1099219
+  },
+  {
+   "symbol": "GOOGL",
+   "cik": 1652044
+  },
+  {
+   "symbol": "PENN",
+   "cik": 921738
+  },
+  {
+   "symbol": "INSM",
+   "cik": 1104506
+  },
+  {
+   "symbol": "PG",
+   "cik": 80424
+  },
+  {
+   "symbol": "EPD",
+   "cik": 1061219
+  },
+  {
+   "symbol": "WOLF",
+   "cik": 895419
+  },
+  {
+   "symbol": "YETI",
+   "cik": 1670592
+  },
+  {
+   "symbol": "VNO",
+   "cik": 899689
+  },
+  {
+   "symbol": "VSAT",
+   "cik": 797721
+  },
+  {
+   "symbol": "PNW",
+   "cik": 764622
+  },
+  {
+   "symbol": "TTEK",
+   "cik": 831641
+  },
+  {
+   "symbol": "NYT",
+   "cik": 71691
+  },
+  {
+   "symbol": "SNDK",
+   "cik": 2023554
+  },
+  {
+   "symbol": "PINS",
+   "cik": 1506293
+  },
+  {
+   "symbol": "ALB",
+   "cik": 915913
+  },
+  {
+   "symbol": "WCC",
+   "cik": 929008
+  },
+  {
+   "symbol": "CORT",
+   "cik": 1088856
+  },
+  {
+   "symbol": "NXT",
+   "cik": 1852131
+  },
+  {
+   "symbol": "MPWR",
+   "cik": 1280452
+  },
+  {
+   "symbol": "OPEN",
+   "cik": 1801169
+  },
+  {
+   "symbol": "COO",
+   "cik": 711404
+  },
+  {
+   "symbol": "VST",
+   "cik": 1692819
+  },
+  {
+   "symbol": "AIT",
+   "cik": 109563
+  },
+  {
+   "symbol": "NKE",
+   "cik": 320187
+  },
+  {
+   "symbol": "COKE",
+   "cik": 317540
+  },
+  {
+   "symbol": "RCL",
+   "cik": 884887
+  },
+  {
+   "symbol": "ETN",
+   "cik": 1551182
+  },
+  {
+   "symbol": "JEF",
+   "cik": 96223
+  },
+  {
+   "symbol": "RJF",
+   "cik": 720005
+  },
+  {
+   "symbol": "BBWI",
+   "cik": 701985
+  },
+  {
+   "symbol": "TXNM",
+   "cik": 1108426
+  },
+  {
+   "symbol": "WEC",
+   "cik": 783325
+  },
+  {
+   "symbol": "ICE",
+   "cik": 1571949
+  },
+  {
+   "symbol": "TMUS",
+   "cik": 1283699
+  },
+  {
+   "symbol": "G",
+   "cik": 1398659
+  },
+  {
+   "symbol": "CRBG",
+   "cik": 1889539
+  },
+  {
+   "symbol": "MGNI",
+   "cik": 1595974
+  },
+  {
+   "symbol": "AXTA",
+   "cik": 1616862
+  },
+  {
+   "symbol": "UUUU",
+   "cik": 1385849
+  },
+  {
+   "symbol": "KDP",
+   "cik": 1418135
+  },
+  {
+   "symbol": "AVTR",
+   "cik": 1722482
+  },
+  {
+   "symbol": "BTSG",
+   "cik": 1865782
+  },
+  {
+   "symbol": "TRMB",
+   "cik": 864749
+  },
+  {
+   "symbol": "SMCI",
+   "cik": 1375365
+  },
+  {
+   "symbol": "PFG",
+   "cik": 1126328
+  },
+  {
+   "symbol": "BIO",
+   "cik": 12208
+  },
+  {
+   "symbol": "ZION",
+   "cik": 109380
+  },
+  {
+   "symbol": "ADI",
+   "cik": 6281
+  },
+  {
+   "symbol": "TGTX",
+   "cik": 1001316
+  },
+  {
+   "symbol": "BIIB",
+   "cik": 875045
+  },
+  {
+   "symbol": "RH",
+   "cik": 1528849
+  },
+  {
+   "symbol": "MTD",
+   "cik": 1037646
+  },
+  {
+   "symbol": "CGNX",
+   "cik": 851205
+  },
+  {
+   "symbol": "CMS",
+   "cik": 811156
+  },
+  {
+   "symbol": "NVT",
+   "cik": 1720635
+  },
+  {
+   "symbol": "QTWO",
+   "cik": 1410384
+  },
+  {
+   "symbol": "AEO",
+   "cik": 919012
+  },
+  {
+   "symbol": "IBKR",
+   "cik": 1381197
+  },
+  {
+   "symbol": "AIG",
+   "cik": 5272
+  },
+  {
+   "symbol": "ESS",
+   "cik": 920522
+  },
+  {
+   "symbol": "LNC",
+   "cik": 59558
+  },
+  {
+   "symbol": "WST",
+   "cik": 105770
+  },
+  {
+   "symbol": "RKT",
+   "cik": 1805284
+  },
+  {
+   "symbol": "CW",
+   "cik": 26324
+  },
+  {
+   "symbol": "UNH",
+   "cik": 731766
+  },
+  {
+   "symbol": "EQIX",
+   "cik": 1101239
+  },
+  {
+   "symbol": "TGT",
+   "cik": 27419
+  },
+  {
+   "symbol": "LEA",
+   "cik": 842162
+  },
+  {
+   "symbol": "APLD",
+   "cik": 1144879
+  },
+  {
+   "symbol": "NVTS",
+   "cik": 1821769
+  },
+  {
+   "symbol": "FLG",
+   "cik": 910073
+  },
+  {
+   "symbol": "LPX",
+   "cik": 60519
+  },
+  {
+   "symbol": "ONDS",
+   "cik": 1646188
+  },
+  {
+   "symbol": "CAR",
+   "cik": 723612
+  },
+  {
+   "symbol": "FBIN",
+   "cik": 1519751
+  },
+  {
+   "symbol": "DOV",
+   "cik": 29905
+  },
+  {
+   "symbol": "PCAR",
+   "cik": 75362
+  },
+  {
+   "symbol": "ORLY",
+   "cik": 898173
+  },
+  {
+   "symbol": "AME",
+   "cik": 1037868
+  },
+  {
+   "symbol": "RGA",
+   "cik": 898174
+  },
+  {
+   "symbol": "AEP",
+   "cik": 4904
+  },
+  {
+   "symbol": "GKOS",
+   "cik": 1192448
+  },
+  {
+   "symbol": "CARR",
+   "cik": 1783180
+  },
+  {
+   "symbol": "IVZ",
+   "cik": 914208
+  },
+  {
+   "symbol": "JNJ",
+   "cik": 200406
+  },
+  {
+   "symbol": "KBR",
+   "cik": 1357615
+  },
+  {
+   "symbol": "RF",
+   "cik": 1281761
+  },
+  {
+   "symbol": "LPLA",
+   "cik": 1397911
+  },
+  {
+   "symbol": "MBLY",
+   "cik": 1910139
+  },
+  {
+   "symbol": "FCNCA",
+   "cik": 798941
+  },
+  {
+   "symbol": "GLW",
+   "cik": 24741
+  },
+  {
+   "symbol": "TROW",
+   "cik": 1113169
+  },
+  {
+   "symbol": "BE",
+   "cik": 1664703
+  },
+  {
+   "symbol": "TPL",
+   "cik": 1811074
+  },
+  {
+   "symbol": "PSIX",
+   "cik": 1137091
+  },
+  {
+   "symbol": "BURL",
+   "cik": 1579298
+  },
+  {
+   "symbol": "SPG",
+   "cik": 1063761
+  },
+  {
+   "symbol": "URI",
+   "cik": 1067701
+  }
+ ],
+ "walk": [
+  {
+   "symbol": "SMR",
+   "cik": 1822966,
+   "order_key": "0011bfcb4b34e7bd2a4138b44e52ccee31b51480b0ed2937100e3855fab8fe03",
+   "annual_revenue_values_before_cutoff": 5,
+   "sic": "3443",
+   "sic_description": "Fabricated Plate Work (Boiler Shops)",
+   "daily_bars_to_decision": 900,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0,
+    "on": "2025-09-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_date": 36.0,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SMR",
+  "cik": 1822966
+ },
+ "made": "2026-12-05T16:19:38+00:00"
+}
