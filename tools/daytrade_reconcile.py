@@ -33,14 +33,40 @@ def fills(call, after):
         token = page[-1]["id"]
 
 
-def round_trips(fs):
-    """FIFO per symbol. Returns closed round trips and the open lots."""
+def orders(call, after):
+    """Every order since `after` with its bracket legs; returns {order id: parent order id} for the legs."""
+    parent, seen, frm = {}, set(), f"{after}T00:00:00Z"
+    while True:
+        page = call("GET", f"/v2/orders?status=all&nested=true&direction=asc&limit=500&after={frm}") or []
+        new = [o for o in page if o["id"] not in seen]
+        for o in new:
+            seen.add(o["id"])
+            for leg in o.get("legs") or []:
+                parent[leg["id"]] = o["id"]
+        if len(page) < 500 or not new:
+            return parent
+        frm = page[-1]["submitted_at"]
+
+
+def round_trips(fs, parent=None):
+    """Per symbol, an exit fill closes the lot opened by its own bracket order when it is one of that order's legs
+    (stop or target); any other exit (the 15:55 close-out, a manual close) closes the oldest lot first.
+    Returns closed round trips and the open lots."""
+    parent = parent or {}
     lots = defaultdict(deque)            # symbol -> deque of [qty (+long / -short), price, time, order_id]
     trips = []
     for f in sorted(fs, key=lambda x: (x["transaction_time"], x["id"])):
         s, q, px = f["symbol"], float(f["qty"]), float(f["price"])
         sq = q if f["side"] == "buy" else -q
         book = lots[s]
+        own = parent.get(f.get("order_id"))
+        if own and book:                 # a bracket leg: its own entry lot first
+            k = next((i for i, l in enumerate(book) if l[3] == own and (l[0] > 0) != (sq > 0)), None)
+            if k:
+                book.rotate(-k)
+                lot = book.popleft()
+                book.rotate(k)
+                book.appendleft(lot)
         while sq and book and (book[0][0] > 0) != (sq > 0):
             lot = book[0]
             m = min(abs(sq), abs(lot[0]))
@@ -103,7 +129,12 @@ def run(call):
     st = json.loads(STATE.read_text())
     start = st.get("start") or "2026-11-17"
     fs = fills(call, start)
-    trips, open_lots = round_trips(fs)
+    try:
+        parent = orders(call, start)
+    except Exception as e:  # noqa: BLE001 - without the order links fall back to first-in-first-out
+        print("orders not read:", str(e)[:120])
+        parent = {}
+    trips, open_lots = round_trips(fs, parent)
     trades = group(trips)
     rows, ghost = compare(trades, st["trades"])
     acct = call("GET", "/v2/account")
@@ -111,7 +142,9 @@ def run(call):
     s0 = float(st.get("start_equity") or 100000.0)
     broker_pnl = round(sum(t["pnl"] for t in trades), 2)
     ledger_pnl = round(sum(t["pnl"] for t in st["trades"]), 2)
-    res = {"generated_from": f"{len(fs)} fills since {start}", "start_equity": s0, "equity_now": equity,
+    res = {"generated_from": f"{len(fs)} fills since {start}", "bracket_legs_linked": len(parent),
+           "matching": "an exit that is a leg of a bracket order closes that order's own entry; other exits first in, first out",
+           "start_equity": s0, "equity_now": equity,
            "account_change": round(equity - s0, 2), "broker_round_trip_pnl": broker_pnl, "ledger_pnl": ledger_pnl,
            "ledger_minus_broker": round(ledger_pnl - broker_pnl, 2),
            "account_minus_round_trips": round(equity - s0 - broker_pnl, 2),
@@ -140,6 +173,12 @@ def selftest():
     trips, open_lots = round_trips(fs)
     tr = group(trips)
     assert [round(t["pnl"], 2) for t in tr] == [35.1, 162.81, 40.0, -60.0], tr
+    fs2 = fs[:2] + [{"id": "3a", "symbol": "SPY", "side": "buy", "qty": "27", "price": "727.64", "transaction_time": "2026-11-19T15:36:00Z", "order_id": "b-tp"},
+                    {"id": "3b", "symbol": "SPY", "side": "buy", "qty": "27", "price": "717.21", "transaction_time": "2026-11-19T20:55:00Z", "order_id": "flat"}]
+    tr2 = group(round_trips(fs2, {"b-tp": "b"})[0])
+    assert [(t["entry"], t["exit"], round(t["pnl"], 2)) for t in tr2] == [(728.94, 717.21, 316.71), (733.67, 727.64, 162.81)], tr2
+    tr3 = group(round_trips(fs2)[0])                                  # without the links: oldest lot first
+    assert [round(t["pnl"], 2) for t in tr3] == [35.1, 444.42], tr3
     assert not open_lots
     ledger = [{"date": "2026-11-18", "symbol": "SPY", "side": "SHORT", "qty": 27, "pnl": 35.1},
               {"date": "2026-11-19", "symbol": "SPY", "side": "SHORT", "qty": 27, "pnl": 162.81}]
