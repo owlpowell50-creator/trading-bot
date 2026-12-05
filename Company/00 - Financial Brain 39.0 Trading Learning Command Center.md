@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - financial-brain-39
   - learning
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 516 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 518 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -20,8 +20,8 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (CORE) | 2026-11-12 | -8.05% broker equity on 2026-12-04; -2.30% counting fund payouts the paper account never credited | -8.3% (broker, to 2026-12-04) | S&P 500 -3.89% to 2026-12-04 |
-| Day trader | 2026-11-17 | 21 closed trades, -$1,983, average -0.12R (95% range -0.71 to +0.46) | -3.2% | 52% winners |
+| Long-term (cash paper policy; CORE as shadow) | 2026-11-12 | **-2.30% counting the fund payouts the paper account never credited**; broker equity -8.05% on 2026-12-04 | -7.0% counting payouts; -8.3% broker (to 2026-12-04) | S&P 500 -3.89% to 2026-12-04 (price index) |
+| Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.65 to +0.60) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers
 
@@ -99,7 +99,7 @@ Improvements proposed: 3 · validated on paper: 2 · tested out of sample: 5 · 
 | high vol / down / range / rates flat / calm | 8 | -0.73 | too few |
 | high vol / down / strong trend / rates flat / stress | 2 | -1.21 | too few |
 | high vol / up / range / rates flat / calm | 9 | +0.71 | too few |
-| high vol / up / range / rates rising / calm | 2 | -0.35 | too few |
+| high vol / up / range / rates rising / calm | 2 | +0.63 | too few |
 
 Groups below 20 trades show no verdict. The regime classification is described in `bot/learn/regime.py`.
 
@@ -108,7 +108,7 @@ Groups below 20 trades show no verdict. The regime classification is described i
 | Version | Trades | Average R | Winners | Enough to judge |
 |---|---|---|---|---|
 | orb-pair@v1 | 5 | -0.164 | 60% | no (needs 20) |
-| orb@v0 | 14 | -0.181 | 50% | no (needs 20) |
+| orb@v0 | 14 | -0.040 | 50% | no (needs 20) |
 | skill-pack@v1 | 2 | +0.400 | 50% | no (needs 20) |
 
 ## Other cuts (counts only until a group reaches 20 trades)
@@ -117,11 +117,11 @@ Groups below 20 trades show no verdict. The regime classification is described i
 |---|---|---|---|---|
 | symbol | COST | 1 | -1.18 | 0% |
 | symbol | QQQ | 10 | -0.10 | 50% |
-| symbol | SPY | 9 | -0.26 | 56% |
+| symbol | SPY | 9 | -0.04 | 56% |
 | symbol | V | 1 | +1.98 | 100% |
 | side | LONG | 11 | -0.42 | 36% |
-| side | SHORT | 10 | +0.21 | 70% |
-| entry hour (UTC) | 14:00 | 7 | -0.42 | 57% |
+| side | SHORT | 10 | +0.41 | 70% |
+| entry hour (UTC) | 14:00 | 7 | -0.14 | 57% |
 | entry hour (UTC) | 15:00 | 13 | +0.10 | 54% |
 | entry hour (UTC) | 16:00 | 1 | -0.96 | 0% |
 

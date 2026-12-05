@@ -35,14 +35,26 @@
    "qty": 27.0,
    "entry": 728.94,
    "entry_time": "14:50",
-   "exit": 727.64,
-   "exit_time": "15:36",
-   "pnl": 35.1,
-   "r": 0.25,
+   "exit": 717.2085,
+   "exit_time": "20:55",
+   "pnl": 316.75,
+   "r": 2.22,
    "risk": 143.0,
    "strategy": "ORB",
    "exit_date": "2026-11-19",
-   "carried": true
+   "carried": true,
+   "how": "closed at the 15:55 close-out the next day",
+   "corrected": {
+    "on": "2026-12-05",
+    "was": {
+     "exit": 727.64,
+     "exit_time": "15:36",
+     "pnl": 35.1,
+     "r": 0.25
+    },
+    "why": "ledger error: the position was carried overnight and its exit was matched to the 15:36 fill of the 19 Nov trade's own bracket leg (727.64), which the 19 Nov trade also counted; the broker's fills show this short was closed by the 15:55 close-out on 19 Nov at 717.2085. Ledger total -1,982.52 -> -1,700.87, now equal to the broker's 121 fills",
+    "source": "tools/daytrade_reconcile.py (Day trader fill check, 5 Dec 2026)"
+   }
   },
   {
    "date": "2026-11-18",

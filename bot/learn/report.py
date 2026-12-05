@@ -43,7 +43,20 @@ def _load_state(name, default=None):
 
 
 def reviews(J: Log) -> list:
-    return [r["data"] for r in J.load() if r["kind"] == "review"]
+    """Every post-trade review with its amendments applied (corrections never edit the original record)."""
+    recs = J.load()
+    fixes = {}
+    for r in recs:
+        if r["kind"] == "amendment" and r.get("ref"):
+            fixes.setdefault(r["ref"], []).append(r["data"]["changes"])
+    out = []
+    for r in recs:
+        if r["kind"] == "review":
+            d = json.loads(json.dumps(r["data"]))
+            for ch in fixes.get(r["id"], []):
+                d.update(ch)
+            out.append(d)
+    return out
 
 
 def group_stats(rows: list, key) -> list:
@@ -196,6 +209,16 @@ def strategy_note(v: dict, evals: list | None = None) -> str:
     return "\n".join(L_)
 
 
+def _lt_label() -> str:
+    """CORE while the long-term bot trades its rule; the paper policy once the owner switched it to cash."""
+    try:
+        from .. import strategy_config as SC
+        c = SC.get("long-term")
+        return "cash paper policy; CORE as shadow" if c.get("mode") == "cash" else "CORE"
+    except Exception:  # noqa: BLE001
+        return "CORE"
+
+
 def command_center(J, L, V, C, H, sc, queue, fc, opp, regimes, verify) -> str:
     rv = sorted(reviews(J), key=lambda r: r["trade"])
     les = fold_lessons(L)
@@ -222,12 +245,15 @@ def command_center(J, L, V, C, H, sc, queue, fc, opp, regimes, verify) -> str:
            f"> {perf['note']}. Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.", "",
            "## The two bots", "",
            "| Bot | Since | Result | Worst fall | Notes |", "|---|---|---|---|---|",
-           f"| Long-term (CORE) | {lt.get('since', '2026-11-12')} | " +
-           (f"{last['equity'] / 100000 - 1:+.2%} broker equity on {last['date']}" if last.get("equity") else "—") +
-           (f"; {last['equity_with_distributions'] / 100000 - 1:+.2%} counting fund payouts the paper account never credited"
-            if last.get("equity_with_distributions") else "") +
-           f" | {(lt.get('worst_fall') or 0):.1%} (broker, to {lt.get('as_of', '—')}) | S&P 500 "
-           f"{(lt.get('benchmarks') or {}).get('S&P 500', 0):+.2%} to {lt.get('as_of', '—')} |",
+           f"| Long-term ({_lt_label()}) | {lt.get('since', '2026-11-12')} | " +
+           ((f"**{last['equity_with_distributions'] / 100000 - 1:+.2%} counting the fund payouts the paper account never "
+             f"credited**; broker equity {last['equity'] / 100000 - 1:+.2%} on {last['date']}")
+            if last.get("equity_with_distributions") else
+            (f"{last['equity'] / 100000 - 1:+.2%} broker equity on {last['date']}" if last.get("equity") else "—")) +
+           (f" | {lt['worst_fall_with_payouts']:.1%} counting payouts; {(lt.get('worst_fall') or 0):.1%} broker (to {lt.get('as_of', '—')})"
+            if lt.get("worst_fall_with_payouts") is not None else
+            f" | {(lt.get('worst_fall') or 0):.1%} (broker, to {lt.get('as_of', '—')})") +
+           f" | S&P 500 {(lt.get('benchmarks') or {}).get('S&P 500', 0):+.2%} to {lt.get('as_of', '—')} (price index) |",
            f"| Day trader | 2026-11-17 | {perf['day_trades']} closed trades, {_usd(perf['pnl_usd'])}, average "
            f"{perf['avg_r'] if perf['avg_r'] is not None else 0:+.2f}R (95% range {_fmt_ci([r['r'] for r in rv if r.get('r') is not None])}) "
            f"| {dt_dd:.1%} | {perf['win_rate'] or 0:.0%} winners |", "",

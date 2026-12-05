@@ -17,19 +17,24 @@ tags:
 
 > [!info] 🤖 Bot is ACTIVE — last run 2026-12-04 at 16:05: **HOLD**
 > No rebalance due (signal of 2026-11-30 already acted on).
-> Next scheduled rebalance: **2027-01-01** (first trading day of the month). Every other weekday it checks prices and risk, and writes a journal.
+> Next run (the first weekday run after the owner's 4 Dec decision, **7 Dec 2026**): moves everything into the T-bill fund (SGOV) under the cash paper policy. After that it holds T-bills; the rotation keeps running as a shadow portfolio without orders ([[00 - Financial Brain 40.0 Strategy Optimization]]).
 
-**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `CORE` · **Data through:** 2026-12-04
+**Mode:** `alpaca-paper` · **Region:** `us` · **Paper policy:** cash (T-bill fund), owner's rule since 4 Dec 2026 · **Rotation (CORE):** shadow, no orders · **Data through:** 2026-12-04
 
 ## Account
 
 | | |
 |---|---|
-| Equity | 91,951 |
+| Equity (broker) | 91,951 |
+| Fund payouts the paper broker never credited | +5,747 (`state/distributions.json`) |
+| **Equity counting them** | **97,698** |
 | Started with | 100,000 |
-| Return since start | -8.0% |
-| Peak | 99,989 |
-| Drawdown | -8.0% (halt at -25%) |
+| **Return since start** | **-2.3% counting payouts** · broker figure -8.0% |
+| Peak (counting payouts) | 99,989 |
+| Drawdown | -2.3% counting payouts · broker -8.0% (the halt at -25% uses the broker figure) |
+
+> [!info] Why two figures
+> Alpaca's paper accounts do not pay fund dividends: a fund's price drops on its ex-date but the cash never arrives. A real account would get it, so the figure counting payouts is the fair score. Risk limits keep the broker's own, lower figure ([[L-003]]).
 
 ## Holdings now
 
@@ -70,7 +75,9 @@ xychart-beta
     x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04"]
     y-axis "Value" 90902 --> 100815
     line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 91728.1, 91951.0]
+    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 97475.0, 97697.9]
 ```
+*Lines: first = **Equity** · second = **Counting payouts***
 
 ## Notes
 

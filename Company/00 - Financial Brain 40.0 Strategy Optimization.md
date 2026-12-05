@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - financial-brain-40
   - strategy
@@ -23,7 +23,7 @@ Paper money only. This page answers one question for each bot: is its strategy t
 | Why | Financial Brain 40.0: no day-trading candidate met the pre-registered standard (FB40-PROTOCOL). Best out-of-sample deflated Sharpe 0.26 against the 0.95 bar; the live ORB pair rule failed the independent risk review (3 of 11 checks) and its walk-forward family track loses at double costs; the skill pack core loses on history. The ORB pair and the skill pack continue every session as experimental shadow trials (decisions journaled, no orders). |
 | Risk limits | unchanged: kill switch 2% day / 8% drawdown / 1% per order (bot/killswitch.py), $500 a trade, $5,000 a day, combined limit 10% below both bots' peak, flat by 15:55, fresh-data rule, owner's off switch |
 | Research status | 21 tracks compared on 2017-2026 (5-minute kernels, 29 trials for the luck adjustment); eligible: none |
-| Paper record (orders actually filled) | 21 closed trades since 17 Nov 2026, -$1,983, average -0.12R: too few to judge |
+| Paper record (orders actually filled) | 21 closed trades since 17 Nov 2026, -$1,701, average -0.03R: too few to judge |
 | Experimental (shadow) record since 7 Dec 2026 | none yet |
 
 ### Validation evidence (walk-forward 2017-2026, same data and costs for every candidate)

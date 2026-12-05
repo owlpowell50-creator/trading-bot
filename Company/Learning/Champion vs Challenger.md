@@ -2,7 +2,7 @@
 type: evaluation
 categories:
   - "[[Research]]"
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - financial-brain-39
   - learning
@@ -25,6 +25,7 @@ Acceptance criteria are written to `state/learn/challengers.jsonl` before each c
 |---|---|---|---|
 | daytrade_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader ORB | 4 (reused: no longer independent) |
 | daytrade_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader (any kernel) | 3 (reused: no longer independent) |
+| statarb_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader (pairs) | 1 |
 
 ## Independent risk review: orb-pair@v1
 

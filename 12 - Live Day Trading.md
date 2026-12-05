@@ -16,19 +16,21 @@ tags:
 
 # 12 - Live Day Trading
 
-> [!success] Real orders in a separate Alpaca paper account
-> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open).
+> [!warning] No orders since the owner's cash / no-trade paper policy (Financial Brain 40.0, decided 4 Dec 2026, first session 7 Dec)
+> No strategy met the activation standard written before the tests, so the account places no new trades. The ORB pair and the skill pack keep running every session as **experiments**: each would-be trade is logged and later scored on real prices, never sent ([[00 - Financial Brain 40.0 Strategy Optimization]]). Until 4 Dec both traded here with real bracket orders in a separate Alpaca paper account (practice money): $500 risk a trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day, flat by 15:55 New York.
 
-**Entry rule (since 27 Nov 2026):** trade only when SPY **and** QQQ have both broken out of their 09:30-09:45 range the same way, and only in the direction of each one's 20-day trend. Target: 3x the opening range (stop: the far side of it). Over 2016-2026 this beat the original rule in both halves of the history - see [[17 - Day Trader Research]].
+**Entry rule (since 27 Nov 2026):** trade only when SPY **and** QQQ have both broken out of their 09:30-09:45 range the same way, and only in the direction of each one's 20-day trend. Target: 3x the opening range (stop: the far side of it). It was picked as the best of 57 variants on 2016-2026, so that history flatters it: allowing for the search it is worth about +0.027R a trade, its 2016-2020 half was flat, and Financial Brain 40.0's independent risk review failed it on 3 of 11 checks ([[19 - Scoreboard]], [[Strategy Audit (Financial Brain 40.0)]]).
 
 ## Account
 
 | | |
 |---|---|
 | Started | 2026-11-17 with $100,000.00 |
-| **Equity** | **$98,285.27** (-1.71%) |
-| Trades | 21 (11 winners) |
-| Average R | -0.12 |
+| **Equity** | **$98,285.27** (-1.71%, -1,714.73) |
+| Trades | 21 (11 winners), -1,700.87 in the ledger below |
+| Average R | -0.03 |
+| Checked against the broker | the ledger equals the broker's 121 fills since 2026-11-17 (`tools/daytrade_reconcile.py`); the account is -13.86 away from the closed trades: charges, not trades |
+| Corrected | 2026-11-18 SPY short: exit 727.64 -> 717.21, P&L +35.10 -> +316.75 (fixed 2026-12-05: the exit fill had been matched to another trade) |
 
 ## One-month trial
 
@@ -52,15 +54,15 @@ tags:
 | 2026-11-25 | ORB | QQQ | LONG | 25 | 617.73 (15:00) | 632.00 (18:46) | +356.69 | +1.48 |
 | 2026-11-25 | ORB | SPY | LONG | 66 | 703.19 (15:00) | 714.55 (18:20) | +750.21 | +1.50 |
 | 2026-11-24 | ORB | QQQ | LONG | 39 | 642.39 (15:00) | 635.73 (15:25) | -259.60 | -1.04 |
-| 2026-11-24 | ORB | SPY | LONG | 84 | 718.91 (14:50) | 697.75 (14:42) | -1,777.44 | -3.60 |
-| 2026-11-23 | ORB | QQQ | LONG | 35 | 656.79 (15:25) | 637.36 (14:37) | -680.14 | -1.38 |
-| 2026-11-23 | ORB | SPY | LONG | 39 | 726.68 (15:25) | 713.53 (14:37) | -512.86 | -1.04 |
+| 2026-11-24 | ORB | SPY | LONG | 84 | 718.91 (14:50) | 697.75 (25 Nov 14:42, held overnight) | -1,777.44 | -3.60 |
+| 2026-11-23 | ORB | QQQ | LONG | 35 | 656.79 (15:25) | 637.36 (24 Nov 14:37, held overnight) | -680.14 | -1.38 |
+| 2026-11-23 | ORB | SPY | LONG | 39 | 726.68 (15:25) | 713.53 (24 Nov 14:37, held overnight) | -512.86 | -1.04 |
 | 2026-11-20 | ORB | SPY | LONG | 28 | 715.49 (14:55) | 711.86 (15:19) | -101.50 | -1.03 |
 | 2026-11-20 | ORB | QQQ | LONG | 31 | 640.17 (14:55) | 633.93 (15:18) | -193.36 | -1.07 |
 | 2026-11-19 | ORB | QQQ | SHORT | 29 | 667.58 (15:15) | 661.69 (15:31) | +170.73 | +0.93 |
 | 2026-11-19 | ORB | SPY | SHORT | 27 | 733.67 (15:15) | 727.64 (15:36) | +162.81 | +1.07 |
 | 2026-11-18 | ORB | QQQ | SHORT | 30 | 654.44 (16:40) | 662.01 (17:29) | -226.97 | -0.96 |
-| 2026-11-18 | ORB | SPY | SHORT | 27 | 728.94 (14:50) | 727.64 (15:36) | +35.10 | +0.25 |
+| 2026-11-18 | ORB | SPY | SHORT | 27 | 728.94 (14:50) | 717.21 (19 Nov 20:55, held overnight) | +316.75 | +2.22 |
 | 2026-11-17 | ORB | QQQ | SHORT | 30 | 658.73 (15:10) | 653.93 (15:40) | +144.03 | +1.16 |
 | 2026-11-17 | ORB | SPY | SHORT | 27 | 736.78 (15:10) | 733.39 (15:40) | +91.57 | +1.20 |
 
@@ -68,7 +70,7 @@ tags:
 
 | Strategy | Trades | Winners | P&L $ | Avg R |
 |---|---|---|---|---|
-| ORB | 19 | 10 | -2,236.76 | -0.18 |
+| ORB | 19 | 10 | -1,955.11 | -0.07 |
 | Skill pack | 2 | 1 | +254.24 | +0.40 |
 
 ## Skill pack decisions

@@ -2,7 +2,7 @@
 type: reviews
 categories:
   - "[[Research]]"
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - financial-brain-39
   - learning
@@ -31,7 +31,7 @@ tags:
 | 2026-11-20 | QQQ | orb@v0 | -1.07 | sound decision / bad outcome | non-error: valid thesis, unfavourable outcome |
 | 2026-11-19 | SPY | orb@v0 | +1.07 | sound decision / good outcome | non-error: ordinary randomness |
 | 2026-11-19 | QQQ | orb@v0 | +0.93 | sound decision / good outcome | non-error: ordinary randomness |
-| 2026-11-18 | SPY | orb@v0 | +0.25 | sound decision, flawed execution / good outcome | execution: position carried overnight |
+| 2026-11-18 | SPY | orb@v0 | +2.22 | sound decision, flawed execution / good outcome | execution: position carried overnight |
 | 2026-11-18 | QQQ | orb@v0 | -0.96 | sound decision / bad outcome | non-error: valid thesis, unfavourable outcome |
 | 2026-11-17 | SPY | orb@v0 | +1.20 | sound decision / good outcome | non-error: ordinary randomness |
 | 2026-11-17 | QQQ | orb@v0 | +1.16 | sound decision / good outcome | non-error: ordinary randomness |
