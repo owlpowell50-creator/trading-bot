@@ -359,6 +359,26 @@ def fresh(bar_hm: str, day, now=None, limit=STALE_MIN):
     return age <= limit, age
 
 
+def _risk_of(cid: str) -> float:
+    """The risk a bot order was sized to, from its client order id (...-r500)."""
+    try:
+        return float((cid or "").rsplit("-r", 1)[1])
+    except (IndexError, ValueError):
+        return TRADE_RISK_USD
+
+
+def cro_check(api, order: dict, open_positions=None):
+    """Financial Brain 46.0 risk officer, immediately before an order is sent (bot/cro_gate.py). Fails closed."""
+    from . import cro_gate as G, killswitch as KS, offswitch as OFF, strategy_config as SC
+    try:
+        clock_open = bool(api.call("GET", "/v2/clock").get("is_open"))
+    except Exception:  # noqa: BLE001 - no broker clock: the gate falls back to the NYSE calendar
+        clock_open = None
+    paths = {"config": SC.FILE, "halt": KS.HALT_FILE, "off": OFF.FILE, "kill": STATE.parent / "fb46" / "kill.json"}
+    return G.check({"bot": "day-trader", "mode": "paper", "time": et_now().astimezone(timezone.utc).isoformat(), **order},
+                   STATE.parent, paths, clock_open, open_positions=open_positions)
+
+
 def entries_open(now, day, entries_from=None) -> bool:
     """New trades only before 15:00 New York and, for a job given entries_from, not before that time."""
     return now < at(day, "15:00") and (not entries_from or now >= at(day, entries_from))
@@ -451,6 +471,7 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
         time.sleep(15)
     done = {o["symbol"] for o in todays_orb_orders(api, day)}
     sides = {o["symbol"]: ("buy" if "-L-" in (o.get("client_order_id") or "") else "sell") for o in todays_orb_orders(api, day)}
+    risks = {o["symbol"]: _risk_of(o.get("client_order_id")) for o in todays_orb_orders(api, day)}
     skipped = set()
     waits = {}
     sma = None
@@ -553,12 +574,21 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                             orb_log(day, s, "shadow-enter", "SPY and QQQ broke the same way, with the 20-day trend (experiment: no order)",
                                     orb_evidence(bars, s, sma), p, log=log, would_be_order=body, half_risk=bool(twin))
                         continue
+                    bar_close = (at(day, p["bar"]) + timedelta(minutes=5)).astimezone(timezone.utc).isoformat()
+                    ok_g, why_g, _ = cro_check(api, {"strategy": "orb-pair@v1", "symbol": s, "side": p["side"], "qty": p["qty"],
+                                                     "price": p["ref"], "stop": p["stop"], "equity": eq, "held_qty": 0,
+                                                     "data_as_of": bar_close},
+                                               [{"symbol": x, "side": sd, "risk": risks.get(x, TRADE_RISK_USD)} for x, sd in sides.items()])
+                    if not ok_g:
+                        log(f"{s}: order blocked by the risk officer (FB46 gate) - {why_g}"); skipped.add(s)
+                        orb_log(day, s, "blocked", f"risk officer: {why_g[:200]}", orb_evidence(bars, s, sma), p, log=log)
+                        alert(f"{s} order blocked by the risk officer (FB46 gate) - {why_g[:200]}"); continue
                     try:
                         o = api.call("POST", "/v2/orders", body)
                         log(f"{s}: {'LONG' if p['side'] == 'buy' else 'SHORT'} {p['qty']} - SPY and QQQ both broke the same way by {p['bar']}, with the 20-day trend; price "
                             f"{p['ref']:.2f} (range {p['lo']:.2f}-{p['hi']:.2f}); stop {p['stop']}, target {p['target']}, "
                             f"risk ${p['risk']:.0f} - order {o.get('id', '')[:8]}")
-                        done.add(s); sides[s] = p["side"]; left -= p["risk"]
+                        done.add(s); sides[s] = p["side"]; risks[s] = p["risk"]; left -= p["risk"]
                         orb_log(day, s, "enter", "SPY and QQQ broke the same way, with the 20-day trend",
                                 orb_evidence(bars, s, sma), p, log=log, order_id=o.get("id"), client_order_id=cid,
                                 half_risk=bool(twin))
@@ -572,6 +602,10 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                             ok_c, _, why_c = CR.check("sell", _e)      # combined drawdown only (direction unknown here)
                             return KS.guard(r, _e, start_eq, max(peak, _e)) if ok_c else (False, why_c)
                         skill.guard = _guard
+                        skill.cro = lambda d, _e=eq2: cro_check(api, {
+                            "strategy": "skill-pack@v1", "symbol": d["symbol"], "side": "buy", "qty": d["qty"], "price": d["price"],
+                            "stop": d["stop"], "equity": _e, "held_qty": 0, "data_as_of": d.get("bar_close")},
+                            [{"symbol": x, "side": sd, "risk": risks.get(x, TRADE_RISK_USD)} for x, sd in sides.items()])
                         skill.poll(eq2, et_now(), risk_left(api, start_eq, eq2))
                     except Exception as e:  # noqa: BLE001
                         log(f"skill poll: {e}")

@@ -255,11 +255,15 @@ class AlpacaBroker:
             time.sleep(3)
         return o
 
-    def execute(self, orders: List[dict], date: str) -> List[dict]:
+    def execute(self, orders: List[dict], date: str, gate=None) -> List[dict]:
+        """Send the orders. `gate(order, symbol, body, held_qty, clock_open) -> (ok, why)` is the Financial Brain 46.0
+        risk officer (bot/cro_gate.py), called immediately before each order; a refused order is skipped and listed
+        in self.blocked. run.py always passes it."""
         clock = self.http("GET", "/v2/clock")
         if not clock.get("is_open"):
             raise RuntimeError("US market is closed - Alpaca orders not sent (run during market hours)")
         fills = []
+        self.blocked = []
         for o in orders:                       # sells come first (risk.plan_orders sorts them)
             sym = self.instruments[o["asset"]]["symbol"]
             if o["side"] == "SELL":
@@ -276,8 +280,16 @@ class AlpacaBroker:
                 body = {"symbol": sym, "qty": str(qty), "side": "sell", "type": "market",
                         "time_in_force": "day"}
             else:
+                pos = self.positions().get(sym) if gate is not None else None
+                held_qty = float(pos["qty"]) if pos else 0.0
                 body = {"symbol": sym, "notional": f"{o['value'] * 0.995:.2f}", "side": "buy",
                         "type": "market", "time_in_force": "day"}   # 0.5% buffer for slippage
+            if gate is not None:
+                ok, why = gate(o, sym, body, held_qty, bool(clock.get("is_open")))
+                if not ok:
+                    self.blocked.append({"date": date, "asset": o["asset"], "symbol": sym, "side": o["side"],
+                                         "value": o["value"], "why": why})
+                    continue
             sent = self.http("POST", "/v2/orders", body)
             done = self._wait(sent["id"])
             fills.append({"date": date, "asset": o["asset"], "side": o["side"],

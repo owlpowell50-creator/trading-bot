@@ -253,6 +253,17 @@ class SkillTrader:
                     d["date"] = self.day.isoformat()
                     self.decisions.append(d)
                     continue
+                d["bar_close"] = (datetime.fromisoformat(bs[-1]["t"].replace("Z", "+00:00")) + timedelta(minutes=5)).isoformat()
+                c = getattr(self, "cro", None)
+                ok_c, why_c, _ = c(d) if c else (False, "no risk-officer check attached - order refused", None)
+                if not ok_c:
+                    d["skip"] = f"blocked by the risk officer (FB46 gate): {why_c[:200]}"
+                    self.log(f"skill {s}: {d['skip']}")
+                    from .daytrade_live import alert
+                    alert(f"skill pack {s} order blocked by the risk officer (FB46 gate) - {why_c[:200]}")
+                    d["date"] = self.day.isoformat()
+                    self.decisions.append(d)
+                    continue
                 try:
                     o = self.api.call("POST", "/v2/orders", order_body(d, self.day))
                     self.done.add(s); d["order"] = (o.get("id") or "")[:8]

@@ -14,7 +14,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m tools.fb46")
     sp = ap.add_subparsers(dest="cmd", required=True)
     a = sp.add_parser("audit"); a.add_argument("--vault"); a.add_argument("--save", action="store_true")
-    sp.add_parser("dataq")
+    a = sp.add_parser("dataq"); a.add_argument("--save", action="store_true", help="also write state/fb46/dataq.json")
+    sp.add_parser("verify", help="check every hash-chained FB46 log (gate decisions, kill switch, CIO, lab, audit)")
+    a = sp.add_parser("daily", help="the scheduled daily health check (GitHub Actions: fb46_health.yml)")
+    a.add_argument("--no-trip", action="store_true", help="report triggers without tripping the CRO kill switch")
     sp.add_parser("crosscheck")
     a = sp.add_parser("gate"); a.add_argument("order", help="JSON order")
     a = sp.add_parser("kill"); a.add_argument("action", choices=["status", "check", "trip", "recover"]); a.add_argument("reason", nargs="?", default="")
@@ -38,8 +41,23 @@ def main(argv=None):
     elif args.cmd == "dataq":
         from . import dataq as Q
         r = Q.run()
-        print(json.dumps({"counts": r["counts"], "stale": r["stale_symbols"], "proxy_divergence": r["proxy_divergence"],
-                          "failing": [s for s in r["series"] if s["status"] == "FAIL"]}, indent=1))
+        out = {"checked": datetime.now(timezone.utc).isoformat(timespec="seconds"), "counts": r["counts"],
+               "stale": r["stale_symbols"], "proxy_divergence": r["proxy_divergence"],
+               "failing": [s for s in r["series"] if s["status"] == "FAIL"]}
+        print(json.dumps(out, indent=1))
+        if args.save:
+            write_json(OUT / "dataq.json", out)
+    elif args.cmd == "verify":
+        from .common import chain_read, chain_verify
+        bad = 0
+        for p in sorted(OUT.glob("*.jsonl")):
+            ok, why = chain_verify(p)
+            bad += not ok
+            print(f"{'OK ' if ok else 'BROKEN'} {p.name}: {len(chain_read(p))} entries, {why}")
+        sys.exit(1 if bad else 0)
+    elif args.cmd == "daily":
+        from . import daily
+        sys.exit(daily.main(trip=not args.no_trip))
     elif args.cmd == "crosscheck":
         from . import dataq as Q
         from bot.news import sources as S

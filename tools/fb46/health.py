@@ -18,7 +18,7 @@ from .common import ROOT, STATE, now
 from . import cro, dataq as Q
 
 REPO = "owlpowell50-creator/trading-bot"
-OWNERS = {"risk42_data.yml": "claude-3", "review_h039.yml": "claude-2", "review_factors.yml": "claude-2", "fb46_cio.yml": "claude-3"}
+OWNERS = {"risk42_data.yml": "claude-3", "review_h039.yml": "claude-2", "review_factors.yml": "claude-2", "fb46_cio.yml": "claude-3", "fb46_health.yml": "claude-3"}
 
 
 def _age_days(iso: str) -> float:
@@ -171,12 +171,13 @@ def components(vault: Optional[Path] = None, jobs: Optional[dict] = None, data_r
             "python -m bot.learn verify")
     except Exception as e:  # noqa: BLE001
         add("Learning journal integrity (39.0)", "UNKNOWN", f"could not run the verifier: {e}")
-    dl, rec = _read(STATE / "daytrade_live.json"), _read(STATE / "daytrade_reconcile.json")
-    if dl.get("trades") and rec:
-        gap = sum(t["pnl"] for t in dl["trades"]) - rec["broker_round_trip_pnl"]
-        add("Paper accounting (ledger vs broker fills)", "HEALTHY" if abs(gap) <= cro.ACCOUNTING_TOLERANCE else "FAILED",
-            f"ledger {sum(t['pnl'] for t in dl['trades']):,.2f} vs broker {rec['broker_round_trip_pnl']:,.2f} USD (gap {gap:+.2f}); "
-            f"account change not explained by fills {rec.get('account_minus_round_trips')}", "state/daytrade_reconcile.json")
+    rec = _read(STATE / "daytrade_reconcile.json")
+    acc = cro.accounting_gap(STATE)
+    if acc:
+        add("Paper accounting (ledger vs broker fills)", "HEALTHY" if abs(acc["gap"]) <= cro.ACCOUNTING_TOLERANCE else "FAILED",
+            f"ledger {acc['ledger']:,.2f} vs broker {acc['broker']:,.2f} USD (gap {acc['gap']:+.2f}) for trades to {acc['through'] or '?'}"
+            + (f"; {acc['unreconciled_trades']} later trades wait for the next fill check" if acc["unreconciled_trades"] else "")
+            + f"; account change not explained by fills {rec.get('account_minus_round_trips')}", "state/daytrade_reconcile.json")
     ks = cro.kill_status()
     add("Kill switches (CRO, day-trader halt, owner off switch)", "BLOCKED" if ks["stopped"] else "HEALTHY",
         "; ".join(ks["reasons"]) or "all clear: no stop is active", "tools/fb46/cro.py kill_status")

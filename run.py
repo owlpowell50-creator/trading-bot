@@ -83,6 +83,28 @@ def current_signal(s, strat, today):
 
 
 # ------------------------------------------------------------------ daily
+def long_term_gate(cfg, lt_cfg, cash_policy, values, equity, final_w, data_through, today):
+    """Financial Brain 46.0 risk officer for the long-term bot's Alpaca orders (bot/cro_gate.py; owner's approval
+    5 Dec 2026). Called by AlpacaBroker.execute immediately before each order; fails closed."""
+    from datetime import datetime as _dt, timezone as _tz
+    from bot import cro_gate as G, killswitch as KS, offswitch as OFF, strategy_config as SC
+    report = G.data_quality(date.fromisoformat(today))
+    paths = {"config": SC.FILE, "halt": KS.HALT_FILE, "off": OFF.FILE, "kill": STATE / "fb46" / "kill.json"}
+    strategy = "cash-policy" if cash_policy else ((lt_cfg.get("active") or ["?"])[0])
+    gross = sum(w for a, w in (final_w or {}).items() if a != "CASH")
+
+    def gate(o, sym, body, held_qty, clock_open):
+        after = values.get(o["asset"], 0.0) + (o["value"] if o["side"] == "BUY" else -o["value"])
+        order = {"bot": "long-term", "mode": "paper", "strategy": strategy, "symbol": sym, "side": body["side"],
+                 "qty": float(body["qty"]) if body.get("qty") else None, "notional": float(body.get("notional") or 0) or None,
+                 "held_qty": held_qty, "cash_equivalent": o["asset"] == "CASH", "equity": equity,
+                 "weight_after": max(after, 0.0) / equity if equity else None, "gross_after": gross,
+                 "time": _dt.now(_tz.utc).isoformat(timespec="seconds"), "data_as_of": data_through}
+        ok, why, _ = G.check(order, STATE, paths, clock_open, data_report=report)
+        return ok, why
+    return gate
+
+
 def cmd_daily(args):
     cfg = cfgmod.load()
     today = args.today or date.today().isoformat()
@@ -194,17 +216,29 @@ def cmd_daily(args):
                     broker.save()
                     values = broker.values(prices)
                 else:
-                    run["fills"] = broker.execute(orders, today)
+                    gate = long_term_gate(cfg, lt_cfg, cash_policy, values, equity, final, run["data_through"], today)
+                    run["fills"] = broker.execute(orders, today, gate=gate)
                     values = broker.values()
                     bf = STATE / "broker_fills.json"
                     old = json.loads(bf.read_text()) if bf.exists() else []
                     bf.write_text(json.dumps(old + run["fills"], indent=1))
+                blocked = getattr(broker, "blocked", [])
                 status = "TRADED"
                 headline = (f"Moved to the cash fund under the owner's cash paper policy: {len(orders)} orders." if cash_policy
                             else f"Rebalanced on the {sig_date} signal: {len(orders)} orders.")
+                if blocked:                     # FB46 risk officer: the rebalance is retried at the next run
+                    run["cro_blocked"] = blocked
+                    run["problems"] += [f"risk officer (FB46 gate) blocked {b['side']} {b['asset']} ({b['symbol']}, "
+                                        f"{b['value']:,.0f}): {b['why'][:240]}" for b in blocked]
+                    if not run["fills"]:
+                        status, headline = "BLOCKED", "The risk officer (FB46 gate) refused every order. Nothing was sent."
+                    else:
+                        headline += f" The risk officer (FB46 gate) refused {len(blocked)} of them; they are retried next run."
             else:
                 status, headline = "NO CHANGE", "Rebalance due, but holdings are already within the no-trade band."
-            state["last_signal"] = sig_date
+                blocked = []
+            if not blocked:
+                state["last_signal"] = sig_date
             equity = sum(values.values())
             run["equity"] = equity
             run["weights_after"] = {a: v / equity for a, v in values.items()}
