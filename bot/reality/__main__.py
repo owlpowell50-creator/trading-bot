@@ -1,0 +1,111 @@
+"""
+python -m bot.reality <command>   PROJECT REALITY (Financial Brain 55.0-62.0). Paper only: nothing here places,
+cancels or changes an order, moves money, or starts the owner's 30-day experiment.
+
+  audit                 Phase 1 capability inventory with evidence (prints a summary)
+  verify-accounting     rebuild both paper ledgers from the bots' records (and the broker's history when fetched),
+                        reconcile with the broker; performance is withheld unless they reconcile
+  fetch                 GitHub only (keys): broker activity histories, market calendar, corporate actions
+  notes                 rewrite the checkpoint, the Command Center and the Investment Control Center
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import audit as A
+from . import books as B
+
+
+def _print_accounting(res: dict) -> None:
+    for acct, r in res.items():
+        if r.get("status") == "BLOCKED":
+            print(f"{acct}: BLOCKED - {r['why']}")
+            continue
+        v = r["value"]
+        print(f"{acct} ({r['transactions']} transactions, broker report {r['broker_as_of']}): {r['reconciliation']['status']}")
+        print(f"  cash {v['cash']:,.2f} · NAV broker view {v['nav_broker_view']:,.2f} · economic {v['nav_economic']:,.2f} "
+              f"(dividends owed, not credited by paper: {v['receivable_dividends']:,.2f})")
+        for c in r["reconciliation"]["checks"]:
+            print(f"  {'ok ' if c['ok'] else 'NO '} {c['check']}: {c['detail']}")
+        p = r["performance"]
+        print(f"  performance: {p['status']}" + (f" - change {p['account_change']:+,.2f} (economic {p['account_change_economic']:+,.2f})"
+                                                if p["status"] == "RECONCILED" else ""))
+
+
+def accounting(source: str = "both", save: bool = True) -> dict:
+    """Both ledgers from the records, and from the broker's own history when it has been fetched; the summary is
+    saved to state/reality/accounting.json for the dashboards."""
+    from datetime import datetime, timezone
+    out = {}
+    for acct in B.ACCOUNTS:
+        out[acct] = B.build(acct, source="records")
+        if source == "both":
+            out[acct + " (broker history)"] = B.build(acct, source="broker")
+    if save:
+        keep = {}
+        for k, r in out.items():
+            if r.get("status") == "BLOCKED":
+                keep[k] = r
+                continue
+            keep[k] = {"transactions": r["transactions"], "reconciliation": r["reconciliation"], "performance": r["performance"],
+                       "value": {x: r["value"][x] for x in ("cash", "market_value", "nav_broker_view", "nav_economic",
+                                                             "receivable_dividends", "gross_exposure", "net_exposure",
+                                                             "unrealized", "realized", "fees", "dividends", "missing_marks")},
+                       "positions": r["positions"], "attribution": r["attribution"], "broker_as_of": r["broker_as_of"],
+                       "broker_source": r["broker_source"], "notes": r["notes"], "errors": r["errors"]}
+        B.save_summary({"checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "accounts": keep})
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m bot.reality", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command")
+    ap.add_argument("args", nargs="*")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+    c = a.command
+    if c == "audit":
+        r = A.run()
+        if a.json:
+            print(json.dumps(r, indent=1, default=str))
+        else:
+            print(r["counts"])
+            for x in r["capabilities"]:
+                print(f"{x['id']} {x['verified_status']:<26} {x['area']}")
+        return 0
+    if c == "verify-accounting":
+        res = accounting()
+        _print_accounting(res)
+        return 0
+    if c == "daily":
+        from . import fetch as F
+        print(json.dumps({"accounts": F.accounts(), "calendar": F.calendar(), "corporate_actions": F.corporate_actions()}, default=str)[:3000])
+        _print_accounting(accounting())
+        from . import notes as N
+        N.command_center(N.load_checkpoint())
+        return 0
+    if c == "fetch":
+        from . import fetch as F
+        what = a.args or ["accounts", "calendar", "corporate-actions"]
+        res = {}
+        if "accounts" in what:
+            res["accounts"] = F.accounts()
+        if "calendar" in what:
+            res["calendar"] = F.calendar()
+        if "corporate-actions" in what:
+            res["corporate_actions"] = F.corporate_actions()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
+    if c == "notes":
+        from . import notes as N
+        N.command_center(N.load_checkpoint())
+        print("notes written")
+        return 0
+    ap.error(f"unknown command {c!r}")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

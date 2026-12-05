@@ -505,9 +505,12 @@ def attribution(book: Book, marks: dict, classes: dict | None = None) -> dict:
     by_class = defaultdict(float)
     for s, x in by_sec.items():
         by_class[(classes or {}).get(s, "unclassified")] += x
+    by_strat = defaultdict(float, book.by_strategy)          # realised, dividends and fees ...
+    for s, p in v["positions"].items():                     # ... plus the open positions' unrealised P&L
+        by_strat[book.strategy_of.get(s) or "unattributed"] += p["unrealized"]
     nav = v["nav_economic"]
     weights = {s: p["value"] / nav for s, p in v["positions"].items()} if nav else {}
-    return {"by_security": dict(by_sec), "by_asset_class": dict(by_class), "by_strategy": dict(book.by_strategy),
+    return {"by_security": dict(by_sec), "by_asset_class": dict(by_class), "by_strategy": dict(by_strat),
             "fees": v["fees"], "dividends": v["dividends"], "max_weight": max(weights.values(), default=0.0),
             "weights": weights, "note": "accounting P&L from the ledger, not a strategy's modelled expectation"}
 

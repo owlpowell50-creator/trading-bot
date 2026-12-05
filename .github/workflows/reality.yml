@@ -1,0 +1,41 @@
+# PROJECT REALITY (Financial Brain 55.0-62.0): read-only accounting verification and research data. Paper only.
+# Reads the two Alpaca PAPER accounts with GET requests only (bot/reality/brokers.py refuses anything else), the NYSE
+# calendar, corporate actions and SEC EDGAR filing metadata. Saves ledgers, reconciliations, derived results and notes;
+# never saves market prices (bars are used inside the run and only their SHA-256 is kept). Never places, cancels or
+# changes an order, never touches the kill switch, the risk officer's stop, the off switch or the strategy switch.
+name: Reality checks (accounting, point-in-time, replay)
+on:
+  schedule:
+    - cron: "10 22 * * 1-5"    # after the close and the day trader's flatten: rebuild and reconcile both ledgers
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "daily | fetch | verify-accounting | pit | replay | demos | readiness"
+        required: false
+        default: "daily"
+permissions:
+  contents: write
+concurrency:
+  group: reality
+  cancel-in-progress: false
+jobs:
+  reality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests (synthetic fixtures with hand-worked answers, no network)
+        run: python -m unittest tests.test_reality -q
+      - name: Run
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m bot.reality ${{ github.event.inputs.command || 'daily' }}
+      - name: Save (ledgers, reconciliations, derived results and notes only)
+        run: bash tools/save.sh "Reality checks $(date -u '+%F %H:%M') UTC (${{ github.event.inputs.command || 'daily' }})" state/reality Company/_registry/expansion_checkpoint_reality.json "Company/00 - PROJECT REALITY Command Center.md" "Company/00 - Financial Brain Investment Control Center.md" Company/Reality

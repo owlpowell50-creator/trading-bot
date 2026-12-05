@@ -1,0 +1,217 @@
+{
+ "checked_at": "2026-12-05T16:01:03Z",
+ "accounts": {
+  "long-term": {
+   "transactions": 10,
+   "reconciliation": {
+    "ok": false,
+    "checks": [
+     {
+      "check": "ledger cash = independently recomputed cash",
+      "ok": true,
+      "detail": "866.83 vs 866.83"
+     },
+     {
+      "check": "PDBC shares match the broker",
+      "ok": true,
+      "detail": "1280.76 vs 1280.76"
+     },
+     {
+      "check": "PDBC average cost matches the broker",
+      "ok": true,
+      "detail": "18.310000 vs 18.310000"
+     },
+     {
+      "check": "SGOV shares match the broker",
+      "ok": true,
+      "detail": "386.376 vs 386.376"
+     },
+     {
+      "check": "SGOV average cost matches the broker",
+      "ok": true,
+      "detail": "100.420000 vs 100.420000"
+     },
+     {
+      "check": "VNQ shares match the broker",
+      "ok": true,
+      "detail": "366.006 vs 366.006"
+     },
+     {
+      "check": "VNQ average cost matches the broker",
+      "ok": true,
+      "detail": "94.740000 vs 94.740000"
+     },
+     {
+      "check": "cash matches the broker",
+      "ok": false,
+      "detail": "ledger 866.83, broker 865.28, difference -1.55"
+     },
+     {
+      "check": "NAV (broker view) matches the broker's equity",
+      "ok": false,
+      "detail": "ledger 91,956.23, broker 91,954.69, difference -1.54"
+     }
+    ],
+    "errors": [
+     "cash matches the broker: ledger 866.83, broker 865.28, difference -1.55",
+     "NAV (broker view) matches the broker's equity: ledger 91,956.23, broker 91,954.69, difference -1.54"
+    ],
+    "warnings": [],
+    "status": "RECONCILIATION FAILED: performance claims withheld"
+   },
+   "performance": {
+    "status": "WITHHELD",
+    "why": [
+     "cash matches the broker: ledger 866.83, broker 865.28, difference -1.55",
+     "NAV (broker view) matches the broker's equity: ledger 91,956.23, broker 91,954.69, difference -1.54"
+    ]
+   },
+   "value": {
+    "cash": 866.8265876062505,
+    "market_value": 91089.40632996548,
+    "nav_broker_view": 91956.23291757173,
+    "nav_economic": 97703.10291757173,
+    "receivable_dividends": 5746.87,
+    "gross_exposure": 91089.40632996548,
+    "net_exposure": 91089.40632996548,
+    "unrealized": -5836.56366989786,
+    "realized": -2207.203412530408,
+    "fees": 0,
+    "dividends": 5746.87,
+    "missing_marks": []
+   },
+   "positions": {
+    "PDBC": {
+     "qty": 1280.758601856,
+     "avg": 18.31
+    },
+    "SGOV": {
+     "qty": 386.375622385,
+     "avg": 100.42
+    },
+    "VNQ": {
+     "qty": 366.006333122,
+     "avg": 94.74
+    }
+   },
+   "attribution": {
+    "by_security": {
+     "IEFA": -1092.2924276118363,
+     "VOO": -1114.9109849185718,
+     "PDBC": -752.9799044191996,
+     "SGOV": 15.455024895396924,
+     "VNQ": 647.8312096259438
+    },
+    "by_asset_class": {
+     "international equity": -1092.2924276118363,
+     "US equity": -1114.9109849185718,
+     "commodities": -752.9799044191996,
+     "T-bills (cash fund)": 15.455024895396924,
+     "real estate": 647.8312096259438
+    },
+    "by_strategy": {
+     "core@v1": -2296.897082428267
+    },
+    "fees": 0,
+    "dividends": 5746.87,
+    "max_weight": 0.39727801743967167,
+    "weights": {
+     "PDBC": 0.1734933649944047,
+     "SGOV": 0.39727801743967167,
+     "VNQ": 0.36153684125472535
+    },
+    "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
+   },
+   "broker_as_of": "2026-12-04T16:06:22+00:00",
+   "broker_source": "state/alpaca_snapshot.json",
+   "notes": [],
+   "errors": []
+  },
+  "long-term (broker history)": {
+   "account": "long-term",
+   "status": "BLOCKED",
+   "why": "no broker activity history yet (python -m bot.reality fetch runs in GitHub)"
+  },
+  "day-trader": {
+   "transactions": 43,
+   "reconciliation": {
+    "ok": false,
+    "checks": [
+     {
+      "check": "ledger cash = independently recomputed cash",
+      "ok": true,
+      "detail": "98,299.12 vs 98,299.12"
+     },
+     {
+      "check": "cash matches the broker",
+      "ok": false,
+      "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76"
+     },
+     {
+      "check": "NAV (broker view) matches the broker's equity",
+      "ok": false,
+      "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76"
+     }
+    ],
+    "errors": [
+     "cash matches the broker: ledger 98,299.12, broker 98,281.36, difference -17.76",
+     "NAV (broker view) matches the broker's equity: ledger 98,299.12, broker 98,281.36, difference -17.76"
+    ],
+    "warnings": [],
+    "status": "RECONCILIATION FAILED: performance claims withheld"
+   },
+   "performance": {
+    "status": "WITHHELD",
+    "why": [
+     "cash matches the broker: ledger 98,299.12, broker 98,281.36, difference -17.76",
+     "NAV (broker view) matches the broker's equity: ledger 98,299.12, broker 98,281.36, difference -17.76"
+    ]
+   },
+   "value": {
+    "cash": 98299.12249999998,
+    "market_value": 0.0,
+    "nav_broker_view": 98299.12249999998,
+    "nav_economic": 98299.12249999998,
+    "receivable_dividends": 0.0,
+    "gross_exposure": 0.0,
+    "net_exposure": 0.0,
+    "unrealized": 0.0,
+    "realized": -1700.8774999999696,
+    "fees": 0,
+    "dividends": 0,
+    "missing_marks": []
+   },
+   "positions": {},
+   "attribution": {
+    "by_security": {
+     "SPY": -1401.8642999999981,
+     "QQQ": -553.2531999999811,
+     "V": 725.0400000000016,
+     "COST": -470.799999999992
+    },
+    "by_asset_class": {
+     "US equity": -1955.1174999999794,
+     "unclassified": 254.24000000000956
+    },
+    "by_strategy": {
+     "ORB": -1955.1174999999791,
+     "Skill pack": 254.24000000000956
+    },
+    "fees": 0,
+    "dividends": 0,
+    "max_weight": 0.0,
+    "weights": {},
+    "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
+   },
+   "broker_as_of": "the last 'Day trader fill check' run",
+   "broker_source": "state/daytrade_reconcile.json",
+   "notes": [],
+   "errors": []
+  },
+  "day-trader (broker history)": {
+   "account": "day-trader",
+   "status": "BLOCKED",
+   "why": "no broker activity history yet (python -m bot.reality fetch runs in GitHub)"
+  }
+ }
+}
