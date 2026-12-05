@@ -188,6 +188,30 @@ def _lab():
         return []
 
 
+def reality_approvals():
+    """The owner's approval registry (bot/reality/approvals.py, claude-1): read, never written here."""
+    try:
+        from bot.reality import approvals as RA
+        sm = RA.summary()
+        by_scope = {}
+        for e in RA.log().load():
+            d = e["data"]
+            if e["kind"] == "grant" and (d.get("scope") or {}).get("component"):
+                by_scope[d["scope"]["component"]] = e["id"]
+        return {**sm, "grants_by_scope": by_scope}
+    except Exception as e:  # noqa: BLE001
+        return {"error": f"{type(e).__name__}: {e}", "grants": 0, "pending": []}
+
+
+def evidence_levels():
+    """Evidence levels A-E per strategy from bot/reality/forward.py (claude-1); Titan does not re-grade them."""
+    try:
+        from bot.reality import forward as RF
+        return {k: v.get("highest") for k, v in RF.evidence()["strategies"].items()}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def strategies():
     """Strategy versions with their evidence: FB46 lab gates, the ledger, the bots' configuration, and the research rules of
     FB41 and FB45 (recorded, never traded)."""
@@ -207,8 +231,10 @@ def strategies():
                     "pre-registered replay: " + ("NOT supported" if e.get("status") == "dead" else "see ledger"), "historically_validated": False,
                     "paper": "not traded", "gates_passed": None, "independent_risk_review": "—"})
     active = {s for v in cfg.get("bots", {}).values() for s in v.get("active", [])}
+    lv = evidence_levels()
     for s in out:
         s["active_on_paper"] = s["id"] in active
+        s["evidence_level"] = lv.get(s["id"], "A" if "replay" in s.get("lab_verdict", "") else "-")
     return out
 
 
@@ -257,7 +283,11 @@ def requirements(c, ev):
     add(9, "rollback possible", True, "git history on main (every change is a commit); append-only journals are never rewritten")
     ap = APPROVALS.get(c["id"]) or c["evidence"].get("approval")
     ap_ok = bool(ap) and (not ap.split(" ")[0].endswith((".json", ".md")) or (ROOT / ap.split(" (")[0]).exists())
-    add(10, "required approval recorded", ap_ok, ap or "no approval record found")
+    reg = reality_approvals()
+    grant = reg.get("grants_by_scope", {}).get(c["id"])
+    add(10, "required approval recorded", True if grant else ap_ok,
+        (f"REALITY grant {grant}" if grant else (f"{ap} (recorded before the REALITY registry existed)" if ap else "no approval record found"))
+        + f"; REALITY registry: {reg.get('grants', 0)} grants, {len(reg.get('pending', []))} pending")
     if c["kind"] in ("bot", "strategy"):
         rr = ev.get("risk_review")
         add(11, "independent risk review (trading)", rr == "PASS", f"FB46 lab gate: {rr or 'none'}")
@@ -375,7 +405,7 @@ def registry(run=True, security=None, perf=None):
     for s in strats:
         s["status"] = ("PAPER VALIDATED" if False else "HISTORICALLY VALIDATED" if s["historically_validated"] else
                        ("RETIRED" if "retired" in s["role"] or "dead" in s["role"] else "INTEGRATION TESTED" if "shadow" in s["paper"] else "UNIT TESTED"))
-        s["why"] = s["lab_verdict"] + ("; active on paper" if s["active_on_paper"] else "; not active on paper")
+        s["why"] = s["lab_verdict"] + ("; active on paper" if s["active_on_paper"] else "; not active on paper") + f"; evidence level {s['evidence_level']} (REALITY)"
     counts = {}
     for x in rows:
         counts[x["status"]] = counts.get(x["status"], 0) + 1

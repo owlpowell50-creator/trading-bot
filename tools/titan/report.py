@@ -35,9 +35,11 @@ def readiness_note(reg, rel_log, sec, perf):
         L.append("")
     L += ["Requirement numbers: 1 code quality, 2 independent tests, 3 data sources, 4 numerical verification, 5 security, 6 integration, 7 performance measured, "
           "8 failure modes documented, 9 rollback, 10 approval recorded, 11 independent risk review (trading).", "",
-          "## Strategies (paper)", "", "| Version | Bot | Role | Status | Evidence |", "|---|---|---|---|---|"]
+          "## Strategies (paper)", "", "| Version | Bot | Role | Status | Evidence level (REALITY A-E) | Evidence |", "|---|---|---|---|---|---|"]
     for s in reg["strategies"]:
-        L.append(f"| {s['id']} | {s['bot']} | {s['role']} | **{s['status']}** | {s['why'][:120]} |")
+        L.append(f"| {s['id']} | {s['bot']} | {s['role']} | **{s['status']}** | {s.get('evidence_level', '-')} | {s['why'][:120]} |")
+    L += ["", "Evidence levels come from bot/reality/forward.py: A backtest, B untouched out-of-sample, C prospective shadow forecasts, D prospective paper "
+          "trading, E verified real money (not authorized)."]
     L += ["", "Active paper strategies: " + (", ".join(s["id"] for s in reg["strategies"] if s["active_on_paper"]) or
                                             "none: both bots run the owner's no-trade / cash policy (state/strategy_config.json)"), "",
           "## Unverified models", ""]
@@ -61,7 +63,11 @@ def readiness_note(reg, rel_log, sec, perf):
     L += ["## Performance verification", ""] + [f"- {s['strategy']}: **{s['status']}** ({s['matches']} figures reproduced; {s['statistical_uncertainty']})" for s in perf["strategies"]]
     L += [f"- discrepancy: {d}" for d in disc]
     L += ["- equity is marked when the bot runs, not at the close: [[The long-term bot marks its equity when it runs, not at the close]]"]
-    L += ["", "## Required approvals", "", "- any strategy activation: the owner's written approval through `python -m bot.strategy_config set` (PLAYBOOK section 13)",
+    from .inventory import reality_approvals
+    ra = reality_approvals()
+    L += ["", "## Required approvals", "", f"- the owner's approval registry (bot/reality/approvals.py): {ra.get('grants', 0)} grants, {len(ra.get('pending', []))} pending"]
+    L += [f"  - pending {p_['id']}: {p_['action']} {p_.get('scope')} - {p_.get('why', '')[:120]}" for p_ in ra.get("pending", [])]
+    L += ["- any strategy activation: the owner's written approval through `python -m bot.strategy_config set` (PLAYBOOK section 13)",
           "- merging Titan to main: claude-1 or the owner", "- components with requirement 10 unmet have no approval on record: " +
           ", ".join(c["id"] for c in reg["components"] if any(x["n"] == 10 and x["result"] == "FAIL" for x in c["requirements"])), "",
           "## Related", "", "- [[00 - PROJECT TITAN Command Center]]", "- [[00 - Financial Brain 46.0 Daily Health]]", "- [[02 - Risk Limits]]", ""]
@@ -86,7 +92,14 @@ def command_center(x):
     L += ["- Sector exposures stable in both halves (statistical):"] + [f"  - {e['from']} {e['type']} {e['to']} ({e['sign']}): {e['evidence'][:120]}" for e in g["sensitivity"]["edges"]]
     tr = x["trace"]
     L += [f"- Shock trace (semiconductors): {len(tr['directly_exposed'])} members; links: " + ", ".join(f"{d['entity']} ({d['relation']})" for d in tr["documented_links"][:6])
-          + "; two hops: " + ", ".join(d["path"] for d in tr["two_hop"]), ""]
+          + "; two hops: " + ", ".join(d["path"] for d in tr["two_hop"])]
+    om = tr.get("observed_moves")
+    if om:
+        L += [f"- Observed in {om['window']} (Alpaca, derived returns): SPY {om['spy']:+.1%}; linked companies "
+              + ", ".join(f"{k} {v:+.1%}" for k, v in om["documented_links"].items()) + "; two hops " + ", ".join(f"{k} {v:+.1%}" for k, v in om["two_hop"].items())
+              + "; semiconductor members median " + (f"{sorted(om['directly_exposed'].values())[len(om['directly_exposed']) // 2]:+.1%}" if om["directly_exposed"] else "n/a")
+              + f". {om['caution']}"]
+    L += [""]
     L += ["## 3. Experiments", ""] + [f"- {e['id']} **{e['decision']}**: {e['question']} - {e['interpretation'][:220]}" for e in lab["experiments"]]
     L += ["- Rejected hypotheses on record: H-043/H-045 swing rules (adversarial REJECTED), H-046 ta-signal@1 (replay not supported, see "
           "[[Trend-aligned chart buy signals did not beat the average stock]]), TX-002", ""]
@@ -95,6 +108,7 @@ def command_center(x):
     L += ["## 4. Market regimes", "", f"- As of {rg['as_of']}: " + ", ".join(f"{k} **{v}**" for k, v in lb.items()),
           f"- SPY vs 200-day {m['trend']['spy_vs_200d']:+.1%}, 20-day vol {m['volatility']['realised_20d']:.1%} (percentile {m['volatility']['percentile_252d']:.0%}), VIX "
           f"{m['volatility']['vix']}, 10-year {m['rates']['ten_year']}% ({m['rates']['change_63d_pp']:+.2f} pp in 63 sessions), HY spread {m['credit'].get('hy_spread')}, "
+          f"Baa-Treasury spread {m['credit'].get('baa_spread')} ({m['credit'].get('baa_month')}), "
           f"NFCI {m['liquidity']['nfci']}, sector correlation {m['correlation']['avg_pairwise_63d']}, breadth {m['breadth']['share_above_200d']:.0%}",
           "- Change points (weekly volatility): " + ", ".join(f"{c['week_of']} ({c['vol_before']:.0%} -> {c['vol_after']:.0%})" for c in rg["change_points"]),
           "- Analogues: " + ", ".join(f"{a['date']} (SPY next 63 sessions {a['spy_next_63_sessions']:+.1%})" for a in rg["analogues"] if a["spy_next_63_sessions"] is not None),
@@ -117,6 +131,9 @@ def command_center(x):
     L += ["## 6. Performance (independently reproduced)", ""] + [f"- {s['strategy']} ({s['category']}, {s['period'][0]} to {s['period'][1]}): **{s['status']}**, "
                                                                   f"{s['matches']} figures reproduced" + (f"; discrepancies: " + "; ".join(c['item'] for c in s['discrepancies']) if s['discrepancies'] else "")
                                                                   for s in perf["strategies"]]
+    xc = perf.get("reality_crosscheck", {})
+    L += [f"- Cross-check with REALITY's reconciled ledgers: " + "; ".join(f"{x['item']}: {x['result']}" + (f" ({x.get('detail', '')[:110]})" if x.get('detail') else "")
+                                                                for x in xc.get("rows", []))] if xc.get("available") else []
     L += [f"- Planted-error test: caught both planted errors: {perf['demonstration']['caught_both']}", f"- Self-improvement: {perf['self_improvement']['status']}",
           "- Live real-money performance: unavailable (paper only)", ""]
     best = max(al["candidates"], key=lambda c: c.get("stress_loss_A") or -1)

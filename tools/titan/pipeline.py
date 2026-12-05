@@ -141,11 +141,24 @@ def questions(ctx):
     def add(n, q, answer, status, tools, sources, uncertainty, before):
         out.append({"n": n, "question": q, "answer": answer, "status": status, "tools": tools, "sources": sources, "uncertainty": uncertainty,
                     "before_titan": before, "hash": hashlib.sha1(json.dumps([answer, status], sort_keys=True, default=str).encode()).hexdigest()[:10]})
-    add(1, "Which companies have improving fundamentals but elevated valuation risk?",
-        "Cannot be answered from the repo: valuation needs prices and share counts for every company on the same dates, and the SEC warehouse holds "
-        "restated (not point-in-time) values (F-004). FB46's CIO reads first-filed 10-K values for one ticker at a time in GitHub.",
-        "INSUFFICIENT EVIDENCE", ["tools/fb46/cio.py (one ticker)"], ["F-004", "state/fb46/cio_decisions.jsonl"],
-        "a correct answer here is a refusal", "partly: FB46 CIO scores fundamentals for one ticker, no valuation model")
+    val = jread(STATE / "valuation.json")
+    if val.get("available"):
+        hits = [(s_, x) for s_, x in val["rows"].items() if not x["financial"] and not x["stale_fundamentals"] and (x["revenue_growth"] or 0) > 0.05
+                and (x["quality_score"] or 0) >= 0.7 and ((x.get("earnings_yield_pct_in_sector") is not None and x["earnings_yield_pct_in_sector"] <= 0.2)
+                                                           or (x["pe"] or 0) > 40)]
+        hits.sort(key=lambda t: (t[1].get("earnings_yield_pct_in_sector") or 0, -(t[1]["pe"] or 0)))
+        add(1, "Which companies have improving fundamentals but elevated valuation risk?",
+            f"{len(hits)} of {val['companies']} S&P 500 companies (price as of {next(iter(val['rows'].values()))['price_as_of']}) pass: revenue up more than 5% in the "
+            "latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of their sector (or P/E above 40): "
+            + "; ".join(f"{s_} ({x['sector']}, P/E {x['pe']}, revenue {x['revenue_growth']:+.0%}, quality {x['quality_score']})" for s_, x in hits[:12])
+            + ". Elevated valuation is a risk, not a forecast.", "ANSWERED WITH LIMITATIONS", ["tools/titan/data.py valuation", "bot/opportunity/fundamentals.py"],
+            ["state/titan/valuation.json", "SEC 10-K (sec-data warehouse)", "Alpaca SIP closes"], "; ".join(val["limits"]),
+            "partly: FB46 CIO scores fundamentals for one ticker, no valuation model")
+    else:
+        add(1, "Which companies have improving fundamentals but elevated valuation risk?",
+            "Cannot be answered here: the valuation snapshot (state/titan/valuation.json) is built in GitHub, where the SEC warehouse and Alpaca prices are; "
+            + (val.get("why") or "it has not run yet"), "INSUFFICIENT EVIDENCE", ["tools/titan/data.py (GitHub)"], ["F-004"], "a correct answer here is a refusal",
+            "partly: FB46 CIO scores fundamentals for one ticker, no valuation model")
     d1 = next((c["scenarios"].get("D1 rates 2022") for c in al["candidates"] if c["name"].startswith("A.")), None) if al else None
     h22 = next((c["scenarios"].get("2022") for c in al["candidates"] if c["name"].startswith("A.")), None) if al else None
     rate_edges = [e for e in g["sensitivity"]["edges"] if e["type"] == "INTEREST_RATE_SENSITIVE"] if g else []
@@ -178,6 +191,8 @@ def questions(ctx):
         (f"{len(tr['directly_exposed'])} S&P 500 semiconductor companies directly; documented links to "
          + ", ".join(f"{x['entity']} ({x['relation']})" for x in tr["documented_links"][:8]) + "; two hops: " + ", ".join(x["path"] for x in tr["two_hop"])
          + "; statistically co-moving sectors beyond the market: " + ", ".join(f"{c['sector']} ({c['halves'][1]['beta']:+.2f})" for c in tr["co_moving_sectors_statistical"] if c["kept"])
+         + (f"; observed {tr['observed_moves']['window']}: " + ", ".join(f"{k} {v:+.1%}" for k, v in tr["observed_moves"]["documented_links"].items())
+            + f" vs SPY {tr['observed_moves']['spy']:+.1%}" if tr.get("observed_moves") else "")
          ) if NWtrace else "trace unavailable", "ANSWERED WITH LIMITATIONS", ["tools/titan/network.py trace"], ["sp500.json", "SEC 10-Ks and dated reports"],
         "links show exposure, not causation; materiality known for 3 links only", "no")
     worst = sorted(rv["reviews"], key=lambda x: (-sum(1 for b in x["bear_case"] if b["severity"] == "high"), x["thesis"])) if rv else []

@@ -93,7 +93,7 @@ def main(argv=None):
     g = sub.add_parser("regime"); g.add_argument("--as-of"); g.add_argument("--sensitivity", action="store_true")
     lb = sub.add_parser("lab"); lb.add_argument("action", nargs="?", default="proposals"); lb.add_argument("eid", nargs="?")
     sub.add_parser("allocate"); w = sub.add_parser("workflow"); w.add_argument("question", nargs="?", default="semis")
-    sub.add_parser("questions"); sub.add_parser("dashboards"); sub.add_parser("verify")
+    sub.add_parser("questions"); sub.add_parser("dashboards"); sub.add_parser("verify"); sub.add_parser("data")
     a = ap.parse_args(argv)
     if a.cmd in ("all", "dashboards", "questions"):
         b = run_all(save=(a.cmd != "questions") and getattr(a, "save", True), record=not getattr(a, "no_record", False))
@@ -156,6 +156,11 @@ def main(argv=None):
         from . import pipeline as PL
         _p(PL.semis_after_fall())
         return 0
+    if a.cmd == "data":
+        from . import data as DT
+        res = DT.run_all()
+        _p(res)
+        return 0 if all(p_.get("ok") for p_ in res["parts"].values()) else 1
     if a.cmd == "verify":
         from .common import chain_verify
         bad = 0

@@ -222,6 +222,7 @@ class Regime(unittest.TestCase):
         D2.px = {s: {k: v for k, v in px.items() if k <= d} for s, px in self.D.px.items()}
         D2.dates = [x for x in self.D.dates if x <= d]
         D2.fred = self.D.fred
+        D2.credit = {k: {m: v for m, v in ser.items() if m < d[:7]} for k, ser in self.D.credit.items()}
         self.assertEqual(m1, RG.measure(D2, d))                     # data after d changes nothing
 
     def test_fred_publication_lag(self):
@@ -344,6 +345,51 @@ class Allocation(unittest.TestCase):
             self.assertTrue(math.isfinite(c["vol"]))
         rr = AL.risk_review(res)
         self.assertTrue(all("orders" in x for x in rr))
+
+
+class DataAndReality(unittest.TestCase):
+    def test_derived_stock_statistics_hold_no_prices(self):
+        from tools.titan import data as DT
+        from bot.opportunity import synthetic as SY
+        d = SY.daily(["AAA", "SPY"], end="2026-12-04", n=400, seed=5, drift={"AAA": 0.001, "SPY": 0.0004})
+        st = DT._stats(d["AAA"], d["SPY"])
+        self.assertTrue(st["available"])
+        self.assertAlmostEqual(st["ret_21"], d["AAA"][-1]["c"] / d["AAA"][-22]["c"] - 1, places=4)
+        self.assertLessEqual(st["drawdown_252"], 0)
+        self.assertEqual(set(st), {"available", "as_of", "ret_21", "ret_63", "ret_252", "drawdown_252", "vol_63", "beta_spy_252", "shock_window", "last_close"})
+        self.assertFalse(DT._stats(d["AAA"][:100], d["SPY"])["available"])
+        self.assertEqual(DT.monthly_avg([("2020-01-02", 1.0), ("2020-01-03", 3.0), ("2020-02-03", 5.0)]), {"2020-01": 2.0, "2020-02": 5.0})
+
+    def test_valuation_refuses_without_the_warehouse(self):
+        from tools.titan import data as DT
+        res = DT.valuation(stats={"stats": {}}, sec={}, save=False)
+        self.assertFalse(res["available"])
+
+    def test_credit_history_is_used_only_after_its_month_ends(self):
+        D = RG.Data.__new__(RG.Data)
+        D.credit = {"BAA10Y": {"2008-08": 3.0, "2008-09": 3.4, "2008-10": 5.0, "2008-11": 6.0}}
+        self.assertEqual(D.credit_at("BAA10Y", "2008-10-15"), ("2008-09", 3.4))       # October's average is not known in October
+        self.assertEqual(D.credit_at("BAA10Y", "2008-11-03", 2), ("2008-08", 3.0))
+        m = {"trend": {"spy_vs_200d": 0, "200d_slope_20d": 0}, "volatility": {"percentile_252d": 0.5}, "rates": {"change_63d_pp": 0},
+             "credit": {"baa_spread": 5.0, "baa_change_3m": 2.0}, "liquidity": {}, "correlation": {"avg_pairwise_63d": None}, "inflation": {"commodities_126d": None},
+             "recession": {"sahm": None}, "sector_stress": []}
+        self.assertEqual(RG.classify(m)["labels"]["credit"], "stressed")
+
+    def test_reality_registries_are_read_not_written(self):
+        p = ROOT / "state" / "reality" / "approvals.jsonl"
+        before = p.read_bytes() if p.exists() else None
+        ra = INV.reality_approvals()
+        self.assertIn("pending", ra)
+        lv = INV.evidence_levels()
+        self.assertTrue(all(v in ("A", "B", "C", "D", "E", None) for v in lv.values()))
+        self.assertEqual(before, p.read_bytes() if p.exists() else None)
+
+    def test_audit_agrees_with_the_reality_ledger(self):
+        res = PF.run()
+        xc = res["reality_crosscheck"]
+        if not xc.get("available"):
+            self.skipTest("no REALITY ledger in this checkout")
+        self.assertTrue(all(r_["result"] in ("MATCH", "EXPLAINED") for r_ in xc["rows"]), xc["rows"])
 
 
 class NeverTrades(unittest.TestCase):

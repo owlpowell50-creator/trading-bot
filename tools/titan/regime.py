@@ -58,6 +58,16 @@ class Data:
         self.dates = list(self.px["SPY"])
         m = jread(ROOT / "state" / "macro.json").get("series", {})
         self.fred = {k: list(zip(v.get("dates", []), v.get("values", []))) for k, v in m.items()}
+        ch = jread(ROOT / "state" / "titan" / "credit_history.json").get("series", {})
+        self.credit = {k: v.get("monthly", {}) for k, v in ch.items()}
+
+    def credit_at(self, sid, d, months_back=0):
+        """A monthly average is known once its month has ended: on date d the latest usable month is the one before d's month."""
+        ms = [m for m in sorted(self.credit.get(sid, {})) if m < d[:7]]
+        if len(ms) <= months_back:
+            return None
+        m = ms[-1 - months_back]
+        return m, self.credit[sid][m]
 
     def upto(self, sym, d, n=None):
         s = self.px.get(sym, {})
@@ -106,6 +116,9 @@ def measure(D: Data, d):
     hy63 = D.fred_at("BAMLH0A0HYM2", _shift(d, -91))
     out["credit"] = {"hy_spread": hy[1] if hy else None, "hy_spread_date": hy[0] if hy else None,
                      "hy_change_3m": r(hy[1] - hy63[1], 2) if hy and hy63 else None}
+    baa, baa3 = D.credit_at("BAA10Y", d), D.credit_at("BAA10Y", d, 3)
+    if baa:
+        out["credit"].update(baa_spread=baa[1], baa_month=baa[0], baa_change_3m=r(baa[1] - baa3[1], 2) if baa3 else None)
     a, _ = D.upto("VWEHX", d, 64)
     b, _ = D.upto("VFITX", d, 64)
     if len(a) >= 60 and len(b) >= 60:
@@ -158,7 +171,10 @@ def classify(m):
     L["volatility"] = ("high" if v["percentile_252d"] > 0.8 else "low" if v["percentile_252d"] < 0.2 else "normal", "R1: 20-day vol percentile in 252 days")
     if rt["change_63d_pp"] is not None:
         L["rates"] = ("rising" if rt["change_63d_pp"] > 0.4 else "falling" if rt["change_63d_pp"] < -0.4 else "stable", "10-year yield change over 63 sessions beyond 0.4 pp")
-    if cr.get("hy_spread") is not None:
+    if cr.get("baa_spread") is not None:                                 # one consistent series since 1986 (Moody's Baa minus 10-year)
+        L["credit"] = ("stressed" if cr["baa_spread"] > 3.5 else "widening" if (cr.get("baa_change_3m") or 0) > 0.5 else "calm",
+                       "Moody's Baa minus 10-year Treasury (monthly, last complete month) above 3.5 pp, or up 0.5 pp in 3 months")
+    elif cr.get("hy_spread") is not None:
         L["credit"] = ("stressed" if cr["hy_spread"] > 6 else "widening" if (cr.get("hy_change_3m") or 0) > 1.0 else "calm", "HY spread above 6, or up 1 pp in 3 months")
     elif cr.get("hy_minus_treasuries_63d") is not None:                 # the FRED spread in the repo starts Dec 2023: long-history proxy
         x = cr["hy_minus_treasuries_63d"]
@@ -328,7 +344,8 @@ def assess(d=None, with_sensitivity=False, D=None):
     res = {"timestamp": now(), "as_of": d, "measurements": m, "classification": cl, "change_points": cp, "analogues": an, "uncertainty": unc,
            "portfolio_vulnerabilities": vuln or ["none flagged by the documented rules"], "what_would_change_it": change,
            "sources": ["data/history.csv (SPY, Yahoo)", "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
-                       "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags"],
+                       "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags",
+                       "state/titan/credit_history.json (FRED: BAA10Y, AAA10Y monthly averages, used once the month has ended)"],
            "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model"}
     if with_sensitivity:
         res["strategy_sensitivity"] = sensitivity(D)

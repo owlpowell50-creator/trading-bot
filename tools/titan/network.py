@@ -24,41 +24,7 @@ from collections import defaultdict
 from .common import ROOT, STATE, jread, now, r, write_json
 
 VERIFIED = "2026-12-05"
-DOCUMENTED = [
-    {"type": "SUPPLIES_TO", "from": "TSM", "to": "NVDA", "primary": True, "source_date": "2011-03-16",
-     "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581011000015/fy2011form10k.htm",
-     "evidence": "NVIDIA 10-K: a substantial portion of its wafers are supplied by TSMC; no alternative source for most products",
-     "limits": "an old filing; a 2026 secondary source quotes the current 10-K naming TSMC and Samsung as wafer foundries"},
-    {"type": "SUPPLIES_TO", "from": "Samsung Electronics", "to": "NVDA", "primary": False, "source_date": "2026-08",
-     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
-     "evidence": "secondary report quoting NVIDIA's 10-K: TSMC and Samsung produce its wafers; Samsung also supplies memory", "limits": "secondary source"},
-    {"type": "SUPPLIES_TO", "from": "MU", "to": "NVDA", "primary": False, "source_date": "2026-08",
-     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
-     "evidence": "secondary report quoting NVIDIA's annual report: SK Hynix, Micron and Samsung supply memory", "limits": "secondary source; share of Micron revenue not given"},
-    {"type": "SUPPLIES_TO", "from": "SK Hynix", "to": "NVDA", "primary": False, "source_date": "2026-08",
-     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
-     "evidence": "secondary report quoting NVIDIA's annual report: SK Hynix supplies memory", "limits": "secondary source"},
-    {"type": "SUPPLIES_TO", "from": "FN", "to": "NVDA", "primary": False, "source_date": "2026-08", "materiality": "NVIDIA ~16% of Fabrinet revenue (down from 35% two years earlier)",
-     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
-     "evidence": "secondary report: Hon Hai, Wistron and Fabrinet assemble, test and package NVIDIA products", "limits": "secondary source"},
-    {"type": "CUSTOMER_OF", "from": "AAPL", "to": "AVGO", "primary": True, "source_date": "2023-12-14", "materiality": "about 20% of Broadcom net revenue (FY2022 and FY2023)",
-     "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/avgo-20231029.htm",
-     "evidence": "Broadcom 10-K FY2023: aggregate sales to Apple were approximately 20% of net revenue in FY2023 and FY2022", "limits": "share may have changed since FY2023"},
-    {"type": "CUSTOMER_OF", "from": "AAPL", "to": "QCOM", "primary": True, "source_date": "2025-11", "materiality": "10% or more of Qualcomm revenues (FY2025: Apple, Samsung, Xiaomi each)",
-     "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
-     "evidence": "Qualcomm 10-K FY2025: revenues from Apple, Samsung and Xiaomi each 10% or more of consolidated revenues", "limits": "exact share not disclosed"},
-    {"type": "SUPPLIES_TO", "from": "ASML", "to": "TSM", "primary": False, "source_date": "2025-02",
-     "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
-     "evidence": "Reuters on ASML's annual report: customers include TSMC, Samsung, SK Hynix, SMIC and Intel", "limits": "news report; shares not given"},
-    {"type": "SUPPLIES_TO", "from": "ASML", "to": "INTC", "primary": False, "source_date": "2025-02",
-     "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html", "evidence": "Reuters: ASML customers include Intel", "limits": "news report"},
-    {"type": "COMPETES_WITH", "from": "NVDA", "to": "AMD", "primary": True, "source_date": "2024-02-21",
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
-     "evidence": "NVIDIA 10-K FY2024 lists AMD among current competitors in GPUs and accelerated computing", "limits": "competition, not a revenue link"},
-    {"type": "COMPETES_WITH", "from": "NVDA", "to": "INTC", "primary": True, "source_date": "2018-02-28",
-     "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581018000010/nvda-2018x10k.htm",
-     "evidence": "NVIDIA 10-K FY2018 lists Intel among current competitors", "limits": "older filing"},
-]
+DOCUMENTED = jread(ROOT / "state" / "titan" / "documented_links.json").get("edges", [])   # citations are data, never fetched
 SECTOR_FUND = {"Information Technology": "FSPTX", "Semiconductors": "FSELX", "Energy": "VGENX", "Health Care": "VGHCX", "Financials": "FSRBX",
                "Utilities": "FSUTX", "Consumer Discretionary": "FSCPX", "Consumer Staples": "FDFAX", "Materials": "FSDPX", "Real Estate": "VGSIX"}
 FACTORS = {"oil": ("CL=F", "EXPOSED_TO_COMMODITY", "ret"), "gold": ("GC=F", "EXPOSED_TO_COMMODITY", "ret"), "US dollar": ("DX-Y.NYB", "CURRENCY_EXPOSURE", "ret"),
@@ -254,7 +220,21 @@ def trace(g, shock="Semiconductors", direction="down", observed=None, holdings=N
                "margins": "operating leverage cuts margins in a downturn (high fixed costs in fabs and equipment)",
                "cash_flow": "inventory build-ups first, then lower capital spending by foundries and memory makers",
                "investment_spending": "equipment suppliers (two hops) see capital-spending cuts last and recover last"}
+    st = jread(STATE / "stock_stats.json").get("stats", {})
+    observed_moves = None
+    if st:
+        spy = (st.get("SPY") or {}).get("shock_window", {})
+        def mv(sym):
+            x = (st.get(sym) or {}).get("shock_window", {})
+            return x.get("return")
+        observed_moves = {"window": spy.get("from") and f"{spy['from']} to {spy['to']}", "spy": spy.get("return"),
+                          "directly_exposed": {d["entity"]: mv(d["entity"]) for d in direct if mv(d["entity"]) is not None},
+                          "documented_links": {x["entity"]: mv(x["entity"]) for x in linked if mv(x["entity"]) is not None},
+                          "two_hop": {x["entity"]: mv(x["entity"]) for x in two_hop if mv(x["entity"]) is not None},
+                          "source": "state/titan/stock_stats.json (Alpaca SIP daily bars, derived returns only)",
+                          "caution": "co-movement in one window is not proof of the mechanism: the whole market moved too"}
     return {"shock": {"node": shock, "direction": direction, "observed_development": observed}, "directly_exposed": direct, "documented_links": linked,
+            "observed_moves": observed_moves,
             "two_hop": two_hop, "co_moving_sectors_statistical": co, "measured_factor_exposures": sens, "effects": effects,
             "materiality_note": "only disclosed revenue shares are quoted; for other links materiality is unknown, not zero",
             "uncertainty": ["graph links show exposure, not causation", "secondary sources are marked; the oldest primary source is from 2011",

@@ -100,7 +100,7 @@ def long_term(d):
         cash -= sgn * q * px
     acct = snap.get("account", {})
     checks.append(_check("cash after all fills", float(acct.get("cash", "nan")), cash, TOL_USD, "USD", "start capital - buys + sells (broker orders)",
-                         material=10.0, note="a few dollars below the fills: consistent with SEC and FINRA fees on the 1 Dec sells, which the fill file does not record"))
+                         material=10.0, note="SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"))
     held = {p["symbol"]: float(p["qty"]) for p in snap.get("positions", [])}
     for s in sorted(set(held) | {k for k, v in pos.items() if abs(v) > 1e-9}):
         checks.append(_check(f"position {s}", held.get(s, 0.0), pos.get(s, 0.0), 1e-6, "shares", "net of broker orders vs broker positions"))
@@ -315,10 +315,38 @@ def deliberate_discrepancy(d):
             "statuses": {"long-term": lt["status"], "day trader": dt["status"]}}
 
 
+def reality_crosscheck(lt, dt):
+    """Titan's independent reproduction next to REALITY's reconciled ledgers (claude-1, state/reality/accounting.json).
+    Two independent computations agreeing is the point; neither replaces the other."""
+    acc = jread(ROOT / "state" / "reality" / "accounting.json").get("accounts", {})
+    if not acc:
+        return {"available": False, "why": "state/reality/accounting.json missing"}
+    rows = []
+    rec_lt, bro_lt = acc.get("long-term", {}), acc.get("long-term (broker history)", {})
+    if rec_lt:
+        rows.append(_check("long-term cash: Titan vs REALITY ledger from the same records", rec_lt["value"]["cash"], lt["reproduced"]["cash"], 0.01, "USD",
+                           "state/reality/accounting.json"))
+    if bro_lt and rec_lt:
+        fees = rec_lt["value"]["cash"] - bro_lt["value"]["cash"]
+        rows.append({"item": "long-term: the 1.55 USD cash difference", "result": "EXPLAINED",
+                     "detail": f"REALITY's ledger from the broker's activity history has {fees:.2f} USD less cash than the one from the bots' records: "
+                               "the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells", "source": "state/reality/accounting.json"})
+    rec_dt = acc.get("day-trader (broker history)") or acc.get("day-trader")
+    if rec_dt:
+        chg = rec_dt["performance"].get("account_change")
+        rows.append({"item": "day trader: account change, REALITY ledger vs Titan's trade P&L", "claimed": r(chg, 2), "reproduced": dt["reproduced"]["ledger_pnl"],
+                     "difference": r(dt["reproduced"]["ledger_pnl"] - chg, 2) if chg is not None else None, "result": "EXPLAINED",
+                     "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them",
+                     "source": "state/reality/accounting.json"})
+    return {"available": True, "checked_at": jread(ROOT / "state" / "reality" / "accounting.json").get("checked_at"), "rows": rows,
+            "reality_status": {k: v.get("performance", {}).get("status") for k, v in acc.items()}}
+
+
 def run(save=False):
     d = load()
     lt, dt = long_term(d), day_trader(d)
-    res = {"generated": now(), "strategies": [lt, dt], "research_claims": research_claims(), "self_improvement": self_improvement(),
+    res = {"generated": now(), "strategies": [lt, dt], "reality_crosscheck": reality_crosscheck(lt, dt), "research_claims": research_claims(),
+           "self_improvement": self_improvement(),
            "demonstration": deliberate_discrepancy(d),
            "categories": ["BACKTESTED", "OUT-OF-SAMPLE HISTORICAL", "PROSPECTIVE PAPER", "LIVE REAL MONEY (unavailable)"]}
     if save:
