@@ -1,0 +1,315 @@
+"""Tests for Financial Brain 43.0, the market intelligence agent (bot/news).
+
+Every fixture below is a LABELLED HISTORICAL EXAMPLE or synthetic data built for the test: none of it is presented as
+current news, and no test touches the network. Tests that need numpy are skipped on the bare Python the bots run on.
+"""
+import json
+import math
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+try:
+    import numpy as np
+except ImportError:  # the bots' bare Python
+    np = None
+
+from bot.news import classify as K
+from bot.news import sources as S
+
+if np is not None:
+    from bot.news import analysis as A
+    from bot.news import market as M
+    from bot.news import memory as MEM
+    from bot.news import notes as N
+    from bot.news import store as ST
+
+UTC = timezone.utc
+FED_RSS = b"""<rss><channel>
+<item><title>Federal Reserve issues FOMC statement</title><link>https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm</link>
+<description>Recent indicators suggest that economic activity has been expanding at a moderate pace.</description>
+<pubDate>Wed, 10 Dec 2025 19:00:00 GMT</pubDate><category>Monetary Policy</category></item>
+<item><title>Federal Reserve Board announces approval of application</title><link>https://www.federalreserve.gov/x.htm</link>
+<pubDate>Thu, 11 Dec 2025 21:30:00 GMT</pubDate><category>Orders on Banking Applications</category></item>
+</channel></rss>"""
+SEC_ATOM = b"""<feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title>8-K - EXAMPLE SEMICONDUCTOR CORP (0001045810) (Filer)</title>
+<link rel="alternate" type="text/html" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000123/0001045810-25-000123-index.htm"/>
+<summary type="html">&lt;b&gt;Filed:&lt;/b&gt; 2025-11-19 &lt;b&gt;AccNo:&lt;/b&gt; 0001045810-25-000123 &lt;b&gt;Size:&lt;/b&gt; 1 MB
+Item 2.02: Results of Operations and Financial Condition Item 9.01: Financial Statements and Exhibits</summary>
+<updated>2025-11-19T16:21:13-05:00</updated></entry></feed>"""
+TICKERS = {"NVDA": {"cik": 1045810, "name": "NVIDIA CORP", "exchange": "Nasdaq"},
+           "XOM": {"cik": 34088, "name": "EXXON MOBIL CORP", "exchange": "NYSE"},
+           "ALL": {"cik": 899051, "name": "ALLSTATE CORP", "exchange": "NYSE"}}
+
+
+def news(i, headline, syms, published, summary=""):
+    return {"source": "alpaca", "publisher": "Benzinga", "provider_id": str(i), "headline": headline, "summary": summary,
+            "url": f"https://www.benzinga.com/example/{i}", "author": "x", "published_at": published, "updated_at": None,
+            "symbols": syms, "retrieved_at": "2025-11-20T12:00:00+00:00", "kind": "news"}
+
+
+class Timestamps(unittest.TestCase):
+    def test_zones(self):
+        self.assertEqual(S.iso(S.parse_ts("2025-11-19T16:21:13-05:00")), "2025-11-19T21:21:13+00:00")
+        self.assertEqual(S.iso(S.parse_ts("2025-11-19T21:21:13Z")), "2025-11-19T21:21:13+00:00")
+        self.assertEqual(S.iso(S.parse_ts("Wed, 10 Dec 2025 19:00:00 GMT")), "2025-12-10T19:00:00+00:00")
+        self.assertIsNone(S.parse_ts("2025-11-19T21:21:13"), "a timestamp without a time zone is refused")
+
+    def test_bls_calendar_zone_alias(self):
+        ics = b"BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART;TZID=US-Eastern:20251210T083000\nSUMMARY:Consumer Price Index for November 2025\nEND:VEVENT\nEND:VCALENDAR"
+        ev = S.bls_calendar(ics)[0]
+        self.assertEqual(ev["at"], "2025-12-10T13:30:00+00:00")
+        self.assertTrue(ev["at_ny"].endswith("-05:00"))
+
+    def test_fomc_page(self):
+        html = (b'<h4><a id="1">2025 FOMC Meetings</a></h4><div class="fomc-meeting__month"><strong>December</strong></div>'
+                b'<div class="fomc-meeting__date">9-10*</div><div class="fomc-meeting__month"><strong>October/November</strong></div>'
+                b'<div class="fomc-meeting__date">28-29</div>')
+        got = S.fomc_calendar(html)
+        self.assertEqual([g["date"] for g in got], ["2025-11-29", "2025-12-10"])
+        self.assertTrue(got[1]["projections"])
+        self.assertEqual(got[1]["statement_at"], "2025-12-10T19:00:00+00:00")
+
+
+class Sources(unittest.TestCase):
+    def test_fed_rss(self):
+        items = S.fed_press(FED_RSS)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["published_at"], "2025-12-10T19:00:00+00:00")
+        self.assertEqual(K.categorize(items[0])[0][0], "rate decision")
+
+    def test_sec_8k(self):
+        it = S.sec_8k(SEC_ATOM)[0]
+        self.assertEqual((it["cik"], it["items"], it["provider_id"]), (1045810, ["2.02", "9.01"], "0001045810-25-000123"))
+        self.assertEqual(it["published_at"], "2025-11-19T21:21:13+00:00")
+        self.assertIn("results of operations", it["headline"])
+        self.assertEqual(K.categorize(it)[0][0], "earnings")
+
+    def test_earnings_dates_after_close_roll_forward(self):
+        sub = {"filings": {"recent": {"form": ["8-K", "8-K", "10-Q"], "items": ["2.02,9.01", "5.02", ""],
+                                      "acceptanceDateTime": ["2025-11-19T16:21:13.000Z", "2025-10-01T12:00:00.000Z", "2025-11-19T20:00:00.000Z"]}}}
+        self.assertEqual(S.earnings_dates(sub), ["2025-11-19"])        # 11:21 New York: same session
+        sub["filings"]["recent"]["acceptanceDateTime"][0] = "2025-11-19T21:21:13.000Z"   # 16:21 New York: next day
+        self.assertEqual(S.earnings_dates(sub), ["2025-11-20"])
+
+
+class Identity(unittest.TestCase):
+    def test_tags_checked_never_guessed(self):
+        it = news(1, "IT stocks rally as ALL eyes turn to chips", ["NVDA", "XYZQ"], "2025-11-20T14:00:00+00:00")
+        ok, bad = K.verify_symbols(it, TICKERS, {"SPY"})
+        self.assertEqual([o["ticker"] for o in ok], ["NVDA"])
+        self.assertEqual(bad, ["XYZQ"])                               # unknown tag reported, not used
+        self.assertNotIn("ALL", [o["ticker"] for o in ok])           # words in the text are never tickers
+
+    def test_sec_filing_mapped_by_cik(self):
+        it = S.sec_8k(SEC_ATOM)[0]
+        ok, _ = K.verify_symbols(it, TICKERS, set())
+        self.assertEqual(ok[0]["ticker"], "NVDA")
+
+    def test_sectors(self):
+        self.assertEqual(K.sector_of(3674), ("Information Technology", "XLK"))
+        self.assertEqual(K.sector_of(1311), ("Energy", "XLE"))
+        self.assertEqual(K.sector_of(6798), ("Real Estate", "XLRE"))
+        self.assertTrue(K.sector_of(None)[0].startswith("unknown"))
+
+
+class Materiality(unittest.TestCase):
+    def test_levels(self):
+        cpi = {"source": "fed", "headline": "Consumer Price Index rose 0.3 percent", "summary": ""}
+        self.assertEqual(K.materiality(K.categorize(cpi), cpi, [], None, set())[0], "HIGH")
+        pt = news(2, "Analyst raises price target on Example Corp", ["NVDA"], "2025-11-20T14:00:00+00:00")
+        self.assertEqual(K.materiality(K.categorize(pt), pt, [{"ticker": "NVDA"}], None, set())[0], "LOW")
+        none = news(3, "Five things to watch this weekend", [], "2025-11-20T14:00:00+00:00")
+        self.assertEqual(K.materiality([], none, [], None, set())[0], "INSUFFICIENT EVIDENCE")
+
+    def test_roundup_capped_and_reaction_raises(self):
+        it = news(4, "Example Corp to acquire Rival Inc in definitive agreement", ["NVDA"] * 1, "2025-11-20T14:00:00+00:00")
+        many = [{"ticker": t} for t in ("A", "B", "C", "D", "E")]
+        self.assertEqual(K.materiality(K.categorize(it), it, many, None, set())[0], "LOW")
+        low = news(5, "Example Corp launches new product", ["NVDA"], "2025-11-20T14:00:00+00:00")
+        lvl, basis = K.materiality(K.categorize(low), low, [{"ticker": "NVDA"}],
+                                   {"z": 3.4, "abnormal": -0.08, "ticker": "NVDA"}, set())
+        self.assertEqual(lvl, "HIGH")
+        self.assertTrue(any("abnormal move" in b for b in basis))
+
+    def test_direction_hint_is_text_only(self):
+        self.assertEqual(K.direction_hint({"headline": "Example Corp beats estimates and raises guidance"})[0], "positive")
+        self.assertEqual(K.direction_hint({"headline": "Example Corp misses estimates, cuts outlook"})[0], "negative")
+        self.assertEqual(K.direction_hint({"headline": "Example Corp beats on revenue but cuts guidance"})[0], "mixed")
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class Events(unittest.TestCase):
+    def ctx(self):
+        c = A.Context(api=None, tickers=TICKERS, now=datetime(2025, 11, 20, 23, 0, tzinfo=UTC), offline=True)
+        c.holdings = {"PDBC": {"bot": "long-term", "market_value": 1.0}, "_as_of": {}}
+        return c
+
+    def test_syndicated_copies_merge_and_ids_are_stable(self):
+        ev = {}
+        items = [news(10, "Example Semiconductor Q3 earnings beat estimates; revenue up 60%", ["NVDA"], "2025-11-19T21:25:00+00:00"),
+                 news(11, "Example Semiconductor Q3 earnings beat estimates, revenue up 60%", ["NVDA"], "2025-11-19T21:31:00+00:00"),
+                 news(12, "Example Semiconductor raises guidance for Q4", ["NVDA"], "2025-11-19T22:10:00+00:00"),
+                 news(13, "Example Semiconductor Q3 earnings beat estimates; revenue up 60%", ["NVDA"], "2025-11-21T15:00:00+00:00")]
+        st = A.ingest(items, self.ctx(), ev)
+        self.assertEqual(st["new_events"], 2)                  # 19 Nov results (3 articles) and a new 21 Nov key
+        self.assertEqual(st["duplicates_removed"], 1)          # the near-identical syndicated copy
+        self.assertEqual(st["linked_follow_ups"], 1)           # the guidance story joins the results event
+        first = sorted(ev.values(), key=lambda e: e["first_published"])[0]
+        self.assertEqual(len(first["articles"]), 3)
+        ev2 = {}
+        A.ingest(list(reversed(items[:3])), self.ctx(), ev2)
+        self.assertEqual(sorted(ev), sorted(ev | ev2)[:len(ev)])
+        self.assertIn(first["id"], ev2)                        # the same event gets the same ID in any order
+        st2 = A.ingest(items, self.ctx(), ev)
+        self.assertEqual(st2["already_known"], 4)              # re-fetching adds nothing
+
+    def test_old_event_is_not_new_information(self):
+        ev = {}
+        A.ingest([news(20, "Recap: Example Corp's acquisition of Rival Inc, announced last week", ["NVDA"], "2025-11-20T14:00:00+00:00")], self.ctx(), ev)
+        e = next(iter(ev.values()))
+        self.assertFalse(e["new_information"])
+
+    def test_licensed_text_not_kept(self):
+        ev = {}
+        A.ingest([news(30, "Example Corp to acquire Rival Inc", ["NVDA"], "2025-11-20T14:00:00+00:00", summary="licensed summary text")],
+                 self.ctx(), ev)
+        self.assertEqual(next(iter(ev.values()))["summary"], "")
+
+    def test_implication_classes(self):
+        e = {"materiality": "MEDIUM", "direction_hint": "positive"}
+        self.assertEqual(A.classify_implication(e, {"z": 2.5})[0], "ALREADY REFLECTED IN PRICE")
+        self.assertEqual(A.classify_implication(e, {"z": 0.4})[0], "BULLISH SCENARIO")
+        self.assertEqual(A.classify_implication(e, {"z": -2.5})[0], "MIXED IMPACT")
+        self.assertEqual(A.classify_implication({"materiality": "LOW", "direction_hint": "positive"}, None)[0], "NO ACTION")
+        self.assertEqual(A.classify_implication({"materiality": "HIGH", "direction_hint": None}, None)[0], "INSUFFICIENT EVIDENCE")
+
+    def test_reaction_day(self):
+        self.assertEqual(A.ny_day_for_reaction(datetime(2025, 11, 19, 21, 25, tzinfo=UTC)), "2025-11-20")   # after the close
+        self.assertEqual(A.ny_day_for_reaction(datetime(2025, 11, 21, 22, 0, tzinfo=UTC)), "2025-11-24")    # Friday evening -> Monday
+
+
+def synthetic_bars(n=900, jumps=(), seed=1, ticker_beta=1.2):
+    """Synthetic market (SPY) and stock with planted abnormal moves on given indices (not market data)."""
+    rng = np.random.default_rng(seed)
+    d0 = date(2022, 1, 3)
+    days, d = [], d0
+    while len(days) < n:
+        if d.weekday() < 5:
+            days.append(d.isoformat())
+        d += timedelta(days=1)
+    rm = rng.normal(0.0004, 0.01, n)
+    ri = ticker_beta * rm + rng.normal(0, 0.012, n)
+    for k, j in jumps:
+        ri[k] += j
+    pm = 400 * np.cumprod(1 + rm); pi = 100 * np.cumprod(1 + ri)
+    spy = [(days[k], float(pm[k]), 1e8, days[k]) for k in range(n)]
+    stk = [(days[k], float(pi[k]), 2e6, days[k]) for k in range(n)]
+    return days, spy, stk
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class Market(unittest.TestCase):
+    def test_reaction_and_event_study(self):
+        ks = list(range(300, 880, 60))                        # 10 planted events, +8% abnormal on the day
+        days, spy, stk = synthetic_bars(jumps=[(k, 0.08) for k in ks])
+        r = M.reaction("EX", stk[:ks[-1] + 3], spy[:ks[-1] + 3], days[ks[-1]])
+        self.assertGreater(r["abnormal"], 0.05)
+        self.assertGreater(r["z"], 2)
+        st = M.event_study("EX", stk, spy, [days[k] for k in ks], exclude=days[ks[-1]])
+        self.assertEqual(st["n"], 9)                           # the analysed event is never in its own sample
+        self.assertGreater(st["stats"][1]["median"], 0.05)
+        ov = M.event_study("EX", stk, spy, [days[300], days[305]])
+        self.assertEqual(ov["n"], 1)                           # overlapping windows are skipped
+        self.assertIn("overlaps", " ".join(ov["skipped"].values()))
+
+    def test_scenarios_and_refusals(self):
+        days, spy, stk = synthetic_bars()
+        self.assertFalse(M.scenarios("EX", [], None, None)["estimable"])          # no prices: PRICE RANGE NOT ESTIMABLE
+        sc = M.scenarios("EX", stk, {"n": 3}, None)
+        self.assertIsNone(sc["event_conditional"])
+        self.assertIn("NOT ESTIMABLE", sc["event_conditional_basis"])
+        w = sc["vol_bands"]["one week"]
+        self.assertLess(w["low"], sc["current"]["price"])
+        self.assertAlmostEqual(math.log(w["high"] / sc["current"]["price"]), w["sigma_pct"], places=9)
+        ks = list(range(300, 880, 60))
+        days, spy, stk = synthetic_bars(jumps=[(k, -0.05) for k in ks])
+        st = M.event_study("EX", stk, spy, [days[k] for k in ks])
+        r = M.reaction("EX", stk, spy, days[ks[-1]])
+        sc = M.scenarios("EX", stk, st, r)
+        ec = sc["event_conditional"]["next session"]
+        self.assertLess(ec["bear"], ec["base"]); self.assertLess(ec["base"], ec["bull"])
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class Memory(unittest.TestCase):
+    def test_original_kept_and_outcomes_appended(self):
+        with tempfile.TemporaryDirectory() as td:
+            MEM.FILE = Path(td) / "assessments.jsonl"
+            L = MEM.log()
+            days, spy, stk = synthetic_bars(n=400)
+            sc = M.scenarios("EX", stk[:380], None, None)
+            ev = {"id": "EV-TEST", "category": "earnings", "materiality": "MEDIUM", "direction_hint": "positive"}
+            self.assertTrue(MEM.record(L, ev, sc, "BULLISH SCENARIO", "2025-01-01T00:00:00+00:00"))
+            self.assertFalse(MEM.record(L, ev, sc, "BEARISH SCENARIO", "2025-01-02T00:00:00+00:00"))   # never replaced
+            new = MEM.evaluate(L, {"EX": stk})
+            self.assertEqual(len(new), 3)                     # next session, one week, one month
+            self.assertEqual(len(MEM.evaluate(L, {"EX": stk})), 0)
+            a = next(r for r in L.load() if r["kind"] == "assessment")
+            self.assertEqual(a["data"]["classification"], "BULLISH SCENARIO")
+            self.assertTrue(L.verify()[0])
+            s = MEM.summary(L)
+            self.assertEqual(s["company / one week"]["n"], 1)
+
+
+@unittest.skipIf(np is None, "needs numpy")
+class Notes(unittest.TestCase):
+    def test_offline_end_to_end_with_labelled_fixtures(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            N.BASE = root / "Company" / "Market Intelligence"
+            N.EVENTS_DIR, N.COMP_DIR, N.BRIEF_DIR = N.BASE / "Events", N.BASE / "Companies", N.BASE / "Briefings"
+            N.DASH = root / "Company" / "00 - Daily Market Intelligence.md"
+            N.CATALYSTS_NOTE, N.EVAL_NOTE = N.BASE / "Upcoming Catalysts.md", N.BASE / "Forecast Evaluation.md"
+            N.ROOT = root
+            ctx = A.Context(api=None, tickers=TICKERS, now=datetime(2025, 11, 20, 23, 0, tzinfo=UTC), offline=True)
+            ctx.holdings = {"_as_of": {}}
+            ks = list(range(300, 880, 60))
+            days, spy, stk = synthetic_bars(jumps=[(k, 0.06) for k in ks])
+            ctx.bars = {"SPY": spy, "NVDA": stk, "XLK": spy}
+            ctx.subs = {1045810: {"sic": "3674", "sicDescription": "Semiconductors & Related Devices",
+                                  "filings": {"recent": {"form": ["8-K"] * len(ks), "items": ["2.02"] * len(ks),
+                                                         "acceptanceDateTime": [days[k] + "T12:00:00.000Z" for k in ks]}}}}
+            when = days[ks[-1]] + "T14:00:00+00:00"
+            ev = {}
+            A.ingest([news(40, "Example Semiconductor Q3 earnings beat estimates; raises guidance", ["NVDA"], when)], ctx, ev)
+            e = next(iter(ev.values()))
+            with tempfile.TemporaryDirectory() as td2:
+                MEM.FILE = Path(td2) / "a.jsonl"
+                A.analyse(e, ctx, MEM.log())
+            self.assertIn(e["materiality"], ("HIGH", "MEDIUM"))
+            self.assertEqual(e["analysis"]["event_study"]["n"], 9)
+            self.assertEqual(e["analysis"]["companies"][0]["sector"], "Information Technology")
+            N.event_note(e)
+            N.company_notes(ev)
+            status = {"last_refresh": "2025-11-20T23:00:00+00:00", "providers": {"alpaca_news": {"ok": False, "error": "offline test"}}}
+            N.briefing(ev, status, {}, days[ks[-1]])
+            N.dashboard(ev, status, {}, [], days[ks[-1]])
+            note = (N.EVENTS_DIR / f"{e['id']}.md").read_text()
+            for part in ("# MARKET INTELLIGENCE REPORT", "## PRICE MOVEMENT SCENARIOS", "Current verified price", "NOT QUALIFIED",
+                         "## WHAT WOULD CHANGE THE CONCLUSION?", "## SOURCES AND CALCULATIONS"):
+                self.assertIn(part, note)
+            dash = N.DASH.read_text()
+            self.assertIn("Not every source answered", dash)    # a failed provider is never hidden
+            names = {p.stem for p in root.rglob("*.md")}
+            import re
+            for p in root.rglob("*.md"):
+                body = p.read_text().split("---", 2)[-1]          # frontmatter categories are the vault's category notes
+                for target in re.findall(r"\[\[([^\]|#]+)", body):
+                    self.assertIn(target, names, f"{p.name} links to a missing note: {target}")
+
+
+if __name__ == "__main__":
+    unittest.main()

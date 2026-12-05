@@ -266,7 +266,13 @@ def bls_calendar(ics: bytes | None = None) -> list[dict]:
         start = re.search(r"^DTSTART(?:;TZID=([^:;]+))?(?:;VALUE=DATE)?:(\d{8})(?:T(\d{4,6}))?(Z?)$", ev, re.M)
         if not (summ and start):
             continue
-        tz = ZoneInfo(start.group(1)) if start.group(1) else (UTC if start.group(4) else NY)
+        tzid = (start.group(1) or "").strip()
+        alias = {"US-Eastern": "America/New_York", "US/Eastern": "America/New_York", "Eastern": "America/New_York",
+                 "Eastern Standard Time": "America/New_York"}
+        try:
+            tz = ZoneInfo(alias.get(tzid, tzid)) if tzid else (UTC if start.group(4) else NY)
+        except Exception:  # noqa: BLE001 - an unknown zone name: BLS publishes Eastern time
+            tz = NY
         hm = (start.group(3) or "083000").ljust(6, "0")
         dt = datetime.strptime(start.group(2) + hm, "%Y%m%d%H%M%S").replace(tzinfo=tz)
         out.append({"name": summ.group(1).strip(), "at": iso(dt), "at_ny": dt.astimezone(NY).isoformat(),
