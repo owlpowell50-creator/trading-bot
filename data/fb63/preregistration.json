@@ -69,6 +69,17 @@
     "Outcome seal, made precise: some sources exist only as whole current documents (SEC companyfacts and submissions, the FB40 Actions cache). These are filtered in memory by the freezer, in the snapshot job; no observation dated after the decision timestamp is written to disk, logged or committed before the decision record is committed. Dated sources that accept an end date (Yahoo and Alpaca prices, Alpaca news, FRED) are requested with that end date.",
     "Prices: the Yahoo request window ends on 2025-09-30. Yahoo still scales all history for splits made later; such a split is detected from Alpaca's as-traded (unadjusted) bars on or before 2025-09-30 and undone. Yahoo's adjusted close is not used (it embeds later dividends); the total-return series is rebuilt from closes and dividends dated on or before 2025-09-30."
    ]
+  },
+  {
+   "at": "2026-12-05T15:47:00Z",
+   "before": "the snapshot is committed or read (the snapshot job is still running in GitHub)",
+   "changes": [
+    "News stance rule made explicit: NEGATIVE if an 8-K accepted in the 90 days before the cutoff reports item 1.03 (bankruptcy), 2.04 (debt acceleration), 2.06 (impairment), 3.01 (delisting notice) or 4.02 (financial statements no longer reliable); otherwise NEUTRAL. Headlines are listed and counted but carry no direction (no 2025 classifier exists).",
+    "Challenge checks (the adversarial review) get one power: if the CIO approves while a HIGH-severity challenge is open (operating cash flow below half of a positive net income, a 4.02 or 1.03 item, the latest annual report more than 15 months old, net debt above 4x EBITDA, or a failed identity check), the final decision becomes ADDITIONAL EVIDENCE REQUIRED. Lower-severity flags are recorded with their resolution and do not change the decision.",
+    "Risk gate set-up: the gate sees a hypothetical research account (strategy config with the CIO research-candidate strategy active, kill and off switches clear, today's 02 - Risk Limits.md rules), the order as it would reach the market at the next open (2025-10-01 09:30 New York) with prices as of the 2025-09-30 close, and a data-quality report built from the snapshot only. It cannot read today's state files.",
+    "Exposure: beta and correlation to SPY from the snapshot (tools/fb46/cio.exposure_view reads today's paper holdings, so it is recomputed with the same formulas for the empty research account).",
+    "Valuation is reported (multiples, three DCF scenarios and the growth the price implies) with every assumption stated; it is evidence for the thesis and the challenge checks, not a separate CIO vote."
+   ]
   }
  ]
 }
