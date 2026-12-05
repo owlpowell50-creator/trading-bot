@@ -1,0 +1,64 @@
+{
+ "id": "FB63-CASE-1",
+ "title": "Financial Brain 63.0: one historical investment decision, end to end",
+ "written": "2026-12-05",
+ "author": "claude-3 (Financial Brain chat 3), at the owner's request",
+ "status": "PRE-REGISTERED before any case data was selected or fetched. Nothing below may change after the decision record is written; a change makes a new case id.",
+ "code_at_registration": "main c97630b (engines below are used as they are on that commit)",
+ "decision": {
+  "date": "2025-09-30",
+  "timestamp_utc": "2025-09-30T20:30:00Z",
+  "timestamp_new_york": "2025-09-30 16:30 (after the 16:00 close, so that day's closing prices are known)",
+  "date_rule": "The last NYSE session of the most recent calendar quarter such that the 12-month horizon plus one month of margin ends on or before the latest validated observation in the owner's SEC warehouse (prices to 2026-11-04). 2025-12-31 + 13 months = 2027-01-31 is too late; 2025-09-30 + 13 months = 2026-10-30 fits. It is 14 months before the latest repo prices (2026-12-04)."
+ },
+ "horizon": {
+  "rule": "Hold from the execution fill to the close of the last NYSE session on or before 2026-09-30 (about 12 months), unless the stop is hit first. No other exit; the horizon is never changed after the fact.",
+  "secondary_checkpoint": "tools/fb46/cio.py's own evaluation rule: 63 trading days after the decision, stock total return vs SPY (a NO TRADE / REJECTED decision is 'costly' if the stock beats SPY by more than 10 points; an APPROVED one 'wrong' if it trails by more than 10 points)."
+ },
+ "universe_and_selection": {
+  "universe": "The Financial Brain 40.0 point-in-time stock universe at the end of September 2025 (tools/factor_data.py build rules): the 1,000 most traded US common stocks by 3-month dollar volume with price >= $5, from Alpaca active AND delisted assets matched to SEC filers. Membership uses only data through 2025-09-30, so later delistings are not removed (no survivorship filter).",
+  "order": "Candidates are sorted by SHA-256 of the text 'FB63-CASE-1|' + ticker, ascending. This order is fixed by the ticker list alone and says nothing about performance.",
+  "eligibility_checked_in_order": [
+   "SEC filer with at least 3 annual (10-K) revenue values first filed before 2025-09-30 (the fundamental engine needs 3)",
+   "not a financial company: SEC SIC code outside 6000-6799 (banks, insurers, brokers, real estate). Reason: the fundamental engine has no bank or insurer metrics; this is recorded as a capability gap, not hidden",
+   "at least 300 daily price bars on or before 2025-09-30 from the price source (the technical analyst needs 260 daily and 60 weekly bars)",
+   "close >= $5 on 2025-09-30"
+  ],
+  "pick": "The first candidate in hash order that passes every check. A failed candidate is logged with the reason; the walk never looks at any price or filing after the decision timestamp.",
+  "warehouse": "Whether the pick is in the owner's SEC warehouse (Desktop/Trading bot/warehouse.db) is recorded; if it is, the warehouse is used as an independent second source for prices, dividends and filings."
+ },
+ "information_cutoffs": {
+  "prices": "daily bars dated on or before 2025-09-30. Yahoo back-adjusts history for LATER splits and dividends: the snapshot undoes every split dated after 2025-09-30 and rebuilds the total-return series from dividends dated on or before 2025-09-30 only.",
+  "sec_financials": "a value counts only if first filed BEFORE 2025-09-30 (the filing day itself is excluded: the 'filed' field has no time). First-filed values only; later restatements ignored (tools/factor_data.extract).",
+  "sec_filings_list": "filings with acceptanceDateTime before 2025-09-30T20:30:00Z.",
+  "news": "Alpaca (Benzinga) stories created before 2025-09-30T20:30:00Z, requested with that end time; headlines, times, symbols and links only (no licensed text). A story updated after the cutoff is flagged.",
+  "macro": "FRED daily market series: observations dated on or before 2025-09-29 (published the next morning). Monthly macro series: observations for July 2025 or earlier (conservative release lag). Values are today's vintage: revisions of those months are a stated limitation.",
+  "strategy_research": "no research record of this Brain dated after 2025-09-30 may be used. The Brain's hypothesis ledger and strategy tests all date from November-December 2026, so the quantitative evidence is re-run here on data before the decision date only."
+ },
+ "decision_engines": {
+  "cio": "tools/fb46/cio.py decide() (version fb46-cio-1): INSUFFICIENT if fundamental or technical evidence is missing; REJECTED if 2+ lines are NEGATIVE; NO TRADE without a validated quantitative edge; ADDITIONAL EVIDENCE REQUIRED on unresolved contradictions; NO TRADE on a CRO veto; RESEARCH CANDIDATE APPROVED with 2+ supportive lines, a validated edge and CRO approval.",
+  "fundamental": "tools/fb46/cio.py fundamental_view on first-filed annual values as of the cutoff, plus a wider fact sheet (cash flow, capex, working capital, debt, liquidity, return on capital) for the thesis and the challenge checks; the stance comes from fundamental_view unchanged.",
+  "technical": "bot/technical stance() (ta-signal@1, FB45) on the frozen daily bars with now = the decision timestamp. tools/fb46/cio.py technical_view is computed too and reported; the CIO uses FB45's stance (the replacement claude-2 delivered in M-0041).",
+  "news": "historical stories and SEC filings before the cutoff, summarised by counts and dated lists. The live FB43 classifier only reads its own event store (it did not exist in 2025): news stance NEUTRAL unless a dated 8-K or story shows a material event, recorded as a limitation.",
+  "quant": "validated edge = the CIO's own two-line rule (fundamental SUPPORTIVE and monthly trend SUPPORTIVE) tested on the FB40 universe from Jan 2017 to Sep 2025 (12-month windows ending by the decision date): equal-weight holdings, monthly rebalance, 20 bp per unit of turnover. PASS requires excess return over the equal-weight universe > 0 with t >= 2.0 over the whole window AND a positive excess in both halves (2017-2020, 2021-2025). Anything else = no validated edge.",
+  "exposure": "tools/fb46/cio.py exposure_view (beta and correlation to SPY over the last 252 days)",
+  "risk": "tools/fb46/cro.py gate() as of the decision timestamp, with the NYSE calendar (no broker clock in 2025) and the order the CIO sizes; it can reject. Plus a position-risk sheet (volatility, beta, stop distance, gap risk).",
+  "adversarial": "No separate adversarial-reviewer agent exists in code (the research desk's skeptic angle is a scheduled prompt). The thesis is challenged by deterministic challenge checks written in tools/fb63 and by the FB46 independent checks; no reviewer messages are written."
+ },
+ "account_and_sizing": {
+  "account": "hypothetical $100,000 historical research account, cash only, no margin. Separate from both paper bots and from the owner's 30-day experiment (not started).",
+  "sizing": "the CIO engine's own order size: min($10,000, $500 / 15%) = $3,333.33 notional with a stop 15% below the reference price (risk $500 = 0.5% of the account), whole shares only.",
+  "cash": "uninvested cash earns 0 (no interest modelled). The 13-week T-bill yield is reported as a reference."
+ },
+ "execution": {
+  "order": "market buy at the opening auction of the first NYSE session after the decision (2025-10-01).",
+  "fill": "the session's open plus 10 bp (02 - Risk Limits cost_bps: spread + slippage), no commission (Alpaca). No fill if the stock has no bar that day; the order then waits for the next session's open, at most 5 sessions, else cancelled.",
+  "size_check": "the order must be under 1% of that session's volume, otherwise only 1% fills (partial fill).",
+  "stop": "a stop at 85% of the reference close. It triggers when a session's low is at or below the stop; the fill is the lower of that session's open and the stop, minus 10 bp (gaps go through the stop).",
+  "exit": "at the horizon close minus 10 bp.",
+  "corporate_actions": "cash dividends credited on the pay date to the shares held on the ex date; splits change the share count on the ex date; a cash acquisition closes the position at the deal price on the delisting date."
+ },
+ "benchmark": "SPY bought with the same notional, the same execution rule and costs, the same dividends rule, over the same dates. Also reported: the cash baseline ($100,000 unchanged) and the counterfactual of the candidate order if the decision is not to buy.",
+ "outcome_sealing": "No price, filing or news after the decision timestamp is downloaded until the decision record is committed with its SHA-256. The outcome download runs in a separate workflow run after that commit.",
+ "pass_fail": "The case passes as a lifecycle test if every stage either runs on real records or is honestly marked BLOCKED / NOT APPLICABLE, the decision is frozen before the outcome, and the independent audit reproduces the numbers. A profitable result is not required and does not prove a good decision."
+}
