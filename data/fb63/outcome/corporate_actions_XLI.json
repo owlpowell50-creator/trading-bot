@@ -1,0 +1,90 @@
+{
+ "yahoo_dividends": [
+  {
+   "date": "2025-09-22",
+   "amount": 0.63
+  },
+  {
+   "date": "2025-12-22",
+   "amount": 0.532
+  },
+  {
+   "date": "2026-03-23",
+   "amount": 0.453
+  },
+  {
+   "date": "2026-06-22",
+   "amount": 0.444
+  },
+  {
+   "date": "2026-09-21",
+   "amount": 0.455
+  }
+ ],
+ "yahoo_splits": [],
+ "alpaca": {
+  "cash_dividends": [
+   {
+    "cusip": "81369Y704",
+    "ex_date": "2025-09-22",
+    "foreign": false,
+    "id": "273b4a43-738a-4523-a596-2bc8657e8079",
+    "payable_date": "2025-09-24",
+    "process_date": "2025-09-24",
+    "rate": 0.629826,
+    "record_date": "2025-09-22",
+    "special": false,
+    "symbol": "XLI"
+   },
+   {
+    "cusip": "81369Y704",
+    "ex_date": "2025-12-22",
+    "foreign": false,
+    "id": "464b9980-d96b-4790-a89a-666a430790a4",
+    "payable_date": "2025-12-24",
+    "process_date": "2025-12-24",
+    "rate": 0.531602,
+    "record_date": "2025-12-22",
+    "special": false,
+    "symbol": "XLI"
+   },
+   {
+    "cusip": "81369Y704",
+    "ex_date": "2026-03-23",
+    "foreign": false,
+    "id": "f072b90f-c004-4859-96ff-46e52b1e402b",
+    "payable_date": "2026-03-25",
+    "process_date": "2026-03-25",
+    "rate": 0.45321,
+    "record_date": "2026-03-23",
+    "special": false,
+    "symbol": "XLI"
+   },
+   {
+    "cusip": "81369Y704",
+    "ex_date": "2026-06-22",
+    "foreign": false,
+    "id": "397cd5f6-9358-48c2-8637-47e33271fbaf",
+    "payable_date": "2026-06-24",
+    "process_date": "2026-06-24",
+    "rate": 0.444094,
+    "record_date": "2026-06-22",
+    "special": false,
+    "symbol": "XLI"
+   },
+   {
+    "cusip": "81369Y704",
+    "ex_date": "2026-09-21",
+    "foreign": false,
+    "id": "95da3221-8ece-4e38-b6ff-0836bfc4fac3",
+    "payable_date": "2026-09-23",
+    "process_date": "2026-09-23",
+    "rate": 0.45497,
+    "record_date": "2026-09-21",
+    "special": false,
+    "symbol": "XLI"
+   }
+  ]
+ },
+ "later_split_factor_undone": 1.0
+}

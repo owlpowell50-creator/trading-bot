@@ -1,0 +1,687 @@
+{
+ "fetched_at": "2026-12-05T16:14:53Z",
+ "cik": 1403161,
+ "symbol": "V",
+ "releases": [
+  {
+   "accession": "0001403161-25-000016",
+   "at": "2025-01-30T21:05:52Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000016/0001403161-25-000016.txt",
+   "revenue": 4200000000.0
+  },
+  {
+   "accession": "0001403161-25-000035",
+   "at": "2025-04-29T20:05:41Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000035/0001403161-25-000035.txt",
+   "revenue": 4400000000.0
+  },
+  {
+   "accession": "0001403161-25-000051",
+   "at": "2025-07-29T20:06:16Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000051/0001403161-25-000051.txt",
+   "revenue": 4300000000.0
+  },
+  {
+   "accession": "0001403161-25-000077",
+   "at": "2025-10-28T20:06:03Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000077/0001403161-25-000077.txt",
+   "revenue": 40000000000.0
+  },
+  {
+   "accession": "0001403161-26-000044",
+   "at": "2026-01-29T21:05:49Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000044/0001403161-26-000044.txt",
+   "revenue": 4800000000.0
+  },
+  {
+   "accession": "0001403161-26-000077",
+   "at": "2026-04-28T20:05:56Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000077/0001403161-26-000077.txt",
+   "revenue": 5000000000.0
+  },
+  {
+   "accession": "0001403161-26-000103",
+   "at": "2026-07-28T20:05:26Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000103/0001403161-26-000103.txt",
+   "revenue": 4900000000.0
+  },
+  {
+   "accession": "0001403161-26-000126",
+   "at": "2026-10-27T20:05:22Z",
+   "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/0001403161-26-000126.txt",
+   "revenue": 46000000000.0
+  }
+ ],
+ "reaction_data": {
+  "bars_sha256": {
+   "V": "f0fbd09ec3a527ecf9a22499fe45f42b8663907e476f904a4d98733dd889c7bb",
+   "SPY": "16363843cb3f51e15ac3cf11c59f74647ad9a7afded694df4752ca7cf0da839c"
+  },
+  "adjustment": "all (splits and dividends)"
+ },
+ "reactions": {
+  "2025-01-30T21:05:52Z": {
+   "return": -0.0036393762760008608,
+   "spy": -0.005325603343669938,
+   "abnormal": 0.0016862270676690772,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-04-29T20:05:41Z": {
+   "return": 0.011660683025249918,
+   "spy": 0.0004034846400733372,
+   "abnormal": 0.011257198385176581,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-07-29T20:06:16Z": {
+   "return": -0.0010943124550035765,
+   "spy": -0.0012605511321026608,
+   "abnormal": 0.00016623867709908424,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-10-28T20:06:03Z": {
+   "return": -0.01618584611801699,
+   "spy": 0.0004855154555751806,
+   "abnormal": -0.01667136157359217,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-01-29T21:05:49Z": {
+   "return": -0.030041614774763747,
+   "spy": -0.0029769251993087,
+   "abnormal": -0.027064689575455048,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-04-28T20:05:56Z": {
+   "return": 0.08262877211238306,
+   "spy": -0.00015534529021321575,
+   "abnormal": 0.08278411740259628,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-07-28T20:05:26Z": {
+   "return": 0.0058593215234235,
+   "spy": -0.015398562981205122,
+   "abnormal": 0.02125788450462862,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-10-27T20:05:22Z": {
+   "return": -0.0031412046270442584,
+   "spy": 0.003443078762050744,
+   "abnormal": -0.0065842833890950025,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  }
+ },
+ "checks": [
+  {
+   "release": "2025-01-30T21:05:52Z",
+   "accession": "0001403161-25-000016",
+   "quarter": "2024-10-01..2024-12-31",
+   "actual_validation": "REJECTED: the number read from the release (4,200,000,000) is 56% away from the 10-Q XBRL value (0001403161-25-000017) 9,510,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-25-000016",
+    "event_at": "2025-01-30T21:05:52Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0036393762760008608,
+     "spy": -0.005325603343669938,
+     "abnormal": 0.0016862270676690772,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-25-000016",
+    "event_at": "2025-01-30T21:05:52Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0036393762760008608,
+     "spy": -0.005325603343669938,
+     "abnormal": 0.0016862270676690772,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-25-000016",
+    "event_at": "2025-01-30T21:05:52Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 8634000000,
+     "source": "SEC 10-Q 0001403161-24-000016 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2024-01-26T11:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2023-10-01..2023-12-31"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -0.0036393762760008608,
+     "spy": -0.005325603343669938,
+     "abnormal": 0.0016862270676690772,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-04-29T20:05:41Z",
+   "accession": "0001403161-25-000035",
+   "quarter": "2025-01-01..2025-03-31",
+   "actual_validation": "REJECTED: the number read from the release (4,400,000,000) is 54% away from the 10-Q XBRL value (0001403161-25-000037) 9,594,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-25-000035",
+    "event_at": "2025-04-29T20:05:41Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.011660683025249918,
+     "spy": 0.0004034846400733372,
+     "abnormal": 0.011257198385176581,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-25-000035",
+    "event_at": "2025-04-29T20:05:41Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.011660683025249918,
+     "spy": 0.0004034846400733372,
+     "abnormal": 0.011257198385176581,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-25-000035",
+    "event_at": "2025-04-29T20:05:41Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 8775000000,
+     "source": "SEC 10-Q 0001403161-24-000030 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2024-04-24T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-01-01..2024-03-31"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.011660683025249918,
+     "spy": 0.0004034846400733372,
+     "abnormal": 0.011257198385176581,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-07-29T20:06:16Z",
+   "accession": "0001403161-25-000051",
+   "quarter": "2025-04-01..2025-06-30",
+   "actual_validation": "REJECTED: the number read from the release (4,300,000,000) is 58% away from the 10-Q XBRL value (0001403161-25-000052) 10,172,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-25-000051",
+    "event_at": "2025-07-29T20:06:16Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0010943124550035765,
+     "spy": -0.0012605511321026608,
+     "abnormal": 0.00016623867709908424,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-25-000051",
+    "event_at": "2025-07-29T20:06:16Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0010943124550035765,
+     "spy": -0.0012605511321026608,
+     "abnormal": 0.00016623867709908424,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-25-000051",
+    "event_at": "2025-07-29T20:06:16Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 8900000000,
+     "source": "SEC 10-Q 0001403161-24-000041 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2024-07-24T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-04-01..2024-06-30"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -0.0010943124550035765,
+     "spy": -0.0012605511321026608,
+     "abnormal": 0.00016623867709908424,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2025-10-28T20:06:03Z",
+   "accession": "0001403161-25-000077",
+   "quarter": "2025-07-01..2025-09-30",
+   "actual_validation": "REJECTED: the number read from the release (40,000,000,000) is 273% away from fiscal year 0001403161-25-000089 minus the three 10-Q quarters 10,724,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-25-000077",
+    "event_at": "2025-10-28T20:06:03Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.01618584611801699,
+     "spy": 0.0004855154555751806,
+     "abnormal": -0.01667136157359217,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-25-000077",
+    "event_at": "2025-10-28T20:06:03Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.01618584611801699,
+     "spy": 0.0004855154555751806,
+     "abnormal": -0.01667136157359217,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-25-000077",
+    "event_at": "2025-10-28T20:06:03Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.01618584611801699,
+     "spy": 0.0004855154555751806,
+     "abnormal": -0.01667136157359217,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   }
+  },
+  {
+   "release": "2026-01-29T21:05:49Z",
+   "accession": "0001403161-26-000044",
+   "quarter": "2025-10-01..2025-12-31",
+   "actual_validation": "REJECTED: the number read from the release (4,800,000,000) is 56% away from the 10-Q XBRL value (0001403161-26-000045) 10,901,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-26-000044",
+    "event_at": "2026-01-29T21:05:49Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.030041614774763747,
+     "spy": -0.0029769251993087,
+     "abnormal": -0.027064689575455048,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-26-000044",
+    "event_at": "2026-01-29T21:05:49Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.030041614774763747,
+     "spy": -0.0029769251993087,
+     "abnormal": -0.027064689575455048,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-26-000044",
+    "event_at": "2026-01-29T21:05:49Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 9510000000,
+     "source": "SEC 10-Q 0001403161-25-000017 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-01-31T11:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2024-10-01..2024-12-31"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": -0.030041614774763747,
+     "spy": -0.0029769251993087,
+     "abnormal": -0.027064689575455048,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2026-04-28T20:05:56Z",
+   "accession": "0001403161-26-000077",
+   "quarter": "2026-01-01..2026-03-31",
+   "actual_validation": "REJECTED: the number read from the release (5,000,000,000) is 55% away from the 10-Q XBRL value (0001403161-26-000079) 11,230,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-26-000077",
+    "event_at": "2026-04-28T20:05:56Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.08262877211238306,
+     "spy": -0.00015534529021321575,
+     "abnormal": 0.08278411740259628,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-26-000077",
+    "event_at": "2026-04-28T20:05:56Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.08262877211238306,
+     "spy": -0.00015534529021321575,
+     "abnormal": 0.08278411740259628,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-26-000077",
+    "event_at": "2026-04-28T20:05:56Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 9594000000,
+     "source": "SEC 10-Q 0001403161-25-000037 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-04-30T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2025-01-01..2025-03-31"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.08262877211238306,
+     "spy": -0.00015534529021321575,
+     "abnormal": 0.08278411740259628,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2026-07-28T20:05:26Z",
+   "accession": "0001403161-26-000103",
+   "quarter": "2026-04-01..2026-06-30",
+   "actual_validation": "REJECTED: the number read from the release (4,900,000,000) is 58% away from the 10-Q XBRL value (0001403161-26-000104) 11,633,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-26-000103",
+    "event_at": "2026-07-28T20:05:26Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.0058593215234235,
+     "spy": -0.015398562981205122,
+     "abnormal": 0.02125788450462862,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-26-000103",
+    "event_at": "2026-07-28T20:05:26Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": 0.0058593215234235,
+     "spy": -0.015398562981205122,
+     "abnormal": 0.02125788450462862,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-26-000103",
+    "event_at": "2026-07-28T20:05:26Z",
+    "metric": null,
+    "actual": null,
+    "expectation": {
+     "value": 10172000000,
+     "source": "SEC 10-Q 0001403161-25-000052 (same period a year earlier)",
+     "source_type": "model baseline",
+     "as_of": "2025-07-30T10:00:00Z",
+     "model": "seasonal naive: last year's same quarter",
+     "period": "2025-04-01..2025-06-30"
+    },
+    "surprise": null,
+    "reaction": {
+     "return": 0.0058593215234235,
+     "spy": -0.015398562981205122,
+     "abnormal": 0.02125788450462862,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ]
+   }
+  },
+  {
+   "release": "2026-10-27T20:05:22Z",
+   "accession": "0001403161-26-000126",
+   "quarter": "2026-07-01..2026-09-30",
+   "actual_validation": "REJECTED: the number read from the release (46,000,000,000) is 279% away from fiscal year 0001403161-26-000134 minus the three 10-Q quarters 12,139,000,000",
+   "vs_consensus": {
+    "event": "ER-V-0001403161-26-000126",
+    "event_at": "2026-10-27T20:05:22Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0031412046270442584,
+     "spy": 0.003443078762050744,
+     "abnormal": -0.0065842833890950025,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "expectation without its value: refused (an expectation must be traceable)"
+   },
+   "vs_company_guidance": {
+    "event": "ER-V-0001403161-26-000126",
+    "event_at": "2026-10-27T20:05:22Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0031412046270442584,
+     "spy": 0.003443078762050744,
+     "abnormal": -0.0065842833890950025,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   },
+   "vs_model_baseline": {
+    "event": "ER-V-0001403161-26-000126",
+    "event_at": "2026-10-27T20:05:22Z",
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
+    "reaction": {
+     "return": -0.0031412046270442584,
+     "spy": 0.003443078762050744,
+     "abnormal": -0.0065842833890950025,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
+    "same_time_news": null,
+    "notes": [
+     "other news at the same time not checked (the news store keeps recent weeks only)"
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
+   }
+  }
+ ],
+ "source": "SEC EDGAR 8-K item 2.02 exhibits (numbers only) + Alpaca daily bars (returns only, prices not saved)"
+}

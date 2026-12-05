@@ -1,0 +1,210 @@
+{
+ "case": "FB63-CASE-1",
+ "written": "2026-12-05, after the outcome; the decision record (sha256 d45e1d92) is not changed by anything here",
+ "author": "claude-3, from the records in data/fb63 (every number below is in decision.json, simulation.json, audit.json or the outcome files)",
+ "questions": [
+  {
+   "q": "Was the original investment thesis supported by the evidence available?",
+   "a": "Yes for the decision taken. There was no buy thesis: the record shows widening losses (net margin -369% in FY2024, free cash flow -$109 million), 27% more diluted shares in a year, a mixed chart (weekly bullish, daily neutral) and, decisively, no validated edge for the CIO's approach (t = -0.12 over 105 months before the decision). NO TRADE follows from the CIO's rules in their stated order. The fundamental line, however, printed wrong numbers for FY2020-21 (the pre-merger SPAC shell's first filings); without those years the stance is still NEGATIVE, so the decision did not depend on them."
+  },
+  {
+   "q": "Were the calculations correct?",
+   "a": "The arithmetic was: the audit reproduced 8 indicators with pandas, 3 SEC series with a separate parser, the order risk, the fills, the ledger and the P&L (87 independent numerical checks). The input rule was not: first-filed values mixed two reporting entities in 2 of 5 years (audit stage 'Financial data integrity': FAIL)."
+  },
+  {
+   "q": "Was the valuation reasonable under its assumptions?",
+   "a": "There was no valuation. NuScale files its share count by class (Class A and B), which SEC's companyfacts omits, so market value could not be computed, and free cash flow was negative in every year, so a DCF would have been invented. The system refused rather than inventing a target; it also could not give even a simple multiple, which is a gap."
+  },
+  {
+   "q": "Were important risks overlooked?",
+   "a": "One was under-weighted. The event-risk check estimated the next quarterly report for 2025-11-06 from the company's own filing rhythm, which was exactly right, but only flags reports within 30 days, and this one was 37 days out. The report came after the close on 2025-11-06 (8-K 2.02 at 21:35 UTC); the stock opened 8.7% lower the next day, under the 15% stop, and a share-offering prospectus (424B5) was filed before that open. The volatility check (94% a year vs a 15% stop) and the dilution check (+27%) both flagged correctly."
+  },
+  {
+   "q": "Was the position size appropriate?",
+   "a": "The candidate size followed the CIO engine's rule: $3,312 (3.3% of the account) with $497 at risk to the stop. In the counterfactual the gap through the stop lost $592, $95 more than planned (0.1% of the account). The rule held the damage to about 0.6% of the account against a stock that fell 78%. For a stock with 118% annual volatility the 15% stop is inside two weeks of normal movement; the sizing was safe, the stop was not informative."
+  },
+  {
+   "q": "Did the execution simulator model the order consistently?",
+   "a": "Yes. The independent replay matched the fill (2025-10-01 open $36.02 + 10 bp = $36.056, 92 shares, under 1% of the session's 13.2 million shares) and the exit (2025-11-07: low $26.76 at or below the $30.60 stop; the open $29.65 was already below it, so the fill is the open minus 10 bp = $29.62)."
+  },
+  {
+   "q": "Did the accounting reconcile?",
+   "a": "Yes. Cash: 100,000 + every event = 99,407.92 (counterfactual) and the running balances agree; the SPY benchmark's four dividends ($37.89 for 4.997 shares, one still receivable at the horizon end) match the corporate-action file, and Alpaca and Yahoo agree on all four amounts."
+  },
+  {
+   "q": "Did the original thesis play out?",
+   "a": "The negative evidence did: after the decision the stock first rose 48% to a $53.43 close on 2025-10-15, then fell after the Q3 report (net loss and an equity offering) to $7.90 on 2026-09-30, -78% close to close. The decision rule itself (no edge, no trade) is not tested by one outcome."
+  },
+  {
+   "q": "Was the outcome driven by expected or unexpected factors?",
+   "a": "Both. Expected from the record: losses, dilution, extreme volatility, a scheduled report inside the horizon. Unexpected: the October 2025 rally and the size and speed of the fall. Nothing in the snapshot predicted either."
+  },
+  {
+   "q": "Did the decision follow its own strategy rules?",
+   "a": "Yes. The CIO's decision order, the risk gate and the pre-registered cutoffs were applied without change; the file guard blocked one read (FB41's defaults asked for 02 - Risk Limits.md; its 10 bp fallback equals the note's value). Process deviations, all disclosed: amendment 2 of the pre-registration was committed 54 seconds after the selection ran in GitHub (its log was not readable until the run was cancelled 16 minutes later); the decision modules were committed with the run-2 fix, after the pick, though written before it was visible; the SPY benchmark first used whole shares (80% of the notional) and was corrected to the pre-registered same notional after the outcome was known (percent returns unchanged at +15.9%)."
+  },
+  {
+   "q": "Was the result better or worse than its benchmark?",
+   "a": "Against the stock: the decision (cash) avoided a -17.8% loss with the stop and -78% without it. Against SPY: the same $3,312 in SPY would have earned +15.9% ($528); cash earned 0 by the pre-registered rule (3-month bills paid 3.86% at the decision). The CIO's own 63-session checkpoint: SMR -60.3% vs SPY +3.4%, so the NO TRADE was 'not costly'."
+  },
+  {
+   "q": "What genuine process errors occurred?",
+   "a": "1) SPAC shell years in the fundamental history (repaired in tools/fb46/cio.py after the case, with tests). 2) The FB63 data report treated two real one-day moves (+40.0% on 2024-10-16, -27.5% on 2025-01-27; Alpaca's prices agree to 6e-8) as data faults, so the risk gate's REJECT rests partly on false positives. 3) No share count for a multi-class filer, so no valuation. 4) The 30-day event window missed a report 37 days out. 5) The quant validation tested a monthly trend proxy, while the CIO used FB45's daily/weekly stance. 6) Net income attributable to Class A only (an Up-C structure) understates the loss against consolidated revenue."
+  },
+  {
+   "q": "What was merely market uncertainty?",
+   "a": "The direction and timing of the stock after the decision: a +48% rally inside two weeks, then a slide to -78%. One case cannot separate a good rule from a lucky one: the NO TRADE was well supported, and its good outcome is not evidence that the rule works."
+  },
+  {
+   "q": "What should the Brain learn?",
+   "a": "The three lessons below; none is promoted to a rule. The finding most worth acting on is the first one, because the same first-filed rule feeds Financial Brain 40.0's stock-factor tests."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "L63-1",
+   "title": "A SPAC successor's first-filed early years belong to the shell, not the company",
+   "observation": "First-filed FY2021 net income +$3.2 million and operating cash flow -$0.9 million are Spring Valley Acquisition Corp's; NuScale's own 10-K (filed 2024-03-15) shows -$102.5 million and -$99.2 million for the same year.",
+   "evidence": "data/fb63/results/audit.json stage 'Financial data integrity (one reporting entity)'; data/fb63/decision/decision.json fundamental_table_cio",
+   "type": "process weakness",
+   "improvement": "Compare each first-filed annual value with the company's latest presentation filed before the as-of date; if they differ by more than 25%, do not use the year (done for the CIO: tools/fb46/cio.py entity_breaks, tests/test_fb63.py EntityContinuity).",
+   "validation": "Count affected filers in the FB40 universe (former names containing 'ACQUISITION') and re-run FB40's factor tracks without the flagged years; the result should not change sign if the factor tests were sound.",
+   "generalizable": "yes: every first-filed dataset in this repo (tools/factor_data.py, FB40) uses the same rule",
+   "memory_status": "PROPOSED: Wiki note and this file; not in the learning journal (claude-1's file) and not approved (owner only)"
+  },
+  {
+   "id": "L63-2",
+   "title": "A large one-day move confirmed by a second source is news, not a data error",
+   "observation": "The FB63 data report flagged +40.0% (2024-10-16) and -27.5% (2025-01-27) as unresolved data issues, and the risk gate rejected the order on them; Alpaca's as-traded closes matched Yahoo's to 6e-8 on every one of 900 days.",
+   "evidence": "decision.json risk_review (checks 2 and 9), snapshot crosscheck.json",
+   "type": "process weakness (a safeguard firing on the wrong cause)",
+   "improvement": "Clear a jump flag when a second source confirms the close within 0.5%; keep it when the sources disagree (the PDBC case of 3 Dec 2026).",
+   "validation": "Replay the rule on the FB41 / FB45 universes for 2024-2025 and count jumps confirmed vs refuted; a confirmed jump should never block an order.",
+   "generalizable": "yes for single stocks; the 25% rule in 02 - Risk Limits.md was written for ETFs",
+   "memory_status": "PROPOSED (Wiki note); no rule changed"
+  },
+  {
+   "id": "L63-3",
+   "title": "A scheduled report inside the holding period can jump a stop",
+   "observation": "The event check estimated the next report for 2025-11-06 (exactly right) but flagged only reports within 30 days; this one was 37 days out, and the next open was 8.7% lower, under the stop; the loss was $592 against $497 planned.",
+   "evidence": "decision.json next_report_estimate and challenges; outcome sec_filings_after.json (8-K 2.02 at 2025-11-06 21:35 UTC); simulation.json exit",
+   "type": "process weakness",
+   "improvement": "Flag every expected report inside the holding horizon and size the gap risk from the stock's own past report-day moves (available before the decision).",
+   "validation": "Measure, on past report days before each decision date, how often a 15% stop would have been gapped and by how much; compare planned and realised loss.",
+   "generalizable": "insufficient evidence for the size of the effect (one case); the mechanism is well known",
+   "memory_status": "OPEN HYPOTHESIS: recorded, not promoted"
+  }
+ ],
+ "weaknesses": [
+  {
+   "rank": 1,
+   "weakness": "First-filed fundamentals mix reporting entities (SPAC shells, restatements)",
+   "component": "tools/factor_data.py extract (FB40) and tools/fb46/cio.py fundamentals",
+   "severity": "HIGH",
+   "evidence": "FY2021 net income +$3.2M first filed vs -$102.5M later (audit FAIL)",
+   "effect": "wrong growth, margin and cash-conversion evidence; can flip a stance and bias factor research",
+   "repair": "entity-continuity check (25% tolerance) before a year is used",
+   "repaired": "partly: the CIO (tools/fb46/cio.py entity_breaks + 2 tests); FB40's factor data not changed (claude-1's area, told)",
+   "remaining": "apply to tools/factor_data.py and re-run FB40"
+  },
+  {
+   "rank": 2,
+   "weakness": "No historical news archive",
+   "component": "bot/news (Alpaca/Benzinga feed)",
+   "severity": "HIGH",
+   "evidence": "0 stories for SMR, SPY or AAPL in any 2025 window; the earliest story the API returned for SMR is 2026-05-01",
+   "effect": "point-in-time news research and the news line cannot run for any date before about May 2026",
+   "repair": "keep a dated archive from now on (FB43 already stores what it reads), and for older dates use SEC 8-K exhibits",
+   "repaired": "no",
+   "remaining": "decide on an archive source (paid sources need the owner's approval)"
+  },
+  {
+   "rank": 3,
+   "weakness": "Jump checks without second-source confirmation",
+   "component": "tools/fb63/decide.py data report; the 25% rule in 02 - Risk Limits.md",
+   "severity": "MEDIUM",
+   "evidence": "two real moves flagged; gate REJECT on 'market data valid' and 'no unresolved data issues'",
+   "effect": "volatile stocks are always rejected for a data reason that is not true",
+   "repair": "clear a flag when a second source confirms",
+   "repaired": "no (the frozen decision keeps it; the live bots' dataq marks such jumps WARN, not FAIL)",
+   "remaining": "add confirmation to the FB63 adapter before the next case"
+  },
+  {
+   "rank": 4,
+   "weakness": "No share count for multi-class filers, so no market value or valuation",
+   "component": "tools/fb63/research.py valuation (SEC companyfacts dei)",
+   "severity": "MEDIUM",
+   "evidence": "the snapshot's dei facts hold only EntityPublicFloat; EntityCommonStockSharesOutstanding is filed by class and absent from companyfacts",
+   "effect": "no P/E, EV or DCF for dual-class and Up-C companies",
+   "repair": "read the class-level cover-page values from the filing's XBRL instance",
+   "repaired": "no",
+   "remaining": "implement and test on a dual-class filer"
+  },
+  {
+   "rank": 5,
+   "weakness": "The validated rule is not the rule that decided",
+   "component": "tools/fb63/quant.py vs the CIO's FB45 technical line",
+   "severity": "MEDIUM",
+   "evidence": "quant tested a monthly 10-month-average proxy; the CIO used FB45's daily/weekly stance (NEUTRAL here; the minimal CIO view was SUPPORTIVE)",
+   "effect": "a validated edge could approve a rule that was never tested",
+   "repair": "run the quant test with the same technical engine on daily bars (needs daily bars for the universe)",
+   "repaired": "no",
+   "remaining": "daily bars for the FB40 universe in the cache"
+  },
+  {
+   "rank": 6,
+   "weakness": "Event-risk window shorter than the holding period",
+   "component": "tools/fb63/research.py challenges",
+   "severity": "MEDIUM",
+   "evidence": "report 37 days out not flagged; the stop was gapped",
+   "effect": "planned risk understated for holdings across a report",
+   "repair": "flag all reports inside the horizon, with a gap-risk estimate",
+   "repaired": "no",
+   "remaining": "lesson L63-3 validation"
+  },
+  {
+   "rank": 7,
+   "weakness": "Net income attributable to one share class against consolidated revenue",
+   "component": "tools/factor_data.py FLOW net_income order (NetIncomeLoss before ProfitLoss)",
+   "severity": "MEDIUM",
+   "evidence": "FY2024: NetIncomeLoss (Class A) -$136.6M vs consolidated ProfitLoss -$348.4M (non-controlling interest -$211.8M), all in the 10-K filed 2025-03-03",
+   "effect": "margins look better than the business's",
+   "repair": "prefer ProfitLoss when a material non-controlling interest exists",
+   "repaired": "no",
+   "remaining": "test on Up-C filers"
+  },
+  {
+   "rank": 8,
+   "weakness": "The owner's SEC warehouse is not point-in-time and lacks prices for this case",
+   "component": "Desktop/Trading bot/warehouse.db",
+   "severity": "MEDIUM",
+   "evidence": "Q2 2024 revenue carries the filing date 2025-08-07 (the next year's comparative), facts run to 2026-11, and there are no SMR or SPY prices",
+   "effect": "it cannot serve historical decisions on its own; only as a cross-check",
+   "repair": "store the first filing date and accession per value",
+   "repaired": "no",
+   "remaining": "warehouse schema change (owner's tool)"
+  },
+  {
+   "rank": 9,
+   "weakness": "No sector-specific engine for banks and insurers",
+   "component": "fundamental analysis",
+   "severity": "MEDIUM",
+   "evidence": "the pre-registration had to exclude SIC 6000-6799",
+   "effect": "about a fifth of the universe cannot be analysed",
+   "repair": "bank and insurer metrics (net interest margin, efficiency, capital, combined ratio)",
+   "repaired": "no",
+   "remaining": "build and test"
+  },
+  {
+   "rank": 10,
+   "weakness": "Operational fragility of the data job",
+   "component": ".github/workflows/fb63_case.yml, secrets",
+   "severity": "LOW",
+   "evidence": "three failed snapshot runs (memory, FRED user agent, a hidden 'git add' error); SEC_USER_AGENT secret is empty, so SEC requests use a placeholder contact",
+   "effect": "delays; SEC may block requests without a real contact",
+   "repair": "fixed in the job; the owner adds the SEC_USER_AGENT secret",
+   "repaired": "partly (job fixed)",
+   "remaining": "the secret"
+  }
+ ]
+}

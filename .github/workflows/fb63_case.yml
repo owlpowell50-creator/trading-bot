@@ -1,0 +1,66 @@
+# Financial Brain 63.0: data stages for one historical decision (research only, never trades). Runs when the stage file
+# changes on the claude-3/fb63 branch. "snapshot": pick the company by the pre-registered rule and freeze what was
+# knowable on 2025-09-30 16:30 New York. "outcome": download what happened afterwards, refused unless the decision
+# record is committed and intact. Saves to the branch it runs on; Alpaca bars are compared in the job, never saved.
+name: FB63 historical case data
+on:
+  push:
+    branches: [claude-3/fb63]
+    paths: [data/fb63/STAGE]
+permissions:
+  contents: write
+concurrency:
+  group: fb63-case
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Which stage
+        id: st
+        run: echo "stage=$(head -1 data/fb63/STAGE)" >> "$GITHUB_OUTPUT"
+      - name: Restore the FB40 SEC extract
+        if: steps.st.outputs.stage == 'snapshot'
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: factor-sec-${{ github.run_id }}
+          restore-keys: factor-sec-
+      - name: Restore the FB40 monthly bars
+        if: steps.st.outputs.stage == 'snapshot'
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-${{ github.run_id }}
+          restore-keys: factor-prices-
+      - name: Rebuild the FB40 data if the cache expired
+        if: steps.st.outputs.stage == 'snapshot'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: |
+          [ -f data/factor/sec.json.gz ] || python -m tools.factor_data sec
+          [ -f data/factor/prices.npz ] || python -m tools.factor_data prices
+          ls -la data/factor
+      - name: Run the stage (research only, no orders)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.fb63 "${{ steps.st.outputs.stage }}"
+      - name: Save to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in data/fb63/snapshot data/fb63/outcome; do [ -d "$d" ] && git add -A -- "$d"; done
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "FB63 ${{ steps.st.outputs.stage }} data $(date -u +%FT%TZ)"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

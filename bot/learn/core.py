@@ -49,10 +49,17 @@ class Log:
         self.torn = None
 
     # ---- reading -------------------------------------------------------------------------------------------
+    def _size(self) -> int:
+        try:
+            return self.path.stat().st_size
+        except OSError:
+            return 0
+
     def load(self) -> list:
         if self._recs is not None:
             return self._recs
         recs, self.torn = [], None
+        self._loaded_size = self._size()
         if self.path.exists():
             lines = self.path.read_text(encoding="utf-8").split("\n")
             for i, line in enumerate(lines):
@@ -101,6 +108,11 @@ class Log:
                recorded_at: str | None = None) -> tuple[dict, bool]:
         """Append one record. Returns (record, added); an existing id is returned unchanged (idempotent)."""
         recs = self.load()
+        if self._size() != getattr(self, "_loaded_size", self._size()):
+            # another writer appended since this object read the file: re-read it, so the new record chains to the
+            # real last record instead of silently forking the chain (and an id written meanwhile is not doubled)
+            self._recs = None
+            recs = self.load()
         if self.torn:
             raise RuntimeError(f"{self.path.name} ends in a torn line; run repair() first")
         old = self.get(rid)
@@ -113,6 +125,7 @@ class Log:
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
         recs.append(rec)
+        self._loaded_size = self._size()
         return rec, True
 
     def amend(self, ref: str, changes: dict, reason: str, source: str, by: str = "learning system") -> dict:

@@ -1,0 +1,11 @@
+{
+ "limits": {
+  "MAX_DAILY_LOSS": 0.02,
+  "MAX_DRAWDOWN": 0.08,
+  "MAX_TRADE_RISK": 0.01
+ },
+ "source": "bot/killswitch.py on main at 922f0cd (5 Dec 2026)",
+ "owner_rule": "CLAUDE.md (the owner's rules for every session): never loosen the kill switch (bot/killswitch.py: 2% daily loss, 8% drawdown, 1% risk per order)",
+ "how_to_raise": "only with an INCREASE_RISK_LIMITS grant naming the limit and the new value (python -m bot.reality approvals ...); a raised value without one fails the checks",
+ "recorded_at": "2026-12-05T16:16:07Z"
+}

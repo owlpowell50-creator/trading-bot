@@ -1,0 +1,54 @@
+{
+ "case": "FB63-CASE-1",
+ "note": "rerunning simulate and audit must reproduce these; the decision itself is never re-made",
+ "decision_sha256": "d45e1d9209aafd831d0910b60f31205cf5bd884849c96a09303752fb03bc5a79",
+ "snapshot_manifest_sha256": "83da770bfeac35b5aea7d84c575cd266b447f4340ee59df92106be41d05b7fbd",
+ "preregistration_sha256": "2655bfa56cb5297423c6ed87ec4027f03b0f307ba91ef6b355cb13c6150127ce",
+ "decision": "NO TRADE",
+ "stances": {
+  "fundamental": "NEGATIVE",
+  "technical": "NEUTRAL",
+  "news": "NEUTRAL",
+  "quant": "NEGATIVE",
+  "exposure": "NEUTRAL"
+ },
+ "risk": "REJECT",
+ "risk_failed": [
+  "Market data valid",
+  "No unresolved data issues"
+ ],
+ "account_end": 100000.0,
+ "counterfactual": {
+  "fill_date": "2025-10-01",
+  "fill_price": 36.05602,
+  "qty": 92,
+  "exit_date": "2025-11-07",
+  "exit_reason": "stop",
+  "exit_price": 29.62035,
+  "pnl": -592.08,
+  "total_return": -0.178491
+ },
+ "without_stop_total_return": -0.781116,
+ "spy": {
+  "qty": 4.996969,
+  "total_return": 0.159102,
+  "pnl": 527.76
+ },
+ "cio_63_session": {
+  "date": "2025-12-30",
+  "stock_total_return": -0.6025,
+  "spy_total_return": 0.034288,
+  "difference": -0.636788,
+  "verdict": "not costly"
+ },
+ "audit_counts": {
+  "PASS": 15,
+  "PASS WITH LIMITATIONS": 1,
+  "FAIL": 1,
+  "BLOCKED": 0,
+  "NOT APPLICABLE": 1
+ },
+ "audit_fail_stages": [
+  "Financial data integrity (one reporting entity)"
+ ]
+}
