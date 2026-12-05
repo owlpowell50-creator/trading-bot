@@ -1,0 +1,425 @@
+{
+ "generated": "2026-12-05T14:16:28.006213+00:00",
+ "last_n": 20,
+ "performance": {
+  "n": 20,
+  "from": "2026-11-17",
+  "to": "2026-12-04",
+  "net": -1792.44,
+  "fees": 0.0,
+  "win_rate": 0.5,
+  "avg_win": 319.511,
+  "avg_loss": -498.755,
+  "profit_factor": 0.6406171366703091,
+  "avg_r": -0.08976387827882719,
+  "avg_win_r": 1.1566056116684613,
+  "avg_loss_r": -1.3361333682261156,
+  "largest_loss": -1777.44,
+  "largest_win": 750.21,
+  "avg_holding_minutes": 401.71906081083335,
+  "max_drawdown_trade_sequence": -3524.9,
+  "by_strategy": {
+   "orb@v0": {
+    "n": 13,
+    "net": -1850.65,
+    "avg_r": -0.135
+   },
+   "orb-pair@v1": {
+    "n": 5,
+    "net": -196.03,
+    "avg_r": -0.168
+   },
+   "skill-pack@v1": {
+    "n": 2,
+    "net": 254.24,
+    "avg_r": 0.399
+   }
+  },
+  "by_regime": {
+   "high vol / up / range / rates flat / calm": {
+    "n": 7,
+    "net": 1771.46,
+    "avg_r": 0.91
+   },
+   "high vol / up / range / rates rising / calm": {
+    "n": 2,
+    "net": 89.78,
+    "avg_r": 0.627
+   },
+   "high vol / down / range / rates flat / calm": {
+    "n": 8,
+    "net": -1989.88,
+    "avg_r": -0.728
+   },
+   "high vol / down / strong trend / rates flat / stress": {
+    "n": 2,
+    "net": -1193.0,
+    "avg_r": -1.207
+   },
+   "not recorded": {
+    "n": 1,
+    "net": -470.8,
+    "avg_r": -1.177
+   }
+  },
+  "by_side": {
+   "SHORT": {
+    "n": 9,
+    "net": 15.58,
+    "avg_r": 0.318
+   },
+   "LONG": {
+    "n": 11,
+    "net": -1808.02,
+    "avg_r": -0.424
+   }
+  },
+  "caveat": "20 trades: enough to see process problems, far too few to measure an edge"
+ },
+ "mistakes": {
+  "carried-overnight": {
+   "id": "M44-001",
+   "key": "carried-overnight",
+   "date_identified": "2026-12-05",
+   "category": "Exit contrary to the plan / risk limit not enforced",
+   "trades_at_identification": [
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-SPY-1450"
+   ],
+   "future_occurrences": [],
+   "status": "corrected in code 4 Dec 2026 (T-007): close-out now verifies flat, retries, fails loudly",
+   "frequency": "4 of 20",
+   "impact_usd": -1488.44,
+   "evidence": "SPY entered 18 Nov 09:50, closed 19 Nov 15:55 New York, +2.22R; SPY entered 23 Nov 10:25, closed 24 Nov 09:37 New York, -1.04R; QQQ entered 23 Nov 10:25, closed 24 Nov 09:37 New York, -1.38R; SPY entered 24 Nov 09:50, closed 25 Nov 09:42 New York, -3.60R",
+   "severity": "high",
+   "proposed_correction": "corrected in code 4 Dec 2026 (T-007): close-out now verifies flat, retries, fails loudly",
+   "confidence": "high: broker fills show the positions open the next morning",
+   "last_seen": "2026-12-05"
+  },
+  "loss-beyond-plan": {
+   "id": "M44-002",
+   "key": "loss-beyond-plan",
+   "date_identified": "2026-12-05",
+   "category": "Failing to follow established risk limits",
+   "trades_at_identification": [
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-SPY-1450",
+    "SK-2026-12-04-COST-1015"
+   ],
+   "future_occurrences": [],
+   "status": "mostly the overnight carries above; one stop slippage (COST)",
+   "frequency": "3 of 20",
+   "impact_usd": -1540.38,
+   "evidence": "QQQ 23 Nov: -1.38R (carried overnight); SPY 24 Nov: -3.60R (carried overnight); COST 04 Dec: -1.18R (stop 1109.05, exit 1108.45)",
+   "severity": "high",
+   "proposed_correction": "mostly the overnight carries above; one stop slippage (COST)",
+   "confidence": "high",
+   "last_seen": "2026-12-05"
+  },
+  "negative-expectation": {
+   "id": "M44-003",
+   "key": "negative-expectation",
+   "date_identified": "2026-12-05",
+   "category": "Repeating a previously rejected hypothesis (trading without a validated edge)",
+   "trades_at_identification": [
+    "DT-2026-11-17-orb-QQQ-1510",
+    "DT-2026-11-18-orb-QQQ-1640",
+    "DT-2026-11-19-orb-QQQ-1515",
+    "DT-2026-11-19-orb-SPY-1515",
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-20-orb-QQQ-1455",
+    "DT-2026-11-20-orb-SPY-1455",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-QQQ-1500",
+    "DT-2026-11-24-orb-SPY-1450",
+    "DT-2026-11-25-orb-SPY-1500",
+    "DT-2026-11-25-orb-QQQ-1500",
+    "DT-2026-12-03-skill-pack-V-1450",
+    "SK-2026-12-04-COST-1015"
+   ],
+   "future_occurrences": [],
+   "status": "stopped from 7 Dec 2026 by the Financial Brain 40.0 no-trade policy; not yet a permanent gate",
+   "frequency": "15 of 20",
+   "impact_usd": -1596.41,
+   "evidence": "each decision record stored its own expectation: orb@v0 -0.021R a trade (H-001, dead, 5,352 trades 2016-2026); the skill pack had no validated expectation (core replayed at -0.054R, H-033)",
+   "severity": "high",
+   "proposed_correction": "stopped from 7 Dec 2026 by the Financial Brain 40.0 no-trade policy; not yet a permanent gate",
+   "confidence": "high: stated in every decision record at the time",
+   "last_seen": "2026-12-05"
+  },
+  "correlated-double-bets": {
+   "id": "M44-004",
+   "key": "correlated-double-bets",
+   "date_identified": "2026-12-05",
+   "category": "Taking highly correlated positions",
+   "trades_at_identification": [
+    "DT-2026-11-18-orb-QQQ-1640",
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-19-orb-QQQ-1515",
+    "DT-2026-11-19-orb-SPY-1515",
+    "DT-2026-11-20-orb-QQQ-1455",
+    "DT-2026-11-20-orb-SPY-1455",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-QQQ-1500",
+    "DT-2026-11-24-orb-SPY-1450",
+    "DT-2026-11-25-orb-SPY-1500",
+    "DT-2026-11-25-orb-QQQ-1500",
+    "DT-2026-11-30-orb-pair-QQQ-1515",
+    "DT-2026-11-30-orb-pair-SPY-1515",
+    "DT-2026-12-04-orb-pair-QQQ-1450",
+    "DT-2026-12-04-orb-pair-SPY-1450"
+   ],
+   "future_occurrences": [],
+   "status": "half-size second bet since 24 Nov (def8a5f); 3 day(s) at full size, all before that",
+   "frequency": "8 days with SPY and QQQ in the same direction",
+   "impact_usd": -2546.45,
+   "evidence": "2026-11-18 SHORT: combined risk $379, +90 USD (before the 24 Nov half-size rule); 2026-11-19 SHORT: combined risk $335, +334 USD (before the 24 Nov half-size rule); 2026-11-20 LONG: combined risk $279, -295 USD (before the 24 Nov half-size rule); 2026-11-23 LONG: combined risk $988, -1193 USD (before the 24 Nov half-size rule); 2026-11-24 LONG: combined risk $743, -2037 USD; 2026-11-25 LONG: combined risk $741, +1107 USD; 2026-11-30 SHORT: combined risk $745, -765 USD; 2026-12-04 SHORT: combined risk $745, +213 USD",
+   "severity": "high",
+   "proposed_correction": "half-size second bet since 24 Nov (def8a5f): 4 paired days before it, 4 after, none above 1.5R combined risk since",
+   "confidence": "high for the pattern; the cost depends on the strategy's edge",
+   "last_seen": "2026-12-05"
+  },
+  "stop-slippage": {
+   "id": "M44-005",
+   "key": "stop-slippage",
+   "date_identified": "2026-12-05",
+   "category": "Underestimating slippage",
+   "trades_at_identification": [
+    "SK-2026-12-04-COST-1015"
+   ],
+   "future_occurrences": [],
+   "status": "watch: too few exits with stored levels to call it recurring",
+   "frequency": "1 of 4 exits with a stored level",
+   "impact_usd": -52.8,
+   "evidence": "COST stop 1109.05, filled 1108.45",
+   "severity": "low",
+   "proposed_correction": "watch: too few exits with stored levels to call it recurring",
+   "confidence": "low: one occurrence",
+   "last_seen": "2026-12-05"
+  }
+ },
+ "runs": [
+  {
+   "date": "2026-12-05",
+   "trades": 21
+  },
+  {
+   "date": "2026-12-05",
+   "trades": 21
+  },
+  {
+   "date": "2026-12-05",
+   "trades": 21
+  }
+ ],
+ "rules": [
+  {
+   "id": "R44-1",
+   "name": "Flat-by-15:55, verified",
+   "type": "EXIT DISCIPLINE",
+   "problem": "Exit contrary to the plan / risk limit not enforced",
+   "supporting_trades": [
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-SPY-1450"
+   ],
+   "change": "No day-trading position may exist after 15:56 New York. The close-out confirms the account is flat from the broker; if anything is still open it retries, then fails the run and blocks new entries the next session until the gap is closed and recorded.",
+   "condition": "at 15:56 New York: open positions in the day-trading account == 0",
+   "mechanism": "removes the overnight gap risk the stops cannot cover; caps every loss near its planned 1R",
+   "tradeoff": "none for the strategy as written; a blocked session if the broker is unreachable",
+   "metric": "overnight carries per 20 trades (target 0) and losses beyond 1.1R per 20 trades",
+   "validation": "IMPLEMENTED in code 4 Dec (T-007, claude-1). Historical test not applicable (it fixes a software fault). Prospective: 0 overnight carries since 4 Dec (3 trades).",
+   "status": "validated as a fix; tracking"
+  },
+  {
+   "id": "R44-2",
+   "name": "No orders without a validated edge",
+   "type": "ENTRY FILTER",
+   "problem": "Repeating a previously rejected hypothesis (trading without a validated edge)",
+   "supporting_trades": [
+    "DT-2026-11-17-orb-QQQ-1510",
+    "DT-2026-11-18-orb-QQQ-1640",
+    "DT-2026-11-19-orb-QQQ-1515",
+    "DT-2026-11-19-orb-SPY-1515",
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-20-orb-QQQ-1455",
+    "DT-2026-11-20-orb-SPY-1455",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-QQQ-1500",
+    "DT-2026-11-24-orb-SPY-1450",
+    "DT-2026-11-25-orb-SPY-1500",
+    "DT-2026-11-25-orb-QQQ-1500",
+    "DT-2026-12-03-skill-pack-V-1450",
+    "SK-2026-12-04-COST-1015"
+   ],
+   "change": "A strategy version may place paper orders only if its decision record carries a validated expectation above zero: a ledger idea marked alive by the owner after passing the pre-registered tests. Anything else runs as a shadow trial that records decisions but sends no orders.",
+   "condition": "decision.expected.avg_r > 0 AND the version's ledger status is 'alive' (owner-approved)",
+   "mechanism": "stops paying, trade after trade, for strategies the bots' own research already measured as losing",
+   "tradeoff": "fewer live paper trades, so slower live evidence; the shadow trials still collect it without orders",
+   "metric": "share of new orders from versions with a validated positive expectation (target 100%)",
+   "validation": "VALIDATED on out-of-sample data: Financial Brain 40.0 tested 21 day-trading strategies under a pre-registered protocol (record FB40-DT@2026-12-02) and none qualified; the 15 of 20 trades here from such versions netted -1,596.41 USD. Already in force as the 7 Dec no-trade policy; this makes it a standing gate.",
+   "status": "validated; proposed as a permanent rule for the owner"
+  },
+  {
+   "id": "R44-3",
+   "name": "One risk budget per correlated idea",
+   "type": "POSITION RISK",
+   "problem": "Taking highly correlated positions",
+   "supporting_trades": [
+    "DT-2026-11-18-orb-QQQ-1640",
+    "DT-2026-11-18-orb-SPY-1450",
+    "DT-2026-11-19-orb-QQQ-1515",
+    "DT-2026-11-19-orb-SPY-1515",
+    "DT-2026-11-20-orb-QQQ-1455",
+    "DT-2026-11-20-orb-SPY-1455",
+    "DT-2026-11-23-orb-SPY-1525",
+    "DT-2026-11-23-orb-QQQ-1525",
+    "DT-2026-11-24-orb-QQQ-1500",
+    "DT-2026-11-24-orb-SPY-1450",
+    "DT-2026-11-25-orb-SPY-1500",
+    "DT-2026-11-25-orb-QQQ-1500",
+    "DT-2026-11-30-orb-pair-QQQ-1515",
+    "DT-2026-11-30-orb-pair-SPY-1515",
+    "DT-2026-12-04-orb-pair-QQQ-1450",
+    "DT-2026-12-04-orb-pair-SPY-1450"
+   ],
+   "change": "Same-direction positions in instruments whose 60-day daily-return correlation is 0.8 or more (SPY and QQQ: 0.9+) share one budget: combined planned risk at most 1.5R ($750), checked before the second order with tools.risk42 check-trade.",
+   "condition": "sum of planned risk over same-direction positions with correlation >= 0.8 <= 1.5 x per-trade risk",
+   "mechanism": "on a day both lose, the loss is 1.5R instead of 2R; both legs had the same outcome on 7 of 8 paired days",
+   "tradeoff": "smaller gains on days both win; it cannot turn a losing strategy into a winning one",
+   "metric": "worst single-day loss in R per 20 trading days, and paired days above 1.5R combined risk (target 0)",
+   "validation": "PROVISIONAL: in force as the half-size rule since 24 Nov (def8a5f); 4 paired days since then, 0 above 1.5R. Not testable on 10 years of history from the repo (only summary statistics are stored); the variance reduction is arithmetic, the effect on results is unproven.",
+   "status": "provisional hypothesis; tracking"
+  }
+ ],
+ "effectiveness": [
+  {
+   "rule": "R44-1",
+   "metric": "overnight carries / trades",
+   "before": "4 / 18",
+   "after": "0 / 3",
+   "since": "2026-12-04"
+  },
+  {
+   "rule": "R44-2",
+   "metric": "orders from versions without a validated positive expectation / trades",
+   "before": "16 / 21",
+   "after": "no trades yet (no-trade policy)",
+   "since": "2026-12-07"
+  },
+  {
+   "rule": "R44-3",
+   "metric": "paired days above 1.5R combined risk; worst paired day",
+   "before": "1 of 5; \u2212$1,193.00",
+   "after": "0 of 4; \u2212$2,037.04",
+   "since": "2026-11-24 (half-size rule)"
+  }
+ ],
+ "missed": {
+  "candidates": 106,
+  "first": "2026-11-18",
+  "last": "2026-12-04",
+  "skipped_avg_r": -0.14654716981132074,
+  "outcomes": {
+   "target": 16,
+   "stop": 60,
+   "neither": 30
+  },
+  "by_reason": {
+   "time machine: strongly toward the stop": {
+    "n": 40,
+    "avg_r": -0.277
+   },
+   "time machine: leans toward the stop": {
+    "n": 38,
+    "avg_r": -0.192
+   },
+   "time machine: close to break-even": {
+    "n": 17,
+    "avg_r": -0.194
+   },
+   "news: deal": {
+    "n": 5,
+    "avg_r": 0.597
+   },
+   "news: earnings": {
+    "n": 4,
+    "avg_r": 0.467
+   },
+   "news: risk": {
+    "n": 2,
+    "avg_r": 0.657
+   }
+  },
+  "method": "a skip counts as missed only if the written rule did NOT call for it with the information stored at decision time; later prices are used only to report what the skipped trade would have done",
+  "valid_missed": 0
+ },
+ "behaviour": [
+  {
+   "pattern": "Larger trades after a losing day (resembles revenge trading)",
+   "observed": "2026-11-20 lost -295, next day risk $180 -> $494",
+   "explanation": "documented: the per-trade risk budget was raised to $500 on 22 Nov (commit 530c1cb) before the next session; the bot sizes from code, not mood",
+   "verdict": "NOT A BIAS: a recorded rule change"
+  },
+  {
+   "pattern": "Losers held longer than winners (resembles the disposition effect)",
+   "observed": "median holding 213 min for wins, 63 min for losses; 3 losing trades carried overnight",
+   "explanation": "documented: every overnight carry was a close-out failure (fixed 4 Dec), not a choice to wait; same-day exits are mechanical stops, targets or the 15:55 flatten",
+   "verdict": "NOT A BIAS: a software failure"
+  },
+  {
+   "pattern": "Winners closed before their target (resembles premature profit-taking)",
+   "observed": "3 winning trades closed at the 15:55 flatten below target: QQQ +0.72R, QQQ +0.17R, SPY +0.35R",
+   "explanation": "the written rule closes everything at 15:55; these exits followed it",
+   "verdict": "NOT A BIAS: the rule, not a deviation"
+  },
+  {
+   "pattern": "Overtrading",
+   "observed": "at most 3 trades a day, 2.0 on average",
+   "explanation": "within the coded limits",
+   "verdict": "NOT OBSERVED"
+  },
+  {
+   "pattern": "Overconfidence",
+   "observed": "no discretionary decisions are recorded: entries and exits come from code",
+   "explanation": "",
+   "verdict": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "pattern": "Recency bias",
+   "observed": "no discretionary decisions are recorded: entries and exits come from code",
+   "explanation": "",
+   "verdict": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "pattern": "Confirmation bias",
+   "observed": "no discretionary decisions are recorded: entries and exits come from code",
+   "explanation": "",
+   "verdict": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "pattern": "Anchoring",
+   "observed": "no discretionary decisions are recorded: entries and exits come from code",
+   "explanation": "",
+   "verdict": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "pattern": "Fear of missing out",
+   "observed": "no discretionary decisions are recorded: entries and exits come from code",
+   "explanation": "",
+   "verdict": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "pattern": "Loss aversion",
+   "observed": "no discretionary decisions are recorded: entries and exits come from code",
+   "explanation": "",
+   "verdict": "INSUFFICIENT EVIDENCE"
+  }
+ ]
+}
