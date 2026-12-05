@@ -31867,7 +31867,7 @@
     }
    ],
    "analysis": {
-    "analysed_at": "2026-12-05T15:12:21+00:00",
+    "analysed_at": "2026-12-05T15:19:39+00:00",
     "reaction_day": "2026-12-07",
     "companies": [
      {
@@ -31991,8 +31991,36 @@
         "sigma_pct": 0.06534142127335804
        }
       },
-      "event_conditional": null,
-      "event_conditional_basis": "PRICE RANGE NOT ESTIMABLE for the event itself: 15 usable past comparable events (at least 8 needed)",
+      "event_conditional": {
+       "next session": {
+        "bear": 204.58636672321722,
+        "base": 216.8201021856502,
+        "bull": 225.03422511589753,
+        "bear_car": -0.059718877087888464,
+        "base_car": -0.0034924984573481838,
+        "bull_car": 0.03425969811516452,
+        "n": 15
+       },
+       "one week": {
+        "bear": 207.9898132641761,
+        "base": 215.17393599120362,
+        "bull": 225.2152749361675,
+        "bear_car": -0.04407660049555992,
+        "base_car": -0.011058295839674596,
+        "bull_car": 0.03509180501961348,
+        "n": 15
+       },
+       "one month": {
+        "bear": 201.50018264286678,
+        "base": 218.66141873167118,
+        "bull": 225.18632768438232,
+        "bear_car": -0.07390301202837224,
+        "base_car": 0.004970212021652584,
+        "bull_car": 0.034958763141751524,
+        "n": 15
+       }
+      },
+      "event_conditional_basis": "15 past comparable events of BDX (abnormal moves vs SPY, market model); prices are the pre-event close (217.58 on 2026-12-04) x (1 + that percentile); market moves come on top; made before the first session that can react",
       "is_fund": false
      },
      {
