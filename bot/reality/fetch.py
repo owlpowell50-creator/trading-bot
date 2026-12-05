@@ -84,7 +84,12 @@ def calendar(env=None, http=None, start: str = "2015-01-01", end: str = "2027-12
     return {"status": "OK", "sessions": len(sessions)}
 
 
-def corporate_actions(env=None, http=None, symbols=None, start: str = "2024-01-01", end: str | None = None) -> dict:
+VALIDATION_SYMBOLS = ["NVDA", "AAPL", "META", "FB", "GOOGL", "GOOG", "TWTR"]
+VALIDATION_CIKS = {"NVDA": 1045810, "AAPL": 320193, "META": 1326801, "GOOGL": 1652044, "TWTR": 1418091}
+
+
+def corporate_actions(env=None, http=None, symbols=None, start: str = "2024-01-01", end: str | None = None,
+                      name: str = "corporate_actions.json") -> dict:
     """All corporate-action types Alpaca reports for these symbols, a year at a time, with the request kept."""
     try:
         api = BR.ReadOnlyAlpaca("long-term", http=http, env=env)
@@ -113,7 +118,7 @@ def corporate_actions(env=None, http=None, symbols=None, start: str = "2024-01-0
             if not token:
                 break
         a = b + timedelta(days=1)
-    _write("corporate_actions.json", {"fetched_at": now(), "source": "Alpaca market data GET /v1/corporate-actions",
+    _write(name, {"fetched_at": now(), "source": "Alpaca market data GET /v1/corporate-actions",
                                       "request": {"symbols": syms, "start": start, "end": end}, "actions": acts, "errors": errors})
     return {"status": "OK" if not errors else "PARTIAL", "kinds": {k: len(v) for k, v in acts.items()}, "errors": errors}
 
@@ -212,3 +217,19 @@ def bars(api: BR.ReadOnlyAlpaca, symbol: str, start: str, end: str, timeframe: s
             break
     h = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()
     return out, h
+
+
+def issuers(ciks: dict) -> dict:
+    """Issuer identity from SEC submissions: current name, former names with dates, tickers, share-class exchanges."""
+    out = {}
+    for sym, cik in ciks.items():
+        try:
+            s = sec_get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+        except RuntimeError as e:
+            out[sym] = {"cik": cik, "error": str(e)[:120]}
+            continue
+        out[sym] = {"cik": cik, "name": s.get("name"), "formerNames": s.get("formerNames"), "tickers": s.get("tickers"),
+                    "exchanges": s.get("exchanges"), "sic": s.get("sic"), "sicDescription": s.get("sicDescription"),
+                    "entityType": s.get("entityType")}
+    _write("issuers_validation.json", {"fetched_at": now(), "source": "SEC EDGAR submissions (public domain)", "issuers": out})
+    return {k: v.get("name") or v.get("error") for k, v in out.items()}

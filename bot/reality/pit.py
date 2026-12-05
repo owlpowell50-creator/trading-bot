@@ -13,7 +13,9 @@ Every piece of evidence carries separate timestamps, never merged into one "date
   decided_at     when a decision that used it was taken
 
 Availability rules (conservative, PROJECT REALITY 55.0):
-  - a filing with an acceptance time: available one minute after acceptance (dissemination);
+  - a filing with an acceptance time: available one minute after acceptance (dissemination); one accepted after
+    17:30 New York carries the next business day's filing date, and is treated as available from 06:00 New York
+    that day (the next EDGAR business day) - it never matters to a decision taken in market hours;
   - a value known only by its filing DATE: available at the open of the next NYSE session after that date, because
     the filing could have been accepted as late as 22:00 New York on that date; the hour is never guessed;
   - EDGAR writes acceptanceDateTime with a 'Z' suffix. Until a run has checked which clock that is (against the
@@ -159,11 +161,26 @@ def check_acceptance_clock(pairs: list[tuple[str, str]]) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------- availability
+def _after_hours_floor(t: datetime, cal: Calendar | None) -> tuple[datetime, str]:
+    ny = t.astimezone(NY)
+    if ny.time() < time(17, 30):
+        return t, ""
+    cal = cal or Calendar()
+    d = ny.date()
+    nd = d + timedelta(days=1)
+    for _ in range(10):                                  # the next business day (a weekday that is not a holiday)
+        if cal.is_session(nd) or (nd.weekday() < 5 and nd.isoformat() not in cal.holidays):
+            break
+        nd += timedelta(days=1)
+    return max(t, datetime.combine(nd, time(6, 0), NY).astimezone(UTC)), "; accepted after 17:30 New York: from 06:00 the next business day"
+
+
 def available_at(rec: dict, cal: Calendar | None = None, clock: str | None = None) -> tuple[str | None, str]:
     """(available_at, basis) for one record. Never earlier than the evidence allows."""
     if rec.get("accepted_raw"):
         t, basis = parse_acceptance(rec["accepted_raw"], clock)
-        return iso(t + DISSEMINATION_LAG), basis + " + 1 minute"
+        t2, extra = _after_hours_floor(t + DISSEMINATION_LAG, cal)
+        return iso(t2), basis + " + 1 minute" + extra
     if rec.get("accepted_at"):
         return iso(ts(rec["accepted_at"]) + DISSEMINATION_LAG), "acceptance time + 1 minute"
     if rec.get("filed"):
