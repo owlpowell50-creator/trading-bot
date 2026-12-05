@@ -1,0 +1,1208 @@
+{
+ "case": "FB63-CASE-1",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2025-09-30T20:30:00+00:00",
+ "computed_at": "2026-12-05T16:22:20+00:00",
+ "company": {
+  "name": "NUSCALE POWER Corp",
+  "symbol": "SMR",
+  "cik": 1822966,
+  "sic": "3443",
+  "sic_description": "Fabricated Plate Work (Boiler Shops)"
+ },
+ "spec_decision": "NO TRADE",
+ "cio_engine_decision": "NO TRADE",
+ "final_engine_decision": "NO TRADE",
+ "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+ "stances": {
+  "fundamental": "NEGATIVE",
+  "technical": "NEUTRAL",
+  "news": "NEUTRAL",
+  "quant": "NEGATIVE",
+  "exposure": "NEUTRAL"
+ },
+ "contradictions": [],
+ "dissent": [],
+ "risk_review": {
+  "decision": "REJECT",
+  "failed": [
+   "Market data valid",
+   "No unresolved data issues"
+  ],
+  "checks": [
+   {
+    "n": 1,
+    "check": "Instrument eligible",
+    "result": "PASS",
+    "detail": "SMR: US-listed stock or ETF"
+   },
+   {
+    "n": 2,
+    "check": "Market data valid",
+    "result": "FAIL",
+    "detail": "price as of 2025-09-30 (1 days before the order, limit 4); data-quality FAIL on this symbol"
+   },
+   {
+    "n": 3,
+    "check": "Approved strategy active",
+    "result": "PASS",
+    "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+   },
+   {
+    "n": 4,
+    "check": "Order permitted",
+    "result": "PASS",
+    "detail": "side buy, qty 92, paper only"
+   },
+   {
+    "n": 5,
+    "check": "Position size within limits",
+    "result": "PASS",
+    "detail": "risk 496.80 USD vs limit 500.00 (min of $500 and 1% of equity)"
+   },
+   {
+    "n": 6,
+    "check": "Portfolio exposure acceptable",
+    "result": "PASS",
+    "detail": "combined risk with correlated same-direction positions 496.80 USD vs 750 (1.5R)"
+   },
+   {
+    "n": 7,
+    "check": "Estimated execution cost reasonable",
+    "result": "PASS",
+    "detail": "round-trip cost about 6.62 USD at 10 bp a side vs planned risk 496.80"
+   },
+   {
+    "n": 8,
+    "check": "Market open",
+    "result": "PASS",
+    "detail": "09:30 New York, session open (no NYSE holiday calendar for 2025: weekday hours only)"
+   },
+   {
+    "n": 9,
+    "check": "No unresolved data issues",
+    "result": "FAIL",
+    "detail": "one-day move above 25%: 2024-10-16 +40.0%; one-day move above 25%: 2025-01-27 -27.5%"
+   },
+   {
+    "n": 10,
+    "check": "No risk rule violated (kill switches clear)",
+    "result": "PASS",
+    "detail": "all clear"
+   }
+  ],
+  "record_id": "RIS-20261205162220-c37d03",
+  "data_report": {
+   "series": [
+    {
+     "symbol": "SMR",
+     "status": "FAIL",
+     "issues": [
+      "one-day move above 25%: 2024-10-16 +40.0%",
+      "one-day move above 25%: 2025-01-27 -27.5%"
+     ]
+    }
+   ],
+   "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+  }
+ },
+ "challenges": [
+  {
+   "check": "Earnings quality: operating cash flow vs net income",
+   "result": "PASS",
+   "severity": null,
+   "detail": "not computable",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Earnings quality: accruals",
+   "result": "PASS",
+   "severity": null,
+   "detail": "(net income - operating cash flow) / average assets -7.3%",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Dilution",
+   "result": "FLAG",
+   "severity": "MEDIUM",
+   "detail": "diluted shares +27.1% in the last fiscal year",
+   "resolution": "noted: per-share value grows slower than the business"
+  },
+  {
+   "check": "Leverage",
+   "result": "PASS",
+   "severity": null,
+   "detail": "net debt -441556000.0, EBITDA -137060000.0",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Interest coverage",
+   "result": "PASS",
+   "severity": null,
+   "detail": "no interest expense reported",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Liquidity",
+   "result": "PASS",
+   "severity": null,
+   "detail": "current ratio 5.25",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Statement staleness",
+   "result": "PASS",
+   "severity": null,
+   "detail": "latest annual report covers the year to 2024-12-31 (273 days before the decision)",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Quarterly freshness",
+   "result": "PASS",
+   "severity": null,
+   "detail": "latest quarter ends 2025-06-30 (92 days before)",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Valuation: growth the price implies",
+   "result": "PASS",
+   "severity": null,
+   "detail": "no DCF possible",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Identity of the security",
+   "result": "PASS",
+   "severity": null,
+   "detail": "SMR traded on 2025-09-30 (True); SEC CIK 1822966 'NUSCALE POWER Corp'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Quantitative support for the approach",
+   "result": "FLAG",
+   "severity": "MEDIUM",
+   "detail": "NO VALIDATED EDGE under the pre-registered bar",
+   "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+  },
+  {
+   "check": "Event risk: next quarterly report within the first 30 days",
+   "result": "PASS",
+   "severity": null,
+   "detail": "next report expected around 2025-11-06 (37 days after the decision)",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+   "result": "PASS",
+   "severity": null,
+   "detail": "none in 90 days",
+   "resolution": "nothing to resolve"
+  },
+  {
+   "check": "Volatility vs the stop",
+   "result": "FLAG",
+   "severity": "MEDIUM",
+   "detail": "60-day volatility 94% a year: a 3-day 1-sigma move is 10.2% vs the 15% stop",
+   "resolution": "noted: stop likely to be hit by noise"
+  }
+ ],
+ "challenge_veto": null,
+ "identity_check": {
+  "ok": true,
+  "detail": "SMR traded on 2025-09-30 (True); SEC CIK 1822966 'NUSCALE POWER Corp'; 0 of 0 tagged stories name the company or ticker in the headline",
+  "named": 0,
+  "tagged": 0
+ },
+ "views": {
+  "fundamental": {
+   "stance": "NEGATIVE",
+   "evidence": [
+    "revenue growth +377.0%, +312.4%, +93.2%, +62.4% (fiscal years to 2024-12-31, filed 2025-03-03)",
+    "net margin -18.70%, 111.91%, -219.54%, -255.86%, -368.80%",
+    "operating cash flow / net income 421.10, -0.28, 5.73, 3.14, 0.80",
+    "free cash flow latest -0.11 bn USD"
+   ],
+   "metrics": {
+    "rev_growth": [
+     3.7699999999999996,
+     3.1243885394828794,
+     0.9323957980345645,
+     0.6240683910565541
+    ],
+    "net_margin": [
+     -0.18695166666666665,
+     1.119059399021663,
+     -2.1953575059301933,
+     -2.55861464270057,
+     -3.6880280739640976
+    ],
+    "cash_conversion": [
+     421.09814479678346,
+     -0.27983281856705555,
+     5.734699390290962,
+     3.1399540797094,
+     0.795371203970049
+    ]
+   }
+  },
+  "technical": {
+   "stance": "NEUTRAL",
+   "evidence": [
+    "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+    "weekly trend: bullish - SMA30 (weekly): close 38.0 vs 30.5003, slope 8.347%; higher highs, lower lows (expanding)",
+    "daily trend: neutral - SMA50 (daily): close 36.0 vs 39.7746, slope -1.023%; higher highs and higher lows",
+    "momentum (RSI + MACD + ROC, one vote): neutral - RSI 14 45.299 falling; MACD histogram (12, 26, 9) -0.123 falling; Rate of change 21 0.039 falling",
+    "volume: neutral - up-day share 0.506, 20/50-day volume rising, relative volume 1.05",
+    "location vs support / resistance: bearish - resistance zone 36.3572-37.3428 (daily) within 1 ATR overhead",
+    "volatility: neutral - ATR 0.0913 of price, percentile 0.349 of the last year (high volatility counts against new longs)",
+    "market regime (S&P 500, method R1): neutral - regime not classified"
+   ],
+   "fb45": {
+    "symbol": "SMR",
+    "stance": "NEUTRAL",
+    "assessment": "NO TRADE / INSUFFICIENT EVIDENCE",
+    "as_of": "2025-09-30",
+    "close": 36.0,
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 38.0 vs 30.5003, slope 8.347%; higher highs, lower lows (expanding)",
+     "daily trend: neutral - SMA50 (daily): close 36.0 vs 39.7746, slope -1.023%; higher highs and higher lows",
+     "momentum (RSI + MACD + ROC, one vote): neutral - RSI 14 45.299 falling; MACD histogram (12, 26, 9) -0.123 falling; Rate of change 21 0.039 falling",
+     "volume: neutral - up-day share 0.506, 20/50-day volume rising, relative volume 1.05",
+     "location vs support / resistance: bearish - resistance zone 36.3572-37.3428 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0913 of price, percentile 0.349 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "strength": "weak balanced evidence (1 bullish, 1 bearish of 7 families)",
+    "rule_version": "ta-signal@1",
+    "note": "a description of the chart, not a forecast; the rule version has no measured edge"
+   },
+   "cio_minimal_technical_view": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "close 36.00 on 2025-09-30; 50-day avg 39.77, 200-day avg 28.02",
+     "12-1 month momentum +191.4%; -30.3% from the 52-week high; 20-day volatility 114%"
+    ],
+    "metrics": {
+     "close": 36.0,
+     "sma50": 39.77459996,
+     "sma200": 28.018200025,
+     "momentum_12_1": 1.914213793103448,
+     "vol20": 1.143111044333759,
+     "asof": "2025-09-30"
+    }
+   },
+   "indicators": {
+    "as_of": "2025-09-30",
+    "close": 36.0,
+    "sma20": 37.9819997,
+    "sma50": 39.77459996,
+    "sma200": 28.018200025000002,
+    "rsi14": 45.299333780475926,
+    "macd_macd": 0.17260032654537127,
+    "macd_signal": 0.2955849774946487,
+    "macd_histogram": -0.12298465094927741,
+    "macd_histogram_prev": 0.1160026367043478,
+    "atr14": 3.2853793267318996,
+    "atr14_pct": 0.09126053685366388,
+    "vol20_annual": 1.143111044333759,
+    "vol60_annual": 0.937611394268573,
+    "vol252_annual": 1.177043649038628,
+    "high_52w": 53.5,
+    "low_52w": 10.71,
+    "from_52w_high": -0.3271028037383178,
+    "return_1m": 0.03896097899215123,
+    "return_3m": -0.003322231542697396,
+    "return_12m": 2.027754415475189,
+    "momentum_12_1": 1.914213793103448,
+    "volume_20d_avg": 19579775.0,
+    "volume_60d_avg": 15067203.333333334,
+    "dollar_volume_60d_avg": 612460360.981175,
+    "weekly_sma10": 39.6249999,
+    "weekly_sma40": 28.360750024999998,
+    "weekly_close_last_complete": 38.0,
+    "max_drawdown_5y": -0.8746736292428199,
+    "worst_day_5y": -0.3485148514851485,
+    "volume_trend": 0.29949630112732706,
+    "support_60d": 30.620001,
+    "resistance_60d": 53.5
+   },
+   "beta": 2.506290331981176
+  },
+  "news": {
+   "stance": "NEUTRAL",
+   "evidence": [
+    "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+    "8-K filings in the last 90 days: 7: 2025-08-01 1.01 material agreement, 9.01 exhibits; 2025-08-07 2.02 results, 9.01 exhibits; 2025-08-11 1.01 material agreement, 1.02 agreement terminated, 9.01 exhibits; 2025-08-13 1.01 material agreement, 9.01 exhibits; 2025-09-02 1.01 material agreement, 9.01 exhibits; 2025-09-24 1.01 material agreement, 9.01 exhibits",
+    "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+    "latest periodic reports: 10-Q accepted 2024-05-09 (period 2024-03-31), 10-Q accepted 2024-08-09 (period 2024-06-30), 10-Q accepted 2024-11-08 (period 2024-09-30), 10-K accepted 2025-03-03 (period 2024-12-31), 10-Q accepted 2025-05-12 (period 2025-03-31), 10-Q accepted 2025-08-07 (period 2025-06-30)"
+   ],
+   "eight_k": [
+    {
+     "accepted": "2025-07-08T16:45:27.000Z",
+     "form": "8-K",
+     "items": [
+      "7.01 Regulation FD disclosure",
+      "9.01 exhibits"
+     ],
+     "accession": "0001822966-25-000120"
+    },
+    {
+     "accepted": "2025-08-01T11:36:19.000Z",
+     "form": "8-K",
+     "items": [
+      "1.01 material agreement",
+      "9.01 exhibits"
+     ],
+     "accession": "0001104659-25-072905"
+    },
+    {
+     "accepted": "2025-08-07T20:18:40.000Z",
+     "form": "8-K",
+     "items": [
+      "2.02 results",
+      "9.01 exhibits"
+     ],
+     "accession": "0001822966-25-000131"
+    },
+    {
+     "accepted": "2025-08-11T13:20:30.000Z",
+     "form": "8-K",
+     "items": [
+      "1.01 material agreement",
+      "1.02 agreement terminated",
+      "9.01 exhibits"
+     ],
+     "accession": "0001104659-25-075986"
+    },
+    {
+     "accepted": "2025-08-13T00:18:48.000Z",
+     "form": "8-K",
+     "items": [
+      "1.01 material agreement",
+      "9.01 exhibits"
+     ],
+     "accession": "0001104659-25-077025"
+    },
+    {
+     "accepted": "2025-09-02T13:11:05.000Z",
+     "form": "8-K",
+     "items": [
+      "1.01 material agreement",
+      "9.01 exhibits"
+     ],
+     "accession": "0001822966-25-000144"
+    },
+    {
+     "accepted": "2025-09-24T20:36:55.000Z",
+     "form": "8-K",
+     "items": [
+      "1.01 material agreement",
+      "9.01 exhibits"
+     ],
+     "accession": "0001822966-25-000146"
+    }
+   ],
+   "periodic": [
+    {
+     "accessionNumber": "0001822966-24-000068",
+     "filingDate": "2024-05-09",
+     "reportDate": "2024-03-31",
+     "acceptanceDateTime": "2024-05-09T20:13:39.000Z",
+     "form": "10-Q",
+     "items": "",
+     "primaryDocument": "smr-20240331.htm",
+     "primaryDocDescription": "10-Q",
+     "isXBRL": 1
+    },
+    {
+     "accessionNumber": "0001822966-24-000115",
+     "filingDate": "2024-08-09",
+     "reportDate": "2024-06-30",
+     "acceptanceDateTime": "2024-08-09T20:10:21.000Z",
+     "form": "10-Q",
+     "items": "",
+     "primaryDocument": "smr-20240630.htm",
+     "primaryDocDescription": "10-Q",
+     "isXBRL": 1
+    },
+    {
+     "accessionNumber": "0001822966-24-000144",
+     "filingDate": "2024-11-08",
+     "reportDate": "2024-09-30",
+     "acceptanceDateTime": "2024-11-08T22:14:06.000Z",
+     "form": "10-Q",
+     "items": "",
+     "primaryDocument": "smr-20240930.htm",
+     "primaryDocDescription": "10-Q",
+     "isXBRL": 1
+    },
+    {
+     "accessionNumber": "0001822966-25-000024",
+     "filingDate": "2025-03-03",
+     "reportDate": "2024-12-31",
+     "acceptanceDateTime": "2025-03-03T22:25:16.000Z",
+     "form": "10-K",
+     "items": "",
+     "primaryDocument": "smr-20241231.htm",
+     "primaryDocDescription": "10-K",
+     "isXBRL": 1
+    },
+    {
+     "accessionNumber": "0001822966-25-000088",
+     "filingDate": "2025-05-12",
+     "reportDate": "2025-03-31",
+     "acceptanceDateTime": "2025-05-12T20:38:29.000Z",
+     "form": "10-Q",
+     "items": "",
+     "primaryDocument": "smr-20250331.htm",
+     "primaryDocDescription": "10-Q",
+     "isXBRL": 1
+    },
+    {
+     "accessionNumber": "0001822966-25-000133",
+     "filingDate": "2025-08-07",
+     "reportDate": "2025-06-30",
+     "acceptanceDateTime": "2025-08-07T21:11:07.000Z",
+     "form": "10-Q",
+     "items": "",
+     "primaryDocument": "smr-20250630.htm",
+     "primaryDocDescription": "10-Q",
+     "isXBRL": 1
+    }
+   ],
+   "headlines_last_30d": [],
+   "stories": 0,
+   "updated_after_cutoff": 0
+  },
+  "quant": {
+   "stance": "NEGATIVE",
+   "validated_edge": false,
+   "evidence": [
+    "NO VALIDATED EDGE under the pre-registered bar: the CIO's two-line rule, 2017-01..2025-09 (105 months, data before the decision only)",
+    "excess over the equal-weight universe: full -0.3%/yr t=-0.12, 2017-01..2020-12 -2.6%/yr t=-0.72, 2021-01..2025-09 +1.7%/yr t=0.51",
+    "the Brain's hypothesis ledger and FB40 records date from Nov-Dec 2026 and are NOT used (after the decision)"
+   ]
+  },
+  "exposure": {
+   "stance": "NEUTRAL",
+   "evidence": [
+    "one-year daily beta to SPY 2.51, correlation 0.41 (2024-09-26..2025-09-30)",
+    "the research account holds only cash: concentration is a sizing question"
+   ],
+   "metrics": {
+    "available": true,
+    "days": 252,
+    "beta": 2.506290331981176,
+    "corr": 0.41253600613644165,
+    "from": "2024-09-26",
+    "to": "2025-09-30"
+   }
+  }
+ },
+ "fundamental_table_cio": {
+  "available": true,
+  "as_of": "2025-09-29",
+  "years": [
+   {
+    "fiscal_year_end": "2020-12-31",
+    "filed": "2023-03-16",
+    "revenue": 600000.0,
+    "net_income": -112171.0,
+    "ocf": -47235000.0,
+    "gross_profit": 245000.0,
+    "capex": 3526000.0
+   },
+   {
+    "fiscal_year_end": "2021-12-31",
+    "filed": "2023-03-16",
+    "revenue": 2862000.0,
+    "net_income": 3202748.0,
+    "ocf": -896234.0,
+    "gross_profit": 1092000.0,
+    "capex": 1952000.0
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "filed": "2023-03-16",
+    "revenue": 11804000.0,
+    "net_income": -25914000.0,
+    "ocf": -148609000.0,
+    "gross_profit": 4487000.0,
+    "capex": 2332000.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "filed": "2024-03-15",
+    "revenue": 22810000.0,
+    "net_income": -58362000.0,
+    "ocf": -183254000.0,
+    "gross_profit": 3849000.0,
+    "capex": 1725000.0
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "filed": "2025-03-03",
+    "revenue": 37045000.0,
+    "net_income": -136623000.0,
+    "ocf": -108666000.0,
+    "gross_profit": 32108000.0,
+    "capex": 44000.0
+   }
+  ],
+  "source": "SEC companyfacts CIK 1822966, first-filed 10-K values (tools/factor_data.extract)"
+ },
+ "fact_sheet": {
+  "years": [
+   {
+    "fiscal_year_end": "2020-12-31",
+    "filed": "2023-03-16",
+    "form": "10-K",
+    "accn": "0001822966-23-000059",
+    "diluted_shares": 0.0,
+    "dividends_paid": null,
+    "income_tax": 0.0,
+    "sbc": 3718000.0,
+    "capex": 3526000.0,
+    "pretax_income": -88387000.0,
+    "buybacks": 49000.0,
+    "interest_expense": null,
+    "operating_income": -158843000.0,
+    "eps_diluted": 0.0,
+    "gross_profit": 245000.0,
+    "d_and_a": 1900000.0,
+    "revenue": 600000.0,
+    "net_income": -112171.0,
+    "ocf": -47235000.0,
+    "cash": 1906348.0,
+    "short_investments": null,
+    "debt_long": null,
+    "debt_current": null,
+    "assets_current": 2143436.0,
+    "liabilities_current": 49934.0,
+    "inventory": null,
+    "receivables": null,
+    "assets": 234445409.0,
+    "liabilities": 8099934.0,
+    "equity": 5000006.0,
+    "gross_margin": 0.4083333333333333,
+    "operating_margin": -264.73833333333334,
+    "net_margin": -0.18695166666666665,
+    "fcf": -50761000.0,
+    "fcf_margin": -84.60166666666667,
+    "cash_conversion": null,
+    "capex_to_revenue": 5.876666666666667,
+    "ebitda_est": -156943000.0,
+    "debt_total": null,
+    "net_debt": -1906348.0,
+    "net_debt_to_ebitda": null,
+    "interest_coverage": null,
+    "current_ratio": 42.92538150358473,
+    "working_capital": 2093502.0,
+    "debt_to_equity": null,
+    "roe": -0.022434173078992304,
+    "effective_tax_rate": null,
+    "roic_est": -40.56232783326405
+   },
+   {
+    "fiscal_year_end": "2021-12-31",
+    "filed": "2023-03-16",
+    "form": "10-K",
+    "accn": "0001822966-23-000059",
+    "diluted_shares": 0.0,
+    "dividends_paid": null,
+    "income_tax": 0.0,
+    "sbc": 6441000.0,
+    "capex": 1952000.0,
+    "pretax_income": -102493000.0,
+    "buybacks": 17000.0,
+    "interest_expense": null,
+    "operating_income": -1327217.0,
+    "eps_diluted": 0.0,
+    "gross_profit": 1092000.0,
+    "d_and_a": 2018000.0,
+    "revenue": 2862000.0,
+    "net_income": 3202748.0,
+    "ocf": -896234.0,
+    "cash": 985114.0,
+    "short_investments": 0.0,
+    "debt_long": null,
+    "debt_current": null,
+    "assets_current": 1086306.0,
+    "liabilities_current": 345022.0,
+    "inventory": null,
+    "receivables": 4833000.0,
+    "assets": 233407245.0,
+    "liabilities": 37544022.0,
+    "equity": -36436777.0,
+    "revenue_growth": 3.7699999999999996,
+    "diluted_shares_change": null,
+    "accruals_to_assets": 0.01752253392154531,
+    "gross_margin": 0.38155136268343814,
+    "operating_margin": -0.4637375960866527,
+    "net_margin": 1.119059399021663,
+    "fcf": -2848234.0,
+    "fcf_margin": -0.9951900768693221,
+    "cash_conversion": -0.27983281856705555,
+    "capex_to_revenue": 0.6820405310971349,
+    "ebitda_est": 690783.0,
+    "debt_total": null,
+    "net_debt": -985114.0,
+    "net_debt_to_ebitda": -1.4260831549126136,
+    "interest_coverage": null,
+    "current_ratio": 3.14851226878286,
+    "working_capital": 741284.0,
+    "debt_to_equity": null,
+    "roe": null,
+    "effective_tax_rate": null,
+    "roic_est": null
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "filed": "2023-03-16",
+    "form": "10-K",
+    "accn": "0001822966-23-000059",
+    "diluted_shares": 50763844.0,
+    "dividends_paid": null,
+    "income_tax": 0.0,
+    "sbc": 9331000.0,
+    "capex": 2332000.0,
+    "pretax_income": -141573000.0,
+    "buybacks": 566000.0,
+    "interest_expense": null,
+    "operating_income": -229995000.0,
+    "eps_diluted": -0.51,
+    "gross_profit": 4487000.0,
+    "d_and_a": 2521000.0,
+    "revenue": 11804000.0,
+    "net_income": -25914000.0,
+    "ocf": -148609000.0,
+    "cash": 217685000.0,
+    "short_investments": 50000000.0,
+    "debt_long": null,
+    "debt_current": null,
+    "assets_current": 284415000.0,
+    "liabilities_current": 38557000.0,
+    "inventory": null,
+    "receivables": 11199000.0,
+    "assets": 348635000.0,
+    "liabilities": 71548000.0,
+    "equity": 114679000.0,
+    "revenue_growth": 3.1243885394828794,
+    "diluted_shares_change": null,
+    "accruals_to_assets": 0.42160170006216646,
+    "gross_margin": 0.3801253812267028,
+    "operating_margin": -19.484496780752288,
+    "net_margin": -2.1953575059301933,
+    "fcf": -150941000.0,
+    "fcf_margin": -12.787275499830566,
+    "cash_conversion": null,
+    "capex_to_revenue": 0.19756014910199932,
+    "ebitda_est": -227474000.0,
+    "debt_total": null,
+    "net_debt": -267685000.0,
+    "net_debt_to_ebitda": null,
+    "interest_coverage": null,
+    "current_ratio": 7.376481572736468,
+    "working_capital": 245858000.0,
+    "debt_to_equity": null,
+    "roe": -0.2259698811465046,
+    "effective_tax_rate": null,
+    "roic_est": null
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "filed": "2024-03-15",
+    "form": "10-K",
+    "accn": "0001822966-24-000039",
+    "diluted_shares": 73386018.0,
+    "dividends_paid": null,
+    "income_tax": 0.0,
+    "sbc": 16239000.0,
+    "capex": 1725000.0,
+    "pretax_income": -180115000.0,
+    "buybacks": 0.0,
+    "interest_expense": null,
+    "operating_income": -275565000.0,
+    "eps_diluted": -0.8,
+    "gross_profit": 3849000.0,
+    "d_and_a": 2380000.0,
+    "revenue": 22810000.0,
+    "net_income": -58362000.0,
+    "ocf": -183254000.0,
+    "cash": 120265000.0,
+    "short_investments": 0.0,
+    "debt_long": null,
+    "debt_current": null,
+    "assets_current": 154546000.0,
+    "liabilities_current": 87458000.0,
+    "inventory": null,
+    "receivables": null,
+    "assets": 224858000.0,
+    "liabilities": 95520000.0,
+    "equity": 93457000.0,
+    "revenue_growth": 0.9323957980345645,
+    "diluted_shares_change": 0.44563555904080077,
+    "accruals_to_assets": 0.43554847225685406,
+    "gross_margin": 0.16874177992108724,
+    "operating_margin": -12.080885576501535,
+    "net_margin": -2.55861464270057,
+    "fcf": -184979000.0,
+    "fcf_margin": -8.109557211749232,
+    "cash_conversion": null,
+    "capex_to_revenue": 0.07562472599736958,
+    "ebitda_est": -273185000.0,
+    "debt_total": null,
+    "net_debt": -120265000.0,
+    "net_debt_to_ebitda": null,
+    "interest_coverage": null,
+    "current_ratio": 1.7670882023371217,
+    "working_capital": 67088000.0,
+    "debt_to_equity": null,
+    "roe": -0.6244797072450432,
+    "effective_tax_rate": null,
+    "roic_est": null
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "filed": "2025-03-03",
+    "form": "10-K",
+    "accn": "0001822966-25-000024",
+    "diluted_shares": 93249872.0,
+    "dividends_paid": null,
+    "income_tax": 1935000.0,
+    "sbc": 13642000.0,
+    "capex": 44000.0,
+    "pretax_income": -346452000.0,
+    "buybacks": 0.0,
+    "interest_expense": null,
+    "operating_income": -138725000.0,
+    "eps_diluted": -1.47,
+    "gross_profit": 32108000.0,
+    "d_and_a": 1665000.0,
+    "revenue": 37045000.0,
+    "net_income": -136623000.0,
+    "ocf": -108666000.0,
+    "cash": 401556000.0,
+    "short_investments": 40000000.0,
+    "debt_long": null,
+    "debt_current": null,
+    "assets_current": 471137000.0,
+    "liabilities_current": 89722000.0,
+    "inventory": null,
+    "receivables": null,
+    "assets": 544673000.0,
+    "liabilities": 91553000.0,
+    "equity": 618695000.0,
+    "revenue_growth": 0.6240683910565541,
+    "diluted_shares_change": 0.27067627514549164,
+    "accruals_to_assets": -0.07265984086411073,
+    "gross_margin": 0.8667296531245782,
+    "operating_margin": -3.7447698744769875,
+    "net_margin": -3.6880280739640976,
+    "fcf": -108710000.0,
+    "fcf_margin": -2.9345390740990687,
+    "cash_conversion": null,
+    "capex_to_revenue": 0.0011877446349034958,
+    "ebitda_est": -137060000.0,
+    "debt_total": null,
+    "net_debt": -441556000.0,
+    "net_debt_to_ebitda": null,
+    "interest_coverage": null,
+    "current_ratio": 5.251075544459553,
+    "working_capital": 381415000.0,
+    "debt_to_equity": null,
+    "roe": -0.22082447732727759,
+    "effective_tax_rate": null,
+    "roic_est": -0.6186822213064317
+   }
+  ],
+  "latest_quarter": {
+   "quarter_end": "2025-06-30",
+   "filed": "2025-08-07",
+   "accn": "0001822966-25-000133",
+   "revenue": 8054000.0,
+   "revenue_yoy": 7.3288521199586345,
+   "operating_income": -43082000.0,
+   "operating_income_prior_year": -41878000.0,
+   "net_income": -17641000.0,
+   "net_income_prior_year": -27617000.0,
+   "eps_diluted": -0.13,
+   "eps_diluted_prior_year": -0.31,
+   "gross_profit": 1781000.0,
+   "gross_profit_prior_year": 117000.0,
+   "operating_margin": -5.349143282840824,
+   "operating_margin_prior_year": -43.307135470527406
+  },
+  "ttm": {
+   "revenue": 56128000.0,
+   "revenue_through": "2025-06-30",
+   "net_income": -124080000.0,
+   "net_income_through": "2025-06-30",
+   "ocf": -95252000.0,
+   "ocf_through": "2025-06-30",
+   "capex": 44000.0,
+   "capex_through": "2024-12-31",
+   "operating_income": -131283000.0,
+   "operating_income_through": "2025-06-30"
+  },
+  "shares_outstanding": null,
+  "missing": [
+   "debt_long",
+   "interest_expense"
+  ],
+  "rule": "first-filed values only, filed before 2025-09-30 (the snapshot holds nothing later); annual = 10-K durations of 330-400 days; quarter = 10-Q durations of 80-100 days; instants matched within 20 days of the period end"
+ },
+ "valuation": {
+  "available": false,
+  "why": "no shares outstanding or no annual report"
+ },
+ "macro": {
+  "series": {
+   "DGS10": {
+    "description": "10-year Treasury yield, %",
+    "last": [
+     "2025-09-29",
+     4.15
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     4.24
+    ],
+    "a_year_before": [
+     "2024-09-27",
+     3.75
+    ],
+    "vintage": "market series, not revised"
+   },
+   "DGS2": {
+    "description": "2-year Treasury yield, %",
+    "last": [
+     "2025-09-29",
+     3.63
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     3.72
+    ],
+    "a_year_before": [
+     "2024-09-27",
+     3.55
+    ],
+    "vintage": "market series, not revised"
+   },
+   "DTB3": {
+    "description": "3-month Treasury bill, %",
+    "last": [
+     "2025-09-29",
+     3.86
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     4.24
+    ],
+    "a_year_before": [
+     "2024-09-27",
+     4.5
+    ],
+    "vintage": "market series, not revised"
+   },
+   "T10Y2Y": {
+    "description": "10y minus 2y, points",
+    "last": [
+     "2025-09-29",
+     0.52
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     0.52
+    ],
+    "a_year_before": [
+     "2024-09-27",
+     0.2
+    ],
+    "vintage": "market series, not revised"
+   },
+   "BAA10Y": {
+    "description": "Moody's Baa corporate minus 10y Treasury, points",
+    "last": [
+     "2025-09-29",
+     1.64
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     1.75
+    ],
+    "a_year_before": [
+     "2024-09-27",
+     1.66
+    ],
+    "vintage": "market series, not revised"
+   },
+   "VIXCLS": {
+    "description": "VIX",
+    "last": [
+     "2025-09-29",
+     16.12
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     16.73
+    ],
+    "a_year_before": [
+     "2024-09-27",
+     16.96
+    ],
+    "vintage": "market series, not revised"
+   },
+   "DFF": {
+    "description": "effective federal funds rate, %",
+    "last": [
+     "2025-09-29",
+     4.09
+    ],
+    "three_months_before": [
+     "2025-06-30",
+     4.33
+    ],
+    "a_year_before": [
+     "2024-09-29",
+     4.83
+    ],
+    "vintage": "market series, not revised"
+   },
+   "ICSA": {
+    "description": "initial jobless claims",
+    "last": [
+     "2025-09-13",
+     233000.0
+    ],
+    "three_months_before": [
+     "2025-06-14",
+     243000.0
+    ],
+    "a_year_before": [
+     "2024-09-07",
+     227000.0
+    ],
+    "vintage": "current FRED vintage (revisions after 2025 possible)"
+   },
+   "UNRATE": {
+    "description": "unemployment rate, %",
+    "last": [
+     "2025-07-01",
+     4.3
+    ],
+    "three_months_before": [
+     "2025-04-01",
+     4.2
+    ],
+    "a_year_before": [
+     "2024-07-01",
+     4.2
+    ],
+    "vintage": "current FRED vintage (revisions after 2025 possible)"
+   },
+   "CPIAUCSL": {
+    "description": "CPI, all items, index",
+    "last": [
+     "2025-07-01",
+     322.169
+    ],
+    "three_months_before": [
+     "2025-04-01",
+     320.302
+    ],
+    "a_year_before": [
+     "2024-07-01",
+     313.569
+    ],
+    "vintage": "current FRED vintage (revisions after 2025 possible)"
+   },
+   "PAYEMS": {
+    "description": "nonfarm payrolls, thousands",
+    "last": [
+     "2025-07-01",
+     158542.0
+    ],
+    "three_months_before": [
+     "2025-04-01",
+     158485.0
+    ],
+    "a_year_before": [
+     "2024-07-01",
+     157748.0
+    ],
+    "vintage": "current FRED vintage (revisions after 2025 possible)"
+   },
+   "INDPRO": {
+    "description": "industrial production, index",
+    "last": [
+     "2025-07-01",
+     101.2766
+    ],
+    "three_months_before": [
+     "2025-04-01",
+     100.8063
+    ],
+    "a_year_before": [
+     "2024-07-01",
+     99.8015
+    ],
+    "vintage": "current FRED vintage (revisions after 2025 possible)"
+   },
+   "SAHMREALTIME": {
+    "description": "Sahm rule recession indicator (real-time), points",
+    "last": [
+     "2025-07-01",
+     0.1
+    ],
+    "three_months_before": [
+     "2025-04-01",
+     0.27
+    ],
+    "a_year_before": [
+     "2024-07-01",
+     0.53
+    ],
+    "vintage": "market series, not revised"
+   },
+   "cpi_inflation_yoy": 0.02742618052167134
+  },
+  "evidence": [
+   "10-year Treasury 4.15%, 2-year 3.63%, 3-month bill 3.86%, fed funds 4.09% (last observations 2025-09-29)",
+   "Baa credit spread 1.64 points; VIX 16.12",
+   "CPI inflation 2.7% a year to 2025-07-01; unemployment 4.3% (2025-07-01); Sahm real-time indicator 0.1 (recession signal at 0.50)"
+  ],
+  "stance": "CONTEXT",
+  "note": "macro is context for the thesis; the CIO has no macro vote"
+ },
+ "next_report_estimate": {
+  "available": true,
+  "last_report": "2025-08-07",
+  "median_gap_days": 91,
+  "expected_around": "2025-11-06",
+  "days_after_decision": 37
+ },
+ "thesis": {
+  "facts_vs_estimates": "Facts: filed numbers and prices before the cutoff. Estimates: everything in the scenarios (growth, discount rate, terminal value).",
+  "bull": "no DCF: free cash flow not positive or too little history",
+  "base": "no DCF",
+  "bear": "no DCF",
+  "implied": null,
+  "supporting_evidence": [],
+  "contradictory_evidence": [
+   "fundamentals NEGATIVE: revenue growth +377.0%, +312.4%, +93.2%, +62.4% (fiscal years to 2024-12-31, filed 2025-03-03); net margin -18.70%, 111.91%, -219.54%, -255.86%, -368.80%",
+   "chart NEUTRAL: weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+   "Dilution: diluted shares +27.1% in the last fiscal year",
+   "Quantitative support for the approach: NO VALIDATED EDGE under the pre-registered bar",
+   "Volatility vs the stop: 60-day volatility 94% a year: a 3-day 1-sigma move is 10.2% vs the 15% stop"
+  ],
+  "key_assumptions": [
+   "the last fiscal year's margins and cash conversion are representative",
+   "no discount rate",
+   "no information after 2025-09-30 16:30 New York"
+  ],
+  "main_risks": [
+   "single-stock risk: 60-day volatility 94% a year, beta 2.51",
+   "a 15% stop: worst single day in 5 years -34.9%, worst fall in 5 years -87%",
+   "rates: 10-year 4.15%"
+  ],
+  "time_horizon": "12 months (to the last session on or before 2026-09-30)",
+  "invalidation": [
+   "the stop: a session low at or below 85% of the 2025-09-30 close (the only automatic exit)",
+   "for reassessment only (no trade): the next quarterly report shows revenue falling year on year or the fundamental stance turns NEGATIVE",
+   "for reassessment only: weekly close below the 40-week average"
+  ],
+  "quant": "NO VALIDATED EDGE under the pre-registered bar"
+ },
+ "allocation": {
+  "qualifies": false,
+  "candidate_position": {
+   "shares": 92,
+   "notional": 3312.0,
+   "share_of_account": 0.03312,
+   "cash_remaining_if_bought": 96684.688
+  },
+  "volatility": {
+   "one_year_one_sigma_usd": 3898.368565615936,
+   "stock_vol_252d": 1.177043649038628,
+   "beta": 2.506290331981176,
+   "account_vol_contribution": 0.03898368565615935
+  },
+  "liquidity": {
+   "order_vs_60d_dollar_volume": 5.407696907427778e-06
+  },
+  "downside": {
+   "at_stop_usd": -496.79999999999984,
+   "stop_plus_worst_5y_day_gap_usd": -1651.0811881188115,
+   "worst_5y_drawdown_without_stop_usd": -2896.9190600522193,
+   "max_loss_under_assumptions": "about 1,651 USD (1.65% of the account): the 15% stop plus a gap as large as the worst day of the last 5 years; a halt or delisting could lose the whole 3,312 USD"
+  },
+  "account": "$100,000 cash, no margin, no other positions"
+ },
+ "order": null,
+ "counterfactual_order": {
+  "bot": "research-account",
+  "symbol": "SMR",
+  "side": "buy",
+  "qty": 92,
+  "price": 36.0,
+  "stop": 30.6,
+  "strategy": "cio-research-candidate",
+  "equity": 100000.0,
+  "mode": "paper",
+  "time": "2025-10-01T13:30:00+00:00",
+  "data_as_of": "2025-09-30",
+  "notional": 3312.0,
+  "sizing_rule": "tools/fb46/cio.py: min($10,000, $500 / 15%) = $3,333.33, whole shares",
+  "status": "NOT PLACED: recorded so the opportunity cost of the decision can be measured"
+ },
+ "horizon": {
+  "rule": "Hold from the execution fill to the close of the last NYSE session on or before 2026-09-30 (about 12 months), unless the stop is hit first. No other exit; the horizon is never changed after the fact.",
+  "secondary_checkpoint": "tools/fb46/cio.py's own evaluation rule: 63 trading days after the decision, stock total return vs SPY (a NO TRADE / REJECTED decision is 'costly' if the stock beats SPY by more than 10 points; an APPROVED one 'wrong' if it trails by more than 10 points)."
+ },
+ "integrity": {
+  "snapshot": {
+   "manifest_sha256": "83da770bfeac35b5aea7d84c575cd266b447f4340ee59df92106be41d05b7fbd",
+   "files": 15,
+   "mismatched": [],
+   "no_future_data_assertion": [],
+   "frozen": "2026-12-05T16:20:00+00:00"
+  },
+  "preregistration_sha256": "2655bfa56cb5297423c6ed87ec4027f03b0f307ba91ef6b355cb13c6150127ce",
+  "engine_source_sha256": {
+   "tools/fb46/cio.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/fetch.py": "c7ad21732ed545f1f5a46498f3e52a54421441b6ddeb9e09722dda5b64a56b8a"
+  },
+  "fb45_rule_version": "ta-signal@1",
+  "cio_version": "fb46-cio-1",
+  "cro_version": "fb46-cro-2",
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/claude/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ },
+ "assumptions": [
+  "hypothetical $100,000 cash research account",
+  "engines as on main c97630b plus tools/fb63 (hashes above)",
+  "headlines are counted, not classified",
+  "monthly macro values are today's vintage"
+ ]
+}
