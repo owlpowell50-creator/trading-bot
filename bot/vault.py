@@ -141,25 +141,76 @@ def write_journal(run: dict) -> Path:
 
 
 # ------------------------------------------------------------------ dashboard
+def _payouts(d: str, history: List[tuple]):
+    """(owed, adjusted equity history) from the payout ledger: fund payouts the paper broker never credits.
+    Reporting only - the halt and every risk limit keep using the broker's own equity."""
+    try:
+        from . import distributions as DIST
+        return DIST.owed(d), DIST.adjusted_series(history)
+    except Exception:  # noqa: BLE001
+        return 0.0, history
+
+
+def _policy():
+    """The owner's paper policy for the long-term bot (bot/strategy_config.py), or None when it trades its rule."""
+    try:
+        from . import strategy_config as SC
+        c = SC.get("long-term")
+        return c if c.get("mode") == "cash" else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
     _CUR["map"] = run.get("instruments") or _US
     d = run["date"]
+    s0 = run.get("start_capital") or 0
+    owed, adj = _payouts(d, history)
+    pol = _policy()
+    risky = sum(w for a, w in (run.get("weights_after") or {}).items() if a != "CASH")
+    if pol and risky > 0.02:
+        nxt = ("> Next run (the first weekday run after the owner's 4 Dec decision, **7 Dec 2026**): moves everything into the "
+               "T-bill fund (SGOV) under the cash paper policy. After that it holds T-bills; the rotation keeps running as a "
+               "shadow portfolio without orders ([[00 - Financial Brain 40.0 Strategy Optimization]]).")
+    elif pol:
+        nxt = ("> Cash paper policy: no rebalances; it holds the T-bill fund and checks prices and risk every weekday. The rotation "
+               "runs as a shadow portfolio without orders ([[00 - Financial Brain 40.0 Strategy Optimization]]).")
+    else:
+        nxt = (f"> Next scheduled rebalance: **{next_rebalance(d)}** (first trading day of the month). "
+               f"Every other weekday it checks prices and risk, and writes a journal.")
+    strat = ("**Paper policy:** cash (T-bill fund), owner's rule since 4 Dec 2026 · **Rotation (CORE):** shadow, no orders"
+             if pol else f"**Strategy:** `{run['strategy']}`")
+    acct = ["## Account", "", "| | |", "|---|---|"]
+    if owed > 0 and s0:
+        pk = max(e for _, e in adj) if adj else run["equity"] + owed
+        eq_adj = run["equity"] + owed
+        acct += [f"| Equity (broker) | {money(run['equity'])} |",
+                 f"| Fund payouts the paper broker never credited | +{money(owed)} (`state/distributions.json`) |",
+                 f"| **Equity counting them** | **{money(eq_adj)}** |",
+                 f"| Started with | {money(s0)} |",
+                 f"| **Return since start** | **{pct(eq_adj / s0 - 1)} counting payouts** · broker figure {pct(run['equity'] / s0 - 1)} |",
+                 f"| Peak (counting payouts) | {money(pk)} |",
+                 f"| Drawdown | {pct(eq_adj / pk - 1)} counting payouts · broker {pct(run['drawdown'])} (the halt at "
+                 f"{pct0(-run['halt_at'], 0)} uses the broker figure) |", "",
+                 "> [!info] Why two figures",
+                 "> Alpaca's paper accounts do not pay fund dividends: a fund's price drops on its ex-date but the cash never "
+                 "arrives. A real account would get it, so the figure counting payouts is the fair score. Risk limits keep the "
+                 "broker's own, lower figure ([[L-003]]).", ""]
+    else:
+        acct += [f"| Equity | {money(run['equity'])} |",
+                 f"| Started with | {money(s0)} |",
+                 f"| Return since start | {pct(run['equity'] / s0 - 1 if s0 else None)} |",
+                 f"| Peak | {money(run['peak'])} |",
+                 f"| Drawdown | {pct(run['drawdown'])} (halt at {pct0(-run['halt_at'], 0)}) |", ""]
     lines = [FM.format(type="dashboard", updated=d, extra_tags="\n  - type/dashboard"),
              "# Trading Bot — Dashboard", "",
              f"> [!{'danger' if run['status'] in ('BLOCKED', 'HALTED') else 'success' if run['status'] == 'TRADED' else 'info'}] "
              f"🤖 Bot is {'PAUSED' if run['status'] in ('BLOCKED', 'HALTED') else 'ACTIVE'} — last run {d} at {run.get('time', '')}: **{run['status']}**",
              f"> {run['headline']}",
-             f"> Next scheduled rebalance: **{next_rebalance(d)}** (first trading day of the month). "
-             f"Every other weekday it checks prices and risk, and writes a journal.", "",
+             nxt, "",
              f"**Mode:** `{run['mode']}` · **Region:** `{run.get('region', 'us')}` · "
-             f"**Strategy:** `{run['strategy']}` · **Data through:** {run['data_through']}", "",
-             "## Account", "", "| | |", "|---|---|",
-             f"| Equity | {money(run['equity'])} |",
-             f"| Started with | {money(run.get('start_capital', 0))} |",
-             f"| Return since start | {pct(run['equity'] / run['start_capital'] - 1 if run.get('start_capital') else None)} |",
-             f"| Peak | {money(run['peak'])} |",
-             f"| Drawdown | {pct(run['drawdown'])} (halt at {pct0(-run['halt_at'], 0)}) |", "",
-             "## Holdings now", "", "| Asset | Weight | Instrument |", "|---|---|---|"]
+             f"{strat} · **Data through:** {run['data_through']}", ""] + acct + \
+            ["## Holdings now", "", "| Asset | Weight | Instrument |", "|---|---|---|"]
     for a, w in sorted(run["weights_after"].items(), key=lambda kv: -kv[1]):
         if w < 0.001:
             continue
@@ -171,8 +222,10 @@ def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
         lines.append(f"| [[{r['date']}]] | {r['status']} | {money(r['equity'])} |")
     if len(history) > 1:
         h = history[-60:]
-        lines += ["", "## Equity"] + mermaid_lines("Paper account value", [x[0][5:] for x in h],
-                                                    {"Equity": [x[1] for x in h]}, "Value")
+        series = {"Equity": [x[1] for x in h]}
+        if owed > 0:
+            series["Counting payouts"] = [x[1] for x in adj[-60:]]
+        lines += ["", "## Equity"] + mermaid_lines("Paper account value", [x[0][5:] for x in h], series, "Value")
     lines += ["", "## Notes", "",
               "- [[06 - One-Month Trial]] — **live paper trial vs the S&P 500**",
               "- [[07 - Trade Log]] — every buy and sell",
@@ -328,20 +381,47 @@ def write_trial(t: dict):
          f"**{t['start']} → {t['end']}** · account `{st.get('mode', 'paper')}` starting at {money(t['start_equity'])} · "
          f"settings: worst month {st['worst_month_loss']:.0%} (vol cap {t['vol_cap']:.1%}), "
          f"max {st['max_single_asset']:.0%} per ETF, region `{st['region']}`", ""]
+    try:
+        from . import distributions as DIST
+        led = DIST.load()
+        owed = {d["date"]: DIST.owed(d["date"], led=led) for d in days}
+    except Exception:  # noqa: BLE001
+        owed = {d["date"]: 0.0 for d in days}
+    paid = any(v > 0 for v in owed.values())
+    adj = {d["date"]: (d["equity"] + owed[d["date"]]) / t["start_equity"] - 1 for d in days}
     if last:
-        diff = last["bot"] - last["spy"]
         state = "Finished" if t.get("finished") else f"Day {len(days)}"
-        L += [f"> [!{'success' if diff >= 0 else 'warning'}] {state}: bot {pct(last['bot'])} vs S&P 500 {pct(last['spy'])}",
-              f"> Equity {money(last['equity'])} · {'ahead' if diff >= 0 else 'behind'} by {abs(diff) * 100:.1f} points "
-              f"(prices through {last['data_through']})", ""]
-    L += ["## Daily log", "", "| Run | Prices through | Equity | Bot | S&P 500 | Difference |", "|---|---|---|---|---|---|"]
-    for d in days:
-        L.append(f"| [[{d['date']}]] | {d['data_through']} | {money(d['equity'])} | {pct(d['bot'])} | {pct(d['spy'])} | "
-                 f"{pct(d['bot'] - d['spy'])} |")
+        if paid:
+            diff = adj[last["date"]] - last["spy"]
+            raw_diff = last["bot"] - last["spy"]
+            L += [f"> [!{'success' if diff >= 0 else 'warning'}] {state}: bot {pct(adj[last['date']])} counting fund payouts vs "
+                  f"S&P 500 {pct(last['spy'])}: {'ahead' if diff >= 0 else 'behind'} by {abs(diff) * 100:.1f} points",
+                  f"> Broker figure {pct(last['bot'])} ({'ahead' if raw_diff >= 0 else 'behind'} by {abs(raw_diff) * 100:.1f} points) "
+                  f"leaves out {money(owed[last['date']])} of fund payouts Alpaca's paper account never credits; a real account "
+                  f"would have them, so the first figure is the fair comparison (the S&P 500 line is a price index, without "
+                  f"dividends). Equity {money(last['equity'])} (broker) · prices through {last['data_through']}", ""]
+        else:
+            diff = last["bot"] - last["spy"]
+            L += [f"> [!{'success' if diff >= 0 else 'warning'}] {state}: bot {pct(last['bot'])} vs S&P 500 {pct(last['spy'])}",
+                  f"> Equity {money(last['equity'])} · {'ahead' if diff >= 0 else 'behind'} by {abs(diff) * 100:.1f} points "
+                  f"(prices through {last['data_through']})", ""]
+    if paid:
+        L += ["## Daily log", "", "| Run | Prices through | Equity (broker) | Bot (broker) | Bot counting payouts | S&P 500 | Difference |",
+              "|---|---|---|---|---|---|---|"]
+        for d in days:
+            L.append(f"| [[{d['date']}]] | {d['data_through']} | {money(d['equity'])} | {pct(d['bot'])} | {pct(adj[d['date']])} | "
+                     f"{pct(d['spy'])} | {pct(adj[d['date']] - d['spy'])} |")
+    else:
+        L += ["## Daily log", "", "| Run | Prices through | Equity | Bot | S&P 500 | Difference |", "|---|---|---|---|---|---|"]
+        for d in days:
+            L.append(f"| [[{d['date']}]] | {d['data_through']} | {money(d['equity'])} | {pct(d['bot'])} | {pct(d['spy'])} | "
+                     f"{pct(d['bot'] - d['spy'])} |")
     if len(days) > 1:
-        L += [""] + mermaid_lines("Return since start (%)", [d["date"][5:] for d in days],
-                                  {"Bot": [d["bot"] * 100 for d in days],
-                                   "S&P 500": [d["spy"] * 100 for d in days]}, "%")
+        series = {"Bot": [d["bot"] * 100 for d in days], "S&P 500": [d["spy"] * 100 for d in days]}
+        if paid:
+            series = {"Bot counting payouts": [adj[d["date"]] * 100 for d in days], "S&P 500": series["S&P 500"],
+                      "Bot (broker)": series["Bot"]}
+        L += [""] + mermaid_lines("Return since start (%)", [d["date"][5:] for d in days], series, "%")
     L += ["", "## How to read this", "",
           "- One month is **noise**, not evidence. In the 30-year backtest the bot trailed the S&P 500 in about "
           "half of all months and still finished with similar returns and a third of the crash damage.",
@@ -374,7 +454,8 @@ def mermaid_lines(title: str, labels: List[str], series: Dict[str, List[float]],
     out.append("```")
     names = list(series)
     if len(names) > 1:
-        out.append("*Lines: " + " · ".join(f"{'first' if k == 0 else 'second' if k == 1 else str(k + 1)} = **{n}**"
+        word = ["first", "second", "third", "fourth", "fifth"]
+        out.append("*Lines: " + " · ".join(f"{word[k] if k < len(word) else str(k + 1)} = **{n}**"
                                           for k, n in enumerate(names)) + "*")
     return out
 

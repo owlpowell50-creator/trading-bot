@@ -72,7 +72,7 @@ def walk_forward(S, keep, top=TOP, start_year="2016"):
     return {"ret": ret, "trades": trades, "costs": costs, "picks": picks, "first": ends[0] + 1, "cells": len(cells)}
 
 
-def run(npz=NPZ, log=print):
+def run(npz=NPZ, log=print, look="fb40-competition", rerun_reason=None):
     S = load(npz)
     dates = S["dates"]
     K = load_kernels(DT_NPZ)                                   # the day-trading kernels: same calendar, used for the vol regime
@@ -112,9 +112,12 @@ def run(npz=NPZ, log=print):
                         "extra_cost_series": [float(v) for v in bt["costs"]], "declared_changes": [], "actual_changes": [],
                         "max_drawdown_limit": -0.20})
     dataset = f"statarb_kernels@{dates[-1]}"
-    E.touch_holdout(holdout_log(), dataset, sp["bounds"]["test"], "day-trader (pairs)", "fb40-competition",
-                    "Financial Brain 40.0 addendum: pairs walk-forward tracks 2017-2026 (S1-S3)")
-    res = {"generated": now_utc(), "dataset": dataset, "protocol": "FB40-PROTOCOL-A1", "n_trials": n_trials,
+    E.touch_holdout(holdout_log(), dataset, sp["bounds"]["test"], "day-trader (pairs)", look,
+                    "Financial Brain 40.0 addendum: pairs walk-forward tracks 2017-2026 (S1-S3)"
+                    + (f"; re-run: {rerun_reason}" if rerun_reason else ""))
+    looks = E.holdout_touches(holdout_log(), dataset, sp["bounds"]["test"], "day-trader (pairs)")
+    res = {"generated": now_utc(), "dataset": dataset, "protocol": "FB40-PROTOCOL-A1", "n_trials": n_trials, "holdout_looks": looks,
+           "rerun_reason": rerun_reason,
            "pairs": S["pairs"], "variants": S["genotypes"], "rows": rows, "best": best["name"], "risk_review_best": rr,
            "eligible": [x["name"] for x in rows if x["eligible"]],
            "picks": {k: v["picks"] for k, v in tracks.items()},
@@ -122,13 +125,16 @@ def run(npz=NPZ, log=print):
            "share_of_cells_positive_after_costs": round(float(np.mean([(S["R"][g, p].sum() > 0) for g in range(S["R"].shape[0])
                                                                       for p in range(S["R"].shape[1])])), 3)}
     OUT.write_text(json.dumps(res, indent=1, default=float))
-    challengers_log().append("competition_result", dataset.replace("statarb_kernels", "FB40-SA"),
-                             {"bot": "day-trader", "family": "statistical arbitrage (intraday pairs)", "n_trials": n_trials,
-                              "eligible": res["eligible"], "best": res["best"], "risk_review_best_pass": rr["pass"],
-                              "table": [{k: x.get(k) for k in ("name", "sharpe", "cagr", "maxdd", "deflated_sharpe",
-                                                                 "sharpe_double_costs", "positive_years", "years", "eligible")}
-                                        for x in rows]},
-                             "tools/fb40_statarb.py", ref="FB40-PROTOCOL-A1")
+    C = challengers_log()
+    rid = dataset.replace("statarb_kernels", "FB40-SA")
+    body = {"bot": "day-trader", "family": "statistical arbitrage (intraday pairs)", "n_trials": n_trials,
+            "eligible": res["eligible"], "best": res["best"], "risk_review_best_pass": rr["pass"], "holdout_looks": looks,
+            "table": [{k: x.get(k) for k in ("name", "sharpe", "cagr", "maxdd", "deflated_sharpe",
+                                               "sharpe_double_costs", "positive_years", "years", "eligible")} for x in rows]}
+    if C.get(rid) is None:
+        C.append("competition_result", rid, body, "tools/fb40_statarb.py", ref="FB40-PROTOCOL-A1")
+    else:                                       # a re-run never rewrites the first record: it amends it, with the reason
+        C.amend(rid, body, rerun_reason or "re-run", "tools/fb40_statarb.py", by="learning system (data correction)")
     return res
 
 

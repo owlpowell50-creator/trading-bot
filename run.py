@@ -371,8 +371,15 @@ def cmd_notes(args):
     from bot import live, daytrade
     if live.SNAP.exists():
         lrun = json.loads(lr.read_text()) if lr.exists() else {"start_capital": 100000.0}
+        owed = lrun.get("distributions_owed")
+        if owed is None:
+            try:                # the payout ledger (reporting only), as the daily run would pass it
+                from bot import distributions as DIST
+                owed = round(DIST.owed(lrun.get("date") or None), 2)
+            except Exception:  # noqa: BLE001
+                owed = None
         live.write_live_account(json.loads(live.SNAP.read_text()), cfg["instruments"],
-                                lrun.get("start_capital", 100000.0), equity_history(), lrun.get("date", ""))
+                                lrun.get("start_capital", 100000.0), equity_history(), lrun.get("date", ""), owed=owed)
     if daytrade.STATE.exists():
         daytrade.write_note(daytrade.load(), date.today().isoformat())
     print("Notes rebuilt: 00 Dashboard, 06 Trial, 07 Trade Log, 08 Replay, 10 Live Account, 11 Day Trading")

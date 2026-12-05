@@ -688,20 +688,54 @@ def report(today: str | None = None, log=print):
 def write_note(st, today):
     tr = st["trades"]; eq = st["days"][-1]["equity"] if st["days"] else None; s0 = st.get("start_equity") or 25000
     wins = [t for t in tr if t["pnl"] > 0]; rs = [t["r"] for t in tr if t.get("r") is not None]
+    try:
+        from . import strategy_config as SC
+        pol = SC.get("day-trader")
+    except Exception:  # noqa: BLE001
+        pol = {"mode": "paper"}
+    if pol.get("mode") == "no-trade":
+        head = ["> [!warning] No orders since the owner's cash / no-trade paper policy (Financial Brain 40.0, decided 4 Dec 2026, "
+                "first session 7 Dec)",
+                "> No strategy met the activation standard written before the tests, so the account places no new trades. The ORB pair "
+                "and the skill pack keep running every session as **experiments**: each would-be trade is logged and later scored on "
+                "real prices, never sent ([[00 - Financial Brain 40.0 Strategy Optimization]]). Until 4 Dec both traded here with "
+                "real bracket orders in a separate Alpaca paper account (practice money): $500 risk a trade (a second same-direction "
+                "SPY/QQQ trade gets half), $5,000 a day, flat by 15:55 New York.", ""]
+    else:
+        head = ["> [!success] Real orders in a separate Alpaca paper account",
+                "> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, "
+                "and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. "
+                "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open).", ""]
+    rec = None
+    try:
+        rec = json.loads((STATE.parent / "daytrade_reconcile.json").read_text())
+    except Exception:  # noqa: BLE001
+        pass
+    pnl = sum(t["pnl"] for t in tr)
+    acct = [f"| Started | {st.get('start')} with ${s0:,.2f} |",
+            f"| **Equity** | **${eq:,.2f}** ({(eq / s0 - 1) * 100:+.2f}%, {eq - s0:+,.2f}) |" if eq else "| Equity | — |",
+            f"| Trades | {len(tr)} ({len(wins)} winners), {pnl:+,.2f} in the ledger below |",
+            f"| Average R | {sum(rs) / len(rs):+.2f} |" if rs else "| Average R | — |"]
+    if rec and abs(rec.get("broker_round_trip_pnl", 1e9) - pnl) < 0.5:
+        acct.append(f"| Checked against the broker | the ledger equals the broker's {rec['generated_from']} "
+                    f"(`tools/daytrade_reconcile.py`); the account is {(eq - s0) - pnl:+,.2f} away from the closed trades: "
+                    "charges, not trades |" if eq else "| Checked against the broker | the ledger equals the broker's fills |")
+    elif eq and abs((eq - s0) - pnl) >= 1:
+        acct.append(f"| Ledger vs account | the account moved {eq - s0:+,.2f}, the ledger's closed trades {pnl:+,.2f}: "
+                    f"{(eq - s0) - pnl:+,.2f} is not in the ledger; run the Day trader fill check |")
+    fixed = [t for t in tr if t.get("corrected")]
+    if fixed:
+        acct.append("| Corrected | " + "; ".join(
+            f"{t['date']} {t['symbol']} {t['side'].lower()}: exit {t['corrected']['was']['exit']} -> {t['exit']:.2f}, "
+            f"P&L {t['corrected']['was']['pnl']:+,.2f} -> {t['pnl']:+,.2f} (fixed {t['corrected']['on']}: the exit fill had been "
+            "matched to another trade)" for t in fixed) + " |")
     L = [FM.format(type="live-day-trading", updated=today, extra_tags="\n  - day-trading\n  - alpaca"),
-         "# 12 - Live Day Trading", "",
-         "> [!success] Real orders in a separate Alpaca paper account",
-         "> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, "
-         "and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. "
-         "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open).", "",
+         "# 12 - Live Day Trading", ""] + head + [
          "**Entry rule (since 27 Nov 2026):** trade only when SPY **and** QQQ have both broken out of their 09:30-09:45 range the same way, and only in the direction of each one's 20-day trend. Target: 3x the opening range (stop: the far side of it). "
-         "Over 2016-2026 this beat the original rule in both halves of the history - see [[17 - Day Trader Research]].", "",
-         "## Account", "", "| | |", "|---|---|",
-         f"| Started | {st.get('start')} with ${s0:,.2f} |",
-         f"| **Equity** | **${eq:,.2f}** ({(eq / s0 - 1) * 100:+.2f}%) |" if eq else "| Equity | — |",
-         f"| Trades | {len(tr)} ({len(wins)} winners) |",
-         f"| Average R | {sum(rs) / len(rs):+.2f} |" if rs else "| Average R | — |", "",
-         "## One-month trial", ""]
+         "It was picked as the best of 57 variants on 2016-2026, so that history flatters it: allowing for the search it is worth "
+         "about +0.027R a trade, its 2016-2020 half was flat, and Financial Brain 40.0's independent risk review failed it on "
+         "3 of 11 checks ([[19 - Scoreboard]], [[Strategy Audit (Financial Brain 40.0)]]).", "",
+         "## Account", "", "| | |", "|---|---|"] + acct + ["", "## One-month trial", ""]
     if st.get("start"):
         s0d = date.fromisoformat(st["start"]); endd = s0d + timedelta(days=30); today_d = date.fromisoformat(today)
         L += ["| | |", "|---|---|", f"| Trial | {s0d} → {endd} (day {min(30, (today_d - s0d).days + 1)} of 30) |",
@@ -713,7 +747,9 @@ def write_note(st, today):
     else:
         L += ["| Date | Strategy | Sym | Dir | Qty | Entry (UTC) | Exit (UTC) | P&L $ | R |", "|---|---|---|---|---|---|---|---|---|"]
         for t in reversed(tr):
-            ex = f"{t['exit']:.2f} ({t['exit_time']})" if t.get("exit") else "open"
+            later = t.get("exit_date") and t["exit_date"] != t["date"]          # carried overnight: say which day it closed
+            ex = (f"{t['exit']:.2f} ({date.fromisoformat(t['exit_date']).strftime('%-d %b')} {t['exit_time']}, held overnight)"
+                  if later else f"{t['exit']:.2f} ({t['exit_time']})") if t.get("exit") else "open"
             rr = f"{t['r']:+.2f}" if t.get("r") is not None else "—"
             L.append(f"| {t['date']} | {t.get('strategy', 'ORB')} | {t['symbol']} | {t['side']} | {t['qty']:.0f} | {t['entry']:.2f} ({t['entry_time']}) | {ex} | {t['pnl']:+,.2f} | {rr} |")
     L += ["", "## By strategy", "", "| Strategy | Trades | Winners | P&L $ | Avg R |", "|---|---|---|---|---|"]

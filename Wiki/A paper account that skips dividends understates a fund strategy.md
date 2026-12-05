@@ -24,3 +24,4 @@ Judging the long-term bot on its paper equity alone would penalise any fund that
 - [[Before the open, a price change must use the last full session]]
 - [[10 - Live Paper Account]]
 - [[19 - Scoreboard]]
+- [[A trade ledger must be checked against the broker's fills]]

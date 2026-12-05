@@ -1,0 +1,60 @@
+# T-005 (claude-2): independent re-run of H-039 on the raw 5-minute bars. Never trades, reads nothing secret, writes
+# nothing to the repo. Runs only on pushes to the review branch. Restores the same bar cache the original used (raw
+# exchange data stays in the Actions cache), runs claude-2's own kernel (review/h039_kernel.py) and re-scoring
+# (review/h039_recompute.py), and compares them with the published research-data file. Output: a run artifact of
+# derived numbers only (no prices).
+name: Review H-039 (claude-2)
+on:
+  push:
+    branches: [claude-2/review]
+    paths:
+      - "review/**"
+      - ".github/workflows/review_h039.yml"
+permissions:
+  contents: read
+concurrency:
+  group: review-h039
+  cancel-in-progress: true
+jobs:
+  rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Restore the same 5-minute bars the original used (read only)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/dt5
+          key: dt5-bars-${{ github.run_id }}
+          restore-keys: dt5-bars-
+          fail-on-cache-miss: true
+      - name: The published derived returns (research-data branch)
+        run: |
+          git fetch -q --depth=1 origin research-data
+          git show FETCH_HEAD:statarb_kernels.npz > /tmp/published.npz
+          git log -1 --format='research-data %h %ci' FETCH_HEAD
+          ls data/dt5 | wc -l
+      - name: Independent kernel on the raw bars, compared day by day
+        run: |
+          mkdir -p review_out
+          python review/h039_kernel.py --compare /tmp/published.npz --out review_out/h039_kernel_check.json
+      - name: Independent re-scoring of the published returns
+        run: python review/h039_recompute.py /tmp/published.npz review_out/h039_recompute.json
+      - name: Re-scoring with the early-close trades the original drops (closed at the session's last close)
+        run: python review/h039_recompute.py review_out/h039_with_early_closes.npz review_out/h039_recompute_early_closes.json
+      - name: Look-ahead and agreement self-test on synthetic bars
+        run: python review/h039_kernel.py --selftest | tee review_out/h039_selftest.json
+      - name: Print the derived results (no prices) so they can be read from the log
+        run: |
+          for f in h039_kernel_check h039_recompute h039_recompute_early_closes; do
+            echo "=====BEGIN $f"; python -c "import json,sys; print(json.dumps(json.load(open('review_out/$f.json'))))"; echo "=====END $f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h039-review
+          path: review_out/

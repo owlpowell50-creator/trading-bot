@@ -135,10 +135,15 @@ def extract(cf):
     out = {}
     for label, concepts in {**FLOW, **INSTANT}.items():
         merged = {}
-        for c in concepts:                                     # earlier concept wins for the same period end
+        for c in concepts:
             units = ((g.get(c) or {}).get("units") or {}).get("USD") or []
             for end, v in _first_filed(units, label in FLOW).items():
-                merged.setdefault(end, list(v))
+                cur = merged.get(end)
+                # the FIRST filing of a period's value wins, whichever concept carried it (a company that changed tags,
+                # as most did with the 2018 revenue standard, restates old years under the new tag in a LATER filing);
+                # on the same filing date the earlier concept in the list wins
+                if cur is None or v[2] < cur[2]:
+                    merged[end] = list(v)
         if merged:
             out[label] = sorted(merged.values())
     for label, tax, c in SHARES:
@@ -665,6 +670,14 @@ def cmd_selftest():
             {"end": "2020-02-01", "val": 50, "filed": "2020-02-15", "form": "10-K"}]}}}}}
     x = extract(cf)
     assert x["net_income"] == [["2019-12-31", 100.0, "2020-02-15"]], x["net_income"]
+    # a tag change: FY2017 revenue first filed under the old tag in 2018, restated under the new tag in 2019
+    cf2 = {"facts": {"us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {"units": {"USD": [
+            {"start": "2017-01-01", "end": "2017-12-31", "val": 505, "filed": "2019-02-15", "form": "10-K"},
+            {"start": "2018-01-01", "end": "2018-12-31", "val": 600, "filed": "2019-02-15", "form": "10-K"}]}},
+        "SalesRevenueNet": {"units": {"USD": [
+            {"start": "2017-01-01", "end": "2017-12-31", "val": 500, "filed": "2018-02-15", "form": "10-K"}]}}}}}
+    assert extract(cf2)["revenue"] == [["2017-12-31", 500.0, "2018-02-15"], ["2018-12-31", 600.0, "2019-02-15"]], extract(cf2)
     assert x["assets"] == [["2019-12-31", 1001.0, "2020-02-10"]], x["assets"]
     assert x["shares_dei"] == [["2020-02-01", 50.0, "2020-02-15"]]
     # names

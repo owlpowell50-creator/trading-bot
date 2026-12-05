@@ -3,7 +3,7 @@ type: research
 categories:
   - "[[Research]]"
   - "[[Decisions]]"
-updated: 2026-12-03
+updated: 2026-12-05
 sources:
   - state/evolution.json
   - state/evolution_robustness.json
@@ -21,6 +21,12 @@ The owner's request on 3 Dec 2026: keep testing day-trading and long-term strate
 
 > [!warning] What "best" means here
 > Every pick comes from a rule written before the results were seen: at each yearly (day trading) or two-yearly (long-term) census, take each family's 10 best bots on the data up to that day, hold them to the next census, and rank the families by the Sharpe ratio of that out-of-sample track. A family must beat cash and never fall 50%. Each ecosystem was run twice (seeds 7 and 11). **No family clears the deflated Sharpe bar of 95%**, so these are the best candidates found, not proven edges. They go into the hypothesis ledger as *testing*; only the owner adopts a rule.
+
+> [!warning] Corrected 5 Dec 2026: what the later tests changed
+> - **Some day-trading readings below were wrong.** On 4 Dec, Financial Brain 40.0 re-ran every day-trading family with a selection rule written before the test (each family's 10 best setting x symbol combinations on earlier data, re-picked every year; same 5-minute bars and costs). RSI came out best (Sharpe 0.44), breakout with trend 0.43, the ORB pair family 0.37. So "RSI loses money as a day trade" and "no other family beat cash" do not hold as stated. None of them passed either: each loses money or about breaks even at double costs, and the best luck-adjusted (deflated) Sharpe is 0.26 against a 0.95 bar. The honest reading: no day-trading family has a proven edge in either direction ([[00 - Financial Brain 40.0 Strategy Optimization]]).
+> - **Statistical arbitrage (intraday pairs), tested 5 Dec: dead** ([[H-039]]): Sharpe -0.68 for ETF pairs, -0.53 for stock pairs, -0.54 for all pairs, out of sample 2017-2026, after costs.
+> - **The live rules no longer place orders.** From the 7 Dec sessions both paper bots run the owner's cash / no-trade policy; the CORE rotation, the ORB pair rule and the skill pack keep running as experiments that place no orders.
+> - **The long-term picks stand.** The 4 Dec re-test gave the same order (technology 0.63, the live rule's family 0.61, momentum 0.61, growth 0.60), with luck-adjusted confidence of 87% and 86% for the first two: below the 95% bar.
 
 ## Long-term: the three picks
 
@@ -53,13 +59,13 @@ Walk-forward tracks over 2017-2026 (120 months, out of sample; 2023-2026 sealed)
 
 | # | Strategy | Sharpe | Annual return | Worst fall | 2023-2026 | After tax |
 |---|---|---|---|---|---|---|
-| 1 | **Live ORB pair rule** (SPY and QQQ break out together, with the 20-day trend, 3x target), replayed exactly | 0.67 | +7.8% | -7.5% | Sharpe 0.64, +10.0% | Sharpe 0.43, +6.0% |
-| 2 | ORB pair family: the same idea with other targets, trend settings and sizes, picked walk-forward | 0.22 / 0.07 (seeds 7 / 11) | +4.3% | -35.8% | Sharpe 0.79 | loses to cash |
-| 3 | *Empty: no other family beat cash in both seeds.* The closest, single-symbol opening-range breakout, passed in seed 7 (Sharpe 0.17) and lost in seed 11 (-0.55) | — | — | — | — | — |
+| 1 | **Live ORB pair rule** (SPY and QQQ break out together, with the 20-day trend, 3x target), replayed exactly. *In-sample: chosen on this history; on 4 Dec it failed 3 of 11 independent risk-review checks* | 0.67 | +7.8% | -7.5% | Sharpe 0.64, +10.0% | Sharpe 0.43, +6.0% |
+| 2 | ORB pair family: the same idea with other targets, trend settings and sizes, picked walk-forward | 0.22 / 0.07 (seeds 7 / 11); 0.37 in the 4 Dec re-test | +4.3% (re-test +2.4%) | -35.8% (re-test -22.1%) | Sharpe 0.79 | loses to cash |
+| 3 | *Corrected 5 Dec:* RSI, re-picked yearly in the 4 Dec re-test (in this ecosystem no other family beat cash in both seeds, and the evolved RSI bots lost) | 0.44 | +2.7% | -13.2% | — | loses money at double costs (Sharpe -0.19) |
 
 - **The live ORB pair rule is the only day-trading strategy with a positive record**, and it is in-sample: it was chosen from 57 variants on this same history (its honest expectation, deflated for that search, is about +0.03R a trade instead of the backtest's +0.08R; see [[19 - Scoreboard]]). Its first half (2016-2020) was flat (+0.002R a trade over 1,045 trades); the gains came from 2021 on.
 - **After tax, no ecosystem family beat cash.** Day-trading gains are all short-term (29%). The live ORB pair rule keeps about 6.0% of its 7.8% a year.
-- **The requested indicators lose money as day trades:** RSI (Sharpe -0.17 / -1.10), Stochastic (-1.35 / -0.54) and MACD (-1.74 / -1.86). MACD did no better than random entries with the same costs (-1.76 / -1.51).
+- **The requested indicators as day trades:** in this ecosystem RSI, Stochastic and MACD all lost (Sharpe -0.17 / -1.10, -1.35 / -0.54 and -1.74 / -1.86; random entries -1.76 / -1.51). The 4 Dec re-test confirmed Stochastic (-0.56) and MACD (-1.29) but not RSI: picked as each year's 10 best setting x symbol combinations, RSI made Sharpe 0.44 out of sample, though it loses money at double costs and its luck-adjusted Sharpe is 0.26. Not an edge either way.
 - **The live skill pack's mechanical core loses money on history.** Replayed exactly on 30 stocks without its news filter and time machine (which cannot be replayed): 8,110 trades at -0.054R each after costs, Sharpe -0.92, -15.4% a year at live size, worst fall -84.5%. Run every signal together with the ORB pair, the live day trader would have lost about 8.8% a year since 2017. In the live account the time machine skips most of its signals, so its real effect is unknown, but nothing on history supports the core. *Decision for the owner*; no agent changes live rules.
 - **Wash sales:** without a wash-sale habit the median day-trading bot had about $16,000 of losses pushed into a later tax year. Skipping a symbol for 30 days after a December loss avoids that; skipping it after every loss helped losing strategies only because they then traded less.
 
@@ -67,7 +73,7 @@ Walk-forward tracks over 2017-2026 (120 months, out of sample; 2023-2026 sealed)
 
 Each strategy in five lines: what it trades, when it gets in, when it gets out, how big, and when it stays out ([[22 - Video Checklist]]).
 
-### Live long-term bot (CORE) — live, [[H-008]]
+### Live long-term bot (CORE) — paper orders until 4 Dec; an experiment without orders from 7 Dec, [[H-008]]
 
 1. **Trades:** 7 ETFs: US stocks (VOO), international (IEFA), 7-10-year Treasuries (IEF), 20+-year Treasuries (TLT), real estate (VNQ), gold (GLDM), commodities (PDBC); spare cash in T-bills (SGOV).
 2. **Gets in:** at each month-end, ranks the seven by the average of their 3-, 6- and 12-month returns and keeps the top three that beat T-bills.
@@ -91,7 +97,7 @@ Each strategy in five lines: what it trades, when it gets in, when it gets out, 
 4. **Size:** equal weights, 40-100% in one fund depending on the bot, the rest in cash.
 5. **Stays out:** checks weekly to quarterly; when nothing is rising it sits in cash.
 
-### Live ORB pair rule — live, [[H-006]]
+### Live ORB pair rule — paper orders until 4 Dec; an experiment without orders from 7 Dec, [[H-006]]
 
 1. **Trades:** SPY and QQQ, intraday only.
 2. **Gets in:** both close a 5-minute bar outside their 09:30-09:45 range on the same side, and each is on that side of its 20-day average.
@@ -99,7 +105,7 @@ Each strategy in five lines: what it trades, when it gets in, when it gets out, 
 4. **Size:** $500 risk (0.5% of $100,000) on the first trade, half on a second same-direction trade, at most 2x the account; $5,000 a day across all day trades.
 5. **Stays out:** no new trades after 15:00; the kill switch (2% daily loss, 8% drawdown, 1% per order); 10% below both bots' combined peak; half risk on longs when the long-term bot holds over 20% US stocks; no order on data more than 8 minutes old; the off switch.
 
-### Live skill pack — live (paper), core not supported by history ([[H-033]], [[H-007]])
+### Live skill pack — paper orders until 4 Dec; an experiment without orders from 7 Dec; core not supported by history ([[H-033]], [[H-007]])
 
 1. **Trades:** 30 large US stocks, long only.
 2. **Gets in:** a 5-minute close above the 09:30-09:45 high between 09:50 and 10:45, if the news check is clear and the time machine (past look-alike setups) does not lean toward the stop.
@@ -119,7 +125,8 @@ Each strategy in five lines: what it trades, when it gets in, when it gets out, 
 
 - *Testing* (candidates, not adopted): [[H-025]] technology trend timing, [[H-026]] growth-fund momentum.
 - *Dead*: long-term [[H-027]] MACD, [[H-028]] stochastic, [[H-029]] RSI, [[H-030]] Rip Van Winkle, [[H-031]] wash-sale-aware tax-loss harvesting; day trading [[H-032]] intraday RSI, stochastic and MACD, [[H-033]] the skill pack's mechanical core, [[H-034]] other intraday families, [[H-035]] other ORB pair settings, [[H-036]] wash-sale habits.
-- Unchanged: the live rules [[H-006]] (ORB pair) and [[H-008]] (CORE) stay *alive*; [[H-007]] (the skill pack's time machine) stays *testing*.
+- *Dead* (5 Dec): [[H-039]] intraday pairs trading (statistical arbitrage).
+- Unchanged in the ledger: the live rules [[H-006]] (ORB pair) and [[H-008]] (CORE) stay *alive*; [[H-007]] (the skill pack's time machine) stays *testing*. Since the owner's 4 Dec cash / no-trade policy they run only as experiments, from the 7 Dec sessions.
 
 ## Limits
 

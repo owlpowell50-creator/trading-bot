@@ -29,7 +29,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.daytrade_kernels import COST_RT, NB, SYMBOLS, align, load_cache, synthetic  # noqa: E402
+from tools.daytrade_kernels import (COST_RT, EARLY_BAR, NB, SYMBOLS, align, early_closes, load_cache,  # noqa: E402
+                                    regular_session_only, synthetic)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out" / "statarb_kernels.npz"
@@ -107,9 +108,22 @@ def pair_returns(dates, O, C, ia, ib, ca, cb):
                     break
             pa_out, pb_out = O[ia, d, exit_bar], O[ib, d, exit_bar]
             if not (np.isfinite(pa_out) and np.isfinite(pb_out)):
-                pa_out, pb_out = C[ia, d, exit_bar - 1], C[ib, d, exit_bar - 1]
-            if not (np.isfinite(pa_out) and np.isfinite(pb_out)):
-                continue
+                # The exit bar is missing for a leg. A signal exit goes out at the next bar both legs trade (the rule says
+                # the next bar's open; never an earlier price, never the end of the day). With no bar left - an early
+                # 13:00 close (claude-2's review, coordination finding F-006) or a missing 15:55 bar - the trade closes
+                # at the session's last close where both legs traded, instead of being dropped.
+                j = exit_bar + 1
+                while j < NB and not (np.isfinite(O[ia, d, j]) and np.isfinite(O[ib, d, j])):
+                    j += 1
+                if j < NB and exit_bar < FLAT:
+                    pa_out, pb_out = O[ia, d, j], O[ib, d, j]
+                else:
+                    k = NB - 1
+                    while k > t and not (np.isfinite(C[ia, d, k]) and np.isfinite(C[ib, d, k])):
+                        k -= 1
+                    if k <= t:
+                        continue
+                    pa_out, pb_out = C[ia, d, k], C[ib, d, k]
             wa, wb = -side / (1 + b), side * b / (1 + b)
             gross = wa * (pa_out / pa_in - 1) + wb * (pb_out / pb_in - 1)
             R[g, d] = gross - (ca * abs(wa) + cb * abs(wb))
@@ -131,16 +145,52 @@ def build(dates, O, C, log=print):
     return R, N, cost
 
 
+def selftest():
+    """Trades still open at an early close are closed at the session's last close, not dropped; after-hours prints
+    on an early-close day are never used."""
+    dates, O, H, L, C, V = synthetic(D=300, seed=5)
+    half = [d for d in range(len(dates)) if not np.isfinite(C[0, d, FLAT]) and np.isfinite(C[0, d, 41])]
+    assert half, "the synthetic bars must contain early closes"
+    early, _ = early_closes(V)
+    assert set(np.where(early)[0]) == set(half), "early closes must be found from SPY's volume"
+    O_ah, C_ah = O.copy(), C.copy()                     # a thin after-hours print at 15:30 on every early-close day
+    for d in half:
+        O_ah[:, d, 72] = O_ah[:, d, 41] * 1.05
+        C_ah[:, d, 72] = C_ah[:, d, 41] * 1.05
+    O_c, C_c = regular_session_only(early, O_ah, C_ah)
+    assert not np.isfinite(C_c[:, half, EARLY_BAR:]).any(), "after-hours bars must be removed"
+    R, N, _ = build(dates, O, C, log=lambda *a: None)
+    on_half = int(N[:, :, half].sum())
+    assert on_half > 0, "trades on early-close days were dropped"
+    # a missing bar after an exit signal: the exit waits for the next bar both legs trade, so removing a bar can
+    # only move an exit later, never earlier; the result must stay finite and the trade must be kept
+    O2, C2 = O.copy(), C.copy()
+    ia = SYMBOLS.index(PAIRS[0][0])
+    O2[ia, :, 30:33] = np.nan
+    C2[ia, :, 29:32] = np.nan
+    R2, N2, _ = build(dates, O2, C2, log=lambda *a: None)
+    assert np.isfinite(R2).all(), "a gap produced a non-finite return"
+    print(f"selftest OK: {len(half)} early-close days, {on_half} trades on them kept; gaps handled "
+          f"({int(N2[:, 0].sum())} trades on {PAIRS[0][0]}/{PAIRS[0][1]} with a 15-minute hole every day)")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
     t0 = time.time()
     if a.synthetic:
         dates, O, H, L, C, V = synthetic(D=300)
     else:
         dates, O, H, L, C, V = align(load_cache(None))           # the cached bars only: no download here
-    print(f"{len(dates)} sessions {dates[0]}..{dates[-1]}", flush=True)
+    early, src = early_closes(V, None if a.synthetic else dates)
+    ah_days = int((np.isfinite(C[:, early, EARLY_BAR:]).any(axis=2)).any(axis=0).sum())
+    O, C = regular_session_only(early, O, C)
+    print(f"{len(dates)} sessions {dates[0]}..{dates[-1]}; {int(early.sum())} early closes from the {src} "
+          f"({ah_days} with after-hours prints after 13:00, removed)", flush=True)
     R, N, cost = build(dates, O, C)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(OUT, R=R, N=N, dates=np.array(dates), pairs=np.array([f"{a}/{b}" for a, b in PAIRS]),
@@ -154,6 +204,8 @@ def main(argv=None):
     summ = {"generated": time.strftime("%Y-%m-%d"), "synthetic": bool(a.synthetic), "sessions": len(dates), "from": dates[0],
             "to": dates[-1], "pairs": len(PAIRS), "variants": len(GENOTYPES), "trades": int(N.sum()),
             "mean_bp_per_trade": round(float(R[N > 0].mean() * 1e4), 3) if N.sum() else None, "per_pair": per_pair,
+            "early_closes": [dates[i] for i in np.where(early)[0]], "early_close_source": src,
+            "early_close_days_with_after_hours_prints": ah_days,
             "rule": "tools/statarb_kernels.py docstring; protocol record FB40-PROTOCOL-A1", "seconds": round(time.time() - t0)}
     if not a.synthetic:
         (ROOT / "state" / "statarb_kernels.json").write_text(json.dumps(summ, indent=1))

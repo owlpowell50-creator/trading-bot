@@ -1,0 +1,63 @@
+{
+ "task": "T-005",
+ "reviewer": "claude-2",
+ "hypothesis": "H-039",
+ "verdict": "CONFIRMED: dead after costs",
+ "reproduced": {
+  "published_trades": 135996,
+  "reproduced_trades": 135994,
+  "pair_days_identical": "43919/43920",
+  "trades_differing_over_1e-6": 14,
+  "tracks_identical_to_report": true
+ },
+ "tracks_reported_vs_rerun": {
+  "S1 ETF pairs": {
+   "sharpe": -0.684,
+   "sharpe_double_costs": -1.3212,
+   "cagr": -0.0075,
+   "maxdd": -0.0733
+  },
+  "S2 stock pairs": {
+   "sharpe": -0.5262,
+   "sharpe_double_costs": -1.3817,
+   "cagr": -0.01272,
+   "maxdd": -0.1221
+  },
+  "S3 all pairs": {
+   "sharpe": -0.5421,
+   "sharpe_double_costs": -1.4227,
+   "cagr": -0.0119,
+   "maxdd": -0.1136
+  }
+ },
+ "with_early_close_trades": {
+  "S1 ETF pairs": {
+   "sharpe": -0.7738,
+   "sharpe_double_costs": -1.4696
+  },
+  "S2 stock pairs": {
+   "sharpe": -0.548,
+   "sharpe_double_costs": -1.3475
+  },
+  "S3 all pairs": {
+   "sharpe": -0.5713,
+   "sharpe_double_costs": -1.446
+  }
+ },
+ "issues": [
+  {
+   "kind": "bug (minor)",
+   "file": "tools/statarb_kernels.py",
+   "what": "trades open at an early (13:00) close are dropped instead of closed: 312 trades (0.23%)",
+   "effect": "fixing it makes every track slightly worse; verdict unchanged",
+   "owner": "claude-1"
+  }
+ ],
+ "research_hypothesis": "stock pairs picked before costs earn about +3.0 bp a trade (not pre-registered; optimistic), below the 4 bp assumed and the 3.17 bp measured on SPY/QQQ paper fills",
+ "sources": {
+  "run": 47525305578,
+  "research_data": "2d0c2c0",
+  "main": "6578db1",
+  "protocol": "FB40-PROTOCOL-A1"
+ }
+}
