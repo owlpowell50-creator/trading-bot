@@ -77,7 +77,7 @@ def http_text(url, ua=UA_WEB, tries=4):
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode()
         except Exception as e:  # noqa: BLE001
             last = e
@@ -312,7 +312,7 @@ def news(api, sym: str, start: datetime, end: datetime, pages=40) -> list:
 
 
 def fred(sid: str, start: str, end: str) -> list:
-    txt = http_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}&coed={end}")
+    txt = http_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}&coed={end}", tries=2)
     rows = []
     for line in txt.strip().splitlines()[1:]:
         d, v = line.split(",")[:2]
@@ -333,22 +333,18 @@ def sector_etf(sic) -> str:
 
 
 # ------------------------------------------------------------------------------------------------ selection
-def universe(month="2025-09"):
-    """The FB40 universe at the end of `month` (tools/factor_data.py build rules, incl. its delisted-ticker masking),
-    from the Actions cache."""
+def universe(L, month="2025-09"):
+    """The FB40 universe at the end of `month` (tools/factor_data.py build rules, incl. its delisted-ticker masking)."""
     from . import quant
-    L = quant.load()
     t = L["M"].index(month)
     uni = quant.universe_at(L, t)
     members = [{"symbol": L["syms"][j], "cik": int(L["cik_of"][j]), "dollar_volume_3m": round(a)} for j, a in uni]
-    with gzip.open(ROOT / "data" / "factor" / "sec.json.gz", "rt") as fh:
-        sec = json.load(fh)
-    return {"month": month, "members": members, "sec": sec, "sec_generated": sec.get("generated"),
+    return {"month": month, "members": members, "sec_generated": L.get("sec_generated"),
             "rule": "tools/factor_data.py: top 1,000 by 3-month dollar volume, price >= $5, one symbol per filer, active and delisted assets"}
 
 
-def revenue_years_before(sec: dict, cik: int, cutoff: str) -> int:
-    f = (sec.get("facts") or {}).get(str(cik)) or {}
+def revenue_years_before(facts: dict, cik: int, cutoff: str) -> int:
+    f = facts.get(str(cik)) or facts.get(cik) or {}
     return len({r[0] for r in f.get("revenue", []) if r[2] < cutoff})
 
 
@@ -362,8 +358,11 @@ def snapshot():
         shutil.rmtree(tmp)
     tmp.mkdir(parents=True)
     api = alpaca_api()
-    U = universe("2025-09")
-    sec = U.pop("sec")
+    t0 = time.time()
+    from . import quant
+    L = quant.load()
+    log(f"FB40 data loaded ({time.time() - t0:.0f}s)")
+    U = universe(L, "2025-09")
     members = U["members"]
     for m in members:
         m["order_key"] = order_key(m["symbol"])
@@ -372,18 +371,13 @@ def snapshot():
     start_hist = date(2015, 1, 1)
     for m in members:
         step = {"symbol": m["symbol"], "cik": m["cik"], "order_key": m["order_key"]}
-        n = revenue_years_before(sec, m["cik"], FACT_CUTOFF)
+        n = revenue_years_before(L["facts"], m["cik"], FACT_CUTOFF)
         step["annual_revenue_values_before_cutoff"] = n
         if n < 3:
             step["result"] = "skip: fewer than 3 first-filed annual revenue values"
             walk.append(step)
             continue
-        try:
-            sub = submissions(m["cik"])
-        except Exception as e:  # noqa: BLE001
-            step["result"] = f"skip: SEC submissions unavailable ({e})"
-            walk.append(step)
-            continue
+        sub = submissions(m["cik"])          # a source outage stops the walk: skipping would make the pick depend on the network
         step["sic"] = sub.get("sic")
         step["sic_description"] = sub.get("sicDescription")
         try:
@@ -396,10 +390,12 @@ def snapshot():
             continue
         try:
             y = yahoo(m["symbol"], start_hist, D)
-        except Exception as e:  # noqa: BLE001
-            step["result"] = f"skip: no price history from the source ({str(e)[:80]})"
-            walk.append(step)
-            continue
+        except RuntimeError as e:
+            if "404" in str(e) or "Not Found" in str(e):
+                step["result"] = "skip: the price source has no such symbol"
+                walk.append(step)
+                continue
+            raise                             # an outage stops the walk
         step["daily_bars_to_decision"] = len(y["rows"])
         if len(y["rows"]) < 300 or y["rows"][-1]["date"] != D.isoformat():
             step["result"] = f"skip: {len(y['rows'])} bars, last {y['rows'][-1]['date'] if y['rows'] else None}"
@@ -426,7 +422,7 @@ def snapshot():
         raise SystemExit("no eligible candidate in the whole universe")
     m, sub = pick["member"], pick["sub"]
     sym, cik = m["symbol"], m["cik"]
-    log(f"picked {sym} (CIK {cik}) after {len(walk)} candidates")
+    log(f"picked {sym} (CIK {cik}) after {len(walk)} candidates ({time.time() - t0:.0f}s)")
     write_json(tmp / "selection.json", {"case": CASE, "rule": "data/fb63/preregistration.json universe_and_selection",
                                         "universe": {k: v for k, v in U.items() if k != "members"}, "universe_size": len(members),
                                         "universe_members_in_hash_order": [{"symbol": x["symbol"], "cik": x["cik"]} for x in members],
@@ -466,6 +462,7 @@ def snapshot():
     except Exception as e:  # noqa: BLE001
         cross[sym]["alpaca_corporate_actions_error"] = str(e)[:160]
     write_json(tmp / "crosscheck.json", cross)
+    log(f"prices frozen ({time.time() - t0:.0f}s)")
     # SEC facts and filings
     cf = sec_json(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     fb = facts_before(cf, FACT_CUTOFF)
@@ -474,6 +471,7 @@ def snapshot():
     fl = filings_before(sub, TS)
     write_json(tmp / "sec_filings.json", {"cik": cik, "filter": f"acceptanceDateTime < {TS.isoformat()}", "filings": fl[-400:],
                                           "count_before_cutoff": len(fl)})
+    log(f"SEC frozen ({time.time() - t0:.0f}s)")
     # news up to the cutoff (request end = cutoff)
     nw = news(api, sym, TS - timedelta(days=180), TS)
     write_json(tmp / "news.json", {"symbol": sym, "window": [(TS - timedelta(days=180)).isoformat(), TS.isoformat()],
@@ -482,6 +480,7 @@ def snapshot():
     mk = news(api, "SPY", TS - timedelta(days=21), TS, pages=4)
     write_json(tmp / "news_market.json", {"symbol": "SPY", "window": [(TS - timedelta(days=21)).isoformat(), TS.isoformat()], "items": mk,
                                           "source": "Alpaca news API (Benzinga), stories tagged SPY: market backdrop"})
+    log(f"news frozen ({time.time() - t0:.0f}s)")
     # macro
     mac = {}
     for sid, (freq, desc) in FRED.items():
@@ -494,9 +493,10 @@ def snapshot():
         except Exception as e:  # noqa: BLE001
             mac[sid] = {"error": str(e)[:160]}
     write_json(tmp / "macro.json", mac)
+    log(f"macro frozen ({time.time() - t0:.0f}s)")
     # quantitative validation of the CIO rule on data before the decision
-    from . import quant
-    write_json(tmp / "quant_validation.json", quant.run())
+    write_json(tmp / "quant_validation.json", quant.run(L))
+    log(f"quant validation done ({time.time() - t0:.0f}s)")
     # manifest + boundary assertions
     finalize(tmp)
     os.replace(tmp, SNAP)

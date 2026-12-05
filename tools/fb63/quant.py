@@ -42,6 +42,7 @@ def load():
     meta = json.loads(str(P["meta"]))
     raw, spl, tot, vol = (np.array(P[k], np.float64, copy=True) for k in ("raw", "split", "all", "vol"))
     facts = sec["facts"]
+    sec.pop("names", None)
     cik_of = {j: meta[s]["cik"] for j, s in enumerate(syms) if s in meta}
     inactive = {j for j, s in enumerate(syms) if s in meta and meta[s]["status"] != "active"}
     for j in inactive:                    # same masking as tools/factor_data.build: a reused ticker's other company
@@ -112,12 +113,12 @@ def stats(x):
     return {"months": n, "mean_monthly": m, "annualised": m * 12, "sd_monthly": sd, "t": m / (sd / math.sqrt(n)) if sd > 0 else None}
 
 
-def run():
+def run(L=None):
     import numpy as np
     sys.path.insert(0, str(ROOT))
     from tools.fb46.cio import fundamental_view
     from tools import factor_data as FD
-    L = load()
+    L = L or load()
     M, tot = L["M"], L["tot"]
     ret = np.full(tot.shape, np.nan)
     with np.errstate(all="ignore"):

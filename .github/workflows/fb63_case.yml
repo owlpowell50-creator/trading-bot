@@ -24,7 +24,7 @@ jobs:
       - run: pip install -q numpy
       - name: Which stage
         id: st
-        run: echo "stage=$(cat data/fb63/STAGE)" >> "$GITHUB_OUTPUT"
+        run: echo "stage=$(head -1 data/fb63/STAGE)" >> "$GITHUB_OUTPUT"
       - name: Restore the FB40 SEC extract
         if: steps.st.outputs.stage == 'snapshot'
         uses: actions/cache/restore@v5
