@@ -29,6 +29,8 @@ jobs:
           python-version: "3.11"
       - name: numpy
         run: pip install -q numpy
+      - name: Self-tests (labelled historical fixtures, no network)
+        run: python -m unittest tests.test_news -q
       - name: Market intelligence
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
