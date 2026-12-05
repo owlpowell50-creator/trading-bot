@@ -153,7 +153,7 @@ Position risk of the candidate: 92 shares, $3,312.00 (3.3% of the account), $496
 
 ## CIO decision
 
-**NO TRADE** (engine: NO TRADE). no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge. Stances: fundamental NEGATIVE, technical NEUTRAL, news NEUTRAL, quant NEGATIVE, exposure NEUTRAL. Dissent: none. Decision record `data/fb63/decision/decision.json`, SHA-256 `d45e1d9209aafd831d0910b60f31205cf5bd884849c96a09303752fb03bc5a79`, committed in `7e457bd` at 16:23:26 UTC on 5 December 2026, 25 seconds before the outcome download began. Engine source hashes are inside the record.
+**NO TRADE** (engine: NO TRADE). no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge. Stances: fundamental NEGATIVE, technical NEUTRAL, news NEUTRAL, quant NEGATIVE, exposure NEUTRAL. Dissent: none. Decision record `data/fb63/decision/decision.json`, SHA-256 `d45e1d9209aafd831d0910b60f31205cf5bd884849c96a09303752fb03bc5a79`, committed in `7e457bd` at 16:23:26 UTC on 5 December 2026; the outcome job started 11 seconds later (16:23:37 UTC) and its data commit is 16:23:51 UTC. Engine source hashes are inside the record.
 
 ## Execution
 
@@ -317,8 +317,8 @@ A separate pass (`tools/fb63/audit.py`) re-derived the critical numbers with its
 | Historical outcome | NO TRADE: $100,000.00 kept; the candidate would have lost $592.08 |
 | Benchmark | SPY +15.9% on the same notional |
 | Lessons recorded | 3 (1 repaired in code, 1 proposed, 1 open hypothesis) |
-| Obsidian notes | this note, 2 Wiki notes, checkpoint 63, today's daily note |
-| Broken links in this note | checked when written (see the report) |
+| Obsidian notes | this note (new), 2 Wiki notes (new, mirrored to Bot/Wiki), 3 Wiki notes updated with links, checkpoint 63, today's daily note |
+| Broken links in this note | 0 (all 10 resolve in the vault) |
 | Remaining critical weaknesses | the same first-filed problem in FB40's factor data; no news archive |
 
 ## Reproduce

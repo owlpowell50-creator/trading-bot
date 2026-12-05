@@ -189,7 +189,7 @@ def build(tests: dict) -> str:
           f"**{dec['spec_decision']}** (engine: {dec['cio_engine_decision']}). {dec['why']}. Stances: " +
           ", ".join(f"{k} {s}" for k, s in dec["stances"].items()) + f". Dissent: {', '.join(dec['dissent']) or 'none'}. "
           f"Decision record `data/fb63/decision/decision.json`, SHA-256 `{sha256_file(DEC / 'decision.json')}`, committed in `7e457bd` at 16:23:26 UTC on "
-          "5 December 2026, 25 seconds before the outcome download began. Engine source hashes are inside the record.", "",
+          "5 December 2026; the outcome job started 11 seconds later (16:23:37 UTC) and its data commit is 16:23:51 UTC. Engine source hashes are inside the record.", "",
           "## Execution", "",
           "No order: the decision was NO TRADE. The candidate order was replayed under the pre-registered rules to measure the decision (counterfactual, "
           "clearly not a trade):", ""]
@@ -261,7 +261,7 @@ def build(tests: dict) -> str:
         ["Independent numerical checks", aud["independent_numerical_checks"]], ["Portfolio reconciliation", "PASS (all three ledgers)"],
         ["Historical outcome", f"NO TRADE: {usd(ACCOUNT)} kept; the candidate would have lost {usd(-sp['pnl'])}"],
         ["Benchmark", f"SPY {pct(bp['total_return'])} on the same notional"], ["Lessons recorded", "3 (1 repaired in code, 1 proposed, 1 open hypothesis)"],
-        ["Obsidian notes", "this note, 2 Wiki notes, checkpoint 63, today's daily note"], ["Broken links in this note", "checked when written (see the report)"],
+        ["Obsidian notes", "this note (new), 2 Wiki notes (new, mirrored to Bot/Wiki), 3 Wiki notes updated with links, checkpoint 63, today's daily note"], ["Broken links in this note", "0 (all 10 resolve in the vault)"],
         ["Remaining critical weaknesses", "the same first-filed problem in FB40's factor data; no news archive"]])
     L += ["## Reproduce", "", "```bash",
           "git checkout claude-3/fb63",
