@@ -178,6 +178,26 @@ def graph_metrics():
     return {"notes": len(files), "substantive": subst, "broken": broken, "orphans": orphans}
 
 
+def _blocked():
+    """What still stops Titan, read from the repo rather than written once."""
+    from .inventory import on_main
+    from .common import jread, STATE, git
+    out = []
+    if not on_main({"code": ["tools/titan"]}):
+        out.append("merge to main (claude-1 or the owner): the code is on claude-2/titan only")
+    wf = (ROOT / ".github/workflows/titan.yml")
+    sched = wf.exists() and re.search(r"^\s*-\s*cron:", wf.read_text(), re.M)
+    if not sched:
+        out.append("scheduled Titan runs (a new schedule needs the owner's approval)")
+    elif not re.search(r"^\s*-\s*cron:", git("show", "origin/main:.github/workflows/titan.yml") or "", re.M) and git("rev-parse", "--verify", "--quiet", "origin/main"):
+        out.append("scheduled Titan runs: approved by the owner on 2026-12-05; GitHub starts the schedule once titan.yml is on main")
+    val = jread(STATE / "valuation.json") or {}
+    if not val.get("available"):
+        out.append("company-level valuation data (Q1): the data step has not produced state/titan/valuation.json yet")
+    out.append("prospective evidence for any strategy (time)")
+    return out
+
+
 def checkpoint(x, baseline):
     reg, perf, rv, g, rg, lab, al, sec = (x[k] for k in ("readiness", "perf", "reviews", "network", "regime", "lab", "allocation", "security"))
     cp = {"project": "PROJECT TITAN", "versions": "47.0-54.0", "updated": now(), "owner_session": "claude-2 (T-018)", "branch": "claude-2/titan",
@@ -193,8 +213,7 @@ def checkpoint(x, baseline):
               "53 allocation": {"status": "IMPLEMENTED", "candidates": len(al["candidates"]), "risk_review": "CRO dry run: all rejected under the cash policy"},
               "54 readiness": {"status": "IMPLEMENTED", "counts": reg["counts"]}},
           "demonstrations": x.get("demos", {}), "questions": [{"n": q["n"], "status": q["status"]} for q in x["questions"]], "before_after": x["before_after"],
-          "blocked": ["merge to main (claude-1 or the owner)", "scheduled Titan runs (workflow starts only on main, and a new schedule needs the owner's approval)",
-                      "company-level valuation data (Q1)", "prospective evidence for any strategy (time)"],
+          "blocked": _blocked(),
           "continue": ["python -m tools.titan all --save", "python -m tools.titan review", "python -m tools.titan lab", "python -m tools.titan dashboards"]}
     write_json(CP, cp)
     return cp

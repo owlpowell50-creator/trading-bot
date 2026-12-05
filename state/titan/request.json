@@ -1,1 +1,5 @@
-{"note": "Pushing a change to this file on claude-2/titan runs the Titan workflow (all modules, dashboards, checkpoint). No schedule.", "run": 5}
+{
+ "note": "Pushing a change to this file on claude-2/titan runs the Titan workflow (data step, all modules, dashboards, checkpoint). Scheduled weekdays 22:47 UTC from main.",
+ "run": 6,
+ "why": "first run with the data step (credit history, stock statistics, valuation)"
+}
