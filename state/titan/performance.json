@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:17:00Z",
+ "generated": "2026-12-05T17:43:34Z",
  "strategies": [
   {
    "strategy": "long-term bot",
@@ -160,7 +160,7 @@
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
      "source": "start capital - buys + sells (broker orders)",
-     "note": "a few dollars below the fills: consistent with SEC and FINRA fees on the 1 Dec sells, which the fill file does not record"
+     "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
      "item": "position PDBC",
@@ -288,7 +288,7 @@
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
      "source": "start capital - buys + sells (broker orders)",
-     "note": "a few dollars below the fills: consistent with SEC and FINRA fees on the 1 Dec sells, which the fill file does not record"
+     "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
      "item": "equity 2026-12-01",
@@ -1149,6 +1149,43 @@
    "costs": "broker fill prices include slippage; Alpaca paper charges no commission"
   }
  ],
+ "reality_crosscheck": {
+  "available": true,
+  "checked_at": "2026-12-05T16:44:16Z",
+  "rows": [
+   {
+    "item": "long-term cash: Titan vs REALITY ledger from the same records",
+    "claimed": 866.826588,
+    "reproduced": 866.83,
+    "difference": 0.003412,
+    "tolerance": 0.01,
+    "unit": "USD",
+    "result": "MATCH",
+    "source": "state/reality/accounting.json"
+   },
+   {
+    "item": "long-term: the 1.55 USD cash difference",
+    "result": "EXPLAINED",
+    "detail": "REALITY's ledger from the broker's activity history has 1.55 USD less cash than the one from the bots' records: the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells",
+    "source": "state/reality/accounting.json"
+   },
+   {
+    "item": "day trader: account change, REALITY ledger vs Titan's trade P&L",
+    "claimed": -1718.64,
+    "reproduced": -1700.87,
+    "difference": 17.77,
+    "result": "EXPLAINED",
+    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them",
+    "source": "state/reality/accounting.json"
+   }
+  ],
+  "reality_status": {
+   "long-term": "RECONCILED",
+   "long-term (broker history)": "RECONCILED",
+   "day-trader": "RECONCILED",
+   "day-trader (broker history)": "RECONCILED"
+  }
+ },
  "research_claims": [
   {
    "claim": "FB45 ta-signal@1 replay",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:17:12Z",
+ "generated": "2026-12-05T17:43:46Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -76,7 +76,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 1.01 days old; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 1.07 days old; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
     },
     {
      "n": 7,
@@ -100,7 +100,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: cash paper policy)"
+     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: cash paper policy) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     },
     {
      "n": 11,
@@ -184,7 +184,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daytrade.yml: HEALTHY (2026-12-04T21:36 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.12 days old"
+     "detail": "job daytrade.yml: HEALTHY (2026-12-04T21:36 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.18 days old"
     },
     {
      "n": 7,
@@ -208,7 +208,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: no-trade paper policy)"
+     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: no-trade paper policy) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     },
     {
      "n": 11,
@@ -302,7 +302,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "02 - Risk Limits.md (owner's limits)"
+     "detail": "02 - Risk Limits.md (owner's limits) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -373,7 +373,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 0.12 days old"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 0.18 days old"
     },
     {
      "n": 7,
@@ -397,7 +397,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_39.json"
+     "detail": "Company/_registry/expansion_checkpoint_39.json (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -455,7 +455,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "FB46 check HEALTHY; outputs newest 0.78 days old"
+     "detail": "FB46 check HEALTHY; outputs newest 0.84 days old"
     },
     {
      "n": 7,
@@ -479,7 +479,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_40.json"
+     "detail": "Company/_registry/expansion_checkpoint_40.json (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -545,7 +545,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job opportunity.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.09 days old; written by a workflow run (state/learn/opportunities.jsonl)"
+     "detail": "job opportunity.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.15 days old; written by a workflow run (state/learn/opportunities.jsonl)"
     },
     {
      "n": 7,
@@ -569,7 +569,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_41.json"
+     "detail": "Company/_registry/expansion_checkpoint_41.json (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -640,7 +640,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job risk42_data.yml: NOT CONFIGURED (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.06 days old"
+     "detail": "job risk42_data.yml: NOT CONFIGURED (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.12 days old"
     },
     {
      "n": 7,
@@ -664,7 +664,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination I-005 / M-0040: owner's FB42 request in claude-3's chat, merged by claude-1 (5 Dec 2026)"
+     "detail": "coordination I-005 / M-0040: owner's FB42 request in claude-3's chat, merged by claude-1 (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -736,7 +736,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job news.yml: HEALTHY (2026-12-05T15:19 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.04 days old; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
+     "detail": "job news.yml: HEALTHY (2026-12-05T15:19 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.1 days old; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
     },
     {
      "n": 7,
@@ -760,7 +760,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_43.json"
+     "detail": "Company/_registry/expansion_checkpoint_43.json (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -826,7 +826,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "FB46 check HEALTHY; outputs newest 0.08 days old"
+     "detail": "FB46 check HEALTHY; outputs newest 0.14 days old"
     },
     {
      "n": 7,
@@ -850,7 +850,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination I-008 / M-0040: owner's FB44 request, merged 5 Dec 2026"
+     "detail": "coordination I-008 / M-0040: owner's FB44 request, merged 5 Dec 2026 (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -916,7 +916,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/learn/technical_signals.jsonl)"
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.12 days old; written by a workflow run (state/learn/technical_signals.jsonl)"
     },
     {
      "n": 7,
@@ -940,7 +940,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_45.json"
+     "detail": "Company/_registry/expansion_checkpoint_45.json (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1006,7 +1006,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "FAIL",
-     "detail": "job fb46_cio.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old"
+     "detail": "job fb46_cio.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.12 days old"
     },
     {
      "n": 7,
@@ -1030,7 +1030,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination I-009 / M-0040: owner's FB46 request, merged 5 Dec 2026"
+     "detail": "coordination I-009 / M-0040: owner's FB46 request, merged 5 Dec 2026 (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1125,7 +1125,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination M-0038 / M-0043: owner approved wiring the gate into both bots (5 Dec 2026)"
+     "detail": "coordination M-0038 / M-0043: owner approved wiring the gate into both bots (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1191,7 +1191,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job fb46_health.yml: HEALTHY (2026-12-05T15:17 workflow_dispatch success); outputs newest 0.04 days old; written by a workflow run (state/fb46/daily_health.json)"
+     "detail": "job fb46_health.yml: HEALTHY (2026-12-05T15:17 workflow_dispatch success); outputs newest 0.1 days old; written by a workflow run (state/fb46/daily_health.json)"
     },
     {
      "n": 7,
@@ -1215,7 +1215,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination M-0043: owner approved the daily health schedule (5 Dec 2026)"
+     "detail": "coordination M-0043: owner approved the daily health schedule (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1281,7 +1281,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job evolution_data.yml: HEALTHY (2026-12-02T16:47 workflow_dispatch success); outputs newest 2.2 days old; written by a workflow run (state/evolution.json)"
+     "detail": "job evolution_data.yml: HEALTHY (2026-12-02T16:47 workflow_dispatch success); outputs newest 2.26 days old; written by a workflow run (state/evolution.json)"
     },
     {
      "n": 7,
@@ -1305,7 +1305,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "FAIL",
-     "detail": "no approval record found"
+     "detail": "no approval record found; REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1371,7 +1371,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daytrade_kernels.yml: HEALTHY (2026-12-03T10:22 workflow_dispatch success); outputs newest 2.21 days old; written by a workflow run (state/daytrade_kernels.json)"
+     "detail": "job daytrade_kernels.yml: HEALTHY (2026-12-03T10:22 workflow_dispatch success); outputs newest 2.27 days old; written by a workflow run (state/daytrade_kernels.json)"
     },
     {
      "n": 7,
@@ -1395,7 +1395,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "FAIL",
-     "detail": "no approval record found"
+     "detail": "no approval record found; REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1405,9 +1405,17 @@
    "kind": "engine",
    "owner": "claude-1",
    "scope": "research",
-   "status": "PROPOSED",
-   "why": "declared, code not on main",
-   "tests": {},
+   "status": "UNIT TESTED",
+   "why": "unmet: numerical outputs verified; relevant integrations tested; failure modes documented; required approval recorded",
+   "tests": {
+    "tests/test_reality.py": {
+     "ran": 76,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
    "job": null,
    "health": null,
    "outputs": {},
@@ -1415,14 +1423,14 @@
     {
      "n": 1,
      "requirement": "code quality checks pass",
-     "result": "FAIL",
-     "detail": "code missing"
+     "result": "PASS",
+     "detail": "code present and compiles"
     },
     {
      "n": 2,
      "requirement": "independent tests pass",
-     "result": "FAIL",
-     "detail": "no tests declared"
+     "result": "PASS",
+     "detail": "tests/test_reality.py: 76 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -1470,7 +1478,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "FAIL",
-     "detail": "no approval record found"
+     "detail": "no approval record found; REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1533,7 +1541,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; outputs newest 1.01 days old; written by a workflow run (data/history.csv)"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; outputs newest 1.07 days old; written by a workflow run (data/history.csv)"
     },
     {
      "n": 7,
@@ -1579,7 +1587,7 @@
    "health": {
     "component": "Macro data (FRED)",
     "status": "HEALTHY",
-    "detail": "generated 2026-12-04T23:34 (0.7 days ago), errors none",
+    "detail": "generated 2026-12-04T23:34 (0.8 days ago), errors none",
     "evidence": "state/macro.json"
    },
    "outputs": {
@@ -1596,7 +1604,7 @@
      "n": 2,
      "requirement": "independent tests pass (data-quality checks)",
      "result": "PASS",
-     "detail": "FB46 data check: HEALTHY: generated 2026-12-04T23:34 (0.7 days ago), errors none"
+     "detail": "FB46 data check: HEALTHY: generated 2026-12-04T23:34 (0.8 days ago), errors none"
     },
     {
      "n": 3,
@@ -1620,7 +1628,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; outputs newest 0.7 days old; written by a workflow run (state/macro.json)"
+     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; outputs newest 0.76 days old; written by a workflow run (state/macro.json)"
     },
     {
      "n": 7,
@@ -1792,7 +1800,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.05 days old; written by a workflow run (state/technical/latest.json)"
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.11 days old; written by a workflow run (state/technical/latest.json)"
     },
     {
      "n": 7,
@@ -1830,7 +1838,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -1845,7 +1853,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -1858,7 +1866,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -1882,7 +1890,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1906,7 +1914,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -1920,7 +1928,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -1935,7 +1943,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -1948,7 +1956,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -1972,7 +1980,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1996,7 +2004,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2010,7 +2018,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2025,7 +2033,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2038,7 +2046,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2062,7 +2070,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2086,7 +2094,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2100,7 +2108,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2115,7 +2123,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2128,7 +2136,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2152,7 +2160,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2176,7 +2184,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2190,7 +2198,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2205,7 +2213,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2218,7 +2226,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2242,7 +2250,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2266,7 +2274,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2280,7 +2288,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2295,7 +2303,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2308,7 +2316,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2332,7 +2340,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2356,7 +2364,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2370,7 +2378,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2385,7 +2393,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2398,7 +2406,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2422,7 +2430,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2446,7 +2454,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2460,7 +2468,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2475,7 +2483,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2488,7 +2496,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2512,7 +2520,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2536,7 +2544,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   },
@@ -2550,7 +2558,7 @@
    "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 31,
+     "ran": 36,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2565,7 +2573,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
+    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
    },
    "requirements": [
     {
@@ -2578,7 +2586,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 36 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2602,7 +2610,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.0 days old; written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2626,7 +2634,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 0 grants, 2 pending"
     }
    ]
   }
@@ -2642,8 +2650,9 @@
    "gates_passed": 9,
    "independent_risk_review": "SELF-CERTIFIED RISK",
    "active_on_paper": false,
+   "evidence_level": "D",
    "status": "INTEGRATION TESTED",
-   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper; evidence level D (REALITY)"
   },
   {
    "id": "skill-pack@v1",
@@ -2655,8 +2664,9 @@
    "gates_passed": 9,
    "independent_risk_review": "SELF-CERTIFIED RISK",
    "active_on_paper": false,
+   "evidence_level": "D",
    "status": "INTEGRATION TESTED",
-   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper; evidence level D (REALITY)"
   },
   {
    "id": "core@v1",
@@ -2668,8 +2678,9 @@
    "gates_passed": 8,
    "independent_risk_review": "SELF-CERTIFIED RISK",
    "active_on_paper": false,
+   "evidence_level": "D",
    "status": "INTEGRATION TESTED",
-   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper; evidence level D (REALITY)"
   },
   {
    "id": "orb@v0",
@@ -2681,8 +2692,9 @@
    "gates_passed": 9,
    "independent_risk_review": "SELF-CERTIFIED RISK",
    "active_on_paper": false,
+   "evidence_level": "-",
    "status": "RETIRED",
-   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper; evidence level - (REALITY)"
   },
   {
    "id": "trend_pullback@1 (FB41)",
@@ -2694,8 +2706,9 @@
    "gates_passed": null,
    "independent_risk_review": "—",
    "active_on_paper": false,
+   "evidence_level": "A",
    "status": "UNIT TESTED",
-   "why": "pre-registered replay: see ledger; not active on paper"
+   "why": "pre-registered replay: see ledger; not active on paper; evidence level A (REALITY)"
   },
   {
    "id": "compression_breakout@1 (FB41)",
@@ -2707,8 +2720,9 @@
    "gates_passed": null,
    "independent_risk_review": "—",
    "active_on_paper": false,
+   "evidence_level": "A",
    "status": "RETIRED",
-   "why": "pre-registered replay: NOT supported; not active on paper"
+   "why": "pre-registered replay: NOT supported; not active on paper; evidence level A (REALITY)"
   },
   {
    "id": "oversold_uptrend@1 (FB41)",
@@ -2720,8 +2734,9 @@
    "gates_passed": null,
    "independent_risk_review": "—",
    "active_on_paper": false,
+   "evidence_level": "A",
    "status": "UNIT TESTED",
-   "why": "pre-registered replay: see ledger; not active on paper"
+   "why": "pre-registered replay: see ledger; not active on paper; evidence level A (REALITY)"
   },
   {
    "id": "ta-signal@1 (FB45)",
@@ -2733,8 +2748,9 @@
    "gates_passed": null,
    "independent_risk_review": "—",
    "active_on_paper": false,
+   "evidence_level": "A",
    "status": "RETIRED",
-   "why": "pre-registered replay: NOT supported; not active on paper"
+   "why": "pre-registered replay: NOT supported; not active on paper; evidence level A (REALITY)"
   }
  ],
  "counts": {
@@ -2742,12 +2758,11 @@
   "PRODUCTION READY FOR AUTHORIZED SCOPE": 4,
   "ACTIVE": 7,
   "IMPLEMENTED BUT UNTESTED": 1,
-  "UNIT TESTED": 1,
-  "PROPOSED": 1,
+  "UNIT TESTED": 2,
   "DEGRADED": 2
  },
- "jobs_checked": "2026-12-05T16:17:04+00:00",
- "actions_minutes_7d": 1388.7,
+ "jobs_checked": "2026-12-05T17:43:39+00:00",
+ "actions_minutes_7d": 1416.8,
  "health_error": null,
  "ladder": [
   "PROPOSED",

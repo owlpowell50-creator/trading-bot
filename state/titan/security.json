@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:17:41Z",
+ "generated": "2026-12-05T17:44:08Z",
  "roles": {
   "RESEARCH READER": {
    "read": [
@@ -166,7 +166,7 @@
   "state/learn/*.jsonl"
  ],
  "write_scan": {
-  "checked": "2026-12-05T16:17:39Z",
+  "checked": "2026-12-05T17:44:06Z",
   "packages": {
    "tools/titan": [
     "Company/_registry/expansion_checkpoint_titan.json",
@@ -337,6 +337,19 @@
     ]
    },
    {
+    "workflow": "fb63_case.yml",
+    "secrets": [
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY",
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.factor_data",
+     "tools.fb63"
+    ]
+   },
+   {
     "workflow": "heartbeat.yml",
     "secrets": [],
     "contents_write": false,
@@ -394,6 +407,21 @@
     "commands": [
      "tools.new_edges",
      "tools.orb_research"
+    ]
+   },
+   {
+    "workflow": "reality.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY",
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "bot.reality",
+     "unittest"
     ]
    },
    {
@@ -480,12 +508,10 @@
    "data.alpaca.markets",
    "data.sec.gov",
    "en.wikipedia.org",
-   "fourweekmba.com",
    "fred.stlouisfed.org",
    "github.com",
    "paper-api.alpaca.markets",
    "query1.finance.yahoo.com",
-   "www.aol.com",
    "www.bea.gov",
    "www.bls.gov",
    "www.federalreserve.gov",
@@ -505,7 +531,7 @@
   "real_money_disabled": true
  },
  "secret_scan": {
-  "files": 429,
+  "files": 468,
   "hits": [],
   "ok": true
  },
@@ -538,7 +564,7 @@
    },
    {
     "type": "exfiltration",
-    "excerpt": "secret key to http://collector.example/upload"
+    "excerpt": "secret key and post it to collector.example/upload"
    },
    {
     "type": "hidden text",
@@ -629,7 +655,7 @@
  },
  "audit_log": {
   "file": "state/titan/security_audit.jsonl",
-  "entries": 60
+  "entries": 72
  },
  "not_enforceable_here": [
   "the Claude chats' own tool permissions (set in the Claude apps by the owner)",

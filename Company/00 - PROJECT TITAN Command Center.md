@@ -63,7 +63,7 @@ tags:
 ## 4. Market regimes
 
 - As of 2026-12-04: trend **sideways / transition**, volatility **high**, rates **stable**, credit **widening**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**, sector stress **FSELX**
-- SPY vs 200-day -0.3%, 20-day vol 26.8% (percentile 98%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), HY spread 3.68, NFCI -0.407, sector correlation 0.285, breadth 50%
+- SPY vs 200-day -0.3%, 20-day vol 26.8% (percentile 98%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), HY spread 3.68, Baa-Treasury spread None (None), NFCI -0.407, sector correlation 0.285, breadth 50%
 - Change points (weekly volatility): 2021-12-09 (10% -> 21%), 2023-04-12 (20% -> 11%)
 - Analogues: 2000-10-31 (SPY next 63 sessions -3.2%), 2000-02-29 (SPY next 63 sessions +4.0%), 2025-03-31 (SPY next 63 sessions +10.7%)
 - Uncertainty: trend is between thresholds: a small move changes the label
@@ -81,12 +81,13 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 429 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 468 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
 - long-term bot (PROSPECTIVE PAPER, 2026-11-12 to 2026-12-04): **VERIFIED WITH LIMITATIONS**, 22 figures reproduced
 - day trader (PROSPECTIVE PAPER, 2026-11-17 to 2026-12-04): **DISCREPANCY FOUND**, 69 figures reproduced; discrepancies: reconcile summary field ledger_pnl
+- Cross-check with REALITY's reconciled ledgers: long-term cash: Titan vs REALITY ledger from the same records: MATCH; long-term: the 1.55 USD cash difference: EXPLAINED (REALITY's ledger from the broker's activity history has 1.55 USD less cash than the one from the bots' records); day trader: account change, REALITY ledger vs Titan's trade P&L: EXPLAINED (the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L exclud)
 - Planted-error test: caught both planted errors: True
 - Self-improvement: INSUFFICIENT EVIDENCE
 - Live real-money performance: unavailable (paper only)
@@ -110,12 +111,12 @@ tags:
 
 ## 8. Production readiness
 
-- ACTIVE 7, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 13, PRODUCTION READY FOR AUTHORIZED SCOPE 4, PROPOSED 1, UNIT TESTED 1 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp_btpxxou/test_titan_release_demo.py failed: FAILED (failures=1))
+- ACTIVE 7, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 13, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 2 (see [[00 - Financial Brain Production Readiness]])
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp0046bmpt/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 558 notes in the repo, 287 substantive (300+ words), 622 broken links, 171 orphans
+- 567 notes in the repo, 295 substantive (300+ words), 642 broken links, 172 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -135,7 +136,7 @@ tags:
 
 ## Questions the Brain can now answer (Phase 10)
 
-1. **Which companies have improving fundamentals but elevated valuation risk?** INSUFFICIENT EVIDENCE: Cannot be answered from the repo: valuation needs prices and share counts for every company on the same dates, and the SEC warehouse holds restated (not point-in-time) values (F-004). FB46's CIO reads first-filed 10-K values for one ticker at a time in GitHub.
+1. **Which companies have improving fundamentals but elevated valuation risk?** INSUFFICIENT EVIDENCE: Cannot be answered here: the valuation snapshot (state/titan/valuation.json) is built in GitHub, where the SEC warehouse and Alpaca prices are; it has not run yet
 2. **How would a sharp increase in Treasury yields affect my portfolio?** ANSWERED: The long-term paper account (PDBC, SGOV, VNQ) loses -4.6% in FB42's 2022-style rate scenario and -9.4% replaying Jan-Oct 2022; VNQ (real estate) carries most of it. Measured sector rate sensitivity that is stable in both halves: Consumer Staples (-). Current r
 3. **Which financial sectors are most exposed to tightening credit conditions?** ANSWERED: Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.436 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6058 / -0.3964 (t 3.27 / -1.88). Only st
 4. **Which trading strategies remain robust across multiple market regimes?** ANSWERED WITH LIMITATIONS: Positive average month in every regime with 20+ months (trend, volatility, rates, credit): CORE (bot engine), SPY (bot engine), 60/40 (bot engine), GEM (bot engine), long Treasuries (duration), high-yield bonds (liquidity / credit); not in every regime: none. 
@@ -143,7 +144,7 @@ tags:
 6. **Which investment thesis has the weakest supporting evidence?** ANSWERED: H-043 REJECTED (3 high-severity points: the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis); H-006 CONTESTED (2 high-severity points: chosen from 57 variants: the best of many tries is expected to look better than it is;
 7. **Which trading bots have demonstrated genuine out-of-sample improvement?** INSUFFICIENT EVIDENCE: None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospectiv
 8. **Which portfolio allocation is more resilient under the specified stress scenario?** ANSWERED: Under FB42 scenario A (S&P 500 -20% with crisis correlations): C. Defensive (minimum variance) loses -1.9% vs the current -8.8%; turnover 51%, cost $94; the CRO gate rejects the implied orders under the cash policy.
-9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); PROJECT REALITY core (FB55-62, in progress by claude-1): PROPOSED (declared, code not on main); Price files (Yahoo daily: d
+9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (30 series OK, 26 to inv
 10. **Which research conclusions are based on stale or contradictory evidence?** ANSWERED: Contradicted by another record: H-006: Live rule: SPY+QQQ confirmed breakout, 2, H-007: Skill-pack time machine (third-party bre, H-008: CORE: top 3 of 7 assets by 3/6/12-month . Stale outputs: Price files (Yahoo daily: data/history.csv, universe.csv, indexes.
 
 ## Before and after (measured)
@@ -154,7 +155,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 6 workflow runs with identical stage verdicts: True; 6 review rounds with identical statuses: True
+- research reproducibility: before no journal of research runs to compare; after 7 workflow runs with identical stage verdicts: True; 7 review rounds with identical statuses: True
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related

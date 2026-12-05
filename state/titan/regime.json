@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-05T16:17:17Z",
+ "timestamp": "2026-12-05T17:43:49Z",
  "as_of": "2026-12-04",
  "measurements": {
   "as_of": "2026-12-04",
@@ -113,7 +113,8 @@
  "sources": [
   "data/history.csv (SPY, Yahoo)",
   "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
-  "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags"
+  "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags",
+  "state/titan/credit_history.json (FRED: BAA10Y, AAA10Y monthly averages, used once the month has ended)"
  ],
  "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model",
  "strategy_sensitivity": {

@@ -3,18 +3,17 @@
   {
    "n": 1,
    "question": "Which companies have improving fundamentals but elevated valuation risk?",
-   "answer": "Cannot be answered from the repo: valuation needs prices and share counts for every company on the same dates, and the SEC warehouse holds restated (not point-in-time) values (F-004). FB46's CIO reads first-filed 10-K values for one ticker at a time in GitHub.",
+   "answer": "Cannot be answered here: the valuation snapshot (state/titan/valuation.json) is built in GitHub, where the SEC warehouse and Alpaca prices are; it has not run yet",
    "status": "INSUFFICIENT EVIDENCE",
    "tools": [
-    "tools/fb46/cio.py (one ticker)"
+    "tools/titan/data.py (GitHub)"
    ],
    "sources": [
-    "F-004",
-    "state/fb46/cio_decisions.jsonl"
+    "F-004"
    ],
    "uncertainty": "a correct answer here is a refusal",
    "before_titan": "partly: FB46 CIO scores fundamentals for one ticker, no valuation model",
-   "hash": "a238a71858"
+   "hash": "16510f56b2"
   },
   {
    "n": 2,
@@ -137,7 +136,7 @@
   {
    "n": 9,
    "question": "Which of my Financial Brain agents are not actually operational?",
-   "answer": "Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); PROJECT REALITY core (FB55-62, in progress by claude-1): PROPOSED (declared, code not on main); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03:); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
+   "answer": "Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03:); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
    "status": "ANSWERED",
    "tools": [
     "tools/titan/inventory.py"
@@ -149,7 +148,7 @@
    ],
    "uncertainty": "statuses computed now; a workflow can fail tomorrow",
    "before_titan": "partly: FB46 health checks components, no status ladder",
-   "hash": "d1aa35fafb"
+   "hash": "ce71f77ea6"
   },
   {
    "n": 10,
@@ -198,7 +197,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "6 workflow runs with identical stage verdicts: True; 6 review rounds with identical statuses: True"
+   "after": "7 workflow runs with identical stage verdicts: True; 7 review rounds with identical statuses: True"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
