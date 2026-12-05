@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 15:12 UTC (10:12 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 15:15 UTC (10:15 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -88,13 +88,13 @@ Last run: 2 items processed, 0 new events, 0 duplicate copies linked instead of 
 ## Upcoming catalysts
 
 - 2026-12-08 08:30 New York: Productivity and Costs
+- 2026-12-08 08:30 New York: U.S. International Trade in Goods and Services, October 2026
 - 2026-12-09 14:00 New York: FOMC statement and projections
 - 2026-12-10 08:30 New York: Consumer Price Index
 - 2026-12-10 08:30 New York: Real Earnings
+- 2026-12-10 08:30 New York: Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025
 - 2026-12-15 08:30 New York: Producer Price Index
 - 2026-12-16 10:00 New York: Census of Fatal Occupational Injuries
-- 2026-12-16 10:00 New York: Employer Costs for Employee Compensation
-- 2026-12-17 08:30 New York: U.S. Import and Export Price Indexes
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns
@@ -114,7 +114,7 @@ python -m bot.news company NVDA  # one company's recent news, analysed
 python -m bot.news sector Energy
 python -m bot.news macro         # macro events and the release calendar
 python -m bot.news implications
-python -m bot.news catalysts     # official release calendar + today's news on the bots' symbols
+python -m bot.news catalysts     # official calendars (BLS, BEA, FOMC) + today's news on the bots' symbols
 python -m bot.news risk          # events touching the bots' paper holdings (for FB42)
 python -m bot.news alerts        # important new events -> a GitHub Issue (rules: state/news/alert_rules.json)
 python -m bot.news review        # score past assessments whose horizon has passed

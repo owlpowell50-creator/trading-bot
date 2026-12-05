@@ -1,36 +1,36 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-05T15:12:21+00:00",
+ "updated": "2026-12-05T15:15:44+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-05T15:01:35+00:00",
-   "checked": "2026-12-05T15:12:21+00:00"
+   "checked": "2026-12-05T15:15:44+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-04T21:30:00+00:00",
-   "checked": "2026-12-05T15:12:21+00:00"
+   "checked": "2026-12-05T15:15:44+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-05T15:12:21+00:00"
+   "checked": "2026-12-05T15:15:44+00:00"
   }
  },
- "last_refresh": "2026-12-05T15:12:21+00:00",
+ "last_refresh": "2026-12-05T15:15:44+00:00",
  "totals": {
-  "processed": 1509,
-  "no_event_type": 975,
+  "processed": 1511,
+  "no_event_type": 976,
   "new_events": 387,
   "linked_follow_ups": 128,
   "duplicates_removed": 10,
-  "already_known": 9,
+  "already_known": 10,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",

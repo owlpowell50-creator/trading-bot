@@ -10,18 +10,21 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-05 15:12 UTC (10:12 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-05 15:15 UTC (10:15 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
 | 2026-12-08 08:30 | Productivity and Costs | U.S. Bureau of Labor Statistics | scheduled release |
+| 2026-12-08 08:30 | U.S. International Trade in Goods and Services, October 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2026-12-09 14:00 | FOMC statement and projections | Board of Governors of the Federal Reserve System | 14:00 New York, during the session: the day trader's open positions are exposed |
 | 2026-12-10 08:30 | Consumer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2026-12-10 08:30 | Real Earnings | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
+| 2026-12-10 08:30 | Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2026-12-15 08:30 | Producer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2026-12-16 10:00 | Census of Fatal Occupational Injuries | U.S. Bureau of Labor Statistics | scheduled release |
 | 2026-12-16 10:00 | Employer Costs for Employee Compensation | U.S. Bureau of Labor Statistics | scheduled release |
 | 2026-12-17 08:30 | U.S. Import and Export Price Indexes | U.S. Bureau of Labor Statistics | scheduled release |
+| 2026-12-18 08:30 | U.S. International Transactions and Investment Position, 3rd Quarter 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2026-12-18 10:00 | Work Experience of the Population (Annual) | U.S. Bureau of Labor Statistics | scheduled release |
 | 2026-12-18 10:00 | State Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
 
