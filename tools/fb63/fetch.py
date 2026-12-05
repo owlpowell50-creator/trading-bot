@@ -76,7 +76,7 @@ def http_text(url, ua=UA_WEB, tries=4):
     last = None
     for k in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": ua})
+            req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/csv"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode()
         except Exception as e:  # noqa: BLE001
@@ -311,8 +311,12 @@ def news(api, sym: str, start: datetime, end: datetime, pages=40) -> list:
     return sorted(rows, key=lambda x: x["created_at"])
 
 
+FRED_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 trading-bot macro job"
+
+
 def fred(sid: str, start: str, end: str) -> list:
-    txt = http_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}&coed={end}", tries=2)
+    """FRED's public CSV with an end date (the macro job's user agent: a bare 'Mozilla/5.0' timed out from GitHub)."""
+    txt = http_text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}&coed={end}", ua=FRED_UA, tries=2)
     rows = []
     for line in txt.strip().splitlines()[1:]:
         d, v = line.split(",")[:2]
@@ -483,7 +487,11 @@ def snapshot():
     log(f"news frozen ({time.time() - t0:.0f}s)")
     # macro
     mac = {}
+    fred_down = False
     for sid, (freq, desc) in FRED.items():
+        if fred_down:
+            mac[sid] = {"error": "FRED unreachable from this job (the first series failed twice): not retried"}
+            continue
         cut = {"daily": DAILY_MACRO_MAX, "weekly": WEEKLY_MACRO_MAX, "monthly": MONTHLY_MACRO_MAX}[freq]
         try:
             rows = fred(sid, "2015-01-01", cut)
@@ -492,6 +500,8 @@ def snapshot():
                         "vintage": "current FRED vintage (revisions after 2025 possible)" if freq in ("monthly", "weekly") and sid != "SAHMREALTIME" else "market series, not revised"}
         except Exception as e:  # noqa: BLE001
             mac[sid] = {"error": str(e)[:160]}
+            fred_down = not any(v.get("observations") for v in mac.values())
+        log(f"  FRED {sid}: {'ok' if mac[sid].get('observations') else mac[sid].get('error')} ({time.time() - t0:.0f}s)")
     write_json(tmp / "macro.json", mac)
     log(f"macro frozen ({time.time() - t0:.0f}s)")
     # quantitative validation of the CIO rule on data before the decision
