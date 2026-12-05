@@ -18,7 +18,7 @@ tags:
 **EVENT:** Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026 (holdings disclosure)  
 **Publication timestamp:** 2026-12-05 08:02 UTC (03:02 New York)  
 **Event timestamp:** 2026-12-05 08:02 UTC (03:02 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415776/0/en/eramet-informations-relatives-au-nombre-total-de-droits-de-vote-et-d-actions-au-04-d%C3%A9cembre-2026.html) · [Fiscal.Ai](https://www.finanznachrichten.de/nachrichten/top-news.htm) · [Fiscal.Ai](https://kalkine.ca/news/announcements/principal-technologies-ptec-revises-debt-settlement-to-118025-and-sets-agm-for-march-18-2027) · [Fiscal.Ai](https://www.marketscreener.com/news/tractial-s-a-electronic-invoicing-pa-e-reaches-a-new-regulatory-milestone-with-dgfip-ce7851d2d980f222) · [Fiscal.Ai](https://www.marketscreener.com/news/alzinova-seeks-eu-approval-for-alzheimer-s-disease-vaccine-s-mid-stage-trial-ce7851dddf8afe2d) · [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415429/0/en/man-group-plc-form-8-3-spire-healthcare-group-plc.html) (+7 more)  
+**Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415776/0/en/eramet-informations-relatives-au-nombre-total-de-droits-de-vote-et-d-actions-au-04-d%C3%A9cembre-2026.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: ERA; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
 **Materiality:** LOW. event type: holdings disclosure ('Total Number of Voting Rights', base LOW); source: licensed news wire (Benzinga)
@@ -88,18 +88,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-05 08:02 UTC (03:02 New York): [Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026](https://www.globenewswire.com/news-release/2026/12/04/3415776/0/en/eramet-informations-relatives-au-nombre-total-de-droits-de-vote-et-d-actions-au-04-d%C3%A9cembre-2026.html)
-- Fiscal.Ai, 2026-12-05 08:03 UTC (03:03 New York): [Dierig Holding AG Announces Intent to Transition to Frankfurt Stock Exchange Scale Segment](https://www.finanznachrichten.de/nachrichten/top-news.htm) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [Principal Technologies Revises Debt Settlement and Sets 2026 AGM Date](https://kalkine.ca/news/announcements/principal-technologies-ptec-revises-debt-settlement-to-118025-and-sets-agm-for-march-18-2027) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [Tractial's Partner PA-E Reaches Regulatory Milestone for Electronic Invoicing](https://www.marketscreener.com/news/tractial-s-a-electronic-invoicing-pa-e-reaches-a-new-regulatory-milestone-with-dgfip-ce7851d2d980f222) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 08:05 UTC (03:05 New York): [Alzinova Submits European Application for Phase 2a Clinical Trial of ALZ-101](https://www.marketscreener.com/news/alzinova-seeks-eu-approval-for-alzheimer-s-disease-vaccine-s-mid-stage-trial-ce7851dddf8afe2d) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 09:01 UTC (04:01 New York): [Regulatory Disclosure: Form 8.3 Regarding Spire Healthcare Group plc](https://www.globenewswire.com/news-release/2026/12/04/3415429/0/en/man-group-plc-form-8-3-spire-healthcare-group-plc.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 09:01 UTC (04:01 New York): [Regulatory Disclosure Regarding Pollen Street Group Limited](https://www.lse.co.uk/rns/disclosure-table-5bq7qa37sjpzl8l.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 09:01 UTC (04:01 New York): [Kazera Global plc Issues Settlement Shares to Tracarta Limited](https://www.lse.co.uk/rns/KZG/issue-of-settlement-shares-and-total-voting-rights-dl5b85jspy5wno7.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 09:02 UTC (04:02 New York): [Passerelle Ltd Discloses Major Shareholding in Nexus Infrastructure plc](https://kalkinemedia.com/uk/news/announcements/passerelle-ltd-surpasses-6-voting-rights-benchmark-in-nexus-infrastructure-plc) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 09:02 UTC (04:02 New York): [Custodian Property Income REIT plc: Total Voting Rights](https://www.avanza.se/nyheter-bevaka-app.html?a=%2Ftelegram%2Favanza%2F17_5b343ac1-5b34-4485-bdf5-4832afb3c683) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [CIRO Imposes Trading Halt on KDA Group Inc.](https://www.globenewswire.com/news-release/2026/12/04/3415475/0/en/canadian-investment-regulatory-organization-trading-halt-kda.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [Cameo Resources Inc. Trading Halted and Resumed by CIRO](https://www.globenewswire.com/news-release/2026/12/04/3415599/0/en/canadian-investment-regulatory-organization-trading-halt-meo.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [DelphX Announces Non-Brokered Unit Private Placement and Proposed Warrant Extension](https://www.newsfilecorp.com/release/327362/DelphX-Announces-NonBrokered-Unit-Private-Placement-of-up-to-C200000-and-Proposed-Warrant-Extension) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
@@ -109,5 +97,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: category regulation or legal -> holdings disclosure (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:56:36+00:00: split 13 articles -> 1 articles (event-type rules 2026-12-05e (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

@@ -18,7 +18,7 @@ tags:
 **EVENT:** Paramount Skydance Reportedly Planning Mass Layoffs (restructuring)  
 **Publication timestamp:** 2026-12-04 14:32 UTC (09:32 New York)  
 **Event timestamp:** 2026-12-04 14:32 UTC (09:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396) · [Fiscal.Ai](https://www.marketscreener.com/news/metsa-board-oyj-metsa-boarda-s-change-negotiations-at-the-joutseno-and-kaskinen-bctmp-mills-have-ce7851d2db88f624) · [Fiscal.Ai](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396)  
+**Sources:** [Fiscal.Ai](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: PSKY; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
 **Materiality:** LOW. event type: restructuring ('Layoffs', base MEDIUM); source: licensed news wire (Benzinga); capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be measured and the bots cannot be affected directly
@@ -88,8 +88,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-04 14:32 UTC (09:32 New York): [Paramount Skydance Reportedly Planning Mass Layoffs](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396)
-- Fiscal.Ai, 2026-12-04 15:31 UTC (10:31 New York): [Metsä Board Concludes Change Negotiations at Joutseno and Kaskinen Mills](https://www.marketscreener.com/news/metsa-board-oyj-metsa-boarda-s-change-negotiations-at-the-joutseno-and-kaskinen-bctmp-mills-have-ce7851d2db88f624) (follow-up or related article)
-- Fiscal.Ai, 2026-12-04 16:01 UTC (11:01 New York): [Warner Bros. Discovery Reportedly Preparing for Mass Layoffs](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
@@ -98,5 +96,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:56:36+00:00: split 3 articles -> 1 articles (event-type rules 2026-12-05e (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

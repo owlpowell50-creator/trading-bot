@@ -18,7 +18,7 @@ tags:
 **EVENT:** Grupa Azoty Puławy Extends Debt Restructuring Commitment Letter Deadline (credit event)  
 **Publication timestamp:** 2026-12-05 08:02 UTC (03:02 New York)  
 **Event timestamp:** 2026-12-05 08:02 UTC (03:02 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://biznes.pap.pl/wiadomosci/firmy/pulawy-sa-492026-wydluzenie-przez-jednostke-dominujaca-emitenta-terminu) · [Fiscal.Ai](https://www.marketscreener.com/news/clabo-court-approves-debt-restructuring-agreement-ce7851d2d88fff2c) · [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415686/0/en/hexagon-purus-provides-update-on-financial-restructuring-and-calls-for-an-extraordinary-general-meeting-to-propose-a-debt-to-equity-conversion.html) · [Fiscal.Ai](https://news.cision.com/nordic-mining-asa) · [Fiscal.Ai](https://www.newsfilecorp.com/release/327366/Lancaster-Resources-Announces-Major-Management-Transition-and-Shareholderbacked-Corporate-Restructuring)  
+**Sources:** [Fiscal.Ai](https://biznes.pap.pl/wiadomosci/firmy/pulawy-sa-492026-wydluzenie-przez-jednostke-dominujaca-emitenta-terminu)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: ZAP; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
 **Materiality:** LOW. event type: credit event ('Debt Restructuring', base MEDIUM); restructuring ('Restructuring', base MEDIUM) (the first is the primary type; the others count only when they are explicit company actions); source: licensed news wire (Benzinga); capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be measured and the bots cannot be affected directly
@@ -88,10 +88,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-05 08:02 UTC (03:02 New York): [Grupa Azoty Puławy Extends Debt Restructuring Commitment Letter Deadline](https://biznes.pap.pl/wiadomosci/firmy/pulawy-sa-492026-wydluzenie-przez-jednostke-dominujaca-emitenta-terminu)
-- Fiscal.Ai, 2026-12-05 08:03 UTC (03:03 New York): [Clabo S.p.A. Receives Court Approval for Debt Restructuring Plan](https://www.marketscreener.com/news/clabo-court-approves-debt-restructuring-agreement-ce7851d2d88fff2c) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [Hexagon Purus Announces Financial Restructuring and Extraordinary General Meeting](https://www.globenewswire.com/news-release/2026/12/04/3415686/0/en/hexagon-purus-provides-update-on-financial-restructuring-and-calls-for-an-extraordinary-general-meeting-to-propose-a-debt-to-equity-conversion.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [Nordic Mining ASA Provides Update on Liquidity and Restructuring](https://news.cision.com/nordic-mining-asa) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:05 UTC (09:05 New York): [Lancaster Resources Announces Management Transition and Corporate Restructuring](https://www.newsfilecorp.com/release/327366/Lancaster-Resources-Announces-Major-Management-Transition-and-Shareholderbacked-Corporate-Restructuring) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
@@ -101,5 +97,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: category restructuring -> credit event (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:56:36+00:00: split 5 articles -> 1 articles (event-type rules 2026-12-05e (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

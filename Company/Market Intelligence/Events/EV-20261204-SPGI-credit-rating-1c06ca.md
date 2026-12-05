@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://bbj.hu/economy/finance/ratings/sp-revises-mvms-outlook-to-stable-affirms-bbb-rating/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: credit rating affirmation ('S&P Global Ratings Revises Outlook', base LOW); source: licensed news wire (Benzinga); observed abnormal move +2.41% (+1.2 standard deviations, SPGI vs SPY)
+**Materiality:** LOW. event type: credit rating affirmation ('S&P Global Ratings Revises Outlook', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,19 +34,17 @@ S&P Global Ratings Revises Outlook for Hungary's MVM to Stable. Classified **NO 
 
 ## WHY IT MATTERS
 
-- **The company** (SPGI): credit rating changes what investors expect from S&P Global Inc.
-- **Peers and sector (unmapped (SIC 7320))** (—): peers can move on read-across from the same news
-- **Credit** (HYG, LQD): credit spreads of the issuer and its peers
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
 - [[S&P Global Inc. (SPGI)|S&P Global Inc. (SPGI)]]: CIK 64040, NYSE, sector unmapped (SIC 7320) (SIC 7320 Services-Consumer Credit Reporting, Collection Agencies, approximate mapping)
-- Instruments: HYG, LQD, SPGI
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** SPGI +1.75% from the 2026-12-03 close to the 2026-12-04 close (1 session(s)); abnormal vs SPY +2.41% (+1.2 standard deviations)
+- **Observed so far:** no price reaction measured
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -75,7 +73,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 - **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 

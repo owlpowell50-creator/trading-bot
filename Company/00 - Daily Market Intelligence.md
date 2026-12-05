@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 14:49 UTC (09:49 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 14:56 UTC (09:56 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -24,7 +24,7 @@ tags:
 | fed_press | working | 1 | 2026-12-04 21:30 UTC (16:30 New York) |
 | sec_8k | working | 0 | — |
 
-Last run: 1 items processed, 0 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 1 items processed, 1 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 

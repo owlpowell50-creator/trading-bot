@@ -18,7 +18,7 @@ tags:
 **EVENT:** Zoomd Technologies Reports Q3 2026 Financial Results and Receives Analyst Coverage Update (results)  
 **Publication timestamp:** 2026-12-05 07:01 UTC (02:01 New York)  
 **Event timestamp:** 2026-12-05 07:01 UTC (02:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.cantechletter.com/2026/12/zoomd-technologies-this-analyst-just-chopped-his-price-target/) · [Fiscal.Ai](https://sbcnews.co.uk/affiliatenews/2026/12/04/better-collective-americas-ceo/) · [Fiscal.Ai](https://www.webdisclosure.com/article/qna-technology-sa-etr-qna-technology-sa-announces-egm-and-updated-price-target-cm4hcfG87pH) · [Fiscal.Ai](https://news.europawire.eu/singapores-straits-times-index-holds-steady-as-ftse-russell-refreshes-reserve-list/2026/12/05/13/35/05/192274/) · [Fiscal.Ai](https://www.moomoo.com/ja/news/post/1006708222/tecsys-price-target-raised-to-ca-46-at-td) · [Fiscal.Ai](https://www.streetinsider.com/Investor+Brand+Network/TechMediaBreaks+%E2%80%93+Redwood+AI+Corp.+%28CSE%3A+AIRX%29+%28OTCQB%3A+RDWCF%29+%28Frankfurt%3A+Y0N%2C+WKN%3A+A422EZ%29+Targets+Post-Quantum+Cybersecurity+Opportunities+Through+Quantum.IQ+Platform/27438000.html) (+2 more)  
+**Sources:** [Fiscal.Ai](https://www.cantechletter.com/2026/12/zoomd-technologies-this-analyst-just-chopped-his-price-target/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: ZOMD; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
 **Materiality:** LOW. event type: earnings ('Reports Q3 2026 Financial Results', base MEDIUM); source: licensed news wire (Benzinga); capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be measured and the bots cannot be affected directly
@@ -88,13 +88,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-05 07:01 UTC (02:01 New York): [Zoomd Technologies Reports Q3 2026 Financial Results and Receives Analyst Coverage Update](https://www.cantechletter.com/2026/12/zoomd-technologies-this-analyst-just-chopped-his-price-target/)
-- Fiscal.Ai, 2026-12-05 08:02 UTC (03:02 New York): [Better Collective Announces Strategic Leadership Restructuring and Guidance Revision](https://sbcnews.co.uk/affiliatenews/2026/12/04/better-collective-americas-ceo/) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [QNA Technology S.A. Reports Q3 Financial Results and Announces Extraordinary General Meeting](https://www.webdisclosure.com/article/qna-technology-sa-etr-qna-technology-sa-announces-egm-and-updated-price-target-cm4hcfG87pH) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 13:01 UTC (08:01 New York): [FTSE Russell Announces December 2026 Straits Times Index Quarterly Review Results](https://news.europawire.eu/singapores-straits-times-index-holds-steady-as-ftse-russell-refreshes-reserve-list/2026/12/05/13/35/05/192274/) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:03 UTC (09:03 New York): [TD Securities Raises Price Target on Tecsys Inc. Following Quarterly Results](https://www.moomoo.com/ja/news/post/1006708222/tecsys-price-target-raised-to-ca-46-at-td) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:03 UTC (09:03 New York): [Redwood AI Targets Post-Quantum Cybersecurity Market](https://www.streetinsider.com/Investor+Brand+Network/TechMediaBreaks+%E2%80%93+Redwood+AI+Corp.+%28CSE%3A+AIRX%29+%28OTCQB%3A+RDWCF%29+%28Frankfurt%3A+Y0N%2C+WKN%3A+A422EZ%29+Targets+Post-Quantum+Cybersecurity+Opportunities+Through+Quantum.IQ+Platform/27438000.html) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [PlasCred Reports Q3 2026 Financial Results and Operational Update](https://www.newsfilecorp.com/release/327352/PlasCred-Reports-on-Q3-2026-and-Provides-Operational-Update) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [Silver Spruce Resources Inc. Announces 3rd Quarter 2026 Earnings Call](https://www.newswire.com/newsroom) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
@@ -103,5 +96,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
 - 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:56:36+00:00: split 8 articles -> 1 articles (event-type rules 2026-12-05e (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]
