@@ -132,6 +132,8 @@ def compare(published, out=None):
     Rp, Np, cal, names = z["R"].astype(np.float64), z["N"], [str(d) for d in z["dates"]], [str(p) for p in z["pairs"]]
     raw = {}
     res = {"calendar": [cal[0], cal[-1], len(cal)], "pairs": {}}
+    mine_R = np.zeros(Rp.shape, np.float32)          # claude-2's kernel WITH early-close trades (derived returns only)
+    mine_N = np.zeros(Np.shape, np.int8)
     tot = {"cells": 0, "trades_published": 0, "trades_mine_same_rule": 0, "trade_days_match": 0, "max_abs_diff": 0.0, "early_close_trades": 0}
     for p, (a, b) in enumerate(PAIRS):
         assert names[p] == f"{a}/{b}", names[p]
@@ -144,13 +146,19 @@ def compare(published, out=None):
         R1, N1, early = kernel(Oa, Ca, Ob, Cb, leg_cost(a), leg_cost(b), close_early=True)
         same_days = int(((N0 > 0) == (Np[:, p] > 0)).all(axis=0).sum())
         both = (N0 > 0) & (Np[:, p] > 0)
-        diff = float(np.abs(R0[both] - Rp[:, p][both]).max()) if both.any() else 0.0
+        dd = np.abs(R0[both] - Rp[:, p][both])
+        diff = float(dd.max()) if both.any() else 0.0
+        tot.setdefault("trades_differing_over_1e-6", 0)
+        tot["trades_differing_over_1e-6"] += int((dd > 1e-6).sum())
+        tot.setdefault("sum_abs_diff_bp", 0.0)
+        tot["sum_abs_diff_bp"] += float(dd[dd > 1e-6].sum() * 1e4)
+        mine_R[:, p], mine_N[:, p] = R1, N1
         extra = N1.sum() - N0.sum()
         r_early = R1[(N1 > 0) & (N0 == 0)]
         res["pairs"][f"{a}/{b}"] = {"trades_published": int(Np[:, p].sum()), "trades_mine": int(N0.sum()),
                                     "days_identical": f"{same_days}/{len(cal)}", "max_abs_return_diff": diff,
                                     "early_close_trades_dropped_by_original": int(extra),
-                                    "their_mean_bp": round(float(r_early.mean() * 1e4), 2) if r_early.size else None}
+                                    "dropped_trades_mean_bp": round(float(r_early.mean() * 1e4), 2) if r_early.size else None}
         tot["cells"] += 12
         tot["trades_published"] += int(Np[:, p].sum())
         tot["trades_mine_same_rule"] += int(N0.sum())
@@ -161,6 +169,8 @@ def compare(published, out=None):
         res["pairs"][f"{a}/{b}"]["mean_bp_with_early_closes"] = round(float(all_r.mean() * 1e4), 3) if all_r.size else None
     res["totals"] = tot
     if out:
+        np.savez_compressed(Path(out).with_name("h039_with_early_closes.npz"), R=mine_R, N=mine_N, dates=z["dates"], pairs=z["pairs"],
+                            kinds=z["kinds"], genotypes=z["genotypes"], cost=z["cost"])
         Path(out).write_text(json.dumps(res, indent=1))
     return res
 

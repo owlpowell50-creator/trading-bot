@@ -45,6 +45,8 @@ jobs:
           python review/h039_kernel.py --compare /tmp/published.npz --out review_out/h039_kernel_check.json
       - name: Independent re-scoring of the published returns
         run: python review/h039_recompute.py /tmp/published.npz review_out/h039_recompute.json
+      - name: Re-scoring with the early-close trades the original drops (closed at the session's last close)
+        run: python review/h039_recompute.py review_out/h039_with_early_closes.npz review_out/h039_recompute_early_closes.json
       - name: Look-ahead and agreement self-test on synthetic bars
         run: python review/h039_kernel.py --selftest | tee review_out/h039_selftest.json
       - uses: actions/upload-artifact@v4
