@@ -9,13 +9,16 @@ from pathlib import Path
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m tools.fb63")
     sp = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("snapshot", "outcome", "decide", "simulate", "audit", "verify"):
+    for c in ("snapshot", "outcome", "decide", "simulate", "audit", "verify", "probe"):
         sp.add_parser(c)
     a = sp.add_parser("report"); a.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "snapshot":
         from . import fetch
         return fetch.snapshot()
+    if args.cmd == "probe":
+        from . import fetch
+        return fetch.probe_news()
     if args.cmd == "outcome":
         from . import fetch
         return fetch.outcome()

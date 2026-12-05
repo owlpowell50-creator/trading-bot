@@ -618,3 +618,21 @@ def outcome():
     os.replace(tmp, OUTC)
     log("outcome downloaded")
     return 0
+
+
+def probe_news():
+    """Diagnostics only: how many stories the news API returns for windows that END at the cutoff (counts, no text)."""
+    api = alpaca_api()
+    for sym in ("SMR", "SPY", "AAPL"):
+        for days in (7, 60, 180):
+            for sort in ("desc", "asc"):
+                q = {"symbols": sym, "start": (TS - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "end": TS.strftime("%Y-%m-%dT%H:%M:%SZ"), "limit": 50, "sort": sort}
+                try:
+                    r = api.call("GET", "/v1beta1/news?" + urllib.parse.urlencode(q), data=True) or {}
+                    items = r.get("news") or []
+                    log(f"{sym} {days}d sort={sort}: {len(items)} on page 1, more={bool(r.get('next_page_token'))}, keys={sorted(r)}, "
+                        f"first={items[0].get('created_at') if items else None}")
+                except Exception as e:  # noqa: BLE001
+                    log(f"{sym} {days}d sort={sort}: ERROR {str(e)[:200]}")
+    return 0
