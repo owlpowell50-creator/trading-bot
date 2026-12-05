@@ -27,6 +27,8 @@ jobs:
           key: dt5-bars-${{ github.run_id }}
           restore-keys: dt5-bars-
           fail-on-cache-miss: true
+      - name: Self-test (early closes are closed, not dropped)
+        run: python -m tools.statarb_kernels --selftest
       - name: Build the pairs returns
         run: python -m tools.statarb_kernels
       - name: Add them to the research-data branch (single commit, no history; keeps the day-trading file)

@@ -107,9 +107,14 @@ def pair_returns(dates, O, C, ia, ib, ca, cb):
                     break
             pa_out, pb_out = O[ia, d, exit_bar], O[ib, d, exit_bar]
             if not (np.isfinite(pa_out) and np.isfinite(pb_out)):
-                pa_out, pb_out = C[ia, d, exit_bar - 1], C[ib, d, exit_bar - 1]
-            if not (np.isfinite(pa_out) and np.isfinite(pb_out)):
-                continue
+                # no bar to exit at: an early (13:00) close or a gap - close at the session's last close instead of
+                # dropping the trade (found by claude-2's independent review, coordination finding F-006)
+                k = exit_bar - 1
+                while k > t and not (np.isfinite(C[ia, d, k]) and np.isfinite(C[ib, d, k])):
+                    k -= 1
+                if k <= t:
+                    continue
+                pa_out, pb_out = C[ia, d, k], C[ib, d, k]
             wa, wb = -side / (1 + b), side * b / (1 + b)
             gross = wa * (pa_out / pa_in - 1) + wb * (pb_out / pb_in - 1)
             R[g, d] = gross - (ca * abs(wa) + cb * abs(wb))
@@ -131,10 +136,24 @@ def build(dates, O, C, log=print):
     return R, N, cost
 
 
+def selftest():
+    """Trades still open at an early close are closed at the session's last close, not dropped."""
+    dates, O, H, L, C, V = synthetic(D=300, seed=5)
+    half = [d for d in range(len(dates)) if not np.isfinite(C[0, d, FLAT]) and np.isfinite(C[0, d, 41])]
+    assert half, "the synthetic bars must contain early closes"
+    R, N, _ = build(dates, O, C, log=lambda *a: None)
+    on_half = int(N[:, :, half].sum())
+    assert on_half > 0, "trades on early-close days were dropped"
+    print(f"selftest OK: {len(half)} early-close days, {on_half} trades on them kept")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
     t0 = time.time()
     if a.synthetic:
         dates, O, H, L, C, V = synthetic(D=300)
