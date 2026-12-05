@@ -70,6 +70,8 @@ def evaluate_all(provider, L, now=None, days=120, log=print):
     out = []
     for r in todo:
         later = [b for b in daily.get(r["data"]["symbol"], []) if b["d"] > r["data"]["as_of"]]
+        if not later:                                      # nothing has happened yet: no observation to record
+            continue
         o = M.observe(r["data"], later)
         prev = last.get(r["id"])
         if prev and prev["data"].get("forward") == o["forward"] and prev["data"]["kind"] == o["kind"]:

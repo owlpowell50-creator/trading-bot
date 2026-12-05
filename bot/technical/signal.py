@@ -158,7 +158,11 @@ def decide(sym, W, D, ctx, cfg):
     if held:
         broke = sup is not None and pk["c"][i] < sup["low"] - 0.25 * atr
         prim = (D["support"][0] if D["support"] else None)
-        inval = f"{prim['low'] - 0.25 * atr:.2f} (0.25 ATR below the primary support zone {prim['low']}-{prim['high']})" if prim else "no support zone below"
+        if prim:
+            inval = f"{prim['low'] - 0.25 * atr:.2f} (0.25 ATR below the primary support zone {prim['low']}-{prim['high']})"
+        else:                                             # no zone below (e.g. at all-time highs): the 60-session low instead
+            lo60 = min(pk["l"][max(0, i - 59):i + 1])
+            inval = f"{lo60 - 0.25 * atr:.2f} (0.25 ATR below the 60-session low {lo60:.2f}; no support zone below)"
         if (w == "bearish" and d == "bearish") or (broke and d == "bearish"):
             steps.append("5. Position held: " + ("both trends bearish" if w == d == "bearish" else "a completed close broke the primary support zone with the daily trend bearish")
                          + " -> SELL / REDUCE CANDIDATE")

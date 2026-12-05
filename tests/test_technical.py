@@ -307,6 +307,11 @@ class Signals(unittest.TestCase):
         up_r = AG.analyze_bars("TRND", TS.uptrend_with_pullback(n=685), NOW, held=True)
         self.assertEqual(up_r["assessment"], S.HOLD)
         self.assertIn("invalidation", " ".join(up_r["signal"]["steps"]))
+        self.assertTrue(up_r["signal"]["invalidation"][0].isdigit())            # always a price, even with no zone below
+        steady = bars([50 * 1.001 ** k for k in range(700)], spread=0.0005)      # a T-bill-like steady rise: no pivot zone below
+        sr = AG.analyze_bars("BILL", steady, NOW, held=True)
+        self.assertEqual(sr["assessment"], S.HOLD)
+        self.assertTrue(sr["signal"]["invalidation"][0].isdigit(), sr["signal"]["invalidation"])
         dn_held = AG.analyze_bars("DOWN", TS.downtrend(n=380), NOW, held=True)
         self.assertEqual(dn_held["assessment"], S.SELL)
         dn_free = AG.analyze_bars("DOWN", TS.downtrend(n=380), NOW)
@@ -413,6 +418,9 @@ class AgentRuns(TempState):
         later = [x for x in later if x["d"] > "2026-12-04"]
         prov = OfflineData({"TRND": TS.uptrend_with_pullback(n=685) + later}, SY.assets(["TRND"]))
         from bot.technical import __main__ as CLI
+        n0 = len(Log(M.LOG).load())
+        CLI.evaluate_all(OfflineData({"TRND": TS.uptrend_with_pullback(n=685)}, SY.assets(["TRND"])), Log(M.LOG), now=NOW, log=lambda m: None)
+        self.assertEqual(len(Log(M.LOG).load()), n0)                         # no later bars yet: nothing recorded
         CLI.evaluate_all(prov, Log(M.LOG), now=datetime(2027, 3, 16, 13, 0, tzinfo=timezone.utc), log=lambda m: None)
         L2 = Log(M.LOG)                                                        # a fresh process reads the same records
         self.assertEqual(json.dumps(L2.get(sid), sort_keys=True), before)    # the signal is never rewritten
