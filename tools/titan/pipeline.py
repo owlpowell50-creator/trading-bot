@@ -62,8 +62,13 @@ def semis_after_fall(as_of=None, D=None, g=None, record=True, journal=None):
                          f"uncertainty: {'; '.join(rg['uncertainty']) or 'none flagged'}", rg["sources"]))
     try:
         np_ = AL.new_position("NVDA")
+        own = ((jread(STATE / "stock_stats.json") or {}).get("stats") or {}).get("NVDA")
+        own_txt = (f"; NVDA itself (state/titan/stock_stats.json, {own['as_of']}): 63-day volatility {own['vol_63']:.0%}, beta to SPY {own['beta_spy_252']} "
+                   f"over 252 sessions, {own['drawdown_252']:.0%} below its 252-session high close") if own and own.get("vol_63") is not None else ""
+        np_["own_stats"] = own
         stages.append(_stage("portfolio fit", "MEASURED", f"long-term paper account volatility {np_['vol_before']:.1%} -> {np_['vol_after']:.1%} with $10,000 "
-                             f"({np_.get('measured_with') or 'own prices'}); correlation with holdings {np_['corr_with_holdings']}; cash hurdle {np_['cash_hurdle']:.2%}",
+                             f"({np_.get('measured_with') or 'own prices'}); correlation with holdings {np_['corr_with_holdings']}; cash hurdle {np_['cash_hurdle']:.2%}"
+                             + own_txt,
                              ["tools/risk42 check_trade"], np_))
     except Exception as e:  # noqa: BLE001
         stages.append(_stage("portfolio fit", "UNAVAILABLE", f"{type(e).__name__}: {e}", ["tools/risk42"]))
@@ -143,15 +148,22 @@ def questions(ctx):
                     "before_titan": before, "hash": hashlib.sha1(json.dumps([answer, status], sort_keys=True, default=str).encode()).hexdigest()[:10]})
     val = jread(STATE / "valuation.json")
     if val.get("available"):
-        hits = [(s_, x) for s_, x in val["rows"].items() if not x["financial"] and not x["stale_fundamentals"] and (x["revenue_growth"] or 0) > 0.05
-                and (x["quality_score"] or 0) >= 0.7 and ((x.get("earnings_yield_pct_in_sector") is not None and x["earnings_yield_pct_in_sector"] <= 0.2)
-                                                           or (x["pe"] or 0) > 40)]
-        hits.sort(key=lambda t: (t[1].get("earnings_yield_pct_in_sector") or 0, -(t[1]["pe"] or 0)))
+        from .data import sector_ey_percentiles
+        pct = sector_ey_percentiles(val["rows"])            # profitable companies only (a loss has no P/E)
+        hits = [(s_, x) for s_, x in val["rows"].items() if s_ in pct and not x["financial"] and not x["stale_fundamentals"]
+                and (x["revenue_growth"] or 0) > 0.05 and (x["quality_score"] or 0) >= 0.7 and (pct[s_] <= 0.2 or (x["pe"] or 0) > 40)]
+        hits.sort(key=lambda t: (pct[t[0]], -(t[1]["pe"] or 0)))
+        losses = sum(1 for x in val["rows"].values() if x["earnings_yield"] is not None and x["earnings_yield"] <= 0)
         add(1, "Which companies have improving fundamentals but elevated valuation risk?",
             f"{len(hits)} of {val['companies']} S&P 500 companies (price as of {next(iter(val['rows'].values()))['price_as_of']}) pass: revenue up more than 5% in the "
-            "latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of their sector (or P/E above 40): "
+            "latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their "
+            "sector (or P/E above 40). Most expensive first: "
             + "; ".join(f"{s_} ({x['sector']}, P/E {x['pe']}, revenue {x['revenue_growth']:+.0%}, quality {x['quality_score']})" for s_, x in hits[:12])
-            + ". Elevated valuation is a risk, not a forecast.", "ANSWERED WITH LIMITATIONS", ["tools/titan/data.py valuation", "bot/opportunity/fundamentals.py"],
+            + f". {losses} loss-making companies have no P/E and are left out. "
+            + (lambda big: f"{len(big)} of the {len(hits)} have a P/E above 100 ({', '.join(big[:6])}{' ...' if len(big) > 6 else ''}): that comes mostly from "
+               "near-zero latest annual earnings rather than a high price, so an earnings multiple says little about them. " if big else "")(
+                [s_ for s_, x in hits if (x["pe"] or 0) > 100])
+            + "Elevated valuation is a risk, not a forecast.", "ANSWERED WITH LIMITATIONS", ["tools/titan/data.py valuation", "bot/opportunity/fundamentals.py"],
             ["state/titan/valuation.json", "SEC 10-K (sec-data warehouse)", "Alpaca SIP closes"], "; ".join(val["limits"]),
             "partly: FB46 CIO scores fundamentals for one ticker, no valuation model")
     else:

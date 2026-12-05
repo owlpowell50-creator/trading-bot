@@ -360,6 +360,17 @@ class DataAndReality(unittest.TestCase):
         self.assertFalse(DT._stats(d["AAA"][:100], d["SPY"])["available"])
         self.assertEqual(DT.monthly_avg([("2020-01-02", 1.0), ("2020-01-03", 3.0), ("2020-02-03", 5.0)]), {"2020-01": 2.0, "2020-02": 5.0})
 
+    def test_loss_making_companies_are_not_ranked_most_expensive(self):
+        # found in the first real run (2026-12-05): a company with a loss had a negative earnings yield and was ranked
+        # 'most expensive in its sector'; a loss has no P/E, so it must not be ranked at all
+        from tools.titan import data as DT
+        rows = {"LOSS": {"sector": "M", "earnings_yield": -0.21}, "DEAR": {"sector": "M", "earnings_yield": 0.02},
+                "MID": {"sector": "M", "earnings_yield": 0.05}, "CHEAP": {"sector": "M", "earnings_yield": 0.10}, "NONE": {"sector": "M", "earnings_yield": None}}
+        pct = DT.sector_ey_percentiles(rows)
+        self.assertNotIn("LOSS", pct)
+        self.assertNotIn("NONE", pct)
+        self.assertEqual(pct, {"DEAR": 0.0, "MID": 0.5, "CHEAP": 1.0})
+
     def test_valuation_refuses_without_the_warehouse(self):
         from tools.titan import data as DT
         res = DT.valuation(stats={"stats": {}}, sec={}, save=False)

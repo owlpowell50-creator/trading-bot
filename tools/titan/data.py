@@ -158,20 +158,33 @@ def valuation(stats=None, sec=None, save=True):
                    "operating_margin": r(met.get("operating_margin")), "quality_score": q.get("score"), "financial": FU.is_financial(met),
                    "stale_fundamentals": met.get("stale"), "latest_period_end": met.get("latest_period_end"),
                    "filing": (met.get("last_annual_filing") or {}).get("date"), "assumption": v.get("assumption")}
-    by_sector = {}
-    for s, x in rows.items():
-        by_sector.setdefault(x["sector"], []).append(s)
-    for sec_name, names in by_sector.items():
-        ey = sorted((rows[s]["earnings_yield"], s) for s in names if rows[s]["earnings_yield"] is not None)
-        for rank, (_, s) in enumerate(ey):
-            rows[s]["earnings_yield_pct_in_sector"] = round(rank / max(1, len(ey) - 1), 3)      # 0 = most expensive in its sector
+    for x in rows.values():
+        x["loss_making"] = x["earnings_yield"] is not None and x["earnings_yield"] <= 0
+    for x, pct in sector_ey_percentiles(rows).items():
+        rows[x]["earnings_yield_pct_in_sector"] = pct
     res = {"generated": now(), "available": True, "companies": len(rows), "rows": rows,
            "source": FU.SOURCE + "; prices: Alpaca SIP latest close (state/titan/stock_stats.json)",
            "limits": ["latest annual 10-K values: right for today's snapshot, never for a past date (F-004)",
-                      "shares implied from net income / diluted EPS (not split-checked)", "financial companies (SIC 6000-6799) have no quality score"]}
+                      "shares implied from net income / diluted EPS (not split-checked)", "financial companies (SIC 6000-6799) have no quality score",
+                      "loss-making companies have no earnings-based valuation and are not ranked (earnings_yield_pct_in_sector is empty)",
+                      "revenue growth is reported growth: acquisitions count (no organic split)"]}
     if save:
         write_json(STATE / "valuation.json", res)
     return res
+
+
+def sector_ey_percentiles(rows):
+    """Earnings-yield rank within each sector among profitable companies only: 0 = most expensive, 1 = cheapest.
+    A loss-making company has no P/E: ranking its negative earnings yield as 'most expensive' would mislabel it."""
+    by_sector, out = {}, {}
+    for s, x in rows.items():
+        if x.get("earnings_yield") is not None and x["earnings_yield"] > 0:
+            by_sector.setdefault(x.get("sector"), []).append(s)
+    for names in by_sector.values():
+        ey = sorted((rows[s]["earnings_yield"], s) for s in names)
+        for rank, (_, s) in enumerate(ey):
+            out[s] = round(rank / max(1, len(ey) - 1), 3)
+    return out
 
 
 def run_all():
