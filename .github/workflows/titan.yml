@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # full history: freshness and 'written by a workflow' evidence come from git log
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"

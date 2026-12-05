@@ -264,12 +264,17 @@ def requirements(c, ev):
     return req
 
 
+def shallow() -> bool:
+    """A shallow clone (CI default) hides history: git-based freshness and authorship evidence would be wrong."""
+    return git("rev-parse", "--is-shallow-repository") == "true"
+
+
 def evidence(c, jobs, health, security=None, perf=None, run=True):
     code_present = all((ROOT / p).exists() for p in c["code"])
     tests = run_tests(c["tests"]) if (run and c["tests"] and code_present) else {}
     job = next((j for j in jobs.get("jobs", []) if j.get("file") == c.get("workflow")), None)
     h = health.get(c.get("health")) if c.get("health") else None
-    outs = {o: last_commit_time(o) for o in c["outputs"]}
+    outs = {o: last_commit_time(o) for o in c["outputs"]} if not shallow() else {}
     ages = [age_days(t) for t in outs.values() if t]
     fresh = None if not c.get("cadence_days") or not ages else min(ages) <= c["cadence_days"]
     by_workflow = [o for o in c["outputs"] if git("log", "-1", "--format=%an", "--", o) == "trading-bot"]
