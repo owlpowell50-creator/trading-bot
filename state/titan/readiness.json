@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T18:37:31Z",
+ "generated": "2026-12-05T18:45:14Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -1804,7 +1804,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -1814,7 +1814,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -1830,7 +1830,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -1854,7 +1854,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1892,7 +1892,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -1902,7 +1902,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -1918,7 +1918,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -1942,7 +1942,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1980,7 +1980,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -1990,7 +1990,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2006,7 +2006,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2030,7 +2030,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2068,7 +2068,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2078,7 +2078,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2094,7 +2094,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2118,7 +2118,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2156,7 +2156,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2166,7 +2166,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2182,7 +2182,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2206,7 +2206,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2244,7 +2244,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2254,7 +2254,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2270,7 +2270,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2294,7 +2294,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2332,7 +2332,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2342,7 +2342,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2358,7 +2358,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2382,7 +2382,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2420,7 +2420,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2430,7 +2430,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2446,7 +2446,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2470,7 +2470,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2508,7 +2508,7 @@
    "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
-     "ran": 37,
+     "ran": 38,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -2518,7 +2518,7 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
+    "last_run": "2026-12-05T18:35 workflow_dispatch success",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2534,7 +2534,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_titan.py: 37 ran, 0 failed, 0 errors"
+     "detail": "tests/test_titan.py: 38 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -2558,7 +2558,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch success); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2709,8 +2709,8 @@
   "UNIT TESTED": 4,
   "DEGRADED": 2
  },
- "jobs_checked": "2026-12-05T18:37:24+00:00",
- "actions_minutes_7d": 1418.1,
+ "jobs_checked": "2026-12-05T18:45:06+00:00",
+ "actions_minutes_7d": 1420.8,
  "health_error": null,
  "ladder": [
   "PROPOSED",

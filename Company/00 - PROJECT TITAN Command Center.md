@@ -64,7 +64,7 @@ tags:
 ## 4. Market regimes
 
 - As of 2026-12-04: trend **sideways / transition**, volatility **high**, rates **stable**, credit **calm**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**, sector stress **FSELX**
-- SPY vs 200-day -0.3%, 20-day vol 26.8% (percentile 98%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), HY spread 3.68, Baa-Treasury spread 1.5463 (2026-11), NFCI -0.407, sector correlation 0.285, breadth 50%
+- SPY vs 200-day -0.3%, 20-day vol 26.8% (percentile 98%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), HY spread 3.68, Baa-Treasury spread 1.5463 (2026-11; Moody's via FRED), NFCI -0.407, sector correlation 0.285, breadth 50%
 - Change points (weekly volatility): 2021-12-09 (10% -> 21%), 2023-04-12 (20% -> 11%)
 - Analogues: 2000-10-31 (SPY next 63 sessions -3.2%), 2000-02-29 (SPY next 63 sessions +4.0%), 2025-03-31 (SPY next 63 sessions +10.7%)
 - Uncertainty: trend is between thresholds: a small move changes the label
@@ -113,7 +113,7 @@ tags:
 ## 8. Production readiness
 
 - ACTIVE 14, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 4 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpi640adud/test_titan_release_demo.py failed: FAILED (failures=1))
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp3jwaic6h/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
@@ -156,7 +156,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 11 workflow runs with identical stage verdicts: False; 11 review rounds with identical statuses: True
+- research reproducibility: before no journal of research runs to compare; after 12 workflow runs with identical stage verdicts: False; 12 review rounds with identical statuses: True
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related
