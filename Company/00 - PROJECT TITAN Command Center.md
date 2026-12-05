@@ -110,8 +110,8 @@ tags:
 
 ## 8. Production readiness
 
-- ACTIVE 7, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 13, PROPOSED 1, UNIT TESTED 1 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp_7tn22u4/test_titan_release_demo.py failed: FAILED (failures=1))
+- ACTIVE 7, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 13, PRODUCTION READY FOR AUTHORIZED SCOPE 4, PROPOSED 1, UNIT TESTED 1 (see [[00 - Financial Brain Production Readiness]])
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp_btpxxou/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
@@ -154,7 +154,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 5 workflow runs with identical stage verdicts: True; 5 review rounds with identical statuses: True
+- research reproducibility: before no journal of research runs to compare; after 6 workflow runs with identical stage verdicts: True; 6 review rounds with identical statuses: True
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related

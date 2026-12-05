@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:13:07Z",
+ "generated": "2026-12-05T16:17:12Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -76,7 +76,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 1.0 days old; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 1.01 days old; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
     },
     {
      "n": 7,
@@ -916,7 +916,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.05 days old; written by a workflow run (state/learn/technical_signals.jsonl)"
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/learn/technical_signals.jsonl)"
     },
     {
      "n": 7,
@@ -1533,7 +1533,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; outputs newest 1.0 days old; written by a workflow run (data/history.csv)"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; outputs newest 1.01 days old; written by a workflow run (data/history.csv)"
     },
     {
      "n": 7,
@@ -1620,7 +1620,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; outputs newest 0.69 days old; written by a workflow run (state/macro.json)"
+     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; outputs newest 0.7 days old; written by a workflow run (state/macro.json)"
     },
     {
      "n": 7,
@@ -1826,8 +1826,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -1845,7 +1845,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -1916,8 +1916,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -1935,7 +1935,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2006,8 +2006,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2025,7 +2025,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2096,8 +2096,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2115,7 +2115,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2186,8 +2186,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2205,7 +2205,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2276,8 +2276,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2295,7 +2295,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2366,8 +2366,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2385,7 +2385,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2456,8 +2456,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2475,7 +2475,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2546,8 +2546,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
-   "why": "all release requirements met for scope: research (no orders)",
+   "status": "INTEGRATION TESTED",
+   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
    "tests": {
     "tests/test_titan.py": {
      "ran": 31,
@@ -2565,7 +2565,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:09:50Z"
+    "state/titan/readiness.json": "2026-12-05T16:13:35Z"
    },
    "requirements": [
     {
@@ -2738,16 +2738,16 @@
   }
  ],
  "counts": {
-  "INTEGRATION TESTED": 4,
-  "PRODUCTION READY FOR AUTHORIZED SCOPE": 13,
+  "INTEGRATION TESTED": 13,
+  "PRODUCTION READY FOR AUTHORIZED SCOPE": 4,
   "ACTIVE": 7,
   "IMPLEMENTED BUT UNTESTED": 1,
   "UNIT TESTED": 1,
   "PROPOSED": 1,
   "DEGRADED": 2
  },
- "jobs_checked": "2026-12-05T16:12:59+00:00",
- "actions_minutes_7d": 1387.3,
+ "jobs_checked": "2026-12-05T16:17:04+00:00",
+ "actions_minutes_7d": 1388.7,
  "health_error": null,
  "ladder": [
   "PROPOSED",
