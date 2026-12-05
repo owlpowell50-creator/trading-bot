@@ -19,6 +19,8 @@ Accounting conventions (deterministic; amounts in US dollars, floats rounded onl
                     a delisting keeps the position, valued at its last price (or zero when worthless), never dropped
   cash-only         an account marked cash-only may not go below zero cash; that is an error, not a margin loan
   valuation         marks (price, time, source) are VALUATION records; NAV = cash + sum(shares x mark)
+  correction        a wrong record is never edited or deleted: a VOID record names it (ref) with the reason, and the
+                    books skip the voided record from then on; both stay in the log
 A performance figure is given only when the ledger reconciles; otherwise it is WITHHELD with the reasons.
 """
 from __future__ import annotations
@@ -34,7 +36,7 @@ from ..data import ROOT
 
 DIR = ROOT / "state" / "reality"
 TYPES = {"DEPOSIT", "WITHDRAWAL", "FILL", "FEE", "DIVIDEND", "INTEREST", "FINANCING", "SPLIT", "STOCK_DIVIDEND",
-         "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING", "VALUATION", "ORDER"}
+         "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING", "VALUATION", "ORDER", "VOID"}
 CA_TYPES = {"SPLIT", "STOCK_DIVIDEND", "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING"}
 QTY_TOL, CASH_TOL = 1e-6, 0.01
 DEFAULT_POLICY = {"cash_only": False, "cost_basis": "average", "dividends": "cash on the pay date",
@@ -99,7 +101,7 @@ class Ledger:
         return Book(self.policy).apply_all(self.transactions(upto))
 
 
-_ORDER = {"DEPOSIT": 0, "SPLIT": 1, "STOCK_DIVIDEND": 1, "TICKER_CHANGE": 1, "MERGER_CASH": 2, "MERGER_STOCK": 2,
+_ORDER = {"VOID": -1, "DEPOSIT": 0, "SPLIT": 1, "STOCK_DIVIDEND": 1, "TICKER_CHANGE": 1, "MERGER_CASH": 2, "MERGER_STOCK": 2,
           "SPINOFF": 2, "DELISTING": 2, "DIVIDEND": 3, "FILL": 4, "FEE": 5, "INTEREST": 5, "FINANCING": 5,
           "WITHDRAWAL": 6, "VALUATION": 9, "ORDER": 9}
 
@@ -115,6 +117,8 @@ def _validate(t: dict) -> None:
             raise LedgerError(f"invalid fill: side {t.get('side')}, qty {t.get('qty')}, price {t.get('price')}")
     if t["type"] in ("SPLIT", "STOCK_DIVIDEND", "MERGER_STOCK", "SPINOFF") and not float((t.get("ca") or {}).get("ratio") or 0) > 0:
         raise LedgerError(f"{t['type']} needs a positive ratio")
+    if t["type"] == "VOID" and not (t.get("ref") and t.get("reason")):
+        raise LedgerError("a VOID names the record it corrects (ref) and why")
 
 
 class Book:
@@ -143,7 +147,11 @@ class Book:
 
     # ------------------------------------------------------------------------------------------------ apply
     def apply_all(self, txs: list[dict]) -> "Book":
+        voided = {t["ref"] for t in txs if t["type"] == "VOID"}
+        self.voided = sorted(voided)
         for t in txs:
+            if t["type"] == "VOID" or t.get("id") in voided:
+                continue
             self.apply(t)
         return self
 
@@ -189,6 +197,9 @@ class Book:
 
     def _order(self, t):
         pass                                             # order events are kept for the audit trail only
+
+    def _void(self, t):
+        pass                                             # handled in apply_all: the named record is skipped
 
     def _valuation(self, t):
         self.valuations.append(t)
@@ -407,7 +418,10 @@ class Book:
 def independent_cash(txs: list[dict]) -> float:
     """Cash recomputed by a separate, simple path (sum of signed cash effects), to cross-check Book.cash."""
     c, seen = 0.0, set()
+    voided = {t["ref"] for t in txs if t["type"] == "VOID"}
     for t in txs:
+        if t.get("id") in voided:
+            continue
         k = t["type"]
         key = t.get("broker_fill_id") or t.get("source_id") or t.get("id")
         if k == "FILL":

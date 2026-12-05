@@ -1,0 +1,268 @@
+{
+ "A": {
+  "label": "HISTORICAL DEMONSTRATION: a decision dated 2025-09-30, frozen by FB63 before its outcome was downloaded; prices from claude-3's committed case files (read-only), not stored again here",
+  "source": {
+   "ref": "origin/claude-3/fb63",
+   "case": "FB63-CASE-1"
+  },
+  "decision": {
+   "decision_timestamp": "2025-09-30T20:30:00+00:00",
+   "final_engine_decision": "NO TRADE",
+   "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   }
+  },
+  "checks": [
+   {
+    "check": "decision file matches the hash committed before the outcome was fetched",
+    "ok": true,
+    "detail": "sha256 d45e1d9209aa... vs d45e1d9209aa..."
+   },
+   {
+    "check": "every one of the 400 SEC filings in the evidence was public before the decision (REALITY 55 rules)",
+    "ok": true,
+    "detail": "violations: []"
+   },
+   {
+    "check": "no price in the evidence is dated after the decision day",
+    "ok": true,
+    "detail": "900 daily bars, last 2025-09-30"
+   },
+   {
+    "check": "no news item in the evidence was published after the decision",
+    "ok": true,
+    "detail": "0 items, 0 late"
+   },
+   {
+    "check": "two independent point-in-time filters agree on the 492 SEC values known at the decision (FB63: first filed before the decision DAY; REALITY: acceptance time + conservative rules)",
+    "ok": true,
+    "detail": "only in FB63's snapshot: 0; only in REALITY's: 0 []"
+   },
+   {
+    "check": "the ledger of the counterfactual trade reconciles with an independent cash computation",
+    "ok": true,
+    "detail": "RECONCILED"
+   }
+  ],
+  "counterfactual_trade": {
+   "entry": {
+    "date": "2025-10-01",
+    "price": 36.027442040135234,
+    "qty": 92.0,
+    "reference_price_at_decision": 36.0,
+    "level": 2
+   },
+   "exit": {
+    "date": "2025-11-07",
+    "price": 29.64407,
+    "why": "stop gapped: filled at the open"
+   },
+   "pnl": -587.3613176924416,
+   "return_on_position": -0.17718082879778252,
+   "spy_same_period": 0.011761672270983903,
+   "corporate_actions": {
+    "splits": 0,
+    "dividends": 0,
+    "applied": "none existed in the holding period"
+   },
+   "reconciliation": "RECONCILED",
+   "ledger_transactions": 3,
+   "idealized_pnl": -496.79999999999984,
+   "idealized_rule": "in at the decision-time reference price, out exactly at the stop or the horizon close, no costs"
+  },
+  "evaluation": {
+   "checkpoint_63_sessions": {
+    "date": "2025-12-30",
+    "stock": -0.6027207107162688,
+    "spy": 0.03594859178057819,
+    "difference": -0.638669302496847,
+    "rule": "tools/fb46/cio.py: a NO TRADE is 'costly' if the stock beats SPY by more than 10 points",
+    "verdict": "not costly"
+   }
+  },
+  "steps": [
+   "Of the values known then, 0 were revised later (for these twelve items)",
+   "Decision frozen by FB63 at 2025-09-30T20:30:00Z: NO TRADE on NUSCALE POWER Corp (SMR, CIK 1822966); why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "Counterfactual order (recorded by FB63, NOT placed): buy 92 SMR at the open of the next session, stop 30.6, hold to 2026-09-30; simulated at level 2 on daily bars (spread, slippage, fees; the stop fills at the open when it gaps)"
+  ],
+  "status": "VALIDATED WITH HISTORICAL DATA"
+ },
+ "B": {
+  "label": "REAL PAPER TRADES replayed on real 5-minute bars (Alpaca IEX for the replay, SIP for execution); prices not stored",
+  "summary": {
+   "decisions_in_journal": 23,
+   "duplicates_in_journal": [
+    "SK-2026-12-03-V-0950 duplicates DT-2026-12-03-skill-pack-V-1450",
+    "DT-2026-12-04-skill-pack-COST-1515 duplicates SK-2026-12-04-COST-1015"
+   ],
+   "decisions": 21,
+   "replayed_same_as_original": 5,
+   "same_side_stop_target": 12,
+   "leaks": 0,
+   "execution_compared_on": [
+    "DT-2026-11-30-orb-pair-SPY-1515",
+    "DT-2026-11-30-orb-pair-QQQ-1515",
+    "DT-2026-12-03-skill-pack-V-1450",
+    "DT-2026-12-03-orb-pair-QQQ-1500",
+    "SK-2026-12-04-COST-1015",
+    "DT-2026-12-04-orb-pair-QQQ-1450",
+    "DT-2026-12-04-orb-pair-SPY-1450"
+   ],
+   "compared_trades": 7,
+   "on_compared_trades": {
+    "idealized": 146.57,
+    "realistic": -57.55,
+    "actual": 58.21
+   },
+   "ambiguous_bars": 0,
+   "actual_total": -1700.87,
+   "with_actual": 21,
+   "counterfactual_totals_vs_actual": {
+    "CF1 half size": -850.43,
+    "CF2 stay in cash": 0.0,
+    "CF3 original $500 risk rule": -1700.87,
+    "CF4 catalyst restriction": -2550.08,
+    "CF5 liquidity filter": -1700.87,
+    "CF6 current rule": 400.38
+   },
+   "counterfactual_unknowns": {
+    "CF1 half size": 0,
+    "CF2 stay in cash": 0,
+    "CF3 original $500 risk rule": 0,
+    "CF4 catalyst restriction": 9,
+    "CF5 liquidity filter": 9,
+    "CF6 current rule": 0
+   },
+   "status": "INCONCLUSIVE: in-sample, 2-3 weeks of trades; the 20-day trend filter in today's rule was adopted on 27 Nov AFTER the 17-25 Nov trades, so CF6 cannot validate it; any of these is a hypothesis to pre-register and test on new days"
+  },
+  "walkthrough": {
+   "decision": "SK-2026-12-04-COST-1015",
+   "signal": {
+    "side": "buy",
+    "ref": 1113.6,
+    "stop": 1109.05,
+    "target": 1122.7,
+    "at_bar": "10:10"
+   },
+   "same_as_original": {
+    "same": true,
+    "differences": []
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 8
+   },
+   "idealized": {
+    "entry": 1113.6,
+    "exit": 1109.05,
+    "exit_why": "stop",
+    "pnl": -400.399999999996
+   },
+   "simulated": {
+    "filled": true,
+    "entry": 1113.4723816928536,
+    "entry_at": "2026-12-04T15:15:00Z",
+    "exit": 1108.82819,
+    "exit_why": "stop",
+    "ambiguous": false,
+    "qty": 88.0,
+    "fees": 2.727245284016,
+    "pnl": -411.4161142551337,
+    "level": 3
+   },
+   "actual_at_the_broker": {
+    "entry": 1113.8,
+    "exit": 1108.45,
+    "pnl": -470.8,
+    "exit_time": "2026-12-04T16:52:07.28319Z"
+   },
+   "counterfactuals": {
+    "CF1 half size": {
+     "pnl": -205.70805712756686,
+     "note": "linear in size at this order size"
+    },
+    "CF2 stay in cash": {
+     "pnl": 0.0
+    },
+    "CF3 original $500 risk rule": {
+     "pnl": -411.4161142551337,
+     "note": "the trade already respected the $500 cap"
+    },
+    "CF4 catalyst restriction": {
+     "pnl": 0.0,
+     "skipped": true,
+     "catalysts": [
+      "Employment Situation"
+     ]
+    },
+    "CF5 liquidity filter": {
+     "pnl": -411.4161142551337,
+     "skipped": false,
+     "signal_bar_volume": 26392.0,
+     "order_share_of_volume": 0.0033343437405274324
+    },
+    "CF6 current rule": {
+     "pnl": -411.4161142551337,
+     "skipped": false,
+     "why": null
+    }
+   }
+  },
+  "bars_sha256": 64,
+  "status": "VALIDATED WITH HISTORICAL DATA"
+ },
+ "C": {
+  "label": "LABELLED FAILURES: simulated in temporary ledgers, plus two real incidents",
+  "simulated": [
+   {
+    "failure": "SIMULATED: the job crashed mid-write and re-sent the same order",
+    "detected": "torn line moved aside (ledger.jsonl.torn.1)",
+    "contained": "one fill, 10 shares (not 20): the order's client id and the fill id make the re-run harmless",
+    "ledger_intact": true
+   },
+   {
+    "failure": "SIMULATED: the same 2-for-1 split arrived from two feeds under different ids",
+    "detected": "corporate action split-A applied twice",
+    "contained": "applied once (20 shares); reconciliation RECONCILIATION FAILED: performance claims withheld",
+    "recovered": "a VOID record names the copy; the books now show 20 shares and no error (none); both records stay in the log",
+    "ledger_intact": true
+   },
+   {
+    "failure": "SIMULATED: the broker data feeding the accounting is a month old",
+    "detected": "broker data is 34 days old",
+    "contained": "status BLOCKED: no claim of live reconciliation is made"
+   },
+   {
+    "failure": "SIMULATED: code tried to put a new strategy on paper without the owner",
+    "detected": "refused, request REQ-0001 recorded",
+    "contained": "nothing changed; the request waits for the owner's written grant",
+    "ledger_intact": true
+   },
+   {
+    "failure": "SIMULATED: the broker's cash is 1.55 below the ledger",
+    "detected": "cash matches the broker: ledger 100.00, broker 98.45, difference -1.55",
+    "contained": "WITHHELD: no return figure is published"
+   }
+  ],
+  "real": [
+   {
+    "incident": "REAL, 5 Dec 2026 16:01 UTC: the long-term ledger built from the bots' fill records did not reconcile (cash -1.55; day trader -17.77)",
+    "contained": "performance WITHHELD by the ledger",
+    "recovered": "the broker's own activity history showed 3 and 19 REG/CAT fee activities; both ledgers reconcile to the cent"
+   },
+   {
+    "incident": "REAL, 5 Dec 2026 16:01 UTC: the first broker fetch saved fee descriptions that end with the paper accounts' identifiers",
+    "contained": "removed from the files 5 minutes later; broker text is scrubbed before it is stored; the workflow and the tests now fail if an account-number-shaped token appears",
+    "remaining": "the identifiers stay in one commit's history (the owner decides on a purge)"
+   }
+  ],
+  "status": "TESTED WITH SYNTHETIC DATA"
+ },
+ "built": "2026-12-05T16:34:31Z"
+}

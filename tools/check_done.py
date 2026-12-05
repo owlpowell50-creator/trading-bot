@@ -558,6 +558,37 @@ def check_news(r: Report):
 CODE_DIRS = ["bot", "tools", "tests", "evolution", "run.py"]
 
 
+def check_reality(r: Report):
+    """PROJECT REALITY (bot/reality): never trades, read-only broker, no account numbers, chains intact, limits and services."""
+    r.head("reality")
+    rp = ROOT / "bot" / "reality"
+    if not rp.exists():
+        r.warn("bot/reality not present"); return
+    code = "\n".join(f.read_text() for f in rp.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "halt.json", "off_switch.json",
+                          "robinhood") if w in code.lower() or w in code]
+    r.ok(not banned, "Never trades: no order placement, order endpoint, halt or off-switch file, or personal-brokerage code in bot/reality"
+         + (f" (found: {', '.join(banned)})" if banned else ""))
+    from bot.reality import approvals as AP
+    from bot.reality import audit as RA
+    hits = RA.scan_for_account_numbers()
+    r.ok(not hits, "No account-number-shaped token in the REALITY outputs" + (f" ({hits[0]})" if hits else ""))
+    from bot.learn.core import Log
+    logs = sorted((ROOT / "state" / "reality").glob("*.jsonl"))
+    bad = [p.name for p in logs if not Log(p).verify()[0]]
+    r.ok(not bad, f"{len(logs)} REALITY logs (ledgers, approvals, replays, owner journal): hash chains intact" + (f" (broken: {', '.join(bad)})" if bad else ""))
+    lim = AP.check_limits()
+    r.ok(lim["ok"], "Kill-switch limits as approved (state/reality/approved_limits.json)"
+         + (f" (raised without a grant: {lim.get('raised_without_approval') or lim.get('why')})" if not lim["ok"] else ""))
+    svc = AP.check_services()
+    r.ok(svc["ok"], f"Every host the code reaches is approved ({svc.get('hosts_seen')} hosts)"
+         + (f" (new: {[h['host'] for h in svc.get('new_hosts', [])]}, scheduled inference: {svc.get('scheduled_inference')})" if not svc["ok"] else ""))
+    for n in ("00 - PROJECT REALITY Command Center.md", "00 - Financial Brain Investment Control Center.md"):
+        r.ok((ROOT / "Company" / n).exists(), f"{n} exists", "run: python -m bot.reality notes")
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_reality.json"
+    r.ok(cp.exists() and json.loads(cp.read_text()).get("starting_state"), "REALITY checkpoint with its frozen starting state")
+
+
 def check_tests(r: Report):
     r.head("tests")
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
@@ -586,7 +617,7 @@ def check_tests(r: Report):
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
-          "tests": check_tests}
+          "reality": check_reality, "tests": check_tests}
 
 
 def main(argv):

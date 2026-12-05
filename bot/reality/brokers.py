@@ -21,7 +21,7 @@ import urllib.request
 
 PAPER = "https://paper-api.alpaca.markets"
 DATA = "https://data.alpaca.markets"
-ALLOWED = {PAPER: ("/v2/account", "/v2/positions", "/v2/orders", "/v2/calendar", "/v2/clock", "/v2/assets"),
+ALLOWED = {PAPER: ("/v2/account", "/v2/positions", "/v2/calendar", "/v2/clock", "/v2/assets"),
            DATA: ("/v2/stocks/", "/v1/corporate-actions", "/v1beta1/corporate-actions")}
 KEYS = {"long-term": ("APCA_API_KEY_ID", "APCA_API_SECRET_KEY"), "day-trader": ("APCA_DT_KEY_ID", "APCA_DT_SECRET_KEY")}
 ACCOUNT_FIELDS = ("status", "currency", "cash", "equity", "last_equity", "portfolio_value", "long_market_value",

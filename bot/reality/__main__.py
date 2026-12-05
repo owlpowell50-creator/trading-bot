@@ -18,6 +18,11 @@ from . import audit as A
 from . import books as B
 
 
+def datetime_now() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _print_accounting(res: dict) -> None:
     for acct, r in res.items():
         if r.get("status") == "BLOCKED":
@@ -188,6 +193,17 @@ def main(argv=None) -> int:
         F._write("replay_day_trades.json", res)
         print("new replay records:", R.record(res))
         print(json.dumps(res["summary"], indent=1, default=str))
+        return 0
+    if c == "demos":
+        from . import demos as D
+        from .fetch import _write
+        pit_smr = B.ROOT / "state" / "reality" / "pit" / "CIK0001822966.json"
+        recs = json.loads(pit_smr.read_text(encoding="utf-8"))["records"] if pit_smr.exists() else None
+        res = {"A": D.demo_a(pit_records=recs), "B": D.demo_b(), "C": D.demo_c(), "built": datetime_now()}
+        _write("demos.json", res)
+        for k, v in res.items():
+            if isinstance(v, dict):
+                print(k, v.get("status"), v.get("label", "")[:100])
         return 0
     if c == "catalysts":
         from . import events as E

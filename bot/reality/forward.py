@@ -332,3 +332,14 @@ def _uptime(root: Path) -> str:
         return "unknown"
     ok = sum(1 for j in jobs if j.get("status") == "HEALTHY")
     return f"{ok}/{len(jobs)} workflows healthy at {h.get('built')}"
+
+
+def start_experiment(name: str, strategies: list[str], by: str) -> dict:
+    """The only entry point for a forward paper experiment. It refuses unless the owner's START_FORWARD_EXPERIMENT
+    grant names this experiment, and the readiness checklist is fully met. PROJECT REALITY does not call it."""
+    from . import approvals as AP
+    r = readiness()
+    if not r["ready"]:
+        raise PermissionError(f"not ready: {r['verdict']}")
+    g = AP.require("START_FORWARD_EXPERIMENT", {"experiment": name}, what=f"start {name} with {strategies}", by=by)
+    return {"experiment": name, "strategies": strategies, "grant": g["id"], "note": "authorized; running it is the owner's next step"}
