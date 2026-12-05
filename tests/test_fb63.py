@@ -297,4 +297,10 @@ class Reproduce(unittest.TestCase):
         self.assertAlmostEqual(s["performance"]["stock_position"]["pnl"], cf["pnl"], places=2)
         self.assertAlmostEqual(s["performance"]["spy_position"]["total_return"], exp["spy"]["total_return"], places=6)
         self.assertEqual(s["account"]["end"], exp["account_end"])
-        self.assertEqual(a["counts"], exp["audit_counts"])
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=HERE, capture_output=True, text=True).stdout.strip() == "true"
+        if shallow:          # CI checks out one commit: the seal stage needs the full history, so compare every other stage
+            seal = "Historical decision timestamp and outcome seal"
+            self.assertEqual(sorted((x["stage"], x["result"]) for x in a["stages"] if x["stage"] != seal),
+                             sorted((x["stage"], x["result"]) for x in C.read_json(C.RES / "audit.json")["stages"] if x["stage"] != seal))
+        else:
+            self.assertEqual(a["counts"], exp["audit_counts"])
