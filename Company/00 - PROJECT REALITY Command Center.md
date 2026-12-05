@@ -11,7 +11,7 @@ tags:
 
 # 00 - PROJECT REALITY Command Center
 
-**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 17:34 UTC
+**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 17:41 UTC
 
 > [!info] What this page is
 > The verified state of PROJECT REALITY: what existed before, what was built, how it was tested and what is still
@@ -40,10 +40,10 @@ These are never used interchangeably:
 | 57 | Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | calendar {'historical': 1560, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused | 7 | python -m bot.reality events (GitHub); catalysts |
 | 57b | Treasury auction calendar | MISSING | **BLOCKED** | needs a new external service (TreasuryDirect): owner approval REQ-0001 pending | — | — |
 | 58 | Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused) | IMPLEMENTED | **VALIDATED WITH HISTORICAL DATA** | 21 real day trades simulated on real 5-minute bars; on 7 with recorded plans: idealized 146.57, simulated -57.55, actual 58.21 | 8, 9, 10, 11, 12, 20 | python -m bot.reality replay (GitHub) |
-| 59 | Append-only ledger, corporate actions, reconciliation that withholds performance, attribution | IMPLEMENTED | **VALIDATED WITH HISTORICAL DATA** | long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:44:16Z); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green) | 2, 3, 12, 13, 14, 15, 16, 22, 23 | python -m bot.reality verify-accounting / review-portfolio |
+| 59 | Append-only ledger, corporate actions, reconciliation that withholds performance, attribution | IMPLEMENTED | **VALIDATED WITH HISTORICAL DATA** | long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:44:16Z); daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green) | 2, 3, 12, 13, 14, 15, 16, 22, 23 | python -m bot.reality verify-accounting / review-portfolio |
 | 60 | Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | 21 distinct trades, 0 leaks; today's rule repeats side/stop/target for 12; counterfactuals INCONCLUSIVE (in-sample) | 17, 18 | replay-decision ID |
 | 61 | Investment Control Center, approvals registry enforced in code, owner journal, ten commands | NOT STARTED | **TESTED WITH SYNTHETIC DATA** | approvals log intact True: 2 requests, 0 grants; promotion refused without a grant in bot/strategy_config.py; limit/service/inference checks | 19, 24 | see the Control Center's Commands |
-| 62 | Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet) | 21 | audit-strategy NAME; review-performance |
+| 62 | Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 0, resolved: 0 (ingested from the day trader's no-trade decisions by the daily run) | 21 | audit-strategy NAME; review-performance |
 
 ## Before and after (Phase 15)
 

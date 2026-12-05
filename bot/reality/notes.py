@@ -168,6 +168,15 @@ def current_state() -> dict:
     lt = (acc.get("accounts") or {}).get("long-term (broker history)") or {}
     dt = (acc.get("accounts") or {}).get("day-trader (broker history)") or {}
     nv_valid = sum(1 for c in nv.get("checks", []) if c["actual_validation"].startswith("matches"))
+    navl = (_j(S / "nav_long-term.json", {}) or {})
+    nav_txt = ""
+    if navl.get("broker_view", {}).get("cumulative") is not None:
+        b, e, sp = navl["broker_view"], navl["economic_view"], navl["spy_same_days"]
+        nav_txt = (f"; daily NAV rebuilt from the ledger ({b['days']} sessions to {b['last'][0][:10]}): long-term {b['cumulative']:+.2%} broker view, "
+                   f"{e['cumulative']:+.2%} economic, SPY {sp['cumulative']:+.2%} (time-weighted)")
+    preds = F.shadow_summary() if (S / "predictions.jsonl").exists() else {"by_strategy": {}}
+    shadow_txt = (f"; shadow-trial predictions recorded: {sum(v['predictions'] for v in preds['by_strategy'].values())}, resolved: "
+                  f"{sum(v['resolved'] for v in preds['by_strategy'].values())} (ingested from the day trader's no-trade decisions by the daily run)")
     units = {
         "55": {"title": "Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks",
                              "status": "VALIDATED WITH HISTORICAL DATA",
@@ -197,7 +206,7 @@ def current_state() -> dict:
         "59": {"title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
                           "status": "VALIDATED WITH HISTORICAL DATA",
                           "evidence": f"long-term {lt.get('reconciliation', {}).get('status')}, day trader {dt.get('reconciliation', {}).get('status')} "
-                                      f"against the broker ({acc.get('checked_at')}); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+                                      f"against the broker ({acc.get('checked_at')}){nav_txt}; scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
                           "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23", "command": "python -m bot.reality verify-accounting | review-portfolio"},
         "60": {"title": "Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals",
                       "status": "VALIDATED WITH HISTORICAL DATA",
@@ -212,7 +221,7 @@ def current_state() -> dict:
         "62": {"title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
                                "status": "VALIDATED WITH HISTORICAL DATA",
                                "evidence": f"evidence levels and scorecard computed from the bots' real records; readiness {rd['verdict']}; "
-                                           "no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet)",
+                                           "PROSPECTIVELY VALIDATED: nothing yet" + shadow_txt,
                                "tests": "21", "command": "audit-strategy NAME; review-performance"},
     }
     meas = {
