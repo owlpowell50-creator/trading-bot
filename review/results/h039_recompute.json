@@ -1,0 +1,504 @@
+{
+ "input": "/tmp/published.npz",
+ "shape": [
+  12,
+  16,
+  2745
+ ],
+ "sessions": 2745,
+ "from": "2016-01-04",
+ "to": "2026-12-02",
+ "summary": {
+  "trades": 135996,
+  "mean_bp_per_trade_net": -2.876,
+  "mean_bp_per_trade_gross": 0.38,
+  "per_pair": {
+   "SPY/QQQ": {
+    "trades": 8034,
+    "net_bp": -2.27,
+    "gross_bp": -0.27,
+    "cost_bp": 2.0
+   },
+   "SPY/IWM": {
+    "trades": 8316,
+    "net_bp": -1.98,
+    "gross_bp": 0.02,
+    "cost_bp": 2.0
+   },
+   "SPY/DIA": {
+    "trades": 8654,
+    "net_bp": -2.56,
+    "gross_bp": -0.56,
+    "cost_bp": 2.0
+   },
+   "QQQ/IWM": {
+    "trades": 8361,
+    "net_bp": -3.77,
+    "gross_bp": -1.77,
+    "cost_bp": 2.0
+   },
+   "QQQ/DIA": {
+    "trades": 8229,
+    "net_bp": -3.68,
+    "gross_bp": -1.68,
+    "cost_bp": 2.0
+   },
+   "IWM/DIA": {
+    "trades": 9008,
+    "net_bp": -1.11,
+    "gross_bp": 0.89,
+    "cost_bp": 2.0
+   },
+   "V/MA": {
+    "trades": 9045,
+    "net_bp": 0.22,
+    "gross_bp": 4.22,
+    "cost_bp": 4.0
+   },
+   "JPM/BAC": {
+    "trades": 8678,
+    "net_bp": -1.72,
+    "gross_bp": 2.28,
+    "cost_bp": 4.0
+   },
+   "AMD/NVDA": {
+    "trades": 7792,
+    "net_bp": -12.93,
+    "gross_bp": -8.93,
+    "cost_bp": 4.0
+   },
+   "WMT/COST": {
+    "trades": 8306,
+    "net_bp": -4.03,
+    "gross_bp": -0.03,
+    "cost_bp": 4.0
+   },
+   "GOOGL/META": {
+    "trades": 8910,
+    "net_bp": -1.39,
+    "gross_bp": 2.61,
+    "cost_bp": 4.0
+   },
+   "QCOM/AVGO": {
+    "trades": 8246,
+    "net_bp": -3.33,
+    "gross_bp": 0.67,
+    "cost_bp": 4.0
+   },
+   "ORCL/CRM": {
+    "trades": 8270,
+    "net_bp": -6.53,
+    "gross_bp": -2.53,
+    "cost_bp": 4.0
+   },
+   "ADBE/CRM": {
+    "trades": 8570,
+    "net_bp": -1.65,
+    "gross_bp": 2.35,
+    "cost_bp": 4.0
+   },
+   "MU/INTC": {
+    "trades": 8768,
+    "net_bp": -1.04,
+    "gross_bp": 2.96,
+    "cost_bp": 4.0
+   },
+   "AAPL/MSFT": {
+    "trades": 8809,
+    "net_bp": 0.2,
+    "gross_bp": 4.2,
+    "cost_bp": 4.0
+   }
+  }
+ },
+ "tracks": {
+  "S1 ETF pairs": {
+   "days": 2493,
+   "from": "2017-01-03",
+   "to": "2026-12-02",
+   "sharpe": -0.684,
+   "cagr": -0.0075,
+   "maxdd": -0.0733,
+   "years": {
+    "2017": -0.0126,
+    "2018": -0.0114,
+    "2019": -0.0042,
+    "2020": -0.0076,
+    "2021": -0.0225,
+    "2022": 0.0107,
+    "2023": -0.0137,
+    "2024": 0.0025,
+    "2025": -0.0111,
+    "2026": -0.0038
+   },
+   "positive_years": 2,
+   "worst_year": -0.0225,
+   "sharpe_double_costs": -1.3212,
+   "trades_per_year": 36.0,
+   "expectancy_bp_per_trade": -2.07,
+   "before_costs": {
+    "sharpe": 0.0838,
+    "cagr": 0.00101,
+    "maxdd": -0.0365,
+    "positive_years": 6
+   },
+   "picks": [
+    {
+     "census": "2016-12-30",
+     "top3": [
+      "SPY/IWM k=1.5 L=20 stop",
+      "SPY/IWM k=1.5 L=60 stop",
+      "SPY/IWM k=1.5 L=20"
+     ]
+    },
+    {
+     "census": "2017-12-29",
+     "top3": [
+      "IWM/DIA k=2.0 L=60",
+      "IWM/DIA k=2.0 L=20",
+      "SPY/IWM k=2.0 L=20"
+     ]
+    },
+    {
+     "census": "2018-12-31",
+     "top3": [
+      "SPY/IWM k=1.5 L=60",
+      "SPY/IWM k=2.0 L=60 stop",
+      "SPY/IWM k=1.5 L=60 stop"
+     ]
+    },
+    {
+     "census": "2019-12-31",
+     "top3": [
+      "SPY/IWM k=1.5 L=60",
+      "SPY/IWM k=2.0 L=20 stop",
+      "SPY/IWM k=2.0 L=20"
+     ]
+    },
+    {
+     "census": "2020-12-31",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "IWM/DIA k=2.0 L=60",
+      "IWM/DIA k=1.5 L=60 stop"
+     ]
+    },
+    {
+     "census": "2021-12-31",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "IWM/DIA k=2.0 L=60",
+      "IWM/DIA k=1.5 L=60 stop"
+     ]
+    },
+    {
+     "census": "2022-12-30",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "IWM/DIA k=2.0 L=60",
+      "QQQ/IWM k=2.0 L=20 stop"
+     ]
+    },
+    {
+     "census": "2023-12-29",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "IWM/DIA k=2.0 L=60",
+      "QQQ/IWM k=2.0 L=20 stop"
+     ]
+    },
+    {
+     "census": "2024-12-31",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "IWM/DIA k=2.0 L=60",
+      "SPY/IWM k=2.0 L=60 stop"
+     ]
+    },
+    {
+     "census": "2025-12-31",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "IWM/DIA k=2.0 L=60",
+      "SPY/IWM k=2.0 L=60 stop"
+     ]
+    }
+   ]
+  },
+  "S2 stock pairs": {
+   "days": 2493,
+   "from": "2017-01-03",
+   "to": "2026-12-02",
+   "sharpe": -0.5262,
+   "cagr": -0.01272,
+   "maxdd": -0.1221,
+   "years": {
+    "2017": -0.0436,
+    "2018": -0.0196,
+    "2019": -0.0108,
+    "2020": 0.0114,
+    "2021": -0.0115,
+    "2022": -0.0049,
+    "2023": 0.0027,
+    "2024": 0.0045,
+    "2025": -0.0398,
+    "2026": -0.0128
+   },
+   "positive_years": 3,
+   "worst_year": -0.0436,
+   "sharpe_double_costs": -1.3817,
+   "trades_per_year": 51.7,
+   "expectancy_bp_per_trade": -2.42,
+   "before_costs": {
+    "sharpe": 1.3764,
+    "cagr": 0.02758,
+    "maxdd": -0.0277,
+    "positive_years": 9
+   },
+   "picks": [
+    {
+     "census": "2016-12-30",
+     "top3": [
+      "GOOGL/META k=1.5 L=20 stop",
+      "GOOGL/META k=1.0 L=60",
+      "GOOGL/META k=1.5 L=20"
+     ]
+    },
+    {
+     "census": "2017-12-29",
+     "top3": [
+      "V/MA k=2.0 L=20",
+      "V/MA k=2.0 L=60 stop",
+      "ORCL/CRM k=1.5 L=20 stop"
+     ]
+    },
+    {
+     "census": "2018-12-31",
+     "top3": [
+      "JPM/BAC k=2.0 L=20",
+      "QCOM/AVGO k=1.5 L=20 stop",
+      "V/MA k=2.0 L=60"
+     ]
+    },
+    {
+     "census": "2019-12-31",
+     "top3": [
+      "JPM/BAC k=2.0 L=20",
+      "V/MA k=2.0 L=60 stop",
+      "V/MA k=2.0 L=60"
+     ]
+    },
+    {
+     "census": "2020-12-31",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=60 stop",
+      "AAPL/MSFT k=1.5 L=60"
+     ]
+    },
+    {
+     "census": "2021-12-31",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=60 stop",
+      "AAPL/MSFT k=1.5 L=20"
+     ]
+    },
+    {
+     "census": "2022-12-30",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=20",
+      "AAPL/MSFT k=1.5 L=60"
+     ]
+    },
+    {
+     "census": "2023-12-29",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=20",
+      "AAPL/MSFT k=1.5 L=60"
+     ]
+    },
+    {
+     "census": "2024-12-31",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20",
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=60"
+     ]
+    },
+    {
+     "census": "2025-12-31",
+     "top3": [
+      "GOOGL/META k=2.0 L=20",
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "GOOGL/META k=1.5 L=60"
+     ]
+    }
+   ]
+  },
+  "S3 all pairs": {
+   "days": 2493,
+   "from": "2017-01-03",
+   "to": "2026-12-02",
+   "sharpe": -0.5421,
+   "cagr": -0.0119,
+   "maxdd": -0.1136,
+   "years": {
+    "2017": -0.0436,
+    "2018": -0.0196,
+    "2019": -0.0108,
+    "2020": 0.0114,
+    "2021": -0.0117,
+    "2022": 0.0032,
+    "2023": 0.0024,
+    "2024": 0.0071,
+    "2025": -0.0364,
+    "2026": -0.0182
+   },
+   "positive_years": 4,
+   "worst_year": -0.0436,
+   "sharpe_double_costs": -1.4227,
+   "trades_per_year": 49.7,
+   "expectancy_bp_per_trade": -2.36,
+   "before_costs": {
+    "sharpe": 1.3764,
+    "cagr": 0.02758,
+    "maxdd": -0.0277,
+    "positive_years": 9
+   },
+   "picks": [
+    {
+     "census": "2016-12-30",
+     "top3": [
+      "GOOGL/META k=1.5 L=20 stop",
+      "GOOGL/META k=1.0 L=60",
+      "GOOGL/META k=1.5 L=20"
+     ]
+    },
+    {
+     "census": "2017-12-29",
+     "top3": [
+      "V/MA k=2.0 L=20",
+      "V/MA k=2.0 L=60 stop",
+      "ORCL/CRM k=1.5 L=20 stop"
+     ]
+    },
+    {
+     "census": "2018-12-31",
+     "top3": [
+      "JPM/BAC k=2.0 L=20",
+      "QCOM/AVGO k=1.5 L=20 stop",
+      "V/MA k=2.0 L=60"
+     ]
+    },
+    {
+     "census": "2019-12-31",
+     "top3": [
+      "JPM/BAC k=2.0 L=20",
+      "V/MA k=2.0 L=60 stop",
+      "V/MA k=2.0 L=60"
+     ]
+    },
+    {
+     "census": "2020-12-31",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=60 stop",
+      "AAPL/MSFT k=1.5 L=60"
+     ]
+    },
+    {
+     "census": "2021-12-31",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=60 stop",
+      "AAPL/MSFT k=1.5 L=20"
+     ]
+    },
+    {
+     "census": "2022-12-30",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "IWM/DIA k=2.0 L=60 stop",
+      "AAPL/MSFT k=1.5 L=20"
+     ]
+    },
+    {
+     "census": "2023-12-29",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "AAPL/MSFT k=1.5 L=20",
+      "IWM/DIA k=2.0 L=60 stop"
+     ]
+    },
+    {
+     "census": "2024-12-31",
+     "top3": [
+      "AAPL/MSFT k=1.5 L=20",
+      "AAPL/MSFT k=1.5 L=20 stop",
+      "IWM/DIA k=2.0 L=60 stop"
+     ]
+    },
+    {
+     "census": "2025-12-31",
+     "top3": [
+      "IWM/DIA k=2.0 L=60 stop",
+      "GOOGL/META k=2.0 L=20",
+      "AAPL/MSFT k=1.5 L=20 stop"
+     ]
+    }
+   ]
+  }
+ },
+ "cells_oos_2017_2026": {
+  "cells": 192,
+  "positive_net": 27,
+  "positive_gross": 110
+ },
+ "best_2016_cell": {
+  "cell": "GOOGL/META k=1.5 L=20 stop",
+  "in_sample_2016": {
+   "days": 252,
+   "from": "2016-01-04",
+   "to": "2016-12-30",
+   "sharpe": 1.9791,
+   "cagr": 0.04762,
+   "maxdd": -0.0111,
+   "years": {
+    "2016": 0.0476
+   },
+   "positive_years": 1,
+   "worst_year": 0.0476
+  },
+  "out_of_sample": {
+   "days": 2493,
+   "from": "2017-01-03",
+   "to": "2026-12-02",
+   "sharpe": -0.3121,
+   "cagr": -0.01543,
+   "maxdd": -0.1599,
+   "positive_years": 2,
+   "worst_year": -0.1211
+  }
+ },
+ "break_even_cost_bp": {
+  "SPY/QQQ": -0.27,
+  "SPY/IWM": 0.02,
+  "SPY/DIA": -0.56,
+  "QQQ/IWM": -1.77,
+  "QQQ/DIA": -1.68,
+  "IWM/DIA": 0.89,
+  "V/MA": 4.22,
+  "JPM/BAC": 2.28,
+  "AMD/NVDA": -8.93,
+  "WMT/COST": -0.03,
+  "GOOGL/META": 2.61,
+  "QCOM/AVGO": 0.67,
+  "ORCL/CRM": -2.53,
+  "ADBE/CRM": 2.35,
+  "MU/INTC": 2.96,
+  "AAPL/MSFT": 4.2
+ }
+}
