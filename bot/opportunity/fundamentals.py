@@ -7,6 +7,11 @@ the period end, the filing date, the form and the XBRL concept it came from. Not
 window, which is labelled as an estimate from the company's fiscal calendar.
 
 Fundamentals move slowly: for day trading they are context and risk flags only, never a short-term price signal.
+
+NOT POINT IN TIME (coordination finding F-004, 5 Dec 2026): the warehouse keeps the LATEST filing's value for each period
+(restatements included) and only six fiscal years, with that latest filing's date. It is right for a scan of today, wrong
+for any past date. metrics() therefore refuses dates more than LIVE_TOLERANCE_DAYS before the newest filing date in the file
+(reported as unavailable, never approximated); a historical replay must use first-filed values (tools/factor_data.py).
 """
 from __future__ import annotations
 
@@ -19,6 +24,7 @@ from ..data import ROOT
 
 SEC_FILE = ROOT / "data" / "sec_fundamentals.jsonl.gz"
 STALE_DAYS = 455                 # latest annual period older than ~15 months = stale
+LIVE_TOLERANCE_DAYS = 10         # how far before the warehouse's build a scan date may be and still count as "today"
 SOURCE = "SEC EDGAR companyfacts and submissions via the sec-data branch (tools/sec_fundamentals.py)"
 
 
@@ -70,6 +76,10 @@ def metrics(rec: dict, as_of: str) -> dict:
     """Fundamental metrics known on `as_of` (ISO date), each with provenance. Missing inputs give None, never a guess."""
     if not rec:
         return {"available": False, "why": "company not in the SEC warehouse (ETFs and some foreign issuers file no 10-K)"}
+    newest = (rec.get("last_filing") or {}).get("date") or (rec.get("last_annual") or {}).get("date")
+    if newest and (date.fromisoformat(newest) - date.fromisoformat(as_of)).days > LIVE_TOLERANCE_DAYS:
+        return {"available": False, "why": f"the SEC warehouse is restated, not point in time (F-004): no fundamentals for {as_of}, "
+                                           f"which is before this company's newest filing ({newest})"}
     g = lambda k: _latest(rec, k, as_of)  # noqa: E731
     rev, ni, oi, gp = g("Revenue"), g("Net income"), g("Operating income"), g("Gross profit")
     ocf, capex, ta, tl = g("Operating cash flow"), g("Capex"), g("Total assets"), g("Total liabilities")

@@ -34,7 +34,7 @@ REGISTRY = {
                       "limitations": "close x volume approximates traded value"},
     "relative_volume": {"formula": "volume(t) / mean(volume[t-n..t-1]) (the n sessions BEFORE t)", "fields": ["volume"], "frequency": DAILY,
                         "lookback": "n+1 bars (20)", "limitations": "for an unfinished session use the intraday version, never a partial daily bar"},
-    "pivots": {"formula": "swing high at bar j if high(j) > every high in j-k..j+k (k=3); swing low likewise; a pivot is known only at bar j+k",
+    "pivots": {"formula": "swing high at bar j if high(j) > every high in j-k..j+k (k=5 for targets); swing low likewise; a pivot is known only at bar j+k",
                "fields": ["high", "low"], "frequency": DAILY, "lookback": "up to 252 bars", "limitations": "support/resistance are zones, not exact prices"},
     "breakout": {"formula": "close(t) > max(high[t-n..t-1])", "fields": ["high", "close"], "frequency": DAILY, "lookback": "n+1 bars (20, 55)",
                  "limitations": "most breakouts fail; volume confirmation is separate"},
@@ -262,7 +262,7 @@ def pivots(h, l, k=3):
     return hi, lo
 
 
-def levels_at(h, l, i, price, k=3, lookback=252):
+def levels_at(h, l, i, price, k=5, lookback=252):
     """Nearest confirmed resistance above `price` and support below it, using bars up to i only (pivots confirmed by
     bar i, so j <= i - k), plus the 252-bar high and low. Returns dict with lists sorted by distance."""
     a = max(0, i - lookback)
