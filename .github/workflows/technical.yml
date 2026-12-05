@@ -1,0 +1,56 @@
+# Financial Brain 45.0: the Technical Market Analyst (bot/technical). Research only: daily and weekly chart analysis,
+# explainable assessments with conditional levels, an append-only signal record, outcome observations and a pre-registered
+# history replay. It never places, changes or cancels an order and never changes a bot's strategy or a risk limit.
+# Uses the day trader's Alpaca DATA keys (market data, assets, corporate actions); raw prices are never committed, only
+# signal records, notes (with a few reference levels) and the replay summary.
+#
+# Slot: 17:10 New York on NYSE days (two cron lines because of daylight saving; `scheduled` acts only between 16:30 and
+# 20:00 New York): evaluate earlier signals, then scan the paper portfolio and the two watchlists on completed bars.
+# GitHub runs schedules only from the default branch, so the slot starts when this file is on main.
+name: Technical analysis
+on:
+  schedule:
+    - cron: "10 21 * * 1-5"    # 17:10 New York in summer (16:10 in winter would be skipped: before the slot)
+    - cron: "10 22 * * 1-5"    # 17:10 New York in winter
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Agent command, e.g. analyze NVDA | scan watchlist:skill-pack | scan portfolio | scan index:sp500 --mode bullish-alignment | evaluate | history"
+        required: true
+        default: "scan portfolio"
+  push:
+    branches: [claude-2/fb45]
+    paths:
+      - "state/technical/request.json"
+      - ".github/workflows/technical.yml"
+permissions:
+  contents: write
+concurrency:
+  group: technical
+  cancel-in-progress: false
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: SEC fundamentals from the warehouse branch (sec-data)
+        run: |
+          git fetch -q --depth=1 origin sec-data && git show FETCH_HEAD:sec_fundamentals.jsonl.gz > data/sec_fundamentals.jsonl.gz
+          ls -la data/sec_fundamentals.jsonl.gz
+      - name: Run the agent
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          ARGS: ${{ github.event.inputs.args }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then python -m bot.technical scheduled
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python -m bot.technical run "$ARGS"
+          else python -m bot.technical batch state/technical/request.json; fi
+      - name: Verify the record and rebuild the dashboard
+        run: python -m bot.technical verify && python -m bot.technical dashboard
+      - name: Save the records and notes
+        run: bash tools/save.sh "Technical analyst $(date -u +%F)" state/learn/technical_signals.jsonl state/technical "Company/Technical" "Company/00 - Technical Analysis Command Center.md"
