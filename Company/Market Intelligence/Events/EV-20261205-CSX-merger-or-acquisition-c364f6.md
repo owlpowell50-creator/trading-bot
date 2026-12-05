@@ -38,7 +38,7 @@ Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd.
 
 ## AFFECTED MARKETS
 
-- [[CSX CORP (CSX)|CSX CORP (CSX)]]: CIK 277948, Nasdaq, sector Industrials (SIC 4011 Railroads, Line-Haul Operating, approximate mapping)
+- CSX CORP (CSX): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -103,4 +103,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 - 2026-12-05T14:49:36+00:00: merged EV-20261205-CSX-holdings-disclosure-71c853 -> EV-20261205-CSX-merger-or-acquisition-c364f6 (event-type rules 2026-12-05c (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CSX CORP (CSX)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

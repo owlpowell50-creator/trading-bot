@@ -38,7 +38,7 @@ M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace. Classif
 
 ## AFFECTED MARKETS
 
-- [[Winklevoss Zcash ETF (WINK)|Winklevoss Zcash ETF (WINK)]]: CIK 2158471, —, sector unknown (no SIC code) (SIC — , approximate mapping)
+- Winklevoss Zcash ETF (WINK): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -101,4 +101,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Winklevoss Zcash ETF (WINK)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

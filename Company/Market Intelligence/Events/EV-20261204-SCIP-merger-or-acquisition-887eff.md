@@ -38,7 +38,7 @@ Chemomab Therapeutics Shareholders Approve Merger with Scipher Medicine. Classif
 
 ## AFFECTED MARKETS
 
-- [[Snowdrift Parent Corp (SCIP)|Snowdrift Parent Corp (SCIP)]]: CIK 2147497, —, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- Snowdrift Parent Corp (SCIP): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -101,4 +101,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Snowdrift Parent Corp (SCIP)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

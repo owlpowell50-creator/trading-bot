@@ -38,7 +38,7 @@ Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **NO ACTI
 
 ## AFFECTED MARKETS
 
-- [[NORFOLK SOUTHERN CORP (NSC)|NORFOLK SOUTHERN CORP (NSC)]]: CIK 702165, NYSE, sector Industrials (SIC 4011 Railroads, Line-Haul Operating, approximate mapping)
+- NORFOLK SOUTHERN CORP (NSC): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -101,4 +101,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NORFOLK SOUTHERN CORP (NSC)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

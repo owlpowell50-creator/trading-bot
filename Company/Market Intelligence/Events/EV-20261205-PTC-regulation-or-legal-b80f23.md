@@ -38,7 +38,7 @@ Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Pr
 
 ## AFFECTED MARKETS
 
-- [[PTC INC. (PTC)|PTC INC. (PTC)]]: CIK 857005, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- PTC INC. (PTC): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -103,4 +103,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: classification BULLISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 - 2026-12-05T14:49:36+00:00: merged EV-20261205-PTC-financing-e48b6a -> EV-20261205-PTC-regulation-or-legal-b80f23 (event-type rules 2026-12-05c (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[PTC INC. (PTC)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

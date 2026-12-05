@@ -38,7 +38,7 @@ Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital.
 
 ## AFFECTED MARKETS
 
-- [[SentinelOne, Inc. (S)|SentinelOne, Inc. (S)]]: CIK 1583708, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- SentinelOne, Inc. (S): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -101,4 +101,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SentinelOne, Inc. (S)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

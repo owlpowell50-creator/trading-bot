@@ -38,7 +38,7 @@ FDA Approves Roche's Gazyva for Systemic Lupus Erythematosus. Classified **NO AC
 
 ## AFFECTED MARKETS
 
-- [[ROPER TECHNOLOGIES INC (ROP)|ROPER TECHNOLOGIES INC (ROP)]]: CIK 882835, Nasdaq, sector unmapped (SIC 3823) (SIC 3823 Industrial Instruments For Measurement, Display, and Control, approximate mapping)
+- ROPER TECHNOLOGIES INC (ROP): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -101,4 +101,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification BULLISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ROPER TECHNOLOGIES INC (ROP)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

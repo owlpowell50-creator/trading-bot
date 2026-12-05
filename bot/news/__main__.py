@@ -172,10 +172,13 @@ def _wants_analysis(e, ctx) -> bool:
 def retype(ctx) -> list[str]:
     ev = ST.events()
     protected = {p.stem for p in N.EVENTS_DIR.glob("*.md")} | {r["data"].get("event_id") for r in MEM.log().load() if r["kind"] == "assessment"}
-    n0 = len(ev)
-    redo = A.reclassify(ev, S.iso(ctx.now), protected)
+    now = S.iso(ctx.now)
+    redo = A.reclassify(ev, now, protected)
     ST.save_events(ev)
-    print(f"retype: {len(redo)} stored events re-typed under event-type rules {K.RULES}; {n0 - len(ev)} merged into an earlier event with the same identity")
+    merged = sum(1 for e in ev.values() for v in e.get("versions", []) if v["field"] == "merged" and v["at"] == now)
+    split = sum(1 for e in ev.values() for v in e.get("versions", []) if v["field"] == "split" and v["at"] == now and str(v["was"]).startswith("EV-"))
+    print(f"retype: {len(redo)} stored events re-typed under event-type rules {K.RULES}; {split} split out as separate stories, "
+          f"{merged} merged into an earlier event with the same identity")
     return redo
 
 

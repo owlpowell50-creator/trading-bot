@@ -44,6 +44,7 @@ def safe(name: str) -> str:
 
 
 def company_note(c: dict) -> str:
+    """Note name from the SEC's legal name (other agents link these names: do not change the scheme)."""
     return safe(f"{c['name']} ({c['ticker']})") if c.get("ticker") else safe(f"{c.get('name') or 'CIK'} (CIK {c.get('cik')})")
 
 
@@ -123,6 +124,10 @@ def event_note(ev: dict) -> None:
         or ["- No mechanism mapped for this event type."]
     L += ["", "## AFFECTED MARKETS", ""]
     for c in comps:
+        if not c.get("in_headline", True):
+            L.append(f"- {c['name']} ({c['ticker']}): tagged by the provider, but the headline does not name this company "
+                     "(the symbol may belong to a different company abroad), so it is not used")
+            continue
         L.append(f"- {link(company_note(c), c['name'] + ' (' + c['ticker'] + ')')}: CIK {c.get('cik')}, {c.get('exchange') or '—'}, "
                  f"sector {c.get('sector', '—')} (SIC {c.get('sic') or '—'} {c.get('sic_description') or ''}, approximate mapping)")
     L += [f"- Instruments: {', '.join(a.get('instruments') or []) or '—'}", f"- Countries: {', '.join(ev.get('countries') or []) or '—'}", ""]
@@ -202,7 +207,7 @@ def event_note(ev: dict) -> None:
     if ev.get("versions"):
         L += ["## Revisions", ""] + [f"- {v['at']}: {v['field']} {v.get('was')} -> {v.get('now')} ({v['reason']})" for v in ev["versions"][-8:]] + [""]
     L += ["Related: " + " · ".join([link("00 - Daily Market Intelligence"), link("Upcoming Catalysts"), link("Forecast Evaluation")]
-                                   + [link(company_note(c)) for c in comps]), ""]
+                                   + [link(company_note(c)) for c in comps if c.get("in_headline", True)]), ""]
     _write(EVENTS_DIR / f"{ev['id']}.md", L)
 
 
@@ -212,7 +217,8 @@ def company_notes(ev_all: dict) -> int:
         if e.get("materiality") not in ("HIGH", "MEDIUM") and not (EVENTS_DIR / f"{e['id']}.md").exists():
             continue
         for c in (e.get("analysis") or {}).get("companies") or []:
-            by.setdefault(company_note(c), (c, []))[1].append(e)
+            if c.get("in_headline", True):                 # a provider tag for a company the headline does not name is not its news
+                by.setdefault(company_note(c), (c, []))[1].append(e)
     for name, (c, evs) in by.items():
         L = _front("company-identity", {"ticker": c.get("ticker"), "cik": c.get("cik"), "exchange": c.get("exchange"),
                                         "sic": c.get("sic"), "sector": c.get("sector")}, cats=('"[[Companies]]"',))
@@ -229,6 +235,9 @@ def company_notes(ev_all: dict) -> int:
         L += ["", "Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the "
               "provider's tags and checked against it, never guessed from text.", ""]
         _write(COMP_DIR / f"{name}.md", L)
+    for p in COMP_DIR.glob("*.md"):            # generated notes only: one that no event refers to any more is removed
+        if p.stem not in by:
+            p.unlink()
     return len(by)
 
 

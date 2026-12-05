@@ -38,7 +38,7 @@ Prairie Island Indian Community Files Lawsuit Against PFAS Manufacturers. Classi
 
 ## AFFECTED MARKETS
 
-- [[DuPont de Nemours, Inc. (DD)|DuPont de Nemours, Inc. (DD)]]: CIK 1666700, NYSE, sector Materials (SIC 2821 Plastic Materials, Synth Resins & Nonvulcan Elastomers, approximate mapping)
+- DuPont de Nemours, Inc. (DD): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -103,4 +103,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:49:36+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:49:36+00:00)
 - 2026-12-05T14:49:36+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DuPont de Nemours, Inc. (DD)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

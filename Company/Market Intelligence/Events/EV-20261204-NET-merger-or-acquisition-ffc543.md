@@ -38,7 +38,7 @@ Peel Hunt Upgrades Netcall plc to Buy. Classified **NO ACTION**: materiality LOW
 
 ## AFFECTED MARKETS
 
-- [[Cloudflare, Inc. (NET)|Cloudflare, Inc. (NET)]]: CIK 1477333, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- Cloudflare, Inc. (NET): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
 - Instruments: —
 - Countries: —
 
@@ -101,4 +101,4 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification BULLISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Cloudflare, Inc. (NET)]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]
