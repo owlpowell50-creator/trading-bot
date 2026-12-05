@@ -220,7 +220,7 @@ def load_bars(L, symbols: list, inactive: set) -> dict:
     A = {k: np.full((n, m), np.nan, np.float32 if k == "v" else np.float64) for k in ("o", "h", "l", "c", "v", "raw", "all")}
     act = [s for s in syms if s not in inactive]
     ina = [s for s in syms if s in inactive]
-    start, end = "2015-06-01", S[-1] if S[-1] < date.today().isoformat() else date.today().isoformat()
+    start, end = "2015-06-01", "2026-11-30"     # a closed end: the data plan refuses SIP bars from the last 15 minutes
     for group, asof in ((act, None), (ina, "-")):
         if not group:
             continue
