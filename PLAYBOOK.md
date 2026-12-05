@@ -15,7 +15,7 @@ How work gets done on the two paper-trading bots, by the owner, by Claude in a c
 **The rule:** nobody, human or AI, says a task is done or shows a result until every box on its checklist is checked. Boxes marked `auto` are checked by code:
 
 ```
-python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | tests
+python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | news | opportunity | technical | tests
 ```
 
 It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if anything is wrong. GitHub runs the same checks on every push that touches code, notes or the ledger (workflow *Checks*).
@@ -220,6 +220,19 @@ The news agent `bot/news` (`python -m bot.news -h`) reads the licensed news wire
 - [ ] Alerts only by the rules in `state/news/alert_rules.json` (events from the last 24 hours, each once, at most 3 a run), opened as a GitHub Issue by the scheduled workflow; a chat is never presented as a monitor
 - [ ] `auto: tests` `tests/test_news.py` passes, including the headline shapes that were mis-typed in the first real run
 - [ ] The report gives the last real run's counts by materiality and event type, names the sources that failed, and says what was not done
+
+## 16. Technical analysis (Financial Brain 45.0, 5 Dec 2026)
+
+The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Command Center]]): daily and weekly charts (support and resistance zones, trendlines, moving averages, momentum, volume) reconciled into BUY CANDIDATE / HOLD / SELL-REDUCE / NO TRADE with every step shown, conditional levels after costs, and an append-only signal record graded later. It never places an order. Live runs happen in GitHub (Actions → *Technical analysis*): `analyze NVDA`, `scan watchlist:skill-pack`, `scan portfolio`, `evaluate`, `history`.
+
+- [ ] `auto: technical` bot/technical has no order, kill-switch, off-switch or strategy-activation code, no language-model calls and no personal-brokerage connector
+- [ ] `auto: technical` `state/learn/technical_signals.jsonl` hash chain intact; signals are never rewritten (observations and amendments only)
+- [ ] `auto: technical` The Command Center and checkpoint 45 exist; demonstrations stay in `state/technical/demo/`, never in `Company/`
+- [ ] Every assessment shows its steps, the weekly and daily trend, the evidence families (not a probability) and the data it used; stale or short history is NO TRADE
+- [ ] HOLD and SELL / REDUCE appear only for a position a bot holds (or one declared hypothetical); a bearish view on an unheld stock is NO TRADE
+- [ ] A BUY CANDIDATE has an entry trigger, a stop, target 1 at a real level (or a stated measured move), costs, size within the kill switch and an expiry
+- [ ] Daily and weekly signals are never routed to the day trader; nothing reaches a bot without the owner's adoption and `bot.strategy_config` (section 13)
+- [ ] A rule change is a new rule version with its own pre-registered replay (champion vs challenger); the old signals stay as they were
 
 ---
 

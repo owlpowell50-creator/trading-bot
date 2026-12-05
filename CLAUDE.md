@@ -19,8 +19,9 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | Path | What |
 |---|---|
 | `bot/` | The bots: long-term momentum rotation (`strategies.py`, `live.py`), day trader (`daytrade_live.py`, `skill_trader.py`), kill switch (`killswitch.py`), hypothesis ledger (`ledger.py`), brain (`brain.py`), learning journal (`learn/`: records, reviews, lessons, challengers; never trades) |
-| `bot/opportunity/` | Financial Brain 41.0 Trading Opportunity Analyst: scans, rule setups, risk gate, setup records (`state/learn/opportunities.jsonl`); research only, never trades (PLAYBOOK section 14) |
 | `bot/news/` | Financial Brain 43.0 market intelligence agent (research only, never trades): news wire, Fed, SEC 8-K and official calendars → typed events, materiality with its basis, observed reactions, scenarios; notes in `Company/Market Intelligence/` (PLAYBOOK section 15) |
+| `bot/opportunity/` | Financial Brain 41.0 Trading Opportunity Analyst: scans, rule setups, risk gate, setup records (`state/learn/opportunities.jsonl`); research only, never trades (PLAYBOOK section 14) |
+| `bot/technical/` | Financial Brain 45.0 Technical Market Analyst: daily + weekly chart analysis, BUY / HOLD / SELL-REDUCE / NO TRADE with steps, signal records (`state/learn/technical_signals.jsonl`), pre-registered history replay; research only, never trades (PLAYBOOK section 16) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
 | `state/` | Machine state the bots write and the vault reads (`hypotheses.json` is the ledger) |
@@ -42,6 +43,7 @@ python -m bot.learn run | verify | lessons | demo   # the learning journal (PLAY
 python -m bot.news run | retype | catalysts | brief | selftest   # market intelligence (PLAYBOOK section 15; network steps run in GitHub)
 python -m bot.strategy_config show         # which strategy each bot runs on paper (PLAYBOOK section 13)
 python -m bot.opportunity status            # the opportunity agent (scans run in GitHub: Actions -> Opportunity scan)
+python -m bot.technical status              # the technical analyst (runs in GitHub: Actions -> Technical analysis)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea

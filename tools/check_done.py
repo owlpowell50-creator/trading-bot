@@ -487,6 +487,33 @@ def check_opportunity(r: Report):
     r.ok(not leaked, "No demonstration note in Company/" + (f" (found: {', '.join(leaked[:3])})" if leaked else ""))
 
 
+def check_technical(r: Report):
+    """Financial Brain 45.0 (bot/technical): never trades, signal record intact, notes in place."""
+    r.head("technical")
+    tp = ROOT / "bot" / "technical"
+    if not tp.exists():
+        r.warn("bot/technical not present"); return
+    code = "\n".join(f.read_text() for f in tp.glob("*.py"))
+    banned = [w for w in ('"POST"', "/v2/orders", "submit_order", "live_trading_confirmed", "halt.json", "off_switch",
+                          "strategy_config.activate", "strategy_config.set", "anthropic", "openai") if w in code]
+    if "robinhood" in code.lower():
+        banned.append("robinhood")
+    r.ok(not banned, "Never trades: no order, kill-switch, off-switch, activation, language-model or personal-brokerage code in bot/technical"
+         + (f" (found: {', '.join(banned)})" if banned else ""))
+    from bot.technical import memory as TM
+    L = TM.log()
+    if L.path.exists():
+        ok, probs = L.verify()
+        r.ok(ok, f"{L.path.name}: {len(L.load())} records, hash chain intact" + (f" ({probs[0]})" if probs else ""))
+    r.ok((ROOT / "Company" / "00 - Technical Analysis Command Center.md").exists(), "Technical Analysis Command Center exists",
+         "run: python -m bot.technical dashboard")
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_45.json"
+    r.ok(cp.exists() and json.loads(cp.read_text()).get("version") == "45.0", "Checkpoint 45 exists")
+    leaked = [p.name for p in (ROOT / "Company" / "Technical").glob("*.md") if "DEMONSTRATION" in p.read_text()[:600]] \
+        if (ROOT / "Company" / "Technical").exists() else []
+    r.ok(not leaked, "No demonstration note in Company/Technical" + (f" (found: {', '.join(leaked[:3])})" if leaked else ""))
+
+
 def check_news(r: Report):
     """Financial Brain 43.0 (bot/news): research only, every event sourced, no licensed text kept, memory intact."""
     r.head("news")
@@ -557,8 +584,8 @@ def check_tests(r: Report):
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
-          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "opportunity": check_opportunity,
-          "news": check_news,
+          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
+          "opportunity": check_opportunity, "technical": check_technical,
           "tests": check_tests}
 
 
