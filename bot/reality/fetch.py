@@ -119,17 +119,81 @@ def corporate_actions(env=None, http=None, symbols=None, start: str = "2024-01-0
 
 
 def sec_get(url: str) -> dict:
-    ua = os.environ.get("SEC_USER_AGENT") or "Financial Brain research bot (contact via GitHub repository owner)"
-    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "identity"})
-    for attempt in range(4):
+    """SEC EDGAR JSON with the news agent's contact User-Agent (bot/news/sources.http_get), politely paced."""
+    from ..news.sources import http_get
+    time.sleep(0.15)                                     # well under the SEC's 10 requests a second
+    st, body = http_get(url, "application/json", timeout=60)
+    if st != 200:
+        raise RuntimeError(f"SEC {url}: HTTP {st}")
+    return json.loads(body)
+
+
+PIT_CONCEPTS = {"us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:NetIncomeLoss",
+                "us-gaap:EarningsPerShareDiluted", "us-gaap:EarningsPerShareBasic", "us-gaap:OperatingIncomeLoss",
+                "us-gaap:Assets", "us-gaap:Liabilities", "us-gaap:StockholdersEquity",
+                "us-gaap:NetCashProvidedByUsedInOperatingActivities", "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+                "dei:EntityCommonStockSharesOutstanding"}
+
+
+def edgar_clock(max_ciks: int = 6) -> dict:
+    """Which clock EDGAR's acceptanceDateTime uses: compare it with the same filings' times in the EDGAR 8-K Atom
+    feed (which carries an explicit UTC offset), as stored by the news agent in state/news/events.json."""
+    from . import pit as P
+    ev = json.loads((ROOT / "state" / "news" / "events.json").read_text(encoding="utf-8")).get("events") or []
+    wanted = {}
+    for e in ev if isinstance(ev, list) else ev.values():
+        for a in e.get("articles", []):
+            url = a.get("url") or ""
+            if "/edgar/data/" in url and a.get("provider_id") and a.get("published_at"):
+                cik = int(url.split("/edgar/data/")[1].split("/")[0])
+                wanted.setdefault(cik, {})[a["provider_id"]] = a["published_at"]
+    pairs, examples = [], []
+    for cik in sorted(wanted)[:max_ciks]:
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.loads(r.read().decode())
-        except Exception:                                # noqa: BLE001 - retried, then raised
-            if attempt == 3:
-                raise
-            time.sleep(1.5 * (attempt + 1))
-    return {}
+            sub = sec_get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+        except RuntimeError as e:
+            examples.append({"cik": cik, "error": str(e)[:120]})
+            continue
+        acc = P.accession_times(sub)
+        for accn, feed_t in wanted[cik].items():
+            if accn in acc and acc[accn]["accepted_raw"]:
+                pairs.append((acc[accn]["accepted_raw"], feed_t))
+                examples.append({"cik": cik, "accession": accn, "acceptanceDateTime": acc[accn]["accepted_raw"], "atom_feed_time": feed_t})
+    res = P.check_acceptance_clock(pairs)
+    out = {"checked_at": now(), **res, "examples": examples[:12],
+           "method": "EDGAR submissions acceptanceDateTime vs the EDGAR 8-K Atom feed's <updated> (explicit offset) for the same accession"}
+    if res["clock"] != "unverified":
+        _write("edgar_acceptance_clock.json", out)
+    return out
+
+
+def company_pit(cik: int, concepts=None) -> dict:
+    """Point-in-time records for one company: companyfacts joined to each filing's acceptance time."""
+    from . import pit as P
+    sub = sec_get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+    pages = []
+    for f in ((sub.get("filings") or {}).get("files") or []):
+        try:
+            pages.append(sec_get("https://data.sec.gov/submissions/" + f["name"]))
+        except RuntimeError:
+            pass
+    acc = P.accession_times(sub, pages)
+    cf = sec_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
+    ing = now()
+    recs = P.from_companyfacts(cf, acc, ing, P.Calendar(), P.acceptance_clock(), concepts or PIT_CONCEPTS)
+    joined = sum(1 for r in recs if r.get("accepted_raw"))
+    changed = [r for r in recs if r.get("changed_from_previous")]
+    filings = {a: v for a, v in acc.items() if v.get("form") in ("10-K", "10-Q", "8-K", "10-K/A", "10-Q/A", "8-K/A", "20-F", "6-K")}
+    obj = {"fetched_at": ing, "cik": cik, "entity": sub.get("name"), "tickers": sub.get("tickers"), "exchanges": sub.get("exchanges"),
+           "sic": sub.get("sic"), "sicDescription": sub.get("sicDescription"), "formerNames": sub.get("formerNames"),
+           "fiscalYearEnd": sub.get("fiscalYearEnd"), "acceptance_clock": P.acceptance_clock(),
+           "records": recs, "filings": filings,
+           "stats": {"records": len(recs), "with_acceptance_time": joined, "revisions_with_a_changed_value": len(changed),
+                     "filings_known": len(acc)},
+           "source": "SEC EDGAR submissions + companyfacts (public domain)"}
+    (OUT / "pit").mkdir(parents=True, exist_ok=True)
+    _write(f"pit/CIK{cik:010d}.json", obj)
+    return {"cik": cik, "entity": obj["entity"], **obj["stats"]}
 
 
 def bars(api: BR.ReadOnlyAlpaca, symbol: str, start: str, end: str, timeframe: str = "5Min", adjustment: str = "raw",

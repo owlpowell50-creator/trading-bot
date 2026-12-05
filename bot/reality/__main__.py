@@ -98,6 +98,13 @@ def main(argv=None) -> int:
             res["corporate_actions"] = F.corporate_actions()
         print(json.dumps(res, indent=1, default=str))
         return 0
+    if c == "pit":
+        from . import fetch as F
+        res = {"edgar_clock": F.edgar_clock()}
+        ciks = [int(x) for x in a.args] or [1045810]          # NVIDIA by default: two splits, recast per-share values
+        res["companies"] = [F.company_pit(c) for c in ciks]
+        print(json.dumps(res, indent=1, default=str)[:4000])
+        return 0
     if c == "scan-secrets":
         hits = A.scan_for_account_numbers()
         print("\n".join(hits) or "no account-number-shaped tokens in the REALITY outputs")
