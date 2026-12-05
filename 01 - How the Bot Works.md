@@ -52,8 +52,9 @@ Signals come from long US histories (back to 1986). Orders go to the ETFs that s
 3. Value the account. If it is 25% below its peak, **halt** and wait for you (`python3 run.py resume`).
 4. If a new month-end signal exists: compute targets → cap → no-trade band → orders.
 5. **Pre-trade checks:** only whitelisted ETFs, no order bigger than the account, no selling what isn't held, no overdraft. Any failure means nothing is sent.
-6. Execute: paper account, or Interactive Brokers.
-7. Write a note in `Bot/Journal/` and update [[00 - Bot Dashboard]], including a "How much could I lose?" table that replays 2008, 2020, 2022 and 2000–02 on today's holdings.
+6. **Risk officer (since 5 Dec 2026, owner's approval):** immediately before each Alpaca paper order, the Financial Brain 46.0 gate (`bot/cro_gate.py` → `tools/fb46/cro.py`) runs ten checks: eligible instrument, fresh and clean data, an approved strategy (or the cash policy), paper only, the `max_single_asset` limit, no leverage, cost, market open, no unresolved data fault, and no active stop (the CRO kill switch `state/fb46/kill.json` or the owner's off switch). A refused order is skipped, listed as a problem in the journal and retried at the next run. Orders that only reduce risk (selling what is held, buying the cash fund) are never refused ([[A stop must never block an order that only reduces risk]]). Every decision is logged in `state/fb46/gate_long-term.jsonl`.
+7. Execute: paper account, or Interactive Brokers.
+8. Write a note in `Bot/Journal/` and update [[00 - Bot Dashboard]], including a "How much could I lose?" table that replays 2008, 2020, 2022 and 2000–02 on today's holdings.
 
 ## What it does *not* do
 

@@ -41,6 +41,7 @@ live_trading_confirmed: false   # must be true AND a *-live mode before real mon
 | `max_drawdown_halt` | A **pause for human review**, not a panic sale. The strategy's own crash filter does the selling; this stops the bot if something is going wrong that the rules did not foresee. Clear it with `python3 run.py resume`. | [[05 - Drawdowns and Recovery]], [[14 - Incident Escalation and Operational Risk]] |
 | `no_trade_band`, `min_trade_value` | Don't trade when the expected benefit is smaller than the cost — and in Italy every trim of a winning ETF triggers 26% tax. | [[11 - Is the Potential Edge Bigger Than the Costs?]] |
 | `data_max_age_days` + 25% one-day jump check | Stale or broken prices block trading on a rebalance day. | [[11 - Data Sources and Integrity]] |
+| Risk officer gate (Financial Brain 46.0, since 5 Dec 2026) | Ten checks immediately before every paper order of both bots, using the settings above (`max_single_asset`, `data_max_age_days`, `cost_bps`, `mode`). Only adds checks; closing orders and moves to the cash fund always go. | [[A stop must never block an order that only reduces risk]] |
 | Scenario table in every journal | Past crashes replayed on today's holdings. | [[13 - How Much Could I Lose?]] |
 
 ## Choosing `worst_month_loss`

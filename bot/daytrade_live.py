@@ -739,7 +739,8 @@ def write_note(st, today):
         head = ["> [!success] Real orders in a separate Alpaca paper account",
                 "> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, "
                 "and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. "
-                "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open).", ""]
+                "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open). "
+                "Every entry also passes the Financial Brain 46.0 risk officer first (`bot/cro_gate.py`, since 5 Dec 2026), which refuses it during a CRO stop, on stale data or past the size limits; its decisions are in `state/fb46/gate_day-trader.jsonl`.", ""]
     rec = None
     try:
         rec = json.loads((STATE.parent / "daytrade_reconcile.json").read_text())
