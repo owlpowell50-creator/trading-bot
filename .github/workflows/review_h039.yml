@@ -49,6 +49,11 @@ jobs:
         run: python review/h039_recompute.py review_out/h039_with_early_closes.npz review_out/h039_recompute_early_closes.json
       - name: Look-ahead and agreement self-test on synthetic bars
         run: python review/h039_kernel.py --selftest | tee review_out/h039_selftest.json
+      - name: Print the derived results (no prices) so they can be read from the log
+        run: |
+          for f in h039_kernel_check h039_recompute h039_recompute_early_closes; do
+            echo "=====BEGIN $f"; python -c "import json,sys; print(json.dumps(json.load(open('review_out/$f.json'))))"; echo "=====END $f"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: h039-review
