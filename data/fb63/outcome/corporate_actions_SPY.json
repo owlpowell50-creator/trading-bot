@@ -1,0 +1,90 @@
+{
+ "yahoo_dividends": [
+  {
+   "date": "2025-09-19",
+   "amount": 1.831
+  },
+  {
+   "date": "2025-12-19",
+   "amount": 1.993
+  },
+  {
+   "date": "2026-03-20",
+   "amount": 1.797
+  },
+  {
+   "date": "2026-06-18",
+   "amount": 1.904
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 1.889
+  }
+ ],
+ "yahoo_splits": [],
+ "alpaca": {
+  "cash_dividends": [
+   {
+    "cusip": "78462F103",
+    "ex_date": "2025-09-19",
+    "foreign": false,
+    "id": "d7a29b12-db5d-41e5-8083-40c91e2091ff",
+    "payable_date": "2025-10-31",
+    "process_date": "2025-10-31",
+    "rate": 1.831114,
+    "record_date": "2025-09-19",
+    "special": false,
+    "symbol": "SPY"
+   },
+   {
+    "cusip": "78462F103",
+    "ex_date": "2025-12-19",
+    "foreign": false,
+    "id": "6c45d8a2-1d04-4d6e-b7e4-be92f8e195ed",
+    "payable_date": "2026-01-30",
+    "process_date": "2026-01-30",
+    "rate": 1.993368,
+    "record_date": "2025-12-19",
+    "special": false,
+    "symbol": "SPY"
+   },
+   {
+    "cusip": "78462F103",
+    "ex_date": "2026-03-20",
+    "foreign": false,
+    "id": "def285a9-8835-4bc7-be9a-0ebf94e33a09",
+    "payable_date": "2026-04-30",
+    "process_date": "2026-04-30",
+    "rate": 1.796999,
+    "record_date": "2026-03-20",
+    "special": false,
+    "symbol": "SPY"
+   },
+   {
+    "cusip": "78462F103",
+    "ex_date": "2026-06-18",
+    "foreign": false,
+    "id": "ffc81711-c701-489a-b207-92459194380d",
+    "payable_date": "2026-07-31",
+    "process_date": "2026-07-31",
+    "rate": 1.903516,
+    "record_date": "2026-06-18",
+    "special": false,
+    "symbol": "SPY"
+   },
+   {
+    "cusip": "78462F103",
+    "ex_date": "2026-09-18",
+    "foreign": false,
+    "id": "2f18deca-9def-4e0b-b7cf-56f8a76612eb",
+    "payable_date": "2026-10-30",
+    "process_date": "2026-10-30",
+    "rate": 1.888834,
+    "record_date": "2026-09-18",
+    "special": false,
+    "symbol": "SPY"
+   }
+  ]
+ },
+ "later_split_factor_undone": 1.0
+}
