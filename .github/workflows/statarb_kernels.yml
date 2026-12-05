@@ -1,0 +1,50 @@
+# Research data for the statistical-arbitrage (intraday pairs) test of Financial Brain 40.0. Never trades.
+# Uses the 5-minute bars already in GitHub's Actions cache (saved by "Day-trading research data"); downloads nothing.
+# Publishes only DERIVED daily returns (no prices) to the research-data branch, next to daytrade_kernels.npz.
+name: Pairs research data
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: daytrade-kernels
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Restore the 5-minute bars (34 symbols)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/dt5
+          key: dt5-bars-${{ github.run_id }}
+          restore-keys: dt5-bars-
+          fail-on-cache-miss: true
+      - name: Build the pairs returns
+        run: python -m tools.statarb_kernels
+      - name: Add them to the research-data branch (single commit, no history; keeps the day-trading file)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p /tmp/rd && cd /tmp/rd
+          git init -q
+          git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" research-data || true
+          git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE/out/statarb_kernels.npz" .
+          printf '%s\n' "Derived research data: daily strategy returns, no prices." \
+            "daytrade_kernels.npz: .github/workflows/daytrade_kernels.yml; statarb_kernels.npz: .github/workflows/statarb_kernels.yml." \
+            "Force-pushed (no history)." > README.md
+          git checkout -q -b research-data
+          git add -A
+          git -c user.name="trading-bot" -c user.email="trading-bot@users.noreply.github.com" commit -qm "Pairs research data $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" research-data
+      - name: Save the summary to main
+        run: bash tools/save.sh "Pairs research data $(date -u +%F)" state/statarb_kernels.json

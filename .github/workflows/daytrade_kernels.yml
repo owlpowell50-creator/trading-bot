@@ -52,6 +52,8 @@ jobs:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python -m tools.daytrade_kernels
+      - name: Build the pairs (statistical arbitrage) returns from the same bars
+        run: python -m tools.statarb_kernels
       - name: Save the SPY/QQQ bars too
         if: always()
         uses: actions/cache/save@v5
@@ -63,7 +65,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          mkdir -p /tmp/rd && cp out/daytrade_kernels.npz /tmp/rd/
+          mkdir -p /tmp/rd && cp out/daytrade_kernels.npz out/statarb_kernels.npz /tmp/rd/
           printf '%s\n' "Derived research data: daily strategy returns, no prices." "Rebuilt by .github/workflows/daytrade_kernels.yml and force-pushed (no history)." > /tmp/rd/README.md
           cd /tmp/rd
           git init -q
@@ -72,4 +74,4 @@ jobs:
           git -c user.name="trading-bot" -c user.email="trading-bot@users.noreply.github.com" commit -qm "Day-trading research data $(date -u +%F)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" research-data
       - name: Save the summary to main
-        run: bash tools/save.sh "Day-trading research data $(date -u +%F)" state/daytrade_kernels.json
+        run: bash tools/save.sh "Day-trading research data $(date -u +%F)" state/daytrade_kernels.json state/statarb_kernels.json
