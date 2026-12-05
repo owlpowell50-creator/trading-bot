@@ -202,3 +202,86 @@ class SpacContinuity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def bars(n=40, px=100.0, vol=1e6, start="2025-01-02", flat=False):
+    out, d = [], date.fromisoformat(start)
+    while len(out) < n:
+        if d.weekday() < 5:
+            p = px if flat else px * (1 + 0.002 * ((len(out) % 5) - 2))
+            out.append({"date": d.isoformat(), "open": p, "high": p * 1.01, "low": p * 0.99, "close": p, "volume": vol})
+        d += timedelta(days=1)
+    return out
+
+
+def jump(rows, i, factor, vol=None):
+    for r in rows[i:]:
+        for k in ("open", "high", "low", "close"):
+            r[k] *= factor
+    if vol is not None:
+        rows[i]["volume"] = vol
+    return rows
+
+
+class PriceCheck(unittest.TestCase):
+    def c(self, rows, **kw):
+        from tools.fb631 import pricecheck as PC
+        return PC.classify(rows, "SYNT", **kw)
+
+    def test_valid_extreme_move_is_confirmed_not_an_error(self):
+        rows = jump(bars(), 30, 1.4, vol=5e6)
+        f = self.c(rows, adjusted=False, second={r["date"]: r["close"] for r in rows}, second_label="SIP")
+        self.assertEqual(f[0]["classification"], "CONFIRMED MARKET MOVE")
+
+    def test_unapplied_split_in_an_adjusted_series_is_an_error(self):
+        rows = jump(bars(), 30, 0.5)
+        f = self.c(rows, adjusted=True, splits=[{"date": rows[30]["date"], "ratio": 2.0}])
+        self.assertEqual(f[0]["classification"], "LIKELY DATA ERROR")
+
+    def test_recorded_split_in_an_as_traded_series_is_a_valid_observation(self):
+        rows = jump(bars(), 30, 0.5)
+        f = self.c(rows, adjusted=False, splits=[{"date": rows[30]["date"], "ratio": 2.0}])
+        self.assertEqual(f[0]["classification"], "CONFIRMED MARKET MOVE")
+        self.assertIn("split", f[0]["cause"][0])
+
+    def test_unrecorded_split_ratio_without_confirmation_is_an_error(self):
+        rows = jump(bars(), 30, 1 / 3)
+        self.assertEqual(self.c(rows, adjusted=True)[0]["classification"], "LIKELY DATA ERROR")
+
+    def test_bad_tick_that_reverses_on_low_volume(self):
+        rows = bars()
+        rows[30].update(close=150.0, high=151.0, volume=2e5)
+        rows[31].update(volume=2e5)
+        f = self.c(rows, adjusted=False)
+        self.assertEqual(f[0]["classification"], "LIKELY DATA ERROR")
+
+    def test_second_source_disagreement_is_an_error(self):
+        rows = jump(bars(), 30, 0.7, vol=3e6)
+        second = {r["date"]: (r["close"] if i < 30 else r["close"] / 0.7) for i, r in enumerate(rows)}
+        self.assertEqual(self.c(rows, adjusted=True, second=second, second_label="SIP")[0]["classification"], "LIKELY DATA ERROR")
+
+    def test_stale_prices_then_catch_up_stay_unresolved(self):
+        rows = jump(bars(flat=True), 30, 1.3)
+        f = self.c(rows, adjusted=False, second={r["date"]: r["close"] for r in rows}, second_label="SIP")
+        self.assertEqual(f[0]["classification"], "UNRESOLVED")              # flat history = stale-looking, nothing corroborates
+
+    def test_no_second_source_and_no_evidence_is_unresolved_and_blocks_a_buy(self):
+        from tools.fb631 import pricecheck as PC
+        rows = jump(bars(), 30, 1.3)
+        f = self.c(rows, adjusted=False)
+        self.assertEqual(f[0]["classification"], "UNRESOLVED")
+        self.assertEqual(len(PC.blocks_buy(f, rows[0]["date"])), 1)
+
+    def test_reopening_after_a_halt_with_volume_is_confirmed(self):
+        rows = bars()
+        del rows[25:28]                                                       # three sessions missing: a halt
+        rows = jump(rows, 25, 0.6, vol=8e6)
+        f = self.c(rows, adjusted=False, second={r["date"]: r["close"] for r in rows}, second_label="SIP")
+        self.assertEqual(f[0]["classification"], "CONFIRMED MARKET MOVE")
+        self.assertIn("yes", f[0]["stages"]["7 halt / reopening"])
+
+    def test_the_three_real_cases(self):
+        v = json.loads((HERE / "data" / "fb631" / "pricecheck_validation.json").read_text())
+        got = {(c["symbol"], c["date"]): c["classification"] for c in v["cases"]}
+        self.assertEqual(got, {("SMR", "2024-10-16"): "CONFIRMED MARKET MOVE", ("SMR", "2025-01-27"): "CONFIRMED MARKET MOVE",
+                               ("PDBC", "2026-12-03"): "LIKELY DATA ERROR"})

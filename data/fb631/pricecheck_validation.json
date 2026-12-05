@@ -1,0 +1,103 @@
+{
+ "version": "fb631-pricecheck-1",
+ "cases": [
+  {
+   "symbol": "SMR",
+   "date": "2024-10-16",
+   "move": 0.4001468428781205,
+   "classification": "CONFIRMED MARKET MOVE",
+   "cause": [
+    "Alpaca SIP as-traded (max gap 5.6e-08 over 900 days) agrees",
+    "volume 5.4x median"
+   ],
+   "stages": {
+    "1 bar integrity": "pass",
+    "2 corporate actions": "none recorded or implied",
+    "3 second source": "Alpaca SIP as-traded (max gap 5.6e-08 over 900 days): +40.01% vs +40.01% (gap 0.00%)",
+    "4 volume": "5.4x the 20-session median",
+    "5 bad-tick reversal": "no",
+    "6 stale catch-up": "no",
+    "7 halt / reopening": "no",
+    "8 disclosure": "only ownership forms (144)",
+    "9 market and sector": "SPY +0.43%, sector +0.77%"
+   },
+   "observation": {
+    "open": 14.92,
+    "high": 19.41,
+    "low": 14.33,
+    "close": 19.07,
+    "volume": 40323500.0
+   },
+   "previous_close": 13.62,
+   "series": "as traded",
+   "version": "fb631-pricecheck-1"
+  },
+  {
+   "symbol": "SMR",
+   "date": "2025-01-27",
+   "move": -0.2752949329744345,
+   "classification": "CONFIRMED MARKET MOVE",
+   "cause": [
+    "Alpaca SIP as-traded (max gap 5.6e-08 over 900 days) agrees",
+    "volume 2.9x median"
+   ],
+   "stages": {
+    "1 bar integrity": "pass",
+    "2 corporate actions": "none recorded or implied",
+    "3 second source": "Alpaca SIP as-traded (max gap 5.6e-08 over 900 days): -27.53% vs -27.53% (gap 0.00%)",
+    "4 volume": "2.9x the 20-session median",
+    "5 bad-tick reversal": "no",
+    "6 stale catch-up": "no",
+    "7 halt / reopening": "no",
+    "8 disclosure": "no SEC filing that day",
+    "9 market and sector": "SPY -1.41%, sector -1.34%"
+   },
+   "observation": {
+    "open": 23.15,
+    "high": 23.75,
+    "low": 19.66,
+    "close": 20.27,
+    "volume": 25701100.0
+   },
+   "previous_close": 27.969999,
+   "series": "as traded",
+   "version": "fb631-pricecheck-1"
+  },
+  {
+   "symbol": "PDBC",
+   "date": "2026-12-03",
+   "move": -0.25459612558535416,
+   "classification": "LIKELY DATA ERROR",
+   "cause": [
+    "the second source disagrees by 24.9%",
+    "the move is the size of a distribution the adjusted series should contain"
+   ],
+   "stages": {
+    "1 bar integrity": "pass",
+    "2 corporate actions": "distribution 4.4871 recorded (implies -25.0%)",
+    "3 second source": "Alpaca SIP adjusted (FB46 cross-check): -0.79% vs -25.46% (gap 24.87%)",
+    "4 volume": "1.0x the 20-session median",
+    "5 bad-tick reversal": "no",
+    "6 stale catch-up": "no",
+    "7 halt / reopening": "no",
+    "8 disclosure": "no SEC filing that day",
+    "9 market and sector": "no context series"
+   },
+   "observation": {
+    "open": 13.380000114440918,
+    "high": 13.380000114440918,
+    "low": 13.380000114440918,
+    "close": 13.380000114440918,
+    "volume": 1.0
+   },
+   "previous_close": 17.950000762939453,
+   "series": "adjusted",
+   "version": "fb631-pricecheck-1"
+  }
+ ],
+ "sources": {
+  "SMR": "frozen FB63 snapshot (Yahoo bars, SEC filings, SPY and XLI)",
+  "PDBC": "data/risk42_extra.csv (Yahoo), state/fb46/crosscheck.json (Alpaca comparison), state/reality/secmaster.json (Alpaca corporate actions, claude-1)"
+ },
+ "note": "no price was changed; each finding keeps the observation and every stage's evidence"
+}
