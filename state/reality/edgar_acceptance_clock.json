@@ -1,0 +1,49 @@
+{
+ "checked_at": "2026-12-05T16:06:13Z",
+ "clock": "utc",
+ "pairs": 6,
+ "votes": {
+  "utc": 6,
+  "new_york": 0,
+  "neither": 0
+ },
+ "examples": [
+  {
+   "cik": 8177,
+   "accession": "0001140361-26-047033",
+   "acceptanceDateTime": "2026-12-04T21:24:31.000Z",
+   "atom_feed_time": "2026-12-04T21:24:31+00:00"
+  },
+  {
+   "cik": 14272,
+   "accession": "0001140361-26-047053",
+   "acceptanceDateTime": "2026-12-04T22:07:47.000Z",
+   "atom_feed_time": "2026-12-04T22:07:47+00:00"
+  },
+  {
+   "cik": 40533,
+   "accession": "0001193125-26-488476",
+   "acceptanceDateTime": "2026-12-04T21:45:07.000Z",
+   "atom_feed_time": "2026-12-04T21:45:07+00:00"
+  },
+  {
+   "cik": 48898,
+   "accession": "0001193125-26-488507",
+   "acceptanceDateTime": "2026-12-04T22:00:13.000Z",
+   "atom_feed_time": "2026-12-04T22:00:13+00:00"
+  },
+  {
+   "cik": 104918,
+   "accession": "0001193125-26-488508",
+   "acceptanceDateTime": "2026-12-04T22:01:05.000Z",
+   "atom_feed_time": "2026-12-04T22:01:05+00:00"
+  },
+  {
+   "cik": 731802,
+   "accession": "0001193125-26-488536",
+   "acceptanceDateTime": "2026-12-04T22:15:36.000Z",
+   "atom_feed_time": "2026-12-04T22:15:36+00:00"
+  }
+ ],
+ "method": "EDGAR submissions acceptanceDateTime vs the EDGAR 8-K Atom feed's <updated> (explicit offset) for the same accession"
+}
