@@ -82,7 +82,7 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 474 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 476 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
@@ -113,11 +113,11 @@ tags:
 ## 8. Production readiness
 
 - ACTIVE 14, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 4 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp3jwaic6h/test_titan_release_demo.py failed: FAILED (failures=1))
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpetxduibz/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 567 notes in the repo, 295 substantive (300+ words), 642 broken links, 172 orphans
+- 569 notes in the repo, 297 substantive (300+ words), 644 broken links, 172 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -156,7 +156,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 12 workflow runs with identical stage verdicts: False; 12 review rounds with identical statuses: True
+- research reproducibility: before no journal of research runs to compare; after 13 workflow runs with identical stage verdicts: False; 13 review rounds with identical statuses: True
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related
