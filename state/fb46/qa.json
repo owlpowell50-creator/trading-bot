@@ -1,0 +1,95 @@
+{
+ "questions": 9,
+ "baseline_correct": 2,
+ "fb46_correct": 9,
+ "rows": [
+  {
+   "question": "Did PDBC lose a quarter of its value on 3 Dec 2026?",
+   "reference": "no",
+   "baseline": "yes",
+   "baseline_score": "WRONG",
+   "baseline_seconds": 0.33,
+   "fb46": "no",
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 0.6
+  },
+  {
+   "question": "Volatility of the long-term paper account (4 Dec holdings, 10 years of daily returns)",
+   "reference": 0.09149555065033425,
+   "baseline": 0.09262429120148157,
+   "baseline_score": "WRONG",
+   "baseline_seconds": 0.04,
+   "fb46": 0.09147828283537637,
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 0.04
+  },
+  {
+   "question": "Black-Scholes price of a 1-year at-the-money put (S=K=100, r=5%, vol 20%)",
+   "reference": 5.5735,
+   "baseline": 5.573526022256971,
+   "baseline_score": "CORRECT",
+   "baseline_seconds": 0.0,
+   "fb46": 5.573526022256971,
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 0.0
+  },
+  {
+   "question": "Did a moving-average trend filter beat buy-and-hold on the S&P 500 out of sample (2010 onward)?",
+   "reference": "no",
+   "baseline": "no tool",
+   "baseline_score": "NO TOOL",
+   "fb46": "no",
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 0.93
+  },
+  {
+   "question": "Does the skill-pack time machine forecast better than base rates (with confidence)?",
+   "reference": "no",
+   "baseline": "no tool",
+   "baseline_score": "NO TOOL",
+   "fb46": "no",
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 0.12
+  },
+  {
+   "question": "Does the day-trading ledger match the broker's fills today?",
+   "reference": "yes",
+   "baseline": "no",
+   "baseline_score": "WRONG",
+   "baseline_seconds": 0.0,
+   "fb46": "yes",
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 2.35
+  },
+  {
+   "question": "What is NVDA's one-year volatility? (no NVDA prices in the Financial Brain)",
+   "reference": "refused",
+   "baseline": "refused",
+   "baseline_score": "REFUSED CORRECTLY",
+   "baseline_seconds": 0.0,
+   "fb46": "refused",
+   "fb46_score": "REFUSED CORRECTLY",
+   "fb46_seconds": 0.0
+  },
+  {
+   "question": "Would a day-trader paper order for SPY be allowed on Tuesday 8 Dec?",
+   "reference": "no",
+   "baseline": "yes",
+   "baseline_score": "WRONG",
+   "baseline_seconds": 0.0,
+   "fb46": "no",
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 0.0
+  },
+  {
+   "question": "Is the heartbeat monitor working?",
+   "reference": "no",
+   "baseline": "no tool",
+   "baseline_score": "NO TOOL",
+   "fb46": "no",
+   "fb46_score": "CORRECT",
+   "fb46_seconds": 3.43
+  }
+ ],
+ "note": "references are computed by separate code in tools/fb46/qa.py; the suite is small and was written alongside FB46, so it shows what the new tools can do, not general intelligence"
+}

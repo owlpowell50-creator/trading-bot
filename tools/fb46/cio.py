@@ -68,10 +68,17 @@ def bars(sym: str, start: str, fetch=None) -> Dict[str, list]:
 def news_for(sym: str, as_of: datetime, days: int = 45) -> List[dict]:
     p = STATE / "news" / "assessments.jsonl"
     out = []
+    try:
+        from .audit import identity_audit
+        suspect = {x["event"] for x in identity_audit(json.loads((STATE / "news" / "events.json").read_text()).get("events", {}))}
+    except Exception:  # noqa: BLE001
+        suspect = set()
     if p.exists():
         for l in p.read_text().splitlines():
             d = json.loads(l).get("data") or {}
             made = d.get("made_at")
+            if d.get("event_id") in suspect:
+                continue                                    # the company tag failed the identity audit: not evidence
             if d.get("instrument") == sym and made and (as_of - timedelta(days=days)).isoformat() <= made <= as_of.isoformat():
                 out.append({"event_id": d.get("event_id"), "category": d.get("category"), "materiality": d.get("materiality"),
                             "classification": d.get("classification"), "direction_hint": d.get("direction_hint"), "made_at": made})

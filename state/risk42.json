@@ -16,35 +16,35 @@
   "requested_years": 10.0
  },
  "proxies": [
-  "PDBC: own prices 2014-11-07 to 2026-12-04, DBC before that (daily correlation over the overlap 0.89, tracking error 8.8% a year)",
+  "PDBC: own prices 2014-11-07 to 2026-12-04, DBC before that (daily correlation over the overlap 0.96, tracking error 5.2% a year); DBC's return used on 2026-12-03 where the fund's adjusted price missed a distribution",
   "SGOV: own prices 2020-06-01 to 2026-12-04, BIL before that (daily correlation over the overlap 0.77, tracking error 0.2% a year)"
  ],
- "vol": 0.09262429120148157,
- "beta": 0.3606156279925572,
+ "vol": 0.09147828283537637,
+ "beta": 0.36059198113182306,
  "risk_share": {
-  "PDBC": 0.2088,
+  "PDBC": 0.1883,
   "SGOV": -0.0002,
-  "VNQ": 0.7913,
+  "VNQ": 0.8119,
   "CASH": 0.0
  },
  "var_es": {
   "1 day 95%": {
-   "VaR": 0.00825518730087697,
-   "ES": 0.014012380339972137,
-   "VaR_$": 759.1031891440786,
-   "ES_$": 1288.5040903242325
+   "VaR": 0.008192600704274747,
+   "ES": 0.013715551671218925,
+   "VaR_$": 753.3480580553661,
+   "ES_$": 1261.2093021059181
   },
   "1 day 99%": {
-   "VaR": 0.015370314246483722,
-   "ES": 0.026348510074155933,
-   "VaR_$": 1413.3724817379943,
-   "ES_$": 2422.869075830886
+   "VaR": 0.015154478887436849,
+   "ES": 0.025176908586161482,
+   "VaR_$": 1393.5254082058004,
+   "ES_$": 2315.1348241988176
   },
   "21 days (about a month) 95%": {
-   "VaR": 0.03209261327453378,
-   "ES": 0.06130563745664454,
-   "VaR_$": 2951.0663049496384,
-   "ES_$": 5637.340887578137
+   "VaR": 0.031516167607786964,
+   "ES": 0.06088703690662243,
+   "VaR_$": 2898.059422362092,
+   "ES_$": 5598.8486037670245
   },
   "21 days (about a month) 99%": {
    "VaR": 0.06888675829492723,
@@ -53,22 +53,22 @@
    "ES_$": 11981.067773216273
   },
   "parametric normal 1 day 95%": {
-   "VaR": 0.009597632750550778,
-   "ES": 0.01203456135149844
+   "VaR": 0.009478884555187955,
+   "ES": 0.011885661880179163
   },
   "parametric normal 1 day 99%": {
-   "VaR": 0.013573453138553269,
-   "ES": 0.015552675710990758
+   "VaR": 0.013405513490627843,
+   "ES": 0.015360247825725263
   }
  },
  "history": {
   "from": "2007-05-30",
   "to": "2026-12-04",
   "years": 19.5,
-  "cagr": 0.03978600139340638,
-  "vol": 0.12754731304738118,
-  "sharpe_historical": 0.25246187650959234,
-  "downside_dev": 0.09065205648981255,
+  "cagr": 0.042272180917689806,
+  "vol": 0.1271240128244984,
+  "sharpe_historical": 0.2716575994461076,
+  "downside_dev": 0.0900605891685884,
   "full": {
    "max_drawdown": -0.3848926919994662,
    "peak": "2008-05-19",
@@ -157,7 +157,7 @@
    ],
    "avg_corr": 1.0,
    "weight": 0.3841377879692705,
-   "risk_share": 0.7913391902052046
+   "risk_share": 0.8118827374723852
   },
   {
    "members": [
@@ -165,7 +165,7 @@
    ],
    "avg_corr": 1.0,
    "weight": 0.18433904889462407,
-   "risk_share": 0.20883352889089293
+   "risk_share": 0.1882703648838682
   },
   {
    "members": [
@@ -174,7 +174,7 @@
    ],
    "avg_corr": null,
    "weight": 0.43152312323601977,
-   "risk_share": -0.00017271909609758394,
+   "risk_share": -0.00015310235625363565,
    "cash_like": true
   }
  ],
@@ -190,13 +190,13 @@
    "hhi": 0.35981091308639823,
    "effective_n": 2.7792375484727967,
    "largest": 0.42211328833508827,
-   "vol": 0.09262429489719888,
-   "vol_shrunk": 0.09249792935744057,
-   "beta": 0.3606156423811522,
+   "vol": 0.09147828648536784,
+   "vol_shrunk": 0.09137320941620544,
+   "beta": 0.3605919955194746,
    "stress_loss_A": -0.08770563815484145,
-   "risk_share_max": 0.7913391902052046,
-   "diversification_ratio": 1.260833348541973,
-   "hist_cagr": 0.03978600267349819,
+   "risk_share_max": 0.8118827374723855,
+   "diversification_ratio": 1.241731095653662,
+   "hist_cagr": 0.04227218230252472,
    "hist_max_drawdown": -0.38489270520490737,
    "hist_from": "2007-05-30",
    "turnover": 1.995004286162866e-08,
@@ -232,13 +232,13 @@
    "hhi": 0.2859901688281422,
    "effective_n": 3.496623691987545,
    "largest": 0.42211328833508827,
-   "vol": 0.07707624007960384,
-   "vol_shrunk": 0.07682873926721623,
-   "beta": 0.29725478663091587,
+   "vol": 0.07533580920771553,
+   "vol_shrunk": 0.07512835742567422,
+   "beta": 0.2972282719217068,
    "stress_loss_A": -0.07029863379189356,
-   "risk_share_max": 0.563345524280062,
-   "diversification_ratio": 1.4252734108868612,
-   "hist_cagr": 0.03863579243849702,
+   "risk_share_max": 0.5903124370036313,
+   "diversification_ratio": 1.4106861714353545,
+   "hist_cagr": 0.04142897437392867,
    "hist_max_drawdown": -0.3240386289637588,
    "hist_from": "2007-05-30",
    "turnover": 0.13413779794429154,
@@ -279,29 +279,29 @@
   {
    "name": "C. Defensive (minimum variance)",
    "weights": {
-    "PDBC": 0.07269603727029808,
+    "PDBC": 0.08731893037551597,
     "SGOV": 0.4,
-    "SPY": 0.07171156869520882,
-    "EFA": 0.0215274972439974,
+    "SPY": 0.06761915242024442,
+    "EFA": 0.019234389093194738,
     "IEF": 0.4,
-    "TLT": 0.0028907655040300087,
-    "GLD": 0.03117413128646581
+    "TLT": 0.001967118968867851,
+    "GLD": 0.02386040914217704
    },
-   "hhi": 0.3318708790437877,
-   "effective_n": 3.013220089937623,
+   "hhi": 0.3331400957812147,
+   "effective_n": 3.001740146754165,
    "largest": 0.4,
-   "vol": 0.036043811319112544,
-   "vol_shrunk": 0.03598369770491374,
-   "beta": 0.09523158791372445,
-   "stress_loss_A": -0.019520069074772422,
-   "risk_share_max": 0.5144818621491658,
-   "diversification_ratio": 1.782470591598977,
-   "hist_cagr": 0.0339062409130888,
-   "hist_max_drawdown": -0.09055607846148517,
+   "vol": 0.03548079612088023,
+   "vol_shrunk": 0.035444603423388274,
+   "beta": 0.09245991410790359,
+   "stress_loss_A": -0.01910596561063846,
+   "risk_share_max": 0.5143334779473149,
+   "diversification_ratio": 1.7789012844130943,
+   "hist_cagr": 0.033955017051212844,
+   "hist_max_drawdown": -0.0890221790807535,
    "hist_from": "2007-05-30",
-   "turnover": 0.5273039427796591,
-   "trade_cost_$": 96.97614118816259,
-   "trade_cost_share": 0.001054607885559318,
+   "turnover": 0.5126810496744412,
+   "trade_cost_$": 94.28685398337569,
+   "trade_cost_share": 0.0010253620993488824,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -321,47 +321,47 @@
    },
    "verdict": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "scenarios": {
-    "A (10y)": -0.023027620920876526,
-    "A (stress)": -0.021145571318209586,
-    "B tech": -0.021178450187934055,
-    "C recession": -0.022835577554681536,
-    "D1 rates 2022": -0.04842333923497085,
-    "D2 rates pre-2021": -0.028146215102371402,
-    "E corr. breakdown": -0.04874269067749759,
-    "F liquidity": -0.02477142286856767,
-    "2008": 0.00976256712686685,
-    "2020": -0.029936541867812583,
-    "2022": -0.0726593650850732
+    "A (10y)": -0.022536370246546665,
+    "A (stress)": -0.02107108513337989,
+    "B tech": -0.020442884525713172,
+    "C recession": -0.02517754807543613,
+    "D1 rates 2022": -0.04791547133274631,
+    "D2 rates pre-2021": -0.027100059951666797,
+    "E corr. breakdown": -0.04853530479392513,
+    "F liquidity": -0.024780033053776677,
+    "2008": 0.008538025940714844,
+    "2020": -0.03151871923241378,
+    "2022": -0.0672314208633722
    }
   },
   {
    "name": "D. Risk-balanced (equal risk contributions)",
    "weights": {
-    "PDBC": 0.07366164061865152,
+    "PDBC": 0.07859088224018361,
     "SGOV": 0.42211327149273187,
-    "VNQ": 0.047779234775617324,
+    "VNQ": 0.047178527062229345,
     "CASH": 0.009409851743287916,
-    "SPY": 0.05803162242540771,
-    "EFA": 0.05641024344031201,
-    "IEF": 0.1778670796399848,
-    "TLT": 0.0877894874185713,
-    "GLD": 0.06693756844543564
+    "SPY": 0.05723938670033767,
+    "EFA": 0.055630782820697174,
+    "IEF": 0.1769753616539937,
+    "TLT": 0.08737138007773108,
+    "GLD": 0.06549055620880767
    },
-   "hhi": 0.23635116681108229,
-   "effective_n": 4.230992440157105,
+   "hhi": 0.23628468049604193,
+   "effective_n": 4.232182966329683,
    "largest": 0.42211327149273187,
-   "vol": 0.04512284738417309,
-   "vol_shrunk": 0.04482704071221068,
-   "beta": 0.15212471606261005,
-   "stress_loss_A": -0.03240489341441035,
-   "risk_share_max": 0.14329764353758376,
-   "diversification_ratio": 1.8090536047858783,
-   "hist_cagr": 0.038724499538323354,
-   "hist_max_drawdown": -0.12995017437174283,
+   "vol": 0.04472376348729759,
+   "vol_shrunk": 0.04448314385273334,
+   "beta": 0.1514462128091861,
+   "stress_loss_A": -0.032295173219758964,
+   "risk_share_max": 0.14319886675474983,
+   "diversification_ratio": 1.7993529278172955,
+   "hist_cagr": 0.039478733812614575,
+   "hist_max_drawdown": -0.13119168926138947,
    "hist_from": "2007-05-30",
-   "turnover": 0.4470359814196686,
-   "trade_cost_$": 82.21411018058278,
-   "trade_cost_share": 0.0008940719628393372,
+   "turnover": 0.44270744751152447,
+   "trade_cost_$": 81.418052193227,
+   "trade_cost_share": 0.0008854148950230489,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -381,51 +381,51 @@
    },
    "verdict": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "scenarios": {
-    "A (10y)": -0.03629275456321986,
-    "A (stress)": -0.03758657073954006,
-    "B tech": -0.03194579370873349,
-    "C recession": -0.04869007346001267,
-    "D1 rates 2022": -0.04868258317765931,
-    "D2 rates pre-2021": -0.019405043636908904,
-    "E corr. breakdown": -0.06296864025136147,
-    "F liquidity": -0.04141537396275251,
-    "2008": -0.060344624918376666,
-    "2020": -0.06293019201037597,
-    "2022": -0.09003880655325991
+    "A (10y)": -0.0361782352062428,
+    "A (stress)": -0.037562248901948946,
+    "B tech": -0.03177391715818664,
+    "C recession": -0.049577579002992346,
+    "D1 rates 2022": -0.048403378863093906,
+    "D2 rates pre-2021": -0.018992414758844185,
+    "E corr. breakdown": -0.06292947087811569,
+    "F liquidity": -0.04141764674915054,
+    "2008": -0.06053715484225175,
+    "2020": -0.06347429145977146,
+    "2022": -0.08807985907242044
    }
   },
   {
    "name": "E. Growth with risk limits",
    "weights": {
-    "PDBC": 0.11921102183597795,
-    "VNQ": 0.0773239823645772,
-    "SPY": 0.1499160321441555,
-    "EFA": 0.11529205792944464,
-    "IEF": 0.28785289245234325,
-    "TLT": 0.14207495806134274,
-    "GLD": 0.10832905521215874
+    "PDBC": 0.1285707888409259,
+    "VNQ": 0.0771817323822121,
+    "SPY": 0.14264080019285486,
+    "EFA": 0.11200920395875372,
+    "IEF": 0.2895229218031101,
+    "TLT": 0.14293524819308606,
+    "GLD": 0.10713930462905728
    },
-   "hhi": 0.17073710689582086,
-   "effective_n": 5.856957624391356,
-   "largest": 0.28785289245234325,
-   "vol": 0.0826786151762705,
-   "vol_shrunk": 0.08212144440919016,
-   "beta": 0.32153602371157924,
-   "stress_loss_A": -0.06767476739389972,
-   "risk_share_max": 0.2326351474142658,
-   "diversification_ratio": 1.7491122987812602,
-   "hist_cagr": 0.05945403758664214,
-   "hist_max_drawdown": -0.2485913099929946,
+   "hhi": 0.17111276522965588,
+   "effective_n": 5.84409934967662,
+   "largest": 0.2895229218031101,
+   "vol": 0.08157615177519242,
+   "vol_shrunk": 0.0811262115960806,
+   "beta": 0.31370801887039024,
+   "stress_loss_A": -0.06617416805967985,
+   "risk_share_max": 0.2218334124233181,
+   "diversification_ratio": 1.7450570656189175,
+   "hist_cagr": 0.06032167709607128,
+   "hist_max_drawdown": -0.24755379979763747,
    "hist_from": "2007-05-30",
-   "turnover": 0.803464975849402,
-   "trade_cost_$": 147.7647455601785,
-   "trade_cost_share": 0.001606929951698804,
+   "turnover": 0.7942474588268191,
+   "trade_cost_$": 146.06955771941585,
+   "trade_cost_share": 0.0015884949176536382,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
-    "share_lower_vol": 0.96,
+    "share_lower_vol": 0.9733333333333334,
     "share_lower_es99": 0.9866666666666667,
-    "share_both": 0.9566666666666667,
+    "share_both": 0.97,
     "halves": [
      {
       "vol_lower": true,
@@ -439,17 +439,17 @@
    },
    "verdict": "WITHIN LIMITS: the limits hold on the full history; a higher future return is not established",
    "scenarios": {
-    "A (10y)": -0.07402045160085687,
-    "A (stress)": -0.07720957319783264,
-    "B tech": -0.06666386605628259,
-    "C recession": -0.09990730355450446,
-    "D1 rates 2022": -0.08342594894284745,
-    "D2 rates pre-2021": -0.022987651032464564,
-    "E corr. breakdown": -0.11704319827695846,
-    "F liquidity": -0.08310438804872877,
-    "2008": -0.1711103902739456,
-    "2020": -0.13012089280936145,
-    "2022": -0.16670802189481648
+    "A (10y)": -0.07257286500319711,
+    "A (stress)": -0.07587673065279561,
+    "B tech": -0.06508081106542749,
+    "C recession": -0.09968784401623262,
+    "D1 rates 2022": -0.08322974405587079,
+    "D2 rates pre-2021": -0.02366106621896231,
+    "E corr. breakdown": -0.1161946299696362,
+    "F liquidity": -0.08187369228252168,
+    "2008": -0.16598116573118515,
+    "2020": -0.12856413662108612,
+    "2022": -0.16284583819056941
    }
   }
  ],
@@ -466,15 +466,15 @@
    "spx_ratio_date": "2026-11-20",
    "source": "repo price files (Yahoo Finance): SPY close, ^VIX close, ^IRX close; dividend yield from close vs adjusted close"
   },
-  "beta": 0.3606156279925572,
-  "r2_vs_spy": 0.500061356190259,
-  "basis_risk_1sd": 0.03274562287398605,
+  "beta": 0.36059198113182306,
+  "r2_vs_spy": 0.5126017962827626,
+  "basis_risk_1sd": 0.03193228304928963,
   "rounding_note": "A beta-weighted hedge needs 0.45 SPY option contracts. Options trade in whole contracts, so the table uses 1, which covers 220% of the portfolio's market exposure (an over-hedge: below a full contract the account is too small for index options)"
  },
  "review": {
   "fails": 0,
-  "warnings": 4,
-  "conclusion": "Supported as risk reductions: B. Lower concentration (historical return 3.9% a year vs 4.0% for the current mix); C. Defensive (minimum variance) (historical return 3.4% a year vs 4.0% for the current mix); D. Risk-balanced (equal risk contributions) (historical return 3.9% a year vs 4.0% for the current mix). Lower risk is what the evidence supports; a better return is not established, and a mix that earned less in the past may keep doing so. Choosing between them is a question of how much fall you can live with, not something the data decides.",
+  "warnings": 3,
+  "conclusion": "Supported as risk reductions: B. Lower concentration (historical return 4.1% a year vs 4.2% for the current mix); C. Defensive (minimum variance) (historical return 3.4% a year vs 4.2% for the current mix); D. Risk-balanced (equal risk contributions) (historical return 3.9% a year vs 4.2% for the current mix). Lower risk is what the evidence supports; a better return is not established, and a mix that earned less in the past may keep doing so. Choosing between them is a question of how much fall you can live with, not something the data decides.",
   "verdicts": {
    "B. Lower concentration": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "C. Defensive (minimum variance)": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",

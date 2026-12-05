@@ -14,6 +14,7 @@ TD = 252
 MKT = "SPY"
 SECTOR_FUNDS = ["FSPTX", "FSELX", "VGENX", "VGHCX", "FSRBX", "FSUTX", "FSCPX", "FDFAX", "FSDPX", "VGPMX"]
 CASHLIKE_VOL = 0.02   # annual vol below this = cash-like (T-bills, cash)
+REPAIR_DISTRIBUTIONS = True   # FB46: use the proxy's return on days a fund's adjusted price missed a distribution
 
 
 class MissingData(Exception):
@@ -119,7 +120,7 @@ class Model:
                 for t, s in self.own.items():
                     # a day where the fund departs from its tracking proxy by more than 10 points is almost always a
                     # distribution the provider has not put into the adjusted price yet: use the proxy's return there
-                    bad = (o[s] - out[t]).abs() > 0.10
+                    bad = ((o[s] - out[t]).abs() > 0.10) & REPAIR_DISTRIBUTIONS
                     self.replaced.setdefault(t, sorted(set(self.replaced.get(t, [])) | {d.strftime("%Y-%m-%d") for d in o.index[bad]}))
                     out[t] = o[s].where(o[s].notna() & ~bad, out[t])
             if D.CASH in self.w:
