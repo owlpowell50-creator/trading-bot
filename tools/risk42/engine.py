@@ -86,6 +86,8 @@ class Model:
             self.series[t] = s
             if note:
                 self.proxies.append(note)
+        # a fund with its own (shorter) price file is spliced: its own returns where they exist, the proxy's elsewhere
+        self.own = {t: t.upper() for t in self.series if t.upper() in D.PROXIES and t.upper() in avail}
         if missing:
             raise MissingData("no price history for " + ", ".join(missing) +
                               ". Give a fund that tracks the same thing (a proxy) or leave the analysis refused.")
@@ -106,9 +108,15 @@ class Model:
             raise MissingData(f"only {len(sync)} synchronized days in the lookback window (need {min_obs})")
         self.full_history = {"from": full.index[0].strftime("%Y-%m-%d"), "to": full.index[-1].strftime("%Y-%m-%d")}
 
+        OWN = D.prices(sorted(set(self.own.values()))).reindex(P.index) if self.own else None
+
         def by_holding(px: pd.DataFrame) -> pd.DataFrame:
             r = px.pct_change().iloc[1:]
             out = pd.DataFrame({t: (r[s] if t != D.CASH else 0.0) for t, s in self.series.items()}, index=r.index)
+            if OWN is not None:
+                o = OWN.reindex(px.index).pct_change(fill_method=None).iloc[1:]
+                for t, s in self.own.items():
+                    out[t] = o[s].where(o[s].notna(), out[t])
             if D.CASH in self.w:
                 out[D.CASH] = 0.0
             return out[self.names], r[MKT]
@@ -118,6 +126,20 @@ class Model:
         wk = sync.resample("W-FRI").last().dropna()
         self.RW, self.mW = by_holding(wk)
         self.wvec = np.array([self.w[t] for t in self.names])
+        self.splices = {}
+        for t, s in self.own.items():
+            own = OWN[s].dropna()
+            both = pd.concat([own.pct_change(), P[self.series[t]].reindex(own.index).pct_change()], axis=1).dropna()
+            both.columns = ["own", "proxy"]
+            d = both["own"] - both["proxy"]
+            self.splices[t] = {"own_from": own.index[0].strftime("%Y-%m-%d"), "own_to": own.index[-1].strftime("%Y-%m-%d"),
+                               "proxy": self.series[t], "overlap_days": int(len(both)),
+                               "overlap_corr": float(both["own"].corr(both["proxy"])),
+                               "tracking_error": float(d.std() * math.sqrt(TD)), "yearly_gap": float(d.mean() * TD)}
+            self.proxies = [x for x in self.proxies if not x.startswith(t + " ")]
+            sp = self.splices[t]
+            self.proxies.append(f"{t}: own prices {sp['own_from']} to {sp['own_to']}, {sp['proxy']} before that "
+                                f"(daily correlation over the overlap {sp['overlap_corr']:.2f}, tracking error {sp['tracking_error']:.1%} a year)")
         self.sources = D.source_note(sorted(set(self.series.values()) | {MKT}))
         self._stats()
 

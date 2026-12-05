@@ -94,7 +94,7 @@ def weaknesses(r: dict) -> List[dict]:
     if m.proxies:
         out.append({"kind": "Data uncertainty", "title": "Some holdings are measured through proxies", "positions": [p.split()[0] for p in m.proxies],
                     "evidence": "; ".join(m.proxies), "worse": "a proxy can drift from the real fund (index rules, costs)",
-                    "diversifiable": "n/a", "options": "add the funds' own price history to data/history.csv", "tradeoff": "none", "score": 0.2})
+                    "diversifiable": "n/a", "options": "fetch the funds' own history (tools/risk42/fetch_extra.py)", "tradeoff": "none", "score": 0.2})
     hg = r.get("hedge")
     if hg and hg["coverage"] > 1.5:
         out.append({"kind": "Portfolio construction", "title": "Too small for index-option hedges", "positions": [],
@@ -250,9 +250,9 @@ def candidate_section(r: dict) -> List[str]:
              r_("Robustness: lower risk in resamples", lambda c: pct(c["robustness"]["share_both"], 0) if "robustness" in c else "—"),
              r_("Verdict", lambda c: c.get("verdict", "baseline").split(":")[0])]
     L += table([""] + names, rows)
-    L += ["**Tax to investigate before any real trade:** paper accounts have no tax. Inside a US Roth IRA, trades are not taxed in the US; "
-          "if you are taxed elsewhere (the risk-limits note mentions Italy's 26%), check how that country treats the account. "
-          "In a taxable account, selling a winner realizes a gain and selling a loser can realize a deductible loss.", ""]
+    L += ["**Tax:** the paper accounts have no tax. If a rule like this ever moved to real money, selling a winner would realize a "
+          "taxable gain and selling a loser a loss, depending on the account type and where you are taxed (the risk-limits note "
+          "mentions Italy's 26%): check that before any real trade.", ""]
     return L
 
 

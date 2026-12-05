@@ -31,6 +31,7 @@ LABEL = {"SPY": "S&P 500 (SPY)", "FSPTX": "technology (FSPTX)", "FSELX": "semico
 
 def weekly_frame(model: Model, instruments: List[str], start=None, end=None) -> pd.DataFrame:
     syms = sorted(set(model.series.values()) | set(instruments))
+    own = sorted(set(model.own.values()))
     P = D.prices(syms).dropna(how="all")
     if start is not None:
         P = P[P.index >= pd.Timestamp(start)]
@@ -38,9 +39,12 @@ def weekly_frame(model: Model, instruments: List[str], start=None, end=None) -> 
         P = P[P.index <= pd.Timestamp(end)]
     W = P.resample("W-FRI").last().dropna()
     r = W.pct_change().iloc[1:]
+    ro = D.prices(own).reindex(P.index).resample("W-FRI").last().reindex(W.index).pct_change(fill_method=None).iloc[1:] if own else None
     out = pd.DataFrame(index=r.index)
     for t in model.names:
         out[t] = r[model.series[t]] if t in model.series else 0.0
+        if t in model.own:
+            out[t] = ro[model.own[t]].where(ro[model.own[t]].notna(), out[t])
     for s in instruments:
         out["@" + s] = r[s]
     return out

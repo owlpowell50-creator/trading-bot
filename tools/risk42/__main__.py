@@ -219,7 +219,7 @@ def build_report(input_paths: List[str], include_demos: bool = True) -> (str, di
         try:
             p = D.from_markdown(Path(pth))
             if not p.holdings:
-                rows.append([f"Your own accounts ([[Portfolio Input]])", "—", "—", "waiting for your holdings: fill in the table"])
+                rows.append([f"Manual what-if portfolio ([[Portfolio Input]])", "—", "—", "empty (optional)"])
                 continue
             errs = p.validate()
             if errs:
@@ -263,12 +263,12 @@ def build_report(input_paths: List[str], include_demos: bool = True) -> (str, di
           "No intraday, bid/ask or volume data, so liquidity figures are assumptions.",
           "- Correlations and betas use synchronized daily returns over 10 years; factor regressions use weekly returns. Past co-movement "
           "is not stable: the stock-bond link flipped in 2022.",
-          "- PDBC and SGOV have no price files; they are measured with DBC and BIL. Sector and tech exposure inside broad funds is measured "
-          "statistically; there are no look-through holdings.",
+          "- PDBC and SGOV use their own prices (data/risk42_extra.csv, Yahoo, fetched on GitHub) where they exist, and DBC and BIL before "
+          "PDBC's 2014 and SGOV's 2020 launch. Sector and tech exposure inside broad funds is measured statistically; no look-through holdings.",
           "- Option prices are Black-Scholes model values from the VIX (a 30-day measure) used for 3-month options, plus an assumed skew. "
           "They are not quotes. Futures margin is not in the data.",
           "- No return forecasts are made. Historical returns and Sharpe ratios are records of the past.",
-          "- Your real accounts are analysed only from the [[Portfolio Input]] note in this vault; their holdings never go to the public repo.", ""]
+          "- Scope: the bots' Alpaca paper accounts and the records in this vault and the repo only; no personal brokerage connections. Anything you type into [[Portfolio Input]] stays in this vault and never goes to the public repo.", ""]
     return "\n".join(L), RP.to_json(r)
 
 

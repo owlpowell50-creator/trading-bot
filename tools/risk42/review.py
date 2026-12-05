@@ -35,6 +35,11 @@ def review(model: Model, scen: List[dict], hedge: Optional[dict], cands: Optiona
                      f"{model.window['days']} daily returns, {model.window['from']} to {model.window['to']}"))
     rows.append(_row("Holdings measured through proxies", not model.proxies,
                      "; ".join(model.proxies) or "none", level="WARN"))
+    for t, sp in model.splices.items():
+        rows.append(_row(f"{t} tracks its proxy {sp['proxy']} where both have prices",
+                         sp["overlap_corr"] >= 0.9 or sp["tracking_error"] < 0.01,
+                         f"{sp['overlap_days']} days: correlation {sp['overlap_corr']:.3f}, tracking error {sp['tracking_error']:.2%} "
+                         f"a year, average gap {sp['yearly_gap']:+.2%} a year", level="WARN"))
     unclassified = [t for t in model.names if D.classify(t)["asset_class"] == "Unclassified"]
     rows.append(_row("Every holding classified", not unclassified, ", ".join(unclassified) or "all classified", level="WARN"))
     ev = np.linalg.eigvalsh(model.cov.values)

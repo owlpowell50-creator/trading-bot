@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-PRICE_FILES = [ROOT / "data" / "history.csv", ROOT / "data" / "universe.csv", ROOT / "data" / "indexes.csv"]
+PRICE_FILES = [ROOT / "data" / "history.csv", ROOT / "data" / "universe.csv", ROOT / "data" / "indexes.csv",
+               ROOT / "data" / "risk42_extra.csv"]   # PDBC, SGOV own history (tools/risk42/fetch_extra.py)
 CASH = "CASH"
 
 # A holding with no price file of its own is measured through a fund that tracks the same thing.
@@ -133,6 +134,8 @@ def _load():
     if _PRICES is None:
         frames = []
         for i, f in enumerate(PRICE_FILES):
+            if not f.exists():
+                continue
             d = pd.read_csv(f, usecols=lambda c: c in ("symbol", "date", "close", "adjclose"))
             if "adjclose" not in d:             # index levels: no dividends to adjust
                 d["adjclose"] = d["close"]
