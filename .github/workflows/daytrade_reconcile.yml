@@ -1,0 +1,28 @@
+# Does the day trader's trade ledger add up to its paper account? Read-only: lists fills and the account's equity,
+# never places, cancels or changes an order. Saves state/daytrade_reconcile.json (no account number).
+name: Day trader fill check
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: daytrade-reconcile
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-test
+        run: python -m tools.daytrade_reconcile selftest
+      - name: Rebuild the round trips from the broker's fills and compare with the ledger
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.daytrade_reconcile
+      - name: Save the comparison
+        run: bash tools/save.sh "Day trader fill check $(date -u +%F)" state/daytrade_reconcile.json
