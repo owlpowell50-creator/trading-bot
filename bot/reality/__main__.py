@@ -86,7 +86,14 @@ def main(argv=None) -> int:
         return 0
     if c == "daily":
         from . import fetch as F
+        from . import forward as FW
         print(json.dumps({"accounts": F.accounts(), "calendar": F.calendar(), "corporate_actions": F.corporate_actions()}, default=str)[:3000])
+        print("shadow predictions:", FW.ingest_shadow_decisions())
+        try:
+            from . import brokers as BR
+            print("shadow resolutions:", FW.resolve_shadow(F.bars, BR.ReadOnlyAlpaca("day-trader")))
+        except Exception as e:                           # noqa: BLE001 - the accounting below must still run
+            print("shadow resolutions skipped:", str(e)[:160])
         _print_accounting(accounting())
         from . import events as E
         from . import notes as N
@@ -212,9 +219,9 @@ def main(argv=None) -> int:
         from . import nav as NV
         from . import pit as P
         from . import ledger as L
-        api = BR.ReadOnlyAlpaca("long-term")
+        api = BR.ReadOnlyAlpaca("day-trader")          # the account whose data plan includes SIP bars
         cal = P.Calendar()
-        today = D.today()
+        today = D.today() - TD(days=1)                  # completed sessions only (and no 'recent SIP' request)
         out = {}
         for acct in B.ACCOUNTS:
             led = L.Ledger(acct, path=B.ROOT / "state" / "reality" / f"ledger_{acct}_broker.jsonl")

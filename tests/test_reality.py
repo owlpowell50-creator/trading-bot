@@ -882,6 +882,26 @@ class Test21MissingLiveDataNoFalseClaims(unittest.TestCase):
         self.assertAlmostEqual(FW.brier([({"a": 1.0, "b": 0.0}, "a"), ({"a": 0.5, "b": 0.5}, "b")]), (0 + 0.5) / 2)
 
 
+class Test21bShadowTrials(unittest.TestCase):
+    def test_shadow_decision_becomes_a_prediction_then_a_resolution(self):
+        # SYNTHETIC journal with one no-trade-mode decision, resolved on the synthetic day of test 17 (target reached)
+        d = _tmp()
+        (d / "state" / "learn").mkdir(parents=True)
+        rec = {"id": "DT-SHADOW-X", "kind": "decision", "recorded_at": "2026-03-02T22:00:00Z",
+               "data": {"bot": "day-trader", "version": "orb-pair@v1", "instrument": {"ticker": "SPY"}, "action": "shadow-enter",
+                        "shadow": True, "planned": {"side": "sell", "qty": 142, "ref": 498.0, "stop": 501.5, "target": 490.5},
+                        "decision_ts": DEC_AT}}
+        (d / "state" / "learn" / "journal.jsonl").write_text(json.dumps(rec) + "\n")
+        pf = d / "pred.jsonl"
+        self.assertEqual(FW.ingest_shadow_decisions(root=d, path=pf)["added"], 1)
+        self.assertEqual(FW.ingest_shadow_decisions(root=d, path=pf)["added"], 0)            # once
+        fake = lambda api, sym, a, b, **kw: (_day(500), "synthetic")
+        self.assertEqual(FW.resolve_shadow(fake, None, path=pf)["resolved"], 1)
+        sm = FW.shadow_summary(pf)["by_strategy"]["orb-pair@v1"]
+        self.assertEqual((sm["predictions"], sm["valid"], sm["resolved"], sm["target_first"]), (1, 1, 1, 1))
+        self.assertGreater(sm["mean_r_simulated"], 0)
+
+
 class Test24WikilinksValid(unittest.TestCase):
     def test_reality_notes_link_only_to_existing_notes(self):
         import re
