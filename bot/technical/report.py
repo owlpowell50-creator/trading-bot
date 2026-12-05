@@ -158,7 +158,8 @@ def _news(n):
         return n.get("error") or n.get("note") or "none"
     it = "; ".join(f"{x['headline']} ({x['category']}, {str(x['published_at'])[:10]})" for x in n["items"]) or "no recent headline for this ticker"
     mac = ", ".join(f"{x['name']} {str(x['at_ny'])[:16].replace('T', ' ')} New York" for x in n.get("macro_next_7_days", []))
-    return it + (f"; major scheduled releases in the next 7 days: {mac}" if mac else "") + f" (source generated {str(n.get('generated'))[:16]})"
+    cd = "; ".join(f"results date {x['date']} ({x['headline']})" for x in n.get("company_dates", []))
+    return it + (f"; {cd}" if cd else "") + (f"; major scheduled releases in the next 7 days: {mac}" if mac else "") + f" (source generated {str(n.get('generated'))[:16]})"
 
 
 def markdown(r, run, demo=False):

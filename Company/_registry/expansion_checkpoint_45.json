@@ -49,7 +49,7 @@
  "4_providers": {
   "market_data": "Alpaca Market Data v2 via GitHub secrets (SIP daily bars, adjustment=all, assets, corporate actions) - operational: GitHub runs 47531386361 and 47533073339 on 5 Dec 2026",
   "fundamentals": "SEC warehouse (sec-data branch), latest 10-K values",
-  "news": "FB43 catalysts.json (context only)",
+  "news": "FB43 catalysts.json (headlines, major macro releases, company results dates; context only)",
   "language_model": "none"
  },
  "5_indicators": {
@@ -84,7 +84,8 @@
   "FB42 risk check on BUY candidates when available",
   "FB43 news as context",
   "FB46 (claude-3) reads latest.json, the signal log and backtest.json",
-  "no bot trades from any of it; routing to a bot needs the owner's adoption and bot.strategy_config"
+  "no bot trades from any of it; routing to a bot needs the owner's adoption and bot.strategy_config",
+  "bot.technical.agent.stance(sym, daily_bars): SUPPORTIVE / NEGATIVE / NEUTRAL / INSUFFICIENT plus evidence lines, for FB46's CIO pipeline (claude-3, M-0035)"
  ],
  "9_signal_memory": {
   "file": "state/learn/technical_signals.jsonl",
@@ -99,7 +100,7 @@
   "champion_challenger": "a rule change is a new version with its own pre-registered replay; old signals stay as issued",
   "evaluate": "python -m bot.technical evaluate (scheduled after the close)"
  },
- "10_tests": "tests/test_technical.py: 36 tests (indicator formulas and a pandas reference, OHLC integrity, adjustment, weekly construction, zones, trendlines, MAs, no look-ahead incl. replay truncation, all four assessments, levels math, stale and short history, inactive asset, news isolation, record immutability and restart, compact records, reports, dashboard, no order code, run refusal, schedule, Student t and Holm); full suite 266 tests OK; check_done all 0 failures",
+ "10_tests": "tests/test_technical.py: 37 tests (indicator formulas and a pandas reference, OHLC integrity, adjustment, weekly construction, zones, trendlines, MAs, no look-ahead incl. replay truncation, all four assessments, levels math, stale and short history, inactive asset, news isolation, the stance interface, record immutability and restart, compact records, reports, dashboard, no order code, run refusal, schedule, Student t and Holm); full suite 266 tests OK; check_done all 0 failures",
  "11_dashboards": [
   "Company/00 - Technical Analysis Command Center.md",
   "Company/Technical/<TICKER> <date>.md",

@@ -387,6 +387,8 @@ class AgentRuns(TempState):
         (self.t / "state" / "news").mkdir(parents=True)
         (self.t / "state" / "news" / "catalysts.json").write_text(json.dumps({"generated": "2026-12-05T14:00:00+00:00",
             "upcoming": [{"at": "2026-12-09T19:00:00+00:00", "at_ny": "2026-12-09T14:00:00-05:00", "name": "FOMC statement", "major": True, "note": "x"}],
+            "company_dates": [{"date": "2027-01-06", "symbol": "TRND", "headline": "TRND to release results on January 6, 2027", "source": "x"},
+                              {"date": "2026-11-01", "symbol": "TRND", "headline": "old", "source": "x"}],
             "watch_news": [{"symbol": "TRND", "headline": "Something happened", "category": "product", "materiality": "pending",
                             "published_at": "2026-12-04T10:00:00+00:00", "event_id": "EV-1"}]}))
         saved = AG.ROOT
@@ -399,8 +401,19 @@ class AgentRuns(TempState):
         self.assertEqual(n["macro_next_7_days"][0]["name"], "FOMC statement")
         self.assertIn("never", n["note"])
         self.assertIn("FOMC statement", RP._news(n))
+        self.assertEqual([x["date"] for x in n["company_dates"]], ["2027-01-06"])      # past dates dropped
+        self.assertIn("results date 2027-01-06", RP._news(n))
         import inspect
         self.assertNotIn("news", inspect.getsource(S.decide))                 # the signal engine never reads news
+
+    def test_stance_for_other_agents(self):
+        self.assertEqual(AG.stance("TRND", TS.uptrend_with_pullback(n=685), NOW)["stance"], AG.SUPPORTIVE)
+        neg = AG.stance("DOWN", TS.downtrend(n=380), NOW)
+        self.assertEqual(neg["stance"], AG.NEGATIVE)
+        self.assertTrue(any("weekly trend" in x for x in neg["evidence"]))
+        self.assertEqual(AG.stance("NEW", TS.uptrend_with_pullback(n=685)[-200:], NOW)["stance"], AG.INSUFFICIENT)
+        self.assertEqual(AG.stance("OLD", TS.uptrend_with_pullback(n=685), datetime(2026, 12, 16, 13, 0, tzinfo=timezone.utc))["stance"], AG.INSUFFICIENT)
+        self.assertFalse(M.LOG.exists())                                       # pure: nothing recorded
 
     def test_inactive_asset_is_no_trade(self):
         assets = SY.assets(["TRND", "DOWN", "FLAT"])

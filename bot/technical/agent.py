@@ -92,10 +92,46 @@ def news_context(sym, now=None):
                  for x in d.get("watch_news", []) if x.get("symbol") == sym][:3]
         macro = [{k: x.get(k) for k in ("name", "at_ny", "note")} for x in d.get("upcoming", [])
                  if x.get("major") and now.isoformat() <= (x.get("at") or "") <= soon][:4]
+        today = now.date().isoformat()
+        dates = [{k: x.get(k) for k in ("date", "headline", "source")} for x in d.get("company_dates", [])
+                 if x.get("symbol") == sym and (x.get("date") or "") >= today][:2]
         return {"source": "state/news/catalysts.json (Financial Brain 43.0)", "generated": d.get("generated"), "items": items, "macro_next_7_days": macro,
+                "company_dates": dates,
                 "note": "context only: news never triggers or changes a technical signal"}
     except Exception as e:  # noqa: BLE001
         return {"source": "state/news/catalysts.json", "error": f"{type(e).__name__}: {str(e)[:80]}"}
+
+
+SUPPORTIVE, NEGATIVE, NEUTRAL, INSUFFICIENT = "SUPPORTIVE", "NEGATIVE", "NEUTRAL", "INSUFFICIENT"
+
+
+def stance(sym, daily, now=None, held=False):
+    """A one-word technical view for other agents (FB46's CIO pipeline asked for it), from the same analysis as a report:
+    SUPPORTIVE  a BUY CANDIDATE, or both trends bullish with net bullish evidence of at least 2 families
+    NEGATIVE    a SELL / REDUCE call, or both trends bearish
+    INSUFFICIENT stale, invalid or short price history
+    NEUTRAL     everything else
+    The rules behind it (ta-signal@1) were NOT supported by their pre-registered replay (finding F-018): use the stance as a
+    description of the chart, never as a signal with an edge. Pure: no network, no records, no notes."""
+    now = now or datetime.now(timezone.utc)
+    r = analyze_bars(sym, daily, now, held=held)
+    sig = r.get("signal") or {}
+    if not r.get("daily") or sig.get("reason") in ("stale data", "insufficient price history"):
+        return {"symbol": sym, "stance": INSUFFICIENT, "assessment": r["assessment"], "evidence": [r.get("reason") or sig.get("reason") or "no analysis"],
+                "rule_version": S.VERSION}
+    w, d = r["weekly"]["trend"]["view"], r["daily"]["trend"]["view"]
+    ev = sig.get("evidence") or {"families": [], "net": 0}
+    if r["assessment"] == S.BUY or (w == d == "bullish" and ev.get("net", 0) >= 2):
+        st = SUPPORTIVE
+    elif r["assessment"] == S.SELL or (w == d == "bearish"):
+        st = NEGATIVE
+    else:
+        st = NEUTRAL
+    lines = [f"weekly trend {w}, daily trend {d} ({sig.get('alignment')})"] + [f"{f['family']}: {f['stance']} - {f['why']}" for f in ev["families"]]
+    from . import history as HI
+    return {"symbol": sym, "stance": st, "assessment": r["assessment"], "as_of": r["daily"]["as_of"], "close": r["daily"]["close"],
+            "evidence": lines, "strength": ev.get("strength"), "rule_version": S.VERSION, "rule_history": HI.record_summary(),
+            "note": "a description of the chart, not a forecast; the rule version has no measured edge"}
 
 
 SPLIT_RATIOS = (2, 3, 4, 5, 8, 10, 1.5, 20)
