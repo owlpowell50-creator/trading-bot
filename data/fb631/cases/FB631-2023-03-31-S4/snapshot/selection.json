@@ -1,0 +1,122 @@
+{
+ "case": "FB631-2023-03-31-S4",
+ "stratum": "S4",
+ "stratum_rule": "SPAC-derived company (tools/fb631/continuity.py: an 8-K item 5.06 or a SPAC-like former name; combination before the decision), any rank, not already picked that day",
+ "decision_day": "2023-03-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "OSK",
+   "cik": 775158,
+   "rank": 837,
+   "order_key": "0042fa46223aaca91bab80b638d69d74eb8a24579852d82df7c46865bbe58c84",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "3711",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "MKL",
+   "cik": 1096343,
+   "rank": 801,
+   "order_key": "02fe9c946e2d4f40216e05461b4588a100b88c846f1db785a41b47525a2ba4bf",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "6331",
+   "result": "skip: financial company (SIC 6331)"
+  },
+  {
+   "symbol": "IRM",
+   "cik": 1020569,
+   "rank": 643,
+   "order_key": "03654042bef654a007b2ccf335daa5656b9cbb9b712a2b2462534895067fbd90",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "6798",
+   "result": "skip: financial company (SIC 6798)"
+  },
+  {
+   "symbol": "HPQ",
+   "cik": 47217,
+   "rank": 356,
+   "order_key": "0468485afa1d2913c42563b2c48fcb57da6597b6fcd7e58b74f8a39a2368d231",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3570",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "CIVI",
+   "cik": 1509589,
+   "rank": 793,
+   "order_key": "046918ffc760b6129aa34788759e2f42e606361cd6d3d6ff23377080797d704a",
+   "annual_revenue_values_before_cutoff": 5,
+   "sic": "1311",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "TXN",
+   "cik": 97476,
+   "rank": 27,
+   "order_key": "048f29003db48de39d00e06cc0e07e78294dbc97de01a18b62dbfe1a8f5aae05",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3674",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "WAT",
+   "cik": 1000697,
+   "rank": 495,
+   "order_key": "04e0731ad024f6acd74cda69f8ee9fdd58036a226543ae9f5097b1884366cab2",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3826",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "CRL",
+   "cik": 1100682,
+   "rank": 478,
+   "order_key": "04fec0b8bebbd8b21e032bbcd97b717c305dcd2891492d8abdd96d35c22c784a",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "8731",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "SHAK",
+   "cik": 1620533,
+   "rank": 827,
+   "order_key": "05b0e2e65df348de92dc936afec38772e2ebc5c793763ce9c7a956b5a6638bb9",
+   "annual_revenue_values_before_cutoff": 10,
+   "sic": "5810",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "PR",
+   "cik": 1658566,
+   "rank": 620,
+   "order_key": "0662fd901728d3148d50471f30ab47cb5e0bc0d7f251cb81105065598201cb4c",
+   "annual_revenue_values_before_cutoff": 6,
+   "sic": "1311",
+   "entity_type": "POST-COMBINATION REGISTRANT",
+   "daily_bars_to_decision": 1753,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0,
+    "on": "2023-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 10.5,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "PR",
+  "cik": 1658566,
+  "rank": 620
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:15:55+00:00"
+}

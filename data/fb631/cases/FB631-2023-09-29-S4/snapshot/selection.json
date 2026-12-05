@@ -1,0 +1,360 @@
+{
+ "case": "FB631-2023-09-29-S4",
+ "stratum": "S4",
+ "stratum_rule": "SPAC-derived company (tools/fb631/continuity.py: an 8-K item 5.06 or a SPAC-like former name; combination before the decision), any rank, not already picked that day",
+ "decision_day": "2023-09-29",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CHRW",
+   "cik": 1043277,
+   "rank": 583,
+   "order_key": "0000683db99e3c829b38cf26c1eea37a866538d8030a58187d744b35da9d3220",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "4731",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "UAL",
+   "cik": 100517,
+   "rank": 191,
+   "order_key": "011b93704850a4c65c3e17ac8d3c3e46f951b2749c1fb4f1134f6dfd8cc8129d",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "4512",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "AVGO",
+   "cik": 1730168,
+   "rank": 12,
+   "order_key": "01296d90b84e8a97f747d84b81b54b6471d62f1f53f7963c0f3d56ef93f4b61b",
+   "annual_revenue_values_before_cutoff": 7,
+   "sic": "3674",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "PAG",
+   "cik": 1019849,
+   "rank": 697,
+   "order_key": "014a810cb439820ad6594c00923f2e4dc814b4def5f73d9201e29b673df8b0ff",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "5500",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "GEHC",
+   "cik": 1932393,
+   "rank": 270,
+   "order_key": "0154d20f709203363426e796b47fdf6d5a870839835363b146733a932f0d8354",
+   "annual_revenue_values_before_cutoff": 0,
+   "result": "skip: fewer than 3 first-filed annual revenue values"
+  },
+  {
+   "symbol": "ALV",
+   "cik": 1034670,
+   "rank": 616,
+   "order_key": "01adbf8d2ce6a1837ad1895b00ec906f1011f9b10c6567d61057866a143322c5",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "3714",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "WMB",
+   "cik": 107263,
+   "rank": 281,
+   "order_key": "01e080c2f2792edb56d30ace582802b5c3bf422598cbb343078f71c82b79b7c1",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "4922",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "SPGI",
+   "cik": 64040,
+   "rank": 111,
+   "order_key": "01e7befff5a9339d0a938df25d38486bf5af51dae2623b3c8bbdf0fbf33903de",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "7320",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "TOL",
+   "cik": 794170,
+   "rank": 416,
+   "order_key": "022f68e13937a38397afea26708cb9e3876b5e626d1a6516b80e37149ad969c0",
+   "annual_revenue_values_before_cutoff": 6,
+   "sic": "1531",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "LII",
+   "cik": 1069202,
+   "rank": 507,
+   "order_key": "02543af1c44a487d1ddaf6f7e693051785c6be68b699f315760d5fcc31abb630",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "3585",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "TNDM",
+   "cik": 1438133,
+   "rank": 915,
+   "order_key": "02728dd6f662512ea90f3185a306b00b7939d68103a7d25ab758eeb6a107490e",
+   "annual_revenue_values_before_cutoff": 11,
+   "sic": "3841",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "HWM",
+   "cik": 4281,
+   "rank": 447,
+   "order_key": "028641ac0274693ed48838380392119c89c37e7ae48410f213a5d4b7f65c6b53",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3350",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "CRI",
+   "cik": 1060822,
+   "rank": 793,
+   "order_key": "02cc8da9569f69a964b883b33a8c87deeaec0e8a3109a3a16ca09a81b7269a22",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "2300",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "CLVT",
+   "cik": 1764046,
+   "rank": 807,
+   "order_key": "02e5866cd739a47441263dada67efd6059882772b63ab8db99d79dd624a4cddb",
+   "annual_revenue_values_before_cutoff": 6,
+   "sic": "7374",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "ALB",
+   "cik": 915913,
+   "rank": 159,
+   "order_key": "0301765ab61278e785e374cff3e0bc3d5fd069b0e0767e0dc30207754b2dd530",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "2821",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "DKNG",
+   "cik": 1883685,
+   "rank": 157,
+   "order_key": "031aea724b0b0a591d05ad83b5f125130534d68ed915db9ae71755b9557631ed",
+   "annual_revenue_values_before_cutoff": 3,
+   "sic": "7990",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "ACHC",
+   "cik": 1520697,
+   "rank": 912,
+   "order_key": "0397d1d27a369d964f6470cc430f633fcee24f9c7ee457de6c27cc80f9a8ecbc",
+   "annual_revenue_values_before_cutoff": 7,
+   "sic": "8093",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "LSCC",
+   "cik": 855658,
+   "rank": 388,
+   "order_key": "03ae8e22ef107438a92b4e2f9d0c384852455f5f7f6e522f33def8fed4d18d42",
+   "annual_revenue_values_before_cutoff": 14,
+   "sic": "3674",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "NOV",
+   "cik": 1021860,
+   "rank": 595,
+   "order_key": "03b4c66b0895e0c3ebe37646e07d94c45aee14b4a47926ecffb2774b4273dd23",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3533",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "WSM",
+   "cik": 719955,
+   "rank": 351,
+   "order_key": "03d08839aaa9f7a4f03b5da0d90411605ccd9b2efc3751ec377891b65e1fc5b3",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "5700",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "DAL",
+   "cik": 27904,
+   "rank": 146,
+   "order_key": "04c8ba2c6f29c7b2a7826cf152384edfe817ed2033bf9a57a9ea578a4275c7d0",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "4512",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "NEE",
+   "cik": 753308,
+   "rank": 81,
+   "order_key": "04e15ae3878b09a9941bcd07e04ab0bb8236add6a1276e3cb4652f0812469209",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "4911",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "IFF",
+   "cik": 51253,
+   "rank": 345,
+   "order_key": "04e54fab4ef92bf310c7ead9a46514d5fb11eea49c845a6a2dafdfeba3aae669",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "2860",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "FLG",
+   "cik": 910073,
+   "rank": 501,
+   "order_key": "04f33998d4358eb35cc8647297acec8ba96e7f721d01efdf3aff0da81180e79f",
+   "annual_revenue_values_before_cutoff": 10,
+   "sic": "6036",
+   "result": "skip: financial company (SIC 6036)"
+  },
+  {
+   "symbol": "COTY",
+   "cik": 1024305,
+   "rank": 770,
+   "order_key": "054d2a56f1d00acb95da15761858b9ec542048e5a2fe4d4a9ac0e2a018e38b1a",
+   "annual_revenue_values_before_cutoff": 12,
+   "sic": "2844",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "UHS",
+   "cik": 352915,
+   "rank": 586,
+   "order_key": "062c6e37afe87b2dd88011c5b27717b2da2aba162a4d5a89f42a5fe081e3b1d7",
+   "annual_revenue_values_before_cutoff": 13,
+   "sic": "8062",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "GAP",
+   "cik": 39911,
+   "rank": 585,
+   "order_key": "063c6a5cda91efdebfb785a97b0d950d65f24f9ae7705539723b991f7db94a0c",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "5651",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "ALLE",
+   "cik": 1579241,
+   "rank": 572,
+   "order_key": "06aab6818b4069300d963d2eaa9f03ba3e680da3b3d3ece3d141840bd46834a6",
+   "annual_revenue_values_before_cutoff": 11,
+   "sic": "7381",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "CSGP",
+   "cik": 1057352,
+   "rank": 367,
+   "order_key": "06afd2479f0fc8f849ee7f0eb48e0c92bef314108ceab20311428d50789e8a5f",
+   "annual_revenue_values_before_cutoff": 14,
+   "sic": "7389",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "TDW",
+   "cik": 98222,
+   "rank": 732,
+   "order_key": "07108dcb5d3418c9d4433ff977ed088bbf9a7d25b598191a06f76b331e883116",
+   "annual_revenue_values_before_cutoff": 14,
+   "sic": "4400",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "GT",
+   "cik": 42582,
+   "rank": 780,
+   "order_key": "07161cd64128dfef07fa112c9a64158e984aebed1c17b850decbfbfa81dcc945",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "3011",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "WRB",
+   "cik": 11544,
+   "rank": 674,
+   "order_key": "07364ca0c4140f1c162b222bb7ad84f5279b05a9c3a3f3eb74b3a1242c8cd0be",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "6331",
+   "result": "skip: financial company (SIC 6331)"
+  },
+  {
+   "symbol": "CAR",
+   "cik": 723612,
+   "rank": 506,
+   "order_key": "076b16f6def1016168c2864780714ba87fcda6170345b4a09e9eddf4be55c81b",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "7510",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "ENVX",
+   "cik": 1828318,
+   "rank": 517,
+   "order_key": "077a022a0c1d0a1377bcded8527c76d4a68be1ca81c7dfd8dc455e13c45a952c",
+   "annual_revenue_values_before_cutoff": 3,
+   "sic": "3690",
+   "entity_type": "POST-COMBINATION REGISTRANT",
+   "daily_bars_to_decision": 689,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999848020033,
+    "on": "2023-09-29",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 12.55,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "ENVX",
+  "cik": 1828318,
+  "rank": 517
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:17:01+00:00"
+}

@@ -1,0 +1,38 @@
+{
+ "version": "fb631-shares-1",
+ "source": "10-Q accepted 2025-08-07T00:32:06.000Z: https://www.sec.gov/Archives/edgar/data/1819848/000181984825000499/joby-20250630_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 855981489.0,
+   "as_of": "2025-08-04",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JOBY",
+   "title": "Common Stock, par value $0.0001",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "WarrantMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JOBY WS",
+   "title": "Warrants to purchase common stock",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 855981489,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-09-30",
+ "status": "RECONCILED",
+ "market_cap": 13815540710.01036,
+ "shares_used": 855981489.0,
+ "as_of": "2025-08-04",
+ "why": "one class: 855,981,489 shares (cover page, as of 2025-08-04) x 16.14"
+}

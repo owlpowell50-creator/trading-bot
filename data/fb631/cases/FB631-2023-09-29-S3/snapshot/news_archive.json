@@ -1,0 +1,110 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2023-07-01T20:30:00+00:00",
+  "2023-09-29T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001694426-23-000068",
+   "url": "https://www.sec.gov/Archives/edgar/data/1694426/000169442623000068/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2023-08-07T13:00:23.000Z",
+   "event_at": "2023-08-07",
+   "retrieved_at": "2026-12-05T19:16:25+00:00",
+   "entities": {
+    "cik": 1694426,
+    "ticker": "DK"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "dk-ex991earningsreleasex06.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1694426/000169442623000068/dk-ex991earningsreleasex06.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001694426-23-000078",
+   "url": "https://www.sec.gov/Archives/edgar/data/1694426/000169442623000078/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2023-09-05T16:10:05.000Z",
+   "event_at": "2023-09-05",
+   "retrieved_at": "2026-12-05T19:16:25+00:00",
+   "entities": {
+    "cik": 1694426,
+    "ticker": "DK"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2022,
+    "month": "November",
+    "days": "1-2",
+    "statement_date": "2022-11-02"
+   },
+   {
+    "year": 2022,
+    "month": "December",
+    "days": "13-14",
+    "statement_date": "2022-12-14"
+   },
+   {
+    "year": 2023,
+    "month": "Feb",
+    "days": "31-1",
+    "statement_date": "2023-02-01"
+   },
+   {
+    "year": 2023,
+    "month": "March",
+    "days": "21-22",
+    "statement_date": "2023-03-22"
+   },
+   {
+    "year": 2023,
+    "month": "May",
+    "days": "2-3",
+    "statement_date": "2023-05-03"
+   },
+   {
+    "year": 2023,
+    "month": "June",
+    "days": "13-14",
+    "statement_date": "2023-06-14"
+   },
+   {
+    "year": 2023,
+    "month": "July",
+    "days": "25-26",
+    "statement_date": "2023-07-26"
+   },
+   {
+    "year": 2023,
+    "month": "September",
+    "days": "19-20",
+    "statement_date": "2023-09-20"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

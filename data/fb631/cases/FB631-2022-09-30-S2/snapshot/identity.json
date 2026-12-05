@@ -1,0 +1,30 @@
+{
+ "case": "FB631-2022-09-30-S2",
+ "symbol_at_decision": "TRMB",
+ "cik": 864749,
+ "name_at_decision": "TRIMBLE INC.",
+ "sic": "3829",
+ "sic_description": "Measuring & Controlling Devices, NEC",
+ "sector_etf_for_context": "SPY",
+ "universe_rank": 664,
+ "dollar_volume_3m": 1492355581,
+ "former_names_until_decision": [
+  {
+   "name": "TRIMBLE NAVIGATION LTD /CA/",
+   "from": "1996-06-26T00:00:00.000Z",
+   "to": "2016-09-06T00:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2022-09-30T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "13 merger-process filings before the cutoff (425, S-4)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2022-09-30 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

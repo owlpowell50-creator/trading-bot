@@ -1,0 +1,60 @@
+{
+ "case": "FB631-2023-09-29-S3",
+ "stratum": "S3",
+ "stratum_rule": "rank 667-1000 (small)",
+ "decision_day": "2023-09-29",
+ "candidates_in_stratum": 334,
+ "walk": [
+  {
+   "symbol": "MKL",
+   "cik": 1096343,
+   "rank": 796,
+   "order_key": "002a4a07694808d15ec0ca38f21dc5c15d563ec8320bd84d1874ce3d58d4fe37",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "6331",
+   "result": "skip: financial company (SIC 6331)"
+  },
+  {
+   "symbol": "KNSL",
+   "cik": 1669162,
+   "rank": 844,
+   "order_key": "008f2d032a5b84e5daf35297e7a3c0d9f942b42a917b98252aabbd9c29416e21",
+   "annual_revenue_values_before_cutoff": 9,
+   "sic": "6331",
+   "result": "skip: financial company (SIC 6331)"
+  },
+  {
+   "symbol": "CLS",
+   "cik": 1030894,
+   "rank": 926,
+   "order_key": "01258bad5948ed331bed80f321e7ccb337353252dae2f665fe742e59f10f9d6f",
+   "annual_revenue_values_before_cutoff": 0,
+   "result": "skip: fewer than 3 first-filed annual revenue values"
+  },
+  {
+   "symbol": "DK",
+   "cik": 1694426,
+   "rank": 963,
+   "order_key": "01a8f36c4310eb2195a2e3ebc2c4403567c0341353c1cc80432dd26ca6e238da",
+   "annual_revenue_values_before_cutoff": 8,
+   "sic": "2911",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2201,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.000000005370922,
+    "on": "2023-09-29",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 28.41,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "DK",
+  "cik": 1694426,
+  "rank": 963
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:16:25+00:00"
+}

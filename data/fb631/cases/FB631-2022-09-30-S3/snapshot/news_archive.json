@@ -1,0 +1,108 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2022-07-02T20:30:00+00:00",
+  "2022-09-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000880266-22-000030",
+   "url": "https://www.sec.gov/Archives/edgar/data/880266/000088026622000030/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2022-07-21T12:26:26.000Z",
+   "event_at": "2022-07-21",
+   "retrieved_at": "2026-12-05T19:13:36+00:00",
+   "entities": {
+    "cik": 880266,
+    "ticker": "AGCO"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000880266-22-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/880266/000088026622000033/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2022-07-28T13:00:31.000Z",
+   "event_at": "2022-07-28",
+   "retrieved_at": "2026-12-05T19:13:36+00:00",
+   "entities": {
+    "cik": 880266,
+    "ticker": "AGCO"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2021,
+    "month": "November",
+    "days": "2-3",
+    "statement_date": "2021-11-03"
+   },
+   {
+    "year": 2021,
+    "month": "December",
+    "days": "14-15",
+    "statement_date": "2021-12-15"
+   },
+   {
+    "year": 2022,
+    "month": "January",
+    "days": "25-26",
+    "statement_date": "2022-01-26"
+   },
+   {
+    "year": 2022,
+    "month": "March",
+    "days": "15-16",
+    "statement_date": "2022-03-16"
+   },
+   {
+    "year": 2022,
+    "month": "May",
+    "days": "3-4",
+    "statement_date": "2022-05-04"
+   },
+   {
+    "year": 2022,
+    "month": "June",
+    "days": "14-15",
+    "statement_date": "2022-06-15"
+   },
+   {
+    "year": 2022,
+    "month": "July",
+    "days": "26-27",
+    "statement_date": "2022-07-27"
+   },
+   {
+    "year": 2022,
+    "month": "September",
+    "days": "20-21",
+    "statement_date": "2022-09-21"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 0 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

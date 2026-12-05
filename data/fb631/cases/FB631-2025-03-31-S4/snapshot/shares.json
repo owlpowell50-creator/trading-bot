@@ -1,0 +1,36 @@
+{
+ "version": "fb631-shares-1",
+ "source": "10-K accepted 2025-02-19T21:01:58.000Z: https://www.sec.gov/Archives/edgar/data/1698990/000169899025000006/mgy-20241231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "MGY",
+   "title": "Class A Common Stock, par value $0.0001",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 188635832.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 5523479.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-03-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of MGY cannot be identified"
+}

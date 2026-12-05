@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2024-03-28-S2",
+ "stratum": "S2",
+ "stratum_rule": "rank 334-666 (mid)",
+ "decision_day": "2024-03-28",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "LII",
+   "cik": 1069202,
+   "rank": 520,
+   "order_key": "00c21d7b6940493dd9986982d25cef15541571315f7f256ec52915b35a64e99d",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3585",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2325,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999800195908,
+    "on": "2024-03-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 488.76,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "LII",
+  "cik": 1069202,
+  "rank": 520
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:17:23+00:00"
+}

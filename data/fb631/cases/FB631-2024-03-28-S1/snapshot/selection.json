@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2024-03-28-S1",
+ "stratum": "S1",
+ "stratum_rule": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+ "decision_day": "2024-03-28",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "TDG",
+   "cik": 1260221,
+   "rank": 292,
+   "order_key": "005e28275e84e8d18e7384720dd8ebc4bab8e27baa16070369ae06f3d41d8506",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3728",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2325,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000198230456,
+    "on": "2024-03-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 1231.6,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "TDG",
+  "cik": 1260221,
+  "rank": 292
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:17:15+00:00"
+}

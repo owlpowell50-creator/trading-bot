@@ -1,0 +1,43 @@
+{
+ "case": "FB631-2022-09-30-S1",
+ "stratum": "S1",
+ "stratum_rule": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+ "decision_day": "2022-09-30",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "PGR",
+   "cik": 80661,
+   "rank": 170,
+   "order_key": "00471a25afac3429a51bf4469ff1b771f39d9c50af1f96cea68db9e08d3bde27",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "6331",
+   "result": "skip: financial company (SIC 6331)"
+  },
+  {
+   "symbol": "YUM",
+   "cik": 1041061,
+   "rank": 301,
+   "order_key": "00955f4807a11e242d19570182d1f8b08f4431387ea56412bd75ac4aaca49fcb",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "5812",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1951,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000344377422,
+    "on": "2022-09-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 106.34,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "YUM",
+  "cik": 1041061,
+  "rank": 301
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:13:23+00:00"
+}

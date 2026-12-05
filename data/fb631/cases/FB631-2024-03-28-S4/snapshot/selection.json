@@ -1,0 +1,101 @@
+{
+ "case": "FB631-2024-03-28-S4",
+ "stratum": "S4",
+ "stratum_rule": "SPAC-derived company (tools/fb631/continuity.py: an 8-K item 5.06 or a SPAC-like former name; combination before the decision), any rank, not already picked that day",
+ "decision_day": "2024-03-28",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "LNG",
+   "cik": 3570,
+   "rank": 231,
+   "order_key": "0031dca3afb73d67522261cddecfdea688eb6075a13defb1e889edf9595a9ed1",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "4924",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "CB",
+   "cik": 896159,
+   "rank": 155,
+   "order_key": "0041b7598ed3157e9878f1586601b4f370ff487165a1ccb7c626158de9601449",
+   "annual_revenue_values_before_cutoff": 17,
+   "sic": "6331",
+   "result": "skip: financial company (SIC 6331)"
+  },
+  {
+   "symbol": "KIM",
+   "cik": 879101,
+   "rank": 543,
+   "order_key": "006f6fa2eff42a345573eb521f8e9a371024603a68005400f0d8299129049bb9",
+   "annual_revenue_values_before_cutoff": 14,
+   "sic": "6798",
+   "result": "skip: financial company (SIC 6798)"
+  },
+  {
+   "symbol": "PLAY",
+   "cik": 1525769,
+   "rank": 819,
+   "order_key": "00cee95df6cf31916c4cace13cb25941062b367a8998d58cf5ddd4e438201099",
+   "annual_revenue_values_before_cutoff": 11,
+   "sic": "5812",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "OHI",
+   "cik": 888491,
+   "rank": 810,
+   "order_key": "0157003e0535969f3ebe99eb9d07f6b5de8507c6c8a7fb3caacefa1bf037f854",
+   "annual_revenue_values_before_cutoff": 8,
+   "sic": "6798",
+   "result": "skip: financial company (SIC 6798)"
+  },
+  {
+   "symbol": "MKC",
+   "cik": 63754,
+   "rank": 443,
+   "order_key": "016befe561d0b626ce348bbb8d08f319824893b5f8f7508d6294ce0ed69ab562",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "2090",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "BBWI",
+   "cik": 701985,
+   "rank": 512,
+   "order_key": "0179673f72541f69bf1538644bf86b78ee13f07994e00a88d1569ebbd9af57cb",
+   "annual_revenue_values_before_cutoff": 17,
+   "sic": "5990",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "RUM",
+   "cik": 1830081,
+   "rank": 889,
+   "order_key": "01a3381a64dcf010f2be8c1ab0259a5f2c98244071599e8ddf8ce24433c00f27",
+   "annual_revenue_values_before_cutoff": 3,
+   "sic": "7370",
+   "entity_type": "POST-COMBINATION REGISTRANT",
+   "daily_bars_to_decision": 745,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.00000000944232,
+    "on": "2024-03-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 8.08,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "RUM",
+  "cik": 1830081,
+  "rank": 889
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:18:03+00:00"
+}

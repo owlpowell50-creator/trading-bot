@@ -1,0 +1,45 @@
+{
+ "case": "FB631-2022-03-31-S2",
+ "stratum": "S2",
+ "stratum_rule": "rank 334-666 (mid)",
+ "decision_day": "2022-03-31",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "HTZ",
+   "cik": 1657853,
+   "rank": 514,
+   "order_key": "00046dc158ddfcb36fea4b1a85113c5ed2501f1743838bca2c2e71934d579c35",
+   "annual_revenue_values_before_cutoff": 8,
+   "sic": "7510",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 190,
+   "result": "skip: 190 bars, last 2022-03-31"
+  },
+  {
+   "symbol": "LII",
+   "cik": 1069202,
+   "rank": 639,
+   "order_key": "00f743fba64de8a3de5d688036ed143a3cafd61fe232b22a2ecbdafa08b11241",
+   "annual_revenue_values_before_cutoff": 14,
+   "sic": "3585",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1825,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000568077188,
+    "on": "2022-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 257.86,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "LII",
+  "cik": 1069202,
+  "rank": 639
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:12:54+00:00"
+}

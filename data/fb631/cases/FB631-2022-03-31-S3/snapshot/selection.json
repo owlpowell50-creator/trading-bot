@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2022-03-31-S3",
+ "stratum": "S3",
+ "stratum_rule": "rank 667-1000 (small)",
+ "decision_day": "2022-03-31",
+ "candidates_in_stratum": 334,
+ "walk": [
+  {
+   "symbol": "SFM",
+   "cik": 1575515,
+   "rank": 831,
+   "order_key": "0276477f786bf078b70332500f2169fdfb3bc5371e14414a7caace3523b88432",
+   "annual_revenue_values_before_cutoff": 11,
+   "sic": "5411",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1825,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000143140613,
+    "on": "2022-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 31.98,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SFM",
+  "cik": 1575515,
+  "rank": 831
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:13:01+00:00"
+}

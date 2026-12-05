@@ -1,0 +1,127 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2024-07-02T20:30:00+00:00",
+  "2024-09-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001551152-24-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115224000024/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2024-07-03T18:07:48.000Z",
+   "event_at": "2024-07-03",
+   "retrieved_at": "2026-12-05T19:18:17+00:00",
+   "entities": {
+    "cik": 1551152,
+    "ticker": "ABBV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "abbv-20240630nonxgaapxex991.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115224000024/abbv-20240630nonxgaapxex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001551152-24-000026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115224000026/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2024-07-25T11:41:17.000Z",
+   "event_at": "2024-07-25",
+   "retrieved_at": "2026-12-05T19:18:17+00:00",
+   "entities": {
+    "cik": 1551152,
+    "ticker": "ABBV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "abbv-20240630xexhibit991.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115224000026/abbv-20240630xexhibit991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-24-098564",
+   "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465924098564/",
+   "title": "8-K: 5.03, 9.01 exhibits",
+   "published_at": "2024-09-10T19:30:45.000Z",
+   "event_at": "2024-09-06",
+   "retrieved_at": "2026-12-05T19:18:17+00:00",
+   "entities": {
+    "cik": 1551152,
+    "ticker": "ABBV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2023,
+    "month": "Nov",
+    "days": "31-1",
+    "statement_date": "2023-11-01"
+   },
+   {
+    "year": 2023,
+    "month": "December",
+    "days": "12-13",
+    "statement_date": "2023-12-13"
+   },
+   {
+    "year": 2024,
+    "month": "January",
+    "days": "30-31",
+    "statement_date": "2024-01-31"
+   },
+   {
+    "year": 2024,
+    "month": "March",
+    "days": "19-20",
+    "statement_date": "2024-03-20"
+   },
+   {
+    "year": 2024,
+    "month": "May",
+    "days": "30-1",
+    "statement_date": "2024-05-01"
+   },
+   {
+    "year": 2024,
+    "month": "June",
+    "days": "11-12",
+    "statement_date": "2024-06-12"
+   },
+   {
+    "year": 2024,
+    "month": "July",
+    "days": "30-31",
+    "statement_date": "2024-07-31"
+   },
+   {
+    "year": 2024,
+    "month": "September",
+    "days": "17-18",
+    "statement_date": "2024-09-18"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2025-03-31-S1",
+ "stratum": "S1",
+ "stratum_rule": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+ "decision_day": "2025-03-31",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "COST",
+   "cik": 909832,
+   "rank": 21,
+   "order_key": "0064bb8773dc9718de2814e71042142cf87d1f38a004b42ad1caa817d511b8c6",
+   "annual_revenue_values_before_cutoff": 17,
+   "sic": "5331",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2576,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999690235847,
+    "on": "2025-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 945.78,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "COST",
+  "cik": 909832,
+  "rank": 21
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:19:21+00:00"
+}
