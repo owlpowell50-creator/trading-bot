@@ -30,7 +30,7 @@ tags:
 
 ## EXECUTIVE SUMMARY
 
-Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded. Classified **NO ACTION**: materiality LOW. The text's direction hint is negative (negative: enforcement or litigation).
+Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -102,5 +102,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: direction_hint None -> negative (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
 - 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:49:36+00:00: direction_hint negative -> None (event-type rules 2026-12-05c (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Gildan Activewear Inc. (GIL)]]

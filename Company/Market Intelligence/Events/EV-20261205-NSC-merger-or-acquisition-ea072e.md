@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.trains.com/pro/regulatory/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: deal update ('Petitions STB for On-Time Standards in UP-NS Merger', base LOW); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: deal update ('Petitions STB for On-Time Standards in UP-NS Merger', base LOW); source: licensed news wire (Benzinga); tagged by the provider but not named in the headline (not used as the event's company): NSC
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,13 +34,12 @@ Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **NO ACTI
 
 ## WHY IT MATTERS
 
-- **The company** (NSC): deal update changes what investors expect from NORFOLK SOUTHERN CORP
-- **Peers and sector (Industrials)** (XLI): peers can move on read-across from the same news
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
 - [[NORFOLK SOUTHERN CORP (NSC)|NORFOLK SOUTHERN CORP (NSC)]]: CIK 702165, NYSE, sector Industrials (SIC 4011 Railroads, Line-Haul Operating, approximate mapping)
-- Instruments: NSC, XLI
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
@@ -74,7 +73,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 - **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 

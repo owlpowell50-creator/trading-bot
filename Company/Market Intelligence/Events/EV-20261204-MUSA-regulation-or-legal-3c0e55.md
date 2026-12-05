@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.classaction.org/news/kalibrate-lawsuit-major-gas-retailers-facing-class-action-over-alleged-ai-based-price-fixing-scheme)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: enforcement or litigation ('Antitrust', base MEDIUM); regulatory or legal update ('Lawsuit', base LOW); source: licensed news wire (Benzinga)
+**Materiality:** MEDIUM. event type: enforcement or litigation ('Antitrust', base MEDIUM); regulatory or legal update ('Lawsuit', base LOW) (the first is the primary type; the others count only when they are explicit company actions); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.

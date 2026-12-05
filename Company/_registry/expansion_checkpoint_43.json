@@ -1,48 +1,48 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-05T14:42:03+00:00",
+ "updated": "2026-12-05T14:49:36+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 133,
-   "newest": "2026-12-05T14:05:27+00:00",
-   "checked": "2026-12-05T14:42:03+00:00"
+   "items": 0,
+   "newest": null,
+   "checked": "2026-12-05T14:49:36+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-04T21:30:00+00:00",
-   "checked": "2026-12-05T14:42:03+00:00"
+   "checked": "2026-12-05T14:49:36+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-05T14:42:03+00:00"
+   "checked": "2026-12-05T14:49:36+00:00"
   }
  },
- "last_refresh": "2026-12-05T14:42:03+00:00",
+ "last_refresh": "2026-12-05T14:49:36+00:00",
  "totals": {
-  "processed": 1505,
+  "processed": 1506,
   "no_event_type": 974,
   "new_events": 386,
   "linked_follow_ups": 128,
   "duplicates_removed": 10,
-  "already_known": 7,
+  "already_known": 8,
   "pruned": 0
  },
- "event_type_rules": "2026-12-05b",
- "events_stored": 386,
- "material_events": 10,
+ "event_type_rules": "2026-12-05c",
+ "events_stored": 378,
+ "material_events": 4,
  "materiality_counts": {
   "HIGH": 1,
-  "MEDIUM": 9,
-  "LOW": 376,
+  "MEDIUM": 3,
+  "LOW": 374,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261205-AVT-results-1c4998",
+ "latest_material_event": "EV-20261204-BDX-results-cc86ba",
  "assessments": 142,
  "outcomes": 0,
  "chain_intact": true,

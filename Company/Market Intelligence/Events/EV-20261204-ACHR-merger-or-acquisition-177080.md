@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/archer-aviation-to-cut-20-of-workforce-after-acquiring-wisk-aero-skygrid-insitu-ce7851d2dd8dfe2d)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: restructuring ('Workforce Reduction', base MEDIUM); merger or acquisition ('Acquisition of', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -0.08% (-0.0 standard deviations, ACHR vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
+**Materiality:** LOW. event type: restructuring ('Workforce Reduction', base MEDIUM); merger or acquisition ('Acquisition of', base MEDIUM) (the first is the primary type; the others count only when they are explicit company actions); source: licensed news wire (Benzinga); observed abnormal move -0.08% (-0.0 standard deviations, ACHR vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.

@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-DD-regulation-or-legal-608927|Prairie Island Indian Community Files Lawsuit Against PFAS Manufacturers]] (MEDIUM, BEARISH SCENARIO)
+- 2026-12-04 [[EV-20261204-DD-regulation-or-legal-608927|Prairie Island Indian Community Files Lawsuit Against PFAS Manufacturers]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

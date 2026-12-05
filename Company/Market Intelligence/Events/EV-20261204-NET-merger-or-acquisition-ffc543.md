@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://de.marketscreener.com/boerse-nachrichten/netcall-plc-von-peel-hunt-zum-kaufen-aufgeruestet-ce7851d2dd8af421)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: analyst action ('Upgrades', base LOW); source: licensed news wire (Benzinga); observed abnormal move +4.90% (+1.2 standard deviations, NET vs SPY)
+**Materiality:** LOW. event type: analyst action ('Upgrades', base LOW); source: licensed news wire (Benzinga); tagged by the provider but not named in the headline (not used as the event's company): NET
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,18 +34,17 @@ Peel Hunt Upgrades Netcall plc to Buy. Classified **NO ACTION**: materiality LOW
 
 ## WHY IT MATTERS
 
-- **The company** (NET): analyst action changes what investors expect from Cloudflare, Inc.
-- **Peers and sector (Information Technology)** (XLK): peers can move on read-across from the same news
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
 - [[Cloudflare, Inc. (NET)|Cloudflare, Inc. (NET)]]: CIK 1477333, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
-- Instruments: NET, XLK
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** NET +2.77% from the 2026-12-03 close to the 2026-12-04 close (1 session(s)); abnormal vs SPY +4.90% (+1.2 standard deviations)
+- **Observed so far:** no price reaction measured
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -74,7 +73,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 - **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 

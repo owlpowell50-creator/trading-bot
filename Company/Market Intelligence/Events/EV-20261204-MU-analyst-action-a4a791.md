@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/new-street-research-adjusts-micron-technology-pt-to-1-360-from-1-350-ce7851d2dd8afe2c)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: analyst action ('Price Target', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.01% (-0.0 standard deviations, MU vs SPY); concerns a symbol the bots trade or hold: MU
+**Materiality:** LOW. event type: analyst action ('Price Target', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.01% (-0.0 standard deviations, MU vs SPY); concerns a symbol the bots trade or hold: MU (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.

@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.eqs-news.com/news/voting-rights/jpmorgan-chase-co-wilmington-delaware-united-states-of-america-usa/4051eaaf-111f-4d9a-b5c2-283726a5d313_en)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: holdings disclosure ('Voting Rights', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.14% (+0.1 standard deviations, JPM vs SPY); concerns a symbol the bots trade or hold: JPM
+**Materiality:** LOW. event type: holdings disclosure ('Voting Rights', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.14% (+0.1 standard deviations, JPM vs SPY); concerns a symbol the bots trade or hold: JPM (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.

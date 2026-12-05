@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-AVT-results-1c4998|Avenir Telecom Reports First-Half 2026-2027 Financial Results]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-05 [[EV-20261205-AVT-results-1c4998|Avenir Telecom Reports First-Half 2026-2027 Financial Results]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

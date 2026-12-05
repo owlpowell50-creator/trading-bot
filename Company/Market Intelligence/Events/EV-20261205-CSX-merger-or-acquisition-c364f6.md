@@ -20,10 +20,10 @@ tags:
 **EVENT:** Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd. Holdings (holdings disclosure)  
 **Publication timestamp:** 2026-12-05 14:04 UTC (09:04 New York)  
 **Event timestamp:** 2026-12-05 14:04 UTC (09:04 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.thenewswire.com/press-releases/1k1vFXYN0-news-release-early-warning-report.html)  
+**Sources:** [Fiscal.Ai](https://www.thenewswire.com/press-releases/1k1vFXYN0-news-release-early-warning-report.html) · [Fiscal.Ai](https://www.thenewswire.com/press-releases/1k1vFXYN0-news-release-early-warning-report.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: holdings disclosure ('Early Warning Report', base LOW); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: holdings disclosure ('Early Warning Report', base LOW); source: licensed news wire (Benzinga); tagged by the provider but not named in the headline (not used as the event's company): CSX
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,13 +34,12 @@ Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd.
 
 ## WHY IT MATTERS
 
-- **The company** (CSX): holdings disclosure changes what investors expect from CSX CORP
-- **Peers and sector (Industrials)** (XLI): peers can move on read-across from the same news
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
 - [[CSX CORP (CSX)|CSX CORP (CSX)]]: CIK 277948, Nasdaq, sector Industrials (SIC 4011 Railroads, Line-Haul Operating, approximate mapping)
-- Instruments: CSX, XLI
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
@@ -74,7 +73,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 - **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 
@@ -92,6 +91,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd. Holdings](https://www.thenewswire.com/press-releases/1k1vFXYN0-news-release-early-warning-report.html)
+- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd. Holdings](https://www.thenewswire.com/press-releases/1k1vFXYN0-news-release-early-warning-report.html) (merged from EV-20261205-CSX-holdings-disclosure-71c853 (same event under event-type rules 2026-12-05c))
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
@@ -101,5 +101,6 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 - 2026-12-05T14:42:03+00:00: category merger or acquisition -> holdings disclosure (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
 - 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
 - 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:49:36+00:00: merged EV-20261205-CSX-holdings-disclosure-71c853 -> EV-20261205-CSX-merger-or-acquisition-c364f6 (event-type rules 2026-12-05c (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CSX CORP (CSX)]]

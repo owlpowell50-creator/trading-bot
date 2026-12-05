@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415768/0/en/fda-approves-roche-s-gazyva-gazyvaro-for-systemic-lupus-erythematosus-the-most-common-form-of-lupus.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: FDA or regulatory decision ('FDA Approves', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +1.48% (+0.8 standard deviations, ROP vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
+**Materiality:** LOW. event type: FDA or regulatory decision ('FDA Approves', base MEDIUM); source: licensed news wire (Benzinga); tagged by the provider but not named in the headline (not used as the event's company): ROP; capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be measured and the bots cannot be affected directly
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,18 +34,17 @@ FDA Approves Roche's Gazyva for Systemic Lupus Erythematosus. Classified **NO AC
 
 ## WHY IT MATTERS
 
-- **The company** (ROP): FDA or regulatory decision changes what investors expect from ROPER TECHNOLOGIES INC
-- **Peers and sector (unmapped (SIC 3823))** (—): peers can move on read-across from the same news
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
 - [[ROPER TECHNOLOGIES INC (ROP)|ROPER TECHNOLOGIES INC (ROP)]]: CIK 882835, Nasdaq, sector unmapped (SIC 3823) (SIC 3823 Industrial Instruments For Measurement, Display, and Control, approximate mapping)
-- Instruments: ROP
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** ROP +1.46% from the 2026-12-03 close to the 2026-12-04 close (1 session(s)); abnormal vs SPY +1.48% (+0.8 standard deviations)
+- **Observed so far:** no price reaction measured
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -74,7 +73,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 - **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 

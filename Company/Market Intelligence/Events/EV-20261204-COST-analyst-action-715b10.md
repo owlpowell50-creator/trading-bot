@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/raymond-james-adjusts-costco-wholesale-price-target-to-1-200-from-1-050-ce7851d2da8ff127)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: analyst action ('Price Target', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.55% (+0.4 standard deviations, COST vs SPY); concerns a symbol the bots trade or hold: COST
+**Materiality:** LOW. event type: analyst action ('Price Target', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.55% (+0.4 standard deviations, COST vs SPY); concerns a symbol the bots trade or hold: COST (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.

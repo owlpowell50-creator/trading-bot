@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 14:42 UTC (09:42 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 14:49 UTC (09:49 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,35 +20,25 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 133 | 2026-12-05 14:05 UTC (09:05 New York) |
+| alpaca_news | working | 0 | — |
 | fed_press | working | 1 | 2026-12-04 21:30 UTC (16:30 New York) |
 | sec_8k | working | 0 | — |
 
-Last run: 134 items processed, 36 new events, 1 duplicate copies linked instead of re-reported, 23 follow-ups linked.
+Last run: 1 items processed, 0 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
 - **HIGH** [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Investment Plan]] (results; INSUFFICIENT EVIDENCE; 2026-12-05 03:01 UTC)
-- **MEDIUM** [[EV-20261204-V-technology-or-product-d87f7f|Visa Economic Empowerment Institute Launches Financial Connectivity Indicator]] (technology or product; INSUFFICIENT EVIDENCE; 2026-12-04 16:01 UTC)
-- **MEDIUM** [[EV-20261204-XOM-technology-or-product-8ba450|ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades]] (other; INSUFFICIENT EVIDENCE; 2026-12-04 16:01 UTC)
-- **MEDIUM** [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-04 21:31 UTC)
-- **MEDIUM** [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]] (technology or product; INSUFFICIENT EVIDENCE; 2026-12-04 21:32 UTC)
-- **MEDIUM** [[EV-20261204-DD-regulation-or-legal-608927|Prairie Island Indian Community Files Lawsuit Against PFAS Manufacturers]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
+- **MEDIUM** [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-04 21:31 UTC)
 - **MEDIUM** [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
-- **MEDIUM** [[EV-20261204-KBR-restructuring-cb12bf|KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off]] (financing; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
 - **MEDIUM** [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-04 23:02 UTC)
-- **MEDIUM** [[EV-20261205-AVT-results-1c4998|Avenir Telecom Reports First-Half 2026-2027 Financial Results]] (results; INSUFFICIENT EVIDENCE; 2026-12-05 08:04 UTC)
 
 ## Equities
 
 - **HIGH** [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Investment Plan]] (results; INSUFFICIENT EVIDENCE; 2026-12-05 03:01 UTC)
-- **MEDIUM** [[EV-20261204-V-technology-or-product-d87f7f|Visa Economic Empowerment Institute Launches Financial Connectivity Indicator]] (technology or product; INSUFFICIENT EVIDENCE; 2026-12-04 16:01 UTC)
-- **MEDIUM** [[EV-20261204-XOM-technology-or-product-8ba450|ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades]] (other; INSUFFICIENT EVIDENCE; 2026-12-04 16:01 UTC)
-- **MEDIUM** [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-04 21:31 UTC)
-- **MEDIUM** [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]] (technology or product; INSUFFICIENT EVIDENCE; 2026-12-04 21:32 UTC)
-- **MEDIUM** [[EV-20261204-DD-regulation-or-legal-608927|Prairie Island Indian Community Files Lawsuit Against PFAS Manufacturers]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
+- **MEDIUM** [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-04 21:31 UTC)
 - **MEDIUM** [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
-- **MEDIUM** [[EV-20261204-KBR-restructuring-cb12bf|KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off]] (financing; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
+- **MEDIUM** [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-04 23:02 UTC)
 
 ## Fixed income
 
@@ -68,31 +58,20 @@ Last run: 134 items processed, 36 new events, 1 duplicate copies linked instead 
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261204-XOM-technology-or-product-8ba450|ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades]] (other; INSUFFICIENT EVIDENCE; 2026-12-04 16:01 UTC)
+- nothing material in the window
 
 ## Sector implications
 
 - Consumer Discretionary: MUSA
-- Energy: XOM
-- Health Care: AMGN, BDX, LLY
+- Health Care: AMGN, BDX
 - Industrials: MOD
-- Materials: DD
-- unmapped (SIC 1600): KBR
-- unmapped (SIC 5065): AVT
-- unmapped (SIC 7389): V
 
 ## Trading implications
 
 - [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Inv]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261204-V-technology-or-product-d87f7f|Visa Economic Empowerment Institute Launches Financial Connectivity Indicator]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261204-XOM-technology-or-product-8ba450|ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261204-DD-regulation-or-legal-608927|Prairie Island Indian Community Files Lawsuit Against PFAS Manufacturers]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261204-KBR-restructuring-cb12bf|KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 - [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billi]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261205-AVT-results-1c4998|Avenir Telecom Reports First-Half 2026-2027 Financial Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 

@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://pluang.com/en/news-feed/gugatan-sekuritas-boeing-investor)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** LOW. event type: law-firm solicitation ('Securities Class Action', base LOW); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: BA
+**Materiality:** LOW. event type: law-firm solicitation ('Securities Class Action', base LOW); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: BA (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.

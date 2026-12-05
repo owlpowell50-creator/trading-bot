@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-05 14:42 UTC (09:42 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-05 14:49 UTC (09:49 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -27,14 +27,14 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-05 14
 
 ## News today on symbols the bots trade
 
-- MU: [[EV-20261204-MU-analyst-action-a4a791|New Street Research Adjusts Micron Technology Price Target]] (MEDIUM)
+- MU: [[EV-20261204-MU-analyst-action-a4a791|New Street Research Adjusts Micron Technology Price Target]] (LOW)
 - V: [[EV-20261204-V-technology-or-product-d87f7f|Visa Economic Empowerment Institute Launches Financial Connectivity Indicator]] (MEDIUM)
 - XOM: [[EV-20261204-XOM-technology-or-product-8ba450|ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades]] (MEDIUM)
-- JPM: [[EV-20261204-JPM-regulation-or-legal-fb4b15|JPMorgan Chase Files Voting Rights Notification for LANXESS AG]] (MEDIUM)
-- COST: [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (MEDIUM)
-- UBER: [[EV-20261204-UBER-analyst-action-ee10ee|Evercore Initiates Coverage of Uber Technologies with Buy Rating]] (MEDIUM)
+- JPM: [[EV-20261204-JPM-regulation-or-legal-fb4b15|JPMorgan Chase Files Voting Rights Notification for LANXESS AG]] (LOW)
+- COST: [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (LOW)
+- UBER: [[EV-20261204-UBER-analyst-action-ee10ee|Evercore Initiates Coverage of Uber Technologies with Buy Rating]] (LOW)
 - LLY: [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]] (MEDIUM)
-- BA: [[EV-20261204-BA-regulation-or-legal-9c5e3f|Securities Class Action Filed Against Boeing Over 737 Production Targets]] (MEDIUM)
+- BA: [[EV-20261204-BA-regulation-or-legal-9c5e3f|Securities Class Action Filed Against Boeing Over 737 Production Targets]] (LOW)
 
 ## Results dates announced by companies (1)
 

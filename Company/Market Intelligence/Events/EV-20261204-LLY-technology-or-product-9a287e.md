@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-LLY-technology-or-product-9a287e
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: technology or product
 published: 2026-12-04T21:32:04+00:00
 updated: 2026-12-05
@@ -23,14 +23,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.moomoo.com/stock/LLY-US?chain_id=Name1K9-3FXPhg.1lh5hr0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2F02423-HK%22%7D)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: technology or product ('Launches', base LOW); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: LLY
+**Materiality:** LOW. event type: technology or product ('Launches', base LOW); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: LLY (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -58,29 +58,11 @@ Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China. Classified
 
 ## PRICE MOVEMENT SCENARIOS
 
-### LLY
-
-- **Current verified price:** 1,424.07 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 1,397.10 to 1,451.56 (+-1.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 1,364.47 to 1,486.27 (+-4.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 1,307.37 to 1,551.18 (+-8.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLV
-
-- **Current verified price:** 185.38 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 183.13 to 187.65 (+-1.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 180.40 to 190.50 (+-2.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 175.55 to 195.76 (+-5.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,7 @@ Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China. Classified
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:49:36+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:49:36+00:00)
+- 2026-12-05T14:49:36+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ELI LILLY & Co (LLY)]]
