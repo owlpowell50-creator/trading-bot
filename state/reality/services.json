@@ -1,0 +1,141 @@
+{
+ "services": [
+  {
+   "host": "api.alpaca.markets",
+   "purpose": "Alpaca LIVE trading host: named in bot/broker.py behind the live-trading guard (never enabled) and in tools/check_done.py's safety check",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/broker.py",
+    "tools/check_done.py"
+   ]
+  },
+  {
+   "host": "data.alpaca.markets",
+   "purpose": "Alpaca market data (SIP bars, news, corporate actions) through the owner's data subscription",
+   "paid": true,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/broker.py",
+    "bot/daytrade_live.py",
+    "bot/reality/brokers.py"
+   ]
+  },
+  {
+   "host": "data.sec.gov",
+   "purpose": "SEC EDGAR JSON (submissions, companyfacts)",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/news/sources.py",
+    "bot/reality/fetch.py",
+    "tools/case_data.py",
+    "tools/fb46/cio.py"
+   ]
+  },
+  {
+   "host": "en.wikipedia.org",
+   "purpose": "index constituent list page (bot/opportunity/universe.py)",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/opportunity/universe.py"
+   ]
+  },
+  {
+   "host": "fred.stlouisfed.org",
+   "purpose": "FRED macro series (tools/macro.py)",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "tools/macro.py"
+   ]
+  },
+  {
+   "host": "github.com",
+   "purpose": "GitHub (the repository and its Actions)",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/daytrade_live.py"
+   ]
+  },
+  {
+   "host": "paper-api.alpaca.markets",
+   "purpose": "Alpaca paper trading API: the bots' paper orders and account reads",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/broker.py",
+    "bot/daytrade_live.py",
+    "bot/reality/brokers.py",
+    "tools/check_done.py"
+   ]
+  },
+  {
+   "host": "query1.finance.yahoo.com",
+   "purpose": "Yahoo daily price history (research files)",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/benchmarks.py",
+    "bot/data.py",
+    "tools/case_data.py",
+    "tools/crisis_sim.py"
+   ]
+  },
+  {
+   "host": "www.bea.gov",
+   "purpose": "BEA release calendar",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/news/sources.py"
+   ]
+  },
+  {
+   "host": "www.bls.gov",
+   "purpose": "BLS release calendar",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/news/sources.py",
+    "bot/opportunity/events.py"
+   ]
+  },
+  {
+   "host": "www.federalreserve.gov",
+   "purpose": "Federal Reserve press releases and FOMC calendar",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/news/sources.py",
+    "bot/opportunity/events.py"
+   ]
+  },
+  {
+   "host": "www.sec.gov",
+   "purpose": "SEC EDGAR filings, ticker file and 8-K feed",
+   "paid": false,
+   "approved_by_owner_before": "in use before PROJECT REALITY (5 Dec 2026) in code the owner has been running",
+   "files": [
+    "bot/news/analysis.py",
+    "bot/news/sources.py",
+    "bot/reality/fetch.py",
+    "tools/case_data.py"
+   ]
+  }
+ ],
+ "not_services": [
+  "www.w3.org"
+ ],
+ "inference_hosts": [
+  "api.anthropic.com",
+  "api.openai.com",
+  "generativelanguage.googleapis.com",
+  "api.mistral.ai",
+  "api.cohere.ai"
+ ],
+ "note": "Hosts the code reached before 5 Dec 2026 are the baseline. A new host needs a CONNECT_EXTERNAL_SERVICE grant, a paid one a START_PAID_DATA grant, and a scheduled workflow calling a language-model API an ENABLE_RECURRING_INFERENCE grant (bot/reality/approvals.py).",
+ "recorded_at": "2026-12-05T16:16:07Z"
+}

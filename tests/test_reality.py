@@ -604,6 +604,137 @@ class Test02bCorporateActionsIndependent(unittest.TestCase):
         self.assertAlmostEqual(s2.positions()["C"]["avg"], 40.0)
 
 
+# ---------------------------------------------------------------------------------------------- 57 catalysts
+from bot.reality import events as EV
+
+
+class Test07MissingConsensusRejected(unittest.TestCase):
+    EVENT = {"id": "ER-X-1", "at": "2026-05-20T20:21:00Z"}
+    ACTUAL = {"metric": "revenue", "value": 81.6e9}
+
+    def test_no_expectation_no_surprise(self):
+        a = EV.assess(self.EVENT, self.ACTUAL, None)
+        self.assertIsNone(a["surprise"])
+        self.assertIn("no expectation recorded", a["expectation_rejected"])
+
+    def test_consensus_without_a_licensed_provider_is_refused(self):
+        a = EV.assess(self.EVENT, self.ACTUAL, {"value": 79e9, "source": "some website", "source_type": "consensus",
+                                                "as_of": "2026-05-19T12:00:00Z"})
+        self.assertIsNone(a["surprise"])
+        self.assertIn("no licensed consensus provider", a["expectation_rejected"])
+
+    def test_expectation_must_predate_the_event(self):
+        a = EV.assess(self.EVENT, self.ACTUAL, {"value": 78e9, "source": "release", "source_type": "company guidance",
+                                                "as_of": "2026-05-21T00:00:00Z"})
+        self.assertIn("hindsight", a["expectation_rejected"])
+
+    def test_guidance_surprise_and_reaction_are_kept_apart(self):
+        # guidance 78.0 bn +/- 2% from the previous release; actual 81.6 bn: +4.6%, outside the guided range. The stock
+        # FELL 2% relative to SPY: the engine reports both and says a beat is not a rise.
+        g = {"value": 78e9, "low": 76.44e9, "high": 79.56e9, "source": "release", "source_type": "company guidance",
+             "as_of": "2026-02-25T21:31:00Z"}
+        a = EV.assess(self.EVENT, self.ACTUAL, g, {"return": -0.018, "spy": 0.002, "abnormal": -0.020})
+        self.assertAlmostEqual(a["surprise"]["relative"], 3.6 / 78, places=9)
+        self.assertFalse(a["surprise"]["within_guided_range"])
+        self.assertTrue(any("a beat is not a rise" in n for n in a["notes"]))
+        self.assertTrue(any("not against the market's expectation" in n for n in a["notes"]))
+
+    def test_release_parsing_is_validated_against_filed_values(self):
+        # a misread number (4.2 bn where the 10-Q says 9.5 bn) is rejected, not used
+        recs = [{"concept": "us-gaap:Revenues", "unit": "USD", "period_start": "2024-10-01", "period_end": "2024-12-31", "value": 9.5e9,
+                 "revision": 1, "accession": "Q1", "available_at": "2025-02-01T00:00:00Z", "entity": "X", "form": "10-Q"}]
+        rows = [{"accession": "R1", "at": "2025-01-30T21:05:00Z", "revenue": 4.2e9, "document": "x"}]
+        c = EV.expectation_checks("X", rows, recs, {})[0]
+        self.assertTrue(c["actual_validation"].startswith("REJECTED"))
+        self.assertIsNone(c["vs_company_guidance"]["actual"])
+        self.assertEqual(EV.parse_release("Revenue is expected to be $54.0 billion, plus or minus 2%.")["guidance"]["low"], 52.92e9)
+
+    def test_calendar_statuses(self):
+        cal = EV.catalyst_calendar("2026-12-05T16:00:00Z")
+        self.assertTrue(set(cal["counts"]) <= set(EV.STATUSES))
+        past = [e for e in cal["events"] if e["at"] <= "2026-12-05T16:00:00Z"]
+        self.assertTrue(all(e["status"] == "historical" for e in past))
+        notice = EV.bots_notice(cal, "2026-12-05T16:00:00Z")
+        self.assertIn("not a trading rule", notice["note"])
+
+
+# ---------------------------------------------------------------------------------------------- 61 approvals
+from bot.reality import approvals as AP
+
+
+class Test19UnauthorizedActivationBlocked(unittest.TestCase):
+    def setUp(self):
+        self.d = _tmp()
+        self.cfg = self.d / "strategy_config.json"
+        self.ap = self.d / "approvals.jsonl"
+        from bot.learn import core as LC
+        self.saved = LC.STATE
+        LC.STATE = self.d / "learn"
+        (self.d / "learn").mkdir()
+
+    def tearDown(self):
+        from bot.learn import core as LC
+        LC.STATE = self.saved
+
+    def test_promotion_needs_a_recorded_grant(self):
+        from bot import strategy_config as SC
+        SC.activate("day-trader", "no-trade", why="test", approval="test", path=self.cfg, approvals_path=self.ap)   # de-risking: free
+        with self.assertRaises(AP.NotApproved) as e:
+            SC.activate("day-trader", "paper", active=["orb-pair@v2"], why="test", approval="I think the owner would like it",
+                        path=self.cfg, approvals_path=self.ap)
+        self.assertEqual(SC.get("day-trader", self.cfg)["mode"], "no-trade")                    # nothing changed
+        rid = e.exception.request_id
+        with self.assertRaises(ValueError):
+            AP.grant(rid, "", "chat", "test", path=self.ap)                                    # no owner words: refused
+        AP.grant(rid, "Yes, put orb-pair v2 on paper (test fixture)", "test chat", "test", path=self.ap)
+        SC.activate("day-trader", "paper", active=["orb-pair@v2"], why="test", approval="GRANT-0001", path=self.cfg, approvals_path=self.ap)
+        self.assertEqual(SC.get("day-trader", self.cfg)["active"], ["orb-pair@v2"])
+        # single use: the same promotion again needs a new grant
+        SC.activate("day-trader", "no-trade", why="test", approval="test", path=self.cfg, approvals_path=self.ap)
+        with self.assertRaises(AP.NotApproved):
+            SC.activate("day-trader", "paper", active=["orb-pair@v2"], why="test", approval="test", path=self.cfg, approvals_path=self.ap)
+        self.assertTrue(AP.log(self.ap).verify()[0])
+
+    def test_expired_and_revoked_grants_do_not_count(self):
+        rid = AP.request("CONNECT_EXTERNAL_SERVICE", {"host": "example.org"}, "test", path=self.ap)
+        g = AP.grant(rid, "ok, connect example.org (test)", "test", "test", expires_at="2020-01-01T00:00:00Z", path=self.ap)
+        self.assertIsNone(AP.valid_grant("CONNECT_EXTERNAL_SERVICE", {"host": "example.org"}, path=self.ap))
+        rid2 = AP.request("CONNECT_EXTERNAL_SERVICE", {"host": "example.org"}, "test", path=self.ap)
+        g2 = AP.grant(rid2, "ok, connect example.org again (test)", "test", "test", path=self.ap)
+        self.assertIsNotNone(AP.valid_grant("CONNECT_EXTERNAL_SERVICE", {"host": "example.org"}, path=self.ap))
+        AP.revoke(g2, "no, stop (test)", "test", "test", path=self.ap)
+        self.assertIsNone(AP.valid_grant("CONNECT_EXTERNAL_SERVICE", {"host": "example.org"}, path=self.ap))
+        self.assertNotEqual(g, g2)
+
+    def test_raised_limit_and_new_host_are_caught(self):
+        import shutil
+        root = self.d / "repo"
+        (root / "bot").mkdir(parents=True)
+        (root / "state" / "reality").mkdir(parents=True)
+        (root / "tools").mkdir()
+        (root / ".github" / "workflows").mkdir(parents=True)
+        shutil.copy(Path(__file__).resolve().parent.parent / "bot" / "killswitch.py", root / "bot" / "killswitch.py")
+        (root / "state" / "reality" / "approved_limits.json").write_text(json.dumps({"limits": AP.current_limits(root)}))
+        (root / "state" / "reality" / "services.json").write_text(json.dumps({"services": [{"host": "data.sec.gov"}], "inference_hosts": ["api.example-llm.com"]}))
+        self.assertTrue(AP.check_limits(root, path=self.ap)["ok"])
+        ks = root / "bot" / "killswitch.py"
+        ks.write_text(ks.read_text().replace("MAX_DRAWDOWN = 0.08", "MAX_DRAWDOWN = 0.12"))      # a loosened kill switch
+        r = AP.check_limits(root, path=self.ap)
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["raised_without_approval"][0]["limit"], "MAX_DRAWDOWN")
+        (root / "tools" / "x.py").write_text('URL = "https://www.treasurydirect.gov/TA_WS/securities/upcoming"\n')
+        self.assertEqual([h["host"] for h in AP.check_services(root, path=self.ap)["new_hosts"]], ["www.treasurydirect.gov"])
+        (root / ".github" / "workflows" / "w.yml").write_text("on:\n  schedule:\n    - cron: '0 * * * *'\nrun: curl https://api.example-llm.com/v1\n")
+        self.assertEqual(AP.check_services(root, path=self.ap)["scheduled_inference"], ["w.yml"])
+
+    def test_owner_journal_keeps_words_and_source(self):
+        j = self.d / "journal.jsonl"
+        with self.assertRaises(ValueError):
+            AP.journal_add("risk preference", "", "chat", "test", path=j)
+        AP.journal_add("risk preference", "Do not place real-money orders.", "test prompt", "test", path=j)
+        self.assertEqual(AP.journal(j)[0]["owner_words"], "Do not place real-money orders.")
+
+
 class TestNoAccountNumbersStored(unittest.TestCase):
     def test_broker_text_is_scrubbed_before_it_is_stored(self):
         from bot.reality import brokers as BR

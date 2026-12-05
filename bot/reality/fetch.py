@@ -319,34 +319,8 @@ def earnings(cik: int, symbol: str, n: int = 8) -> dict:
         rx = reactions(api, symbol, [r["at"] for r in rows])
     except (BR.MissingKeys, RuntimeError) as e:
         rx = {"reactions": {}, "error": str(e)[:160]}
-    recs = d["records"]
-    rev_concepts = ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax")
-    checks = []
-    for i, r in enumerate(rows):
-        event = {"id": f"ER-{symbol}-{r['accession']}", "at": r["at"]}
-        # the quarter the release reports: the latest ~3-month period ending before the release
-        qs = sorted({(x["period_start"], x["period_end"]) for x in recs if x["concept"] in rev_concepts and x.get("period_start")
-                     and x["period_end"] < r["at"][:10] and 80 <= (datetime.fromisoformat(x["period_end"]) - datetime.fromisoformat(x["period_start"])).days <= 100})
-        q = qs[-1] if qs else None
-        actual = {"metric": "revenue (press release)", "value": r.get("revenue"), "source": r.get("document"),
-                  "period": f"{q[0]}..{q[1]}" if q else None} if r.get("revenue") else None
-        prev = rows[i - 1] if i else None
-        guide = None
-        if prev and prev.get("guidance"):
-            g = prev["guidance"]
-            guide = {"value": g["mid"], "low": g["low"], "high": g["high"], "source": prev.get("document"),
-                     "source_type": "company guidance", "as_of": prev["at"]}
-        base = None
-        if q:
-            for c in rev_concepts:
-                base = E.model_baseline(recs, c, q[0], q[1], r["at"])
-                if base:
-                    break
-        react = (rx.get("reactions") or {}).get(r["at"])
-        checks.append({"release": r["at"], "accession": r["accession"], "quarter": f"{q[0]}..{q[1]}" if q else None,
-                       "vs_consensus": E.assess(event, actual, {"value": None, "source": "any analyst survey", "source_type": "consensus", "as_of": None}, react),
-                       "vs_company_guidance": E.assess(event, actual, guide, react),
-                       "vs_model_baseline": E.assess(event, actual, base, react)})
+    from .events import expectation_checks
+    checks = expectation_checks(symbol, rows, d["records"], rx.get("reactions") or {})
     obj = {"fetched_at": now(), "cik": cik, "symbol": symbol, "releases": rows, "reaction_data": {k: v for k, v in rx.items() if k != "reactions"},
            "reactions": rx.get("reactions"), "checks": checks,
            "source": "SEC EDGAR 8-K item 2.02 exhibits (numbers only) + Alpaca daily bars (returns only, prices not saved)"}

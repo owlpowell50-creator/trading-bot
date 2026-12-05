@@ -222,3 +222,105 @@ def bots_notice(cal: dict, now_at: str | None = None, days: int = 7) -> dict:
     up = [e for e in cal["events"] if now_at < e["at"] <= end and e.get("major")]
     return {"built": now_at, "window_days": days, "upcoming": up,
             "note": "information for the bots' operators and the risk officer; not a trading rule or a restriction"}
+
+
+REVENUE_CONCEPTS = ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax")
+
+
+def release_quarter(recs: list[dict], release_at: str) -> tuple[str, str] | None:
+    """The fiscal quarter a results release reports: a ~3-month period that ENDED within the 70 days before it.
+    None when the filings do not tag that quarter (fourth quarters are annual-only in a 10-K, and the newest 10-Q
+    may not be filed yet): the quarter is then not guessed."""
+    from datetime import date as D
+    rd = D.fromisoformat(release_at[:10])
+    qs = sorted({(x["period_start"], x["period_end"]) for x in recs if x["concept"] in REVENUE_CONCEPTS and x.get("period_start")
+                 and 0 < (rd - D.fromisoformat(x["period_end"])).days <= 70
+                 and 80 <= (D.fromisoformat(x["period_end"]) - D.fromisoformat(x["period_start"])).days <= 100})
+    return qs[-1] if qs else None
+
+
+def xbrl_revenue(recs: list[dict], q: tuple[str, str]) -> dict | None:
+    """The quarter's revenue as first reported in XBRL (10-Q), to validate a number read from a press release."""
+    for c in REVENUE_CONCEPTS:
+        rs = sorted([x for x in recs if x["concept"] == c and x.get("period_start") == q[0] and x["period_end"] == q[1]],
+                    key=lambda x: x["revision"])
+        if rs:
+            return rs[0]
+    return None
+
+
+def q4_from_annual(recs: list[dict], release_at: str) -> dict | None:
+    """A fourth quarter is not tagged on its own: fiscal year (10-K) minus the year's three 10-Q quarters."""
+    from datetime import date as D
+    rd = D.fromisoformat(release_at[:10])
+    for c in REVENUE_CONCEPTS:
+        fy = sorted([x for x in recs if x["concept"] == c and x.get("period_start") and x["revision"] == 1
+                     and 0 < (rd - D.fromisoformat(x["period_end"])).days <= 70
+                     and 350 <= (D.fromisoformat(x["period_end"]) - D.fromisoformat(x["period_start"])).days <= 380],
+                    key=lambda x: x["period_end"])
+        if not fy:
+            continue
+        f = fy[-1]
+        qs = {}
+        for x in recs:
+            if x["concept"] == c and x.get("period_start") and x["revision"] == 1 and x["period_start"] >= f["period_start"] \
+                    and x["period_end"] < f["period_end"] and 80 <= (D.fromisoformat(x["period_end"]) - D.fromisoformat(x["period_start"])).days <= 100:
+                qs[(x["period_start"], x["period_end"])] = float(x["value"])
+        if len(qs) == 3:
+            last_end = max(e for _, e in qs)
+            start = (D.fromisoformat(last_end) + timedelta(days=1)).isoformat()
+            return {"period": (start, f["period_end"]),
+                    "value": float(f["value"]) - sum(qs.values()), "basis": f"fiscal year {f['accession']} minus the three 10-Q quarters"}
+    return None
+
+
+def expectation_checks(symbol: str, rows: list[dict], recs: list[dict], reactions: dict, tol: float = 0.02) -> list[dict]:
+    """For each release: the quarter, the actual revenue (press release, validated against XBRL when the 10-Q
+    exists), and three expectation checks: consensus (refused), the previous release's guidance, a seasonal baseline."""
+    out = []
+    for i, r in enumerate(rows):
+        event = {"id": f"ER-{symbol}-{r['accession']}", "at": r["at"]}
+        q = release_quarter(recs, r["at"])
+        rev = r.get("revenue")
+        ref, ref_basis = None, None
+        if q:
+            x = xbrl_revenue(recs, q)
+            if x:
+                ref, ref_basis = float(x["value"]), f"the 10-Q XBRL value ({x['accession']})"
+        else:
+            q4 = q4_from_annual(recs, r["at"])
+            if q4:
+                q, ref, ref_basis = q4["period"], q4["value"], q4["basis"]
+        if rev and ref:
+            diff = abs(rev - ref) / ref
+            if diff <= tol:
+                validation = f"matches {ref_basis} {ref:,.0f} within {diff:.2%}"
+            else:
+                validation = f"REJECTED: the number read from the release ({rev:,.0f}) is {diff:.0%} away from {ref_basis} {ref:,.0f}"
+                rev = None
+        elif rev:
+            validation = "UNVALIDATED: no filed XBRL value for this quarter yet, so no surprise is computed from it"
+            rev = None
+        else:
+            validation = "no revenue sentence found in the release"
+        actual = {"metric": "quarterly revenue (press release)", "value": rev, "source": r.get("document"),
+                  "period": f"{q[0]}..{q[1]}" if q else None, "validation": validation} if rev else None
+        prev = rows[i - 1] if i else None
+        guide = None
+        if prev and prev.get("guidance"):
+            g = prev["guidance"]
+            guide = {"value": g["mid"], "low": g["low"], "high": g["high"], "source": prev.get("document"),
+                     "source_type": "company guidance", "as_of": prev["at"]}
+        base = None
+        if q:
+            for c in REVENUE_CONCEPTS:
+                base = model_baseline(recs, c, q[0], q[1], r["at"])
+                if base:
+                    break
+        react = reactions.get(r["at"])
+        out.append({"release": r["at"], "accession": r["accession"], "quarter": f"{q[0]}..{q[1]}" if q else None,
+                    "actual_validation": validation,
+                    "vs_consensus": assess(event, actual, {"value": None, "source": "analyst survey", "source_type": "consensus", "as_of": None}, react),
+                    "vs_company_guidance": assess(event, actual, guide, react),
+                    "vs_model_baseline": assess(event, actual, base, react)})
+    return out

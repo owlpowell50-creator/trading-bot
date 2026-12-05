@@ -122,6 +122,7 @@
    "release": "2024-12-12T21:18:05Z",
    "accession": "0000909832-24-000075",
    "quarter": "2024-09-02..2024-11-24",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-24-000075",
     "event_at": "2024-12-12T21:18:05Z",
@@ -193,6 +194,7 @@
    "release": "2025-03-06T21:21:08Z",
    "accession": "0000909832-25-000012",
    "quarter": "2024-11-25..2025-02-16",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-25-000012",
     "event_at": "2025-03-06T21:21:08Z",
@@ -264,6 +266,7 @@
    "release": "2025-05-29T20:24:57Z",
    "accession": "0000909832-25-000031",
    "quarter": "2025-02-17..2025-05-11",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-25-000031",
     "event_at": "2025-05-29T20:24:57Z",
@@ -334,7 +337,8 @@
   {
    "release": "2025-09-25T20:16:57Z",
    "accession": "0000909832-25-000093",
-   "quarter": "2025-02-17..2025-05-11",
+   "quarter": "2025-05-12..2025-08-31",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-25-000093",
     "event_at": "2025-09-25T20:16:57Z",
@@ -380,14 +384,7 @@
     "event_at": "2025-09-25T20:16:57Z",
     "metric": null,
     "actual": null,
-    "expectation": {
-     "value": 58515000000,
-     "source": "SEC 10-Q 0000909832-25-000033 (same period a year earlier)",
-     "source_type": "model baseline",
-     "as_of": "2025-06-05T10:00:00Z",
-     "model": "seasonal naive: last year's same quarter",
-     "period": "2024-02-19..2024-05-12"
-    },
+    "expectation": null,
     "surprise": null,
     "reaction": {
      "return": -0.029005236751676877,
@@ -399,13 +396,15 @@
     "same_time_news": null,
     "notes": [
      "other news at the same time not checked (the news store keeps recent weeks only)"
-    ]
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
    }
   },
   {
    "release": "2025-12-11T21:22:04Z",
    "accession": "0000909832-25-000164",
    "quarter": "2025-09-01..2025-11-23",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-25-000164",
     "event_at": "2025-12-11T21:22:04Z",
@@ -477,6 +476,7 @@
    "release": "2026-03-05T21:19:07Z",
    "accession": "0000909832-26-000025",
    "quarter": "2025-11-24..2026-02-15",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-26-000025",
     "event_at": "2026-03-05T21:19:07Z",
@@ -548,6 +548,7 @@
    "release": "2026-05-28T20:17:32Z",
    "accession": "0000909832-26-000046",
    "quarter": "2026-02-16..2026-05-10",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-26-000046",
     "event_at": "2026-05-28T20:17:32Z",
@@ -618,7 +619,8 @@
   {
    "release": "2026-09-24T20:17:37Z",
    "accession": "0000909832-26-000084",
-   "quarter": "2026-02-16..2026-05-10",
+   "quarter": "2026-05-11..2026-08-30",
+   "actual_validation": "no revenue sentence found in the release",
    "vs_consensus": {
     "event": "ER-COST-0000909832-26-000084",
     "event_at": "2026-09-24T20:17:37Z",
@@ -664,14 +666,7 @@
     "event_at": "2026-09-24T20:17:37Z",
     "metric": null,
     "actual": null,
-    "expectation": {
-     "value": 63205000000,
-     "source": "SEC 10-Q 0000909832-25-000033 (same period a year earlier)",
-     "source_type": "model baseline",
-     "as_of": "2025-06-05T10:00:00Z",
-     "model": "seasonal naive: last year's same quarter",
-     "period": "2025-02-17..2025-05-11"
-    },
+    "expectation": null,
     "surprise": null,
     "reaction": {
      "return": 0.029321235787297617,
@@ -683,7 +678,8 @@
     "same_time_news": null,
     "notes": [
      "other news at the same time not checked (the news store keeps recent weeks only)"
-    ]
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
    }
   }
  ],

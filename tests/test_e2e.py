@@ -171,7 +171,15 @@ class StrategyConfig(unittest.TestCase):
         acts = [r for r in LC.strategies_log().load() if r["kind"] == "activation"]
         self.assertEqual(acts[-1]["data"]["previous"]["mode"], "paper")                      # the previous config is kept
         self.assertEqual(acts[-1]["id"], new["activation_record"])
-        back = SC.rollback("day-trader", "test rollback", path=self.f)
+        # PROJECT REALITY 61.0: going back to paper ORDERS is a promotion and needs the owner's recorded grant
+        ap = Path(self._d.name) / "approvals.jsonl"
+        from bot.reality import approvals as AP
+        with self.assertRaises(PermissionError):
+            SC.rollback("day-trader", "test rollback", path=self.f, approvals_path=ap)
+        self.assertEqual(SC.get("day-trader", self.f)["mode"], "no-trade")                  # refused: nothing changed
+        rid = AP.pending(ap)[0]["id"]
+        AP.grant(rid, "yes, put the ORB pair and the skill pack back on paper (test fixture)", "test", "test", path=ap)
+        back = SC.rollback("day-trader", "test rollback", path=self.f, approvals_path=ap)
         self.assertEqual(back["mode"], "paper")
         self.assertEqual(SC.get("day-trader", self.f)["mode"], "paper")                     # restart reads the restored file
         self.assertTrue(LC.strategies_log().verify()[0])

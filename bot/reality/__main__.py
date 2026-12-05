@@ -141,6 +141,45 @@ def main(argv=None) -> int:
                   {k: x["count"] for k, x in v["nvidia_revisions_classified"].items()})
         print(f"bots' master: {len(bots.securities)} securities, {len(bots.actions)} actions, problems {probs[:3]}")
         return 0
+    if c == "approvals":
+        from . import approvals as AP
+        sub = (a.args or ["list"])[0]
+        rest = a.args[1:]
+        if sub in ("list", "pending"):
+            print(json.dumps(AP.summary(), indent=1, default=str))
+            return 0
+        if sub == "check":
+            lim, svc = AP.check_limits(), AP.check_services()
+            print(json.dumps({"limits": lim, "services": svc}, indent=1, default=str))
+            return 0 if lim["ok"] and svc["ok"] else 1
+        if sub == "request" and len(rest) >= 3:
+            print(AP.request(rest[0], json.loads(rest[1]), rest[2], by="cli"))
+            return 0
+        if sub in ("grant", "deny", "revoke") and len(rest) >= 4:
+            # approvals grant REQ-0001 "<the owner's words, verbatim>" "<where they were written>" <recorded-by>
+            fn = {"grant": AP.grant, "deny": AP.deny, "revoke": AP.revoke}[sub]
+            print(fn(rest[0], rest[1], rest[2], rest[3]))
+            return 0
+        ap.error("approvals list | check | request ACTION '<scope json>' WHY | grant|deny|revoke ID \"owner words\" \"where\" BY")
+    if c == "journal":
+        from . import approvals as AP
+        if (a.args or ["list"])[0] == "add" and len(a.args) >= 5:
+            print(AP.journal_add(a.args[1], a.args[2], a.args[3], a.args[4]))
+            return 0
+        for j in AP.journal():
+            print(f"{j['recorded_at'][:10]} {j['kind']}: \"{j['owner_words']}\" ({j['where']}){'' if j.get('verbatim', True) else ' [relayed, not verbatim]'}")
+        return 0
+    if c == "catalysts":
+        from . import events as E
+        from .fetch import _write
+        cal = E.catalyst_calendar()
+        _write("catalysts.json", cal)
+        n = E.bots_notice(cal)
+        _write("catalyst_notice.json", n)
+        print(cal["counts"])
+        for e in n["upcoming"]:
+            print(f"{e['at'][:16]} UTC  {e['name']}  [{e['status']}]  bots: {', '.join(e['links'].get('bots') or [])}")
+        return 0
     if c == "scan-secrets":
         hits = A.scan_for_account_numbers()
         print("\n".join(hits) or "no account-number-shaped tokens in the REALITY outputs")

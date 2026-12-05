@@ -169,16 +169,18 @@
   {
    "release": "2025-02-26T21:21:32Z",
    "accession": "0001045810-25-000021",
-   "quarter": "2024-07-29..2024-10-27",
+   "quarter": "2024-10-28..2025-01-26",
+   "actual_validation": "matches fiscal year 0001045810-25-000023 minus the three 10-Q quarters 39,331,000,000 within 0.08%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-25-000021",
     "event_at": "2025-02-26T21:21:32Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 39300000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm",
-     "period": "2024-07-29..2024-10-27"
+     "period": "2024-10-28..2025-01-26",
+     "validation": "matches fiscal year 0001045810-25-000023 minus the three 10-Q quarters 39,331,000,000 within 0.08%"
     },
     "expectation": null,
     "surprise": null,
@@ -198,12 +200,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-25-000021",
     "event_at": "2025-02-26T21:21:32Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 39300000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm",
-     "period": "2024-07-29..2024-10-27"
+     "period": "2024-10-28..2025-01-26",
+     "validation": "matches fiscal year 0001045810-25-000023 minus the three 10-Q quarters 39,331,000,000 within 0.08%"
     },
     "expectation": null,
     "surprise": null,
@@ -223,27 +226,16 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-25-000021",
     "event_at": "2025-02-26T21:21:32Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 39300000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/q4fy25pr.htm",
-     "period": "2024-07-29..2024-10-27"
+     "period": "2024-10-28..2025-01-26",
+     "validation": "matches fiscal year 0001045810-25-000023 minus the three 10-Q quarters 39,331,000,000 within 0.08%"
     },
-    "expectation": {
-     "value": 18120000000,
-     "source": "SEC 10-Q 0001045810-24-000316 (same period a year earlier)",
-     "source_type": "model baseline",
-     "as_of": "2024-11-20T21:32:22Z",
-     "model": "seasonal naive: last year's same quarter",
-     "period": "2023-07-31..2023-10-29"
-    },
-    "surprise": {
-     "difference": 21180000000.0,
-     "relative": 1.1688741721854305,
-     "against": "model baseline",
-     "within_guided_range": null
-    },
+    "expectation": null,
+    "surprise": null,
     "reaction": {
      "return": -0.08475483821617058,
      "spy": -0.015967481905807213,
@@ -253,25 +245,26 @@
     },
     "same_time_news": null,
     "notes": [
-     "surprise measured against model baseline, not against the market's expectation: it cannot explain the price reaction on its own",
-     "the reaction went the OTHER way from the surprise: a beat is not a rise",
      "other news at the same time not checked (the news store keeps recent weeks only)"
-    ]
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
    }
   },
   {
    "release": "2025-05-28T20:21:30Z",
    "accession": "0001045810-25-000115",
    "quarter": "2025-01-27..2025-04-27",
+   "actual_validation": "matches the 10-Q XBRL value (0001045810-25-000116) 44,062,000,000 within 0.09%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-25-000115",
     "event_at": "2025-05-28T20:21:30Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 44100000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm",
-     "period": "2025-01-27..2025-04-27"
+     "period": "2025-01-27..2025-04-27",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000116) 44,062,000,000 within 0.09%"
     },
     "expectation": null,
     "surprise": null,
@@ -291,12 +284,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-25-000115",
     "event_at": "2025-05-28T20:21:30Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 44100000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm",
-     "period": "2025-01-27..2025-04-27"
+     "period": "2025-01-27..2025-04-27",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000116) 44,062,000,000 within 0.09%"
     },
     "expectation": {
      "value": 43000000000.0,
@@ -329,12 +323,13 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-25-000115",
     "event_at": "2025-05-28T20:21:30Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 44100000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm",
-     "period": "2025-01-27..2025-04-27"
+     "period": "2025-01-27..2025-04-27",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000116) 44,062,000,000 within 0.09%"
     },
     "expectation": {
      "value": 26044000000,
@@ -369,15 +364,17 @@
    "release": "2025-08-27T20:22:14Z",
    "accession": "0001045810-25-000207",
    "quarter": "2025-04-28..2025-07-27",
+   "actual_validation": "matches the 10-Q XBRL value (0001045810-25-000209) 46,743,000,000 within 0.09%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-25-000207",
     "event_at": "2025-08-27T20:22:14Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 46700000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm",
-     "period": "2025-04-28..2025-07-27"
+     "period": "2025-04-28..2025-07-27",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000209) 46,743,000,000 within 0.09%"
     },
     "expectation": null,
     "surprise": null,
@@ -397,12 +394,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-25-000207",
     "event_at": "2025-08-27T20:22:14Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 46700000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm",
-     "period": "2025-04-28..2025-07-27"
+     "period": "2025-04-28..2025-07-27",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000209) 46,743,000,000 within 0.09%"
     },
     "expectation": {
      "value": 45000000000.0,
@@ -435,12 +433,13 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-25-000207",
     "event_at": "2025-08-27T20:22:14Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 46700000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26pr.htm",
-     "period": "2025-04-28..2025-07-27"
+     "period": "2025-04-28..2025-07-27",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000209) 46,743,000,000 within 0.09%"
     },
     "expectation": {
      "value": 30040000000,
@@ -475,15 +474,17 @@
    "release": "2025-11-19T21:20:44Z",
    "accession": "0001045810-25-000228",
    "quarter": "2025-07-28..2025-10-26",
+   "actual_validation": "matches the 10-Q XBRL value (0001045810-25-000230) 57,006,000,000 within 0.01%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-25-000228",
     "event_at": "2025-11-19T21:20:44Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 57000000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
-     "period": "2025-07-28..2025-10-26"
+     "period": "2025-07-28..2025-10-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000230) 57,006,000,000 within 0.01%"
     },
     "expectation": null,
     "surprise": null,
@@ -503,12 +504,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-25-000228",
     "event_at": "2025-11-19T21:20:44Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 57000000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
-     "period": "2025-07-28..2025-10-26"
+     "period": "2025-07-28..2025-10-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000230) 57,006,000,000 within 0.01%"
     },
     "expectation": {
      "value": 54000000000.0,
@@ -541,12 +543,13 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-25-000228",
     "event_at": "2025-11-19T21:20:44Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 57000000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26pr.htm",
-     "period": "2025-07-28..2025-10-26"
+     "period": "2025-07-28..2025-10-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-25-000230) 57,006,000,000 within 0.01%"
     },
     "expectation": {
      "value": 35082000000,
@@ -580,16 +583,18 @@
   {
    "release": "2026-02-25T21:31:25Z",
    "accession": "0001045810-26-000019",
-   "quarter": "2025-07-28..2025-10-26",
+   "quarter": "2025-10-27..2026-01-25",
+   "actual_validation": "matches fiscal year 0001045810-26-000021 minus the three 10-Q quarters 68,127,000,000 within 0.04%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-26-000019",
     "event_at": "2026-02-25T21:31:25Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 68099999999.99999,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
-     "period": "2025-07-28..2025-10-26"
+     "period": "2025-10-27..2026-01-25",
+     "validation": "matches fiscal year 0001045810-26-000021 minus the three 10-Q quarters 68,127,000,000 within 0.04%"
     },
     "expectation": null,
     "surprise": null,
@@ -609,12 +614,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-26-000019",
     "event_at": "2026-02-25T21:31:25Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 68099999999.99999,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
-     "period": "2025-07-28..2025-10-26"
+     "period": "2025-10-27..2026-01-25",
+     "validation": "matches fiscal year 0001045810-26-000021 minus the three 10-Q quarters 68,127,000,000 within 0.04%"
     },
     "expectation": {
      "value": 65000000000.0,
@@ -647,27 +653,16 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-26-000019",
     "event_at": "2026-02-25T21:31:25Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 68099999999.99999,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
-     "period": "2025-07-28..2025-10-26"
+     "period": "2025-10-27..2026-01-25",
+     "validation": "matches fiscal year 0001045810-26-000021 minus the three 10-Q quarters 68,127,000,000 within 0.04%"
     },
-    "expectation": {
-     "value": 35082000000,
-     "source": "SEC 10-Q 0001045810-25-000230 (same period a year earlier)",
-     "source_type": "model baseline",
-     "as_of": "2025-11-19T21:37:17Z",
-     "model": "seasonal naive: last year's same quarter",
-     "period": "2024-07-29..2024-10-27"
-    },
-    "surprise": {
-     "difference": 33017999999.999992,
-     "relative": 0.9411664101248501,
-     "against": "model baseline",
-     "within_guided_range": null
-    },
+    "expectation": null,
+    "surprise": null,
     "reaction": {
      "return": -0.0545715899173469,
      "spy": -0.005554343874954681,
@@ -677,25 +672,26 @@
     },
     "same_time_news": null,
     "notes": [
-     "surprise measured against model baseline, not against the market's expectation: it cannot explain the price reaction on its own",
-     "the reaction went the OTHER way from the surprise: a beat is not a rise",
      "other news at the same time not checked (the news store keeps recent weeks only)"
-    ]
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
    }
   },
   {
    "release": "2026-05-20T20:21:19Z",
    "accession": "0001045810-26-000051",
    "quarter": "2026-01-26..2026-04-26",
+   "actual_validation": "matches the 10-Q XBRL value (0001045810-26-000052) 81,615,000,000 within 0.02%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-26-000051",
     "event_at": "2026-05-20T20:21:19Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 81600000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/q1fy27pr.htm",
-     "period": "2026-01-26..2026-04-26"
+     "period": "2026-01-26..2026-04-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-26-000052) 81,615,000,000 within 0.02%"
     },
     "expectation": null,
     "surprise": null,
@@ -715,12 +711,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-26-000051",
     "event_at": "2026-05-20T20:21:19Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 81600000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/q1fy27pr.htm",
-     "period": "2026-01-26..2026-04-26"
+     "period": "2026-01-26..2026-04-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-26-000052) 81,615,000,000 within 0.02%"
     },
     "expectation": {
      "value": 78000000000.0,
@@ -753,12 +750,13 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-26-000051",
     "event_at": "2026-05-20T20:21:19Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 81600000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/q1fy27pr.htm",
-     "period": "2026-01-26..2026-04-26"
+     "period": "2026-01-26..2026-04-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-26-000052) 81,615,000,000 within 0.02%"
     },
     "expectation": {
      "value": 44062000000,
@@ -793,15 +791,17 @@
    "release": "2026-08-26T20:21:19Z",
    "accession": "0001045810-26-000073",
    "quarter": "2026-04-27..2026-07-26",
+   "actual_validation": "matches the 10-Q XBRL value (0001045810-26-000075) 96,221,000,000 within 0.02%",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-26-000073",
     "event_at": "2026-08-26T20:21:19Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 96200000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
-     "period": "2026-04-27..2026-07-26"
+     "period": "2026-04-27..2026-07-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-26-000075) 96,221,000,000 within 0.02%"
     },
     "expectation": null,
     "surprise": null,
@@ -821,12 +821,13 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-26-000073",
     "event_at": "2026-08-26T20:21:19Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 96200000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
-     "period": "2026-04-27..2026-07-26"
+     "period": "2026-04-27..2026-07-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-26-000075) 96,221,000,000 within 0.02%"
     },
     "expectation": {
      "value": 91000000000.0,
@@ -859,12 +860,13 @@
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-26-000073",
     "event_at": "2026-08-26T20:21:19Z",
-    "metric": "revenue (press release)",
+    "metric": "quarterly revenue (press release)",
     "actual": {
-     "metric": "revenue (press release)",
+     "metric": "quarterly revenue (press release)",
      "value": 96200000000.0,
      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
-     "period": "2026-04-27..2026-07-26"
+     "period": "2026-04-27..2026-07-26",
+     "validation": "matches the 10-Q XBRL value (0001045810-26-000075) 96,221,000,000 within 0.02%"
     },
     "expectation": {
      "value": 46743000000,
@@ -898,17 +900,13 @@
   {
    "release": "2026-11-17T21:20:51Z",
    "accession": "0001045810-26-000088",
-   "quarter": "2026-04-27..2026-07-26",
+   "quarter": null,
+   "actual_validation": "UNVALIDATED: no filed XBRL value for this quarter yet, so no surprise is computed from it",
    "vs_consensus": {
     "event": "ER-NVDA-0001045810-26-000088",
     "event_at": "2026-11-17T21:20:51Z",
-    "metric": "revenue (press release)",
-    "actual": {
-     "metric": "revenue (press release)",
-     "value": 115800000000.0,
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
-     "period": "2026-04-27..2026-07-26"
-    },
+    "metric": null,
+    "actual": null,
     "expectation": null,
     "surprise": null,
     "reaction": {
@@ -927,13 +925,8 @@
    "vs_company_guidance": {
     "event": "ER-NVDA-0001045810-26-000088",
     "event_at": "2026-11-17T21:20:51Z",
-    "metric": "revenue (press release)",
-    "actual": {
-     "metric": "revenue (press release)",
-     "value": 115800000000.0,
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
-     "period": "2026-04-27..2026-07-26"
-    },
+    "metric": null,
+    "actual": null,
     "expectation": {
      "value": 108000000000.0,
      "low": 105840000000.0,
@@ -942,12 +935,7 @@
      "source_type": "company guidance",
      "as_of": "2026-08-26T20:21:19Z"
     },
-    "surprise": {
-     "difference": 7800000000.0,
-     "relative": 0.07222222222222222,
-     "against": "company guidance",
-     "within_guided_range": false
-    },
+    "surprise": null,
     "reaction": {
      "return": -0.028928548418272082,
      "spy": -0.0030582709846540546,
@@ -957,35 +945,16 @@
     },
     "same_time_news": null,
     "notes": [
-     "surprise measured against company guidance, not against the market's expectation: it cannot explain the price reaction on its own",
-     "the reaction went the OTHER way from the surprise: a beat is not a rise",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ]
    },
    "vs_model_baseline": {
     "event": "ER-NVDA-0001045810-26-000088",
     "event_at": "2026-11-17T21:20:51Z",
-    "metric": "revenue (press release)",
-    "actual": {
-     "metric": "revenue (press release)",
-     "value": 115800000000.0,
-     "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
-     "period": "2026-04-27..2026-07-26"
-    },
-    "expectation": {
-     "value": 46743000000,
-     "source": "SEC 10-Q 0001045810-26-000075 (same period a year earlier)",
-     "source_type": "model baseline",
-     "as_of": "2026-08-26T20:37:00Z",
-     "model": "seasonal naive: last year's same quarter",
-     "period": "2025-04-28..2025-07-27"
-    },
-    "surprise": {
-     "difference": 69057000000.0,
-     "relative": 1.4773762916372506,
-     "against": "model baseline",
-     "within_guided_range": null
-    },
+    "metric": null,
+    "actual": null,
+    "expectation": null,
+    "surprise": null,
     "reaction": {
      "return": -0.028928548418272082,
      "spy": -0.0030582709846540546,
@@ -995,10 +964,9 @@
     },
     "same_time_news": null,
     "notes": [
-     "surprise measured against model baseline, not against the market's expectation: it cannot explain the price reaction on its own",
-     "the reaction went the OTHER way from the surprise: a beat is not a rise",
      "other news at the same time not checked (the news store keeps recent weeks only)"
-    ]
+    ],
+    "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
    }
   }
  ],
