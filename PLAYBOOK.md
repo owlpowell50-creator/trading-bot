@@ -200,7 +200,8 @@ The news agent `bot/news` (`python -m bot.news -h`) reads the licensed news wire
 
 - [ ] `auto: news` No order, kill-switch, off-switch or strategy code in `bot/news`
 - [ ] `auto: news` Every event keeps its sources (publisher, link, publication and retrieval times); licensed wire text is never stored, only headlines and links
-- [ ] Nothing is invented: tickers come only from the provider's tags checked against the SEC ticker file; prices only from Alpaca bars with their close date; without data the answer is INSUFFICIENT EVIDENCE or PRICE RANGE NOT ESTIMABLE
+- [ ] Nothing is invented: tickers come only from the provider's tags checked against the SEC ticker file, and a tag counts as the event's company only when the headline names that company (the wire tags foreign companies with symbols that belong to other US companies); prices only from Alpaca bars with their close date; without data the answer is INSUFFICIENT EVIDENCE or PRICE RANGE NOT ESTIMABLE
+- [ ] One event per story: an analyst's note belongs to the company covered, not the bank; a story with no named company is identified by its own headline, so unrelated stories never share an event
 - [ ] Event types: commentary (analyst notes, third-party forecasts, law-firm adverts), notices and deal or date updates are typed before events; a change to the rules bumps `RULES` in `bot/news/classify.py`, and stored events are re-typed with the change recorded in their `versions` (`python -m bot.news retype`)
 - [ ] `auto: news` Every HIGH or MEDIUM event states its basis; HIGH or MEDIUM needs a US-listed company or fund with prices (at least $50M a day) or a market-wide event, and a price move is never credited to commentary
 - [ ] `auto: news` Published assessments are never rewritten: outcomes and corrections are new records in `state/news/assessments.jsonl`

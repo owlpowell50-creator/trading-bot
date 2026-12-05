@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 # ------------------------------------------------------------------------------------------------ event types
 # Version of the event-type rules below. Stored on every event; when it changes, stored events are re-classified from
 # their headline (and SEC item numbers) and analysed again, with the change recorded in each event's `versions`.
-RULES = "2026-12-05c"
+RULES = "2026-12-05e"
 
 # Words that name banks, brokers and research houses: a headline that starts with one of them followed by "expects",
 # "sees", "says"... is somebody's forecast or opinion, not news about the company or the economy.
@@ -577,14 +577,49 @@ def materiality(cats: list, item: dict, entities: list[dict], reaction: dict | N
 
 
 # ------------------------------------------------------------------------------------------------ event identity
+MARKET_CATS = {"rate decision", "foreign rate decision", "inflation release", "employment release", "labour indicator",
+               "growth release", "central bank", "foreign central bank", "foreign macro data", "macro preview",
+               "geopolitics or trade", "commodity supply"}
+
+
+COMMENTARY_TYPES = {"analyst action", "third-party forecast", "credit rating", "credit rating affirmation"}
+
+
+AUTHORS = BANKS[:-1] + r"|Moody'?s|S&P Global(?: Ratings)?|Fitch(?: Ratings)?|DBRS(?: Morningstar)?|KBRA|AM Best|KBW|William Blair|Monness[^,]*?Hardt|New Street Research|Seaport|Bernstein|HC Wainwright|AllInvest Securities|AlphaValue/Baader Europe|Deutsche Bank Research)"
+
+
+def primary_entity(entities: list[dict], category: str | None, headline: str | None = None) -> dict | None:
+    """The company an event is about: one the headline names. For an analyst's or a rating agency's note it is the company
+    covered, not the bank or agency that wrote it (found from the bank's name in the headline, or else from the headline's
+    subject); for other events the subject when it is tagged, else the first company named."""
+    named = [e for e in entities if e.get("kind", "").startswith("company") and e.get("in_headline", True)]
+    if not named:
+        return None
+    if category in COMMENTARY_TYPES:
+        low = clean_headline(headline or "").lower()
+        m = re.search(AUTHORS, low, re.I) if headline else None
+        if m:
+            a0 = len(re.findall(r"[a-z0-9]+", low[:m.start()]))
+            a1 = len(re.findall(r"[a-z0-9]+", low[:m.end()])) - 1
+            return next((e for e in named if not (a0 <= (_mentions(e, headline) if _mentions(e, headline) is not None else -9) <= a1)), None)
+        return next((e for e in named if not e.get("subject")), None)
+    return next((e for e in named if e.get("subject")), named[0])
+
+
 def event_key(item: dict, cat: str | None, entities: list[dict], when: datetime) -> str:
     """Stable event identity: category + primary entity + New York date. The same story from two publishers, or
-    an update of it, maps to the same key; an SEC filing keeps its accession number."""
-    prim = next((e["ticker"] or str(e["cik"]) for e in entities if e.get("kind", "").startswith("company")), None)
+    an update of it, maps to the same key; an SEC filing keeps its filer. The primary entity is a company the headline
+    names (a tag for a company it does not name is not used). Without one, market-wide types share 'market'; any other
+    story is identified by its own headline words, so unrelated stories about unlisted companies never merge."""
+    pe = primary_entity(entities, cat, item.get("headline"))
+    prim = (pe["ticker"] or str(pe["cik"])) if pe else None
     if item.get("source") == "sec":
         prim = prim or str(item.get("cik"))
+    if not prim:
+        prim = "market" if (cat or "") in MARKET_CATS else \
+            "h" + hashlib.sha1(" ".join(sorted(norm_words(clean_headline(item.get("headline", ""))))).encode()).hexdigest()[:6]
     ny = when.astimezone(__import__("zoneinfo").ZoneInfo("America/New_York")).date().isoformat()
-    return f"{(cat or 'other').replace(' ', '-')}|{prim or 'market'}|{ny}"
+    return f"{(cat or 'other').replace(' ', '-')}|{prim}|{ny}"
 
 
 def event_id(key: str, first_headline: str) -> str:

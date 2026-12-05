@@ -119,6 +119,22 @@ class Identity(unittest.TestCase):
         e = K.verify_symbols(news(7, "Example Semiconductor Receives FDA Approval", ["NVDA"], "2026-12-04T21:31:00+00:00"), TICKERS, set())[0][0]
         self.assertTrue(e["subject"])
 
+    def test_an_analyst_note_is_about_the_company_covered(self):
+        tick = dict(TICKERS, GS={"cik": 886982, "name": "GOLDMAN SACHS GROUP INC", "exchange": "NYSE"})
+        it = news(8, "Goldman Sachs Upgrades Example Semiconductor to Buy", ["GS", "NVDA"], "2026-12-04T14:00:00+00:00")
+        ents, _ = K.verify_symbols(it, tick, set())
+        self.assertEqual(K.primary_entity(ents, "analyst action", it["headline"])["ticker"], "NVDA")
+        self.assertIn("|NVDA|", K.event_key(it, "analyst action", ents, datetime(2026, 12, 4, 14, tzinfo=UTC)))
+        it = news(9, "Goldman Sachs Reports Fourth Quarter Results", ["GS", "NVDA"], "2026-12-04T14:00:00+00:00")
+        ents, _ = K.verify_symbols(it, tick, set())
+        self.assertEqual(K.primary_entity(ents, "results")["ticker"], "GS")
+        it = news(10, "Example Semiconductor Price Target Raised by Goldman Sachs", ["GS", "NVDA"], "2026-12-04T14:00:00+00:00")
+        ents, _ = K.verify_symbols(it, tick, set())
+        self.assertEqual(K.primary_entity(ents, "analyst action", it["headline"])["ticker"], "NVDA")   # the bank wrote it
+        it = news(11, "Goldman Sachs Adjusts Price Target", ["GS"], "2026-12-04T14:00:00+00:00")
+        ents, _ = K.verify_symbols(it, tick, set())
+        self.assertIsNone(K.primary_entity(ents, "analyst action", it["headline"]))     # only the bank is tagged
+
     def test_sectors(self):
         self.assertEqual(K.sector_of(3674), ("Information Technology", "XLK"))
         self.assertEqual(K.sector_of(1311), ("Energy", "XLE"))
@@ -185,7 +201,7 @@ class Events(unittest.TestCase):
 
     def test_retype_keeps_id_history_and_old_key(self):
         ev = {}
-        A.ingest([news(50, "Globex Price Target Raised by Freedom Capital Markets", ["NVDA"], "2025-11-20T14:00:00+00:00")], self.ctx(), ev)
+        A.ingest([news(50, "Example Semiconductor Price Target Raised by Freedom Capital Markets", ["NVDA"], "2025-11-20T14:00:00+00:00")], self.ctx(), ev)
         e = next(iter(ev.values()))
         old_key = e["key"]
         e.update({"category": "merger or acquisition", "cat_detail": [["merger or acquisition", "HIGH", "x"]], "rules": "old",
@@ -197,14 +213,14 @@ class Events(unittest.TestCase):
         self.assertIn("merger-or-acquisition|NVDA|2025-11-20", e["previous_keys"])
         self.assertTrue(any(v["field"] == "category" and v["was"] == "merger or acquisition" for v in e["versions"]))
         self.assertEqual(A.reclassify(ev, "2025-11-21T00:01:00+00:00"), [])        # once per rules version
-        st = A.ingest([news(51, "Freedom Capital Markets raises Globex price target to $120", ["NVDA"], "2025-11-20T15:00:00+00:00")],
+        st = A.ingest([news(51, "Freedom Capital Markets raises Example Semiconductor price target to $120", ["NVDA"], "2025-11-20T15:00:00+00:00")],
                       self.ctx(), ev)
         self.assertEqual(st["new_events"], 0)                  # the same analyst note joins the existing event
 
     def test_retype_merges_events_that_now_share_an_identity(self):
         ev = {}
-        A.ingest([news(53, "Morgan Stanley Raises Price Target on Globex to $84", ["NVDA"], "2025-11-20T14:00:00+00:00"),
-                  news(54, "BofA Securities Raises Price Target on Globex to $76", ["NVDA"], "2025-11-20T16:00:00+00:00")], self.ctx(), ev)
+        A.ingest([news(53, "Morgan Stanley Raises Price Target on Example Semiconductor to $84", ["NVDA"], "2025-11-20T14:00:00+00:00"),
+                  news(54, "BofA Securities Raises Price Target on Example Semiconductor to $76", ["NVDA"], "2025-11-20T16:00:00+00:00")], self.ctx(), ev)
         self.assertEqual(len(ev), 1)                            # same identity from the start
         e1 = next(iter(ev.values()))
         e2 = json.loads(json.dumps(e1))
@@ -219,6 +235,23 @@ class Events(unittest.TestCase):
         ev["EV-OLD-3"] = {**json.loads(json.dumps(e2)), "id": "EV-OLD-3", "rules": "old"}
         A.reclassify(ev, "2025-11-21T00:01:00+00:00", protected={"EV-OLD-3"})
         self.assertIn("EV-OLD-3", ev)                          # a note or an assessment refers to it: kept
+
+    def test_unrelated_unlisted_stories_never_share_an_event(self):
+        ev = {}
+        A.ingest([news(60, "Tekova Oyj Acquires Majority Stake in Adde Oy", [], "2025-11-20T09:00:00+00:00"),
+                  news(61, "Eventer Technologies Closes Full Acquisition of Israeli Subsidiary", [], "2025-11-20T10:00:00+00:00"),
+                  news(62, "Eventer Technologies Completes Full Acquisition of Its Israeli Subsidiary", [], "2025-11-20T11:00:00+00:00")],
+                 self.ctx(), ev)
+        self.assertEqual(sorted(len(e["articles"]) for e in ev.values()), [1, 2])       # a reworded copy joins its story only
+        mixed = next(e for e in ev.values() if len(e["articles"]) == 1)
+        other = next(e for e in ev.values() if len(e["articles"]) == 2)
+        other["articles"].append({**mixed["articles"][0], "relation": "follow-up or related article"})   # the old 'market' merge
+        del ev[mixed["id"]]
+        for e in ev.values():
+            e["rules"] = "old"
+        A.reclassify(ev, "2025-11-21T00:00:00+00:00", protected=set())
+        self.assertEqual(sorted(len(e["articles"]) for e in ev.values()), [1, 2])       # split back into its own event
+        self.assertTrue(any(v["field"] == "split" for e in ev.values() for v in e["versions"]))
 
     def test_company_comment_on_macro_is_not_market_wide(self):
         ev = {}
