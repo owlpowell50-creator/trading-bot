@@ -1,0 +1,79 @@
+{
+ "generated": "2026-12-05",
+ "synthetic": false,
+ "sessions": 2745,
+ "from": "2016-01-04",
+ "to": "2026-12-02",
+ "pairs": 16,
+ "variants": 12,
+ "trades": 135996,
+ "mean_bp_per_trade": -2.876,
+ "per_pair": {
+  "SPY/QQQ": {
+   "trades_all_variants": 8034,
+   "mean_bp_per_trade_all_variants": -2.27
+  },
+  "SPY/IWM": {
+   "trades_all_variants": 8316,
+   "mean_bp_per_trade_all_variants": -1.98
+  },
+  "SPY/DIA": {
+   "trades_all_variants": 8654,
+   "mean_bp_per_trade_all_variants": -2.56
+  },
+  "QQQ/IWM": {
+   "trades_all_variants": 8361,
+   "mean_bp_per_trade_all_variants": -3.77
+  },
+  "QQQ/DIA": {
+   "trades_all_variants": 8229,
+   "mean_bp_per_trade_all_variants": -3.68
+  },
+  "IWM/DIA": {
+   "trades_all_variants": 9008,
+   "mean_bp_per_trade_all_variants": -1.11
+  },
+  "V/MA": {
+   "trades_all_variants": 9045,
+   "mean_bp_per_trade_all_variants": 0.22
+  },
+  "JPM/BAC": {
+   "trades_all_variants": 8678,
+   "mean_bp_per_trade_all_variants": -1.72
+  },
+  "AMD/NVDA": {
+   "trades_all_variants": 7792,
+   "mean_bp_per_trade_all_variants": -12.93
+  },
+  "WMT/COST": {
+   "trades_all_variants": 8306,
+   "mean_bp_per_trade_all_variants": -4.03
+  },
+  "GOOGL/META": {
+   "trades_all_variants": 8910,
+   "mean_bp_per_trade_all_variants": -1.39
+  },
+  "QCOM/AVGO": {
+   "trades_all_variants": 8246,
+   "mean_bp_per_trade_all_variants": -3.33
+  },
+  "ORCL/CRM": {
+   "trades_all_variants": 8270,
+   "mean_bp_per_trade_all_variants": -6.53
+  },
+  "ADBE/CRM": {
+   "trades_all_variants": 8570,
+   "mean_bp_per_trade_all_variants": -1.65
+  },
+  "MU/INTC": {
+   "trades_all_variants": 8768,
+   "mean_bp_per_trade_all_variants": -1.04
+  },
+  "AAPL/MSFT": {
+   "trades_all_variants": 8809,
+   "mean_bp_per_trade_all_variants": 0.2
+  }
+ },
+ "rule": "tools/statarb_kernels.py docstring; protocol record FB40-PROTOCOL-A1",
+ "seconds": 10
+}
