@@ -490,3 +490,20 @@ class Scheduling(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(CLI.main(["run", "rm -rf /"]), 2)
             self.assertEqual(CLI.main(["run", "demo; curl x"]), 2)
+
+
+class History(TempState):
+    def test_protocol_first_and_replay_on_synthetic(self):
+        from bot.opportunity import history as H
+        L = Log(LG.DEMO_LOG)
+        rec, added = H.register(L)
+        self.assertTrue(added)
+        d = SY.daily([f"H{i}" for i in range(6)], end="2026-11-27", n=500, seed=9)
+        c, _, _ = trend_series()
+        d["TRND"] = bars_from(c)
+        rows = H.replay(d, base_cfg(min_rr=0.5), start="2025-01-01", log=lambda *a: None)
+        summ = H.summarize(rows)
+        self.assertEqual(set(summ), {"trend_pullback", "compression_breakout", "oversold_uptrend"})
+        for s in summ.values():
+            self.assertFalse(s["supported"])          # a few synthetic signals can never clear 200 trades
+        self.assertLess(L.get(H.PROTOCOL_ID)["seq"], 2)

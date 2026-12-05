@@ -197,6 +197,32 @@ def _universe_stale(days=7):
     return not got or (date.today() - date.fromisoformat(got)).days >= days
 
 
+def cmd_history(a):
+    """Historical base rates of the swing rules (pre-registered protocol first; see history.py)."""
+    from . import history as H
+    L = LG.log(False)
+    prot = L.get(H.PROTOCOL_ID)
+    if prot is None:
+        rec, _ = H.register(L)
+        print(f"protocol {H.PROTOCOL_ID} recorded at {rec['recorded_at']} (before any replay)")
+        if a.register_only:
+            return 0
+    elif a.register_only:
+        print(f"protocol already recorded at {prot['recorded_at']}"); return 0
+    from . import universe as UV
+    syms = [m["symbol"] for m in UV.resolve(a.universe)["members"]]
+    prov = _provider()
+    daily = prov.daily_bars(syms, "2015-01-01", datetime.now(timezone.utc))
+    rows = H.replay(daily, AG.defaults())
+    summ = H.summarize(rows)
+    doc = H.write(summ, {"universe": a.universe, "symbols_with_bars": len(daily), "provider": prov.name})
+    L.append("history_result", f"OPP-HISTORY-RESULT-{doc['generated'][:10]}", {"rules": summ, "universe": a.universe, "symbols": len(daily)},
+             "bot/opportunity history", ref=H.PROTOCOL_ID)
+    for k, v in summ.items():
+        print(k, json.dumps(v))
+    return 0
+
+
 def cmd_batch(a):
     """Run the commands listed in a JSON file: {"commands": [["scan", "--universe", ...], ...]}."""
     rc = 0
@@ -210,7 +236,7 @@ def cmd_run(a):
     """One command line given as a single string (the GitHub button), split safely - never passed to a shell."""
     import shlex
     args = shlex.split(a.args)
-    if not args or args[0] not in ("scan", "review", "evaluate", "universe", "dashboard", "status", "verify"):
+    if not args or args[0] not in ("scan", "review", "evaluate", "universe", "dashboard", "status", "verify", "history"):
         print(f"refused: '{a.args}' is not an agent command"); return 2
     return main(args)
 
@@ -241,6 +267,9 @@ def main(argv=None):
     sub.add_parser("demo")
     v = sub.add_parser("verify")
     v.add_argument("--demo", action="store_true")
+    hi = sub.add_parser("history")
+    hi.add_argument("--universe", default="index:sp500")
+    hi.add_argument("--register-only", action="store_true")
     sub.add_parser("scheduled")
     b = sub.add_parser("batch")
     b.add_argument("file")
@@ -248,7 +277,7 @@ def main(argv=None):
     rr.add_argument("args")
     a = ap.parse_args(argv)
     fn = {"scan": cmd_scan, "review": cmd_review, "evaluate": cmd_evaluate, "universe": cmd_universe, "status": cmd_status,
-          "demo": cmd_demo, "verify": cmd_verify, "scheduled": cmd_scheduled, "batch": cmd_batch, "run": cmd_run, "dashboard": lambda a: (print(RP.write_dashboard()), 0)[1]}[a.cmd]
+          "demo": cmd_demo, "verify": cmd_verify, "scheduled": cmd_scheduled, "history": cmd_history, "batch": cmd_batch, "run": cmd_run, "dashboard": lambda a: (print(RP.write_dashboard()), 0)[1]}[a.cmd]
     return fn(a)
 
 
