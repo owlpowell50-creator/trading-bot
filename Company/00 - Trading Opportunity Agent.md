@@ -1,0 +1,61 @@
+---
+categories:
+  - "[[Research]]"
+type: dashboard
+generated: bot/opportunity
+updated: 2026-12-05
+tags:
+  - opportunity-agent
+---
+
+# 00 - Trading Opportunity Agent
+
+> [!info] Financial Brain 41.0. A research agent that scans a universe, calculates rule-based setups (entry, stop, targets, reward-to-risk), rejects weak ones through an independent risk gate and records every setup to grade it later. It places no orders. Every value below comes from its records (`state/learn/opportunities.jsonl`).
+
+## Status
+
+| Item | Value |
+|---|---|
+| Agent | operational · records 267 · hash chain intact |
+| Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
+| Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
+| Last completed scan | 2026-12-05T13:57:47Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
+| Data freshness | 0 of 34 securities had session 2026-12-04 |
+| Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
+| Language model | none configured: deterministic rules only; interpretation PENDING |
+
+## Latest scan
+
+Universe `watchlist:day-kernels` (34 securities) · setups found 0 · rejected 0 · research candidates 0 · qualified for paper 0
+
+NO QUALIFYING SETUPS in the latest scan: staying in cash.
+
+## Pending setups
+
+- `OPP-20261205-1357-STLD-quality_trend-1a0247` STLD entry 234.00: not evaluated yet
+- `OPP-20261205-1357-STT-quality_trend-494f85` STT entry 169.00: not evaluated yet
+
+## Completed setup outcomes (simulated from bars, not broker fills)
+
+- none yet
+
+## Setup evaluation history and learning
+
+- no resolved setups yet
+- Calibration: no rule carries a forecast probability, so there is nothing to calibrate yet (Brier scoring starts at 30 resolved forecasts).
+- Lessons: groups under 20 resolved setups get no verdict. A proposed rule change goes through the ledger and a pre-registered test; only the owner adopts it.
+
+## Commands
+
+```bash
+python -m bot.opportunity scan --universe index:sp500 --horizon swing      # SCAN MARKET
+python -m bot.opportunity scan --universe sector:technology --horizon swing # SCAN SECTOR
+python -m bot.opportunity scan --universe ticker:NVDA --horizon long       # SCAN TICKER
+python -m bot.opportunity scan --universe watchlist:skill-pack --horizon day # SCAN WATCHLIST
+python -m bot.opportunity review OPP-...                                   # REVIEW SETUP
+python -m bot.opportunity evaluate                                         # EVALUATE PREVIOUS SETUPS
+```
+
+On GitHub: Actions → *Opportunity scan* → Run workflow (the market-data keys live there).
+
+Related: [[02 - Risk Limits]] · [[12 - Live Day Trading]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

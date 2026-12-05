@@ -1,0 +1,30 @@
+{
+ "scan": "SCAN-20261205T1357-long",
+ "time": "2026-12-05T13:57:33Z",
+ "horizon": "long",
+ "note": "Research candidates for the bot's records. No bot trades from this file; a rule trades only after the owner adopts it and activates it with bot.strategy_config.",
+ "items": [
+  {
+   "id": "OPP-20261205-1357-STLD-quality_trend-1a0247",
+   "symbol": "STLD",
+   "rule": "quality_trend@1",
+   "direction": "long",
+   "entry": 234.0,
+   "stop": 218.78,
+   "target1": 287.4,
+   "status": "CANDIDATE",
+   "routing": "routing closed: long-term runs 'cash' (the owner's no-trade / cash paper policy since 7 Dec 2026); quality_trend@1 is not an active strategy of long-term"
+  },
+  {
+   "id": "OPP-20261205-1357-STT-quality_trend-494f85",
+   "symbol": "STT",
+   "rule": "quality_trend@1",
+   "direction": "long",
+   "entry": 169.0,
+   "stop": 157.64,
+   "target1": 194.9,
+   "status": "CANDIDATE",
+   "routing": "routing closed: long-term runs 'cash' (the owner's no-trade / cash paper policy since 7 Dec 2026); quality_trend@1 is not an active strategy of long-term"
+  }
+ ]
+}
