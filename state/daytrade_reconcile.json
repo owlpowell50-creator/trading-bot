@@ -1,5 +1,7 @@
 {
  "generated_from": "121 fills since 2026-11-17",
+ "bracket_legs_linked": 42,
+ "matching": "an exit that is a leg of a bracket order closes that order's own entry; other exits first in, first out",
  "start_equity": 100000.0,
  "equity_now": 98281.36,
  "account_change": -1718.64,
@@ -13,18 +15,18 @@
    "symbol": "SPY",
    "side": "SHORT",
    "qty": 27.0,
-   "entry": 733.67,
-   "entry_time": "2026-11-19T15:15:17.777144Z",
+   "entry": 728.94,
+   "entry_time": "2026-11-18T14:50:14.334298Z",
    "exit": 717.2085,
    "exit_time": "2026-11-19T20:55:31.218047Z",
-   "pnl": 444.46,
+   "pnl": 316.75,
    "ledger": {
-    "date": "2026-11-19",
-    "entry": 733.67,
+    "date": "2026-11-18",
+    "entry": 728.94,
     "exit": 727.64,
     "exit_time": "15:36",
-    "exit_date": null,
-    "pnl": 162.81
+    "exit_date": "2026-11-19",
+    "pnl": 35.1
    },
    "diff": 281.65
   }
@@ -76,9 +78,9 @@
    "qty": 27.0,
    "entry": 728.94,
    "entry_time": "2026-11-18T14:50:14.334298Z",
-   "exit": 727.64,
-   "exit_time": "2026-11-19T15:36:22.846872Z",
-   "pnl": 35.1,
+   "exit": 717.2085,
+   "exit_time": "2026-11-19T20:55:31.218047Z",
+   "pnl": 316.75,
    "ledger": {
     "date": "2026-11-18",
     "entry": 728.94,
@@ -87,7 +89,7 @@
     "exit_date": "2026-11-19",
     "pnl": 35.1
    },
-   "diff": 0.0
+   "diff": 281.65
   },
   {
    "symbol": "QQQ",
@@ -114,9 +116,9 @@
    "qty": 27.0,
    "entry": 733.67,
    "entry_time": "2026-11-19T15:15:17.777144Z",
-   "exit": 717.2085,
-   "exit_time": "2026-11-19T20:55:31.218047Z",
-   "pnl": 444.46,
+   "exit": 727.64,
+   "exit_time": "2026-11-19T15:36:22.846872Z",
+   "pnl": 162.81,
    "ledger": {
     "date": "2026-11-19",
     "entry": 733.67,
@@ -125,7 +127,7 @@
     "exit_date": null,
     "pnl": 162.81
    },
-   "diff": 281.65
+   "diff": 0.0
   },
   {
    "symbol": "QQQ",
