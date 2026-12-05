@@ -10,7 +10,7 @@ generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 # Financial Brain 46.0 Daily Health
 
 > [!info] Generated every day by GitHub Actions; do not edit by hand
-> Paper accounts only; real money is disabled. This check can add a stop (the CRO kill switch) when an automatic trigger is active; it never clears one and never sends an order. The full picture: [[00 - Financial Brain 46.0 Master Command Center]].
+> Paper accounts only; real money is disabled. This check can add a stop (the CRO kill switch) when an automatic trigger is active; it never clears one and never sends an order. The full picture: the Financial Brain 46.0 Master Command Center in the vault's Company folder; the rules: [[PLAYBOOK]].
 
 > [!success] Nothing needs attention
 > No component failed, every hash-chained log is intact and no automatic stop trigger is active.
@@ -70,6 +70,6 @@ Reference market day 2026-12-04: 30 series clean, 26 with items to investigate, 
 
 ## If something is red
 
-- A FAILED component or a broken log: open the matching section of [[00 - Financial Brain 46.0 Master Command Center]] and the workflow run in GitHub Actions (*FB46 daily health check*).
+- A FAILED component or a broken log: open the matching section of the 46.0 Master Command Center (vault, Company folder) and the workflow run in GitHub Actions (*FB46 daily health check*).
 - A CRO stop: new paper entries are refused; closing orders and moves to the cash fund still go. To clear it after fixing the cause: `python -m tools.fb46 kill recover "<why it is safe>" --confirm` (refused while a trigger is still active).
 - The day trader's own kill switch (`state/halt.json`) and the owner's off switch are separate and are never changed by this check.

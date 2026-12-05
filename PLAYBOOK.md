@@ -24,7 +24,7 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 
 1. **Paper money only.** Live trading needs a `*-live` mode **and** `live_trading_confirmed: true` in [[02 - Risk Limits]]; nobody but the owner ever sets either. `auto: safety`
 2. **No secrets, no personal data.** API keys live only in GitHub secrets. No keys, tokens, account numbers, emails or personal details in notes, code, commits or chat. The repo is public. `auto: safety`
-3. **The kill switch is only ever tightened.** 2% daily loss, 8% drawdown, 1% risk per order ([[A kill switch belongs in code, not in a prompt]]). Only the owner deletes `state/halt.json`. `auto: safety`
+3. **The kill switch is only ever tightened.** 2% daily loss, 8% drawdown, 1% risk per order ([[A kill switch belongs in code, not in a prompt]]). Only the owner deletes `state/halt.json`. The Financial Brain 46.0 risk officer that both bots call before every order (`bot/cro_gate.py`) belongs to the same rule: it may gain checks, never lose them, and its stop is cleared only with a written reason. `auto: safety`
    The owner also has an **off switch** (`python run.py off "why"` / `on`, or Actions → *Off switch*): while it is off neither bot opens or changes a position. Only the owner flips it; agents never do.
 4. **Ideas go through the ledger.** Check it before testing; record every verdict ([[Every trading idea is logged before it is tested]]). Only the owner marks an idea *alive* and adopts it as a rule.
 5. **Try to kill it.** No rule trades until it survives the last 30% of history on its own, double costs, and the worst years ([[A rule must survive the try-to-kill-it tests before it trades]]).

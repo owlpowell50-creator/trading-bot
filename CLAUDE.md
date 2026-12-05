@@ -6,7 +6,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 
 - Enable real money: never set a `*-live` mode or `live_trading_confirmed: true` in `02 - Risk Limits.md`.
 - Type, paste, print or commit API keys, tokens, account numbers, emails or personal details. Keys live only in GitHub secrets. The repo is public.
-- Loosen the kill switch (`bot/killswitch.py`: 2% daily loss, 8% drawdown, 1% risk per order) or delete or edit `state/halt.json`.
+- Loosen the kill switch (`bot/killswitch.py`: 2% daily loss, 8% drawdown, 1% risk per order) or delete or edit `state/halt.json`. The same goes for the Financial Brain 46.0 risk officer that both bots call before every order (`bot/cro_gate.py`, `tools/fb46/cro.py`): never bypass it or loosen a check, and never clear its stop (`state/fb46/kill.json`) without the owner's written reason.
 - Flip the owner's off switch: never run `python run.py off` / `on`, the *Off switch* workflow, or edit `state/off_switch.json`. Only the owner turns the bots off and back on.
 - Place, cancel or change orders outside the bots' own code.
 - Mark a hypothesis *alive* or adopt a rule. Only the owner does that. The same goes for an APPROVED lesson or a champion strategy version in `state/learn/`.
@@ -23,6 +23,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `bot/opportunity/` | Financial Brain 41.0 Trading Opportunity Analyst: scans, rule setups, risk gate, setup records (`state/learn/opportunities.jsonl`); research only, never trades (PLAYBOOK section 14) |
 | `bot/technical/` | Financial Brain 45.0 Technical Market Analyst: daily + weekly chart analysis, BUY / HOLD / SELL-REDUCE / NO TRADE with steps, signal records (`state/learn/technical_signals.jsonl`), pre-registered history replay; research only, never trades (PLAYBOOK section 16) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
+| `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
 | `state/` | Machine state the bots write and the vault reads (`hypotheses.json` is the ledger) |
 | `.github/workflows/` | Schedules: daily run, day trader, research jobs, macro data, checks |

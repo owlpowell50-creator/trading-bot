@@ -87,7 +87,7 @@ def note(r: dict) -> str:
          "# Financial Brain 46.0 Daily Health", "",
          "> [!info] Generated every day by GitHub Actions; do not edit by hand",
          "> Paper accounts only; real money is disabled. This check can add a stop (the CRO kill switch) when an automatic trigger "
-         "is active; it never clears one and never sends an order. The full picture: [[00 - Financial Brain 46.0 Master Command Center]].", ""]
+         "is active; it never clears one and never sends an order. The full picture: the Financial Brain 46.0 Master Command Center in the vault's Company folder; the rules: [[PLAYBOOK]].", ""]
     if r["attention"]:
         why = ([f"{len([c for c in r['components'] if c['status'] == 'FAILED'])} component(s) FAILED"] if any(c["status"] == "FAILED" for c in r["components"]) else []) \
             + ([f"{sum(1 for c in r['chains'] if not c['intact'])} log(s) with a broken hash chain"] if any(not c["intact"] for c in r["chains"]) else []) \
@@ -122,7 +122,7 @@ def note(r: dict) -> str:
     L += ["", "## Hash-chained logs", "", "| Log | Entries | Integrity |", "|---|---|---|"]
     L += [f"| `{c['file']}` | {c['entries']} | {'intact' if c['intact'] else '**BROKEN**: ' + c['detail']} |" for c in r["chains"]]
     L += ["", "## If something is red", "",
-          "- A FAILED component or a broken log: open the matching section of [[00 - Financial Brain 46.0 Master Command Center]] and the "
+          "- A FAILED component or a broken log: open the matching section of the 46.0 Master Command Center (vault, Company folder) and the "
           "workflow run in GitHub Actions (*FB46 daily health check*).",
           "- A CRO stop: new paper entries are refused; closing orders and moves to the cash fund still go. To clear it after fixing "
           "the cause: `python -m tools.fb46 kill recover \"<why it is safe>\" --confirm` (refused while a trigger is still active).",
