@@ -1,0 +1,79 @@
+{
+ "enabled": true,
+ "max_per_run": 3,
+ "window_hours": 24,
+ "rules": [
+  {
+   "id": "central-bank",
+   "what": "Federal Reserve policy decision",
+   "categories": [
+    "rate decision"
+   ],
+   "min": "HIGH"
+  },
+  {
+   "id": "macro-release",
+   "what": "US inflation or jobs report",
+   "categories": [
+    "inflation release",
+    "employment release"
+   ],
+   "min": "HIGH"
+  },
+  {
+   "id": "filing",
+   "what": "8-K: bankruptcy, non-reliance on past statements, change of control, delisting notice or accelerated debt, at a company with prices of at least $50M a day",
+   "sec_items": [
+    "1.03",
+    "4.02",
+    "5.01",
+    "3.01",
+    "2.04"
+   ],
+   "min": "MEDIUM"
+  },
+  {
+   "id": "earnings",
+   "what": "results or guidance with a large price reaction",
+   "categories": [
+    "results"
+   ],
+   "min": "HIGH",
+   "min_abs_z": 2.0
+  },
+  {
+   "id": "portfolio",
+   "what": "a material event touching what the bots hold on paper",
+   "holdings": true,
+   "min": "MEDIUM"
+  },
+  {
+   "id": "credit",
+   "what": "bankruptcy, default or credit downgrade",
+   "categories": [
+    "bankruptcy",
+    "credit event",
+    "credit rating"
+   ],
+   "min": "MEDIUM",
+   "direction": "negative"
+  },
+  {
+   "id": "commodity",
+   "what": "large commodity supply disruption",
+   "categories": [
+    "commodity supply"
+   ],
+   "min": "MEDIUM",
+   "market_wide": true
+  },
+  {
+   "id": "sector",
+   "what": "major geopolitical or trade development",
+   "categories": [
+    "geopolitics or trade"
+   ],
+   "min": "HIGH"
+  }
+ ]
+}

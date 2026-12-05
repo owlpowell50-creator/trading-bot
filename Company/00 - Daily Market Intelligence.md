@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 14:56 UTC (09:56 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 15:12 UTC (10:12 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 0 | — |
+| alpaca_news | working | 1 | 2026-12-05 15:01 UTC (10:01 New York) |
 | fed_press | working | 1 | 2026-12-04 21:30 UTC (16:30 New York) |
 | sec_8k | working | 0 | — |
 
-Last run: 1 items processed, 1 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 2 items processed, 0 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
@@ -81,6 +81,10 @@ Last run: 1 items processed, 1 new events, 0 duplicate copies linked instead of 
 
 - no material event touches the bots' current paper holdings
 
+## Alerts (last 7 days)
+
+- none (rules and the off switch for alerts: `state/news/alert_rules.json`)
+
 ## Upcoming catalysts
 
 - 2026-12-08 08:30 New York: Productivity and Costs
@@ -112,6 +116,7 @@ python -m bot.news macro         # macro events and the release calendar
 python -m bot.news implications
 python -m bot.news catalysts     # official release calendar + today's news on the bots' symbols
 python -m bot.news risk          # events touching the bots' paper holdings (for FB42)
+python -m bot.news alerts        # important new events -> a GitHub Issue (rules: state/news/alert_rules.json)
 python -m bot.news review        # score past assessments whose horizon has passed
 python -m bot.news brief         # rewrite the briefing and this dashboard
 python -m bot.news probe          # which sources work right now

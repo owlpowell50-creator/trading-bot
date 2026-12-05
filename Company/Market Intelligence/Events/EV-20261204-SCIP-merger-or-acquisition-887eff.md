@@ -38,7 +38,7 @@ Chemomab Therapeutics Shareholders Approve Merger with Scipher Medicine. Classif
 
 ## AFFECTED MARKETS
 
-- Snowdrift Parent Corp (SCIP): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
+- Snowdrift Parent Corp (SCIP): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used ([[A news ticker tag is trusted only when the headline names the company|why]])
 - Instruments: —
 - Countries: —
 
@@ -48,6 +48,7 @@ Chemomab Therapeutics Shareholders Approve Merger with Scipher Medicine. Classif
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
+- **Market regime:** SPY below its 200-session average; 20-session volatility 28% a year, higher than 97% of the past year (stress) (as of the 2026-12-04 close, before the event)
 
 ## LONG-TERM IMPLICATIONS
 
@@ -62,11 +63,19 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## TRADING IMPLICATIONS
 
 - **Classification:** NO ACTION
+- **Security:** not applicable
 - **Potential direction:** none
+- **Time horizon:** not applicable
+- **Verified market context:** not applicable
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
-- **Risk factors:** not applicable
 - **Invalidation:** not applicable
+- **Exit conditions:** not applicable
+- **Risk constraints:** not applicable
+- **Supporting evidence:** not applicable
+- **Contradictory evidence:** not applicable
+- **Model limitations:** not applicable
+- **Risk factors:** not applicable
 - **Qualification status:** NOT QUALIFIED: no strategy validated under the Financial Brain 40.0 standard trades on news; a news-based setup needs its own pre-registered test first. From 7 Dec 2026 the day trader runs the owner's no-trade paper policy.
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
