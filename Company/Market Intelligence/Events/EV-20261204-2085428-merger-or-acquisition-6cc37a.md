@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-2085428-merger-or-acquisition-6cc37a
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: deal update
 published: 2026-12-04T21:42:28+00:00
 updated: 2026-12-05
 tags:
@@ -15,20 +15,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Nuveen Farmland REIT: 8-K Item 1.01 material agreement; Item 2.01 completed acquisition or disposition; Item 3.02
 
-**EVENT:** Nuveen Farmland REIT: 8-K Item 1.01 material agreement; Item 2.01 completed acquisition or disposition; Item 3.02 (merger or acquisition)  
+**EVENT:** Nuveen Farmland REIT: 8-K Item 1.01 material agreement; Item 2.01 completed acquisition or disposition; Item 3.02 (deal update)  
 **Publication timestamp:** 2026-12-04 21:42 UTC (16:42 New York)  
 **Event timestamp:** 2026-12-04 21:42 UTC (16:42 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
 **Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/2085428/000162828026077489/0001628280-26-077489-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Item 2.01', base HIGH); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: deal update ('Item 2.01', base LOW); material agreement ('Item 1.01', base LOW); financing ('Item 3.02', base LOW); source: official primary source (regulatory filing)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Nuveen Farmland REIT: 8-K Item 1.01 material agreement; Item 2.01 completed acquisition or disposition; Item 3.02. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Nuveen Farmland REIT: 8-K Item 1.01 material agreement; Item 2.01 completed acquisition or disposition; Item 3.02. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-04  AccNo:  0001628280-26-077489  Size:  826 KB
  Item 1.01: Entry into a Material Definitive Agreement
@@ -64,7 +64,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -100,5 +100,8 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> deal update (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

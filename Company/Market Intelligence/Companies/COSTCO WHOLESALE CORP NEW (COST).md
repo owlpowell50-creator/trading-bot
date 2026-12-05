@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

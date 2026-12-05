@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-KBR-restructuring-cb12bf
-materiality: MEDIUM
-classification: BEARISH SCENARIO
-category: restructuring
+materiality: LOW
+classification: NO ACTION
+category: financing
 published: 2026-12-04T23:01:58+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off
 
-**EVENT:** KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off (restructuring)  
+**EVENT:** KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off (financing)  
 **Publication timestamp:** 2026-12-04 23:01 UTC (18:01 New York)  
 **Event timestamp:** 2026-12-04 23:01 UTC (18:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415876/0/en/kbr-announces-closing-of-trinzic-s-senior-notes-offering.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: restructuring ('Spin-Off', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: financing ('Senior Notes Offering', base LOW); restructuring ('Spin-Off', base MEDIUM) (the first is the primary type; the others count only when they are explicit company actions); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classified **BEARISH SCENARIO**: the text reports a negative development and the price has not moved much yet. The text's direction hint is negative (negative: restructuring).
+KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (KBR): restructuring changes what investors expect from KBR, INC.
+- **The company** (KBR): financing changes what investors expect from KBR, INC.
 - **Peers and sector (unmapped (SIC 1600))** (—): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- KBR, INC. (KBR): CIK 1357615, NYSE, sector unmapped (SIC 1600) (SIC 1600 Heavy Construction Other Than Bldg Const - Contractors, approximate mapping)
+- [[KBR, INC. (KBR)|KBR, INC. (KBR)]]: CIK 1357615, NYSE, sector unmapped (SIC 1600) (SIC 1600 Heavy Construction Other Than Bldg Const - Contractors, approximate mapping)
 - Instruments: KBR
 - Countries: —
 
@@ -52,25 +52,17 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### KBR
-
-- **Current verified price:** 37.80 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 36.92 to 38.70 (+-2.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 35.86 to 39.85 (+-5.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 34.01 to 42.01 (+-10.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BEARISH SCENARIO
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -80,7 +72,7 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -106,5 +98,9 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category restructuring -> financing (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:49:36+00:00: direction_hint negative -> None (event-type rules 2026-12-05c (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
+- 2026-12-05T14:49:36+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:49:36+00:00)
+- 2026-12-05T14:49:36+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · KBR, INC. (KBR)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[KBR, INC. (KBR)]]

@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-BLK-regulation-or-legal-9b147f
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: holdings disclosure
 published: 2026-12-05T00:01:51+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG
 
-**EVENT:** BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG (regulation or legal)  
+**EVENT:** BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG (holdings disclosure)  
 **Publication timestamp:** 2026-12-05 00:01 UTC (19:01 New York)  
 **Event timestamp:** 2026-12-05 00:01 UTC (19:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.eqs-news.com/news/voting-rights/blackrock-inc-wilmington-delaware-united-states-of-america-usa/87158eb7-53bf-4977-8343-c670577e8d6c_en)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('regulat', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: holdings disclosure ('Voting Rights', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (BLK): regulation or legal changes what investors expect from BlackRock, Inc.
+- **The company** (BLK): holdings disclosure changes what investors expect from BlackRock, Inc.
 - **Peers and sector (Financials)** (XLF): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- BlackRock, Inc. (BLK): CIK 2012383, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
+- [[BlackRock, Inc. (BLK)|BlackRock, Inc. (BLK)]]: CIK 2012383, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
 - Instruments: BLK, XLF
 - Countries: —
 
@@ -58,29 +58,11 @@ BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG. Classified **INSUFFICIEN
 
 ## PRICE MOVEMENT SCENARIOS
 
-### BLK
-
-- **Current verified price:** 1,144.70 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 1,124.45 to 1,165.31 (+-1.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 1,099.92 to 1,191.31 (+-4.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 1,056.89 to 1,239.81 (+-8.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ BlackRock, Inc. Discloses Voting Rights in HENSOLDT AG. Classified **INSUFFICIEN
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> holdings disclosure (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · BlackRock, Inc. (BLK)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BlackRock, Inc. (BLK)]]

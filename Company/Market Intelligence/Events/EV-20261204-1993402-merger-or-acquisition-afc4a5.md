@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-1993402-merger-or-acquisition-afc4a5
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: material agreement
 published: 2026-12-04T21:32:46+00:00
 updated: 2026-12-05
 tags:
@@ -15,20 +15,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Antares Strategic Credit Fund: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation
 
-**EVENT:** Antares Strategic Credit Fund: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation (merger or acquisition)  
+**EVENT:** Antares Strategic Credit Fund: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation (material agreement)  
 **Publication timestamp:** 2026-12-04 21:32 UTC (16:32 New York)  
 **Event timestamp:** 2026-12-04 21:32 UTC (16:32 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
 **Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/1993402/000110465926134826/0001104659-26-134826-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Definitive Agreement', base HIGH); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: material agreement ('Item 1.01', base LOW); financing ('Item 2.03', base LOW); source: official primary source (regulatory filing)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Antares Strategic Credit Fund: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Antares Strategic Credit Fund: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-04  AccNo:  0001104659-26-134826  Size:  268 KB
  Item 1.01: Entry into a Material Definitive Agreement
@@ -63,7 +63,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -99,5 +99,8 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> material agreement (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

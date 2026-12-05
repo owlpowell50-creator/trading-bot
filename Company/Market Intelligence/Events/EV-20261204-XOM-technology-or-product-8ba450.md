@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-XOM-technology-or-product-8ba450
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: technology or product
+materiality: LOW
+classification: NO ACTION
+category: other
 published: 2026-12-04T16:01:38+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades
 
-**EVENT:** ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades (technology or product)  
+**EVENT:** ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades (other)  
 **Publication timestamp:** 2026-12-04 16:01 UTC (11:01 New York)  
 **Event timestamp:** 2026-12-04 16:01 UTC (11:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://news.europawire.eu/rwe-and-nordex-launch-four-year-trial-to-make-wind-turbine-blades-recyclable-at-industrial-scale/2026/12/04/16/30/06/191780/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: technology or product ('launched', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.87% (-0.5 standard deviations, XOM vs SPY); concerns a symbol the bots trade or hold: XOM
+**Materiality:** LOW. event type: other ('no event type under the current rules', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.87% (-0.5 standard deviations, XOM vs SPY); concerns a symbol the bots trade or hold: XOM (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (XOM): technology or product changes what investors expect from ExxonMobil Holdings Corp
+- **The company** (XOM): other changes what investors expect from ExxonMobil Holdings Corp
 - **Peers and sector (Energy)** (XLE): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- ExxonMobil Holdings Corp (XOM): CIK 2115436, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
+- [[ExxonMobil Holdings Corp (XOM)|ExxonMobil Holdings Corp (XOM)]]: CIK 2115436, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
 - Instruments: XLE, XOM
 - Countries: —
 
@@ -58,29 +58,11 @@ ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades. Cla
 
 ## PRICE MOVEMENT SCENARIOS
 
-### XOM
-
-- **Current verified price:** 162.30 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** +0.58% since the 2026-12-03 close; abnormal vs SPY -0.87%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 159.64 to 165.00 (+-1.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 156.42 to 168.40 (+-3.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 150.75 to 174.74 (+-7.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLE
-
-- **Current verified price:** 62.91 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 61.92 to 63.92 (+-1.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 60.72 to 65.18 (+-3.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 58.60 to 67.54 (+-7.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades. Cla
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category technology or product -> other (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:49:36+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:49:36+00:00)
+- 2026-12-05T14:49:36+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · ExxonMobil Holdings Corp (XOM)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ExxonMobil Holdings Corp (XOM)]]

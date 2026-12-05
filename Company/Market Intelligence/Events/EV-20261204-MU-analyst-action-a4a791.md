@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-MU-analyst-action-a4a791
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: analyst action
 published: 2026-12-04T14:32:14+00:00
 updated: 2026-12-05
@@ -23,14 +23,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/new-street-research-adjusts-micron-technology-pt-to-1-360-from-1-350-ce7851d2dd8afe2c)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: analyst action ('Price Target', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.01% (-0.0 standard deviations, MU vs SPY); concerns a symbol the bots trade or hold: MU
+**Materiality:** LOW. event type: analyst action ('Price Target', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.01% (-0.0 standard deviations, MU vs SPY); concerns a symbol the bots trade or hold: MU (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-New Street Research Adjusts Micron Technology Price Target. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+New Street Research Adjusts Micron Technology Price Target. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -39,7 +39,7 @@ New Street Research Adjusts Micron Technology Price Target. Classified **INSUFFI
 
 ## AFFECTED MARKETS
 
-- MICRON TECHNOLOGY INC (MU): CIK 723125, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[MICRON TECHNOLOGY INC (MU)|MICRON TECHNOLOGY INC (MU)]]: CIK 723125, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: MU, XLK
 - Countries: —
 
@@ -58,29 +58,11 @@ New Street Research Adjusts Micron Technology Price Target. Classified **INSUFFI
 
 ## PRICE MOVEMENT SCENARIOS
 
-### MU
-
-- **Current verified price:** 727.08 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -4.47% since the 2026-12-03 close; abnormal vs SPY -0.01%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 686.16 to 770.44 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 638.74 to 827.64 (+-13.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 561.13 to 942.10 (+-25.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 160.81 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 156.72 to 165.01 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 151.81 to 170.35 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 143.31 to 180.45 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,7 @@ New Street Research Adjusts Micron Technology Price Target. Classified **INSUFFI
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · MICRON TECHNOLOGY INC (MU)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MICRON TECHNOLOGY INC (MU)]]

@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-F-restructuring-d41cad
-materiality: MEDIUM
-classification: BEARISH SCENARIO
-category: restructuring
+materiality: LOW
+classification: NO ACTION
+category: law-firm solicitation
 published: 2026-12-04T23:01:34+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Law Firm Announces Investigation into Ford Motor Company
 
-**EVENT:** Law Firm Announces Investigation into Ford Motor Company (restructuring)  
+**EVENT:** Law Firm Announces Investigation into Ford Motor Company (law-firm solicitation)  
 **Publication timestamp:** 2026-12-04 23:01 UTC (18:01 New York)  
 **Event timestamp:** 2026-12-04 23:01 UTC (18:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.prnewswire.com/news-releases/f-shareholder-investigation-suewallst-notifies-investors-of-potential-securities-claims-involving-ford-motor-company-302957576.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: restructuring ('restructuring', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: law-firm solicitation ('Law Firm', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Law Firm Announces Investigation into Ford Motor Company. Classified **BEARISH SCENARIO**: the text reports a negative development and the price has not moved much yet. The text's direction hint is negative (negative: restructuring).
+Law Firm Announces Investigation into Ford Motor Company. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (F): restructuring changes what investors expect from FORD MOTOR CO
+- **The company** (F): law-firm solicitation changes what investors expect from FORD MOTOR CO
 - **Peers and sector (Consumer Discretionary)** (XLY): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- FORD MOTOR CO (F): CIK 37996, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
+- [[FORD MOTOR CO (F)|FORD MOTOR CO (F)]]: CIK 37996, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
 - Instruments: F, XLY
 - Countries: —
 
@@ -52,35 +52,17 @@ Law Firm Announces Investigation into Ford Motor Company. Classified **BEARISH S
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### F
-
-- **Current verified price:** 11.98 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 11.74 to 12.23 (+-2.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 11.44 to 12.55 (+-4.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 10.92 to 13.14 (+-9.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLY
-
-- **Current verified price:** 119.95 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 118.23 to 121.69 (+-1.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 116.15 to 123.88 (+-3.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 112.46 to 127.94 (+-6.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BEARISH SCENARIO
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -90,7 +72,7 @@ Law Firm Announces Investigation into Ford Motor Company. Classified **BEARISH S
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -116,5 +98,9 @@ Law Firm Announces Investigation into Ford Motor Company. Classified **BEARISH S
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category restructuring -> law-firm solicitation (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: direction_hint negative -> None (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · FORD MOTOR CO (F)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[FORD MOTOR CO (F)]]

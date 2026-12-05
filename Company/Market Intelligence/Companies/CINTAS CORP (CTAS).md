@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-CTAS-regulation-or-legal-0a9bfb|UniFirst Issues Statement Regarding Regulatory Challenges to Proposed Cintas Acquisition]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-CTAS-regulation-or-legal-0a9bfb|UniFirst Issues Statement Regarding Regulatory Challenges to Proposed Cintas Acquisition]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

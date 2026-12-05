@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-market-credit-rating-69c9dc
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: credit rating
 published: 2026-12-05T09:01:41+00:00
 updated: 2026-12-05
@@ -21,14 +21,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://tradersunion.com/news/companies/show/4554438-close-brothers-ratings-negative-outlook/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: CBG; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: credit rating ('Fitch Affirms Close Brothers Group PLC Credit Ratings Fitch ', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: credit rating affirmation ('Fitch Affirms', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Fitch Affirms Close Brothers Group PLC Credit Ratings. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Fitch Affirms Close Brothers Group PLC Credit Ratings. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -58,7 +58,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -94,5 +94,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

@@ -1,15 +1,17 @@
 """
 python -m bot.news <command> [argument]      Financial Brain 43.0: the Global Market Intelligence Analyst (research only)
 
-  run                 the scheduled job: probe, scan, catalysts, analyze, review, risk, notes, checkpoint
+  run                 the scheduled job: probe, scan, retype, catalysts, analyze, review, risk, notes, checkpoint
   probe               which sources work right now (nothing is assumed)
   scan                fetch new items (Alpaca/Benzinga news, Federal Reserve, SEC 8-K) and fold them into events
+  retype              re-type stored events made under older event-type rules (headline and 8-K items; recorded)
   analyze [EVENT-ID]  analyse the events that need it, or one event
   company TICKER      fetch and analyse the last 7 days of news on one company
   sector NAME         material events whose companies map to that sector (e.g. Energy, Financials)
   macro               macro events and the official release calendar
   implications        research classification and conditional, NOT QUALIFIED trading ideas of material events
-  catalysts           official calendars (BLS, FOMC) and today's news on the bots' symbols -> state/news/catalysts.json
+  catalysts           official calendars (BLS, FOMC), company-announced results dates, today's news on the bots'
+                      symbols -> state/news/catalysts.json
   risk                material events touching the bots' paper holdings -> state/news/risk_feed.json (for FB42)
   review              append outcomes for assessments whose horizon has passed; rewrite Forecast Evaluation
   brief               rewrite the briefing, the event notes and the dashboard from stored state
@@ -23,6 +25,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 from . import analysis as A
+from . import classify as K
 from . import memory as MEM
 from . import notes as N
 from . import sources as S
@@ -121,9 +124,24 @@ def catalysts(ctx) -> dict:
             up.append({"at": f["statement_at"], "at_ny": datetime.fromisoformat(f["statement_at"]).astimezone(A.NY).isoformat(),
                        "name": "FOMC statement" + (" and projections" if f["projections"] else ""), "publisher": f["publisher"],
                        "note": "14:00 New York, during the session: the day trader's open positions are exposed", "major": True})
-    up.sort(key=lambda x: x["at"])
     ev = ST.events()
     today = ctx.now.astimezone(A.NY).date().isoformat()
+    known = {(c["symbol"], c["date"]): c for c in cal.get("company_dates", [])}
+    for e in ev.values():
+        if "earnings date" not in e.get("categories", []):
+            continue
+        d = K.announced_date(e["headline"])
+        tick = next((x for x in e["entities"] if x.get("ticker") and x.get("kind", "").startswith("company")), None)
+        if d and tick and (tick["ticker"], d) not in known:
+            known[(tick["ticker"], d)] = {"date": d, "symbol": tick["ticker"], "name": tick["name"], "event_id": e["id"],
+                                          "headline": e["headline"][:160], "url": e["articles"][0].get("url"),
+                                          "published_at": e["first_published"],
+                                          "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)"}
+    cal["company_dates"] = sorted((c for c in known.values() if c["date"] >= today), key=lambda c: (c["date"], c["symbol"]))
+    ST.save(ST.DIR / "calendar.json", cal)
+    for c in cal["company_dates"]:              # date only (no time of day), so kept apart from upcoming[] (UTC timestamps)
+        c["bots_symbol"] = c["symbol"] in ctx.watch or c["symbol"] in ctx.holdings
+    up.sort(key=lambda x: x["at"])
     watch = []
     for e in ev.values():
         if e["first_published"][:10] < (ctx.now - timedelta(hours=20)).date().isoformat():
@@ -133,10 +151,12 @@ def catalysts(ctx) -> dict:
                 watch.append({"symbol": ent["ticker"], "event_id": e["id"], "headline": e["headline"][:160], "category": e["category"],
                               "materiality": e["materiality"], "published_at": e["first_published"]})
     out = {"generated": S.iso(ctx.now), "for_session": today, "upcoming": up, "watch_news": sorted(watch, key=lambda x: x["published_at"]),
+           "company_dates": cal["company_dates"],
            "note": "information for the day trader and the Trading Opportunity Agent (FB41); not a trading rule or a restriction "
                    "unless the owner adopts one", "sources": ["BLS release calendar (iCalendar)", "FOMC calendar (federalreserve.gov)"]}
     ST.save(ST.CATALYSTS, out)
-    print(f"catalysts: {len(up)} scheduled in 14 days, {len(watch)} news items on the bots' symbols")
+    print(f"catalysts: {len(up)} scheduled in 14 days, {len(cal['company_dates'])} company-announced results dates, "
+          f"{len(watch)} news items on the bots' symbols")
     return out
 
 
@@ -145,7 +165,21 @@ def _wants_analysis(e, ctx) -> bool:
         return False
     base = max((["INSUFFICIENT EVIDENCE", "LOW", "MEDIUM", "HIGH"].index(c[1]) for c in e.get("cat_detail", [])), default=0)
     syms = {x.get("ticker") for x in e["entities"]}
-    return base >= 2 or e["category"] in A.MACRO or bool(syms & (ctx.watch | set(ctx.holdings)))
+    return (base >= 2 or e["category"] in A.MACRO or bool(syms & (ctx.watch | set(ctx.holdings)))
+            or bool(e.get("analysis")))          # analysed before: analysed again, so its note never goes stale
+
+
+def retype(ctx) -> list[str]:
+    ev = ST.events()
+    protected = {p.stem for p in N.EVENTS_DIR.glob("*.md")} | {r["data"].get("event_id") for r in MEM.log().load() if r["kind"] == "assessment"}
+    now = S.iso(ctx.now)
+    redo = A.reclassify(ev, now, protected)
+    ST.save_events(ev)
+    merged = sum(1 for e in ev.values() for v in e.get("versions", []) if v["field"] == "merged" and v["at"] == now)
+    split = sum(1 for e in ev.values() for v in e.get("versions", []) if v["field"] == "split" and v["at"] == now and str(v["was"]).startswith("EV-"))
+    print(f"retype: {len(redo)} stored events re-typed under event-type rules {K.RULES}; {split} split out as separate stories, "
+          f"{merged} merged into an earlier event with the same identity")
+    return redo
 
 
 def analyze(ctx, only: str | None = None) -> int:
@@ -156,9 +190,10 @@ def analyze(ctx, only: str | None = None) -> int:
         if only and k != only:
             continue
         if not only and not _wants_analysis(e, ctx):
-            if e.get("materiality") == "pending":
+            if e.get("materiality") == "pending" or e.get("needs_analysis"):
                 base = max((c[1] for c in e.get("cat_detail", [])), key=["INSUFFICIENT EVIDENCE", "LOW", "MEDIUM", "HIGH"].index, default="LOW")
-                e["materiality"] = "LOW" if base in ("LOW", "MEDIUM", "HIGH") else "INSUFFICIENT EVIDENCE"
+                ST.revise(e, "materiality", "LOW" if base in ("LOW", "MEDIUM", "HIGH") else "INSUFFICIENT EVIDENCE",
+                          f"text only, event-type rules {K.RULES}", S.iso(ctx.now))
                 e["materiality_basis"] = ["text only: event type " + ", ".join(e["categories"]), "not price-checked (low base level and no symbol the bots trade)"]
                 e["needs_analysis"] = False
             continue
@@ -202,7 +237,7 @@ def brief(ctx, status) -> None:
     ev = ST.events()
     day = ctx.now.astimezone(A.NY).date().isoformat()
     for e in ev.values():
-        if e.get("materiality") in ("HIGH", "MEDIUM") and e.get("analysis"):
+        if (e.get("materiality") in ("HIGH", "MEDIUM") and e.get("analysis")) or (N.EVENTS_DIR / f"{e['id']}.md").exists():
             N.event_note(e)
     nc = N.company_notes(ev)
     cat = ST.load(ST.CATALYSTS, {})
@@ -220,7 +255,8 @@ def checkpoint(ctx, status) -> dict:
     doc = {"version": "43.0", "name": "Global Market Intelligence Analyst", "updated": S.iso(ctx.now),
            "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
            "providers": status.get("providers"), "last_refresh": status.get("last_refresh"), "totals": status.get("totals"),
-           "events_stored": len(ev), "material_events": len(mat),
+           "event_type_rules": K.RULES, "events_stored": len(ev), "material_events": len(mat),
+           "materiality_counts": {m: sum(1 for e in ev.values() if e.get("materiality") == m) for m in ("HIGH", "MEDIUM", "LOW", "INSUFFICIENT EVIDENCE")},
            "latest_material_event": max(mat, key=lambda e: e["first_published"])["id"] if mat else None,
            "assessments": sum(1 for r in L.load() if r["kind"] == "assessment"),
            "outcomes": sum(1 for r in L.load() if r["kind"] == "outcome"), "chain_intact": L.verify()[0],
@@ -256,8 +292,11 @@ def main(argv=None) -> int:
         p = S.probe(ctx.api)
         status["probe"] = p
         scan(ctx, status)
+        changed = retype(ctx)
         catalysts(ctx)
         analyze(ctx)
+        if changed:
+            print(f"retype: {A.amend_assessments(MEM.log(), ST.events(), changed, S.iso(ctx.now))} published assessments amended")
         review(ctx)
         risk(ctx)
         status = ST.load(ST.STATUS, status)
@@ -266,6 +305,13 @@ def main(argv=None) -> int:
         return 0
     if cmd == "scan":
         scan(ctx, status); return 0
+    if cmd == "retype":
+        changed = retype(ctx)
+        if changed and not ctx.offline:
+            analyze(ctx)
+            print(f"retype: {A.amend_assessments(MEM.log(), ST.events(), changed, S.iso(ctx.now))} published assessments amended")
+            brief(ctx, ST.load(ST.STATUS, status))
+        return 0
     if cmd == "analyze":
         analyze(ctx, arg); brief(ctx, ST.load(ST.STATUS, status)); return 0
     if cmd == "company":

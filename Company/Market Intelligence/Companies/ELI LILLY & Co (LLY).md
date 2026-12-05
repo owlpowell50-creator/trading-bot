@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

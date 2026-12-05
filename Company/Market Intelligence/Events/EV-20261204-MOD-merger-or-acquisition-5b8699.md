@@ -3,7 +3,7 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-MOD-merger-or-acquisition-5b8699
-materiality: HIGH
+materiality: MEDIUM
 classification: INSUFFICIENT EVIDENCE
 category: merger or acquisition
 published: 2026-12-04T23:02:21+00:00
@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/samsung-electronics-in-advanced-talks-to-buy-modexus-solutions-for-15-billion-bloomberg-reports-ce7851d2df8af02d)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('to Acquire', base HIGH); source: licensed news wire (Benzinga)
+**Materiality:** MEDIUM. event type: merger or acquisition ('in Advanced Talks to Acquire', base MEDIUM); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -39,7 +39,7 @@ Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billi
 
 ## AFFECTED MARKETS
 
-- MODEXUS SOLUTIONS, INC. (MOD): CIK 67347, NYSE, sector Industrials (SIC 3585 Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip, approximate mapping)
+- [[MODEXUS SOLUTIONS, INC. (MOD)|MODEXUS SOLUTIONS, INC. (MOD)]]: CIK 67347, NYSE, sector Industrials (SIC 3585 Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip, approximate mapping)
 - Instruments: MOD, XLI
 - Countries: —
 
@@ -116,5 +116,6 @@ Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billi
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> MEDIUM (analysis 2026-12-05T14:42:03+00:00)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · MODEXUS SOLUTIONS, INC. (MOD)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MODEXUS SOLUTIONS, INC. (MOD)]]

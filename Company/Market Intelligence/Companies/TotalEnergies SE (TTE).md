@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-TTE-regulation-or-legal-9a8be8|TotalEnergies SE Disclosure of Voting Rights and Share Capital]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-TTE-regulation-or-legal-9a8be8|TotalEnergies SE Disclosure of Voting Rights and Share Capital]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

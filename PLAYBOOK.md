@@ -2,7 +2,7 @@
 categories:
   - "[[Bot docs]]"
 type: playbook
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - playbook
   - trading-bot
@@ -15,7 +15,7 @@ How work gets done on the two paper-trading bots, by the owner, by Claude in a c
 **The rule:** nobody, human or AI, says a task is done or shows a result until every box on its checklist is checked. Boxes marked `auto` are checked by code:
 
 ```
-python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | tests
+python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | news | tests
 ```
 
 It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if anything is wrong. GitHub runs the same checks on every push that touches code, notes or the ledger (workflow *Checks*).
@@ -193,6 +193,20 @@ Which strategy each bot runs on paper lives in `state/strategy_config.json`, cha
 - [ ] `auto: learning` The configuration is paper only, every activation names the owner's approval, and the previous configuration is kept
 - [ ] `auto: tests` The end-to-end tests pass: a synthetic session in paper mode sends bracket orders to the paper API only; in no-trade mode it sends nothing and journals shadow decisions; rollback restores the old policy
 - [ ] The report answers the twelve questions of the request, with a before-and-after table only where comparable data exist
+
+## 15. Market intelligence (Financial Brain 43.0, 5 Dec 2026)
+
+The news agent `bot/news` (`python -m bot.news -h`) reads the licensed news wire (Benzinga via Alpaca), Federal Reserve press releases, SEC 8-K filings and the official BLS and FOMC calendars, and writes [[00 - Daily Market Intelligence]] and `Company/Market Intelligence/`. It runs in GitHub (workflow *Market intelligence (news agent)*, weekdays 12:47 and 21:23 UTC). It is research only: it never places an order, changes a rule, a strategy or a holding, and every trading idea it writes is NOT QUALIFIED until it passes the Financial Brain 40.0 standard as a pre-registered test.
+
+- [ ] `auto: news` No order, kill-switch, off-switch or strategy code in `bot/news`
+- [ ] `auto: news` Every event keeps its sources (publisher, link, publication and retrieval times); licensed wire text is never stored, only headlines and links
+- [ ] Nothing is invented: tickers come only from the provider's tags checked against the SEC ticker file, and a tag counts as the event's company only when the headline names that company (the wire tags foreign companies with symbols that belong to other US companies); prices only from Alpaca bars with their close date; without data the answer is INSUFFICIENT EVIDENCE or PRICE RANGE NOT ESTIMABLE
+- [ ] One event per story: an analyst's note belongs to the company covered, not the bank; a story with no named company is identified by its own headline, so unrelated stories never share an event
+- [ ] Event types: commentary (analyst notes, third-party forecasts, law-firm adverts), notices and deal or date updates are typed before events; a change to the rules bumps `RULES` in `bot/news/classify.py`, and stored events are re-typed with the change recorded in their `versions` (`python -m bot.news retype`)
+- [ ] `auto: news` Every HIGH or MEDIUM event states its basis; HIGH or MEDIUM needs a US-listed company or fund with prices (at least $50M a day) or a market-wide event, and a price move is never credited to commentary
+- [ ] `auto: news` Published assessments are never rewritten: outcomes and corrections are new records in `state/news/assessments.jsonl`
+- [ ] `auto: tests` `tests/test_news.py` passes, including the headline shapes that were mis-typed in the first real run
+- [ ] The report gives the last real run's counts by materiality and event type, names the sources that failed, and says what was not done
 
 ---
 

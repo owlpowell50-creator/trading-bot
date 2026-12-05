@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-SYNA-merger-or-acquisition-a12854
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: deal update
 published: 2026-12-04T23:01:53+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger
 
-**EVENT:** Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger (merger or acquisition)  
+**EVENT:** Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger (deal update)  
 **Publication timestamp:** 2026-12-04 23:01 UTC (18:01 New York)  
 **Event timestamp:** 2026-12-04 23:01 UTC (18:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.quantisnow.com/insight/synaptics-incorporated-filed-sec-form-8-k-leadership-update-financial-statements-6817239)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Merger', base HIGH); regulation or legal ('settlement', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: deal update ('Pending Merger', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (SYNA): merger or acquisition changes what investors expect from SYNAPTICS Inc
+- **The company** (SYNA): deal update changes what investors expect from SYNAPTICS Inc
 - **Peers and sector (Information Technology)** (XLK): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- SYNAPTICS Inc (SYNA): CIK 817720, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[SYNAPTICS Inc (SYNA)|SYNAPTICS Inc (SYNA)]]: CIK 817720, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: SYNA, XLK
 - Countries: —
 
@@ -52,35 +52,17 @@ Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger. Classified
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### SYNA
-
-- **Current verified price:** 115.25 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 112.06 to 118.53 (+-2.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 108.24 to 122.71 (+-6.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 101.66 to 130.66 (+-12.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 160.81 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 156.72 to 165.01 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 151.81 to 170.35 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 143.31 to 180.45 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -90,7 +72,7 @@ Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger. Classified
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -116,5 +98,8 @@ Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger. Classified
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> deal update (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · SYNAPTICS Inc (SYNA)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SYNAPTICS Inc (SYNA)]]

@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-NSC-merger-or-acquisition-ea072e
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: deal update
 published: 2026-12-05T14:01:26+00:00
 updated: 2026-12-05
 tickers:
@@ -17,30 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Amtrak Petitions STB for On-Time Standards in UP-NS Merger
 
-**EVENT:** Amtrak Petitions STB for On-Time Standards in UP-NS Merger (merger or acquisition)  
+**EVENT:** Amtrak Petitions STB for On-Time Standards in UP-NS Merger (deal update)  
 **Publication timestamp:** 2026-12-05 14:01 UTC (09:01 New York)  
 **Event timestamp:** 2026-12-05 14:01 UTC (09:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.trains.com/pro/regulatory/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Merger', base HIGH); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: deal update ('Petitions STB for On-Time Standards in UP-NS Merger', base LOW); source: licensed news wire (Benzinga); tagged by the provider but not named in the headline (not used as the event's company): NSC
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (NSC): merger or acquisition changes what investors expect from NORFOLK SOUTHERN CORP
-- **Peers and sector (Industrials)** (XLI): peers can move on read-across from the same news
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
-- NORFOLK SOUTHERN CORP (NSC): CIK 702165, NYSE, sector Industrials (SIC 4011 Railroads, Line-Haul Operating, approximate mapping)
-- Instruments: NSC, XLI
+- NORFOLK SOUTHERN CORP (NSC): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
@@ -52,35 +51,17 @@ Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **INSUFFI
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### NSC
-
-- **Current verified price:** 338.91 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 334.23 to 343.66 (+-1.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 328.53 to 349.62 (+-3.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 318.47 to 360.66 (+-6.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLI
-
-- **Current verified price:** 170.65 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 168.37 to 172.96 (+-1.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 165.59 to 175.86 (+-3.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 160.68 to 181.24 (+-6.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -90,9 +71,9 @@ Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **INSUFFI
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 
@@ -116,5 +97,8 @@ Amtrak Petitions STB for On-Time Standards in UP-NS Merger. Classified **INSUFFI
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> deal update (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · NORFOLK SOUTHERN CORP (NSC)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

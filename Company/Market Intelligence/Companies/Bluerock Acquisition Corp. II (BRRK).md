@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-BRRK-merger-or-acquisition-df8cbc|Bluerock Acquisition Corp. II Expands PIPE Funding to $7.6 Million for Yellow.ai Business ]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-05 [[EV-20261205-BRRK-merger-or-acquisition-df8cbc|Bluerock Acquisition Corp. II Expands PIPE Funding to $7.6 Million for Yellow.ai Business ]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

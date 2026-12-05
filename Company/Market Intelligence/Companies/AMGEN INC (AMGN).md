@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (MEDIUM, BULLISH SCENARIO)
+- 2026-12-04 [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

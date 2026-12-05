@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-HUBB-regulation-or-legal-eb10de
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: management change
 published: 2026-12-04T22:00:13+00:00
 updated: 2026-12-05
 tickers:
@@ -17,20 +17,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure
 
-**EVENT:** HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure (regulation or legal)  
+**EVENT:** HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure (management change)  
 **Publication timestamp:** 2026-12-04 22:00 UTC (17:00 New York)  
 **Event timestamp:** 2026-12-04 22:00 UTC (17:00 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
 **Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/48898/000119312526488507/0001193125-26-488507-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('Regulat', base MEDIUM); management change ('Item 5.02', base LOW); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: management change ('Item 5.02', base LOW); disclosure ('Item 7.01', base LOW); source: official primary source (regulatory filing)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-04  AccNo:  0001193125-26-488507  Size:  150 KB
  Item 5.02: Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers: Compensatory Arrangements of Certain Officers
@@ -39,12 +39,12 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001193125-26-488507  Size:
 
 ## WHY IT MATTERS
 
-- **The company** (HUBB): regulation or legal changes what investors expect from HUBBELL INC
+- **The company** (HUBB): management change changes what investors expect from HUBBELL INC
 - **Peers and sector (Information Technology)** (XLK): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- HUBBELL INC (HUBB): CIK 48898, NYSE, sector Information Technology (SIC 3670 Electronic Components & Accessories, approximate mapping)
+- [[HUBBELL INC (HUBB)|HUBBELL INC (HUBB)]]: CIK 48898, NYSE, sector Information Technology (SIC 3670 Electronic Components & Accessories, approximate mapping)
 - Instruments: HUBB, XLK
 - Countries: United States
 
@@ -63,29 +63,11 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001193125-26-488507  Size:
 
 ## PRICE MOVEMENT SCENARIOS
 
-### HUBB
-
-- **Current verified price:** 442.85 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 433.04 to 452.88 (+-2.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 421.22 to 465.60 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 400.64 to 489.51 (+-10.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 160.81 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 156.72 to 165.01 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 151.81 to 170.35 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 143.31 to 180.45 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -121,5 +103,8 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001193125-26-488507  Size:
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> management change (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · HUBBELL INC (HUBB)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[HUBBELL INC (HUBB)]]

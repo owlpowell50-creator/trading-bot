@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-EVFM-merger-or-acquisition-2fe406
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: material agreement
 published: 2026-12-04T21:39:21+00:00
 updated: 2026-12-05
 tickers:
@@ -17,20 +17,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Evofem Biosciences, Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation; Item 3.02
 
-**EVENT:** Evofem Biosciences, Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation; Item 3.02 (merger or acquisition)  
+**EVENT:** Evofem Biosciences, Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation; Item 3.02 (material agreement)  
 **Publication timestamp:** 2026-12-04 21:39 UTC (16:39 New York)  
 **Event timestamp:** 2026-12-04 21:39 UTC (16:39 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
 **Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/1618835/000149315226055427/0001493152-26-055427-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Definitive Agreement', base HIGH); source: official primary source (regulatory filing); no recent prices for EVFM: materiality rests on the text alone
+**Materiality:** LOW. event type: material agreement ('Item 1.01', base LOW); financing ('Item 2.03', base LOW); financing ('Item 3.02', base LOW); source: official primary source (regulatory filing)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Evofem Biosciences, Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation; Item 3.02. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Evofem Biosciences, Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation; Item 3.02. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-04  AccNo:  0001493152-26-055427  Size:  780 KB
  Item 1.01: Entry into a Material Definitive Agreement
@@ -40,12 +40,12 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001493152-26-055427  Size:
 
 ## WHY IT MATTERS
 
-- **The company** (EVFM): merger or acquisition changes what investors expect from Evofem Biosciences, Inc.
+- **The company** (EVFM): material agreement changes what investors expect from Evofem Biosciences, Inc.
 - **Peers and sector (Health Care)** (XLV): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- Evofem Biosciences, Inc. (EVFM): CIK 1618835, OTC, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Evofem Biosciences, Inc. (EVFM)|Evofem Biosciences, Inc. (EVFM)]]: CIK 1618835, OTC, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: EVFM, XLV
 - Countries: United States
 
@@ -58,29 +58,17 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001493152-26-055427  Size:
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### EVFM
-
-PRICE RANGE NOT ESTIMABLE: no verified price data for this instrument
-
-### XLV
-
-- **Current verified price:** 185.38 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 183.13 to 187.65 (+-1.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 180.40 to 190.50 (+-2.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 175.55 to 195.76 (+-5.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -90,7 +78,7 @@ PRICE RANGE NOT ESTIMABLE: no verified price data for this instrument
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -116,5 +104,8 @@ PRICE RANGE NOT ESTIMABLE: no verified price data for this instrument
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> material agreement (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Evofem Biosciences, Inc. (EVFM)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Evofem Biosciences, Inc. (EVFM)]]

@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-BA-regulation-or-legal-9c5e3f
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: law-firm solicitation
 published: 2026-12-05T01:01:42+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Securities Class Action Filed Against Boeing Over 737 Production Targets
 
-**EVENT:** Securities Class Action Filed Against Boeing Over 737 Production Targets (regulation or legal)  
+**EVENT:** Securities Class Action Filed Against Boeing Over 737 Production Targets (law-firm solicitation)  
 **Publication timestamp:** 2026-12-05 01:01 UTC (20:01 New York)  
 **Event timestamp:** 2026-12-05 01:01 UTC (20:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://pluang.com/en/news-feed/gugatan-sekuritas-boeing-investor)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('lawsuit', base MEDIUM); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: BA
+**Materiality:** LOW. event type: law-firm solicitation ('Securities Class Action', base LOW); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: BA (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Securities Class Action Filed Against Boeing Over 737 Production Targets. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Securities Class Action Filed Against Boeing Over 737 Production Targets. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (BA): regulation or legal changes what investors expect from BOEING CO
+- **The company** (BA): law-firm solicitation changes what investors expect from BOEING CO
 - **Peers and sector (Industrials)** (XLI): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- BOEING CO (BA): CIK 12927, NYSE, sector Industrials (SIC 3721 Aircraft, approximate mapping)
+- [[BOEING CO (BA)|BOEING CO (BA)]]: CIK 12927, NYSE, sector Industrials (SIC 3721 Aircraft, approximate mapping)
 - Instruments: BA, XLI
 - Countries: —
 
@@ -58,29 +58,11 @@ Securities Class Action Filed Against Boeing Over 737 Production Targets. Classi
 
 ## PRICE MOVEMENT SCENARIOS
 
-### BA
-
-- **Current verified price:** 169.49 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 165.56 to 173.51 (+-2.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 160.84 to 178.61 (+-5.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 152.62 to 188.22 (+-10.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLI
-
-- **Current verified price:** 170.65 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 168.37 to 172.96 (+-1.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 165.59 to 175.86 (+-3.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 160.68 to 181.24 (+-6.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ Securities Class Action Filed Against Boeing Over 737 Production Targets. Classi
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> law-firm solicitation (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · BOEING CO (BA)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BOEING CO (BA)]]

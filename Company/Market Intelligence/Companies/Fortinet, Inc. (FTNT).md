@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-FTNT-central-bank-988687|BTIG Raises Fortinet Price Target to $199]] (HIGH, ALREADY REFLECTED IN PRICE)
+- 2026-12-04 [[EV-20261204-FTNT-central-bank-988687|BTIG Raises Fortinet Price Target to $199]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-WTFC-merger-or-acquisition-a19d81
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: material agreement
 published: 2026-12-04T21:19:48+00:00
 updated: 2026-12-05
 tickers:
@@ -17,20 +17,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: WINTRUST FINANCIAL CORP: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation
 
-**EVENT:** WINTRUST FINANCIAL CORP: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation (merger or acquisition)  
+**EVENT:** WINTRUST FINANCIAL CORP: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation (material agreement)  
 **Publication timestamp:** 2026-12-04 21:19 UTC (16:19 New York)  
 **Event timestamp:** 2026-12-04 21:19 UTC (16:19 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
 **Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/1015328/000101532826000033/0001015328-26-000033-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Definitive Agreement', base HIGH); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: material agreement ('Item 1.01', base LOW); financing ('Item 2.03', base LOW); source: official primary source (regulatory filing)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-WINTRUST FINANCIAL CORP: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+WINTRUST FINANCIAL CORP: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-04  AccNo:  0001015328-26-000033  Size:  248 KB
  Item 1.01: Entry into a Material Definitive Agreement
@@ -39,12 +39,12 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001015328-26-000033  Size:
 
 ## WHY IT MATTERS
 
-- **The company** (WTFC): merger or acquisition changes what investors expect from WINTRUST FINANCIAL CORP
+- **The company** (WTFC): material agreement changes what investors expect from WINTRUST FINANCIAL CORP
 - **Peers and sector (Financials)** (XLF): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- WINTRUST FINANCIAL CORP (WTFC): CIK 1015328, Nasdaq, sector Financials (SIC 6022 State Commercial Banks, approximate mapping)
+- [[WINTRUST FINANCIAL CORP (WTFC)|WINTRUST FINANCIAL CORP (WTFC)]]: CIK 1015328, Nasdaq, sector Financials (SIC 6022 State Commercial Banks, approximate mapping)
 - Instruments: WTFC, XLF
 - Countries: United States
 
@@ -57,35 +57,17 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001015328-26-000033  Size:
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### WTFC
-
-- **Current verified price:** 143.27 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 141.40 to 145.16 (+-1.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 139.12 to 147.54 (+-2.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 135.10 to 151.94 (+-5.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -95,7 +77,7 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001015328-26-000033  Size:
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -121,5 +103,8 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0001015328-26-000033  Size:
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> material agreement (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · WINTRUST FINANCIAL CORP (WTFC)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[WINTRUST FINANCIAL CORP (WTFC)]]

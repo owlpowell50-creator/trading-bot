@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-ACHR-merger-or-acquisition-177080
-materiality: MEDIUM
-classification: BEARISH SCENARIO
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: restructuring
 published: 2026-12-04T14:32:11+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boeing Subsidiaries
 
-**EVENT:** Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boeing Subsidiaries (merger or acquisition)  
+**EVENT:** Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boeing Subsidiaries (restructuring)  
 **Publication timestamp:** 2026-12-04 14:32 UTC (09:32 New York)  
 **Event timestamp:** 2026-12-04 14:32 UTC (09:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/archer-aviation-to-cut-20-of-workforce-after-acquiring-wisk-aero-skygrid-insitu-ce7851d2dd8dfe2d)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: merger or acquisition ('Acquisition of', base HIGH); restructuring ('restructuring', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -0.08% (-0.0 standard deviations, ACHR vs SPY); downgraded from HIGH: the price barely reacted (under 1 standard deviation)
+**Materiality:** LOW. event type: restructuring ('Workforce Reduction', base MEDIUM); merger or acquisition ('Acquisition of', base MEDIUM) (the first is the primary type; the others count only when they are explicit company actions); source: licensed news wire (Benzinga); observed abnormal move -0.08% (-0.0 standard deviations, ACHR vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boeing Subsidiaries. Classified **BEARISH SCENARIO**: the text reports a negative development and the price has not moved much yet. The text's direction hint is negative (negative: restructuring).
+Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boeing Subsidiaries. Classified **NO ACTION**: materiality LOW. The text's direction hint is negative (negative: restructuring).
 
 ## WHY IT MATTERS
 
-- **The company** (ACHR): merger or acquisition changes what investors expect from Archer Aviation Inc.
+- **The company** (ACHR): restructuring changes what investors expect from Archer Aviation Inc.
 - **Peers and sector (Industrials)** (XLI): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- Archer Aviation Inc. (ACHR): CIK 1824502, NYSE, sector Industrials (SIC 3721 Aircraft, approximate mapping)
+- [[Archer Aviation Inc. (ACHR)|Archer Aviation Inc. (ACHR)]]: CIK 1824502, NYSE, sector Industrials (SIC 3721 Aircraft, approximate mapping)
 - Instruments: ACHR, XLI
 - Countries: —
 
@@ -58,34 +58,16 @@ Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boein
 
 ## PRICE MOVEMENT SCENARIOS
 
-### ACHR
-
-- **Current verified price:** 3.38 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -4.79% since the 2026-12-03 close; abnormal vs SPY -0.08%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 3.22 to 3.55 (+-4.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 3.03 to 3.77 (+-10.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 2.72 to 4.20 (+-21.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLI
-
-- **Current verified price:** 170.65 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 168.37 to 172.96 (+-1.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 165.59 to 175.86 (+-3.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 160.68 to 181.24 (+-6.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BEARISH SCENARIO
-- **Potential direction:** short
-- **Conditions required:** a validated entry rule firing on its own (news is context, never the trigger)
-- **Entry considerations:** reference: pre-event close 3.55 on 2026-12-03
-- **Risk factors:** earnings drift and reversal both occur; small samples; costs; the kill switch and the $500-a-trade limit apply to any paper test
-- **Invalidation:** a close above 3.55 (back through the pre-event level)
+- **Classification:** NO ACTION
+- **Potential direction:** none
+- **Conditions required:** not applicable
+- **Entry considerations:** not applicable
+- **Risk factors:** not applicable
+- **Invalidation:** not applicable
 - **Qualification status:** NOT QUALIFIED: no strategy validated under the Financial Brain 40.0 standard trades on news; a news-based setup needs its own pre-registered test first. From 7 Dec 2026 the day trader runs the owner's no-trade paper policy.
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
@@ -116,5 +98,8 @@ Archer Aviation Announces 20% Workforce Reduction Following Acquisition of Boein
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> restructuring (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Archer Aviation Inc. (ACHR)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Archer Aviation Inc. (ACHR)]]

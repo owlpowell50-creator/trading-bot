@@ -23,7 +23,7 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.barchart.com/story/news/9142639/is-becton-dickinson-and-company-stock-outperforming-the-sp-500)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: guidance change ('Guidance', base HIGH); earnings ('fiscal 2027 adjusted EPS', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** HIGH. event type: guidance change ('Announces Fiscal 2027 Guidance', base HIGH); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -39,7 +39,7 @@ Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Inv
 
 ## AFFECTED MARKETS
 
-- BECTON DICKINSON & CO (BDX): CIK 10795, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
+- [[BECTON DICKINSON & CO (BDX)|BECTON DICKINSON & CO (BDX)]]: CIK 10795, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
 - Instruments: BDX, XLV
 - Countries: —
 
@@ -118,4 +118,4 @@ Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Inv
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · BECTON DICKINSON & CO (BDX)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BECTON DICKINSON & CO (BDX)]]

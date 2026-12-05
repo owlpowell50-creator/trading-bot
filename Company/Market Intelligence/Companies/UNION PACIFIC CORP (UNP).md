@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-UNP-merger-or-acquisition-e7ecd9|Union Pacific and BNSF Propose Extended Regulatory Review Schedule]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-05 [[EV-20261205-UNP-merger-or-acquisition-e7ecd9|Union Pacific and BNSF Propose Extended Regulatory Review Schedule]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

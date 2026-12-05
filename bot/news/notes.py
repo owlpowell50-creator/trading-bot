@@ -44,6 +44,7 @@ def safe(name: str) -> str:
 
 
 def company_note(c: dict) -> str:
+    """Note name from the SEC's legal name (other agents link these names: do not change the scheme)."""
     return safe(f"{c['name']} ({c['ticker']})") if c.get("ticker") else safe(f"{c.get('name') or 'CIK'} (CIK {c.get('cik')})")
 
 
@@ -123,6 +124,10 @@ def event_note(ev: dict) -> None:
         or ["- No mechanism mapped for this event type."]
     L += ["", "## AFFECTED MARKETS", ""]
     for c in comps:
+        if not c.get("in_headline", True):
+            L.append(f"- {c['name']} ({c['ticker']}): tagged by the provider, but the headline does not name this company "
+                     "(the symbol may belong to a different company abroad), so it is not used")
+            continue
         L.append(f"- {link(company_note(c), c['name'] + ' (' + c['ticker'] + ')')}: CIK {c.get('cik')}, {c.get('exchange') or '—'}, "
                  f"sector {c.get('sector', '—')} (SIC {c.get('sic') or '—'} {c.get('sic_description') or ''}, approximate mapping)")
     L += [f"- Instruments: {', '.join(a.get('instruments') or []) or '—'}", f"- Countries: {', '.join(ev.get('countries') or []) or '—'}", ""]
@@ -178,6 +183,12 @@ def event_note(ev: dict) -> None:
     L += ["## PORTFOLIO RISK", ""]
     L += [f"- {r['instrument']} ({r['bot']} bot, {r['exposure']}): market value ${r['market_value']:,.0f} as of the last snapshot; "
           f"{r['note']}" for r in rk] or ["- None of the bots' current paper holdings is among the instruments mapped to this event."]
+    sc42 = next((r.get("fb42_scenarios") for r in rk if r.get("fb42_scenarios")), None)
+    if sc42:
+        L += ["", "Stress scenarios of the portfolio risk agent (FB42) that match this kind of event, for the long-term paper "
+              f"account as FB42 computed them ({sc42[0].get('as_of') or 'date not given'}; not recomputed here):", ""]
+        L += [f"- {x['name']}: {x['loss']:+.1%}" + (f" (${x['loss_usd']:+,.0f})" if x.get("loss_usd") is not None else "")
+              for x in sc42 if x.get("loss") is not None]
     L += ["", "## WHAT WOULD CHANGE THE CONCLUSION?", "",
           "- A primary source (filing, central bank, statistics agency) that contradicts or corrects the report",
           "- A price move back through the pre-event close (for company events), or a reversal of the release-day move (macro)",
@@ -196,17 +207,18 @@ def event_note(ev: dict) -> None:
     if ev.get("versions"):
         L += ["## Revisions", ""] + [f"- {v['at']}: {v['field']} {v.get('was')} -> {v.get('now')} ({v['reason']})" for v in ev["versions"][-8:]] + [""]
     L += ["Related: " + " · ".join([link("00 - Daily Market Intelligence"), link("Upcoming Catalysts"), link("Forecast Evaluation")]
-                                   + [link(company_note(c)) for c in comps]), ""]
+                                   + [link(company_note(c)) for c in comps if c.get("in_headline", True)]), ""]
     _write(EVENTS_DIR / f"{ev['id']}.md", L)
 
 
 def company_notes(ev_all: dict) -> int:
     by = {}
     for e in ev_all.values():
-        if e.get("materiality") not in ("HIGH", "MEDIUM"):
+        if e.get("materiality") not in ("HIGH", "MEDIUM") and not (EVENTS_DIR / f"{e['id']}.md").exists():
             continue
         for c in (e.get("analysis") or {}).get("companies") or []:
-            by.setdefault(company_note(c), (c, []))[1].append(e)
+            if c.get("in_headline", True):                 # a provider tag for a company the headline does not name is not its news
+                by.setdefault(company_note(c), (c, []))[1].append(e)
     for name, (c, evs) in by.items():
         L = _front("company-identity", {"ticker": c.get("ticker"), "cik": c.get("cik"), "exchange": c.get("exchange"),
                                         "sic": c.get("sic"), "sector": c.get("sector")}, cats=('"[[Companies]]"',))
@@ -223,6 +235,9 @@ def company_notes(ev_all: dict) -> int:
         L += ["", "Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the "
               "provider's tags and checked against it, never guessed from text.", ""]
         _write(COMP_DIR / f"{name}.md", L)
+    for p in COMP_DIR.glob("*.md"):            # generated notes only: one that no event refers to any more is removed
+        if p.stem not in by:
+            p.unlink()
     return len(by)
 
 
@@ -260,8 +275,15 @@ def catalysts_note(cat: dict) -> None:
         L.append("| — | none found in the next 14 days | — | — |")
     L += ["", "## News today on symbols the bots trade", ""]
     L += [f"- {x['symbol']}: [[{x['event_id']}|{x['headline'][:90]}]] ({x['materiality']})" for x in cat.get("watch_news") or []] or ["- none"]
-    L += ["", "Company earnings dates are not scheduled here: no authorized source in this system publishes future "
-          "earnings dates; past ones come from SEC 8-K item 2.02 filings.", "", "Related: " + link("00 - Daily Market Intelligence"), ""]
+    cd = cat.get("company_dates") or []
+    L += ["", f"## Results dates announced by companies ({len(cd)})", "",
+          "Taken only from a company's own announcement on the news wire whose headline states the date (no time of day "
+          "unless the company gives one). Companies that have not announced a date are not listed: no authorized source "
+          "here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.", ""]
+    L += [f"- {c['date']}: {c['name']} ({c['symbol']}), [announcement]({c['url']}) published {c['published_at'][:10]}" for c in cd[:40]] or ["- none announced yet"]
+    if len(cd) > 40:
+        L.append(f"- ... and {len(cd) - 40} more in `state/news/calendar.json`")
+    L += ["", "Related: " + link("00 - Daily Market Intelligence"), ""]
     _write(CATALYSTS_NOTE, L)
 
 
@@ -326,8 +348,12 @@ def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str)
                                                             or ["- nothing that touches the long-term bot's holdings"])
     L += ["", "## Portfolio risks", ""] + ([f"- {r['instrument']} ({r['exposure']}): [[{r['event_id']}]] ({r['materiality']})" for r in risk[:10]]
                                            or ["- no material event touches the bots' current paper holdings"])
+    soon = (now + timedelta(days=14)).date().isoformat() if now else "9999"
+    mine = [c for c in catalysts.get("company_dates") or [] if c.get("bots_symbol") and c["date"] <= soon]
     L += ["", "## Upcoming catalysts", ""] + ([f"- {c['at_ny'][:16].replace('T', ' ')} New York: {c['name']}" for c in (catalysts.get("upcoming") or [])[:8]]
-                                              or ["- none in the next 14 days"]) + [f"- Full list: {link('Upcoming Catalysts')}"]
+                                              or ["- none in the next 14 days"])
+    L += [f"- {c['date']} (time not stated): {c['name']} ({c['symbol']}) results, date announced by the company" for c in mine[:6]]
+    L += [f"- Full list: {link('Upcoming Catalysts')}"]
     L += ["", "## Important unknowns", "",
           "- Market expectations (consensus forecasts) are not available from an authorized source here, so a release's "
           "surprise and direction cannot be measured; macro scenarios give typical move sizes only",
@@ -335,6 +361,7 @@ def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str)
           "- No valuation model is run; long-term effects stay unknown until filed figures show them", "",
           "## Commands", "", "```bash", "python -m bot.news run           # everything below in order (the scheduled job)",
           "python -m bot.news scan          # fetch and de-duplicate new items",
+          "python -m bot.news retype        # re-type stored events after a change to the event-type rules",
           "python -m bot.news analyze       # analyse events that need it (or: analyze <EVENT-ID>)",
           "python -m bot.news company NVDA  # one company's recent news, analysed", "python -m bot.news sector Energy",
           "python -m bot.news macro         # macro events and the release calendar", "python -m bot.news implications",

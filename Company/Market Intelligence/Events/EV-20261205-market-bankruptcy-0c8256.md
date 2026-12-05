@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-market-bankruptcy-0c8256
-materiality: HIGH
-classification: BEARISH SCENARIO
-category: bankruptcy
+materiality: LOW
+classification: NO ACTION
+category: merger or acquisition
 published: 2026-12-05T08:04:13+00:00
 updated: 2026-12-05
 tags:
@@ -15,20 +15,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: MERIDIANA Capital Markets SE to Acquire EV Digital Invest AG via Insolvency Plan
 
-**EVENT:** MERIDIANA Capital Markets SE to Acquire EV Digital Invest AG via Insolvency Plan (bankruptcy)  
+**EVENT:** MERIDIANA Capital Markets SE to Acquire EV Digital Invest AG via Insolvency Plan (merger or acquisition)  
 **Publication timestamp:** 2026-12-05 08:04 UTC (03:04 New York)  
 **Event timestamp:** 2026-12-05 08:04 UTC (03:04 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.finanzen.ch/nachrichten/aktien/eqs-adhoc-einreichung-eines-insolvenzplans-uebernahme-durch-meridiana-capital-markets-se-als-alleinige-investorin-1036825319) · [Fiscal.Ai](https://inspenet.com/en/news/green-hydrogen-hits-a-snag-hydrogenpro/) · [Fiscal.Ai](https://wjno.iheart.com/featured/florida-news/content/2026-12-04-kids-clothing-chain-announces-closure-of-all-stores-including-30-in-florida/) · [Fiscal.Ai](https://www.thenewswire.com/press-releases/1A0vFWKgM-plaid-technologies-files-amended-and-restated-information-circular-for-upcoming-annual-general-meeting.html)  
+**Sources:** [Fiscal.Ai](https://www.finanzen.ch/nachrichten/aktien/eqs-adhoc-einreichung-eines-insolvenzplans-uebernahme-durch-meridiana-capital-markets-se-als-alleinige-investorin-1036825319)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: MER; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: bankruptcy ('Insolven', base HIGH); merger or acquisition ('to Acquire', base HIGH); restatement or auditor ('Restate', base HIGH); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: merger or acquisition ('to Acquire', base MEDIUM); source: licensed news wire (Benzinga); capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be measured and the bots cannot be affected directly
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-MERIDIANA Capital Markets SE to Acquire EV Digital Invest AG via Insolvency Plan. Classified **BEARISH SCENARIO**: the text reports a negative development and the price has not moved much yet. The text's direction hint is negative (negative: bankruptcy).
+MERIDIANA Capital Markets SE to Acquire EV Digital Invest AG via Insolvency Plan. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -58,7 +58,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BEARISH SCENARIO
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -88,14 +88,16 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [MERIDIANA Capital Markets SE to Acquire EV Digital Invest AG via Insolvency Plan](https://www.finanzen.ch/nachrichten/aktien/eqs-adhoc-einreichung-eines-insolvenzplans-uebernahme-durch-meridiana-capital-markets-se-als-alleinige-investorin-1036825319)
-- Fiscal.Ai, 2026-12-05 08:04 UTC (03:04 New York): [HydrogenPro Files for Bankruptcy in Norway](https://inspenet.com/en/news/green-hydrogen-hits-a-snag-hydrogenpro/) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [The Children's Place Announces Closure of All Stores Following Bankruptcy](https://wjno.iheart.com/featured/florida-news/content/2026-12-04-kids-clothing-chain-announces-closure-of-all-stores-including-30-in-florida/) (follow-up or related article)
-- Fiscal.Ai, 2026-12-05 14:04 UTC (09:04 New York): [Plaid Technologies Inc. Files Amended and Restated Management Information Circular](https://www.thenewswire.com/press-releases/1A0vFWKgM-plaid-technologies-files-amended-and-restated-information-circular-for-upcoming-annual-general-meeting.html) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category bankruptcy -> merger or acquisition (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: direction_hint negative -> None (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
+- 2026-12-05T14:56:36+00:00: split 4 articles -> 1 articles (event-type rules 2026-12-05e (commentary, notices, deal updates and filings are typed before events; a company counts only if the headline names it))
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

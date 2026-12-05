@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-S-regulation-or-legal-03e336
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: regulatory or legal update
 published: 2026-12-05T14:03:41+00:00
 updated: 2026-12-05
 tickers:
@@ -17,30 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital
 
-**EVENT:** Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital (regulation or legal)  
+**EVENT:** Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital (regulatory or legal update)  
 **Publication timestamp:** 2026-12-05 14:03 UTC (09:03 New York)  
 **Event timestamp:** 2026-12-05 14:03 UTC (09:03 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.businesswire.com/news/home/20261203631308/en/Sherritt-Announces-Interim-Financing-with-Ad-Hoc-Group-of-Sherritt-Noteholders)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('Settlement', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: regulatory or legal update ('Settlement', base LOW); source: licensed news wire (Benzinga); tagged by the provider but not named in the headline (not used as the event's company): S
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (S): regulation or legal changes what investors expect from SentinelOne, Inc.
-- **Peers and sector (Information Technology)** (XLK): peers can move on read-across from the same news
+- No mechanism mapped for this event type.
 
 ## AFFECTED MARKETS
 
-- SentinelOne, Inc. (S): CIK 1583708, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
-- Instruments: S, XLK
+- SentinelOne, Inc. (S): tagged by the provider, but the headline does not name this company (the symbol may belong to a different company abroad), so it is not used
+- Instruments: —
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
@@ -58,29 +57,11 @@ Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital.
 
 ## PRICE MOVEMENT SCENARIOS
 
-### S
-
-- **Current verified price:** 31.89 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 30.35 to 33.51 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 28.54 to 35.63 (+-11.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 25.54 to 39.82 (+-22.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 160.81 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 156.72 to 165.01 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 151.81 to 170.35 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 143.31 to 180.45 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -92,7 +73,7 @@ Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital.
 
 - **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
-- **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
+- **Company thesis:** not applicable
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
 - **Main uncertainties:** whether the information was already expected, and what the next primary source says
 
@@ -116,5 +97,8 @@ Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital.
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> regulatory or legal update (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · SentinelOne, Inc. (S)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

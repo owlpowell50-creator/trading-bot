@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-MRSH-merger-or-acquisition-fbe2b5|Marsh (Mercer) Initiates Acquisition of Wilshire Advisors LLC]] (MEDIUM, BULLISH SCENARIO)
+- 2026-12-04 [[EV-20261204-MRSH-merger-or-acquisition-fbe2b5|Marsh (Mercer) Initiates Acquisition of Wilshire Advisors LLC]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

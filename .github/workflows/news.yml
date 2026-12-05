@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "probe | run | scan | brief | review | catalysts"
+        description: "probe | run | scan | retype | brief | review | catalysts"
         required: false
         default: "run"
 permissions:

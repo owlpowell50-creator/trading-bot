@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-ATO-regulation-or-legal-c8885f|ATMOS ENERGY CORP: 8-K Item 5.02 director or officer change; Item 5.03; Item 7.01 Regulati]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-ATO-regulation-or-legal-c8885f|ATMOS ENERGY CORP: 8-K Item 5.02 director or officer change; Item 5.03; Item 7.01 Regulati]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

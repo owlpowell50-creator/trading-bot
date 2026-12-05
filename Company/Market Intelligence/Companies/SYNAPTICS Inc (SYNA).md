@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-SYNA-merger-or-acquisition-a12854|Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-SYNA-merger-or-acquisition-a12854|Synaptics Accelerates Executive Stock Awards Ahead of Pending Merger]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

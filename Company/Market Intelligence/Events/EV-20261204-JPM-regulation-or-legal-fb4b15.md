@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-JPM-regulation-or-legal-fb4b15
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: holdings disclosure
 published: 2026-12-04T19:01:27+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: JPMorgan Chase Files Voting Rights Notification for LANXESS AG
 
-**EVENT:** JPMorgan Chase Files Voting Rights Notification for LANXESS AG (regulation or legal)  
+**EVENT:** JPMorgan Chase Files Voting Rights Notification for LANXESS AG (holdings disclosure)  
 **Publication timestamp:** 2026-12-04 19:01 UTC (14:01 New York)  
 **Event timestamp:** 2026-12-04 19:01 UTC (14:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.eqs-news.com/news/voting-rights/jpmorgan-chase-co-wilmington-delaware-united-states-of-america-usa/4051eaaf-111f-4d9a-b5c2-283726a5d313_en)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('regulat', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +0.14% (+0.1 standard deviations, JPM vs SPY); concerns a symbol the bots trade or hold: JPM
+**Materiality:** LOW. event type: holdings disclosure ('Voting Rights', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.14% (+0.1 standard deviations, JPM vs SPY); concerns a symbol the bots trade or hold: JPM (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-JPMorgan Chase Files Voting Rights Notification for LANXESS AG. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+JPMorgan Chase Files Voting Rights Notification for LANXESS AG. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (JPM): regulation or legal changes what investors expect from JPMORGAN CHASE & CO
+- **The company** (JPM): holdings disclosure changes what investors expect from JPMORGAN CHASE & CO
 - **Peers and sector (Financials)** (XLF): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- JPMORGAN CHASE & CO (JPM): CIK 19617, NYSE, sector Financials (SIC 6021 National Commercial Banks, approximate mapping)
+- [[JPMORGAN CHASE & CO (JPM)|JPMORGAN CHASE & CO (JPM)]]: CIK 19617, NYSE, sector Financials (SIC 6021 National Commercial Banks, approximate mapping)
 - Instruments: JPM, XLF
 - Countries: —
 
@@ -58,29 +58,11 @@ JPMorgan Chase Files Voting Rights Notification for LANXESS AG. Classified **INS
 
 ## PRICE MOVEMENT SCENARIOS
 
-### JPM
-
-- **Current verified price:** 317.85 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -0.95% since the 2026-12-03 close; abnormal vs SPY +0.14%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 313.33 to 322.44 (+-1.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 307.83 to 328.20 (+-3.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 298.12 to 338.89 (+-6.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ JPMorgan Chase Files Voting Rights Notification for LANXESS AG. Classified **INS
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> holdings disclosure (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · JPMORGAN CHASE & CO (JPM)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[JPMORGAN CHASE & CO (JPM)]]

@@ -26,7 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-NSC-merger-or-acquisition-ea072e|Amtrak Petitions STB for On-Time Standards in UP-NS Merger]] (HIGH, INSUFFICIENT EVIDENCE)
-- 2026-12-04 [[EV-20261204-NSC-merger-or-acquisition-0a9252|Stakeholders Divided Over Proposed Union Pacific-Norfolk Southern Merger]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-NSC-merger-or-acquisition-0a9252|Stakeholders Divided Over Proposed Union Pacific-Norfolk Southern Merger]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-BAM-merger-or-acquisition-c859aa
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: merger or acquisition
 published: 2026-12-04T14:32:03+00:00
 updated: 2026-12-05
@@ -23,14 +23,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/brookfield-asset-management-nears-deal-for-controlling-stake-in-eyewa-ce7851d2dd88ff23)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: merger or acquisition ('to acquire', base HIGH); source: licensed news wire (Benzinga); observed abnormal move -0.11% (-0.1 standard deviations, BAM vs SPY); downgraded from HIGH: the price barely reacted (under 1 standard deviation)
+**Materiality:** LOW. event type: merger or acquisition ('Nears Deal', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -0.11% (-0.1 standard deviations, BAM vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -39,7 +39,7 @@ Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa. Classifie
 
 ## AFFECTED MARKETS
 
-- Brookfield Asset Management Ltd. (BAM): CIK 1937926, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Brookfield Asset Management Ltd. (BAM)|Brookfield Asset Management Ltd. (BAM)]]: CIK 1937926, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: BAM, XLF
 - Countries: —
 
@@ -58,29 +58,11 @@ Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa. Classifie
 
 ## PRICE MOVEMENT SCENARIOS
 
-### BAM
-
-- **Current verified price:** 54.16 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -2.26% since the 2026-12-03 close; abnormal vs SPY -0.11%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 53.14 to 55.20 (+-1.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 51.90 to 56.52 (+-4.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 49.74 to 58.97 (+-8.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,7 @@ Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa. Classifie
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Brookfield Asset Management Ltd. (BAM)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Brookfield Asset Management Ltd. (BAM)]]

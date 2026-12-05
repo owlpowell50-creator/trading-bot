@@ -27,7 +27,11 @@ BOT_ETFS = {"SPY", "QQQ", "IWM", "DIA", "VOO", "IEFA", "IEF", "TLT", "VNQ", "GLD
 SECTOR_ETFS = {"XLK", "XLF", "XLE", "XLU", "XLRE", "XLV", "XLI", "XLY", "XLP", "XLB", "XLC", "SMH"}
 MACRO_ETFS = {"UUP", "GLD", "TIP", "LQD", "HYG", "USO", "JETS", "IYT", "SOXX"}
 ETFS = BOT_ETFS | SECTOR_ETFS | MACRO_ETFS
-GROUP = {"earnings": "results", "guidance change": "results"}
+GROUP = {"earnings": "results", "guidance change": "results", "guidance reaffirmed": "results",
+         "credit rating affirmation": "credit rating", "dividend cut": "capital return"}
+# Without a company to anchor it, two headlines are copies of one story only when nearly all their words agree: wire
+# templates ("Morgan Stanley Adjusts Price Target on ...") share most words across different companies.
+COPY_NO_COMPANY = 0.75
 MIN_DOLLAR_VOLUME = 50e6                       # 20-session average: below it, a company event is capped at LOW
 COUNTRIES = ["United States", "China", "Japan", "Germany", "United Kingdom", "Euro area", "Eurozone", "France", "Italy",
              "Russia", "Ukraine", "Israel", "Iran", "Saudi Arabia", "India", "Mexico", "Canada", "Taiwan", "South Korea",
@@ -35,7 +39,10 @@ COUNTRIES = ["United States", "China", "Japan", "Germany", "United Kingdom", "Eu
 ASSET_CLASS = {"IEF": "Fixed income", "TLT": "Fixed income", "SGOV": "Fixed income", "TIP": "Fixed income",
                "LQD": "Credit", "HYG": "Credit", "UUP": "FX", "GLD": "Commodities", "GLDM": "Commodities",
                "USO": "Commodities", "PDBC": "Commodities", "XLE": "Commodities"}
-MACRO = {"rate decision", "inflation release", "employment release", "growth release", "central bank"}
+MACRO = {"rate decision", "inflation release", "employment release", "growth release", "central bank", "foreign rate decision",
+         "labour indicator", "foreign macro data", "macro preview", "foreign central bank"}
+# Market-wide when no company is tagged: never capped for lack of a company price.
+MARKET_WIDE = K.MARKET_CATS
 MECH = {
     "rate decision": [("Fixed income", ["IEF", "TLT", "SGOV"], "a higher expected policy-rate path lowers bond prices (most at long maturities); a lower path raises them"),
                       ("Equities", ["SPY", "QQQ"], "discount rates feed equity valuations; long-duration growth stocks are the most sensitive"),
@@ -58,6 +65,11 @@ MECH = {
                              ("Energy", ["XLE"], "supply risk when producers are involved")],
 }
 MECH["inflation release"] = MECH["rate decision"] + [("Inflation hedges", ["TIP", "GLD"], "inflation-linked bonds and gold respond to inflation surprises")]
+MECH["labour indicator"] = MECH["employment release"]
+MECH["foreign rate decision"] = [("International equities", ["IEFA"], "the long-term bot's developed-markets fund holds stocks priced in "
+                                  "that currency: a policy surprise moves both the stocks and the exchange rate"),
+                                 ("FX", ["UUP"], "rate differentials move the dollar against that currency"),
+                                 ("Fixed income", ["IEF"], "government bond yields move together across countries to a degree")]
 REPORT_SECTIONS = ["Equities", "Fixed income", "Credit", "Macroeconomics", "FX", "Commodities"]
 
 
@@ -131,7 +143,7 @@ def _holdings() -> dict:
 def ingest(items: list[dict], ctx: Context, ev: dict) -> dict:
     stats = {"processed": 0, "no_event_type": 0, "new_events": 0, "linked_follow_ups": 0, "duplicates_removed": 0,
              "already_known": 0}
-    by_key = {e["key"]: k for k, e in ev.items()}
+    by_key = {kk: k for k, e in ev.items() for kk in [*e.get("previous_keys", []), e["key"]]}
     now = S.iso(ctx.now)
     for it in sorted(items, key=lambda x: x.get("published_at") or ""):
         stats["processed"] += 1
@@ -164,25 +176,156 @@ def ingest(items: list[dict], ctx: Context, ev: dict) -> dict:
             e.setdefault("cat_detail", []).extend([list(c) for c in cats if c[0] not in have])
             e["needs_analysis"] = True
             continue
-        new_info, why = K.is_new_information(it, None, pub)
-        hint, hint_basis = K.direction_hint(it)
-        eid = K.event_id(key, it["headline"])
-        when_basis = {"fed": "release time of the official press release",
-                      "sec": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
-                      "alpaca": "the article's publication time (the source does not state the event time; it is an upper bound)"}
-        ev[eid] = {"id": eid, "key": key, "category": grp, "categories": sorted({c[0] for c in cats}), "headline": it["headline"][:240],
-                   "first_published": it["published_at"], "event_at": it["published_at"],
-                   "event_time_basis": when_basis.get(it["source"], "publication time"), "first_retrieved": it.get("retrieved_at"),
-                   "articles": [art], "entities": ents, "unverified_symbols": bad,
-                   "countries": countries(f"{it['headline']} {it.get('summary', '')}") or (["United States"] if it["source"] in ("fed", "sec") else []),
-                   "direction_hint": hint, "direction_basis": hint_basis, "new_information": new_info,
-                   "new_information_basis": why, "materiality": "pending", "materiality_basis": [], "cat_detail": [list(c) for c in cats],
-                   "summary": (it.get("summary") or "")[:400] if it["source"] in ("fed", "sec") else "",  # licensed wire text is not kept
-                   "source_types": [it["source"]], "needs_analysis": True,
-                   "created_at": now, "versions": []}
+        if key.split("|")[1].startswith("h"):             # identified by its headline: a reworded copy is the same story
+            twin = next((x for x in ev.values() if x["key"].split("|")[0] == key.split("|")[0] and x["key"].split("|")[2] == key.split("|")[2]
+                         and x["key"].split("|")[1].startswith("h") and K.similar(x["headline"], art["headline"]) >= COPY_NO_COMPANY), None)
+            if twin:
+                art["relation"] = f"duplicate of {twin['articles'][0].get('publisher')} {twin['first_published']}"
+                twin["articles"].append(art)
+                stats["duplicates_removed"] += 1
+                continue
+        eid = _new_event(ev, it, art, cats, grp, key, ents, bad, now)
         by_key[key] = eid
         stats["new_events"] += 1
     return stats
+
+
+WHEN_BASIS = {"fed": "release time of the official press release",
+              "sec": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+              "alpaca": "the article's publication time (the source does not state the event time; it is an upper bound)"}
+
+
+def _new_event(ev: dict, it: dict, art: dict, cats: list, grp: str, key: str, ents: list, bad: list, now: str) -> str:
+    pub = S.parse_ts(it.get("published_at"))
+    new_info, why = K.is_new_information(it, None, pub)
+    hint, hint_basis = K.direction_hint(it)
+    eid = K.event_id(key, it["headline"])
+    ev[eid] = {"id": eid, "key": key, "category": grp, "categories": sorted({c[0] for c in cats}), "headline": it["headline"][:240],
+               "first_published": it["published_at"], "event_at": it["published_at"],
+               "event_time_basis": WHEN_BASIS.get(it["source"], "publication time"), "first_retrieved": it.get("retrieved_at"),
+               "articles": [art], "entities": ents, "unverified_symbols": bad,
+               "countries": countries(f"{it['headline']} {it.get('summary', '')}") or (["United States"] if it["source"] in ("fed", "sec") else []),
+               "direction_hint": hint, "direction_basis": hint_basis, "new_information": new_info,
+               "new_information_basis": why, "materiality": "pending", "materiality_basis": [], "cat_detail": [list(c) for c in cats],
+               "summary": (it.get("summary") or "")[:400] if it["source"] in ("fed", "sec") else "",  # licensed wire text is not kept
+               "source_types": [it["source"]], "needs_analysis": True, "rules": K.RULES,
+               "created_at": now, "versions": []}
+    return eid
+
+
+def _split(ev: dict, e: dict, now: str, why: str) -> list[str]:
+    """Articles that an older identity rule joined to an event they do not belong to become their own events again:
+    one of another event type that is not a copy of the event's headline, or any non-copy when the event has no
+    company (every unrelated 'deal update' about unlisted companies on one day had become one event)."""
+    out = []
+    keep = [e["articles"][0]]
+    pe = K.primary_entity(e["entities"], e["category"], e["headline"])
+    for a in e["articles"][1:]:
+        it = {k: a.get(k) for k in ("source", "publisher", "headline", "url", "published_at", "updated_at", "retrieved_at",
+                                    "provider_id", "items")} | {"summary": ""}
+        cats = K.categorize(it) or [("other", "LOW", "no event type under the current rules")]
+        grp = GROUP.get(cats[0][0], cats[0][0])
+        copy = K.similar(a["headline"], e["headline"]) >= (0.6 if pe else COPY_NO_COMPANY)
+        if copy or (pe and grp == e["category"]):
+            keep.append(a)
+            continue
+        ents = [dict(x) for x in e["entities"]] if pe and (a["source"] == "sec" or K._mentions(pe, a["headline"]) is not None) else []
+        K.refresh_entity_flags(ents, a["headline"], a["source"])
+        key = K.event_key(it, grp, ents, S.parse_ts(a["published_at"]))
+        art = {k: v for k, v in a.items() if k != "relation"}
+        art["relation"] = f"split from {e['id']} (a different story; event identity rules {K.RULES})"
+        same = next((x for x in ev.values() if x["key"] == key), None)
+        if same:
+            same["articles"].append(art)
+            same["needs_analysis"] = True
+            continue
+        nid = _new_event(ev, it, art, cats, grp, key, ents, [], now)
+        ev[nid]["versions"].append({"at": now, "field": "split", "was": e["id"], "now": nid, "reason": why})
+        out.append(nid)
+    if len(keep) < len(e["articles"]):
+        e.setdefault("versions", []).append({"at": now, "field": "split", "was": f"{len(e['articles'])} articles",
+                                             "now": f"{len(keep)} articles", "reason": why})
+        e["articles"] = keep
+        e["needs_analysis"] = True
+    return out
+
+
+def reclassify(ev: dict, now: str, protected: set | None = None) -> list[str]:
+    """Re-run the current event-type rules (K.RULES) on stored events made under older rules: headline and SEC item
+    numbers only (licensed summaries are not stored). An event keeps its ID; a changed type is recorded in its
+    `versions`, its key follows the new type (the old key still finds it), and every re-typed event is analysed again
+    under the current materiality rules. Events that now share a key are one event: the later is folded into the earlier
+    (recorded on both sides of the merge), unless a note or a published assessment refers to it (`protected`)."""
+    redo = []
+    why = (f"event-type rules {K.RULES} (commentary, notices, deal updates and filings are typed before events; a company "
+           "counts only if the headline names it)")
+    for e in ev.values():
+        if e.get("rules") == K.RULES:
+            continue
+        first = e["articles"][0]
+        item = {"source": first["source"], "headline": e["headline"], "items": first.get("items") or [], "summary": e.get("summary", "")}
+        cats = K.categorize(item) or [("other", "LOW", "no event type under the current rules")]
+        grp = GROUP.get(cats[0][0], cats[0][0])
+        ST.revise(e, "category", grp, why, now)
+        e["cat_detail"] = [list(c) for c in cats]
+        e["categories"] = sorted({c[0] for c in cats})
+        K.refresh_entity_flags(e["entities"], e["headline"], first["source"])
+        hint, hint_basis = K.direction_hint(item)
+        ST.revise(e, "direction_hint", hint, why, now)
+        e["direction_basis"] = hint_basis
+        key = K.event_key(item, grp, e["entities"], S.parse_ts(e["first_published"]))
+        if key != e["key"]:
+            e.setdefault("previous_keys", []).append(e["key"])
+            e["key"] = key
+        e["needs_analysis"] = True
+        e["rules"] = K.RULES
+        redo.append(e["id"])
+    for eid in list(redo):
+        e = ev[eid]
+        if e["key"].split("|")[1] != "market" and len(e["articles"]) > 1:
+            redo += _split(ev, e, now, why)
+    groups = {}
+    for e in sorted(ev.values(), key=lambda x: x["first_published"]):
+        groups.setdefault(e["key"], []).append(e)
+    for key, grp_ in groups.items():
+        keep = grp_[0]
+        for other in grp_[1:]:
+            if other["id"] in (protected or set()) or other["id"] not in redo:
+                continue
+            for a in other["articles"]:
+                keep["articles"].append({**a, "relation": f"merged from {other['id']} (same event under event-type rules {K.RULES})"})
+            keep["source_types"] = sorted(set(keep["source_types"]) | set(other["source_types"]))
+            keep["categories"] = sorted(set(keep["categories"]) | set(other["categories"]))
+            keep.setdefault("previous_keys", []).extend([k for k in other.get("previous_keys", []) if k not in keep.get("previous_keys", [])])
+            keep.setdefault("merged_ids", []).append(other["id"])
+            keep.setdefault("versions", []).append({"at": now, "field": "merged", "was": other["id"], "now": keep["id"], "reason": why})
+            keep["needs_analysis"] = True
+            del ev[other["id"]]
+            redo.remove(other["id"])
+    return redo
+
+
+def amend_assessments(L, ev: dict, ids: list[str], now: str) -> int:
+    """Assessments already published for a re-classified event stay as made (they are still scored); an amendment
+    records the event's new type and materiality next to them."""
+    n = 0
+    for r in L.load():
+        if r["kind"] != "assessment" or r["data"].get("event_id") not in ids:
+            continue
+        e = ev.get(r["data"]["event_id"])
+        prev = [a["data"].get("changes") or {} for a in L.by_ref(r["id"]) if a["kind"] == "amendment"]
+        if not e or any(c.get("rules") == K.RULES for c in prev):
+            continue
+        last = (prev[-1].get("event_category_now"), prev[-1].get("event_materiality_now")) if prev else \
+            (r["data"].get("category"), r["data"].get("materiality"))
+        if (e["category"], e["materiality"]) == last:
+            continue
+        L.amend(r["id"], {"rules": K.RULES, "event_category_now": e["category"], "event_materiality_now": e["materiality"]},
+                "the event-type rules were corrected on 5 Dec 2026 (analyst notes, deal updates and 8-K filings had been "
+                "over-rated); the published scenario stands and is still scored, but its event label is superseded",
+                "bot/news/analysis.py", by="market intelligence agent")
+        n += 1
+    return n
 
 
 # ------------------------------------------------------------------------------------------------ analyse
@@ -204,10 +347,16 @@ def _liquidity(bars: list) -> float | None:
     return sum(b[1] * b[2] for b in bars[-20:]) / 20
 
 
-def classify_implication(ev: dict, react: dict | None) -> tuple[str, str]:
+def classify_implication(ev: dict, react: dict | None, primary: dict | None = None) -> tuple[str, str]:
     m, hint = ev["materiality"], ev.get("direction_hint")
     if m in ("LOW", "INSUFFICIENT EVIDENCE"):
         return "NO ACTION", f"materiality {m}"
+    if hint and primary is not None and not primary.get("subject", True):
+        z = (react or {}).get("z")
+        if z is not None and abs(z) >= 2:
+            return "ALREADY REFLECTED IN PRICE", f"the abnormal move since the event is already {z:+.1f} standard deviations"
+        return "INSUFFICIENT EVIDENCE", (f"the text's direction ({hint}) is about another party: {primary['name']} is named "
+                                         "in the headline but is not its subject, so the direction may not apply to it")
     z = (react or {}).get("z")
     if hint == "mixed":
         return "MIXED IMPACT", "the text reports both good and bad points"
@@ -231,7 +380,9 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
     react_day = ny_day_for_reaction(pub)
     comps = [_company(ctx, e) for e in ev["entities"] if e.get("kind", "").startswith("company") and e.get("ticker")]
     funds = [e["ticker"] for e in ev["entities"] if e.get("kind") == "fund"]
-    primary = comps[0] if comps and len(ev["entities"]) <= 4 else None
+    pe = K.primary_entity(ev["entities"], ev["category"], ev["headline"])
+    primary = next((c for c in comps if pe and c["ticker"] == pe.get("ticker")), None) if len(ev["entities"]) <= 4 else None
+    unnamed = [c["ticker"] for c in comps if not c.get("in_headline", True)]
     start = (date.fromisoformat(react_day) - timedelta(days=420)).isoformat()
     syms = ["SPY"] + ([primary["ticker"]] if primary else []) + ([primary["sector_etf"]] if primary and primary.get("sector_etf") else [])
     mech = []
@@ -249,13 +400,21 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
     cats = [tuple(c) for c in ev.get("cat_detail", [])]
     lead = {"source": ev["source_types"][0], "headline": ev["headline"], "summary": ev.get("summary", ""), "items": ev["articles"][0].get("items") or []}
     level, basis = K.materiality(cats, lead, ev["entities"], react, ctx.watch | set(ctx.holdings))
+    if unnamed:
+        basis.append("tagged by the provider but not named in the headline (not used as the event's company): " + ", ".join(unnamed))
+    market_wide = ev["category"] in MARKET_WIDE and not comps and not ev.get("unverified_symbols")
+    if not primary and not market_wide and level in ("HIGH", "MEDIUM") and not funds:
+        level = "LOW"
+        basis.append("capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be "
+                     "measured and the bots cannot be affected directly")
     if primary:
         liq = _liquidity(bars.get(primary["ticker"], []))
+        if liq is None and level in ("HIGH", "MEDIUM"):
+            level = "LOW"
+            basis.append(f"capped at LOW: no recent prices for {primary['ticker']} from the consolidated tape")
         if liq is not None and liq < MIN_DOLLAR_VOLUME and level in ("HIGH", "MEDIUM"):
             level = "LOW"
             basis.append(f"capped at LOW: {primary['ticker']} trades about ${liq / 1e6:.0f}M a day (under $50M)")
-        elif liq is None and level in ("HIGH", "MEDIUM") and ev["category"] not in MACRO:
-            basis.append(f"no recent prices for {primary['ticker']}: materiality rests on the text alone")
     if not ev.get("new_information", True) and level == "HIGH":
         level = "MEDIUM"
         basis.append("downgraded: not new information (" + ev.get("new_information_basis", "") + ")")
@@ -279,7 +438,7 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
                              react if primary and t == primary["ticker"] else None)
             sc["is_fund"] = t in ETFS
             scen.append(sc)
-    cls, cls_why = classify_implication(ev, react)
+    cls, cls_why = classify_implication(ev, react, primary)
     trading = _trading(ev, primary, react, cls)
     longterm = _long_term(ev, inst, primary, ctx)
     risk = _risk(ev, inst, ctx)
@@ -381,13 +540,31 @@ def _long_term(ev, inst, primary, ctx) -> dict:
     return out
 
 
+RISK42 = {"rate decision": ("D1.", "D2."), "inflation release": ("D1.", "D2."), "central bank": ("D1.", "D2."),
+          "employment release": ("D1.", "D2.", "C."), "labour indicator": ("D1.", "D2.", "C."), "growth release": ("C.",),
+          "geopolitics or trade": ("A.", "E.")}
+
+
+def fb42_scenarios(category: str) -> list[dict]:
+    """The portfolio risk agent's own predefined stress scenarios for the long-term paper account that match this kind
+    of event (read from state/risk42.json, written by FB42; never recomputed here)."""
+    want = RISK42.get(category)
+    if not want:
+        return []
+    r = ST.load(ST.ROOT / "state" / "risk42.json", {})
+    return [{"name": x["name"], "loss": x.get("loss"), "loss_usd": x.get("loss_$"), "as_of": r.get("as_of")}
+            for x in r.get("scenarios") or [] if str(x.get("name", "")).startswith(want)]
+
+
 def _risk(ev, inst, ctx) -> list[dict]:
     held = {k: v for k, v in ctx.holdings.items() if not k.startswith("_")}
     out = []
+    sc = fb42_scenarios(ev["category"])
     for s in sorted(set(inst) & set(held)):
         out.append({"event_id": ev["id"], "instrument": s, "bot": held[s]["bot"], "market_value": held[s]["market_value"],
                     "exposure": ASSET_CLASS.get(s, "Equities"), "materiality": ev["materiality"],
-                    "holdings_as_of": ctx.holdings.get("_as_of"), "note": "routed to the portfolio risk agent (FB42); no rebalancing here"})
+                    "holdings_as_of": ctx.holdings.get("_as_of"), "fb42_scenarios": sc,
+                    "note": "routed to the portfolio risk agent (FB42); no rebalancing here"})
     return out
 
 

@@ -19,6 +19,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | Path | What |
 |---|---|
 | `bot/` | The bots: long-term momentum rotation (`strategies.py`, `live.py`), day trader (`daytrade_live.py`, `skill_trader.py`), kill switch (`killswitch.py`), hypothesis ledger (`ledger.py`), brain (`brain.py`), learning journal (`learn/`: records, reviews, lessons, challengers; never trades) |
+| `bot/news/` | Financial Brain 43.0 market intelligence agent (research only, never trades): news wire, Fed, SEC 8-K and official calendars → typed events, materiality with its basis, observed reactions, scenarios; notes in `Company/Market Intelligence/` (PLAYBOOK section 15) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
 | `state/` | Machine state the bots write and the vault reads (`hypotheses.json` is the ledger) |
@@ -35,8 +36,9 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 
 ```bash
 python run.py test                         # self-tests
-python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | tests)
+python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | news | tests)
 python -m bot.learn run | verify | lessons | demo   # the learning journal (PLAYBOOK section 12)
+python -m bot.news run | retype | catalysts | brief | selftest   # market intelligence (PLAYBOOK section 15; network steps run in GitHub)
 python -m bot.strategy_config show         # which strategy each bot runs on paper (PLAYBOOK section 13)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")

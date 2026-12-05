@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-POOL-results-0ab027|Jefferies Maintains Hold Rating on Pool Corporation and Raises Price Target]] (MEDIUM, BULLISH SCENARIO)
+- 2026-12-04 [[EV-20261204-POOL-results-0ab027|Jefferies Maintains Hold Rating on Pool Corporation and Raises Price Target]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
