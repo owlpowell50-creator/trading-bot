@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2025-03-31-S4",
+ "symbol": "MGY",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2026-03-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2025-04-01",
+  "fill": 25.165138998999996,
+  "qty": 131,
+  "exit": "2025-04-04",
+  "exit_price": 21.448529999999998,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.14768879278384628,
+  "spy_same_dates": -0.09539790528796754,
+  "excess": -0.052290887495878735,
+  "pnl_usd": -486.87577886899993
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.09105308788598576,
+  "spy": 0.10729724769935345,
+  "difference": -0.1983503355853392,
+  "cio_rule_verdict": "fine",
+  "date": "2025-07-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

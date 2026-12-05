@@ -1,0 +1,38 @@
+{
+ "case": "FB631-2025-09-30-S4",
+ "symbol": "JOBY",
+ "decision": "INSUFFICIENT EVIDENCE",
+ "comparison_630": "INSUFFICIENT EVIDENCE",
+ "horizon_end": "2026-09-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2025-10-01",
+  "fill": 15.865849999999998,
+  "qty": 206,
+  "exit": "2025-11-07",
+  "exit_price": 13.706280000000001,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.13611435882729228,
+  "spy_same_dates": 0.0097401704282849,
+  "excess": -0.14585452925557718,
+  "pnl_usd": -444.871419999999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.18091692570736828,
+  "spy": 0.03425953532050907,
+  "difference": -0.21517646102787735,
+  "cio_rule_verdict": "fine",
+  "date": "2025-12-30"
+ },
+ "corporate_events_after": [
+  "2026-03-11 8-K 1.01,2.01,2.03,9.01",
+  "2026-08-10 25-NSE "
+ ],
+ "outcome_class": "positive"
+}

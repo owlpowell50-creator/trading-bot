@@ -1,0 +1,95 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2025-07-02T20:30:00+00:00",
+  "2025-09-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001447669-25-000119",
+   "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766925000119/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2025-08-07T20:21:03.000Z",
+   "event_at": "2025-08-07",
+   "retrieved_at": "2026-12-05T19:20:19+00:00",
+   "entities": {
+    "cik": 1447669,
+    "ticker": "TWLO"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Twilio Announces Second Quarter 2025 Results",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766925000119/twloq225ex991.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2024,
+    "month": "December",
+    "days": "17-18",
+    "statement_date": "2024-12-18"
+   },
+   {
+    "year": 2025,
+    "month": "January",
+    "days": "28-29",
+    "statement_date": "2025-01-29"
+   },
+   {
+    "year": 2025,
+    "month": "March",
+    "days": "18-19",
+    "statement_date": "2025-03-19"
+   },
+   {
+    "year": 2025,
+    "month": "May",
+    "days": "6-7",
+    "statement_date": "2025-05-07"
+   },
+   {
+    "year": 2025,
+    "month": "June",
+    "days": "17-18",
+    "statement_date": "2025-06-18"
+   },
+   {
+    "year": 2025,
+    "month": "July",
+    "days": "29-30",
+    "statement_date": "2025-07-30"
+   },
+   {
+    "year": 2025,
+    "month": "August",
+    "days": "22",
+    "statement_date": "2025-08-22"
+   },
+   {
+    "year": 2025,
+    "month": "September",
+    "days": "16-17",
+    "statement_date": "2025-09-17"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 1 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

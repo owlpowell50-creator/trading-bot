@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2025-08-06T21:36:28.000Z: https://www.sec.gov/Archives/edgar/data/1711269/000171126925000022/evrg-20250630_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 230155314.0,
+   "as_of": "2025-07-30",
+   "trading_symbol": "EVRG",
+   "title": "Evergy, Inc. common stock",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 230155314,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-09-30",
+ "status": "RECONCILED",
+ "market_cap": 17496406279.81406,
+ "shares_used": 230155314.0,
+ "as_of": "2025-07-30",
+ "why": "one class: 230,155,314 shares (cover page, as of 2025-07-30) x 76.02",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

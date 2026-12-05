@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2025-09-30-S1",
+ "symbol": "TWLO",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2026-09-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2025-10-01",
+  "fill": 101.41130799799998,
+  "qty": 33,
+  "exit": "2026-09-30",
+  "exit_price": 292.167531009,
+  "reason": "horizon",
+  "dividends": 0.0,
+  "return": 1.881015310588067,
+  "spy_same_dates": 0.15910205981337122,
+  "excess": 1.7219132507746957,
+  "pnl_usd": 6294.955359363002
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.44010395404551717,
+  "spy": 0.03425953532050907,
+  "difference": 0.4058444187250081,
+  "cio_rule_verdict": "costly",
+  "date": "2025-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

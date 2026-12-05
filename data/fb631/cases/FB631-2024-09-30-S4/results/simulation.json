@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2024-09-30-S4",
+ "symbol": "SYM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2025-09-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2024-10-01",
+  "fill": 24.37435,
+  "qty": 136,
+  "exit": "2025-03-04",
+  "exit_price": 19.989990000000002,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1798759761798776,
+  "spy_same_dates": 0.007449301330058056,
+  "excess": -0.18732527750993566,
+  "pnl_usd": -596.2729599999999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.0012299303497306235,
+  "spy": 0.028628626453070627,
+  "difference": -0.02985855680280125,
+  "cio_rule_verdict": "fine",
+  "date": "2024-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

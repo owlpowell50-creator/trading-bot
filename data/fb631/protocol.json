@@ -1,0 +1,125 @@
+{
+ "id": "FB631-PROTOCOL-1",
+ "title": "Financial Brain 63.1: frozen protocol for the multi-case historical validation",
+ "status": "FROZEN before any case is selected and before the strategy backtest runs",
+ "author": "claude-3 (Trading bot 3), coordination and historical validation",
+ "strategy_version": {
+  "decision": "cio-631",
+  "comparison": "cio-630",
+  "definition": "tools/fb631/strategy.py (module docstring); cio-630 reproduces the 63.0 NuScale decision exactly (tests/test_fb631.py: StrategyExact)"
+ },
+ "decision_dates": [
+  "2022-03-31",
+  "2022-09-30",
+  "2023-03-31",
+  "2023-09-29",
+  "2024-03-28",
+  "2024-09-30",
+  "2025-03-31",
+  "2025-09-30"
+ ],
+ "decision_time": "16:30 New York on each decision day (after the close)",
+ "universe": "the Financial Brain 40.0 point-in-time universe at the end of the decision month (tools/factor_data.py rules, delisted stocks included, no survivorship filter)",
+ "strata": {
+  "S1": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+  "S2": "rank 334-666 (mid)",
+  "S3": "rank 667-1000 (small)",
+  "S4": "SPAC-derived company (tools/fb631/continuity.py: an 8-K item 5.06 or a SPAC-like former name; combination before the decision), any rank, not already picked that day"
+ },
+ "selection": {
+  "order": "within a stratum, candidates sorted by SHA-256 of 'FB631|<decision day>|<stratum>|<ticker>' ascending: fixed by the ticker list alone, blind to any price or filing after the decision",
+  "pick": "the first candidate passing every eligibility check, in order; failures are logged with the reason; a pick is never replaced after selection, whatever happens next",
+  "cases": "one per stratum per decision day: 8 days x 4 strata = up to 32 cases (a stratum with no eligible candidate is recorded as EMPTY, not filled from elsewhere)"
+ },
+ "eligibility": [
+  "SEC filer with at least 3 annual (10-K) revenue values first filed before the decision day (tools/factor_data.extract, as 63.0)",
+  "not a financial company: SIC outside 6000-6799 (as 63.0: the fundamental engine has no bank metrics)",
+  "at least 300 daily bars on or before the decision day and a bar dated that day (Yahoo, as 63.0)",
+  "price sources agree on the share basis (Yahoo vs Alpaca later-split check, as 63.0)",
+  "close >= $5 on the decision day",
+  "stratum S4 only: SPAC-derived with the combination before the decision"
+ ],
+ "information_cutoffs": {
+  "prices": "bars dated on or before the decision day, later splits undone, total return from dividends to that day",
+  "sec_values": "cio-630: filed before the decision day; cio-631: EDGAR acceptance before 16:30 New York (snapshot keeps values filed on or before the day; each engine applies its own rule)",
+  "filings": "accepted before 16:30 New York on the decision day",
+  "second_source": "Alpaca SIP one-day returns on days with a move of 25% or more in the last 261 sessions, saved as a 1.0-based index (no Alpaca price is stored)",
+  "news": "SEC 8-K accepted before the cutoff (with exhibit 99.1 headlines), Alpaca stories created before it, FOMC calendar; no independent news index (not an approved service)",
+  "macro": "FRED DGS10 observations dated before the decision day",
+  "quant": "cio-630: 63.0's two-line monthly rule from 2016-12 to the month before the decision (halves 2017-2020 and 2021-decision month, as pre-registered in 63.0); cio-631: strategy.validated_edge on the cio-631 backtest trades closed before the decision day"
+ },
+ "risk_limits": "tools/fb46/cro.py gate (fb46-cro-2) with 02 - Risk Limits.md as on the code commit; $500 risk per trade (0.5% of the account), $10,000 maximum notional, 15% stop",
+ "execution": "tools/fb631/strategy.trade = 63.0's rule: market buy at the next session's open + 10 bp (wait at most 5 sessions), at most 1% of that session's volume, stop at 85% of the decision close (gaps fill at the lower of open and stop, - 10 bp), otherwise sell at the close of the last session on or before the same day a year later - 10 bp; dividends credited by ex date on the decision day's share basis; a symbol that stops trading exits at its last close (flagged)",
+ "horizons": {
+  "primary": "12 months (strategy.horizon_end)",
+  "secondary": "63 trading days: tools/fb46/cio.py's own evaluation (NO TRADE / REJECTED 'costly' if the stock beats SPY by more than 10 points; APPROVED 'wrong' if it trails by more than 10)"
+ },
+ "benchmark": "SPY bought with the same notional, dates, costs and dividends (strategy.benchmark); the cash baseline",
+ "failure_handling": [
+  "a stage that cannot run for a case records BLOCKED with the reason; the case stays in the results",
+  "no case is replaced, re-selected or dropped after selection",
+  "missing outcome bars: exit at the last available close, flagged 'data ended'",
+  "an engine error in a decision is recorded as ERROR (never retried with other inputs)"
+ ],
+ "decision_quality_rule": {
+  "process": "GOOD when the case's audit finds no process defect (point-in-time, seal order, reproducibility, rules applied); otherwise BAD with the defect named",
+  "outcome": "BUY: positive if the trade beat SPY over the same dates; any other decision: positive unless the candidate order would have beaten SPY by more than 10 points (63.0's 'costly' rule, on the 12-month trade)"
+ },
+ "acceptance_criteria": [
+  "every case snapshot has a manifest with SHA-256 per file and no value after its cutoff",
+  "every decision record was committed before any outcome file of that case (git commit order)",
+  "the decision process's guard was on and logged every refused read",
+  "the audit re-runs every decision from its snapshot in a fresh process with identical results",
+  "the audit recomputes every simulated trade and benchmark independently within $0.01",
+  "the adversarial tests (tests/test_fb631.py Adversarial, 20 tests) all pass",
+  "a profitable result is NOT a criterion; a forced buy is never made"
+ ],
+ "synthetic_execution_fixture": "only if no case is approved: a clearly labelled synthetic bar series exercising entry, the volume cap, a split, a dividend, a gap through the stop and the horizon exit, checked against an independent implementation; it demonstrates the machinery, never skill",
+ "not_allowed": [
+  "tuning any parameter on NuScale or on any case outcome",
+  "changing the protocol after selection (amendments only for data-collection code, each with its reason, never for decision code)",
+  "real orders, the paper bots, the owner's 30-day experiment",
+  "paid data"
+ ],
+ "frozen_at": "2026-12-05T18:22:38+00:00",
+ "code_commit_at_freeze": "b4df239000020dd36a75c043ddcac9e44ed2afc6",
+ "code_sha256": {
+  "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+  "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+  "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+  "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+  "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+  "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+  "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+  "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+  "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+  "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+  "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+  "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+  "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+  "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+  "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+  "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+  "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+  "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+  "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+  "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+  "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+  "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+  "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd",
+  "tools/fb631/backtest.py": "ee155deb8a736d42fed85521d4fca9e1f8c5742c60d98bc2017b8f43c119241c",
+  "tools/fb631/collect.py": "1787243e93f7d6988b2e359f8f85ca2df539914db1f6882ff9bd8e38e2b3257a",
+  "tools/fb631/__main__.py": "b42d85f493001befe0fca23811aa3f2524d5068bfca96d3faf19be588c54b68a",
+  "tools/fb631/shares.py": "4911eb7c33ef2d01e0c7f60f14127702a9611cbc182268b44975cb5c6eb8d573",
+  "tools/fb631/newsarchive.py": "e511b969eaf4793659ee2879238b67cacd13c065c13bfbed2609199d3dccb98c",
+  "tools/fb631/audit.py": "3759acb7aff8459a0cb853e87f935f95950d06fe8e3ec9f4cae368f1580c298b",
+  "tools/fb63/fetch.py": "c7ad21732ed545f1f5a46498f3e52a54421441b6ddeb9e09722dda5b64a56b8a"
+ },
+ "datasets": {
+  "fb40_caches": "GitHub Actions caches factor-sec-* and factor-prices-* (tools/factor_data.py, FB40-PROTOCOL-A1)",
+  "sec": "EDGAR companyfacts / submissions fetched in each stage; the fetch time is recorded per file",
+  "prices": "Yahoo chart API (saved, as 63.0), Alpaca SIP (compared, never saved)",
+  "backtest": "data/fb631/strategy (SHA-256 recorded in each case's quant record)"
+ },
+ "config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08"
+}

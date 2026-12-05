@@ -1,0 +1,43 @@
+{
+ "case": "FB631-2023-09-29-S1",
+ "stratum": "S1",
+ "stratum_rule": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+ "decision_day": "2023-09-29",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "KEY",
+   "cik": 91576,
+   "rank": 311,
+   "order_key": "00655dbf4a60184965fb1b48f79cb5f710f136d82923bd204cd366c03798d031",
+   "annual_revenue_values_before_cutoff": 9,
+   "sic": "6021",
+   "result": "skip: financial company (SIC 6021)"
+  },
+  {
+   "symbol": "EMR",
+   "cik": 32604,
+   "rank": 240,
+   "order_key": "009eeb712845e672d47b3fc8222478c41dcfb26aad54f655c533fd26725791b8",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3600",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2201,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.000000003160151,
+    "on": "2023-09-29",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 96.57,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "EMR",
+  "cik": 32604,
+  "rank": 240
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:16:09+00:00"
+}

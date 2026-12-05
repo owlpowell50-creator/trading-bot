@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2023-03-31-S2",
+ "symbol": "GAP",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2024-03-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2023-04-03",
+  "fill": 10.190179999999998,
+  "qty": 332,
+  "exit": "2023-05-04",
+  "exit_price": 8.521469999999999,
+  "reason": "stop",
+  "dividends": 49.8,
+  "return": -0.14903662153170982,
+  "spy_same_dates": -0.011078516553673534,
+  "excess": -0.1379581049780363,
+  "pnl_usd": -504.21171999999945
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.08466135458167312,
+  "spy": 0.08802851237102094,
+  "difference": -0.17268986695269406,
+  "cio_rule_verdict": "fine",
+  "date": "2023-07-03"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

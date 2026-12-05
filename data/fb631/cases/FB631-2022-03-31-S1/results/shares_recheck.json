@@ -1,0 +1,63 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2022-02-17T21:06:50.000Z: https://www.sec.gov/Archives/edgar/data/200406/000020040622000022/jnj-20220102_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 2629268158.0,
+   "as_of": "2022-02-10",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "A0.650NotesDue2024Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JNJ24C",
+   "title": "0.650% Notes Due May 2024",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "A1.150NotesDue2028Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JNJ28",
+   "title": "1.150% Notes Due November 2028",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "A1.650NotesDue2035Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JNJ35",
+   "title": "1.650% Notes Due May 2035",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "A5.50NotesDue2024Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JNJ24BP",
+   "title": "5.50% Notes Due November 2024",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "JNJ",
+   "title": "Common Stock, Par Value $1.00",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 2629268158,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2022-03-31",
+ "status": "RECONCILED",
+ "market_cap": 465985185125.2674,
+ "shares_used": 2629268158.0,
+ "as_of": "2022-02-10",
+ "why": "one class: 2,629,268,158 shares (cover page, as of 2022-02-10) x 177.23",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

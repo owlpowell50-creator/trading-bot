@@ -1,0 +1,53 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2024-03-27T20:10:56.000Z: https://www.sec.gov/Archives/edgar/data/1830081/000121390024026599/ea0202455-10k_rumble_htm.xml",
+ "classes": [
+  {
+   "class": "ClassACommonStockParValue00001PerShareMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "RUM",
+   "title": "Class A common stock, par value $0.0001 per share",
+   "exchange": "NASDAQ"
+  },
+  {
+   "class": "ClassDCommonStockMember",
+   "shares": 105782403.0,
+   "as_of": "2024-03-22",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 115126670.0,
+   "as_of": "2024-03-22",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassCMember",
+   "shares": 165153628.0,
+   "as_of": "2024-03-22",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "WarrantsToPurchaseOneShareOfClassACommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "RUMBW",
+   "title": "Warrants to purchase one share of Class A common stock",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2024-03-28",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "3 classes and no trading symbol per class on this cover page: the class of RUM cannot be identified",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

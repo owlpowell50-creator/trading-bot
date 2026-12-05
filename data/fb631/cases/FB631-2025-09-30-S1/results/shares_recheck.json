@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2025-08-08T20:11:23.000Z: https://www.sec.gov/Archives/edgar/data/1447669/000144766925000122/twlo-20250630_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 153433606.0,
+   "as_of": "2025-07-25",
+   "trading_symbol": "TWLO",
+   "title": "Class A Common Stock, par value $0.001 per share",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 153433606,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-09-30",
+ "status": "RECONCILED",
+ "market_cap": 15357169010.805576,
+ "shares_used": 153433606.0,
+ "as_of": "2025-07-25",
+ "why": "one class: 153,433,606 shares (cover page, as of 2025-07-25) x 100.09",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

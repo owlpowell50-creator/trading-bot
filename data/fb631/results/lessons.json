@@ -1,0 +1,62 @@
+[
+ {
+  "lesson": "The CIO's exact approach (growth fundamentals + FB45 chart trend + risk gate) trailed SPY from 2017 to 2025.",
+  "evidence": "data/fb631/strategy/backtest.json: cio-631 5,439 approved trades in 101 formation months (2017-03..2025-08), mean excess over SPY -1.10% per trade (t -2.89), by formation month -1.78% (t -2.16), negative in 2016-12..2021-12 (-1.09%) and 2022..2025-08 (-1.12%); cio-630 -1.54%. A $100,000 account taking them in hash order: +107% vs SPY +276% over the same dates (max drawdown -25.7% vs -33.8%).",
+  "affected_cases": "every 63.1 case: the quant line was NO VALIDATED EDGE at all 8 decision days, so no buy was possible",
+  "root_cause": "not established. 57.5% of trades hit the 15% stop (mean -15.2%); trades that reached the horizon averaged +31.5% (+15.2% vs SPY). The stop, not the selection, may dominate; this is a hypothesis and was not tuned.",
+  "solution": "none adopted: the CIO keeps answering NO TRADE for this approach (validated_edge rule unchanged).",
+  "verification": "strategy.validated_edge at 2026-12-01: NO VALIDATED EDGE; cio-630 reproduces the 63.0 NuScale record exactly (tests StrategyExact).",
+  "transferability": "any rule that buys growing, trending single stocks with a fixed 15% stop and a 12-month hold.",
+  "uncertainty": "FB40 universe (1,000 most traded); daily bars begin June 2015, so the chart analyst had no stance before March 2017; 96 of 105,000 stock-months had no daily bar; 5 engine errors skipped (ZeroDivisionError, CHDN 2018 x3, CRSP 2024-02 x2)."
+ },
+ {
+  "lesson": "Point-in-time fundamentals change single cases but barely change the approach's result.",
+  "evidence": "630 vs 631 in the same backtest: approvals 5,188 vs 5,439; mean excess -1.54% vs -1.10%; the 32 cohort decisions are identical under both versions. 117 SPAC-derived filers in the FB40 universe, 46 of them with 311 shell values in the first-filed extract (2,457 value-months).",
+  "affected_cases": "the 8 SPAC-stratum cases (WSC, AHCO, PR, ENVX, RUM, SYM, MGY, JOBY) and NuScale (63.0)",
+  "root_cause": "SPAC shell values and restatements touch a minority of filers; the fundamental stance needs 3+ years and most affected years are early ones",
+  "solution": "kept: tools/fb631/pitfund.py + continuity.py in the CIO (tools/fb46/cio.py); the FB40 list and rules handed to bot 1 (M-0066, M-0069)",
+  "verification": "PointInTime631, SpacContinuity, FastPaths tests; NuScale FY2021 net income -102.5m from accession 0001822966-24-000039",
+  "transferability": "FB40 factor data (bot 1's decision), any fundamental screen",
+  "uncertainty": "11 of 117 SPAC combinations are dated from the EDGAR rename (weaker evidence than the 8-K 5.06)"
+ },
+ {
+  "lesson": "A results-date window does not protect a year-long position.",
+  "evidence": "data/fb631/strategy/event_windows.json, development data 2017-2021 only (20,301 stock-quarters): the estimate's median error is 1 day (82% within 7 days). A 15% stop gapped through on the results session within 60 sessions in 2.5-3.9% of cases whatever the window; a 30-day window flags 47.5% of stock-quarters and catches 38.7% of the gaps; the hindsight oracle (the actual date) is no better.",
+  "affected_cases": "NuScale 63.0 (results on day 37, stop gapped on 7 Nov 2025)",
+  "root_cause": "a 12-month hold crosses about four results dates; a window only moves the entry",
+  "solution": "63.0's 30-day check kept unchanged (MEDIUM, never a veto), as pre-declared; no window chosen on NuScale",
+  "verification": "Events tests; the evaluation ran before any cohort decision and used no 2022+ data",
+  "transferability": "any stop-based holding rule; not intraday or event-driven trading",
+  "uncertainty": "measured on all universe stocks, not only approved ones; no confirmed (announced) dates exist in the free record"
+ },
+ {
+  "lesson": "A stop rounded to the cent can push the order's risk over the limit.",
+  "evidence": "3 of 32 cohort orders (GAP 2023-03-31 risk $501.32, PR $500.86, FRSH $500.32) and 117 of 12,701 backtest decisions failed the CRO's $500 check; the CIO sizes shares from $500 / 15% and then rounds the stop to the cent.",
+  "affected_cases": "FB631-2023-03-31-S2, FB631-2023-03-31-S4, FB631-2025-03-31-S3 (no decision changed: all were NO TRADE for lack of an edge)",
+  "root_cause": "quantity computed before the stop is rounded",
+  "solution": "proposed for a later version, not applied (decision code is pinned by the protocol): compute the quantity from the rounded stop, floor($500 / (price - stop))",
+  "verification": "the CRO's own check caught every case: the gate works",
+  "transferability": "any order sizing with a rounded stop",
+  "uncertainty": "none on the cause; the size of the effect is cents"
+ },
+ {
+  "lesson": "A cover page can carry several registrants and several classes.",
+  "evidence": "shares.py version 1 took a subsidiary's 1 share for Evergy and Hawaiian Electric Company's count for Hawaiian Electric Industries (17.9m vs 110.3m); five multi-class cases had no class symbol. Version 2 (results/shares_recheck.json): 31 of 32 reconciled, Rumble unresolved (3 classes, no symbol per class).",
+  "affected_cases": "EVRG, HE, PR, RUM, SYM, FRSH, MGY",
+  "root_cause": "subsidiary co-registrants file on the same cover page (LegalEntityAxis); a 10-Q's registration table often names one security without a class member",
+  "solution": "version 2 leaves out legal-entity facts and matches the single registered security to its class by title; unlisted classes are reported, never priced",
+  "verification": "Shares tests (5); recheck on all 32 cases",
+  "transferability": "utilities and other holding-company filers; Up-C structures",
+  "uncertainty": "shares never entered a decision; a class-title match is evidence, not a ticker per class"
+ },
+ {
+  "lesson": "Free approved sources give complete company disclosures but no third-party news before May 2026.",
+  "evidence": "32 news archives: every 8-K before each cutoff with 46 press-release headlines; Alpaca/Benzinga returned 0 stories for every case (2022-2025); FOMC calendar available.",
+  "affected_cases": "all 32",
+  "root_cause": "the licensed newswire archive starts May 2026; GDELT (free) is not on the approved services list",
+  "solution": "coverage labelled INCOMPLETE per case; connecting GDELT needs the owner's CONNECT_EXTERNAL_SERVICE grant",
+  "verification": "NewsArchive tests; finalize_snapshot refuses any entry after the cutoff",
+  "transferability": "every historical decision before May 2026",
+  "uncertainty": "the CIO's news rule uses 8-K items only, so the gap did not change a decision here"
+ }
+]

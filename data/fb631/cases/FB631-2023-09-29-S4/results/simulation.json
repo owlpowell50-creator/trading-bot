@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2023-09-29-S4",
+ "symbol": "ENVX",
+ "decision": "INSUFFICIENT EVIDENCE",
+ "comparison_630": "INSUFFICIENT EVIDENCE",
+ "horizon_end": "2024-09-27",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2023-10-02",
+  "fill": 12.5125,
+  "qty": 265,
+  "exit": "2023-10-03",
+  "exit_price": 10.07991,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.19441278721278732,
+  "spy_same_dates": -0.013764794719351214,
+  "excess": -0.1806479924934361,
+  "pnl_usd": -644.6363500000003
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.0023904382470120167,
+  "spy": 0.11634693019599474,
+  "difference": -0.11873736844300675,
+  "cio_rule_verdict": "fine",
+  "date": "2023-12-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

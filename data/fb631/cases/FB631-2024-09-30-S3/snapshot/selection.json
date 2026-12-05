@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2024-09-30-S3",
+ "stratum": "S3",
+ "stratum_rule": "rank 667-1000 (small)",
+ "decision_day": "2024-09-30",
+ "candidates_in_stratum": 334,
+ "walk": [
+  {
+   "symbol": "HE",
+   "cik": 354707,
+   "rank": 775,
+   "order_key": "006856bf4eebf83dba88d6bff03d3633f6fdddc59b76e2c43f72b14656dd1d02",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "4911",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2452,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999684735773,
+    "on": "2024-09-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 9.68,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "HE",
+  "cik": 354707,
+  "rank": 775
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:18:29+00:00"
+}

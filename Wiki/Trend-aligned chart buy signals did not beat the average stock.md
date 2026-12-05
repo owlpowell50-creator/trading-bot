@@ -24,3 +24,4 @@ Textbook chart conditions describe a chart; on large US stocks they did not sele
 - [[Every trading idea is logged before it is tested]]
 - [[Backtest of the technical signal rules v1]]
 - [[00 - Technical Analysis Command Center]]
+- [[The CIO's growth-and-trend approach trailed SPY from 2017 to 2025]]

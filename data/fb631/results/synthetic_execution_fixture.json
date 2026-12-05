@@ -1,0 +1,95 @@
+{
+ "label": "SYNTHETIC EXECUTION FIXTURE - invented prices; demonstrates the execution machinery only, NOT investment skill",
+ "cases": [
+  {
+   "name": "horizon exit with a dividend",
+   "strategy_trade": {
+    "entry": "2030-01-01",
+    "fill": 100.20009999999998,
+    "qty": 33,
+    "exit": "2030-02-15",
+    "exit_price": 122.3775,
+    "reason": "horizon",
+    "dividends": 16.5,
+    "return": 0.2263211314160367
+   },
+   "independent": {
+    "entry": "2030-01-01",
+    "exit": "2030-02-15",
+    "reason": "end",
+    "qty": 33,
+    "pnl": 748.3542000000007,
+    "return": 0.2263211314160367
+   },
+   "agree": true
+  },
+  {
+   "name": "gap through the stop",
+   "strategy_trade": {
+    "entry": "2030-01-01",
+    "fill": 100.20009999999998,
+    "qty": 33,
+    "exit": "2030-01-21",
+    "exit_price": 69.99992999999999,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.3013986013986013
+   },
+   "independent": {
+    "entry": "2030-01-01",
+    "exit": "2030-01-21",
+    "reason": "stop",
+    "qty": 33,
+    "pnl": -996.6056099999996,
+    "return": -0.3013986013986013
+   },
+   "agree": true
+  },
+  {
+   "name": "1% volume cap (partial fill)",
+   "strategy_trade": {
+    "entry": "2030-01-01",
+    "fill": 100.20009999999998,
+    "qty": 15,
+    "exit": "2030-02-15",
+    "exit_price": 122.3775,
+    "reason": "horizon",
+    "dividends": 0.0,
+    "return": 0.2213311164360119
+   },
+   "independent": {
+    "entry": "2030-01-01",
+    "exit": "2030-02-15",
+    "reason": "end",
+    "qty": 15,
+    "pnl": 332.66100000000006,
+    "return": 0.22133111643601167
+   },
+   "agree": true
+  },
+  {
+   "name": "2-for-1 split converted to the decision-day basis",
+   "strategy_trade": {
+    "entry": "2030-01-01",
+    "fill": 100.20009999999998,
+    "qty": 33,
+    "exit": "2030-02-15",
+    "exit_price": 122.3775,
+    "reason": "horizon",
+    "dividends": 0.0,
+    "return": 0.2213311164360119
+   },
+   "independent": {
+    "entry": "2030-01-01",
+    "exit": "2030-02-15",
+    "reason": "end",
+    "qty": 33,
+    "pnl": 731.8542000000007,
+    "return": 0.2213311164360119
+   },
+   "agree": true,
+   "same_as_unsplit": true
+  }
+ ],
+ "all_agree": true
+}

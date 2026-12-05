@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2025-09-30-S1",
+ "stratum": "S1",
+ "stratum_rule": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+ "decision_day": "2025-09-30",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "TWLO",
+   "cik": 1447669,
+   "rank": 268,
+   "order_key": "0043648c80d0aab8d092770365a589e6876c57cdcbae6c1962efbb0736e93eef",
+   "annual_revenue_values_before_cutoff": 11,
+   "sic": "7372",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2331,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000365881658,
+    "on": "2025-09-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 100.09,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "TWLO",
+  "cik": 1447669,
+  "rank": 268
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:20:19+00:00"
+}

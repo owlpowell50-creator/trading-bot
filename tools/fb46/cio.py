@@ -34,34 +34,42 @@ def identity(sym: str) -> Optional[dict]:
     return None
 
 
-def fundamentals(cik: int, as_of: date, fetch=None) -> dict:
-    """First-filed annual values from SEC companyfacts (tools/factor_data.extract): only filings on or before as_of."""
+def fundamentals(cik: int, as_of, fetch=None) -> dict:
+    """Annual values as investors knew them at `as_of` (Financial Brain 63.1, tools/fb631/pitfund.py): for each fiscal
+    year the latest 10-K presentation public before that moment (EDGAR acceptance times, bot/reality/pit.py), from the
+    registrant's own filings only (a SPAC shell's pre-combination figures are never used for the operating company).
+    `as_of` may be a datetime, or a date meaning the start of that day in New York (filings made that day are excluded).
+    Replaces 63.0's first-filed values and its 25% entity-break filter, which is kept only as a diagnostic below."""
     if fetch is None:
         from bot.news.sources import http_get
         fetch = lambda url: http_get(url, "application/json")
     st_, body = fetch(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     if st_ != 200 or not body:
         return {"available": False, "why": f"SEC companyfacts HTTP {st_}"}
-    from tools.factor_data import extract
     doc = json.loads(body)
-    f = extract(doc)
-    cut = as_of.isoformat()
-    pit = {k: [v for v in vals if v[2] <= cut] for k, vals in f.items()}
-    shifted = entity_breaks(doc, pit, cut)
-    years = sorted({v[0] for v in pit.get("revenue", []) if v[0] not in shifted})[-5:]
-    row = lambda k, end: next((v for v in pit.get(k, []) if v[0] == end), None)
-    table = []
-    for end in years:
-        r, ni, ocf, gp, cx = (row(k, end) for k in ("revenue", "net_income", "ocf", "gross_profit", "capex"))
-        table.append({"fiscal_year_end": end, "filed": r[2] if r else None, "revenue": r[1] if r else None,
-                      "net_income": ni[1] if ni else None, "ocf": ocf[1] if ocf else None, "gross_profit": gp[1] if gp else None,
-                      "capex": cx[1] if cx else None})
-    return {"available": bool(table), "as_of": cut, "years": table, "excluded_years": shifted,
-            "source": f"SEC companyfacts CIK {cik}, first-filed 10-K values (tools/factor_data.extract)"}
+    st2, body2 = fetch(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+    sub = json.loads(body2) if st2 == 200 and body2 else {}
+    if not isinstance(as_of, datetime):
+        from zoneinfo import ZoneInfo
+        as_of = datetime.combine(as_of, datetime.min.time(), ZoneInfo("America/New_York"))
+    from tools.fb631 import pitfund
+    t = pitfund.fundamentals(doc, sub if sub.get("filings") else {}, as_of, ingested_at=now())
+    years = [{k: y.get(k) for k in ("fiscal_year_end", "filed", "revenue", "net_income", "ocf", "gross_profit", "capex")} for y in t["years"]]
+    return {"available": bool(years), "as_of": t["as_of"], "years": years, "provenance": [y["provenance"] for y in t["years"]],
+            "excluded_shell_values": t["excluded_shell_values"], "unresolved_periods": t["unresolved_periods"],
+            "continuity": t["continuity"], "leak_check": t["leak_check"], "method": t["method"],
+            "diagnostic_63_0_entity_breaks": entity_breaks(doc, {k: v for k, v in _first_filed_pit(doc, t["as_of"][:10]).items()}, t["as_of"][:10]),
+            "source": f"SEC companyfacts + submissions CIK {cik}: latest 10-K presentation public before {t['as_of']} ({t['method']})"}
+
+
+def _first_filed_pit(doc: dict, cut: str) -> dict:
+    from tools.factor_data import extract
+    return {k: [v for v in vals if v[2] < cut] for k, vals in extract(doc).items()}
 
 
 def entity_breaks(doc: dict, pit: dict, cut: str, tol: float = 0.25) -> Dict[str, str]:
-    """Fiscal years whose FIRST-filed net income or operating cash flow differs by more than 25% from the company's own
+    """DIAGNOSTIC ONLY since Financial Brain 63.1 (it no longer removes anything from the CIO's inputs).
+    Fiscal years whose FIRST-filed net income or operating cash flow differs by more than 25% from the company's own
     latest presentation of that year filed by `cut` (a restatement, or the figures of a different reporting entity:
     a SPAC shell's pre-merger years are first filed by the shell). Found by Financial Brain 63.0 on NuScale Power:
     FY2021 net income first filed +3.2 million (the shell) vs -102.5 million in the company's 10-K of 2024."""
@@ -129,8 +137,9 @@ def fundamental_view(fd: dict) -> dict:
     conv = [y["ocf"] / y["net_income"] for y in ys if y["ocf"] and y["net_income"]]
     fcf = [(y["ocf"] - (y["capex"] or 0)) for y in ys if y["ocf"]]
     ev = [f"revenue growth {', '.join(f'{x:+.1%}' for x in g)} (fiscal years to {ys[-1]['fiscal_year_end']}, filed {ys[-1]['filed']})"
-          + (f"; {len(fd['excluded_years'])} earlier year(s) not used: " + "; ".join(f"{k}: {v}" for k, v in sorted(fd["excluded_years"].items()))
-             if fd.get("excluded_years") else ""),
+          + (f"; {len(fd['excluded_shell_values'])} value(s) filed by a SPAC shell before its business combination not used"
+             if fd.get("excluded_shell_values") else "")
+          + (f"; unresolved years left out: {', '.join(fd['unresolved_periods'])}" if fd.get("unresolved_periods") else ""),
           f"net margin {', '.join(f'{x:.2%}' for x in nm)}", f"operating cash flow / net income {', '.join(f'{x:.2f}' for x in conv)}",
           f"free cash flow latest {fcf[-1] / 1e9:,.2f} bn USD" if fcf else "free cash flow n/a"]
     deteriorating = len(g) >= 2 and g[-1] < g[-2] - 0.03 and len(nm) >= 2 and nm[-1] < nm[-2]
@@ -257,7 +266,7 @@ def run(sym: str, as_of: Optional[datetime] = None, fetch_sec=None, fetch_bars=N
     q = {"instrument": sym, "horizon": "3 months (63 trading days)", "objective": "is this a research candidate for a paper strategy?",
          "as_of": as_of.isoformat(timespec="seconds")}
     req = record("research_request", "CIO", q, ["owner request (Financial Brain 46.0)"], [], "fb46-cio-1", "VERIFIED FACT", [], ["CIO"])
-    fd = fundamentals(ident["cik"], as_of.date(), fetch_sec) if ident and ident.get("cik") else {"available": False, "why": "no SEC identity"}
+    fd = fundamentals(ident["cik"], as_of, fetch_sec) if ident and ident.get("cik") else {"available": False, "why": "no SEC identity"}
     b = bars(sym, (as_of.date() - timedelta(days=760)).isoformat(), fetch_bars)
     ser = [(x[0], x[1]) for x in b.get(sym, []) if x[0] <= as_of.date().isoformat()]
     spy = [(x[0], x[1]) for x in b.get("SPY", []) if x[0] <= as_of.date().isoformat()]

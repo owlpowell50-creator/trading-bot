@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2023-07-28T16:51:26.000Z: https://www.sec.gov/Archives/edgar/data/313927/000095017023035361/chd-20230630_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 246046990.0,
+   "as_of": "2023-07-26",
+   "trading_symbol": "CHD",
+   "title": "Common Stock, $1 par value",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 246046990,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2023-09-29",
+ "status": "RECONCILED",
+ "market_cap": 22545284955.559032,
+ "shares_used": 246046990.0,
+ "as_of": "2023-07-26",
+ "why": "one class: 246,046,990 shares (cover page, as of 2023-07-26) x 91.63",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

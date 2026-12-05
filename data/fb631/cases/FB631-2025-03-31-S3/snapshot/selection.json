@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2025-03-31-S3",
+ "stratum": "S3",
+ "stratum_rule": "rank 667-1000 (small)",
+ "decision_day": "2025-03-31",
+ "candidates_in_stratum": 334,
+ "walk": [
+  {
+   "symbol": "FRSH",
+   "cik": 1544522,
+   "rank": 910,
+   "order_key": "007b1564098dbb8dfa1dd68ab95246e0bb4b8824a1dbe2d6ec3f9a392b3634bc",
+   "annual_revenue_values_before_cutoff": 6,
+   "sic": "7372",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 884,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000243318754,
+    "on": "2025-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 14.11,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "FRSH",
+  "cik": 1544522,
+  "rank": 910
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:19:35+00:00"
+}

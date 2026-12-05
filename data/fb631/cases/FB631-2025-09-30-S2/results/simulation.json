@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2025-09-30-S2",
+ "symbol": "EVRG",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2026-09-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2025-10-01",
+  "fill": 76.076,
+  "qty": 43,
+  "exit": "2026-09-30",
+  "exit_price": 78.36156199800001,
+  "reason": "horizon",
+  "dividends": 119.53999999999999,
+  "return": 0.06658554600662536,
+  "spy_same_dates": 0.15910205981337122,
+  "excess": -0.09251651380674586,
+  "pnl_usd": 217.8191659140013
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.027953171321488113,
+  "spy": 0.03425953532050907,
+  "difference": -0.062212706641997184,
+  "cio_rule_verdict": "fine",
+  "date": "2025-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

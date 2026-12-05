@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2024-09-30-S2",
+ "stratum": "S2",
+ "stratum_rule": "rank 334-666 (mid)",
+ "decision_day": "2024-09-30",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "NTAP",
+   "cik": 1002047,
+   "rank": 352,
+   "order_key": "00c3e9d7a400500e23c57c8a32a970945bda66d2fc430427d8495830940ab249",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "3572",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2452,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999827039882,
+    "on": "2024-09-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 123.51,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "NTAP",
+  "cik": 1002047,
+  "rank": 352
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:18:24+00:00"
+}

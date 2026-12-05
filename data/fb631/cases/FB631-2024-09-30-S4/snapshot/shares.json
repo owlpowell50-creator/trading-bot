@@ -1,0 +1,44 @@
+{
+ "version": "fb631-shares-1",
+ "source": "10-Q accepted 2024-07-31T20:03:06.000Z: https://www.sec.gov/Archives/edgar/data/1837240/000183724024000168/sym-20240629_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SYM",
+   "title": "Class A common stock, par value $0.0001 per share",
+   "exchange": "NASDAQ"
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 103779435.0,
+   "as_of": "2024-07-29",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassV1Member",
+   "shares": 77488386.0,
+   "as_of": "2024-07-29",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassV3Member",
+   "shares": 404309196.0,
+   "as_of": "2024-07-29",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2024-09-30",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "3 classes and no trading symbol per class on this cover page: the class of SYM cannot be identified"
+}

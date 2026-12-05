@@ -1,0 +1,45 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2025-02-19T21:01:58.000Z: https://www.sec.gov/Archives/edgar/data/1698990/000169899025000006/mgy-20241231_htm.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 188635832.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": "MGY",
+   "title": "Class A Common Stock, par value $0.0001",
+   "exchange": "NYSE",
+   "symbol_basis": "the registration table's only security, matched to this class by its title"
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 5523479.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-03-31",
+ "status": "RECONCILED",
+ "market_cap": 4764941116.320001,
+ "listed_classes_priced": [
+  "MGY"
+ ],
+ "listed_classes_unpriced": [],
+ "unlisted_classes": [
+  {
+   "class": "CommonClassBMember",
+   "shares": 5523479.0
+  }
+ ],
+ "if_exchanged": {
+  "label": "ESTIMATE (not used for any decision)",
+  "assumption": "every unlisted share exchangeable 1:1 into the listed class at its price",
+  "value": 4904464195.860001
+ },
+ "why": "1 listed and 1 unlisted classes; market cap of the listed classes priced on the decision day",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

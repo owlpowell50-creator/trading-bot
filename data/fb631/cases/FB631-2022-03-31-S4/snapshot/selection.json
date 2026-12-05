@@ -1,0 +1,60 @@
+{
+ "case": "FB631-2022-03-31-S4",
+ "stratum": "S4",
+ "stratum_rule": "SPAC-derived company (tools/fb631/continuity.py: an 8-K item 5.06 or a SPAC-like former name; combination before the decision), any rank, not already picked that day",
+ "decision_day": "2022-03-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "ZION",
+   "cik": 109380,
+   "rank": 563,
+   "order_key": "003ec398d66b24613559739143daaacb9ef891bfa88d1d3655bb9b8c590b3835",
+   "annual_revenue_values_before_cutoff": 4,
+   "sic": "6021",
+   "result": "skip: financial company (SIC 6021)"
+  },
+  {
+   "symbol": "JNJ",
+   "cik": 200406,
+   "rank": 34,
+   "order_key": "0047faa30c6dddbefb1fa8355c77940ac7901c7ea05eddf5f27d90c2a3c768c3",
+   "result": "skip: already picked in another stratum this day"
+  },
+  {
+   "symbol": "QSR",
+   "cik": 1618756,
+   "rank": 708,
+   "order_key": "00ada8107654e7d5ed8edb76ff77852b3121b4f3f21e0b3a3e2390f68d3409ce",
+   "annual_revenue_values_before_cutoff": 10,
+   "sic": "5812",
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: not SPAC-derived with a combination before the decision (OPERATING COMPANY)"
+  },
+  {
+   "symbol": "WSC",
+   "cik": 1647088,
+   "rank": 797,
+   "order_key": "01049ce980edc1223ab623c828697bcdc2544bbf8615acdda9ebbd123d2aedf8",
+   "annual_revenue_values_before_cutoff": 7,
+   "sic": "7350",
+   "entity_type": "POST-COMBINATION REGISTRANT",
+   "daily_bars_to_decision": 1612,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999727034193,
+    "on": "2022-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 39.13,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "WSC",
+  "cik": 1647088,
+  "rank": 797
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:13:10+00:00"
+}

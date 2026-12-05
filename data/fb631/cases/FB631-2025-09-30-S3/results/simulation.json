@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2025-09-30-S3",
+ "symbol": "TTMI",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2026-09-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2025-10-01",
+  "fill": 57.43738100099999,
+  "qty": 57,
+  "exit": "2026-09-30",
+  "exit_price": 122.717156004,
+  "reason": "horizon",
+  "dividends": 0.0,
+  "return": 1.1365381545141044,
+  "spy_same_dates": 0.15910205981337122,
+  "excess": 0.9774360947007332,
+  "pnl_usd": 3720.947175171001
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.22256945217255053,
+  "spy": 0.03425953532050907,
+  "difference": 0.18830991685204146,
+  "cio_rule_verdict": "costly",
+  "date": "2025-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

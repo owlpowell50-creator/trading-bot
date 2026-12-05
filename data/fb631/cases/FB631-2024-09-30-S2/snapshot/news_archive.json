@@ -1,0 +1,110 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2024-07-02T20:30:00+00:00",
+  "2024-09-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-24-101383",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017024101383/",
+   "title": "8-K: 2.02 results, 5.02 officer change, 9.01 exhibits",
+   "published_at": "2024-08-28T20:05:13.000Z",
+   "event_at": "2024-08-22",
+   "retrieved_at": "2026-12-05T19:18:24+00:00",
+   "entities": {
+    "cik": 1002047,
+    "ticker": "NTAP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "NetApp Reports First Quarter of Fiscal Year 2025 Results",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017024101383/ntap-ex99_1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-24-105928",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002047/000095017024105928/",
+   "title": "8-K: 5.02 officer change, 5.07 shareholder vote, 9.01 exhibits",
+   "published_at": "2024-09-12T20:17:10.000Z",
+   "event_at": "2024-09-11",
+   "retrieved_at": "2026-12-05T19:18:24+00:00",
+   "entities": {
+    "cik": 1002047,
+    "ticker": "NTAP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2023,
+    "month": "Nov",
+    "days": "31-1",
+    "statement_date": "2023-11-01"
+   },
+   {
+    "year": 2023,
+    "month": "December",
+    "days": "12-13",
+    "statement_date": "2023-12-13"
+   },
+   {
+    "year": 2024,
+    "month": "January",
+    "days": "30-31",
+    "statement_date": "2024-01-31"
+   },
+   {
+    "year": 2024,
+    "month": "March",
+    "days": "19-20",
+    "statement_date": "2024-03-20"
+   },
+   {
+    "year": 2024,
+    "month": "May",
+    "days": "30-1",
+    "statement_date": "2024-05-01"
+   },
+   {
+    "year": 2024,
+    "month": "June",
+    "days": "11-12",
+    "statement_date": "2024-06-12"
+   },
+   {
+    "year": 2024,
+    "month": "July",
+    "days": "30-31",
+    "statement_date": "2024-07-31"
+   },
+   {
+    "year": 2024,
+    "month": "September",
+    "days": "17-18",
+    "statement_date": "2024-09-18"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

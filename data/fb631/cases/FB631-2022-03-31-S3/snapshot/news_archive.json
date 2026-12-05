@@ -1,0 +1,144 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2021-12-31T20:30:00+00:00",
+  "2022-03-31T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-22-001959",
+   "url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022001959/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2022-02-24T21:06:52.000Z",
+   "event_at": "2022-02-24",
+   "retrieved_at": "2026-12-05T19:13:01+00:00",
+   "entities": {
+    "cik": 1575515,
+    "ticker": "SFM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "susannahlivingston@sprouts.com",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022001959/sfm-ex99_1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-22-001992",
+   "url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022001992/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2022-02-24T21:35:09.000Z",
+   "event_at": "2022-02-18",
+   "retrieved_at": "2026-12-05T19:13:01+00:00",
+   "entities": {
+    "cik": 1575515,
+    "ticker": "SFM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-22-002789",
+   "url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022002789/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2022-03-03T21:04:01.000Z",
+   "event_at": "2022-03-02",
+   "retrieved_at": "2026-12-05T19:13:01+00:00",
+   "entities": {
+    "cik": 1575515,
+    "ticker": "SFM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "susannahlivingston@sprouts.com",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022002789/sfm-ex99_1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-22-004681",
+   "url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022004681/",
+   "title": "8-K: 1.01 material agreement, 1.02, 2.03 new debt, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2022-03-25T20:37:10.000Z",
+   "event_at": "2022-03-25",
+   "retrieved_at": "2026-12-05T19:13:01+00:00",
+   "entities": {
+    "cik": 1575515,
+    "ticker": "SFM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "susannahlivingston@sprouts.com",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1575515/000095017022004681/sfm-ex99_1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2021,
+    "month": "April",
+    "days": "27-28",
+    "statement_date": "2021-04-28"
+   },
+   {
+    "year": 2021,
+    "month": "June",
+    "days": "15-16",
+    "statement_date": "2021-06-16"
+   },
+   {
+    "year": 2021,
+    "month": "July",
+    "days": "27-28",
+    "statement_date": "2021-07-28"
+   },
+   {
+    "year": 2021,
+    "month": "September",
+    "days": "21-22",
+    "statement_date": "2021-09-22"
+   },
+   {
+    "year": 2021,
+    "month": "November",
+    "days": "2-3",
+    "statement_date": "2021-11-03"
+   },
+   {
+    "year": 2021,
+    "month": "December",
+    "days": "14-15",
+    "statement_date": "2021-12-15"
+   },
+   {
+    "year": 2022,
+    "month": "January",
+    "days": "25-26",
+    "statement_date": "2022-01-26"
+   },
+   {
+    "year": 2022,
+    "month": "March",
+    "days": "15-16",
+    "statement_date": "2022-03-16"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 4 filings (complete for company disclosures; 3 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

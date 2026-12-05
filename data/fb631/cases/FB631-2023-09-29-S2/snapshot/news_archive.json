@@ -1,0 +1,95 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2023-07-01T20:30:00+00:00",
+  "2023-09-29T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950170-23-035289",
+   "url": "https://www.sec.gov/Archives/edgar/data/313927/000095017023035289/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2023-07-28T11:03:53.000Z",
+   "event_at": "2023-07-28",
+   "retrieved_at": "2026-12-05T19:16:16+00:00",
+   "entities": {
+    "cik": 313927,
+    "ticker": "CHD"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Church & Dwight Co., Inc.",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/313927/000095017023035289/chd-ex99_1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2022,
+    "month": "November",
+    "days": "1-2",
+    "statement_date": "2022-11-02"
+   },
+   {
+    "year": 2022,
+    "month": "December",
+    "days": "13-14",
+    "statement_date": "2022-12-14"
+   },
+   {
+    "year": 2023,
+    "month": "Feb",
+    "days": "31-1",
+    "statement_date": "2023-02-01"
+   },
+   {
+    "year": 2023,
+    "month": "March",
+    "days": "21-22",
+    "statement_date": "2023-03-22"
+   },
+   {
+    "year": 2023,
+    "month": "May",
+    "days": "2-3",
+    "statement_date": "2023-05-03"
+   },
+   {
+    "year": 2023,
+    "month": "June",
+    "days": "13-14",
+    "statement_date": "2023-06-14"
+   },
+   {
+    "year": 2023,
+    "month": "July",
+    "days": "25-26",
+    "statement_date": "2023-07-26"
+   },
+   {
+    "year": 2023,
+    "month": "September",
+    "days": "19-20",
+    "statement_date": "2023-09-20"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 1 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

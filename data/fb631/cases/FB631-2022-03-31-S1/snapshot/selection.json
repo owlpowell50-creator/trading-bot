@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2022-03-31-S1",
+ "stratum": "S1",
+ "stratum_rule": "FB40 universe rank 1-333 by 3-month dollar volume (large)",
+ "decision_day": "2022-03-31",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "JNJ",
+   "cik": 200406,
+   "rank": 34,
+   "order_key": "03267ee81d50533b665dd2d62fc9dc9b46ed792e32790351c25d99792803d262",
+   "annual_revenue_values_before_cutoff": 15,
+   "sic": "2834",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1825,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000241068725,
+    "on": "2022-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 177.23,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "JNJ",
+  "cik": 200406,
+  "rank": 34
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:12:45+00:00"
+}

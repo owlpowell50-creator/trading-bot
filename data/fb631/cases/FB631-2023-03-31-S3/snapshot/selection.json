@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2023-03-31-S3",
+ "stratum": "S3",
+ "stratum_rule": "rank 667-1000 (small)",
+ "decision_day": "2023-03-31",
+ "candidates_in_stratum": 334,
+ "walk": [
+  {
+   "symbol": "TMDX",
+   "cik": 1756262,
+   "rank": 993,
+   "order_key": "00b8dc49977b61d2e0679fa4310c3c8995149029286191962fd1cdf7f42758c4",
+   "annual_revenue_values_before_cutoff": 5,
+   "sic": "3845",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 987,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999556723433,
+    "on": "2023-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 75.73,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "TMDX",
+  "cik": 1756262,
+  "rank": 993
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:15:38+00:00"
+}

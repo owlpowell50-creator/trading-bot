@@ -1,0 +1,36 @@
+{
+ "version": "fb631-shares-1",
+ "source": "10-K accepted 2023-02-24T13:03:26.000Z: https://www.sec.gov/Archives/edgar/data/1658566/000165856623000019/cdev-20221231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "PR",
+   "title": "Class A Common Stock, par value $0.0001 per share",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 289663160.0,
+   "as_of": "2023-02-17",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassCMember",
+   "shares": 269300000.0,
+   "as_of": "2023-02-17",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2023-03-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of PR cannot be identified"
+}

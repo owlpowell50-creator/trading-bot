@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2025-02-20T18:46:21.000Z: https://www.sec.gov/Archives/edgar/data/1316835/000095017025023953/bldr-20241231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 113621373.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": "BLDR",
+   "title": "Common stock, par value $0.01 per share",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 113621373,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-03-31",
+ "status": "RECONCILED",
+ "market_cap": 14195854569.862747,
+ "shares_used": 113621373.0,
+ "as_of": "2025-02-14",
+ "why": "one class: 113,621,373 shares (cover page, as of 2025-02-14) x 124.94",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

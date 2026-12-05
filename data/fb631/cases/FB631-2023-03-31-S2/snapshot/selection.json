@@ -1,0 +1,43 @@
+{
+ "case": "FB631-2023-03-31-S2",
+ "stratum": "S2",
+ "stratum_rule": "rank 334-666 (mid)",
+ "decision_day": "2023-03-31",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "VNO",
+   "cik": 899689,
+   "rank": 568,
+   "order_key": "02138eb05dae59f143d5fd0a2b6d0de458f6c8dfd76e9da054ee9ba3907a95c2",
+   "annual_revenue_values_before_cutoff": 7,
+   "sic": "6798",
+   "result": "skip: financial company (SIC 6798)"
+  },
+  {
+   "symbol": "GAP",
+   "cik": 39911,
+   "rank": 574,
+   "order_key": "024ea06b6d7584f2fca6e7c7a20f98b4f9a3d010e5a2c00441a558afdc3687cf",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "5651",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2076,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000037994992,
+    "on": "2023-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 10.04,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "GAP",
+  "cik": 39911,
+  "rank": 574
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:15:33+00:00"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2022-09-30-S3",
+ "symbol": "AGCO",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2023-09-29",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-10-03",
+  "fill": 98.21812300299999,
+  "qty": 34,
+  "exit": "2023-09-29",
+  "exit_price": 118.16171900100001,
+  "reason": "horizon",
+  "dividends": 206.04000000000002,
+  "return": 0.26475354245168936,
+  "spy_same_dates": 0.1995331205808828,
+  "excess": 0.06522042187080657,
+  "pnl_usd": 884.1222639320002
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.4446293531169667,
+  "spy": 0.07567893087449606,
+  "difference": 0.36895042224247065,
+  "cio_rule_verdict": "costly",
+  "date": "2022-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

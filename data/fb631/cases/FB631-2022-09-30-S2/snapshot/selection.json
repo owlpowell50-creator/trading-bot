@@ -1,0 +1,34 @@
+{
+ "case": "FB631-2022-09-30-S2",
+ "stratum": "S2",
+ "stratum_rule": "rank 334-666 (mid)",
+ "decision_day": "2022-09-30",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "TRMB",
+   "cik": 864749,
+   "rank": 664,
+   "order_key": "014ccff422c629bab9cb9de4655548e1cce8d09dff4a7a3a135b644fd285c9d8",
+   "annual_revenue_values_before_cutoff": 14,
+   "sic": "3829",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1951,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999915650698,
+    "on": "2022-09-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 54.27,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "TRMB",
+  "cik": 864749,
+  "rank": 664
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:13:31+00:00"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2022-02-15T17:16:28.000Z: https://www.sec.gov/Archives/edgar/data/1069202/000162828022002664/lii-20211231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 36636874.0,
+   "as_of": "2022-02-04",
+   "trading_symbol": "LII",
+   "title": "Common stock, $0.01 par value per share",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 36636874,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2022-03-31",
+ "status": "RECONCILED",
+ "market_cap": 9447183780.08689,
+ "shares_used": 36636874.0,
+ "as_of": "2022-02-04",
+ "why": "one class: 36,636,874 shares (cover page, as of 2022-02-04) x 257.86",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

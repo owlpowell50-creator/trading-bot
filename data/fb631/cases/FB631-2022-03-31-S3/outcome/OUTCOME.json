@@ -1,0 +1,28 @@
+{
+ "case": "FB631-2022-03-31-S3",
+ "fetched": "2026-12-05T19:24:45+00:00",
+ "decision_sha256": "7f62f9946da6f23ab6b534dbfe9cdce5b2ea1369eca4e0883850c6e3c49e88c7",
+ "window": [
+  "2022-03-31",
+  "2023-04-10"
+ ],
+ "series": {
+  "SFM": {
+   "rows": 1174,
+   "first": "2022-04-01",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 1174,
+   "first": "2022-04-01",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_SFM.json": "174c72f9e0d2b87f6627b0401e175b8cf0bcc343e8896cce403a48c12981a5b5",
+  "actions_SPY.json": "b3053ec7a5929e6d8432cc310a480099c1ddba586ca369baf9346d0e956d3669",
+  "prices_SFM.csv": "fe56ac62facf9b8430f6f9b7de48ab9cee9ae167d5c17559866fa5fd9c68f3be",
+  "prices_SPY.csv": "1786c2a6f18a6e9ac86c11bfb56c662049b4e6b13b43d6733a3b175c44f4fc31",
+  "sec_after.json": "bed087956615f82f22402e391a65c26d6382084193d3d08d5ab8c2f3a16db593"
+ }
+}

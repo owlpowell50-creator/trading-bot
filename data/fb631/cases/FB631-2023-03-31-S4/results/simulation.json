@@ -1,0 +1,37 @@
+{
+ "case": "FB631-2023-03-31-S4",
+ "symbol": "PR",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2024-03-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2023-04-03",
+  "fill": 10.97096,
+  "qty": 317,
+  "exit": "2024-03-28",
+  "exit_price": 17.64234,
+  "reason": "horizon",
+  "dividends": 148.99,
+  "return": 0.650934831591766,
+  "spy_same_dates": 0.2932375908934286,
+  "excess": 0.3576972406983374,
+  "pnl_usd": 2263.81746
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.04476190476190456,
+  "spy": 0.08802851237102094,
+  "difference": -0.04326660760911638,
+  "cio_rule_verdict": "fine",
+  "date": "2023-07-03"
+ },
+ "corporate_events_after": [
+  "2023-11-03 8-K 1.01,2.01,2.03,3.02,5.02,7.01,9.01"
+ ],
+ "outcome_class": "negative"
+}

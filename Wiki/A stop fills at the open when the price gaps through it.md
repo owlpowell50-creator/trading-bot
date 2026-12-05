@@ -24,3 +24,4 @@ Stops are how a strategy limits its loss, so assuming they always fill at the st
 - [[A kill switch belongs in code, not in a prompt]]
 - [[A trade ledger must be checked against the broker's fills]]
 - [[00 - PROJECT REALITY Command Center]]
+- [[A results-date window does not protect a year-long position]]

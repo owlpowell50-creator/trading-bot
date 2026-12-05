@@ -1,0 +1,35 @@
+{
+ "case": "FB631-2022-09-30-S1",
+ "symbol": "YUM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2023-09-29",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-10-03",
+  "fill": 107.58748300299999,
+  "qty": 31,
+  "exit": "2023-09-29",
+  "exit_price": 124.815061998,
+  "reason": "horizon",
+  "dividends": 73.93499999999999,
+  "return": 0.18229424508846548,
+  "spy_same_dates": 0.1995331205808828,
+  "excess": -0.017238875492417316,
+  "pnl_usd": 607.9899488449998
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.20979882301293307,
+  "spy": 0.07567893087449606,
+  "difference": 0.134119892138437,
+  "cio_rule_verdict": "costly",
+  "date": "2022-12-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,39 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2022-02-25T16:19:04.000Z: https://www.sec.gov/Archives/edgar/data/1647088/000164708822000009/wsc-20211231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 223277733.0,
+   "as_of": "2022-02-21",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockParValue00001PerShareMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "WSC",
+   "title": "Common Stock, par value $0.0001 per share",
+   "exchange": "NASDAQ"
+  },
+  {
+   "class": "WarrantsToPurchaseCommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "WSCTW",
+   "title": "Warrants to purchase Common Stock(1)",
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 223277733,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2022-03-31",
+ "status": "RECONCILED",
+ "market_cap": 8736857915.567734,
+ "shares_used": 223277733.0,
+ "as_of": "2022-02-21",
+ "why": "one class: 223,277,733 shares (cover page, as of 2022-02-21) x 39.13",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

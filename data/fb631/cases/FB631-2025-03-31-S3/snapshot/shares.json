@@ -1,0 +1,36 @@
+{
+ "version": "fb631-shares-1",
+ "source": "10-K accepted 2025-02-20T21:09:32.000Z: https://www.sec.gov/Archives/edgar/data/1544522/000154452225000010/frsh-20241231_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "FRSH",
+   "title": "Class A common stock, par value $0.00001 per share",
+   "exchange": "NASDAQ"
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 243010237.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 58521703.0,
+   "as_of": "2025-02-14",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2025-03-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of FRSH cannot be identified"
+}

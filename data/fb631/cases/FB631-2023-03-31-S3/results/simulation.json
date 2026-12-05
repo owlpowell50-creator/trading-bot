@@ -1,0 +1,45 @@
+{
+ "case": "FB631-2023-03-31-S3",
+ "symbol": "TMDX",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2024-03-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2023-04-03",
+  "fill": 75.475402002,
+  "qty": 44,
+  "exit": "2023-08-09",
+  "exit_price": 64.30563000000001,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.14799221608258561,
+  "spy_same_dates": 0.09207716202345928,
+  "excess": -0.2400693781060449,
+  "pnl_usd": -491.469968088
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.09098111352247007,
+  "spy": 0.08802851237102094,
+  "difference": 0.00295260115144913,
+  "cio_rule_verdict": "fine",
+  "date": "2023-07-03"
+ },
+ "corporate_events_after": [
+  "2023-09-05 8-K 2.01",
+  "2023-09-12 8-K 2.01",
+  "2023-09-22 8-K 2.01",
+  "2023-11-13 8-K 1.01,2.01,9.01",
+  "2023-12-19 8-K 2.01",
+  "2024-01-02 8-K 2.01",
+  "2024-01-29 8-K 2.01",
+  "2024-02-06 8-K 2.01",
+  "2024-03-12 8-K 2.01"
+ ],
+ "outcome_class": "positive"
+}

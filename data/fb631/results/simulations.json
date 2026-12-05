@@ -1,0 +1,1159 @@
+{
+ "made": "2026-12-05T19:27:32+00:00",
+ "cases": [
+  {
+   "case": "FB631-2022-03-31-S1",
+   "symbol": "JNJ",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-04-01",
+    "fill": 177.22705300299998,
+    "qty": 18,
+    "exit": "2023-03-23",
+    "exit_price": 150.49935,
+    "reason": "stop",
+    "dividends": 81.35999999999999,
+    "return": -0.12530650725554893,
+    "spy_same_dates": -0.12016499362094812,
+    "excess": -0.005141513634600803,
+    "pnl_usd": -399.7386540539995
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.019297004328770573,
+    "spy": -0.1523846929285042,
+    "difference": 0.17168169725727478,
+    "cio_rule_verdict": "costly",
+    "date": "2022-07-01"
+   },
+   "corporate_events_after": [
+    "2022-12-22 8-K 1.01,2.01,7.01,9.01"
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-03-31-S2",
+   "symbol": "LII",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-04-01",
+    "fill": 259.739491011,
+    "qty": 12,
+    "exit": "2022-04-28",
+    "exit_price": 218.96082,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.15699834804586188,
+    "spy_same_dates": -0.05813850421796607,
+    "excess": -0.09885984382789581,
+    "pnl_usd": -489.3440521319999
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.17385397738233788,
+    "spy": -0.1523846929285042,
+    "difference": -0.02146928445383367,
+    "cio_rule_verdict": "fine",
+    "date": "2022-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-03-31-S3",
+   "symbol": "SFM",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-04-01",
+    "fill": 32.172138999,
+    "qty": 104,
+    "exit": "2022-05-05",
+    "exit_price": 26.973,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.16160377148568217,
+    "spy_same_dates": -0.08896074073088756,
+    "excess": -0.07264303075479461,
+    "pnl_usd": -540.710455896
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.1957473733583489,
+    "spy": -0.1523846929285042,
+    "difference": -0.0433626804298447,
+    "cio_rule_verdict": "fine",
+    "date": "2022-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-03-31-S4",
+   "symbol": "WSC",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-04-01",
+    "fill": 39.169131001,
+    "qty": 85,
+    "exit": "2022-05-09",
+    "exit_price": 33.22674,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.15171107576648268,
+    "spy_same_dates": -0.12339354906864086,
+    "excess": -0.02831752669784182,
+    "pnl_usd": -505.10323508499965
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.15895734324157063,
+    "spy": -0.1523846929285042,
+    "difference": -0.006572650313066419,
+    "cio_rule_verdict": "fine",
+    "date": "2022-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-09-30-S1",
+   "symbol": "YUM",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-09-29",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-10-03",
+    "fill": 107.58748300299999,
+    "qty": 31,
+    "exit": "2023-09-29",
+    "exit_price": 124.815061998,
+    "reason": "horizon",
+    "dividends": 73.93499999999999,
+    "return": 0.18229424508846548,
+    "spy_same_dates": 0.1995331205808828,
+    "excess": -0.017238875492417316,
+    "pnl_usd": 607.9899488449998
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.20979882301293307,
+    "spy": 0.07567893087449606,
+    "difference": 0.134119892138437,
+    "cio_rule_verdict": "costly",
+    "date": "2022-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-09-30-S2",
+   "symbol": "TRMB",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-09-29",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-10-03",
+    "fill": 54.86481100099999,
+    "qty": 61,
+    "exit": "2023-04-25",
+    "exit_price": 46.083870000000005,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.1600468650268373,
+    "spy_same_dates": 0.13147327286887722,
+    "excess": -0.2915201378957145,
+    "pnl_usd": -535.637401060999
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.06836187580615449,
+    "spy": 0.07567893087449606,
+    "difference": -0.14404080668065056,
+    "cio_rule_verdict": "fine",
+    "date": "2022-12-30"
+   },
+   "corporate_events_after": [
+    "2023-04-05 8-K 2.01,7.01,9.01"
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-09-30-S3",
+   "symbol": "AGCO",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-09-29",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-10-03",
+    "fill": 98.21812300299999,
+    "qty": 34,
+    "exit": "2023-09-29",
+    "exit_price": 118.16171900100001,
+    "reason": "horizon",
+    "dividends": 206.04000000000002,
+    "return": 0.26475354245168936,
+    "spy_same_dates": 0.1995331205808828,
+    "excess": 0.06522042187080657,
+    "pnl_usd": 884.1222639320002
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.4446293531169667,
+    "spy": 0.07567893087449606,
+    "difference": 0.36895042224247065,
+    "cio_rule_verdict": "costly",
+    "date": "2022-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2022-09-30-S4",
+   "symbol": "AHCO",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2023-09-29",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2022-10-03",
+    "fill": 19.059041000999997,
+    "qty": 177,
+    "exit": "2023-02-28",
+    "exit_price": 15.944040000000001,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.1634395456117943,
+    "spy_same_dates": 0.10016482992593145,
+    "excess": -0.26360437553772575,
+    "pnl_usd": -551.3551771769994
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.023429072234873782,
+    "spy": 0.07567893087449606,
+    "difference": -0.05224985863962228,
+    "cio_rule_verdict": "fine",
+    "date": "2022-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-03-31-S1",
+   "symbol": "RUN",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-04-03",
+    "fill": 20.61059,
+    "qty": 165,
+    "exit": "2023-05-04",
+    "exit_price": 17.112869999999997,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.16970499146312656,
+    "spy_same_dates": -0.011078516553673534,
+    "excess": -0.15862647490945303,
+    "pnl_usd": -577.1238000000002
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.11265513647642666,
+    "spy": 0.08802851237102094,
+    "difference": -0.2006836488474476,
+    "cio_rule_verdict": "fine",
+    "date": "2023-07-03"
+   },
+   "corporate_events_after": [
+    "2023-04-19 ABS-15G 2.01",
+    "2023-04-19 ABS-15G 2.01",
+    "2023-09-05 ABS-15G 2.01",
+    "2023-09-05 ABS-15G 2.01",
+    "2024-03-28 ABS-15G 2.01",
+    "2024-03-28 ABS-15G 2.01"
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-03-31-S2",
+   "symbol": "GAP",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-04-03",
+    "fill": 10.190179999999998,
+    "qty": 332,
+    "exit": "2023-05-04",
+    "exit_price": 8.521469999999999,
+    "reason": "stop",
+    "dividends": 49.8,
+    "return": -0.14903662153170982,
+    "spy_same_dates": -0.011078516553673534,
+    "excess": -0.1379581049780363,
+    "pnl_usd": -504.21171999999945
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.08466135458167312,
+    "spy": 0.08802851237102094,
+    "difference": -0.17268986695269406,
+    "cio_rule_verdict": "fine",
+    "date": "2023-07-03"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-03-31-S3",
+   "symbol": "TMDX",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-04-03",
+    "fill": 75.475402002,
+    "qty": 44,
+    "exit": "2023-08-09",
+    "exit_price": 64.30563000000001,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.14799221608258561,
+    "spy_same_dates": 0.09207716202345928,
+    "excess": -0.2400693781060449,
+    "pnl_usd": -491.469968088
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.09098111352247007,
+    "spy": 0.08802851237102094,
+    "difference": 0.00295260115144913,
+    "cio_rule_verdict": "fine",
+    "date": "2023-07-03"
+   },
+   "corporate_events_after": [
+    "2023-09-05 8-K 2.01",
+    "2023-09-12 8-K 2.01",
+    "2023-09-22 8-K 2.01",
+    "2023-11-13 8-K 1.01,2.01,9.01",
+    "2023-12-19 8-K 2.01",
+    "2024-01-02 8-K 2.01",
+    "2024-01-29 8-K 2.01",
+    "2024-02-06 8-K 2.01",
+    "2024-03-12 8-K 2.01"
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-03-31-S4",
+   "symbol": "PR",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-04-03",
+    "fill": 10.97096,
+    "qty": 317,
+    "exit": "2024-03-28",
+    "exit_price": 17.64234,
+    "reason": "horizon",
+    "dividends": 148.99,
+    "return": 0.650934831591766,
+    "spy_same_dates": 0.2932375908934286,
+    "excess": 0.3576972406983374,
+    "pnl_usd": 2263.81746
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.04476190476190456,
+    "spy": 0.08802851237102094,
+    "difference": -0.04326660760911638,
+    "cio_rule_verdict": "fine",
+    "date": "2023-07-03"
+   },
+   "corporate_events_after": [
+    "2023-11-03 8-K 1.01,2.01,2.03,3.02,5.02,7.01,9.01"
+   ],
+   "outcome_class": "negative"
+  },
+  {
+   "case": "FB631-2023-09-29-S1",
+   "symbol": "EMR",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-09-27",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-10-02",
+    "fill": 96.45636100099999,
+    "qty": 34,
+    "exit": "2024-09-27",
+    "exit_price": 109.110780999,
+    "reason": "horizon",
+    "dividends": 71.4,
+    "return": 0.15296471735904538,
+    "spy_same_dates": 0.3532585922400211,
+    "excess": -0.20029387488097572,
+    "pnl_usd": 501.6502799320004
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.013306430568499561,
+    "spy": 0.11634693019599474,
+    "difference": -0.10304049962749517,
+    "cio_rule_verdict": "fine",
+    "date": "2023-12-29"
+   },
+   "corporate_events_after": [
+    "2024-05-22 25-NSE "
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-09-29-S2",
+   "symbol": "CHD",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-09-27",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-10-02",
+    "fill": 91.56147100099999,
+    "qty": 36,
+    "exit": "2024-09-27",
+    "exit_price": 104.285609001,
+    "reason": "horizon",
+    "dividends": 40.49999999999999,
+    "return": 0.15125508413739608,
+    "spy_same_dates": 0.3532585922400211,
+    "excess": -0.20200350810262502,
+    "pnl_usd": 498.56896800000015
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.0349558125599414,
+    "spy": 0.11634693019599474,
+    "difference": -0.08139111763605333,
+    "cio_rule_verdict": "fine",
+    "date": "2023-12-29"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-09-29-S3",
+   "symbol": "DK",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2024-09-27",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-10-02",
+    "fill": 28.478451000999996,
+    "qty": 117,
+    "exit": "2024-01-17",
+    "exit_price": 24.12585,
+    "reason": "stop",
+    "dividends": 28.08,
+    "return": -0.1444109794052909,
+    "spy_same_dates": 0.10930212851949794,
+    "excess": -0.25371310792478885,
+    "pnl_usd": -481.17431711699965
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.0834213657162971,
+    "spy": 0.11634693019599474,
+    "difference": -0.19976829591229184,
+    "cio_rule_verdict": "fine",
+    "date": "2023-12-29"
+   },
+   "corporate_events_after": [
+    "2024-10-04 8-K 2.01,9.01"
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2023-09-29-S4",
+   "symbol": "ENVX",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "comparison_630": "INSUFFICIENT EVIDENCE",
+   "horizon_end": "2024-09-27",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2023-10-02",
+    "fill": 12.5125,
+    "qty": 265,
+    "exit": "2023-10-03",
+    "exit_price": 10.07991,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.19441278721278732,
+    "spy_same_dates": -0.013764794719351214,
+    "excess": -0.1806479924934361,
+    "pnl_usd": -644.6363500000003
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.0023904382470120167,
+    "spy": 0.11634693019599474,
+    "difference": -0.11873736844300675,
+    "cio_rule_verdict": "fine",
+    "date": "2023-12-29"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-03-28-S1",
+   "symbol": "TDG",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-04-01",
+    "fill": 1230.9997900199999,
+    "qty": 2,
+    "exit": "2025-03-28",
+    "exit_price": 1375.822751049,
+    "reason": "horizon",
+    "dividends": 150.0,
+    "return": 0.17857270392014346,
+    "spy_same_dates": 0.07231274496355655,
+    "excess": 0.10625995895658691,
+    "pnl_usd": 439.6459220580004
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.037357916447377404,
+    "spy": 0.04379712790529,
+    "difference": -0.006439211457912597,
+    "cio_rule_verdict": "fine",
+    "date": "2024-06-28"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "negative"
+  },
+  {
+   "case": "FB631-2024-03-28-S2",
+   "symbol": "LII",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-04-01",
+    "fill": 491.360864995,
+    "qty": 6,
+    "exit": "2025-03-28",
+    "exit_price": 552.496938012,
+    "reason": "horizon",
+    "dividends": 20.7,
+    "return": 0.1314432581391216,
+    "spy_same_dates": 0.07231274496355655,
+    "excess": 0.05913051317556506,
+    "pnl_usd": 387.5164381019992
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.0969186697577813,
+    "spy": 0.04379712790529,
+    "difference": 0.053121541852491294,
+    "cio_rule_verdict": "fine",
+    "date": "2024-06-28"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-03-28-S3",
+   "symbol": "POST",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-04-01",
+    "fill": 105.93583200199998,
+    "qty": 31,
+    "exit": "2025-03-28",
+    "exit_price": 114.984898002,
+    "reason": "horizon",
+    "dividends": 0.0,
+    "return": 0.08542025704606893,
+    "spy_same_dates": 0.07231274496355655,
+    "excess": 0.013107512082512374,
+    "pnl_usd": 280.5210460000004
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.019947262137253174,
+    "spy": 0.04379712790529,
+    "difference": -0.06374439004254318,
+    "cio_rule_verdict": "fine",
+    "date": "2024-06-28"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-03-28-S4",
+   "symbol": "RUM",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-03-28",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-04-01",
+    "fill": 7.977969999999999,
+    "qty": 412,
+    "exit": "2024-04-03",
+    "exit_price": 6.86313,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.13973980849765033,
+    "spy_same_dates": -0.010419078683373884,
+    "excess": -0.12932072981427645,
+    "pnl_usd": -459.3140799999997
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.3131188118811882,
+    "spy": 0.04379712790529,
+    "difference": -0.3569159397864782,
+    "cio_rule_verdict": "fine",
+    "date": "2024-06-28"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-09-30-S1",
+   "symbol": "ABBV",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-10-01",
+    "fill": 197.84764399399998,
+    "qty": 16,
+    "exit": "2024-11-15",
+    "exit_price": 167.69214000000002,
+    "reason": "stop",
+    "dividends": 24.8,
+    "return": -0.14458349574719953,
+    "spy_same_dates": 0.01949711521056785,
+    "excess": -0.16408061095776738,
+    "pnl_usd": -457.6880639039991
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.09990884848914006,
+    "spy": 0.028628626453070627,
+    "difference": -0.12853747494221068,
+    "cio_rule_verdict": "fine",
+    "date": "2024-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-09-30-S2",
+   "symbol": "NTAP",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-10-01",
+    "fill": 123.63351200199999,
+    "qty": 26,
+    "exit": "2025-02-28",
+    "exit_price": 99.23067199799999,
+    "reason": "stop",
+    "dividends": 27.04,
+    "return": -0.1889685055911221,
+    "spy_same_dates": 0.03759475278788815,
+    "excess": -0.22656325837901026,
+    "pnl_usd": -607.4338401039998
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.052627349159949044,
+    "spy": 0.028628626453070627,
+    "difference": -0.08125597561301967,
+    "cio_rule_verdict": "fine",
+    "date": "2024-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-09-30-S3",
+   "symbol": "HE",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-10-01",
+    "fill": 9.699689999999999,
+    "qty": 344,
+    "exit": "2025-01-10",
+    "exit_price": 8.221770000000001,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.15236775608292608,
+    "spy_same_dates": 0.013767320323997412,
+    "excess": -0.1661350764069235,
+    "pnl_usd": -508.40447999999896
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.006198347107438051,
+    "spy": 0.028628626453070627,
+    "difference": -0.022430279345632576,
+    "cio_rule_verdict": "fine",
+    "date": "2024-12-30"
+   },
+   "corporate_events_after": [
+    "2024-12-31 8-K 1.01,2.01,3.02,7.01,9.01"
+   ],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2024-09-30-S4",
+   "symbol": "SYM",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2025-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2024-10-01",
+    "fill": 24.37435,
+    "qty": 136,
+    "exit": "2025-03-04",
+    "exit_price": 19.989990000000002,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.1798759761798776,
+    "spy_same_dates": 0.007449301330058056,
+    "excess": -0.18732527750993566,
+    "pnl_usd": -596.2729599999999
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.0012299303497306235,
+    "spy": 0.028628626453070627,
+    "difference": -0.02985855680280125,
+    "cio_rule_verdict": "fine",
+    "date": "2024-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2025-03-31-S1",
+   "symbol": "COST",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-04-01",
+    "fill": 943.3624029829999,
+    "qty": 3,
+    "exit": "2026-03-31",
+    "exit_price": 995.433563007,
+    "reason": "horizon",
+    "dividends": 15.600000000000001,
+    "return": 0.06070960623711863,
+    "spy_same_dates": 0.17753207923744507,
+    "excess": -0.11682247300032644,
+    "pnl_usd": 171.81348007199986
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.04385797091090815,
+    "spy": 0.10729724769935345,
+    "difference": -0.0634392767884453,
+    "cio_rule_verdict": "fine",
+    "date": "2025-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2025-03-31-S2",
+   "symbol": "BLDR",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-04-01",
+    "fill": 125.21508599599998,
+    "qty": 26,
+    "exit": "2025-05-07",
+    "exit_price": 106.0938,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.15270752596544812,
+    "spy_same_dates": 0.004626124451261537,
+    "excess": -0.15733365041670966,
+    "pnl_usd": -497.1534358959997
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.015767584188128847,
+    "spy": 0.10729724769935345,
+    "difference": -0.0915296635112246,
+    "cio_rule_verdict": "fine",
+    "date": "2025-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2025-03-31-S3",
+   "symbol": "FRSH",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-04-01",
+    "fill": 14.104089999999998,
+    "qty": 236,
+    "exit": "2025-04-04",
+    "exit_price": 11.97801,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.15074208970589364,
+    "spy_same_dates": -0.09539790528796754,
+    "excess": -0.0553441844179261,
+    "pnl_usd": -501.75487999999933
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.07583274273564844,
+    "spy": 0.10729724769935345,
+    "difference": -0.03146450496370501,
+    "cio_rule_verdict": "fine",
+    "date": "2025-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2025-03-31-S4",
+   "symbol": "MGY",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-03-31",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-04-01",
+    "fill": 25.165138998999996,
+    "qty": 131,
+    "exit": "2025-04-04",
+    "exit_price": 21.448529999999998,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.14768879278384628,
+    "spy_same_dates": -0.09539790528796754,
+    "excess": -0.052290887495878735,
+    "pnl_usd": -486.87577886899993
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.09105308788598576,
+    "spy": 0.10729724769935345,
+    "difference": -0.1983503355853392,
+    "cio_rule_verdict": "fine",
+    "date": "2025-07-01"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2025-09-30-S1",
+   "symbol": "TWLO",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-10-01",
+    "fill": 101.41130799799998,
+    "qty": 33,
+    "exit": "2026-09-30",
+    "exit_price": 292.167531009,
+    "reason": "horizon",
+    "dividends": 0.0,
+    "return": 1.881015310588067,
+    "spy_same_dates": 0.15910205981337122,
+    "excess": 1.7219132507746957,
+    "pnl_usd": 6294.955359363002
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.44010395404551717,
+    "spy": 0.03425953532050907,
+    "difference": 0.4058444187250081,
+    "cio_rule_verdict": "costly",
+    "date": "2025-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "negative"
+  },
+  {
+   "case": "FB631-2025-09-30-S2",
+   "symbol": "EVRG",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-10-01",
+    "fill": 76.076,
+    "qty": 43,
+    "exit": "2026-09-30",
+    "exit_price": 78.36156199800001,
+    "reason": "horizon",
+    "dividends": 119.53999999999999,
+    "return": 0.06658554600662536,
+    "spy_same_dates": 0.15910205981337122,
+    "excess": -0.09251651380674586,
+    "pnl_usd": 217.8191659140013
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.027953171321488113,
+    "spy": 0.03425953532050907,
+    "difference": -0.062212706641997184,
+    "cio_rule_verdict": "fine",
+    "date": "2025-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "positive"
+  },
+  {
+   "case": "FB631-2025-09-30-S3",
+   "symbol": "TTMI",
+   "decision": "NO TRADE",
+   "comparison_630": "NO TRADE",
+   "horizon_end": "2026-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-10-01",
+    "fill": 57.43738100099999,
+    "qty": 57,
+    "exit": "2026-09-30",
+    "exit_price": 122.717156004,
+    "reason": "horizon",
+    "dividends": 0.0,
+    "return": 1.1365381545141044,
+    "spy_same_dates": 0.15910205981337122,
+    "excess": 0.9774360947007332,
+    "pnl_usd": 3720.947175171001
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": 0.22256945217255053,
+    "spy": 0.03425953532050907,
+    "difference": 0.18830991685204146,
+    "cio_rule_verdict": "costly",
+    "date": "2025-12-30"
+   },
+   "corporate_events_after": [],
+   "outcome_class": "negative"
+  },
+  {
+   "case": "FB631-2025-09-30-S4",
+   "symbol": "JOBY",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "comparison_630": "INSUFFICIENT EVIDENCE",
+   "horizon_end": "2026-09-30",
+   "split_factor_after_decision": 1.0,
+   "counterfactual_candidate_order": {
+    "entry": "2025-10-01",
+    "fill": 15.865849999999998,
+    "qty": 206,
+    "exit": "2025-11-07",
+    "exit_price": 13.706280000000001,
+    "reason": "stop",
+    "dividends": 0.0,
+    "return": -0.13611435882729228,
+    "spy_same_dates": 0.0097401704282849,
+    "excess": -0.14585452925557718,
+    "pnl_usd": -444.871419999999
+   },
+   "account": {
+    "start": 100000.0,
+    "end": 100000.0,
+    "note": "cash earns 0; only an approved buy changes the account"
+   },
+   "checkpoint_63_sessions": {
+    "stock": -0.18091692570736828,
+    "spy": 0.03425953532050907,
+    "difference": -0.21517646102787735,
+    "cio_rule_verdict": "fine",
+    "date": "2025-12-30"
+   },
+   "corporate_events_after": [
+    "2026-03-11 8-K 1.01,2.01,2.03,9.01",
+    "2026-08-10 25-NSE "
+   ],
+   "outcome_class": "positive"
+  }
+ ],
+ "approved_buys": 0,
+ "synthetic_execution_fixture": "ran (no buy approved)"
+}

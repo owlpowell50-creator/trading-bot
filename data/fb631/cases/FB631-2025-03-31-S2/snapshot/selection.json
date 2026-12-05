@@ -1,0 +1,43 @@
+{
+ "case": "FB631-2025-03-31-S2",
+ "stratum": "S2",
+ "stratum_rule": "rank 334-666 (mid)",
+ "decision_day": "2025-03-31",
+ "candidates_in_stratum": 333,
+ "walk": [
+  {
+   "symbol": "VTR",
+   "cik": 740260,
+   "rank": 447,
+   "order_key": "00058647ad232b1502851eaca9e3f8a7ee83c8a0ae28207de1362e18547ee374",
+   "annual_revenue_values_before_cutoff": 18,
+   "sic": "6798",
+   "result": "skip: financial company (SIC 6798)"
+  },
+  {
+   "symbol": "BLDR",
+   "cik": 1316835,
+   "rank": 373,
+   "order_key": "003f01569ebeaba8a15bf83e67683f18994a21407fb66cfa6535b88aa7310624",
+   "annual_revenue_values_before_cutoff": 16,
+   "sic": "5211",
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 2576,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999804593709,
+    "on": "2025-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 124.94,
+   "result": "PICKED: first candidate in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "BLDR",
+  "cik": 1316835,
+  "rank": 373
+ },
+ "protocol_config_sha256": "86d7d75e78bf755809a50a4c4b7fea759492bc08084d2a3994d11430c198ab08",
+ "made": "2026-12-05T19:19:30+00:00"
+}

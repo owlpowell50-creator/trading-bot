@@ -1,0 +1,28 @@
+{
+ "case": "FB631-2024-09-30-S3",
+ "fetched": "2026-12-05T19:25:04+00:00",
+ "decision_sha256": "3799e26a1d7655a4bb4d02a0300fbe00b3ed27a996403bd528398f37716b5609",
+ "window": [
+  "2024-09-30",
+  "2025-10-10"
+ ],
+ "series": {
+  "HE": {
+   "rows": 547,
+   "first": "2024-10-01",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 547,
+   "first": "2024-10-01",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_HE.json": "01faa7563e3d8d6dfa55a124d6b2711c7831d26711bdff018d31e1f75b08d464",
+  "actions_SPY.json": "56360a2311c567208304b5455ee67ad543e7767023ab098b264b92973c65d4a5",
+  "prices_HE.csv": "00b4d2961bcffc1d5f248e7e46ded6b1a135fc18cc9870adcf304b2f5338270c",
+  "prices_SPY.csv": "d2d340f450c1c5485f4f33ddfa0da9e2d95019531cd46260a19e8609df425976",
+  "sec_after.json": "682b9d40cb18fe8ccc688188c2593f11034bdb8a6f7df6dc060192bcd9b875b0"
+ }
+}
