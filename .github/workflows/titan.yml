@@ -5,7 +5,8 @@
 # heartbeat (23:20). Approved by the owner in chat on 2026-12-05 ("yes" to adding this weekday run and the data step).
 # GitHub runs schedules only from the default branch, so the slot starts when this file is on main.
 # The data step uses the day trader's Alpaca DATA keys (market data only, as technical.yml and opportunity.yml do), FRED's public
-# CSV and the SEC warehouse branch. Raw prices are used inside the run and never committed: only derived figures are saved.
+# CSV and the SEC warehouse branch. Raw prices and the Moody's credit series are used inside the run and never committed:
+# only derived figures are saved. If a data part fails, everything else still runs and saves, then the last step turns the run red.
 name: Titan
 on:
   schedule:
@@ -43,7 +44,7 @@ jobs:
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python -m tools.titan data || echo "::warning::a data part failed; see state/titan/data_run.json (the rest of Titan still runs)"
+        run: python -m tools.titan data || echo "TITAN_DATA_FAILED=1" >> "$GITHUB_ENV"   # the rest still runs and saves; the last step turns the run red
       - name: Run every Titan module and the release gate demonstration
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,3 +53,9 @@ jobs:
         run: python -m tools.titan security --save
       - name: Save the records and notes
         run: bash tools/save.sh "Titan $(date -u +%F)" state/titan "Company/00 - PROJECT TITAN Command Center.md" "Company/00 - Financial Brain Production Readiness.md" Company/_registry/expansion_checkpoint_titan.json
+      - name: Fail loudly if a data part failed (PLAYBOOK golden rule 7)
+        if: env.TITAN_DATA_FAILED == '1'
+        run: |
+          echo "::error::a Titan data part failed: see state/titan/data_run.json"
+          cat state/titan/data_run.json
+          exit 1
