@@ -108,6 +108,22 @@ def main(argv=None) -> int:
         res["validation_issuers"] = F.issuers(F.VALIDATION_CIKS)
         print(json.dumps(res, indent=1, default=str)[:4000])
         return 0
+    if c == "events":
+        from . import fetch as F
+        from . import events as E
+        res = {}
+        for sym, cik in (("NVDA", 1045810), ("COST", 909832), ("V", 1403161)):
+            try:
+                F.company_pit(cik)
+                res[sym] = F.earnings(cik, sym)
+            except Exception as e:                       # noqa: BLE001 - one company's failure is reported, not fatal
+                res[sym] = {"error": str(e)[:200]}
+        cal = E.catalyst_calendar()
+        F._write("catalysts.json", cal)
+        F._write("catalyst_notice.json", E.bots_notice(cal))
+        res["calendar"] = cal["counts"]
+        print(json.dumps(res, indent=1, default=str)[:3000])
+        return 0
     if c == "secmaster":
         from . import secmaster as SM
         from .fetch import _write

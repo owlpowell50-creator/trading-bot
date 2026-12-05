@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -233,3 +234,122 @@ def issuers(ciks: dict) -> dict:
                     "entityType": s.get("entityType")}
     _write("issuers_validation.json", {"fetched_at": now(), "source": "SEC EDGAR submissions (public domain)", "issuers": out})
     return {k: v.get("name") or v.get("error") for k, v in out.items()}
+
+
+def _strip_html(b: bytes) -> str:
+    import html as H
+    t = b.decode("utf-8", "replace")
+    t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", t)
+    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", H.unescape(t))
+
+
+def release_numbers(cik: int, accn: str) -> dict:
+    """Revenue and revenue guidance from an 8-K's press-release exhibit (EX-99.1). Only numbers and the document's
+    address are kept, never the text."""
+    from ..news.sources import http_get
+    from .events import parse_release
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"
+    st, body = http_get(base + "index.json", "application/json")
+    if st != 200:
+        return {"error": f"filing index HTTP {st}"}
+    items = (json.loads(body).get("directory") or {}).get("item") or []
+    names = [i["name"] for i in items if i["name"].lower().endswith((".htm", ".html", ".txt"))]
+    ex = [n for n in names if re.search(r"ex-?99|exhibit99|ex99|press|pr\.htm|q\dfy\d\dpr", n.lower())] or names
+    for n in ex[:3]:
+        time.sleep(0.15)
+        st, doc = http_get(base + n, "text/html")
+        if st != 200:
+            continue
+        found = parse_release(_strip_html(doc))
+        if found:
+            return {"document": base + n, **found}
+    return {"document": base + (ex[0] if ex else ""), "note": "no revenue or guidance sentence in the common form"}
+
+
+def reactions(api, symbol: str, times: list[str]) -> dict:
+    """Close-to-close reaction to each release time, the symbol and SPY (split- and dividend-adjusted daily bars,
+    used inside the run and never saved): last close at or before the release -> close of the first session after it."""
+    from datetime import datetime as DT
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    if not times:
+        return {}
+    a = (min(times)[:10])
+    b = max(times)[:10]
+    start = (DT.fromisoformat(a) - timedelta(days=10)).date().isoformat()
+    end = (DT.fromisoformat(b) + timedelta(days=10)).date().isoformat()
+    closes = {}
+    hashes = {}
+    for s in (symbol, "SPY"):
+        bars_, h = bars(api, s, start, end, timeframe="1Day", adjustment="all")
+        hashes[s] = h
+        closes[s] = [(DT.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(ny).date().isoformat(), float(x["c"])) for x in bars_]
+    out = {}
+    for t in times:
+        tt = DT.fromisoformat(t.replace("Z", "+00:00")).astimezone(ny)
+        cut = tt.date().isoformat() if tt.hour >= 16 else (tt.date() - timedelta(days=1)).isoformat()
+        intraday = 9 * 60 + 30 <= tt.hour * 60 + tt.minute < 16 * 60
+        r = {}
+        for s in (symbol, "SPY"):
+            before = [c for d, c in closes[s] if d <= cut]
+            after = [c for d, c in closes[s] if d > cut]
+            if before and after:
+                r[s] = after[0] / before[-1] - 1
+        if symbol in r and "SPY" in r:
+            out[t] = {"return": r[symbol], "spy": r["SPY"], "abnormal": r[symbol] - r["SPY"],
+                      "window": "last close at or before the release -> close of the next session",
+                      "released_in_market_hours": intraday}
+    return {"reactions": out, "bars_sha256": hashes, "adjustment": "all (splits and dividends)"}
+
+
+def earnings(cik: int, symbol: str, n: int = 8) -> dict:
+    """The last n earnings releases (8-K item 2.02) of one company: numbers from the press release, reactions, and
+    each quarter's expectation check (guidance from the previous release; a seasonal model baseline; consensus refused)."""
+    from . import events as E
+    pit_file = OUT / "pit" / f"CIK{cik:010d}.json"
+    d = json.loads(pit_file.read_text(encoding="utf-8"))
+    rel = sorted([(v["accepted_raw"], a) for a, v in d["filings"].items() if v.get("form") == "8-K" and "2.02" in (v.get("items") or "")])[-n:]
+    rows = []
+    for acc_raw, accn in rel:
+        nums = release_numbers(cik, accn)
+        rows.append({"accession": accn, "at": acc_raw.replace(".000Z", "Z"), **nums})
+    try:
+        api = BR.ReadOnlyAlpaca("long-term")
+        rx = reactions(api, symbol, [r["at"] for r in rows])
+    except (BR.MissingKeys, RuntimeError) as e:
+        rx = {"reactions": {}, "error": str(e)[:160]}
+    recs = d["records"]
+    rev_concepts = ("us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax")
+    checks = []
+    for i, r in enumerate(rows):
+        event = {"id": f"ER-{symbol}-{r['accession']}", "at": r["at"]}
+        # the quarter the release reports: the latest ~3-month period ending before the release
+        qs = sorted({(x["period_start"], x["period_end"]) for x in recs if x["concept"] in rev_concepts and x.get("period_start")
+                     and x["period_end"] < r["at"][:10] and 80 <= (datetime.fromisoformat(x["period_end"]) - datetime.fromisoformat(x["period_start"])).days <= 100})
+        q = qs[-1] if qs else None
+        actual = {"metric": "revenue (press release)", "value": r.get("revenue"), "source": r.get("document"),
+                  "period": f"{q[0]}..{q[1]}" if q else None} if r.get("revenue") else None
+        prev = rows[i - 1] if i else None
+        guide = None
+        if prev and prev.get("guidance"):
+            g = prev["guidance"]
+            guide = {"value": g["mid"], "low": g["low"], "high": g["high"], "source": prev.get("document"),
+                     "source_type": "company guidance", "as_of": prev["at"]}
+        base = None
+        if q:
+            for c in rev_concepts:
+                base = E.model_baseline(recs, c, q[0], q[1], r["at"])
+                if base:
+                    break
+        react = (rx.get("reactions") or {}).get(r["at"])
+        checks.append({"release": r["at"], "accession": r["accession"], "quarter": f"{q[0]}..{q[1]}" if q else None,
+                       "vs_consensus": E.assess(event, actual, {"value": None, "source": "any analyst survey", "source_type": "consensus", "as_of": None}, react),
+                       "vs_company_guidance": E.assess(event, actual, guide, react),
+                       "vs_model_baseline": E.assess(event, actual, base, react)})
+    obj = {"fetched_at": now(), "cik": cik, "symbol": symbol, "releases": rows, "reaction_data": {k: v for k, v in rx.items() if k != "reactions"},
+           "reactions": rx.get("reactions"), "checks": checks,
+           "source": "SEC EDGAR 8-K item 2.02 exhibits (numbers only) + Alpaca daily bars (returns only, prices not saved)"}
+    _write(f"earnings_{symbol}.json", obj)
+    return {"symbol": symbol, "releases": len(rows), "with_revenue": sum(1 for r in rows if r.get("revenue")),
+            "with_guidance": sum(1 for r in rows if r.get("guidance")), "reactions": len(rx.get("reactions") or {})}

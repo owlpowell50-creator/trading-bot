@@ -200,8 +200,10 @@ def accession_times(sub: dict, extra_pages: list | None = None) -> dict:
     for block in [((sub.get("filings") or {}).get("recent") or {})] + list(extra_pages or []):
         keys = ("accessionNumber", "acceptanceDateTime", "form", "filingDate", "reportDate")
         cols = [block.get(k) or [] for k in keys]
-        for acc, acc_dt, form, filed, rep in zip(*cols):
-            out[acc] = {"accepted_raw": acc_dt, "form": form, "filed": filed, "report_date": rep}
+        items = block.get("items") or [""] * len(cols[0])
+        docs = block.get("primaryDocument") or [""] * len(cols[0])
+        for (acc, acc_dt, form, filed, rep), it, doc in zip(zip(*cols), items, docs):
+            out[acc] = {"accepted_raw": acc_dt, "form": form, "filed": filed, "report_date": rep, "items": it, "primary_document": doc}
     return out
 
 
