@@ -1,0 +1,30 @@
+name: Risk agent extra price data (PDBC, SGOV)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude-3/fb42]
+    paths: [tools/risk42/fetch_extra.py, .github/workflows/risk42_data.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Download PDBC and SGOV daily history from Yahoo
+        run: python tools/risk42/fetch_extra.py
+      - name: Commit to the branch this ran on
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/risk42_extra.csv
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "Risk agent extra price data $(date -u +%F)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
