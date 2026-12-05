@@ -107,14 +107,22 @@ def pair_returns(dates, O, C, ia, ib, ca, cb):
                     break
             pa_out, pb_out = O[ia, d, exit_bar], O[ib, d, exit_bar]
             if not (np.isfinite(pa_out) and np.isfinite(pb_out)):
-                # no bar to exit at: an early (13:00) close or a gap - close at the session's last close instead of
-                # dropping the trade (found by claude-2's independent review, coordination finding F-006)
-                k = exit_bar - 1
-                while k > t and not (np.isfinite(C[ia, d, k]) and np.isfinite(C[ib, d, k])):
-                    k -= 1
-                if k <= t:
-                    continue
-                pa_out, pb_out = C[ia, d, k], C[ib, d, k]
+                # The exit bar is missing for a leg. A signal exit goes out at the next bar both legs trade (the rule says
+                # the next bar's open; never an earlier price, never the end of the day). With no bar left - an early
+                # 13:00 close (claude-2's review, coordination finding F-006) or a missing 15:55 bar - the trade closes
+                # at the session's last close where both legs traded, instead of being dropped.
+                j = exit_bar + 1
+                while j < NB and not (np.isfinite(O[ia, d, j]) and np.isfinite(O[ib, d, j])):
+                    j += 1
+                if j < NB and exit_bar < FLAT:
+                    pa_out, pb_out = O[ia, d, j], O[ib, d, j]
+                else:
+                    k = NB - 1
+                    while k > t and not (np.isfinite(C[ia, d, k]) and np.isfinite(C[ib, d, k])):
+                        k -= 1
+                    if k <= t:
+                        continue
+                    pa_out, pb_out = C[ia, d, k], C[ib, d, k]
             wa, wb = -side / (1 + b), side * b / (1 + b)
             gross = wa * (pa_out / pa_in - 1) + wb * (pb_out / pb_in - 1)
             R[g, d] = gross - (ca * abs(wa) + cb * abs(wb))
@@ -144,7 +152,16 @@ def selftest():
     R, N, _ = build(dates, O, C, log=lambda *a: None)
     on_half = int(N[:, :, half].sum())
     assert on_half > 0, "trades on early-close days were dropped"
-    print(f"selftest OK: {len(half)} early-close days, {on_half} trades on them kept")
+    # a missing bar after an exit signal: the exit waits for the next bar both legs trade, so removing a bar can
+    # only move an exit later, never earlier; the result must stay finite and the trade must be kept
+    O2, C2 = O.copy(), C.copy()
+    ia = SYMBOLS.index(PAIRS[0][0])
+    O2[ia, :, 30:33] = np.nan
+    C2[ia, :, 29:32] = np.nan
+    R2, N2, _ = build(dates, O2, C2, log=lambda *a: None)
+    assert np.isfinite(R2).all(), "a gap produced a non-finite return"
+    print(f"selftest OK: {len(half)} early-close days, {on_half} trades on them kept; gaps handled "
+          f"({int(N2[:, 0].sum())} trades on {PAIRS[0][0]}/{PAIRS[0][1]} with a 15-minute hole every day)")
 
 
 def main(argv=None):
