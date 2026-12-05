@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-PTC-regulation-or-legal-b80f23
-materiality: MEDIUM
-classification: BULLISH SCENARIO
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: financing
 published: 2026-12-05T14:04:57+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Placement
 
-**EVENT:** Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Placement (regulation or legal)  
+**EVENT:** Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Placement (financing)  
 **Publication timestamp:** 2026-12-05 14:04 UTC (09:04 New York)  
 **Event timestamp:** 2026-12-05 14:04 UTC (09:04 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.newsfilecorp.com/release/327271/Petrox-Resources-Corp.-Announces-Conditional-Approval-of-Previously-Announced-Shares-for-Debt-Settlement-NonBrokered-Private-Placement-and-Shares-for-Debt-Settlement)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('Settlement', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: financing ('Private Placement', base LOW); regulatory or legal update ('Approval', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Placement. Classified **BULLISH SCENARIO**: the text reports a positive development and the price has not moved much yet. The text's direction hint is positive (positive: Approval).
+Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Placement. Classified **NO ACTION**: materiality LOW. The text's direction hint is positive (positive: Approval).
 
 ## WHY IT MATTERS
 
-- **The company** (PTC): regulation or legal changes what investors expect from PTC INC.
+- **The company** (PTC): financing changes what investors expect from PTC INC.
 - **Peers and sector (Information Technology)** (XLK): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- PTC INC. (PTC): CIK 857005, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[PTC INC. (PTC)|PTC INC. (PTC)]]: CIK 857005, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: PTC, XLK
 - Countries: —
 
@@ -58,29 +58,11 @@ Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Pr
 
 ## PRICE MOVEMENT SCENARIOS
 
-### PTC
-
-- **Current verified price:** 196.50 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 187.93 to 205.46 (+-4.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 177.85 to 217.11 (+-10.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 160.96 to 239.88 (+-19.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 160.81 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 156.72 to 165.01 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 151.81 to 170.35 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 143.31 to 180.45 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BULLISH SCENARIO
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Pr
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> financing (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification BULLISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · PTC INC. (PTC)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[PTC INC. (PTC)]]

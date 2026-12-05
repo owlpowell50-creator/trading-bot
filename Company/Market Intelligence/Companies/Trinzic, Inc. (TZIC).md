@@ -25,6 +25,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-TZIC-restructuring-4faa69|KBR Announces Closing of Trinzic's Senior Notes Offering]] (MEDIUM, BEARISH SCENARIO)
+- 2026-12-04 [[EV-20261204-TZIC-restructuring-4faa69|KBR Announces Closing of Trinzic's Senior Notes Offering]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

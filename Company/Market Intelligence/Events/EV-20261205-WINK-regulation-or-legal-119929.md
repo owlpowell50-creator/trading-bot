@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-WINK-regulation-or-legal-119929
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: management change
 published: 2026-12-05T09:03:16+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace
 
-**EVENT:** M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace (regulation or legal)  
+**EVENT:** M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace (management change)  
 **Publication timestamp:** 2026-12-05 09:03 UTC (04:03 New York)  
 **Event timestamp:** 2026-12-05 09:03 UTC (04:03 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/m-winkworth-chair-to-retire-after-settlement-of-legal-proceedings-with-company-ce7851d2d88cf025)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('settlement', base MEDIUM); source: licensed news wire (Benzinga); no recent prices for WINK: materiality rests on the text alone
+**Materiality:** LOW. event type: management change ('Retirement of Non-Executive Chair', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (WINK): regulation or legal changes what investors expect from Winklevoss Zcash ETF
+- **The company** (WINK): management change changes what investors expect from Winklevoss Zcash ETF
 - **Peers and sector (unknown (no SIC code))** (—): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- Winklevoss Zcash ETF (WINK): CIK 2158471, —, sector unknown (no SIC code) (SIC — , approximate mapping)
+- [[Winklevoss Zcash ETF (WINK)|Winklevoss Zcash ETF (WINK)]]: CIK 2158471, —, sector unknown (no SIC code) (SIC — , approximate mapping)
 - Instruments: WINK
 - Countries: —
 
@@ -58,13 +58,11 @@ M Winkworth PLC Announces Retirement of Non-Executive Chair Simon Agace. Classif
 
 ## PRICE MOVEMENT SCENARIOS
 
-### WINK
-
-PRICE RANGE NOT ESTIMABLE: no verified price data for this instrument
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -100,5 +98,8 @@ PRICE RANGE NOT ESTIMABLE: no verified price data for this instrument
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> management change (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Winklevoss Zcash ETF (WINK)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Winklevoss Zcash ETF (WINK)]]

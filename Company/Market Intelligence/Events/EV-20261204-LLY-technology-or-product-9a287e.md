@@ -39,7 +39,7 @@ Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China. Classified
 
 ## AFFECTED MARKETS
 
-- ELI LILLY & Co (LLY): CIK 59478, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[ELI LILLY & Co (LLY)|ELI LILLY & Co (LLY)]]: CIK 59478, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: LLY, XLV
 - Countries: China
 
@@ -117,4 +117,4 @@ Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China. Classified
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · ELI LILLY & Co (LLY)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ELI LILLY & Co (LLY)]]

@@ -39,7 +39,7 @@ Visa Economic Empowerment Institute Launches Financial Connectivity Indicator. C
 
 ## AFFECTED MARKETS
 
-- VISA INC. (V): CIK 1403161, NYSE, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
+- [[VISA INC. (V)|VISA INC. (V)]]: CIK 1403161, NYSE, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
 - Instruments: V
 - Countries: —
 
@@ -107,4 +107,4 @@ Visa Economic Empowerment Institute Launches Financial Connectivity Indicator. C
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · VISA INC. (V)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[VISA INC. (V)]]

@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-S-regulation-or-legal-03e336|Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-05 [[EV-20261205-S-regulation-or-legal-03e336|Sherritt Announces Interim Financing and Settlement Agreement with Kyma Capital]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

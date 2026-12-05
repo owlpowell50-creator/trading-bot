@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-SGRY-merger-or-acquisition-6303f2|Surgery Partners Files Preliminary Merger Proxy for Sale to HealthSpan Partners]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-SGRY-merger-or-acquisition-6303f2|Surgery Partners Files Preliminary Merger Proxy for Sale to HealthSpan Partners]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

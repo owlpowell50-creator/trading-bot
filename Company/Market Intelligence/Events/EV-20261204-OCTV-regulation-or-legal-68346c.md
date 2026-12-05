@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-OCTV-regulation-or-legal-68346c
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: insider transaction
 published: 2026-12-04T23:01:52+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Octave Intelligence plc Announces Director/PDMR Shareholding
 
-**EVENT:** Octave Intelligence plc Announces Director/PDMR Shareholding (regulation or legal)  
+**EVENT:** Octave Intelligence plc Announces Director/PDMR Shareholding (insider transaction)  
 **Publication timestamp:** 2026-12-04 23:01 UTC (18:01 New York)  
 **Event timestamp:** 2026-12-04 23:01 UTC (18:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.globenewswire.com/news/technology-telecom)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('regulat', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: insider transaction ('PDMR', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Octave Intelligence plc Announces Director/PDMR Shareholding. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Octave Intelligence plc Announces Director/PDMR Shareholding. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (OCTV): regulation or legal changes what investors expect from Octave Intelligence plc
+- **The company** (OCTV): insider transaction changes what investors expect from Octave Intelligence plc
 - **Peers and sector (Information Technology)** (XLK): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- Octave Intelligence plc (OCTV): CIK 2083632, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Octave Intelligence plc (OCTV)|Octave Intelligence plc (OCTV)]]: CIK 2083632, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: OCTV, XLK
 - Countries: —
 
@@ -58,29 +58,11 @@ Octave Intelligence plc Announces Director/PDMR Shareholding. Classified **INSUF
 
 ## PRICE MOVEMENT SCENARIOS
 
-### OCTV
-
-- **Current verified price:** 22.60 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 22.09 to 23.13 (+-2.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 21.47 to 23.79 (+-5.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 20.39 to 25.05 (+-10.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 160.81 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 156.72 to 165.01 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 151.81 to 170.35 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 143.31 to 180.45 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ Octave Intelligence plc Announces Director/PDMR Shareholding. Classified **INSUF
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> insider transaction (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Octave Intelligence plc (OCTV)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Octave Intelligence plc (OCTV)]]

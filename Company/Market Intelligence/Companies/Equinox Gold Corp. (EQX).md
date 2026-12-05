@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-EQX-results-685461|Equinox Gold Reports Increased Output and Workforce Expansion at Greenstone Mine]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-EQX-results-685461|Equinox Gold Reports Increased Output and Workforce Expansion at Greenstone Mine]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261205-market-regulation-or-legal-20ed7b
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: holdings disclosure
 published: 2026-12-05T08:02:29+00:00
 updated: 2026-12-05
 tags:
@@ -15,20 +15,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026
 
-**EVENT:** Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026 (regulation or legal)  
+**EVENT:** Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026 (holdings disclosure)  
 **Publication timestamp:** 2026-12-05 08:02 UTC (03:02 New York)  
 **Event timestamp:** 2026-12-05 08:02 UTC (03:02 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415776/0/en/eramet-informations-relatives-au-nombre-total-de-droits-de-vote-et-d-actions-au-04-d%C3%A9cembre-2026.html) · [Fiscal.Ai](https://www.finanznachrichten.de/nachrichten/top-news.htm) · [Fiscal.Ai](https://kalkine.ca/news/announcements/principal-technologies-ptec-revises-debt-settlement-to-118025-and-sets-agm-for-march-18-2027) · [Fiscal.Ai](https://www.marketscreener.com/news/tractial-s-a-electronic-invoicing-pa-e-reaches-a-new-regulatory-milestone-with-dgfip-ce7851d2d980f222) · [Fiscal.Ai](https://www.marketscreener.com/news/alzinova-seeks-eu-approval-for-alzheimer-s-disease-vaccine-s-mid-stage-trial-ce7851dddf8afe2d) · [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415429/0/en/man-group-plc-form-8-3-spire-healthcare-group-plc.html) (+7 more)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: ERA; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('regulat', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: holdings disclosure ('Total Number of Voting Rights', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Eramet Discloses Total Number of Voting Rights and Shares as of December 4, 2026. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -58,7 +58,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -106,5 +106,8 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> holdings disclosure (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-ROP-regulation-or-legal-e97ca2|FDA Approves Roche's Gazyva for Systemic Lupus Erythematosus]] (MEDIUM, BULLISH SCENARIO)
+- 2026-12-04 [[EV-20261204-ROP-regulation-or-legal-e97ca2|FDA Approves Roche's Gazyva for Systemic Lupus Erythematosus]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

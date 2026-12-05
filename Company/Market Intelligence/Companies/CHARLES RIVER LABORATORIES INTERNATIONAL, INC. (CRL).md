@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-CRL-merger-or-acquisition-89b69d|CHARLES RIVER LABORATORIES INTERNATIONAL, INC.: 8-K Item 1.01 material agreement; Item 2.0]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-CRL-merger-or-acquisition-89b69d|CHARLES RIVER LABORATORIES INTERNATIONAL, INC.: 8-K Item 1.01 material agreement; Item 2.0]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

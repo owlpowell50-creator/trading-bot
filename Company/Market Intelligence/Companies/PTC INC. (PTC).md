@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-PTC-regulation-or-legal-b80f23|Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Plac]] (MEDIUM, BULLISH SCENARIO)
+- 2026-12-05 [[EV-20261205-PTC-regulation-or-legal-b80f23|Petrox Resources Corp. Announces Conditional Approval for Debt Settlement and Private Plac]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

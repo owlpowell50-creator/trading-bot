@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-UBER-analyst-action-ee10ee|Evercore Initiates Coverage of Uber Technologies with Buy Rating]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-UBER-analyst-action-ee10ee|Evercore Initiates Coverage of Uber Technologies with Buy Rating]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

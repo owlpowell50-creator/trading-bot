@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-ENS-merger-or-acquisition-67b358|EnerSys Extends Tender Offer for Ultralife Corporation Shares]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-ENS-merger-or-acquisition-67b358|EnerSys Extends Tender Offer for Ultralife Corporation Shares]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

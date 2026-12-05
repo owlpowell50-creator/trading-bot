@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-05 [[EV-20261205-CSX-merger-or-acquisition-c364f6|Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd. Holdings]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-05 [[EV-20261205-CSX-merger-or-acquisition-c364f6|Jason Schultz Files Early Warning Report Regarding Clean Seed Capital Group Ltd. Holdings]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

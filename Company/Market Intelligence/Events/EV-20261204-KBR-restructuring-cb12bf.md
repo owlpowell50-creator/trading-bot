@@ -5,7 +5,7 @@ categories:
 event_id: EV-20261204-KBR-restructuring-cb12bf
 materiality: MEDIUM
 classification: BEARISH SCENARIO
-category: restructuring
+category: financing
 published: 2026-12-04T23:01:58+00:00
 updated: 2026-12-05
 tickers:
@@ -17,13 +17,13 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off
 
-**EVENT:** KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off (restructuring)  
+**EVENT:** KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off (financing)  
 **Publication timestamp:** 2026-12-04 23:01 UTC (18:01 New York)  
 **Event timestamp:** 2026-12-04 23:01 UTC (18:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415876/0/en/kbr-announces-closing-of-trinzic-s-senior-notes-offering.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: restructuring ('Spin-Off', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** MEDIUM. event type: financing ('Senior Notes Offering', base LOW); restructuring ('Spin-Off', base MEDIUM); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,12 +34,12 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 
 ## WHY IT MATTERS
 
-- **The company** (KBR): restructuring changes what investors expect from KBR, INC.
+- **The company** (KBR): financing changes what investors expect from KBR, INC.
 - **Peers and sector (unmapped (SIC 1600))** (—): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- KBR, INC. (KBR): CIK 1357615, NYSE, sector unmapped (SIC 1600) (SIC 1600 Heavy Construction Other Than Bldg Const - Contractors, approximate mapping)
+- [[KBR, INC. (KBR)|KBR, INC. (KBR)]]: CIK 1357615, NYSE, sector unmapped (SIC 1600) (SIC 1600 Heavy Construction Other Than Bldg Const - Contractors, approximate mapping)
 - Instruments: KBR
 - Countries: —
 
@@ -52,9 +52,9 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
@@ -80,7 +80,7 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -106,5 +106,6 @@ KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off. Classi
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category restructuring -> financing (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · KBR, INC. (KBR)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[KBR, INC. (KBR)]]

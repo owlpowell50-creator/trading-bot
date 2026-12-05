@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-KLAC-credit-rating-83083a
-materiality: MEDIUM
-classification: BULLISH SCENARIO
+materiality: LOW
+classification: NO ACTION
 category: credit rating
 published: 2026-12-04T19:02:17+00:00
 updated: 2026-12-05
@@ -23,14 +23,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.streetinsider.com/Investing?before_id=27294081)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: credit rating ('Credit Rating', base MEDIUM); analyst action ('Upgrades', base LOW); source: licensed news wire (Benzinga); observed abnormal move -1.34% (-0.4 standard deviations, KLAC vs SPY)
+**Materiality:** LOW. event type: credit rating ('S&P Upgrades KLA Corporation Credit Rating to 'A', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -1.34% (-0.4 standard deviations, KLAC vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-S&P Upgrades KLA Corporation Credit Rating to 'A'. Classified **BULLISH SCENARIO**: the text reports a positive development and the price has not moved much yet. The text's direction hint is positive (positive: Upgrades).
+S&P Upgrades KLA Corporation Credit Rating to 'A'. Classified **NO ACTION**: materiality LOW. The text's direction hint is positive (positive: Upgrades).
 
 ## WHY IT MATTERS
 
@@ -40,7 +40,7 @@ S&P Upgrades KLA Corporation Credit Rating to 'A'. Classified **BULLISH SCENARIO
 
 ## AFFECTED MARKETS
 
-- KLA CORP (KLAC): CIK 319201, Nasdaq, sector unmapped (SIC 3827) (SIC 3827 Optical Instruments & Lenses, approximate mapping)
+- [[KLA CORP (KLAC)|KLA CORP (KLAC)]]: CIK 319201, Nasdaq, sector unmapped (SIC 3827) (SIC 3827 Optical Instruments & Lenses, approximate mapping)
 - Instruments: HYG, KLAC, LQD
 - Countries: —
 
@@ -59,44 +59,16 @@ S&P Upgrades KLA Corporation Credit Rating to 'A'. Classified **BULLISH SCENARIO
 
 ## PRICE MOVEMENT SCENARIOS
 
-### KLAC
-
-- **Current verified price:** 145.65 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -5.60% since the 2026-12-03 close; abnormal vs SPY -1.34%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 138.88 to 152.75 (+-4.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 130.94 to 162.02 (+-10.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 117.71 to 180.23 (+-21.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### HYG
-
-- **Current verified price:** 76.35 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 76.16 to 76.54 (+-0.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 75.92 to 76.78 (+-0.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 75.50 to 77.21 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### LQD
-
-- **Current verified price:** 103.24 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 102.83 to 103.66 (+-0.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 102.32 to 104.17 (+-0.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 101.40 to 105.11 (+-1.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BULLISH SCENARIO
-- **Potential direction:** long
-- **Conditions required:** a validated entry rule firing on its own (news is context, never the trigger)
-- **Entry considerations:** reference: pre-event close 154.29 on 2026-12-03
-- **Risk factors:** earnings drift and reversal both occur; small samples; costs; the kill switch and the $500-a-trade limit apply to any paper test
-- **Invalidation:** a close below 154.29 (back through the pre-event level)
+- **Classification:** NO ACTION
+- **Potential direction:** none
+- **Conditions required:** not applicable
+- **Entry considerations:** not applicable
+- **Risk factors:** not applicable
+- **Invalidation:** not applicable
 - **Qualification status:** NOT QUALIFIED: no strategy validated under the Financial Brain 40.0 standard trades on news; a news-based setup needs its own pre-registered test first. From 7 Dec 2026 the day trader runs the owner's no-trade paper policy.
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
@@ -127,5 +99,7 @@ S&P Upgrades KLA Corporation Credit Rating to 'A'. Classified **BULLISH SCENARIO
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification BULLISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · KLA CORP (KLAC)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[KLA CORP (KLAC)]]

@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-BAM-merger-or-acquisition-c859aa|Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-BAM-merger-or-acquisition-c859aa|Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

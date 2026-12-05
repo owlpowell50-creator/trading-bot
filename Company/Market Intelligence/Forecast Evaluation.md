@@ -18,4 +18,4 @@ tags:
 
 A one-standard-deviation band should contain roughly two outcomes in three if it is honest; far more means it is too wide, far fewer means too narrow. With few outcomes, none of these rates means much yet.
 
-Related: 00 - Daily Market Intelligence
+Related: [[00 - Daily Market Intelligence]]

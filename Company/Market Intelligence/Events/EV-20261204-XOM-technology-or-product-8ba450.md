@@ -5,7 +5,7 @@ categories:
 event_id: EV-20261204-XOM-technology-or-product-8ba450
 materiality: MEDIUM
 classification: INSUFFICIENT EVIDENCE
-category: technology or product
+category: other
 published: 2026-12-04T16:01:38+00:00
 updated: 2026-12-05
 tickers:
@@ -17,13 +17,13 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades
 
-**EVENT:** ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades (technology or product)  
+**EVENT:** ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades (other)  
 **Publication timestamp:** 2026-12-04 16:01 UTC (11:01 New York)  
 **Event timestamp:** 2026-12-04 16:01 UTC (11:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://news.europawire.eu/rwe-and-nordex-launch-four-year-trial-to-make-wind-turbine-blades-recyclable-at-industrial-scale/2026/12/04/16/30/06/191780/)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: technology or product ('launched', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.87% (-0.5 standard deviations, XOM vs SPY); concerns a symbol the bots trade or hold: XOM
+**Materiality:** MEDIUM. event type: other ('no event type under the current rules', base LOW); source: licensed news wire (Benzinga); observed abnormal move -0.87% (-0.5 standard deviations, XOM vs SPY); concerns a symbol the bots trade or hold: XOM
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -34,12 +34,12 @@ ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades. Cla
 
 ## WHY IT MATTERS
 
-- **The company** (XOM): technology or product changes what investors expect from ExxonMobil Holdings Corp
+- **The company** (XOM): other changes what investors expect from ExxonMobil Holdings Corp
 - **Peers and sector (Energy)** (XLE): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- ExxonMobil Holdings Corp (XOM): CIK 2115436, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
+- [[ExxonMobil Holdings Corp (XOM)|ExxonMobil Holdings Corp (XOM)]]: CIK 2115436, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
 - Instruments: XLE, XOM
 - Countries: —
 
@@ -116,5 +116,6 @@ ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades. Cla
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category technology or product -> other (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · ExxonMobil Holdings Corp (XOM)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ExxonMobil Holdings Corp (XOM)]]

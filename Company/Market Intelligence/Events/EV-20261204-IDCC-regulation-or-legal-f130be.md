@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-IDCC-regulation-or-legal-f130be
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: financing
 published: 2026-12-04T19:01:55+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: InterDigital, Inc. Enters into Warrant Termination Agreements
 
-**EVENT:** InterDigital, Inc. Enters into Warrant Termination Agreements (regulation or legal)  
+**EVENT:** InterDigital, Inc. Enters into Warrant Termination Agreements (financing)  
 **Publication timestamp:** 2026-12-04 19:01 UTC (14:01 New York)  
 **Event timestamp:** 2026-12-04 19:01 UTC (14:01 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.nasdaq.com/articles/interdigital-inc-enters-warrant-termination-agreements)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('settlement', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +4.67% (+1.7 standard deviations, IDCC vs SPY)
+**Materiality:** LOW. event type: financing ('Warrant', base LOW); source: licensed news wire (Benzinga); observed abnormal move +4.67% (+1.7 standard deviations, IDCC vs SPY)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-InterDigital, Inc. Enters into Warrant Termination Agreements. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+InterDigital, Inc. Enters into Warrant Termination Agreements. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (IDCC): regulation or legal changes what investors expect from InterDigital, Inc.
+- **The company** (IDCC): financing changes what investors expect from InterDigital, Inc.
 - **Peers and sector (Financials)** (XLF): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- InterDigital, Inc. (IDCC): CIK 1405495, Nasdaq, sector Financials (SIC 6794 Patent Owners & Lessors, approximate mapping)
+- [[InterDigital, Inc. (IDCC)|InterDigital, Inc. (IDCC)]]: CIK 1405495, Nasdaq, sector Financials (SIC 6794 Patent Owners & Lessors, approximate mapping)
 - Instruments: IDCC, XLF
 - Countries: —
 
@@ -58,29 +58,11 @@ InterDigital, Inc. Enters into Warrant Termination Agreements. Classified **INSU
 
 ## PRICE MOVEMENT SCENARIOS
 
-### IDCC
-
-- **Current verified price:** 267.86 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** +2.55% since the 2026-12-03 close; abnormal vs SPY +4.67%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 261.20 to 274.69 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 253.20 to 283.37 (+-5.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 239.33 to 299.79 (+-11.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ InterDigital, Inc. Enters into Warrant Termination Agreements. Classified **INSU
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> financing (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · InterDigital, Inc. (IDCC)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[InterDigital, Inc. (IDCC)]]

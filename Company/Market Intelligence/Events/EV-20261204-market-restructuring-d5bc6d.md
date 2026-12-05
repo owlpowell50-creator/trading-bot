@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-market-restructuring-d5bc6d
-materiality: MEDIUM
-classification: BEARISH SCENARIO
+materiality: LOW
+classification: NO ACTION
 category: restructuring
 published: 2026-12-04T14:32:08+00:00
 updated: 2026-12-05
@@ -21,14 +21,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396) · [Fiscal.Ai](https://www.marketscreener.com/news/metsa-board-oyj-metsa-boarda-s-change-negotiations-at-the-joutseno-and-kaskinen-bctmp-mills-have-ce7851d2db88f624) · [Fiscal.Ai](https://www.milanofinanza.it/mfnewswires/punto-del-mattino-americano-4-dicembre-2026-202612041316018396)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); tickers not verified: PSKY; not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: restructuring ('Layoffs', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: restructuring ('Layoffs', base MEDIUM); source: licensed news wire (Benzinga); capped at LOW: no US-listed company or fund with prices is identified, so no market reaction can be measured and the bots cannot be affected directly
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Paramount Skydance Reportedly Planning Mass Layoffs. Classified **BEARISH SCENARIO**: the text reports a negative development and the price has not moved much yet. The text's direction hint is negative (negative: restructuring).
+Paramount Skydance Reportedly Planning Mass Layoffs. Classified **NO ACTION**: materiality LOW. The text's direction hint is negative (negative: restructuring).
 
 ## WHY IT MATTERS
 
@@ -58,7 +58,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BEARISH SCENARIO
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -96,5 +96,7 @@ PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instr
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]]

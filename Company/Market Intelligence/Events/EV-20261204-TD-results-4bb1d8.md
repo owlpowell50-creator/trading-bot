@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-TD-results-4bb1d8
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: results
+materiality: LOW
+classification: NO ACTION
+category: third-party forecast
 published: 2026-12-04T21:32:04+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says
 
-**EVENT:** Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says (results)  
+**EVENT:** Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says (third-party forecast)  
 **Publication timestamp:** 2026-12-04 21:32 UTC (16:32 New York)  
 **Event timestamp:** 2026-12-04 21:32 UTC (16:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/toronto-dominion-bank-s-higher-cost-savings-target-boosts-earnings-outlook-rbc-says-ce7851d2dc88fe24)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: guidance change ('Boosts Earnings Outlook', base HIGH); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: third-party forecast (', RBC Says', base LOW); source: licensed news wire (Benzinga)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says. Classified **NO ACTION**: materiality LOW. The text's direction hint is positive (positive: Boosts Earnings Outlook).
 
 ## WHY IT MATTERS
 
-- **The company** (TD): results changes what investors expect from TORONTO DOMINION BANK
+- **The company** (TD): third-party forecast changes what investors expect from TORONTO DOMINION BANK
 - **Peers and sector (Financials)** (XLF): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- TORONTO DOMINION BANK (TD): CIK 947263, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
+- [[TORONTO DOMINION BANK (TD)|TORONTO DOMINION BANK (TD)]]: CIK 947263, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
 - Instruments: TD, XLF
 - Countries: —
 
@@ -52,35 +52,17 @@ Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC 
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### TD
-
-- **Current verified price:** 112.61 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE for the event itself: 0 usable past comparable events (at least 8 needed)
-- **Volatility band, next session:** 110.96 to 114.29 (+-1.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 108.95 to 116.40 (+-3.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 105.40 to 120.31 (+-6.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -90,7 +72,7 @@ Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC 
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -110,12 +92,15 @@ Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC 
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-04 21:32 UTC (16:32 New York): [Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says](https://www.marketscreener.com/news/toronto-dominion-bank-s-higher-cost-savings-target-boosts-earnings-outlook-rbc-says-ce7851d2dc88fe24)
-- Event study: 0 of 0 past events used (SEC EDGAR 8-K item 2.02 filing dates (earnings releases)); used: —; skipped: 0
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category results -> third-party forecast (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: direction_hint None -> positive (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · TORONTO DOMINION BANK (TD)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TORONTO DOMINION BANK (TD)]]

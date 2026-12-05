@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-OWL-merger-or-acquisition-0b8ddb
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: deal update
 published: 2026-12-04T14:31:43+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Scipher Entity
 
-**EVENT:** Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Scipher Entity (merger or acquisition)  
+**EVENT:** Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Scipher Entity (deal update)  
 **Publication timestamp:** 2026-12-04 14:31 UTC (09:31 New York)  
 **Event timestamp:** 2026-12-04 14:31 UTC (09:31 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/04/3415532/0/en/chemomab-therapeutics-announces-shareholder-approval-of-merger-with-scipher-medicine.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: merger or acquisition ('merger', base HIGH); source: licensed news wire (Benzinga); observed abnormal move -1.21% (-0.5 standard deviations, OWL vs SPY); downgraded from HIGH: the price barely reacted (under 1 standard deviation)
+**Materiality:** LOW. event type: deal update ('Combined Chemomab-Scipher Entity', base LOW); source: licensed news wire (Benzinga); observed abnormal move -1.21% (-0.5 standard deviations, OWL vs SPY)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Scipher Entity. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Scipher Entity. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (OWL): merger or acquisition changes what investors expect from BLUE OWL CAPITAL INC.
+- **The company** (OWL): deal update changes what investors expect from BLUE OWL CAPITAL INC.
 - **Peers and sector (Financials)** (XLF): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- BLUE OWL CAPITAL INC. (OWL): CIK 1823945, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[BLUE OWL CAPITAL INC. (OWL)|BLUE OWL CAPITAL INC. (OWL)]]: CIK 1823945, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: OWL, XLF
 - Countries: —
 
@@ -52,35 +52,17 @@ Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Sc
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### OWL
-
-- **Current verified price:** 9.68 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -4.06% since the 2026-12-03 close; abnormal vs SPY -1.21%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 9.42 to 9.95 (+-2.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 9.10 to 10.29 (+-6.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 8.56 to 10.95 (+-12.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLF
-
-- **Current verified price:** 56.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 55.83 to 57.08 (+-1.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 55.07 to 57.87 (+-2.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 53.72 to 59.32 (+-5.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -90,7 +72,7 @@ Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Sc
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -116,5 +98,8 @@ Blue Owl Healthcare Opportunities to Hold Majority Stake in Combined Chemomab-Sc
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> deal update (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · BLUE OWL CAPITAL INC. (OWL)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BLUE OWL CAPITAL INC. (OWL)]]

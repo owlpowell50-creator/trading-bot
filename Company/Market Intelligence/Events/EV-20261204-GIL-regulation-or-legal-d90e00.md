@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-GIL-regulation-or-legal-d90e00
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: law-firm solicitation
 published: 2026-12-04T19:02:10+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded
 
-**EVENT:** Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded (regulation or legal)  
+**EVENT:** Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded (law-firm solicitation)  
 **Publication timestamp:** 2026-12-04 19:02 UTC (14:02 New York)  
 **Event timestamp:** 2026-12-04 19:02 UTC (14:02 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.prnewswire.com/news-releases/gildan-activewear-nyse-gil-class-action-hagens-berman-highlights-expanded-class-period-through-nov-4-and-dec-14-deadline-302957571.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('Lawsuit', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +1.13% (+0.5 standard deviations, GIL vs SPY)
+**Materiality:** LOW. event type: law-firm solicitation ('Securities Class Action', base LOW); source: licensed news wire (Benzinga); observed abnormal move +1.13% (+0.5 standard deviations, GIL vs SPY)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded. Classified **NO ACTION**: materiality LOW. The text's direction hint is negative (negative: enforcement or litigation).
 
 ## WHY IT MATTERS
 
-- **The company** (GIL): regulation or legal changes what investors expect from Gildan Activewear Inc.
+- **The company** (GIL): law-firm solicitation changes what investors expect from Gildan Activewear Inc.
 - **Peers and sector (Consumer Discretionary)** (XLY): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- Gildan Activewear Inc. (GIL): CIK 1061894, NYSE, sector Consumer Discretionary (SIC 2300 Apparel & Other Finishd Prods of  Fabrics & Similar Matl, approximate mapping)
+- [[Gildan Activewear Inc. (GIL)|Gildan Activewear Inc. (GIL)]]: CIK 1061894, NYSE, sector Consumer Discretionary (SIC 2300 Apparel & Other Finishd Prods of  Fabrics & Similar Matl, approximate mapping)
 - Instruments: GIL, XLY
 - Countries: —
 
@@ -58,29 +58,11 @@ Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded. Classif
 
 ## PRICE MOVEMENT SCENARIOS
 
-### GIL
-
-- **Current verified price:** 34.78 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -1.00% since the 2026-12-03 close; abnormal vs SPY +1.13%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 33.55 to 36.05 (+-3.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 32.09 to 37.69 (+-8.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 29.62 to 40.84 (+-16.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLY
-
-- **Current verified price:** 119.95 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 118.23 to 121.69 (+-1.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 116.15 to 123.88 (+-3.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 112.46 to 127.94 (+-6.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,9 @@ Securities Class Action Lawsuit Against Gildan Activewear Inc. Expanded. Classif
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> law-firm solicitation (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: direction_hint None -> negative (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Gildan Activewear Inc. (GIL)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Gildan Activewear Inc. (GIL)]]

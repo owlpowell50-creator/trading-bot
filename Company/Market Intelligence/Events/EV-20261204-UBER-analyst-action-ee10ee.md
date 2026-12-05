@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-UBER-analyst-action-ee10ee
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: analyst action
 published: 2026-12-04T19:02:21+00:00
 updated: 2026-12-05
@@ -23,14 +23,14 @@ tags:
 **Sources:** [Fiscal.Ai](https://www.moomoo.com/stock/UBER-US?chain_id=Name1K9-3FXPhg.1lh5os0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FCQQQ-US%22%7D)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: analyst action ('Initiates Coverage', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.08% (+0.0 standard deviations, UBER vs SPY); concerns a symbol the bots trade or hold: UBER
+**Materiality:** LOW. event type: analyst action ('Initiates Coverage', base LOW); source: licensed news wire (Benzinga); observed abnormal move +0.08% (+0.0 standard deviations, UBER vs SPY); concerns a symbol the bots trade or hold: UBER
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Evercore Initiates Coverage of Uber Technologies with Buy Rating. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Evercore Initiates Coverage of Uber Technologies with Buy Rating. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -39,7 +39,7 @@ Evercore Initiates Coverage of Uber Technologies with Buy Rating. Classified **I
 
 ## AFFECTED MARKETS
 
-- Uber Technologies, Inc (UBER): CIK 1543151, NYSE, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
+- [[Uber Technologies, Inc (UBER)|Uber Technologies, Inc (UBER)]]: CIK 1543151, NYSE, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
 - Instruments: UBER
 - Countries: —
 
@@ -58,19 +58,11 @@ Evercore Initiates Coverage of Uber Technologies with Buy Rating. Classified **I
 
 ## PRICE MOVEMENT SCENARIOS
 
-### UBER
-
-- **Current verified price:** 64.56 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -1.19% since the 2026-12-03 close; abnormal vs SPY +0.08%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 63.45 to 65.69 (+-1.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 62.10 to 67.12 (+-3.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 59.73 to 69.78 (+-7.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -106,5 +98,7 @@ Evercore Initiates Coverage of Uber Technologies with Buy Rating. Classified **I
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Uber Technologies, Inc (UBER)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Uber Technologies, Inc (UBER)]]

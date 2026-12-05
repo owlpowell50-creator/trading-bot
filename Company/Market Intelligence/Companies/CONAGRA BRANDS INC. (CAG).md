@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-CAG-results-c19fa7|Conagra Brands to Release Fiscal 2027 Second Quarter Earnings on January 6, 2027]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-CAG-results-c19fa7|Conagra Brands to Release Fiscal 2027 Second Quarter Earnings on January 6, 2027]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

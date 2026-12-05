@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

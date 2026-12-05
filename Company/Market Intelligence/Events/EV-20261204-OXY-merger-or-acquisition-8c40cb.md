@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-OXY-merger-or-acquisition-8c40cb
-materiality: HIGH
-classification: INSUFFICIENT EVIDENCE
-category: merger or acquisition
+materiality: LOW
+classification: NO ACTION
+category: material agreement
 published: 2026-12-04T21:21:29+00:00
 updated: 2026-12-05
 tickers:
@@ -17,20 +17,20 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 other events
 
-**EVENT:** OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 other events (merger or acquisition)  
+**EVENT:** OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 other events (material agreement)  
 **Publication timestamp:** 2026-12-04 21:21 UTC (16:21 New York)  
 **Event timestamp:** 2026-12-04 21:21 UTC (16:21 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
 **Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/797468/000095015726001314/0000950157-26-001314-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** HIGH. event type: merger or acquisition ('Definitive Agreement', base HIGH); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: material agreement ('Item 1.01', base LOW); disclosure ('Item 8.01', base LOW); source: official primary source (regulatory filing)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 other events. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 other events. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-04  AccNo:  0000950157-26-001314  Size:  418 KB
  Item 1.01: Entry into a Material Definitive Agreement
@@ -40,12 +40,12 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0000950157-26-001314  Size:
 
 ## WHY IT MATTERS
 
-- **The company** (OXY): merger or acquisition changes what investors expect from OCCIDENTAL PETROLEUM CORP /DE/
+- **The company** (OXY): material agreement changes what investors expect from OCCIDENTAL PETROLEUM CORP /DE/
 - **Peers and sector (Energy)** (XLE): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- OCCIDENTAL PETROLEUM CORP /DE/ (OXY): CIK 797468, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
+- [[OCCIDENTAL PETROLEUM CORP DE (OXY)|OCCIDENTAL PETROLEUM CORP /DE/ (OXY)]]: CIK 797468, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
 - Instruments: OXY, XLE
 - Countries: United States
 
@@ -58,35 +58,17 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0000950157-26-001314  Size:
 
 ## LONG-TERM IMPLICATIONS
 
-- **1-3 months:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
-- **3-6 months:** unknown until filed figures confirm the change
-- **6-12 months:** unknown: no source-backed fundamental model run
+- **1-3 months:** unknown
+- **3-6 months:** unknown
+- **6-12 months:** unknown
 
 ## PRICE MOVEMENT SCENARIOS
 
-### OXY
-
-- **Current verified price:** 54.56 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 53.44 to 55.70 (+-2.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 52.09 to 57.14 (+-4.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 49.74 to 59.85 (+-9.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLE
-
-- **Current verified price:** 62.91 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 61.92 to 63.92 (+-1.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 60.72 to 65.18 (+-3.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 58.60 to 67.54 (+-7.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -96,7 +78,7 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0000950157-26-001314  Size:
 
 ## LONG-TERM INVESTMENT IMPLICATIONS
 
-- **Financial effects:** check the next 10-Q: revenue, margins, free cash flow and guidance against this release
+- **Financial effects:** unknown
 - **Investment thesis effects:** the long-term bot's thesis is about momentum across asset classes (H-008): news does not change its month-end signal; it is recorded as context for the holdings it touches
 - **Company thesis:** INSUFFICIENT EVIDENCE: the bots hold no company-specific theses; long-term effects need filed figures
 - **Valuation considerations:** not modelled; would need filed figures (SEC) and an explicit valuation model
@@ -122,5 +104,8 @@ Official text (excerpt): Filed:  2026-12-04  AccNo:  0000950157-26-001314  Size:
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> HIGH (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category merger or acquisition -> material agreement (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality HIGH -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · OCCIDENTAL PETROLEUM CORP DE (OXY)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[OCCIDENTAL PETROLEUM CORP DE (OXY)]]

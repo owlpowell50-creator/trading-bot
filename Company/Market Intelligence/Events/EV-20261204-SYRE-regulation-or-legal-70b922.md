@@ -3,9 +3,9 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261204-SYRE-regulation-or-legal-70b922
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
-category: regulation or legal
+materiality: LOW
+classification: NO ACTION
+category: insider transaction
 published: 2026-12-04T14:32:05+00:00
 updated: 2026-12-05
 tickers:
@@ -17,29 +17,29 @@ tags:
 
 # MARKET INTELLIGENCE REPORT: Spyre Therapeutics Insider Sold Shares Worth $3,127,902
 
-**EVENT:** Spyre Therapeutics Insider Sold Shares Worth $3,127,902 (regulation or legal)  
+**EVENT:** Spyre Therapeutics Insider Sold Shares Worth $3,127,902 (insider transaction)  
 **Publication timestamp:** 2026-12-04 14:32 UTC (09:32 New York)  
 **Event timestamp:** 2026-12-04 14:32 UTC (09:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
 **Sources:** [Fiscal.Ai](https://www.moomoo.com/news/notice/1006673246/independent-directors-auditors-id-a-notification-form)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: regulation or legal ('regulat', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +1.88% (+0.5 standard deviations, SYRE vs SPY)
+**Materiality:** LOW. event type: insider transaction ('Insider Sold', base LOW); source: licensed news wire (Benzinga); observed abnormal move +1.88% (+0.5 standard deviations, SYRE vs SPY)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Spyre Therapeutics Insider Sold Shares Worth $3,127,902. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Spyre Therapeutics Insider Sold Shares Worth $3,127,902. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
-- **The company** (SYRE): regulation or legal changes what investors expect from Spyre Therapeutics, Inc.
+- **The company** (SYRE): insider transaction changes what investors expect from Spyre Therapeutics, Inc.
 - **Peers and sector (Health Care)** (XLV): peers can move on read-across from the same news
 
 ## AFFECTED MARKETS
 
-- Spyre Therapeutics, Inc. (SYRE): CIK 1636282, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Spyre Therapeutics, Inc. (SYRE)|Spyre Therapeutics, Inc. (SYRE)]]: CIK 1636282, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: SYRE, XLV
 - Countries: —
 
@@ -58,29 +58,11 @@ Spyre Therapeutics Insider Sold Shares Worth $3,127,902. Classified **INSUFFICIE
 
 ## PRICE MOVEMENT SCENARIOS
 
-### SYRE
-
-- **Current verified price:** 103.45 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** -0.14% since the 2026-12-03 close; abnormal vs SPY +1.88%
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 99.46 to 107.60 (+-3.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 94.74 to 112.96 (+-8.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 86.77 to 123.34 (+-17.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLV
-
-- **Current verified price:** 185.38 (close of 2026-12-04; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 183.13 to 187.65 (+-1.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 180.40 to 190.50 (+-2.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 175.55 to 195.76 (+-5.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Potential direction:** none
 - **Conditions required:** not applicable
 - **Entry considerations:** not applicable
@@ -116,5 +98,8 @@ Spyre Therapeutics Insider Sold Shares Worth $3,127,902. Classified **INSUFFICIE
 ## Revisions
 
 - 2026-12-05T14:14:11+00:00: materiality pending -> MEDIUM (analysis 2026-12-05T14:14:11+00:00)
+- 2026-12-05T14:42:03+00:00: category regulation or legal -> insider transaction (event-type rules 2026-12-05b (commentary, notices, deal updates and filings are typed before events))
+- 2026-12-05T14:42:03+00:00: materiality MEDIUM -> LOW (analysis 2026-12-05T14:42:03+00:00)
+- 2026-12-05T14:42:03+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: 00 - Daily Market Intelligence · Upcoming Catalysts · [[Forecast Evaluation]] · Spyre Therapeutics, Inc. (SYRE)
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Spyre Therapeutics, Inc. (SYRE)]]

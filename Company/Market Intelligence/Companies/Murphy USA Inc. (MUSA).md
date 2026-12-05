@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]] (MEDIUM, BEARISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

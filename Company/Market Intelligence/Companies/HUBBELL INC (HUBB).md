@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-HUBB-regulation-or-legal-eb10de|HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-HUBB-regulation-or-legal-eb10de|HUBBELL INC: 8-K Item 5.02 director or officer change; Item 7.01 Regulation FD disclosure]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

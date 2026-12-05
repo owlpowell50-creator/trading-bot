@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-ONEI-merger-or-acquisition-6f7e99|OneMeta Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation;]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-ONEI-merger-or-acquisition-6f7e99|OneMeta Inc.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation;]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

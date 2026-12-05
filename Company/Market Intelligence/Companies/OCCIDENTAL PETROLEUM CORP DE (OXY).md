@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-OXY-merger-or-acquisition-8c40cb|OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 oth]] (HIGH, INSUFFICIENT EVIDENCE)
+- 2026-12-04 [[EV-20261204-OXY-merger-or-acquisition-8c40cb|OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 oth]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
