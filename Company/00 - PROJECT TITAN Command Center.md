@@ -81,7 +81,7 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 436 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 428 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
@@ -110,12 +110,12 @@ tags:
 
 ## 8. Production readiness
 
-- ACTIVE 7, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, PROPOSED 1, UNIT TESTED 10 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (titan.readiness: relevant integrations tested (job titan.yml: NOT CONFIGURED (no run in the last 100 on main)); integration test /tmp/tmp4nwdbs02/test_titan_rel)
+- ACTIVE 5, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, PROPOSED 1, UNIT TESTED 12 (see [[00 - Financial Brain Production Readiness]])
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (titan.readiness: relevant integrations tested (job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0); integration test /tmp/tmpgfqm_)
 
 ## 9. Financial knowledge graph
 
-- 563 notes in the repo, 293 substantive (300+ words), 627 broken links, 178 orphans
+- 557 notes in the repo, 287 substantive (300+ words), 621 broken links, 171 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
