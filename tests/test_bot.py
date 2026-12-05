@@ -696,6 +696,17 @@ class NextSteps(unittest.TestCase):
         self.assertFalse(res["Day trader's close job saved today's report (state/daytrade_live.json)"])
         self.assertEqual(HB.main(["x", "2026-12-05"]), 0)                            # Saturday: nothing expected
 
+    def test_heartbeat_new_york_dates_and_not_itself(self):
+        from tools import heartbeat as HB
+        runs = [{"name": "Heartbeat", "conclusion": "failure", "createdAt": "2026-12-04T01:24:08Z"},       # itself: ignored
+                {"name": "Checks", "conclusion": "failure", "createdAt": "2026-12-04T02:00:00Z"},          # 3 Dec in New York
+                {"name": "Day trader", "conclusion": "failure", "createdAt": "2026-12-04T15:00:00Z"},
+                {"name": "Day trader", "conclusion": "success", "createdAt": "2026-12-04T16:00:00Z"},     # recovered
+                {"name": "Research desk", "conclusion": "failure", "createdAt": "2026-12-05T00:30:00Z"},  # 4 Dec 19:30 New York
+                {"name": "News", "conclusion": None, "createdAt": "2026-12-04T20:00:00Z"}]               # still running
+        self.assertEqual(HB.failed_runs(runs, "2026-12-04"), (["Research desk"], ["Day trader"]))
+        self.assertEqual(HB.failed_runs(runs, "2026-12-03"), (["Checks"], []))
+
 
 if __name__ == "__main__":
     unittest.main()
