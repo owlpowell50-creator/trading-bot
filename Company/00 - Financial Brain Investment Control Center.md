@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-05 16:37 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-05 16:38 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 2.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -23,11 +23,11 @@ tags:
 
 - **day-trader**: mode `no-trade`, active none, shadow ['orb-pair@v1', 'skill-pack@v1'] (since 2026-12-04T21:31)
 - **long-term**: mode `cash`, active none, shadow ['core@v1'] (since 2026-12-04T21:31)
-- **long-term account**: NAV 92,102.18 at the broker, 97,849.05 counting the distribution Alpaca paper never credits; reconciled (2026-12-05T16:27 UTC)
+- **long-term account**: NAV 92,102.18 at the broker, 97,849.05 counting the distribution Alpaca paper never credits; reconciled (2026-12-05T16:38 UTC)
   - PDBC: 1,280.76 shares, average cost 18.31, 17% of NAV
   - SGOV: 386.38 shares, average cost 100.42, 40% of NAV
   - VNQ: 366.01 shares, average cost 94.74, 36% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-05T16:27 UTC)
+- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-05T16:38 UTC)
 
 ## Readiness for a genuine forward test
 
@@ -70,7 +70,7 @@ tags:
 - **Prediction calibration**: Brier 0.539 vs climatology 0.553 (better than always forecasting the base rates)
 - **Benchmark comparison**: long-term paper account since 12 Nov 2026: -7,897.82 broker view, -2,150.95 with the uncredited PDBC distribution (on 100,000); SPY comparison needs SPY's level at the same time (the daily run records it in state/trial.json)
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-05T16:27:52Z
+- **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-05T16:38:47Z
 - **System uptime**: 18/25 workflows healthy at 2026-12-05T15:18:09+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
