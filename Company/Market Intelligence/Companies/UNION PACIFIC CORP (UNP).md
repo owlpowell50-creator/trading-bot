@@ -1,0 +1,31 @@
+---
+type: company-identity
+categories:
+  - "[[Companies]]"
+ticker: UNP
+cik: 100885
+exchange: NYSE
+sic: 4011
+sector: Industrials
+tags:
+  - market-intelligence
+  - financial-brain-43
+---
+
+# UNION PACIFIC CORP (UNP)
+
+| | |
+|---|---|
+| Legal name (SEC) | UNION PACIFIC CORP |
+| Ticker | UNP |
+| SEC CIK | 100885 |
+| Exchange | NYSE |
+| Industry (SIC) | 4011 Railroads, Line-Haul Operating |
+| Sector (approximate, from SIC) | Industrials |
+| Filings | [EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000100885) |
+
+## Market intelligence events
+
+- 2026-12-05 [[EV-20261205-UNP-merger-or-acquisition-e7ecd9|Union Pacific and BNSF Propose Extended Regulatory Review Schedule]] (LOW, NO ACTION)
+
+Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

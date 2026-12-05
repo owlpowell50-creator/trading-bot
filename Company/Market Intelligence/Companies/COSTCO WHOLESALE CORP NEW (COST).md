@@ -1,0 +1,31 @@
+---
+type: company-identity
+categories:
+  - "[[Companies]]"
+ticker: COST
+cik: 909832
+exchange: Nasdaq
+sic: 5331
+sector: Consumer Discretionary
+tags:
+  - market-intelligence
+  - financial-brain-43
+---
+
+# COSTCO WHOLESALE CORP /NEW (COST)
+
+| | |
+|---|---|
+| Legal name (SEC) | COSTCO WHOLESALE CORP /NEW |
+| Ticker | COST |
+| SEC CIK | 909832 |
+| Exchange | Nasdaq |
+| Industry (SIC) | 5331 Retail-Variety Stores |
+| Sector (approximate, from SIC) | Consumer Discretionary |
+| Filings | [EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000909832) |
+
+## Market intelligence events
+
+- 2026-12-04 [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (LOW, NO ACTION)
+
+Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

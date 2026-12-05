@@ -29,6 +29,34 @@ def _j(p):
         return {}
 
 
+NY = ZoneInfo("America/New_York")
+SELF = "Heartbeat"
+
+
+def failed_runs(runs: list, day: str) -> tuple[list, list]:
+    """(failed, recovered): workflows whose latest run on the New York date `day` failed, and those that failed that day
+    but succeeded on a later run. GitHub gives UTC times and the evening heartbeat often starts after midnight UTC, so
+    each run's time is converted to a New York date first. The heartbeat's own runs are left out: counting them made
+    one failure fail every later heartbeat (2-5 Dec 2026)."""
+    last, bad = {}, set()
+    for x in runs:
+        name, ts = x.get("name"), x.get("createdAt") or ""
+        if not name or name == SELF or not ts:
+            continue
+        try:
+            d = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(NY).date().isoformat()
+        except ValueError:
+            continue
+        if d != day or x.get("conclusion") not in ("success", "failure"):
+            continue
+        if x["conclusion"] == "failure":
+            bad.add(name)
+        if name not in last or ts > last[name]["createdAt"]:
+            last[name] = x
+    failed = sorted(n for n, x in last.items() if x["conclusion"] == "failure")
+    return failed, sorted(bad - set(failed))
+
+
 def checks(day: str) -> list:
     out = []
     runs = {r.get("date") for r in _j("state/runs.json").get("runs", [])}
@@ -39,9 +67,10 @@ def checks(day: str) -> list:
     out.append(("Research desk wrote today's note", (ROOT / "Research Desk" / f"Desk Note {day}.md").exists()))
     out.append(("Kill switch not tripped (state/halt.json)", not _j("state/halt.json").get("halted")))
     try:
-        r = subprocess.run(["gh", "run", "list", "--limit", "60", "--json", "name,conclusion,createdAt,event"], capture_output=True, text=True, timeout=60)
-        failed = sorted({x["name"] for x in json.loads(r.stdout or "[]") if x.get("createdAt", "")[:10] == day and x.get("conclusion") == "failure"})
-        out.append(("No workflow run failed today" + (f" (failed: {', '.join(failed)})" if failed else ""), not failed))
+        r = subprocess.run(["gh", "run", "list", "--limit", "100", "--json", "name,conclusion,createdAt,event"], capture_output=True, text=True, timeout=60)
+        failed, recovered = failed_runs(json.loads(r.stdout or "[]"), day)
+        out.append(("No workflow's latest run failed today (New York date)" + (f" (failed: {', '.join(failed)})" if failed else "")
+                    + (f"; failed earlier but a later run succeeded: {', '.join(recovered)}" if recovered else ""), not failed))
     except Exception as e:  # noqa: BLE001
         out.append((f"Workflow runs could not be listed ({e})", True))
     return out

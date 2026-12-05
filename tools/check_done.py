@@ -9,6 +9,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py vault-kit      categories, templates and bases of the Obsidian kit parse and fit together
     python tools/check_done.py evolution      the survival ecosystem: simulated only, numbers add up, notes link up
     python tools/check_done.py learning       the learning journal: chains intact, no trading code, approval gates, notes
+    python tools/check_done.py news           the market intelligence agent: research only, sourced, nothing licensed kept
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -512,6 +513,47 @@ def check_technical(r: Report):
     r.ok(not leaked, "No demonstration note in Company/Technical" + (f" (found: {', '.join(leaked[:3])})" if leaked else ""))
 
 
+def check_news(r: Report):
+    """Financial Brain 43.0 (bot/news): research only, every event sourced, no licensed text kept, memory intact."""
+    r.head("news")
+    npath = ROOT / "bot" / "news"
+    if not npath.exists():
+        r.warn("bot/news not present"); return
+    code = "\n".join(f.read_text() for f in npath.glob("*.py"))
+    banned = [w for w in ('"POST"', "/v2/orders", "submit_order", "live_trading_confirmed", "halt.json", "off_switch",
+                          "strategy_config") if w in code]
+    r.ok(not banned, "Research only: no order, kill-switch, off-switch or strategy code in bot/news" + (f" (found: {', '.join(banned)})" if banned else ""))
+    evp = ROOT / "state" / "news" / "events.json"
+    ev = json.loads(evp.read_text()).get("events", {}) if evp.exists() else {}
+    leaked = [k for k, e in ev.items() if e.get("summary") and not set(e.get("source_types") or []) & {"fed", "sec"}]
+    r.ok(not leaked, f"{len(ev)} stored events; licensed wire text is not kept (summaries only from official sources)"
+         + (f" (found: {', '.join(leaked[:3])})" if leaked else ""))
+    bare = [k for k, e in ev.items() if not e.get("articles") or not all(a.get("published_at") and a.get("url") for a in e["articles"])]
+    r.ok(not bare, "Every event keeps its articles with a publication time and a link" + (f" ({', '.join(bare[:3])})" if bare else ""))
+    from bot.news import classify as K
+    old = [k for k, e in ev.items() if e.get("rules") != K.RULES]
+    if old:
+        r.warn(f"{len(old)} stored events were typed under older event-type rules: the next run re-types them "
+               f"(python -m bot.news retype, rules {K.RULES})")
+    else:
+        r.ok(True, f"Every stored event is typed under the current event-type rules ({K.RULES})")
+    nob = [k for k, e in ev.items() if e.get("materiality") in ("HIGH", "MEDIUM") and not e.get("materiality_basis")]
+    r.ok(not nob, "Every HIGH or MEDIUM event states the basis of its materiality" + (f" ({', '.join(nob[:3])})" if nob else ""))
+    nq = [k for k, e in ev.items() if ((e.get("analysis") or {}).get("trading") or {}).get("qualification")
+          and "NOT QUALIFIED" not in e["analysis"]["trading"]["qualification"]]
+    r.ok(not nq, "Every trading implication is marked NOT QUALIFIED (research only)" + (f" ({', '.join(nq[:3])})" if nq else ""))
+    from bot.learn.core import Log
+    lg = Log(ROOT / "state" / "news" / "assessments.jsonl")
+    if lg.path.exists():
+        ok, probs = lg.verify()
+        r.ok(ok, f"assessments.jsonl: {len(lg.load())} records, hash chain intact (published scenarios are never rewritten)"
+             + (f" ({probs[0]})" if probs else ""))
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_43.json"
+    r.ok(cp.exists() and json.loads(cp.read_text()).get("version") == "43.0", "Checkpoint 43 exists")
+    r.ok((ROOT / "Company" / "00 - Daily Market Intelligence.md").exists(), "The daily dashboard note exists",
+         "run: python -m bot.news brief")
+
+
 CODE_DIRS = ["bot", "tools", "tests", "evolution", "run.py"]
 
 
@@ -541,7 +583,8 @@ def check_tests(r: Report):
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
-          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "opportunity": check_opportunity, "technical": check_technical,
+          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
+          "opportunity": check_opportunity, "technical": check_technical,
           "tests": check_tests}
 
 
