@@ -144,8 +144,9 @@ def simulate_trade(side: str, qty: float, decided_at: str, stop: float, target: 
     for b in hb:
         f = sim.on_bar("S", {**b, "end": (ts(b["t"]) + timedelta(minutes=5)).isoformat()})
         if f:
-            entry = f
+            entry = entry or f[0]
             if o["state"] == "FILLED":
+                last_fill = f[-1]
                 break
     if not entry:
         return {"filled": False, "why": "no bar after the decision to fill the entry"}
@@ -154,7 +155,7 @@ def simulate_trade(side: str, qty: float, decided_at: str, stop: float, target: 
     pos_side = "long" if side == "buy" else "short"
     exit_px, why, amb = None, "flatten", False
     c = {**X.DEFAULT_COSTS, **(costs or {})}
-    start = ts(entry["at"])
+    start = ts(o["fills"][-1]["at"])
     for b in hb:
         if ts(b["t"]) <= start:
             continue
@@ -174,7 +175,7 @@ def simulate_trade(side: str, qty: float, decided_at: str, stop: float, target: 
     fee = 0.0
     if level >= 2:
         sell_px = exit_px if exit_side == "sell" else avg_in
-        fee = sell_px * qty_f * c["sec_fee_rate"] + min(qty_f * c["taf_per_share"], c["taf_cap"]) + entry["fee"]
+        fee = sell_px * qty_f * c["sec_fee_rate"] + min(qty_f * c["taf_per_share"], c["taf_cap"]) + sum(x["fee"] for x in o["fills"])
     pnl = sgn * (exit_px - avg_in) * qty_f - fee
     return {"filled": True, "entry": avg_in, "entry_at": entry["at"], "exit": exit_px, "exit_why": why, "ambiguous": amb,
             "qty": qty_f, "fees": fee, "pnl": pnl, "level": level}

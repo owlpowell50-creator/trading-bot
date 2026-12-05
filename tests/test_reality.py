@@ -735,6 +735,78 @@ class Test19UnauthorizedActivationBlocked(unittest.TestCase):
         self.assertEqual(AP.journal(j)[0]["owner_words"], "Do not place real-money orders.")
 
 
+# ---------------------------------------------------------------------------------------------- 60 replay
+from bot.reality import replay as RP
+
+
+def _day(base):
+    # SYNTHETIC 5-minute bars for 2 Mar 2026: the 09:30-09:45 range is base-1 .. base+1.5, the 09:45 bar closes at
+    # base-2 (a break DOWN), then a steady fall of 0.30 a bar
+    from datetime import datetime as DT, timedelta as TD, timezone as TZ
+    t0 = DT(2026, 3, 2, 14, 30, tzinfo=TZ.utc)
+    mv = [(base, base + 1, base - 1, base + 0.5), (base + 0.5, base + 1.5, base - 0.5, base), (base, base + 0.8, base - 0.8, base - 0.4),
+          (base - 0.4, base - 0.2, base - 3, base - 2)] + [(base - 2 - 0.3 * i, base - 1.8 - 0.3 * i, base - 3 - 0.3 * i, base - 2.3 - 0.3 * i) for i in range(70)]
+    return [{"t": (t0 + TD(minutes=5 * i)).isoformat().replace("+00:00", "Z"), "o": o, "h": h, "l": l, "c": c, "v": 1_000_000}
+            for i, (o, h, l, c) in enumerate(mv)]
+
+
+DEC_AT = "2026-03-02T14:50:00Z"          # the 09:45-09:50 bar has just closed
+
+
+class Test17ReplayExcludesFutureData(unittest.TestCase):
+    def test_future_bars_cannot_change_the_replayed_decision(self):
+        spy, qqq = _day(500), _day(400)
+        a = RP.replay_orb_pair("SPY", {"SPY": spy, "QQQ": qqq}, DEC_AT, {"SPY": 510.0, "QQQ": 410.0})
+        self.assertEqual((a["result"]["side"], a["result"]["stop"], a["result"]["target"]), ("sell", 501.5, 490.5))
+        self.assertTrue(a["leak_check"]["ok"])
+        self.assertEqual(a["last_bar_used"], "2026-03-02T14:45:00Z")
+        crazy = [dict(b, h=b["h"] + 50, c=b["c"] + 40) if b["t"] > DEC_AT else b for b in spy]       # rewrite the future
+        b = RP.replay_orb_pair("SPY", {"SPY": crazy, "QQQ": qqq}, DEC_AT, {"SPY": 510.0, "QQQ": 410.0})
+        self.assertEqual(a["result"], b["result"])
+
+    def test_before_the_signal_bar_closed_there_is_no_decision(self):
+        r = RP.replay_orb_pair("SPY", {"SPY": _day(500), "QQQ": _day(400)}, "2026-03-02T14:49:00Z", {"SPY": 510.0, "QQQ": 410.0})
+        self.assertIsNone(r["result"])
+
+    def test_realistic_execution_is_worse_than_idealized(self):
+        # short 100 at the 09:45 close (498.00) in the idealized fill; the simulator fills at the next open less
+        # 2 bp and impact, and the target 490.50 is a limit (no slippage): 737.18 against 750.00 idealized
+        spy = _day(500)
+        real = RP.simulate_trade("sell", 100, DEC_AT, 501.5, 490.5, spy)
+        ideal = RP.idealized_trade("sell", 100, 498.0, 501.5, 490.5, [b for b in spy if b["t"] >= DEC_AT])
+        self.assertAlmostEqual(ideal["pnl"], 750.0)
+        self.assertAlmostEqual(real["entry"], 498.0 - 498.0 * 2e-4 - 498.0 * 0.1 * ((498.2 - 497.0) / 498.0 / 2) * 1e-2, places=6)
+        self.assertLess(real["pnl"], ideal["pnl"])
+        self.assertEqual(real["exit_why"], "target")
+
+
+class Test18CounterfactualsPreserveOriginals(unittest.TestCase):
+    def test_original_decision_untouched_and_new_records_refer_to_it(self):
+        import copy
+        import hashlib
+        dec = {"id": "DT-TEST-1", "decision_ts": DEC_AT, "side": "SHORT", "qty": 100, "version": "orb-pair@v1",
+               "instrument": {"ticker": "SPY"}, "planned": {"stop": 501.5, "target": 490.5, "risk_usd": 350.0}, "strategy": "orb-pair"}
+        before = copy.deepcopy(dec)
+        base = RP.simulate_trade("sell", 100, DEC_AT, 501.5, 490.5, _day(500))
+        cal = {"events": [{"at": "2026-03-02T19:00:00Z", "name": "FOMC statement", "kind": "central bank decision"}]}
+        cf = RP.counterfactuals(dec, base, _day(500), cal, {"result": {"side": "sell"}})
+        self.assertEqual(dec, before)
+        self.assertEqual(set(cf), set(RP.COUNTERFACTUALS))
+        self.assertTrue(cf["CF4 catalyst restriction"]["skipped"])                     # an FOMC day
+        self.assertAlmostEqual(cf["CF1 half size"]["pnl"], base["pnl"] / 2)
+        self.assertEqual(cf["CF2 stay in cash"]["pnl"], 0.0)
+        d = _tmp()
+        journal = d / "journal.jsonl"
+        journal.write_text(json.dumps({"id": "DT-TEST-1", "kind": "decision", "data": before}) + "\n")
+        h0 = hashlib.sha256(journal.read_bytes()).hexdigest()
+        n = RP.record({"rows": [{"decision": "DT-TEST-1", "counterfactuals": cf, "replay": {}, "same_decision": {"same": True}}]}, d / "replays.jsonl")
+        self.assertEqual(n, 1)
+        self.assertEqual(hashlib.sha256(journal.read_bytes()).hexdigest(), h0)
+        from bot.learn.core import Log
+        self.assertEqual(Log(d / "replays.jsonl").load()[0]["ref"], "DT-TEST-1")
+        self.assertEqual(RP.record({"rows": [{"decision": "DT-TEST-1", "counterfactuals": cf}]}, d / "replays.jsonl"), 0)   # re-run: nothing new
+
+
 class TestNoAccountNumbersStored(unittest.TestCase):
     def test_broker_text_is_scrubbed_before_it_is_stored(self):
         from bot.reality import brokers as BR
