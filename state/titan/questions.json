@@ -3,17 +3,20 @@
   {
    "n": 1,
    "question": "Which companies have improving fundamentals but elevated valuation risk?",
-   "answer": "Cannot be answered here: the valuation snapshot (state/titan/valuation.json) is built in GitHub, where the SEC warehouse and Alpaca prices are; it has not run yet",
-   "status": "INSUFFICIENT EVIDENCE",
+   "answer": "76 of 500 S&P 500 companies (price as of 2026-12-04) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of their sector (or P/E above 40): IP (Materials, P/E None, revenue +49%, quality 0.714); LITE (Information Technology, P/E None, revenue +83%, quality 0.857); BE (Industrials, P/E None, revenue +37%, quality 0.714); CRWD (Information Technology, P/E None, revenue +22%, quality 0.714); HAS (Consumer Discretionary, P/E None, revenue +13%, quality 0.714); AXON (Industrials, P/E 243.14, revenue +33%, quality 0.714); CEG (Utilities, P/E 33.52, revenue +8%, quality 1.0); CSGP (Real Estate, P/E 1671.5, revenue +19%, quality 0.714); PWR (Industrials, P/E 96.3, revenue +20%, quality 1.0); HPE (Information Technology, P/E None, revenue +14%, quality 0.714); PANW (Information Technology, P/E 1166.52, revenue +24%, quality 0.714); MA (Financials, P/E 40.44, revenue +16%, quality 1.0). Elevated valuation is a risk, not a forecast.",
+   "status": "ANSWERED WITH LIMITATIONS",
    "tools": [
-    "tools/titan/data.py (GitHub)"
+    "tools/titan/data.py valuation",
+    "bot/opportunity/fundamentals.py"
    ],
    "sources": [
-    "F-004"
+    "state/titan/valuation.json",
+    "SEC 10-K (sec-data warehouse)",
+    "Alpaca SIP closes"
    ],
-   "uncertainty": "a correct answer here is a refusal",
+   "uncertainty": "latest annual 10-K values: right for today's snapshot, never for a past date (F-004); shares implied from net income / diluted EPS (not split-checked); financial companies (SIC 6000-6799) have no quality score",
    "before_titan": "partly: FB46 CIO scores fundamentals for one ticker, no valuation model",
-   "hash": "16510f56b2"
+   "hash": "927364965d"
   },
   {
    "n": 2,
@@ -69,7 +72,7 @@
   {
    "n": 5,
    "question": "How does a semiconductor demand shock propagate across related industries?",
-   "answer": "15 S&P 500 semiconductor companies directly; documented links to TSM (SUPPLIES_TO), Samsung Electronics (SUPPLIES_TO), SK Hynix (SUPPLIES_TO), FN (SUPPLIES_TO), AAPL (CUSTOMER_OF), AAPL (CUSTOMER_OF), ASML (SUPPLIES_TO), NVDA (COMPETES_WITH); two hops: ASML -> TSM -> NVDA; statistically co-moving sectors beyond the market: Information Technology (+0.40), Health Care (-0.15), Consumer Staples (-0.25)",
+   "answer": "15 S&P 500 semiconductor companies directly; documented links to TSM (SUPPLIES_TO), Samsung Electronics (SUPPLIES_TO), SK Hynix (SUPPLIES_TO), FN (SUPPLIES_TO), AAPL (CUSTOMER_OF), AAPL (CUSTOMER_OF), ASML (SUPPLIES_TO), NVDA (COMPETES_WITH); two hops: ASML -> TSM -> NVDA; statistically co-moving sectors beyond the market: Information Technology (+0.40), Health Care (-0.15), Consumer Staples (-0.25); observed 2026-10-06 to 2026-12-04: TSM -25.7%, FN -33.9%, AAPL +3.8%, ASML -27.8%, NVDA -41.9% vs SPY -6.6%",
    "status": "ANSWERED WITH LIMITATIONS",
    "tools": [
     "tools/titan/network.py trace"
@@ -80,7 +83,7 @@
    ],
    "uncertainty": "links show exposure, not causation; materiality known for 3 links only",
    "before_titan": "no",
-   "hash": "a8c5891aa7"
+   "hash": "32e391be7a"
   },
   {
    "n": 6,
@@ -173,7 +176,7 @@
  "before_after": {
   "questions_answerable_with_evidence": {
    "before": "2 fully, 3 partly (of 10)",
-   "after": "8 answered, 2 correctly refused as INSUFFICIENT EVIDENCE"
+   "after": "9 answered, 1 correctly refused as INSUFFICIENT EVIDENCE"
   },
   "contradiction_detection": {
    "before": "no tool compared a thesis with other agents' records",
@@ -197,7 +200,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "7 workflow runs with identical stage verdicts: True; 7 review rounds with identical statuses: True"
+   "after": "8 workflow runs with identical stage verdicts: False; 8 review rounds with identical statuses: True"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",

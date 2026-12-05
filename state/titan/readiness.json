@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T17:43:46Z",
+ "generated": "2026-12-05T18:18:26Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -37,10 +37,7 @@
     "detail": "Alpaca data reachable from GitHub (2026-12-04); both bots on no-trade / cash policy",
     "evidence": "news probe"
    },
-   "outputs": {
-    "state/runs.json": "2026-12-04T16:06:23Z",
-    "state/alpaca_snapshot.json": "2026-12-04T16:06:23Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -76,7 +73,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 1.07 days old; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
     },
     {
      "n": 7,
@@ -146,9 +143,7 @@
     "detail": "ledger -1,700.87 vs broker -1,700.87 USD (gap -0.00) for trades to 2026-12-04; account change not explained by fills -17.77",
     "evidence": "state/daytrade_reconcile.json"
    },
-   "outputs": {
-    "state/daytrade_live.json": "2026-12-05T14:23:10+01:00"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -184,7 +179,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daytrade.yml: HEALTHY (2026-12-04T21:36 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.18 days old"
+     "detail": "job daytrade.yml: HEALTHY (2026-12-04T21:36 workflow_dispatch success); FB46 check HEALTHY"
     },
     {
      "n": 7,
@@ -335,9 +330,7 @@
     "detail": "5 hash-chained files verified intact",
     "evidence": "python -m bot.learn verify"
    },
-   "outputs": {
-    "state/learn/journal.jsonl": "2026-12-05T14:23:10+01:00"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -373,7 +366,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 0.18 days old"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY"
     },
     {
      "n": 7,
@@ -417,9 +410,7 @@
     "detail": "pre-registered competition record 2026-12-04T18:19:37Z",
     "evidence": "state/fb40_*.json"
    },
-   "outputs": {
-    "state/fb40_daytrade.json": "2026-12-04T22:34:41+01:00"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -455,7 +446,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "FB46 check HEALTHY; outputs newest 0.84 days old"
+     "detail": "FB46 check HEALTHY"
     },
     {
      "n": 7,
@@ -489,8 +480,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (setups recorded, never orders)",
-   "status": "ACTIVE",
-   "why": "all release requirements met for scope: research (setups recorded, never orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_opportunity.py": {
      "ran": 40,
@@ -507,9 +498,7 @@
     "next_run_utc": "2026-12-07 12:40"
    },
    "health": null,
-   "outputs": {
-    "state/learn/opportunities.jsonl": "2026-12-05T14:05:04Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -544,8 +533,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job opportunity.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.15 days old; written by a workflow run (state/learn/opportunities.jsonl)"
+     "result": "FAIL",
+     "detail": "job opportunity.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/learn/opportunities.jsonl)"
     },
     {
      "n": 7,
@@ -602,9 +591,7 @@
     "detail": "ran on the long-term paper snapshot: vol 9.1%, review 0 failed / 1 warnings",
     "evidence": "tools/risk42"
    },
-   "outputs": {
-    "state/risk42.json": "2026-12-05T15:48:07+01:00"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -640,7 +627,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job risk42_data.yml: NOT CONFIGURED (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.12 days old"
+     "detail": "job risk42_data.yml: NOT CONFIGURED (no run in the last 100 on main); FB46 check HEALTHY"
     },
     {
      "n": 7,
@@ -697,10 +684,7 @@
     "detail": "source probe 2026-12-05T15:15; failing sources: none",
     "evidence": "state/news/status.json"
    },
-   "outputs": {
-    "state/news/events.json": "2026-12-05T15:19:41Z",
-    "state/news/catalysts.json": "2026-12-05T15:15:45Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -736,7 +720,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job news.yml: HEALTHY (2026-12-05T15:19 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.1 days old; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
+     "detail": "job news.yml: HEALTHY (2026-12-05T15:19 workflow_dispatch success); FB46 check HEALTHY; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
     },
     {
      "n": 7,
@@ -788,9 +772,7 @@
     "detail": "read 21 round trips and linked 21 to decisions",
     "evidence": "tools/trade_review"
    },
-   "outputs": {
-    "state/trade_review.json": "2026-12-05T15:17:53+01:00"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -826,7 +808,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "FB46 check HEALTHY; outputs newest 0.14 days old"
+     "detail": "FB46 check HEALTHY"
     },
     {
      "n": 7,
@@ -860,8 +842,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (signals recorded, never orders)",
-   "status": "ACTIVE",
-   "why": "all release requirements met for scope: research (signals recorded, never orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_technical.py": {
      "ran": 37,
@@ -878,9 +860,7 @@
     "next_run_utc": "2026-12-07 21:10"
    },
    "health": null,
-   "outputs": {
-    "state/learn/technical_signals.jsonl": "2026-12-05T14:55:13Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -915,8 +895,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.12 days old; written by a workflow run (state/learn/technical_signals.jsonl)"
+     "result": "FAIL",
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/learn/technical_signals.jsonl)"
     },
     {
      "n": 7,
@@ -968,9 +948,7 @@
     "next_run_utc": "manual / on push"
    },
    "health": null,
-   "outputs": {
-    "state/fb46/cio_decisions.jsonl": "2026-12-05T14:48:38Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1006,7 +984,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "FAIL",
-     "detail": "job fb46_cio.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.12 days old"
+     "detail": "job fb46_cio.yml: NOT CONFIGURED (no run in the last 100 on main)"
     },
     {
      "n": 7,
@@ -1153,9 +1131,7 @@
     "next_run_utc": "2026-12-05 22:13"
    },
    "health": null,
-   "outputs": {
-    "state/fb46/daily_health.json": "2026-12-05T15:18:09Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1191,7 +1167,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job fb46_health.yml: HEALTHY (2026-12-05T15:17 workflow_dispatch success); outputs newest 0.1 days old; written by a workflow run (state/fb46/daily_health.json)"
+     "detail": "job fb46_health.yml: HEALTHY (2026-12-05T15:17 workflow_dispatch success); written by a workflow run (state/fb46/daily_health.json)"
     },
     {
      "n": 7,
@@ -1243,9 +1219,7 @@
     "next_run_utc": "2027-01-02 06:17"
    },
    "health": null,
-   "outputs": {
-    "state/evolution.json": "2026-12-03T12:29:37+01:00"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1281,7 +1255,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job evolution_data.yml: HEALTHY (2026-12-02T16:47 workflow_dispatch success); outputs newest 2.26 days old; written by a workflow run (state/evolution.json)"
+     "detail": "job evolution_data.yml: HEALTHY (2026-12-02T16:47 workflow_dispatch success); written by a workflow run (state/evolution.json)"
     },
     {
      "n": 7,
@@ -1333,9 +1307,7 @@
     "next_run_utc": "2026-12-06 23:40"
    },
    "health": null,
-   "outputs": {
-    "state/daytrade_kernels.json": "2026-12-03T11:12:57Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1371,7 +1343,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daytrade_kernels.yml: HEALTHY (2026-12-03T10:22 workflow_dispatch success); outputs newest 2.27 days old; written by a workflow run (state/daytrade_kernels.json)"
+     "detail": "job daytrade_kernels.yml: HEALTHY (2026-12-03T10:22 workflow_dispatch success); written by a workflow run (state/daytrade_kernels.json)"
     },
     {
      "n": 7,
@@ -1409,7 +1381,7 @@
    "why": "unmet: numerical outputs verified; relevant integrations tested; failure modes documented; required approval recorded",
    "tests": {
     "tests/test_reality.py": {
-     "ran": 76,
+     "ran": 78,
      "failures": 0,
      "errors": 0,
      "skipped": 0,
@@ -1430,7 +1402,7 @@
      "n": 2,
      "requirement": "independent tests pass",
      "result": "PASS",
-     "detail": "tests/test_reality.py: 76 ran, 0 failed, 0 errors"
+     "detail": "tests/test_reality.py: 78 ran, 0 failed, 0 errors"
     },
     {
      "n": 3,
@@ -1503,9 +1475,7 @@
     "detail": "30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fun); stale: ^DJI, ^GSPC, ^IXIC",
     "evidence": "tools/fb46/dataq.py"
    },
-   "outputs": {
-    "data/history.csv": "2026-12-04T16:06:23Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1541,7 +1511,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; outputs newest 1.07 days old; written by a workflow run (data/history.csv)"
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; written by a workflow run (data/history.csv)"
     },
     {
      "n": 7,
@@ -1590,9 +1560,7 @@
     "detail": "generated 2026-12-04T23:34 (0.8 days ago), errors none",
     "evidence": "state/macro.json"
    },
-   "outputs": {
-    "state/macro.json": "2026-12-04T23:34:01Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1628,7 +1596,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; outputs newest 0.76 days old; written by a workflow run (state/macro.json)"
+     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; written by a workflow run (state/macro.json)"
     },
     {
      "n": 7,
@@ -1762,9 +1730,7 @@
     "detail": "Alpaca data reachable from GitHub (2026-12-04); both bots on no-trade / cash policy",
     "evidence": "news probe"
    },
-   "outputs": {
-    "state/technical/latest.json": "2026-12-05T15:00:02Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1800,7 +1766,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.11 days old; written by a workflow run (state/technical/latest.json)"
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); FB46 check HEALTHY; written by a workflow run (state/technical/latest.json)"
     },
     {
      "n": 7,
@@ -1834,8 +1800,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -1847,14 +1813,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1889,8 +1853,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1924,8 +1888,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -1937,14 +1901,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -1979,8 +1941,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2014,8 +1976,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2027,14 +1989,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2069,8 +2029,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2104,8 +2064,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2117,14 +2077,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2159,8 +2117,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2194,8 +2152,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2207,14 +2165,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2249,8 +2205,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2284,8 +2240,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2297,14 +2253,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2339,8 +2293,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2374,8 +2328,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2387,14 +2341,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2429,8 +2381,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2464,8 +2416,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2477,14 +2429,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2519,8 +2469,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2554,8 +2504,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "INTEGRATION TESTED",
-   "why": "all ten requirements met, but the code is not on main yet: release (merge) pending",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
    "tests": {
     "tests/test_titan.py": {
      "ran": 36,
@@ -2567,14 +2517,12 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "NOT CONFIGURED",
+    "status": "UNKNOWN",
     "last_run": "no run in the last 100 on main",
-    "next_run_utc": "manual / on push"
+    "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
-   "outputs": {
-    "state/titan/readiness.json": "2026-12-05T16:17:41Z"
-   },
+   "outputs": {},
    "requirements": [
     {
      "n": 1,
@@ -2609,8 +2557,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "PASS",
-     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.06 days old; written by a workflow run (state/titan/readiness.json)"
+     "result": "FAIL",
+     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2754,14 +2702,14 @@
   }
  ],
  "counts": {
-  "INTEGRATION TESTED": 13,
+  "INTEGRATION TESTED": 4,
   "PRODUCTION READY FOR AUTHORIZED SCOPE": 4,
-  "ACTIVE": 7,
+  "ACTIVE": 5,
   "IMPLEMENTED BUT UNTESTED": 1,
-  "UNIT TESTED": 2,
+  "UNIT TESTED": 13,
   "DEGRADED": 2
  },
- "jobs_checked": "2026-12-05T17:43:39+00:00",
+ "jobs_checked": "2026-12-05T18:18:19+00:00",
  "actions_minutes_7d": 1416.8,
  "health_error": null,
  "ladder": [
