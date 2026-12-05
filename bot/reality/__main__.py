@@ -169,6 +169,20 @@ def main(argv=None) -> int:
         for j in AP.journal():
             print(f"{j['recorded_at'][:10]} {j['kind']}: \"{j['owner_words']}\" ({j['where']}){'' if j.get('verbatim', True) else ' [relayed, not verbatim]'}")
         return 0
+    if c == "replay":
+        from . import brokers as BR
+        from . import events as E
+        from . import fetch as F
+        from . import replay as R
+        api = BR.ReadOnlyAlpaca("day-trader")
+        cal = E.catalyst_calendar()
+        res = R.run_day_trades(api, cal, F.bars)
+        res["summary"] = R.summarize(res)
+        res["built"] = F.now()
+        F._write("replay_day_trades.json", res)
+        print("new replay records:", R.record(res))
+        print(json.dumps(res["summary"], indent=1, default=str))
+        return 0
     if c == "catalysts":
         from . import events as E
         from .fetch import _write
