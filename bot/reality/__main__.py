@@ -98,6 +98,10 @@ def main(argv=None) -> int:
             res["corporate_actions"] = F.corporate_actions()
         print(json.dumps(res, indent=1, default=str))
         return 0
+    if c == "scan-secrets":
+        hits = A.scan_for_account_numbers()
+        print("\n".join(hits) or "no account-number-shaped tokens in the REALITY outputs")
+        return 1 if hits else 0
     if c == "notes":
         from . import notes as N
         N.command_center(N.load_checkpoint())

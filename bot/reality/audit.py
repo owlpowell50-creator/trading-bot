@@ -270,3 +270,20 @@ def manifest(root: Path | None = None) -> dict:
         chains[p.relative_to(root).as_posix()] = {"intact": ok, "problems": probs[:3]}
     return {"git_head": head, "files": len(files), "sha256": files, "chains": chains,
             "taken_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+def scan_for_account_numbers(root: Path | None = None) -> list[str]:
+    """Files under state/reality, Company/Reality and the REALITY notes that contain an account-number-shaped token.
+    The repository is public: a hit fails the reality workflow before anything is saved, and fails the checks."""
+    from .brokers import find_account_numbers
+    root = root or ROOT
+    paths = list((root / "state" / "reality").rglob("*")) + list((root / "Company" / "Reality").rglob("*.md"))
+    paths += [root / "Company" / "_registry" / "expansion_checkpoint_reality.json", root / "Company" / "00 - PROJECT REALITY Command Center.md",
+              root / "Company" / "00 - Financial Brain Investment Control Center.md"]
+    hits = []
+    for p in paths:
+        if p.is_file() and p.suffix in (".json", ".jsonl", ".md"):
+            found = find_account_numbers(p.read_text(encoding="utf-8", errors="replace"))
+            if found:
+                hits.append(f"{p.relative_to(root).as_posix()}: {len(found)} account-number-shaped token(s)")
+    return hits

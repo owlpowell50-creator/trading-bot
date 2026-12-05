@@ -44,7 +44,7 @@
    "source_id": "20261112000000000::6c942754-e23e-4657-ace4-6fb6d61a455e",
    "meta": {
     "activity_type": "FEE",
-    "description": "CAT fee for proceed of 10 trades on 2026-11-12 by PA3T5PJMU"
+    "description": "CAT fee for proceed of 10 trades on 2026-11-12"
    },
    "type": "FEE",
    "symbol": null,
@@ -215,7 +215,7 @@
    "source_id": "20261201000000000::984a7597-b5e9-4d1f-9c19-ba6404110338",
    "meta": {
     "activity_type": "FEE",
-    "description": "CAT fee for proceed of 16 trades on 2026-12-01 by PA3T5PJMU"
+    "description": "CAT fee for proceed of 16 trades on 2026-12-01"
    },
    "type": "FEE",
    "symbol": null,
@@ -226,7 +226,7 @@
    "source_id": "20261201000000000::e90e7dfa-1e0f-4a52-981c-447d6405d247",
    "meta": {
     "activity_type": "FEE",
-    "description": "REG fee for proceed of $73842.08 on 2026-12-01 by PA3T5PJMU"
+    "description": "REG fee for proceed of $73842.08 on 2026-12-01"
    },
    "type": "FEE",
    "symbol": null,
@@ -496,5 +496,6 @@
   "FILL": 26
  },
  "activities": 30,
- "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)"
+ "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)",
+ "scrubbed": "account numbers removed from fee descriptions on 2026-12-05 (the first fetch had copied them)"
 }

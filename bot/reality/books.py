@@ -132,12 +132,27 @@ def broker_history(account: str, root: Path | None = None) -> dict | None:
     return _load((root or ROOT) / "state" / "reality" / f"broker_{account}.json")
 
 
+def explained_by_broker(account: str, root: Path | None = None) -> dict:
+    """Differences the bots' records cannot show but the broker's history itemises: regulatory and CAT fees.
+    Each is documented with its activity count and total, so 'explained' is evidence, not a plug."""
+    h = broker_history(account, root)
+    if not h:
+        return {}
+    fees = [t for t in h["transactions"] if t["type"] == "FEE"]
+    if not fees:
+        return {}
+    kinds = sorted({(t.get("meta") or {}).get("description", "fee").split(" for ")[0] for t in fees})
+    return {f"{len(fees)} broker fee activities ({', '.join(kinds)}) not itemised in the bots' fill records": -round(sum(t["amount"] for t in fees), 2)}
+
+
 def build(account: str, root: Path | None = None, path: Path | None = None, source: str = "records") -> dict:
     """Write the account's transactions into its ledger (idempotent) and return the verification."""
     root = root or ROOT
     data = records(account, root) if source == "records" else _from_broker(account, root)
     if data is None:
         return {"account": account, "status": "BLOCKED", "why": "no broker activity history yet (python -m bot.reality fetch runs in GitHub)"}
+    if source == "records":
+        data["explained"] = explained_by_broker(account, root)
     led = L.Ledger(account, path=path or (root / "state" / "reality" / f"ledger_{account}{'' if source == 'records' else '_broker'}.jsonl"))
     led.recover()
     added = sum(1 for t in data["transactions"] if led.record(t, f"bot/reality/books.py ({source})"))
@@ -145,10 +160,14 @@ def build(account: str, root: Path | None = None, path: Path | None = None, sour
 
 
 def _from_broker(account: str, root: Path) -> dict | None:
+    """The broker's own history, plus the fund distributions the paper broker never credits (economic view only)."""
     h = broker_history(account, root)
     if not h:
         return None
-    return {"account": account, "transactions": h["transactions"], "notes": h.get("unmapped", []),
+    txs = list(h["transactions"])
+    if account == "long-term":
+        txs += [t for t in long_term_records(root)["transactions"] if t["type"] == "DIVIDEND" and not t.get("broker_credited", True)]
+    return {"account": account, "transactions": txs, "notes": h.get("unmapped", []),
             "broker": {"cash": float(h["account"]["cash"]), "equity": float(h["account"]["equity"]),
                        "positions": {s: {"qty": p["qty"], "avg": p["avg"]} for s, p in h["positions"].items()},
                        "marks": {s: p["price"] for s, p in h["positions"].items() if p.get("price")} or {"_flat": 0.0},
@@ -159,13 +178,16 @@ def verify(account: str, led: L.Ledger, data: dict, added: int = 0) -> dict:
     txs = led.transactions()
     book = L.Book(led.policy).apply_all(txs)
     br = data.get("broker") or {}
-    rec = L.reconcile(book, {k: br.get(k) for k in ("cash", "equity", "positions", "marks")}, txs) if br else \
+    rec = L.reconcile(book, {k: br.get(k) for k in ("cash", "equity", "positions", "marks")}, txs,
+                      explained=data.get("explained") or None) if br else \
         {"ok": False, "errors": ["no broker report to compare with"], "checks": [], "status": "RECONCILIATION FAILED: performance claims withheld"}
     marks = {k: v for k, v in (br.get("marks") or {}).items() if not k.startswith("_")}
     val = book.value(marks)
     if rec["ok"]:
-        perf = {"status": "RECONCILED", "account_change": val["nav_broker_view"] - sum(a for _, a in book.flows),
-                "account_change_economic": val["nav_economic"] - sum(a for _, a in book.flows),
+        ex = sum((data.get("explained") or {}).values())          # documented differences (broker fees) count too
+        perf = {"status": "RECONCILED", "account_change": val["nav_broker_view"] + ex - sum(a for _, a in book.flows),
+                "account_change_economic": val["nav_economic"] + ex - sum(a for _, a in book.flows),
+                "documented_differences": data.get("explained") or {},
                 "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted "
                         "return needs dated valuations"}
     else:

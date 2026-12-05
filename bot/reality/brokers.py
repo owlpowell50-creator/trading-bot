@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,6 +26,21 @@ ALLOWED = {PAPER: ("/v2/account", "/v2/positions", "/v2/orders", "/v2/calendar",
 KEYS = {"long-term": ("APCA_API_KEY_ID", "APCA_API_SECRET_KEY"), "day-trader": ("APCA_DT_KEY_ID", "APCA_DT_SECRET_KEY")}
 ACCOUNT_FIELDS = ("status", "currency", "cash", "equity", "last_equity", "portfolio_value", "long_market_value",
                   "short_market_value", "created_at")
+
+
+# Alpaca account numbers look like two letters and seven letters/digits (fee descriptions end "... by <account>").
+ACCOUNT_NO = re.compile(r"\b(?:by\s+)?P[A-Z][0-9A-Z]{7}\b")
+
+
+def scrub(text: str | None) -> str:
+    """Remove anything shaped like an account number from broker text before it is stored (the repo is public)."""
+    t = re.sub(r"\s+by\s+[A-Z0-9]{6,12}\b", "", text or "")
+    return ACCOUNT_NO.sub("[account]", t)
+
+
+def find_account_numbers(text: str) -> list[str]:
+    """For the safety check: account-number-shaped tokens that contain a digit (words like PARTIALLY do not)."""
+    return [m.group(0) for m in re.finditer(r"\bP[A-Z][0-9A-Z]{7}\b", text) if any(ch.isdigit() for ch in m.group(0))]
 
 
 class Refused(PermissionError):
@@ -116,7 +132,7 @@ def activity_to_tx(a: dict) -> tuple[dict | None, str | None]:
     if not at:
         return None, f"{kind} without a date"
     amt = float(a.get("net_amount") or 0)
-    base = {"at": at, "source_id": aid, "meta": {"activity_type": kind, "description": (a.get("description") or "")[:120]}}
+    base = {"at": at, "source_id": aid, "meta": {"activity_type": kind, "description": scrub(a.get("description"))[:120]}}
     if kind in DIVIDEND_TYPES:
         return {**base, "type": "DIVIDEND", "symbol": a.get("symbol"), "amount": amt, "broker_credited": True,
                 "ca": {"rate": float(a["per_share_amount"]) if a.get("per_share_amount") else None}}, None
@@ -130,4 +146,4 @@ def activity_to_tx(a: dict) -> tuple[dict | None, str | None]:
         return {**base, "type": "DEPOSIT", "amount": amt}, None
     if kind in ("CSW",) or (kind in ("JNLC", "TRANS") and amt < 0):
         return {**base, "type": "WITHDRAWAL", "amount": abs(amt)}, None
-    return None, f"{kind} not mapped automatically (corporate actions need the security master): {(a.get('description') or '')[:80]}"
+    return None, f"{kind} not mapped automatically (corporate actions need the security master): {scrub(a.get('description'))[:80]}"

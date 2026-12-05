@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-05T16:01:45Z",
+ "checked_at": "2026-12-05T16:04:37Z",
  "accounts": {
   "long-term": {
    "transactions": 10,
    "reconciliation": {
-    "ok": false,
+    "ok": true,
     "checks": [
      {
       "check": "ledger cash = independently recomputed cash",
@@ -42,29 +42,28 @@
       "detail": "94.740000 vs 94.740000"
      },
      {
-      "check": "cash matches the broker",
-      "ok": false,
-      "detail": "ledger 866.83, broker 865.28, difference -1.55"
+      "check": "cash matches the broker after the documented differences",
+      "ok": true,
+      "detail": "ledger 866.83, broker 865.28, difference -1.55, documented -1.55 (3 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)"
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
-      "ok": false,
+      "ok": true,
       "detail": "ledger 91,956.23, broker 91,954.69, difference -1.54"
      }
     ],
-    "errors": [
-     "cash matches the broker: ledger 866.83, broker 865.28, difference -1.55",
-     "NAV (broker view) matches the broker's equity: ledger 91,956.23, broker 91,954.69, difference -1.54"
-    ],
+    "errors": [],
     "warnings": [],
-    "status": "RECONCILIATION FAILED: performance claims withheld"
+    "status": "RECONCILED"
    },
    "performance": {
-    "status": "WITHHELD",
-    "why": [
-     "cash matches the broker: ledger 866.83, broker 865.28, difference -1.55",
-     "NAV (broker view) matches the broker's equity: ledger 91,956.23, broker 91,954.69, difference -1.54"
-    ]
+    "status": "RECONCILED",
+    "account_change": -8045.3170824282715,
+    "account_change_economic": -2298.447082428276,
+    "documented_differences": {
+     "3 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records": -1.55
+    },
+    "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
    },
    "value": {
     "cash": 866.8265876062505,
@@ -128,7 +127,7 @@
    "errors": []
   },
   "long-term (broker history)": {
-   "transactions": 30,
+   "transactions": 31,
    "reconciliation": {
     "ok": true,
     "checks": [
@@ -185,21 +184,22 @@
    "performance": {
     "status": "RECONCILED",
     "account_change": -7897.81563491757,
-    "account_change_economic": -7897.81563491757,
+    "account_change_economic": -2150.9456349175744,
+    "documented_differences": {},
     "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
    },
    "value": {
     "cash": 865.276560448036,
     "market_value": 91236.9078046344,
     "nav_broker_view": 92102.18436508243,
-    "nav_economic": 92102.18436508243,
-    "receivable_dividends": 0.0,
+    "nav_economic": 97849.05436508243,
+    "receivable_dividends": 5746.87,
     "gross_exposure": 91236.9078046344,
     "net_exposure": 91236.9078046344,
     "unrealized": -5689.062195228947,
     "realized": -2207.2034396886265,
     "fees": 1.55,
-    "dividends": 0,
+    "dividends": 5746.87,
     "missing_marks": []
    },
    "positions": {
@@ -220,7 +220,7 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.91101207679,
-     "PDBC": -6403.793009279998,
+     "PDBC": -656.923009279998,
      "SGOV": 19.3187811192489,
      "VNQ": 695.4120329318021,
      "account": -1.55
@@ -228,21 +228,21 @@
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.91101207679,
-     "commodities": -6403.793009279998,
+     "commodities": -656.923009279998,
      "T-bills (cash fund)": 19.3187811192489,
      "real estate": 695.4120329318021,
      "unclassified": -1.55
     },
     "by_strategy": {
-     "unattributed": -7896.265634917573
+     "unattributed": -2149.3956349175733
     },
     "fees": 1.55,
-    "dividends": 0,
-    "max_weight": 0.4214792412213187,
+    "dividends": 5746.87,
+    "max_weight": 0.396724925272999,
     "weights": {
-     "PDBC": 0.18508678277522092,
-     "SGOV": 0.4214792412213187,
-     "VNQ": 0.38403923073859036
+     "PDBC": 0.17421626709952723,
+     "SGOV": 0.396724925272999,
+     "VNQ": 0.3614838412330351
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
@@ -254,7 +254,7 @@
   "day-trader": {
    "transactions": 43,
    "reconciliation": {
-    "ok": false,
+    "ok": true,
     "checks": [
      {
       "check": "ledger cash = independently recomputed cash",
@@ -262,29 +262,28 @@
       "detail": "98,299.12 vs 98,299.12"
      },
      {
-      "check": "cash matches the broker",
-      "ok": false,
-      "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76"
+      "check": "cash matches the broker after the documented differences",
+      "ok": true,
+      "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76, documented -17.77 (19 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)"
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
-      "ok": false,
+      "ok": true,
       "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76"
      }
     ],
-    "errors": [
-     "cash matches the broker: ledger 98,299.12, broker 98,281.36, difference -17.76",
-     "NAV (broker view) matches the broker's equity: ledger 98,299.12, broker 98,281.36, difference -17.76"
-    ],
+    "errors": [],
     "warnings": [],
-    "status": "RECONCILIATION FAILED: performance claims withheld"
+    "status": "RECONCILED"
    },
    "performance": {
-    "status": "WITHHELD",
-    "why": [
-     "cash matches the broker: ledger 98,299.12, broker 98,281.36, difference -17.76",
-     "NAV (broker view) matches the broker's equity: ledger 98,299.12, broker 98,281.36, difference -17.76"
-    ]
+    "status": "RECONCILED",
+    "account_change": -1718.647500000021,
+    "account_change_economic": -1718.647500000021,
+    "documented_differences": {
+     "19 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records": -17.77
+    },
+    "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
    },
    "value": {
     "cash": 98299.12249999998,
@@ -295,7 +294,7 @@
     "gross_exposure": 0.0,
     "net_exposure": 0.0,
     "unrealized": 0.0,
-    "realized": -1700.8774999999698,
+    "realized": -1700.8774999999696,
     "fees": 0,
     "dividends": 0,
     "missing_marks": []
@@ -356,6 +355,7 @@
     "status": "RECONCILED",
     "account_change": -1718.6399999999558,
     "account_change_economic": -1718.6399999999558,
+    "documented_differences": {},
     "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
    },
    "value": {

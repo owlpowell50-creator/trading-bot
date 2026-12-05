@@ -421,5 +421,31 @@ class Test23RecordsSurviveRestart(unittest.TestCase):
         self.assertTrue(L.Ledger("t", path=d / "l.jsonl").log.verify()[0])
 
 
+class TestNoAccountNumbersStored(unittest.TestCase):
+    def test_broker_text_is_scrubbed_before_it_is_stored(self):
+        from bot.reality import brokers as BR
+        a = {"id": "A1", "activity_type": "FEE", "date": "2026-12-01", "net_amount": "-1.53",
+             "description": "REG fee for proceed of $73842.08 on 2026-12-01 by PZ1X2Y3Z4"}      # synthetic account number
+        tx, _ = BR.activity_to_tx(a)
+        self.assertEqual(BR.find_account_numbers(json.dumps(tx)), [])
+        self.assertEqual(tx["amount"], 1.53)
+        self.assertEqual(BR.find_account_numbers("PARTIALLY FILLED, PAPER"), [])
+
+    def test_repository_outputs_are_clean(self):
+        from bot.reality import audit as A
+        self.assertEqual(A.scan_for_account_numbers(), [])
+
+    def test_read_only_client_refuses_writes_and_other_hosts(self):
+        from bot.reality import brokers as BR
+        api = BR.ReadOnlyAlpaca("long-term", http=lambda m, u: {"ok": True})
+        with self.assertRaises(BR.Refused):
+            api.get("https://api.alpaca.markets", "/v2/account")                      # the live host
+        with self.assertRaises(BR.Refused):
+            api.get(BR.PAPER, "/v2/watchlists")                                        # not on the allow-list
+        self.assertFalse(hasattr(api, "post") or hasattr(api, "submit_order"))
+        with self.assertRaises(BR.MissingKeys):
+            BR.ReadOnlyAlpaca("day-trader", env={})
+
+
 if __name__ == "__main__":
     unittest.main()

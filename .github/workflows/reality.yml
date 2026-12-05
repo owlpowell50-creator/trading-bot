@@ -37,5 +37,7 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m bot.reality ${{ github.event.inputs.command || 'daily' }}
+      - name: Nothing account-number-shaped may be saved (the repository is public)
+        run: python -m bot.reality scan-secrets
       - name: Save (ledgers, reconciliations, derived results and notes only)
         run: bash tools/save.sh "Reality checks $(date -u '+%F %H:%M') UTC (${{ github.event.inputs.command || 'daily' }})" state/reality Company/_registry/expansion_checkpoint_reality.json "Company/00 - PROJECT REALITY Command Center.md" "Company/00 - Financial Brain Investment Control Center.md" Company/Reality
