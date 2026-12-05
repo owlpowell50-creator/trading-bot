@@ -12,6 +12,9 @@ python -m bot.opportunity <command>   - Financial Brain 41.0, the Trading Opport
   status                             provider, records, chain, last scan
   demo                               a labelled SYNTHETIC demonstration (demo log, demo notes; never Company/)
   verify                             the record's hash chain
+  scheduled                          what the GitHub schedule runs now (pre-open swing + long scans of the S&P 500,
+                                     a 10:00-10:45 day scan, an after-close evaluation), from the New York clock
+  batch FILE / run "ARGS"            several commands from a JSON file / one command line from the GitHub button
 
 Live data needs the Alpaca data keys, which exist only as GitHub secrets: run scans with Actions -> "Opportunity scan".
 """
@@ -160,6 +163,58 @@ def cmd_verify(a):
     return 0 if ok else 1
 
 
+def cmd_scheduled(a, now=None):
+    """What a scheduled run does, decided from the New York clock and the NYSE calendar (DST-safe: GitHub fires two
+    cron lines per slot and only the one in the right New York hour does anything)."""
+    from .marketdata import NY
+    now = now or datetime.now(timezone.utc)
+    ny = now.astimezone(NY)
+    scan = AG._scan_mod()
+    if not scan.trading_day(ny.date())[0]:
+        print(f"skip: {ny:%a %Y-%m-%d} is not a trading day"); return 0
+    hm = ny.strftime("%H:%M")
+    if "08:00" <= hm < "09:30":
+        plan = [["universe", "refresh"]] if _universe_stale() else []
+        plan += [["scan", "--universe", "index:sp500", "--horizon", "swing"], ["scan", "--universe", "index:sp500", "--horizon", "long"]]
+    elif "10:00" <= hm < "10:45":
+        plan = [["scan", "--universe", "watchlist:day-kernels", "--horizon", "day"]]
+    elif "16:15" <= hm < "20:00":
+        plan = [["evaluate"]]
+    else:
+        print(f"skip: {hm} New York is outside every slot"); return 0
+    rc = 0
+    for args in plan:
+        print("$ python -m bot.opportunity " + " ".join(args), flush=True)
+        rc = max(rc, main(args))
+    return rc
+
+
+def _universe_stale(days=7):
+    from . import universe as UV
+    if not UV.SP500.exists():
+        return True
+    got = json.loads(UV.SP500.read_text()).get("retrieved", "")[:10]
+    return not got or (date.today() - date.fromisoformat(got)).days >= days
+
+
+def cmd_batch(a):
+    """Run the commands listed in a JSON file: {"commands": [["scan", "--universe", ...], ...]}."""
+    rc = 0
+    for args in json.loads(open(a.file).read())["commands"]:
+        print("$ python -m bot.opportunity " + " ".join(args), flush=True)
+        rc = max(rc, main(args))
+    return rc
+
+
+def cmd_run(a):
+    """One command line given as a single string (the GitHub button), split safely - never passed to a shell."""
+    import shlex
+    args = shlex.split(a.args)
+    if not args or args[0] not in ("scan", "review", "evaluate", "universe", "dashboard", "status", "verify"):
+        print(f"refused: '{a.args}' is not an agent command"); return 2
+    return main(args)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m bot.opportunity", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -186,9 +241,14 @@ def main(argv=None):
     sub.add_parser("demo")
     v = sub.add_parser("verify")
     v.add_argument("--demo", action="store_true")
+    sub.add_parser("scheduled")
+    b = sub.add_parser("batch")
+    b.add_argument("file")
+    rr = sub.add_parser("run")
+    rr.add_argument("args")
     a = ap.parse_args(argv)
     fn = {"scan": cmd_scan, "review": cmd_review, "evaluate": cmd_evaluate, "universe": cmd_universe, "status": cmd_status,
-          "demo": cmd_demo, "verify": cmd_verify, "dashboard": lambda a: (print(RP.write_dashboard()), 0)[1]}[a.cmd]
+          "demo": cmd_demo, "verify": cmd_verify, "scheduled": cmd_scheduled, "batch": cmd_batch, "run": cmd_run, "dashboard": lambda a: (print(RP.write_dashboard()), 0)[1]}[a.cmd]
     return fn(a)
 
 

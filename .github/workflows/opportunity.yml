@@ -1,0 +1,62 @@
+# Financial Brain 41.0: the Trading Opportunity Analyst (bot/opportunity). Research only: it scans, calculates setups,
+# records them and grades them later. It never places, changes or cancels an order and never changes a bot's strategy.
+# Uses the day trader's Alpaca DATA keys (market data, assets, news); raw prices are never committed, only setup records
+# and notes (a handful of reference prices per setup).
+#
+# Slots (two cron lines each because of daylight saving; `scheduled` acts only in the right New York hour, on NYSE days):
+#   pre-open    08:40 New York  swing + long scans of the S&P 500 (S&P 500 list refreshed weekly)
+#   intraday    10:10 New York  day-horizon scan of the day trader's 34 symbols (ORB above VWAP, the ORB pair rule)
+#   after close 16:40 New York  evaluate earlier setups from later bars (outcome records)
+# Near the close no new setups are made on purpose: daily rules need the completed bar, day rules stop at 10:45.
+# GitHub runs schedules only from the default branch, so they start when this file is on main.
+name: Opportunity scan
+on:
+  schedule:
+    - cron: "40 12 * * 1-5"    # 08:40 New York in summer (07:40 in winter: skipped)
+    - cron: "40 13 * * 1-5"    # 08:40 New York in winter
+    - cron: "10 14 * * 1-5"    # 10:10 New York in summer
+    - cron: "10 15 * * 1-5"    # 10:10 New York in winter
+    - cron: "40 20 * * 1-5"    # 16:40 New York in summer
+    - cron: "40 21 * * 1-5"    # 16:40 New York in winter
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Agent command, e.g. scan --universe sector:technology --horizon swing | scan --universe ticker:NVDA --horizon long | evaluate"
+        required: true
+        default: "scan --universe index:sp500 --horizon swing"
+  push:
+    branches: [claude-2/fb41]
+    paths:
+      - "state/opportunity/request.json"
+      - ".github/workflows/opportunity.yml"
+permissions:
+  contents: write
+concurrency:
+  group: opportunity
+  cancel-in-progress: false
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: SEC fundamentals from the warehouse branch (sec-data)
+        run: |
+          git fetch -q --depth=1 origin sec-data && git show FETCH_HEAD:sec_fundamentals.jsonl.gz > data/sec_fundamentals.jsonl.gz
+          ls -la data/sec_fundamentals.jsonl.gz
+      - name: Run the agent
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          ARGS: ${{ github.event.inputs.args }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then python -m bot.opportunity scheduled
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python -m bot.opportunity run "$ARGS"
+          else python -m bot.opportunity batch state/opportunity/request.json; fi
+      - name: Verify the record and rebuild the dashboard
+        run: python -m bot.opportunity verify && python -m bot.opportunity dashboard
+      - name: Save the records and notes
+        run: bash tools/save.sh "Opportunity agent $(date -u +%F)" state/learn/opportunities.jsonl state/opportunity "Company/Opportunities" "Company/00 - Trading Opportunity Agent.md"

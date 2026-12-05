@@ -448,3 +448,38 @@ class NeverTrades(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Scheduling(unittest.TestCase):
+    def test_slots_follow_new_york_time_and_the_calendar(self):
+        import io
+        from contextlib import redirect_stdout
+        from bot.opportunity import __main__ as CLI
+        calls = []
+        real = CLI.main
+        CLI.main = lambda args: calls.append(args) or 0
+        try:
+            for when, expect in ((datetime(2026, 12, 5, 13, 45, tzinfo=timezone.utc), None),            # Saturday
+                                 (datetime(2026, 12, 7, 12, 45, tzinfo=timezone.utc), None),            # 07:45 New York (summer line in winter)
+                                 (datetime(2026, 12, 7, 13, 45, tzinfo=timezone.utc), "swing"),         # 08:45 New York
+                                 (datetime(2026, 12, 7, 15, 15, tzinfo=timezone.utc), "day"),           # 10:15 New York
+                                 (datetime(2026, 12, 7, 21, 45, tzinfo=timezone.utc), "evaluate"),      # 16:45 New York
+                                 (datetime(2026, 12, 25, 13, 45, tzinfo=timezone.utc), None)):          # Christmas
+                calls.clear()
+                with redirect_stdout(io.StringIO()):
+                    CLI.cmd_scheduled(None, now=when)
+                flat = " ".join(" ".join(c) for c in calls)
+                if expect is None:
+                    self.assertEqual(calls, [], when)
+                else:
+                    self.assertIn(expect, flat, when)
+        finally:
+            CLI.main = real
+
+    def test_run_refuses_anything_but_agent_commands(self):
+        import io
+        from contextlib import redirect_stdout
+        from bot.opportunity import __main__ as CLI
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(CLI.main(["run", "rm -rf /"]), 2)
+            self.assertEqual(CLI.main(["run", "demo; curl x"]), 2)
