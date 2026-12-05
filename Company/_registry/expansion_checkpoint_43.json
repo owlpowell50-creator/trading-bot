@@ -1,0 +1,49 @@
+{
+ "version": "43.0",
+ "name": "Global Market Intelligence Analyst",
+ "updated": "2026-12-05T14:14:11+00:00",
+ "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
+ "providers": {
+  "alpaca_news": {
+   "ok": true,
+   "items": 1270,
+   "newest": "2026-12-05T14:05:27+00:00",
+   "checked": "2026-12-05T14:14:11+00:00"
+  },
+  "fed_press": {
+   "ok": true,
+   "items": 1,
+   "newest": "2026-12-04T21:30:00+00:00",
+   "checked": "2026-12-05T14:14:11+00:00"
+  },
+  "sec_8k": {
+   "ok": true,
+   "items": 100,
+   "newest": "2026-12-04T22:28:59+00:00",
+   "checked": "2026-12-05T14:14:11+00:00"
+  }
+ },
+ "last_refresh": "2026-12-05T14:14:11+00:00",
+ "totals": {
+  "processed": 1371,
+  "no_event_type": 907,
+  "new_events": 350,
+  "linked_follow_ups": 105,
+  "duplicates_removed": 9,
+  "already_known": 0,
+  "pruned": 0
+ },
+ "events_stored": 350,
+ "material_events": 90,
+ "latest_material_event": "EV-20261205-PTC-regulation-or-legal-b80f23",
+ "assessments": 142,
+ "outcomes": 0,
+ "chain_intact": true,
+ "interfaces": {
+  "day trader / FB41": "state/news/catalysts.json",
+  "FB42 portfolio risk": "state/news/risk_feed.json",
+  "long-term thesis context": "state/news/thesis_evidence.jsonl"
+ },
+ "no_orders": true,
+ "commands": "python -m bot.news -h"
+}
