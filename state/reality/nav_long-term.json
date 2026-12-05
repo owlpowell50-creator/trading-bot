@@ -1,0 +1,176 @@
+{
+ "built": "2026-12-05T17:35:55Z",
+ "account": "long-term",
+ "rows": [
+  {
+   "date": "2026-11-12",
+   "nav_broker": 99853.09,
+   "nav_economic": 99853.09,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 99353.07
+  },
+  {
+   "date": "2026-11-13",
+   "nav_broker": 99666.3,
+   "nav_economic": 99666.3,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 99166.28
+  },
+  {
+   "date": "2026-11-16",
+   "nav_broker": 98004.65,
+   "nav_economic": 98004.65,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 97504.63
+  },
+  {
+   "date": "2026-11-17",
+   "nav_broker": 97116.3,
+   "nav_economic": 97116.3,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 96616.28
+  },
+  {
+   "date": "2026-11-18",
+   "nav_broker": 96118.2,
+   "nav_economic": 96118.2,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 95618.18
+  },
+  {
+   "date": "2026-11-19",
+   "nav_broker": 94926.95,
+   "nav_economic": 94926.95,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 94426.93
+  },
+  {
+   "date": "2026-11-20",
+   "nav_broker": 92517.95,
+   "nav_economic": 92517.95,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 92017.93
+  },
+  {
+   "date": "2026-11-23",
+   "nav_broker": 94809.21,
+   "nav_economic": 94809.21,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 94309.19
+  },
+  {
+   "date": "2026-11-24",
+   "nav_broker": 94627.0,
+   "nav_economic": 94627.0,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 94126.98
+  },
+  {
+   "date": "2026-11-25",
+   "nav_broker": 94848.32,
+   "nav_economic": 94848.32,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 94348.3
+  },
+  {
+   "date": "2026-11-27",
+   "nav_broker": 96133.48,
+   "nav_economic": 96133.48,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 95633.46
+  },
+  {
+   "date": "2026-11-30",
+   "nav_broker": 96122.8,
+   "nav_economic": 96122.8,
+   "cash": 500.02,
+   "positions": 3,
+   "gross": 95622.78
+  },
+  {
+   "date": "2026-12-01",
+   "nav_broker": 97256.6,
+   "nav_economic": 97256.6,
+   "cash": 865.28,
+   "positions": 3,
+   "gross": 96391.32
+  },
+  {
+   "date": "2026-12-02",
+   "nav_broker": 97579.06,
+   "nav_economic": 97579.06,
+   "cash": 865.28,
+   "positions": 3,
+   "gross": 96713.78
+  },
+  {
+   "date": "2026-12-03",
+   "nav_broker": 91843.52,
+   "nav_economic": 103337.26,
+   "cash": 865.28,
+   "positions": 3,
+   "gross": 90978.24
+  },
+  {
+   "date": "2026-12-04",
+   "nav_broker": 92102.18,
+   "nav_economic": 103595.92,
+   "cash": 865.28,
+   "positions": 3,
+   "gross": 91236.91
+  }
+ ],
+ "missing_marks": [],
+ "broker_view": {
+  "cumulative": -0.07762313614931737,
+  "max_drawdown": -0.08021354171413253,
+  "first": [
+   "2026-11-12T23:59:59Z",
+   99853.09
+  ],
+  "last": [
+   "2026-12-04T23:59:59Z",
+   92102.18
+  ],
+  "days": 16
+ },
+ "economic_view": {
+  "cumulative": 0.03748336681418607,
+  "max_drawdown": -0.07345931908566894,
+  "first": [
+   "2026-11-12T23:59:59Z",
+   99853.09
+  ],
+  "last": [
+   "2026-12-04T23:59:59Z",
+   103595.92
+  ],
+  "days": 16
+ },
+ "spy_same_days": {
+  "cumulative": -0.03835587489433634,
+  "max_drawdown": -0.08890268385460698,
+  "from": "2026-11-12",
+  "to": "2026-12-04"
+ },
+ "bars_sha256": {
+  "IEFA 1Day raw": "120523920a165c1a417b7ce1ace1d1d2c1b4eed04bb9a17fcd85d77ad71769ee",
+  "PDBC 1Day raw": "60824c98393dfa322cf239e84581496044c25123810e11089ee4692022fce911",
+  "SGOV 1Day raw": "65661dc33d2ff3c59094f6be2d9bb67fe2b1f380c0e1346aabf40609af3f23c6",
+  "VNQ 1Day raw": "1ae1fa7b46c8b48823aec57cbcc5c662885181c6e6cab2ccf09988dcbc230b9f",
+  "VOO 1Day raw": "661df559ed8e78205f51f38ca65dbd1c22b59862b04a2274e90c1bf638cb70d3",
+  "SPY 1Day all": "50b2156ef8ec99618a6861c252926e052b2e77cc71b9dba21af3c90193b0f71a"
+ },
+ "method": "ledger rebuilt at each session close, unadjusted closes as marks; SPY adjusted; prices not saved"
+}

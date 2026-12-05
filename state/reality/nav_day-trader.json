@@ -1,0 +1,159 @@
+{
+ "built": "2026-12-05T17:35:56Z",
+ "account": "day-trader",
+ "rows": [
+  {
+   "date": "2026-11-16",
+   "nav_broker": 100000.0,
+   "nav_economic": 100000.0,
+   "cash": 100000.0,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-11-17",
+   "nav_broker": 100234.77,
+   "nav_economic": 100234.77,
+   "cash": 100234.77,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-11-18",
+   "nav_broker": 99972.96,
+   "nav_economic": 99972.96,
+   "cash": 119688.36,
+   "positions": 1,
+   "gross": 19715.4
+  },
+  {
+   "date": "2026-11-19",
+   "nav_broker": 100656.45,
+   "nav_economic": 100656.45,
+   "cash": 100656.45,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-11-20",
+   "nav_broker": 100360.76,
+   "nav_economic": 100360.76,
+   "cash": 100360.76,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-11-23",
+   "nav_broker": 99987.8,
+   "nav_economic": 99987.8,
+   "cash": 49032.44,
+   "positions": 2,
+   "gross": 50955.36
+  },
+  {
+   "date": "2026-11-24",
+   "nav_broker": 98895.67,
+   "nav_economic": 98895.67,
+   "cash": 38518.15,
+   "positions": 1,
+   "gross": 60377.52
+  },
+  {
+   "date": "2026-11-25",
+   "nav_broker": 98233.53,
+   "nav_economic": 98233.53,
+   "cash": 98233.53,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-11-27",
+   "nav_broker": 98233.53,
+   "nav_economic": 98233.53,
+   "cash": 98233.53,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-11-30",
+   "nav_broker": 97465.68,
+   "nav_economic": 97465.68,
+   "cash": 97465.68,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-12-01",
+   "nav_broker": 97465.68,
+   "nav_economic": 97465.68,
+   "cash": 97465.68,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-12-02",
+   "nav_broker": 97465.68,
+   "nav_economic": 97465.68,
+   "cash": 97465.68,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-12-03",
+   "nav_broker": 98542.96,
+   "nav_economic": 98542.96,
+   "cash": 98542.96,
+   "positions": 0,
+   "gross": 0.0
+  },
+  {
+   "date": "2026-12-04",
+   "nav_broker": 98281.36,
+   "nav_economic": 98281.36,
+   "cash": 98281.36,
+   "positions": 0,
+   "gross": 0.0
+  }
+ ],
+ "missing_marks": [],
+ "broker_view": {
+  "cumulative": -0.017186400000000046,
+  "max_drawdown": -0.031699607923784456,
+  "first": [
+   "2026-11-16T23:59:59Z",
+   100000.0
+  ],
+  "last": [
+   "2026-12-04T23:59:59Z",
+   98281.36
+  ],
+  "days": 14
+ },
+ "economic_view": {
+  "cumulative": -0.017186400000000046,
+  "max_drawdown": -0.031699607923784456,
+  "first": [
+   "2026-11-16T23:59:59Z",
+   100000.0
+  ],
+  "last": [
+   "2026-12-04T23:59:59Z",
+   98281.36
+  ],
+  "days": 14
+ },
+ "spy_same_days": {
+  "cumulative": -0.016041624434083412,
+  "max_drawdown": -0.06776133522535321,
+  "from": "2026-11-16",
+  "to": "2026-12-04"
+ },
+ "bars_sha256": {
+  "COST 1Day raw": "cc411be0cb3f896b4a6c92d1288dc3e9899d65b54fe92c841f226b954a6e9031",
+  "QQQ 1Day raw": "0aa23adf40e7664e9af69a17050e7c91146b19ee982e757541b82ae7f1f34733",
+  "SPY 1Day raw": "516b9492ba47b954119c3093af0cc52c867acecf5231e36dbb85c07bd808b01a",
+  "V 1Day raw": "86925008d5eb55ac8e5dbcd21d161dc8e013534ee4a61f00289c696d0a9f9987",
+  "SPY 1Day all": "516b9492ba47b954119c3093af0cc52c867acecf5231e36dbb85c07bd808b01a"
+ },
+ "method": "ledger rebuilt at each session close, unadjusted closes as marks; SPY adjusted; prices not saved"
+}
