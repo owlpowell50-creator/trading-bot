@@ -525,6 +525,42 @@
    "why": "Financial Brain 40.0 addendum (rules written before the data, FB40-PROTOCOL-A1), Jan 2017 - Nov 2026, delisted stocks included where matched to an SEC filer, SEC values only after their first filing, 20 bp per unit of turnover. Smaller falls but far less return than the S&P 500 fund: below the benchmark's Sharpe.",
    "evidence": "Sharpe 0.52 vs 0.79; 9.1% a year vs 14.4%; worst fall -22.2%; worst year -7.9%; deflated Sharpe 0.28. Limits: 10 years only; survivorship reduced, not removed (349 delisted stocks matched, 696 not); luck adjustment N=40; 2 looks at the window (a first run had a tag-merge bug, fixed and disclosed). Independently re-scored by claude-2 (T-005, coordination finding F-010): confirmed.",
    "updated": "2026-12-05"
+  },
+  {
+   "id": "H-043",
+   "idea": "Trend-pullback swing setup on S&P 500 stocks (FB41 trend_pullback@1)",
+   "key": "1 500 fb41 p pullback s setup stocks swing trend",
+   "area": "swing (opportunity agent)",
+   "rewrites": 0,
+   "created": "2026-12-05",
+   "status": "testing",
+   "why": "not supported: average +0.03R with a 95% range from -0.15R to +0.22R; negative in 2023-2026 and at double costs",
+   "evidence": "983 trades: mean +0.032R (95% -0.146..+0.217), 2016-2022 +0.093R, 2023-2026 -0.023R, double costs -0.029R. FB41 opportunity agent (claude-2), pre-registered replay OPP-HISTORY-PROTOCOL-1, state/opportunity/base_rates.json, 5 Dec 2026; S&P 500 stocks 2016-2026, current members only (survivorship-biased in the rule's favour)",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "H-044",
+   "idea": "Compression-breakout swing setup on S&P 500 stocks (FB41 compression_breakout@1)",
+   "key": "1 500 breakout compression fb41 p s setup stocks swing",
+   "area": "swing (opportunity agent)",
+   "rewrites": 0,
+   "created": "2026-12-05",
+   "status": "dead",
+   "why": "loses money even on a survivorship-biased universe: -0.20R a trade, -0.46R in 2023-2026, -0.25R at double costs",
+   "evidence": "84 trades: mean -0.199R (95% -0.597..+0.281), 2016-2022 -0.117R, 2023-2026 -0.462R, double costs -0.246R. FB41 opportunity agent (claude-2), pre-registered replay OPP-HISTORY-PROTOCOL-1, state/opportunity/base_rates.json, 5 Dec 2026; S&P 500 stocks 2016-2026, current members only (survivorship-biased in the rule's favour)",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "H-045",
+   "idea": "Oversold-in-an-uptrend swing setup on S&P 500 stocks (FB41 oversold_uptrend@1)",
+   "key": "1 500 an fb41 in oversold p s setup stocks swing uptrend",
+   "area": "swing (opportunity agent)",
+   "rewrites": 0,
+   "created": "2026-12-05",
+   "status": "testing",
+   "why": "not supported: average +0.10R with a 95% range from -0.08R to +0.29R, all of it from 2023-2026 (+0.00R in 2016-2022); +0.04R at double costs",
+   "evidence": "598 trades: mean +0.103R (95% -0.075..+0.289), 2016-2022 +0.002R, 2023-2026 +0.200R, double costs +0.044R. FB41 opportunity agent (claude-2), pre-registered replay OPP-HISTORY-PROTOCOL-1, state/opportunity/base_rates.json, 5 Dec 2026; S&P 500 stocks 2016-2026, current members only (survivorship-biased in the rule's favour)",
+   "updated": "2026-12-05"
   }
  ]
 }
