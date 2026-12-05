@@ -60,5 +60,15 @@
  },
  "benchmark": "SPY bought with the same notional, the same execution rule and costs, the same dividends rule, over the same dates. Also reported: the cash baseline ($100,000 unchanged) and the counterfactual of the candidate order if the decision is not to buy.",
  "outcome_sealing": "No price, filing or news after the decision timestamp is downloaded until the decision record is committed with its SHA-256. The outcome download runs in a separate workflow run after that commit.",
- "pass_fail": "The case passes as a lifecycle test if every stage either runs on real records or is honestly marked BLOCKED / NOT APPLICABLE, the decision is frozen before the outcome, and the independent audit reproduces the numbers. A profitable result is not required and does not prove a good decision."
+ "pass_fail": "The case passes as a lifecycle test if every stage either runs on real records or is honestly marked BLOCKED / NOT APPLICABLE, the decision is frozen before the outcome, and the independent audit reproduces the numbers. A profitable result is not required and does not prove a good decision.",
+ "amendments": [
+  {
+   "at": "2026-12-05T15:50:00Z",
+   "before": "any case data was selected or fetched (no snapshot exists yet)",
+   "changes": [
+    "Outcome seal, made precise: some sources exist only as whole current documents (SEC companyfacts and submissions, the FB40 Actions cache). These are filtered in memory by the freezer, in the snapshot job; no observation dated after the decision timestamp is written to disk, logged or committed before the decision record is committed. Dated sources that accept an end date (Yahoo and Alpaca prices, Alpaca news, FRED) are requested with that end date.",
+    "Prices: the Yahoo request window ends on 2025-09-30. Yahoo still scales all history for splits made later; such a split is detected from Alpaca's as-traded (unadjusted) bars on or before 2025-09-30 and undone. Yahoo's adjusted close is not used (it embeds later dividends); the total-return series is rebuilt from closes and dividends dated on or before 2025-09-30."
+   ]
+  }
+ ]
 }
