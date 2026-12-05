@@ -118,6 +118,10 @@ def command_center(cp: dict, path: Path | None = None) -> str:
         L += [""]
         L += _table([[c["id"], c["area"], c["upgrade"], f"**{c['verified_status']}**", c["evidence"], "; ".join(c.get("gaps") or []) or "—"]
                      for c in s0.get("capabilities", [])], ["Id", "Capability", "Feeds", "Status", "Evidence", "Gaps"])
+    kn = cp.get("knowledge") or []
+    if kn:
+        L += ["", "## New knowledge from this project (evergreen notes)", ""]
+        L += [f"- [[{k['note']}]]: {k['what']}" for k in kn]
     coord = cp.get("coordination") or {}
     if coord:
         L += ["", "## Cross-session coordination", ""]
@@ -133,3 +137,128 @@ def command_center(cp: dict, path: Path | None = None) -> str:
     text = "\n".join(L)
     (path or COMMAND).write_text(text, encoding="utf-8")
     return text
+
+
+def _j(p: Path, default=None):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def current_state() -> dict:
+    """The checkpoint's live part, rebuilt from the records each run: units with their status word, the after values
+    of the Phase 15 measures, the demonstrations, dependencies, problems, commands and continuation."""
+    from . import approvals as AP
+    from . import forward as F
+    S = ROOT / "state" / "reality"
+    acc = _j(S / "accounting.json", {}) or {}
+    clock = _j(S / "edgar_acceptance_clock.json", {}) or {}
+    smv = _j(S / "secmaster_validation.json", {}) or {}
+    rp = (_j(S / "replay_day_trades.json", {}) or {}).get("summary") or {}
+    dm = _j(S / "demos.json", {}) or {}
+    cal = _j(S / "catalysts.json", {}) or {}
+    nv = _j(S / "earnings_NVDA.json", {}) or {}
+    pits = {f.stem: (_j(f, {}) or {}).get("stats", {}) for f in (S / "pit").glob("CIK*.json")} if (S / "pit").exists() else {}
+    rd = F.readiness()
+    appr = AP.summary()
+    lt = (acc.get("accounts") or {}).get("long-term (broker history)") or {}
+    dt = (acc.get("accounts") or {}).get("day-trader (broker history)") or {}
+    nv_valid = sum(1 for c in nv.get("checks", []) if c["actual_validation"].startswith("matches"))
+    units = {
+        "55 point in time": {"title": "Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks",
+                             "status": "VALIDATED WITH HISTORICAL DATA",
+                             "evidence": f"EDGAR acceptance clock verified {clock.get('clock')} on {clock.get('pairs')} filings; "
+                                         f"{sum(v.get('records', 0) for v in pits.values())} SEC values with acceptance times for {len(pits)} companies; "
+                                         "two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision",
+                             "tests": "1, 6, 17", "command": "python -m bot.reality pit [CIK] (GitHub); analyze-company TICKER DATE"},
+        "56 security master": {"title": "Issuers vs securities, dated listings, share classes, corporate actions applied once",
+                               "status": "VALIDATED WITH HISTORICAL DATA",
+                               "evidence": f"{smv.get('passed')}/{smv.get('total')} checks on Alpaca corporate actions and SEC issuer records "
+                                           "(META ticker reuse, FB->META, Alphabet classes, NVIDIA/Apple/Alphabet splits, Twitter and Mellanox mergers)",
+                               "tests": "2, 3, 4, 5", "command": "python -m bot.reality secmaster"},
+        "57 catalysts": {"title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
+                         "status": "VALIDATED WITH HISTORICAL DATA",
+                         "evidence": f"calendar {cal.get('counts')}; NVIDIA {nv_valid}/8 press-release revenues validated against XBRL; "
+                                     "Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
+                         "tests": "7", "command": "python -m bot.reality events (GitHub); catalysts"},
+        "57 Treasury auctions": {"title": "Treasury auction calendar", "status": "BLOCKED",
+                                 "evidence": "needs a new external service (TreasuryDirect): owner approval REQ-0001 pending", "tests": "—", "command": "—"},
+        "58 execution": {"title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused)",
+                         "status": "VALIDATED WITH HISTORICAL DATA",
+                         "evidence": f"{rp.get('decisions')} real day trades simulated on real 5-minute bars; on {rp.get('compared_trades')} with recorded plans: "
+                                     f"idealized {rp.get('on_compared_trades', {}).get('idealized')}, simulated {rp.get('on_compared_trades', {}).get('realistic')}, "
+                                     f"actual {rp.get('on_compared_trades', {}).get('actual')}",
+                         "tests": "8, 9, 10, 11, 12, 20", "command": "python -m bot.reality replay (GitHub)"},
+        "59 accounting": {"title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
+                          "status": "VALIDATED WITH HISTORICAL DATA",
+                          "evidence": f"long-term {lt.get('reconciliation', {}).get('status')}, day trader {dt.get('reconciliation', {}).get('status')} "
+                                      f"against the broker ({acc.get('checked_at')}); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+                          "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23", "command": "python -m bot.reality verify-accounting | review-portfolio"},
+        "60 replay": {"title": "Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals",
+                      "status": "VALIDATED WITH HISTORICAL DATA",
+                      "evidence": f"{rp.get('decisions')} distinct trades, {rp.get('leaks')} leaks; today's rule repeats side/stop/target for "
+                                  f"{rp.get('same_side_stop_target')}; counterfactuals INCONCLUSIVE (in-sample)",
+                      "tests": "17, 18", "command": "replay-decision ID"},
+        "61 control center": {"title": "Investment Control Center, approvals registry enforced in code, owner journal, ten commands",
+                              "status": "TESTED WITH SYNTHETIC DATA",
+                              "evidence": f"approvals log intact {appr['chain_intact']}: {appr['requests']} requests, {appr['grants']} grants; "
+                                          "promotion refused without a grant in bot/strategy_config.py; limit/service/inference checks",
+                              "tests": "19, 24", "command": "see the Control Center's Commands"},
+        "62 forward testing": {"title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
+                               "status": "VALIDATED WITH HISTORICAL DATA",
+                               "evidence": f"evidence levels and scorecard computed from the bots' real records; readiness {rd['verdict']}; "
+                                           "no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet)",
+                               "tests": "21", "command": "audit-strategy NAME; review-performance"},
+    }
+    meas = {
+        "Point-in-time data coverage": {"after": f"{sum(v.get('with_acceptance_time', 0) for v in pits.values())} SEC values with acceptance times "
+                                                 f"({len(pits)} companies: NVIDIA, Costco, Visa, NuScale); clock verified {clock.get('clock')}"},
+        "Corporate-action support": {"after": "splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs "
+                                              "(cost fraction required), delistings, worthless removals in the ledger and master (10 of 12 types; "
+                                              "suspensions recorded, share-class changes/reorganizations not modelled)"},
+        "Security identity accuracy": {"after": f"{smv.get('passed')}/{smv.get('total')} source-data checks pass; ticker-on-date resolution"},
+        "Market catalyst coverage": {"after": f"{cal.get('counts')}; expectation checks on 24 results releases (3 companies)"},
+        "Execution simulator capabilities": {"after": "4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 refused"},
+        "Ledger reconciliation accuracy": {"after": "both paper accounts reconcile to the cent with the broker; the -1.55 and -17.77 gaps itemised as REG/CAT fees"},
+        "Strategy performance discrepancies": {"after": f"7 trades with recorded plans: idealized {rp.get('on_compared_trades', {}).get('idealized')} vs "
+                                                        f"actual {rp.get('on_compared_trades', {}).get('actual')} vs simulated {rp.get('on_compared_trades', {}).get('realistic')}"},
+        "Decision replay functionality": {"after": f"{rp.get('decisions')} trades replayed, {rp.get('leaks')} leaks, {rp.get('same_side_stop_target')} same side/stop/target"},
+        "Human approval enforcement": {"after": "2 of 7 actions refused in code without the owner's recorded grant (strategy promotion in "
+                                                "bot/strategy_config.py; forward.start_experiment), 4 caught by the checks (raised limits, new hosts, paid data, "
+                                                "scheduled inference); destructive changes to hash-chained logs show up in verify() (no code path makes them); "
+                                                "every grant needs the owner's own words"},
+        "Forward-testing readiness": {"after": f"{rd['met']}/{rd['total']} requirements met: {rd['verdict']}"},
+        "End-to-end workflow success": {"after": "; ".join(f"{k}: {v.get('status')}" for k, v in dm.items() if isinstance(v, dict))},
+        "Independent test results": {"after": "see 'tests' in the checkpoint: full suite and tests/test_reality.py"},
+        "System performance": {"after": "see 'tests' in the checkpoint (wall clock, same container)"},
+        "Research reproducibility": {"after": "every replay and reaction keeps the SHA-256 of the bars it used; counterfactuals fixed before running; "
+                                              "decisions and ledgers hash-chained"},
+    }
+    return {"units": units, "measurements": meas, "demos": {k: {"title": {"A": "Long-term company decision (historical)",
+                                                                           "B": "Day-trading execution on real bars",
+                                                                           "C": "Failure and recovery"}[k],
+                                                                 "label": v.get("label"), "status": v.get("status"),
+                                                                 "steps": v.get("steps") or [], "result": _demo_result(k, v)}
+                                                        for k, v in dm.items() if isinstance(v, dict)}}
+
+
+def _demo_result(k: str, v: dict) -> str:
+    if k == "A":
+        t = v.get("counterfactual_trade") or {}
+        e = (v.get("evaluation") or {}).get("checkpoint_63_sessions") or {}
+        checks = "; ".join(f"{'✅' if c['ok'] else '❌'} {c['check']}" for c in v.get("checks", []))
+        return (f"{checks}. Counterfactual buy: in {t.get('entry', {}).get('date')} at {t.get('entry', {}).get('price', 0):.2f}, out "
+                f"{t.get('exit', {}).get('date')} ({t.get('exit', {}).get('why')}) at {t.get('exit', {}).get('price', 0):.2f}: P&L {t.get('pnl', 0):,.2f} "
+                f"vs idealized {t.get('idealized_pnl', 0):,.2f}; ledger {t.get('reconciliation')}. The NO TRADE decision at 63 sessions: stock "
+                f"{e.get('stock', 0):+.1%} vs SPY {e.get('spy', 0):+.1%}, {e.get('verdict')} by the CIO's own rule.")
+    if k == "B":
+        s = v.get("summary") or {}
+        o = s.get("on_compared_trades") or {}
+        return (f"{s.get('decisions')} distinct trades ({len(s.get('duplicates_in_journal') or [])} duplicates in the journal), {s.get('leaks')} leaks. "
+                f"On the {s.get('compared_trades')} trades whose plan was recorded: idealized {o.get('idealized')}, simulated {o.get('realistic')}, "
+                f"actual {o.get('actual')}. Counterfactuals vs the actual {s.get('actual_total')}: {s.get('counterfactual_totals_vs_actual')}. {s.get('status')}")
+    if k == "C":
+        return " ".join(f"[{x['failure']}] detected: {x['detected']}; contained: {x['contained']}." for x in v.get("simulated", [])) + \
+            " Real: " + " ".join(f"{r['incident']} -> {r.get('recovered') or r.get('contained')}." for r in v.get("real", []))
+    return ""

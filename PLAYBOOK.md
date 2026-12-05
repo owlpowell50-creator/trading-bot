@@ -234,6 +234,22 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Daily and weekly signals are never routed to the day trader; nothing reaches a bot without the owner's adoption and `bot.strategy_config` (section 13)
 - [ ] A rule change is a new rule version with its own pre-registered replay (champion vs challenger); the old signals stay as they were
 
+## 17. Reality checks (PROJECT REALITY, Financial Brain 55.0-62.0, 5 Dec 2026)
+
+`bot/reality` ([[00 - PROJECT REALITY Command Center]], [[00 - Financial Brain Investment Control Center]]): point-in-time SEC records with EDGAR acceptance times, a security master with dated tickers and corporate actions, catalyst and expectation checks, an order-level execution simulator, the paper accounts' transaction ledgers reconciled with the broker, decision replay with pre-registered counterfactuals, the owner's approval registry, evidence levels and forward-test readiness. Paper only: the broker client can only GET from the paper and data hosts. Network steps run in GitHub (Actions → *Reality checks*, weekdays 22:10 UTC and on demand): `daily`, `pit CIK`, `events`, `replay`, and any Control Center command.
+
+- [ ] `auto: reality` bot/reality has no order-placing code; `bot/reality/brokers.py` refuses any method but GET and any host but Alpaca's paper and data hosts
+- [ ] `auto: reality` No account-number-shaped token in `state/reality`, `Company/Reality` or the REALITY notes (`python -m bot.reality scan-secrets`); broker text is scrubbed before it is stored
+- [ ] `auto: reality` Ledgers, approvals, replays and the owner journal: hash chains intact; corrections are VOID records, never edits
+- [ ] `auto: reality` Kill-switch limits equal `state/reality/approved_limits.json` unless an INCREASE_RISK_LIMITS grant names the new value; every host the code reaches is in `state/reality/services.json` or granted
+- [ ] A performance figure is shown only when the ledger reconciles with the broker; otherwise it says WITHHELD and why
+- [ ] A value used by a historical decision was public before it (`pit.leak_check`); a filing-date-only value counts from the next session's open
+- [ ] A ticker is resolved with its date (`secmaster.resolve`); a corporate action is applied once, by its source id
+- [ ] A surprise is measured only against an expectation with a source, a type and a time before the event; consensus figures are refused while no licensed provider is connected
+- [ ] A replay uses only bars complete at the decision; counterfactuals come from the fixed list in `bot/reality/replay.py` and stay INCONCLUSIVE until a pre-registered test on new days
+- [ ] Promoting a strategy to paper orders, starting a forward experiment, raising a limit, a new service, paid data or scheduled inference: the owner's written grant first (`python -m bot.reality approvals grant ...` with the owner's own words); a request is not a grant
+- [ ] Status words are never mixed: IMPLEMENTED, TESTED WITH SYNTHETIC DATA, VALIDATED WITH HISTORICAL DATA, PROSPECTIVELY VALIDATED, OPERATIONAL, BLOCKED
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

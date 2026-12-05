@@ -807,6 +807,98 @@ class Test18CounterfactualsPreserveOriginals(unittest.TestCase):
         self.assertEqual(RP.record({"rows": [{"decision": "DT-TEST-1", "counterfactuals": cf}]}, d / "replays.jsonl"), 0)   # re-run: nothing new
 
 
+# ---------------------------------------------------------------------------------------------- 62 + integration
+from bot.reality import forward as FW
+
+
+class Test21MissingLiveDataNoFalseClaims(unittest.TestCase):
+    def test_missing_or_stale_broker_data_is_blocked(self):
+        root = _tmp()
+        (root / "state" / "reality").mkdir(parents=True)
+        self.assertEqual(FW.live_status("accounting", root)["status"], "BLOCKED")                 # nothing fetched
+        acc = root / "state" / "reality" / "accounting.json"
+        acc.write_text(json.dumps({"checked_at": "2026-12-04T22:10:00Z", "accounts": {"x (broker history)": {"reconciliation": {"ok": True}}}}))
+        self.assertEqual(FW.live_status("accounting", root, at="2026-12-05T16:00:00Z")["status"], "OPERATIONAL")
+        self.assertEqual(FW.live_status("accounting", root, at="2026-12-20T16:00:00Z")["status"], "BLOCKED")   # stale
+        acc.write_text(json.dumps({"checked_at": "2026-12-04T22:10:00Z", "accounts": {"x (broker history)": {"status": "BLOCKED"}}}))
+        self.assertEqual(FW.live_status("accounting", root, at="2026-12-05T16:00:00Z")["status"], "BLOCKED")
+
+    def test_level_e_is_never_claimed_and_readiness_needs_the_owner(self):
+        ev = FW.evidence()["strategies"]
+        self.assertTrue(all(not v["E"]["have"] and v["highest"] != "E" for v in ev.values()))
+        r = FW.readiness()
+        auth = next(i for i in r["items"] if i["requirement"] == "Explicit authorization to start the experiment")
+        self.assertEqual(auth["status"], "NOT MET")
+        self.assertFalse(r["experiment_started"])
+
+    def test_shadow_prediction_validity(self):
+        d = _tmp() / "p.jsonl"
+        ok = FW.predict("x@v1", "SPY", "2026-03-02T14:50:00Z", {"kind": "direction", "value": "up"}, "2026-03-02T21:00:00Z",
+                        {"data_as_of": "2026-03-02T14:50:00Z"}, path=d, recorded_at="2026-03-02T14:51:00Z")
+        self.assertTrue(ok["data"]["valid"])
+        late = FW.predict("x@v1", "QQQ", "2026-03-02T14:50:00Z", {"kind": "direction", "value": "up"}, "2026-03-02T21:00:00Z",
+                          {"data_as_of": "2026-03-02T14:50:00Z"}, path=d, recorded_at="2026-03-02T20:00:00Z")
+        self.assertFalse(late["data"]["valid"])                                    # backdated
+        r = FW.resolve(ok["id"], {"return": -0.004}, "2026-03-02T21:00:00Z", "test", path=d)
+        self.assertEqual(r["data"]["error"], 1.0)                                  # predicted up, it fell
+        self.assertAlmostEqual(FW.brier([({"a": 1.0, "b": 0.0}, "a"), ({"a": 0.5, "b": 0.5}, "b")]), (0 + 0.5) / 2)
+
+
+class Test24WikilinksValid(unittest.TestCase):
+    def test_reality_notes_link_only_to_existing_notes(self):
+        import re
+        root = Path(__file__).resolve().parent.parent
+        names = {p.stem for p in root.rglob("*.md")}
+        for f in ("Company/00 - PROJECT REALITY Command Center.md", "Company/00 - Financial Brain Investment Control Center.md"):
+            text = (root / f).read_text(encoding="utf-8")
+            links = {l.split("|")[0].split("#")[0] for l in re.findall(r"\[\[([^\]]+)\]\]", text)}
+            links -= {"Bot docs", "Research", "Decisions", "Evergreen", "Hypotheses", "Trades"}      # category bases (vault)
+            missing = sorted(l for l in links if l not in names)
+            self.assertEqual(missing, [], f"{f}: {missing}")
+
+
+class Test25NoSilentOverwrite(unittest.TestCase):
+    def test_two_writers_on_one_log_keep_one_chain(self):
+        from bot.learn.core import Log
+        d = _tmp() / "x.jsonl"
+        a, b = Log(d), Log(d)
+        a.append("k", "r1", {"v": 1}, "writer a")
+        b.load()                                       # b read the file before a wrote again
+        a.append("k", "r2", {"v": 2}, "writer a")
+        b.append("k", "r3", {"v": 3}, "writer b")      # b notices the file changed and chains to r2
+        self.assertFalse(b.append("k", "r2", {"v": 99}, "writer b")[1])     # and does not duplicate r2
+        ok, probs = Log(d).verify()
+        self.assertTrue(ok, probs)
+        self.assertEqual([r["id"] for r in Log(d).load()], ["r1", "r2", "r3"])
+
+    def test_checkpoint_merge_keeps_the_starting_state_and_other_keys(self):
+        from bot.reality import notes as N
+        d = _tmp() / "cp.json"
+        N.write_checkpoint({"starting_state": {"x": 1}, "units": {"55": {"status": "IMPLEMENTED"}}}, d)
+        N.write_checkpoint({"starting_state": {"x": 2}, "units": {"56": {"status": "IMPLEMENTED"}}}, d)
+        cp = N.load_checkpoint(d)
+        self.assertEqual(cp["starting_state"], {"x": 1})                         # frozen
+        self.assertEqual(set(cp["units"]), {"55", "56"})                         # merged, nothing dropped
+
+
+class TestDemos(unittest.TestCase):
+    def test_failure_demonstration_detects_contains_and_recovers(self):
+        from bot.reality import demos as D
+        c = D.demo_c()
+        self.assertEqual(c["status"], "TESTED WITH SYNTHETIC DATA")
+        self.assertTrue(all(x.get("ledger_intact", True) for x in c["simulated"]))
+        self.assertIn("not 20", c["simulated"][0]["contained"])
+
+    def test_void_corrects_without_deleting(self):
+        b = L.Book().apply_all([DEP, fill("2026-01-05T15:00:00Z", "AAA", "buy", 10, 100.0, "f1"),
+                                dict(fill("2026-01-05T15:00:00Z", "AAA", "buy", 10, 100.0, "f1-copy"), id="t:FILL:f1-copy"),
+                                {"type": "VOID", "at": "2026-01-06T00:00:00Z", "ref": "t:FILL:f1-copy", "source_id": "v1",
+                                 "reason": "the same fill delivered twice under two ids"}])
+        self.assertAlmostEqual(b.positions()["AAA"]["qty"], 10.0)
+        with self.assertRaises(L.LedgerError):
+            L.Ledger("t", path=_tmp() / "l.jsonl").record({"type": "VOID", "at": "2026-01-06T00:00:00Z", "source_id": "v2"}, "test")
+
+
 class TestNoAccountNumbersStored(unittest.TestCase):
     def test_broker_text_is_scrubbed_before_it_is_stored(self):
         from bot.reality import brokers as BR
