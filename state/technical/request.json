@@ -1,4 +1,2 @@
-{"note": "Commands run by the 'Technical analysis' workflow when this file is pushed on claude-2/fb45 (FB45 second verification run, 5 Dec 2026: notes carry the replay verdict; unchanged signals are not recorded twice).",
- "commands": [["scan", "ticker:NVDA", "--record", "changes"], ["scan", "portfolio", "--record", "changes"], ["scan", "watchlist:skill-pack", "--record", "changes"],
-              ["scan", "watchlist:liquid-etfs"], ["scan", "sector:information technology", "--mode", "bullish-alignment"],
-              ["scan", "sector:information technology", "--mode", "support-tests"], ["evaluate"]]}
+{"note": "Commands run by the 'Technical analysis' workflow when this file is pushed on claude-2/fb45 (third run, 5 Dec 2026: portfolio notes with the 60-session-low invalidation; unchanged signals are not recorded again).",
+ "commands": [["scan", "portfolio", "--record", "changes"], ["status"]]}
