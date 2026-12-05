@@ -22,7 +22,7 @@ Paper money only. This page answers one question for each bot: is its strategy t
 | Since | 2026-12-04T21:31:54Z (ACT-day-trader-1) |
 | Why | Financial Brain 40.0: no day-trading candidate met the pre-registered standard (FB40-PROTOCOL). Best out-of-sample deflated Sharpe 0.26 against the 0.95 bar; the live ORB pair rule failed the independent risk review (3 of 11 checks) and its walk-forward family track loses at double costs; the skill pack core loses on history. The ORB pair and the skill pack continue every session as experimental shadow trials (decisions journaled, no orders). |
 | Risk limits | unchanged: kill switch 2% day / 8% drawdown / 1% per order (bot/killswitch.py), $500 a trade, $5,000 a day, combined limit 10% below both bots' peak, flat by 15:55, fresh-data rule, owner's off switch |
-| Research status | 21 tracks compared on 2017-2026 (5-minute kernels, 29 trials for the luck adjustment); eligible: none |
+| Research status | 21 tracks compared on 2017-2026 (5-minute kernels, 29 trials for the luck adjustment); eligible: none; 5 Dec addendum: 3 pairs (statistical arbitrage) tracks, N = 32, eligible: none |
 | Paper record (orders actually filled) | 21 closed trades since 17 Nov 2026, -$1,701, average -0.03R: too few to judge |
 | Experimental (shadow) record since 7 Dec 2026 | none yet |
 
@@ -52,7 +52,19 @@ Paper money only. This page answers one question for each bot: is its strategy t
 | RANDOM (walk-forward) | family | -2.43 | -11.1% | -69.6% | 0.0 | -4.283 | 0/10 | no |
 | B0 no trade (cash) | baseline | 0.00 | 0.0% | 0.0% | — | — | — | baseline |
 
-Returns are on 1x notional per position (the live sizing differs); Sharpe ratios compare across rows. The live ORB pair rule's exact replay is in-sample (chosen on this history from 57 variants), so it cannot count as out-of-sample evidence. Blocked: statistical arbitrage (no pair-spread kernel exists; it needs a new kernel built from the raw bars in the GitHub research job (the bars are not in this workspace)); liquidity-aware sizing (every symbol is a large, liquid ETF or stock; no volume-capacity model in the kernels).
+Returns are on 1x notional per position (the live sizing differs); Sharpe ratios compare across rows. The live ORB pair rule's exact replay is in-sample (chosen on this history from 57 variants), so it cannot count as out-of-sample evidence. Still blocked: liquidity-aware sizing (every symbol is a large, liquid ETF or stock; no volume-capacity model in the kernels).
+
+### Statistical arbitrage: the blocked comparison, tested 5 Dec 2026
+
+Intraday pairs on the same 5-minute bars and costs, rules and pairs written before the data was built (FB40-PROTOCOL-A1): 16 pairs x 12 variants, the 10 best on earlier data re-picked each year. Luck adjustment counts every day-trading track so far (N = 32).
+
+| Candidate | Sharpe | Annual return | Worst fall | Deflated Sharpe | Sharpe at 2x costs | Positive years | Eligible |
+|---|---|---|---|---|---|---|---|
+| S2 stock pairs (walk-forward) | -0.53 | -1.3% | -12.2% | 0.0 | -1.382 | 3/10 | no |
+| S3 all pairs (walk-forward) | -0.54 | -1.2% | -11.4% | 0.0 | -1.423 | 4/10 | no |
+| S1 ETF pairs (walk-forward) | -0.68 | -0.8% | -7.3% | 0.0 | -1.321 | 2/10 | no |
+
+Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 combinations made money. Verdict: dead ([[H-039]]).
 
 **Entry checks reconstructed from bars:** 19 of 19 past ORB trades followed their rule.
 
@@ -70,8 +82,8 @@ Returns are on 1x notional per position (the live sizing differs); Sharpe ratios
 | Since | 2026-12-04T21:31:54Z (ACT-long-term-1) |
 | Why | Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) and 0.855 for the live rule's family against the 0.95 bar; the S&P 500 fund fell 51% (outside the 25% limit). The bot holds its T-bill cash fund; the momentum rotation continues as an experimental shadow portfolio (simulated from closing prices, no orders). |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
-| Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none |
-| Paper record | broker equity -8.05% on 2026-12-04; -2.30% counting payouts the paper account never credited (since 12 Nov 2026; S&P 500 -3.89% to 2026-12-04) |
+| Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none; 5 Dec addendum: 3 stock-factor tracks on 2017-01 to 2026-11, N = 40, eligible: none |
+| Paper record | **-2.30% counting the fund payouts the paper account never credited**; broker equity -8.05% on 2026-12-04 (since 12 Nov 2026; S&P 500 price index -3.89% to 2026-12-04) |
 | Experimental shadow NAV | starts at the next daily run |
 | Investment theses | judged at each month-end from the account's own fills (1 judged so far) |
 
@@ -96,7 +108,31 @@ Passive benchmark: S&P 500 fund bought and held: Sharpe 0.48, 8.4% a year, worst
 | portopt (family walk-forward) | +0.47 | +5.2% | -21.1% | 0.628 | -3.9% (0.98) | -15.2% | no |
 | macd (family walk-forward) | +0.46 | +6.4% | -17.5% | 0.598 | -2.5% (0.86) | -16.1% | no |
 
-Blocked: single-stock factor investing (quality, value, quality at a reasonable price, earnings quality, free cash flow, return on capital, leverage, revenue growth): the owner's point-in-time warehouse has SEC fundamentals filed since 2009 for 4,110 companies, but prices only from 4 Nov 2024 (two years), no delisted companies (survivorship bias) and no historical index membership (warehouse.db data_limitations). A two-year, survivorship-biased test cannot meet E1 and would not be comparable with the 28-year fund tracks. Fund-based proxies (value, growth, dividend, multi-factor, defensive, compounder, large-cap) are in the family tracks instead.
+### Stock-picking factors: the blocked comparison, tested 5 Dec 2026 (2017-01 to 2026-11)
+
+Rules written before the data was built (FB40-PROTOCOL-A1): each month the 1,000 most traded US common stocks (price at least $5, delisted ones included where they match an SEC filer), the top 20% by each composite, equal weight, 20 bp per unit of turnover; SEC values used only after their first filing. Compared over the same months; luck adjustment N = 40; looks at this window: 2.
+
+Benchmark over these months: S&P 500 fund, Sharpe 0.79, 14.4% a year, worst fall -24%.
+
+| Candidate | Sharpe | Annual return | Worst fall | Deflated Sharpe | vs S&P 500 a year (p) | Worst year | Eligible |
+|---|---|---|---|---|---|---|---|
+| F1 quality + value + free cash flow | +0.54 | +12.0% | -32.8% | 0.307 | -1.3% (0.65) | -13.5% | no |
+| F2 growth + profitability + resilience | +0.63 | +13.6% | -33.0% | 0.407 | +0.0% (0.49) | -26.1% | no |
+| F3 low volatility | +0.52 | +9.1% | -22.2% | 0.282 | -5.0% (0.96) | -7.9% | no |
+| P1 S&P 500 fund (buy and hold) | +0.79 | +14.4% | -24.0% | 0.610 | +0.0% (0.50) | -18.2% | reference |
+| P2 60/40 (S&P 500 fund / 5-10y Treasuries) | +0.72 | +9.4% | -18.9% | 0.518 | -5.3% (1.00) | -14.8% | reference |
+| livecore (family walk-forward): the long-term rule's family | +0.55 | +7.8% | -14.3% | 0.321 | -6.7% (0.96) | -8.2% | reference |
+| tech (family walk-forward): best long-term family on 4 Dec | +0.97 | +15.4% | -15.6% | 0.788 | +0.6% (0.44) | -14.9% | reference |
+| EW universe (all 1,000) | +0.51 | +10.8% | -28.2% | 0.276 | -2.6% (0.87) | -20.8% | reference |
+| SPY (Alpaca, dividends reinvested) | +0.80 | +14.4% | -23.9% | 0.611 | -0.0% (0.52) | -18.2% | reference |
+
+Limits of this test:
+- 10 years (2017-01 to 2026-11), not the 28 years of the fund tracks: a shorter test, dominated by one long rally led by the largest US companies
+- survivorship reduced, not removed: 349 delisted stocks matched an SEC filer by name; 696 delisted listings did not match and are missing; delisted stocks in the universe in January 2017: 78 of 1,000
+- delisting returns are only what the last trades show (no CRSP-style delisting returns)
+- dividends enter through Alpaca's adjusted prices; SPY is the same adjusted series
+- market value needs shares outstanding from SEC filings; 787 stock-months had a share count inconsistent with trading volume (often a second share class) and lost their value inputs
+- banks and others without gross profit cannot be scored on F1 or F2 (they stay in the universe)
 
 ## Improvement history (every activation is kept)
 
@@ -116,7 +152,7 @@ Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "
 | Scheduler | OPERATIONAL | GitHub Actions: daily run, day-trader morning and close jobs, research jobs (a few runs arrive late) |
 | Intraday market data | OPERATIONAL in GitHub only | Alpaca IEX 5-minute bars and SIP daily bars need the data key, which exists only as a GitHub secret; this workspace cannot fetch them |
 | Daily fund data | OPERATIONAL | data/history.csv and data/universe.csv (Yahoo, refreshed by workflows) |
-| Point-in-time fundamentals | BLOCKED for strategy tests | the owner's warehouse has SEC facts since 2009 but stock prices only since 4 Nov 2024 and no delisted companies |
+| Point-in-time fundamentals | OPERATIONAL in GitHub (5 Dec 2026) | SEC first-filed annual values for every filer, delisted ones included, and Alpaca monthly bars for active and delisted stocks (tools/factor_data.py, Actions cache only); survivorship reduced, not removed: delisted stocks enter only when their name matches an SEC filer. The owner's warehouse still has prices only from 4 Nov 2024 |
 | Shadow (experimental) trials | READY - first records after the 4 Dec push | day trader: decisions logged each session and replayed on bars by the close job; long-term: simulated NAV from daily closes |
 | AI inference provider | NOT USED | both bots are fixed rules; no language model makes trading decisions |
 | Model training (Type C) | IMPLEMENTED as research | a logistic filter retrained yearly (state/learn/models); it failed its test and is not deployed |

@@ -25,3 +25,4 @@ A backtest that looks good on years already used for choosing says little. Befor
 - [[A small sample cannot tell skill from luck]]
 - [[A rule must survive the try-to-kill-it tests before it trades]]
 - [[L-009]]
+- [[A backtest must use the numbers as first filed]]

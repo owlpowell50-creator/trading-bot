@@ -1,7 +1,7 @@
 {
- "last_learning_run": "2026-12-05T13:19:49Z",
+ "last_learning_run": "2026-12-05T13:31:55Z",
  "version": "40.0",
- "updated": "2026-12-05T13:19:49Z",
+ "updated": "2026-12-05T13:32:13Z",
  "active": {
   "day-trader": "CASH / NO-TRADE paper policy; experimental shadow trials (no orders): orb-pair@v1, skill-pack@v1",
   "long-term": "CASH paper policy (T-bill fund); experimental shadow trials (no orders): core@v1"
@@ -17,17 +17,43 @@
    "status": "done",
    "result": "21 tracks, 29 trials, eligible: none",
    "blocked": [
-    "statistical arbitrage",
     "liquidity-aware sizing"
-   ]
+   ],
+   "addendum_5_dec": {
+    "tested": "statistical arbitrage (intraday pairs), FB40-PROTOCOL-A1",
+    "n_trials": 32,
+    "result": "S2 stock pairs (walk-forward): Sharpe -0.53; S3 all pairs (walk-forward): Sharpe -0.54; S1 ETF pairs (walk-forward): Sharpe -0.68",
+    "eligible": [],
+    "ledger": "H-039 dead",
+    "record": "FB40-SA@2026-12-02"
+   }
   },
   {
    "phase": "3 long-term test",
    "status": "done",
    "result": "37 tracks, 37 trials, eligible: none",
-   "blocked": [
-    "single-stock factor investing (quality, value, quality at a reasonable price, earnings quality, free cash flow, return on capital, leverage, revenue growth)"
-   ]
+   "blocked": [],
+   "addendum_5_dec": {
+    "tested": "single-stock factors F1-F3, FB40-PROTOCOL-A1",
+    "window": [
+     "2017-01",
+     "2026-11"
+    ],
+    "n_trials": 40,
+    "result": "F1 quality + value + free cash flow: Sharpe +0.54; F2 growth + profitability + resilience: Sharpe +0.63; F3 low volatility: Sharpe +0.52; S&P 500 fund +0.79",
+    "eligible": [],
+    "ledger": "H-040, H-041, H-042 dead",
+    "holdout_looks": 2,
+    "record": "FB40-FACTORS@2026-11",
+    "caveats": [
+     "10 years (2017-01 to 2026-11), not the 28 years of the fund tracks: a shorter test, dominated by one long rally led by the largest US companies",
+     "survivorship reduced, not removed: 349 delisted stocks matched an SEC filer by name; 696 delisted listings did not match and are missing; delisted stocks in the universe in January 2017: 78 of 1,000",
+     "delisting returns are only what the last trades show (no CRSP-style delisting returns)",
+     "dividends enter through Alpaca's adjusted prices; SPY is the same adjusted series",
+     "market value needs shares outstanding from SEC filings; 787 stock-months had a share count inconsistent with trading volume (often a second share class) and lost their value inputs",
+     "banks and others without gross profit cannot be scored on F1 or F2 (they stay in the universe)"
+    ]
+   }
   },
   {
    "phase": "4 fair competition",
@@ -104,17 +130,16 @@
   },
   "10_can_execute_paper_trades": "Yes: both Alpaca paper accounts placed and closed orders on 4 Dec (3 day trades; flat at 15:55 checked). Under the new policy they place no new orders except the long-term move into the cash fund and the 15:55 close.",
   "11_blockers": [
-   "single-stock factor tests: warehouse prices only since Nov 2024, no delisted companies, no index history",
-   "statistical arbitrage: no pair-spread kernel; needs the raw bars in the GitHub research job",
    "intraday data reachable only from GitHub (keys are secrets)",
-   "every 2016-2026 test period has been looked at: only new sessions can validate a day-trading rule"
+   "every 2016-2026 test period has been looked at: only new sessions can validate a day-trading rule",
+   "stock-factor survivorship is reduced, not removed: delisted stocks enter only when their name matches an SEC filer (349 matched, 696 not)",
+   "liquidity-aware sizing: no volume-capacity model in the kernels"
   ],
   "12_next_tests": [
    "prospective shadow results of orb-pair@v1 at 100 trades (PC-orb-pair@v1)",
    "skill pack shadow vs its core's -0.054R",
    "rotation shadow NAV at 12 months (PC-core@v1)",
-   "a pair-spread (statistical arbitrage) kernel",
-   "point-in-time stock prices with delistings, then quality + value + free cash flow"
+   "no further factor or pairs variants on 2017-2026: those windows are used (2 looks for factors, 1 for pairs)"
   ]
  },
  "before_after": {
@@ -162,5 +187,12 @@
   "ACT-day-trader-1",
   "ACT-long-term-1"
  ],
- "rollback": "python -m bot.strategy_config rollback <day-trader|long-term> --why '...'"
+ "rollback": "python -m bot.strategy_config rollback <day-trader|long-term> --why '...'",
+ "addendum_5_dec": {
+  "why": "owner, 5 Dec 2026 13:42 Rome: 'do this please' on the blocked tests",
+  "protocol": "FB40-PROTOCOL-A1 (challengers.jsonl, 12:49 UTC, before any data)",
+  "statarb": "dead (H-039)",
+  "factors": "none eligible (H-040..H-042 dead)",
+  "activation_change": "none: both bots keep the cash / no-trade paper policy"
+ }
 }

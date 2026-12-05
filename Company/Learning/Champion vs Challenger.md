@@ -26,6 +26,7 @@ Acceptance criteria are written to `state/learn/challengers.jsonl` before each c
 | daytrade_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader ORB | 4 (reused: no longer independent) |
 | daytrade_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader (any kernel) | 3 (reused: no longer independent) |
 | statarb_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader (pairs) | 1 |
+| fb40_factors@2026-11 | 2017-01 to 2026-11 | long-term (stock factors) | 2 (reused: no longer independent) |
 
 ## Independent risk review: orb-pair@v1
 

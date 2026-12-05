@@ -39,8 +39,10 @@ def readiness() -> list:
         ("Intraday market data", "OPERATIONAL in GitHub only", "Alpaca IEX 5-minute bars and SIP daily bars need the data key, which "
                                                                "exists only as a GitHub secret; this workspace cannot fetch them"),
         ("Daily fund data", "OPERATIONAL", "data/history.csv and data/universe.csv (Yahoo, refreshed by workflows)"),
-        ("Point-in-time fundamentals", "BLOCKED for strategy tests", "the owner's warehouse has SEC facts since 2009 but stock prices "
-                                                                     "only since 4 Nov 2024 and no delisted companies"),
+        ("Point-in-time fundamentals", "OPERATIONAL in GitHub (5 Dec 2026)",
+         "SEC first-filed annual values for every filer, delisted ones included, and Alpaca monthly bars for active and delisted "
+         "stocks (tools/factor_data.py, Actions cache only); survivorship reduced, not removed: delisted stocks enter only when "
+         "their name matches an SEC filer. The owner's warehouse still has prices only from 4 Nov 2024"),
         ("Shadow (experimental) trials", "READY - first records after the 4 Dec push",
          "day trader: decisions logged each session and replayed on bars by the close job; long-term: simulated NAV from daily closes"),
         ("AI inference provider", "NOT USED", "both bots are fixed rules; no language model makes trading decisions"),
@@ -58,6 +60,8 @@ def write_dashboard() -> str:
     C = challengers_log()
     V = strategies_log()
     dtc = _j("fb40_daytrade.json", {}) or {}
+    _sa = _j("fb40_statarb.json", {}) or {}
+    _fe = _j("fb40_factors_eval.json", {}) or {}
     ltc = _j("fb40_longterm.json", {}) or {}
     cfg = SC.load()
     rv = sorted(reviews(J), key=lambda r: r["trade"])
@@ -84,7 +88,9 @@ def write_dashboard() -> str:
           f"| Why | {d.get('why', '—')} |",
           f"| Risk limits | {SC.RISK_LIMITS['day-trader']} |",
           f"| Research status | {len(dtc.get('rows', []))} tracks compared on 2017-2026 (5-minute kernels, {dtc.get('n_trials', '—')} trials "
-          f"for the luck adjustment); eligible: {', '.join(dtc.get('eligible') or []) or 'none'} |",
+          f"for the luck adjustment); eligible: {', '.join(dtc.get('eligible') or []) or 'none'}"
+          + (f"; 5 Dec addendum: {len(_sa.get('rows', []))} pairs (statistical arbitrage) tracks, N = {_sa.get('n_trials')}, eligible: "
+             f"{', '.join(_sa.get('eligible') or []) or 'none'}" if _sa.get("rows") else "") + " |",
           f"| Paper record (orders actually filled) | {len(rs)} closed trades since 17 Nov 2026, {_usd(sum(r.get('pnl_usd') or 0 for r in rv))}, "
           f"average {round(fmean(rs), 3) if rs else 0:+.2f}R: too few to judge |",
           "| Experimental (shadow) record since 7 Dec 2026 | " + ("; ".join(f"{k}: {v['trades']} entries, average {v['avg_r']:+.2f}R"
@@ -101,9 +107,24 @@ def write_dashboard() -> str:
             L.append(f"| {x['name']} | {x['kind']} | {x['sharpe']:+.2f} | {_pct(x['cagr'])} | {_pct(x['maxdd'])} | "
                      f"{x['deflated_sharpe']} | {x.get('sharpe_double_costs')} | {x.get('positive_years')}/{x.get('years')} | "
                      f"{'yes' if x.get('eligible') else 'no'} |")
+        sa = _j("fb40_statarb.json", {}) or {}
+        blocked = {k: v for k, v in (dtc.get("blocked") or {}).items() if not (sa and k == "statistical arbitrage")}
         L += ["", "Returns are on 1x notional per position (the live sizing differs); Sharpe ratios compare across rows. The live "
               "ORB pair rule's exact replay is in-sample (chosen on this history from 57 variants), so it cannot count as out-of-sample "
-              "evidence. Blocked: " + "; ".join(f"{k} ({v})" for k, v in (dtc.get("blocked") or {}).items()) + ".", ""]
+              "evidence." + (" Still blocked: " + "; ".join(f"{k} ({v})" for k, v in blocked.items()) + "." if blocked else ""), ""]
+        if sa.get("rows"):
+            L += ["### Statistical arbitrage: the blocked comparison, tested 5 Dec 2026", "",
+                  "Intraday pairs on the same 5-minute bars and costs, rules and pairs written before the data was built "
+                  "(FB40-PROTOCOL-A1): 16 pairs x 12 variants, the 10 best on earlier data re-picked each year. "
+                  f"Luck adjustment counts every day-trading track so far (N = {sa['n_trials']}).", "",
+                  "| Candidate | Sharpe | Annual return | Worst fall | Deflated Sharpe | Sharpe at 2x costs | Positive years | Eligible |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for x in sa["rows"]:
+                L.append(f"| {x['name']} | {x['sharpe']:+.2f} | {_pct(x['cagr'])} | {_pct(x['maxdd'])} | {x['deflated_sharpe']} | "
+                         f"{x.get('sharpe_double_costs')} | {x.get('positive_years')}/{x.get('years')} | {'yes' if x.get('eligible') else 'no'} |")
+            L += ["", f"Every pair x variant together: {sa.get('all_cells_mean_bp_per_trade')} bp a trade after costs; "
+                      f"{(sa.get('share_of_cells_positive_after_costs') or 0):.0%} of the 192 combinations made money. "
+                      "Verdict: dead ([[H-039]]).", ""]
     if entry:
         ok = sum(1 for e in entry if e["verdict"] == "follows its rule")
         L += [f"**Entry checks reconstructed from bars:** {ok} of {len(entry)} past ORB trades followed their rule.", ""]
@@ -119,10 +140,15 @@ def write_dashboard() -> str:
           f"| Why | {lt.get('why', '—')} |",
           f"| Risk limits | {SC.RISK_LIMITS['long-term']} |",
           f"| Research status | {len(ltc.get('rows', []))} tracks on {ltc.get('window', ['—'])[0]} to {ltc.get('window', ['', '—'])[-1]} "
-          f"({ltc.get('n_trials', '—')} trials); eligible: {', '.join(ltc.get('eligible') or []) or 'none'} |",
-          f"| Paper record | broker equity {_pct((last.get('equity') or 100000) / 100000 - 1, 2)} on {last.get('date', '—')}"
-          + (f"; {_pct(last['equity_with_distributions'] / 100000 - 1, 2)} counting payouts the paper account never credited"
-             if last.get("equity_with_distributions") else "") + f" (since 12 Nov 2026; S&P 500 {_pct((sb.get('benchmarks') or {}).get('S&P 500'), 2)} to {sb.get('as_of', '—')}) |",
+          f"({ltc.get('n_trials', '—')} trials); eligible: {', '.join(ltc.get('eligible') or []) or 'none'}"
+          + (f"; 5 Dec addendum: {sum(1 for x in _fe['rows'] if x['kind'] == 'factor')} stock-factor tracks on {_fe['window'][0]} to "
+             f"{_fe['window'][1]}, N = {_fe.get('n_trials')}, eligible: {', '.join(_fe.get('eligible') or []) or 'none'}"
+             if _fe.get("rows") else "") + " |",
+          f"| Paper record | "
+          + (f"**{_pct(last['equity_with_distributions'] / 100000 - 1, 2)} counting the fund payouts the paper account never credited**; "
+             if last.get("equity_with_distributions") else "")
+          + f"broker equity {_pct((last.get('equity') or 100000) / 100000 - 1, 2)} on {last.get('date', '—')}"
+          + f" (since 12 Nov 2026; S&P 500 price index {_pct((sb.get('benchmarks') or {}).get('S&P 500'), 2)} to {sb.get('as_of', '—')}) |",
           f"| Experimental shadow NAV | " + (f"{lt_shadow['strategy']}: {_pct(lt_shadow['return'], 2)} since {lt_shadow['started']} "
                                             f"({lt_shadow['days']} days; simulated from closing prices)" if lt_shadow.get("started") else "starts at the next daily run")
           + " |",
@@ -137,7 +163,24 @@ def write_dashboard() -> str:
         for x in ltc["rows"][:14] + [x for x in ltc["rows"][14:] if x["kind"] == "passive"]:
             L.append(f"| {x['name']} | {x['sharpe']:+.2f} | {_pct(x['cagr'])} | {_pct(x['maxdd'])} | {x['deflated_sharpe']:.3f} | "
                      f"{_pct(x.get('excess_vs_bench_pa'))} ({x.get('p_vs_bench', 0):.2f}) | {_pct(x['worst_year'])} | {'yes' if x['eligible'] else 'no'} |")
-        L += ["", "Blocked: " + "; ".join(f"{k}: {v}" for k, v in (ltc.get("blocked") or {}).items()), ""]
+        fe = _j("fb40_factors_eval.json", {}) or {}
+        if not fe.get("rows"):
+            L += ["", "Blocked: " + "; ".join(f"{k}: {v}" for k, v in (ltc.get("blocked") or {}).items()), ""]
+        else:
+            fb = fe["benchmark"]
+            L += ["", f"### Stock-picking factors: the blocked comparison, tested 5 Dec 2026 ({fe['window'][0]} to {fe['window'][1]})", "",
+                  "Rules written before the data was built (FB40-PROTOCOL-A1): each month the 1,000 most traded US common stocks "
+                  "(price at least $5, delisted ones included where they match an SEC filer), the top 20% by each composite, equal "
+                  "weight, 20 bp per unit of turnover; SEC values used only after their first filing. Compared over the same "
+                  f"months; luck adjustment N = {fe['n_trials']}; looks at this window: {fe['holdout_looks']}.", "",
+                  f"Benchmark over these months: S&P 500 fund, Sharpe {fb['sharpe']:.2f}, {fb['cagr']:.1%} a year, worst fall {fb['maxdd']:.0%}.", "",
+                  "| Candidate | Sharpe | Annual return | Worst fall | Deflated Sharpe | vs S&P 500 a year (p) | Worst year | Eligible |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for x in fe["rows"]:
+                L.append(f"| {x['name']} | {x['sharpe']:+.2f} | {_pct(x['cagr'])} | {_pct(x['maxdd'])} | {x['deflated_sharpe']:.3f} | "
+                         f"{_pct(x.get('excess_vs_bench_pa'))} ({x.get('p_vs_bench', 0):.2f}) | {_pct(x['worst_year'])} | "
+                         f"{('yes' if x.get('eligible') else 'no') if x['kind'] == 'factor' else 'reference'} |")
+            L += ["", "Limits of this test:"] + [f"- {c}" for c in fe.get("caveats", [])] + [""]
     # ---------------------------------------------------------------- history, readiness
     L += ["## Improvement history (every activation is kept)", "", "| When | Bot | Event | Policy | Why |", "|---|---|---|---|---|"]
     L += [f"| {a['recorded_at'][:16].replace('T', ' ')} | {a['data']['bot']} | {a['data']['event']} | {a['data']['config']['mode']} "
