@@ -1,7 +1,7 @@
 {
  "project": "PROJECT TITAN",
  "versions": "47.0-54.0",
- "updated": "2026-12-05T16:06:28Z",
+ "updated": "2026-12-05T16:09:48Z",
  "owner_session": "claude-2 (T-018)",
  "branch": "claude-2/titan",
  "baseline": {
@@ -14,7 +14,7 @@
    "PROPOSED": 1,
    "DEGRADED": 2
   },
-  "computed": "2026-12-05T16:05:54Z"
+  "computed": "2026-12-05T16:09:14Z"
  },
  "real_money": "never: no order code; every proposal goes through the CRO gate as a dry run only",
  "upgrades": {
@@ -171,6 +171,10 @@
   "operational readiness": {
    "before": "FB46 health words per component",
    "after": "a status ladder with ten evidence-backed requirements per component"
+  },
+  "research reproducibility": {
+   "before": "no journal of research runs to compare",
+   "after": "4 workflow runs with identical stage verdicts: True; 4 review rounds with identical statuses: True"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",

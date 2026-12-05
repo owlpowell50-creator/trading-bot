@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:06:07Z",
+ "generated": "2026-12-05T16:09:27Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -38,8 +38,8 @@
     "evidence": "news probe"
    },
    "outputs": {
-    "state/runs.json": "2026-12-05T17:04:14+01:00",
-    "state/alpaca_snapshot.json": "2026-12-05T17:04:14+01:00"
+    "state/runs.json": "2026-12-05T17:07:32+01:00",
+    "state/alpaca_snapshot.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -147,7 +147,7 @@
     "evidence": "state/daytrade_reconcile.json"
    },
    "outputs": {
-    "state/daytrade_live.json": "2026-12-05T17:04:14+01:00"
+    "state/daytrade_live.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -336,7 +336,7 @@
     "evidence": "python -m bot.learn verify"
    },
    "outputs": {
-    "state/learn/journal.jsonl": "2026-12-05T17:04:14+01:00"
+    "state/learn/journal.jsonl": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -418,7 +418,7 @@
     "evidence": "state/fb40_*.json"
    },
    "outputs": {
-    "state/fb40_daytrade.json": "2026-12-05T17:04:14+01:00"
+    "state/fb40_daytrade.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -508,7 +508,7 @@
    },
    "health": null,
    "outputs": {
-    "state/learn/opportunities.jsonl": "2026-12-05T17:04:14+01:00"
+    "state/learn/opportunities.jsonl": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -603,7 +603,7 @@
     "evidence": "tools/risk42"
    },
    "outputs": {
-    "state/risk42.json": "2026-12-05T17:04:14+01:00"
+    "state/risk42.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -698,8 +698,8 @@
     "evidence": "state/news/status.json"
    },
    "outputs": {
-    "state/news/events.json": "2026-12-05T17:04:14+01:00",
-    "state/news/catalysts.json": "2026-12-05T17:04:14+01:00"
+    "state/news/events.json": "2026-12-05T17:07:32+01:00",
+    "state/news/catalysts.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -789,7 +789,7 @@
     "evidence": "tools/trade_review"
    },
    "outputs": {
-    "state/trade_review.json": "2026-12-05T17:04:14+01:00"
+    "state/trade_review.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -879,7 +879,7 @@
    },
    "health": null,
    "outputs": {
-    "state/learn/technical_signals.jsonl": "2026-12-05T17:04:14+01:00"
+    "state/learn/technical_signals.jsonl": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -969,7 +969,7 @@
    },
    "health": null,
    "outputs": {
-    "state/fb46/cio_decisions.jsonl": "2026-12-05T17:04:14+01:00"
+    "state/fb46/cio_decisions.jsonl": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1154,7 +1154,7 @@
    },
    "health": null,
    "outputs": {
-    "state/fb46/daily_health.json": "2026-12-05T17:04:14+01:00"
+    "state/fb46/daily_health.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1244,7 +1244,7 @@
    },
    "health": null,
    "outputs": {
-    "state/evolution.json": "2026-12-05T17:04:14+01:00"
+    "state/evolution.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1334,7 +1334,7 @@
    },
    "health": null,
    "outputs": {
-    "state/daytrade_kernels.json": "2026-12-05T17:04:14+01:00"
+    "state/daytrade_kernels.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1496,7 +1496,7 @@
     "evidence": "tools/fb46/dataq.py"
    },
    "outputs": {
-    "data/history.csv": "2026-12-05T17:04:14+01:00"
+    "data/history.csv": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1583,7 +1583,7 @@
     "evidence": "state/macro.json"
    },
    "outputs": {
-    "state/macro.json": "2026-12-05T17:04:14+01:00"
+    "state/macro.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1755,7 +1755,7 @@
     "evidence": "news probe"
    },
    "outputs": {
-    "state/technical/latest.json": "2026-12-05T17:04:14+01:00"
+    "state/technical/latest.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1845,7 +1845,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -1935,7 +1935,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2025,7 +2025,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2115,7 +2115,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2205,7 +2205,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2295,7 +2295,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2385,7 +2385,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2475,7 +2475,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2565,7 +2565,7 @@
    },
    "health": null,
    "outputs": {
-    "state/titan/readiness.json": "2026-12-05T17:04:14+01:00"
+    "state/titan/readiness.json": "2026-12-05T17:07:32+01:00"
    },
    "requirements": [
     {
@@ -2746,8 +2746,8 @@
   "PROPOSED": 1,
   "DEGRADED": 2
  },
- "jobs_checked": "2026-12-05T16:06:00+00:00",
- "actions_minutes_7d": 1381.6,
+ "jobs_checked": "2026-12-05T16:09:20+00:00",
+ "actions_minutes_7d": 1384.3,
  "health_error": null,
  "ladder": [
   "PROPOSED",
