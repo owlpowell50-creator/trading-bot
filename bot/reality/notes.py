@@ -234,8 +234,6 @@ def current_state() -> dict:
                                                 "every grant needs the owner's own words"},
         "Forward-testing readiness": {"after": f"{rd['met']}/{rd['total']} requirements met: {rd['verdict']}"},
         "End-to-end workflow success": {"after": "; ".join(f"{k}: {v.get('status')}" for k, v in dm.items() if isinstance(v, dict))},
-        "Independent test results": {"after": "see 'tests' in the checkpoint: full suite and tests/test_reality.py"},
-        "System performance": {"after": "see 'tests' in the checkpoint (wall clock, same container)"},
         "Research reproducibility": {"after": "every replay and reaction keeps the SHA-256 of the bars it used; counterfactuals fixed before running; "
                                               "decisions and ledgers hash-chained"},
     }
@@ -266,3 +264,15 @@ def _demo_result(k: str, v: dict) -> str:
         return " ".join(f"[{x['failure']}] detected: {x['detected']}; contained: {x['contained']}." for x in v.get("simulated", [])) + \
             " Real: " + " ".join(f"{r['incident']} -> {r.get('recovered') or r.get('contained')}." for r in v.get("real", []))
     return ""
+
+
+def refresh(path: Path | None = None) -> dict:
+    """Update the checkpoint's live parts (unit evidence, after values, demonstrations) and rewrite both dashboards.
+    The starting state, the before values and each unit's status at the start are kept (deep merge)."""
+    from . import control as C
+    st = current_state()
+    units = {k: {kk: vv for kk, vv in u.items() if kk != "status"} for k, u in st["units"].items()}
+    cp = write_checkpoint({"units": units, "measurements": st["measurements"], "demos": st["demos"]}, path)
+    command_center(cp)
+    CONTROL.write_text(C.control_center(), encoding="utf-8")
+    return cp

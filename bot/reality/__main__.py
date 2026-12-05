@@ -94,8 +94,7 @@ def main(argv=None) -> int:
         cal = E.catalyst_calendar()
         F._write("catalysts.json", cal)
         F._write("catalyst_notice.json", E.bots_notice(cal))
-        N.CONTROL.write_text(C.control_center(), encoding="utf-8")
-        N.command_center(N.load_checkpoint())
+        N.refresh()
         return 0
     if c == "fetch":
         from . import fetch as F
@@ -222,9 +221,7 @@ def main(argv=None) -> int:
         return 1 if hits else 0
     if c == "notes":
         from . import notes as N
-        from . import control as C
-        N.CONTROL.write_text(C.control_center(), encoding="utf-8")
-        N.command_center(N.load_checkpoint())
+        N.refresh()
         print("notes written")
         return 0
     from . import control as C

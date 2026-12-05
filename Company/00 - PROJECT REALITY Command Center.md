@@ -11,7 +11,7 @@ tags:
 
 # 00 - PROJECT REALITY Command Center
 
-**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 16:42 UTC
+**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 16:44 UTC
 
 > [!info] What this page is
 > The verified state of PROJECT REALITY: what existed before, what was built, how it was tested and what is still
@@ -54,7 +54,7 @@ Measured, not estimated; where a value could not be measured the row says why.
 | Point-in-time data coverage | 0 filings with an acceptance time joined to their values (warehouse: filing DATE only; pit_facts 337 rows, 1 company, no accession numbers) | 6907 SEC values with acceptance times (4 companies: NVIDIA, Costco, Visa, NuScale); clock verified utc | count of SEC values carrying accession + acceptanceDateTime |
 | Corporate-action support | 1 of 12 action types in any accounting (cash distributions, reported as owed); splits only through adjusted bars | splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs (cost fraction required), delistings, worthless removals in the ledger and master (10 of 12 types; suspensions recorded, share-class changes/reorganizations not modelled) | types handled by ledger + security master with a passing test |
 | Security identity accuracy | no security master; FB43 had to reject 41 news ticker tags naming the wrong company | 16/16 source-data checks pass; ticker-on-date resolution | ticker-on-date resolution tests and the bots' symbols resolved |
-| Market catalyst coverage | BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources | {'historical': 677, 'confirmed': 72, 'tentative': 3, 'scheduled': 0}; expectation checks on 24 results releases (3 companies) | calendar sources and statuses |
+| Market catalyst coverage | BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources | {'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; expectation checks on 24 results releases (3 companies) | calendar sources and statuses |
 | Execution simulator capabilities | fixed basis-point costs at bar prices; 0 of 4 order types, 0 of 9 order states | 4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 refused | order types/states covered by tests |
 | Ledger reconciliation accuracy | day trader: -17.77 unexplained (account -1,718.64 vs round trips -1,700.87); long-term: no reconciliation from transactions | both paper accounts reconcile to the cent with the broker; the -1.55 and -17.77 gaps itemised as REG/CAT fees | ledger vs broker on the real paper records |
 | Strategy performance discrepancies | paper slippage 3.17 bp a round trip vs 2.0 bp assumed (7 trades, state/costs.json) | 7 trades with recorded plans: idealized 146.57 vs actual 58.21 vs simulated -57.55 | idealized vs realistic execution on the same trades |
@@ -62,8 +62,8 @@ Measured, not estimated; where a value could not be measured the row says why.
 | Human approval enforcement | 1 of 7 owner-gated actions checked in code, and only for a non-empty string | 2 of 7 actions refused in code without the owner's recorded grant (strategy promotion in bot/strategy_config.py; forward.start_experiment), 4 caught by the checks (raised limits, new hosts, paid data, scheduled inference); destructive changes to hash-chained logs show up in verify() (no code path makes them); every grant needs the owner's own words | actions refused in code without a recorded approval |
 | Forward-testing readiness | shadow trials started 4 Dec; no checklist, no evidence levels | 8/12 requirements met: NOT READY: 4 of 12 requirements not met | 12-item readiness checklist from live checks |
 | End-to-end workflow success | no pipeline from candidate to reconciled ledger | A: VALIDATED WITH HISTORICAL DATA; B: VALIDATED WITH HISTORICAL DATA; C: TESTED WITH SYNTHETIC DATA | demonstrations A, B, C |
-| Independent test results | 347 tests, 0 failures | 422 tests, 0 failures (75 in tests/test_reality.py covering the 25 required tests; 347 before) | full suite |
-| System performance | full suite 46.1 s | full suite 49.6 s (46.1 s before; the 75 REALITY tests take 0.2 s); a ledger rebuild + reconciliation of both accounts < 1 s | wall clock, same container |
+| Independent test results | 347 tests, 0 failures | 443 tests, 0 failures: 347 before + 76 REALITY (all 25 required tests) + 20 FB63 (claude-3) | full suite |
+| System performance | full suite 46.1 s | full suite 48.2 s (46.1 s before); the 76 REALITY tests take 0.2 s; rebuilding and reconciling both ledgers takes under 1 s | wall clock, same container |
 | Research reproducibility | decisions record no information snapshot; intraday bars must be re-fetched | every replay and reaction keeps the SHA-256 of the bars it used; counterfactuals fixed before running; decisions and ledgers hash-chained | content hashes of the inputs each replay used |
 
 ## End-to-end demonstrations

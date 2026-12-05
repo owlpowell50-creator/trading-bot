@@ -888,7 +888,7 @@
   },
   "Market catalyst coverage": {
    "before": "BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources",
-   "after": "{'historical': 677, 'confirmed': 72, 'tentative': 3, 'scheduled': 0}; expectation checks on 24 results releases (3 companies)",
+   "after": "{'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; expectation checks on 24 results releases (3 companies)",
    "how": "calendar sources and statuses"
   },
   "Execution simulator capabilities": {
@@ -928,12 +928,12 @@
   },
   "Independent test results": {
    "before": "347 tests, 0 failures",
-   "after": "422 tests, 0 failures (75 in tests/test_reality.py covering the 25 required tests; 347 before)",
+   "after": "443 tests, 0 failures: 347 before + 76 REALITY (all 25 required tests) + 20 FB63 (claude-3)",
    "how": "full suite"
   },
   "System performance": {
    "before": "full suite 46.1 s",
-   "after": "full suite 49.6 s (46.1 s before; the 75 REALITY tests take 0.2 s); a ledger rebuild + reconciliation of both accounts < 1 s",
+   "after": "full suite 48.2 s (46.1 s before); the 76 REALITY tests take 0.2 s; rebuilding and reconciling both ledgers takes under 1 s",
    "how": "wall clock, same container"
   },
   "Research reproducibility": {
@@ -947,7 +947,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-05T16:42:38Z",
+ "updated": "2026-12-05T16:44:02Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",
@@ -976,8 +976,8 @@
   }
  },
  "tests": {
-  "suite_after": "422 tests, 0 failures, 49.6 s (python run.py test, this container, 5 Dec 2026)",
-  "reality": "75 tests in tests/test_reality.py; the class names carry the Phase 12 numbers 01-25",
+  "suite_after": "443 tests, 0 failures, 48.2 s (python run.py test, this container, 5 Dec 2026 ~17:00 UTC; includes claude-3's FB63 tests merged meanwhile)",
+  "reality": "76 tests in tests/test_reality.py; class names carry the Phase 12 numbers 01-25 (plus 01b, 02b and helpers)",
   "python311": "every bot/reality module compiles on Python 3.11 (the version GitHub runs)"
  },
  "dependencies": [
