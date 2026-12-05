@@ -15,7 +15,7 @@ How work gets done on the two paper-trading bots, by the owner, by Claude in a c
 **The rule:** nobody, human or AI, says a task is done or shows a result until every box on its checklist is checked. Boxes marked `auto` are checked by code:
 
 ```
-python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | tests
+python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | tests
 ```
 
 It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if anything is wrong. GitHub runs the same checks on every push that touches code, notes or the ledger (workflow *Checks*).
@@ -193,6 +193,19 @@ Which strategy each bot runs on paper lives in `state/strategy_config.json`, cha
 - [ ] `auto: learning` The configuration is paper only, every activation names the owner's approval, and the previous configuration is kept
 - [ ] `auto: tests` The end-to-end tests pass: a synthetic session in paper mode sends bracket orders to the paper API only; in no-trade mode it sends nothing and journals shadow decisions; rollback restores the old policy
 - [ ] The report answers the twelve questions of the request, with a before-and-after table only where comparable data exist
+
+
+## 14. Trading opportunity scan (Financial Brain 41.0, 5 Dec 2026)
+
+The research agent in `bot/opportunity` ([[00 - Trading Opportunity Agent]]): it scans a universe, calculates rule-based setups (entry, stop, targets, reward-to-risk), passes them through an independent risk gate and records every setup to grade it later. It never places an order. Live scans run in GitHub (Actions → *Opportunity scan*): `python -m bot.opportunity scan --universe index:sp500 --horizon swing`.
+
+- [ ] `auto: opportunity` bot/opportunity has no order, kill-switch, off-switch or strategy-activation code and no language-model calls
+- [ ] `auto: opportunity` `state/learn/opportunities.jsonl` hash chain intact; corrections are amendments (`Log.amend`), never edits
+- [ ] `auto: opportunity` The dashboard and checkpoint 41 exist; demonstrations stay in `state/opportunity/demo/`, never in `Company/`
+- [ ] Every reported setup states its rule version, entry trigger, stop, targets with their methods, expiry, costs, size and every gate check
+- [ ] No setup is called high probability and no score is turned into a probability; zero qualifying setups is reported as "stay in cash"
+- [ ] Nothing reaches a bot as an order: a rule needs the owner's adoption (ledger) and an activation (`bot.strategy_config`, section 13)
+- [ ] A history replay has its protocol written to the record before it runs; a "historically supported" rule is still not validated
 
 ---
 

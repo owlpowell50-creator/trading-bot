@@ -462,6 +462,29 @@ def check_learning(r: Report):
     r.ok(files and not broken, f"{len(files)} learning notes; every [[link]] resolves" + (f" (broken: {', '.join(broken[:8])})" if broken else ""))
 
 
+def check_opportunity(r: Report):
+    """Financial Brain 41.0 (bot/opportunity): never trades, records intact, notes in place."""
+    r.head("opportunity")
+    op = ROOT / "bot" / "opportunity"
+    if not op.exists():
+        r.warn("bot/opportunity not present"); return
+    code = "\n".join(f.read_text() for f in op.glob("*.py"))
+    banned = [w for w in ('"POST"', "/v2/orders", "submit_order", "live_trading_confirmed", "halt.json", "off_switch",
+                          "strategy_config.activate", "anthropic", "openai") if w in code]
+    r.ok(not banned, "Never trades: no order, kill-switch, off-switch, activation or language-model code in bot/opportunity"
+         + (f" (found: {', '.join(banned)})" if banned else ""))
+    from bot.opportunity import ledger as OL
+    L = OL.log()
+    if L.path.exists():
+        ok, probs = L.verify()
+        r.ok(ok, f"{L.path.name}: {len(L.load())} records, hash chain intact" + (f" ({probs[0]})" if probs else ""))
+    r.ok((ROOT / "Company" / "00 - Trading Opportunity Agent.md").exists(), "Opportunity dashboard exists", "run: python -m bot.opportunity dashboard")
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_41.json"
+    r.ok(cp.exists() and json.loads(cp.read_text()).get("version") == "41.0", "Checkpoint 41 exists")
+    leaked = [p.name for p in (ROOT / "Company").rglob("*.md") if "DEMONSTRATION" in p.read_text()[:400]]
+    r.ok(not leaked, "No demonstration note in Company/" + (f" (found: {', '.join(leaked[:3])})" if leaked else ""))
+
+
 CODE_DIRS = ["bot", "tools", "tests", "evolution", "run.py"]
 
 
@@ -491,7 +514,8 @@ def check_tests(r: Report):
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
-          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "tests": check_tests}
+          "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "opportunity": check_opportunity,
+          "tests": check_tests}
 
 
 def main(argv):
