@@ -201,7 +201,8 @@ def reclassify(ev: dict, now: str, protected: set | None = None) -> list[str]:
     under the current materiality rules. Events that now share a key are one event: the later is folded into the earlier
     (recorded on both sides of the merge), unless a note or a published assessment refers to it (`protected`)."""
     redo = []
-    why = f"event-type rules {K.RULES} (commentary, notices, deal updates and filings are typed before events)"
+    why = (f"event-type rules {K.RULES} (commentary, notices, deal updates and filings are typed before events; a company "
+           "counts only if the headline names it)")
     for e in ev.values():
         if e.get("rules") == K.RULES:
             continue
@@ -212,6 +213,7 @@ def reclassify(ev: dict, now: str, protected: set | None = None) -> list[str]:
         ST.revise(e, "category", grp, why, now)
         e["cat_detail"] = [list(c) for c in cats]
         e["categories"] = sorted({c[0] for c in cats})
+        K.refresh_entity_flags(e["entities"], e["headline"], first["source"])
         hint, hint_basis = K.direction_hint(item)
         ST.revise(e, "direction_hint", hint, why, now)
         e["direction_basis"] = hint_basis
@@ -251,9 +253,12 @@ def amend_assessments(L, ev: dict, ids: list[str], now: str) -> int:
         if r["kind"] != "assessment" or r["data"].get("event_id") not in ids:
             continue
         e = ev.get(r["data"]["event_id"])
-        if not e or any((a["data"].get("changes") or {}).get("rules") == K.RULES for a in L.by_ref(r["id"])):
+        prev = [a["data"].get("changes") or {} for a in L.by_ref(r["id"]) if a["kind"] == "amendment"]
+        if not e or any(c.get("rules") == K.RULES for c in prev):
             continue
-        if (e["category"], e["materiality"]) == (r["data"].get("category"), r["data"].get("materiality")):
+        last = (prev[-1].get("event_category_now"), prev[-1].get("event_materiality_now")) if prev else \
+            (r["data"].get("category"), r["data"].get("materiality"))
+        if (e["category"], e["materiality"]) == last:
             continue
         L.amend(r["id"], {"rules": K.RULES, "event_category_now": e["category"], "event_materiality_now": e["materiality"]},
                 "the event-type rules were corrected on 5 Dec 2026 (analyst notes, deal updates and 8-K filings had been "
@@ -282,10 +287,16 @@ def _liquidity(bars: list) -> float | None:
     return sum(b[1] * b[2] for b in bars[-20:]) / 20
 
 
-def classify_implication(ev: dict, react: dict | None) -> tuple[str, str]:
+def classify_implication(ev: dict, react: dict | None, primary: dict | None = None) -> tuple[str, str]:
     m, hint = ev["materiality"], ev.get("direction_hint")
     if m in ("LOW", "INSUFFICIENT EVIDENCE"):
         return "NO ACTION", f"materiality {m}"
+    if hint and primary is not None and not primary.get("subject", True):
+        z = (react or {}).get("z")
+        if z is not None and abs(z) >= 2:
+            return "ALREADY REFLECTED IN PRICE", f"the abnormal move since the event is already {z:+.1f} standard deviations"
+        return "INSUFFICIENT EVIDENCE", (f"the text's direction ({hint}) is about another party: {primary['name']} is named "
+                                         "in the headline but is not its subject, so the direction may not apply to it")
     z = (react or {}).get("z")
     if hint == "mixed":
         return "MIXED IMPACT", "the text reports both good and bad points"
@@ -309,7 +320,9 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
     react_day = ny_day_for_reaction(pub)
     comps = [_company(ctx, e) for e in ev["entities"] if e.get("kind", "").startswith("company") and e.get("ticker")]
     funds = [e["ticker"] for e in ev["entities"] if e.get("kind") == "fund"]
-    primary = comps[0] if comps and len(ev["entities"]) <= 4 else None
+    named = [c for c in comps if c.get("in_headline", True)]
+    primary = named[0] if named and len(ev["entities"]) <= 4 else None
+    unnamed = [c["ticker"] for c in comps if not c.get("in_headline", True)]
     start = (date.fromisoformat(react_day) - timedelta(days=420)).isoformat()
     syms = ["SPY"] + ([primary["ticker"]] if primary else []) + ([primary["sector_etf"]] if primary and primary.get("sector_etf") else [])
     mech = []
@@ -327,6 +340,8 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
     cats = [tuple(c) for c in ev.get("cat_detail", [])]
     lead = {"source": ev["source_types"][0], "headline": ev["headline"], "summary": ev.get("summary", ""), "items": ev["articles"][0].get("items") or []}
     level, basis = K.materiality(cats, lead, ev["entities"], react, ctx.watch | set(ctx.holdings))
+    if unnamed:
+        basis.append("tagged by the provider but not named in the headline (not used as the event's company): " + ", ".join(unnamed))
     market_wide = ev["category"] in MARKET_WIDE and not comps and not ev.get("unverified_symbols")
     if not primary and not market_wide and level in ("HIGH", "MEDIUM") and not funds:
         level = "LOW"
@@ -363,7 +378,7 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
                              react if primary and t == primary["ticker"] else None)
             sc["is_fund"] = t in ETFS
             scen.append(sc)
-    cls, cls_why = classify_implication(ev, react)
+    cls, cls_why = classify_implication(ev, react, primary)
     trading = _trading(ev, primary, react, cls)
     longterm = _long_term(ev, inst, primary, ctx)
     risk = _risk(ev, inst, ctx)

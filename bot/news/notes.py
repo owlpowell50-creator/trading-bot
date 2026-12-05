@@ -339,8 +339,12 @@ def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str)
                                                             or ["- nothing that touches the long-term bot's holdings"])
     L += ["", "## Portfolio risks", ""] + ([f"- {r['instrument']} ({r['exposure']}): [[{r['event_id']}]] ({r['materiality']})" for r in risk[:10]]
                                            or ["- no material event touches the bots' current paper holdings"])
+    soon = (now + timedelta(days=14)).date().isoformat() if now else "9999"
+    mine = [c for c in catalysts.get("company_dates") or [] if c.get("bots_symbol") and c["date"] <= soon]
     L += ["", "## Upcoming catalysts", ""] + ([f"- {c['at_ny'][:16].replace('T', ' ')} New York: {c['name']}" for c in (catalysts.get("upcoming") or [])[:8]]
-                                              or ["- none in the next 14 days"]) + [f"- Full list: {link('Upcoming Catalysts')}"]
+                                              or ["- none in the next 14 days"])
+    L += [f"- {c['date']} (time not stated): {c['name']} ({c['symbol']}) results, date announced by the company" for c in mine[:6]]
+    L += [f"- Full list: {link('Upcoming Catalysts')}"]
     L += ["", "## Important unknowns", "",
           "- Market expectations (consensus forecasts) are not available from an authorized source here, so a release's "
           "surprise and direction cannot be measured; macro scenarios give typical move sizes only",

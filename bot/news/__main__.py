@@ -139,11 +139,8 @@ def catalysts(ctx) -> dict:
                                           "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)"}
     cal["company_dates"] = sorted((c for c in known.values() if c["date"] >= today), key=lambda c: (c["date"], c["symbol"]))
     ST.save(ST.DIR / "calendar.json", cal)
-    for c in cal["company_dates"]:
-        if c["date"] <= horizon[:10] and (c["symbol"] in ctx.watch or c["symbol"] in ctx.holdings):
-            up.append({"at": c["date"], "at_ny": c["date"], "name": f"{c['name']} ({c['symbol']}) results, date announced by the company",
-                       "publisher": "company announcement (news wire)", "major": True,
-                       "note": "a symbol the bots trade or hold reports; the time of day is not stated"})
+    for c in cal["company_dates"]:              # date only (no time of day), so kept apart from upcoming[] (UTC timestamps)
+        c["bots_symbol"] = c["symbol"] in ctx.watch or c["symbol"] in ctx.holdings
     up.sort(key=lambda x: x["at"])
     watch = []
     for e in ev.values():

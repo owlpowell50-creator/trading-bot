@@ -15,7 +15,7 @@ from datetime import datetime, timedelta
 # ------------------------------------------------------------------------------------------------ event types
 # Version of the event-type rules below. Stored on every event; when it changes, stored events are re-classified from
 # their headline (and SEC item numbers) and analysed again, with the change recorded in each event's `versions`.
-RULES = "2026-12-05b"
+RULES = "2026-12-05c"
 
 # Words that name banks, brokers and research houses: a headline that starts with one of them followed by "expects",
 # "sees", "says"... is somebody's forecast or opinion, not news about the company or the economy.
@@ -281,6 +281,8 @@ PREVIEW = (r"\bpreview\b|\bwhat to (?:watch|expect|know)\b|\bahead of\b|\b(?:wee
            r"likely|set|due|tipped|anticipated) to\b|\bexpectations?\b|\bcould\b|\bmight\b|(?<!in )(?<!for )(?<!of )\bmay\b(?!\s+"
            r"(?:\d|sales|data|figures|payrolls|CPI|jobs|inflation|retail|PPI))|\bodds\b|\bbets?\b|\bwill (?:the|it)\b|\bconsensus\b|"
            r"\bpoll\b|\bsurvey of\b|\bwatch(?:ing|es)? for\b")
+# Explicit company actions that count even when named after another event ("Q3 beat; raises guidance").
+STRONG = {"guidance change", "bankruptcy", "restatement or auditor", "deal break", "dividend cut"}
 # Generic words ("launches", "regulatory", "settlement") name a type only when nothing more specific is in the headline.
 WEAK = {"technology or product", "regulatory or legal update"}
 # Commentary, notices and anything that cannot itself move a price: a price move on the same day is not credited to it.
@@ -369,7 +371,9 @@ def categorize(item: dict) -> list[tuple[str, str, str]]:
 
 
 def direction_hint(item: dict) -> tuple[str | None, list[str]]:
-    """What the text claims (beat, cut, downgrade...), from the headline (official sources: also their summary)."""
+    """What the text claims (beat, cut, downgrade...), from the headline (official sources: also their summary): the
+    direction words, plus the primary event type's own direction (a bankruptcy is negative). Context words of a
+    secondary type ("...for its spin-off") do not set a direction."""
     hay = clean_headline(item.get("headline", ""))
     if item.get("source") in ("fed", "bls", "sec"):
         hay = f"{hay} {item.get('summary', '')}"
@@ -378,9 +382,11 @@ def direction_hint(item: dict) -> tuple[str | None, list[str]]:
         m = re.search(rx, hay, re.I)
         if m:
             found[d] = m.group(0)[:50]
-    for name, rx, _, d in CATEGORIES:
-        if d and d not in found and re.search(rx, hay, re.I):
-            found[d] = name
+    cats = categorize(item)
+    if cats:
+        d = next((x[3] for x in CATEGORIES if x[0] == cats[0][0]), None)
+        if d and d not in found:
+            found[d] = cats[0][0]
     if len(found) == 2:
         return "mixed", [f"{k}: {v}" for k, v in found.items()]
     if found:
@@ -402,16 +408,74 @@ def announced_date(headline: str) -> str | None:
 
 
 # ------------------------------------------------------------------------------------------------ identities
+GENERIC = {"inc", "corp", "corporation", "co", "company", "companies", "ltd", "limited", "plc", "sa", "se", "ag", "nv", "the",
+           "holdings", "holding", "group", "international", "global", "technologies", "technology", "systems", "industries",
+           "enterprises", "partners", "trust", "fund", "bancorp", "financial", "services", "solutions", "of", "and", "de",
+           "new", "american", "america", "national", "united", "first", "general", "capital", "energy", "resources", "bank"}
+# Brand names that headlines use instead of the legal name in the SEC file (the bots' own symbols first).
+ALIASES = {"GOOGL": ["google", "youtube", "waymo", "alphabet"], "GOOG": ["google", "youtube", "waymo", "alphabet"],
+           "META": ["meta", "facebook", "instagram", "whatsapp"], "AAPL": ["apple", "iphone"], "MSFT": ["microsoft", "azure"],
+           "AMZN": ["amazon", "aws"], "JPM": ["jpmorgan", "chase"], "BAC": ["bofa", "bank of america"], "XOM": ["exxon", "exxonmobil"],
+           "WMT": ["walmart"], "COST": ["costco"], "LLY": ["lilly"], "UNH": ["unitedhealth", "optum"], "V": ["visa"],
+           "MA": ["mastercard"], "DIS": ["disney"], "BA": ["boeing"], "CAT": ["caterpillar"], "GE": ["ge aerospace", "general electric"],
+           "GM": ["general motors"], "F": ["ford"], "JNJ": ["johnson & johnson", "j&j"], "PG": ["procter", "p&g"], "KO": ["coca-cola", "coke"],
+           "C": ["citi", "citigroup"], "WFC": ["wells fargo"], "GS": ["goldman"], "MS": ["morgan stanley"], "BRK.B": ["berkshire"],
+           "BRK.A": ["berkshire"], "T": ["at&t"], "TMUS": ["t-mobile"], "CMCSA": ["comcast", "nbcuniversal"], "HD": ["home depot"]}
+
+
+def name_tokens(name: str | None) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", re.sub(r"/[a-z]{2,3}/", " ", (name or "").lower()))
+    return {w for w in words if w not in GENERIC and (len(w) >= 3 or (len(w) == 2 and any(ch.isdigit() for ch in w)))}
+
+
+def name_phrase(name: str | None) -> str:
+    """The legal name without its suffixes: 'FIRST BANCORP /NC/' -> 'first bancorp', 'S&P Global Inc.' -> 's&p global'."""
+    n = re.sub(r"/[a-z]{2,3}/", " ", (name or "").lower())
+    n = re.sub(r"[.,]", " ", n)
+    n = re.sub(r"\b(?:inc|corp|corporation|co|company|ltd|limited|plc|sa|se|ag|nv|llc|lp|holdings?|group)\b", " ", n)
+    return " ".join(n.split())
+
+
+def _mentions(ent: dict, headline: str) -> int | None:
+    """Word position (0 = first word) at which the headline names the entity: a distinctive word of its legal name (also
+    as the start of a longer word: 'SiriusXM'), the whole name without suffixes ('TC Energy', 'S&P Global'), a brand
+    alias, or the ticker itself. None when the headline does not name it."""
+    low = clean_headline(headline).lower()
+    words = re.findall(r"[a-z0-9]+", low)
+    flat = " " + " ".join(re.findall(r"[a-z0-9&']+", low.replace("-", " "))) + " "
+    toks = name_tokens(ent.get("name"))
+    tick = (ent.get("ticker") or "").lower()
+    best = None
+    for i, w in enumerate(words):
+        if w in toks or any(len(t) >= 5 and w.startswith(t) for t in toks) or (tick and len(tick) >= 2 and w == tick.replace(".", "")):
+            best = i
+            break
+    for a in ALIASES.get(ent.get("ticker") or "", []) + ([name_phrase(ent.get("name"))] if name_phrase(ent.get("name")) else []):
+        a = " ".join(re.findall(r"[a-z0-9&']+", a.replace("-", " ")))
+        k = flat.find(" " + a + " ") if a else -1
+        if k >= 0:
+            pos = len(flat[:k].split())
+            best = pos if best is None else min(best, pos)
+    return best
+
+
 def verify_symbols(item: dict, tickers: dict, etfs: set[str]) -> tuple[list[dict], list[str]]:
     """The provider's ticker tags, checked against the SEC's official ticker file (companies) or the list of
     ETFs the bots know. Free-text ticker guessing is never done (it is how 'A', 'ALL' or 'IT' become false matches).
-    A story tagged with more than 4 tickers is a round-up: its tags are kept but none is the primary company."""
+    A tag can still name a different company with the same symbol (a French 'AVT' is not Avnet): each company records
+    whether the headline names it (`in_headline`) and whether it is the headline's subject (`subject`, named in its first
+    three words). Only a company named in the headline can be the primary one, and a direction in the text is applied
+    to it only when it is the subject. A story tagged with more than 4 tickers is a round-up: no primary company."""
     ok, bad = [], []
+    head = item.get("headline", "")
     syms = [s.upper() for s in item.get("symbols") or []]
     for s in syms:
         t = tickers.get(s)
         if t:
-            ok.append({"ticker": s, "cik": t["cik"], "name": t["name"], "exchange": t.get("exchange"), "kind": "company"})
+            e = {"ticker": s, "cik": t["cik"], "name": t["name"], "exchange": t.get("exchange"), "kind": "company"}
+            pos = _mentions(e, head)
+            e["in_headline"], e["subject"] = pos is not None, pos is not None and pos <= 2
+            ok.append(e)
         elif s in etfs:
             ok.append({"ticker": s, "cik": None, "name": s, "exchange": None, "kind": "fund"})
         else:
@@ -421,10 +485,23 @@ def verify_symbols(item: dict, tickers: dict, etfs: set[str]) -> tuple[list[dict
         hit = next(({"ticker": k, "cik": v["cik"], "name": v["name"], "exchange": v.get("exchange"), "kind": "company"}
                     for k, v in tickers.items() if v["cik"] == cik), None)
         if hit:
-            ok.append(hit)
+            ok.append({**hit, "in_headline": True, "subject": True})          # the filer itself
         else:
-            ok.append({"ticker": None, "cik": cik, "name": item.get("company"), "exchange": None, "kind": "company (no listed ticker)"})
+            ok.append({"ticker": None, "cik": cik, "name": item.get("company"), "exchange": None, "kind": "company (no listed ticker)",
+                       "in_headline": True, "subject": True})
     return ok, bad
+
+
+def refresh_entity_flags(entities: list[dict], headline: str, source: str) -> None:
+    """Recompute `in_headline` and `subject` for stored entities (events made before these flags existed)."""
+    for e in entities:
+        if not e.get("kind", "").startswith("company"):
+            continue
+        if source == "sec":
+            e["in_headline"] = e["subject"] = True
+            continue
+        pos = _mentions(e, headline)
+        e["in_headline"], e["subject"] = pos is not None, pos is not None and pos <= 2
 
 
 # SIC code -> (sector, sector ETF); approximate, documented as such
@@ -459,10 +536,15 @@ def materiality(cats: list, item: dict, entities: list[dict], reaction: dict | N
     basis = []
     if not cats and not reaction:
         return "INSUFFICIENT EVIDENCE", ["no recognised event type and no price data"]
-    lvl = max((LEVELS.index(c[1]) for c in cats), default=LEVELS.index("LOW"))
-    if cats:
-        basis.append("event type: " + "; ".join(f"{c[0]} ('{c[2]}', base {c[1]})" for c in cats[:3]))
     src = item.get("source")
+    if src == "sec" or not cats:          # every 8-K item is a disclosed event; a headline's extra words may only be context
+        lvl = max((LEVELS.index(c[1]) for c in cats), default=LEVELS.index("LOW"))
+    else:
+        lvl = max([LEVELS.index(cats[0][1])] + [LEVELS.index(c[1]) for c in cats[1:] if c[0] in STRONG])
+    if cats:
+        basis.append("event type: " + "; ".join(f"{c[0]} ('{c[2]}', base {c[1]})" for c in cats[:3])
+                     + ("" if src == "sec" or len(cats) < 2 else " (the first is the primary type; the others count only "
+                                                                   "when they are explicit company actions)"))
     basis.append(f"source: {SOURCE_WEIGHT.get(src, src)}")
     if src in ("fed", "bls") and cats and cats[0][0] in ("rate decision", "inflation release", "employment release"):
         lvl = max(lvl, LEVELS.index("HIGH"))
@@ -470,7 +552,7 @@ def materiality(cats: list, item: dict, entities: list[dict], reaction: dict | N
     if len(syms) > 4:
         lvl = min(lvl, LEVELS.index("LOW"))
         basis.append(f"round-up tagged with {len(syms)} tickers: not specific to one company")
-    passive, muted = bool(cats) and cats[0][0] in NO_BUMP, False
+    passive = bool(cats) and cats[0][0] in NO_BUMP
     if reaction and reaction.get("z") is not None:
         z = abs(reaction["z"])
         basis.append(f"observed abnormal move {reaction['abnormal']:+.2%} ({reaction['z']:+.1f} standard deviations, "
@@ -486,13 +568,11 @@ def materiality(cats: list, item: dict, entities: list[dict], reaction: dict | N
         elif z < 1 and lvl >= LEVELS.index("MEDIUM") and src in ("alpaca", "sec") and cats and cats[0][0] not in MACRO_DATA:
             was = LEVELS[lvl]
             lvl -= 1
-            muted = True
             basis.append(f"downgraded from {was}: the price barely reacted (under 1 standard deviation over "
                          f"{reaction.get('sessions_since', '?')} session(s)), so the market did not treat it as material")
     if watch & set(syms):
-        basis.append("concerns a symbol the bots trade or hold: " + ", ".join(sorted(watch & set(syms))))
-        if cats and not passive and not muted and lvl >= LEVELS.index("LOW") and len(syms) <= 4:
-            lvl = max(lvl, LEVELS.index("MEDIUM"))
+        basis.append("concerns a symbol the bots trade or hold: " + ", ".join(sorted(watch & set(syms)))
+                     + " (listed for the day trader and FB41 in catalysts.json whatever its materiality)")
     return LEVELS[lvl], basis
 
 

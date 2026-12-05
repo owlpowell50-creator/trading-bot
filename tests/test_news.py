@@ -39,7 +39,8 @@ SEC_ATOM = b"""<feed xmlns="http://www.w3.org/2005/Atom">
 <summary type="html">&lt;b&gt;Filed:&lt;/b&gt; 2025-11-19 &lt;b&gt;AccNo:&lt;/b&gt; 0001045810-25-000123 &lt;b&gt;Size:&lt;/b&gt; 1 MB
 Item 2.02: Results of Operations and Financial Condition Item 9.01: Financial Statements and Exhibits</summary>
 <updated>2025-11-19T16:21:13-05:00</updated></entry></feed>"""
-TICKERS = {"NVDA": {"cik": 1045810, "name": "NVIDIA CORP", "exchange": "Nasdaq"},
+TICKERS = {"NVDA": {"cik": 1045810, "name": "EXAMPLE SEMICONDUCTOR CORP", "exchange": "Nasdaq"},     # synthetic identity
+           "AVT": {"cik": 8858, "name": "AVNET INC", "exchange": "Nasdaq"},
            "XOM": {"cik": 34088, "name": "EXXON MOBIL CORP", "exchange": "NYSE"},
            "ALL": {"cik": 899051, "name": "ALLSTATE CORP", "exchange": "NYSE"}}
 
@@ -107,6 +108,16 @@ class Identity(unittest.TestCase):
         it = S.sec_8k(SEC_ATOM)[0]
         ok, _ = K.verify_symbols(it, TICKERS, set())
         self.assertEqual(ok[0]["ticker"], "NVDA")
+
+    def test_same_symbol_different_company_is_not_the_event_company(self):
+        it = news(5, "Avenir Telecom Reports First-Half 2026-2027 Financial Results", ["AVT"], "2026-12-05T08:04:12+00:00")
+        ok, _ = K.verify_symbols(it, TICKERS, set())
+        self.assertEqual((ok[0]["ticker"], ok[0]["in_headline"]), ("AVT", False))    # a French AVT is not Avnet
+        it = news(6, "U.S. FDA Approves Globex's Biosimilars to Example Semiconductor's Drug", ["NVDA"], "2026-12-04T21:31:00+00:00")
+        e = K.verify_symbols(it, TICKERS, set())[0][0]
+        self.assertEqual((e["in_headline"], e["subject"]), (True, False))           # named, but not the subject
+        e = K.verify_symbols(news(7, "Example Semiconductor Receives FDA Approval", ["NVDA"], "2026-12-04T21:31:00+00:00"), TICKERS, set())[0][0]
+        self.assertTrue(e["subject"])
 
     def test_sectors(self):
         self.assertEqual(K.sector_of(3674), ("Information Technology", "XLK"))
@@ -221,6 +232,18 @@ class Events(unittest.TestCase):
         self.assertEqual(e["materiality"], "LOW")
         self.assertTrue(any("capped at LOW" in b for b in e["materiality_basis"]))
 
+    def test_unnamed_tag_is_not_the_event_company(self):
+        ev = {}
+        A.ingest([news(55, "Avenir Telecom Reports First-Half 2026-2027 Financial Results", ["AVT"], "2025-11-20T08:04:00+00:00")], self.ctx(), ev)
+        e = next(iter(ev.values()))
+        ctx = self.ctx()
+        days, spy, stk = synthetic_bars()
+        ctx.bars = {"SPY": spy, "AVT": stk}
+        A.analyse(e, ctx)
+        self.assertEqual(e["materiality"], "LOW")
+        self.assertTrue(any("not named in the headline" in b for b in e["materiality_basis"]))
+        self.assertIsNone(e["analysis"]["reaction"])          # Avnet's prices are never read as Avenir's reaction
+
     def test_licensed_text_not_kept(self):
         ev = {}
         A.ingest([news(30, "Example Corp to acquire Rival Inc", ["NVDA"], "2025-11-20T14:00:00+00:00", summary="licensed summary text")],
@@ -234,6 +257,8 @@ class Events(unittest.TestCase):
         self.assertEqual(A.classify_implication(e, {"z": -2.5})[0], "MIXED IMPACT")
         self.assertEqual(A.classify_implication({"materiality": "LOW", "direction_hint": "positive"}, None)[0], "NO ACTION")
         self.assertEqual(A.classify_implication({"materiality": "HIGH", "direction_hint": None}, None)[0], "INSUFFICIENT EVIDENCE")
+        other = {"name": "EXAMPLE SEMICONDUCTOR CORP", "subject": False}          # "FDA approves a rival's copy of its drug"
+        self.assertEqual(A.classify_implication(e, {"z": 0.4}, other)[0], "INSUFFICIENT EVIDENCE")
 
     def test_reaction_day(self):
         self.assertEqual(A.ny_day_for_reaction(datetime(2025, 11, 19, 21, 25, tzinfo=UTC)), "2025-11-20")   # after the close
@@ -395,6 +420,18 @@ class Memory(unittest.TestCase):
             self.assertTrue(L.verify()[0])
             s = MEM.summary(L)
             self.assertEqual(s["company / one week"]["n"], 1)
+
+    def test_retyped_event_amends_never_edits(self):
+        with tempfile.TemporaryDirectory() as td:
+            L = MEM.Log(Path(td) / "a.jsonl")
+            L.append("assessment", "AS-EV1-X", {"event_id": "EV1", "category": "merger or acquisition", "materiality": "HIGH"}, "t")
+            ev = {"EV1": {"category": "analyst action", "materiality": "LOW"}}
+            self.assertEqual(A.amend_assessments(L, ev, ["EV1"], "t"), 1)
+            self.assertEqual(A.amend_assessments(L, ev, ["EV1"], "t"), 0)          # once per rules version
+            a = L.load()[0]
+            self.assertEqual(a["data"]["materiality"], "HIGH")                    # the original is untouched
+            self.assertEqual(L.by_ref("AS-EV1-X")[-1]["data"]["changes"]["event_materiality_now"], "LOW")   # a new record says what changed
+            self.assertTrue(L.verify()[0])
 
 
 @unittest.skipIf(np is None, "needs numpy")
