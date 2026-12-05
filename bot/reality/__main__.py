@@ -86,7 +86,14 @@ def main(argv=None) -> int:
         return 0
     if c == "daily":
         from . import fetch as F
+        from . import forward as FW
         print(json.dumps({"accounts": F.accounts(), "calendar": F.calendar(), "corporate_actions": F.corporate_actions()}, default=str)[:3000])
+        print("shadow predictions:", FW.ingest_shadow_decisions())
+        try:
+            from . import brokers as BR
+            print("shadow resolutions:", FW.resolve_shadow(F.bars, BR.ReadOnlyAlpaca("day-trader")))
+        except Exception as e:                           # noqa: BLE001 - the accounting below must still run
+            print("shadow resolutions skipped:", str(e)[:160])
         _print_accounting(accounting())
         from . import events as E
         from . import notes as N
@@ -203,6 +210,51 @@ def main(argv=None) -> int:
         for k, v in res.items():
             if isinstance(v, dict):
                 print(k, v.get("status"), v.get("label", "")[:100])
+        return 0
+    if c == "nav":
+        # GitHub: daily NAV, time-weighted return and drawdown of each paper account from its own ledger, and SPY
+        from datetime import date as D, datetime as DT, timedelta as TD
+        from . import brokers as BR
+        from . import fetch as F
+        from . import nav as NV
+        from . import pit as P
+        from . import ledger as L
+        api = BR.ReadOnlyAlpaca("day-trader")          # the account whose data plan includes SIP bars
+        cal = P.Calendar()
+        today = D.today() - TD(days=1)                  # completed sessions only (and no 'recent SIP' request)
+        out = {}
+        for acct in B.ACCOUNTS:
+            led = L.Ledger(acct, path=B.ROOT / "state" / "reality" / f"ledger_{acct}_broker.jsonl")
+            txs = B.annotate(acct, led.transactions())    # already holds the uncredited distributions (books._from_broker)
+            if not txs:
+                out[acct] = {"status": "BLOCKED", "why": "no broker-history ledger"}
+                continue
+            d0 = D.fromisoformat(txs[0]["at"][:10])
+            sessions, x = [], d0
+            while x <= today:
+                bb = cal.bounds(x)
+                if bb:
+                    sessions.append({"date": x.isoformat(), "close_utc": bb[1].isoformat().replace("+00:00", "Z")})
+                x += TD(days=1)
+            syms = sorted({t["symbol"] for t in txs if t["type"] == "FILL"})
+            closes, hashes = {}, {}
+            for s in syms:
+                bars, h = F.bars(api, s, (d0 - TD(days=5)).isoformat(), today.isoformat(), timeframe="1Day", adjustment="raw")
+                closes[s] = {DT.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(P.NY).date().isoformat(): float(b["c"]) for b in bars}
+                hashes[f"{s} 1Day raw"] = h
+            spy, h = F.bars(api, "SPY", (d0 - TD(days=5)).isoformat(), today.isoformat(), timeframe="1Day", adjustment="all")
+            spy_c = {DT.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(P.NY).date().isoformat(): float(b["c"]) for b in spy}
+            hashes["SPY 1Day all"] = h
+            sr = NV.series(txs, sessions, closes)
+            dates = [r["date"] for r in sr["rows"]]
+            res = {"built": NV.now(), "account": acct, "rows": sr["rows"], "missing_marks": sr["missing_marks"],
+                   "broker_view": NV.returns(sr["rows"], sr["flows"], "nav_broker"),
+                   "economic_view": NV.returns(sr["rows"], sr["flows"], "nav_economic"),
+                   "spy_same_days": NV.benchmark(spy_c, dates), "bars_sha256": hashes,
+                   "method": "ledger rebuilt at each session close, unadjusted closes as marks; SPY adjusted; prices not saved"}
+            F._write(f"nav_{acct}.json", res)
+            out[acct] = {k: res[k] for k in ("broker_view", "economic_view", "spy_same_days")} | {"days": len(sr["rows"]), "missing": len(sr["missing_marks"])}
+        print(json.dumps(out, indent=1, default=str))
         return 0
     if c == "catalysts":
         from . import events as E

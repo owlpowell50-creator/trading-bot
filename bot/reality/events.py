@@ -155,6 +155,23 @@ MACRO_WORDS = re.compile(r"^(Consumer Price Index|The Employment Situation|Emplo
 REGIONAL = re.compile(r"by State|State |Metropolitan|County|Regional|Territor", re.I)
 
 
+ITEM_KINDS = {"1.01": "material agreement", "1.02": "material agreement ended", "2.01": "acquisition or disposition",
+              "2.03": "debt financing (new direct obligation)", "2.04": "debt acceleration", "2.05": "restructuring",
+              "2.06": "impairment", "3.01": "delisting notice", "3.02": "unregistered equity sale", "4.01": "auditor change",
+              "4.02": "restatement (non-reliance)", "5.01": "change in control", "5.02": "director or officer change",
+              "5.03": "charter or bylaw change", "5.07": "shareholder vote", "7.01": "Regulation FD disclosure (often an investor presentation)",
+              "8.01": "other material event"}
+MAJOR_ITEMS = {"1.03", "2.01", "2.03", "2.04", "2.06", "3.01", "4.02", "5.01"}
+
+
+def _item_name(item: str) -> str:
+    try:
+        from ..news.sources import ITEM_NAMES
+        return ITEM_NAMES.get(item) or ITEM_KINDS.get(item, "filing")
+    except Exception:                                    # noqa: BLE001
+        return ITEM_KINDS.get(item, "filing")
+
+
 def catalyst_calendar(now_at: str | None = None, root: Path | None = None) -> dict:
     """One calendar from the news agent's official calendars and company dates plus the issuers' 8-K item 2.02
     history (point-in-time files), each event with a status and its links to companies, bots and notes."""
@@ -191,6 +208,16 @@ def catalyst_calendar(now_at: str | None = None, root: Path | None = None) -> di
         sym = (d.get("tickers") or [None])[0]
         rel = sorted([(v["accepted_raw"], a) for a, v in d.get("filings", {}).items()
                       if v.get("form") in ("8-K", "8-K/A") and "2.02" in (v.get("items") or "")])
+        for accn, v in d.get("filings", {}).items():         # other material filings: agreements, debt, presentations ...
+            if v.get("form") not in ("8-K", "8-K/A") or not v.get("accepted_raw"):
+                continue
+            for item in [x.strip() for x in (v.get("items") or "").split(",") if x.strip() and x.strip() not in ("2.02", "9.01")]:
+                label = ITEM_KINDS.get(item, "material company filing")
+                ev.append({"id": f"8K-{sym}-{accn}-{item}", "at": v["accepted_raw"].replace(".000Z", "Z"),
+                           "name": f"{d.get('entity')}: 8-K item {item} ({_item_name(item)})", "publisher": d.get("entity"),
+                           "kind": label, "major": item in MAJOR_ITEMS and sym in bots, "symbol": sym, "status": "historical",
+                           "basis": "EDGAR acceptance time of the 8-K and its item codes (what the filing says it is about)",
+                           "links": {"bots": bots.get(sym, []), "accession": accn, "company": d.get("entity")}})
         for acc_raw, accn in rel:
             ev.append({"id": f"ER-{sym}-{accn}", "at": acc_raw.replace(".000Z", "Z"), "name": f"{d.get('entity')} earnings release (8-K item 2.02)",
                        "publisher": d.get("entity"), "kind": "earnings announcement", "major": sym in bots, "symbol": sym,
@@ -211,7 +238,10 @@ def catalyst_calendar(now_at: str | None = None, root: Path | None = None) -> di
             "sources": ["BLS iCalendar", "BEA iCalendar", "Federal Reserve FOMC calendar", "company press releases (news agent)",
                         "SEC EDGAR 8-K item 2.02 acceptance times"],
             "not_covered": ["Treasury auctions: TreasuryDirect is a new external service and needs the owner's approval (61.0)",
-                            "analyst consensus: no licensed provider", "investor presentations and debt refinancings: no structured source"]}
+                            "analyst consensus: no licensed provider",
+                            "investor presentations and debt refinancings only as 8-K item codes (7.01, 1.01, 2.03) for the companies with "
+                            "point-in-time files: the documents' contents are not read",
+                            "regulatory decisions outside companies' own filings: no structured source connected"]}
 
 
 def bots_notice(cal: dict, now_at: str | None = None, days: int = 7) -> dict:

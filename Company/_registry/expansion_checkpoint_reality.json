@@ -816,7 +816,7 @@
   "57": {
    "title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "calendar {'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
+   "evidence": "calendar {'historical': 1560, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
    "tests": "7",
    "command": "python -m bot.reality events (GitHub); catalysts",
    "status_at_start": "NOT STARTED"
@@ -840,7 +840,7 @@
   "59": {
    "title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:44:16Z); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+   "evidence": "long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:44:16Z); daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
    "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23",
    "command": "python -m bot.reality verify-accounting | review-portfolio",
    "status_at_start": "IMPLEMENTED"
@@ -864,7 +864,7 @@
   "62": {
    "title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet)",
+   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 0, resolved: 0 (ingested from the day trader's no-trade decisions by the daily run)",
    "tests": "21",
    "command": "audit-strategy NAME; review-performance",
    "status_at_start": "NOT STARTED"
@@ -888,7 +888,7 @@
   },
   "Market catalyst coverage": {
    "before": "BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources",
-   "after": "{'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; expectation checks on 24 results releases (3 companies)",
+   "after": "{'historical': 1560, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; expectation checks on 24 results releases (3 companies)",
    "how": "calendar sources and statuses"
   },
   "Execution simulator capabilities": {
@@ -947,7 +947,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-05T16:44:17Z",
+ "updated": "2026-12-05T17:43:15Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",
@@ -1009,7 +1009,8 @@
   "Record new shadow predictions through bot/reality/forward.predict from the bots' shadow decisions so level C builds prospectively",
   "Add press-release parsers for the bots' other companies, each validated against XBRL before use",
   "Pre-register the counterfactual hypotheses (catalyst-day restriction, current rule) as tests on new days before any rule change",
-  "Owner decisions waiting: REQ-0001 (TreasuryDirect), REQ-0002 (the 30-day experiment), and whether to purge commit 5b0e688"
+  "Owner decisions waiting: REQ-0001 (TreasuryDirect), REQ-0002 (the 30-day experiment), and whether to purge commit 5b0e688",
+  "Add the entity-break filter (bot/reality/pit.entity_breaks, 25% rule) to tools/factor_data.py and re-run the FB40 factor job: SPAC shell years may sit in FB40's factor tracks (claude-3, M-0062)"
  ],
  "knowledge": [
   {
