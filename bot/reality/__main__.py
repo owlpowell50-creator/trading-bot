@@ -225,12 +225,7 @@ def main(argv=None) -> int:
         out = {}
         for acct in B.ACCOUNTS:
             led = L.Ledger(acct, path=B.ROOT / "state" / "reality" / f"ledger_{acct}_broker.jsonl")
-            txs = B.annotate(acct, led.transactions())
-            if acct == "long-term":
-                have = {t["id"] for t in txs}
-                txs += [dict(t, id=f"records:{t['source_id']}") for t in B.long_term_records()["transactions"]
-                        if t["type"] == "DIVIDEND" and not t.get("broker_credited", True) and f"records:{t['source_id']}" not in have]
-                txs.sort(key=lambda t: (t["at"], L._ORDER.get(t["type"], 5)))
+            txs = B.annotate(acct, led.transactions())    # already holds the uncredited distributions (books._from_broker)
             if not txs:
                 out[acct] = {"status": "BLOCKED", "why": "no broker-history ledger"}
                 continue
