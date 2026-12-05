@@ -51,7 +51,10 @@ def write_checkpoint(update: dict, path: Path | None = None) -> dict:
         if k == "starting_state" and cur.get("starting_state"):
             continue
         if isinstance(v, dict) and isinstance(cur.get(k), dict) and k != "starting_state":
-            cur[k] = {**cur[k], **v}
+            merged = dict(cur[k])
+            for kk, vv in v.items():                    # one level deeper: a measure keeps its 'before', a unit its 'status_at_start'
+                merged[kk] = {**merged[kk], **vv} if isinstance(vv, dict) and isinstance(merged.get(kk), dict) else vv
+            cur[k] = merged
         else:
             cur[k] = v
     cur["updated"] = now()
@@ -92,8 +95,8 @@ def command_center(cp: dict, path: Path | None = None) -> str:
     units = cp.get("units") or {}
     if units:
         L += ["", "## The eight upgrades and the pieces under them", ""]
-        L += _table([[k, u.get("title"), f"**{u.get('status')}**", u.get("evidence"), u.get("tests"), u.get("command")]
-                     for k, u in units.items()], ["Unit", "What", "Status", "Evidence", "Tests", "Command"])
+        L += _table([[k, u.get("title"), u.get("status_at_start", "—"), f"**{u.get('status')}**", u.get("evidence"), u.get("tests"), u.get("command")]
+                     for k, u in units.items()], ["Unit", "What", "At the start", "Now", "Evidence", "Tests", "Command"])
     meas = cp.get("measurements") or {}
     if meas:
         L += ["", "## Before and after (Phase 15)", "", "Measured, not estimated; where a value could not be measured the row says why.", ""]
@@ -166,47 +169,47 @@ def current_state() -> dict:
     dt = (acc.get("accounts") or {}).get("day-trader (broker history)") or {}
     nv_valid = sum(1 for c in nv.get("checks", []) if c["actual_validation"].startswith("matches"))
     units = {
-        "55 point in time": {"title": "Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks",
+        "55": {"title": "Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks",
                              "status": "VALIDATED WITH HISTORICAL DATA",
                              "evidence": f"EDGAR acceptance clock verified {clock.get('clock')} on {clock.get('pairs')} filings; "
                                          f"{sum(v.get('records', 0) for v in pits.values())} SEC values with acceptance times for {len(pits)} companies; "
                                          "two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision; "
                                          "entity breaks flagged (19 SPAC-shell values under NuScale's CIK, as claude-3 found in FB63)",
                              "tests": "1, 6, 17", "command": "python -m bot.reality pit [CIK] (GitHub); analyze-company TICKER DATE"},
-        "56 security master": {"title": "Issuers vs securities, dated listings, share classes, corporate actions applied once",
+        "56": {"title": "Issuers vs securities, dated listings, share classes, corporate actions applied once",
                                "status": "VALIDATED WITH HISTORICAL DATA",
                                "evidence": f"{smv.get('passed')}/{smv.get('total')} checks on Alpaca corporate actions and SEC issuer records "
                                            "(META ticker reuse, FB->META, Alphabet classes, NVIDIA/Apple/Alphabet splits, Twitter and Mellanox mergers)",
                                "tests": "2, 3, 4, 5", "command": "python -m bot.reality secmaster"},
-        "57 catalysts": {"title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
+        "57": {"title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
                          "status": "VALIDATED WITH HISTORICAL DATA",
                          "evidence": f"calendar {cal.get('counts')}; NVIDIA {nv_valid}/8 press-release revenues validated against XBRL; "
                                      "Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
                          "tests": "7", "command": "python -m bot.reality events (GitHub); catalysts"},
-        "57 Treasury auctions": {"title": "Treasury auction calendar", "status": "BLOCKED",
+        "57b": {"title": "Treasury auction calendar", "status": "BLOCKED",
                                  "evidence": "needs a new external service (TreasuryDirect): owner approval REQ-0001 pending", "tests": "—", "command": "—"},
-        "58 execution": {"title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused)",
+        "58": {"title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused)",
                          "status": "VALIDATED WITH HISTORICAL DATA",
                          "evidence": f"{rp.get('decisions')} real day trades simulated on real 5-minute bars; on {rp.get('compared_trades')} with recorded plans: "
                                      f"idealized {rp.get('on_compared_trades', {}).get('idealized')}, simulated {rp.get('on_compared_trades', {}).get('realistic')}, "
                                      f"actual {rp.get('on_compared_trades', {}).get('actual')}",
                          "tests": "8, 9, 10, 11, 12, 20", "command": "python -m bot.reality replay (GitHub)"},
-        "59 accounting": {"title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
+        "59": {"title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
                           "status": "VALIDATED WITH HISTORICAL DATA",
                           "evidence": f"long-term {lt.get('reconciliation', {}).get('status')}, day trader {dt.get('reconciliation', {}).get('status')} "
                                       f"against the broker ({acc.get('checked_at')}); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
                           "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23", "command": "python -m bot.reality verify-accounting | review-portfolio"},
-        "60 replay": {"title": "Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals",
+        "60": {"title": "Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals",
                       "status": "VALIDATED WITH HISTORICAL DATA",
                       "evidence": f"{rp.get('decisions')} distinct trades, {rp.get('leaks')} leaks; today's rule repeats side/stop/target for "
                                   f"{rp.get('same_side_stop_target')}; counterfactuals INCONCLUSIVE (in-sample)",
                       "tests": "17, 18", "command": "replay-decision ID"},
-        "61 control center": {"title": "Investment Control Center, approvals registry enforced in code, owner journal, ten commands",
+        "61": {"title": "Investment Control Center, approvals registry enforced in code, owner journal, ten commands",
                               "status": "TESTED WITH SYNTHETIC DATA",
                               "evidence": f"approvals log intact {appr['chain_intact']}: {appr['requests']} requests, {appr['grants']} grants; "
                                           "promotion refused without a grant in bot/strategy_config.py; limit/service/inference checks",
                               "tests": "19, 24", "command": "see the Control Center's Commands"},
-        "62 forward testing": {"title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
+        "62": {"title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
                                "status": "VALIDATED WITH HISTORICAL DATA",
                                "evidence": f"evidence levels and scorecard computed from the bots' real records; readiness {rd['verdict']}; "
                                            "no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet)",

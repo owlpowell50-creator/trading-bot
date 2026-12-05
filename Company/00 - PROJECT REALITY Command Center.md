@@ -11,7 +11,7 @@ tags:
 
 # 00 - PROJECT REALITY Command Center
 
-**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 16:39 UTC
+**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 16:42 UTC
 
 > [!info] What this page is
 > The verified state of PROJECT REALITY: what existed before, what was built, how it was tested and what is still
@@ -33,25 +33,17 @@ These are never used interchangeably:
 
 ## The eight upgrades and the pieces under them
 
-| Unit | What | Status | Evidence | Tests | Command |
-|---|---|---|---|---|---|
-| 55 | Point-in-time financial intelligence | **NOT STARTED** | C02, C20: filing dates only, no acceptance times, no leak checks | — | — |
-| 56 | Security master and corporate actions | **NOT STARTED** | C10, C21: ticker = identity; cash distributions only | — | — |
-| 57 | Earnings and catalyst intelligence | **NOT STARTED** | C11: FB43 calendar and events exist; no expectations engine | — | — |
-| 58 | Realistic trade execution simulation | **IMPLEMENTED** | C09 before; bot/reality/execution.py written 5 Dec 16:38 UTC, not yet tested at the start | — | — |
-| 59 | Institutional portfolio accounting | **IMPLEMENTED** | C08 before; bot/reality/ledger.py written 5 Dec 16:37 UTC, not yet tested at the start | — | — |
-| 60 | Decision replay and counterfactual analysis | **NOT STARTED** | C22: post-mortems only | — | — |
-| 61 | Human Investment Control Center | **NOT STARTED** | C23: free-text approval string only | — | — |
-| 62 | Forward testing and reality verification | **NOT STARTED** | C24: shadow trials since 4 Dec, no checklist | — | — |
-| 55 point in time | Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks | **VALIDATED WITH HISTORICAL DATA** | EDGAR acceptance clock verified utc on 6 filings; 6907 SEC values with acceptance times for 4 companies; two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision; entity breaks flagged (19 SPAC-shell values under NuScale's CIK, as claude-3 found in FB63) | 1, 6, 17 | python -m bot.reality pit [CIK] (GitHub); analyze-company TICKER DATE |
-| 56 security master | Issuers vs securities, dated listings, share classes, corporate actions applied once | **VALIDATED WITH HISTORICAL DATA** | 16/16 checks on Alpaca corporate actions and SEC issuer records (META ticker reuse, FB->META, Alphabet classes, NVIDIA/Apple/Alphabet splits, Twitter and Mellanox mergers) | 2, 3, 4, 5 | python -m bot.reality secmaster |
-| 57 catalysts | Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice | **VALIDATED WITH HISTORICAL DATA** | calendar {'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused | 7 | python -m bot.reality events (GitHub); catalysts |
-| 57 Treasury auctions | Treasury auction calendar | **BLOCKED** | needs a new external service (TreasuryDirect): owner approval REQ-0001 pending | — | — |
-| 58 execution | Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused) | **VALIDATED WITH HISTORICAL DATA** | 21 real day trades simulated on real 5-minute bars; on 7 with recorded plans: idealized 146.57, simulated -57.55, actual 58.21 | 8, 9, 10, 11, 12, 20 | python -m bot.reality replay (GitHub) |
-| 59 accounting | Append-only ledger, corporate actions, reconciliation that withholds performance, attribution | **VALIDATED WITH HISTORICAL DATA** | long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:38:47Z); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green) | 2, 3, 12, 13, 14, 15, 16, 22, 23 | python -m bot.reality verify-accounting / review-portfolio |
-| 60 replay | Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals | **VALIDATED WITH HISTORICAL DATA** | 21 distinct trades, 0 leaks; today's rule repeats side/stop/target for 12; counterfactuals INCONCLUSIVE (in-sample) | 17, 18 | replay-decision ID |
-| 61 control center | Investment Control Center, approvals registry enforced in code, owner journal, ten commands | **TESTED WITH SYNTHETIC DATA** | approvals log intact True: 2 requests, 0 grants; promotion refused without a grant in bot/strategy_config.py; limit/service/inference checks | 19, 24 | see the Control Center's Commands |
-| 62 forward testing | Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard | **VALIDATED WITH HISTORICAL DATA** | evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet) | 21 | audit-strategy NAME; review-performance |
+| Unit | What | At the start | Now | Evidence | Tests | Command |
+|---|---|---|---|---|---|---|
+| 55 | Separate event/filed/accepted/available/provider/ingested/decided times; as-of queries; leak checks | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | EDGAR acceptance clock verified utc on 6 filings; 6907 SEC values with acceptance times for 4 companies; two independent filters (FB63, REALITY) agree on all 492 values known at the FB63 decision; entity breaks flagged (19 SPAC-shell values under NuScale's CIK, as claude-3 found in FB63) | 1, 6, 17 | python -m bot.reality pit [CIK] (GitHub); analyze-company TICKER DATE |
+| 56 | Issuers vs securities, dated listings, share classes, corporate actions applied once | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | 16/16 checks on Alpaca corporate actions and SEC issuer records (META ticker reuse, FB->META, Alphabet classes, NVIDIA/Apple/Alphabet splits, Twitter and Mellanox mergers) | 2, 3, 4, 5 | python -m bot.reality secmaster |
+| 57 | Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | calendar {'historical': 695, 'confirmed': 72, 'tentative': 4, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused | 7 | python -m bot.reality events (GitHub); catalysts |
+| 57b | Treasury auction calendar | MISSING | **BLOCKED** | needs a new external service (TreasuryDirect): owner approval REQ-0001 pending | — | — |
+| 58 | Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused) | IMPLEMENTED | **VALIDATED WITH HISTORICAL DATA** | 21 real day trades simulated on real 5-minute bars; on 7 with recorded plans: idealized 146.57, simulated -57.55, actual 58.21 | 8, 9, 10, 11, 12, 20 | python -m bot.reality replay (GitHub) |
+| 59 | Append-only ledger, corporate actions, reconciliation that withholds performance, attribution | IMPLEMENTED | **VALIDATED WITH HISTORICAL DATA** | long-term RECONCILED, day trader RECONCILED against the broker (2026-12-05T16:38:47Z); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green) | 2, 3, 12, 13, 14, 15, 16, 22, 23 | python -m bot.reality verify-accounting / review-portfolio |
+| 60 | Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | 21 distinct trades, 0 leaks; today's rule repeats side/stop/target for 12; counterfactuals INCONCLUSIVE (in-sample) | 17, 18 | replay-decision ID |
+| 61 | Investment Control Center, approvals registry enforced in code, owner journal, ten commands | NOT STARTED | **TESTED WITH SYNTHETIC DATA** | approvals log intact True: 2 requests, 0 grants; promotion refused without a grant in bot/strategy_config.py; limit/service/inference checks | 19, 24 | see the Control Center's Commands |
+| 62 | Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard | NOT STARTED | **VALIDATED WITH HISTORICAL DATA** | evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; no prospective prediction recorded yet through the new log (PROSPECTIVELY VALIDATED: nothing yet) | 21 | audit-strategy NAME; review-performance |
 
 ## Before and after (Phase 15)
 
@@ -59,20 +51,20 @@ Measured, not estimated; where a value could not be measured the row says why.
 
 | Measure | Before | After | How it was measured |
 |---|---|---|---|
-| Point-in-time data coverage | — | 6907 SEC values with acceptance times (4 companies: NVIDIA, Costco, Visa, NuScale); clock verified utc | — |
-| Corporate-action support | — | splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs (cost fraction required), delistings, worthless removals in the ledger and master (10 of 12 types; suspensions recorded, share-class changes/reorganizations not modelled) | — |
-| Security identity accuracy | — | 16/16 source-data checks pass; ticker-on-date resolution | — |
-| Market catalyst coverage | — | {'historical': 677, 'confirmed': 72, 'tentative': 3, 'scheduled': 0}; expectation checks on 24 results releases (3 companies) | — |
-| Execution simulator capabilities | — | 4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 refused | — |
-| Ledger reconciliation accuracy | — | both paper accounts reconcile to the cent with the broker; the -1.55 and -17.77 gaps itemised as REG/CAT fees | — |
-| Strategy performance discrepancies | — | 7 trades with recorded plans: idealized 146.57 vs actual 58.21 vs simulated -57.55 | — |
-| Decision replay functionality | — | 21 trades replayed, 0 leaks, 12 same side/stop/target | — |
-| Human approval enforcement | — | 2 of 7 actions refused in code without the owner's recorded grant (strategy promotion in bot/strategy_config.py; forward.start_experiment), 4 caught by the checks (raised limits, new hosts, paid data, scheduled inference); destructive changes to hash-chained logs show up in verify() (no code path makes them); every grant needs the owner's own words | — |
-| Forward-testing readiness | — | 8/12 requirements met: NOT READY: 4 of 12 requirements not met | — |
-| End-to-end workflow success | — | A: VALIDATED WITH HISTORICAL DATA; B: VALIDATED WITH HISTORICAL DATA; C: TESTED WITH SYNTHETIC DATA | — |
-| Independent test results | — | 422 tests, 0 failures (75 in tests/test_reality.py covering the 25 required tests; 347 before) | — |
-| System performance | — | full suite 49.6 s (46.1 s before; the 75 REALITY tests take 0.2 s); a ledger rebuild + reconciliation of both accounts < 1 s | — |
-| Research reproducibility | — | every replay and reaction keeps the SHA-256 of the bars it used; counterfactuals fixed before running; decisions and ledgers hash-chained | — |
+| Point-in-time data coverage | 0 filings with an acceptance time joined to their values (warehouse: filing DATE only; pit_facts 337 rows, 1 company, no accession numbers) | 6907 SEC values with acceptance times (4 companies: NVIDIA, Costco, Visa, NuScale); clock verified utc | count of SEC values carrying accession + acceptanceDateTime |
+| Corporate-action support | 1 of 12 action types in any accounting (cash distributions, reported as owed); splits only through adjusted bars | splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs (cost fraction required), delistings, worthless removals in the ledger and master (10 of 12 types; suspensions recorded, share-class changes/reorganizations not modelled) | types handled by ledger + security master with a passing test |
+| Security identity accuracy | no security master; FB43 had to reject 41 news ticker tags naming the wrong company | 16/16 source-data checks pass; ticker-on-date resolution | ticker-on-date resolution tests and the bots' symbols resolved |
+| Market catalyst coverage | BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources | {'historical': 677, 'confirmed': 72, 'tentative': 3, 'scheduled': 0}; expectation checks on 24 results releases (3 companies) | calendar sources and statuses |
+| Execution simulator capabilities | fixed basis-point costs at bar prices; 0 of 4 order types, 0 of 9 order states | 4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 refused | order types/states covered by tests |
+| Ledger reconciliation accuracy | day trader: -17.77 unexplained (account -1,718.64 vs round trips -1,700.87); long-term: no reconciliation from transactions | both paper accounts reconcile to the cent with the broker; the -1.55 and -17.77 gaps itemised as REG/CAT fees | ledger vs broker on the real paper records |
+| Strategy performance discrepancies | paper slippage 3.17 bp a round trip vs 2.0 bp assumed (7 trades, state/costs.json) | 7 trades with recorded plans: idealized 146.57 vs actual 58.21 vs simulated -57.55 | idealized vs realistic execution on the same trades |
+| Decision replay functionality | none (post-mortems only) | 21 trades replayed, 0 leaks, 12 same side/stop/target | decisions replayed from information available at the time |
+| Human approval enforcement | 1 of 7 owner-gated actions checked in code, and only for a non-empty string | 2 of 7 actions refused in code without the owner's recorded grant (strategy promotion in bot/strategy_config.py; forward.start_experiment), 4 caught by the checks (raised limits, new hosts, paid data, scheduled inference); destructive changes to hash-chained logs show up in verify() (no code path makes them); every grant needs the owner's own words | actions refused in code without a recorded approval |
+| Forward-testing readiness | shadow trials started 4 Dec; no checklist, no evidence levels | 8/12 requirements met: NOT READY: 4 of 12 requirements not met | 12-item readiness checklist from live checks |
+| End-to-end workflow success | no pipeline from candidate to reconciled ledger | A: VALIDATED WITH HISTORICAL DATA; B: VALIDATED WITH HISTORICAL DATA; C: TESTED WITH SYNTHETIC DATA | demonstrations A, B, C |
+| Independent test results | 347 tests, 0 failures | 422 tests, 0 failures (75 in tests/test_reality.py covering the 25 required tests; 347 before) | full suite |
+| System performance | full suite 46.1 s | full suite 49.6 s (46.1 s before; the 75 REALITY tests take 0.2 s); a ledger rebuild + reconciliation of both accounts < 1 s | wall clock, same container |
+| Research reproducibility | decisions record no information snapshot; intraday bars must be re-fetched | every replay and reaction keeps the SHA-256 of the bars it used; counterfactuals fixed before running; decisions and ledgers hash-chained | content hashes of the inputs each replay used |
 
 ## End-to-end demonstrations
 
@@ -152,6 +144,7 @@ The owner's warehouse (`Desktop/Trading bot/warehouse.db`) was opened read-only:
 - [[A stop fills at the open when the price gaps through it]]: the FB63 counterfactual stop gapped: -587 simulated vs -497 at the stop price (new)
 - [[A trade ledger must be checked against the broker's fills]]: updated: the remaining gap is REG and CAT fees the fill records do not carry
 - [[A backtest must use the numbers as first filed]]: updated: what NVIDIA's 117 revised SEC values were, and the verified EDGAR clock
+- [[First-filed early years of a SPAC successor belong to the shell]]: claude-3's FB63 lesson; bot/reality/pit.entity_breaks now flags these (19 for NuScale)
 
 ## Cross-session coordination
 
