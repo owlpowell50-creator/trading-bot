@@ -51,7 +51,7 @@ def _ctx(offline=False):
             print(f"SEC ticker file not reachable ({e}): tickers stay unverified this run")
     ctx = A.Context(api=api, tickers=tickers, offline=offline or api is None)
     cal = ST.load(ST.DIR / "calendar.json", {})
-    ctx.fomc, ctx.bls = cal.get("fomc", []), cal.get("bls", [])
+    ctx.fomc, ctx.bls, ctx.bea = cal.get("fomc", []), cal.get("bls", []), cal.get("bea", [])
     return ctx, status
 
 
@@ -103,7 +103,7 @@ def scan(ctx, status) -> dict:
 
 def catalysts(ctx) -> dict:
     cal = ST.load(ST.DIR / "calendar.json", {})
-    for name, fn in (("bls", S.bls_calendar), ("fomc", S.fomc_calendar)):
+    for name, fn in (("bls", S.bls_calendar), ("bea", S.bea_calendar), ("fomc", S.fomc_calendar)):
         if ctx.offline:
             break
         try:
@@ -112,7 +112,7 @@ def catalysts(ctx) -> dict:
         except Exception as e:  # noqa: BLE001
             cal[f"{name}_error"] = str(e)[:160]
     ST.save(ST.DIR / "calendar.json", cal)
-    ctx.fomc, ctx.bls = cal.get("fomc", []), cal.get("bls", [])
+    ctx.fomc, ctx.bls, ctx.bea = cal.get("fomc", []), cal.get("bls", []), cal.get("bea", [])
     horizon = S.iso(ctx.now + timedelta(days=14))
     up = []
     for b in cal.get("bls", []):
@@ -121,6 +121,12 @@ def catalysts(ctx) -> dict:
                                                          "Job Openings", "Real Earnings", "Employment Cost Index"))
             up.append({"at": b["at"], "at_ny": b["at_ny"], "name": b["name"], "publisher": b["publisher"],
                        "note": "08:30 New York, before the open: gaps at the open are common" if major else "scheduled release", "major": major})
+    for b in cal.get("bea", []):
+        if S.iso(ctx.now) <= b["at"] <= horizon:
+            major = any(b["name"].startswith(x) for x in ("Gross Domestic Product", "Personal Income and Outlays", "GDP"))
+            up.append({"at": b["at"], "at_ny": b["at_ny"], "name": b["name"], "publisher": b["publisher"],
+                       "note": ("08:30 New York, before the open: GDP and PCE inflation can move rates and stocks" if major
+                                else "scheduled release"), "major": major})
     for f in cal.get("fomc", []):
         if S.iso(ctx.now) <= f["statement_at"] <= horizon:
             up.append({"at": f["statement_at"], "at_ny": datetime.fromisoformat(f["statement_at"]).astimezone(A.NY).isoformat(),

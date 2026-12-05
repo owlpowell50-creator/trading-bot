@@ -414,7 +414,7 @@ def dashboard(ev_all: dict, status: dict, catalysts: dict, risk: list, day: str)
           "python -m bot.news analyze       # analyse events that need it (or: analyze <EVENT-ID>)",
           "python -m bot.news company NVDA  # one company's recent news, analysed", "python -m bot.news sector Energy",
           "python -m bot.news macro         # macro events and the release calendar", "python -m bot.news implications",
-          "python -m bot.news catalysts     # official release calendar + today's news on the bots' symbols",
+          "python -m bot.news catalysts     # official calendars (BLS, BEA, FOMC) + today's news on the bots' symbols",
           "python -m bot.news risk          # events touching the bots' paper holdings (for FB42)",
           "python -m bot.news alerts        # important new events -> a GitHub Issue (rules: state/news/alert_rules.json)",
           "python -m bot.news review        # score past assessments whose horizon has passed",

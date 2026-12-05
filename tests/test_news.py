@@ -64,6 +64,14 @@ class Timestamps(unittest.TestCase):
         self.assertEqual(ev["at"], "2025-12-10T13:30:00+00:00")
         self.assertTrue(ev["at_ny"].endswith("-05:00"))
 
+    def test_bea_calendar_utc_times_and_escapes(self):
+        ics = (b"BEGIN:VCALENDAR\r\nX-WR-TIMEZONE:America/New_York\r\nBEGIN:VEVENT\r\nDTSTART:20251223T133000Z\r\n"
+               b"SUMMARY:Gross Domestic Product\\, 3rd Quarter 2025 (Third Estimate)\\, Corporat\r\n e Profits\r\nEND:VEVENT\r\n"
+               b"END:VCALENDAR\r\n")
+        x = S.bea_calendar(ics)[0]
+        self.assertEqual(x["name"], "Gross Domestic Product, 3rd Quarter 2025 (Third Estimate), Corporate Profits")
+        self.assertEqual((x["at"], x["at_ny"]), ("2025-12-23T13:30:00+00:00", "2025-12-23T08:30:00-05:00"))
+
     def test_fomc_page(self):
         html = (b'<h4><a id="1">2025 FOMC Meetings</a></h4><div class="fomc-meeting__month"><strong>December</strong></div>'
                 b'<div class="fomc-meeting__date">9-10*</div><div class="fomc-meeting__month"><strong>October/November</strong></div>'

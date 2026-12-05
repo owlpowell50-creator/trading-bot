@@ -95,7 +95,7 @@ class Context:
         self.bars, self.subs = {}, {}
         self.watch = set(["SPY", "QQQ"]) | set(_skill_watch())
         self.holdings = _holdings()
-        self.fomc, self.bls = [], []
+        self.fomc, self.bls, self.bea = [], [], []
 
     def get_bars(self, symbols, start: str) -> dict:
         need = [s for s in dict.fromkeys(symbols) if s and (s not in self.bars or self.bars[s] and self.bars[s][0][0] > start)]
@@ -471,6 +471,10 @@ def _macro_dates(ctx: Context, ev: dict) -> list[str]:
     h = ev["headline"].lower()
     if ev["category"] == "rate decision" or "fomc" in h:
         return [m["date"] for m in ctx.fomc]
+    if "pce" in h or "personal income" in h or "personal consumption" in h:
+        return sorted({datetime.fromisoformat(b["at_ny"]).date().isoformat() for b in ctx.bea if b["name"].startswith("Personal Income and Outlays")})
+    if ev["category"] == "growth release" and ("gdp" in h or "gross domestic product" in h):
+        return sorted({datetime.fromisoformat(b["at_ny"]).date().isoformat() for b in ctx.bea if b["name"].startswith("Gross Domestic Product")})
     name = "Consumer Price Index" if ev["category"] == "inflation release" else "Employment Situation" if ev["category"] == "employment release" else None
     if name:
         return sorted({datetime.fromisoformat(b["at_ny"]).date().isoformat() for b in ctx.bls if b["name"].startswith(name)})

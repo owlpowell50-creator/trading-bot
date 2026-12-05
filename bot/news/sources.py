@@ -37,6 +37,7 @@ SEC_8K = ("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&c
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers_exchange.json"
 SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 BLS_ICS = "https://www.bls.gov/schedule/news_release/bls.ics"
+BEA_ICS = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
 FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -253,17 +254,17 @@ def earnings_dates(sub: dict, limit: int = 16) -> list[str]:
     return sorted(set(out))[-limit:]
 
 
-def bls_calendar(ics: bytes | None = None) -> list[dict]:
-    """Scheduled BLS releases (official iCalendar): [{name, at (UTC ISO), at_ny}]."""
+def ics_calendar(url: str, publisher: str, page: str, ics: bytes | None = None, default_time: str = "083000") -> list[dict]:
+    """Scheduled releases from an official iCalendar file: [{name, at (UTC ISO), at_ny, publisher, url}]."""
     if ics is None:
-        st, ics = http_get(BLS_ICS, "text/calendar")
+        st, ics = http_get(url, "text/calendar")
         if st != 200:
-            raise RuntimeError(f"BLS release calendar: HTTP {st}")
+            raise RuntimeError(f"{publisher} release calendar: HTTP {st}")
     text = ics.decode("utf-8", "replace").replace("\r\n ", "").replace("\n ", "")
     out = []
     for ev in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
         summ = re.search(r"^SUMMARY[^:]*:(.+)$", ev, re.M)
-        start = re.search(r"^DTSTART(?:;TZID=([^:;]+))?(?:;VALUE=DATE)?:(\d{8})(?:T(\d{4,6}))?(Z?)$", ev, re.M)
+        start = re.search(r"^DTSTART(?:;TZID=([^:;]+))?(?:;VALUE=DATE)?:(\d{8})(?:T(\d{4,6}))?(Z?)\s*$", ev, re.M)
         if not (summ and start):
             continue
         tzid = (start.group(1) or "").strip()
@@ -271,13 +272,23 @@ def bls_calendar(ics: bytes | None = None) -> list[dict]:
                  "Eastern Standard Time": "America/New_York"}
         try:
             tz = ZoneInfo(alias.get(tzid, tzid)) if tzid else (UTC if start.group(4) else NY)
-        except Exception:  # noqa: BLE001 - an unknown zone name: BLS publishes Eastern time
+        except Exception:  # noqa: BLE001 - an unknown zone name: both agencies publish Eastern time
             tz = NY
-        hm = (start.group(3) or "083000").ljust(6, "0")
+        hm = (start.group(3) or default_time).ljust(6, "0")
         dt = datetime.strptime(start.group(2) + hm, "%Y%m%d%H%M%S").replace(tzinfo=tz)
-        out.append({"name": summ.group(1).strip(), "at": iso(dt), "at_ny": dt.astimezone(NY).isoformat(),
-                    "publisher": "U.S. Bureau of Labor Statistics", "url": "https://www.bls.gov/schedule/"})
+        name = summ.group(1).strip().replace("\\,", ",").replace("\\;", ";").replace("\\n", " ")
+        out.append({"name": name, "at": iso(dt), "at_ny": dt.astimezone(NY).isoformat(), "publisher": publisher, "url": page})
     return sorted(out, key=lambda x: x["at"])
+
+
+def bls_calendar(ics: bytes | None = None) -> list[dict]:
+    """Scheduled BLS releases (official iCalendar)."""
+    return ics_calendar(BLS_ICS, "U.S. Bureau of Labor Statistics", "https://www.bls.gov/schedule/", ics)
+
+
+def bea_calendar(ics: bytes | None = None) -> list[dict]:
+    """Scheduled BEA releases (official iCalendar): GDP, personal income and outlays (PCE inflation), trade, and more."""
+    return ics_calendar(BEA_ICS, "U.S. Bureau of Economic Analysis", "https://www.bea.gov/news/schedule", ics)
 
 
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
@@ -345,5 +356,6 @@ def probe(api=None) -> dict:
     rec("sec_8k", sec_8k)
     rec("sec_tickers", lambda: [{"x": 1}] * len(sec_tickers()))
     rec("bls_calendar", bls_calendar)
+    rec("bea_calendar", bea_calendar)
     rec("fomc_calendar", fomc_calendar)
     return res
