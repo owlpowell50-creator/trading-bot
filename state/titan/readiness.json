@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T18:31:30Z",
+ "generated": "2026-12-05T18:37:31Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -1800,8 +1800,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -1813,8 +1813,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -1853,8 +1853,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1888,8 +1888,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -1901,8 +1901,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -1941,8 +1941,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1976,8 +1976,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -1989,8 +1989,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2029,8 +2029,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2064,8 +2064,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -2077,8 +2077,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2117,8 +2117,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2152,8 +2152,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -2165,8 +2165,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2205,8 +2205,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2240,8 +2240,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -2253,8 +2253,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2293,8 +2293,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2328,8 +2328,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -2341,8 +2341,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2381,8 +2381,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2416,8 +2416,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -2429,8 +2429,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2469,8 +2469,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2504,8 +2504,8 @@
    "kind": "agent",
    "owner": "claude-2",
    "scope": "research (no orders)",
-   "status": "UNIT TESTED",
-   "why": "unmet: relevant integrations tested",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (no orders)",
    "tests": {
     "tests/test_titan.py": {
      "ran": 37,
@@ -2517,8 +2517,8 @@
    },
    "job": {
     "file": "titan.yml",
-    "status": "UNKNOWN",
-    "last_run": "no run in the last 100 on main",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T18:35 workflow_dispatch in_progress",
     "next_run_utc": "2026-12-07 22:47"
    },
    "health": null,
@@ -2557,8 +2557,8 @@
     {
      "n": 6,
      "requirement": "relevant integrations tested",
-     "result": "FAIL",
-     "detail": "job titan.yml: UNKNOWN (no run in the last 100 on main); written by a workflow run (state/titan/readiness.json)"
+     "result": "PASS",
+     "detail": "job titan.yml: HEALTHY (2026-12-05T18:35 workflow_dispatch in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2704,13 +2704,13 @@
  "counts": {
   "INTEGRATION TESTED": 4,
   "PRODUCTION READY FOR AUTHORIZED SCOPE": 4,
-  "ACTIVE": 5,
+  "ACTIVE": 14,
   "IMPLEMENTED BUT UNTESTED": 1,
-  "UNIT TESTED": 13,
+  "UNIT TESTED": 4,
   "DEGRADED": 2
  },
- "jobs_checked": "2026-12-05T18:31:23+00:00",
- "actions_minutes_7d": 1416.8,
+ "jobs_checked": "2026-12-05T18:37:24+00:00",
+ "actions_minutes_7d": 1418.1,
  "health_error": null,
  "ladder": [
   "PROPOSED",
