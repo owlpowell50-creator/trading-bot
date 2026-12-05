@@ -1,0 +1,40 @@
+# Financial Brain 43.0: the market intelligence agent (news). Research only: no orders, no rule or strategy changes.
+# Reads authorized sources only (Alpaca/Benzinga news through the owner's data subscription, Federal Reserve, SEC EDGAR,
+# BLS, FOMC calendar) and writes research notes plus derived state. Raw article text is never stored: headline,
+# summary, link and timestamps only.
+name: Market intelligence (news agent)
+on:
+  schedule:
+    - cron: "47 12 * * 1-5"    # before the US open (07:47 New York in winter)
+    - cron: "23 21 * * 1-5"    # after the close (16:23 New York in winter)
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "probe | run | scan | brief | review | catalysts"
+        required: false
+        default: "run"
+permissions:
+  contents: write
+concurrency:
+  group: news
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Market intelligence
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m bot.news ${{ github.event.inputs.command || 'run' }}
+      - name: Save the research (derived data and notes only)
+        if: ${{ (github.event.inputs.command || 'run') != 'probe' }}
+        run: bash tools/save.sh "Market intelligence $(date -u '+%F %H:%M') UTC" state/news "Company/00 - Daily Market Intelligence.md" "Company/Market Intelligence" Company/_registry/expansion_checkpoint_43.json

@@ -1,0 +1,199 @@
+{
+ "input": "state/fb40_factors.json",
+ "window": [
+  "2017-01",
+  "2026-11"
+ ],
+ "months": 119,
+ "tbill_cagr": {
+  "irx": 0.024915401134697035,
+  "bil": 0.02382337015611191
+ },
+ "missing_months": {
+  "F1 quality + value + free cash flow": [],
+  "F2 growth + profitability + resilience": [],
+  "F3 low volatility": [
+   "2017-01"
+  ],
+  "EW universe (all 1,000)": [],
+  "SPY": []
+ },
+ "tracks": {
+  "F1 quality + value + free cash flow": {
+   "months": 119,
+   "sharpe": 0.5374,
+   "sr_monthly": 0.1551,
+   "cagr": 0.1198,
+   "maxdd": -0.3282,
+   "worst_year": -0.135,
+   "positive_years": 8,
+   "years": 10,
+   "yearly": {
+    "2017": 0.205,
+    "2018": -0.1201,
+    "2019": 0.2962,
+    "2020": 0.177,
+    "2021": 0.3374,
+    "2022": -0.135,
+    "2023": 0.2301,
+    "2024": 0.0311,
+    "2025": 0.0872,
+    "2026": 0.1904
+   },
+   "skew": -0.2041,
+   "kurtosis": 5.1007,
+   "sharpe_with_bil_cash": 0.542,
+   "deflated_sr0_annual": 0.6953,
+   "deflated_dsr": 0.315,
+   "deflated_psr_vs_zero": 0.9494,
+   "vs_spy": {
+    "sharpe_diff": -0.2562,
+    "cagr_diff": -0.0243,
+    "z": -1.5741,
+    "p_a_better": 0.9423,
+    "corr": 0.8742,
+    "bootstrap_share_better": 0.0467
+   },
+   "vs_ew_universe_cagr_diff": 0.0118
+  },
+  "F2 growth + profitability + resilience": {
+   "months": 119,
+   "sharpe": 0.6246,
+   "sr_monthly": 0.1803,
+   "cagr": 0.1364,
+   "maxdd": -0.3302,
+   "worst_year": -0.2605,
+   "positive_years": 8,
+   "years": 10,
+   "yearly": {
+    "2017": 0.2687,
+    "2018": -0.041,
+    "2019": 0.3382,
+    "2020": 0.4267,
+    "2021": 0.1933,
+    "2022": -0.2605,
+    "2023": 0.2765,
+    "2024": 0.1496,
+    "2025": 0.0793,
+    "2026": 0.0949
+   },
+   "skew": -0.0957,
+   "kurtosis": 3.4205,
+   "sharpe_with_bil_cash": 0.6295,
+   "deflated_sr0_annual": 0.6953,
+   "deflated_dsr": 0.4139,
+   "deflated_psr_vs_zero": 0.9728,
+   "vs_spy": {
+    "sharpe_diff": -0.169,
+    "cagr_diff": -0.0077,
+    "z": -1.3246,
+    "p_a_better": 0.9074,
+    "corr": 0.923,
+    "bootstrap_share_better": 0.0988
+   },
+   "vs_ew_universe_cagr_diff": 0.0283
+  },
+  "F3 low volatility": {
+   "months": 118,
+   "sharpe": 0.5147,
+   "sr_monthly": 0.1486,
+   "cagr": 0.0907,
+   "maxdd": -0.2222,
+   "worst_year": -0.0786,
+   "positive_years": 8,
+   "years": 10,
+   "yearly": {
+    "2017": 0.173,
+    "2018": -0.0596,
+    "2019": 0.2895,
+    "2020": 0.0568,
+    "2021": 0.2468,
+    "2022": -0.0786,
+    "2023": 0.0317,
+    "2024": 0.1626,
+    "2025": 0.0391,
+    "2026": 0.0911
+   },
+   "skew": -0.6847,
+   "kurtosis": 4.1793,
+   "sharpe_with_bil_cash": 0.5216,
+   "deflated_sr0_annual": 0.6982,
+   "deflated_dsr": 0.294,
+   "deflated_psr_vs_zero": 0.9356,
+   "vs_spy": {
+    "sharpe_diff": -0.2789,
+    "cagr_diff": -0.0534,
+    "z": -1.4387,
+    "p_a_better": 0.9249,
+    "corr": 0.8324,
+    "bootstrap_share_better": 0.0563
+   },
+   "vs_ew_universe_cagr_diff": -0.0174
+  },
+  "EW universe (all 1,000)": {
+   "months": 119,
+   "sharpe": 0.5078,
+   "sr_monthly": 0.1466,
+   "cagr": 0.1081,
+   "maxdd": -0.2822,
+   "worst_year": -0.2075,
+   "positive_years": 8,
+   "years": 10,
+   "yearly": {
+    "2017": 0.2091,
+    "2018": -0.0996,
+    "2019": 0.2928,
+    "2020": 0.2337,
+    "2021": 0.2062,
+    "2022": -0.2075,
+    "2023": 0.2089,
+    "2024": 0.1345,
+    "2025": 0.1083,
+    "2026": 0.0965
+   },
+   "skew": -0.3307,
+   "kurtosis": 4.7452,
+   "sharpe_with_bil_cash": 0.5129,
+   "deflated_sr0_annual": 0.6953,
+   "deflated_dsr": 0.2848,
+   "deflated_psr_vs_zero": 0.9383,
+   "vs_spy": {
+    "sharpe_diff": -0.2857,
+    "cagr_diff": -0.036,
+    "z": -2.2867,
+    "p_a_better": 0.9889,
+    "corr": 0.9266,
+    "bootstrap_share_better": 0.0025
+   },
+   "vs_ew_universe_cagr_diff": 0.0
+  },
+  "SPY": {
+   "months": 119,
+   "sharpe": 0.7936,
+   "sr_monthly": 0.2291,
+   "cagr": 0.1441,
+   "maxdd": -0.2393,
+   "worst_year": -0.1818,
+   "positive_years": 8,
+   "years": 10,
+   "yearly": {
+    "2017": 0.2175,
+    "2018": -0.0496,
+    "2019": 0.3114,
+    "2020": 0.1845,
+    "2021": 0.286,
+    "2022": -0.1818,
+    "2023": 0.2618,
+    "2024": 0.2489,
+    "2025": 0.1772,
+    "2026": 0.0832
+   },
+   "skew": -0.3679,
+   "kurtosis": 3.4477,
+   "sharpe_with_bil_cash": 0.7998,
+   "deflated_sr0_annual": 0.6953,
+   "deflated_dsr": 0.6148,
+   "deflated_psr_vs_zero": 0.9907
+  }
+ }
+}
