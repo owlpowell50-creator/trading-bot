@@ -947,7 +947,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-05T17:41:15Z",
+ "updated": "2026-12-05T17:43:15Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",
@@ -1009,7 +1009,8 @@
   "Record new shadow predictions through bot/reality/forward.predict from the bots' shadow decisions so level C builds prospectively",
   "Add press-release parsers for the bots' other companies, each validated against XBRL before use",
   "Pre-register the counterfactual hypotheses (catalyst-day restriction, current rule) as tests on new days before any rule change",
-  "Owner decisions waiting: REQ-0001 (TreasuryDirect), REQ-0002 (the 30-day experiment), and whether to purge commit 5b0e688"
+  "Owner decisions waiting: REQ-0001 (TreasuryDirect), REQ-0002 (the 30-day experiment), and whether to purge commit 5b0e688",
+  "Add the entity-break filter (bot/reality/pit.entity_breaks, 25% rule) to tools/factor_data.py and re-run the FB40 factor job: SPAC shell years may sit in FB40's factor tracks (claude-3, M-0062)"
  ],
  "knowledge": [
   {

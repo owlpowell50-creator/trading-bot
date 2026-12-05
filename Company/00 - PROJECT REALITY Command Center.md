@@ -11,7 +11,7 @@ tags:
 
 # 00 - PROJECT REALITY Command Center
 
-**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 17:41 UTC
+**Financial Brain 55.0-62.0** · owner's prompt 5 Dec 2026 16:31 Rome (chat) · built by claude-1 (task T-017) · last update 2026-12-05 17:43 UTC
 
 > [!info] What this page is
 > The verified state of PROJECT REALITY: what existed before, what was built, how it was tested and what is still
@@ -186,6 +186,7 @@ The owner's warehouse (`Desktop/Trading bot/warehouse.db`) was opened read-only:
 - Add press-release parsers for the bots' other companies, each validated against XBRL before use
 - Pre-register the counterfactual hypotheses (catalyst-day restriction, current rule) as tests on new days before any rule change
 - Owner decisions waiting: REQ-0001 (TreasuryDirect), REQ-0002 (the 30-day experiment), and whether to purge commit 5b0e688
+- Add the entity-break filter (bot/reality/pit.entity_breaks, 25% rule) to tools/factor_data.py and re-run the FB40 factor job: SPAC shell years may sit in FB40's factor tracks (claude-3, M-0062)
 
 ## Related
 
