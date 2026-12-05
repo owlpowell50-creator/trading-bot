@@ -217,6 +217,7 @@ The news agent `bot/news` (`python -m bot.news -h`) reads the licensed news wire
 - [ ] Event types: commentary (analyst notes, third-party forecasts, law-firm adverts), notices and deal or date updates are typed before events; a change to the rules bumps `RULES` in `bot/news/classify.py`, and stored events are re-typed with the change recorded in their `versions` (`python -m bot.news retype`)
 - [ ] `auto: news` Every HIGH or MEDIUM event states its basis; HIGH or MEDIUM needs a US-listed company or fund with prices (at least $50M a day) or a market-wide event, and a price move is never credited to commentary
 - [ ] `auto: news` Published assessments are never rewritten: outcomes and corrections are new records in `state/news/assessments.jsonl`
+- [ ] Alerts only by the rules in `state/news/alert_rules.json` (events from the last 24 hours, each once, at most 3 a run), opened as a GitHub Issue by the scheduled workflow; a chat is never presented as a monitor
 - [ ] `auto: tests` `tests/test_news.py` passes, including the headline shapes that were mis-typed in the first real run
 - [ ] The report gives the last real run's counts by materiality and event type, names the sources that failed, and says what was not done
 

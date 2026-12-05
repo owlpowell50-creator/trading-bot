@@ -440,6 +440,12 @@ class Market(unittest.TestCase):
         sc = M.scenarios("EX", stk, st, r)
         ec = sc["event_conditional"]["next session"]
         self.assertLess(ec["bear"], ec["base"]); self.assertLess(ec["base"], ec["bull"])
+        # news after the last close: no reaction yet, scenarios anchored on the last close before the reacting session
+        pre = M.pre_event(stk, days[ks[-1]])
+        self.assertEqual(pre[0], days[ks[-1] - 1])
+        sc2 = M.scenarios("EX", stk[:ks[-1]], st, None, pre)
+        self.assertAlmostEqual(sc2["event_conditional"]["next session"]["base"], pre[1] * (1 + st["stats"][1]["median"]))
+        self.assertIn("before the first session that can react", sc2["event_conditional_basis"])
 
 
 @unittest.skipIf(np is None, "needs numpy")

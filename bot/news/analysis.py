@@ -434,8 +434,10 @@ def analyse(ev: dict, ctx: Context, L=None) -> dict:
                 lb = ctx.get_bars(["SPY", "IEF", "UUP", "GLD"], "2016-01-01")
                 macro_moves = {s: M.raw_event_moves(lb[s], days, exclude=react_day) for s in ("SPY", "IEF", "UUP", "GLD")}
         for t in ([primary["ticker"]] if primary else []) + [i for i in inst if i in ETFS][:6]:
-            sc = M.scenarios(t, bars.get(t) or ctx.bars.get(t, []), study if primary and t == primary["ticker"] else None,
-                             react if primary and t == primary["ticker"] else None)
+            mine = bool(primary) and t == primary["ticker"]
+            tb = bars.get(t) or ctx.bars.get(t, [])
+            sc = M.scenarios(t, tb, study if mine else None, react if mine else None,
+                             M.pre_event(tb, react_day) if mine and react is None else None)
             sc["is_fund"] = t in ETFS
             scen.append(sc)
     reg = M.regime(bars.get("SPY") or ctx.bars.get("SPY", []), react_day)

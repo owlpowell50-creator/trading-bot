@@ -159,8 +159,16 @@ def volatility(bars: list, n: int = 60) -> float | None:
     return float(np.std(r, ddof=1)) if len(r) >= 20 else None
 
 
-def scenarios(ticker: str, bars: list, study: dict | None, react: dict | None) -> dict:
-    """Everything the price section of a report needs, or PRICE RANGE NOT ESTIMABLE with the reason."""
+def pre_event(bars: list, day: str) -> tuple[str, float] | None:
+    """The last verified close before the first session that can react (the anchor of event scenarios)."""
+    prior = [b for b in bars if b[0] < day]
+    return (prior[-1][0], float(prior[-1][1])) if prior else None
+
+
+def scenarios(ticker: str, bars: list, study: dict | None, react: dict | None, pre: tuple | None = None) -> dict:
+    """Everything the price section of a report needs, or PRICE RANGE NOT ESTIMABLE with the reason. Event scenarios
+    are anchored on the pre-event close: from the observed reaction when there is one, otherwise (the event came after
+    the last close) on the last verified close before the first session that can react."""
     if not bars:
         return {"ticker": ticker, "estimable": False, "reason": "no verified price data for this instrument"}
     d, c = series(bars)
@@ -173,8 +181,9 @@ def scenarios(ticker: str, bars: list, study: dict | None, react: dict | None) -
         for name, h in HORIZONS.items():
             w = sd * math.sqrt(h)
             out["vol_bands"][name] = {"low": last * math.exp(-w), "high": last * math.exp(w), "sigma_pct": w}
-    if study and study.get("n", 0) >= MIN_SAMPLE and react:
-        base = react["pre_event_close"]
+    anchor = (react["pre_event_date"], react["pre_event_close"]) if react else pre
+    if study and study.get("n", 0) >= MIN_SAMPLE and anchor:
+        base = anchor[1]
         ec = {}
         for name, h in HORIZONS.items():
             st = (study.get("stats") or {}).get(h)
@@ -184,8 +193,9 @@ def scenarios(ticker: str, bars: list, study: dict | None, react: dict | None) -
                         "bear_car": st["p20"], "base_car": st["median"], "bull_car": st["p80"], "n": study["n"]}
         out["event_conditional"] = ec or None
         out["event_conditional_basis"] = (f"{study['n']} past comparable events of {ticker} (abnormal moves vs SPY, "
-                                          f"market model); prices are the pre-event close x (1 + that percentile); market "
-                                          f"moves come on top")
+                                          f"market model); prices are the pre-event close ({base:.2f} on {anchor[0]}) x "
+                                          f"(1 + that percentile); market moves come on top"
+                                          + ("" if react else "; made before the first session that can react"))
     elif study is not None:
         out["event_conditional_basis"] = (f"PRICE RANGE NOT ESTIMABLE for the event itself: {study.get('n', 0)} usable past "
                                           f"comparable events (at least {MIN_SAMPLE} needed)")
