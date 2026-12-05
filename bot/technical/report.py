@@ -281,7 +281,7 @@ def write_dashboard(demo=False, path=None):
              "> [!info] Financial Brain 45.0, the Technical Market Analyst: daily and weekly charts, support and resistance zones, trendlines, "
              "moving averages, momentum and volume, reconciled into BUY CANDIDATE / HOLD / SELL-REDUCE / NO TRADE with every step shown. "
              "Research only: it places no orders and no rule here has a validated edge. Every value below comes from `state/learn/technical_signals.jsonl`.", ""]
-    lines += (["> [!warning] History replay of the signal rules", "> " + history_line() + " Details: [[Backtest of the technical signal rules v1]].", ""]
+    lines += (["> [!warning] History replay of the signal rules", "> " + history_line() + " Details: [[Backtest of the technical signal rules v1]]; lesson: [[Trend-aligned chart buy signals did not beat the average stock]].", ""]
               if (ROOT / "state" / "technical" / "backtest.json").exists() else [])
     lines += [
              "## Status", "", "| Item | Value |", "|---|---|",

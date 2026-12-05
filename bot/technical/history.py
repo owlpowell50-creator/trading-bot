@@ -529,7 +529,7 @@ def note(doc):
     L += ["", "### By volatility (method R1)", ""] + _tbl(doc["by_volatility"], cols) + ["", "### By trigger", ""] + _tbl(doc["buy"]["by_trigger"], cols)
     L += ["", "### By sector", ""] + _tbl(doc["by_sector"], cols)
     L += ["", "## Caveats", ""] + [f"- {c}" for c in doc["caveats"]]
-    L += ["", "## Related", "", "- [[00 - Technical Analysis Command Center]]", "- [[00 - Trading Opportunity Agent]]", "- [[02 - Risk Limits]]", ""]
+    L += ["", "## Related", "", "- [[Trend-aligned chart buy signals did not beat the average stock]]", "- [[00 - Technical Analysis Command Center]]", "- [[00 - Trading Opportunity Agent]]", "- [[02 - Risk Limits]]", ""]
     return "\n".join(L)
 
 

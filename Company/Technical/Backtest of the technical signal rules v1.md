@@ -116,6 +116,7 @@ Window 2016-01-01 to 2026-11-27, 569 weekly sample dates, 215056 stock-weeks (50
 
 ## Related
 
+- [[Trend-aligned chart buy signals did not beat the average stock]]
 - [[00 - Technical Analysis Command Center]]
 - [[00 - Trading Opportunity Agent]]
 - [[02 - Risk Limits]]
