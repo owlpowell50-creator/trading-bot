@@ -1,0 +1,1340 @@
+{
+ "generated": "2026-12-05T16:01:11Z",
+ "nodes": 650,
+ "edges": 1022,
+ "by_type": {
+  "COMPETES_WITH": 2,
+  "CREDIT_SENSITIVE": 1,
+  "CURRENCY_EXPOSURE": 1,
+  "CUSTOMER_OF": 2,
+  "EXPOSED_TO_COMMODITY": 2,
+  "INDUSTRY_MEMBER": 503,
+  "INTEREST_RATE_SENSITIVE": 1,
+  "SECTOR_MEMBER": 503,
+  "SUPPLIES_TO": 7
+ },
+ "observed": 1017,
+ "inferred": 5,
+ "documented": [
+  {
+   "type": "SUPPLIES_TO",
+   "from": "TSM",
+   "to": "NVDA",
+   "primary": true,
+   "source_date": "2011-03-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581011000015/fy2011form10k.htm",
+   "evidence": "NVIDIA 10-K: a substantial portion of its wafers are supplied by TSMC; no alternative source for most products",
+   "limits": "an old filing; a 2026 secondary source quotes the current 10-K naming TSMC and Samsung as wafer foundries",
+   "observed": true,
+   "kind": "observed (company filing)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SUPPLIES_TO",
+   "from": "Samsung Electronics",
+   "to": "NVDA",
+   "primary": false,
+   "source_date": "2026-08",
+   "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+   "evidence": "secondary report quoting NVIDIA's 10-K: TSMC and Samsung produce its wafers; Samsung also supplies memory",
+   "limits": "secondary source",
+   "observed": true,
+   "kind": "observed (secondary report)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SUPPLIES_TO",
+   "from": "MU",
+   "to": "NVDA",
+   "primary": false,
+   "source_date": "2026-08",
+   "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+   "evidence": "secondary report quoting NVIDIA's annual report: SK Hynix, Micron and Samsung supply memory",
+   "limits": "secondary source; share of Micron revenue not given",
+   "observed": true,
+   "kind": "observed (secondary report)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SUPPLIES_TO",
+   "from": "SK Hynix",
+   "to": "NVDA",
+   "primary": false,
+   "source_date": "2026-08",
+   "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+   "evidence": "secondary report quoting NVIDIA's annual report: SK Hynix supplies memory",
+   "limits": "secondary source",
+   "observed": true,
+   "kind": "observed (secondary report)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SUPPLIES_TO",
+   "from": "FN",
+   "to": "NVDA",
+   "primary": false,
+   "source_date": "2026-08",
+   "materiality": "NVIDIA ~16% of Fabrinet revenue (down from 35% two years earlier)",
+   "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+   "evidence": "secondary report: Hon Hai, Wistron and Fabrinet assemble, test and package NVIDIA products",
+   "limits": "secondary source",
+   "observed": true,
+   "kind": "observed (secondary report)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "CUSTOMER_OF",
+   "from": "AAPL",
+   "to": "AVGO",
+   "primary": true,
+   "source_date": "2023-12-14",
+   "materiality": "about 20% of Broadcom net revenue (FY2022 and FY2023)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016823000096/avgo-20231029.htm",
+   "evidence": "Broadcom 10-K FY2023: aggregate sales to Apple were approximately 20% of net revenue in FY2023 and FY2022",
+   "limits": "share may have changed since FY2023",
+   "observed": true,
+   "kind": "observed (company filing)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "CUSTOMER_OF",
+   "from": "AAPL",
+   "to": "QCOM",
+   "primary": true,
+   "source_date": "2025-11",
+   "materiality": "10% or more of Qualcomm revenues (FY2025: Apple, Samsung, Xiaomi each)",
+   "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432825000085/qcom-20250928.htm",
+   "evidence": "Qualcomm 10-K FY2025: revenues from Apple, Samsung and Xiaomi each 10% or more of consolidated revenues",
+   "limits": "exact share not disclosed",
+   "observed": true,
+   "kind": "observed (company filing)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SUPPLIES_TO",
+   "from": "ASML",
+   "to": "TSM",
+   "primary": false,
+   "source_date": "2025-02",
+   "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
+   "evidence": "Reuters on ASML's annual report: customers include TSMC, Samsung, SK Hynix, SMIC and Intel",
+   "limits": "news report; shares not given",
+   "observed": true,
+   "kind": "observed (secondary report)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SUPPLIES_TO",
+   "from": "ASML",
+   "to": "INTC",
+   "primary": false,
+   "source_date": "2025-02",
+   "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
+   "evidence": "Reuters: ASML customers include Intel",
+   "limits": "news report",
+   "observed": true,
+   "kind": "observed (secondary report)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "COMPETES_WITH",
+   "from": "NVDA",
+   "to": "AMD",
+   "primary": true,
+   "source_date": "2024-02-21",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+   "evidence": "NVIDIA 10-K FY2024 lists AMD among current competitors in GPUs and accelerated computing",
+   "limits": "competition, not a revenue link",
+   "observed": true,
+   "kind": "observed (company filing)",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "COMPETES_WITH",
+   "from": "NVDA",
+   "to": "INTC",
+   "primary": true,
+   "source_date": "2018-02-28",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581018000010/nvda-2018x10k.htm",
+   "evidence": "NVIDIA 10-K FY2018 lists Intel among current competitors",
+   "limits": "older filing",
+   "observed": true,
+   "kind": "observed (company filing)",
+   "last_verified": "2026-12-05"
+  }
+ ],
+ "sensitivity": {
+  "rows": [
+   {
+    "sector": "Information Technology",
+    "proxy": "FSPTX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.0153,
+      "t": 0.36
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0143,
+      "t": -0.71
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Information Technology",
+    "proxy": "FSPTX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0911,
+      "t": -1.24
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0188,
+      "t": -0.35
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Information Technology",
+    "proxy": "FSPTX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.3205,
+      "t": 1.62
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.1371,
+      "t": 0.99
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Information Technology",
+    "proxy": "FSPTX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.0198,
+      "t": 1.13
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0077,
+      "t": -0.72
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Information Technology",
+    "proxy": "FSPTX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.3405,
+      "t": 1.65
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.3013,
+      "t": -1.58
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Semiconductors",
+    "proxy": "FSELX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0112,
+      "t": -0.2
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0496,
+      "t": -1.46
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Semiconductors",
+    "proxy": "FSELX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.1577,
+      "t": -1.66
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.055,
+      "t": -0.59
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Semiconductors",
+    "proxy": "FSELX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.6542,
+      "t": 2.91
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.3253,
+      "t": 1.38
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Semiconductors",
+    "proxy": "FSELX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.0346,
+      "t": 1.72
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0091,
+      "t": -0.5
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Semiconductors",
+    "proxy": "FSELX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.3408,
+      "t": 1.43
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.3576,
+      "t": -1.1
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Energy",
+    "proxy": "VGENX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.3233,
+      "t": 8.44
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.2076,
+      "t": 8.64
+     }
+    ],
+    "kept": true
+   },
+   {
+    "sector": "Energy",
+    "proxy": "VGENX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.3144,
+      "t": 4.09
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0786,
+      "t": 1.0
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Energy",
+    "proxy": "VGENX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.6917,
+      "t": -4.16
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.4583,
+      "t": -2.31
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Energy",
+    "proxy": "VGENX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.007,
+      "t": 0.45
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0493,
+      "t": 3.3
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Energy",
+    "proxy": "VGENX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.3025,
+      "t": 1.67
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 1.5798,
+      "t": 6.35
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Health Care",
+    "proxy": "VGHCX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0313,
+      "t": -1.36
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0203,
+      "t": -1.1
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Health Care",
+    "proxy": "VGHCX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.0682,
+      "t": 1.71
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0559,
+      "t": 1.12
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Health Care",
+    "proxy": "VGHCX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.2324,
+      "t": -2.64
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.1163,
+      "t": -0.91
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Health Care",
+    "proxy": "VGHCX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.019,
+      "t": -2.45
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0279,
+      "t": -2.91
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Health Care",
+    "proxy": "VGHCX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.0202,
+      "t": -0.22
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.307,
+      "t": -1.76
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Financials",
+    "proxy": "FSRBX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0498,
+      "t": -1.27
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0751,
+      "t": 2.46
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Financials",
+    "proxy": "FSRBX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.1251,
+      "t": -1.85
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.3117,
+      "t": -3.85
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Financials",
+    "proxy": "FSRBX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.0649,
+      "t": -0.41
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.1627,
+      "t": 0.75
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Financials",
+    "proxy": "FSRBX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.0018,
+      "t": 0.13
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.069,
+      "t": 4.41
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Financials",
+    "proxy": "FSRBX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.2978,
+      "t": -1.84
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 1.4545,
+      "t": 5.29
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Utilities",
+    "proxy": "FSUTX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0036,
+      "t": -0.11
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0007,
+      "t": -0.03
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Utilities",
+    "proxy": "FSUTX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.0247,
+      "t": 0.46
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.1868,
+      "t": 3.02
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Utilities",
+    "proxy": "FSUTX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.0384,
+      "t": 0.33
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.2231,
+      "t": -1.38
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Utilities",
+    "proxy": "FSUTX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.0141,
+      "t": -1.38
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0522,
+      "t": -4.44
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Utilities",
+    "proxy": "FSUTX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.0643,
+      "t": 0.53
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.1838,
+      "t": -0.82
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "proxy": "FSCPX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0278,
+      "t": -1.27
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0225,
+      "t": -1.44
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "proxy": "FSCPX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0301,
+      "t": -0.79
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0546,
+      "t": -1.28
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "proxy": "FSCPX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.0179,
+      "t": 0.21
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0691,
+      "t": 0.63
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "proxy": "FSCPX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.0018,
+      "t": -0.25
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0141,
+      "t": -1.7
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Discretionary",
+    "proxy": "FSCPX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.1691,
+      "t": 1.96
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0031,
+      "t": 0.02
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Staples",
+    "proxy": "FDFAX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.0264,
+      "t": 1.11
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0045,
+      "t": 0.24
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Staples",
+    "proxy": "FDFAX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.079,
+      "t": 1.92
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0907,
+      "t": 1.81
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Staples",
+    "proxy": "FDFAX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.3524,
+      "t": -3.89
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.2357,
+      "t": -1.84
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Consumer Staples",
+    "proxy": "FDFAX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.021,
+      "t": -2.57
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0259,
+      "t": -2.66
+     }
+    ],
+    "kept": true
+   },
+   {
+    "sector": "Consumer Staples",
+    "proxy": "FDFAX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.1028,
+      "t": -1.04
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.1808,
+      "t": -1.02
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Materials",
+    "proxy": "FSDPX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.1694,
+      "t": 4.84
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0435,
+      "t": 2.18
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Materials",
+    "proxy": "FSDPX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.3087,
+      "t": 5.12
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.1913,
+      "t": 3.61
+     }
+    ],
+    "kept": true
+   },
+   {
+    "sector": "Materials",
+    "proxy": "FSDPX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.6075,
+      "t": -4.51
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.4735,
+      "t": -3.49
+     }
+    ],
+    "kept": true
+   },
+   {
+    "sector": "Materials",
+    "proxy": "FSDPX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.012,
+      "t": 0.95
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.0047,
+      "t": 0.44
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Materials",
+    "proxy": "FSDPX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.436,
+      "t": 3.01
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.5308,
+      "t": 2.8
+     }
+    ],
+    "kept": true
+   },
+   {
+    "sector": "Real Estate",
+    "proxy": "VGSIX",
+    "factor": "oil",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": -0.0083,
+      "t": -0.17
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0272,
+      "t": -1.23
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Real Estate",
+    "proxy": "VGSIX",
+    "factor": "gold",
+    "type": "EXPOSED_TO_COMMODITY",
+    "halves": [
+     {
+      "window": "2000-09..2012-12",
+      "months": 148,
+      "beta": 0.1201,
+      "t": 1.43
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": 0.107,
+      "t": 1.79
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Real Estate",
+    "proxy": "VGSIX",
+    "factor": "US dollar",
+    "type": "CURRENCY_EXPOSURE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.532,
+      "t": -2.97
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.1204,
+      "t": -0.78
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Real Estate",
+    "proxy": "VGSIX",
+    "factor": "10-year yield",
+    "type": "INTEREST_RATE_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": -0.0224,
+      "t": -1.4
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.0792,
+      "t": -7.84
+     }
+    ],
+    "kept": false
+   },
+   {
+    "sector": "Real Estate",
+    "proxy": "VGSIX",
+    "factor": "credit (high yield minus Treasuries)",
+    "type": "CREDIT_SENSITIVE",
+    "halves": [
+     {
+      "window": "2000-01..2012-12",
+      "months": 156,
+      "beta": 0.6058,
+      "t": 3.27
+     },
+     {
+      "window": "2013-01..2026-11",
+      "months": 167,
+      "beta": -0.3964,
+      "t": -1.88
+     }
+    ],
+    "kept": false
+   }
+  ],
+  "edges": [
+   {
+    "type": "EXPOSED_TO_COMMODITY",
+    "from": "Energy",
+    "to": "oil",
+    "observed": false,
+    "kind": "inferred (statistical, sector level)",
+    "sign": "+",
+    "evidence": "VGENX monthly return on VFINX and oil: beta 0.3233 (t 8.44) in 2000-09..2012-12, 0.2076 (t 8.64) in 2013-01..2026-11",
+    "source": "data/universe.csv (Yahoo monthly adjusted closes)",
+    "source_date": "2026-11",
+    "last_verified": "2026-12-05",
+    "limits": "a sector fund, not every company in the sector; association, not causation"
+   },
+   {
+    "type": "INTEREST_RATE_SENSITIVE",
+    "from": "Consumer Staples",
+    "to": "10-year yield",
+    "observed": false,
+    "kind": "inferred (statistical, sector level)",
+    "sign": "-",
+    "evidence": "FDFAX monthly return on VFINX and 10-year yield: beta -0.021 (t -2.57) in 2000-01..2012-12, -0.0259 (t -2.66) in 2013-01..2026-11",
+    "source": "data/universe.csv (Yahoo monthly adjusted closes)",
+    "source_date": "2026-11",
+    "last_verified": "2026-12-05",
+    "limits": "a sector fund, not every company in the sector; association, not causation"
+   },
+   {
+    "type": "EXPOSED_TO_COMMODITY",
+    "from": "Materials",
+    "to": "gold",
+    "observed": false,
+    "kind": "inferred (statistical, sector level)",
+    "sign": "+",
+    "evidence": "FSDPX monthly return on VFINX and gold: beta 0.3087 (t 5.12) in 2000-09..2012-12, 0.1913 (t 3.61) in 2013-01..2026-11",
+    "source": "data/universe.csv (Yahoo monthly adjusted closes)",
+    "source_date": "2026-11",
+    "last_verified": "2026-12-05",
+    "limits": "a sector fund, not every company in the sector; association, not causation"
+   },
+   {
+    "type": "CURRENCY_EXPOSURE",
+    "from": "Materials",
+    "to": "US dollar",
+    "observed": false,
+    "kind": "inferred (statistical, sector level)",
+    "sign": "-",
+    "evidence": "FSDPX monthly return on VFINX and US dollar: beta -0.6075 (t -4.51) in 2000-01..2012-12, -0.4735 (t -3.49) in 2013-01..2026-11",
+    "source": "data/universe.csv (Yahoo monthly adjusted closes)",
+    "source_date": "2026-11",
+    "last_verified": "2026-12-05",
+    "limits": "a sector fund, not every company in the sector; association, not causation"
+   },
+   {
+    "type": "CREDIT_SENSITIVE",
+    "from": "Materials",
+    "to": "credit (high yield minus Treasuries)",
+    "observed": false,
+    "kind": "inferred (statistical, sector level)",
+    "sign": "+",
+    "evidence": "FSDPX monthly return on VFINX and credit (high yield minus Treasuries): beta 0.436 (t 3.01) in 2000-01..2012-12, 0.5308 (t 2.8) in 2013-01..2026-11",
+    "source": "data/universe.csv (Yahoo monthly adjusted closes)",
+    "source_date": "2026-11",
+    "last_verified": "2026-12-05",
+    "limits": "a sector fund, not every company in the sector; association, not causation"
+   }
+  ],
+  "shared": []
+ },
+ "edges_sample": [
+  {
+   "type": "SECTOR_MEMBER",
+   "from": "MMM",
+   "to": "Industrials",
+   "observed": true,
+   "kind": "observed (index membership)",
+   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "source_date": "2026-12-05",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "INDUSTRY_MEMBER",
+   "from": "MMM",
+   "to": "Industrial Conglomerates",
+   "observed": true,
+   "kind": "observed (GICS sub-industry)",
+   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "source_date": "2026-12-05",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SECTOR_MEMBER",
+   "from": "AOS",
+   "to": "Industrials",
+   "observed": true,
+   "kind": "observed (index membership)",
+   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "source_date": "2026-12-05",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "INDUSTRY_MEMBER",
+   "from": "AOS",
+   "to": "Building Products",
+   "observed": true,
+   "kind": "observed (GICS sub-industry)",
+   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "source_date": "2026-12-05",
+   "last_verified": "2026-12-05"
+  },
+  {
+   "type": "SECTOR_MEMBER",
+   "from": "ABT",
+   "to": "Health Care",
+   "observed": true,
+   "kind": "observed (index membership)",
+   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+   "source_date": "2026-12-05",
+   "last_verified": "2026-12-05"
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "timestamp": "2026-12-05T16:01:14Z",
+ "as_of": "2026-12-04",
+ "measurements": {
+  "as_of": "2026-12-04",
+  "data_through": "2026-12-04",
+  "trend": {
+   "spy_vs_200d": -0.0031,
+   "200d_slope_20d": 0.0069,
+   "ret_63d": -0.0496,
+   "drawdown_252d": -0.0628
+  },
+  "volatility": {
+   "realised_20d": 0.2677,
+   "percentile_252d": 0.98,
+   "vix": 18.78
+  },
+  "rates": {
+   "ten_year": 5.066,
+   "change_63d_pp": 0.27,
+   "curve_10y_3m_pp": 0.853
+  },
+  "credit": {
+   "hy_spread": 3.68,
+   "hy_spread_date": "2026-11-27",
+   "hy_change_3m": 1.08,
+   "hy_minus_treasuries_63d": -0.0127
+  },
+  "liquidity": {
+   "nfci": -0.407,
+   "nfci_date": "2026-11-27"
+  },
+  "recession": {
+   "sahm": 0.0,
+   "sahm_date": "2026-10-01"
+  },
+  "correlation": {
+   "avg_pairwise_63d": 0.285,
+   "funds": 10
+  },
+  "breadth": {
+   "share_above_200d": 0.5
+  },
+  "inflation": {
+   "commodities_126d": 0.0118
+  },
+  "sector_stress": [
+   "FSELX"
+  ]
+ },
+ "classification": {
+  "labels": {
+   "trend": "sideways / transition",
+   "volatility": "high",
+   "rates": "stable",
+   "credit": "widening",
+   "liquidity": "loose",
+   "correlation": "low",
+   "inflation": "no shock",
+   "recession": "not triggered",
+   "sector stress": "FSELX"
+  },
+  "rules": {
+   "trend": "SPY vs 200-day average beyond +-3% with the average's slope agreeing",
+   "volatility": "R1: 20-day vol percentile in 252 days",
+   "rates": "10-year yield change over 63 sessions beyond 0.4 pp",
+   "credit": "HY spread above 6, or up 1 pp in 3 months",
+   "liquidity": "NFCI above 0 = tighter than average",
+   "correlation": "average pairwise 63-day correlation of ten sector funds",
+   "inflation": "commodities +20% in 126 days with yields rising",
+   "recession": "Sahm rule >= 0.5",
+   "sector stress": "a sector fund 20% below its 252-day high while SPY is within 10% of its high"
+  }
+ },
+ "change_points": [
+  {
+   "week_of": "2021-12-09",
+   "vol_before": 0.098,
+   "vol_after": 0.212
+  },
+  {
+   "week_of": "2023-04-12",
+   "vol_before": 0.203,
+   "vol_after": 0.111
+  }
+ ],
+ "analogues": [
+  {
+   "date": "2000-10-31",
+   "distance": 1.08,
+   "spy_next_63_sessions": -0.0322
+  },
+  {
+   "date": "2000-02-29",
+   "distance": 1.16,
+   "spy_next_63_sessions": 0.0395
+  },
+  {
+   "date": "2025-03-31",
+   "distance": 1.21,
+   "spy_next_63_sessions": 0.1074
+  }
+ ],
+ "uncertainty": [
+  "trend is between thresholds: a small move changes the label"
+ ],
+ "portfolio_vulnerabilities": [
+  "none flagged by the documented rules"
+ ],
+ "what_would_change_it": [
+  "20-day volatility below the 80th percentile of the last year"
+ ],
+ "sources": [
+  "data/history.csv (SPY, Yahoo)",
+  "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
+  "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags"
+ ],
+ "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model",
+ "strategy_sensitivity": {
+  "months": 347,
+  "first": "1998-01",
+  "last": "2026-11",
+  "by_strategy": {
+   "CORE (bot engine)": {
+    "trend": {
+     "downtrend": {
+      "months": 54,
+      "mean_monthly": 0.0038,
+      "t": 1.26
+     },
+     "sideways / transition": {
+      "months": 77,
+      "mean_monthly": 0.0074,
+      "t": 2.96
+     },
+     "strong uptrend": {
+      "months": 216,
+      "mean_monthly": 0.0089,
+      "t": 4.89
+     }
+    },
+    "volatility": {
+     "high": {
+      "months": 71,
+      "mean_monthly": 0.0085,
+      "t": 3.07
+     },
+     "low": {
+      "months": 84,
+      "mean_monthly": 0.0074,
+      "t": 2.72
+     },
+     "normal": {
+      "months": 192,
+      "mean_monthly": 0.0077,
+      "t": 4.11
+     }
+    },
+    "rates": {
+     "falling": {
+      "months": 62,
+      "mean_monthly": 0.0073,
+      "t": 2.12
+     },
+     "rising": {
+      "months": 55,
+      "mean_monthly": 0.0032,
+      "t": 1.06
+     },
+     "stable": {
+      "months": 230,
+      "mean_monthly": 0.009,
+      "t": 5.44
+     }
+    },
+    "credit": {
+     "calm": {
+      "months": 303,
+      "mean_monthly": 0.0075,
+      "t": 5.24
+     },
+     "stressed": {
+      "months": 17,
+      "mean_monthly": 0.0108,
+      "t": 1.57
+     },
+     "widening": {
+      "months": 27,
+      "mean_monthly": 0.0091,
+      "t": 1.83
+     }
+    }
+   },
+   "SPY (bot engine)": {
+    "trend": {
+     "downtrend": {
+      "months": 54,
+      "mean_monthly": 0.0005,
+      "t": 0.06
+     },
+     "sideways / transition": {
+      "months": 77,
+      "mean_monthly": 0.0113,
+      "t": 2.08
+     },
+     "strong uptrend": {
+      "months": 216,
+      "mean_monthly": 0.0091,
+      "t": 4.05
+     }
+    },
+    "volatility": {
+     "high": {
+      "months": 71,
+      "mean_monthly": 0.0058,
+      "t": 0.86
+     },
+     "low": {
+      "months": 84,
+      "mean_monthly": 0.0085,
+      "t": 2.49
+     },
+     "normal": {
+      "months": 192,
+      "mean_monthly": 0.0091,
+      "t": 2.9
+     }
+    },
+    "rates": {
+     "falling": {
+      "months": 62,
+      "mean_monthly": 0.0082,
+      "t": 1.16
+     },
+     "rising": {
+      "months": 55,
+      "mean_monthly": 0.0054,
+      "t": 0.91
+     },
+     "stable": {
+      "months": 230,
+      "mean_monthly": 0.0089,
+      "t": 3.37
+     }
+    },
+    "credit": {
+     "calm": {
+      "months": 303,
+      "mean_monthly": 0.0086,
+      "t": 3.74
+     },
+     "stressed": {
+      "months": 17,
+      "mean_monthly": 0.0139,
+      "t": 0.73
+     },
+     "widening": {
+      "months": 27,
+      "mean_monthly": 0.0012,
+      "t": 0.11
+     }
+    }
+   },
+   "60/40 (bot engine)": {
+    "trend": {
+     "downtrend": {
+      "months": 54,
+      "mean_monthly": 0.0028,
+      "t": 0.5
+     },
+     "sideways / transition": {
+      "months": 77,
+      "mean_monthly": 0.0097,
+      "t": 2.99
+     },
+     "strong uptrend": {
+      "months": 216,
+      "mean_monthly": 0.0062,
+      "t": 4.55
+     }
+    },
+    "volatility": {
+     "high": {
+      "months": 71,
+      "mean_monthly": 0.0066,
+      "t": 1.68
+     },
+     "low": {
+      "months": 84,
+      "mean_monthly": 0.0061,
+      "t": 2.82
+     },
+     "normal": {
+      "months": 192,
+      "mean_monthly": 0.0065,
+      "t": 3.44
+     }
+    },
+    "rates": {
+     "falling": {
+      "months": 62,
+      "mean_monthly": 0.0067,
+      "t": 1.66
+     },
+     "rising": {
+      "months": 55,
+      "mean_monthly": 0.0045,
+      "t": 1.14
+     },
+     "stable": {
+      "months": 230,
+      "mean_monthly": 0.0068,
+      "t": 4.3
+     }
+    },
+    "credit": {
+     "calm": {
+      "months": 303,
+      "mean_monthly": 0.0062,
+      "t": 4.42
+     },
+     "stressed": {
+      "months": 17,
+      "mean_monthly": 0.0118,
+      "t": 1.07
+     },
+     "widening": {
+      "months": 27,
+      "mean_monthly": 0.006,
+      "t": 0.96
+     }
+    }
+   },
+   "GEM (bot engine)": {
+    "trend": {
+     "downtrend": {
+      "months": 54,
+      "mean_monthly": 0.0055,
+      "t": 1.34
+     },
+     "sideways / transition": {
+      "months": 77,
+      "mean_monthly": 0.0077,
+      "t": 1.61
+     },
+     "strong uptrend": {
+      "months": 216,
+      "mean_monthly": 0.0086,
+      "t": 3.53
+     }
+    },
+    "volatility": {
+     "high": {
+      "months": 71,
+      "mean_monthly": 0.0074,
+      "t": 1.53
+     },
+     "low": {
+      "months": 84,
+      "mean_monthly": 0.0079,
+      "t": 2.25
+     },
+     "normal": {
+      "months": 192,
+      "mean_monthly": 0.0081,
+      "t": 3.07
+     }
+    },
+    "rates": {
+     "falling": {
+      "months": 62,
+      "mean_monthly": 0.0096,
+      "t": 1.72
+     },
+     "rising": {
+      "months": 55,
+      "mean_monthly": 0.0057,
+      "t": 1.24
+     },
+     "stable": {
+      "months": 230,
+      "mean_monthly": 0.008,
+      "t": 3.49
+     }
+    },
+    "credit": {
+     "calm": {
+      "months": 303,
+      "mean_monthly": 0.0071,
+      "t": 3.46
+     },
+     "stressed": {
+      "months": 17,
+      "mean_monthly": 0.0205,
+      "t": 1.95
+     },
+     "widening": {
+      "months": 27,
+      "mean_monthly": 0.0087,
+      "t": 1.22
+     }
+    }
+   },
+   "long Treasuries (duration)": {
+    "trend": {
+     "downtrend": {
+      "months": 54,
+      "mean_monthly": 0.0066,
+      "t": 1.19
+     },
+     "sideways / transition": {
+      "months": 77,
+      "mean_monthly": 0.0081,
+      "t": 2.24
+     },
+     "strong uptrend": {
+      "months": 216,
+      "mean_monthly": 0.0017,
+      "t": 0.83
+     }
+    },
+    "volatility": {
+     "high": {
+      "months": 71,
+      "mean_monthly": 0.0082,
+      "t": 1.93
+     },
+     "low": {
+      "months": 84,
+      "mean_monthly": 0.0013,
+      "t": 0.38
+     },
+     "normal": {
+      "months": 192,
+      "mean_monthly": 0.0034,
+      "t": 1.48
+     }
+    },
+    "rates": {
+     "falling": {
+      "months": 62,
+      "mean_monthly": 0.0035,
+      "t": 0.73
+     },
+     "rising": {
+      "months": 55,
+      "mean_monthly": 0.0016,
+      "t": 0.36
+     },
+     "stable": {
+      "months": 230,
+      "mean_monthly": 0.0046,
+      "t": 2.21
+     }
+    },
+    "credit": {
+     "calm": {
+      "months": 303,
+      "mean_monthly": 0.0026,
+      "t": 1.43
+     },
+     "stressed": {
+      "months": 17,
+      "mean_monthly": 0.0038,
+      "t": 0.32
+     },
+     "widening": {
+      "months": 27,
+      "mean_monthly": 0.0184,
+      "t": 3.79
+     }
+    }
+   },
+   "high-yield bonds (liquidity / credit)": {
+    "trend": {
+     "downtrend": {
+      "months": 54,
+      "mean_monthly": 0.0059,
+      "t": 1.08
+     },
+     "sideways / transition": {
+      "months": 77,
+      "mean_monthly": 0.0048,
+      "t": 1.91
+     },
+     "strong uptrend": {
+      "months": 216,
+      "mean_monthly": 0.0041,
+      "t": 4.99
+     }
+    },
+    "volatility": {
+     "high": {
+      "months": 71,
+      "mean_monthly": 0.0029,
+      "t": 0.7
+     },
+     "low": {
+      "months": 84,
+      "mean_monthly": 0.0056,
+      "t": 3.69
+     },
+     "normal": {
+      "months": 192,
+      "mean_monthly": 0.0048,
+      "t": 3.87
+     }
+    },
+    "rates": {
+     "falling": {
+      "months": 62,
+      "mean_monthly": 0.0076,
+      "t": 2.22
+     },
+     "rising": {
+      "months": 55,
+      "mean_monthly": 0.006,
+      "t": 2.02
+     },
+     "stable": {
+      "months": 230,
+      "mean_monthly": 0.0034,
+      "t": 2.71
+     }
+    },
+    "credit": {
+     "calm": {
+      "months": 303,
+      "mean_monthly": 0.004,
+      "t": 4.11
+     },
+     "stressed": {
+      "months": 17,
+      "mean_monthly": 0.0127,
+      "t": 0.98
+     },
+     "widening": {
+      "months": 27,
+      "mean_monthly": 0.0062,
+      "t": 1.17
+     }
+    }
+   }
+  },
+  "rule": "each month's return is grouped by the regime measured at the previous month-end (no look-ahead)"
+ }
+}

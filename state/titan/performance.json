@@ -1,0 +1,1213 @@
+{
+ "generated": "2026-12-05T16:01:00Z",
+ "strategies": [
+  {
+   "strategy": "long-term bot",
+   "category": "PROSPECTIVE PAPER",
+   "period": [
+    "2026-11-12",
+    "2026-12-04"
+   ],
+   "observations": 16,
+   "status": "VERIFIED WITH LIMITATIONS",
+   "checks": [
+    {
+     "item": "fill PDBC buy 2026-11-12: quantity",
+     "claimed": 1280.758602,
+     "reproduced": 1280.758602,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill PDBC buy 2026-11-12: price",
+     "claimed": 18.31,
+     "reproduced": 18.31,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill IEFA buy 2026-11-12: quantity",
+     "claimed": 380.589696,
+     "reproduced": 380.589696,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill IEFA buy 2026-11-12: price",
+     "claimed": 97.05,
+     "reproduced": 97.05,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VOO buy 2026-11-12: quantity",
+     "claimed": 55.960412,
+     "reproduced": 55.960412,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VOO buy 2026-11-12: price",
+     "claimed": 698.941422,
+     "reproduced": 698.941422,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill IEFA sell 2026-12-01: quantity",
+     "claimed": 380.589696,
+     "reproduced": 380.589696,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill IEFA sell 2026-12-01: price",
+     "claimed": 94.18,
+     "reproduced": 94.18,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VOO sell 2026-12-01: quantity",
+     "claimed": 55.960412,
+     "reproduced": 55.960412,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VOO sell 2026-12-01: price",
+     "claimed": 679.018213,
+     "reproduced": 679.018213,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill SGOV buy 2026-12-01: quantity",
+     "claimed": 386.375622,
+     "reproduced": 386.375622,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill SGOV buy 2026-12-01: price",
+     "claimed": 100.42,
+     "reproduced": 100.42,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VNQ buy 2026-12-01: quantity",
+     "claimed": 366.006333,
+     "reproduced": 366.006333,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VNQ buy 2026-12-01: price",
+     "claimed": 94.74,
+     "reproduced": 94.74,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "cash after all fills",
+     "claimed": 865.28,
+     "reproduced": 866.826588,
+     "difference": 1.546588,
+     "tolerance": 1.0,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "start capital - buys + sells (broker orders)",
+     "note": "a few dollars below the fills: consistent with SEC and FINRA fees on the 1 Dec sells, which the fill file does not record"
+    },
+    {
+     "item": "position PDBC",
+     "claimed": 1280.758602,
+     "reproduced": 1280.758602,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "net of broker orders vs broker positions"
+    },
+    {
+     "item": "position SGOV",
+     "claimed": 386.375622,
+     "reproduced": 386.375622,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "net of broker orders vs broker positions"
+    },
+    {
+     "item": "position VNQ",
+     "claimed": 366.006333,
+     "reproduced": 366.006333,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "net of broker orders vs broker positions"
+    },
+    {
+     "item": "equity at the snapshot (2026-12-04T16:06)",
+     "claimed": 91954.69,
+     "reproduced": 91956.232918,
+     "difference": 1.542918,
+     "tolerance": 2.0,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "reproduced cash + broker positions x broker price at the same moment"
+    },
+    {
+     "item": "equity 2026-12-01",
+     "claimed": 97191.65,
+     "reproduced": 97258.146958,
+     "difference": 66.496958,
+     "tolerance": 48.595825,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "cash + shares x Yahoo close",
+     "note": "the bot marks equity when it runs (about 11:00 New York); the price files hold closes"
+    },
+    {
+     "item": "equity 2026-12-03",
+     "claimed": 91728.11,
+     "reproduced": 91845.071489,
+     "difference": 116.961489,
+     "tolerance": 45.864055,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "cash + shares x Yahoo close",
+     "note": "the bot marks equity when it runs (about 11:00 New York); the price files hold closes"
+    },
+    {
+     "item": "equity 2026-12-04",
+     "claimed": 91951.03,
+     "reproduced": 92061.644673,
+     "difference": 110.614673,
+     "tolerance": 45.975515,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "cash + shares x Yahoo close",
+     "note": "the bot marks equity when it runs (about 11:00 New York); the price files hold closes"
+    },
+    {
+     "item": "return since start",
+     "claimed": -0.0805,
+     "reproduced": -0.08049,
+     "difference": 1e-05,
+     "tolerance": 0.0005,
+     "unit": "fraction",
+     "result": "MATCH",
+     "source": "state/equity.csv"
+    },
+    {
+     "item": "worst fall (peak to trough, start counted as the first peak)",
+     "claimed": -0.0827,
+     "reproduced": -0.082719,
+     "difference": -1.9e-05,
+     "tolerance": 0.0005,
+     "unit": "fraction",
+     "result": "MATCH",
+     "source": "state/equity.csv"
+    },
+    {
+     "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
+     "claimed": -0.0389,
+     "reproduced": -0.035609,
+     "difference": 0.003291,
+     "tolerance": 0.005,
+     "unit": "fraction",
+     "result": "MATCH",
+     "source": "data/history.csv SPY adjclose vs the claim's index level"
+    },
+    {
+     "item": "PDBC distribution owed (USD)",
+     "claimed": 5746.87,
+     "reproduced": 5753.74,
+     "difference": 6.87,
+     "tolerance": 287.3435,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "PDBC drop beyond DBC's move on the ex-date x shares held (an estimate: the fund's notice is not in the repo)"
+    }
+   ],
+   "matches": 22,
+   "discrepancies": [],
+   "immaterial": [
+    {
+     "item": "cash after all fills",
+     "claimed": 865.28,
+     "reproduced": 866.826588,
+     "difference": 1.546588,
+     "tolerance": 1.0,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "start capital - buys + sells (broker orders)",
+     "note": "a few dollars below the fills: consistent with SEC and FINRA fees on the 1 Dec sells, which the fill file does not record"
+    },
+    {
+     "item": "equity 2026-12-01",
+     "claimed": 97191.65,
+     "reproduced": 97258.146958,
+     "difference": 66.496958,
+     "tolerance": 48.595825,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "cash + shares x Yahoo close",
+     "note": "the bot marks equity when it runs (about 11:00 New York); the price files hold closes"
+    },
+    {
+     "item": "equity 2026-12-03",
+     "claimed": 91728.11,
+     "reproduced": 91845.071489,
+     "difference": 116.961489,
+     "tolerance": 45.864055,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "cash + shares x Yahoo close",
+     "note": "the bot marks equity when it runs (about 11:00 New York); the price files hold closes"
+    },
+    {
+     "item": "equity 2026-12-04",
+     "claimed": 91951.03,
+     "reproduced": 92061.644673,
+     "difference": 110.614673,
+     "tolerance": 45.975515,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "cash + shares x Yahoo close",
+     "note": "the bot marks equity when it runs (about 11:00 New York); the price files hold closes"
+    }
+   ],
+   "not_reproducible": 0,
+   "limitations": [
+    "equity not reproducible on 13 of 16 days: no repo price file for IEFA, PDBC, VOO"
+   ],
+   "reproduced": {
+    "cash": 866.83,
+    "positions": {
+     "PDBC": 1280.758602,
+     "SGOV": 386.375622,
+     "VNQ": 366.006333
+    },
+    "realized_pnl": -2207.2,
+    "unrealized_pnl_broker": -5836.56,
+    "return": -0.0805,
+    "worst_fall": -0.0827,
+    "spy_total_return": -0.0356,
+    "turnover_x_avg_equity": 2.578,
+    "annualized_vol_daily": 0.2974,
+    "distribution": {
+     "ex_date": "2026-12-03",
+     "pdbc_move": -0.2546,
+     "dbc_move": -0.0043,
+     "implied_per_share": 4.4924,
+     "shares": 1280.758601856,
+     "implied_total": 5753.74
+    }
+   },
+   "statistical_uncertainty": "15 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
+  },
+  {
+   "strategy": "day trader",
+   "category": "PROSPECTIVE PAPER",
+   "period": [
+    "2026-11-17",
+    "2026-12-04"
+   ],
+   "observations": 21,
+   "status": "DISCREPANCY FOUND",
+   "checks": [
+    {
+     "item": "P&L 2026-11-17 SPY SHORT",
+     "claimed": 91.57,
+     "reproduced": 91.5678,
+     "difference": -0.0022,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-17 SPY",
+     "claimed": 1.2,
+     "reproduced": 1.204839,
+     "difference": 0.004839,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-17 QQQ SHORT",
+     "claimed": 144.03,
+     "reproduced": 144.03,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-17 QQQ",
+     "claimed": 1.16,
+     "reproduced": 1.161532,
+     "difference": 0.001532,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-18 SPY SHORT",
+     "claimed": 316.75,
+     "reproduced": 316.7505,
+     "difference": 0.0005,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-18 SPY",
+     "claimed": 2.22,
+     "reproduced": 2.215038,
+     "difference": -0.004962,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-18 QQQ SHORT",
+     "claimed": -226.97,
+     "reproduced": -226.971,
+     "difference": -0.001,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-18 QQQ",
+     "claimed": -0.96,
+     "reproduced": -0.961742,
+     "difference": -0.001742,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-19 SPY SHORT",
+     "claimed": 162.81,
+     "reproduced": 162.81,
+     "difference": -0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-19 SPY",
+     "claimed": 1.07,
+     "reproduced": 1.071118,
+     "difference": 0.001118,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-19 QQQ SHORT",
+     "claimed": 170.73,
+     "reproduced": 170.7288,
+     "difference": -0.0012,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-19 QQQ",
+     "claimed": 0.93,
+     "reproduced": 0.932944,
+     "difference": 0.002944,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-20 QQQ LONG",
+     "claimed": -193.36,
+     "reproduced": -193.3594,
+     "difference": 0.0006,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-20 QQQ",
+     "claimed": -1.07,
+     "reproduced": -1.074219,
+     "difference": -0.004219,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-20 SPY LONG",
+     "claimed": -101.5,
+     "reproduced": -101.5,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-20 SPY",
+     "claimed": -1.03,
+     "reproduced": -1.025253,
+     "difference": 0.004747,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-23 SPY LONG",
+     "claimed": -512.86,
+     "reproduced": -512.8617,
+     "difference": -0.0017,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-23 SPY",
+     "claimed": -1.04,
+     "reproduced": -1.038182,
+     "difference": 0.001818,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-23 QQQ LONG",
+     "claimed": -680.14,
+     "reproduced": -680.141,
+     "difference": -0.001,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-23 QQQ",
+     "claimed": -1.38,
+     "reproduced": -1.376804,
+     "difference": 0.003196,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-24 SPY LONG",
+     "claimed": -1777.44,
+     "reproduced": -1777.44,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-24 SPY",
+     "claimed": -3.6,
+     "reproduced": -3.598057,
+     "difference": 0.001943,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-24 QQQ LONG",
+     "claimed": -259.6,
+     "reproduced": -259.5996,
+     "difference": 0.0004,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-24 QQQ",
+     "claimed": -1.04,
+     "reproduced": -1.042569,
+     "difference": -0.002569,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-25 SPY LONG",
+     "claimed": 750.21,
+     "reproduced": 750.2088,
+     "difference": -0.0012,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-25 SPY",
+     "claimed": 1.5,
+     "reproduced": 1.500418,
+     "difference": 0.000418,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-25 QQQ LONG",
+     "claimed": 356.69,
+     "reproduced": 356.69,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-25 QQQ",
+     "claimed": 1.48,
+     "reproduced": 1.480041,
+     "difference": 4.1e-05,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-30 SPY SHORT",
+     "claimed": -503.26,
+     "reproduced": -503.2599,
+     "difference": 0.0001,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-30 SPY",
+     "claimed": -1.01,
+     "reproduced": -1.012595,
+     "difference": -0.002595,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-11-30 QQQ SHORT",
+     "claimed": -261.62,
+     "reproduced": -261.618,
+     "difference": 0.002,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-11-30 QQQ",
+     "claimed": -1.05,
+     "reproduced": -1.054911,
+     "difference": -0.004911,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-12-03 V LONG",
+     "claimed": 725.04,
+     "reproduced": 725.04,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-03 V",
+     "claimed": 1.98,
+     "reproduced": 1.975586,
+     "difference": -0.004414,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-12-03 QQQ LONG",
+     "claimed": 355.74,
+     "reproduced": 355.736,
+     "difference": -0.004,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-03 QQQ",
+     "claimed": 0.72,
+     "reproduced": 0.71721,
+     "difference": -0.00279,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-12-04 QQQ SHORT",
+     "claimed": 41.25,
+     "reproduced": 41.251,
+     "difference": 0.001,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-04 QQQ",
+     "claimed": 0.17,
+     "reproduced": 0.165667,
+     "difference": -0.004333,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-12-04 SPY SHORT",
+     "claimed": 171.86,
+     "reproduced": 171.8602,
+     "difference": 0.0002,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-04 SPY",
+     "claimed": 0.35,
+     "reproduced": 0.346492,
+     "difference": -0.003508,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-12-04 COST LONG",
+     "claimed": -470.8,
+     "reproduced": -470.8,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-04 COST",
+     "claimed": -1.18,
+     "reproduced": -1.177,
+     "difference": 0.003,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "ledger vs broker 2026-11-17 SPY",
+     "claimed": 91.57,
+     "reproduced": 91.57,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-17 QQQ",
+     "claimed": 144.03,
+     "reproduced": 144.03,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-18 SPY",
+     "claimed": 316.75,
+     "reproduced": 316.75,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-18 QQQ",
+     "claimed": -226.97,
+     "reproduced": -226.97,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-19 SPY",
+     "claimed": 162.81,
+     "reproduced": 162.81,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-19 QQQ",
+     "claimed": 170.73,
+     "reproduced": 170.73,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-20 QQQ",
+     "claimed": -193.36,
+     "reproduced": -193.36,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-20 SPY",
+     "claimed": -101.5,
+     "reproduced": -101.5,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-23 SPY",
+     "claimed": -512.86,
+     "reproduced": -512.86,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-23 QQQ",
+     "claimed": -680.14,
+     "reproduced": -680.14,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-24 SPY",
+     "claimed": -1777.44,
+     "reproduced": -1777.44,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-24 QQQ",
+     "claimed": -259.6,
+     "reproduced": -259.6,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-25 SPY",
+     "claimed": 750.21,
+     "reproduced": 750.21,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-25 QQQ",
+     "claimed": 356.69,
+     "reproduced": 356.69,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-30 SPY",
+     "claimed": -503.26,
+     "reproduced": -503.26,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-11-30 QQQ",
+     "claimed": -261.62,
+     "reproduced": -261.62,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-12-03 V",
+     "claimed": 725.04,
+     "reproduced": 725.04,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-12-03 QQQ",
+     "claimed": 355.74,
+     "reproduced": 355.74,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-12-04 QQQ",
+     "claimed": 41.25,
+     "reproduced": 41.25,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-12-04 SPY",
+     "claimed": 171.86,
+     "reproduced": 171.86,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "ledger vs broker 2026-12-04 COST",
+     "claimed": -470.8,
+     "reproduced": -470.8,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker fills (reconcile round trip)"
+    },
+    {
+     "item": "scoreboard trades since 2026-11-30",
+     "claimed": 7,
+     "reproduced": 7,
+     "difference": 0,
+     "tolerance": 0,
+     "unit": "trades",
+     "result": "MATCH",
+     "source": "count of ledger trades"
+    },
+    {
+     "item": "scoreboard P&L since 2026-11-30",
+     "claimed": 58.21,
+     "reproduced": 58.21,
+     "difference": -0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "sum of ledger P&L"
+    },
+    {
+     "item": "scoreboard total R since 2026-11-30",
+     "claimed": -0.02,
+     "reproduced": -0.02,
+     "difference": -0.0,
+     "tolerance": 0.011,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "sum of ledger R"
+    },
+    {
+     "item": "scoreboard wins since 2026-11-30",
+     "claimed": 4,
+     "reproduced": 4,
+     "difference": 0,
+     "tolerance": 0,
+     "unit": "trades",
+     "result": "MATCH",
+     "source": "ledger"
+    },
+    {
+     "item": "broker round-trip P&L (all trades)",
+     "claimed": -1700.87,
+     "reproduced": -1700.87,
+     "difference": -0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "sum of the 121-fill round trips"
+    },
+    {
+     "item": "ledger total vs broker total",
+     "claimed": -1700.87,
+     "reproduced": -1700.87,
+     "difference": -0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "state/daytrade_live.json"
+    },
+    {
+     "item": "reconcile summary field ledger_pnl",
+     "claimed": -1982.52,
+     "reproduced": -1700.87,
+     "result": "DISCREPANCY",
+     "source": "the summary fields of state/daytrade_reconcile.json predate the 5 Dec ledger correction (its round trips already match)"
+    }
+   ],
+   "matches": 69,
+   "discrepancies": [
+    {
+     "item": "reconcile summary field ledger_pnl",
+     "claimed": -1982.52,
+     "reproduced": -1700.87,
+     "result": "DISCREPANCY",
+     "source": "the summary fields of state/daytrade_reconcile.json predate the 5 Dec ledger correction (its round trips already match)"
+    }
+   ],
+   "immaterial": [],
+   "not_reproducible": 0,
+   "limitations": [
+    "6 day(s) where the equity change differs from that day's closed trades by more than $5 (a trade recorded on another day, or a day missing from the equity list): 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-25"
+   ],
+   "reproduced": {
+    "trades": 21,
+    "ledger_pnl": -1700.87,
+    "broker_pnl": -1700.87,
+    "mean_r": -0.0276,
+    "r_95pct_interval": [
+     -0.6504,
+     0.5952
+    ],
+    "unexplained_equity_change_usd": -13.86,
+    "daily": [
+     {
+      "date": "2026-11-17",
+      "equity_change": 235.6,
+      "trades_pnl_closed_that_day": 235.6
+     },
+     {
+      "date": "2026-11-18",
+      "equity_change": -278.56,
+      "trades_pnl_closed_that_day": -226.97
+     },
+     {
+      "date": "2026-11-19",
+      "equity_change": 706.4,
+      "trades_pnl_closed_that_day": 650.29
+     },
+     {
+      "date": "2026-11-20",
+      "equity_change": -301.85,
+      "trades_pnl_closed_that_day": -294.86
+     },
+     {
+      "date": "2026-11-23",
+      "equity_change": -443.96,
+      "trades_pnl_closed_that_day": 0.0
+     },
+     {
+      "date": "2026-11-24",
+      "equity_change": -1117.84,
+      "trades_pnl_closed_that_day": -1452.6
+     },
+     {
+      "date": "2026-11-25",
+      "equity_change": -563.74,
+      "trades_pnl_closed_that_day": -670.54
+     },
+     {
+      "date": "2026-11-30",
+      "equity_change": -767.4,
+      "trades_pnl_closed_that_day": -764.88
+     },
+     {
+      "date": "2026-12-02",
+      "equity_change": -2.97,
+      "trades_pnl_closed_that_day": 0.0
+     },
+     {
+      "date": "2026-12-03",
+      "equity_change": 1080.78,
+      "trades_pnl_closed_that_day": 1080.78
+     },
+     {
+      "date": "2026-12-04",
+      "equity_change": -261.19,
+      "trades_pnl_closed_that_day": -257.69
+     }
+    ]
+   },
+   "statistical_uncertainty": "21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate)",
+   "costs": "broker fill prices include slippage; Alpaca paper charges no commission"
+  }
+ ],
+ "research_claims": [
+  {
+   "claim": "FB45 ta-signal@1 replay",
+   "category": "BACKTESTED (pre-registered, survivorship-biased)",
+   "value": "2329 BUY candidates, 1547 trades with a result: mean -0.0035 R net of costs (p 0.939, Holm 1); 20-session excess over the same-date universe -0.0038 (p 0.999, H",
+   "status": "VERIFIED WITH LIMITATIONS",
+   "how": "protocol recorded before the replay (TA-HISTORY-PROTOCOL-1); not re-run here"
+  },
+  {
+   "claim": "FB40 day-trading competition",
+   "category": "BACKTESTED + OUT-OF-SAMPLE HISTORICAL (walk-forward rows)",
+   "value": "eligible: []",
+   "status": "VERIFIED WITH LIMITATIONS",
+   "how": "claude-2 independently re-ran H-039 and the factor verdict (F-005, F-010); other rows not re-run"
+  },
+  {
+   "claim": "FB40 long-term competition",
+   "category": "BACKTESTED + OUT-OF-SAMPLE HISTORICAL (walk-forward rows)",
+   "value": "eligible: []",
+   "status": "VERIFIED WITH LIMITATIONS",
+   "how": "claude-2 independently re-ran H-039 and the factor verdict (F-005, F-010); other rows not re-run"
+  },
+  {
+   "claim": "live real-money performance",
+   "category": "LIVE REAL MONEY",
+   "value": "none",
+   "status": "UNAVAILABLE",
+   "how": "mode alpaca-paper, live_trading_confirmed false: there are no authorized real-money records"
+  }
+ ],
+ "self_improvement": {
+  "status": "INSUFFICIENT EVIDENCE",
+  "strategy_records": 19,
+  "challenger_records": 25,
+  "detail": "no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them)"
+ },
+ "demonstration": {
+  "planted": [
+   "day-trader trade 2026-12-04 COST P&L +100",
+   "long-term cash +500"
+  ],
+  "found": [
+   "cash after all fills",
+   "P&L 2026-12-04 COST LONG",
+   "ledger vs broker 2026-12-04 COST",
+   "scoreboard P&L since 2026-11-30",
+   "ledger total vs broker total",
+   "reconcile summary field ledger_pnl"
+  ],
+  "caught_both": true,
+  "statuses": {
+   "long-term": "DISCREPANCY FOUND",
+   "day trader": "DISCREPANCY FOUND"
+  }
+ },
+ "categories": [
+  "BACKTESTED",
+  "OUT-OF-SAMPLE HISTORICAL",
+  "PROSPECTIVE PAPER",
+  "LIVE REAL MONEY (unavailable)"
+ ]
+}

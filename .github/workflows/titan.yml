@@ -1,0 +1,36 @@
+# PROJECT TITAN (Financial Brain 47.0-54.0): research and paper only. Runs every Titan module on the repo's records and data,
+# writes the two dashboards, the checkpoint and the hash-chained Titan journals. It never places, changes or cancels an order,
+# never changes a strategy, the kill switch, halt.json or the off switch. No schedule: a new schedule needs the owner's approval.
+name: Titan
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude-2/titan]
+    paths:
+      - "state/titan/request.json"
+      - ".github/workflows/titan.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: titan
+  cancel-in-progress: false
+jobs:
+  titan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy and pandas for the FB42 risk engine (as risk42_data.yml does)
+        run: pip install --quiet numpy pandas
+      - name: Run every Titan module and the release gate demonstration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m tools.titan all --save && python -m tools.titan verify
+      - name: Security gate (fails the run on a policy violation)
+        run: python -m tools.titan security --save
+      - name: Save the records and notes
+        run: bash tools/save.sh "Titan $(date -u +%F)" state/titan "Company/00 - PROJECT TITAN Command Center.md" "Company/00 - Financial Brain Production Readiness.md" Company/_registry/expansion_checkpoint_titan.json

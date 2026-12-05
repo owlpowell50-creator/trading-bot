@@ -1,0 +1,2765 @@
+{
+ "generated": "2026-12-05T16:01:11Z",
+ "components": [
+  {
+   "id": "bot.long-term",
+   "name": "Long-term bot (momentum rotation, Alpaca paper)",
+   "kind": "bot",
+   "owner": "claude-1",
+   "scope": "paper trading",
+   "status": "INTEGRATION TESTED",
+   "why": "unmet: independent risk review (trading) (FB46 lab gate: no active strategy (no-trade / cash policy))",
+   "tests": {
+    "tests/test_bot.py": {
+     "ran": 73,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    },
+    "tests/test_e2e.py": {
+     "ran": 10,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "daily.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-04T19:39 schedule success",
+    "next_run_utc": "2026-12-07 15:05"
+   },
+   "health": {
+    "component": "Paper-trading infrastructure",
+    "status": "HEALTHY",
+    "detail": "Alpaca data reachable from GitHub (2026-12-04); both bots on no-trade / cash policy",
+    "evidence": "news probe"
+   },
+   "outputs": {
+    "state/runs.json": "2026-12-04T16:06:23+00:00",
+    "state/alpaca_snapshot.json": "2026-12-04T16:06:23+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_bot.py: 73 ran, 0 failed, 0 errors; tests/test_e2e.py: 10 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_bot.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 1.0 days old; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "PASS",
+     "detail": "; Titan audit: VERIFIED WITH LIMITATIONS"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: cash paper policy)"
+    },
+    {
+     "n": 11,
+     "requirement": "independent risk review (trading)",
+     "result": "FAIL",
+     "detail": "FB46 lab gate: no active strategy (no-trade / cash policy)"
+    }
+   ]
+  },
+  {
+   "id": "bot.day-trader",
+   "name": "Day trader (ORB pair + skill pack, Alpaca paper)",
+   "kind": "bot",
+   "owner": "claude-1",
+   "scope": "paper trading",
+   "status": "INTEGRATION TESTED",
+   "why": "unmet: independent risk review (trading) (FB46 lab gate: no active strategy (no-trade / cash policy))",
+   "tests": {
+    "tests/test_bot.py": {
+     "ran": 73,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    },
+    "tests/test_daytrade_eco.py": {
+     "ran": 4,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "daytrade.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-04T21:36 workflow_dispatch success",
+    "next_run_utc": "2026-12-07 11:20"
+   },
+   "health": {
+    "component": "Paper accounting (ledger vs broker fills)",
+    "status": "HEALTHY",
+    "detail": "ledger -1,700.87 vs broker -1,700.87 USD (gap -0.00) for trades to 2026-12-04; account change not explained by fills -17.77",
+    "evidence": "state/daytrade_reconcile.json"
+   },
+   "outputs": {
+    "state/daytrade_live.json": "2026-12-05T14:23:10+01:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_bot.py: 73 ran, 0 failed, 0 errors; tests/test_daytrade_eco.py: 4 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: state/daytrade_reconcile.json"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job daytrade.yml: HEALTHY (2026-12-04T21:36 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.11 days old"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "PASS",
+     "detail": "; Titan audit: DISCREPANCY FOUND"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: no-trade paper policy)"
+    },
+    {
+     "n": 11,
+     "requirement": "independent risk review (trading)",
+     "result": "FAIL",
+     "detail": "FB46 lab gate: no active strategy (no-trade / cash policy)"
+    }
+   ]
+  },
+  {
+   "id": "safety.kill-switch",
+   "name": "Kill switch, halt file and owner's off switch",
+   "kind": "integration",
+   "owner": "claude-1",
+   "scope": "paper risk control",
+   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
+   "why": "all release requirements met for scope: paper risk control",
+   "tests": {
+    "tests/test_bot.py": {
+     "ran": 73,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": null,
+   "health": {
+    "component": "Kill switches (CRO, day-trader halt, owner off switch)",
+    "status": "HEALTHY",
+    "detail": "all clear: no stop is active",
+    "evidence": "tools/fb46/cro.py kill_status"
+   },
+   "outputs": {},
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_bot.py: 73 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_bot.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "FB46 check HEALTHY"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "02 - Risk Limits.md (owner's limits)"
+    }
+   ]
+  },
+  {
+   "id": "fb39.learning",
+   "name": "Learning journal (FB39)",
+   "kind": "engine",
+   "owner": "claude-1",
+   "scope": "research records",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research records",
+   "tests": {
+    "tests/test_learn.py": {
+     "ran": 33,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "daily.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-04T19:39 schedule success",
+    "next_run_utc": "2026-12-07 15:05"
+   },
+   "health": {
+    "component": "Learning journal integrity (39.0)",
+    "status": "HEALTHY",
+    "detail": "5 hash-chained files verified intact",
+    "evidence": "python -m bot.learn verify"
+   },
+   "outputs": {
+    "state/learn/journal.jsonl": "2026-12-05T14:23:10+01:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_learn.py: 33 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_learn.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role STRATEGY RESEARCHER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check HEALTHY; outputs newest 0.11 days old"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "Company/_registry/expansion_checkpoint_39.json"
+    }
+   ]
+  },
+  {
+   "id": "fb40.competition",
+   "name": "Strategy competition protocol (FB40)",
+   "kind": "engine",
+   "owner": "claude-1",
+   "scope": "research",
+   "status": "IMPLEMENTED BUT UNTESTED",
+   "why": "unmet: independent tests pass; numerical outputs verified; failure modes documented",
+   "tests": {},
+   "job": null,
+   "health": {
+    "component": "Strategy testing (FB40 protocol)",
+    "status": "HEALTHY",
+    "detail": "pre-registered competition record 2026-12-04T18:19:37Z",
+    "evidence": "state/fb40_*.json"
+   },
+   "outputs": {
+    "state/fb40_daytrade.json": "2026-12-04T22:34:41+01:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "FAIL",
+     "detail": "no tests declared"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "FAIL",
+     "detail": "no independent numerical check declared"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "FB46 check HEALTHY; outputs newest 0.77 days old"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "FAIL",
+     "detail": "none declared"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "Company/_registry/expansion_checkpoint_40.json"
+    }
+   ]
+  },
+  {
+   "id": "fb41.opportunity",
+   "name": "Trading opportunity agent (FB41)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (setups recorded, never orders)",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (setups recorded, never orders)",
+   "tests": {
+    "tests/test_opportunity.py": {
+     "ran": 40,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "opportunity.yml",
+    "status": "UNKNOWN",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "2026-12-07 12:40"
+   },
+   "health": null,
+   "outputs": {
+    "state/learn/opportunities.jsonl": "2026-12-05T14:05:04+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_opportunity.py: 40 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_opportunity.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job opportunity.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.08 days old; written by a workflow run (state/learn/opportunities.jsonl)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "PASS",
+     "detail": "state/opportunity/base_rates.json"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "Company/_registry/expansion_checkpoint_41.json"
+    }
+   ]
+  },
+  {
+   "id": "fb42.risk",
+   "name": "Portfolio risk agent (FB42)",
+   "kind": "agent",
+   "owner": "claude-3",
+   "scope": "research",
+   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
+   "why": "all release requirements met for scope: research",
+   "tests": {
+    "tests/test_risk42.py": {
+     "ran": 29,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "risk42_data.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": {
+    "component": "Portfolio risk agent (FB42)",
+    "status": "HEALTHY",
+    "detail": "ran on the long-term paper snapshot: vol 9.1%, review 0 failed / 1 warnings",
+    "evidence": "tools/risk42"
+   },
+   "outputs": {
+    "state/risk42.json": "2026-12-05T15:48:07+01:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_risk42.py: 29 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_risk42.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RISK REVIEWER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job risk42_data.yml: NOT CONFIGURED (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.05 days old"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/risk42/review.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "coordination I-005 / M-0040: owner's FB42 request in claude-3's chat, merged by claude-1 (5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "fb43.news",
+   "name": "Market intelligence agent (FB43)",
+   "kind": "agent",
+   "owner": "claude-1",
+   "scope": "research",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research",
+   "tests": {
+    "tests/test_news.py": {
+     "ran": 41,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "news.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T15:19 workflow_dispatch success",
+    "next_run_utc": "2026-12-07 12:47"
+   },
+   "health": {
+    "component": "News intelligence (FB43)",
+    "status": "HEALTHY",
+    "detail": "source probe 2026-12-05T15:15; failing sources: none",
+    "evidence": "state/news/status.json"
+   },
+   "outputs": {
+    "state/news/events.json": "2026-12-05T15:19:41+00:00",
+    "state/news/catalysts.json": "2026-12-05T15:15:45+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_news.py: 41 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_news.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job news.yml: HEALTHY (2026-12-05T15:19 workflow_dispatch success); FB46 check HEALTHY; outputs newest 0.03 days old; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "Company/_registry/expansion_checkpoint_43.json"
+    }
+   ]
+  },
+  {
+   "id": "fb44.trade-review",
+   "name": "Trade review agent (FB44)",
+   "kind": "agent",
+   "owner": "claude-3",
+   "scope": "research",
+   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
+   "why": "all release requirements met for scope: research",
+   "tests": {
+    "tests/test_trade_review.py": {
+     "ran": 18,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": null,
+   "health": {
+    "component": "Trade review agent (FB44)",
+    "status": "HEALTHY",
+    "detail": "read 21 round trips and linked 21 to decisions",
+    "evidence": "tools/trade_review"
+   },
+   "outputs": {
+    "state/trade_review.json": "2026-12-05T15:17:53+01:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_trade_review.py: 18 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_trade_review.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "FB46 check HEALTHY; outputs newest 0.07 days old"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/trade_review/core.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "coordination I-008 / M-0040: owner's FB44 request, merged 5 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "fb45.technical",
+   "name": "Technical market analyst (FB45)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (signals recorded, never orders)",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research (signals recorded, never orders)",
+   "tests": {
+    "tests/test_technical.py": {
+     "ran": 37,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "technical.yml",
+    "status": "UNKNOWN",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "2026-12-07 21:10"
+   },
+   "health": null,
+   "outputs": {
+    "state/learn/technical_signals.jsonl": "2026-12-05T14:55:13+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_technical.py: 37 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_technical.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); outputs newest 0.05 days old; written by a workflow run (state/learn/technical_signals.jsonl)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "PASS",
+     "detail": "state/technical/backtest.json"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "Company/_registry/expansion_checkpoint_45.json"
+    }
+   ]
+  },
+  {
+   "id": "fb46.cio",
+   "name": "CIO research decision (FB46)",
+   "kind": "agent",
+   "owner": "claude-3",
+   "scope": "research decisions (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_fb46.py": {
+     "ran": 22,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "fb46_cio.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/fb46/cio_decisions.jsonl": "2026-12-05T14:48:38+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_fb46.py: 22 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_fb46.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RISK REVIEWER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job fb46_cio.yml: NOT CONFIGURED (no run in the last 100 on main); outputs newest 0.05 days old"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/fb46/cio.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "coordination I-009 / M-0040: owner's FB46 request, merged 5 Dec 2026"
+    }
+   ]
+  },
+  {
+   "id": "fb46.cro-gate",
+   "name": "CRO pre-trade gate and paper kill switch (FB46)",
+   "kind": "integration",
+   "owner": "claude-3",
+   "scope": "paper risk control (called by both bots)",
+   "status": "PRODUCTION READY FOR AUTHORIZED SCOPE",
+   "why": "all release requirements met for scope: paper risk control (called by both bots)",
+   "tests": {
+    "tests/test_cro_gate.py": {
+     "ran": 19,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    },
+    "tests/test_fb46.py": {
+     "ran": 22,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": null,
+   "health": {
+    "component": "Kill switches (CRO, day-trader halt, owner off switch)",
+    "status": "HEALTHY",
+    "detail": "all clear: no stop is active",
+    "evidence": "tools/fb46/cro.py kill_status"
+   },
+   "outputs": {},
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_cro_gate.py: 19 ran, 0 failed, 0 errors; tests/test_fb46.py: 22 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46 functional check: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_cro_gate.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RISK REVIEWER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "FB46 check HEALTHY"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/fb46/cro.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "coordination M-0038 / M-0043: owner approved wiring the gate into both bots (5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "fb46.health",
+   "name": "Daily health check and job registry (FB46)",
+   "kind": "integration",
+   "owner": "claude-3",
+   "scope": "monitoring",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: monitoring",
+   "tests": {
+    "tests/test_fb46.py": {
+     "ran": 22,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "fb46_health.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-05T15:17 workflow_dispatch success",
+    "next_run_utc": "2026-12-05 22:13"
+   },
+   "health": null,
+   "outputs": {
+    "state/fb46/daily_health.json": "2026-12-05T15:18:09+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_fb46.py: 22 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_fb46.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RISK REVIEWER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job fb46_health.yml: HEALTHY (2026-12-05T15:17 workflow_dispatch success); outputs newest 0.03 days old; written by a workflow run (state/fb46/daily_health.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/fb46/health.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "coordination M-0043: owner approved the daily health schedule (5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "evolution",
+   "name": "Survival ecosystem (evolution engine)",
+   "kind": "engine",
+   "owner": "claude-1",
+   "scope": "research",
+   "status": "INTEGRATION TESTED",
+   "why": "unmet: required approval recorded",
+   "tests": {
+    "tests/test_evolution.py": {
+     "ran": 13,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "evolution_data.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-02T16:47 workflow_dispatch success",
+    "next_run_utc": "2027-01-02 06:17"
+   },
+   "health": null,
+   "outputs": {
+    "state/evolution.json": "2026-12-03T12:29:37+01:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_evolution.py: 13 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_evolution.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job evolution_data.yml: HEALTHY (2026-12-02T16:47 workflow_dispatch success); outputs newest 2.19 days old; written by a workflow run (state/evolution.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "PLAYBOOK.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "FAIL",
+     "detail": "no approval record found"
+    }
+   ]
+  },
+  {
+   "id": "daytrade.kernels",
+   "name": "Day-trading research kernels",
+   "kind": "engine",
+   "owner": "claude-1",
+   "scope": "research",
+   "status": "INTEGRATION TESTED",
+   "why": "unmet: failure modes documented; required approval recorded",
+   "tests": {
+    "tests/test_daytrade_kernels.py": {
+     "ran": 8,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "daytrade_kernels.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-03T10:22 workflow_dispatch success",
+    "next_run_utc": "2026-12-06 23:40"
+   },
+   "health": null,
+   "outputs": {
+    "state/daytrade_kernels.json": "2026-12-03T11:12:57+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_daytrade_kernels.py: 8 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_daytrade_kernels.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job daytrade_kernels.yml: HEALTHY (2026-12-03T10:22 workflow_dispatch success); outputs newest 2.2 days old; written by a workflow run (state/daytrade_kernels.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "FAIL",
+     "detail": "none declared"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "FAIL",
+     "detail": "no approval record found"
+    }
+   ]
+  },
+  {
+   "id": "reality",
+   "name": "PROJECT REALITY core (FB55-62, in progress by claude-1)",
+   "kind": "engine",
+   "owner": "claude-1",
+   "scope": "research",
+   "status": "PROPOSED",
+   "why": "declared, code not on main",
+   "tests": {},
+   "job": null,
+   "health": null,
+   "outputs": {},
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "FAIL",
+     "detail": "code missing"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "FAIL",
+     "detail": "no tests declared"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "FAIL",
+     "detail": "no independent numerical check declared"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "no integration evidence"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "FAIL",
+     "detail": "none declared"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "FAIL",
+     "detail": "no approval record found"
+    }
+   ]
+  },
+  {
+   "id": "data.prices",
+   "name": "Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv)",
+   "kind": "dataset",
+   "owner": "claude-1",
+   "scope": "research data",
+   "status": "DEGRADED",
+   "why": "30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fun); stale: ^DJI, ^GSPC",
+   "tests": {},
+   "job": {
+    "file": "daily.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-04T19:39 schedule success",
+    "next_run_utc": "2026-12-07 15:05"
+   },
+   "health": {
+    "component": "Market data (price files)",
+    "status": "DEGRADED",
+    "detail": "30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fun); stale: ^DJI, ^GSPC, ^IXIC",
+    "evidence": "tools/fb46/dataq.py"
+   },
+   "outputs": {
+    "data/history.csv": "2026-12-04T16:06:23+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "ingestion code present"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass (data-quality checks)",
+     "result": "FAIL",
+     "detail": "FB46 data check: DEGRADED: 30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution "
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46: DEGRADED"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tools/fb46/dataq.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job daily.yml: HEALTHY (2026-12-04T19:39 schedule success); FB46 check DEGRADED; outputs newest 1.0 days old; written by a workflow run (data/history.csv)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "a dataset: quality and freshness instead"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/fb46/dataq.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history; price files are versioned in the repo"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "N/A",
+     "detail": "no separate approval needed for a research dataset"
+    }
+   ]
+  },
+  {
+   "id": "data.macro",
+   "name": "FRED macro series (state/macro.json)",
+   "kind": "dataset",
+   "owner": "claude-1",
+   "scope": "research data",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: research data",
+   "tests": {},
+   "job": {
+    "file": "macro.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-12-04T23:33 schedule success",
+    "next_run_utc": "2026-12-07 22:37"
+   },
+   "health": {
+    "component": "Macro data (FRED)",
+    "status": "HEALTHY",
+    "detail": "generated 2026-12-04T23:34 (0.7 days ago), errors none",
+    "evidence": "state/macro.json"
+   },
+   "outputs": {
+    "state/macro.json": "2026-12-04T23:34:01+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "ingestion code present"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass (data-quality checks)",
+     "result": "PASS",
+     "detail": "FB46 data check: HEALTHY: generated 2026-12-04T23:34 (0.7 days ago), errors none"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tools/fb46/dataq.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job macro.yml: HEALTHY (2026-12-04T23:33 schedule success); FB46 check HEALTHY; outputs newest 0.69 days old; written by a workflow run (state/macro.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "a dataset: quality and freshness instead"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/macro.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history; price files are versioned in the repo"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "N/A",
+     "detail": "no separate approval needed for a research dataset"
+    }
+   ]
+  },
+  {
+   "id": "data.sec",
+   "name": "SEC fundamentals warehouse (sec-data branch)",
+   "kind": "dataset",
+   "owner": "claude-1",
+   "scope": "research data",
+   "status": "DEGRADED",
+   "why": "8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-data branch holds restated values (F-004) ",
+   "tests": {},
+   "job": {
+    "file": "sec_data.yml",
+    "status": "HEALTHY",
+    "last_run": "2026-11-17T23:04 workflow_dispatch success",
+    "next_run_utc": "manual / on push"
+   },
+   "health": {
+    "component": "SEC data",
+    "status": "DEGRADED",
+    "detail": "8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-data branch holds restated values (F-004) and must not feed backtests",
+    "evidence": "state/news/status.json; F-004"
+   },
+   "outputs": {},
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "ingestion code present"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass (data-quality checks)",
+     "result": "FAIL",
+     "detail": "FB46 data check: DEGRADED: 8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-da"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46: DEGRADED"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "FAIL",
+     "detail": "none"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "workflows clean, secrets clean (package not write-scanned)"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job sec_data.yml: HEALTHY (2026-11-17T23:04 workflow_dispatch success); FB46 check DEGRADED"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "a dataset: quality and freshness instead"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "tools/fb46/health.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history; price files are versioned in the repo"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "N/A",
+     "detail": "no separate approval needed for a research dataset"
+    }
+   ]
+  },
+  {
+   "id": "data.alpaca",
+   "name": "Alpaca market data and paper broker (GitHub secrets)",
+   "kind": "dataset",
+   "owner": "claude-1",
+   "scope": "paper trading + research data",
+   "status": "ACTIVE",
+   "why": "all release requirements met for scope: paper trading + research data",
+   "tests": {},
+   "job": {
+    "file": "technical.yml",
+    "status": "UNKNOWN",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "2026-12-07 21:10"
+   },
+   "health": {
+    "component": "Paper-trading infrastructure",
+    "status": "HEALTHY",
+    "detail": "Alpaca data reachable from GitHub (2026-12-04); both bots on no-trade / cash policy",
+    "evidence": "news probe"
+   },
+   "outputs": {
+    "state/technical/latest.json": "2026-12-05T15:00:02+00:00"
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "ingestion code present"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass (data-quality checks)",
+     "result": "PASS",
+     "detail": "FB46 data check: HEALTHY: Alpaca data reachable from GitHub (2026-12-04); both bots on no-trade / cash policy"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "PASS",
+     "detail": "FB46: HEALTHY"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_opportunity.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "PASS",
+     "detail": "job technical.yml: UNKNOWN (no run in the last 100 on main); FB46 check HEALTHY; outputs newest 0.04 days old; written by a workflow run (state/technical/latest.json)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "a dataset: quality and freshness instead"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "bot/opportunity/marketdata.py"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history; price files are versioned in the repo"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "N/A",
+     "detail": "no separate approval needed for a research dataset"
+    }
+   ]
+  },
+  {
+   "id": "titan.readiness",
+   "name": "Production readiness registry and release gate (54)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.security",
+   "name": "Security and permission control (51)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.perf",
+   "name": "Independent performance verification (52)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.adversarial",
+   "name": "Adversarial research review (47)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.network",
+   "name": "Economic relationship network (48)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.regime",
+   "name": "Market regime analyst (50)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.lab",
+   "name": "Experiment laboratory (49)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.allocation",
+   "name": "Capital allocation analyst (53)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  },
+  {
+   "id": "titan.workflow",
+   "name": "End-to-end research workflow (Phase 9)",
+   "kind": "agent",
+   "owner": "claude-2",
+   "scope": "research (no orders)",
+   "status": "UNIT TESTED",
+   "why": "unmet: relevant integrations tested",
+   "tests": {
+    "tests/test_titan.py": {
+     "ran": 31,
+     "failures": 0,
+     "errors": 0,
+     "skipped": 0,
+     "ok": true
+    }
+   },
+   "job": {
+    "file": "titan.yml",
+    "status": "NOT CONFIGURED",
+    "last_run": "no run in the last 100 on main",
+    "next_run_utc": "manual / on push"
+   },
+   "health": null,
+   "outputs": {
+    "state/titan/readiness.json": null
+   },
+   "requirements": [
+    {
+     "n": 1,
+     "requirement": "code quality checks pass",
+     "result": "PASS",
+     "detail": "code present and compiles"
+    },
+    {
+     "n": 2,
+     "requirement": "independent tests pass",
+     "result": "PASS",
+     "detail": "tests/test_titan.py: 31 ran, 0 failed, 0 errors"
+    },
+    {
+     "n": 3,
+     "requirement": "required data sources available",
+     "result": "N/A",
+     "detail": "no functional check declared"
+    },
+    {
+     "n": 4,
+     "requirement": "numerical outputs verified",
+     "result": "PASS",
+     "detail": "evidence: tests/test_titan.py"
+    },
+    {
+     "n": 5,
+     "requirement": "security permissions checked",
+     "result": "PASS",
+     "detail": "role RESEARCH WRITER; write scan clean; workflows clean; secrets clean"
+    },
+    {
+     "n": 6,
+     "requirement": "relevant integrations tested",
+     "result": "FAIL",
+     "detail": "job titan.yml: NOT CONFIGURED (no run in the last 100 on main)"
+    },
+    {
+     "n": 7,
+     "requirement": "performance measured",
+     "result": "N/A",
+     "detail": "not a forecasting or trading component"
+    },
+    {
+     "n": 8,
+     "requirement": "failure modes documented",
+     "result": "PASS",
+     "detail": "Company/00 - PROJECT TITAN Command Center.md"
+    },
+    {
+     "n": 9,
+     "requirement": "rollback possible",
+     "result": "PASS",
+     "detail": "git history on main (every change is a commit); append-only journals are never rewritten"
+    },
+    {
+     "n": 10,
+     "requirement": "required approval recorded",
+     "result": "PASS",
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026)"
+    }
+   ]
+  }
+ ],
+ "strategies": [
+  {
+   "id": "orb-pair@v1",
+   "bot": "day-trader",
+   "role": "shadow trial (no orders)",
+   "lab_verdict": "NOT VALIDATED: overfitting / out-of-sample gate failed",
+   "historically_validated": false,
+   "paper": "shadow trial (decisions journaled, no orders)",
+   "gates_passed": 9,
+   "independent_risk_review": "SELF-CERTIFIED RISK",
+   "active_on_paper": false,
+   "status": "INTEGRATION TESTED",
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+  },
+  {
+   "id": "skill-pack@v1",
+   "bot": "day-trader",
+   "role": "shadow trial (no orders)",
+   "lab_verdict": "NOT VALIDATED: overfitting / out-of-sample gate failed",
+   "historically_validated": false,
+   "paper": "shadow trial (decisions journaled, no orders)",
+   "gates_passed": 9,
+   "independent_risk_review": "SELF-CERTIFIED RISK",
+   "active_on_paper": false,
+   "status": "INTEGRATION TESTED",
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+  },
+  {
+   "id": "core@v1",
+   "bot": "long-term",
+   "role": "shadow trial (no orders)",
+   "lab_verdict": "NOT VALIDATED: overfitting / out-of-sample gate failed",
+   "historically_validated": false,
+   "paper": "shadow trial (decisions journaled, no orders)",
+   "gates_passed": 8,
+   "independent_risk_review": "SELF-CERTIFIED RISK",
+   "active_on_paper": false,
+   "status": "INTEGRATION TESTED",
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+  },
+  {
+   "id": "orb@v0",
+   "bot": "?",
+   "role": "retired",
+   "lab_verdict": "NOT VALIDATED: overfitting / out-of-sample gate failed",
+   "historically_validated": false,
+   "paper": "retired",
+   "gates_passed": 9,
+   "independent_risk_review": "SELF-CERTIFIED RISK",
+   "active_on_paper": false,
+   "status": "RETIRED",
+   "why": "NOT VALIDATED: overfitting / out-of-sample gate failed; not active on paper"
+  },
+  {
+   "id": "trend_pullback@1 (FB41)",
+   "bot": "none (research rule)",
+   "role": "ledger H-043: testing",
+   "lab_verdict": "pre-registered replay: see ledger",
+   "historically_validated": false,
+   "paper": "not traded",
+   "gates_passed": null,
+   "independent_risk_review": "—",
+   "active_on_paper": false,
+   "status": "UNIT TESTED",
+   "why": "pre-registered replay: see ledger; not active on paper"
+  },
+  {
+   "id": "compression_breakout@1 (FB41)",
+   "bot": "none (research rule)",
+   "role": "ledger H-044: dead",
+   "lab_verdict": "pre-registered replay: NOT supported",
+   "historically_validated": false,
+   "paper": "not traded",
+   "gates_passed": null,
+   "independent_risk_review": "—",
+   "active_on_paper": false,
+   "status": "RETIRED",
+   "why": "pre-registered replay: NOT supported; not active on paper"
+  },
+  {
+   "id": "oversold_uptrend@1 (FB41)",
+   "bot": "none (research rule)",
+   "role": "ledger H-045: testing",
+   "lab_verdict": "pre-registered replay: see ledger",
+   "historically_validated": false,
+   "paper": "not traded",
+   "gates_passed": null,
+   "independent_risk_review": "—",
+   "active_on_paper": false,
+   "status": "UNIT TESTED",
+   "why": "pre-registered replay: see ledger; not active on paper"
+  },
+  {
+   "id": "ta-signal@1 (FB45)",
+   "bot": "none (research rule)",
+   "role": "ledger H-046: dead",
+   "lab_verdict": "pre-registered replay: NOT supported",
+   "historically_validated": false,
+   "paper": "not traded",
+   "gates_passed": null,
+   "independent_risk_review": "—",
+   "active_on_paper": false,
+   "status": "RETIRED",
+   "why": "pre-registered replay: NOT supported; not active on paper"
+  }
+ ],
+ "counts": {
+  "INTEGRATION TESTED": 4,
+  "PRODUCTION READY FOR AUTHORIZED SCOPE": 4,
+  "ACTIVE": 7,
+  "IMPLEMENTED BUT UNTESTED": 1,
+  "UNIT TESTED": 10,
+  "PROPOSED": 1,
+  "DEGRADED": 2
+ },
+ "jobs_checked": "2026-12-05T16:01:05+00:00",
+ "actions_minutes_7d": 1380.4,
+ "health_error": null,
+ "ladder": [
+  "PROPOSED",
+  "IMPLEMENTED BUT UNTESTED",
+  "UNIT TESTED",
+  "INTEGRATION TESTED",
+  "HISTORICALLY VALIDATED",
+  "PAPER VALIDATED",
+  "PRODUCTION READY FOR AUTHORIZED SCOPE",
+  "ACTIVE",
+  "DEGRADED",
+  "BLOCKED",
+  "RETIRED"
+ ]
+}

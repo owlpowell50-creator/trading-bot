@@ -1,0 +1,204 @@
+{
+ "questions": [
+  {
+   "n": 1,
+   "question": "Which companies have improving fundamentals but elevated valuation risk?",
+   "answer": "Cannot be answered from the repo: valuation needs prices and share counts for every company on the same dates, and the SEC warehouse holds restated (not point-in-time) values (F-004). FB46's CIO reads first-filed 10-K values for one ticker at a time in GitHub.",
+   "status": "INSUFFICIENT EVIDENCE",
+   "tools": [
+    "tools/fb46/cio.py (one ticker)"
+   ],
+   "sources": [
+    "F-004",
+    "state/fb46/cio_decisions.jsonl"
+   ],
+   "uncertainty": "a correct answer here is a refusal",
+   "before_titan": "partly: FB46 CIO scores fundamentals for one ticker, no valuation model",
+   "hash": "a238a71858"
+  },
+  {
+   "n": 2,
+   "question": "How would a sharp increase in Treasury yields affect my portfolio?",
+   "answer": "The long-term paper account (PDBC, SGOV, VNQ) loses -4.6% in FB42's 2022-style rate scenario and -9.4% replaying Jan-Oct 2022; VNQ (real estate) carries most of it. Measured sector rate sensitivity that is stable in both halves: Consumer Staples (-). Current rates regime: stable.",
+   "status": "ANSWERED",
+   "tools": [
+    "tools/risk42 scenarios",
+    "tools/titan/network.py",
+    "tools/titan/regime.py"
+   ],
+   "sources": [
+    "state/alpaca_snapshot.json",
+    "data/history.csv",
+    "data/universe.csv"
+   ],
+   "uncertainty": "a scenario, not a forecast; covariances from 10 years",
+   "before_titan": "yes (FB42 scenarios), without the sector sensitivities",
+   "hash": "99b4977f82"
+  },
+  {
+   "n": 3,
+   "question": "Which financial sectors are most exposed to tightening credit conditions?",
+   "answer": "Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.436 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6058 / -0.3964 (t 3.27 / -1.88). Only stable links become graph edges.",
+   "status": "ANSWERED",
+   "tools": [
+    "tools/titan/network.py sensitivities"
+   ],
+   "sources": [
+    "data/universe.csv VWEHX, VFITX, sector funds"
+   ],
+   "uncertainty": "sector funds, not companies; association, not causation",
+   "before_titan": "no",
+   "hash": "83ab4c300b"
+  },
+  {
+   "n": 4,
+   "question": "Which trading strategies remain robust across multiple market regimes?",
+   "answer": "Positive average month in every regime with 20+ months (trend, volatility, rates, credit): CORE (bot engine), SPY (bot engine), 60/40 (bot engine), GEM (bot engine), long Treasuries (duration), high-yield bonds (liquidity / credit); not in every regime: none. TX-001 INCONCLUSIVE; TX-002 REJECT. A positive average is not an edge after costs and selection.",
+   "status": "ANSWERED WITH LIMITATIONS",
+   "tools": [
+    "tools/titan/regime.py sensitivity",
+    "tools/titan/lab.py"
+   ],
+   "sources": [
+    "bot.backtest (bots' engine)",
+    "state/titan/experiments.jsonl"
+   ],
+   "uncertainty": "backtests of strategies chosen on the same history",
+   "before_titan": "no",
+   "hash": "739f8787c3"
+  },
+  {
+   "n": 5,
+   "question": "How does a semiconductor demand shock propagate across related industries?",
+   "answer": "15 S&P 500 semiconductor companies directly; documented links to TSM (SUPPLIES_TO), Samsung Electronics (SUPPLIES_TO), SK Hynix (SUPPLIES_TO), FN (SUPPLIES_TO), AAPL (CUSTOMER_OF), AAPL (CUSTOMER_OF), ASML (SUPPLIES_TO), NVDA (COMPETES_WITH); two hops: ASML -> TSM -> NVDA; statistically co-moving sectors beyond the market: Information Technology (+0.40), Health Care (-0.15), Consumer Staples (-0.25)",
+   "status": "ANSWERED WITH LIMITATIONS",
+   "tools": [
+    "tools/titan/network.py trace"
+   ],
+   "sources": [
+    "sp500.json",
+    "SEC 10-Ks and dated reports"
+   ],
+   "uncertainty": "links show exposure, not causation; materiality known for 3 links only",
+   "before_titan": "no",
+   "hash": "a8c5891aa7"
+  },
+  {
+   "n": 6,
+   "question": "Which investment thesis has the weakest supporting evidence?",
+   "answer": "H-043 REJECTED (3 high-severity points: the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis); H-006 CONTESTED (2 high-severity points: chosen from 57 variants: the best of many tries is expected to look better than it is; the); H-025 CONTESTED (2 high-severity points: chosen from 321 variants: the best of many tries is expected to look better than it is)",
+   "status": "ANSWERED",
+   "tools": [
+    "tools/titan/adversarial.py"
+   ],
+   "sources": [
+    "state/hypotheses.json",
+    "FB46 lab",
+    "state/titan/reviews.jsonl"
+   ],
+   "uncertainty": "ranked by recorded contradictions",
+   "before_titan": "no",
+   "hash": "1823f9da49"
+  },
+  {
+   "n": 7,
+   "question": "Which trading bots have demonstrated genuine out-of-sample improvement?",
+   "answer": "None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospective paper results: long-term bot VERIFIED WITH LIMITATIONS (15 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck); day trader DISCREPANCY FOUND (21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate))",
+   "status": "INSUFFICIENT EVIDENCE",
+   "tools": [
+    "tools/titan/perf.py"
+   ],
+   "sources": [
+    "state/alpaca_snapshot.json",
+    "state/daytrade_live.json",
+    "state/learn/strategies.jsonl"
+   ],
+   "uncertainty": "a few weeks of paper trading",
+   "before_titan": "partly: the scoreboard reports results but does not reproduce them",
+   "hash": "fd80a06b3b"
+  },
+  {
+   "n": 8,
+   "question": "Which portfolio allocation is more resilient under the specified stress scenario?",
+   "answer": "Under FB42 scenario A (S&P 500 -20% with crisis correlations): C. Defensive (minimum variance) loses -1.9% vs the current -8.8%; turnover 51%, cost $94; the CRO gate rejects the implied orders under the cash policy.",
+   "status": "ANSWERED",
+   "tools": [
+    "tools/risk42 rebalance",
+    "tools/titan/allocation.py"
+   ],
+   "sources": [
+    "state/alpaca_snapshot.json",
+    "data/*.csv"
+   ],
+   "uncertainty": "one scenario; history may not repeat",
+   "before_titan": "yes (FB42 candidates A-E), without the risk review and assumption sets",
+   "hash": "5dfaba6c5a"
+  },
+  {
+   "n": 9,
+   "question": "Which of my Financial Brain agents are not actually operational?",
+   "answer": "Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); PROJECT REALITY core (FB55-62, in progress by claude-1): PROPOSED (declared, code not on main); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (30 series OK, 26 to investigate, 1 failing; failing: PDBC (2026-12-03:); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
+   "status": "ANSWERED",
+   "tools": [
+    "tools/titan/inventory.py"
+   ],
+   "sources": [
+    "tests run now",
+    "FB46 job registry",
+    "git history"
+   ],
+   "uncertainty": "statuses computed now; a workflow can fail tomorrow",
+   "before_titan": "partly: FB46 health checks components, no status ladder",
+   "hash": "d1aa35fafb"
+  },
+  {
+   "n": 10,
+   "question": "Which research conclusions are based on stale or contradictory evidence?",
+   "answer": "Contradicted by another record: H-006: Live rule: SPY+QQQ confirmed breakout, 2, H-007: Skill-pack time machine (third-party bre, H-008: CORE: top 3 of 7 assets by 3/6/12-month . Stale outputs: Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv). Also: the day trader's fill-check summary predates the 5 Dec ledger correction (Titan performance audit).",
+   "status": "ANSWERED",
+   "tools": [
+    "tools/titan/adversarial.py",
+    "tools/titan/inventory.py",
+    "tools/titan/perf.py"
+   ],
+   "sources": [
+    "state/hypotheses.json",
+    "FB46 lab",
+    "state/daytrade_reconcile.json"
+   ],
+   "uncertainty": "only contradictions that are recorded somewhere can be found",
+   "before_titan": "no",
+   "hash": "2202b43cdd"
+  }
+ ],
+ "before_after": {
+  "questions_answerable_with_evidence": {
+   "before": "2 fully, 3 partly (of 10)",
+   "after": "8 answered, 2 correctly refused as INSUFFICIENT EVIDENCE"
+  },
+  "contradiction_detection": {
+   "before": "no tool compared a thesis with other agents' records",
+   "after": "10 of 10 live theses carry recorded contradictions; statuses {'CONTESTED': 5, 'SUPPORTED WITH LIMITATIONS': 3, 'REJECTED': 2}"
+  },
+  "calculation_correctness (performance)": {
+   "before": "the scoreboard reports the bots' figures without reproducing them",
+   "after": "91 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
+  },
+  "security": {
+   "before": "check_done scans secrets and the paper/live settings",
+   "after": "policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0"
+  },
+  "release reliability": {
+   "before": "no release gate",
+   "after": "a deliberately failing integration test blocked promotion: True"
+  },
+  "operational readiness": {
+   "before": "FB46 health words per component",
+   "after": "a status ladder with ten evidence-backed requirements per component"
+  },
+  "not measured": [
+   "research accuracy over time (needs outcomes that have not happened yet)",
+   "trading performance (no strategy is active; no claim of improvement is made)"
+  ]
+ }
+}

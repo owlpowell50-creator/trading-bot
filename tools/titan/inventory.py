@@ -45,7 +45,7 @@ C = [
          evidence={"numerical": "tests/test_bot.py", "failure_modes": "PLAYBOOK.md", "approval": "02 - Risk Limits.md"}),
     dict(id="fb39.learning", name="Learning journal (FB39)", kind="engine", owner="claude-1", scope="research records",
          code=["bot/learn"], tests=["tests/test_learn.py"], workflow="daily.yml", outputs=["state/learn/journal.jsonl"], cadence_days=4,
-         health="Learning journal integrity (39.0)", evidence={"failure_modes": "PLAYBOOK.md", "approval": "Company/_registry/expansion_checkpoint_39.json"}),
+         health="Learning journal integrity (39.0)", evidence={"numerical": "tests/test_learn.py", "failure_modes": "PLAYBOOK.md", "approval": "Company/_registry/expansion_checkpoint_39.json"}),
     dict(id="fb40.competition", name="Strategy competition protocol (FB40)", kind="engine", owner="claude-1", scope="research",
          code=["tools/fb40_daytrade.py", "tools/fb40_longterm.py"], tests=[], workflow=None, outputs=["state/fb40_daytrade.json"], cadence_days=None,
          health="Strategy testing (FB40 protocol)", evidence={"performance": "state/fb40_daytrade.json", "approval": "Company/_registry/expansion_checkpoint_40.json"}),
@@ -77,10 +77,10 @@ C = [
          code=["tools/fb46/health.py", "tools/fb46/daily.py"], tests=["tests/test_fb46.py"], workflow="fb46_health.yml", outputs=["state/fb46/daily_health.json"],
          cadence_days=2, evidence={"numerical": "tests/test_fb46.py", "failure_modes": "tools/fb46/health.py"}),
     dict(id="evolution", name="Survival ecosystem (evolution engine)", kind="engine", owner="claude-1", scope="research",
-         code=["evolution"], tests=["tests/test_evolution.py"], workflow="evolution_data.yml", outputs=["state/evolution.json"], cadence_days=None, evidence={"failure_modes": "PLAYBOOK.md"}),
+         code=["evolution"], tests=["tests/test_evolution.py"], workflow="evolution_data.yml", outputs=["state/evolution.json"], cadence_days=None, evidence={"numerical": "tests/test_evolution.py", "failure_modes": "PLAYBOOK.md"}),
     dict(id="daytrade.kernels", name="Day-trading research kernels", kind="engine", owner="claude-1", scope="research",
          code=["tools/daytrade_kernels.py"], tests=["tests/test_daytrade_kernels.py"], workflow="daytrade_kernels.yml", outputs=["state/daytrade_kernels.json"],
-         cadence_days=None, evidence={}),
+         cadence_days=None, evidence={"numerical": "tests/test_daytrade_kernels.py"}),
     dict(id="reality", name="PROJECT REALITY core (FB55-62, in progress by claude-1)", kind="engine", owner="claude-1", scope="research",
          code=["bot/reality"], tests=["tests/test_reality.py"], workflow=None, outputs=[], cadence_days=None, evidence={}),
     # datasets
@@ -128,7 +128,9 @@ TITAN = [
 
 def titan_components():
     return [dict(id=i, name=n, kind="agent", owner="claude-2", scope="research (no orders)", code=code, tests=["tests/test_titan.py"], workflow="titan.yml",
-                 outputs=[], cadence_days=None, evidence={"approval": "owner's PROJECT TITAN request (chat, 5 Dec 2026)", "failure_modes": "Company/00 - PROJECT TITAN Command Center.md"})
+                 outputs=["state/titan/readiness.json"], cadence_days=None,
+                 evidence={"numerical": "tests/test_titan.py", "approval": "owner's PROJECT TITAN request (chat, 5 Dec 2026)",
+                           "failure_modes": "Company/00 - PROJECT TITAN Command Center.md"})
             for i, n, code in TITAN]
 
 
