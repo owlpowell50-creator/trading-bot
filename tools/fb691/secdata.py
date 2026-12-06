@@ -179,7 +179,8 @@ def per_filer(c: str, rl: dict, ident: dict, cuts: dict) -> tuple:
            "v1": full["v1"], "p1": full["p1"], "v1_class": full["v1_class"],
            "v2": facts_v2, "p2": full["p2"], "class_counts": full["class_counts"],
            "stale": full["stale"], "v21": facts_v2 if n_periods else full.get("v21"), "p21": full.get("p21"),
-           "share_flags": full.get("share_flags"), "zero_shadows": full.get("zero_shadows"), "periods": n_periods}
+           "share_flags": full.get("share_flags"), "share_stats": full.get("share_stats"), "zero_shadows": full.get("zero_shadows"),
+           "periods": n_periods}
     tr = {}
     for m, cut in cuts.items():                   # the same filer AS KNOWN at each truncation cutoff
         d = FX.derive(rl, at=cut, verified="auto", share_check=True)

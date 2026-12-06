@@ -159,11 +159,9 @@ def quality(filers: dict, D: dict, res: dict) -> dict:
     shares = Counter()
     top = []
     for c, f in filers.items():
-        fl = f.get("share_flags") or []
-        d = [x for x in fl if x[5].startswith("dropped")]
-        shares["counts checked"] += len(fl)
-        shares["dropped (inconsistent with the diluted average)"] += len(d)
-        shares["unverified (no average to compare)"] += sum(1 for x in fl if x[5].startswith("unverified"))
+        for k, v in (f.get("share_stats") or {}).items():
+            shares[k] += v
+        d = [x for x in f.get("share_flags") or [] if x[5].startswith("dropped")]
         if d:
             top.append({"cik": int(c), "company": f.get("entity"), "dropped": len(d), "example": d[-1][:5]})
     sec = Counter(sector_of(f["ident"].get("sic")) for f in filers.values())
@@ -187,8 +185,10 @@ def quality(filers: dict, D: dict, res: dict) -> dict:
                              "counts": dict(rev),
                              "zero_shadow_cases": sorted([{"cik": int(c), "company": f.get("entity"), "cases": f.get("zero_shadows")}
                                                           for c, f in filers.items() if f.get("zero_shadows")], key=lambda x: x["cik"])[:60]},
-        "C_share_counts": {"rule": "a cover or balance-sheet count below half or above twice the latest diluted weighted average "
-                                   "(filed no later) is not used; no count is estimated", "counts": dict(shares),
+        "C_share_counts": {"rule": "a cover or balance-sheet count below half the latest diluted weighted average (filed no later) "
+                                   "is not used (one class of several); a ~1,000x gap is a scale mismatch, kept and left to FB40's "
+                                   "turnover guard; a count above twice the average is kept and labelled; no count is estimated",
+                           "counts": dict(shares),
                            "most_dropped": sorted(top, key=lambda x: -x["dropped"])[:40]},
         "D_sectors": {"filers_by_sector": dict(sec), "with_gross_profit_or_cost_of_revenue": dict(gp),
                       "meaning": "gross profitability and accruals are not defined the same way for banks, insurers and REITs: "

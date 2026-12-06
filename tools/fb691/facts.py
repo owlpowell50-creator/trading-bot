@@ -240,8 +240,9 @@ def derive(rl: dict, at: str = None, verified: dict = None, share_check: bool = 
         if frm == "0000":
             out["zero_shadows"] = zs
         if share_check:
-            lists, fl = check_shares(lists, prov)
-            flags = flags or fl
+            lists, fl, st = check_shares(lists, prov)
+            if frm == "0000":
+                flags, out["share_stats"] = fl, st
         per.append([frm, lists])
         if frm == "0000":
             out["p21"] = prov
@@ -360,30 +361,43 @@ def unshadow_zero(rl: dict, lists: dict, prov: dict, vis, cls) -> tuple:
 
 def check_shares(lists: dict, prov: dict) -> tuple:
     """Cover and balance-sheet share counts checked against the diluted weighted average of the latest period that ended
-    up to 200 days before: a count below half or above twice it is not used (often one class of several); a count with
-    no average to compare stays, labelled unverified. Nothing is estimated: only reported counts are kept or dropped."""
+    up to 200 days before and was filed no later. A count below half the average is not used: the multi-class symptom
+    (one class of several). A gap of about 1,000x either way is a scale mismatch (one of the two tagged in thousands):
+    kept, labelled, and left to FB40's own turnover guard. A count above twice the average (issuance, or a mis-scaled
+    average) is kept and labelled. A count with no average to compare is kept, unverified. Nothing is estimated."""
     wad = sorted(lists.get("shares_wad") or [])
     out = {k: [list(x) for x in v] for k, v in lists.items()}
-    flags = []
+    flags, stats = [], {"consistent": 0, "dropped: below half the diluted average": 0, "kept: 1,000x scale mismatch": 0,
+                        "kept: above twice the diluted average": 0, "kept: no average to compare": 0}
     for label in ("shares_dei", "shares_cs"):
         keep = []
         for end, val, filed in lists.get(label) or []:
             ref = [w for w in wad if -10 <= _d(w[0], end) <= 200 and w[2] <= filed]   # period ended <=200 days before
             if not ref:
                 keep.append([end, val, filed])
-                flags.append([label, end, val, None, None, "unverified: no diluted average to compare"])
+                stats["kept: no average to compare"] += 1
                 continue
             w = max(ref, key=lambda x: x[0])
             ratio = val / w[1] if w[1] else None
-            if ratio is not None and not SHARE_LOW <= ratio <= SHARE_HIGH:
-                flags.append([label, end, val, w[1], round(ratio, 3), "dropped: inconsistent with the diluted average"])
-            else:
+            if ratio is None or SHARE_LOW <= ratio <= SHARE_HIGH:
                 keep.append([end, val, filed])
+                stats["consistent"] += 1
+            elif 0.0005 <= ratio <= 0.002 or 500 <= ratio <= 2000:
+                keep.append([end, val, filed])
+                stats["kept: 1,000x scale mismatch"] += 1
+                flags.append([label, end, val, w[1], round(ratio, 4), "kept: 1,000x scale mismatch"])
+            elif ratio > SHARE_HIGH:
+                keep.append([end, val, filed])
+                stats["kept: above twice the diluted average"] += 1
+                flags.append([label, end, val, w[1], round(ratio, 4), "kept: above twice the diluted average"])
+            else:
+                stats["dropped: below half the diluted average"] += 1
+                flags.append([label, end, val, w[1], round(ratio, 4), "dropped: below half the diluted average (one class of several?)"])
         if keep:
             out[label] = keep
         else:
             out.pop(label, None)
-    return out, flags
+    return out, flags, stats
 
 
 def _d(a: str, b: str) -> int:

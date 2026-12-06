@@ -310,6 +310,11 @@ class TestBuild(unittest.TestCase):
         self.assertTrue(dropped)
         self.assertTrue(all(abs(x[4] - 0.25) < 1e-9 for x in dropped))
         self.assertNotIn("shares_dei", f["v21"])                                          # no invented total
+        from tools.fb691 import facts as FX
+        wad = [["2019-12-31", 9308.0, "2020-02-20"]]                                      # an average tagged in thousands
+        out, flags, st = FX.check_shares({"shares_dei": [["2020-02-01", 9390730.0, "2020-02-20"]], "shares_wad": wad}, {})
+        self.assertEqual(out["shares_dei"], [["2020-02-01", 9390730.0, "2020-02-20"]])     # Data I/O 2025: kept
+        self.assertEqual(st["kept: 1,000x scale mismatch"], 1)
 
 
 class TestTrust(unittest.TestCase):
