@@ -1,7 +1,7 @@
 {
  "project": "Financial Brain 68.0 PROJECT ATLAS",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-06T15:19:01+00:00",
+ "updated": "2026-12-06T15:23:53+00:00",
  "baseline": {
   "recorded_at": "2026-12-06T14:22:59+00:00",
   "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
@@ -138,7 +138,7 @@
  },
  "head": {
   "branch": "claude-2/fb68",
-  "commit": "c61cd5bc2b0ded9b7e837db43ce8d0acf3a41ca0"
+  "commit": "e0d09e8d3f7ed5db7965ccd2cad9cf78fe369ce5"
  },
  "existing_operational_tools": [
   "tools/fb64 (challenge, report, improve)",
@@ -326,7 +326,23 @@
   }
  },
  "source_provenance": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
- "independent_tests": null,
+ "independent_tests": {
+  "recorded_at": "2026-12-06T15:27Z",
+  "summary": "657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings",
+  "before": {
+   "ran": 636
+  },
+  "after": {
+   "ran": 657,
+   "fb68": 21,
+   "bare_py311": 607
+  },
+  "check_done_all": {
+   "passed": 112,
+   "failed": 0,
+   "warnings": 0
+  }
+ },
  "graph_health": {
   "repo_now": {
    "notes": 837,
@@ -340,7 +356,71 @@
    "broken": 0,
    "distinct_targets": 225
   },
-  "vault_after": null
+  "vault_after": {
+   "measured_at": "2026-12-06T15:21Z",
+   "where": "the owner's vault on the Mac, through the desktop app; simulations copy the vault outside it and add the files the vault-galaxy mirror would write (its MIRROR_RX read from the plugin), then run tools/fb68/vaultscan.py with the vault's graph.json",
+   "source_branch": "claude-2/fb68 (shallow clone in the desktop VM)",
+   "graph_json_sha256": "ff30ad5ba9c7e4e45c5a6a5aec1c9ef8bf8bc4ec978d85d0646d3501090145e1",
+   "colour_groups_sha256_of_groups": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
+   "colour_groups_unchanged": true,
+   "note": "Merging FB68 before Research/ is mirrored leaves 25 links from the Command Center and the Wiki lessons unresolved in the vault until BOT 3 adds Research/ to MIRROR_RX; with Research/ mirrored the vault has the same 170 broken links and 29 orphans as before (all pre-existing, none in FB68 notes)",
+   "rows": [
+    {
+     "label": "measured now (before the merge)",
+     "notes": 623,
+     "substantive_notes": 359,
+     "wikilinks": 3220,
+     "resolved_links": 3050,
+     "broken_links": 170,
+     "broken_targets": 56,
+     "orphan_count": 29,
+     "colour_groups": 136,
+     "colour_groups_matching_a_note": 12,
+     "notes_coloured": 287,
+     "domain_tagged": 0,
+     "sector_tagged": 0,
+     "domains": 0,
+     "sectors": 0,
+     "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+    },
+    {
+     "label": "simulated: FB68 merged, today's mirror rules",
+     "notes": 627,
+     "substantive_notes": 363,
+     "wikilinks": 3253,
+     "resolved_links": 3058,
+     "broken_links": 195,
+     "broken_targets": 78,
+     "orphan_count": 29,
+     "colour_groups": 136,
+     "colour_groups_matching_a_note": 13,
+     "notes_coloured": 288,
+     "domain_tagged": 1,
+     "sector_tagged": 0,
+     "domains": 1,
+     "sectors": 0,
+     "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+    },
+    {
+     "label": "simulated: FB68 merged and Research/ mirrored (needs M-0086)",
+     "notes": 830,
+     "substantive_notes": 565,
+     "wikilinks": 4827,
+     "resolved_links": 4657,
+     "broken_links": 170,
+     "broken_targets": 56,
+     "orphan_count": 29,
+     "colour_groups": 136,
+     "colour_groups_matching_a_note": 43,
+     "notes_coloured": 491,
+     "domain_tagged": 43,
+     "sector_tagged": 165,
+     "domains": 20,
+     "sectors": 11,
+     "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+    }
+   ]
+  }
  },
  "fb64_frozen_check": {
   "ok": true,
@@ -348,7 +428,62 @@
   "added": 0,
   "cohort_c_cases": []
  },
- "cross_bot_dependencies": null,
+ "cross_bot_dependencies": {
+  "checked_at": "2026-12-06T15:30Z",
+  "channel": "Company/_coordination/coord.py in the owner's vault (all three chats); messages are read by each chat at its next inbox check",
+  "completed": [
+   {
+    "item": "Shared data contracts (FB66) on the bots' real outputs",
+    "status": "PASS (check_done validation group, 6 Dec)"
+   },
+   {
+    "item": "FB68 tables vs BOT 3's fundamental tables (111 FB64/FB63.1 cases)",
+    "status": "108 agree, 2 differ with the reason found (HCA, FLS), 0 unexplained"
+   },
+   {
+    "item": "FB64 frozen records (2,009 files)",
+    "status": "unchanged; cohort C never read"
+   },
+   {
+    "item": "M-0088 to BOT 1: revenue concepts, CECL HTM concepts, share classes, price checks",
+    "status": "sent 6 Dec 15:29 UTC (FYI, no change to BOT 1 files)"
+   },
+   {
+    "item": "F-025 finding: five verdicts, two misfiring engine flags",
+    "status": "recorded"
+   },
+   {
+    "item": "T-025 FB68 task",
+    "status": "READY FOR INTEGRATION"
+   }
+  ],
+  "pending": [
+   {
+    "item": "M-0085: BOT 3 review of FB64 (sent 6 Dec 14:09 UTC)",
+    "status": "no reply yet"
+   },
+   {
+    "item": "M-0086 / M-0087 / I-014: Research/ in the vault-galaxy mirror (BOT 3)",
+    "status": "requested; 25 vault links unresolved until done"
+   },
+   {
+    "item": "cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding",
+    "status": "not merged into main (checked 6 Dec 15:30 UTC)"
+   },
+   {
+    "item": "Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts",
+    "status": "handed over in M-0087; nothing changed by BOT 2"
+   },
+   {
+    "item": "Licensing of 163 committed Yahoo price files (data/fb63, data/fb631)",
+    "status": "escalated to the owner; BOT 3 asked not to move or delete"
+   },
+   {
+    "item": "GDELT historical news (REQ-0003)",
+    "status": "waiting for the owner"
+   }
+  ]
+ },
  "remaining_blockers": [
   "Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX (M-0086)",
   "cio-631.1 (BOT 3) not merged: zero-revenue guard and stop rounding stay out of the engine",

@@ -1,0 +1,17 @@
+{
+ "recorded_at": "2026-12-06T15:27Z",
+ "summary": "657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings",
+ "before": {
+  "ran": 636
+ },
+ "after": {
+  "ran": 657,
+  "fb68": 21,
+  "bare_py311": 607
+ },
+ "check_done_all": {
+  "passed": 112,
+  "failed": 0,
+  "warnings": 0
+ }
+}
