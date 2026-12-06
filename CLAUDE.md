@@ -24,6 +24,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `bot/technical/` | Financial Brain 45.0 Technical Market Analyst: daily + weekly chart analysis, BUY / HOLD / SELL-REDUCE / NO TRADE with steps, signal records (`state/learn/technical_signals.jsonl`), pre-registered history replay; research only, never trades (PLAYBOOK section 16) |
 | `bot/reality/` | PROJECT REALITY (Financial Brain 55.0-62.0): point-in-time SEC records, security master and corporate actions, catalysts and expectations, execution simulator, the paper accounts' ledgers reconciled with the broker, decision replay, the owner's approval registry, evidence levels and readiness (PLAYBOOK section 17); read-only broker client, never trades |
 | `tools/titan/` | PROJECT TITAN (Financial Brain 47.0-54.0): adversarial review, economic network, experiment lab, market regimes, permissions, performance verification, allocation, production readiness; research only, never trades (PLAYBOOK section 18) |
+| `tools/fb66/`, `tools/fb67/` | Financial Brain 66.0-67.0 (BOT 2): shared data contracts between the three bots, point-in-time company research retrieval, the cross-bot integration test, an independent audit of BOT 3's cases, the Validation Command Center; shadow-forecast journal and readiness gate (starts nothing without the owner's grant) (PLAYBOOK section 19) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
@@ -41,7 +42,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 
 ```bash
 python run.py test                         # self-tests
-python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | technical | reality | titan | tests)
+python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | technical | reality | titan | validation | tests)
 python -m bot.learn run | verify | lessons | demo   # the learning journal (PLAYBOOK section 12)
 python -m bot.news run | retype | catalysts | brief | selftest   # market intelligence (PLAYBOOK section 15; network steps run in GitHub)
 python -m bot.strategy_config show         # which strategy each bot runs on paper (PLAYBOOK section 13)
@@ -50,6 +51,8 @@ python -m bot.technical status              # the technical analyst (runs in Git
 python -m bot.reality verify-accounting | review-portfolio | check-health | pending-research | audit-strategy NAME   # PLAYBOOK section 17
 python -m bot.reality approvals list | check   # the owner's approvals (a grant needs the owner's own words)
 python -m tools.titan readiness | review | lab | regime | verify   # PROJECT TITAN (PLAYBOOK section 18; full run in GitHub: Actions -> Titan)
+python -m tools.fb66 contracts | dossier COMPANY AS_OF | crossbot --save | dashboard   # FB66 (PLAYBOOK section 19)
+python -m tools.fb67 gate | evaluate | demo   # FB67 shadow testing readiness (PLAYBOOK section 19)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea

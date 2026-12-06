@@ -1,0 +1,115 @@
+{
+ "project": "Financial Brain 64.0-67.0 PROJECT VALIDATION",
+ "updated": "2026-12-06T12:59:40+00:00",
+ "written_by": "claude-2 (BOT 2)",
+ "roles": {
+  "BOT 1": "claude-1: data integrity, company identity, source financials, factor systems",
+  "BOT 2": "claude-2: research knowledge, retrieval, vault quality, integration support",
+  "BOT 3": "claude-3: historical decisions, testing, audits, research learning"
+ },
+ "status": {
+  "FB63.1 (input)": {
+   "cases": 32,
+   "decisions": {
+    "INSUFFICIENT EVIDENCE": 2,
+    "NO TRADE": 30
+   },
+   "approved_buys": 0,
+   "bot3_audit": {
+    "GOOD": 32
+   },
+   "bot2_independent_audit": {
+    "cases": 32,
+    "pass": 32,
+    "pass_with_warnings": 0,
+    "fail": 0,
+    "checks": {
+     "PASS": 192,
+     "FAIL": 0,
+     "WARN": 0,
+     "NOT APPLICABLE": 0
+    },
+    "failed_cases": []
+   }
+  },
+  "FB64": "NOT STARTED (BOT 3)",
+  "FB65": "NOT STARTED (BOT 3)",
+  "FB66": {
+   "contracts": {
+    "CI-1": "PASS",
+    "FS-1": "PASS",
+    "AT-1": "PASS",
+    "SI-1": "PASS",
+    "PB-1": "PASS",
+    "SIN-1": "PASS",
+    "RO-1": "PASS",
+    "AR-1": "PASS",
+    "RN-1": "PASS",
+    "CM-1": "PASS"
+   },
+   "retrieval_agreement_with_bot3": "32 of 32 cases",
+   "crossbot": "PASS WITH BLOCKERS",
+   "crossbot_blockers": [
+    "live cross-session run: the three chats share files, not processes; this test exercises the bots' code interfaces in one process (BOT 1's records and functions, BOT 3's engine and trade rule, FB46's risk officer) rather than a live hand-off between sessions"
+   ]
+  },
+  "FB67": {
+   "readiness": "BLOCKED",
+   "met": 9,
+   "total": 12,
+   "blockers": [
+    "1. Verified current market data: PARTIAL: FB46 data quality: {'OK': 30, 'WARN': 26, 'FAIL': 1}; failing: ['PDBC'] (PROJECT REALITY live status)",
+    "6. Persistent scheduling: .github/workflows/shadow_forecasts.yml does not exist: no scheduled shadow-forecast job (a chat session is not a scheduler; creating one needs the owner's authorization)",
+    "12. Explicit authorization: owner grant START_FORWARD_EXPERIMENT {'experiment': 'FB67 research shadow forecasts'}: none in state/reality/approvals.jsonl"
+   ],
+   "started": false
+  }
+ },
+ "artifacts": [
+  "tools/fb66/",
+  "tools/fb67/",
+  "tests/test_fb66.py",
+  "tests/test_fb67.py",
+  "state/fb66/contracts.json",
+  "state/fb66/crossbot.json",
+  "state/fb66/audit_fb631.json",
+  "state/fb66/research_memory.jsonl",
+  "state/fb67/readiness.json",
+  "state/fb67/demo/",
+  "Company/00 - Financial Brain Validation Command Center.md"
+ ],
+ "reproducibility": {
+  "code_commit_when_written": "601dd2a6ace13a3c58a9608d722b5e386a037c12",
+  "code_sha256": {
+   "tools/fb66/__init__.py": "df00d3e598149857c1530b1ce682982431c2c3724d451db988f71b1073a62e57",
+   "tools/fb66/__main__.py": "aafd68e14a477037baa16e6fdf901c43e1b3b58831f752051494e1ad683ce629",
+   "tools/fb66/audit631.py": "6269868ec158a585d6a1b3646ada4b5b08de6dff1b6dd084e8bb6bbfe08fa7f6",
+   "tools/fb66/contracts.py": "8dae8a01e5ac4fa2f6585789d52f1fb8ccad9b0eee47c2368e4525dcc0fdbba1",
+   "tools/fb66/crossbot.py": "ed9ec411123b83390ca29f5892d600aef0141b26e6c4d1ffd394915dc8794004",
+   "tools/fb66/dashboard.py": "edade544f9a4b82b3c6bffb033bf01a135305326e26e31d196dd2e1cd2d84fea",
+   "tools/fb66/research.py": "c0b7a9d0ab0a55f489f1bc66ede8633d10c259193ba1f67d879302a91a91e070",
+   "tools/fb67/__init__.py": "510437a4d419a28e10a2521f97253ee07fad75d410839adca4aaa60000b21169",
+   "tools/fb67/__main__.py": "3702d713e1294ad63a3281304c7b87c926c7a1ec1bf9defc5b6ad888a5f27efd",
+   "tools/fb67/evaluate.py": "22500b141c1e487dd6a03095d6eac83dd14ed479cc310e5be37d02d44ccab26d",
+   "tools/fb67/forecast.py": "82446c7c93b3b6478327239d6b18c059a6b43275e6cc25129bd3248dd48d1b24",
+   "tools/fb67/gate.py": "ebd96ebf46761590f31dbe179869729a3e87008af7e18d0f6115d50628d4d2d6"
+  },
+  "development_case": "data/fb63 (FB63-CASE-1, read only)",
+  "random_seeds": "none used by FB66/FB67"
+ },
+ "commands": {
+  "verify_prerequisites": "python -m tools.fb66 contracts",
+  "inspect_integration": "python -m tools.fb66 crossbot --save",
+  "audit_accounting": "python -c \"from tools.fb66 import audit631; print(audit631.run()['summary'])\"",
+  "reproduce_a_dossier": "python -m tools.fb66 dossier 200406 2022-03-31T20:30:00Z",
+  "check_prospective_readiness": "python -m tools.fb67 gate",
+  "tests": "python -m unittest tests.test_fb66 tests.test_fb67",
+  "run_historical_cohort": "BOT 3's FB64 command (not built yet)",
+  "review_strategy_performance": "BOT 3's FB64 report (not built yet)"
+ },
+ "not_done": [
+  "FB64 and FB65 (BOT 3's part): no cohort, frozen strategy or 100-case run exists yet",
+  "a live hand-off between the three sessions (they share files, not processes)",
+  "shadow forecasts: not started (no grant, no schedule, market data PARTIAL)"
+ ]
+}

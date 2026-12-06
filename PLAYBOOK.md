@@ -270,6 +270,19 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Valuation ranks profitable companies only ([[A loss has no price-earnings ratio, so it cannot rank as expensive]]); a question without data is answered INSUFFICIENT EVIDENCE, never estimated
 - [ ] A new schedule, a new data service or anything that would place an order needs the owner's written approval first
 
+## 19. Validation integration and shadow testing (Financial Brain 66.0-67.0, BOT 2, 6 Dec 2026)
+
+`tools/fb66` and `tools/fb67` ([[00 - Financial Brain Validation Command Center]]): the shared data contracts between the three bots, point-in-time company research retrieval, the cross-bot integration test on a development case, an independent audit of BOT 3's historical cases, and the shadow-forecast journal with its readiness gate. Research only. Commands: `python -m tools.fb66 contracts | dossier COMPANY AS_OF | crossbot --save | dashboard`, `python -m tools.fb67 gate | evaluate | demo`.
+
+- [ ] `auto: validation` tools/fb66 and tools/fb67 hold no order, kill-switch, off-switch or strategy-activation code and reach no network host
+- [ ] `auto: validation` Every shared contract passes on the bots' real outputs (`state/fb66/contracts.json`, checked within 7 days); a failed contract is reported to the producing bot, not adapted around silently
+- [ ] `auto: validation` The research memory and forecast journals are hash chains, intact; forecasts are never edited (resolutions and corrections are new records)
+- [ ] `auto: validation` The shadow-testing gate starts nothing: no shadow-forecast workflow exists without the owner's START_FORWARD_EXPERIMENT grant
+- [ ] A dossier item counts from the time it became available: public items from publication or EDGAR acceptance, the Brain's own records from when they were written, never from the date they analyse
+- [ ] Integration runs use development cases only (the preserved FB63.0 case); a frozen evaluation cohort is never used to debug or tune
+- [ ] An audit of another bot's work uses code that bot did not write, and says which parts reuse shared code (the FB46 risk officer)
+- [ ] The Validation Command Center shows only figures read from files; a missing source is written NOT STARTED or "no file", never filled in
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

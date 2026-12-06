@@ -1,6 +1,6 @@
 {
  "version": "fb66-contracts-1",
- "checked_at": "2026-12-06T12:44:49+00:00",
+ "checked_at": "2026-12-06T12:59:40+00:00",
  "contracts": {
   "CI-1": {
    "name": "company identity",
@@ -363,6 +363,13 @@
     },
     {
      "source": "Company/_registry/expansion_checkpoint_45.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_64_67.json",
      "checked": 1,
      "ok": true,
      "errors": [],

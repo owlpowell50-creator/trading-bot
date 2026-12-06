@@ -1,0 +1,1301 @@
+{
+ "version": "fb66-audit631-1",
+ "ran_at": "2026-12-06T12:57:03+00:00",
+ "auditor": "claude-2 (BOT 2), read only",
+ "subject": "Financial Brain 63.1 cases (BOT 3, FB631-PROTOCOL-1)",
+ "summary": {
+  "cases": 32,
+  "pass": 32,
+  "pass_with_warnings": 0,
+  "fail": 0,
+  "checks": {
+   "PASS": 192,
+   "FAIL": 0,
+   "WARN": 0,
+   "NOT APPLICABLE": 0
+  },
+  "failed_cases": []
+ },
+ "cases": [
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-03-31-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-03-31-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-01-02 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-04-01->2023-03-23 -12.5307%; BOT 2 2022-04-01->2023-03-23 -12.5307%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99600.26, shares 0, P&L -399.74 = -399.74"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-03-31-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-03-31-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2021-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-04-01->2022-04-28 -15.6998%; BOT 2 2022-04-01->2022-04-28 -15.6998%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99510.66, shares 0, P&L -489.34 = -489.34"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-03-31-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-03-31-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-01-02 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-04-01->2022-05-05 -16.1604%; BOT 2 2022-04-01->2022-05-05 -16.1604%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99459.29, shares 0, P&L -540.71 = -540.71"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-03-31-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-03-31-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2021-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-04-01->2022-05-09 -15.1711%; BOT 2 2022-04-01->2022-05-09 -15.1711%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99494.90, shares 0, P&L -505.10 = -505.10"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-09-30-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-09-30-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2021-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-10-03->2023-09-29 18.2294%; BOT 2 2022-10-03->2023-09-29 18.2294%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100607.99, shares 0, P&L 607.99 = 607.99"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-09-30-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-09-30-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2021-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-10-03->2023-04-25 -16.0047%; BOT 2 2022-10-03->2023-04-25 -16.0047%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99464.36, shares 0, P&L -535.64 = -535.64"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-09-30-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-09-30-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2021-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-10-03->2023-09-29 26.4754%; BOT 2 2022-10-03->2023-09-29 26.4754%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100884.12, shares 0, P&L 884.12 = 884.12"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2022-09-30-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2022-09-30-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2022-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2021-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2022-10-03->2023-02-28 -16.3440%; BOT 2 2022-10-03->2023-02-28 -16.3440%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99448.64, shares 0, P&L -551.36 = -551.36"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-03-31-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-03-31-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-04-03->2023-05-04 -16.9705%; BOT 2 2023-04-03->2023-05-04 -16.9705%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99422.88, shares 0, P&L -577.12 = -577.12"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-03-31-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-03-31-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-01-28 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded REJECT ['Position size within limits']; recomputed REJECT ['Position size within limits']; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-04-03->2023-05-04 -14.9037%; BOT 2 2023-04-03->2023-05-04 -14.9037%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99495.79, shares 0, P&L -504.21 = -504.21"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-03-31-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-03-31-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-04-03->2023-08-09 -14.7992%; BOT 2 2023-04-03->2023-08-09 -14.7992%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99508.53, shares 0, P&L -491.47 = -491.47"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-03-31-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-03-31-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded REJECT ['Position size within limits']; recomputed REJECT ['Position size within limits']; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-04-03->2024-03-28 65.0935%; BOT 2 2023-04-03->2024-03-28 65.0935%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 102263.82, shares 0, P&L 2263.82 = 2263.82"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-09-29-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-09-29-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-09-29T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-09-30 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-10-02->2024-09-27 15.2965%; BOT 2 2023-10-02->2024-09-27 15.2965%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100501.65, shares 0, P&L 501.65 = 501.65"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-09-29-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-09-29-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-09-29T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-10-02->2024-09-27 15.1255%; BOT 2 2023-10-02->2024-09-27 15.1255%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100498.57, shares 0, P&L 498.57 = 498.57"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-09-29-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-09-29-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-09-29T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2022-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-10-02->2024-01-17 -14.4411%; BOT 2 2023-10-02->2024-01-17 -14.4411%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99518.83, shares 0, P&L -481.17 = -481.17"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2023-09-29-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2023-09-29-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2023-09-29T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-01-01 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2023-10-02->2023-10-03 -19.4413%; BOT 2 2023-10-02->2023-10-03 -19.4413%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99355.36, shares 0, P&L -644.64 = -644.64"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "INSUFFICIENT EVIDENCE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-03-28-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-03-28-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-03-28T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-09-30 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-04-01->2025-03-28 17.8573%; BOT 2 2024-04-01->2025-03-28 17.8573%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100439.65, shares 0, P&L 439.65 = 439.65"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-03-28-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-03-28-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-03-28T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-04-01->2025-03-28 13.1443%; BOT 2 2024-04-01->2025-03-28 13.1443%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100387.52, shares 0, P&L 387.52 = 387.52"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-03-28-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-03-28-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-03-28T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-09-30 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-04-01->2025-03-28 8.5420%; BOT 2 2024-04-01->2025-03-28 8.5420%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100280.52, shares 0, P&L 280.52 = 280.52"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-03-28-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-03-28-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-03-28T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-04-01->2024-04-03 -13.9740%; BOT 2 2024-04-01->2024-04-03 -13.9740%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99540.69, shares 0, P&L -459.31 = -459.31"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-09-30-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-09-30-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-10-01->2024-11-15 -14.4583%; BOT 2 2024-10-01->2024-11-15 -14.4583%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99542.31, shares 0, P&L -457.69 = -457.69"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-09-30-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-09-30-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-04-26 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-10-01->2025-02-28 -18.8969%; BOT 2 2024-10-01->2025-02-28 -18.8969%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99392.57, shares 0, P&L -607.43 = -607.43"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-09-30-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-09-30-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-10-01->2025-01-10 -15.2368%; BOT 2 2024-10-01->2025-01-10 -15.2368%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99491.60, shares 0, P&L -508.40 = -508.40"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2024-09-30-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2024-09-30-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2024-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2023-09-30 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2024-10-01->2025-03-04 -17.9876%; BOT 2 2024-10-01->2025-03-04 -17.9876%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99403.73, shares 0, P&L -596.27 = -596.27"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-03-31-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-03-31-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-09-01 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-04-01->2026-03-31 6.0710%; BOT 2 2025-04-01->2026-03-31 6.0710%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100171.81, shares 0, P&L 171.81 = 171.81"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-03-31-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-03-31-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-04-01->2025-05-07 -15.2708%; BOT 2 2025-04-01->2025-05-07 -15.2708%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99502.85, shares 0, P&L -497.15 = -497.15"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-03-31-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-03-31-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded REJECT ['Position size within limits']; recomputed REJECT ['Position size within limits']; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-04-01->2025-04-04 -15.0742%; BOT 2 2025-04-01->2025-04-04 -15.0742%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99498.25, shares 0, P&L -501.75 = -501.75"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-03-31-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-03-31-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-03-31T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-04-01->2025-04-04 -14.7689%; BOT 2 2025-04-01->2025-04-04 -14.7689%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99513.12, shares 0, P&L -486.88 = -486.88"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-09-30-S1",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-09-30-S1",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-10-01->2026-09-30 188.1015%; BOT 2 2025-10-01->2026-09-30 188.1015%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 106294.96, shares 0, P&L 6294.96 = 6294.96"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-09-30-S2",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-09-30-S2",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-10-01->2026-09-30 6.6586%; BOT 2 2025-10-01->2026-09-30 6.6586%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 100217.82, shares 0, P&L 217.82 = 217.82"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-09-30-S3",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-09-30-S3",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-30 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-10-01->2026-09-30 113.6538%; BOT 2 2025-10-01->2026-09-30 113.6538%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 103720.95, shares 0, P&L 3720.95 = 3720.95"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "NO TRADE"
+  },
+  {
+   "contract": "AR-1",
+   "subject": "FB631-2025-09-30-S4",
+   "auditor": "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)",
+   "source": "data/fb631/cases/FB631-2025-09-30-S4",
+   "checks": [
+    {
+     "check": "S1 seals",
+     "result": "PASS",
+     "detail": "snapshot files changed: none; decision hash matches: True"
+    },
+    {
+     "check": "S2 no leaks",
+     "result": "PASS",
+     "detail": "SIN-1 at 2025-09-30T20:30:00+00:00: no dated item after the cutoff"
+    },
+    {
+     "check": "S3 SEC values",
+     "result": "PASS",
+     "detail": "revenue, net income and cash flow for FY 2024-12-31 agree"
+    },
+    {
+     "check": "S4 risk",
+     "result": "PASS",
+     "detail": "recorded APPROVE (paper only) []; recomputed APPROVE (paper only) []; RO-1 ok"
+    },
+    {
+     "check": "S5 execution",
+     "result": "PASS",
+     "detail": "counterfactual_candidate_order: recorded 2025-10-01->2025-11-07 -13.6114%; BOT 2 2025-10-01->2025-11-07 -13.6114%"
+    },
+    {
+     "check": "S6 accounting",
+     "result": "PASS",
+     "detail": "cash 99555.13, shares 0, P&L -444.87 = -444.87"
+    }
+   ],
+   "verdict": "PASS",
+   "decision": "INSUFFICIENT EVIDENCE"
+  }
+ ]
+}

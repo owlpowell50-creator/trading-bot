@@ -642,6 +642,42 @@ def check_titan(r: Report):
     r.ok((ROOT / "Company" / "_registry" / "expansion_checkpoint_titan.json").exists(), "Titan checkpoint exists")
 
 
+def check_validation(r: Report):
+    """Financial Brain 66.0-67.0 (tools/fb66, tools/fb67): research only, contracts current, journals intact, nothing started."""
+    r.head("validation")
+    paths = [ROOT / "tools" / "fb66", ROOT / "tools" / "fb67"]
+    if not all(p.exists() for p in paths):
+        r.warn("tools/fb66 or tools/fb67 not present"); return
+    code = "\n".join(f.read_text() for p in paths for f in p.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood", "urlopen", "requests.get", "http://", "https://")
+              if w in code]
+    r.ok(not banned, "Research only: no order, network or personal-brokerage code in tools/fb66 and tools/fb67" + (f" (found: {', '.join(banned)})" if banned else ""))
+    from datetime import datetime, timezone
+    ck = ROOT / "state" / "fb66" / "contracts.json"
+    if ck.exists():
+        d = json.loads(ck.read_text())
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(d["checked_at"])).days
+        bad = [c for c, v in d["summary"].items() if v != "PASS"]
+        r.ok(not bad and age <= 7, f"Shared contracts pass on the bots' real outputs (checked {age} days ago)" + (f" (failing: {bad})" if bad else ""),
+             "run: python -m tools.fb66 contracts")
+    else:
+        r.ok(False, "Shared contracts checked", "run: python -m tools.fb66 contracts")
+    from bot.learn.core import Log
+    from tools.fb46.common import chain_verify
+    j = []
+    mem = ROOT / "state" / "fb66" / "research_memory.jsonl"
+    if mem.exists():
+        j.append(("research_memory.jsonl", chain_verify(mem)[0]))
+    for p in (ROOT / "state" / "fb67").rglob("*.jsonl"):
+        j.append((p.name, Log(p).verify()[0]))
+    r.ok(all(ok for _, ok in j), f"{len(j)} FB66/FB67 journals: hash chains intact" + (f" (broken: {[n for n, ok in j if not ok]})" if not all(ok for _, ok in j) else ""))
+    wf = ROOT / ".github" / "workflows" / "shadow_forecasts.yml"
+    from bot.reality import approvals as AP
+    grant = AP.valid_grant("START_FORWARD_EXPERIMENT", {"experiment": "FB67 research shadow forecasts"})
+    r.ok(not wf.exists() or bool(grant), "Shadow forecasts start nothing without the owner's grant" + (" (a workflow exists with no grant)" if wf.exists() and not grant else ""))
+    r.ok((ROOT / "Company" / "00 - Financial Brain Validation Command Center.md").exists(), "The Validation Command Center exists", "run: python -m tools.fb66 dashboard")
+
+
 def check_tests(r: Report):
     r.head("tests")
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
@@ -670,7 +706,7 @@ def check_tests(r: Report):
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
-          "reality": check_reality, "titan": check_titan, "tests": check_tests}
+          "reality": check_reality, "titan": check_titan, "validation": check_validation, "tests": check_tests}
 
 
 def main(argv):

@@ -228,6 +228,7 @@ class CrossBot(unittest.TestCase):
         b["ledger"] = b["ledger"][:-1]                                                        # drop the sale
         self.assertFalse(X.reconcile(b, 1000.0)["ok"])
 
+    @unittest.skipUnless(__import__("importlib.util").util.find_spec("numpy"), "numpy not installed: BOT 3's engine (tools/fb46/cio -> tools/factor_data) needs it")
     def test_the_chain_runs_on_the_development_case_only(self):
         from tools.fb66 import crossbot as X
         r = X.run(save=False)

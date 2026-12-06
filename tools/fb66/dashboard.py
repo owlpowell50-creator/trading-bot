@@ -124,7 +124,8 @@ def note(g: dict) -> str:
         L += [f"- FB63.1 lessons on record (BOT 3, `data/fb631/results/lessons.json`): {len(g['lessons'])}; first: {g['lessons'][0]['lesson']}"]
     L += [f"- ideas in the hypothesis ledger: {_d(g['ledger'])} (only the owner marks an idea alive)",
           "- found and fixed by BOT 2 while integrating (6 Dec): SEC's fiscal-period tag describes the filing, not the figure (quarterly values slipped into an "
-          "annual pick); a BOT 3 snapshot holds data only up to its own cutoff (a 2022 snapshot cannot answer for 2024). Both caught by comparing with BOT 3's table.",
+          "annual pick: [[An SEC fact's fiscal-period tag describes the filing, not the figure]]); a BOT 3 snapshot holds data only up to its own cutoff "
+          "(a 2022 snapshot cannot answer for 2024). Both caught by comparing with BOT 3's table.",
           "- interface gap reported to BOT 3 (finding F-023): a 63.0-format snapshot has no per-move second-source returns, so 63.1's price-move check leaves "
           "valid jumps UNRESOLVED and the risk officer rejects", ""]
     # three-bot integration
