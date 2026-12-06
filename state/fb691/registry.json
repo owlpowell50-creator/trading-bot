@@ -1,15 +1,15 @@
 {
  "class_version": "fb691-class-1",
  "filers_classified": 3819,
- "former_shells": 415,
- "supported_defects": 41,
- "exposure_only": 374,
+ "former_shells": 404,
+ "supported_defects": 40,
+ "exposure_only": 364,
  "by_kind": {
-  "combined": 415
+  "combined": 404
  },
  "by_evidence": {
   "8-K 5.06": 394,
-  "rename date (weaker)": 21
+  "rename date (weaker)": 10
  },
  "fields": [
   "company",
@@ -4626,99 +4626,6 @@
    }
   },
   {
-   "cik": 1103021,
-   "company": "BioDelivery Sciences International, Inc.",
-   "symbols": [
-    "BDSI"
-   ],
-   "canonical_identity": {
-    "cik": 1103021,
-    "current_name": "BIODELIVERY SCIENCES INTERNATIONAL INC",
-    "sic": "2834",
-    "former_names": [
-     {
-      "name": "MAS ACQUISITION XXIII CORP",
-      "from": "2000-04-13",
-      "to": "2000-04-18"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2000-04-18",
-   "merger_public": "2000-04-18",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name MAS ACQUISITION XXIII CORP on 2000-04-18"
-   ],
-   "reporting_predecessor": [
-    "MAS ACQUISITION XXIII CORP"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 126
-    },
-    "cogs": {
-     "post-merger": 33
-    },
-    "gross_profit": {
-     "post-merger": 84
-    },
-    "net_income": {
-     "post-merger": 161
-    },
-    "ocf": {
-     "post-merger": 37
-    },
-    "capex": {
-     "post-merger": 33
-    },
-    "assets": {
-     "post-merger": 22
-    },
-    "liabilities": {
-     "post-merger": 25
-    },
-    "equity": {
-     "post-merger": 47
-    },
-    "equity_total": {
-     "post-merger": 47
-    },
-    "shares_dei": {
-     "post-merger": 46
-    },
-    "shares_cs": {
-     "post-merger": 92
-    },
-    "shares_wad": {
-     "post-merger": 93
-    }
-   },
-   "first_registrant_month": "2000-05",
-   "operating": {
-    "first_revenue_fact": "2011-08-15",
-    "first_assets_fact": "2011-08-15",
-    "facts": "2011-08-15",
-    "ipo_prospectus": "2002-06-26",
-    "op": "2011-08-15"
-   }
-  },
-  {
    "cik": 1104485,
    "company": "NORTHERN OIL AND GAS, INC.",
    "symbols": [
@@ -4804,114 +4711,6 @@
     "facts": "2011-08-09",
     "ipo_prospectus": null,
     "op": "2011-08-09"
-   }
-  },
-  {
-   "cik": 1106644,
-   "company": "CHINA PHARMA HOLDINGS, INC.",
-   "symbols": [
-    "CPHI"
-   ],
-   "canonical_identity": {
-    "cik": 1106644,
-    "current_name": "CHINA PHARMA HOLDINGS, INC.",
-    "sic": "2834",
-    "former_names": [
-     {
-      "name": "TS ELECTRONICS INC",
-      "from": "2003-08-20",
-      "to": "2006-05-04"
-     },
-     {
-      "name": "SOFTSTONE INC",
-      "from": "2003-02-13",
-      "to": "2003-08-18"
-     },
-     {
-      "name": "SOFTSTONE INC /DE/",
-      "from": "2001-08-14",
-      "to": "2003-01-27"
-     },
-     {
-      "name": "KILKENNY ACQUISITION CORP",
-      "from": "2000-11-13",
-      "to": "2001-03-30"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2001-03-30",
-   "merger_public": "2001-03-30",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name KILKENNY ACQUISITION CORP on 2001-03-30"
-   ],
-   "reporting_predecessor": [
-    "KILKENNY ACQUISITION CORP"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 32
-    },
-    "cogs": {
-     "post-merger": 32
-    },
-    "gross_profit": {
-     "post-merger": 30
-    },
-    "net_income": {
-     "post-merger": 46
-    },
-    "ocf": {
-     "post-merger": 33
-    },
-    "capex": {
-     "post-merger": 30
-    },
-    "assets": {
-     "post-merger": 32
-    },
-    "liabilities": {
-     "post-merger": 32
-    },
-    "equity": {
-     "post-merger": 42
-    },
-    "equity_total": {
-     "post-merger": 42
-    },
-    "shares_dei": {
-     "post-merger": 66
-    },
-    "shares_cs": {
-     "post-merger": 133
-    },
-    "shares_wad": {
-     "post-merger": 34
-    }
-   },
-   "first_registrant_month": "2001-04",
-   "operating": {
-    "first_revenue_fact": "2011-09-06",
-    "first_assets_fact": "2011-09-06",
-    "facts": "2011-09-06",
-    "ipo_prospectus": null,
-    "op": "2011-09-06"
    }
   },
   {
@@ -6980,96 +6779,6 @@
    }
   },
   {
-   "cik": 1288359,
-   "company": "OTELCO INC.",
-   "symbols": [
-    "OTEL"
-   ],
-   "canonical_identity": {
-    "cik": 1288359,
-    "current_name": "OTELCO INC.",
-    "sic": "4813",
-    "former_names": [
-     {
-      "name": "RURAL LEC ACQUISITION LLC",
-      "from": "2004-05-10",
-      "to": "2004-12-20"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2004-12-20",
-   "merger_public": "2004-12-20",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name RURAL LEC ACQUISITION LLC on 2004-12-20"
-   ],
-   "reporting_predecessor": [
-    "RURAL LEC ACQUISITION LLC"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 98
-    },
-    "cogs": {
-     "post-merger": 9
-    },
-    "net_income": {
-     "post-merger": 122
-    },
-    "ocf": {
-     "post-merger": 33
-    },
-    "capex": {
-     "post-merger": 33
-    },
-    "assets": {
-     "post-merger": 22
-    },
-    "liabilities": {
-     "post-merger": 22
-    },
-    "equity": {
-     "post-merger": 45
-    },
-    "equity_total": {
-     "post-merger": 45
-    },
-    "shares_dei": {
-     "post-merger": 12
-    },
-    "shares_cs": {
-     "post-merger": 10
-    },
-    "shares_wad": {
-     "post-merger": 104
-    }
-   },
-   "first_registrant_month": "2005-01",
-   "operating": {
-    "first_revenue_fact": "2011-05-06",
-    "first_assets_fact": "2011-05-06",
-    "facts": "2011-05-06",
-    "ipo_prospectus": "2004-12-17",
-    "op": "2011-05-06"
-   }
-  },
-  {
    "cik": 1296205,
    "company": "ZAGG INC",
    "symbols": [
@@ -7447,99 +7156,6 @@
     "facts": "2011-08-15",
     "ipo_prospectus": null,
     "op": "2011-08-15"
-   }
-  },
-  {
-   "cik": 1320854,
-   "company": "FREIGHTCAR AMERICA, INC.",
-   "symbols": [
-    "RAIL"
-   ],
-   "canonical_identity": {
-    "cik": 1320854,
-    "current_name": "FreightCar America, Inc.",
-    "sic": "3743",
-    "former_names": [
-     {
-      "name": "FCA Acquisition Corp.",
-      "from": "2005-03-17",
-      "to": "2005-03-29"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2005-03-29",
-   "merger_public": "2005-03-29",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name FCA Acquisition Corp. on 2005-03-29"
-   ],
-   "reporting_predecessor": [
-    "FCA Acquisition Corp."
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 101
-    },
-    "cogs": {
-     "post-merger": 37
-    },
-    "gross_profit": {
-     "post-merger": 85
-    },
-    "net_income": {
-     "post-merger": 89
-    },
-    "ocf": {
-     "post-merger": 37
-    },
-    "capex": {
-     "post-merger": 56
-    },
-    "assets": {
-     "post-merger": 30
-    },
-    "liabilities": {
-     "post-merger": 30
-    },
-    "equity": {
-     "post-merger": 58
-    },
-    "equity_total": {
-     "post-merger": 58
-    },
-    "shares_dei": {
-     "post-merger": 62
-    },
-    "shares_cs": {
-     "post-merger": 32
-    },
-    "shares_wad": {
-     "post-merger": 199
-    }
-   },
-   "first_registrant_month": "2005-04",
-   "operating": {
-    "first_revenue_fact": "2011-08-08",
-    "first_assets_fact": "2011-08-08",
-    "facts": "2011-08-08",
-    "ipo_prospectus": "2005-04-06",
-    "op": "2011-08-08"
    }
   },
   {
@@ -7985,99 +7601,6 @@
     "facts": "2011-08-15",
     "ipo_prospectus": "2006-04-12",
     "op": "2011-08-15"
-   }
-  },
-  {
-   "cik": 1337298,
-   "company": "FUTUREFUEL CORP.",
-   "symbols": [
-    "FF"
-   ],
-   "canonical_identity": {
-    "cik": 1337298,
-    "current_name": "FutureFuel Corp.",
-    "sic": "2860",
-    "former_names": [
-     {
-      "name": "Viceroy Acquisition CORP",
-      "from": "2005-09-02",
-      "to": "2006-07-31"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2006-07-31",
-   "merger_public": "2006-07-31",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Viceroy Acquisition CORP on 2006-07-31"
-   ],
-   "reporting_predecessor": [
-    "Viceroy Acquisition CORP"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 161
-    },
-    "cogs": {
-     "post-merger": 31
-    },
-    "gross_profit": {
-     "post-merger": 155
-    },
-    "net_income": {
-     "post-merger": 152
-    },
-    "ocf": {
-     "post-merger": 48
-    },
-    "capex": {
-     "post-merger": 48
-    },
-    "assets": {
-     "post-merger": 32
-    },
-    "liabilities": {
-     "post-merger": 32
-    },
-    "equity": {
-     "post-merger": 64
-    },
-    "equity_total": {
-     "post-merger": 64
-    },
-    "shares_dei": {
-     "post-merger": 65
-    },
-    "shares_cs": {
-     "post-merger": 128
-    },
-    "shares_wad": {
-     "post-merger": 214
-    }
-   },
-   "first_registrant_month": "2006-08",
-   "operating": {
-    "first_revenue_fact": "2011-08-09",
-    "first_assets_fact": "2011-08-09",
-    "facts": "2011-08-09",
-    "ipo_prospectus": null,
-    "op": "2011-08-09"
    }
   },
   {
@@ -10998,96 +10521,6 @@
     "facts": "2013-04-01",
     "ipo_prospectus": null,
     "op": "2013-04-01"
-   }
-  },
-  {
-   "cik": 1413447,
-   "company": "NXP Semiconductors N.V.",
-   "symbols": [
-    "NXPI"
-   ],
-   "canonical_identity": {
-    "cik": 1413447,
-    "current_name": "NXP Semiconductors N.V.",
-    "sic": "3674",
-    "former_names": [
-     {
-      "name": "KASLION Acquisition B.V.",
-      "from": "2007-09-26",
-      "to": "2010-04-16"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2010-04-16",
-   "merger_public": "2010-04-16",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name KASLION Acquisition B.V. on 2010-04-16"
-   ],
-   "reporting_predecessor": [
-    "KASLION Acquisition B.V."
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 21
-    },
-    "cogs": {
-     "post-merger": 21
-    },
-    "gross_profit": {
-     "post-merger": 21
-    },
-    "net_income": {
-     "post-merger": 42
-    },
-    "ocf": {
-     "post-merger": 21
-    },
-    "capex": {
-     "post-merger": 21
-    },
-    "assets": {
-     "post-merger": 14
-    },
-    "equity": {
-     "post-merger": 42
-    },
-    "equity_total": {
-     "post-merger": 42
-    },
-    "shares_dei": {
-     "post-merger": 37
-    },
-    "shares_cs": {
-     "post-merger": 1
-    },
-    "shares_wad": {
-     "post-merger": 113
-    }
-   },
-   "first_registrant_month": "2010-05",
-   "operating": {
-    "first_revenue_fact": "2012-04-12",
-    "first_assets_fact": "2012-04-12",
-    "facts": "2012-04-12",
-    "ipo_prospectus": "2010-08-06",
-    "op": "2012-04-12"
    }
   },
   {
@@ -14058,99 +13491,6 @@
    }
   },
   {
-   "cik": 1505155,
-   "company": "UPLAND SOFTWARE, INC.",
-   "symbols": [
-    "UPLD"
-   ],
-   "canonical_identity": {
-    "cik": 1505155,
-    "current_name": "Upland Software, Inc.",
-    "sic": "7372",
-    "former_names": [
-     {
-      "name": "Silverback Acquisition Corp",
-      "from": "2010-11-10",
-      "to": "2010-11-10"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2010-11-10",
-   "merger_public": "2010-11-10",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Silverback Acquisition Corp on 2010-11-10"
-   ],
-   "reporting_predecessor": [
-    "Silverback Acquisition Corp"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 96
-    },
-    "cogs": {
-     "post-merger": 87
-    },
-    "gross_profit": {
-     "post-merger": 87
-    },
-    "net_income": {
-     "post-merger": 127
-    },
-    "ocf": {
-     "post-merger": 39
-    },
-    "capex": {
-     "post-merger": 39
-    },
-    "assets": {
-     "post-merger": 26
-    },
-    "liabilities": {
-     "post-merger": 26
-    },
-    "equity": {
-     "post-merger": 67
-    },
-    "equity_total": {
-     "post-merger": 67
-    },
-    "shares_dei": {
-     "post-merger": 53
-    },
-    "shares_cs": {
-     "post-merger": 100
-    },
-    "shares_wad": {
-     "post-merger": 76
-    }
-   },
-   "first_registrant_month": "2010-12",
-   "operating": {
-    "first_revenue_fact": "2014-12-22",
-    "first_assets_fact": "2014-12-22",
-    "facts": "2014-12-22",
-    "ipo_prospectus": "2014-11-07",
-    "op": "2014-12-22"
-   }
-  },
-  {
    "cik": 1506251,
    "company": "Citius Pharmaceuticals, Inc.",
    "symbols": [
@@ -16146,104 +15486,6 @@
    }
   },
   {
-   "cik": 1595097,
-   "company": "Corbus Pharmaceuticals Holdings, Inc.",
-   "symbols": [
-    "CRBP"
-   ],
-   "canonical_identity": {
-    "cik": 1595097,
-    "current_name": "Corbus Pharmaceuticals Holdings, Inc.",
-    "sic": "2834",
-    "former_names": [
-     {
-      "name": "SAV Acquisition Corp",
-      "from": "2014-01-10",
-      "to": "2014-01-10"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2014-01-10",
-   "merger_public": "2014-01-10",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name SAV Acquisition Corp on 2014-01-10"
-   ],
-   "reporting_predecessor": [
-    "SAV Acquisition Corp"
-   ],
-   "accounting_predecessor": {
-    "first_presented_in": "0001193125-14-410145",
-    "form": "10-Q",
-    "filed": "2014-11-13",
-    "report_period": "2014-09-30",
-    "meaning": "the operating company whose history the registrant presents (named in that filing)"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 23
-    },
-    "net_income": {
-     "accounting predecessor": 1,
-     "post-merger": 44
-    },
-    "ocf": {
-     "post-merger": 24,
-     "accounting predecessor": 1
-    },
-    "capex": {
-     "post-merger": 22
-    },
-    "assets": {
-     "accounting predecessor": 1,
-     "post-merger": 23
-    },
-    "liabilities": {
-     "accounting predecessor": 1,
-     "post-merger": 23
-    },
-    "equity": {
-     "accounting predecessor": 4,
-     "post-merger": 35
-    },
-    "equity_total": {
-     "accounting predecessor": 4,
-     "post-merger": 35
-    },
-    "shares_dei": {
-     "post-merger": 51
-    },
-    "shares_cs": {
-     "accounting predecessor": 2,
-     "post-merger": 100
-    },
-    "shares_wad": {
-     "post-merger": 64
-    }
-   },
-   "first_registrant_month": "2014-02",
-   "operating": {
-    "first_revenue_fact": "2015-08-13",
-    "first_assets_fact": "2014-11-13",
-    "facts": "2015-08-13",
-    "ipo_prospectus": null,
-    "op": "2015-08-13"
-   }
-  },
-  {
    "cik": 1606163,
    "company": "LIMBACH HOLDINGS, INC.",
    "symbols": [
@@ -17385,7 +16627,7 @@
    "merger_public": "2018-02-02",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Global Partner Acquisition Corp. on 2018-02-02"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Global Partner Acquisition Corp. on 2018-02-02 after 11 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "Global Partner Acquisition Corp."
@@ -17968,7 +17210,7 @@
    "merger_public": "2018-12-10",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Avista Healthcare Public Acquisition Corp. on 2018-12-10"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Avista Healthcare Public Acquisition Corp. on 2018-12-10 after 12 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "Avista Healthcare Public Acquisition Corp."
@@ -19985,99 +19227,6 @@
     "facts": "2019-03-01",
     "ipo_prospectus": "2017-03-30",
     "op": "2019-03-01"
-   }
-  },
-  {
-   "cik": 1695295,
-   "company": "HYDROFARM HOLDINGS GROUP, INC.",
-   "symbols": [
-    "HYFM"
-   ],
-   "canonical_identity": {
-    "cik": 1695295,
-    "current_name": "HYDROFARM HOLDINGS GROUP, INC.",
-    "sic": "5190",
-    "former_names": [
-     {
-      "name": "Innovation Acquisition One Corp",
-      "from": "2017-04-25",
-      "to": "2018-01-09"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2018-01-09",
-   "merger_public": "2018-01-09",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Innovation Acquisition One Corp on 2018-01-09"
-   ],
-   "reporting_predecessor": [
-    "Innovation Acquisition One Corp"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 11
-    },
-    "cogs": {
-     "post-merger": 11
-    },
-    "gross_profit": {
-     "post-merger": 11
-    },
-    "net_income": {
-     "post-merger": 14
-    },
-    "ocf": {
-     "post-merger": 11
-    },
-    "capex": {
-     "post-merger": 11
-    },
-    "assets": {
-     "post-merger": 10
-    },
-    "liabilities": {
-     "post-merger": 10
-    },
-    "equity": {
-     "post-merger": 16
-    },
-    "equity_total": {
-     "post-merger": 16
-    },
-    "shares_dei": {
-     "post-merger": 23
-    },
-    "shares_cs": {
-     "post-merger": 46
-    },
-    "shares_wad": {
-     "post-merger": 71
-    }
-   },
-   "first_registrant_month": "2018-02",
-   "operating": {
-    "first_revenue_fact": "2021-05-14",
-    "first_assets_fact": "2021-05-14",
-    "facts": "2021-05-14",
-    "ipo_prospectus": "2020-12-11",
-    "op": "2021-05-14"
    }
   },
   {
@@ -28597,7 +27746,7 @@
    "merger_public": "2021-06-09",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name FinServ Acquisition Corp. on 2021-06-09"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name FinServ Acquisition Corp. on 2021-06-09 after 7 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "FinServ Acquisition Corp."
@@ -31307,7 +30456,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 2,
@@ -36188,7 +35337,7 @@
    "merger_public": "2021-10-15",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name VPC Impact Acquisition Holdings on 2021-10-15"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name VPC Impact Acquisition Holdings on 2021-10-15 after 6 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "VPC Impact Acquisition Holdings"
@@ -37838,7 +36987,7 @@
    "merger_public": "2021-05-18",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name ALTIMAR ACQUISITION CORP. on 2021-05-18"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name ALTIMAR ACQUISITION CORP. on 2021-05-18 after 4 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "ALTIMAR ACQUISITION CORP."
@@ -38292,7 +37441,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "post-merger": 12,
@@ -38486,7 +37635,7 @@
    "merger_public": "2021-09-30",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name JAWS Spitfire Acquisition Corp on 2021-09-30"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name JAWS Spitfire Acquisition Corp on 2021-09-30 after 5 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "JAWS Spitfire Acquisition Corp"
@@ -38690,110 +37839,6 @@
     "facts": "2024-04-01",
     "ipo_prospectus": "2020-12-28",
     "op": "2024-04-01"
-   }
-  },
-  {
-   "cik": 1826470,
-   "company": "Petco Health & Wellness Company, Inc.",
-   "symbols": [
-    "WOOF"
-   ],
-   "canonical_identity": {
-    "cik": 1826470,
-    "current_name": "Petco Health & Wellness Company, Inc.",
-    "sic": "5990",
-    "former_names": [
-     {
-      "name": "PET Acquisition LLC",
-      "from": "2020-10-02",
-      "to": "2021-01-11"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2021-01-11",
-   "merger_public": "2021-01-11",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name PET Acquisition LLC on 2021-01-11"
-   ],
-   "reporting_predecessor": [
-    "PET Acquisition LLC"
-   ],
-   "accounting_predecessor": {
-    "first_presented_in": "0001564590-21-032462",
-    "form": "10-Q",
-    "filed": "2021-06-10",
-    "report_period": "2021-05-01",
-    "meaning": "the operating company whose history the registrant presents (named in that filing)"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [
-    "2022-01"
-   ],
-   "fb40_months_affected": [
-    "2022-01"
-   ],
-   "supported_defect": true,
-   "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "accounting predecessor": 1,
-     "post-merger": 14
-    },
-    "cogs": {
-     "accounting predecessor": 1,
-     "post-merger": 14
-    },
-    "gross_profit": {
-     "accounting predecessor": 1,
-     "post-merger": 14
-    },
-    "net_income": {
-     "accounting predecessor": 2,
-     "post-merger": 28
-    },
-    "ocf": {
-     "accounting predecessor": 1,
-     "post-merger": 14
-    },
-    "capex": {
-     "accounting predecessor": 1,
-     "post-merger": 14
-    },
-    "assets": {
-     "post-merger": 10
-    },
-    "liabilities": {
-     "post-merger": 10
-    },
-    "equity": {
-     "post-merger": 27,
-     "accounting predecessor": 3
-    },
-    "equity_total": {
-     "accounting predecessor": 3,
-     "post-merger": 27
-    },
-    "shares_wad": {
-     "accounting predecessor": 6,
-     "post-merger": 65
-    }
-   },
-   "first_registrant_month": "2021-02",
-   "operating": {
-    "first_revenue_fact": "2021-06-10",
-    "first_assets_fact": "2021-06-10",
-    "facts": "2021-06-10",
-    "ipo_prospectus": "2021-01-15",
-    "op": "2021-06-10"
    }
   },
   {
@@ -39048,7 +38093,7 @@
    "merger_public": "2021-09-16",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Rotor Acquisition Corp. on 2021-09-16"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Rotor Acquisition Corp. on 2021-09-16 after 4 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "Rotor Acquisition Corp."
@@ -39157,7 +38202,7 @@
    "merger_public": "2021-07-07",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Forest Road Acquisition Corp. on 2021-07-07"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Forest Road Acquisition Corp. on 2021-07-07 after 3 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "Forest Road Acquisition Corp."
@@ -40438,7 +39483,7 @@
    "merger_public": "2021-09-17",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Soaring Eagle Acquisition Corp. on 2021-09-17"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Soaring Eagle Acquisition Corp. on 2021-09-17 after 2 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "Soaring Eagle Acquisition Corp.",
@@ -40465,7 +39510,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -47427,7 +46472,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -50244,97 +49289,6 @@
    }
   },
   {
-   "cik": 1876042,
-   "company": "CIRCLE INTERNET GROUP, INC.",
-   "symbols": [
-    "CRCL"
-   ],
-   "canonical_identity": {
-    "cik": 1876042,
-    "current_name": "Circle Internet Group, Inc.",
-    "sic": "6199",
-    "former_names": [
-     {
-      "name": "Circle Internet Financial Ltd",
-      "from": "2023-12-13",
-      "to": "2024-04-12"
-     },
-     {
-      "name": "Circle Internet Finance Public Ltd Co",
-      "from": "2021-12-23",
-      "to": "2022-12-05"
-     },
-     {
-      "name": "CIrcle Acquisition Public Ltd Co",
-      "from": "2021-08-06",
-      "to": "2021-10-21"
-     }
-    ]
-   },
-   "kind": "combined",
-   "evidence": "rename date (weaker)",
-   "merger_date": "2021-10-21",
-   "merger_public": "2021-10-21",
-   "merger_accession": null,
-   "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name CIrcle Acquisition Public Ltd Co on 2021-10-21"
-   ],
-   "reporting_predecessor": [
-    "CIrcle Acquisition Public Ltd Co"
-   ],
-   "accounting_predecessor": {
-    "status": "no pre-closing year presented by the registrant in annual data"
-   },
-   "periods_affected": [],
-   "metrics_affected": [],
-   "original_source_records": [],
-   "correct_source_records": [],
-   "correct_at_the_time": {},
-   "universe_months_on_shell_trading": [],
-   "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [],
-   "supported_defect": false,
-   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
-   "class_counts": {
-    "revenue": {
-     "post-merger": 6
-    },
-    "net_income": {
-     "post-merger": 9
-    },
-    "ocf": {
-     "post-merger": 3
-    },
-    "capex": {
-     "post-merger": 3
-    },
-    "assets": {
-     "post-merger": 2
-    },
-    "liabilities": {
-     "post-merger": 2
-    },
-    "equity": {
-     "post-merger": 6
-    },
-    "equity_total": {
-     "post-merger": 6
-    },
-    "shares_wad": {
-     "post-merger": 21
-    }
-   },
-   "first_registrant_month": "2021-11",
-   "operating": {
-    "first_revenue_fact": "2025-08-12",
-    "first_assets_fact": "2025-08-12",
-    "facts": "2025-08-12",
-    "ipo_prospectus": "2025-06-05",
-    "op": "2025-08-12"
-   }
-  },
-  {
    "cik": 1880319,
    "company": "PERIMETER GROUP INC.",
    "symbols": [
@@ -51023,7 +49977,7 @@
    "merger_public": "2024-01-08",
    "merger_accession": null,
    "notes": [
-    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Alset Capital Acquisition Corp. on 2024-01-08"
+    "no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name Alset Capital Acquisition Corp. on 2024-01-08 after 7 periodic reports filed under it"
    ],
    "reporting_predecessor": [
     "Alset Capital Acquisition Corp."
