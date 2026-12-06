@@ -157,6 +157,14 @@ def _case(root: Path, cid: str, excess: float, fund: str = "NEUTRAL", tech: str 
     return {"subject": cid, "verdict": "PASS", "checks": [{"check": f"S{i} x", "result": "PASS"} for i in range(1, 7)]}
 
 
+try:
+    import numpy  # noqa: F401
+    HAVE_NUMPY = True
+except ImportError:           # the bots' bare Python 3.11 has no numpy; the FB64 statistics run in the FB64 workflow, which installs it
+    HAVE_NUMPY = False
+
+
+@unittest.skipUnless(HAVE_NUMPY, "numpy not installed")
 class Report(unittest.TestCase):
     def _run(self, rows):
         from tools.fb64 import report as R
@@ -192,6 +200,33 @@ class Report(unittest.TestCase):
         self.assertEqual(a["verdict"], "SUPPORTED (higher)")
         self.assertLess(a["p_value"], 0.01)
         self.assertLess(a["ci95_others"][1], a["ci95_supportive"][0])
+
+    def test_mistakes_separate_process_from_outcome_and_challengers_promote_nothing(self):
+        from tools.fb64 import improve as IM, report as R
+        rows = [("FB64-A-2017-03-31-XLK", 0.25), ("FB64-A-2017-03-31-XLV", -0.02)]
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            cases = tmp / "cases"
+            ind = [_case(cases, *r) for r in rows]
+            rr = json.loads((cases / rows[1][0] / "decision" / "decision.json").read_text())
+            rr["decision"]["risk_review"] = {"decision": "REJECT", "checks": [{"n": 5, "check": "Position size within limits", "result": "FAIL",
+                                                                                 "detail": "risk 500.86 USD vs limit 500.00"}]}
+            (cases / rows[1][0] / "decision" / "decision.json").write_text(json.dumps(rr))
+            (tmp / "ind.json").write_text(json.dumps({"cases": ind}))
+            old = R.CASES, R.INDEP
+            R.CASES, R.INDEP = cases, tmp / "ind.json"
+            try:
+                r = IM.build()
+            finally:
+                R.CASES, R.INDEP = old
+        finally:
+            shutil.rmtree(tmp)
+        per = r["mistakes"]["A"]["per_case"]
+        self.assertEqual([m["kind"] for m in per[rows[0][0]]], ["OUTCOME ONLY"])     # a missed gain is not a process error
+        self.assertEqual([m["class"] for m in per[rows[1][0]]], ["RISK_SIZE_VETO"])
+        self.assertEqual(r["mistakes"]["A"]["recurring"], [])                         # one case is not a pattern
+        self.assertTrue(all("promot" not in c["status"].lower() or "not promoted" in c["status"].lower() for c in r["challengers"]))
+        self.assertIn("RESERVED", r["cohort_C"])
 
 
 if __name__ == "__main__":

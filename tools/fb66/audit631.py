@@ -54,8 +54,9 @@ def audit_case(case: Path) -> dict:
     ft = dec["decision"].get("fundamental_table") or {}
     if ft.get("years"):
         last = ft["years"][-1]
-        sv = R.sec_values(int(dec["company"]["cik"]), cut)["values"]
-        diffs = []
+        svr = R.sec_values(int(dec["company"]["cik"]), cut)
+        sv = svr.get("values") or {}
+        diffs = [] if svr.get("available") else [f"BOT 2's retrieval found no SEC values: {svr.get('why')}"]
         for mine, theirs in (("revenue", "revenue"), ("net_income", "net_income"), ("operating_cash_flow", "ocf")):
             if last.get(theirs) is None:
                 continue
@@ -96,7 +97,7 @@ def audit_case(case: Path) -> dict:
     else:
         add("S5", "execution", "NOT APPLICABLE", "no order or no recorded simulation")
         add("S6", "accounting", "NOT APPLICABLE", "no order")
-    a = K.audit(case.name, checks, "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)", f"data/fb631/cases/{case.name}")
+    a = K.audit(case.name, checks, "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)", str(case.relative_to(ROOT)) if case.is_relative_to(ROOT) else str(case))
     a["decision"] = dec.get("protocol_decision")
     return a
 
@@ -107,7 +108,14 @@ def run(save: bool = True, cases_dir: Path = None) -> dict:
     ST.sessions()
     base = cases_dir or CASES
     cases = sorted(p for p in base.iterdir() if (p / "decision" / "decision.json").exists())
-    out = [audit_case(c) for c in cases]
+    out = []
+    for c in cases:
+        try:
+            out.append(audit_case(c))
+        except Exception as e:  # noqa: BLE001  an auditor that cannot finish a case fails it; it never passes it or stops the run
+            a = K.audit(c.name, [{"check": "S0 audit ran", "result": "FAIL", "detail": f"{type(e).__name__}: {str(e)[:200]}"}],
+                        "BOT 2 tools/fb66/audit631.py (independent of tools/fb631)", str(c))
+            out.append(a)
     summ = {"cases": len(out), "pass": sum(1 for a in out if a["verdict"] == "PASS"), "pass_with_warnings": sum(1 for a in out if a["verdict"] == "PASS WITH WARNINGS"),
             "fail": sum(1 for a in out if a["verdict"] == "FAIL"),
             "checks": {r: sum(1 for a in out for c in a["checks"] if c["result"] == r) for r in ("PASS", "FAIL", "WARN", "NOT APPLICABLE")},

@@ -71,11 +71,14 @@ def _sec_tickers() -> dict:
     return out
 
 
+CASE_DIRS = ("data/fb631/cases", "data/fb64/cases")     # BOT 3's FB63.1 cases; FB64 cases built with BOT 3's snapshot code
+
+
 @lru_cache(maxsize=1)
 def _case_index() -> list:
-    """BOT 3 case identities: (cik, symbol, decision day, name, case dir)."""
+    """Case identities from the FB63.1 and FB64 snapshots: (cik, symbol, decision day, name, case dir)."""
     out = []
-    for p in sorted((ROOT / "data" / "fb631" / "cases").glob("*/snapshot/identity.json")):
+    for p in sorted(x for d in CASE_DIRS for x in (ROOT / d).glob("*/snapshot/identity.json")):
         i = json.loads(p.read_text())
         man = json.loads((p.parent / "MANIFEST.json").read_text())
         out.append((int(i["cik"]), i["symbol_at_decision"], man["decision_day"], i["name_at_decision"], p.parent.parent))

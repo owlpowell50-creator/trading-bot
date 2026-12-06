@@ -1,4 +1,4 @@
-"""python -m tools.fb64 status | freeze | run A|B | freeze-eval | stage | strip | report | improve"""
+"""python -m tools.fb64 status | freeze | run A|B | freeze-eval | stage | strip | report | improve | note"""
 from __future__ import annotations
 
 import json
@@ -57,6 +57,10 @@ def main(argv) -> int:
         from . import improve as IM
         r = IM.write()
         print(json.dumps(r["summary"], indent=1, default=str))
+        return 0
+    if cmd == "note":
+        from . import note as NT
+        print(NT.write())
         return 0
     print(__doc__)
     return 2
