@@ -1,0 +1,289 @@
+"""
+bot/reality/fresh.py - the GitHub-side jobs added on 6 Dec 2026 for the five items PROJECT REALITY had left undone:
+Treasury auctions, consensus, level-4 execution, share-class/reorganization modelling, and confirmation on fresh data.
+
+Each job reads through an approved channel only (TreasuryDirect under GRANT-0001; Alpaca through the read-only client;
+SEC EDGAR, the Federal Reserve feed and BLS as before), saves public-domain records or derived numbers, and never
+places, cancels or changes an order. Licensed data (quotes, trades, bars, Benzinga text and estimates) stays in the run.
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timedelta, timezone
+
+from ..data import ROOT
+from . import brokers as BR
+from .fetch import OUT, _write, bars as fetch_bars, now
+
+START = "2026-12-07"
+
+
+def _api(account: str = "day-trader"):
+    return BR.ReadOnlyAlpaca(account)
+
+
+# ---------------------------------------------------------------------------------------------------- Treasury
+def treasury(days_back: int = 400, reaction_days: int = 200) -> dict:
+    from . import forward_checks as FC
+    from . import treasury as T
+    d = T.fetch(days_back=days_back)
+    old, prev = {}, {}
+    try:
+        before = json.loads(T.FILE.read_text(encoding="utf-8"))
+        old = before.get("reactions") or {}
+        prev = {T.auction_id(r): r for r in before.get("auctions") or []}
+    except (OSError, ValueError):
+        pass
+    merged = {**prev, **{T.auction_id(r): r for r in d["auctions"]}}      # a shorter daily window keeps the history
+    d["auctions"] = sorted(merged.values(), key=lambda r: (r.get("auctionDate") or "", r.get("cusip") or ""))
+    since = (datetime.now(timezone.utc).date() - timedelta(days=reaction_days)).isoformat()
+    todo = [r for r in d["auctions"] if T.auction_id(r) not in old]
+    try:
+        rx = T.measure_reactions(_api(), todo, since, fetch_bars)
+    except Exception as e:                                # noqa: BLE001 - the calendar is saved even without reactions
+        rx = {"reactions": {}, "bars_sha256": {}, "error": str(e)[:160]}
+    d["reactions"] = {**old, **rx["reactions"]}
+    d["reaction_bars_sha256"] = rx.get("bars_sha256")
+    d["summary"] = T.summary(d)
+    _write("treasury_auctions.json", d)
+    added = FC.register(FC.treasury_checks(d, now()[:10])) if now()[:10] < START else []
+    return {"auctions": len(d["auctions"]), "announced": d["announced"], "reactions": len(d["reactions"]),
+            "summary": d["summary"], "forward_checks_registered": added, "reaction_error": rx.get("error")}
+
+
+# ---------------------------------------------------------------------------------------------------- consensus
+CONSENSUS_SYMBOLS = {"NVDA": 1045810, "COST": 909832, "V": 1403161}
+
+
+def consensus(symbols=None) -> dict:
+    from . import consensus as C
+    api = _api()
+    res, out = [], {}
+    for sym in symbols or CONSENSUS_SYMBOLS:
+        try:
+            r = C.for_symbol(api, sym)
+        except Exception as e:                            # noqa: BLE001
+            out[sym] = {"error": f"{type(e).__name__}: {str(e)[:160]}"}
+            continue
+        _write(f"consensus_{sym}.json", r)
+        res.append(r)
+        out[sym] = {"releases": len(r["rows"]), "measured": sum(1 for x in r["rows"] if x["assessment"]["status"] == "MEASURED"),
+                    "earliest_item_seen": r.get("earliest_item_seen")}
+    s = C.summarize(res)
+    _write("consensus_summary.json", {"built": now(), "provider": C.PROVIDER, "by_symbol": out, "summary": s})
+    return {"by_symbol": out, "summary": s}
+
+
+def refresh_earnings() -> dict:
+    """Daily: re-read the three companies' EDGAR records; a results 8-K that is new since the last run gets its
+    release numbers, reaction and consensus."""
+    from . import fetch as F
+    out = {}
+    for sym, cik in CONSENSUS_SYMBOLS.items():
+        try:
+            before = json.loads((OUT / f"earnings_{sym}.json").read_text(encoding="utf-8"))
+            known = {r["accession"] for r in before.get("releases") or []}
+        except (OSError, ValueError):
+            known = set()
+        try:
+            F.company_pit(cik)
+            pit = json.loads((OUT / "pit" / f"CIK{cik:010d}.json").read_text(encoding="utf-8"))
+        except Exception as e:                            # noqa: BLE001
+            out[sym] = {"error": str(e)[:120]}
+            continue
+        new = [a for a, v in pit["filings"].items() if v.get("form") == "8-K" and "2.02" in (v.get("items") or "") and a not in known
+               and (v.get("accepted_raw") or "") >= "2026-11-01"]
+        if new:
+            out[sym] = {"new_results_8k": new, "earnings": F.earnings(cik, sym), "consensus": consensus([sym])["by_symbol"].get(sym)}
+        else:
+            out[sym] = {"new_results_8k": []}
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- level 4
+def level4() -> dict:
+    from . import level4 as L4
+    r = L4.run(_api())
+    _write("level4_validation.json", r)
+    return r["summary"]
+
+
+def level4_forward() -> dict:
+    """Paper orders placed from 7 Dec 2026 (the bots are in no-trade mode, so normally none)."""
+    from . import level4 as L4
+    api = _api()
+    allo = L4.orders(api, after=f"{START}T00:00:00Z")
+    filled = [o for o in allo if float(o.get("filled_qty") or 0) > 0]
+    res = {"built": now(), "orders_seen": len(allo), "filled": len(filled), "summary": {"market_orders": 0}}
+    if filled:
+        r = L4.run(api)
+        rows = [x for x in r["rows"] if (x["order"].get("submitted_at") or "") >= START]
+        res.update({"rows": rows, "summary": L4.summarize(rows), "data_sha256": r["data_sha256"]})
+    _write("level4_forward.json", res)
+    return {"orders_since": len(allo), "filled": len(filled), "status": res["summary"].get("status", "no paper orders (no-trade mode)")}
+
+
+# ---------------------------------------------------------------------------------------------------- reorganizations
+def reorg() -> dict:
+    from . import fetch as F
+    from . import secmaster as SM
+    merged = {"fetched_at": now(), "source": "Alpaca market data GET /v1/corporate-actions", "windows": {}, "actions": {}}
+    for name, (syms, a, b) in SM.REORG_VALIDATION.items():
+        r = F.corporate_actions(symbols=syms, start=a, end=b, name="_reorg_tmp.json")
+        tmp = json.loads((OUT / "_reorg_tmp.json").read_text(encoding="utf-8"))
+        merged["windows"][name] = {"symbols": syms, "start": a, "end": b, "kinds": r.get("kinds"), "errors": tmp.get("errors")}
+        for k, items in (tmp.get("actions") or {}).items():
+            seen = {x["id"] for x in merged["actions"].get(k, [])}
+            merged["actions"].setdefault(k, []).extend(x for x in items if x["id"] not in seen)
+    (OUT / "_reorg_tmp.json").unlink(missing_ok=True)
+    _write("corporate_actions_reorg.json", merged)
+    v = SM.validate_reorganizations(merged)
+    v["built"] = now()
+    v["windows"] = merged["windows"]
+    _write("secmaster_reorg_validation.json", v)
+    return {"passed": v["passed"], "total": v["total"], "groups": v["groups"], "share_class_changes": v["share_class_changes"],
+            "records": v["records"], "windows": {k: w["kinds"] for k, w in merged["windows"].items()}}
+
+
+def ca_forward(start: str = START) -> dict:
+    """FC-08: every stock merger, stock-and-cash merger and unit split for any US symbol from `start`, run through
+    the master and the ledger on a 100-share holding at cost 100."""
+    from . import ledger as L
+    from . import secmaster as SM
+    api = _api("long-term")
+    end = datetime.now(timezone.utc).date().isoformat()
+    acts, token = {}, None
+    for _ in range(50):
+        q = {"types": "stock_merger,stock_and_cash_merger,unit_split", "start": start, "end": end, "limit": 1000}
+        if token:
+            q["page_token"] = token
+        r = api.get(BR.DATA, "/v1/corporate-actions", q) or {}
+        for k, items in (r.get("corporate_actions") or {}).items():
+            acts.setdefault(k, []).extend(items or [])
+        token = r.get("next_page_token")
+        if not token:
+            break
+    parsed, probs = SM.actions_from_alpaca({"corporate_actions": acts}, lambda s, d: f"SYM:{s}")
+    SM.mark_groups(parsed)
+    m = SM.Master()
+    failures, checked, scc, refused = [], 0, 0, 0
+    for a in parsed:
+        d = a.get("effective_date") or a.get("ex_date")
+        if not d or d < start:
+            continue
+        tx = m.ledger_transaction(a, a["symbol"])
+        if tx is None:
+            continue
+        base = [{"type": "DEPOSIT", "at": "2000-01-03T15:00:00Z", "amount": 1e6, "source_id": "dep"},
+                {"type": "FILL", "at": "2000-01-04T15:00:00Z", "symbol": a["symbol"], "side": "buy", "qty": 100, "price": 100.0, "source_id": "f"}]
+        b = L.Book().apply_all(base + [tx, dict(tx)])
+        legs = a.get("legs") or ([{"new_symbol": a.get("new_symbol"), "ratio": a.get("ratio"), "cost_fraction": 1.0}] if a.get("new_symbol") else [])
+        cash = 100 * float(a.get("cash_per_share") or 0)
+        if a["type"] == "share_class_change":
+            scc += 1
+            if not SM.same_issuer(a.get("old_cusip"), a.get("new_cusip")):
+                failures.append({"event": a["source_id"], "why": "typed share-class change without a shared issuer number"})
+        if len(legs) > 1 and any(l.get("cost_fraction") is None for l in legs):
+            refused += 1
+            if not any("cost-allocation" in e for e in b.errors):
+                failures.append({"event": a["source_id"], "why": "multi-leg conversion without cost fractions was not refused"})
+            checked += 1
+            continue
+        for l in legs:
+            if l["new_symbol"] == a["symbol"]:
+                continue
+            got = b.positions().get(l["new_symbol"], {}).get("qty", 0.0)
+            if abs(got - 100 * float(l["ratio"])) > 1e-6:
+                failures.append({"event": a["source_id"], "why": f"{a['symbol']} -> {l['new_symbol']}: {got:g} shares, expected {100 * float(l['ratio']):g}"})
+        if legs and len(legs) == 1 and legs[0]["new_symbol"] != a["symbol"]:
+            p = b.positions().get(legs[0]["new_symbol"], {})
+            carried = max(0.0, 10_000 - cash)
+            if abs(p.get("qty", 0) * p.get("avg", 0) - carried) > 0.01:
+                failures.append({"event": a["source_id"], "why": f"cost carried {p.get('qty', 0) * p.get('avg', 0):,.2f}, expected {carried:,.2f}"})
+        if len([e for e in b.errors if "applied twice" in e]) != 1:
+            failures.append({"event": a["source_id"], "why": "fed twice was not applied exactly once"})
+        checked += 1
+    res = {"fetched_at": now(), "window": [start, end], "events": len(parsed), "checked": checked, "failures": failures,
+           "share_class_changes": scc, "refused_multi_leg": refused, "kinds": {k: len(v) for k, v in acts.items()},
+           "problems": probs[:10], "source": "Alpaca market data GET /v1/corporate-actions (all symbols)"}
+    _write("ca_forward.json", res)
+    return {k: res[k] for k in ("events", "checked", "share_class_changes", "refused_multi_leg", "kinds")} | {"failures": len(failures)}
+
+
+# ---------------------------------------------------------------------------------------------------- official times
+CPI_RX = re.compile(r"embargoed until\s+(\d{1,2}):(\d{2})\s*([ap])\.?m\.?\s*\(ET\)\s*\w+,\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})", re.I)
+
+
+def official_times() -> dict:
+    """When the Fed's FOMC statement and the BLS CPI release were actually published, from their own sites."""
+    from zoneinfo import ZoneInfo
+    from ..news import sources as S
+    p = OUT / "official_times.json"
+    try:
+        cur = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cur = {}
+    try:
+        for it in S.fed_press():
+            if re.search(r"FOMC statement", it["headline"], re.I) and it["published_at"] >= START:
+                if "FOMC" not in cur or it["published_at"] < cur["FOMC"]["published_at"]:
+                    cur["FOMC"] = {"published_at": it["published_at"], "headline": it["headline"], "url": it["url"],
+                                   "source": "Federal Reserve press-release RSS (pubDate)"}
+    except Exception as e:                                # noqa: BLE001
+        cur.setdefault("errors", []).append(f"{now()} fed: {str(e)[:100]}")
+    st, body = S.http_get("https://www.bls.gov/news.release/cpi.nr0.htm", "text/html")
+    if st == 200:
+        t = re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", body.decode("utf-8", "replace")))
+        m = CPI_RX.search(t)
+        if m:
+            h, mi, ap, mon, day, yr = m.groups()
+            hh = int(h) % 12 + (12 if ap.lower() == "p" else 0)
+            dt = datetime.strptime(f"{yr} {mon} {day} {hh}:{mi}", "%Y %B %d %H:%M").replace(tzinfo=ZoneInfo("America/New_York"))
+            at = dt.astimezone(timezone.utc).isoformat()
+            if at >= START and "CPI" not in cur:
+                cur["CPI"] = {"published_at": at, "source": "BLS CPI news release page (embargo time)",
+                              "url": "https://www.bls.gov/news.release/cpi.nr0.htm"}
+    else:
+        cur.setdefault("errors", []).append(f"{now()} bls: HTTP {st}")
+    cur["errors"] = (cur.get("errors") or [])[-10:]
+    cur["checked_at"] = now()
+    _write("official_times.json", cur)
+    return {k: v for k, v in cur.items() if k != "errors"}
+
+
+# ---------------------------------------------------------------------------------------------------- accounting history
+def accounting_history(acc: dict) -> dict:
+    """One line per daily run: the session it closes and each ledger's reconciliation result (FC-01)."""
+    from datetime import date
+    cal = json.loads((OUT / "calendar.json").read_text(encoding="utf-8"))
+    today = datetime.now(timezone.utc).date().isoformat()
+    days = sorted(s["date"] if isinstance(s, dict) else s for s in cal.get("sessions") or [])
+    done = [d for d in days if d <= today]
+    line = {"session": done[-1] if done else None, "checked_at": now(),
+            "accounts": {k: {"ok": bool((v.get("reconciliation") or {}).get("ok")), "status": (v.get("reconciliation") or {}).get("status")}
+                         for k, v in acc.items() if isinstance(v, dict) and v.get("status") != "BLOCKED"}}
+    with (OUT / "accounting_history.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(line, sort_keys=True) + "\n")
+    return line
+
+
+def forward_checks() -> dict:
+    from . import forward_checks as FC
+    added = FC.register()
+    res = FC.evaluate()
+    return {"registered_now": added, "results": {k: v["result"] for k, v in res.items()}}
+
+
+def everything() -> dict:
+    """The first run of every new job (each guarded: one failure does not stop the rest)."""
+    out = {}
+    for name, fn in (("treasury", treasury), ("consensus", consensus), ("level4", level4), ("reorg", reorg),
+                     ("official_times", official_times), ("ca_forward", ca_forward), ("level4_forward", level4_forward),
+                     ("forward_checks", forward_checks)):
+        try:
+            out[name] = fn()
+        except Exception as e:                            # noqa: BLE001
+            out[name] = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
+        print(f"== {name}:", json.dumps(out[name], default=str)[:1500], flush=True)
+    return out

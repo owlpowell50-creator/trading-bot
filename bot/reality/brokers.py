@@ -3,7 +3,8 @@ bot/reality/brokers.py - read-only access to the bots' Alpaca PAPER accounts, fo
 
 This client can only read. It refuses any method but GET, any host but Alpaca's paper trading host and market-data
 host, and any path outside a short allow-list (account, activities, positions, orders, calendar, clock, assets, bars,
-corporate actions). It never sees an order endpoint with a write verb, so it cannot place, cancel or change an order.
+quotes, trades, corporate actions, news). It has no method but GET, so the orders path can only be READ: it cannot
+place, cancel or change an order.
 Keys come from the environment (GitHub secrets) and are never written anywhere; account numbers are dropped from
 everything this module returns.
 
@@ -21,8 +22,8 @@ import urllib.request
 
 PAPER = "https://paper-api.alpaca.markets"
 DATA = "https://data.alpaca.markets"
-ALLOWED = {PAPER: ("/v2/account", "/v2/positions", "/v2/calendar", "/v2/clock", "/v2/assets"),
-           DATA: ("/v2/stocks/", "/v1/corporate-actions", "/v1beta1/corporate-actions")}
+ALLOWED = {PAPER: ("/v2/account", "/v2/positions", "/v2/calendar", "/v2/clock", "/v2/assets", "/v2/orders"),
+           DATA: ("/v2/stocks/", "/v1/corporate-actions", "/v1beta1/corporate-actions", "/v1beta1/news")}
 KEYS = {"long-term": ("APCA_API_KEY_ID", "APCA_API_SECRET_KEY"), "day-trader": ("APCA_DT_KEY_ID", "APCA_DT_SECRET_KEY")}
 ACCOUNT_FIELDS = ("status", "currency", "cash", "equity", "last_equity", "portfolio_value", "long_market_value",
                   "short_market_value", "created_at")

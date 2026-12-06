@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "daily | verify-accounting | review-portfolio | check-news | check-health | review-performance | pending-research | analyze-company TICKER [DATE] | replay-decision ID | audit-strategy NAME | pit [CIK] | events | replay | demos"
+        description: "daily | fresh | treasury | consensus | level4 | reorg | official-times | ca-forward | forward-checks | verify-accounting | review-portfolio | check-news | check-health | review-performance | pending-research | analyze-company TICKER [DATE] | replay-decision ID | audit-strategy NAME | pit [CIK] | events | replay | demos"
         required: false
         default: "daily"
 permissions:
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Self-tests (synthetic fixtures with hand-worked answers, no network)
-        run: python -m unittest tests.test_reality -q
+        run: python -m unittest tests.test_reality tests.test_reality_fresh -q
       - name: Run
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}

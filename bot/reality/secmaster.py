@@ -10,6 +10,17 @@ Corporate actions are events on a security, each with its source and the source'
 ledger transactions (bot/reality/ledger.py) whose ids come from that source id, so an action is applied once however
 often it is fed. Price series keep the unadjusted source prices; adjusted series are derived next to them with the
 factors that were used.
+
+Share-class changes and reorganizations (Financial Brain 56.0):
+  share_class_change  one class of an issuer becomes another class of the SAME issuer (with or without cash). Alpaca
+                      reports these as stock mergers; a merger whose two CUSIPs share the 6-character issuer number is
+                      re-typed as a share-class change (the CUSIP issuer number is the source-backed test).
+  reorganization      one or more securities become one or more new securities of a new or reorganised issuer on one
+                      date (unit splits, split-offs, a holding company swapped into its listed subsidiary). Conversions
+                      of one event are grouped, so a ticker that the new security takes over (SIRI on 9 Sept 2024)
+                      is converted once, and the old security keeps its own history under its own id.
+Both end the old security's listing ('converted', never 'dropped': it stays in the universe on earlier dates) and
+start the new one's on the effective date when it is a new issue.
 """
 from __future__ import annotations
 
@@ -78,6 +89,14 @@ class Master:
         elif a["type"] in ("delisting", "cash_merger", "stock_merger", "stock_and_cash_merger", "worthless_removal", "redemption"):
             s["listings"][-1]["to"] = d
             s["status"], s["delisted_on"] = "delisted", d
+        elif a["type"] in ("share_class_change", "reorganization"):
+            s["listings"][-1]["to"] = d
+            s["status"], s["delisted_on"] = "converted", d
+            s["converted_into"] = a.get("new_security_id") or a.get("new_symbol") or [l.get("new_symbol") for l in a.get("legs") or []]
+            for nid in [a.get("new_security_id")] + [l.get("new_security_id") for l in a.get("legs") or []]:
+                ns = self.securities.get(nid) if nid else None
+                if ns and ns["listings"][0]["from"] is None and a.get("new_issue"):
+                    ns["listings"][0]["from"] = d
         elif a["type"] == "suspension":
             s.setdefault("suspensions", []).append({"from": d, "to": a.get("end_date")})
         elif a["type"] == "name_change" and a.get("new_name"):
@@ -214,7 +233,34 @@ class Master:
                                                       "cost_fraction": a.get("cost_fraction")}}
         if t in ("delisting", "worthless_removal"):
             return {**base, "type": "DELISTING", "ca": {"last_price": a.get("last_price"), "worthless": t == "worthless_removal"}}
+        if t == "share_class_change":
+            return {**base, "type": "SHARE_CLASS_CHANGE", "ca": {"new_symbol": a["new_symbol"], "ratio": float(a["ratio"]),
+                                                                 "cash_per_share": float(a.get("cash_per_share") or 0),
+                                                                 "fractional": a.get("fractional", "keep"),
+                                                                 "cash_in_lieu_price": a.get("cash_in_lieu_price")}}
+        if t == "reorganization":
+            legs = a.get("legs") or [{"new_symbol": a["new_symbol"], "ratio": float(a["ratio"])}]
+            return {**base, "type": "REORGANIZATION", "ca": {"legs": [{k: l.get(k) for k in ("new_symbol", "ratio", "cost_fraction",
+                                                                                            "cash_in_lieu_price")} for l in legs],
+                                                             "cash_per_share": float(a.get("cash_per_share") or 0),
+                                                             "fractional": a.get("fractional", "keep")}}
         return None
+
+    def group_transaction(self, group: dict, held: list[str]) -> dict | None:
+        """One REORGANIZATION transaction for every converting security of a grouped event that the account holds,
+        so all of them convert together (see reorganization_groups)."""
+        conv = []
+        for a in group["actions"]:
+            if a["symbol"] not in held:
+                continue
+            legs = a.get("legs") or [{"new_symbol": a["new_symbol"], "ratio": float(a["ratio"])}]
+            conv.append({"symbol": a["symbol"], "legs": legs, "cash_per_share": float(a.get("cash_per_share") or 0)})
+        if not conv:
+            return None
+        return {"type": "REORGANIZATION", "at": f"{group['effective_date']}T09:00:00Z", "symbol": conv[0]["symbol"],
+                "source_id": "group:" + "+".join(sorted(f"{a['source']}:{a['source_id']}" for a in group["actions"])),
+                "ca": {"conversions": conv, "fractional": group.get("fractional", "keep")},
+                "meta": {"evidence": "; ".join(sorted({a["source"] for a in group["actions"]})), "corporate_action": "reorganization (grouped)"}}
 
     # ------------------------------------------------------------------------------------------------ storage
     def to_json(self) -> dict:
@@ -268,10 +314,23 @@ def actions_from_alpaca(payload: dict, sec_of_symbol) -> tuple[list[dict], list[
     for k in ("stock_mergers", "stock_and_cash_mergers"):
         for it in acts.get(k, []):
             d = it.get("effective_date") or it.get("process_date")
-            out.append({"type": "stock_merger" if k == "stock_mergers" else "stock_and_cash_merger",
-                        "security_id": sid(it["acquiree_symbol"], d), "symbol": it["acquiree_symbol"], "new_symbol": it["acquirer_symbol"],
+            typ = "stock_merger" if k == "stock_mergers" else "stock_and_cash_merger"
+            if same_issuer(it.get("acquirer_cusip"), it.get("acquiree_cusip")):
+                typ = "share_class_change"                  # one issuer's class into another class of the same issuer
+            out.append({"type": typ, "security_id": sid(it["acquiree_symbol"], d), "symbol": it["acquiree_symbol"], "new_symbol": it["acquirer_symbol"],
                         "ratio": float(it["acquirer_rate"]) / float(it.get("acquiree_rate") or 1),
-                        "cash_per_share": float(it.get("cash_rate") or 0), "effective_date": d, "source": src, "source_id": it["id"]})
+                        "cash_per_share": float(it.get("cash_rate") or 0), "effective_date": d, "source": src, "source_id": it["id"],
+                        "old_cusip": it.get("acquiree_cusip"), "new_cusip": it.get("acquirer_cusip"), "alpaca_type": k})
+    for it in acts.get("unit_splits", []):
+        d = it.get("effective_date") or it.get("process_date")
+        old_rate = float(it.get("old_rate") or 1)
+        legs = [{"new_symbol": it["new_symbol"], "ratio": float(it["new_rate"]) / old_rate, "cost_fraction": None, "new_cusip": it.get("new_cusip")}]
+        if it.get("alternate_symbol"):
+            legs.append({"new_symbol": it["alternate_symbol"], "ratio": float(it.get("alternate_rate") or 0) / old_rate, "cost_fraction": None,
+                         "new_cusip": it.get("alternate_cusip")})
+        out.append({"type": "reorganization", "security_id": sid(it["old_symbol"], d), "symbol": it["old_symbol"], "legs": legs,
+                    "effective_date": d, "source": src, "source_id": it["id"], "alpaca_type": "unit_splits",
+                    "note": "unit split: the cost split between the share and the warrant needs their relative values (issuer or first prices)"})
     for it in acts.get("spin_offs", []):
         out.append({"type": "spin_off", "security_id": sid(it["source_symbol"], it["ex_date"]), "symbol": it["source_symbol"],
                     "new_symbol": it["new_symbol"], "ratio": float(it["new_rate"]) / float(it.get("source_rate") or 1),
@@ -286,6 +345,42 @@ def actions_from_alpaca(payload: dict, sec_of_symbol) -> tuple[list[dict], list[
         out.append({"type": "redemption", "security_id": sid(it["symbol"], d), "symbol": it["symbol"], "rate": float(it.get("rate") or 0),
                     "effective_date": d, "source": src, "source_id": it["id"]})
     return [a for a in out if a["security_id"]], probs
+
+
+def same_issuer(cusip_a: str | None, cusip_b: str | None) -> bool:
+    """CUSIP characters 1-6 are the issuer number: two securities with the same six are classes of one issuer."""
+    return bool(cusip_a and cusip_b and len(cusip_a) >= 6 and len(cusip_b) >= 6 and cusip_a[:6] == cusip_b[:6])
+
+
+def reorganization_groups(actions: list[dict]) -> list[dict]:
+    """Conversions that belong to one event: same effective date and same new security, from two or more old
+    securities, or where the new security took over one of the old tickers. Each group is re-typed 'reorganization'
+    unless it is a single share-class change."""
+    by = {}
+    for a in actions:
+        if a["type"] not in ("stock_merger", "stock_and_cash_merger", "share_class_change", "reorganization") or not a.get("new_symbol"):
+            continue
+        by.setdefault((a.get("effective_date"), a["new_symbol"]), []).append(a)
+    out = []
+    for (d, new), acts in sorted(by.items(), key=lambda x: (x[0][0] or "", x[0][1])):
+        olds = {a["symbol"] for a in acts}
+        reuse = new in olds
+        if len(olds) >= 2 or reuse:
+            out.append({"effective_date": d, "new_symbol": new, "old_symbols": sorted(olds), "ticker_reused": reuse,
+                        "actions": acts, "type": "reorganization"})
+    return out
+
+
+def mark_groups(actions: list[dict]) -> list[dict]:
+    """Re-type the conversions that belong to a grouped event as 'reorganization' (Alpaca's own type is kept in
+    'alpaca_type'); returns the groups."""
+    groups = reorganization_groups(actions)
+    for g in groups:
+        for a in g["actions"]:
+            if a["type"] != "share_class_change":
+                a["type"] = "reorganization"
+            a["group"] = f"{g['effective_date']}:{g['new_symbol']}"
+    return groups
 
 
 def bots_master(ca_payload: dict | None = None) -> tuple[Master, list[str]]:
@@ -313,6 +408,7 @@ def bots_master(ca_payload: dict | None = None) -> tuple[Master, list[str]]:
     probs = []
     if ca_payload:
         acts, probs = actions_from_alpaca(ca_payload, lambda s, d: (m.resolve(s, d) or {}).get("security_id"))
+        mark_groups(acts)
         for a in acts:
             m.add_action(a)
     return m, probs
@@ -445,3 +541,100 @@ def validate_history(ca_payload: dict, issuers_payload: dict | None, pit_payload
            m.classify_revision("CUSIP:67066G104", 11.93, 1.19, "2024-02-21", "2025-02-26", True), "split recast (x10)")
     return {"checks": checks, "passed": sum(c["ok"] for c in checks), "total": len(checks), "problems": probs,
             "nvidia_revisions_classified": rev, "securities": len(m.securities), "actions": len(m.actions)}
+
+
+# ---------------------------------------------------------------------------------------------------- reorganizations
+REORG_VALIDATION = {   # the real events checked (symbols and windows only; the terms come from Alpaca's records)
+    "Liberty Sirius XM split-off and combination with Sirius XM Holdings (Sept 2024)": (["LSXMA", "LSXMB", "LSXMK", "SIRI"], "2024-08-15", "2024-10-15"),
+    "Constellation Brands Class B reclassified into Class A (Nov 2022)": (["STZ", "STZ.B"], "2022-10-15", "2022-12-15"),
+}
+
+
+def validate_reorganizations(ca_payload: dict) -> dict:
+    """Master and ledger checks on real share-class changes and reorganizations, built from Alpaca's records alone:
+    every expected answer below is derived from the record it checks (ratio, cash, CUSIPs, dates), so the checks test
+    the mechanics and the identity rules, not numbers typed from memory."""
+    from . import ledger as L
+    acts = ca_payload.get("actions") or ca_payload.get("corporate_actions") or {}
+    recs = [dict(it, _kind=k) for k in ("stock_mergers", "stock_and_cash_mergers") for it in acts.get(k, [])]
+    m = Master()
+    for it in recs:                                       # every CUSIP in the records becomes a security
+        d = it.get("effective_date") or it.get("process_date")
+        for role in ("acquiree", "acquirer"):
+            c, sym = it.get(f"{role}_cusip"), it.get(f"{role}_symbol")
+            if c and f"CUSIP:{c}" not in m.securities:
+                m.add_security(f"CUSIP:{c}", f"ISSUER:{c[:6]}", "common stock", sym, None, "Alpaca corporate actions", cusip=c)
+    # a new security that takes over a converting security's ticker starts trading on the effective date
+    olds = {(it.get("effective_date") or it.get("process_date"), it["acquiree_symbol"]) for it in recs}
+    for it in recs:
+        d = it.get("effective_date") or it.get("process_date")
+        if (d, it["acquirer_symbol"]) in olds and it["acquirer_cusip"] != it["acquiree_cusip"]:
+            m.securities[f"CUSIP:{it['acquirer_cusip']}"]["listings"][0]["from"] = d
+
+    def sec_of(sym, d):
+        hits = [s for s in m.securities.values() if any(l["ticker"] == sym and (l["from"] is None or l["from"] <= d) and (l["to"] is None or d < l["to"])
+                                                      for l in s["listings"])]
+        old = [s for s in hits if s["listings"][0]["from"] is None]       # on the effective date the converting (old) one
+        return (old or hits or [{}])[0].get("security_id")
+
+    actions, probs = actions_from_alpaca({"corporate_actions": {k: acts.get(k, []) for k in ("stock_mergers", "stock_and_cash_mergers")}}, sec_of)
+    groups = mark_groups(actions)
+    for a in actions:
+        new = [it for it in recs if it["id"] == a["source_id"]][0]
+        a["new_security_id"] = f"CUSIP:{new['acquirer_cusip']}"
+        m.add_action(a)
+    checks = []
+
+    def ck(name, got, want):
+        checks.append({"check": name, "ok": got == want, "got": got, "expected": want})
+
+    from datetime import date as D, timedelta as TD
+    for g in groups:
+        d = g["effective_date"]
+        before = (D.fromisoformat(d) - TD(days=1)).isoformat()
+        if g["ticker_reused"]:
+            reused = [a for a in g["actions"] if a["symbol"] == g["new_symbol"]][0]
+            ck(f"{g['new_symbol']} on {before} is the old security {reused['old_cusip']}",
+               (m.resolve(g["new_symbol"], before) or {}).get("cusip"), reused["old_cusip"])
+            ck(f"{g['new_symbol']} on {d} is the new security {reused['new_cusip']}",
+               (m.resolve(g["new_symbol"], d) or {}).get("cusip"), reused["new_cusip"])
+            ck(f"the old {g['new_symbol']} security is in the universe on {before} and converted on {d}",
+               [f"CUSIP:{reused['old_cusip']}" in {s['security_id'] for s in m.universe(before)},
+                m.securities[f"CUSIP:{reused['old_cusip']}"]["status"]], [True, "converted"])
+        held = g["old_symbols"]
+        tx = m.group_transaction(g, held)
+        txs = [{"type": "DEPOSIT", "at": f"{before}T12:00:00Z", "amount": 1e7, "source_id": "dep"}]
+        for i, s in enumerate(held):
+            txs.append({"type": "FILL", "at": f"{before}T15:00:00Z", "symbol": s, "side": "buy", "qty": 100, "price": 100.0, "source_id": f"f{i}"})
+        b = L.Book().apply_all(txs + [tx, dict(tx)])     # fed twice: must apply once
+        want_qty = sum(100 * float(a["ratio"]) for a in g["actions"] if a["symbol"] in held)
+        want_cash = sum(100 * float(a.get("cash_per_share") or 0) for a in g["actions"] if a["symbol"] in held)
+        got = b.positions().get(g["new_symbol"], {})
+        ck(f"{g['effective_date']} reorganization into {g['new_symbol']}: 100 shares of each of {', '.join(held)} become "
+           f"{want_qty:g} {g['new_symbol']} in one grouped conversion",
+           round(got.get("qty", 0), 6), round(want_qty, 6))
+        ck(f"... cost carried over ({len(held)} x 10,000 less cash {want_cash:,.2f})",
+           round(got.get("qty", 0) * got.get("avg", 0), 2), round(len(held) * 10_000 - want_cash, 2))
+        ck("... fed twice, applied once (the second is reported as an error, not applied)",
+           [len([e for e in b.errors if "applied twice" in e]), sorted(b.positions())], [1, [g["new_symbol"]]])
+    for a in [a for a in actions if a["type"] == "share_class_change"]:
+        d = a["effective_date"]
+        before = (D.fromisoformat(d) - TD(days=1)).isoformat()
+        ck(f"{a['symbol']} -> {a['new_symbol']} ({d}) is typed a share-class change: CUSIPs {a['old_cusip']} and {a['new_cusip']} "
+           "share the issuer number", same_issuer(a["old_cusip"], a["new_cusip"]), True)
+        tx = m.ledger_transaction(a, a["symbol"])
+        b = L.Book().apply_all([{"type": "DEPOSIT", "at": f"{before}T12:00:00Z", "amount": 1e6, "source_id": "dep"},
+                                {"type": "FILL", "at": f"{before}T15:00:00Z", "symbol": a["symbol"], "side": "buy", "qty": 100, "price": 250.0, "source_id": "f"}, tx])
+        p = b.positions().get(a["new_symbol"], {})
+        cash = 100 * float(a.get("cash_per_share") or 0)
+        ck(f"100 {a['symbol']} at 250 -> {100 * a['ratio']:g} {a['new_symbol']} + cash {cash:,.2f}; cost {25_000 - cash:,.2f}",
+           [round(p.get("qty", 0), 6), round(b.cash - (1e6 - 25_000), 2), round(p.get("qty", 0) * p.get("avg", 0), 2)],
+           [round(100 * a["ratio"], 6), round(cash, 2), round(25_000 - cash, 2)])
+        ck(f"{a['symbol']} on {before} resolves, on {d} it does not (converted, kept in the history)",
+           [bool(m.resolve(a["symbol"], before)), m.resolve(a["symbol"], d) is None, m.securities[a["security_id"]]["status"]],
+           [True, True, "converted"])
+    return {"checks": checks, "passed": sum(c["ok"] for c in checks), "total": len(checks), "groups": [
+        {k: g[k] for k in ("effective_date", "new_symbol", "old_symbols", "ticker_reused")} for g in groups],
+        "share_class_changes": [{"symbol": a["symbol"], "new_symbol": a["new_symbol"], "effective_date": a["effective_date"],
+                                 "ratio": a["ratio"], "cash_per_share": a.get("cash_per_share")} for a in actions if a["type"] == "share_class_change"],
+        "records": len(recs), "problems": probs}

@@ -7,6 +7,14 @@ cancels or changes an order, moves money, or starts the owner's 30-day experimen
                         reconcile with the broker; performance is withheld unless they reconcile
   fetch                 GitHub only (keys): broker activity histories, market calendar, corporate actions
   notes                 rewrite the checkpoint, the Command Center and the Investment Control Center
+  treasury              GitHub: TreasuryDirect auctions (owner's GRANT-0001), bond-fund reactions; FC-03/FC-04 before 7 Dec
+  consensus [SYM ...]   GitHub: Benzinga consensus (Alpaca news) for each earnings release; derived surprises only
+  level4                GitHub: the quote-aware simulator against every day-trader paper fill (pre-registered criteria)
+  reorg                 GitHub: share-class change and reorganization checks on Alpaca's real records
+  official-times        GitHub: when the Fed's FOMC statement and BLS's CPI were actually published
+  ca-forward            GitHub: every merger / unit split from 7 Dec 2026 through the master and the ledger (FC-08)
+  forward-checks        register the pre-registered fresh-data checks and judge them on the data present
+  fresh                 GitHub: all of the above once
 """
 from __future__ import annotations
 
@@ -94,13 +102,40 @@ def main(argv=None) -> int:
             print("shadow resolutions:", FW.resolve_shadow(F.bars, BR.ReadOnlyAlpaca("day-trader")))
         except Exception as e:                           # noqa: BLE001 - the accounting below must still run
             print("shadow resolutions skipped:", str(e)[:160])
-        _print_accounting(accounting())
+        acc = accounting()
+        _print_accounting(acc)
+        from . import fresh as FR
+        for name, fn in (("accounting history", lambda: FR.accounting_history(acc)), ("treasury", lambda: FR.treasury(days_back=45)),
+                         ("earnings refresh", FR.refresh_earnings), ("official times", FR.official_times),
+                         ("corporate actions from 7 Dec", FR.ca_forward), ("level 4 on new paper orders", FR.level4_forward)):
+            try:
+                print(f"{name}:", json.dumps(fn(), default=str)[:800])
+            except Exception as e:                       # noqa: BLE001 - one source down must not stop the others
+                print(f"{name} skipped: {type(e).__name__}: {str(e)[:160]}")
         from . import events as E
         from . import notes as N
         from . import control as C
         cal = E.catalyst_calendar()
         F._write("catalysts.json", cal)
         F._write("catalyst_notice.json", E.bots_notice(cal))
+        print("forward checks:", json.dumps(FR.forward_checks(), default=str))
+        N.refresh()
+        return 0
+    if c in ("treasury", "consensus", "level4", "reorg", "official-times", "ca-forward", "forward-checks", "fresh"):
+        from . import fresh as FR
+        fn = {"treasury": FR.treasury, "consensus": lambda: FR.consensus(a.args or None), "level4": FR.level4, "reorg": FR.reorg,
+              "official-times": FR.official_times, "ca-forward": FR.ca_forward, "forward-checks": FR.forward_checks,
+              "fresh": FR.everything}[c]
+        res = fn()
+        if c != "fresh":
+            print(json.dumps(res, indent=1, default=str)[:6000])
+        if c in ("treasury", "consensus", "fresh"):
+            from . import events as E
+            from .fetch import _write
+            cal = E.catalyst_calendar()
+            _write("catalysts.json", cal)
+            _write("catalyst_notice.json", E.bots_notice(cal))
+        from . import notes as N
         N.refresh()
         return 0
     if c == "fetch":

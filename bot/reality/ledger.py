@@ -16,6 +16,13 @@ Accounting conventions (deterministic; amounts in US dollars, floats rounded onl
   corporate actions applied once each (by id): splits and stock dividends change shares and the average, never the
                     cost or the value; a ticker change moves the position; a cash merger closes it at the deal price;
                     a stock merger converts it; a spin-off needs the issuer's cost-allocation fraction or is refused;
+                    a SHARE-CLASS CHANGE (one class of an issuer into another) and a REORGANIZATION (one or more
+                    securities into one or more new ones, with or without cash) carry the total cost over to the new
+                    shares (split between several new securities by the issuer's cost fractions, refused without
+                    them); cash received reduces the carried cost (any excess is a realised gain); fractional new
+                    shares are kept, or paid in cash as a sale of the fraction (cash in lieu). All conversions of one
+                    event are applied together, so a ticker the new security reuses (SIRI in Sept 2024) is never
+                    converted twice;
                     a delisting keeps the position, valued at its last price (or zero when worthless), never dropped
   cash-only         an account marked cash-only may not go below zero cash; that is an error, not a margin loan
   valuation         marks (price, time, source) are VALUATION records; NAV = cash + sum(shares x mark)
@@ -36,8 +43,10 @@ from ..data import ROOT
 
 DIR = ROOT / "state" / "reality"
 TYPES = {"DEPOSIT", "WITHDRAWAL", "FILL", "FEE", "DIVIDEND", "INTEREST", "FINANCING", "SPLIT", "STOCK_DIVIDEND",
-         "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING", "VALUATION", "ORDER", "VOID"}
-CA_TYPES = {"SPLIT", "STOCK_DIVIDEND", "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING"}
+         "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING", "SHARE_CLASS_CHANGE", "REORGANIZATION",
+         "VALUATION", "ORDER", "VOID"}
+CA_TYPES = {"SPLIT", "STOCK_DIVIDEND", "TICKER_CHANGE", "MERGER_CASH", "MERGER_STOCK", "SPINOFF", "DELISTING",
+            "SHARE_CLASS_CHANGE", "REORGANIZATION"}
 QTY_TOL, CASH_TOL = 1e-6, 0.01
 DEFAULT_POLICY = {"cash_only": False, "cost_basis": "average", "dividends": "cash on the pay date",
                   "currency": "USD", "uncredited_dividends": "economic view only"}
@@ -102,7 +111,7 @@ class Ledger:
 
 
 _ORDER = {"VOID": -1, "DEPOSIT": 0, "SPLIT": 1, "STOCK_DIVIDEND": 1, "TICKER_CHANGE": 1, "MERGER_CASH": 2, "MERGER_STOCK": 2,
-          "SPINOFF": 2, "DELISTING": 2, "DIVIDEND": 3, "FILL": 4, "FEE": 5, "INTEREST": 5, "FINANCING": 5,
+          "SPINOFF": 2, "DELISTING": 2, "SHARE_CLASS_CHANGE": 2, "REORGANIZATION": 2, "DIVIDEND": 3, "FILL": 4, "FEE": 5, "INTEREST": 5, "FINANCING": 5,
           "WITHDRAWAL": 6, "VALUATION": 9, "ORDER": 9}
 
 
@@ -117,6 +126,22 @@ def _validate(t: dict) -> None:
             raise LedgerError(f"invalid fill: side {t.get('side')}, qty {t.get('qty')}, price {t.get('price')}")
     if t["type"] in ("SPLIT", "STOCK_DIVIDEND", "MERGER_STOCK", "SPINOFF") and not float((t.get("ca") or {}).get("ratio") or 0) > 0:
         raise LedgerError(f"{t['type']} needs a positive ratio")
+    if t["type"] == "SHARE_CLASS_CHANGE":
+        ca = t.get("ca") or {}
+        if not ca.get("new_symbol") or not float(ca.get("ratio") or 0) > 0:
+            raise LedgerError("SHARE_CLASS_CHANGE needs the new class's symbol and a positive ratio")
+    if t["type"] == "REORGANIZATION":
+        ca = t.get("ca") or {}
+        conv = ca.get("conversions") or [{"symbol": t.get("symbol"), "legs": ca.get("legs") or [], "cash_per_share": ca.get("cash_per_share")}]
+        for c in conv:
+            if not c.get("symbol"):
+                raise LedgerError("a REORGANIZATION conversion names the security it converts")
+            legs = c.get("legs") or []
+            if not legs and not float(c.get("cash_per_share") or 0) > 0:
+                raise LedgerError("a REORGANIZATION conversion gives new shares (legs) or cash")
+            for l in legs:
+                if not l.get("new_symbol") or not float(l.get("ratio") or 0) > 0:
+                    raise LedgerError("a REORGANIZATION leg needs the new symbol and a positive ratio")
     if t["type"] == "VOID" and not (t.get("ref") and t.get("reason")):
         raise LedgerError("a VOID names the record it corrects (ref) and why")
 
@@ -344,21 +369,12 @@ class Book:
         p["qty"], p["avg"] = 0.0, 0.0
 
     def _merger_stock(self, t):
+        """Shares of the acquirer for each share held (plus any cash): the conversion rules of _convert_all."""
         if not self._ca_once(t):
             return
-        s = self.aliases.get(t["symbol"], t["symbol"])
-        new, r = t["ca"]["new_symbol"], float(t["ca"]["ratio"])
-        p = self.pos.get(s)
-        if not p or abs(p["qty"]) <= QTY_TOL:
-            return
-        cost = p["qty"] * p["avg"]
-        cash_part = float(t["ca"].get("cash_per_share") or 0) * p["qty"]
-        np_ = self.pos.setdefault(new, {"qty": 0.0, "avg": 0.0})
-        tot = np_["qty"] * np_["avg"] + cost - cash_part
-        np_["qty"] += p["qty"] * r
-        np_["avg"] = tot / np_["qty"] if np_["qty"] else 0.0
-        self.cash += cash_part
-        p["qty"], p["avg"] = 0.0, 0.0
+        ca = t["ca"]
+        self._convert_all([{"symbol": t["symbol"], "legs": [{"new_symbol": ca["new_symbol"], "ratio": ca["ratio"], "cost_fraction": 1.0}],
+                            "cash_per_share": ca.get("cash_per_share")}], "keep", "stock merger")
 
     def _spinoff(self, t):
         if not self._ca_once(t):
@@ -378,6 +394,84 @@ class Book:
         np_["avg"] = (np_["qty"] * np_["avg"] + cost * float(f)) / (np_["qty"] + new_qty)
         np_["qty"] += new_qty
         p["avg"] = cost * (1 - float(f)) / p["qty"]
+
+    def _share_class_change(self, t):
+        """One class of an issuer becomes another (ratio new per old, optional cash per old share)."""
+        if not self._ca_once(t):
+            return
+        ca = t["ca"]
+        leg = {"new_symbol": ca["new_symbol"], "ratio": ca["ratio"], "cost_fraction": 1.0, "cash_in_lieu_price": ca.get("cash_in_lieu_price")}
+        done = self._convert_all([{"symbol": t["symbol"], "legs": [leg], "cash_per_share": ca.get("cash_per_share")}],
+                                 ca.get("fractional", "keep"), "share-class change")
+        if done and ca["new_symbol"] != t["symbol"]:
+            self.aliases[t["symbol"]] = ca["new_symbol"]
+
+    def _reorganization(self, t):
+        """One or more securities into one or more new ones (and/or cash), all conversions of the event at once."""
+        if not self._ca_once(t):
+            return
+        ca = t["ca"]
+        conv = ca.get("conversions") or [{"symbol": t["symbol"], "legs": ca.get("legs") or [], "cash_per_share": ca.get("cash_per_share")}]
+        self._convert_all(conv, ca.get("fractional", "keep"), "reorganization")
+
+    def _convert_all(self, conversions: list[dict], fractional: str, what: str) -> bool:
+        """Phase 1 takes every converting position out; phase 2 pays the cash and books the new shares. Nothing is
+        applied when a conversion cannot be costed (missing or inconsistent cost fractions)."""
+        taken = []
+        for c in conversions:
+            s = self.aliases.get(c["symbol"], c["symbol"])
+            p = self.pos.get(s)
+            if not p or abs(p["qty"]) <= QTY_TOL:
+                continue
+            legs = c.get("legs") or []
+            if len(legs) > 1 and any(l.get("cost_fraction") is None for l in legs):
+                self.errors.append(f"{what} of {s} into {', '.join(l['new_symbol'] for l in legs)}: the issuer's cost-allocation "
+                                   "fractions are missing (Form 8937), so the cost of the new positions is unknown: not applied")
+                return False
+            fr = [1.0] if len(legs) == 1 and legs[0].get("cost_fraction") is None else [float(l.get("cost_fraction") or 0) for l in legs]
+            if legs and abs(sum(fr) - 1.0) > 1e-6:
+                self.errors.append(f"{what} of {s}: cost fractions add up to {sum(fr):g}, not 1: not applied")
+                return False
+            taken.append((s, legs, fr, float(c.get("cash_per_share") or 0), p["qty"], p["qty"] * p["avg"], self.strategy_of.get(s)))
+        for s, *_ in taken:
+            self.pos[s] = {"qty": 0.0, "avg": 0.0}
+        for s, legs, fr, cps, qty, cost, strat in taken:
+            key = strat or "unattributed"
+            cash = cps * qty
+            carried = cost - cash
+            if not legs:                                   # all cash: a sale of the whole position
+                self.realized[s] += cash - cost
+                self.by_strategy[key] += cash - cost
+                carried = 0.0
+            elif qty > 0 and carried < 0:                  # cash above the cost basis: the excess is a realised gain
+                self.realized[s] += -carried
+                self.by_strategy[key] += -carried
+                carried = 0.0
+            self.cash += cash
+            for l, f in zip(legs, fr):
+                new, nq, lc = l["new_symbol"], qty * float(l["ratio"]), carried * f
+                if fractional == "cash_in_lieu" and qty > 0:
+                    whole = math.floor(nq + 1e-9)
+                    frac = nq - whole
+                    if frac > 1e-9:
+                        px = l.get("cash_in_lieu_price")
+                        if px is None:
+                            self.warnings.append(f"{what} of {s}: {frac:g} fractional {new} kept (no cash-in-lieu price given)")
+                        else:
+                            fc = lc * frac / nq
+                            proceeds = frac * float(px)
+                            self.cash += proceeds
+                            self.realized[new] += proceeds - fc
+                            self.by_strategy[key] += proceeds - fc
+                            lc -= fc
+                            nq = whole
+                np_ = self.pos.setdefault(new, {"qty": 0.0, "avg": 0.0})
+                tot = np_["qty"] * np_["avg"] + lc
+                np_["qty"] += nq
+                np_["avg"] = tot / np_["qty"] if abs(np_["qty"]) > QTY_TOL else 0.0
+                if strat:
+                    self.strategy_of[new] = strat
+        return bool(taken)
 
     def _delisting(self, t):
         if not self._ca_once(t):

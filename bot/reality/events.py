@@ -11,9 +11,12 @@ Statuses (never mixed):
   scheduled   on a recurring official schedule whose occurrence is not yet published with a time
 
 Expectations: a surprise is computed only against an expectation that has a SOURCE, a SOURCE TYPE and a TIMESTAMP
-before the event. Types: 'consensus' (analyst estimates: this system has no licensed consensus provider, so every
-consensus surprise is refused), 'company guidance' (the issuer's own outlook, from its filing, with the filing's
-acceptance time), 'model baseline' (a stated naive model on point-in-time data, labelled as such). A positive
+before the event. Types: 'consensus' (analyst estimates, only from the connected provider: Benzinga through the Alpaca
+news API, see bot/reality/consensus.py; any other source is refused), 'company guidance' (the issuer's own outlook,
+from its filing, with the filing's acceptance time), 'model baseline' (a stated naive model on point-in-time data,
+labelled as such). One exception to 'before the event', for consensus only: a publisher's results headline that QUOTES
+the pre-release estimate after the release is accepted to measure the surprise, flagged as not visible before the
+event (never usable for a decision taken before it). A positive
 surprise is never read as a positive return: the market reaction is measured separately, or reported as missing.
 Nothing here places an order or changes a rule; the notice for the bots is information only.
 """
@@ -29,7 +32,7 @@ from ..data import ROOT
 
 STATUSES = ("historical", "confirmed", "tentative", "scheduled")
 SOURCE_TYPES = ("consensus", "company guidance", "model baseline")
-CONSENSUS_PROVIDERS: tuple = ()        # none licensed or connected; adding one needs the owner's approval (61.0)
+CONSENSUS_PROVIDERS: tuple = ("Benzinga (Alpaca news API)",)   # the owner's existing Alpaca data subscription (FB43's feed)
 OUT = ROOT / "state" / "reality"
 
 
@@ -53,11 +56,15 @@ def check_expectation(exp: dict | None, event_at: str) -> dict:
     if exp["source_type"] not in SOURCE_TYPES:
         raise Rejected(f"unknown expectation type {exp['source_type']!r}")
     if exp["source_type"] == "consensus" and exp["source"] not in CONSENSUS_PROVIDERS:
-        raise Rejected(f"consensus figure from {exp['source']!r} refused: no licensed consensus provider is connected, so "
-                       "analyst expectations are never typed in or guessed")
+        raise Rejected(f"consensus figure from {exp['source']!r} refused: it is not the connected consensus provider "
+                       f"({', '.join(CONSENSUS_PROVIDERS)}); analyst expectations are never typed in or guessed")
     if exp["as_of"] >= event_at:
+        if exp["source_type"] == "consensus" and exp.get("quoted_pre_release_estimate"):
+            return dict(exp, usable_before_event=False,
+                        note="the provider quoted its pre-release estimate after the release: it measures the surprise, "
+                             "but nobody could have used it from this system before the event")
         raise Rejected(f"expectation dated {exp['as_of']} is not before the event ({event_at}): hindsight, refused")
-    return exp
+    return dict(exp, usable_before_event=True)
 
 
 def assess(event: dict, actual: dict | None, expectation: dict | None, reaction: dict | None = None,
@@ -232,13 +239,32 @@ def catalyst_calendar(now_at: str | None = None, root: Path | None = None) -> di
                            "publisher": d.get("entity"), "kind": "earnings announcement", "major": sym in bots, "symbol": sym,
                            "status": "tentative", "basis": f"projected: last release + the average gap of the last four ({gap:.0f} days); "
                                                            "not announced by the company", "links": {"bots": bots.get(sym, [])}})
+    try:                                                   # Treasury auctions (TreasuryDirect, owner's GRANT-0001)
+        from . import treasury as T
+        tfile = root / "state" / "reality" / "treasury_auctions.json"
+        if tfile.exists():
+            ev += T.calendar_events(json.loads(tfile.read_text(encoding="utf-8")), now_at, bots)
+    except (OSError, ValueError) as e:                     # a broken file is reported, the rest of the calendar stands
+        ev.append({"id": "UST-error", "at": now_at, "name": f"Treasury auctions not loaded: {e}", "kind": "Treasury auction",
+                   "status": "historical", "major": False, "links": {}})
+    for sym in ("NVDA", "COST", "V"):                      # consensus surprises (derived numbers) on the release events
+        cf = root / "state" / "reality" / f"consensus_{sym}.json"
+        if not cf.exists():
+            continue
+        rows = {r["release"]: r for r in json.loads(cf.read_text(encoding="utf-8")).get("rows") or []}
+        for e in ev:
+            if e.get("symbol") == sym and e["id"].startswith("ER-") and e["at"] in rows:
+                e["consensus"] = rows[e["at"]]["assessment"]
     ev.sort(key=lambda e: e["at"])
     counts = {s: sum(1 for e in ev if e["status"] == s) for s in STATUSES}
     return {"built": now_at, "events": ev, "counts": counts,
             "sources": ["BLS iCalendar", "BEA iCalendar", "Federal Reserve FOMC calendar", "company press releases (news agent)",
-                        "SEC EDGAR 8-K item 2.02 acceptance times"],
-            "not_covered": ["Treasury auctions: TreasuryDirect is a new external service and needs the owner's approval (61.0)",
-                            "analyst consensus: no licensed provider",
+                        "SEC EDGAR 8-K item 2.02 acceptance times", "TreasuryDirect auctions (announced and held; owner's GRANT-0001)",
+                        "Benzinga consensus via the Alpaca news API (derived surprises on release events)"],
+            "not_covered": ["Treasury's own quarterly tentative auction schedule (a PDF on home.treasury.gov): coupon auctions beyond "
+                            "Treasury's announcements are the Brain's projections, labelled tentative",
+                            "auction tails: the when-issued yield at the close is market data this system does not have",
+                            "analyst consensus for companies other than NVIDIA, Costco and Visa (the same code runs for any symbol)",
                             "investor presentations and debt refinancings only as 8-K item codes (7.01, 1.01, 2.03) for the companies with "
                             "point-in-time files: the documents' contents are not read",
                             "regulatory decisions outside companies' own filings: no structured source connected"]}
@@ -306,7 +332,8 @@ def q4_from_annual(recs: list[dict], release_at: str) -> dict | None:
 
 def expectation_checks(symbol: str, rows: list[dict], recs: list[dict], reactions: dict, tol: float = 0.02) -> list[dict]:
     """For each release: the quarter, the actual revenue (press release, validated against XBRL when the 10-Q
-    exists), and three expectation checks: consensus (refused), the previous release's guidance, a seasonal baseline."""
+    exists), and three expectation checks: consensus (computed in the GitHub run from the licensed provider, see
+    bot/reality/consensus.py; here only a pointer), the previous release's guidance, a seasonal baseline."""
     out = []
     for i, r in enumerate(rows):
         event = {"id": f"ER-{symbol}-{r['accession']}", "at": r["at"]}
@@ -350,7 +377,9 @@ def expectation_checks(symbol: str, rows: list[dict], recs: list[dict], reaction
         react = reactions.get(r["at"])
         out.append({"release": r["at"], "accession": r["accession"], "quarter": f"{q[0]}..{q[1]}" if q else None,
                     "actual_validation": validation,
-                    "vs_consensus": assess(event, actual, {"value": None, "source": "analyst survey", "source_type": "consensus", "as_of": None}, react),
+                    "vs_consensus": {"see": f"state/reality/consensus_{symbol}.json",
+                                     "why": "the estimates are Benzinga's (licensed): the surprise is computed in the GitHub run and "
+                                            "only derived numbers are saved there"},
                     "vs_company_guidance": assess(event, actual, guide, react),
                     "vs_model_baseline": assess(event, actual, base, react)})
     return out

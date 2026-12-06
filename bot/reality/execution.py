@@ -13,7 +13,10 @@ Realism levels (the level actually used is reported with every result):
   2  level 1 plus half-spread, slippage, regulatory fees and a participation cap (partial fills), as stated assumptions
   3  level 2 on intraday bars (5 minutes or shorter) inside the real session; asking for level 3 with daily bars
      gives level 2 and says so
-  4  quote- or order-book-aware: NOT SUPPORTED, because no quote or order-book history exists in this system
+  4  quote-aware: QuoteSimulator below, on SIP top-of-book quotes (NBBO) and trade prints for the order's window.
+     The bar Simulator refuses level 4: bars cannot give it. There is no order-book DEPTH for US stocks in this system
+     (Alpaca has none), so an order larger than the displayed NBBO size walks forward in time through later quotes;
+     that walk is the one assumption and every fill says when it was used
 Conservative rules that bars force on us:
   - an order fills only on bars that start at or after it was accepted (never inside the bar that produced the signal)
   - a limit order needs the price to trade THROUGH the limit; a bar that only touches it does not fill it
@@ -26,6 +29,7 @@ Nothing here invents an order book: spreads and slippage are labelled assumption
 from __future__ import annotations
 
 import math
+import re
 from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -74,7 +78,8 @@ class Simulator:
     def __init__(self, level: int = 2, costs: dict | None = None, venue: str = "SIMULATED", risk_gate=None, ledger=None,
                  early_closes=(), holidays=(), touch_fill: bool = False, strategy: str | None = None):
         if level >= 4:
-            raise NotSupported("level 4 needs quote or order-book history, which this system does not have")
+            raise NotSupported("level 4 is quote-aware: bars cannot give it. Use QuoteSimulator with the order window's "
+                               "SIP quotes and trades (bot/reality/level4.py fetches them in GitHub)")
         if venue not in PAPER_VENUES:
             raise PermissionError(f"venue {venue!r} refused: paper venues only ({', '.join(PAPER_VENUES)}); real-money routing does not exist here")
         self.level, self.venue = level, venue
@@ -322,3 +327,182 @@ def bracket_exit(side: str, stop: float, target: float, bar: dict) -> dict | Non
 def idealized(side: str, qty: float, signal_price: float) -> dict:
     """What a naive backtest assumes: the whole order at the signal price, no costs."""
     return {"side": side, "qty": qty, "price": signal_price, "fee": 0.0, "level": 0, "why": "idealized: signal price, no costs"}
+
+
+# ==================================================================================================== level 4
+LEVEL4_LABEL = "LEVEL 4 (quote-aware: SIP NBBO quotes + trade prints; no order-book depth)"
+# Trade conditions that do not set the consolidated high/low/last price (CTS/UTP guidance as Alpaca summarises it):
+# average price, cash, bunched, price variation, odd lot, official open/close, next day, prior reference price, seller,
+# extended hours, out of sequence, contingent, derivatively priced, qualified contingent, corrected close. A stop is
+# triggered only by a print that could set the last sale price. An assumption list, stated, to be checked.
+EXCLUDED_CONDITIONS = frozenset({"B", "C", "G", "H", "I", "M", "N", "P", "Q", "R", "T", "U", "V", "W", "Z", "4", "7", "9"})
+SIZE_IN_SHARES_FROM = "2025-11-03"   # SIP quote sizes are shares from this date (Reg NMS round-lot amendments); round lots before
+
+
+def ts_ns(s) -> datetime:
+    """RFC 3339 with nanoseconds -> aware datetime (microseconds kept)."""
+    if isinstance(s, datetime):
+        return s
+    s = s.replace("Z", "+00:00")
+    m = re.match(r"(.*T\d\d:\d\d:\d\d)(\.\d+)?(.*)", s)
+    if m and m.group(2):
+        s = m.group(1) + m.group(2)[:7] + m.group(3)
+    return datetime.fromisoformat(s)
+
+
+class QuoteSimulator:
+    """Level 4 fills for one symbol over one window. quotes: [{t, bp, bs, ap, as}], trades: [{t, p, s, c}], each in
+    time order. latency_ms: decision-to-venue delay (for the broker's own submit time, 0). Every result says which
+    quote or print it used, so it can be checked by hand."""
+
+    def __init__(self, quotes: list[dict], trades: list[dict] | None = None, latency_ms: float = 0.0, tick: float = 0.01,
+                 touch_fill: bool = False, max_walk_ms: float = 2000.0, excluded=EXCLUDED_CONDITIONS):
+        self.q = [dict(x, _t=ts_ns(x["t"])) for x in quotes if self._valid(x)]
+        self.q.sort(key=lambda x: x["_t"])
+        self.tr = [dict(x, _t=ts_ns(x["t"])) for x in (trades or [])]
+        self.tr.sort(key=lambda x: x["_t"])
+        self.qt = [x["_t"] for x in self.q]
+        self.latency = timedelta(milliseconds=latency_ms)
+        self.tick, self.touch_fill, self.max_walk = tick, touch_fill, timedelta(milliseconds=max_walk_ms)
+        self.excluded = excluded
+        self.dropped_quotes = len(quotes) - len(self.q)
+
+    @staticmethod
+    def _valid(x) -> bool:
+        try:
+            bp, ap = float(x.get("bp") or 0), float(x.get("ap") or 0)
+        except (TypeError, ValueError):
+            return False
+        return bp > 0 and ap > 0 and ap >= bp                  # crossed or one-sided quotes cannot be traded against
+
+    @staticmethod
+    def shares(size, at: datetime) -> float:
+        return float(size or 0) * (1 if at.date().isoformat() >= SIZE_IN_SHARES_FROM else 100)
+
+    def eligible(self, tr: dict) -> bool:
+        return not (set(tr.get("c") or []) & self.excluded)
+
+    def nbbo_at(self, at: datetime) -> dict | None:
+        import bisect
+        i = bisect.bisect_right(self.qt, at) - 1
+        return self.q[i] if i >= 0 else None
+
+    def market(self, side: str, qty: float, at, why: str = "market order") -> dict:
+        """Takes the displayed NBBO size at arrival; more than that walks forward through later quotes (at most
+        max_walk_ms). Whatever is left after the walk fills at the last price used, flagged."""
+        import bisect
+        arr = ts_ns(at) + self.latency
+        q0 = self.nbbo_at(arr)
+        if q0 is None:
+            return {"filled": False, "why": "no valid quote at or before arrival", "level": 4}
+        i = bisect.bisect_right(self.qt, arr) - 1
+        left, cost, used, last_px = float(qty), 0.0, [], None
+        taken = {}                                        # price -> shares this order already took there
+        end = arr + self.max_walk
+        while left > 1e-9 and i < len(self.q) and self.q[i]["_t"] <= end:
+            x = self.q[i]
+            px = float(x["ap"]) if side == "buy" else float(x["bp"])
+            sz = self.shares(x["as"] if side == "buy" else x["bs"], x["_t"])
+            avail = max(0.0, sz - taken.get(px, 0.0))     # our own take depletes what is displayed at that price
+            if avail > 0:
+                take = min(left, avail)
+                cost += take * px
+                left -= take
+                taken[px] = taken.get(px, 0.0) + take
+                used.append({"t": x["_t"].isoformat(), "price": px, "size": sz, "took": take})
+                last_px = px
+            i += 1
+        assumed = 0.0
+        if left > 1e-9:
+            assumed = left
+            cost += left * (last_px if last_px is not None else (float(q0["ap"]) if side == "buy" else float(q0["bp"])))
+        px = cost / float(qty)
+        mid = (float(q0["ap"]) + float(q0["bp"])) / 2
+        return {"filled": True, "price": px, "qty": float(qty), "at": used[0]["t"] if used else arr.isoformat(), "arrival": arr.isoformat(),
+                "nbbo": {"bid": float(q0["bp"]), "ask": float(q0["ap"]), "bid_size": self.shares(q0["bs"], q0["_t"]),
+                         "ask_size": self.shares(q0["as"], q0["_t"]), "quote_time": q0["_t"].isoformat()},
+                "spread": float(q0["ap"]) - float(q0["bp"]), "vs_mid_bps": (px / mid - 1) * 1e4 * (1 if side == "buy" else -1),
+                "quotes_walked": len(used), "beyond_displayed_size": assumed,
+                "why": why + (f"; {assumed:g} shares beyond the displayed size in the walk window filled at the last price "
+                              "(assumption: no depth data)" if assumed else ""), "level": 4, "label": LEVEL4_LABEL}
+
+    def _through(self, side: str, kind: str, price: float, px: float, touch: bool) -> bool:
+        """Does print/quote price px reach a resting order? kind 'limit': a buy limit needs px below it (a touch only
+        with touch_fill); 'stop': a sell stop triggers at or below, a buy stop at or above."""
+        if kind == "stop":
+            return px <= price if side == "sell" else px >= price
+        if side == "buy":
+            return px < price or (touch and px == price)
+        return px > price or (touch and px == price)
+
+    def first_trigger(self, side: str, kind: str, price: float, start, end) -> dict | None:
+        """The first eligible trade print (stop) or the first print/quote through the limit (limit) in (start, end]."""
+        a, b = ts_ns(start), ts_ns(end)
+        hit = None
+        for x in self.tr:
+            if x["_t"] <= a:
+                continue
+            if x["_t"] > b:
+                break
+            if not self.eligible(x):
+                continue
+            if self._through(side, kind, price, float(x["p"]), self.touch_fill):
+                hit = {"t": x["_t"], "by": "trade print", "price": float(x["p"]), "size": float(x.get("s") or 0),
+                       "conditions": x.get("c") or []}
+                break
+        if kind == "limit":                                   # a quote on the other side through a resting limit fills it too
+            for x in self.q:
+                if x["_t"] <= a:
+                    continue
+                if x["_t"] > b or (hit and x["_t"] >= hit["t"]):
+                    break
+                opp = float(x["ap"]) if side == "buy" else float(x["bp"])
+                if self._through(side, "limit", price, opp, False):
+                    hit = {"t": x["_t"], "by": "quote through the limit", "price": opp,
+                           "size": self.shares(x["as"] if side == "buy" else x["bs"], x["_t"])}
+                    break
+        return hit
+
+    def limit(self, side: str, qty: float, price: float, at, until) -> dict:
+        """Marketable on arrival: takes the NBBO up to the limit. Otherwise rests and fills at the limit when a print
+        or the opposite quote goes THROUGH it (a touch proves nothing about queue position)."""
+        arr = ts_ns(at) + self.latency
+        q0 = self.nbbo_at(arr)
+        if q0 is not None:
+            opp = float(q0["ap"]) if side == "buy" else float(q0["bp"])
+            if (side == "buy" and opp <= price) or (side == "sell" and opp >= price):
+                f = self.market(side, qty, at, "limit order marketable on arrival")
+                if f.get("filled"):
+                    f["price"] = min(f["price"], price) if side == "buy" else max(f["price"], price)
+                return f
+        hit = self.first_trigger(side, "limit", price, arr, until)
+        if not hit:
+            return {"filled": False, "why": "no print or quote went through the limit in the window", "level": 4}
+        return {"filled": True, "price": price, "qty": float(qty), "at": hit["t"].isoformat(), "trigger": {**hit, "t": hit["t"].isoformat()},
+                "why": f"resting limit filled at its price: {hit['by']} at {hit['price']}", "level": 4, "label": LEVEL4_LABEL}
+
+    def stop(self, side: str, qty: float, price: float, at, until) -> dict:
+        """Triggered by the first eligible print at or through the stop; then a market order (latency applies)."""
+        arr = ts_ns(at) + self.latency
+        hit = self.first_trigger(side, "stop", price, arr, until)
+        if not hit:
+            return {"filled": False, "why": "no eligible print reached the stop in the window", "level": 4}
+        f = self.market(side, qty, hit["t"], f"stop triggered by a print at {hit['price']} ({','.join(hit['conditions']) or 'regular'})")
+        f["trigger"] = {**hit, "t": hit["t"].isoformat()}
+        f["gap_vs_stop"] = (f["price"] - price) if f.get("filled") else None
+        return f
+
+    def bracket(self, position_side: str, qty: float, stop: float, target: float | None, start, until) -> dict:
+        """Exit of a bracket in event order: whichever of the stop's trigger and the target's fill comes first. Bars
+        cannot tell which came first inside one bar; prints and quotes can."""
+        side = "sell" if position_side == "long" else "buy"
+        s = self.first_trigger(side, "stop", stop, start, until)
+        t = self.first_trigger(side, "limit", target, start, until) if target else None
+        if not s and not t:
+            return {"exit": None, "why": "neither leg reached in the window", "level": 4}
+        if s and (not t or s["t"] <= t["t"]):
+            f = self.market(side, qty, s["t"], f"stop leg triggered by a print at {s['price']}")
+            return {"exit": "stop", "fill": f, "trigger_at": s["t"].isoformat(), "other_leg_at": t["t"].isoformat() if t else None, "level": 4}
+        return {"exit": "target", "fill": {"filled": True, "price": target, "qty": qty, "at": t["t"].isoformat(), "level": 4,
+                                           "why": f"take-profit filled at its limit: {t['by']} at {t['price']}"},
+                "trigger_at": t["t"].isoformat(), "other_leg_at": s["t"].isoformat() if s else None, "level": 4}

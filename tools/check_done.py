@@ -565,10 +565,22 @@ def check_reality(r: Report):
     if not rp.exists():
         r.warn("bot/reality not present"); return
     code = "\n".join(f.read_text() for f in rp.glob("*.py"))
-    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "halt.json", "off_switch.json",
-                          "robinhood") if w in code.lower() or w in code]
-    r.ok(not banned, "Never trades: no order placement, order endpoint, halt or off-switch file, or personal-brokerage code in bot/reality"
-         + (f" (found: {', '.join(banned)})" if banned else ""))
+    banned = [w for w in ('"POST"', "'POST'", '"DELETE"', "'DELETE'", '"PATCH"', "'PATCH'", '"PUT"', "'PUT'", "submit_order",
+                          "place_order", "halt.json", "off_switch.json", "robinhood") if w in code.lower() or w in code]
+    r.ok(not banned, "Never trades: no write verb (POST/DELETE/PATCH/PUT), order placement, halt or off-switch file, or "
+         "personal-brokerage code in bot/reality" + (f" (found: {', '.join(banned)})" if banned else ""))
+    from bot.reality import brokers as RB
+    verbs = [m for m in dir(RB.ReadOnlyAlpaca) if m.lower() in ("post", "put", "patch", "delete", "call", "request", "submit", "cancel", "replace")]
+    order_readers = sorted(f.name for f in rp.glob("*.py") if "/v2/orders" in f.read_text())
+    r.ok(not verbs and set(order_readers) <= {"brokers.py", "level4.py"} and 'method="GET"' in (rp / "brokers.py").read_text(),
+         "The broker client is read-only: GET is its only verb; the paper orders are only READ, by level 4's fill check"
+         + (f" (verbs: {verbs}; files naming the orders path: {order_readers})" if verbs or not set(order_readers) <= {"brokers.py", "level4.py"} else ""))
+    fc = ROOT / "state" / "reality" / "forward_checks.jsonl"
+    if fc.exists():
+        regs = [json.loads(x) for x in fc.read_text().splitlines() if x.strip() and json.loads(x)["kind"] == "check"]
+        late = [x["id"] for x in regs if x["data"]["registered_at"][:10] >= x["data"]["earliest"]]
+        r.ok(regs and not late, f"{len(regs)} fresh-data checks registered before their first data (state/reality/forward_checks.jsonl)"
+             + (f" (registered late: {late})" if late else ""))
     from bot.reality import approvals as AP
     from bot.reality import audit as RA
     hits = RA.scan_for_account_numbers()

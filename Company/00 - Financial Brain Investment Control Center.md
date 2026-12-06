@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-05
+updated: 2026-12-06
 tags:
   - project-reality
   - control-center
@@ -11,13 +11,13 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-05 17:43 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-06 12:29 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 2.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
 >
-> - `REQ-0001` Connecting a new external service: {"host": "www.treasurydirect.gov"} - Treasury auction calendar for the catalyst calendar (PROJECT REALITY 57.0): a new external service
 > - `REQ-0002` Starting a new forward paper-trading experiment: {"experiment": "the owner's separate 30-day paper-trading experiment"} - readiness item 12 (PROJECT REALITY 62.0): only the owner starts it; this upgrade must not
+> - `REQ-0003` Connecting a new external service: {"host": "api.gdeltproject.org"} - GDELT DOC 2.0 (free, no key, read-only GET): independent news coverage for the Financial Brain 63.1 historical cases before May 2026, when the licensed newswire archive has nothing. Requested by claude-3; needs the owner's written approval.
 
 ## Paper strategies and holdings
 
@@ -37,8 +37,8 @@ tags:
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ✅ Accurate portfolio ledger: reconciled with fresh broker data
-- ❌ Persistent scheduler: 25 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-05T00:05 schedule failure)']; not run on main yet: 6
-- ✅ Immutable trade records: 14/14 hash-chained logs intact
+- ❌ Persistent scheduler: 30 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-05T00:05 schedule failure)']; not run on main yet: 9
+- ✅ Immutable trade records: 15/15 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ✅ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
 - ✅ Kill-switch functionality: bot/killswitch.py with its tests; limits unchanged
@@ -71,7 +71,7 @@ tags:
 - **Benchmark comparison**: long-term paper account 2026-11-12 to 2026-12-04 (time-weighted, from its own ledger): -7.76% broker view, -2.01% economic (with the uncredited PDBC distribution); SPY -3.84% over the same sessions; worst drawdown -8.02% / -7.35% vs SPY -8.89%. Three weeks: no conclusion about skill
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
 - **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-05T16:44:16Z
-- **System uptime**: 18/25 workflows healthy at 2026-12-05T15:18:09+00:00
+- **System uptime**: 20/30 workflows healthy at 2026-12-05T22:53:22+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
 _no claim that the Brain is improving: two to three weeks of paper evidence and no strategy above the out-of-sample bar_
@@ -80,7 +80,7 @@ _no claim that the Brain is improving: two to three weeks of paper evidence and 
 
 - 2026-12-09T19:00 UTC FOMC statement and projections (confirmed; day trader, long-term)
 - 2026-12-10T13:30 UTC Consumer Price Index (confirmed; day trader, long-term)
-- FB46 health 2026-12-05T15:18: {'HEALTHY': 12, 'DEGRADED': 3, 'NOT CONFIGURED': 1, 'UNKNOWN': 1}
+- FB46 health 2026-12-05T22:53: {'HEALTHY': 12, 'DEGRADED': 3, 'UNKNOWN': 2}
 
 ## System failures and blocked parts
 
@@ -98,6 +98,7 @@ Your own words, with where you wrote them (`python -m bot.reality journal`):
 - investment objective: "I WANT TO KNOW THAT THE FINANCIAL BRAIN'S RESEARCH, TRADES, ACCOUNTING, AND PERFORMANCE CLAIMS ARE GROUNDED IN REAL EVIDENCE AND VALID CALCULATIONS." (PROJECT REALITY prompt (FB 55.0-62.0), owner's chat attachment, 5 Dec 2026 16:31 Rome)
 - research priority: "THE PRIMARY GOAL IS TO MAKE THE FINANCIAL BRAIN MORE TRUSTWORTHY, CAPABLE, AND USEFUL." (PROJECT REALITY prompt (FB 55.0-62.0), owner's chat attachment, 5 Dec 2026 16:31 Rome)
 - risk preference: "work exclusively with the bots' Alpaca paper accounts and the records in the vault and repo. Do NOT use the Robinhood connector or any personal brokerage account" (coordination message M-0016: claude-3's report of the owner's words of 5 Dec 2026 15:04-15:05 Rome (a relay, not a verbatim quote); relayed, not verbatim)
+- research priority: "do this  [the owner's reply, with an attached excerpt of claude-1's report: "Not done: Treasury auctions, consensus, order-book execution, share-class/reorganization modelling, and anything confirmed on fresh data (forward testing only starts Monday)."]" (claude.ai chat with claude-1, Sun 6 Dec 2026 13:00 Rome (owner's message with the excerpt attached))
 
 ## Commands
 

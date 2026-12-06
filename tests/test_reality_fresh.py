@@ -1,0 +1,357 @@
+"""
+tests/test_reality_fresh.py - the five items added to PROJECT REALITY on 6 Dec 2026, on synthetic data with hand-worked
+answers (no network): Treasury auctions, consensus, level-4 execution, share-class changes and reorganizations, and the
+pre-registered fresh-data checks. Company names, tickers and headlines here are invented.
+"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from bot.reality import approvals as AP
+from bot.reality import consensus as C
+from bot.reality import events as EV
+from bot.reality import execution as X
+from bot.reality import forward_checks as FC
+from bot.reality import ledger as L
+from bot.reality import level4 as L4
+from bot.reality import secmaster as SM
+from bot.reality import treasury as T
+
+
+def auction(date, term="10-Year", typ="Note", cusip="91282CAA1", btc=None, hy=None, ind=None, comp=None, orig=None, close="01:00 PM"):
+    r = {"cusip": cusip, "auctionDate": f"{date}T00:00:00", "securityType": typ, "securityTerm": term,
+         "originalSecurityTerm": orig or term, "closingTimeCompetitive": close, "offeringAmount": "42000000000"}
+    if btc is not None:
+        r.update({"bidToCoverRatio": str(btc), "highYield": str(hy), "indirectBidderAccepted": str(ind), "competitiveAccepted": str(comp)})
+    return r
+
+
+# ==================================================================================================== Treasury
+class TestTreasury(unittest.TestCase):
+    def test_terms_times_and_links(self):
+        self.assertEqual(T.term_years("10-Year"), 10)
+        self.assertAlmostEqual(T.term_years("29-Year 10-Month"), 29 + 10 / 12, places=3)
+        self.assertAlmostEqual(T.term_years("13-Week"), 13 * 7 / 365.25, places=3)
+        # 1:00 PM New York on 9 Dec 2026 (EST, UTC-5) is 18:00 UTC
+        self.assertEqual(T.close_at(auction("2026-12-09")).isoformat(), "2026-12-09T18:00:00+00:00")
+        # 11:30 AM in July (EDT, UTC-4) is 15:30 UTC
+        self.assertEqual(T.close_at(auction("2026-07-14", close="11:30 AM")).isoformat(), "2026-07-14T15:30:00+00:00")
+        self.assertEqual(T.instruments_for(auction("2026-12-09")), ["IEF"])
+        self.assertEqual(T.instruments_for(auction("2026-12-10", term="30-Year", typ="Bond")), ["TLT"])
+        self.assertEqual(T.instruments_for(auction("2026-12-08", term="13-Week", typ="Bill")), ["SGOV"])
+        self.assertEqual(T.instruments_for(auction("2026-12-08", term="3-Year")), [])
+        self.assertTrue(T.major(auction("2026-12-09")))
+        self.assertFalse(T.major(auction("2026-12-08", term="3-Year")))
+
+    def test_result_shares_and_baseline(self):
+        recs = [auction(f"2026-0{m}-1{m}", cusip=f"C{m}", btc=2.5, hy=4.1, ind=30e9, comp=40e9) for m in range(4, 9)]
+        recs.append(auction("2026-12-09", cusip="NEW", btc=2.2, hy=4.3, ind=24e9, comp=40e9))
+        r = T.result(recs[-1])
+        self.assertAlmostEqual(r["indirect_share"], 0.60)
+        b = T.baseline(recs, recs[-1])
+        self.assertEqual(len(b["auctions"]), 5)                   # the five earlier ones (fewer than six exist)
+        self.assertAlmostEqual(b["bid_to_cover"], 2.5)
+        self.assertAlmostEqual(b["indirect_share"], 0.75)
+        a = T.assess_auction(recs, recs[-1], {"return": -0.002})
+        self.assertAlmostEqual(a["surprise"]["bid_to_cover_vs_baseline"], -0.3)
+        self.assertEqual(a["surprise"]["demand"], "weaker than recent auctions")
+        self.assertIn("same direction", a["reaction_note"])
+        self.assertIn("when-issued", a["not_computed"])           # no tail without market data
+        self.assertEqual(a["expectation"]["source_type"], "model baseline")
+
+    def test_calendar_statuses(self):
+        recs = [auction(f"2026-0{m}-1{m}", cusip=f"C{m}", btc=2.5, hy=4.1, ind=30e9, comp=40e9) for m in range(4, 10)]
+        recs.append(auction("2026-12-09", cusip="UPCOMING"))       # announced, not held yet
+        ev = T.calendar_events({"auctions": recs}, now_at="2026-12-06T12:00:00+00:00", bots={"IEF": ["long-term"]})
+        by = {e["id"]: e for e in ev}
+        self.assertEqual(by["UST-2026-12-09-UPCOMING"]["status"], "confirmed")
+        self.assertEqual(by["UST-2026-09-19-C9"]["status"], "historical")
+        self.assertIn("result", by["UST-2026-09-19-C9"])
+        self.assertIn("long-term", by["UST-2026-12-09-UPCOMING"]["links"]["bots"])
+        self.assertIn("day trader (SPY/QQQ)", by["UST-2026-12-09-UPCOMING"]["links"]["bots"])
+        tent = [e for e in ev if e["status"] == "tentative"]
+        self.assertTrue(all("projection" in e["basis"] for e in tent))
+
+    def test_fetch_refused_without_the_owners_grant_and_allowed_with_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            ap = Path(d) / "approvals.jsonl"
+            with self.assertRaises(T.Refused):
+                T.fetch(http=lambda u: (200, b"[]"), grant_path=ap)
+            rid = AP.request("CONNECT_EXTERNAL_SERVICE", {"host": T.HOST}, "test", by="test", path=ap)
+            AP.grant(rid, "owner words for the test, verbatim", "test", by="test", single_use=False, path=ap)
+            calls = []
+
+            def http(u):
+                calls.append(u)
+                if "/announced" in u:
+                    return 200, json.dumps([auction("2026-12-09", cusip="A1")]).encode()
+                return 200, json.dumps([auction("2026-11-12", cusip="H1", btc=2.4, hy=4.0, ind=1, comp=2), auction("2026-12-09", cusip="A1")]).encode()
+            out = T.fetch(http=http, grant_path=ap)
+            self.assertEqual(len(out["auctions"]), 2)                # the announcement and the history row are one auction
+            self.assertTrue(all(u.startswith("https://www.treasurydirect.gov/TA_WS/securities/") for u in calls))
+
+
+# ==================================================================================================== consensus
+ITEMS = [
+    {"id": 1, "source": "benzinga", "symbols": ["EXMP"], "created_at": "2026-05-26T12:00:00Z", "headline": "Earnings Preview For Example Corp",
+     "summary": "Analysts estimate that Example Corp. will report an earnings per share (EPS) of $0.74. Revenue of $33.1 billion is expected."},
+    {"id": 2, "source": "benzinga", "symbols": ["EXMP"], "created_at": "2026-05-27T20:21:00Z",
+     "headline": "Example Corp Q1 2027 Adj EPS $0.81 Beats $0.75 Estimate, Sales $35.08B Beat $33.13B"},
+    {"id": 3, "source": "benzinga", "symbols": ["EXMP"], "created_at": "2026-05-27T20:25:00Z",
+     "headline": "Other Corp Q1 EPS $1.00 Beats $0.90 Estimate, Sales $9.99B Beat $9.00B"},
+    {"id": 4, "source": "otherwire", "symbols": ["EXMP"], "created_at": "2026-05-27T20:22:00Z",
+     "headline": "Example Corp Q1 EPS $0.81 Beats $0.70 Estimate, Sales $35.08B Beat $30.00B"},
+]
+
+
+class TestConsensus(unittest.TestCase):
+    def test_scorecard_and_preview_parsing(self):
+        p = C.parse_scorecard("Example Corp Q3 2025 Adj EPS $0.81 Beats $0.75 Estimate, Sales $35.08B Beat $33.13B")
+        self.assertEqual((p["eps"], p["eps_est"], p["basis"], p["period"]), (0.81, 0.75, "adjusted EPS", "Q3 2025"))
+        self.assertAlmostEqual(p["sales"], 35.08e9)
+        n = C.parse_scorecard("Demo Inc Q2 EPS $(0.12) Misses $(0.08) Estimate, Sales $1.2M Beat $1.1M")
+        self.assertEqual((n["eps"], n["eps_est"]), (-0.12, -0.08))
+        self.assertIsNone(C.parse_scorecard("Example Corp Q3 EPS $0.81 Up From $0.40 YoY, Sales $35.08B Up From $18.12B YoY"))
+        pv = C.parse_preview(ITEMS[0]["summary"])
+        self.assertEqual(pv["eps_est"], 0.74)
+        self.assertAlmostEqual(pv["sales_est"], 33.1e9)
+
+    def test_match_keeps_point_in_time_apart_and_cross_checks_sales(self):
+        m = C.match_release(ITEMS, "EXMP", "2026-05-27T20:20:00Z", revenue=35.082e9)
+        self.assertTrue(m["preview"]["before_release"])
+        self.assertEqual(m["scorecard"]["item_id"], "2")             # the other wire and the other company are not used
+        self.assertTrue(m["scorecard"]["observed_after_event"])
+        s = C.surprise(m, revenue=35.082e9)
+        self.assertAlmostEqual(s["eps"]["surprise_pct"], (0.81 - 0.75) / 0.75 * 100)
+        self.assertAlmostEqual(s["revenue"]["surprise_pct"], (35.082e9 - 33.13e9) / 33.13e9 * 100)
+        self.assertTrue(s["point_in_time"]["usable_before_the_release"])
+        self.assertNotIn("eps_est", json.dumps(s))                   # the licensed estimate itself is not kept
+        bad = C.match_release(ITEMS, "EXMP", "2026-05-27T20:20:00Z", revenue=50e9)
+        self.assertIsNone(bad["scorecard"])                          # sales 35.08B vs filed 50B: rejected, not used
+        self.assertTrue(bad["rejected"])
+
+    def test_no_item_means_no_consensus(self):
+        m = C.match_release([], "EXMP", "2026-05-27T20:20:00Z")
+        self.assertIsNone(C.surprise(m))
+        self.assertEqual(C.assess(None, None)["status"], "NO CONSENSUS")
+
+    def test_a_beat_is_not_a_rise(self):
+        s = C.surprise(C.match_release(ITEMS, "EXMP", "2026-05-27T20:20:00Z", revenue=35.082e9), revenue=35.082e9)
+        a = C.assess(s, {"abnormal": -0.03})
+        self.assertEqual(a["eps_direction"], "beat")
+        self.assertFalse(a["reaction_matches_surprise"])
+        self.assertIn("a beat is not a rise", a["reading"])
+
+    def test_events_accept_only_the_provider_and_flag_post_release_quotes(self):
+        ev = "2026-05-27T20:20:00Z"
+        ok = EV.check_expectation({"value": 0.75, "source": C.PROVIDER, "source_type": "consensus", "as_of": "2026-05-26T12:00:00Z"}, ev)
+        self.assertTrue(ok["usable_before_event"])
+        late = EV.check_expectation({"value": 0.75, "source": C.PROVIDER, "source_type": "consensus", "as_of": "2026-05-27T20:21:00Z",
+                                     "quoted_pre_release_estimate": True}, ev)
+        self.assertFalse(late["usable_before_event"])
+        with self.assertRaises(EV.Rejected):
+            EV.check_expectation({"value": 0.75, "source": C.PROVIDER, "source_type": "consensus", "as_of": "2026-05-27T20:21:00Z"}, ev)
+        with self.assertRaises(EV.Rejected):
+            EV.check_expectation({"value": 0.75, "source": "a blog", "source_type": "consensus", "as_of": "2026-05-26T12:00:00Z"}, ev)
+
+
+# ==================================================================================================== level 4
+Q = [{"t": "2026-11-17T15:10:00.000000000Z", "bp": 100.00, "bs": 300, "ap": 100.02, "as": 200},
+     {"t": "2026-11-17T15:10:00.500000000Z", "bp": 100.00, "bs": 300, "ap": 100.02, "as": 200},
+     {"t": "2026-11-17T15:10:00.700000000Z", "bp": 100.05, "bs": 100, "ap": 100.01, "as": 100},     # crossed: dropped
+     {"t": "2026-11-17T15:10:00.800000000Z", "bp": 100.01, "bs": 100, "ap": 100.03, "as": 500}]
+TR = [{"t": "2026-11-17T15:10:01.000000000Z", "p": 100.03, "s": 100, "c": ["@"]},
+      {"t": "2026-11-17T15:10:02.000000000Z", "p": 99.90, "s": 50, "c": ["I"]},                       # odd lot
+      {"t": "2026-11-17T15:10:02.500000000Z", "p": 99.96, "s": 100, "c": ["@"]},                      # touches 99.96
+      {"t": "2026-11-17T15:10:03.000000000Z", "p": 99.95, "s": 200, "c": ["@", "F"]}]
+
+
+class TestLevel4(unittest.TestCase):
+    def test_bars_cannot_give_level_4(self):
+        with self.assertRaises(X.NotSupported):
+            X.Simulator(level=4)
+
+    def test_market_at_the_nbbo_and_the_size_walk(self):
+        sim = X.QuoteSimulator(Q, TR)
+        self.assertEqual(sim.dropped_quotes, 1)
+        f = sim.market("buy", 150, "2026-11-17T15:10:00.100Z")
+        self.assertEqual((f["price"], f["nbbo"]["ask"], f["quotes_walked"]), (100.02, 100.02, 1))
+        self.assertEqual(f["label"], X.LEVEL4_LABEL)
+        g = sim.market("buy", 400, "2026-11-17T15:10:00.100Z")     # 200 at 100.02 (the repeat quote adds nothing), 200 at 100.03
+        self.assertAlmostEqual(g["price"], 100.025)
+        s = sim.market("sell", 100, "2026-11-17T15:10:00.900Z")
+        self.assertEqual(s["price"], 100.01)
+
+    def test_latency_moves_the_arrival(self):
+        sim = X.QuoteSimulator(Q, TR, latency_ms=800)
+        self.assertEqual(sim.market("buy", 100, "2026-11-17T15:10:00.100Z")["price"], 100.03)
+
+    def test_sizes_were_round_lots_before_november_2025(self):
+        self.assertEqual(X.QuoteSimulator.shares(3, X.ts_ns("2025-10-31T15:00:00Z")), 300)
+        self.assertEqual(X.QuoteSimulator.shares(3, X.ts_ns("2025-11-03T15:00:00Z")), 3)
+
+    def test_stop_needs_an_eligible_print(self):
+        f = X.QuoteSimulator(Q, TR).stop("sell", 100, 99.955, "2026-11-17T15:10:00.100Z", "2026-11-17T15:11:00Z")
+        self.assertEqual(f["trigger"]["price"], 99.95)                # the odd lot at 99.90 does not trigger it
+        self.assertEqual(f["trigger"]["t"], "2026-11-17T15:10:03+00:00")
+
+    def test_limit_needs_a_trade_through(self):
+        sim = X.QuoteSimulator(Q, TR)
+        f = sim.limit("buy", 100, 99.96, "2026-11-17T15:10:00.100Z", "2026-11-17T15:11:00Z")
+        self.assertEqual(f["trigger"]["price"], 99.95)                # the print AT 99.96 (a touch) did not fill it
+        self.assertEqual(f["price"], 99.96)
+        g = X.QuoteSimulator(Q, TR, touch_fill=True).limit("buy", 100, 99.96, "2026-11-17T15:10:00.100Z", "2026-11-17T15:11:00Z")
+        self.assertEqual(g["trigger"]["price"], 99.96)
+
+    def test_bracket_order_inside_one_minute(self):
+        # one 1-minute bar would show both 99.95 and 100.03: bars cannot say which came first; the prints can
+        r = X.QuoteSimulator(Q, TR).bracket("long", 100, 99.955, 100.025, "2026-11-17T15:10:00.100Z", "2026-11-17T15:11:00Z")
+        self.assertEqual(r["exit"], "target")                         # 100.03 printed at :01, the stop's print at :03
+        bar = {"o": 100.0, "h": 100.03, "l": 99.95}
+        self.assertTrue(X.bracket_exit("long", 99.955, 100.025, bar)["ambiguous"])
+
+    def test_validation_summary_applies_the_pre_registered_criteria(self):
+        rows = [{"kind": "market", "level4_error_bps": e, "level3_error_bps": 5.0, "level4_exact_cent": e == 0} for e in (0, 0.5, -1, 1)]
+        rows += [{"kind": "bracket exit", "actual_exit": "stop", "level4_same_leg": True, "level3_same_leg": False}] * 9
+        rows += [{"kind": "bracket exit", "actual_exit": "target", "level4_same_leg": False, "level3_same_leg": True}]
+        s = L4.summarize(rows)
+        self.assertTrue(all(s["criteria_met"].values()))
+        self.assertTrue(s["status"].startswith("VALIDATED WITH HISTORICAL DATA"))
+        rows[-2] = dict(rows[-2], level4_same_leg=False)
+        self.assertTrue(L4.summarize(rows)["status"].startswith("TESTED WITH SYNTHETIC DATA"))   # 8/10 < 90%
+
+
+# ==================================================================================================== share classes, reorganizations
+DEP = {"type": "DEPOSIT", "at": "2024-01-02T15:00:00Z", "amount": 20_000.0, "source_id": "d"}
+
+
+class TestReorganizations(unittest.TestCase):
+    def test_share_class_change_with_cash(self):
+        # 150 class B at 40 (cost 6,000) -> 150 class A + 5.00 a share: cash 750, cost carried 5,250 (35.00 a share)
+        b = L.Book().apply_all([DEP, {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "OLDB", "side": "buy", "qty": 150, "price": 40.0, "source_id": "f"},
+                                {"type": "SHARE_CLASS_CHANGE", "at": "2024-02-01T09:00:00Z", "symbol": "OLDB", "source_id": "ca",
+                                 "ca": {"new_symbol": "NEWA", "ratio": 1.0, "cash_per_share": 5.0}}])
+        self.assertEqual(b.positions(), {"NEWA": {"qty": 150.0, "avg": 35.0}})
+        self.assertAlmostEqual(b.cash, 20_000 - 6_000 + 750)
+        self.assertEqual(dict(b.realized), {})
+
+    def test_reorganization_with_cash_in_lieu_and_a_reused_ticker(self):
+        # 100 TRK at 30 -> 83.75 OLDS: 83 kept, 0.75 paid at 25 = 18.75; cost of the fraction 3,000 x 0.75/83.75 = 26.8657
+        # 100 OLDS (old) at 4 -> 10 OLDS (new), in the SAME event: the reused ticker is converted once
+        b = L.Book().apply_all([DEP,
+                                {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "TRK", "side": "buy", "qty": 100, "price": 30.0, "source_id": "f1"},
+                                {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "OLDS", "side": "buy", "qty": 100, "price": 4.0, "source_id": "f2"},
+                                {"type": "REORGANIZATION", "at": "2024-09-09T09:00:00Z", "symbol": "TRK", "source_id": "ca", "ca": {
+                                    "fractional": "cash_in_lieu", "conversions": [
+                                        {"symbol": "TRK", "legs": [{"new_symbol": "OLDS", "ratio": 0.8375, "cash_in_lieu_price": 25.0}]},
+                                        {"symbol": "OLDS", "legs": [{"new_symbol": "OLDS", "ratio": 0.1, "cash_in_lieu_price": 25.0}]}]}}])
+        p = b.positions()["OLDS"]
+        self.assertEqual(p["qty"], 93.0)
+        self.assertAlmostEqual(p["qty"] * p["avg"], 3_000 - 3_000 * 0.75 / 83.75 + 400, places=6)
+        self.assertAlmostEqual(b.realized["OLDS"], 18.75 - 3_000 * 0.75 / 83.75, places=6)
+        self.assertAlmostEqual(b.cash, 20_000 - 3_000 - 400 + 18.75)
+
+    def test_multi_leg_without_cost_fractions_is_refused(self):
+        b = L.Book().apply_all([DEP, {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "UNIT", "side": "buy", "qty": 100, "price": 10.0, "source_id": "f"},
+                                {"type": "REORGANIZATION", "at": "2024-02-01T09:00:00Z", "symbol": "UNIT", "source_id": "ca",
+                                 "ca": {"legs": [{"new_symbol": "SHR", "ratio": 1.0}, {"new_symbol": "WTS", "ratio": 0.5}]}}])
+        self.assertIn("UNIT", b.positions())                          # nothing applied
+        self.assertTrue(any("cost-allocation" in e for e in b.errors))
+        b2 = L.Book().apply_all([DEP, {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "UNIT", "side": "buy", "qty": 100, "price": 10.0, "source_id": "f"},
+                                 {"type": "REORGANIZATION", "at": "2024-02-01T09:00:00Z", "symbol": "UNIT", "source_id": "ca",
+                                  "ca": {"legs": [{"new_symbol": "SHR", "ratio": 1.0, "cost_fraction": 0.9}, {"new_symbol": "WTS", "ratio": 0.5, "cost_fraction": 0.1}]}}])
+        self.assertAlmostEqual(b2.positions()["SHR"]["avg"], 9.0)
+        self.assertAlmostEqual(b2.positions()["WTS"]["qty"] * b2.positions()["WTS"]["avg"], 100.0)
+
+    def test_cash_above_the_cost_is_a_realised_gain(self):
+        b = L.Book().apply_all([DEP, {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "LOW", "side": "buy", "qty": 10, "price": 5.0, "source_id": "f"},
+                                {"type": "MERGER_STOCK", "at": "2024-02-01T09:00:00Z", "symbol": "LOW", "source_id": "ca",
+                                 "ca": {"new_symbol": "ACQ", "ratio": 0.5, "cash_per_share": 8.0}}])
+        self.assertAlmostEqual(b.realized["LOW"], 80 - 50)
+        self.assertEqual(b.positions()["ACQ"], {"qty": 5.0, "avg": 0.0})
+
+    def test_alpaca_records_retyped_by_the_cusip_issuer_number(self):
+        self.assertTrue(SM.same_issuer("21036P108", "21036P207"))
+        self.assertFalse(SM.same_issuer("829933100", "82968B103"))
+        payload = {"corporate_actions": {
+            "stock_and_cash_mergers": [{"id": "x", "acquirer_symbol": "CLA", "acquirer_cusip": "222222108", "acquirer_rate": "1", "acquiree_symbol": "CLA.B",
+                                        "acquiree_cusip": "222222207", "acquiree_rate": "1", "cash_rate": "64.64", "effective_date": "2022-11-10"}],
+            "unit_splits": [{"id": "u", "old_symbol": "SPACU", "old_rate": "1", "new_symbol": "SPAC", "new_rate": "1", "alternate_symbol": "SPACW",
+                             "alternate_rate": "0.5", "effective_date": "2021-03-01"}]}}
+        acts, probs = SM.actions_from_alpaca(payload, lambda s, d: f"S:{s}")
+        types = {a["symbol"]: a["type"] for a in acts}
+        self.assertEqual(types, {"CLA.B": "share_class_change", "SPACU": "reorganization"})
+        unit = [a for a in acts if a["symbol"] == "SPACU"][0]
+        self.assertEqual([(l["new_symbol"], l["ratio"], l["cost_fraction"]) for l in unit["legs"]], [("SPAC", 1.0, None), ("SPACW", 0.5, None)])
+
+    def test_grouped_reorganization_on_alpaca_shaped_records(self):
+        payload = {"actions": {"stock_mergers": [
+            {"id": "r1", "acquirer_symbol": "NEWX", "acquirer_cusip": "999999100", "acquirer_rate": "0.8", "acquiree_symbol": "TRKA", "acquiree_cusip": "111111722", "acquiree_rate": "1", "effective_date": "2024-09-09"},
+            {"id": "r2", "acquirer_symbol": "NEWX", "acquirer_cusip": "999999100", "acquirer_rate": "0.8", "acquiree_symbol": "TRKK", "acquiree_cusip": "111111714", "acquiree_rate": "1", "effective_date": "2024-09-09"},
+            {"id": "r3", "acquirer_symbol": "NEWX", "acquirer_cusip": "999999100", "acquirer_rate": "1", "acquiree_symbol": "NEWX", "acquiree_cusip": "888888103", "acquiree_rate": "10", "effective_date": "2024-09-09"}],
+            "stock_and_cash_mergers": [{"id": "r4", "acquirer_symbol": "CLA", "acquirer_cusip": "222222108", "acquirer_rate": "1", "acquiree_symbol": "CLA.B",
+                                        "acquiree_cusip": "222222207", "acquiree_rate": "1", "cash_rate": "64.64", "effective_date": "2022-11-10"}]}}
+        v = SM.validate_reorganizations(payload)
+        self.assertEqual((v["passed"], v["total"]), (9, 9), [c for c in v["checks"] if not c["ok"]])
+        self.assertTrue(v["groups"][0]["ticker_reused"])
+
+
+# ==================================================================================================== fresh-data checks
+class TestForwardChecks(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.root = Path(self.d.name)
+        (self.root / "state" / "reality").mkdir(parents=True)
+        sessions = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16",
+                    "2026-12-17", "2026-12-18", "2026-12-21"]
+        (self.root / "state" / "reality" / "calendar.json").write_text(json.dumps({"sessions": [{"date": s} for s in sessions]}))
+        self.log = self.root / "state" / "reality" / "forward_checks.jsonl"
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def hist(self, days, ok=True):
+        with (self.root / "state" / "reality" / "accounting_history.jsonl").open("a") as f:
+            for d in days:
+                f.write(json.dumps({"session": d, "accounts": {"day-trader (broker history)": {"ok": ok}, "long-term (broker history)": {"ok": True}}}) + "\n")
+
+    def test_registered_once_and_never_edited(self):
+        self.assertEqual(len(FC.register(path=self.log, at="2026-12-06T13:00:00Z")), len(FC.BASE_CHECKS))
+        self.assertEqual(FC.register(path=self.log), [])
+
+    def test_accounting_check_passes_only_after_ten_clean_sessions(self):
+        FC.register(path=self.log)
+        self.hist(["2026-12-07", "2026-12-08"])
+        self.assertEqual(FC.evaluate(self.root, self.log, today="2026-12-08")["FC-01"]["result"], "PENDING")
+        self.hist(["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"])
+        self.assertEqual(FC.evaluate(self.root, self.log, today="2026-12-19")["FC-01"]["result"], "PASS")
+
+    def test_a_break_is_a_fail_that_stays(self):
+        FC.register(path=self.log)
+        self.hist(["2026-12-07"], ok=False)
+        self.assertEqual(FC.evaluate(self.root, self.log, today="2026-12-08")["FC-01"]["result"], "FAIL")
+        self.hist(["2026-12-08", "2026-12-09"])
+        self.assertEqual(FC.evaluate(self.root, self.log, today="2026-12-20")["FC-01"]["result"], "FAIL")
+
+    def test_official_times(self):
+        FC.register(path=self.log)
+        (self.root / "state" / "reality" / "official_times.json").write_text(json.dumps({
+            "FOMC": {"published_at": "2026-12-09T19:00:00+00:00"}, "CPI": {"published_at": "2026-12-10T13:30:00+00:00"}}))
+        self.assertEqual(FC.evaluate(self.root, self.log, today="2026-12-10")["FC-07"]["result"], "PASS")
+
+    def test_evaluations_append_only_on_change(self):
+        FC.register(path=self.log)
+        FC.evaluate(self.root, self.log, today="2026-12-08")
+        n = len(self.log.read_text().splitlines())
+        FC.evaluate(self.root, self.log, today="2026-12-08")
+        self.assertEqual(len(self.log.read_text().splitlines()), n)
+
+    def test_treasury_checks_list_the_auctions(self):
+        recs = [auction("2026-12-08", cusip="W1"), auction("2026-12-09", cusip="W2"), auction("2026-12-15", cusip="LATER")]
+        cs = FC.treasury_checks({"auctions": recs}, "2026-12-06")
+        self.assertEqual(cs[0]["criteria"]["auctions"], ["UST-2026-12-08-W1", "UST-2026-12-09-W2"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -655,11 +655,11 @@ class Test07MissingConsensusRejected(unittest.TestCase):
         self.assertIsNone(a["surprise"])
         self.assertIn("no expectation recorded", a["expectation_rejected"])
 
-    def test_consensus_without_a_licensed_provider_is_refused(self):
+    def test_consensus_from_an_unconnected_source_is_refused(self):
         a = EV.assess(self.EVENT, self.ACTUAL, {"value": 79e9, "source": "some website", "source_type": "consensus",
                                                 "as_of": "2026-05-19T12:00:00Z"})
         self.assertIsNone(a["surprise"])
-        self.assertIn("no licensed consensus provider", a["expectation_rejected"])
+        self.assertIn("not the connected consensus provider", a["expectation_rejected"])
 
     def test_expectation_must_predate_the_event(self):
         a = EV.assess(self.EVENT, self.ACTUAL, {"value": 78e9, "source": "release", "source_type": "company guidance",
