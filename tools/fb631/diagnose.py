@@ -3,7 +3,7 @@ diagnose.py - Financial Brain 63.1 follow-up (owner's request, 6 Dec 2026): find
 crashed, and how far back the daily price history reaches. Read-only: it re-runs the same decisions from the same
 cached data and saves the full tracebacks and the history coverage. Nothing in the frozen results is changed.
 
-    python -m tools.fb631 diagnose     (GitHub: needs the SEC and daily-bar caches of the strategy stage)
+    python -m tools.fb631.diagnose diagnose | strategy2     (GitHub: needs the SEC and daily-bar caches of the strategy stage)
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import json
 import traceback
 from datetime import date
 
-from . import backtest as BT
+from . import backtest2 as BT       # the follow-up copy; backtest.py stays as FB64 pinned it
 
 CRASHED = [("cio-631", "CHDN", "2018-01-31"), ("cio-631", "CHDN", "2018-05-31"), ("cio-631", "CHDN", "2018-06-29"),
            ("cio-630", "CRSP", "2024-02-29"), ("cio-631", "CRSP", "2024-02-29")]
@@ -105,3 +105,9 @@ def compare(out) -> dict:
     (out / "compare.json").write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps({k: res[k] for k in ("v1", "v2", "any_cohort_edge")}, indent=1, default=float), flush=True)
     return res
+
+
+if __name__ == "__main__":
+    import sys
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    raise SystemExit(run() if cmd == "diagnose" else strategy2() if cmd == "strategy2" else 2)
