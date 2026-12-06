@@ -1,9 +1,12 @@
 """
 bot/reality/consensus.py - Financial Brain 57.0: analyst consensus with its source and its timestamp.
 
-Source: Benzinga's earnings wire, as delivered by the Alpaca news API (data.alpaca.markets/v1beta1/news) under the
-owner's existing Alpaca data subscription. The system already reads this feed (bot/news/sources.alpaca_news, FB43),
-so no new external service, account or key is involved.
+Source: the Alpaca news API (data.alpaca.markets/v1beta1/news) under the owner's existing Alpaca data subscription,
+the feed the system already reads (bot/news/sources.alpaca_news, FB43): no new external service, account or key.
+Measured on 6 Dec 2026: every item this account receives is published by Fiscal.ai (item source 'fiscal.ai'), and the
+archive for NVIDIA, Costco and Visa starts in April-May 2026. Fiscal.ai states estimates in free text ("... revenue of
+$X billion versus the consensus estimate of $Y billion"); Benzinga's fixed-form headlines (below) are also parsed in
+case the feed carries them again.
 
 Two kinds of Benzinga item carry an analyst estimate, and they are kept apart:
   preview    published BEFORE the release ("Analysts estimate that <company> will report an earnings per share (EPS)
@@ -25,11 +28,12 @@ from __future__ import annotations
 import html as H
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone  # noqa: F401
 
 from ..data import ROOT
 
-PROVIDER = "Benzinga (Alpaca news API)"
+PROVIDER = "Alpaca news API (Fiscal.ai / Benzinga items)"
+SOURCES = ("fiscal.ai", "benzinga")
 OUT = ROOT / "state" / "reality"
 SCALE = {"B": 1e9, "M": 1e6, "K": 1e3, "billion": 1e9, "million": 1e6, "thousand": 1e3}
 def _num(name: str) -> str:
@@ -102,6 +106,183 @@ def parse_preview(text: str) -> dict | None:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------- free text (Fiscal.ai)
+EST_KW = re.compile(r"\b(?:consensus(?:\s+(?:estimate|forecast|expectation|view))?s?|(?:analysts?'?|Wall Street'?s?|the Street'?s?)\s+"
+                    r"(?:estimate|forecast|expectation|projection)s?|estimates?|expectations?|forecasts?|expect(?:s|ed|ing)?|projected|"
+                    r"anticipated?)\b", re.I)
+AMOUNT = re.compile(r"(?<![\w.])\$?\s?(?P<v>\(?-?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?)(?:\s*(?P<u>billion|million|thousand|bn|mn|B|M)\b)?"
+                    r"(?P<ps>\s+(?:a|per)\s+(?:diluted\s+)?share)?", re.I)
+METRIC_WORDS = [("eps", re.compile(r"earnings per share|\bEPS\b|per[- ]share earnings|profit per share", re.I)),
+                ("revenue", re.compile(r"\brevenues?\b|\bsales\b|\btop[- ]line\b", re.I)),
+                ("other", re.compile(r"net income|operating income|EBITDA|free cash flow|gross margin|operating margin|net loss|guidance", re.I))]
+SPLIT = re.compile(r"(?<=[.!?;])\s+")
+EST_LEAD = re.compile(r"(?:estimates?|consensus|expectations?|forecasts?|expected|projected|calling for|view)\s*(?:of|for|at|was|were|had|is|"
+                      r"stood at|called for|from analysts|by analysts|among analysts)?\s*(?:about|around|roughly|approximately)?\s*$", re.I)
+
+
+def _metric(sentence: str, pos: int, ps: bool) -> str | None:
+    """The metric a number belongs to: 'per share' right after it, otherwise the nearest metric word before it."""
+    if ps:
+        return "eps"
+    best, dist = None, 10 ** 9
+    for name, rx in METRIC_WORDS:
+        for m in rx.finditer(sentence[:pos]):
+            d = pos - m.end()
+            if d < dist:
+                best, dist = name, d
+    return best if dist <= 90 else None
+
+
+def extract_free_text(text: str, before_release: bool) -> list[dict]:
+    """Estimates stated in a sentence: a number is an ESTIMATE when estimate words lead into it ('consensus estimate
+    of $Y', 'analysts expected $Y'), or, in an item published before the release, when its sentence is about what
+    analysts expect. A number is a stated ACTUAL only after the release and only when no estimate word leads into
+    it. Each value carries its metric (EPS or revenue) from its own context; other metrics are ignored."""
+    out = []
+    for sent in SPLIT.split(re.sub(r"\s+", " ", text or "")):
+        has_est = bool(EST_KW.search(sent))
+        if not has_est and before_release:
+            continue                                       # before the release, only sentences about expectations count
+        preview_sentence = before_release and re.search(r"analysts?|consensus|expect|estimate|forecast", sent, re.I)
+        for m in AMOUNT.finditer(sent):
+            raw = m.group("v")
+            if "$" not in sent[max(0, m.start() - 2): m.start() + 2] and not m.group("u") and not m.group("ps"):
+                continue                                   # a bare number (a year, a percent) is not an amount
+            if re.match(r"\s*%", sent[m.end(): m.end() + 2]):
+                continue
+            metric = _metric(sent, m.start(), bool(m.group("ps")))
+            if metric not in ("eps", "revenue"):
+                continue
+            lead = sent[max(0, m.start() - 60): m.start()]
+            is_est = has_est and (bool(EST_LEAD.search(lead)) or bool(preview_sentence))
+            unit = (m.group("u") or "").lower()
+            scale = {"billion": 1e9, "bn": 1e9, "b": 1e9, "million": 1e6, "mn": 1e6, "m": 1e6, "thousand": 1e3}.get(unit, 1.0)
+            if metric == "revenue" and scale == 1.0:
+                continue                                   # a revenue figure without its unit is not used
+            v = _n(raw) * scale
+            out.append({"metric": metric, "role": "estimate" if is_est else ("actual" if not before_release else "estimate"), "value": v,
+                        "named_source": (re.search(r"\b(LSEG|FactSet|Zacks|Visible Alpha|S&P Global|Bloomberg|Refinitiv|Capital IQ)\b", sent) or [None])[0]})
+    return out
+
+
+def revenue_candidates(recs: list[dict], release_at: str) -> dict:
+    """The quarter's revenue as first filed under each revenue concept (a company can tag net sales and total revenue
+    apart: Costco's membership fees). The concept an item's stated actual matches decides what its estimate means."""
+    from .events import REVENUE_CONCEPTS, q4_from_annual, release_quarter
+    q = release_quarter(recs, release_at)
+    out = {}
+    if q:
+        for c in REVENUE_CONCEPTS:
+            rs = sorted([x for x in recs if x["concept"] == c and x.get("period_start") == q[0] and x["period_end"] == q[1]],
+                        key=lambda x: x["revision"])
+            if rs:
+                out[c] = float(rs[0]["value"])
+    else:
+        q4 = q4_from_annual(recs, release_at)
+        if q4:
+            out["fiscal year less three quarters"] = q4["value"]
+    return out
+
+
+def from_free_text(items: list[dict], symbol: str, release_at: str, revenue) -> dict:
+    """Estimates for one release from free-text items, each kept only when it passes its cross-checks:
+    a revenue estimate within 25% of the filed revenue; an item whose stated revenue is not the filed revenue (within
+    1%) is about something else and is dropped whole; an EPS estimate within a factor of two (same sign) of the actual
+    EPS the items state after the release (a preview's EPS estimate is judged against that later actual)."""
+    t0 = _t(release_at)
+    cands = revenue if isinstance(revenue, dict) else ({"filed revenue": revenue} if revenue else {})
+    found = {"preview": [], "post": []}
+    rejected, eps_actuals, matched = [], [], []
+    for i in items:
+        if symbol not in (i.get("symbols") or []) or (i.get("source") or "").lower() != "fiscal.ai":
+            continue
+        ti = _t(i["created_at"])
+        if not (t0 - timedelta(days=7) <= ti <= t0 + timedelta(hours=36)):
+            continue
+        before = ti < t0
+        vals = extract_free_text((i.get("headline") or "") + ". " + text_of(i), before)
+        if not vals:
+            continue
+        act_rev = [v["value"] for v in vals if v["metric"] == "revenue" and v["role"] == "actual"]
+        hit = None
+        if act_rev and cands:
+            hit = min(((c, abs(a - x) / x) for a in act_rev for c, x in cands.items()), key=lambda z: z[1])
+            if hit[1] > 0.01:
+                rejected.append({"item_id": str(i.get("id")), "why": "the item's stated revenue matches no filed revenue concept: another period or company"})
+                continue
+            if not before:
+                matched.append((ti, hit[0]))
+        act_eps = [v["value"] for v in vals if v["metric"] == "eps" and v["role"] == "actual"]
+        if act_eps and not before:
+            eps_actuals.append((ti, act_eps[0]))
+        rec = {"item_id": str(i.get("id")), "published_at": ti.isoformat(), "before_release": before, "source": "fiscal.ai",
+               "eps_actual_stated": act_eps[0] if act_eps and not before else None}
+        if hit:
+            rec["revenue_concept"] = hit[0]
+        for v in vals:
+            if v["role"] != "estimate":
+                continue
+            if v["metric"] == "revenue":
+                if not cands or min(abs(v["value"] - x) / x for x in cands.values()) > 0.25:
+                    rejected.append({"item_id": rec["item_id"], "why": "revenue estimate not within 25% of any filed revenue (or none filed yet)"})
+                    continue
+                rec.setdefault("revenue_est", v["value"])
+            if v["metric"] == "eps":
+                rec.setdefault("eps_est", v["value"])
+            if v.get("named_source"):
+                rec["named_source"] = v["named_source"]
+        if "revenue_est" in rec or "eps_est" in rec:
+            found["preview" if before else "post"].append(rec)
+    actual = min(eps_actuals)[1] if eps_actuals else None      # the first actual EPS stated after the release
+    concept = min(matched)[1] if matched else None             # the revenue definition the first report after the release used
+    for kind in ("preview", "post"):
+        for rec in found[kind]:
+            e = rec.get("eps_est")
+            if e is None:
+                continue
+            if actual is None or actual == 0 or not (0.5 <= abs(e / actual) <= 2.0) or (e > 0) != (actual > 0):
+                rejected.append({"item_id": rec["item_id"], "why": "EPS estimate dropped: no actual EPS stated after the release, or not within a factor of two of it"})
+                rec.pop("eps_est")
+        found[kind] = [r for r in found[kind] if "revenue_est" in r or "eps_est" in r]
+    return {"preview": max(found["preview"], key=lambda r: r["published_at"]) if found["preview"] else None,
+            "post": min(found["post"], key=lambda r: r["published_at"]) if found["post"] else None,
+            "eps_actual_stated": actual, "revenue_concept": concept, "revenue_candidates": cands,
+            "n_preview": len(found["preview"]), "n_post": len(found["post"]), "rejected": rejected}
+
+
+def free_text_surprise(f: dict, release_at: str, symbol: str, revenue: float | None) -> dict | None:
+    """Derived numbers only: the revenue surprise of the FILED revenue against the estimate (the point-in-time preview
+    when there is one), and the EPS surprise against the stated actual. No estimate value is returned."""
+    src = f.get("preview") or f.get("post")
+    if not src:
+        return None
+    out = {"provider": "Fiscal.ai (Alpaca news API)", "release": release_at, "symbol": symbol,
+           "estimate_from": "preview before the release" if f.get("preview") else "item after the release quoting the estimate",
+           "item_id": src["item_id"], "published_at": src["published_at"], "named_consensus_source": src.get("named_source"),
+           "point_in_time": {"usable_before_the_release": bool(f.get("preview")),
+                             **({} if f.get("preview") else {"why": "only items after the release state the estimate"})}}
+    rev_src = f.get("preview") if (f.get("preview") or {}).get("revenue_est") else f.get("post")
+    cands = f.get("revenue_candidates") or ({"filed revenue": revenue} if revenue else {})
+    concept = f.get("revenue_concept") or ("us-gaap:Revenues" if "us-gaap:Revenues" in cands else next(iter(cands), None))
+    actual = cands.get(concept) if concept else None
+    if actual and rev_src and rev_src.get("revenue_est"):
+        e = rev_src["revenue_est"]
+        out["revenue"] = {"surprise_pct": (actual - e) / e * 100, "direction": "beat" if actual > e else "miss" if actual < e else "in line",
+                          "actual_source": f"filed XBRL value ({concept})", "estimate_published_at": rev_src["published_at"],
+                          "definition": "matched: an item after the release stated this concept's value" if f.get("revenue_concept")
+                                        else "assumed: no item stated the actual, so total revenue is used"}
+    eps_src = next((x for x in (f.get("preview"), f.get("post")) if x and x.get("eps_est") is not None), None)
+    if eps_src and f.get("eps_actual_stated") is not None:
+        e, a = eps_src["eps_est"], f["eps_actual_stated"]
+        out["eps"] = {"surprise_pct": (a - e) / abs(e) * 100, "direction": "beat" if a > e else "miss" if a < e else "in line",
+                      "basis": "as the items state it (actual and estimate on the same basis is not guaranteed)",
+                      "estimate_published_at": eps_src["published_at"], "item_id": eps_src["item_id"],
+                      "observed_after_event": not eps_src["before_release"]}
+    if f.get("preview") and f.get("post") and f["preview"].get("revenue_est") and f["post"].get("revenue_est"):
+        out["preview_vs_post_estimate_gap_pct"] = (f["post"]["revenue_est"] / f["preview"]["revenue_est"] - 1) * 100
+    return out if ("revenue" in out or "eps" in out) else None
+
+
 def is_preview(item: dict) -> bool:
     return bool(re.search(r"earnings preview|what to expect|ahead of (?:its |q\d )?earnings|earnings outlook|before (?:the|its) "
                           r"(?:q\d )?earnings", item.get("headline") or "", re.I))
@@ -117,7 +298,7 @@ def match_release(items: list[dict], symbol: str, release_at: str, revenue: floa
     (point in time) and the first scorecard after it (observed after the event). The scorecard's reported sales
     must agree with the filed revenue within `tol` when that revenue is known."""
     t0 = _t(release_at)
-    mine = [i for i in items if symbol in (i.get("symbols") or []) and (i.get("source") or "benzinga").lower() == "benzinga"]
+    mine = [i for i in items if symbol in (i.get("symbols") or []) and (i.get("source") or "benzinga").lower() in SOURCES]
     previews, scores = [], []
     for i in mine:
         ti = _t(i["created_at"])
@@ -180,18 +361,21 @@ def surprise(m: dict, revenue: float | None = None) -> dict | None:
 
 def assess(s: dict | None, reaction: dict | None) -> dict:
     """Surprise against the observed reaction. A beat is never read as a rise."""
-    if not s or "eps" not in s:
-        return {"status": "NO CONSENSUS", "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"}
-    r = {"status": "MEASURED", "eps_direction": s["eps"]["direction"], "eps_surprise_pct": s["eps"]["surprise_pct"],
+    if not s or ("eps" not in s and "revenue" not in s):
+        return {"status": "NO CONSENSUS", "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"}
+    lead = s.get("eps") or s.get("revenue")
+    metric = "EPS" if "eps" in s else "revenue"
+    r = {"status": "MEASURED", "metric": metric, "eps_direction": (s.get("eps") or {}).get("direction"),
+         "eps_surprise_pct": (s.get("eps") or {}).get("surprise_pct"), "revenue_direction": (s.get("revenue") or {}).get("direction"),
          "revenue_surprise_pct": (s.get("revenue") or {}).get("surprise_pct")}
     if reaction and reaction.get("abnormal") is not None:
         ab = reaction["abnormal"]
         r["abnormal_return"] = ab
-        r["reaction_matches_surprise"] = (s["eps"]["surprise_pct"] > 0) == (ab > 0) if s["eps"]["surprise_pct"] != 0 else None
-        r["reading"] = (("a beat followed by a gain over SPY" if ab > 0 else "a BEAT followed by a LOSS against SPY: a beat is not a rise")
-                        if s["eps"]["direction"] == "beat" else
-                        ("a miss followed by a loss against SPY" if ab < 0 else "a MISS followed by a GAIN over SPY")
-                        if s["eps"]["direction"] == "miss" else "in line")
+        r["reaction_matches_surprise"] = (lead["surprise_pct"] > 0) == (ab > 0) if lead["surprise_pct"] != 0 else None
+        r["reading"] = ((f"a {metric} beat followed by a gain over SPY" if ab > 0 else f"a {metric} BEAT followed by a LOSS against SPY: a beat is not a rise")
+                        if lead["direction"] == "beat" else
+                        (f"a {metric} miss followed by a loss against SPY" if ab < 0 else f"a {metric} MISS followed by a GAIN over SPY")
+                        if lead["direction"] == "miss" else "in line")
     else:
         r["reaction"] = "not measured"
     return r
@@ -219,6 +403,10 @@ def for_symbol(api, symbol: str, root=None) -> dict:
     root = root or ROOT
     d = json.loads((root / "state" / "reality" / f"earnings_{symbol}.json").read_text(encoding="utf-8"))
     checks = {c["release"]: c for c in d.get("checks") or []}
+    try:
+        pit_recs = json.loads((root / "state" / "reality" / "pit" / f"CIK{int(d['cik']):010d}.json").read_text(encoding="utf-8"))["records"]
+    except (OSError, ValueError, KeyError):
+        pit_recs = []
     rows, earliest_item = [], None
     for rel in d.get("releases") or []:
         at = rel["at"]
@@ -233,9 +421,18 @@ def for_symbol(api, symbol: str, root=None) -> dict:
                 earliest_item = i["created_at"]
         m = match_release(items, symbol, at, revenue)
         s = surprise(m, revenue)
+        ft = None
+        if s is None:
+            cands = revenue_candidates(pit_recs, at) if pit_recs else {}
+            if revenue and not cands:
+                cands = {"press release (validated)": revenue}
+            ft = from_free_text(items, symbol, at, cands)
+            s = free_text_surprise(ft, at, symbol, revenue)
         rx = (d.get("reactions") or {}).get(at)
         rows.append({"release": at, "accession": rel.get("accession"), "quarter": c.get("quarter"), "items_in_window": len(items),
-                     "consensus": s, "assessment": assess(s, rx), "rejected_items": m["rejected"],
+                     "sources_in_window": sorted({(i.get("source") or "?").lower() for i in items}),
+                     "consensus": s, "assessment": assess(s, rx), "rejected_items": m["rejected"] + ((ft or {}).get("rejected") or [])[:6],
+                     "free_text_candidates": {"preview": (ft or {}).get("n_preview"), "post": (ft or {}).get("n_post")} if ft else None,
                      "guidance_surprise": ((c.get("vs_company_guidance") or {}).get("surprise") or {}).get("relative")})
     return {"symbol": symbol, "provider": PROVIDER, "built": now(), "rows": rows, "earliest_item_seen": earliest_item,
             "licence": "estimates and headlines used in the run only; derived numbers saved"}
@@ -245,7 +442,7 @@ def summarize(results: list[dict]) -> dict:
     rows = [r for x in results for r in x["rows"]]
     measured = [r for r in rows if r["assessment"]["status"] == "MEASURED"]
     with_rx = [r for r in measured if r["assessment"].get("abnormal_return") is not None]
-    beats = [r for r in measured if r["assessment"]["eps_direction"] == "beat"]
+    beats = [r for r in measured if (r["assessment"].get("eps_direction") or r["assessment"].get("revenue_direction")) == "beat"]
     beat_fell = [r for r in beats if (r["assessment"].get("abnormal_return") or 0) < 0 and r["assessment"].get("abnormal_return") is not None]
     pit = [r for r in measured if ((r["consensus"] or {}).get("point_in_time") or {}).get("usable_before_the_release")]
     return {"releases": len(rows), "with_consensus": len(measured), "no_consensus": len(rows) - len(measured),

@@ -73,6 +73,23 @@ class TestTreasury(unittest.TestCase):
         tent = [e for e in ev if e["status"] == "tentative"]
         self.assertTrue(all("projection" in e["basis"] for e in tent))
 
+    def test_live_field_names(self):
+        # the shape TreasuryDirect served on 6 Dec 2026 for the 7-year note of 25 Nov 2026 (public domain)
+        live = {"cusip": "91282CSA0", "securityType": "Note", "securityTerm": "7-Year", "originalSecurityTerm": "7-Year",
+                "competitiveAuctionCloseDate": "2026-11-25T00:00:00", "competitiveAuctionCloseTime": "11:30 AM", "bidToCoverRatio": "2.43",
+                "highYield": "4.708", "indirectBiddersCompetitiveParAwarded": "25325938800", "directBiddersCompetitiveParAwarded": "14445058100",
+                "primaryDealersCompetitiveParAwarded": "3748000000", "subtotalCompetitiveParAwardedInsideOfOfferingAmount": "43518996900",
+                "treasuryAuctionResultsPressReleaseFileName": "R_20261125_3.pdf", "inflationProtected": "No", "cashManagementBill": "No"}
+        r = T.slim(live)
+        self.assertEqual(T.auction_id(r), "UST-2026-11-25-91282CSA0")
+        self.assertEqual(T.close_at(r).isoformat(), "2026-11-25T16:30:00+00:00")
+        res = T.result(r)
+        self.assertAlmostEqual(res["indirect_share"], 25325938800 / 43518996900)
+        self.assertAlmostEqual(res["indirect_share"] + res["direct_share"] + res["dealer_share"], 1.0)
+        self.assertEqual(T.kind(r), "Note")
+        ev = T.calendar_events({"auctions": [r]}, now_at="2026-12-06T12:00:00+00:00")
+        self.assertTrue(ev[0]["url"].endswith("/2026/R_20261125_3.pdf"))
+
     def test_fetch_refused_without_the_owners_grant_and_allowed_with_it(self):
         with tempfile.TemporaryDirectory() as d:
             ap = Path(d) / "approvals.jsonl"
@@ -147,6 +164,39 @@ class TestConsensus(unittest.TestCase):
         self.assertEqual(a["eps_direction"], "beat")
         self.assertFalse(a["reaction_matches_surprise"])
         self.assertIn("a beat is not a rise", a["reading"])
+
+    def test_free_text_estimates_and_actuals(self):
+        post = ("Example Co reports fiscal Q3 2026 results. The company posted revenue of $43.9 billion and earnings per share of $0.96. "
+                "Revenue came in above the LSEG consensus estimate of $43.1 billion, and EPS topped the consensus estimate of $0.93. "
+                "Net income rose to $4.1 billion versus estimates of $3.9 billion. Shares rose 3% in 2026 trading.")
+        got = {(v["metric"], v["role"], v["value"]) for v in C.extract_free_text(post, before_release=False)}
+        self.assertEqual(got, {("revenue", "actual", 43.9e9), ("eps", "actual", 0.96), ("revenue", "estimate", 43.1e9), ("eps", "estimate", 0.93)})
+        pre = "Analysts expect Example Co to report earnings of $0.93 per share on revenue of $43.3 billion. The stock rose 2% to $180."
+        got = {(v["metric"], v["role"], v["value"]) for v in C.extract_free_text(pre, before_release=True)}
+        self.assertEqual(got, {("eps", "estimate", 0.93), ("revenue", "estimate", 43.3e9)})
+
+    def test_free_text_cross_checks(self):
+        pre = "Analysts expect Example Co to report earnings of $0.93 per share on revenue of $43.3 billion."
+        post = ("Net sales for the quarter were $63.21 billion, above the consensus estimate of $62.9 billion. "
+                "Earnings per share were $4.50, versus estimates of $4.30.")
+        other = "Rival Inc posted revenue of $12.0 billion, below the consensus estimate of $12.5 billion."
+        items = [{"id": 1, "source": "fiscal.ai", "symbols": ["EXMP"], "created_at": "2026-05-19T10:30:00Z", "headline": "Preview", "summary": pre},
+                 {"id": 2, "source": "fiscal.ai", "symbols": ["EXMP"], "created_at": "2026-05-20T21:00:00Z", "headline": "Results", "summary": post},
+                 {"id": 3, "source": "fiscal.ai", "symbols": ["EXMP"], "created_at": "2026-05-20T22:00:00Z", "headline": "Peers", "summary": other}]
+        cands = {"us-gaap:Revenues": 64.5e9, "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax": 63.21e9}
+        f = C.from_free_text(items, "EXMP", "2026-05-20T20:21:00Z", cands)
+        self.assertEqual(f["revenue_concept"], "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax")   # net sales, not total
+        self.assertTrue(any(r["item_id"] == "3" for r in f["rejected"]))                                    # the peer's numbers
+        # the preview's 43.3B is not within 25% of either filed revenue and its 0.93 EPS is not within a factor of two of the
+        # actual stated after the release (4.50): both dropped, so there is no preview
+        self.assertIsNone(f["preview"])
+        s = C.free_text_surprise(f, "2026-05-20T20:21:00Z", "EXMP", None)
+        self.assertAlmostEqual(s["revenue"]["surprise_pct"], (63.21e9 - 62.9e9) / 62.9e9 * 100)
+        self.assertAlmostEqual(s["eps"]["surprise_pct"], (4.50 - 4.30) / 4.30 * 100)
+        self.assertFalse(s["point_in_time"]["usable_before_the_release"])
+        text = json.dumps(s)
+        self.assertNotIn("62900000000", text)                       # the licensed estimates themselves are not kept
+        self.assertNotIn("4.3,", text)
 
     def test_events_accept_only_the_provider_and_flag_post_release_quotes(self):
         ev = "2026-05-27T20:20:00Z"

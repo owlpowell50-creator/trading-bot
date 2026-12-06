@@ -157,8 +157,31 @@ def result(rec: dict) -> dict | None:
             "offering_amount": num(rec.get("offeringAmount"))}
 
 
+# The service's live field names (seen 6 Dec 2026) differ from its documentation's list; both are read.
+LIVE_NAMES = {"auctionDate": "competitiveAuctionCloseDate", "closingTimeCompetitive": "competitiveAuctionCloseTime",
+              "closingTimeNoncompetitive": "noncompetitiveAuctionCloseTime", "tips": "inflationProtected",
+              "cashManagementBillCMB": "cashManagementBill", "indirectBidderAccepted": "indirectBiddersCompetitiveParAwarded",
+              "directBidderAccepted": "directBiddersCompetitiveParAwarded", "primaryDealerAccepted": "primaryDealersCompetitiveParAwarded",
+              "competitiveAccepted": "subtotalCompetitiveParAwardedInsideOfOfferingAmount", "totalAccepted": "grandTotalParAwarded",
+              "totalTendered": "grandTotalParRecognized", "allocationPercentage": "allottedAtHighYieldPercentage",
+              "pdfFilenameCompetitiveResults": "treasuryAuctionResultsPressReleaseFileName",
+              "pdfFilenameAnnouncement": "treasuryOfferingAnnouncementPressReleaseFileName"}
+
+
+def normalize(rec: dict) -> dict:
+    """One record in the documented names, whichever names the service used."""
+    r = dict(rec)
+    for doc, live in LIVE_NAMES.items():
+        if r.get(doc) in (None, "") and r.get(live) not in (None, ""):
+            r[doc] = r[live]
+    if r.get("highDiscountRate") in (None, "") and (r.get("securityType") or "").title() == "Bill" and r.get("highRate") not in (None, ""):
+        r["highDiscountRate"] = r["highRate"]               # bills: the high rate is the discount rate
+    return r
+
+
 def slim(rec: dict) -> dict:
-    return {k: rec.get(k) for k in KEEP if rec.get(k) not in (None, "")}
+    r = normalize(rec)
+    return {k: r.get(k) for k in KEEP if r.get(k) not in (None, "")}
 
 
 # ---------------------------------------------------------------------------------------------------- the reads (GitHub)
@@ -200,7 +223,7 @@ def fetch(days_back: int = 400, http=None, grant_path=None, today: date | None =
     if errors and not hist:
         raise RuntimeError("; ".join(errors))
     by = {}
-    for r in hist + ann:                                  # the announcement wins only where history has no row
+    for r in [normalize(x) for x in hist + ann]:         # the announcement wins only where history has no row
         k = auction_id(r)
         if k not in by or (has_result(r) and not has_result(by[k])):
             by[k] = r
@@ -301,7 +324,9 @@ def calendar_events(d: dict | None = None, now_at: str | None = None, bots: dict
                       ("; result published" if held else ("" if status == "confirmed" else "; result not in the data yet")),
              "result_known_from": (at + timedelta(minutes=RESULT_DELAY_MIN)).isoformat(),
              "links": {"instruments": inst, "bots": b, "notes": ["00 - Daily Market Intelligence"]},
-             "url": f"https://{HOST}/auctions/upcoming/" if status == "confirmed" else f"https://{HOST}/auctions/auction-query/"}
+             "url": (f"https://{HOST}/instit/annceresult/press/preanre/{r['auctionDate'][:4]}/{r['pdfFilenameCompetitiveResults']}"
+                     if held and r.get("pdfFilenameCompetitiveResults") else
+                     f"https://{HOST}/auctions/upcoming/" if status == "confirmed" else f"https://{HOST}/auctions/auction-query/")}
         if held:
             e["result"] = result(r)
             a = assess_auction(recs, r, reactions.get(auction_id(r)))
