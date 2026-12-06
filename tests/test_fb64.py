@@ -76,6 +76,20 @@ class Freezing(unittest.TestCase):
 
 
 class Licensed(unittest.TestCase):
+    def test_raw_prices_are_ignored_by_git_so_the_intermediate_seals_never_commit_them(self):
+        import subprocess
+        for f in ("data/fb64/cases/FB64-B-2019-06-28-XLK/snapshot/prices_AAPL.csv", "data/fb64/cases/FB64-B-2019-06-28-XLK/outcome/prices_SPY.csv"):
+            self.assertEqual(subprocess.run(["git", "check-ignore", "-q", f], cwd=ROOT).returncode, 0, f)
+        self.assertNotEqual(subprocess.run(["git", "check-ignore", "-q", "data/fb64/cases/X/decision/decision.json"], cwd=ROOT).returncode, 0)
+        from tools.fb64 import pipeline as PL
+        import os
+        old = os.environ.pop("GITHUB_ACTIONS", None)
+        try:
+            self.assertIn("nothing committed", PL.seal("test"))
+        finally:
+            if old is not None:
+                os.environ["GITHUB_ACTIONS"] = old
+
     def test_strip_removes_only_raw_prices(self):
         from tools.fb64 import pipeline as PL
         tmp = Path(tempfile.mkdtemp())

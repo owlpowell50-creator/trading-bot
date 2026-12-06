@@ -11,5 +11,18 @@
   "new_sha256": {
    "tools/fb64/select.py": "eacbddc1fda3553cd77a8c166475d6076bc8f0e0f81ff40c07e8983e36bffedf"
   }
+ },
+ {
+  "n": 2,
+  "made": "2026-12-06T13:43:10+00:00",
+  "files": [
+   "tools/fb64/pipeline.py"
+  ],
+  "kind": "process evidence",
+  "what": "the pipeline commits and pushes after selection (snapshots) and again after the decisions are verified, before any outcome is downloaded; raw prices are git-ignored (data/fb64/cases/*/snapshot|outcome/prices_*.csv) so these intermediate commits never contain them",
+  "why": "the cohort A pilot committed decisions and outcomes in one commit (21b13a6), so BOT 3's A4 (git: snapshot <= decision < outcome) cannot prove the seal order for cohort A; the in-job order was enforced (BOT 3's outcome stage refuses unless every decision record exists and matches its hash) but git did not show it. Engineering only; the decision code is unchanged; cohort A is not re-decided",
+  "new_sha256": {
+   "tools/fb64/pipeline.py": "28235d8cebd88510a6221f595178bf24586324511a8a6edc962863666aa9ded8"
+  }
  }
 ]

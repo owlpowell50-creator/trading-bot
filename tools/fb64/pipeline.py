@@ -56,6 +56,18 @@ def earnings_check(cid: str) -> dict:
     return out
 
 
+def seal(message: str) -> str:
+    """Amendment 2: commit and push what exists so far (raw prices are git-ignored), so git itself shows each case's snapshot
+    committed no later than its decision and the decision before any outcome (BOT 3's A4). Only inside GitHub Actions."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return "not in GitHub Actions: nothing committed"
+    import subprocess
+    r = subprocess.run(["bash", "tools/save.sh", message, "data/fb64/cases", "state/fb64"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"could not seal ({message}): {r.stderr[-400:]}")
+    return r.stdout.strip()[-200:]
+
+
 def run(cohort: str) -> dict:
     CO = env()
     from tools.fb631 import collect as CL, audit as AU
@@ -72,8 +84,10 @@ def run(cohort: str) -> dict:
     PR.register("stage", {"cohort": cohort, "stage": "started", "protocol_check": c})
     log = {"cohort": cohort, "started": CO.now()}
     log["selection"] = SE.select_cohort(cohort)
+    log["sealed_snapshots"] = seal(f"FB64 cohort {cohort}: snapshots sealed (no decision yet)")
     log["decide_rc"] = CO.decide_all()
     log["decisions_verified"] = CO.verify_decisions() or "all decision records exist and match their hashes"
+    log["sealed_decisions"] = seal(f"FB64 cohort {cohort}: decisions sealed before any outcome is downloaded")
     log["outcome_rc"] = CL.outcome_all()
     log["simulate_rc"] = CL.simulate_all()
     log["bot3_audit_rc"] = AU.run_all(True)

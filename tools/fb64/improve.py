@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from datetime import date
 
 from . import protocol as PR
 from . import report as RP
@@ -36,6 +37,8 @@ CLASSES = {
     "RISK_SIZE_VETO": ("RISK", "the risk officer rejected the candidate order's size (risk above $500 after rounding: the cio-631 stop-rounding defect)"),
     "RISK_OTHER_VETO": ("RISK", "the risk officer rejected the candidate order for another reason"),
     "HIGH_CHALLENGE": ("RESEARCH", "a HIGH-severity research challenge was raised"),
+    "STALE_FUNDAMENTALS": ("DATA", "the fundamental table's latest fiscal year ended more than 15 months before the decision (a revenue concept outside the shared map, e.g. HCA 2015-16)"),
+    "SEAL_ORDER_NOT_PROVEN": ("PROCESS", "git does not show the decision committed before the outcome (BOT 3's A4)"),
     "REPORT_DATE_MISS": ("ESTIMATE", f"the next report came more than {REPORT_DATE_MISS_DAYS} days from the estimate"),
     "VERSIONS_DISAGREE": ("RESEARCH", "cio-630 and cio-631 reached different engine decisions"),
     "COSTLY_NO_TRADE": ("OUTCOME ONLY", "no buy, and the candidate order beat SPY by more than 10 points; a mistake of process only if the rule was misapplied"),
@@ -54,7 +57,10 @@ def classify(c: dict) -> list:
         add("ENGINE_ERROR" if "ERROR" in str(c.get("why")) else "STAGE_BLOCKED", c.get("why"))
         return out
     d = c["decision"]["decision"]
-    fails = [x.get("n") or x["check"] for x in (c.get("audit3") or {}).get("checks", []) if x.get("result") == "FAIL"]
+    a4 = [x for x in (c.get("audit3") or {}).get("checks", []) if x.get("n") == "A4" and x.get("result") == "FAIL"]
+    if a4:
+        add("SEAL_ORDER_NOT_PROVEN", a4[0].get("detail"))
+    fails = [x.get("n") or x["check"] for x in (c.get("audit3") or {}).get("checks", []) if x.get("result") == "FAIL" and x.get("n") != "A4"]
     fails += [x["check"] for x in (c.get("audit2") or {}).get("checks", []) if x.get("result") == "FAIL"]
     if fails:
         add("AUDIT_FAIL", fails)
@@ -65,6 +71,9 @@ def classify(c: dict) -> list:
         add("DATA_INVALID", [s.get("symbol") or s.get("check") for s in bad])
     if c["decision"].get("protocol_decision") == "INSUFFICIENT EVIDENCE":
         add("MISSING_EVIDENCE", d.get("why"))
+    yrs = (d.get("fundamental_table") or {}).get("years") or []
+    if yrs and (date.fromisoformat(c["date"]) - date.fromisoformat(yrs[-1]["fiscal_year_end"])).days > 456:
+        add("STALE_FUNDAMENTALS", f"latest fiscal year in the table ends {yrs[-1]['fiscal_year_end']}, decision {c['date']}")
     sr = c.get("shares_recheck") or {}
     if sr and sr.get("status") != "RECONCILED":
         add("SHARES_UNRESOLVED", str(sr.get("why"))[:160])
@@ -122,8 +131,10 @@ def challengers(cases: list, report: dict, mA: dict) -> list:
     else:
         st1 = "WAITING for cohort B"
     qb = _quant_blocks_every_buy(cases)
+    lev_util = sum(1 for cid, ms in mA.get("per_case", {}).items() if cid.endswith("-XLU")
+                   and any(m["class"] == "HIGH_CHALLENGE" and "Leverage" in str(m["detail"]) for m in ms))
     occurred = {k: (mA["by_class"].get(k) or {}).get("cases", 0) for k in ("ENGINE_ERROR", "RISK_SIZE_VETO")}
-    return [
+    return sorted([
         {"id": "CH-1", "name": "research view without the quant gate",
          "change": "buy (same order, stop and execution rule) when the CIO's fundamental AND technical stances are both SUPPORTIVE, ignoring the quant stance",
          "addresses": "COSTLY_NO_TRADE: every FB64 decision is blocked by the quant record, so the research views are never acted on",
@@ -141,13 +152,20 @@ def challengers(cases: list, report: dict, mA: dict) -> list:
                            "can change the final decision; the corrections are verified by BOT 3's unit tests and belong in a versioned re-run "
                            "next to this evaluation once merged",
          "status": "ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as frozen"},
+        {"id": "CH-4", "name": "sector-aware leverage challenge",
+         "change": "judge leverage against the company's sector (regulated utilities carry debt by design) instead of one threshold",
+         "addresses": f"HIGH_CHALLENGE 'Leverage' raised on utilities ({lev_util} development cases)",
+         "developed_on": "cohort A and FB63.1 (BOT 3)",
+         "untouched_test": "none that can show a decision effect while the quant stance blocks every buy; a forward test after the quant record "
+                           "validates an edge, or cohort C if the owner wants it measured",
+         "status": "DEFERRED: no measurable decision effect now; recorded for BOT 3"},
         {"id": "CH-3", "name": "stop rule",
          "change": "the 15% stop (tools/fb631/strategy.STOP) against a wider stop or none",
          "addresses": "candidate orders stopped out before a later recovery (seen in FB63.1)",
          "developed_on": "would be chosen by looking at FB63.1 and FB64 outcomes, which makes every historical cohort touched for it",
          "untouched_test": "forward only (FB67 shadow forecasts, after the owner's grant)",
          "status": "DEFERRED to prospective testing: no historical test of it would be honest"},
-    ]
+    ], key=lambda c: c["id"])
 
 
 def scorecard(report: dict) -> dict:

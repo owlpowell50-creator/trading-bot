@@ -292,6 +292,7 @@ class Dashboard(unittest.TestCase):
         from tools.fb66 import dashboard as D
         g = D.gather()
         g["fb64"] = {"found": []}
+        g["fb64_report"], g["fb64_improve"], g["fb64_protocol"] = None, None, None
         g["indep"], g["crossbot"], g["gate"], g["contracts"] = None, None, None, None
         txt = D.note(g)
         self.assertIn("NOT STARTED", txt)

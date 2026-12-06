@@ -1,0 +1,371 @@
+{
+ "version": "fb64-report-1",
+ "made": "2026-12-06T13:42:25+00:00",
+ "protocol": "FB64-PROTOCOL-1",
+ "analysis_code_sha256": "2d7d861c406754d2476d7a84fc7dca293ba85a8965a3e0ec271ed17c5f5749bd",
+ "protocol_check": {
+  "ok": true,
+  "config_intact": true,
+  "decision_code_changed": [],
+  "undocumented_changes": [],
+  "quant_source_intact": {
+   "trades.jsonl.gz": true,
+   "backtest.json": true
+  },
+  "frozen_at": "2026-12-06T13:27:48+00:00",
+  "commit": "084d69367f0c4483fce45600901b78211760083d"
+ },
+ "cohort_A": {
+  "role": "ENGINEERING AND DEVELOPMENT: debugging, calculation checks, the FB65 search for recurring mistakes",
+  "reliability": {
+   "strata": 21,
+   "selected": 16,
+   "empty_strata": [],
+   "ineligible_strata": [
+    "FB64-A-2017-03-31-XLF",
+    "FB64-A-2017-03-31-XLRE",
+    "FB64-A-2017-09-29-XLC",
+    "FB64-A-2017-09-29-XLF",
+    "FB64-A-2017-09-29-XLRE"
+   ],
+   "completed": 15,
+   "blocked": [
+    {
+     "case": "FB64-A-2017-09-29-XLV",
+     "why": "engine ERROR: ZeroDivisionError: float division by zero"
+    }
+   ],
+   "invalid_source_data": [],
+   "look_ahead_violations": [],
+   "audits": {
+    "bot3_process": {
+     "BAD": 15
+    },
+    "bot2_verdict": {
+     "PASS": 14,
+     "FAIL": 1
+    },
+    "bot3_failed_checks": [
+     {
+      "case": "FB64-A-2017-03-31-XLB",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLE",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLI",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLK",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLP",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLU",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLV",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-03-31-XLY",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLB",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLE",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLI",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLK",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLP",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLU",
+      "failed": [
+       "seal order"
+      ]
+     },
+     {
+      "case": "FB64-A-2017-09-29-XLY",
+      "failed": [
+       "seal order"
+      ]
+     }
+    ],
+    "bot2_failed_checks": [
+     {
+      "case": "FB64-A-2017-03-31-XLV",
+      "failed": [
+       "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+      ]
+     }
+    ],
+    "agree": 1
+   },
+   "accounting_failures": [],
+   "decisions": {
+    "NO TRADE": 15,
+    "ERROR": 1
+   },
+   "engine_decisions": {
+    "NO TRADE": 14,
+    "REJECTED": 1,
+    "ERROR": 1
+   },
+   "decisions_cio_630": {
+    "NO TRADE": 14,
+    "REJECTED": 1,
+    "ERROR": 1
+   },
+   "risk_vetoes": [
+    {
+     "case": "FB64-A-2017-03-31-XLP",
+     "decision": "REJECT",
+     "failed": [
+      "Position size within limits"
+     ]
+    }
+   ],
+   "rule_violations": [
+    "FB64-A-2017-09-29-XLV"
+   ],
+   "provenance_failures": [
+    "FB64-A-2017-03-31-XLV"
+   ],
+   "seal_order_not_proven": [
+    "FB64-A-2017-03-31-XLB",
+    "FB64-A-2017-03-31-XLE",
+    "FB64-A-2017-03-31-XLI",
+    "FB64-A-2017-03-31-XLK",
+    "FB64-A-2017-03-31-XLP",
+    "FB64-A-2017-03-31-XLU",
+    "FB64-A-2017-03-31-XLV",
+    "FB64-A-2017-03-31-XLY",
+    "FB64-A-2017-09-29-XLB",
+    "FB64-A-2017-09-29-XLE",
+    "FB64-A-2017-09-29-XLI",
+    "FB64-A-2017-09-29-XLK",
+    "FB64-A-2017-09-29-XLP",
+    "FB64-A-2017-09-29-XLU",
+    "FB64-A-2017-09-29-XLV",
+    "FB64-A-2017-09-29-XLY"
+   ],
+   "corporate_action_or_execution_errors": [],
+   "share_count_flags": [
+    {
+     "case": "FB64-A-2017-03-31-XLK",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of XYZ cannot be identified"
+    },
+    {
+     "case": "FB64-A-2017-03-31-XLP",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of TSN cannot be identified"
+    },
+    {
+     "case": "FB64-A-2017-09-29-XLK",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of AOS cannot be identified"
+    }
+   ],
+   "missing_data": [
+    "FB64-A-2017-09-29-XLV"
+   ],
+   "repeatable": {
+    "pass": 16,
+    "of": 16,
+    "check": "BOT 3's A6: a fresh guarded process reproduces the decision, stances, risk review, challenges and order"
+   },
+   "valid_observations": 15
+  },
+  "candidate_orders": {
+   "n": 15,
+   "decision_days": 2,
+   "mean_excess_vs_spy": 0.04904846412441223,
+   "median_excess_vs_spy": -0.07692028033521492,
+   "beat_spy": 6,
+   "beat_spy_by_more_than_10_points": 4,
+   "trailed_spy_by_more_than_10_points": 7,
+   "mean_95ci_resampling_decision_days": [
+    -0.08897839068096165,
+    0.16982196207911437
+   ],
+   "per_decision_day": {
+    "2017-03-31": {
+     "n": 8,
+     "mean_excess": 0.16982196207911437
+    },
+    "2017-09-29": {
+     "n": 7,
+     "mean_excess": -0.08897839068096165
+    }
+   },
+   "note": "candidate orders under the frozen execution rule; descriptive, seed 6402; overlapping windows are never summed"
+  },
+  "decision_quality": {
+   "by_quality": {
+    "bad process, positive outcome": 11,
+    "bad process, negative outcome": 4
+   },
+   "costly_no_trades": [
+    {
+     "case": "FB64-A-2017-03-31-XLI",
+     "symbol": "DAN",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.20868824985521606
+    },
+    {
+     "case": "FB64-A-2017-03-31-XLK",
+     "symbol": "XYZ",
+     "decision": "NO TRADE",
+     "candidate_excess": 1.71375255349779
+    },
+    {
+     "case": "FB64-A-2017-09-29-XLI",
+     "symbol": "DCI",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.10645228670448725
+    },
+    {
+     "case": "FB64-A-2017-09-29-XLY",
+     "symbol": "WSM",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.17254675885070347
+    }
+   ],
+   "rule": "a NO TRADE is costly when the candidate order beat SPY by more than 10 points (FB63.1); process = BOT 3's audit",
+   "approved_trades": []
+  },
+  "earnings_dates": {
+   "checked": 16,
+   "with_estimate_and_report": 15,
+   "no_estimate": 1,
+   "errors": 0,
+   "no_report_within_200_days": 0,
+   "median_abs_error_days": 1.0,
+   "within_7_days": 12,
+   "within_14_days": 13,
+   "worst": 20,
+   "early": 3,
+   "late": 5,
+   "by_method": {
+    "same quarter last year (+364 days)": {
+     "n": 14,
+     "median_abs_error_days": 0.5
+    },
+    "filing rhythm (median gap of the last six)": {
+     "n": 1,
+     "median_abs_error_days": 20.0
+    }
+   },
+   "note": "error = first 10-Q/10-K/8-K item 2.02 accepted after the decision minus the estimated date (EDGAR), positive = later than estimated"
+  }
+ },
+ "cohort_B": {
+  "status": "NOT RUN"
+ },
+ "cohort_C": {
+  "status": "RESERVED: not selected, decided or revealed",
+  "dates": [
+   "2024-06-28",
+   "2024-12-31"
+  ]
+ },
+ "H-FB64-1": {
+  "hypothesis": "H-FB64-1",
+  "cohort": "B",
+  "valid_cases": 0,
+  "supportive": 0,
+  "others": 0,
+  "test": "two-sided permutation test of the difference in means, 10000 permutations, numpy default_rng(6400); bootstrap 95% percentile intervals per group, 10000 resamples, default_rng(6401); alpha 0.05; fewer than 5 cases in a group = INCONCLUSIVE",
+  "evidence_kind": "about the research view (candidate orders nobody placed), not a return anyone earned",
+  "verdict": "NOT RUN (no valid cohort B case yet)"
+ },
+ "independent_audit": {
+  "auditor": "claude-2 (BOT 2), read only",
+  "ran_at": "2026-12-06T13:40:24+00:00",
+  "summary": {
+   "cases": 16,
+   "pass": 15,
+   "pass_with_warnings": 0,
+   "fail": 1,
+   "checks": {
+    "PASS": 91,
+    "FAIL": 1,
+    "WARN": 0,
+    "NOT APPLICABLE": 4
+   },
+   "failed_cases": [
+    {
+     "case": "FB64-A-2017-03-31-XLV",
+     "failed": [
+      "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+     ]
+    }
+   ]
+  },
+  "scope": "S1 seals, S2 no leaks, S3 SEC values, S4 risk officer rerun, S5 execution rule reimplemented, S6 event ledger (tools/fb66/audit631.py)"
+ },
+ "strategy_performance": "no approved buy in any case: there is no strategy return to report (pre-registered expectation: the quant record validates no edge at these dates)",
+ "summary": {
+  "cases": {
+   "A": {
+    "selected": 16,
+    "completed": 15,
+    "valid": 15,
+    "decisions": {
+     "NO TRADE": 15,
+     "ERROR": 1
+    }
+   }
+  },
+  "H-FB64-1": "NOT RUN (no valid cohort B case yet)",
+  "strategy_performance": "no approved buy in any case: there is no strategy return to report (pre-registered expectation: the quant record validates no edge at these dates)",
+  "independent_audit": 1
+ }
+}

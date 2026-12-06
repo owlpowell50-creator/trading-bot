@@ -56,7 +56,8 @@ def note() -> str:
               f"- registry: {len(reg)} hash-chained entries (`state/fb64/registry.jsonl`); amendments: {len(amend)}"]
         L += [f"  - amendment {a['n']} ({a['kind']}, {a['made'][:10]}): {a['what']}" for a in amend]
         ef = [r for r in reg if r["body"].get("kind") == "evaluation_config_frozen"]
-        L += [f"- evaluation configuration for cohort B frozen {ef[0]['recorded_at'][:16]} UTC, analysis code `{list(ef[0]['body'].get('analysis_code', {}).values())[0][:12]}`"
+        L += [f"- evaluation configuration for cohort B frozen {ef[0]['recorded_at'][:16]} UTC, before cohort B was selected; analysis code "
+              + ", ".join(f"`{f.split('/')[-1]}` {h[:10]}" for f, h in ef[0]["body"]["analysis_code"].items())
               if ef and ef[0]["body"].get("analysis_code") else "- evaluation configuration for cohort B: " + ("frozen" if ef else "NOT FROZEN YET")]
     else:
         L += ["- NOT FROZEN"]

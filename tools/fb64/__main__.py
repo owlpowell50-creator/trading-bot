@@ -1,6 +1,7 @@
 """python -m tools.fb64 status | freeze | run A|B | freeze-eval | stage | strip | report | improve | note"""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 
@@ -27,7 +28,9 @@ def main(argv) -> int:
             return 1
         from . import report as RP
         PR.register("evaluation_config_frozen", {"cohort": "B", "protocol_check": c, "code_sha256": PR.code_hashes(),
-                                                 "analysis_code": {"tools/fb64/report.py": RP.code_sha()},
+                                                 "analysis_code": {f: hashlib.sha256((PR.ROOT / f).read_bytes()).hexdigest()
+                                                                   for f in ("tools/fb64/report.py", "tools/fb64/improve.py", "tools/fb66/audit631.py",
+                                                                             "tools/fb66/research.py")},
                                                  "analysis": "H-FB64-1 and the phase 8-9 reports as tools/fb64/report.py computes them at this hash",
                                                  "note": " ".join(argv[2:]) or "after the cohort A pilot"})
         print("evaluation configuration frozen for cohort B")

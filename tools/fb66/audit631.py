@@ -63,6 +63,10 @@ def audit_case(case: Path) -> dict:
             a = sv.get(mine) or {}
             if a.get("period_end") != last["fiscal_year_end"] or a.get("value") is None or abs(a["value"] - last[theirs]) > 0.5:
                 diffs.append(f"{mine}: BOT 2 {a.get('value')} ({a.get('period_end')}) vs BOT 3 {last[theirs]} ({last['fiscal_year_end']})")
+        bs = (sv.get("total_assets") or {}).get("period_end")
+        if diffs and bs and bs > last["fiscal_year_end"]:
+            diffs.insert(0, f"STALE: BOT 3's latest fiscal year is {last['fiscal_year_end']} but an annual balance sheet for {bs} was public "
+                            "(a revenue concept outside the shared map)")
         add("S3", "SEC values", not diffs, "; ".join(diffs) or f"revenue, net income and cash flow for FY {last['fiscal_year_end']} agree")
     else:
         add("S3", "SEC values", "NOT APPLICABLE", "the decision has no fundamental table (insufficient SEC history)")

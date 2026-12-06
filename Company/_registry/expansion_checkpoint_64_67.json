@@ -1,6 +1,6 @@
 {
  "project": "Financial Brain 64.0-67.0 PROJECT VALIDATION",
- "updated": "2026-12-06T12:59:40+00:00",
+ "updated": "2026-12-06T13:44:05+00:00",
  "written_by": "claude-2 (BOT 2)",
  "roles": {
   "BOT 1": "claude-1: data integrity, company identity, source financials, factor systems",
@@ -32,8 +32,64 @@
     "failed_cases": []
    }
   },
-  "FB64": "NOT STARTED (BOT 3)",
-  "FB65": "NOT STARTED (BOT 3)",
+  "FB64": {
+   "protocol": "FB64-PROTOCOL-1",
+   "H-FB64-1": "NOT RUN (no valid cohort B case yet)",
+   "strategy_performance": "no approved buy in any case: there is no strategy return to report (pre-registered expectation: the quant record validates no edge at these dates)",
+   "independent_audit": {
+    "cases": 16,
+    "pass": 15,
+    "pass_with_warnings": 0,
+    "fail": 1,
+    "checks": {
+     "PASS": 91,
+     "FAIL": 1,
+     "WARN": 0,
+     "NOT APPLICABLE": 4
+    },
+    "failed_cases": [
+     {
+      "case": "FB64-A-2017-03-31-XLV",
+      "failed": [
+       "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+      ]
+     }
+    ]
+   },
+   "cohort_A": {
+    "strata": 21,
+    "selected": 16,
+    "completed": 15,
+    "valid_observations": 15,
+    "decisions": {
+     "NO TRADE": 15,
+     "ERROR": 1
+    },
+    "blocked": 1,
+    "look_ahead_violations": 0,
+    "accounting_failures": 0
+   },
+   "cohort_B": "NOT RUN",
+   "cohort_C": "RESERVED, not selected"
+  },
+  "FB65": {
+   "recurring_development_mistakes": [
+    "SEAL_ORDER_NOT_PROVEN",
+    "SHARES_UNRESOLVED",
+    "HIGH_CHALLENGE",
+    "REPORT_DATE_MISS"
+   ],
+   "challengers": {
+    "CH-1": "WAITING for cohort B",
+    "CH-2": "ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as f",
+    "CH-4": "DEFERRED: no measurable decision effect now; recorded for BOT 3",
+    "CH-3": "DEFERRED to prospective testing: no historical test of it would be honest"
+   },
+   "process_score": {
+    "A": 0.0,
+    "B": null
+   }
+  },
   "FB66": {
    "contracts": {
     "CI-1": "PASS",
@@ -66,6 +122,16 @@
   }
  },
  "artifacts": [
+  "tools/fb64/",
+  "tests/test_fb64.py",
+  "data/fb64/protocol.json",
+  "data/fb64/cases/",
+  "state/fb64/registry.jsonl",
+  "state/fb64/report.json",
+  "state/fb64/improve.json",
+  "state/fb64/status_631.json",
+  "state/fb64/audit_independent.json",
+  "Company/00 - Financial Brain 64.0 100-Decision Challenge.md",
   "tools/fb66/",
   "tools/fb67/",
   "tests/test_fb66.py",
@@ -79,15 +145,24 @@
   "Company/00 - Financial Brain Validation Command Center.md"
  ],
  "reproducibility": {
-  "code_commit_when_written": "601dd2a6ace13a3c58a9608d722b5e386a037c12",
+  "code_commit_when_written": "0c20147eba3be638238433ab473bed86c07c2544",
   "code_sha256": {
+   "tools/fb64/__init__.py": "e7fdc28cfb8bcc7d898bb40a6a9faa1e1c6cb030200bcd4bc646c2631f192ff3",
+   "tools/fb64/__main__.py": "b76dfc06b04f48aee0dec1e772612987255b8b41f296193133293f1f3a0e58c8",
+   "tools/fb64/improve.py": "df83251205385b1cb220f1339cc0ad962d677c76854a1ec90b324a15925f875c",
+   "tools/fb64/note.py": "6d43234556395745a4a1611270883049c6d3e43721f09a52e0d7ccafe823f434",
+   "tools/fb64/pipeline.py": "28235d8cebd88510a6221f595178bf24586324511a8a6edc962863666aa9ded8",
+   "tools/fb64/protocol.py": "f3a91c3f44c0bd9e740673ada21d2b507e74f816409acae448a7a82a4aa7866d",
+   "tools/fb64/report.py": "2d7d861c406754d2476d7a84fc7dca293ba85a8965a3e0ec271ed17c5f5749bd",
+   "tools/fb64/select.py": "eacbddc1fda3553cd77a8c166475d6076bc8f0e0f81ff40c07e8983e36bffedf",
+   "tools/fb64/status631.py": "53e485125bfebc4c70e836b9fecf0dfc04432c3bcbf6289e86b3ab9b02686beb",
    "tools/fb66/__init__.py": "df00d3e598149857c1530b1ce682982431c2c3724d451db988f71b1073a62e57",
    "tools/fb66/__main__.py": "aafd68e14a477037baa16e6fdf901c43e1b3b58831f752051494e1ad683ce629",
-   "tools/fb66/audit631.py": "6269868ec158a585d6a1b3646ada4b5b08de6dff1b6dd084e8bb6bbfe08fa7f6",
+   "tools/fb66/audit631.py": "a8030606a5580ca7c99f19b0393588d05bf01861b36adda5c8de5f83e4cc5aa4",
    "tools/fb66/contracts.py": "8dae8a01e5ac4fa2f6585789d52f1fb8ccad9b0eee47c2368e4525dcc0fdbba1",
    "tools/fb66/crossbot.py": "ed9ec411123b83390ca29f5892d600aef0141b26e6c4d1ffd394915dc8794004",
-   "tools/fb66/dashboard.py": "edade544f9a4b82b3c6bffb033bf01a135305326e26e31d196dd2e1cd2d84fea",
-   "tools/fb66/research.py": "c0b7a9d0ab0a55f489f1bc66ede8633d10c259193ba1f67d879302a91a91e070",
+   "tools/fb66/dashboard.py": "1e9ea3cf1390e4c3181d90ddb0120e1819ab4515379b90e1752261011215b38b",
+   "tools/fb66/research.py": "6fa1c8e2386d39efd3e01202e445b0ca9a9661099362e8e3dfafc00147f8c9a6",
    "tools/fb67/__init__.py": "510437a4d419a28e10a2521f97253ee07fad75d410839adca4aaa60000b21169",
    "tools/fb67/__main__.py": "3702d713e1294ad63a3281304c7b87c926c7a1ec1bf9defc5b6ad888a5f27efd",
    "tools/fb67/evaluate.py": "22500b141c1e487dd6a03095d6eac83dd14ed479cc310e5be37d02d44ccab26d",
@@ -95,7 +170,13 @@
    "tools/fb67/gate.py": "ebd96ebf46761590f31dbe179869729a3e87008af7e18d0f6115d50628d4d2d6"
   },
   "development_case": "data/fb63 (FB63-CASE-1, read only)",
-  "random_seeds": "none used by FB66/FB67"
+  "fb64_protocol": {
+   "id": "FB64-PROTOCOL-1",
+   "config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+   "code_commit_at_freeze": "084d69367f0c4483fce45600901b78211760083d",
+   "frozen_at": "2026-12-06T13:27:48+00:00"
+  },
+  "random_seeds": "FB64 H-FB64-1: permutation 6400, bootstrap 6401 (numpy default_rng); descriptive intervals 6402; selection: none (SHA-256 order); none used by FB66/FB67"
  },
  "commands": {
   "verify_prerequisites": "python -m tools.fb66 contracts",
@@ -104,11 +185,14 @@
   "reproduce_a_dossier": "python -m tools.fb66 dossier 200406 2022-03-31T20:30:00Z",
   "check_prospective_readiness": "python -m tools.fb67 gate",
   "tests": "python -m unittest tests.test_fb66 tests.test_fb67",
-  "run_historical_cohort": "BOT 3's FB64 command (not built yet)",
-  "review_strategy_performance": "BOT 3's FB64 report (not built yet)"
+  "run_historical_cohort": "write 'pilot' (cohort A) or 'evaluate' (cohort B) to data/fb64/STAGE on branch claude-2/fb64 (GitHub: FB64 historical decisions)",
+  "review_strategy_performance": "python -m tools.fb64 report",
+  "review_mistakes_and_challengers": "python -m tools.fb64 improve",
+  "fb64_tests": "python -m unittest tests.test_fb64"
  },
  "not_done": [
-  "FB64 and FB65 (BOT 3's part): no cohort, frozen strategy or 100-case run exists yet",
+  "cohort C (18 cases) reserved, not selected: no challenger needs it",
+  "no strategy promoted and no rule adopted (owner only)",
   "a live hand-off between the three sessions (they share files, not processes)",
   "shadow forecasts: not started (no grant, no schedule, market data PARTIAL)"
  ]
