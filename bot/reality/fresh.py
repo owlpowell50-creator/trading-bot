@@ -382,3 +382,18 @@ def consensus_diagnose(symbols=("NVDA", "COST", "V"), per_window: int = 6) -> di
         out[sym] = rows
         print(f"== {sym}:", json.dumps(rows, default=str)[:6000], flush=True)
     return {"symbols": list(out), "note": "printed to the log only"}
+
+
+def treasury_raw() -> dict:
+    """Print one raw record of each TreasuryDirect read (public domain) to see the service's real field names."""
+    from . import treasury as T
+    out = {}
+    for path, q in (("announced", {"format": "json"}), ("auctioned", {"format": "json", "type": "Note", "days": 40}),
+                    ("auctioned", {"format": "json", "type": "Bill", "days": 10})):
+        try:
+            rows = T._get(path, q)
+            out[f"{path} {q.get('type', '')}"] = {"rows": len(rows), "keys": sorted({k for r in rows for k in r}), "first": rows[0] if rows else None}
+        except Exception as e:                            # noqa: BLE001
+            out[f"{path} {q.get('type', '')}"] = {"error": str(e)[:200]}
+        print(f"== {path} {q}:", json.dumps(out[f"{path} {q.get('type', '')}"], default=str)[:5000], flush=True)
+    return out
