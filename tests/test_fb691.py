@@ -235,10 +235,11 @@ class TestBuild(unittest.TestCase):
         a = self.B.build(self.P, {"facts": fx, "info": info}, "v2", log=lambda *a, **k: None, only={"2018-06"})
         fx2 = copy.deepcopy(fx)
         for c in list(fx2)[:50]:
-            for label, rows in fx2[c].items():
-                for r in rows:
-                    if r[2] >= "2018-06-29":
-                        r[1] = -r[1] * 7.0                                                 # rewrite everything filed later
+            for lists in ([x[1] for x in fx2[c]] if isinstance(fx2[c], list) else [fx2[c]]):
+                for label, rows in lists.items():
+                    for r in rows:
+                        if r[2] >= "2018-06-29":
+                            r[1] = -r[1] * 7.0                                             # rewrite everything filed later
         b = self.B.build(self.P, {"facts": fx2, "info": info}, "v2", log=lambda *a, **k: None, only={"2018-06"})
         self.assertEqual(a["selection"], b["selection"])
 
@@ -262,6 +263,21 @@ class TestBuild(unittest.TestCase):
         for m, cut in self.D["trunc_cutoffs"].items():
             op = self.D["trunc"][m][self.SY.IPO]["info"]["periods"][0]["op"]
             self.assertEqual(op, "2019-02-20" if cut > "2019-02-20" else None, m)
+
+    def test_a_former_operating_company_keeps_its_history_until_the_change(self):
+        """Amendment 6 (real case: Cara Therapeutics, operating in 2018, reverse merger into Tvardi in Apr 2025): before
+        the 8-K 5.06 is public, the filer is the operating company it was; after it, its old reports are not the new
+        registrant's."""
+        f = self.D["filers"][self.SY.REVERSE]
+        self.assertTrue(f["info"]["operating_before"])
+        self.assertEqual([p["from"] for p in f["info"]["periods"]], ["0000", "2023-03-03T21:00:00Z"])
+        info = {c: x["info"] for c, x in self.D["filers"].items()}
+        fx = {c: x["v2"] for c, x in self.D["filers"].items()}
+        v1 = self.B.build(self.P, {"facts": self.sec["facts"]}, "v1", log=lambda *a, **k: None, audit={self.SY.REVERSE})
+        v2 = self.B.build(self.P, {"facts": fx, "info": info}, "v2", log=lambda *a, **k: None, audit={self.SY.REVERSE})
+        before = lambda rows: sorted(r["month"] for r in rows if r["month"] < "2023-03")  # noqa: E731
+        self.assertEqual(before(v1["audit"]), before(v2["audit"]))                       # same months as the frozen FB40
+        self.assertFalse([r for r in v2["audit"] if "2023-03" <= r["month"] < "2023-06"])  # 3 own months after the closing
 
     def test_partial_share_count_is_dropped_not_estimated(self):
         f = self.D["filers"][self.SY.MULTI]

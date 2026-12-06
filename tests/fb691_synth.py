@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-SPAC, STALE, MULTI, IPO = "1001", "1002", "1003", "1004"
+SPAC, STALE, MULTI, IPO, REVERSE = "1001", "1002", "1003", "1004", "1005"
 CLOSING, KNOWN = "2019-06-03", "2019-06-05T21:10:00Z"
 
 
@@ -39,6 +39,7 @@ def docs(sec: dict) -> tuple:
     _make_stale(cfs[STALE])
     _make_multiclass(cfs[MULTI])
     _make_late_revenue(cfs[IPO], subs[IPO])
+    _make_reverse_merger(subs[REVERSE])
     return cfs, subs
 
 
@@ -127,6 +128,17 @@ def _make_late_revenue(cf: dict, sub: dict):
     F = {a: dict(zip(("form", "filingDate", "reportDate", "acceptanceDateTime", "items"), x))
          for a, *x in zip(r["accessionNumber"], *[r[k] for k in ("form", "filingDate", "reportDate", "acceptanceDateTime", "items")])}
     F["0001004000-14-000424"] = {"form": "424B4", "filingDate": "2014-03-01", "reportDate": "", "acceptanceDateTime": "2014-03-01T12:00:00.000Z", "items": ""}
+    sub["filings"]["recent"] = _cols(F)
+
+
+def _make_reverse_merger(sub: dict):
+    """An operating company (revenue every year) that became a shell and closed a reverse merger on 1 Mar 2023 (8-K 5.06
+    accepted 3 Mar 2023): until then its own trading and reports are its own (amendment 6)."""
+    r = sub["filings"]["recent"]
+    F = {a: dict(zip(("form", "filingDate", "reportDate", "acceptanceDateTime", "items"), x))
+         for a, *x in zip(r["accessionNumber"], *[r[k] for k in ("form", "filingDate", "reportDate", "acceptanceDateTime", "items")])}
+    F["0001005000-23-000506"] = {"form": "8-K", "filingDate": "2023-03-03", "reportDate": "2023-03-01",
+                                 "acceptanceDateTime": "2023-03-03T21:00:00.000Z", "items": "2.01,5.06,9.01"}
     sub["filings"]["recent"] = _cols(F)
 
 

@@ -49,7 +49,9 @@ def registry(filers: dict, stock_months: list, meta: dict) -> dict:
         for r in rows:
             if not r.get("v1f"):
                 continue                                       # not in the v1 universe that month
-            if frm is None or r["month"] < frm:
+            if r.get("identity_period", "").startswith("operating company before"):
+                pass                                           # its own trading and reports, before the change was public
+            elif frm is None or r["month"] < frm:
                 prices.append(r["month"])                      # in the universe on the shell's trading
             elif r["v1f"]["inputs"].get("vol12") and _months_between(frm, r["month"]) < 12:
                 vol.append(r["month"])                         # volatility window reached back into the shell's trading
@@ -81,7 +83,8 @@ def registry(filers: dict, stock_months: list, meta: dict) -> dict:
             "cik": int(c), "company": f.get("entity") or f["ident"].get("name"), "symbols": sorted(syms.get(c, [])),
             "canonical_identity": {"cik": int(c), "current_name": f["ident"].get("name"), "sic": f["ident"].get("sic"),
                                    "former_names": f["ident"].get("former_names")},
-            "kind": comb["kind"], "evidence": comb.get("basis"), "merger_date": comb.get("closing"),
+            "kind": comb["kind"] + (" (an operating company before it became a shell)" if (f.get("info") or {}).get("operating_before") else ""),
+            "evidence": comb.get("basis"), "merger_date": comb.get("closing"),
             "merger_public": comb.get("known_at"), "merger_accession": comb.get("accession"), "notes": comb.get("notes"),
             "reporting_predecessor": names_before or ([f["ident"].get("name")] if comb["kind"] == "shell" else []),
             "accounting_predecessor": acc_pred,
