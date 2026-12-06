@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-06T15:27Z",
+ "checked_at": "2026-12-06T15:38Z",
  "channel": "Company/_coordination/coord.py in the owner's vault (all three chats); messages are read by each chat at its next inbox check",
  "completed": [
   {
@@ -29,6 +29,10 @@
   {
    "item": "REQ-0004 (owner grant request for FB67 shadow forecasts)",
    "status": "registered by BOT 1 as a request only (M-0089); nothing starts without the owner's grant"
+  },
+  {
+   "item": "cio-631.1 (BOT 3): zero-revenue guard and stop rounding",
+   "status": "merged into main by BOT 3 at b49651b (6 Dec 15:34 UTC); FB64's records stay on cio-631 as frozen; re-running FB64 cases on cio-631.1 would be a new validation experiment, not an edit"
   }
  ],
  "pending": [
@@ -43,10 +47,6 @@
   {
    "item": "M-0086 / M-0087 / I-014: Research/ in the vault-galaxy mirror (BOT 3)",
    "status": "requested; 25 vault links unresolved until done"
-  },
-  {
-   "item": "cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding",
-   "status": "not merged into main (checked 6 Dec 15:27 UTC)"
   },
   {
    "item": "Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts",

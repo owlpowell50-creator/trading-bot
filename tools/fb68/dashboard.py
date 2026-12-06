@@ -218,7 +218,7 @@ inconclusive on cohort B).
 - **Strategy validation gap:** {(vd.get('all_labels') or {}).get('STRATEGY NOT VALIDATED')} of {vd.get('cases')} cases had no validated edge on their date; {((vd.get('potentially_attractive') or {}).get('with_two_supportive_lines'))} were supportive on two research lines and stopped only by it.
 - **Data limitations:** {vp.get('DATA INTEGRITY FAILURE')} data integrity failures; 3 corrected research replays, decisions changed: {(vd.get('corrected_replays') or {}).get('decisions_changed')}.
 - **Sector-specific issues:** utility leverage judged on an industrial threshold in {(vd.get('sector_method_mismatches') or {}).get('cases')} cases; the quarterly freshness flag was a false alarm in {(vd.get('quarterly_freshness_false_alarms') or {}).get('false_alarms')} of {(vd.get('quarterly_freshness_false_alarms') or {}).get('flagged')} cases.
-- **Pending decision-engine integrations (BOT 3):** cio-631.1 zero-revenue guard and stop rounding ({(ls.get('cio_631_1') or 'status unknown')}); revenue concept map; SEC-deadline cap on report dates; sector leverage thresholds; SIC classification conflicts.
+- **Decision-engine integrations (BOT 3):** cio-631.1 zero-revenue guard and stop rounding: {(ls.get('cio_631_1') or 'status unknown')} (FB64's records stay on the frozen cio-631). Still pending: revenue concept map; SEC-deadline cap on report dates; sector leverage thresholds; SIC classification conflicts.
 
 See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 decisions]].
 
@@ -312,7 +312,7 @@ def write_checkpoint(extra: dict = None) -> dict:
         "fb64_frozen_check": c["fb64_frozen"],
         "cross_bot_dependencies": c["coordination"],
         "remaining_blockers": ["Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX (M-0086)",
-                               "cio-631.1 (BOT 3) not merged: zero-revenue guard and stop rounding stay out of the engine",
+                               "cio-631.1 (zero-revenue guard, stop rounding) is merged (BOT 3, b49651b); FB64 stays on cio-631: re-deciding FB64 cases on cio-631.1 would be a new, pre-registered validation, not an edit",
                                "concept-map, SIC and sector-threshold fixes in the engine and factor data need BOT 3 / BOT 1",
                                "licensing of committed Yahoo price files: owner decision",
                                "per-class share counts need filing-level XBRL (BOT 1)",

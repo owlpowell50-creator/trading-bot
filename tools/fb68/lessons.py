@@ -124,7 +124,7 @@ def lessons(F: dict) -> list:
          "cases": ["FB64-A-2017-09-29-XLV (INSM)"], "companies": ["INSM", "MRNA", "MDGL"],
          "fix": f"BOT 3 cio-631.1 (`claude-3/fb631`): zero-revenue guard in the CIO ({F['cio6311']}). FB68 research layer: the router sends a company whose revenue is zero or under 1% of operating expenses to cash runway, burn and dilution (`tools/fb68/router.py`, `tools/fb68/metrics.py`).",
          "validation": "`tests/test_fb68.py::test_pre_revenue_margins_are_suppressed_and_runway_computed` and `test_a_company_without_meaningful_revenue_gets_no_margins`; corrected research replay for INSM: runway 1.1 years at the end of 2016 from the same snapshot.",
-         "open": "The engine fix is on BOT 3's branch; FB64's record stays an error (the original historical decision is never rewritten).",
+         "open": f"The engine fix (cio-631.1) is {F['cio6311']}; FB64's record stays an error (the original historical decision is never rewritten). Re-deciding the case on cio-631.1 would be a new validation.",
          "links": ["A pre-revenue company is analysed by cash runway, burn and dilution, not by margins", "Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)"]},
         {"title": "Lesson - share counts - per-class counts and several registrants make a cover page ambiguous",
          "domain": "corporate-finance", "level": "MEASURED",

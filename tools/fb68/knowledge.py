@@ -863,8 +863,8 @@ distance to the stop; the realised loss can be much larger. FB63.1's execution r
 lower of the session's open and the stop, minus 10 basis points of cost.
 
 Position sizing has its own trap: rounding the share count up can push the planned risk over the limit. The FB46 risk
-officer rejected five FB64 candidate orders for risk of a few cents over $500 (the stop-rounding defect, fixed on BOT 3's
-cio-631.1 branch, not yet merged).
+officer rejected five FB64 candidate orders for risk of a few cents over $500 (the stop-rounding defect, fixed by BOT 3 in
+cio-631.1, `tools/fb631/v2.py`, merged into main on 6 Dec 2026; FB64's records stay on the frozen cio-631).
 
 ## Evidence from the Brain's data (FB63.1 and FB64 candidate orders that hit their stop)
 
@@ -1253,8 +1253,8 @@ Planned risk per order (shares x (entry - stop)): lowest ${min(vals):,.2f}, medi
 {table(["Case", "Shares", "Entry", "Stop", "Planned risk"], rows)}
 
 That is the stop-rounding defect: correct risk control (the limit held), wrong sizing arithmetic upstream. BOT 3's
-cio-631.1 branch sizes from the rounded stop; it is not merged, and in none of these cases was the veto the decisive
-reason for no buy ([[Research verdicts for the FB64 decisions]]).
+cio-631.1 (`tools/fb631/v2.py`, merged into main on 6 Dec 2026) sizes from the rounded stop; FB64's records stay on the
+frozen cio-631, and in none of these cases was the veto the decisive reason for no buy ([[Research verdicts for the FB64 decisions]]).
 
 ## Pitfalls
 

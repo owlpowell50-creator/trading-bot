@@ -23,7 +23,7 @@ Three approximations in the engine's rules: (1) the stop is rounded after sizing
 
 ## Corrected implementation
 
-(1) BOT 3 cio-631.1 sizes from the rounded stop (not merged into main). (2) and (3) are reported to BOT 3; not changed: (3) is a decision-rule question for the owner.
+(1) BOT 3 cio-631.1 sizes from the rounded stop (merged into main). (2) and (3) are reported to BOT 3; not changed: (3) is a decision-rule question for the owner.
 
 ## Validation
 
