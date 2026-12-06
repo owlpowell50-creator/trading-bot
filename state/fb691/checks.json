@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-06T15:48:21Z",
+ "generated": "2026-12-06T15:56:43Z",
  "version": "fb691-1",
  "class_version": "fb691-class-1",
  "code_sha256": {
   "tools/fb691/__init__.py": "63a02b6e0e9e312c051bac9ba2c48d325b6eec9eb61afe8d32dc4111b233465e",
   "tools/fb691/classify.py": "3bdb66cf52aa759ec1e55f96f24494fca248b1ef732194346014af1e7cfc3191",
-  "tools/fb691/facts.py": "704b34b53b54896f1ab674c4631d3aca1e3aa23f3b90460330d0b78e3307a28a",
+  "tools/fb691/facts.py": "f938a13430434b028ee1c072419076f2d32a3f7a71aebb0433e545daeb8efd6e",
   "tools/fb691/build.py": "3aa5101bf73408ef5d9ab4282d939bfda4e7c9b1a0916a1481421a5b593b9c62",
-  "tools/fb691/secdata.py": "09b0bed8f750d4bd5a1924edeebef0cca25517aefb2a97cd60b9ccad08f9aa9e",
+  "tools/fb691/secdata.py": "f09c060716d1dcd14bd5c3926bcfb2a341f882c270d6f4fbe48431a647aff5c9",
   "tools/fb691/pipeline.py": "78a832f511d8823b9ecca82342555b335dde750a48fc475931fd60db414407bb",
-  "tools/fb691/report.py": "74cb41ad61737a7e63c8e9a10f2cd49b5314a9a1e676f9a33f321fc4a81e6457",
+  "tools/fb691/report.py": "38a3cb2b303dd3504451d3e5057e785acbf9dffc5f581b790d64fefae91d2dc0",
   "tools/fb691/verify.py": "70a0e09b023c4b0b6dd3d883e15bcbc39364f081ca38e4debb6237be25452974",
   "tools/fb691/trust.py": "cf93181f1527ba34c6d2c97ca982290e91d3cb971dad22f6d2d01345e34092d8",
   "tools/fb691/evaluate.py": "5a1d9906a3a0d397538e00e57c14a85a4504e2712f3842d1ee4a46eec503b60f",
@@ -77,16 +77,12 @@
     },
     "v2.1": {
      "cutoff": "2018-06-29",
-     "identical": false,
-     "differences": 2,
+     "identical": true,
+     "differences": 0,
      "detail": {
       "F1 quality + value + free cash flow": {
-       "full_only": [
-        1158449
-       ],
-       "truncated_only": [
-        1534504
-       ]
+       "full_only": [],
+       "truncated_only": []
       },
       "F2 growth + profitability + resilience": {
        "full_only": [],

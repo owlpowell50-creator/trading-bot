@@ -2,9 +2,10 @@
  "A_stale_concepts": {
   "rule": "a revenue-like concept outside FLOW['revenue'] that carries fiscal years the mapped list lacks (while net income has them) is used only when it equals the mapped revenue in a year both report, from the day that evidence was public (v2.1); otherwise listed",
   "counts": {
-   "verified": 95,
-   "rejected": 198,
-   "unverified": 83
+   "verified": 100,
+   "rejected": 254,
+   "unverified": 96,
+   "verified, later contradicted": 8
   },
   "cases": [
    {
@@ -15,7 +16,9 @@
      "2010-11-30",
      "2011-11-30",
      "2012-11-30",
-     "2013-11-30"
+     "2013-11-30",
+     "2014-11-30",
+     "2015-11-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2008-11-30, 2009-11-30",
     "overlap_equal": [
@@ -26,7 +29,8 @@
      "2008-11-30",
      "2009-11-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2011-01-31"
    },
    {
     "cik": 1273441,
@@ -38,7 +42,8 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2008-12-31, 2009-12-31, 2010-12-31",
     "overlap_equal": [
@@ -49,7 +54,8 @@
      "2009-12-31",
      "2010-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2011-02-25"
    },
    {
     "cik": 23194,
@@ -57,7 +63,8 @@
     "concept": "OilAndGasSalesRevenue",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2008-12-31, 2009-12-31, 2012-12-31",
     "overlap_equal": [
@@ -72,7 +79,25 @@
      "2009-12-31",
      "2012-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2011-02-22"
+   },
+   {
+    "cik": 912603,
+    "company": "RADIUS RECYCLING, INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2008-08-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2009-08-31, 2010-08-31, 2011-08-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2009-08-31",
+     "2010-08-31",
+     "2011-08-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2011-10-21"
    },
    {
     "cik": 712770,
@@ -80,7 +105,9 @@
     "concept": "RealEstateRevenueNet",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2009-12-31",
     "overlap_equal": [
@@ -94,7 +121,42 @@
     "overlap_different": [
      "2009-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-03-14"
+   },
+   {
+    "cik": 1297996,
+    "company": "DIGITAL REALTY TRUST, INC.",
+    "concept": "BusinessAcquisitionProFormaRevenue",
+    "fills": [
+     "2009-12-31",
+     "2010-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2009-12-31, 2010-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-28"
+   },
+   {
+    "cik": 313927,
+    "company": "CHURCH & DWIGHT CO., INC.",
+    "concept": "NewAccountingPronouncementOrChangeInAccountingPrincipleEffectOfChangeOnNetRevenue",
+    "fills": [
+     "2010-01-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2009-12-31, 2010-12-31, 2011-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-24"
    },
    {
     "cik": 828916,
@@ -110,7 +172,50 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-29"
+   },
+   {
+    "cik": 1113169,
+    "company": "PRICE T ROWE GROUP INC",
+    "concept": "RevenueFromAdministrativeServices",
+    "fills": [
+     "2011-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2009-12-31, 2010-12-31, 2011-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-03"
+   },
+   {
+    "cik": 1510295,
+    "company": "Marathon Petroleum Corporation",
+    "concept": "RefiningAndMarketingRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2009-12-31, 2010-12-31, 2011-12-31",
+    "overlap_equal": [
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-29"
    },
    {
     "cik": 1001838,
@@ -118,7 +223,9 @@
     "concept": "RevenueMineralSales",
     "fills": [
      "2007-12-31",
-     "2008-12-31"
+     "2008-12-31",
+     "2009-12-31",
+     "2010-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2009-12-31, 2011-12-31, 2012-12-31",
     "overlap_equal": [
@@ -134,7 +241,8 @@
      "2011-12-31",
      "2012-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-27"
    },
    {
     "cik": 754811,
@@ -150,21 +258,24 @@
      "2011-06-30",
      "2012-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-08-30"
    },
    {
     "cik": 879101,
     "company": "Kimco Realty Corporation",
     "concept": "BusinessAcquisitionProFormaRevenue",
     "fills": [
-     "2009-12-31"
+     "2009-12-31",
+     "2010-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2010-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2010-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-27"
    },
    {
     "cik": 1178670,
@@ -179,7 +290,8 @@
     "overlap_different": [
      "2010-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-19"
    },
    {
     "cik": 1273441,
@@ -194,7 +306,8 @@
     "overlap_different": [
      "2010-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-27"
    },
    {
     "cik": 726728,
@@ -209,7 +322,8 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-13"
    },
    {
     "cik": 726728,
@@ -219,7 +333,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2010-12-31, 2011-12-31",
     "overlap_equal": [
@@ -230,7 +346,8 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-14"
    },
    {
     "cik": 750577,
@@ -239,6 +356,7 @@
     "fills": [
      "2008-12-31",
      "2009-12-31",
+     "2010-12-31",
      "2012-12-31",
      "2013-12-31",
      "2014-12-31"
@@ -249,7 +367,8 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-29"
    },
    {
     "cik": 828916,
@@ -259,7 +378,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2010-12-31, 2011-12-31",
     "overlap_equal": [
@@ -270,7 +391,8 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-25"
    },
    {
     "cik": 936340,
@@ -279,7 +401,9 @@
     "fills": [
      "2007-12-31",
      "2008-12-31",
-     "2009-12-31"
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2010-12-31, 2011-12-31",
     "overlap_equal": [],
@@ -287,7 +411,8 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-20"
    },
    {
     "cik": 1014739,
@@ -304,7 +429,8 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-15"
    },
    {
     "cik": 1014739,
@@ -314,7 +440,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2010-12-31, 2011-12-31",
     "overlap_equal": [
@@ -325,14 +453,34 @@
      "2010-12-31",
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-15"
+   },
+   {
+    "cik": 875622,
+    "company": "BIOSPECIFICS TECHNOLOGIES CORP",
+    "concept": "RevenueFromGrants",
+    "fills": [
+     "2010-11-30"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2010-12-31, 2011-12-31, 2012-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-03-13"
    },
    {
     "cik": 712770,
     "company": "ONE LIBERTY PROPERTIES INC",
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2010-12-31, 2016-12-31",
     "overlap_equal": [],
@@ -340,14 +488,16 @@
      "2010-12-31",
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-15"
    },
    {
     "cik": 835011,
     "company": "MGP INGREDIENTS, INC.",
     "concept": "EntityWideDisclosureOnGeographicAreasRevenueFromExternalCustomersAttributedToForeignCountries",
     "fills": [
-     "2012-12-31"
+     "2012-12-31",
+     "2013-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-06-30",
     "overlap_equal": [
@@ -356,7 +506,8 @@
     "overlap_different": [
      "2011-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-12"
    },
    {
     "cik": 835011,
@@ -370,7 +521,8 @@
     "overlap_different": [
      "2011-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-12"
    },
    {
     "cik": 911216,
@@ -378,7 +530,9 @@
     "concept": "ContractsRevenue",
     "fills": [
      "2014-06-30",
-     "2015-06-30"
+     "2015-06-30",
+     "2016-06-30",
+     "2017-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-06-30",
     "overlap_equal": [
@@ -391,7 +545,8 @@
     "overlap_different": [
      "2011-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-09-10"
    },
    {
     "cik": 70145,
@@ -399,9 +554,12 @@
     "concept": "ResultsOfOperationsSalesRevenueToUnaffiliatedEnterprises",
     "fills": [
      "2009-09-30",
+     "2010-09-30",
+     "2011-09-30",
      "2013-09-30",
      "2014-09-30",
-     "2015-09-30"
+     "2015-09-30",
+     "2016-09-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-09-30, 2012-09-30, 2016-09-30",
     "overlap_equal": [],
@@ -411,7 +569,33 @@
      "2012-09-30",
      "2016-09-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-11-21"
+   },
+   {
+    "cik": 1377630,
+    "company": "NATIONAL CINEMEDIA, INC.",
+    "concept": "AdvertisingRevenue",
+    "fills": [
+     "2016-12-29",
+     "2017-12-28"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2011-12-29, 2012-12-27, 2013-12-26",
+    "overlap_equal": [
+     "2015-01-01",
+     "2015-12-31",
+     "2016-12-29",
+     "2017-12-28"
+    ],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-30",
+     "2011-12-29",
+     "2012-12-27",
+     "2013-12-26"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-24"
    },
    {
     "cik": 1412486,
@@ -419,6 +603,7 @@
     "concept": "SalesRevenueGoodsGross",
     "fills": [
      "2010-12-31",
+     "2011-12-31",
      "2012-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31",
@@ -426,7 +611,8 @@
     "overlap_different": [
      "2011-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-04-01"
    },
    {
     "cik": 921112,
@@ -435,7 +621,9 @@
     "fills": [
      "2008-12-31",
      "2009-12-31",
-     "2010-12-31"
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31",
     "overlap_equal": [],
@@ -443,14 +631,33 @@
      "2011-12-31",
      "2012-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-02-28"
+   },
+   {
+    "cik": 927628,
+    "company": "CAPITAL\u00a0ONE\u00a0FINANCIAL\u00a0CORP",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2012-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-02-28"
    },
    {
     "cik": 1464423,
     "company": "PennyMac Mortgage Investment Trust",
     "concept": "ManagementFeesBaseRevenue",
     "fills": [
-     "2010-12-31"
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31",
     "overlap_equal": [],
@@ -458,14 +665,17 @@
      "2011-12-31",
      "2012-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-02-28"
    },
    {
     "cik": 1464423,
     "company": "PennyMac Mortgage Investment Trust",
     "concept": "ManagementFeesRevenue",
     "fills": [
-     "2010-12-31"
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31",
     "overlap_equal": [],
@@ -473,14 +683,33 @@
      "2011-12-31",
      "2012-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-02-28"
+   },
+   {
+    "cik": 1530804,
+    "company": "TRONOX HOLDINGS PLC",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2011-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-02-28"
    },
    {
     "cik": 879101,
     "company": "Kimco Realty Corporation",
     "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
     "fills": [
-     "2009-12-31"
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31, 2013-12-31",
     "overlap_equal": [],
@@ -490,14 +719,58 @@
      "2012-12-31",
      "2013-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-27"
+   },
+   {
+    "cik": 1111335,
+    "company": "VISTEON CORP",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31, 2013-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-02-25"
+   },
+   {
+    "cik": 1434316,
+    "company": "FATE THERAPEUTICS INC",
+    "concept": "ContractsRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2011-12-31, 2012-12-31, 2013-12-31",
+    "overlap_equal": [
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "overlap_different": [
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-03-17"
    },
    {
     "cik": 36270,
     "company": "M&T BANK CORPORATION",
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2010-12-31"
+     "2010-12-31",
+     "2011-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2014-12-31, 2015-12-31",
     "overlap_equal": [],
@@ -506,7 +779,8 @@
      "2014-12-31",
      "2015-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-02-21"
    },
    {
     "cik": 828916,
@@ -514,7 +788,8 @@
     "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
     "fills": [
      "2012-12-31",
-     "2013-12-31"
+     "2013-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2016-12-31",
     "overlap_equal": [],
@@ -522,7 +797,8 @@
      "2011-12-31",
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-25"
    },
    {
     "cik": 828916,
@@ -531,7 +807,9 @@
     "fills": [
      "2012-12-31",
      "2013-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2011-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -542,7 +820,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-29"
    },
    {
     "cik": 754811,
@@ -557,14 +836,16 @@
     "overlap_different": [
      "2012-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-08-27"
    },
    {
     "cik": 1035354,
     "company": "ELOXX PHARMACEUTICALS, INC.",
     "concept": "RevenueFromGrants",
     "fills": [
-     "2011-06-30"
+     "2011-06-30",
+     "2013-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2012-06-30, 2013-06-30",
     "overlap_equal": [],
@@ -572,7 +853,8 @@
      "2012-06-30",
      "2013-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-09-11"
    },
    {
     "cik": 754811,
@@ -582,7 +864,8 @@
      "2013-06-30",
      "2014-06-30",
      "2015-06-30",
-     "2016-06-30"
+     "2016-06-30",
+     "2017-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2012-06-30, 2017-06-30",
     "overlap_equal": [],
@@ -590,7 +873,8 @@
      "2012-06-30",
      "2017-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-08-27"
    },
    {
     "cik": 70145,
@@ -598,9 +882,13 @@
     "concept": "DecreaseDueToSalesOfMineralsInPlace",
     "fills": [
      "2009-09-30",
+     "2010-09-30",
+     "2011-09-30",
      "2013-09-30",
      "2014-09-30",
-     "2015-09-30"
+     "2015-09-30",
+     "2016-09-30",
+     "2017-09-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2012-09-30, 2016-09-30, 2017-09-30",
     "overlap_equal": [],
@@ -611,21 +899,80 @@
      "2016-09-30",
      "2017-09-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-11-21"
    },
    {
-    "cik": 1393726,
-    "company": "Tiptree Inc.",
-    "concept": "RealEstateRevenueNet",
+    "cik": 912595,
+    "company": "MID-AMERICA APARTMENT COMMUNITIES, INC.",
+    "concept": "AdvertisingRevenue",
     "fills": [
-     "2011-12-31"
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2012-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2012-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2015-02-25"
+   },
+   {
+    "cik": 927003,
+    "company": "ADVANCED ENERGY INDUSTRIES,\u00a0INC.",
+    "concept": "BusinessAcquisitionRevenueReportedByAcquiredEntityForLastAnnualPeriod",
+    "fills": [
+     "2012-09-30"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2012-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-03-03"
+   },
+   {
+    "cik": 1393726,
+    "company": "Tiptree Inc.",
+    "concept": "RealEstateRevenueNet",
+    "fills": [
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2012-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-03-18"
+   },
+   {
+    "cik": 1043000,
+    "company": "Sonida Senior Living, Inc.",
+    "concept": "HealthCareOrganizationResidentServiceRevenue",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2012-12-31, 2013-12-31, 2014-12-31",
+    "overlap_equal": [
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-03-12"
    },
    {
     "cik": 1482512,
@@ -635,7 +982,10 @@
      "2009-12-31",
      "2010-12-31",
      "2011-12-31",
-     "2015-12-31"
+     "2012-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2012-12-31, 2013-12-31, 2014-12-31",
     "overlap_equal": [
@@ -647,7 +997,24 @@
      "2013-12-31",
      "2014-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-03-03"
+   },
+   {
+    "cik": 1553079,
+    "company": "EMPIRE STATE REALTY OP, L.P.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2012-12-31, 2014-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-12-31",
+     "2014-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-03-24"
    },
    {
     "cik": 314203,
@@ -663,44 +1030,23 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-11"
    },
    {
-    "cik": 1035354,
-    "company": "ELOXX PHARMACEUTICALS, INC.",
-    "concept": "LicensesRevenue",
+    "cik": 821483,
+    "company": "Par Pacific Holdings, Inc.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2011-06-30",
-     "2015-06-30",
-     "2016-06-30",
-     "2017-06-30"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2013-06-30, 2014-06-30",
-    "overlap_equal": [
-     "2012-06-30"
-    ],
-    "overlap_different": [
-     "2013-06-30",
-     "2014-06-30"
-    ],
-    "evidence_public": null
-   },
-   {
-    "cik": 949721,
-    "company": "Attis Industries Inc.",
-    "concept": "LicensesRevenue",
-    "fills": [
-     "2010-12-31"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2013-12-31",
-    "overlap_equal": [
-     "2011-12-31",
      "2012-12-31"
     ],
+    "status": "rejected: differs from the mapped revenue in 2013-12-31",
+    "overlap_equal": [],
     "overlap_different": [
      "2013-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-03-31"
    },
    {
     "cik": 1507605,
@@ -714,7 +1060,8 @@
     "overlap_different": [
      "2013-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-03-31"
    },
    {
     "cik": 1507605,
@@ -728,7 +1075,8 @@
     "overlap_different": [
      "2013-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-03-31"
    },
    {
     "cik": 1124105,
@@ -736,7 +1084,8 @@
     "concept": "ContractsRevenue",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31",
     "overlap_equal": [
@@ -746,14 +1095,52 @@
      "2013-12-31",
      "2014-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2016-03-09"
+   },
+   {
+    "cik": 1427925,
+    "company": "TALPHERA, INC.",
+    "concept": "RevenueFromGrants",
+    "fills": [
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31",
+    "overlap_equal": [
+     "2011-12-31",
+     "2012-12-31"
+    ],
+    "overlap_different": [
+     "2013-12-31",
+     "2014-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-03-17"
+   },
+   {
+    "cik": 1552000,
+    "company": "MPLX LP",
+    "concept": "RefiningAndMarketingRevenue",
+    "fills": [
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2013-12-31",
+     "2014-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2015-02-27"
    },
    {
     "cik": 1490161,
     "company": "SOW GOOD INC.",
     "concept": "OilAndGasSalesRevenue",
     "fills": [
-     "2011-12-31"
+     "2011-12-31",
+     "2012-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31, 2015-12-31",
     "overlap_equal": [
@@ -764,7 +1151,8 @@
      "2014-12-31",
      "2015-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-03-27"
    },
    {
     "cik": 1482512,
@@ -772,7 +1160,9 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2011-12-31",
-     "2015-12-31"
+     "2012-12-31",
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31, 2016-12-31",
     "overlap_equal": [],
@@ -782,7 +1172,8 @@
      "2014-12-31",
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-03-03"
    },
    {
     "cik": 23194,
@@ -790,7 +1181,8 @@
     "concept": "DecreaseDueToSalesOfMineralsInPlace",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -802,7 +1194,8 @@
      "2014-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-27"
    },
    {
     "cik": 23194,
@@ -810,7 +1203,8 @@
     "concept": "NaturalGasProductionRevenue",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -821,7 +1215,8 @@
      "2014-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-02-27"
    },
    {
     "cik": 23194,
@@ -829,7 +1224,8 @@
     "concept": "OilAndCondensateRevenue",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2013-12-31, 2014-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -840,7 +1236,25 @@
      "2014-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2014-02-27"
+   },
+   {
+    "cik": 1579684,
+    "company": "USA TODAY CO., INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2014-12-28",
+     "2015-12-27"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2014-12-28, 2015-12-27",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2014-12-28",
+     "2015-12-27"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2017-02-21"
    },
    {
     "cik": 1517022,
@@ -855,7 +1269,8 @@
     "overlap_different": [
      "2014-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2015-03-04"
    },
    {
     "cik": 1590714,
@@ -869,7 +1284,71 @@
     "overlap_different": [
      "2014-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2015-03-30"
+   },
+   {
+    "cik": 1590714,
+    "company": "Element Solutions Inc",
+    "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
+    "fills": [
+     "2015-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2014-12-31, 2015-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2014-12-31",
+     "2015-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2016-03-11"
+   },
+   {
+    "cik": 866368,
+    "company": "PS BUSINESS PARKS, INC./MD",
+    "concept": "RealEstateRevenueNet",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2014-12-31, 2015-12-31, 2016-12-31",
+    "overlap_equal": [
+     "2017-12-31"
+    ],
+    "overlap_different": [
+     "2008-12-31",
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2011-02-25"
+   },
+   {
+    "cik": 879101,
+    "company": "Kimco Realty Corporation",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2010-12-31",
+     "2011-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2014-12-31, 2015-12-31, 2016-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-02-27"
    },
    {
     "cik": 1015780,
@@ -880,7 +1359,9 @@
      "2009-12-31",
      "2010-12-31",
      "2011-12-31",
-     "2012-12-31"
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2014-12-31, 2015-12-31, 2016-12-31",
     "overlap_equal": [],
@@ -890,14 +1371,17 @@
      "2015-12-31",
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2016-02-24"
    },
    {
     "cik": 1591763,
     "company": "ENABLE MIDSTREAM PARTNERS, LP",
     "concept": "NaturalGasMidstreamRevenue",
     "fills": [
-     "2012-12-31"
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2014-12-31, 2015-12-31, 2016-12-31",
     "overlap_equal": [
@@ -909,7 +1393,8 @@
      "2015-12-31",
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2016-02-17"
    },
    {
     "cik": 1390777,
@@ -917,7 +1402,10 @@
     "concept": "ClearingFeesRevenue",
     "fills": [
      "2007-12-31",
-     "2016-12-31"
+     "2008-12-31",
+     "2009-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2014-12-31, 2015-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -928,14 +1416,17 @@
      "2015-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2011-02-28"
    },
    {
     "cik": 860730,
     "company": "HCA Healthcare, Inc.",
     "concept": "HealthCareOrganizationPatientServiceRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2014-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -945,14 +1436,17 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2016-02-26"
    },
    {
     "cik": 860730,
     "company": "HCA Healthcare, Inc.",
     "concept": "HealthCareOrganizationPatientServiceRevenueProvisionforBadDebts",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2014-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -962,7 +1456,24 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2016-02-26"
+   },
+   {
+    "cik": 1285785,
+    "company": "MOSAIC CO",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2014-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2014-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2015-02-17"
    },
    {
     "cik": 798359,
@@ -970,7 +1481,9 @@
     "concept": "RealEstateRevenueNet",
     "fills": [
      "2010-04-30",
-     "2011-04-30"
+     "2011-04-30",
+     "2012-04-30",
+     "2017-04-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-04-30, 2016-04-30, 2017-04-30",
     "overlap_equal": [],
@@ -982,7 +1495,75 @@
      "2016-04-30",
      "2017-04-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-07-01"
+   },
+   {
+    "cik": 783412,
+    "company": "DAILY JOURNAL CORPORATION",
+    "concept": "AdvertisingRevenue",
+    "fills": [
+     "2014-09-30"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-09-30, 2016-09-30, 2017-09-30",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2010-09-30",
+     "2011-09-30",
+     "2012-09-30",
+     "2013-09-30",
+     "2014-09-03",
+     "2014-09-30",
+     "2015-09-30",
+     "2016-09-30",
+     "2017-09-30"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2011-12-12"
+   },
+   {
+    "cik": 783412,
+    "company": "DAILY JOURNAL CORPORATION",
+    "concept": "LicenseAndMaintenanceRevenue",
+    "fills": [
+     "2014-09-30"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-09-30, 2016-09-30, 2017-09-30",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-09-30",
+     "2013-09-30",
+     "2014-09-03",
+     "2014-09-30",
+     "2015-09-30",
+     "2016-09-30",
+     "2017-09-30"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2015-01-28"
+   },
+   {
+    "cik": 783412,
+    "company": "DAILY JOURNAL CORPORATION",
+    "concept": "SubscriptionRevenue",
+    "fills": [
+     "2014-09-30"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-09-30, 2016-09-30, 2017-09-30",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2010-09-30",
+     "2011-09-30",
+     "2012-09-30",
+     "2013-09-30",
+     "2014-09-03",
+     "2014-09-30",
+     "2015-09-30",
+     "2016-09-30",
+     "2017-09-30"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2011-12-12"
    },
    {
     "cik": 815097,
@@ -992,7 +1573,9 @@
      "2010-11-30",
      "2011-11-30",
      "2012-11-30",
-     "2013-11-30"
+     "2013-11-30",
+     "2014-11-30",
+     "2015-11-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-11-30, 2016-11-30, 2017-11-30",
     "overlap_equal": [],
@@ -1005,22 +1588,108 @@
      "2016-11-30",
      "2017-11-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2010-01-29"
    },
    {
-    "cik": 352915,
-    "company": "UNIVERSAL HEALTH SERVICES, INC.",
-    "concept": "HealthCareOrganizationRevenue",
+    "cik": 1687229,
+    "company": "Invitation Homes Inc.",
+    "concept": "RealEstateRevenueNet",
     "fills": [
-     "2008-12-31",
-     "2009-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
-    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "status": "rejected: differs from the mapped revenue in 2015-12-31",
     "overlap_equal": [
-     "2010-12-31",
-     "2011-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "overlap_different": [
+     "2015-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
+   },
+   {
+    "cik": 1377630,
+    "company": "NATIONAL CINEMEDIA, INC.",
+    "concept": "AdvertisingBarterTransactionsAdvertisingBarterRevenue",
+    "fills": [
+     "2016-12-29",
+     "2017-12-28"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-29, 2017-12-28",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2010-12-30",
+     "2011-12-29",
+     "2012-12-27",
+     "2013-12-26",
+     "2015-01-01",
+     "2015-12-31",
+     "2016-12-29",
+     "2017-12-28"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-02-22"
+   },
+   {
+    "cik": 835011,
+    "company": "MGP INGREDIENTS, INC.",
+    "concept": "SalesRevenueGoodsGross",
+    "fills": [
+     "2012-12-31",
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-06-30",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-03-12"
+   },
+   {
+    "cik": 835011,
+    "company": "MGP INGREDIENTS, INC.",
+    "concept": "ShippingAndHandlingRevenue",
+    "fills": [
+     "2012-12-31",
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-06-30",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-03-12"
+   },
+   {
+    "cik": 866368,
+    "company": "PS BUSINESS PARKS, INC./MD",
+    "concept": "ManagementFeesRevenue",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2008-12-31",
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
@@ -1028,45 +1697,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
-   },
-   {
-    "cik": 835011,
-    "company": "MGP INGREDIENTS, INC.",
-    "concept": "SalesRevenueGoodsGross",
-    "fills": [
-     "2012-12-31"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
-    "overlap_equal": [],
-    "overlap_different": [
-     "2011-06-30",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "evidence_public": null
-   },
-   {
-    "cik": 835011,
-    "company": "MGP INGREDIENTS, INC.",
-    "concept": "ShippingAndHandlingRevenue",
-    "fills": [
-     "2012-12-31"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
-    "overlap_equal": [],
-    "overlap_different": [
-     "2011-06-30",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2011-02-25"
    },
    {
     "cik": 879101,
@@ -1075,7 +1707,9 @@
     "fills": [
      "2007-12-31",
      "2008-12-31",
-     "2009-12-31"
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1089,7 +1723,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-27"
    },
    {
     "cik": 879101,
@@ -1098,7 +1733,9 @@
     "fills": [
      "2007-12-31",
      "2008-12-31",
-     "2009-12-31"
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1112,14 +1749,17 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-27"
    },
    {
     "cik": 1000694,
     "company": "NOVAVAX,\u00a0INC.",
     "concept": "ContractsRevenue",
     "fills": [
-     "2009-12-31"
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [
@@ -1134,14 +1774,17 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-03-12"
    },
    {
     "cik": 1075415,
     "company": "DIVERSIFIED HEALTHCARE TRUST",
     "concept": "RealEstateRevenueNet",
     "fills": [
-     "2008-12-31"
+     "2008-12-31",
+     "2009-12-31",
+     "2010-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [
@@ -1157,7 +1800,91 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-02-17"
+   },
+   {
+    "cik": 1095996,
+    "company": "WILLIAM LYON HOMES",
+    "concept": "ManagementFeesRevenue",
+    "fills": [
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2016-03-11"
+   },
+   {
+    "cik": 1113169,
+    "company": "PRICE T ROWE GROUP INC",
+    "concept": "AdministrativeServicesRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2014-02-04"
+   },
+   {
+    "cik": 1133869,
+    "company": "CAPRICOR THERAPEUTICS,\u00a0INC.",
+    "concept": "RevenueFromGrants",
+    "fills": [
+     "2013-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [
+     "2013-12-31"
+    ],
+    "overlap_different": [
+     "2011-12-31",
+     "2012-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-06-21"
+   },
+   {
+    "cik": 1326428,
+    "company": "ROAN RESOURCES, INC.",
+    "concept": "DecreaseDueToSalesOfMineralsInPlace",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2015-02-19"
    },
    {
     "cik": 1360214,
@@ -1165,7 +1892,8 @@
     "concept": "LicensesRevenue",
     "fills": [
      "2011-12-31",
-     "2012-12-31"
+     "2012-12-31",
+     "2013-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [
@@ -1177,14 +1905,58 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2015-03-12"
+   },
+   {
+    "cik": 1373670,
+    "company": "Green Brick Partners, Inc.",
+    "concept": "HomeBuildingRevenue",
+    "fills": [
+     "2013-12-31",
+     "2014-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2015-03-31"
+   },
+   {
+    "cik": 1373670,
+    "company": "Green Brick Partners, Inc.",
+    "concept": "LandSales",
+    "fills": [
+     "2013-12-31",
+     "2014-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2015-03-31"
    },
    {
     "cik": 1571283,
     "company": "Rexford Industrial Realty, Inc.",
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2012-12-31"
+     "2012-12-31",
+     "2013-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2015-12-31, 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1194,7 +1966,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2015-03-09"
    },
    {
     "cik": 893949,
@@ -1206,14 +1979,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-14"
    },
    {
     "cik": 899689,
@@ -1226,14 +2001,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-11"
    },
    {
     "cik": 927066,
@@ -1244,14 +2021,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 1025996,
@@ -1261,14 +2040,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-15"
    },
    {
     "cik": 1035443,
@@ -1277,14 +2058,16 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-05"
    },
    {
     "cik": 1108109,
@@ -1294,14 +2077,16 @@
      "2010-12-31",
      "2011-12-31",
      "2012-12-31",
-     "2014-12-31"
+     "2014-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-21"
    },
    {
     "cik": 1108109,
@@ -1314,14 +2099,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-21"
    },
    {
     "cik": 1234006,
@@ -1333,14 +2120,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-13"
    },
    {
     "cik": 1289490,
@@ -1350,14 +2139,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1289490,
@@ -1370,34 +2161,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
-   },
-   {
-    "cik": 1326190,
-    "company": "ALTIMMUNE,\u00a0INC.",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2016-12-31",
-    "overlap_equal": [
-     "2010-12-31",
-     "2011-12-31"
-    ],
-    "overlap_different": [
-     "2016-12-31"
-    ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1389170,
@@ -1408,14 +2181,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1474098,
@@ -1424,14 +2199,31 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
+   },
+   {
+    "cik": 1482512,
+    "company": "Hudson Pacific Properties, Inc.",
+    "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
+    "fills": [
+     "2016-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-19"
    },
    {
     "cik": 1520697,
@@ -1442,14 +2234,16 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1616000,
@@ -1458,14 +2252,16 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1622194,
@@ -1473,28 +2269,47 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
    },
    {
     "cik": 1631569,
     "company": "COMMUNITY HEALTHCARE TRUST INC",
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2016-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
+   },
+   {
+    "cik": 1678463,
+    "company": "FORTERRA, INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2016-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-03-12"
    },
    {
     "cik": 70318,
@@ -1508,7 +2323,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1516,7 +2333,25 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-25"
+   },
+   {
+    "cik": 712770,
+    "company": "ONE LIBERTY PROPERTIES INC",
+    "concept": "SalesOfRealEstate",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-03-18"
    },
    {
     "cik": 752642,
@@ -1529,7 +2364,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1537,7 +2374,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-07"
    },
    {
     "cik": 785161,
@@ -1545,7 +2383,9 @@
     "concept": "HealthCareOrganizationPatientServiceRevenueProvisionforBadDebts",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1553,7 +2393,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 785161,
@@ -1567,7 +2408,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1575,7 +2418,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 785161,
@@ -1583,7 +2427,9 @@
     "concept": "HealthCareOrganizationRevenueNetOfPatientServiceRevenueProvisions",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1591,7 +2437,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 785161,
@@ -1604,7 +2451,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1612,7 +2461,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 790816,
@@ -1626,7 +2476,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1634,14 +2486,17 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 835324,
     "company": "STOCK YARDS BANCORP, INC.",
     "concept": "InvestmentBankingRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1649,7 +2504,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
    },
    {
     "cik": 899629,
@@ -1657,7 +2513,9 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1665,7 +2523,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-19"
    },
    {
     "cik": 906345,
@@ -1679,7 +2538,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1687,7 +2548,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-15"
    },
    {
     "cik": 907242,
@@ -1700,7 +2562,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1708,7 +2572,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-14"
    },
    {
     "cik": 907242,
@@ -1721,7 +2586,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1729,7 +2596,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-14"
    },
    {
     "cik": 907242,
@@ -1742,7 +2610,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1750,7 +2620,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-14"
    },
    {
     "cik": 927066,
@@ -1765,7 +2636,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1773,7 +2646,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 1001316,
@@ -1784,7 +2658,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1792,7 +2668,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1040593,
@@ -1800,7 +2677,9 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2013-12-31",
-     "2014-12-31"
+     "2014-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1808,7 +2687,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1040593,
@@ -1820,7 +2700,9 @@
      "2011-12-31",
      "2012-12-31",
      "2013-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1828,7 +2710,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1040593,
@@ -1838,7 +2721,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1846,7 +2731,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1040593,
@@ -1856,7 +2742,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1864,7 +2752,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1045609,
@@ -1877,7 +2766,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1885,7 +2776,25 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-13"
+   },
+   {
+    "cik": 1046102,
+    "company": "RB Global, Inc",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
    },
    {
     "cik": 1046102,
@@ -1894,7 +2803,9 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1902,7 +2813,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
    },
    {
     "cik": 1047335,
@@ -1915,7 +2827,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1923,7 +2837,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-20"
    },
    {
     "cik": 1047335,
@@ -1936,7 +2851,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1944,7 +2861,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-20"
    },
    {
     "cik": 1108109,
@@ -1956,7 +2874,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1964,7 +2884,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-21"
    },
    {
     "cik": 1108109,
@@ -1978,7 +2899,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -1986,14 +2909,17 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-21"
    },
    {
     "cik": 1286043,
     "company": "KITE REALTY GROUP TRUST",
     "concept": "ManagementFeesRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2001,7 +2927,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 1289490,
@@ -2015,7 +2942,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2023,7 +2952,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1295810,
@@ -2036,7 +2966,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2044,7 +2976,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-14"
    },
    {
     "cik": 1295810,
@@ -2057,7 +2990,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2065,7 +3000,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-14"
    },
    {
     "cik": 1298946,
@@ -2079,7 +3015,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2087,7 +3025,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 1298946,
@@ -2101,7 +3040,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2109,7 +3050,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 1389170,
@@ -2122,7 +3064,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2130,7 +3074,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1389170,
@@ -2141,7 +3086,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2149,14 +3096,17 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1389170,
     "company": "TARGA RESOURCES CORP.",
     "concept": "OilAndGasSalesRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2164,7 +3114,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1474098,
@@ -2176,7 +3127,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2184,7 +3137,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1474098,
@@ -2196,7 +3150,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2204,7 +3160,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1476045,
@@ -2215,7 +3172,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2223,7 +3182,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-25"
    },
    {
     "cik": 1476045,
@@ -2235,7 +3195,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2243,7 +3205,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-25"
    },
    {
     "cik": 1520697,
@@ -2254,7 +3217,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2262,7 +3227,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1520697,
@@ -2275,7 +3241,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2283,7 +3251,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1540947,
@@ -2295,7 +3264,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2303,7 +3274,25 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-14"
+   },
+   {
+    "cik": 1591670,
+    "company": "Farmland Partners Inc.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-03-15"
    },
    {
     "cik": 1616000,
@@ -2311,7 +3300,9 @@
     "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2319,7 +3310,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1616000,
@@ -2328,7 +3320,9 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2336,7 +3330,8 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1616000,
@@ -2345,7 +3340,9 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
     "overlap_equal": [],
@@ -2353,7 +3350,25 @@
      "2016-12-31",
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
+   },
+   {
+    "cik": 1631569,
+    "company": "COMMUNITY HEALTHCARE TRUST INC",
+    "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 70318,
@@ -2363,7 +3378,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2372,7 +3389,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-25"
    },
    {
     "cik": 927066,
@@ -2384,7 +3402,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2393,7 +3413,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 927066,
@@ -2403,7 +3424,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2412,7 +3435,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 929545,
@@ -2420,7 +3444,9 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2429,7 +3455,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-11"
    },
    {
     "cik": 1298946,
@@ -2440,7 +3467,9 @@
      "2011-12-31",
      "2012-12-31",
      "2013-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2449,7 +3478,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 1476150,
@@ -2460,7 +3490,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2469,7 +3501,26 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-06"
+   },
+   {
+    "cik": 1649096,
+    "company": "CLIPPER REALTY INC.",
+    "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2016-12-31, 2017-12-31, 2018-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-03-07"
    },
    {
     "cik": 707179,
@@ -2477,6 +3528,7 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2015-12-31",
+     "2016-12-31",
      "2022-12-31",
      "2024-12-31",
      "2025-12-31"
@@ -2487,7 +3539,8 @@
      "2016-12-31",
      "2021-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-12"
    },
    {
     "cik": 1289490,
@@ -2498,7 +3551,8 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2016-12-31, 2021-12-31, 2022-12-31",
     "overlap_equal": [],
@@ -2507,7 +3561,8 @@
      "2021-12-31",
      "2022-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1302215,
@@ -2516,7 +3571,9 @@
     "fills": [
      "2014-03-31",
      "2015-03-31",
-     "2016-03-31"
+     "2016-03-31",
+     "2017-03-31",
+     "2018-03-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-03-31, 2018-03-31",
     "overlap_equal": [],
@@ -2524,7 +3581,8 @@
      "2017-03-31",
      "2018-03-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-05-24"
    },
    {
     "cik": 1538263,
@@ -2533,28 +3591,32 @@
     "fills": [
      "2014-06-30",
      "2015-06-30",
-     "2016-06-30"
+     "2016-06-30",
+     "2017-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-06-30",
     "overlap_equal": [],
     "overlap_different": [
      "2017-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-09-13"
    },
    {
     "cik": 1538263,
     "company": "HOMETRUST BANCSHARES, INC.",
     "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
     "fills": [
-     "2015-06-30"
+     "2015-06-30",
+     "2017-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-06-30",
     "overlap_equal": [],
     "overlap_different": [
      "2017-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-09-13"
    },
    {
     "cik": 1483195,
@@ -2567,7 +3629,9 @@
      "2013-06-30",
      "2014-06-30",
      "2015-06-30",
-     "2016-06-30"
+     "2016-06-30",
+     "2017-06-30",
+     "2018-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-06-30, 2018-06-30, 2019-06-30",
     "overlap_equal": [],
@@ -2576,7 +3640,8 @@
      "2018-06-30",
      "2019-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-08-28"
    },
    {
     "cik": 794170,
@@ -2589,7 +3654,9 @@
      "2013-10-31",
      "2014-10-31",
      "2015-10-31",
-     "2016-10-31"
+     "2016-10-31",
+     "2017-10-31",
+     "2018-10-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-10-31, 2018-10-31",
     "overlap_equal": [],
@@ -2597,7 +3664,8 @@
      "2017-10-31",
      "2018-10-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-12-26"
    },
    {
     "cik": 794170,
@@ -2610,7 +3678,9 @@
      "2013-10-31",
      "2014-10-31",
      "2015-10-31",
-     "2016-10-31"
+     "2016-10-31",
+     "2017-10-31",
+     "2018-10-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-10-31, 2018-10-31",
     "overlap_equal": [],
@@ -2618,7 +3688,8 @@
      "2017-10-31",
      "2018-10-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-12-26"
    },
    {
     "cik": 794170,
@@ -2631,7 +3702,9 @@
      "2013-10-31",
      "2014-10-31",
      "2015-10-31",
-     "2016-10-31"
+     "2016-10-31",
+     "2017-10-31",
+     "2018-10-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-10-31, 2018-10-31, 2019-10-31",
     "overlap_equal": [],
@@ -2640,7 +3713,8 @@
      "2018-10-31",
      "2019-10-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-12-26"
    },
    {
     "cik": 921082,
@@ -2654,14 +3728,16 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-04"
    },
    {
     "cik": 1001171,
@@ -2669,14 +3745,31 @@
     "concept": "RevenueFromGrants",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-29"
+   },
+   {
+    "cik": 1035443,
+    "company": "ALEXANDRIA REAL ESTATE EQUITIES, INC.",
+    "concept": "SalesOfRealEstate",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-05"
    },
    {
     "cik": 1094038,
@@ -2684,58 +3777,16 @@
     "concept": "RevenueFromGrants",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
-   },
-   {
-    "cik": 1107421,
-    "company": "Alaunos Therapeutics, Inc.",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2017-12-31",
-    "overlap_equal": [
-     "2011-12-31",
-     "2012-12-31",
-     "2016-12-31"
-    ],
-    "overlap_different": [
-     "2017-12-31"
-    ],
-    "evidence_public": null
-   },
-   {
-    "cik": 1164727,
-    "company": "NEWMONT CORPORATION",
-    "concept": "RevenueMineralSales",
-    "fills": [
-     "2007-12-31",
-     "2008-12-31",
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31"
-    ],
-    "status": "rejected: differs from the mapped revenue in 2017-12-31",
-    "overlap_equal": [
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31"
-    ],
-    "overlap_different": [
-     "2017-12-31"
-    ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-15"
    },
    {
     "cik": 1295810,
@@ -2747,14 +3798,16 @@
      "2011-12-31",
      "2012-12-31",
      "2013-12-31",
-     "2014-12-31"
+     "2014-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-14"
    },
    {
     "cik": 1299969,
@@ -2767,14 +3820,16 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-29"
    },
    {
     "cik": 1402829,
@@ -2783,21 +3838,25 @@
     "fills": [
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-28"
    },
    {
     "cik": 1426800,
     "company": "ASSEMBLY BIOSCIENCES, INC.",
     "concept": "LicenseAndServicesRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [
@@ -2806,14 +3865,65 @@
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
+   },
+   {
+    "cik": 1426800,
+    "company": "ASSEMBLY BIOSCIENCES, INC.",
+    "concept": "LicensesRevenue",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
+   },
+   {
+    "cik": 1456772,
+    "company": "OFFICE PROPERTIES INCOME TRUST",
+    "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2020-02-20"
+   },
+   {
+    "cik": 1517022,
+    "company": "AKEBIA THERAPEUTICS, INC.",
+    "concept": "LicenseAndServicesRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31",
+    "overlap_equal": [
+     "2016-12-31"
+    ],
+    "overlap_different": [
+     "2017-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-03-26"
    },
    {
     "cik": 1534120,
     "company": "AVALO THERAPEUTICS, INC.",
     "concept": "RevenueFromGrants",
     "fills": [
-     "2014-12-31"
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31",
     "overlap_equal": [
@@ -2823,7 +3933,8 @@
     "overlap_different": [
      "2017-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2018-04-02"
    },
    {
     "cik": 910606,
@@ -2831,7 +3942,9 @@
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2839,7 +3952,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-18"
    },
    {
     "cik": 1163370,
@@ -2856,7 +3970,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-03-06"
    },
    {
     "cik": 1298675,
@@ -2869,7 +3984,9 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2877,7 +3994,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-21"
    },
    {
     "cik": 1298675,
@@ -2891,7 +4009,9 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2899,7 +4019,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-21"
    },
    {
     "cik": 1298946,
@@ -2916,7 +4037,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 1456772,
@@ -2925,7 +4047,9 @@
     "fills": [
      "2013-12-31",
      "2014-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31",
     "overlap_equal": [],
@@ -2933,7 +4057,8 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-20"
    },
    {
     "cik": 1474098,
@@ -2945,7 +4070,8 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31",
     "overlap_equal": [
@@ -2956,14 +4082,17 @@
      "2017-12-31",
      "2018-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 70318,
     "company": "TENET HEALTHCARE CORP",
     "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
     "fills": [
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -2973,7 +4102,8 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-25"
    },
    {
     "cik": 72971,
@@ -2986,7 +4116,8 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -2996,7 +4127,8 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2018-03-01"
    },
    {
     "cik": 785161,
@@ -3009,7 +4141,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3019,7 +4153,8 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-27"
    },
    {
     "cik": 828916,
@@ -3029,7 +4164,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3039,7 +4176,32 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
+   },
+   {
+    "cik": 842162,
+    "company": "LEAR CORP",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2009-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-17"
    },
    {
     "cik": 906345,
@@ -3052,7 +4214,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3062,16 +4226,24 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-15"
    },
    {
     "cik": 910606,
     "company": "REGENCY CENTERS CORPORATION",
     "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
     "fills": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3080,7 +4252,8 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-18"
    },
    {
     "cik": 1004434,
@@ -3093,7 +4266,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3103,7 +4278,8 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 1047335,
@@ -3114,7 +4290,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3124,7 +4302,32 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-20"
+   },
+   {
+    "cik": 1285785,
+    "company": "MOSAIC CO",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2018-12-31",
+     "2019-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2011-05-31",
+     "2012-05-31",
+     "2013-05-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2013-07-17"
    },
    {
     "cik": 1302350,
@@ -3134,7 +4337,8 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
     "overlap_equal": [],
@@ -3143,7 +4347,8 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-28"
    },
    {
     "cik": 1497645,
@@ -3163,7 +4368,34 @@
      "2018-12-31",
      "2019-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2013-02-26"
+   },
+   {
+    "cik": 1510295,
+    "company": "Marathon Petroleum Corporation",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2017-12-31, 2018-12-31, 2019-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2009-12-31",
+     "2010-12-31",
+     "2011-12-31",
+     "2012-12-31",
+     "2013-12-31",
+     "2014-12-31",
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2012-02-29"
    },
    {
     "cik": 1484769,
@@ -3179,7 +4411,45 @@
      "2025-09-27",
      "2026-09-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-06-10"
+   },
+   {
+    "cik": 1703956,
+    "company": "CONCRETE PUMPING HOLDINGS, INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2019-10-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2018-10-31",
+    "overlap_equal": [
+     "2020-10-31"
+    ],
+    "overlap_different": [
+     "2018-10-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2020-01-14"
+   },
+   {
+    "cik": 802681,
+    "company": "Bryn Mawr Bank Corporation",
+    "concept": "PrincipalTransactionsRevenue",
+    "fills": [
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2018-12-31, 2019-12-31, 2020-12-31",
+    "overlap_equal": [
+     "2016-12-31"
+    ],
+    "overlap_different": [
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31",
+     "2020-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-03-01"
    },
    {
     "cik": 1302350,
@@ -3189,7 +4459,8 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
-     "2016-12-31"
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2018-12-31, 2019-12-31, 2020-12-31",
     "overlap_equal": [],
@@ -3199,7 +4470,8 @@
      "2019-12-31",
      "2020-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-28"
    },
    {
     "cik": 1613665,
@@ -3209,7 +4481,9 @@
      "2013-09-30",
      "2014-09-30",
      "2015-09-30",
-     "2016-09-30"
+     "2016-09-30",
+     "2017-09-30",
+     "2018-09-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2019-09-30, 2020-09-30, 2021-09-30",
     "overlap_equal": [],
@@ -3220,14 +4494,47 @@
      "2020-09-30",
      "2021-09-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-11-27"
+   },
+   {
+    "cik": 1615063,
+    "company": "INSPIRED ENTERTAINMENT, INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2018-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2019-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2019-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2020-03-30"
+   },
+   {
+    "cik": 1836981,
+    "company": "BigBear.ai Holdings, Inc.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2020-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2019-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2019-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2022-03-31"
    },
    {
     "cik": 826154,
     "company": "ORRSTOWN FINANCIAL SERVICES, INC.",
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2017-12-31"
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2019-12-31, 2023-12-31, 2024-12-31",
     "overlap_equal": [],
@@ -3237,7 +4544,8 @@
      "2023-12-31",
      "2024-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2021-03-15"
    },
    {
     "cik": 1676047,
@@ -3254,7 +4562,38 @@
      "2021-01-31",
      "2022-01-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-04-19"
+   },
+   {
+    "cik": 1828937,
+    "company": "FINANCE OF AMERICA COMPANIES INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2021-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2020-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2020-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2022-03-15"
+   },
+   {
+    "cik": 1832511,
+    "company": "P3 Health Partners Inc.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2021-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2020-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2020-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2022-10-21"
    },
    {
     "cik": 868671,
@@ -3270,7 +4609,8 @@
      "2020-12-31",
      "2021-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2023-02-24"
    },
    {
     "cik": 743367,
@@ -3290,7 +4630,8 @@
      "2021-12-31",
      "2022-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2021-03-10"
    },
    {
     "cik": 785161,
@@ -3313,7 +4654,8 @@
      "2021-12-31",
      "2022-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-02-27"
    },
    {
     "cik": 1587732,
@@ -3324,6 +4666,8 @@
      "2013-12-31",
      "2014-12-31",
      "2015-12-31",
+     "2016-12-31",
+     "2017-12-31",
      "2023-12-31",
      "2024-12-31",
      "2025-12-31"
@@ -3340,21 +4684,44 @@
      "2021-12-31",
      "2022-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-20"
    },
    {
     "cik": 887343,
     "company": "COLUMBIA BANKING SYSTEM, INC.",
     "concept": "BusinessAcquisitionsProFormaRevenue",
     "fills": [
-     "2020-12-31"
+     "2020-12-31",
+     "2021-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2021-12-31",
     "overlap_equal": [],
     "overlap_different": [
      "2021-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2024-02-27"
+   },
+   {
+    "cik": 1828108,
+    "company": "Aurora Innovation, Inc.",
+    "concept": "RevenueFromCollaborativeArrangementExcludingRevenueFromContractWithCustomer",
+    "fills": [
+     "2023-12-31",
+     "2024-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2021-12-31",
+    "overlap_equal": [
+     "2022-12-31",
+     "2023-12-31",
+     "2024-12-31"
+    ],
+    "overlap_different": [
+     "2021-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2024-02-15"
    },
    {
     "cik": 1475841,
@@ -3371,7 +4738,47 @@
      "2021-12-31",
      "2022-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2023-02-28"
+   },
+   {
+    "cik": 1861795,
+    "company": "Definitive Healthcare Corp.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2019-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2021-12-31, 2022-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2021-12-31",
+     "2022-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2023-02-27"
+   },
+   {
+    "cik": 888491,
+    "company": "OMEGA HEALTHCARE INVESTORS, INC.",
+    "concept": "PropertyManagementFeeRevenue",
+    "fills": [
+     "2016-12-31",
+     "2017-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2021-12-31, 2022-12-31, 2023-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2016-12-31",
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31",
+     "2020-12-31",
+     "2021-12-31",
+     "2022-12-31",
+     "2023-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2019-02-26"
    },
    {
     "cik": 1781755,
@@ -3379,7 +4786,9 @@
     "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
     "fills": [
      "2019-12-31",
-     "2020-12-31"
+     "2020-12-31",
+     "2021-12-31",
+     "2022-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2021-12-31, 2022-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3388,7 +4797,27 @@
      "2022-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2024-02-28"
+   },
+   {
+    "cik": 1755953,
+    "company": "American Bitcoin Corp.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2020-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2021-12-31, 2024-12-31, 2025-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2019-06-30",
+     "2020-06-30",
+     "2021-12-31",
+     "2024-12-31",
+     "2025-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2020-09-29"
    },
    {
     "cik": 728387,
@@ -3405,7 +4834,8 @@
     "overlap_different": [
      "2022-06-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2024-03-28"
    },
    {
     "cik": 1772921,
@@ -3426,7 +4856,8 @@
      "2023-09-30",
      "2024-09-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2021-12-17"
    },
    {
     "cik": 1579428,
@@ -3440,7 +4871,23 @@
     "overlap_different": [
      "2022-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2023-02-28"
+   },
+   {
+    "cik": 1842556,
+    "company": "EON Resources Inc.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2023-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2022-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2022-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2024-05-03"
    },
    {
     "cik": 723188,
@@ -3454,7 +4901,9 @@
      "2018-12-31",
      "2019-12-31",
      "2020-12-31",
-     "2021-12-31"
+     "2021-12-31",
+     "2022-12-31",
+     "2023-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2022-12-31, 2023-12-31",
     "overlap_equal": [],
@@ -3462,7 +4911,8 @@
      "2022-12-31",
      "2023-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2025-02-28"
    },
    {
     "cik": 714395,
@@ -3473,6 +4923,24 @@
      "2016-12-31",
      "2018-12-31",
      "2019-12-31",
+     "2021-12-31",
+     "2022-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2022-12-31, 2024-12-31, 2025-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2022-12-31",
+     "2024-12-31",
+     "2025-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2025-03-03"
+   },
+   {
+    "cik": 1635327,
+    "company": "Flutter Entertainment plc",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
      "2021-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2022-12-31, 2024-12-31, 2025-12-31",
@@ -3482,7 +4950,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2025-03-04"
    },
    {
     "cik": 1781755,
@@ -3491,7 +4960,9 @@
     "fills": [
      "2018-12-31",
      "2019-12-31",
-     "2020-12-31"
+     "2020-12-31",
+     "2021-12-31",
+     "2022-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2022-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3501,14 +4972,16 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2024-02-28"
    },
    {
     "cik": 1769663,
     "company": "Pioneer Bancorp, Inc./MD",
     "concept": "InsuranceServicesRevenue",
     "fills": [
-     "2018-06-30"
+     "2018-06-30",
+     "2019-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-06-30, 2024-06-30, 2025-12-31",
     "overlap_equal": [],
@@ -3521,14 +4994,16 @@
      "2024-06-30",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-09-28"
    },
    {
     "cik": 1769663,
     "company": "Pioneer Bancorp, Inc./MD",
     "concept": "InvestmentBankingRevenue",
     "fills": [
-     "2018-06-30"
+     "2018-06-30",
+     "2019-06-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-06-30, 2024-06-30, 2025-12-31",
     "overlap_equal": [],
@@ -3541,7 +5016,23 @@
      "2024-06-30",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2020-09-28"
+   },
+   {
+    "cik": 2006986,
+    "company": "ADAGIO MEDICAL HOLDINGS,\u00a0INC.",
+    "concept": "BusinessAcquisitionsProFormaRevenue",
+    "fills": [
+     "2024-12-31"
+    ],
+    "status": "rejected: differs from the mapped revenue in 2023-12-31",
+    "overlap_equal": [],
+    "overlap_different": [
+     "2023-12-31"
+    ],
+    "evidence_public": null,
+    "contradiction_public": "2025-03-27"
    },
    {
     "cik": 723188,
@@ -3555,7 +5046,9 @@
      "2018-12-31",
      "2019-12-31",
      "2020-12-31",
-     "2021-12-31"
+     "2021-12-31",
+     "2022-12-31",
+     "2023-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3565,7 +5058,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2025-02-28"
    },
    {
     "cik": 752642,
@@ -3576,7 +5070,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3592,7 +5088,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-07"
    },
    {
     "cik": 811589,
@@ -3603,7 +5100,9 @@
      "2017-12-31",
      "2018-12-31",
      "2019-12-31",
-     "2020-12-31"
+     "2020-12-31",
+     "2021-12-31",
+     "2022-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3614,7 +5113,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2024-02-28"
    },
    {
     "cik": 826154,
@@ -3622,7 +5122,9 @@
     "concept": "InvestmentBankingRevenue",
     "fills": [
      "2016-12-31",
-     "2017-12-31"
+     "2017-12-31",
+     "2018-12-31",
+     "2019-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3636,7 +5138,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2021-03-15"
    },
    {
     "cik": 927066,
@@ -3648,7 +5151,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3664,7 +5169,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-22"
    },
    {
     "cik": 932781,
@@ -3677,7 +5183,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3693,7 +5201,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-03-14"
    },
    {
     "cik": 1035201,
@@ -3707,7 +5216,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3723,7 +5234,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
    },
    {
     "cik": 1035201,
@@ -3737,7 +5249,9 @@
      "2012-12-31",
      "2013-12-31",
      "2014-12-31",
-     "2015-12-31"
+     "2015-12-31",
+     "2016-12-31",
+     "2017-12-31"
     ],
     "status": "rejected: differs from the mapped revenue in 2023-12-31, 2024-12-31, 2025-12-31",
     "overlap_equal": [],
@@ -3753,7 +5267,8 @@
      "2024-12-31",
      "2025-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2019-02-28"
    },
    {
     "cik": 70145,
@@ -3761,9 +5276,13 @@
     "concept": "ResultsOfOperationsRevenueFromOilAndGasProducingActivities",
     "fills": [
      "2009-09-30",
+     "2010-09-30",
+     "2011-09-30",
      "2013-09-30",
      "2014-09-30",
-     "2015-09-30"
+     "2015-09-30",
+     "2016-09-30",
+     "2017-09-30"
     ],
     "status": "rejected: differs from the mapped revenue in 2024-09-30, 2025-09-30, 2026-09-30",
     "overlap_equal": [],
@@ -3783,7 +5302,8 @@
      "2025-09-30",
      "2026-09-30"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2012-11-21"
    },
    {
     "cik": 2030763,
@@ -3797,7 +5317,8 @@
     "overlap_different": [
      "2024-12-31"
     ],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": "2025-03-25"
    },
    {
     "cik": 36270,
@@ -3810,7 +5331,28 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 62709,
+    "company": "MARSH & MCLENNAN COMPANIES, INC.",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2012-09-30",
+     "2013-09-30",
+     "2014-09-30",
+     "2015-09-30",
+     "2016-09-30",
+     "2017-09-30",
+     "2018-09-30",
+     "2019-09-30"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 77543,
@@ -3824,7 +5366,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 108985,
@@ -3839,7 +5382,21 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 202058,
+    "company": "L3HARRIS TECHNOLOGIES, INC. /DE/",
+    "concept": "BusinessAcquisitionRevenueReportedByAcquiredEntityForLastAnnualPeriod",
+    "fills": [
+     "2009-12-31"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 715579,
@@ -3851,7 +5408,21 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 723254,
+    "company": "Cintas Corporation",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2015-04-30"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 729986,
@@ -3869,7 +5440,21 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 771856,
+    "company": "CHAMPIONS ONCOLOGY, INC.",
+    "concept": "RevenueFromGrants",
+    "fills": [
+     "2010-04-30"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 785161,
@@ -3881,7 +5466,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 785557,
@@ -3893,7 +5479,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 790816,
@@ -3908,7 +5495,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 790816,
@@ -3920,7 +5508,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 794170,
@@ -3934,7 +5523,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 802681,
@@ -3949,7 +5539,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 805676,
@@ -3964,7 +5555,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 811589,
@@ -3977,7 +5569,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 818033,
@@ -3991,7 +5584,21 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 844059,
+    "company": "FRP HOLDINGS, INC.",
+    "concept": "BusinessAcquisitionRevenueReportedByAcquiredEntityForLastAnnualPeriod",
+    "fills": [
+     "2013-06-30"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 887343,
@@ -4003,7 +5610,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 887396,
@@ -4015,7 +5623,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 888491,
@@ -4028,7 +5637,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 893949,
@@ -4045,7 +5655,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 899629,
@@ -4060,7 +5671,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 899689,
@@ -4074,7 +5686,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 899689,
@@ -4090,7 +5703,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 906345,
@@ -4105,7 +5719,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 906345,
@@ -4119,7 +5734,38 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 908255,
+    "company": "BORGWARNER INC.",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationNetSalesOrGrossRevenue",
+    "fills": [
+     "2008-11-30",
+     "2009-11-30",
+     "2010-11-30"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
+   },
+   {
+    "cik": 908255,
+    "company": "BORGWARNER INC.",
+    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+    "fills": [
+     "2009-11-30",
+     "2010-11-30",
+     "2011-11-30"
+    ],
+    "status": "unverified: no year reported under both concepts",
+    "overlap_equal": [],
+    "overlap_different": [],
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 921082,
@@ -4133,7 +5779,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 921082,
@@ -4152,7 +5799,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 921114,
@@ -4169,7 +5817,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 921825,
@@ -4182,7 +5831,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 927066,
@@ -4195,7 +5845,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 932781,
@@ -4209,7 +5860,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 934549,
@@ -4222,7 +5874,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 949858,
@@ -4234,7 +5887,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 949858,
@@ -4248,7 +5902,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1001316,
@@ -4260,7 +5915,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1004434,
@@ -4275,7 +5931,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1004434,
@@ -4287,7 +5944,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1030469,
@@ -4300,7 +5958,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1035002,
@@ -4313,7 +5972,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1035002,
@@ -4328,7 +5988,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
+    "evidence_public": null,
+    "contradiction_public": null
    },
    {
     "cik": 1045609,
@@ -4341,973 +6002,8 @@
     "status": "unverified: no year reported under both concepts",
     "overlap_equal": [],
     "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1045609,
-    "company": "Prologis, Inc.",
-    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
-    "fills": [
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1058307,
-    "company": "NextPlat Corp",
-    "concept": "ManagementFeesRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1074902,
-    "company": "LCNB CORP",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2022-12-31",
-     "2023-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1090425,
-    "company": "LAMAR ADVERTISING CO/NEW",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1108109,
-    "company": "COMMUNITY HEALTH SYSTEMS, INC.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1164727,
-    "company": "NEWMONT CORPORATION",
-    "concept": "EntityWideDisclosureOnGeographicAreasRevenueFromExternalCustomersAttributedToIndividualForeignCountriesAmount",
-    "fills": [
-     "2008-12-31",
-     "2009-12-31",
-     "2010-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1164727,
-    "company": "NEWMONT CORPORATION",
-    "concept": "GoldProductsAndServicesRevenue",
-    "fills": [
-     "2007-12-31",
-     "2008-12-31",
-     "2009-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1171155,
-    "company": "RADIANT LOGISTICS, INC.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2014-06-30",
-     "2015-06-30"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1176309,
-    "company": "ORAMED PHARMACEUTICALS INC.",
-    "concept": "RevenueFromGrants",
-    "fills": [
-     "2011-08-31",
-     "2012-08-31",
-     "2013-08-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1234006,
-    "company": "GLADSTONE COMMERCIAL CORP",
-    "concept": "ManagementFeesBaseRevenue",
-    "fills": [
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1265131,
-    "company": "Hilltop Holdings Inc.",
-    "concept": "PrincipalTransactionsRevenue",
-    "fills": [
-     "2023-12-31",
-     "2024-12-31",
-     "2025-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1277902,
-    "company": "MVB Financial Corp",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2011-12-31",
-     "2012-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1286043,
-    "company": "KITE REALTY GROUP TRUST",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1286043,
-    "company": "KITE REALTY GROUP TRUST",
-    "concept": "ConstructionRevenue",
-    "fills": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1286043,
-    "company": "KITE REALTY GROUP TRUST",
-    "concept": "SalesOfRealEstate",
-    "fills": [
-     "2012-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1297341,
-    "company": "KENTUCKY FIRST FEDERAL BANCORP",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2012-06-30",
-     "2013-06-30"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1298675,
-    "company": "CUBESMART",
-    "concept": "BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual",
-    "fills": [
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1299969,
-    "company": "Comstock Holding Companies, Inc.",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2013-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1299969,
-    "company": "Comstock Holding Companies, Inc.",
-    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
-    "fills": [
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1339469,
-    "company": "CHIASMA, INC",
-    "concept": "LicensesRevenue",
-    "fills": [
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1389170,
-    "company": "TARGA RESOURCES CORP.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2011-12-31",
-     "2012-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1389170,
-    "company": "TARGA RESOURCES CORP.",
-    "concept": "SalesRevenueEnergyServices",
-    "fills": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1389170,
-    "company": "TARGA RESOURCES CORP.",
-    "concept": "SalesRevenueFromEnergyCommoditiesAndServices",
-    "fills": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1390478,
-    "company": "SELLAS Life Sciences Group, Inc.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1404281,
-    "company": "ELEDON PHARMACEUTICALS, INC.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2019-12-31",
-     "2020-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1412486,
-    "company": "COCRYSTAL PHARMA, INC.",
-    "concept": "RevenueFromGrants",
-    "fills": [
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1421461,
-    "company": "INTREPID POTASH,\u00a0INC.",
-    "concept": "RevenueMineralSales",
-    "fills": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1426800,
-    "company": "ASSEMBLY BIOSCIENCES, INC.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1430306,
-    "company": "TONIX PHARMACEUTICALS HOLDING CORP.",
-    "concept": "ReimbursementRevenue",
-    "fills": [
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1476045,
-    "company": "Chatham Lodging Trust",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2015-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1479094,
-    "company": "STAG Industrial,\u00a0Inc.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1495240,
-    "company": "GLADSTONE LAND CORP",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1498068,
-    "company": "AMERICAN RENAL ASSOCIATES HOLDINGS, INC.",
-    "concept": "HealthCareOrganizationPatientServiceRevenue",
-    "fills": [
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1498068,
-    "company": "AMERICAN RENAL ASSOCIATES HOLDINGS, INC.",
-    "concept": "HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts",
-    "fills": [
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1498068,
-    "company": "AMERICAN RENAL ASSOCIATES HOLDINGS, INC.",
-    "concept": "HealthCareOrganizationPatientServiceRevenueProvisionforBadDebts",
-    "fills": [
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1509589,
-    "company": "Civitas Resources,\u00a0Inc.",
-    "concept": "DecreaseDueToSalesOfMineralsInPlace",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1509589,
-    "company": "Civitas Resources,\u00a0Inc.",
-    "concept": "OilAndGasSalesRevenue",
-    "fills": [
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1518715,
-    "company": "MECHANICS BANCORP",
-    "concept": "RealEstateRevenueNet",
-    "fills": [
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1553643,
-    "company": "RELMADA THERAPEUTICS, INC.",
-    "concept": "LicenseAndServicesRevenue",
-    "fills": [
-     "2017-06-30"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1562401,
-    "company": "AMERICAN HOMES 4 RENT",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1581068,
-    "company": "Brixmor Property Group Inc.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1750735,
-    "company": "Meridian Corp",
-    "concept": "InvestmentBankingRevenue",
-    "fills": [
-     "2017-12-31",
-     "2018-12-31",
-     "2019-12-31",
-     "2020-12-31",
-     "2021-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1818382,
-    "company": "Humacyte, Inc.",
-    "concept": "RevenueNotFromContractWithCustomer",
-    "fills": [
-     "2020-12-31",
-     "2021-12-31",
-     "2022-12-31",
-     "2023-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 1820875,
-    "company": "CXApp Inc.",
-    "concept": "BusinessAcquisitionsProFormaRevenue",
-    "fills": [
-     "2022-12-31",
-     "2023-12-31"
-    ],
-    "status": "unverified: no year reported under both concepts",
-    "overlap_equal": [],
-    "overlap_different": [],
-    "evidence_public": null
-   },
-   {
-    "cik": 853816,
-    "company": "LANDSTAR SYSTEM, INC.",
-    "concept": "CargoAndFreightRevenue",
-    "fills": [
-     "2008-12-27"
-    ],
-    "status": "verified: equal to the mapped revenue in 2009-12-26, 2010-12-25",
-    "overlap_equal": [
-     "2009-12-26",
-     "2010-12-25"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-02-24"
-   },
-   {
-    "cik": 1178670,
-    "company": "ALNYLAM PHARMACEUTICALS, INC.",
-    "concept": "LicenseAndServicesRevenue",
-    "fills": [
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2010-12-31, 2016-12-31, 2017-12-31",
-    "overlap_equal": [
-     "2009-12-31",
-     "2010-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-02-13"
-   },
-   {
-    "cik": 725363,
-    "company": "CEL-SCI CORPORATION",
-    "concept": "RevenueFromGrants",
-    "fills": [
-     "2009-09-30",
-     "2010-09-30"
-    ],
-    "status": "verified: equal to the mapped revenue in 2011-09-30",
-    "overlap_equal": [
-     "2011-09-30"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-12-14"
-   },
-   {
-    "cik": 785557,
-    "company": "DLH HOLDINGS CORP.",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2012-09-30",
-     "2013-09-30",
-     "2014-09-30",
-     "2015-09-30",
-     "2016-09-30"
-    ],
-    "status": "verified: equal to the mapped revenue in 2011-09-30, 2017-09-30",
-    "overlap_equal": [
-     "2011-09-30",
-     "2017-09-30"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-12-14"
-   },
-   {
-    "cik": 831259,
-    "company": "Freeport-McMoRan Inc.",
-    "concept": "RevenueMineralSales",
-    "fills": [
-     "2008-12-31",
-     "2009-12-31",
-     "2010-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2011-12-31, 2012-12-31, 2013-12-31",
-    "overlap_equal": [
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2014-02-27"
-   },
-   {
-    "cik": 70145,
-    "company": "National Fuel Gas Company",
-    "concept": "SalesRevenueGoodsGross",
-    "fills": [
-     "2008-09-30",
-     "2009-09-30",
-     "2013-09-30",
-     "2014-09-30",
-     "2015-09-30"
-    ],
-    "status": "verified: equal to the mapped revenue in 2012-09-30, 2016-09-30, 2017-09-30",
-    "overlap_equal": [
-     "2010-09-30",
-     "2011-09-30",
-     "2012-09-30",
-     "2016-09-30",
-     "2017-09-30"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-11-21"
-   },
-   {
-    "cik": 1157601,
-    "company": "MADRIGAL PHARMACEUTICALS, INC.",
-    "concept": "RevenueFromGrants",
-    "fills": [
-     "2010-12-31",
-     "2011-12-31",
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2012-12-31",
-    "overlap_equal": [
-     "2012-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2015-03-12"
-   },
-   {
-    "cik": 783325,
-    "company": "WEC ENERGY GROUP, INC.",
-    "concept": "SalesRevenueEnergyServices",
-    "fills": [
-     "2007-12-31",
-     "2008-12-31",
-     "2009-12-31",
-     "2010-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2012-12-31, 2013-12-31, 2014-12-31",
-    "overlap_equal": [
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2014-02-27"
-   },
-   {
-    "cik": 1533040,
-    "company": "Phio Pharmaceuticals Corp",
-    "concept": "RevenueFromGrants",
-    "fills": [
-     "2014-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2012-12-31, 2013-12-31, 2015-12-31",
-    "overlap_equal": [
-     "2012-12-31",
-     "2013-12-31",
-     "2015-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2013-03-29"
-   },
-   {
-    "cik": 1021561,
-    "company": "NU SKIN ENTERPRISES, INC.",
-    "concept": "SalesRevenueGoodsGross",
-    "fills": [
-     "2008-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2013-12-31, 2014-12-31, 2015-12-31",
-    "overlap_equal": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31",
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-02-28"
-   },
-   {
-    "cik": 921114,
-    "company": "ARMATA PHARMACEUTICALS, INC.",
-    "concept": "LicenseAndServicesRevenue",
-    "fills": [
-     "2015-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2014-12-31",
-    "overlap_equal": [
-     "2014-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2016-03-30"
-   },
-   {
-    "cik": 1434524,
-    "company": "CLEARSIGN TECHNOLOGIES CORPORATION",
-    "concept": "TechnologyServicesRevenue",
-    "fills": [
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2014-12-31",
-    "overlap_equal": [
-     "2014-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2016-03-03"
-   },
-   {
-    "cik": 1484769,
-    "company": "FuboTV Inc.",
-    "concept": "LicensesRevenue",
-    "fills": [
-     "2013-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2014-12-31",
-    "overlap_equal": [
-     "2014-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2015-03-31"
-   },
-   {
-    "cik": 793524,
-    "company": "RESEARCH FRONTIERS INCORPORATED",
-    "concept": "LicensesRevenue",
-    "fills": [
-     "2009-12-31",
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2014-12-31, 2015-12-31",
-    "overlap_equal": [
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2017-03-16"
-   },
-   {
-    "cik": 873303,
-    "company": "SAREPTA THERAPEUTICS, INC.",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2010-12-31",
-     "2011-12-31",
-     "2012-12-31",
-     "2013-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2014-12-31, 2015-12-31",
-    "overlap_equal": [
-     "2014-12-31",
-     "2015-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2017-02-28"
-   },
-   {
-    "cik": 860730,
-    "company": "HCA Healthcare, Inc.",
-    "concept": "HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts",
-    "fills": [
-     "2015-12-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2014-12-31, 2016-12-31, 2017-12-31",
-    "overlap_equal": [
-     "2013-12-31",
-     "2014-12-31",
-     "2016-12-31",
-     "2017-12-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2016-02-26"
-   },
-   {
-    "cik": 100591,
-    "company": "ARGAN INC",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2016-01-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2015-01-31, 2017-01-31, 2018-01-31",
-    "overlap_equal": [
-     "2013-01-31",
-     "2014-01-31",
-     "2015-01-31",
-     "2017-01-31",
-     "2018-01-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2015-04-16"
-   },
-   {
-    "cik": 1491419,
-    "company": "LiveOne, Inc.",
-    "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
-    "fills": [
-     "2016-03-31"
-    ],
-    "status": "verified: equal to the mapped revenue in 2015-03-31",
-    "overlap_equal": [
-     "2015-03-31"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2016-07-19"
-   },
-   {
-    "cik": 80420,
-    "company": "Powell Industries, Inc.",
-    "concept": "ContractsRevenue",
-    "fills": [
-     "2009-09-30"
-    ],
-    "status": "verified: equal to the mapped revenue in 2015-09-30, 2016-09-30, 2017-09-30",
-    "overlap_equal": [
-     "2010-09-30",
-     "2011-09-30",
-     "2012-09-30",
-     "2013-09-30",
-     "2014-09-30",
-     "2015-09-30",
-     "2016-09-30",
-     "2017-09-30"
-    ],
-    "overlap_different": [],
-    "evidence_public": "2012-12-05"
+    "evidence_public": null,
+    "contradiction_public": null
    }
   ]
  },
@@ -5959,7 +6655,7 @@
   "v2.1": {
    "F1 quality + value + free cash flow": {
     "2017": 615,
-    "2018": 623,
+    "2018": 624,
     "2019": 609,
     "2020": 592,
     "2021": 601,
@@ -5971,7 +6667,7 @@
    },
    "F2 growth + profitability + resilience": {
     "2017": 618,
-    "2018": 627,
+    "2018": 628,
     "2019": 609,
     "2020": 609,
     "2021": 618,
