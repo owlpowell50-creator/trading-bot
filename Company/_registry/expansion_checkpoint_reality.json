@@ -864,7 +864,7 @@
   "62": {
    "title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 5 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 0, resolved: 0 (ingested from the day trader's no-trade decisions by the daily run)",
+   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 0, resolved: 0 (ingested from the day trader's no-trade decisions by the daily run)",
    "tests": "21",
    "command": "audit-strategy NAME; review-performance",
    "status_at_start": "NOT STARTED"
@@ -950,7 +950,7 @@
   },
   "Forward-testing readiness": {
    "before": "shadow trials started 4 Dec; no checklist, no evidence levels",
-   "after": "7/12 requirements met: NOT READY: 5 of 12 requirements not met",
+   "after": "8/12 requirements met: NOT READY: 4 of 12 requirements not met",
    "how": "12-item readiness checklist from live checks"
   },
   "End-to-end workflow success": {
@@ -979,7 +979,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-06T13:13:26Z",
+ "updated": "2026-12-06T15:15:48Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",
@@ -1093,12 +1093,13 @@
   "owner_words": "do this",
   "results": {
    "Treasury auctions": "57b VALIDATED WITH HISTORICAL DATA",
-   "consensus": "57c VALIDATED WITH HISTORICAL DATA (5 of 8 releases in the feed's archive)",
-   "order-book execution": "58b VALIDATED WITH HISTORICAL DATA against paper fills (quote-aware, no depth)",
+   "consensus": "57c VALIDATED WITH HISTORICAL DATA as a surprise measurement: 5 of 8 releases in the feed's archive have an estimate; 1 was published before its release (usable at that time), 4 only after it (they measure the surprise and are never used as pre-earnings information)",
+   "order-book execution": "NOT BUILT: no order-book depth exists for US stocks in this system (top-of-book NBBO quotes and trade prints only). Instead 58b, quote-aware level 4, VALIDATED WITH HISTORICAL DATA against Alpaca paper fills - a simulated matching engine, so the agreement is not evidence of live execution quality",
    "share-class/reorganization": "56b VALIDATED WITH HISTORICAL DATA",
    "fresh data": "62b IMPLEMENTED: 8 checks registered before the data; nothing PROSPECTIVELY VALIDATED yet"
   },
   "where": "chat, 6 Dec 2026 13:00 Rome",
-  "on": "Treasury auctions, consensus, order-book execution, share-class/reorganization modelling, and anything confirmed on fresh data"
+  "on": "Treasury auctions, consensus, order-book execution, share-class/reorganization modelling, and anything confirmed on fresh data",
+  "reviewed": "FB69.1 Phase 8 (6 Dec 2026): wording made exact - top-of-book is not depth, paper matching is not live execution, post-release estimates are not pre-earnings information"
  }
 }

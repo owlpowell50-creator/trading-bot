@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-06 13:13 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-06 15:15 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 2.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -31,14 +31,14 @@ tags:
 
 ## Readiness for a genuine forward test
 
-**NOT READY: 5 of 12 requirements not met.** The experiment has not been started.
+**NOT READY: 4 of 12 requirements not met.** The experiment has not been started.
 
 - ❌ Verified market data: FB46 data quality: {'OK': 30, 'WARN': 26, 'FAIL': 1}; failing: ['PDBC']
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ✅ Accurate portfolio ledger: reconciled with fresh broker data
 - ❌ Persistent scheduler: 30 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-05T00:05 schedule failure)']; not run on main yet: 9
-- ❌ Immutable trade records: 15/16 hash-chained logs intact
+- ✅ Immutable trade records: 16/16 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ✅ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
 - ✅ Kill-switch functionality: bot/killswitch.py with its tests; limits unchanged
