@@ -214,7 +214,10 @@ def derive(rl: dict, at: str = None, verified: dict = None, share_check: bool = 
     ipo = ident.get("ipo_prospectus")
     ipo = ipo[:10] if ipo and (not cut or ipo[:10] < cut) else None
     if comb["kind"] == "continuous":
-        op = (min(facts_op, ipo) if ipo else facts_op) if facts_op else None
+        # revenue AND total assets public in the filer's own reports (FB40's operating test, as known then). An IPO
+        # prospectus is NOT enough: the shortcut min(facts, prospectus) admitted a filer only because its revenue facts
+        # existed LATER - the look-ahead the truncation test found (amendment 4); the prospectus date stays as information
+        op = facts_op
     elif comb["kind"] == "combined":
         op = max(comb["known_at"][:10], facts_op) if facts_op else None
     else:

@@ -3,11 +3,13 @@ python -m tools.fb691 <command>
 
   register      pre-register the correction rule and the evaluation plan (hash-chained, before any corrected result)
   sec           GitHub: SEC bulk archives -> classified facts of every listed filer (Actions cache)
+  rederive      GitHub: the per-filer derivation again from the cached raw inputs (after an amendment)
   build         GitHub: reproduce FB40, build v1f / v2-spac / v2 / v2.1, truncation test, registry, changes, quality
   verify        GitHub: independent re-derivation from data.sec.gov for the pre-registered sample and controls
   evaluate      FB40's evaluation of the corrected tracks (a registered look at the 2017-2026 window)
   trust         the trust label of every value FB40 read for one filer:  trust CIK [YYYY-MM]
   demo N        the five demonstrations (1 NuScale, 2 recalculation verified, 3 amendment, 4 stale concept, 5 cross-bot)
+  handoff       the Git handoff to BOT 2 and BOT 3 (data contract FD-691, state/fb691/handoff.json)
   note          regenerate the Obsidian note, the checkpoint and the registry notes
   status        one screen: what ran, what passed, what is pending
   selftest      offline tests on NuScale's real SEC records and synthetic data
@@ -23,6 +25,9 @@ def main(argv: list) -> int:
     if cmd == "sec":
         from tools.fb691 import secdata
         secdata.cmd_sec()
+    elif cmd == "rederive":
+        from tools.fb691 import secdata
+        secdata.cmd_rederive()
     elif cmd == "build":
         from tools.fb691 import pipeline
         pipeline.cmd_build()
@@ -41,6 +46,9 @@ def main(argv: list) -> int:
     elif cmd == "demo":
         from tools.fb691 import demo
         demo.cmd_demo(argv[1:])
+    elif cmd == "handoff":
+        from tools.fb691 import handoff
+        handoff.cmd_handoff()
     elif cmd == "note":
         from tools.fb691 import note
         note.cmd_note()

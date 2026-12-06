@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-SPAC, STALE, MULTI = "1001", "1002", "1003"
+SPAC, STALE, MULTI, IPO = "1001", "1002", "1003", "1004"
 CLOSING, KNOWN = "2019-06-03", "2019-06-05T21:10:00Z"
 
 
@@ -38,6 +38,7 @@ def docs(sec: dict) -> tuple:
     _make_spac(cfs[SPAC], subs[SPAC])
     _make_stale(cfs[STALE])
     _make_multiclass(cfs[MULTI])
+    _make_late_revenue(cfs[IPO], subs[IPO])
     return cfs, subs
 
 
@@ -115,6 +116,18 @@ def _make_multiclass(cf: dict):
         wad.append({"start": f"{y}-01-01", "end": f"{y}-12-31", "val": o["val"], "filed": o["filed"], "accn": o["accn"], "form": "10-K"})
         o["val"] = o["val"] / 4
     cf["facts"]["us-gaap"]["WeightedAverageNumberOfDilutedSharesOutstanding"] = {"units": {"shares": wad}}
+
+
+def _make_late_revenue(cf: dict, sub: dict):
+    """An IPO prospectus in 2014, revenue in the SEC data only from the FY2018 10-K (filed 2019-02-20): before that the
+    filer is not a known operating company, however its later facts look (the look-ahead amendment 4 removed)."""
+    rev = cf["facts"]["us-gaap"]["Revenues"]["units"]["USD"]
+    cf["facts"]["us-gaap"]["Revenues"]["units"]["USD"] = [o for o in rev if o["end"] >= "2018-01-01"]
+    r = sub["filings"]["recent"]
+    F = {a: dict(zip(("form", "filingDate", "reportDate", "acceptanceDateTime", "items"), x))
+         for a, *x in zip(r["accessionNumber"], *[r[k] for k in ("form", "filingDate", "reportDate", "acceptanceDateTime", "items")])}
+    F["0001004000-14-000424"] = {"form": "424B4", "filingDate": "2014-03-01", "reportDate": "", "acceptanceDateTime": "2014-03-01T12:00:00.000Z", "items": ""}
+    sub["filings"]["recent"] = _cols(F)
 
 
 def spac_prices(P: dict, M: list, sym_index: int):

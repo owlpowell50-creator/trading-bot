@@ -14,6 +14,10 @@ on:
         description: "download the SEC archives again even if cached: yes | no"
         required: false
         default: "no"
+      rederive:
+        description: "derive the per-filer data again from the cached raw inputs (after a registered amendment): yes | no"
+        required: false
+        default: "no"
 permissions:
   contents: write
 concurrency:
@@ -75,8 +79,12 @@ jobs:
           else
             echo "FB69.1 SEC inputs restored from the cache"
           fi
+      - name: Derive the per-filer data again from the cached raw inputs (registered amendment)
+        id: rederive
+        if: inputs.rederive == 'yes' && steps.sec.outputs.fresh != 'yes'
+        run: python -m tools.fb691 rederive && echo "fresh=yes" >> "$GITHUB_OUTPUT"
       - name: Save the FB69.1 SEC inputs
-        if: steps.sec.outputs.fresh == 'yes'
+        if: steps.sec.outputs.fresh == 'yes' || steps.rederive.outputs.fresh == 'yes'
         uses: actions/cache/save@v5
         with:
           path: |

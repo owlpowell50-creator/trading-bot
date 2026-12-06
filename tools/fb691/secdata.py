@@ -144,6 +144,58 @@ def cmd_sec(log=print):
         raise SystemExit(f"rebuilt lists differ from factor_data.extract: {res['parity_with_factor_data_extract']['examples'][:5]}")
 
 
+def per_filer(c: str, rl: dict, ident: dict, cuts: dict) -> tuple:
+    """One matched filer: the full record for the build, and the same derived again as known at each cutoff."""
+    full = FX.derive(rl, verified="auto", share_check=True)
+    facts_v2, info_, n_periods = periods(rl, full)
+    acc = {p[0] for pv in list(full["p1"].values()) + list(full["p2"].values()) for p in pv.values() if p[0]}
+    if full["comb"].get("accession"):
+        acc.add(full["comb"]["accession"])
+    rec = {"entity": rl.get("entity"), "ident": compact_ident(ident, acc), "comb": full["comb"],
+           "operating": full["operating"], "frm": full["first_registrant_month"], "info": info_,
+           "v1": full["v1"], "p1": full["p1"], "v1_class": full["v1_class"],
+           "v2": facts_v2, "p2": full["p2"], "class_counts": full["class_counts"],
+           "stale": full["stale"], "v21": facts_v2 if n_periods else full.get("v21"), "p21": full.get("p21"),
+           "share_flags": full.get("share_flags"), "periods": n_periods}
+    tr = {}
+    for m, cut in cuts.items():                   # the same filer AS KNOWN at each truncation cutoff
+        d = FX.derive(rl, at=cut, verified="auto", share_check=True)
+        t = {"info": info_of(d)}
+        base = B.facts_at(facts_v2, cut) if n_periods else full["v2"]
+        if d["v2"] != _cut(base, cut):
+            t["v2"] = d["v2"]
+        if not n_periods and (d.get("v21") or {}) != _cut(full.get("v21") or {}, cut):
+            t["v21"] = d.get("v21")
+        tr[m] = t
+    return rec, tr
+
+
+def cmd_rederive(log=print):
+    """The per-filer derivation again from the cached raw inputs (data/fb691/rawlite.jsonl.gz), after a registered
+    amendment: same SEC data, no download; the parity counts of the original pass are kept."""
+    t0 = time.time()
+    with gzip.open(OUT, "rt") as fh:
+        old = json.load(fh)
+    cuts = cutoffs()
+    filers, trunc = {}, {m: {} for m in cuts}
+    with gzip.open(RAW, "rt") as fh:
+        for line in fh:
+            x = json.loads(line)
+            c = x.pop("cik")
+            filers[c], tr = per_filer(c, x, x["ident"], cuts)
+            for m, rec in tr.items():
+                trunc[m][c] = rec
+    kinds = {}
+    for f in filers.values():
+        kinds[f["comb"]["kind"]] = kinds.get(f["comb"]["kind"], 0) + 1
+    res = {**old, "filers": filers, "trunc": trunc, "trunc_cutoffs": cuts, "kinds": kinds, "version": VERSION,
+           "class_version": CLASS_VERSION, "rederived": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "rederived_from": "data/fb691/rawlite.jsonl.gz of the SEC pass generated " + str(old.get("generated"))}
+    with gzip.open(OUT, "wt") as fh:
+        json.dump(res, fh)
+    log(f"rederived {len(filers)} filers {kinds} ({time.time() - t0:.0f}s)", flush=True)
+
+
 def process(ciks: set, idents: dict, docs, raw_out=None, log=print, t0=None) -> dict:
     """The per-filer work of cmd_sec on an iterator of (companyfacts document, file name)."""
     t0 = t0 or time.time()
@@ -179,25 +231,8 @@ def process(ciks: set, idents: dict, docs, raw_out=None, log=print, t0=None) -> 
             continue
         if raw_out is not None:
             raw_out.write(json.dumps({"cik": c, **rl}) + "\n")
-        full = FX.derive(rl, verified="auto", share_check=True)
-        facts_v2, info_, n_periods = periods(rl, full)
-        acc = {p[0] for pv in list(full["p1"].values()) + list(full["p2"].values()) for p in pv.values() if p[0]}
-        if full["comb"].get("accession"):
-            acc.add(full["comb"]["accession"])
-        filers[c] = {"entity": rl.get("entity"), "ident": compact_ident(ident, acc), "comb": full["comb"],
-                     "operating": full["operating"], "frm": full["first_registrant_month"], "info": info_,
-                     "v1": full["v1"], "p1": full["p1"], "v1_class": full["v1_class"],
-                     "v2": facts_v2, "p2": full["p2"], "class_counts": full["class_counts"],
-                     "stale": full["stale"], "v21": facts_v2 if n_periods else full.get("v21"), "p21": full.get("p21"),
-                     "share_flags": full.get("share_flags"), "periods": n_periods}
-        for m, cut in cuts.items():               # the same filer AS KNOWN at each truncation cutoff
-            d = FX.derive(rl, at=cut, verified="auto", share_check=True)
-            rec = {"info": info_of(d)}
-            base = B.facts_at(facts_v2, cut) if n_periods else full["v2"]
-            if d["v2"] != _cut(base, cut):
-                rec["v2"] = d["v2"]
-            if not n_periods and (d.get("v21") or {}) != _cut(full.get("v21") or {}, cut):
-                rec["v21"] = d.get("v21")
+        filers[c], tr = per_filer(c, rl, ident, cuts)
+        for m, rec in tr.items():
             trunc[m][c] = rec
         if parity["filers"] % 2000 == 0:
             log(f"  {parity['filers']} filers read, {len(filers)} matched ({time.time() - t0:.0f}s)", flush=True)

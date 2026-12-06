@@ -190,8 +190,12 @@ def cmd_build(log=print):
     f_v2 = {c: filers[c]["v2"] for c in filers}
     f_v21 = {c: filers[c].get("v21") or filers[c]["v2"] for c in filers}
     former = {c for c in filers if filers[c]["comb"]["kind"] != "continuous"}
+    # controls: filers with no shell history that FB40 actually held in its universe at least once (amendment 4: a
+    # control never in the universe tests nothing); seeded draw, fixed before any corrected result is looked at
+    pre = B.build(P, {"facts": f_v1}, "v1", log=quiet)
+    held = {str(c) for m in pre["selection"].values() for c in m["U"]}
     rnd = random.Random(CONTROL_SEED)
-    pool = sorted(c for c in filers if c not in former)
+    pool = sorted((c for c in filers if c not in former and c in held), key=int)
     controls = set(rnd.sample(pool, min(CONTROL_N, len(pool))))
     audit = former | controls
     res = {"v1f": B.build(P, {"facts": f_v1}, "v1", log=log, audit=audit)}

@@ -245,7 +245,8 @@ def own_inputs(cf: dict, sub: dict, cl: dict, cutoff: str) -> dict:
 
 
 def nuscale_vs_reality() -> dict:
-    """PROJECT REALITY's own point-in-time store (a third ingestion path) against the registry's NuScale entry."""
+    """NuScale three ways: PROJECT REALITY's own point-in-time store (an earlier, separate ingestion), data.sec.gov read
+    here, and the registry. FY2021 net income: first filed (the shell's 10-K) and the registrant's first presentation."""
     p = ROOT / "state" / "reality" / "pit" / "CIK0001822966.json"
     if not p.exists():
         return {"status": "REALITY store not present"}
@@ -253,18 +254,27 @@ def nuscale_vs_reality() -> dict:
     recs = [r for r in d["records"] if r["concept"] == "us-gaap:NetIncomeLoss" and r["form"] in ANNUAL
             and r["period_end"] == "2021-12-31" and r.get("period_start") == "2021-01-01"]
     first = min(recs, key=lambda r: r["filed"])
-    later = [r for r in recs if r["accepted_raw"] > "2022-05-05T20:31:57Z"]
-    reg = json.loads((STATE / "registry.json").read_text())
-    e = next((x for x in reg["entries"] if x["cik"] == NUSCALE), None)
-    o = next((r for r in (e or {}).get("original_source_records", []) if r["label"] == "net_income" and r["fiscal_year_end"] == "2021-12-31"), None)
-    c = next((r for r in (e or {}).get("correct_source_records", []) if r["label"] == "net_income" and r["fiscal_year_end"] == "2021-12-31"), None)
-    rows = [{"check": "FY2021 net income first filed (shell 10-K)", "expected": [first["value"], first["accession"]],
-             "actual": [o and o["value"], o and o["accession"]]},
-            {"check": "FY2021 net income, the registrant's first presentation", "expected": [min(later, key=lambda r: r["filed"])["value"]] if later else None,
-             "actual": [c and c["value"]]}]
+    sub = submissions(NUSCALE)
+    cl = closing_of(sub)
+    later = [r for r in recs if (sub["acc"].get(r["accession"]) or (None, None))[1] and sub["acc"][r["accession"]][1] >= cl["closing"]]
+    reg_first = min(later, key=lambda r: r["filed"]) if later else None
+    cf = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{NUSCALE:010d}.json")
+    api_first = first_filed(cf, "net_income", "2021-12-31")
+    api_reg = first_filed(cf, "net_income", "2021-12-31", accept=lambda o: bool((sub["acc"].get(o.get("accn")) or (None, None))[1]
+                                                                                  and sub["acc"][o["accn"]][1] >= cl["closing"]))
+    rows = [{"check": "FY2021 net income first filed: REALITY store = data.sec.gov", "expected": [api_first["value"], api_first["accession"]],
+             "actual": [first["value"], first["accession"]]},
+            {"check": "FY2021 net income, the registrant's first presentation: REALITY store = data.sec.gov",
+             "expected": [api_reg["value"], api_reg["accession"]], "actual": [reg_first and reg_first["value"], reg_first and reg_first["accession"]]},
+            {"check": "the first-filed FY2021 value is the shell's (its report period ended before the closing)", "expected": True,
+             "actual": bool((sub["acc"].get(first["accession"]) or (None, None))[1] and sub["acc"][first["accession"]][1] < cl["closing"])}]
     for r in rows:
         r["pass"] = r["expected"] == r["actual"]
-    return {"source": str(p.relative_to(ROOT)), "checks": rows, "in_registry": e is not None}
+    reg = json.loads((STATE / "registry.json").read_text())
+    e = next((x for x in reg["entries"] if x["cik"] == NUSCALE), None)
+    return {"source": str(p.relative_to(ROOT)), "checks": rows, "in_registry": e is not None,
+            "fb40_read_it": bool(e and e.get("supported_defect")),
+            "note": "NuScale entered FB40's universe only after its own reports replaced the shell's (exposure only)" if e and not e.get("supported_defect") else ""}
 
 
 def cmd_verify(log=print):

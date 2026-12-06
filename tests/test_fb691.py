@@ -243,6 +243,17 @@ class TestBuild(unittest.TestCase):
         self.assertGreaterEqual(rev["2017-12-31"][1], "2018-02-20")
         self.assertNotIn("2017-12-31", {e for e, _, _ in f["v2"]["revenue"]})
 
+    def test_an_ipo_prospectus_does_not_make_a_known_operating_company(self):
+        """Amendment 4: the first real run's truncation test found 35 of 1,000 universe members of June 2018 admitted
+        early by min(revenue facts, IPO prospectus): the revenue facts existed only LATER. Operating status now needs
+        revenue and total-assets facts public before the date."""
+        f = self.D["filers"][self.SY.IPO]
+        self.assertEqual(f["operating"]["ipo_prospectus"], "2014-03-01")
+        self.assertEqual(f["operating"]["op"], "2019-02-20")
+        for m, cut in self.D["trunc_cutoffs"].items():
+            op = self.D["trunc"][m][self.SY.IPO]["info"]["periods"][0]["op"]
+            self.assertEqual(op, "2019-02-20" if cut > "2019-02-20" else None, m)
+
     def test_partial_share_count_is_dropped_not_estimated(self):
         f = self.D["filers"][self.SY.MULTI]
         dropped = [x for x in f["share_flags"] if x[5].startswith("dropped")]
