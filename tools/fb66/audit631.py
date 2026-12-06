@@ -101,18 +101,19 @@ def audit_case(case: Path) -> dict:
     return a
 
 
-def run(save: bool = True) -> dict:
+def run(save: bool = True, cases_dir: Path = None) -> dict:
     from tools.fb631 import strategy as ST
     ST.env_dir()
     ST.sessions()
-    cases = sorted(p for p in CASES.iterdir() if (p / "decision" / "decision.json").exists())
+    base = cases_dir or CASES
+    cases = sorted(p for p in base.iterdir() if (p / "decision" / "decision.json").exists())
     out = [audit_case(c) for c in cases]
     summ = {"cases": len(out), "pass": sum(1 for a in out if a["verdict"] == "PASS"), "pass_with_warnings": sum(1 for a in out if a["verdict"] == "PASS WITH WARNINGS"),
             "fail": sum(1 for a in out if a["verdict"] == "FAIL"),
             "checks": {r: sum(1 for a in out for c in a["checks"] if c["result"] == r) for r in ("PASS", "FAIL", "WARN", "NOT APPLICABLE")},
             "failed_cases": [{"case": a["subject"], "failed": [c["check"] + ": " + c["detail"][:200] for c in a["checks"] if c["result"] == "FAIL"]} for a in out if a["verdict"] == "FAIL"]}
     res = {"version": "fb66-audit631-1", "ran_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "auditor": "claude-2 (BOT 2), read only",
-           "subject": "Financial Brain 63.1 cases (BOT 3, FB631-PROTOCOL-1)", "summary": summ, "cases": out}
+           "subject": f"historical cases in {base.relative_to(ROOT)}", "summary": summ, "cases": out}
     if save:
         from tools.fb46.common import write_json
         write_json(ROOT / "state" / "fb66" / "audit_fb631.json", res)

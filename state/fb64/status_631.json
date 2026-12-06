@@ -1,0 +1,258 @@
+{
+ "version": "fb64-status-1",
+ "checked_at": "2026-12-06T13:19:41+00:00",
+ "auditor": "claude-2 (code BOT 3 did not write)",
+ "preserved_63_0": {
+  "files_checked": 35,
+  "changed_or_missing": [],
+  "intact": true,
+  "manifest": "data/fb631/fb63_frozen_manifest.json"
+ },
+ "issues": [
+  {
+   "issue": "SPAC predecessor financial-history contamination",
+   "status": "FIXED AND INDEPENDENTLY VERIFIED",
+   "evidence": "BOT 1's PIT store: NuScale FY2021 net income first filed 3,202,748 (0001104659-22-032501, the shell) vs -102,493,000 (0001822966-24-000039) public before 2025-09-30; BOT 2's retrieval equals BOT 3's table on all 32 FB63.1 cases, 8 of them SPAC successors",
+   "limits": "BOT 3 dates 11 of 117 SPAC combinations from the EDGAR rename, weaker evidence than an 8-K; FB40's factor data still has 311 shell values (BOT 1's decision)"
+  },
+  {
+   "issue": "possible look-ahead in the 25% discrepancy filter",
+   "status": "FIXED AND INDEPENDENTLY VERIFIED",
+   "evidence": "cio-631 decisions rerun with the filter forced to flag every year: identical on 3 of 3 cases",
+   "limits": "the filter still runs as a diagnostic inside tools/fb46/cio.fundamentals (its output is unused)"
+  },
+  {
+   "issue": "valid price jumps classified as data errors",
+   "status": "PARTIALLY FIXED",
+   "evidence": "63.1 snapshots: {'CONFIRMED MARKET MOVE': 14} (second source present); the 63.0 NuScale snapshot: still UNRESOLVED, the risk officer rejects (no per-move second-source file; FB66 cross-bot finding F-023)",
+   "limits": "the fix needs a second source per big-move day; a case snapshot without it still blocks a valid buy"
+  },
+  {
+   "issue": "monthly strategy approximations",
+   "status": "FIXED AND INDEPENDENTLY VERIFIED",
+   "evidence": "the backtest simulates each trade daily (exits on 6032 non-month-end days); its SPY leg recomputed from BOT 1's Yahoo file agrees within 0.5 points on 93.0% of 10627 trades, and on 100.00% of the 9449 that do not touch March 2020; 713 of the 739 larger gaps enter or exit on a March 2020 circuit-breaker day",
+   "limits": "in the March 2020 crash Alpaca's consolidated bars and Yahoo's prices differ (which is right was not settled here); the stock legs cannot be recomputed (their bars are not in the repo: licence); formations stay monthly by design"
+  },
+  {
+   "issue": "incomplete historical news coverage",
+   "status": "BLOCKED",
+   "evidence": "every 8-K before each cutoff is archived (complete for company disclosures); third-party stories before May 2026: none (Alpaca/Benzinga starts May 2026)",
+   "limits": "the independent news index needs the owner's grant: ['REQ-0003'] pending"
+  },
+  {
+   "issue": "missing share-count information",
+   "status": "FIXED AND INDEPENDENTLY VERIFIED",
+   "evidence": "cover-page shares (shares.py v2) vs SEC weighted diluted shares via BOT 2: 32 of 32 cases compared, 3 off by more than 1.5x, all with several share classes on the cover page (PR, RUM, SYM); unexplained: 0",
+   "limits": "share counts never enter a decision; the class-to-ticker match is by title"
+  },
+  {
+   "issue": "incomplete earnings-event coverage",
+   "status": "PARTIALLY FIXED",
+   "evidence": "events.py estimates the next report from the same quarter a year earlier and SEC deadlines (windows measured on 2017-2021 by BOT 3); no free source records announced dates, so a historical decision sees estimates only",
+   "limits": "not yet checked out of sample against the dates companies actually reported: FB64's outcome stage measures it on every case"
+  },
+  {
+   "issue": "limited independent investment testing",
+   "status": "PARTIALLY FIXED",
+   "evidence": "63.1: 32 cases on 8 dates, 0 approved buys; BOT 2's independent audit 32 of 32 pass",
+   "limits": "no approved trade has ever been evaluated; FB64 extends to up to 100 cases"
+  },
+  {
+   "issue": "(63.1 finding) the CIO crashes on zero-revenue companies (5 backtest crashes)",
+   "status": "UNRESOLVED",
+   "evidence": "fixed in cio-631.1 on branch claude-3/fb631 (39dc7cc), not on main",
+   "limits": "cases where it occurs end in ERROR and are reported as failed, never replaced"
+  },
+  {
+   "issue": "(63.1 finding) stop rounding can exceed the $500 risk limit by cents",
+   "status": "UNRESOLVED",
+   "evidence": "3 of 32 FB63.1 orders and 117 of 12,701 backtest decisions; fix in cio-631.1 (unmerged)",
+   "limits": "the risk officer rejects such orders, so the error is caught, at the cost of a vetoed decision"
+  }
+ ],
+ "evidence": {
+  "spac": {
+   "first_filed": {
+    "value": 3202748,
+    "accession": "0001104659-22-032501",
+    "available_at": "2022-03-10T22:17:36Z"
+   },
+   "latest_before_decision": {
+    "value": -102493000,
+    "accession": "0001822966-24-000039",
+    "available_at": "2024-03-15T21:05:41Z"
+   },
+   "ok": true,
+   "detail": "the shell's first-filed +3.2m is superseded by NuScale's own presentation before the decision"
+  },
+  "filter_unused": {
+   "cases": [
+    {
+     "case": "FB631-2022-03-31-S1",
+     "recorded": "NO TRADE",
+     "with_filter_forced": "NO TRADE",
+     "same": true
+    },
+    {
+     "case": "FB631-2023-09-29-S3",
+     "recorded": "NO TRADE",
+     "with_filter_forced": "NO TRADE",
+     "same": true
+    },
+    {
+     "case": "FB631-2025-03-31-S4",
+     "recorded": "NO TRADE",
+     "with_filter_forced": "NO TRADE",
+     "same": true
+    }
+   ],
+   "ok": true
+  },
+  "price_moves": {
+   "fb631_moves": {
+    "CONFIRMED MARKET MOVE": 14
+   },
+   "nuscale_63_0_snapshot": [
+    "2 one-day moves of 25%+ (2024-10-16, 2025-01-27) are UNRESOLVED because the 63.0 snapshot has no per-move second-source returns (63.1's second_source.json format); its crosscheck.json only summarises: 900 days compared, "
+   ]
+  },
+  "backtest_spy_leg": {
+   "trades": 10627,
+   "compared": 10627,
+   "within_0_2pp": 8214,
+   "within_0_5pp": 9888,
+   "share_0_2pp": 0.7729,
+   "share_0_5pp": 0.9305,
+   "skipped": 0,
+   "dividends_found": 136,
+   "worst": [
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ],
+    [
+     0.0272,
+     "2019-06-03",
+     "2020-03-12",
+     -0.0575,
+     -0.08468
+    ]
+   ],
+   "most_common_exit_days_over_0_5pp": [
+    [
+     "2020-03-12",
+     319
+    ],
+    [
+     "2020-03-09",
+     229
+    ],
+    [
+     "2020-03-16",
+     89
+    ],
+    [
+     "2020-03-18",
+     76
+    ],
+    [
+     "2020-03-17",
+     26
+    ]
+   ],
+   "exits_not_at_month_end": 6032,
+   "source_note": "BOT 3's backtest uses Alpaca SIP daily bars; this check uses Yahoo (data/history.csv)",
+   "mismatches_on_circuit_breaker_days": 713,
+   "mismatches": 739,
+   "outside_march_2020": {
+    "compared": 9449,
+    "within_0_5pp": 9449,
+    "share": 1.0
+   },
+   "ok": true
+  },
+  "shares": {
+   "cases": 32,
+   "compared": 32,
+   "flagged": [
+    {
+     "case": "FB631-2023-03-31-S4",
+     "symbol": "PR",
+     "cover_shares": 558963160.0,
+     "diluted_weighted": 322816000,
+     "ratio": 1.732,
+     "flag": true,
+     "explained": "several share classes on the cover page; EPS counts the listed class"
+    },
+    {
+     "case": "FB631-2024-03-28-S4",
+     "symbol": "RUM",
+     "cover_shares": 386062701.0,
+     "diluted_weighted": 201442321,
+     "ratio": 1.916,
+     "flag": true,
+     "explained": "several share classes on the cover page; EPS counts the listed class"
+    },
+    {
+     "case": "FB631-2024-09-30-S4",
+     "symbol": "SYM",
+     "cover_shares": 585577017.0,
+     "diluted_weighted": 64338580,
+     "ratio": 9.101,
+     "flag": true,
+     "explained": "several share classes on the cover page; EPS counts the listed class"
+    }
+   ],
+   "no_diluted_value": [],
+   "unexplained": [],
+   "ok": true
+  }
+ },
+ "invalidates_the_experiment": [],
+ "why_none_invalidates": "every UNRESOLVED or BLOCKED item is either caught and reported by the pipeline (an engine ERROR is a failed case; the stop-rounding case is vetoed by the risk officer and counted as a veto) or limits coverage that each case labels (news); none lets future data into a decision or changes a recorded result"
+}

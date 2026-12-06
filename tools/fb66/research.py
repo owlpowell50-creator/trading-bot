@@ -39,13 +39,14 @@ VERSION = "fb66-research-1"
 # same thing in every bot; the selection below is BOT 2's own implementation of the same written rule, so comparing the
 # two is a real cross-check (tests/test_fb66.py).
 FLOW_LABELS = {"revenue": "revenue", "net_income": "net_income", "operating_cash_flow": "ocf", "gross_profit": "gross_profit", "capex": "capex"}
+EXTRA_FLOW = {"diluted_shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"], "diluted_eps": ["EarningsPerShareDiluted"]}
 INSTANT = {"total_assets": ["Assets"], "total_liabilities": ["Liabilities"], "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"]}
 ANNUAL_FORMS = ("10-K", "10-K/A", "10-KT", "10-KT/A")
 
 
 def _labels() -> dict:
     from tools.fb631.pitfund import LABELS
-    return {mine: LABELS[theirs] for mine, theirs in FLOW_LABELS.items()}
+    return {**{mine: LABELS[theirs] for mine, theirs in FLOW_LABELS.items()}, **EXTRA_FLOW}
 
 
 def _end_of_day(d: str) -> str:
@@ -195,7 +196,7 @@ def sec_values(cik: int, as_of: str) -> dict:
         pick(label, cs, False)
     # flows must describe one fiscal year: values from an older year are dropped, not mixed in
     fy = (out.get("revenue") or {}).get("period_end")
-    mixed = [k for k in FLOW_LABELS if k in out and fy and out[k]["period_end"] != fy]
+    mixed = [k for k in list(FLOW_LABELS) + list(EXTRA_FLOW) if k in out and fy and out[k]["period_end"] != fy]
     for k in mixed:
         out.pop(k)
     return {"available": bool(out), "values": out, "fiscal_year_end": fy, "records_known": len(known),

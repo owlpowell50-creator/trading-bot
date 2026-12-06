@@ -1,0 +1,86 @@
+# Financial Brain 64.0: the historical decision challenge (research only, never trades). Runs when data/fb64/STAGE changes on
+# the claude-2/fb64 branch. "pilot": cohort A (development); "evaluate": cohort B (the frozen evaluation). Each run selects,
+# snapshots, decides (one guarded process per case), downloads outcomes only after every decision is sealed, simulates and
+# audits, all with BOT 3's FB63.1 pipeline pointed at data/fb64. The decision code is checked out from the protocol's freeze
+# commit before anything runs. Raw prices (Yahoo, Alpaca) stay in this job's cache and are never committed: only derived
+# records (selections, decisions, simulations, audits, manifests with each price file's SHA-256) are saved.
+name: FB64 historical decisions
+on:
+  push:
+    branches: [claude-2/fb64]
+    paths: [data/fb64/STAGE]
+permissions:
+  contents: write
+concurrency:
+  group: fb64
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Which stage
+        id: st
+        run: echo "stage=$(head -1 data/fb64/STAGE | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Pin the decision code to the protocol's freeze commit
+        run: |
+          python - <<'EOF'
+          import json, subprocess
+          P = json.load(open("data/fb64/protocol.json"))
+          files = [f for f in P["decision_code"] + P["other_code"] if P["code_sha256"].get(f)]
+          subprocess.run(["git", "checkout", P["code_commit_at_freeze"], "--", *files], check=True)
+          print(f"{len(files)} files pinned to {P['code_commit_at_freeze']}")
+          EOF
+      - name: Restore the FB40 SEC extract
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: factor-sec-${{ github.run_id }}
+          restore-keys: factor-sec-
+      - name: Restore the FB40 monthly bars
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-${{ github.run_id }}
+          restore-keys: factor-prices-
+      - name: Rebuild the FB40 data if the cache expired
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: |
+          [ -f data/factor/sec.json.gz ] || python -m tools.factor_data sec
+          [ -f data/factor/prices.npz ] || python -m tools.factor_data prices
+          ls -la data/factor
+      - name: Restore earlier cases with their raw prices (this branch's cache)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/fb64/cases
+          key: fb64-cases-${{ github.run_id }}
+          restore-keys: fb64-cases-
+      - name: Run the stage (research only, no orders)
+        env:
+          FB631_DATA: data/fb64
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.fb64 stage
+      - name: Keep the cases with their raw prices for the next run (cache, not the repo)
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: data/fb64/cases
+          key: fb64-cases-${{ github.run_id }}
+      - name: Remove raw prices from the commit
+        if: always()
+        run: FB631_DATA=data/fb64 python -m tools.fb64 strip
+      - name: Save to this branch
+        if: always()
+        run: bash tools/save.sh "FB64 ${{ steps.st.outputs.stage }} data $(date -u +%FT%TZ)" data/fb64/cases data/fb64/results state/fb64
