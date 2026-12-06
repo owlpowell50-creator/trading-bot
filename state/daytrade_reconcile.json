@@ -6,31 +6,11 @@
  "equity_now": 98281.36,
  "account_change": -1718.64,
  "broker_round_trip_pnl": -1700.87,
- "ledger_pnl": -1982.52,
- "ledger_minus_broker": -281.65,
+ "ledger_pnl": -1700.87,
+ "ledger_minus_broker": 0.0,
  "account_minus_round_trips": -17.77,
  "not_in_ledger": [],
- "different": [
-  {
-   "symbol": "SPY",
-   "side": "SHORT",
-   "qty": 27.0,
-   "entry": 728.94,
-   "entry_time": "2026-11-18T14:50:14.334298Z",
-   "exit": 717.2085,
-   "exit_time": "2026-11-19T20:55:31.218047Z",
-   "pnl": 316.75,
-   "ledger": {
-    "date": "2026-11-18",
-    "entry": 728.94,
-    "exit": 727.64,
-    "exit_time": "15:36",
-    "exit_date": "2026-11-19",
-    "pnl": 35.1
-   },
-   "diff": 281.65
-  }
- ],
+ "different": [],
  "ledger_not_at_broker": [],
  "open_lots": {},
  "round_trips": [
@@ -84,12 +64,12 @@
    "ledger": {
     "date": "2026-11-18",
     "entry": 728.94,
-    "exit": 727.64,
-    "exit_time": "15:36",
+    "exit": 717.2085,
+    "exit_time": "20:55",
     "exit_date": "2026-11-19",
-    "pnl": 35.1
+    "pnl": 316.75
    },
-   "diff": 281.65
+   "diff": 0.0
   },
   {
    "symbol": "QQQ",
