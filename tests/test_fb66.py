@@ -187,3 +187,70 @@ class Research(unittest.TestCase):
         self.assertEqual(K.check_record_id("dossier", a["id"]), [])
         with self.assertRaises(ValueError):
             R.dossier("NVDA", "2026-12-04")                                  # a bare date has no zone (AT-1)
+
+
+class CrossBot(unittest.TestCase):
+    """The independent execution and accounting, and the whole chain on the development case."""
+
+    def _bars(self, closes, lows=None, vols=None, opens=None):
+        out = []
+        for i, c in enumerate(closes):
+            o = (opens or closes)[i]
+            out.append({"date": f"2025-10-{i + 1:02d}", "open": o, "high": max(o, c) + 1, "low": (lows or [min(o, c) - 1] * len(closes))[i],
+                        "close": c, "volume": (vols or [1e7] * len(closes))[i]})
+        return out
+
+    def test_bot2_simulation_matches_bot3_rule_on_edge_cases(self):
+        from tools.fb66 import crossbot as X
+        from tools.fb631 import strategy as ST
+        order = {"qty": 100, "stop": 85.0, "equity": 100000.0}
+        cases = [
+            (self._bars([100, 101, 102, 103]), {}),                                          # held to the horizon
+            (self._bars([100, 95, 90, 99], lows=[99, 94, 84, 98]), {}),                       # stopped on day 3
+            (self._bars([100, 101, 102, 103]), {"2025-10-03": 1.5}),                         # a dividend while held
+            (self._bars([100, 101, 102, 103]), {"2025-10-01": 9.0}),                         # ex date on the entry day: not earned
+            (self._bars([100, 101, 102], vols=[5000, 1e7, 1e7]), {}),                        # 1% volume cap: 50 shares
+            (self._bars([100, 98, 97], lows=[80, 97, 96]), {}),                               # stop on the entry day
+        ]
+        for rows, divs in cases:
+            a = ST.trade(rows, order, "2025-10-31", divs)
+            b = X.simulate(rows, order, "2025-10-31", divs)
+            self.assertTrue(b["filled"])
+            for k in ("entry", "exit", "qty", "reason"):
+                self.assertEqual(a[k], b[k], (k, divs))
+            for k in ("fill", "exit_price", "return", "dividends"):
+                self.assertAlmostEqual(a[k], b[k], places=9)
+            self.assertTrue(X.reconcile(b, 100000.0)["ok"])
+
+    def test_reconcile_catches_a_missing_event(self):
+        from tools.fb66 import crossbot as X
+        b = X.simulate(self._bars([100, 101, 102]), {"qty": 10, "stop": 50.0, "equity": 1000.0}, "2025-10-31", {})
+        b["ledger"] = b["ledger"][:-1]                                                        # drop the sale
+        self.assertFalse(X.reconcile(b, 1000.0)["ok"])
+
+    def test_the_chain_runs_on_the_development_case_only(self):
+        from tools.fb66 import crossbot as X
+        r = X.run(save=False)
+        self.assertEqual(r["summary"]["result"], "PASS WITH BLOCKERS")
+        res = {s["stage"]: s["result"] for s in r["stages"]}
+        self.assertEqual([k for k, v in res.items() if v not in ("PASS", "NOT RUN")], [])
+        self.assertIn("development", r["case"])
+        self.assertTrue(r["blockers"])                    # a live hand-off between sessions is not claimed
+        # the preserved 63.0 case is read, never written
+        import hashlib
+        man = (ROOT / "data" / "fb63" / "snapshot" / "MANIFEST.json")
+        self.assertEqual(hashlib.sha256(man.read_bytes()).hexdigest(), X.load_case63()["_manifest_sha"])
+
+    def test_memory_is_found_only_after_it_was_written(self):
+        from tools.fb46.common import chain_read, chain_verify
+        p = ROOT / "state" / "fb66" / "research_memory.jsonl"
+        if not p.exists():
+            self.skipTest("no memory journal yet (python -m tools.fb66 crossbot --save)")
+        self.assertTrue(chain_verify(p)[0])
+        from tools.fb66 import research as R
+        first = chain_read(p)[0]
+        cik = first["body"]["company"]["cik"]
+        before = R.dossier(str(cik), "2025-09-30T20:30:00Z")
+        after = R.dossier(str(cik), first["recorded_at"])
+        self.assertFalse([x for x in before["items"] if x["category"] == "research memory (FB66)"])
+        self.assertTrue([x for x in after["items"] if x["category"] == "research memory (FB66)"])

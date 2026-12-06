@@ -275,6 +275,14 @@ def dossier(company: str, as_of: str, save: bool = False) -> dict:
             x = json.loads(dec.read_text())
             take("investment decision (BOT 3, FB63.1)", x["computed_at"], "brain: computed (not the decision date it simulates)",
                  {"ref": x["case"], "simulated_decision_time": x["decision_timestamp"], "decision": x.get("protocol_decision")})
+    mem = ROOT / "state" / "fb66" / "research_memory.jsonl"
+    if mem.exists():
+        from tools.fb46.common import chain_read
+        for r in chain_read(mem):
+            b = r.get("body") or {}
+            if int((b.get("company") or {}).get("cik") or 0) == cik:
+                take("research memory (FB66)", r["recorded_at"], "brain: recorded",
+                     {"ref": f"MEM-{r['seq']}", "kind": b.get("kind"), "summary": {k: b.get(k) for k in ("case", "decision", "audit_verdict", "note")}})
     tr = ROOT / "state" / "titan" / "reviews.jsonl"
     if tr.exists():
         from tools.fb46.common import chain_read

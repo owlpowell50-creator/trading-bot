@@ -1,0 +1,370 @@
+{
+ "version": "fb66-crossbot-1",
+ "ran_at": "2026-12-06T12:52:28+00:00",
+ "case": "FB63-CASE-1 NuScale (development case, read only)",
+ "decision_cutoff": "2025-09-30T20:30:00+00:00",
+ "stages": [
+  {
+   "stage": "BOT 1 verified financial records",
+   "owner": "claude-1",
+   "interface": "state/reality/pit/*.json (FS-1)",
+   "result": "PASS",
+   "detail": "635 PIT records for CIK 1822966 (CIK0001822966.json); FS-1 errors on the first 400: 0; 492 public by the cutoff 2025-09-30T20:30:00+00:00"
+  },
+  {
+   "stage": "BOT 2 research and retrieval",
+   "owner": "claude-2",
+   "interface": "tools/fb66/research.dossier (BOT2-DOSSIER-1)",
+   "result": "PASS",
+   "detail": "dossier DOS-CIK0001822966-20250930T203000Z-2f6c63b03008: identity SMR (RESOLVED), SEC values for FY 2024-12-31, 0 items, excluded after the cutoff {'note': 3, 'research memory (FB66)': 1}, leaks 0",
+   "data": {
+    "id": "DOS-CIK0001822966-20250930T203000Z-2f6c63b03008",
+    "sha256": "2f6c63b0300836ed72ea2a177e1a067b4ff4c89540ec13308f28aa4cfbd6b258",
+    "sec": {
+     "revenue": {
+      "value": 37045000,
+      "unit": "USD",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001822966-25-000024",
+      "available_at": "2025-03-03T22:26:16Z",
+      "availability_basis": "EDGAR acceptance time (clock verified: UTC) + 1 minute",
+      "revision": 1
+     },
+     "net_income": {
+      "value": -136623000,
+      "unit": "USD",
+      "concept": "us-gaap:NetIncomeLoss",
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001822966-25-000024",
+      "available_at": "2025-03-03T22:26:16Z",
+      "availability_basis": "EDGAR acceptance time (clock verified: UTC) + 1 minute",
+      "revision": 1
+     },
+     "operating_cash_flow": {
+      "value": -108666000,
+      "unit": "USD",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2024-12-31",
+      "form": "10-K",
+      "accession": "0001822966-25-000024",
+      "available_at": "2025-03-03T22:26:16Z",
+      "availability_basis": "EDGAR acceptance time (clock verified: UTC) + 1 minute",
+      "revision": 1
+     },
+     "total_assets": {
+      "value": 606452000,
+      "unit": "USD",
+      "concept": "us-gaap:Assets",
+      "period_end": "2025-06-30",
+      "form": "10-Q",
+      "accession": "0001822966-25-000133",
+      "available_at": "2025-08-07T21:12:07Z",
+      "availability_basis": "EDGAR acceptance time (clock verified: UTC) + 1 minute",
+      "revision": 1
+     },
+     "total_liabilities": {
+      "value": 107590000,
+      "unit": "USD",
+      "concept": "us-gaap:Liabilities",
+      "period_end": "2025-06-30",
+      "form": "10-Q",
+      "accession": "0001822966-25-000133",
+      "available_at": "2025-08-07T21:12:07Z",
+      "availability_basis": "EDGAR acceptance time (clock verified: UTC) + 1 minute",
+      "revision": 1
+     },
+     "equity": {
+      "value": 692871000,
+      "unit": "USD",
+      "concept": "us-gaap:StockholdersEquity",
+      "period_end": "2025-06-30",
+      "form": "10-Q",
+      "accession": "0001822966-25-000133",
+      "available_at": "2025-08-07T21:12:07Z",
+      "availability_basis": "EDGAR acceptance time (clock verified: UTC) + 1 minute",
+      "revision": 1
+     }
+    }
+   }
+  },
+  {
+   "stage": "BOT 3 decision pipeline",
+   "owner": "claude-3",
+   "interface": "tools/fb631/strategy.decide (SIN-1 in, decision out)",
+   "result": "PASS",
+   "detail": "cio-631 on the NuScale development snapshot: NO TRADE (engine NO TRADE); strategy-input contract SIN-1 errors: none; quant record from FB631-2025-09-30-S1 (same decision date)",
+   "data": {
+    "decision": "NO TRADE",
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge"
+   }
+  },
+  {
+   "stage": "data agreement: BOT 1 store (via BOT 2) vs BOT 3 snapshot",
+   "owner": "claude-1 / claude-3",
+   "interface": "FS-1 values at the same cutoff",
+   "result": "PASS",
+   "detail": "revenue 37045000 (2024-12-31) vs 37045000.0 (2024-12-31); net_income -136623000 (2024-12-31) vs -136623000.0 (2024-12-31); operating_cash_flow -108666000 (2024-12-31) vs -108666000.0 (2024-12-31)",
+   "data": [
+    {
+     "field": "revenue",
+     "bot1_store_via_bot2": 37045000,
+     "bot2_period": "2024-12-31",
+     "bot3_snapshot": 37045000.0,
+     "bot3_period": "2024-12-31",
+     "same": true
+    },
+    {
+     "field": "net_income",
+     "bot1_store_via_bot2": -136623000,
+     "bot2_period": "2024-12-31",
+     "bot3_snapshot": -136623000.0,
+     "bot3_period": "2024-12-31",
+     "same": true
+    },
+    {
+     "field": "operating_cash_flow",
+     "bot1_store_via_bot2": -108666000,
+     "bot2_period": "2024-12-31",
+     "bot3_snapshot": -108666000.0,
+     "bot3_period": "2024-12-31",
+     "same": true
+    }
+   ]
+  },
+  {
+   "stage": "independent risk validation (FB46 risk officer)",
+   "owner": "FB46 / claude-2 check",
+   "interface": "tools/fb46/cro.gate (RO-1)",
+   "result": "PASS",
+   "detail": "risk review REJECT, failed ['Market data valid', 'No unresolved data issues']; RO-1 errors none; recomputed in a fresh environment: REJECT failed ['Market data valid', 'No unresolved data issues']",
+   "data": {
+    "recorded": {
+     "decision": "REJECT",
+     "failed": [
+      "Market data valid",
+      "No unresolved data issues"
+     ]
+    },
+    "recomputed": {
+     "decision": "REJECT",
+     "failed": [
+      "Market data valid",
+      "No unresolved data issues"
+     ]
+    }
+   }
+  },
+  {
+   "stage": "historical execution simulation",
+   "owner": "claude-3 rule / claude-2 re-implementation",
+   "interface": "tools/fb631/strategy.trade vs tools/fb66/crossbot.simulate",
+   "result": "PASS",
+   "detail": "counterfactual candidate order (not approved: simulated only as a check): BOT 3 2025-10-01 -> 2025-11-07 (stop) return -17.8491%; BOT 2 2025-10-01 -> 2025-11-07 (stop) return -17.8491%; horizon 2026-09-30; PB-1 errors on the outcome bars: 0; splits after the decision: 0",
+   "data": {
+    "bot3": {
+     "entry": "2025-10-01",
+     "fill": 36.05602,
+     "qty": 92,
+     "exit": "2025-11-07",
+     "exit_price": 29.62035,
+     "reason": "stop",
+     "dividends": 0.0,
+     "return": -0.17849085950140908
+    },
+    "bot2": {
+     "filled": true,
+     "entry": "2025-10-01",
+     "fill": 36.05602,
+     "qty": 92,
+     "exit": "2025-11-07",
+     "exit_price": 29.62035,
+     "reason": "stop",
+     "dividends": 0,
+     "pnl": -592.081640000004,
+     "return": -0.17849085950140908
+    }
+   }
+  },
+  {
+   "stage": "portfolio accounting",
+   "owner": "claude-2",
+   "interface": "event ledger (cash, shares, dividends, costs)",
+   "result": "PASS",
+   "detail": "3 ledger events; cash 99407.92, shares 0, P&L -592.08 = fills and dividends -592.08; running balances consistent: True",
+   "data": {
+    "ledger": [
+     {
+      "date": null,
+      "event": "opening cash",
+      "cash_change": 100000.0,
+      "shares_change": 0,
+      "cash_after": 100000.0,
+      "shares_after": 0
+     },
+     {
+      "date": "2025-10-01",
+      "event": "buy 92 at 36.0560 (open 36.02 + 0.10%)",
+      "cash_change": -3317.1538399999995,
+      "shares_change": 92,
+      "cash_after": 96682.84616,
+      "shares_after": 92
+     },
+     {
+      "date": "2025-11-07",
+      "event": "sell 92 at 29.6203 (stop)",
+      "cash_change": 2725.0722,
+      "shares_change": -92,
+      "cash_after": 99407.91836,
+      "shares_after": 0
+     }
+    ],
+    "reconciliation": {
+     "ok": true,
+     "cash_end": 99407.91836,
+     "shares_end": 0,
+     "pnl": -592.081640000004,
+     "pnl_from_fills": -592.0816399999994,
+     "running_balances_consistent": true
+    }
+   }
+  },
+  {
+   "stage": "independent audit",
+   "owner": "claude-2",
+   "interface": "AR-1",
+   "result": "PASS",
+   "detail": "AR-1 verdict PASS over 7 checks",
+   "data": {
+    "contract": "AR-1",
+    "subject": "cross-bot integration on the NuScale development case",
+    "auditor": "BOT 2 tools/fb66/crossbot.py",
+    "source": "state/fb66/crossbot.json",
+    "checks": [
+     {
+      "check": "BOT 1 verified financial records",
+      "result": "PASS",
+      "detail": "635 PIT records for CIK 1822966 (CIK0001822966.json); FS-1 errors on the first 400: 0; 492 public by the cutoff 2025-09-30T20:30:00+00:00"
+     },
+     {
+      "check": "BOT 2 research and retrieval",
+      "result": "PASS",
+      "detail": "dossier DOS-CIK0001822966-20250930T203000Z-2f6c63b03008: identity SMR (RESOLVED), SEC values for FY 2024-12-31, 0 items, excluded after the cutoff {'note': 3, 'research memory (FB66)': 1}, leaks 0"
+     },
+     {
+      "check": "BOT 3 decision pipeline",
+      "result": "PASS",
+      "detail": "cio-631 on the NuScale development snapshot: NO TRADE (engine NO TRADE); strategy-input contract SIN-1 errors: none; quant record from FB631-2025-09-30-S1 (same decision date)"
+     },
+     {
+      "check": "data agreement: BOT 1 store (via BOT 2) vs BOT 3 snapshot",
+      "result": "PASS",
+      "detail": "revenue 37045000 (2024-12-31) vs 37045000.0 (2024-12-31); net_income -136623000 (2024-12-31) vs -136623000.0 (2024-12-31); operating_cash_flow -108666000 (2024-12-31) vs -108666000.0 (2024-12-31)"
+     },
+     {
+      "check": "independent risk validation (FB46 risk officer)",
+      "result": "PASS",
+      "detail": "risk review REJECT, failed ['Market data valid', 'No unresolved data issues']; RO-1 errors none; recomputed in a fresh environment: REJECT failed ['Market data valid', 'No unresolved data issues']"
+     },
+     {
+      "check": "historical execution simulation",
+      "result": "PASS",
+      "detail": "counterfactual candidate order (not approved: simulated only as a check): BOT 3 2025-10-01 -> 2025-11-07 (stop) return -17.8491%; BOT 2 2025-10-01 -> 2025-11-07 (stop) return -17.8491%; horizon 2026-09-30; PB-1 errors on the outcome bars: 0; splits after the decision: 0"
+     },
+     {
+      "check": "portfolio accounting",
+      "result": "PASS",
+      "detail": "3 ledger events; cash 99407.92, shares 0, P&L -592.08 = fills and dividends -592.08; running balances consistent: True"
+     }
+    ],
+    "verdict": "PASS"
+   }
+  },
+  {
+   "stage": "research memory update",
+   "owner": "claude-2",
+   "interface": "state/fb66/research_memory.jsonl -> research.dossier",
+   "result": "PASS",
+   "detail": "record MEM-2 appended to state/fb66/research_memory.jsonl (hash b889a5689d4d); found by retrieval now: True; found in the dossier at the decision cutoff: False (must be False)"
+  }
+ ],
+ "audit": {
+  "contract": "AR-1",
+  "subject": "cross-bot integration on the NuScale development case",
+  "auditor": "BOT 2 tools/fb66/crossbot.py",
+  "source": "state/fb66/crossbot.json",
+  "checks": [
+   {
+    "check": "BOT 1 verified financial records",
+    "result": "PASS",
+    "detail": "635 PIT records for CIK 1822966 (CIK0001822966.json); FS-1 errors on the first 400: 0; 492 public by the cutoff 2025-09-30T20:30:00+00:00"
+   },
+   {
+    "check": "BOT 2 research and retrieval",
+    "result": "PASS",
+    "detail": "dossier DOS-CIK0001822966-20250930T203000Z-2f6c63b03008: identity SMR (RESOLVED), SEC values for FY 2024-12-31, 0 items, excluded after the cutoff {'note': 3, 'research memory (FB66)': 1}, leaks 0"
+   },
+   {
+    "check": "BOT 3 decision pipeline",
+    "result": "PASS",
+    "detail": "cio-631 on the NuScale development snapshot: NO TRADE (engine NO TRADE); strategy-input contract SIN-1 errors: none; quant record from FB631-2025-09-30-S1 (same decision date)"
+   },
+   {
+    "check": "data agreement: BOT 1 store (via BOT 2) vs BOT 3 snapshot",
+    "result": "PASS",
+    "detail": "revenue 37045000 (2024-12-31) vs 37045000.0 (2024-12-31); net_income -136623000 (2024-12-31) vs -136623000.0 (2024-12-31); operating_cash_flow -108666000 (2024-12-31) vs -108666000.0 (2024-12-31)"
+   },
+   {
+    "check": "independent risk validation (FB46 risk officer)",
+    "result": "PASS",
+    "detail": "risk review REJECT, failed ['Market data valid', 'No unresolved data issues']; RO-1 errors none; recomputed in a fresh environment: REJECT failed ['Market data valid', 'No unresolved data issues']"
+   },
+   {
+    "check": "historical execution simulation",
+    "result": "PASS",
+    "detail": "counterfactual candidate order (not approved: simulated only as a check): BOT 3 2025-10-01 -> 2025-11-07 (stop) return -17.8491%; BOT 2 2025-10-01 -> 2025-11-07 (stop) return -17.8491%; horizon 2026-09-30; PB-1 errors on the outcome bars: 0; splits after the decision: 0"
+   },
+   {
+    "check": "portfolio accounting",
+    "result": "PASS",
+    "detail": "3 ledger events; cash 99407.92, shares 0, P&L -592.08 = fills and dividends -592.08; running balances consistent: True"
+   }
+  ],
+  "verdict": "PASS"
+ },
+ "blockers": [
+  "live cross-session run: the three chats share files, not processes; this test exercises the bots' code interfaces in one process (BOT 1's records and functions, BOT 3's engine and trade rule, FB46's risk officer) rather than a live hand-off between sessions"
+ ],
+ "findings": [
+  {
+   "kind": "INTERFACE GAP (63.0 snapshot -> 63.1 engine)",
+   "owner": "claude-3",
+   "detail": "2 one-day moves of 25%+ (2024-10-16, 2025-01-27) are UNRESOLVED because the 63.0 snapshot has no per-move second-source returns (63.1's second_source.json format); its crosscheck.json only summarises: 900 days compared, 0 over 0.5%, max difference 5.647916989648394e-08. The risk officer therefore rejects on data quality. BOT 2 does not reconstruct Alpaca values it does not have.",
+   "effect": "the engineering run's REJECT is caused by the adapter's missing input, not by evidence that the prices are wrong"
+  }
+ ],
+ "summary": {
+  "result": "PASS WITH BLOCKERS",
+  "stages": {
+   "BOT 1 verified financial records": "PASS",
+   "BOT 2 research and retrieval": "PASS",
+   "BOT 3 decision pipeline": "PASS",
+   "data agreement: BOT 1 store (via BOT 2) vs BOT 3 snapshot": "PASS",
+   "independent risk validation (FB46 risk officer)": "PASS",
+   "historical execution simulation": "PASS",
+   "portfolio accounting": "PASS",
+   "independent audit": "PASS",
+   "research memory update": "PASS"
+  },
+  "decision": "NO TRADE"
+ }
+}
