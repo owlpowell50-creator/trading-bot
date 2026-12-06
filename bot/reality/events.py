@@ -245,7 +245,7 @@ def catalyst_calendar(now_at: str | None = None, root: Path | None = None) -> di
         tfile = root / "state" / "reality" / "treasury_auctions.json"
         if tfile.exists():
             ev += T.calendar_events(json.loads(tfile.read_text(encoding="utf-8")), now_at, bots)
-    except (OSError, ValueError) as e:                     # a broken file is reported, the rest of the calendar stands
+    except Exception as e:                                 # noqa: BLE001 - a broken file is reported, the rest of the calendar stands
         ev.append({"id": "UST-error", "at": now_at, "name": f"Treasury auctions not loaded: {e}", "kind": "Treasury auction",
                    "status": "historical", "major": False, "links": {}})
     for sym in ("NVDA", "COST", "V"):                      # consensus surprises (derived numbers) on the release events

@@ -1,19 +1,24 @@
 {
  "symbol": "COST",
- "provider": "Benzinga (Alpaca news API)",
- "built": "2026-12-06T12:45:14Z",
+ "provider": "Alpaca news API (Fiscal.ai / Benzinga items)",
+ "built": "2026-12-06T13:01:22Z",
  "rows": [
   {
    "release": "2024-12-12T21:18:05Z",
    "accession": "0000909832-24-000075",
    "quarter": "2024-09-02..2024-11-24",
    "items_in_window": 0,
+   "sources_in_window": [],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
    "rejected_items": [],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   },
   {
@@ -21,12 +26,17 @@
    "accession": "0000909832-25-000012",
    "quarter": "2024-11-25..2025-02-16",
    "items_in_window": 0,
+   "sources_in_window": [],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
    "rejected_items": [],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   },
   {
@@ -34,12 +44,17 @@
    "accession": "0000909832-25-000031",
    "quarter": "2025-02-17..2025-05-11",
    "items_in_window": 0,
+   "sources_in_window": [],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
    "rejected_items": [],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   },
   {
@@ -47,12 +62,17 @@
    "accession": "0000909832-25-000093",
    "quarter": "2025-05-12..2025-08-31",
    "items_in_window": 0,
+   "sources_in_window": [],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
    "rejected_items": [],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   },
   {
@@ -60,12 +80,17 @@
    "accession": "0000909832-25-000164",
    "quarter": "2025-09-01..2025-11-23",
    "items_in_window": 0,
+   "sources_in_window": [],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
    "rejected_items": [],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   },
   {
@@ -73,12 +98,17 @@
    "accession": "0000909832-26-000025",
    "quarter": "2025-11-24..2026-02-15",
    "items_in_window": 0,
+   "sources_in_window": [],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
    "rejected_items": [],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   },
   {
@@ -86,12 +116,50 @@
    "accession": "0000909832-26-000046",
    "quarter": "2026-02-16..2026-05-10",
    "items_in_window": 20,
-   "consensus": null,
-   "assessment": {
-    "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+   "sources_in_window": [
+    "fiscal.ai"
+   ],
+   "consensus": {
+    "provider": "Fiscal.ai (Alpaca news API)",
+    "release": "2026-05-28T20:17:32Z",
+    "symbol": "COST",
+    "estimate_from": "item after the release quoting the estimate",
+    "item_id": "122263671",
+    "published_at": "2026-05-29T15:00:49+00:00",
+    "named_consensus_source": null,
+    "point_in_time": {
+     "usable_before_the_release": false,
+     "why": "only items after the release state the estimate"
+    },
+    "revenue": {
+     "surprise_pct": 1.027073485174044,
+     "direction": "beat",
+     "actual_source": "filed XBRL value (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax)",
+     "estimate_published_at": "2026-05-29T15:00:49+00:00",
+     "definition": "matched: an item after the release stated this concept's value"
+    }
    },
-   "rejected_items": [],
+   "assessment": {
+    "status": "MEASURED",
+    "metric": "revenue",
+    "eps_direction": null,
+    "eps_surprise_pct": null,
+    "revenue_direction": "beat",
+    "revenue_surprise_pct": 1.027073485174044,
+    "abnormal_return": -0.04155641481935701,
+    "reaction_matches_surprise": false,
+    "reading": "a revenue BEAT followed by a LOSS against SPY: a beat is not a rise"
+   },
+   "rejected_items": [
+    {
+     "item_id": "122262147",
+     "why": "the item's stated revenue matches no filed revenue concept: another period or company"
+    }
+   ],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 1
+   },
    "guidance_surprise": null
   },
   {
@@ -99,12 +167,24 @@
    "accession": "0000909832-26-000084",
    "quarter": "2026-05-11..2026-08-30",
    "items_in_window": 10,
+   "sources_in_window": [
+    "fiscal.ai"
+   ],
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no Benzinga item with an analyst estimate in the release window: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    },
-   "rejected_items": [],
+   "rejected_items": [
+    {
+     "item_id": "122410742",
+     "why": "the item's stated revenue matches no filed revenue concept: another period or company"
+    }
+   ],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
    "guidance_surprise": null
   }
  ],

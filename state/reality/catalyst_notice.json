@@ -1,7 +1,32 @@
 {
- "built": "2026-12-06T12:50:50Z",
+ "built": "2026-12-06T13:05:03Z",
  "window_days": 7,
  "upcoming": [
+  {
+   "id": "UST-2026-12-08-91282CRX1",
+   "at": "2026-12-08T18:00:00+00:00",
+   "name": "Treasury 9-Year 11-Month Note auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "confirmed",
+   "cusip": "91282CRX1",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-08T18:15:00+00:00",
+   "links": {
+    "instruments": [
+     "IEF"
+    ],
+    "bots": [
+     "day trader (SPY/QQQ)",
+     "long-term (core@v1 shadow)"
+    ],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
   {
    "id": "FOMC-2026-12-09",
    "at": "2026-12-09T19:00:00+00:00",
@@ -41,6 +66,31 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-2026-12-10-912810UY2",
+   "at": "2026-12-10T18:00:00+00:00",
+   "name": "Treasury 29-Year 11-Month Bond auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "confirmed",
+   "cusip": "912810UY2",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-10T18:15:00+00:00",
+   "links": {
+    "instruments": [
+     "TLT"
+    ],
+    "bots": [
+     "day trader (SPY/QQQ)",
+     "long-term (core@v1 shadow)"
+    ],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   }
  ],
  "note": "information for the bots' operators and the risk officer; not a trading rule or a restriction"
