@@ -81,21 +81,44 @@ def info_of(d: dict) -> dict:
     return {"kind": "combined", "periods": [{"from": comb["known_at"], "frm": d["first_registrant_month"], "op": d["operating"]["op"]}]}
 
 
+def operating_before(rl: dict, comb: dict) -> bool:
+    """The filer's own reports for periods before the closing show operating revenue: it was an operating company
+    before it became a shell (a reverse merger of a former operating company: Cara Therapeutics -> Tvardi, 2025)."""
+    if comb.get("kind") != "combined" or not comb.get("closing"):
+        return False
+    F = rl["ident"].get("filings") or {}
+    for a, m in rl["acc"].items():
+        if m[5]:
+            rd = (F.get(a) or [None, None])[1] or m[6]
+            if rd and rd < comb["closing"]:
+                return True
+    return False
+
+
 def periods(rl: dict, full: dict) -> tuple:
-    """(facts, info, number of periods) for the build: one period for most filers; for a filer with two or more
-    shell-status changes, the lists and identity in force between them, each derived as known just before the next."""
+    """(facts, info, number of periods) for the build. One period for most filers. A filer whose identity changed has
+    one period per identity, each derived as known just before the next change: (a) a filer that operated before it
+    became a shell keeps that operating history as a period from the start (amendment 6: its old trading and reports
+    are its own until the change is public); (b) a filer with two or more shell-status changes has a period per closing."""
     info = info_of(full)
-    if full["comb"]["kind"] != "combined" or full["comb"]["events"] < 2:
+    if full["comb"]["kind"] != "combined":
         return full["v2"], info, None
     bounds = sorted({CL.combination(rl["ident"], at=e["accepted"] + "~")["known_at"] for e in rl["ident"]["events_506"]})
-    if len(bounds) < 2:
+    if not bounds:
+        bounds = [full["comb"]["known_at"]]                 # rename-date evidence: one change
+    pre = operating_before(rl, full["comb"])
+    if len(bounds) < 2 and not pre:
         return full["v2"], info, None
     out_f, out_p = [], []
+    if pre:
+        d0 = FX.derive(rl, at=bounds[0])                    # as known just before the first change
+        out_f.append(["0000", d0["v2"]])
+        out_p.append({"from": "0000", "frm": None, "op": d0["operating"]["op"], "then": d0["comb"]["kind"]})
     for i, b in enumerate(bounds):
         d = FX.derive(rl, at=bounds[i + 1]) if i + 1 < len(bounds) else full
         out_f.append([b, d["v2"]])
         out_p.append({"from": b, "frm": d["first_registrant_month"], "op": d["operating"]["op"]})
-    return out_f, {"kind": "combined", "periods": out_p}, len(out_p)
+    return out_f, {"kind": "combined", "periods": out_p, "operating_before": pre}, len(out_p)
 
 
 def _cut(lists: dict, cut: str) -> dict:

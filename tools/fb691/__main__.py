@@ -9,6 +9,7 @@ python -m tools.fb691 <command>
   evaluate      FB40's evaluation of the corrected tracks (a registered look at the 2017-2026 window)
   trust         the trust label of every value FB40 read for one filer:  trust CIK [YYYY-MM]
   demo N        the five demonstrations (1 NuScale, 2 recalculation verified, 3 amendment, 4 stale concept, 5 cross-bot)
+  memory        the source-level failure memory (state/fb691/failure_memory.json)
   handoff       the Git handoff to BOT 2 and BOT 3 (data contract FD-691, state/fb691/handoff.json)
   note          regenerate the Obsidian note, the checkpoint and the registry notes
   status        one screen: what ran, what passed, what is pending
@@ -46,6 +47,9 @@ def main(argv: list) -> int:
     elif cmd == "demo":
         from tools.fb691 import demo
         demo.cmd_demo(argv[1:])
+    elif cmd == "memory":
+        from tools.fb691 import memory
+        memory.cmd_memory()
     elif cmd == "handoff":
         from tools.fb691 import handoff
         handoff.cmd_handoff()

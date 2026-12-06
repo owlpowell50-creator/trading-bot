@@ -225,7 +225,7 @@ def cmd_build(log=print):
             for c in diffs["universe"]["truncated_only"]:
                 fc = filers.get(str(c)) or {}
                 comb = fc.get("comb") or {}
-                if comb.get("kind") == "combined" and (comb.get("known_at") or "")[:10] >= cut:
+                if comb.get("kind") == "combined" and (comb.get("known_at") or "")[:10] >= cut and not (fc.get("info") or {}).get("operating_before"):
                     explained.append({"cik": c, "entity": fc.get("entity"), "why": "a shell before its 8-K 5.06 that no SPAC name or SIC "
                                       "code showed at the time, with revenue and assets facts: the documented proxy"})
             trunc["months"].setdefault(m, {})[v] = {"cutoff": cut, "identical": n == 0, "differences": n, "detail": diffs,
@@ -260,12 +260,15 @@ def cmd_build(log=print):
             rec["records_v1"] = used_records(fc["v1"], fc["p1"], cut, me)
             rec["records_v2"] = used_records(B.facts_at(fc["v2"], cut), fc["p2"], cut, me)
             comb = fc["comb"]
+            per = B.period_at(fc["info"], cut) or {}
+            before = per.get("from") == "0000" and comb["kind"] == "combined"   # the operating history before the change
+            rec["identity_period"] = "operating company before its shell-status change" if before else comb["kind"]
             for k, x in rec["records_v1"].items():
                 lab = "revenue" if k == "revenue_prior_year" else x.get("label", k) if k == "shares" else k
-                x["class"] = (fc["v1_class"].get(lab) or {}).get(x["end"])
+                x["class"] = "valid continuous" if before else (fc["v1_class"].get(lab) or {}).get(x["end"])
                 x["basis"] = comb.get("basis")
             for k, x in rec["records_v2"].items():
-                x["class"] = ("valid continuous" if comb["kind"] == "continuous" else
+                x["class"] = ("valid continuous" if comb["kind"] == "continuous" or before else
                               "accounting predecessor" if x["end"] < (comb.get("closing") or "") else "post-merger")
                 x["basis"] = comb.get("basis")
             stock_months.append(rec)
