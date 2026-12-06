@@ -34,6 +34,7 @@ from tools.fb691 import CLASS_VERSION
 SPAC_NAME = re.compile(r"\b(ACQUISITIONS?|BLANK CHECK|SPAC)\b", re.I)
 PROCESS_FORMS = {"S-4", "S-4/A", "F-4", "F-4/A", "DEFM14A", "PREM14A", "DEFM14C", "425"}
 IPO_FORMS = {"424B1", "424B4"}
+PERIODIC = {"10-K", "10-K/A", "10-Q", "10-Q/A", "10-KSB", "10-QSB", "10-KT", "20-F", "10-KSB/A", "10-QSB/A"}
 DROP_FORMS = {"3", "4", "5", "3/A", "4/A", "5/A", "144", "144/A", "SC 13G", "SC 13G/A", "SC 13D", "SC 13D/A", "13F-HR",
               "13F-HR/A", "13F-NT", "424B2", "FWP", "D", "D/A", "N-PX", "SD", "CORRESP", "UPLOAD", "LETTER"}
 CLASSES = ("shell", "accounting predecessor", "post-merger", "valid continuous", "unresolved")
@@ -119,8 +120,18 @@ def combination(ident: dict, at: str = None) -> dict:
     ended = [n for n in spac_names if n.get("to") and n["to"] <= at[:10]]
     if ended:
         last = max(ended, key=lambda n: n["to"])
+        # a SPAC files periodic reports as a public shell under its SPAC name; a private-equity acquisition vehicle that
+        # later listed (Petco's PET Acquisition LLC, NXP's KASLION Acquisition B.V.) or a merger holdco that never closed
+        # files none (amendment 5): without one, the name alone is not evidence of a shell
+        periodic = [a for a, f in (ident.get("filings") or {}).items()
+                    if (f[0] or "") in PERIODIC and (last.get("from") or "") <= (f[3] or "") <= last["to"] and (f[3] or "") < at[:10]]
+        if not periodic:
+            out["notes"].append(f"SPAC-like former name {last['name']} ({last.get('from')}..{last['to']}) but no periodic report "
+                                "filed under it: an acquisition vehicle, not a public shell")
+            return out
         out.update(kind="combined", basis="rename date (weaker)", closing=last["to"], known_at=last["to"])
-        out["notes"].append(f"no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name {last['name']} on {last['to']}")
+        out["notes"].append(f"no 8-K 5.06 in EDGAR's list; EDGAR dropped the SPAC name {last['name']} on {last['to']} after "
+                            f"{len(periodic)} periodic reports filed under it")
     return out
 
 

@@ -61,8 +61,17 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(self.CL.combination(ident(ev, spac), at="2022-05-06")["basis"], "8-K 5.06")
 
     def test_rename_date_is_weaker_evidence(self):
-        c = self.CL.combination(ident(former=[{"name": "XYZ ACQUISITION CORP", "from": "2020-01-01", "to": "2021-07-01"}]))
+        F = {"q1": ["10-Q", "2020-09-30", "2020-11-10T20:00:00Z", "2020-11-10"]}
+        c = self.CL.combination(ident(former=[{"name": "XYZ ACQUISITION CORP", "from": "2020-01-01", "to": "2021-07-01"}], filings=F))
         self.assertEqual((c["kind"], c["basis"], c["closing"]), ("combined", "rename date (weaker)", "2021-07-01"))
+
+    def test_an_acquisition_vehicle_is_not_a_shell(self):
+        """Amendment 5 (real case: Petco Health & Wellness, formerly PET Acquisition LLC, IPO Jan 2021): no periodic
+        report under the acquisition-like name, so the name is not evidence of a public shell."""
+        F = {"s1": ["S-1", None, "2020-12-04T20:00:00Z", "2020-12-04"], "p": ["424B4", None, "2021-01-14T20:00:00Z", "2021-01-14"]}
+        c = self.CL.combination(ident(former=[{"name": "PET Acquisition LLC", "from": "2020-10-02", "to": "2021-01-11"}], filings=F))
+        self.assertEqual(c["kind"], "continuous")
+        self.assertIn("acquisition vehicle", c["notes"][0])
 
     def test_never_combined_blank_check_is_a_shell(self):
         self.assertEqual(self.CL.combination(ident(name="ABC CAPITAL CORP", sic="6770"))["kind"], "shell")

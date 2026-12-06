@@ -85,7 +85,11 @@ def closing_of(sub: dict) -> dict:
     spac = [n for n in sub["former"] if spac_like(n.get("name"))]
     if spac and not spac_like(sub["name"]) and sub["sic"] != "6770":
         last = max(spac, key=lambda n: n.get("to") or "")
-        return {"closing": (last.get("to") or "")[:10], "known": last.get("to"), "basis": "rename date", "groups": 0}
+        lo, hi = (last.get("from") or "")[:10], (last.get("to") or "")[:10]
+        reports = [a for a, v in sub["acc"].items() if v[0].split("/")[0] in ("10-K", "10-Q", "10-KSB", "10-QSB", "10-KT", "20-F")
+                   and lo <= (v[2] or "")[:10] <= hi]
+        if reports:            # a public shell reported under the SPAC name; an acquisition vehicle did not
+            return {"closing": hi, "known": last.get("to"), "basis": "rename date", "groups": 0}
     if spac_like(sub["name"]) or sub["sic"] == "6770":
         return {"closing": None, "basis": "still a shell", "groups": 0}
     return {"closing": None, "basis": None, "groups": 0}
