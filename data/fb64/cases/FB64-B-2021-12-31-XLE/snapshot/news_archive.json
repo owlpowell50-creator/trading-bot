@@ -1,0 +1,125 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2021-10-02T21:30:00+00:00",
+  "2021-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000950103-21-017106",
+   "url": "https://www.sec.gov/Archives/edgar/data/717423/000095010321017106/",
+   "title": "8-K: 2.04 debt acceleration, 9.01 exhibits",
+   "published_at": "2021-11-02T10:09:52.000Z",
+   "event_at": "2021-11-02",
+   "retrieved_at": "2026-12-06T13:56:38+00:00",
+   "entities": {
+    "cik": 717423,
+    "ticker": "MUR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000717423-21-000044",
+   "url": "https://www.sec.gov/Archives/edgar/data/717423/000071742321000044/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2021-11-04T10:12:10.000Z",
+   "event_at": "2021-11-04",
+   "retrieved_at": "2026-12-06T13:56:38+00:00",
+   "entities": {
+    "cik": 717423,
+    "ticker": "MUR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "MURPHY OIL CORPORATION ANNOUNCES THIRD QUARTER 2021 RESULTS",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/717423/000071742321000044/mur-2021q3xex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000717423-21-000050",
+   "url": "https://www.sec.gov/Archives/edgar/data/717423/000071742321000050/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2021-12-06T11:27:04.000Z",
+   "event_at": "2021-12-06",
+   "retrieved_at": "2026-12-06T13:56:38+00:00",
+   "entities": {
+    "cik": 717423,
+    "ticker": "MUR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2021,
+    "month": "January",
+    "days": "26-27",
+    "statement_date": "2021-01-27"
+   },
+   {
+    "year": 2021,
+    "month": "March",
+    "days": "16-17",
+    "statement_date": "2021-03-17"
+   },
+   {
+    "year": 2021,
+    "month": "April",
+    "days": "27-28",
+    "statement_date": "2021-04-28"
+   },
+   {
+    "year": 2021,
+    "month": "June",
+    "days": "15-16",
+    "statement_date": "2021-06-16"
+   },
+   {
+    "year": 2021,
+    "month": "July",
+    "days": "27-28",
+    "statement_date": "2021-07-28"
+   },
+   {
+    "year": 2021,
+    "month": "September",
+    "days": "21-22",
+    "statement_date": "2021-09-22"
+   },
+   {
+    "year": 2021,
+    "month": "November",
+    "days": "2-3",
+    "statement_date": "2021-11-03"
+   },
+   {
+    "year": 2021,
+    "month": "December",
+    "days": "14-15",
+    "statement_date": "2021-12-15"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

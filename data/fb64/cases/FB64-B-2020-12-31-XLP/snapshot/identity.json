@@ -1,0 +1,28 @@
+{
+ "case": "FB64-B-2020-12-31-XLP",
+ "symbol_at_decision": "HSY",
+ "cik": 47111,
+ "name_at_decision": "HERSHEY CO",
+ "sic": "2060",
+ "sic_description": "Sugar & Confectionery Products",
+ "sector_etf_for_context": "XLP",
+ "universe_rank": 433,
+ "dollar_volume_3m": 2860827902,
+ "former_names_until_decision": [
+  {
+   "name": "HERSHEY FOODS CORP",
+   "from": "1994-07-29T04:00:00.000Z",
+   "to": "2005-04-20T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2020-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2020-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

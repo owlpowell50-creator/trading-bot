@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2019-06-28-XLI",
+ "stratum": "XLI",
+ "stratum_rule": "FB64 sector stratum XLI (Industrials), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-06-28",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CMI",
+   "cik": 26172,
+   "rank": 220,
+   "order_key": "00e1effc679a933da7df106cb778006501225274d0ede38ed3f13c2e7b0550c2",
+   "sic": 3510,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.000000021373348,
+    "on": "2019-06-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 171.34,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "CMI",
+  "cik": 26172,
+  "rank": 220
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:47:08+00:00"
+}

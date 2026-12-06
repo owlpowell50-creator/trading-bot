@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2021-12-31-XLK",
+ "stratum": "XLK",
+ "stratum_rule": "FB64 sector stratum XLK (Information Technology), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "ADSK",
+   "cik": 769397,
+   "rank": 163,
+   "order_key": "02dd4c5f54efd2bb97be83c22b93e38006154e47bb3beecc89110e1d203be4da",
+   "sic": 7372,
+   "annual_revenue_values_before_cutoff": 14,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1763,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999913175923,
+    "on": "2021-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 281.19,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "ADSK",
+  "cik": 769397,
+  "rank": 163
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:56:22+00:00"
+}

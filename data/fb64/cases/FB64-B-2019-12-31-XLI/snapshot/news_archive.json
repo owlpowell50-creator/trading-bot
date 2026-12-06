@@ -1,0 +1,61 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-10-02T21:30:00+00:00",
+  "2019-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001140361-19-019029",
+   "url": "https://www.sec.gov/Archives/edgar/data/56047/000114036119019029/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-10-25T14:47:02.000Z",
+   "event_at": "2019-10-25",
+   "retrieved_at": "2026-12-06T13:50:55+00:00",
+   "entities": {
+    "cik": 56047,
+    "ticker": "KEX"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "KIRBY CORPORATION ANNOUNCES 2019 THIRD QUARTER RESULTS",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/56047/000114036119019029/ex99_1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001140361-19-019439",
+   "url": "https://www.sec.gov/Archives/edgar/data/56047/000114036119019439/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2019-10-30T20:24:56.000Z",
+   "event_at": "2019-10-29",
+   "retrieved_at": "2026-12-06T13:50:55+00:00",
+   "entities": {
+    "cik": 56047,
+    "ticker": "KEX"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

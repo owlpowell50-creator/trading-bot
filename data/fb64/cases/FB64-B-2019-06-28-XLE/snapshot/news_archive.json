@@ -1,0 +1,61 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-03-30T20:30:00+00:00",
+  "2019-06-28T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001564590-19-012430",
+   "url": "https://www.sec.gov/Archives/edgar/data/315852/000156459019012430/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-04-23T14:59:45.000Z",
+   "event_at": "2019-04-22",
+   "retrieved_at": "2026-12-06T13:47:02+00:00",
+   "entities": {
+    "cik": 315852,
+    "ticker": "RRC"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "RANGE ANNOUNCES FIRST QUARTER 2019 FINANCIAL RESULTS",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/315852/000156459019012430/rrc-ex991_6.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001564590-19-019656",
+   "url": "https://www.sec.gov/Archives/edgar/data/315852/000156459019019656/",
+   "title": "8-K: 5.02 officer change, 5.07 shareholder vote, 9.01 exhibits",
+   "published_at": "2019-05-16T21:06:38.000Z",
+   "event_at": "2019-05-14",
+   "retrieved_at": "2026-12-06T13:47:02+00:00",
+   "entities": {
+    "cik": 315852,
+    "ticker": "RRC"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

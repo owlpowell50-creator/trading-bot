@@ -1,0 +1,74 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-10-02T21:30:00+00:00",
+  "2019-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000753308-19-000195",
+   "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330819000195/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2019-10-03T16:42:17.000Z",
+   "event_at": "2019-10-03",
+   "retrieved_at": "2026-12-06T13:51:17+00:00",
+   "entities": {
+    "cik": 753308,
+    "ticker": "NEE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000753308-19-000198",
+   "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330819000198/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2019-10-07T17:23:05.000Z",
+   "event_at": "2019-10-07",
+   "retrieved_at": "2026-12-06T13:51:17+00:00",
+   "entities": {
+    "cik": 753308,
+    "ticker": "NEE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000753308-19-000201",
+   "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330819000201/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-10-22T12:10:56.000Z",
+   "event_at": "2019-10-22",
+   "retrieved_at": "2026-12-06T13:51:17+00:00",
+   "entities": {
+    "cik": 753308,
+    "ticker": "NEE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 0 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

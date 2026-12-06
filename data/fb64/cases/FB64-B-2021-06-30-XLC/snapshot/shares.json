@@ -1,0 +1,44 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-04-30T11:05:04.000Z: https://www.sec.gov/Archives/edgar/data/1091667/000109166721000084/chtr-20210331_htm.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 188666160.0,
+   "as_of": "2021-03-31",
+   "trading_symbol": "CHTR",
+   "title": "Class A Common Stock $.001 Par Value",
+   "exchange": "NASDAQ",
+   "symbol_basis": "the registration table's only security, matched to this class by its title"
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 1.0,
+   "as_of": "2021-03-31",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-06-30",
+ "status": "RECONCILED",
+ "market_cap": 136113203435.05371,
+ "listed_classes_priced": [
+  "CHTR"
+ ],
+ "listed_classes_unpriced": [],
+ "unlisted_classes": [
+  {
+   "class": "CommonClassBMember",
+   "shares": 1.0
+  }
+ ],
+ "if_exchanged": {
+  "label": "ESTIMATE (not used for any decision)",
+  "assumption": "every unlisted share exchangeable 1:1 into the listed class at its price",
+  "value": 136113204156.50372
+ },
+ "why": "1 listed and 1 unlisted classes; market cap of the listed classes priced on the decision day"
+}

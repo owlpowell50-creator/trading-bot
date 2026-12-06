@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2019-06-28-XLE",
+ "stratum": "XLE",
+ "stratum_rule": "FB64 sector stratum XLE (Energy), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-06-28",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "RRC",
+   "cik": 315852,
+   "rank": 596,
+   "order_key": "099015d44febe9384cb9aed250543a426fd3fc9dc6c6dd547eb180e2bcc29526",
+   "sic": 1311,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.999999997267409,
+    "on": "2019-06-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 6.98,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "RRC",
+  "cik": 315852,
+  "rank": 596
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:47:02+00:00"
+}

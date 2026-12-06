@@ -1,0 +1,72 @@
+{
+ "case": "FB64-B-2020-06-30-XLP",
+ "stratum": "XLP",
+ "stratum_rule": "FB64 sector stratum XLP (Consumer Staples), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "SAFM",
+   "cik": 812128,
+   "rank": 838,
+   "order_key": "055ae2e6087eae7f6f92c36eb88a313f55d773868c7b5c5d47ff19cdf2222316",
+   "sic": 2015,
+   "annual_revenue_values_before_cutoff": 11,
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: the price source has no such symbol (often a delisted ticker)"
+  },
+  {
+   "symbol": "BYND",
+   "cik": 1655210,
+   "rank": 42,
+   "order_key": "11cf0d59f5d488030dbeda12bdd1c2d067db5840e03c0336b028ee2bed5b64b3",
+   "sic": 2000,
+   "annual_revenue_values_before_cutoff": 3,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 294,
+   "result": "skip: 294 bars, last 2020-06-30"
+  },
+  {
+   "symbol": "POST",
+   "cik": 1530950,
+   "rank": 820,
+   "order_key": "190ef388dfbc51d7f60796efa52e25c79339f3a75e19f505cd4e6a1313fce098",
+   "sic": 2040,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.5279999542312968,
+    "on": "2020-06-30",
+    "why": "ratio 1.5280 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.5280 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "KDP",
+   "cik": 1418135,
+   "rank": 419,
+   "order_key": "1a4b785284f309b4596be2bd01998c4d03d07d75d12254ab2107cc310d8ca323",
+   "sic": 2080,
+   "annual_revenue_values_before_cutoff": 13,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000134320328,
+    "on": "2020-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 28.4,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "KDP",
+  "cik": 1418135,
+  "rank": 419
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:52:57+00:00"
+}

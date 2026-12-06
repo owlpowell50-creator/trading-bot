@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2018-12-31-XLY",
+ "symbol_at_decision": "CZR",
+ "cik": 1590895,
+ "name_at_decision": "Eldorado Resorts, Inc.",
+ "sic": "7011",
+ "sic_description": "Hotels & Motels",
+ "sector_etf_for_context": "XLY",
+ "universe_rank": 666,
+ "dollar_volume_3m": 1215902807,
+ "former_names_until_decision": [
+  {
+   "name": "Eldorado Resorts, Inc.",
+   "from": "2014-09-19T04:00:00.000Z",
+   "to": "2020-07-17T04:00:00.000Z"
+  },
+  {
+   "name": "Eclair Holdings Co",
+   "from": "2013-11-04T05:00:00.000Z",
+   "to": "2014-09-19T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2018-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "34 merger-process filings before the cutoff (425, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2018-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

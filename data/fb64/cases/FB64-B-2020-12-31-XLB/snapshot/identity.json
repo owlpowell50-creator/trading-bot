@@ -1,0 +1,24 @@
+{
+ "case": "FB64-B-2020-12-31-XLB",
+ "symbol_at_decision": "NUE",
+ "cik": 73309,
+ "name_at_decision": "NUCOR CORP",
+ "sic": "3312",
+ "sic_description": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+ "sector_etf_for_context": "XLB",
+ "universe_rank": 503,
+ "dollar_volume_3m": 2303323798,
+ "former_names_until_decision": [],
+ "continuity": {
+  "at": "2020-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "2 merger-process filings before the cutoff (S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2020-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

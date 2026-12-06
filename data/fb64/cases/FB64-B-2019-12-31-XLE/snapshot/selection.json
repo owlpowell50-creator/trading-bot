@@ -1,0 +1,44 @@
+{
+ "case": "FB64-B-2019-12-31-XLE",
+ "stratum": "XLE",
+ "stratum_rule": "FB64 sector stratum XLE (Energy), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CRZO",
+   "cik": 1040593,
+   "rank": 716,
+   "order_key": "13384c3fd05304b6a6eda9fa62520219a6c8aef53998a50d70cf4e5fc607fd9b",
+   "sic": 1311,
+   "annual_revenue_values_before_cutoff": 3,
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: the price source has no such symbol (often a delisted ticker)"
+  },
+  {
+   "symbol": "SM",
+   "cik": 893538,
+   "rank": 850,
+   "order_key": "13a5d2d53830b265f62517b952ea4c5782fe421f52ca56204863d2ae11115a26",
+   "sic": 1311,
+   "annual_revenue_values_before_cutoff": 11,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1258,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000203631532,
+    "on": "2019-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 11.24,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SM",
+  "cik": 893538,
+  "rank": 850
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:50:27+00:00"
+}

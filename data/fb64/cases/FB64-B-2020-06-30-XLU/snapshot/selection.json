@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-06-30-XLU",
+ "stratum": "XLU",
+ "stratum_rule": "FB64 sector stratum XLU (Utilities), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "AEP",
+   "cik": 4904,
+   "rank": 240,
+   "order_key": "04590ce78ab2a518f0907d889d31d85073c6d31bcbe80f137301e2ee2720601f",
+   "sic": 4911,
+   "annual_revenue_values_before_cutoff": 13,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.000000007663882,
+    "on": "2020-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 79.64,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "AEP",
+  "cik": 4904,
+  "rank": 240
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:53:07+00:00"
+}

@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2020-12-31-XLC",
+ "symbol_at_decision": "FOXA",
+ "cik": 1754301,
+ "name_at_decision": "Fox Corp",
+ "sic": "4833",
+ "sic_description": "Television Broadcasting Stations",
+ "sector_etf_for_context": "XLC",
+ "universe_rank": 396,
+ "dollar_volume_3m": 3176220179,
+ "former_names_until_decision": [
+  {
+   "name": "NEW FOX, INC.",
+   "from": "2018-10-09T04:00:00.000Z",
+   "to": "2018-10-09T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2020-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "1 merger-process filings before the cutoff (S-4)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2020-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2021-06-30-XLE",
+ "stratum": "XLE",
+ "stratum_rule": "FB64 sector stratum XLE (Energy), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "VLO",
+   "cik": 1035002,
+   "rank": 220,
+   "order_key": "0197f777a312492e094f4be9b4adefb346424e80ce3c146af39bd701f0b9e251",
+   "sic": 2911,
+   "annual_revenue_values_before_cutoff": 5,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1635,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999765489928,
+    "on": "2021-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 78.08,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "VLO",
+  "cik": 1035002,
+  "rank": 220
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:55:26+00:00"
+}

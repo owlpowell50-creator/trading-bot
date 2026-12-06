@@ -1,0 +1,80 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-03-30T20:30:00+00:00",
+  "2019-06-28T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-143012",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000119312519143012/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-05-09T20:24:04.000Z",
+   "event_at": "2019-05-09",
+   "retrieved_at": "2026-12-06T13:48:40+00:00",
+   "entities": {
+    "cik": 1564708,
+    "ticker": "NWSA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "NEWS CORPORATION REPORTS THIRD QUARTER RESULTS FOR FISCAL 2019",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1564708/000119312519143012/d746252dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-143612",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000119312519143612/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2019-05-10T11:21:57.000Z",
+   "event_at": "2019-05-10",
+   "retrieved_at": "2026-12-06T13:48:40+00:00",
+   "entities": {
+    "cik": 1564708,
+    "ticker": "NWSA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Financial Information Related to New",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1564708/000119312519143612/d739957dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001564708-19-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470819000006/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2019-06-18T12:33:01.000Z",
+   "event_at": "2019-06-18",
+   "retrieved_at": "2026-12-06T13:48:40+00:00",
+   "entities": {
+    "cik": 1564708,
+    "ticker": "NWSA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "News Corp To Review Strategic Options for News America Marketing",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470819000006/ex99-1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 3 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

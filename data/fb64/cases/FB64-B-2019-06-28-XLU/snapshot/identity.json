@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-06-28-XLU",
+ "symbol_at_decision": "WTRG",
+ "cik": 78128,
+ "name_at_decision": "AQUA AMERICA INC",
+ "sic": "4941",
+ "sic_description": "Water Supply",
+ "sector_etf_for_context": "XLU",
+ "universe_rank": 556,
+ "dollar_volume_3m": 1631710047,
+ "former_names_until_decision": [
+  {
+   "name": "AQUA AMERICA INC",
+   "from": "2004-01-22T05:00:00.000Z",
+   "to": "2020-01-16T05:00:00.000Z"
+  },
+  {
+   "name": "PHILADELPHIA SUBURBAN CORP",
+   "from": "1994-05-18T04:00:00.000Z",
+   "to": "2004-01-16T05:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2019-06-28T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "12 merger-process filings before the cutoff (425, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2019-06-28 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

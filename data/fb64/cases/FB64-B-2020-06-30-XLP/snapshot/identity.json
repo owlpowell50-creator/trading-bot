@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2020-06-30-XLP",
+ "symbol_at_decision": "KDP",
+ "cik": 1418135,
+ "name_at_decision": "Keurig Dr Pepper Inc.",
+ "sic": "2080",
+ "sic_description": "Beverages",
+ "sector_etf_for_context": "XLP",
+ "universe_rank": 419,
+ "dollar_volume_3m": 2973451196,
+ "former_names_until_decision": [
+  {
+   "name": "Dr Pepper Snapple Group, Inc.",
+   "from": "2007-12-17T05:00:00.000Z",
+   "to": "2018-07-02T04:00:00.000Z"
+  },
+  {
+   "name": "CSAB Inc.",
+   "from": "2007-11-13T05:00:00.000Z",
+   "to": "2007-11-13T05:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2020-06-30T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "7 merger-process filings before the cutoff (DEFM14A, PREM14A, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2020-06-30 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

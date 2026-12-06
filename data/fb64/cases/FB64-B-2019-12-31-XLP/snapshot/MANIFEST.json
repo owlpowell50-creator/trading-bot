@@ -1,0 +1,73 @@
+{
+ "files": {
+  "corporate_actions_PEP.json": {
+   "sha256": "2eac7bb113b237e66a9535ab5c0d11cdde77683928c7b1fa333bb718c5c70c3f",
+   "bytes": 1189
+  },
+  "corporate_actions_SPY.json": {
+   "sha256": "63fca64e625522bd302d9fbf52c6a7dd747a307ff34199e881962ad7f24d9b0c",
+   "bytes": 1186
+  },
+  "corporate_actions_XLP.json": {
+   "sha256": "57f510b88f7510947f1796a81654a40f7831ad1d3f8b19176264927f4220a496",
+   "bytes": 1187
+  },
+  "crosscheck.json": {
+   "sha256": "c35b5308b6088e809cb89b21be477cbaa633bf4c2453efc4fd238a24be8fe791",
+   "bytes": 1710
+  },
+  "identity.json": {
+   "sha256": "1d1778c656778c7579a5aa1bb9f03db710e4ff503109da280164500f094560db",
+   "bytes": 732
+  },
+  "macro.json": {
+   "sha256": "ab28e85478afc61e272f615d3ece174893ecd64215d6c2729c165c6b89a047ce",
+   "bytes": 47439
+  },
+  "news_archive.json": {
+   "sha256": "0dadbbaba8577b1254e8b6de103f5ebf2a22dca0986211512a2fd63077660792",
+   "bytes": 2610
+  },
+  "prices_PEP.csv": {
+   "sha256": "d36a1648df3581c51278a67a001a940896c9ce2c142f525ecd85cd6edcf9af37",
+   "bytes": 101519
+  },
+  "prices_SPY.csv": {
+   "sha256": "13afe9fff15ced3a3cccaf94ced814e388c6fa78ffa453904334087ce26e21c7",
+   "bytes": 104856
+  },
+  "prices_XLP.csv": {
+   "sha256": "2c020c31e177a4a25c05f0153108bc3f157c4d0a352d457ef7906ece2a8559ee",
+   "bytes": 97638
+  },
+  "quant.json": {
+   "sha256": "800a9f7d39f688c1320e3627dd577a8dfca84daebcda5ae3177ef912bc3c5e1f",
+   "bytes": 5094
+  },
+  "sec_companyfacts.json.gz": {
+   "sha256": "dc38e7273ac61aa5284be3f047229b152b3ac5f6f590767ef0046ee0d46ac880",
+   "bytes": 138598
+  },
+  "sec_filings.json": {
+   "sha256": "e7d6cde3434cb3065e305c36c31e7d48253a10ccdb1f54325aa2fefae886d867",
+   "bytes": 767008
+  },
+  "second_source.json": {
+   "sha256": "c6162f07d8ed0f653caa67c8dc9cc6e90d8595420387d8404e2657184c70bdd4",
+   "bytes": 158
+  },
+  "selection.json": {
+   "sha256": "b591d05a44c651b2b98ab1d8680ac3c66bd9beb44794bffd24e8ba3ff988c8da",
+   "bytes": 965
+  },
+  "shares.json": {
+   "sha256": "0223a08cfd0ccad2e6d2f133d040959570ea303d18f6a2842caee5a60eb54aad",
+   "bytes": 708
+  }
+ },
+ "frozen": "2026-12-06T13:51:15+00:00",
+ "decision_day": "2019-12-31",
+ "cutoff": "2019-12-31T21:30:00+00:00",
+ "no_future_data": [],
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1"
+}

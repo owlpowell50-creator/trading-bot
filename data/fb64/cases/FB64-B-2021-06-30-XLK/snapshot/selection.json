@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2021-06-30-XLK",
+ "stratum": "XLK",
+ "stratum_rule": "FB64 sector stratum XLK (Information Technology), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "EPAM",
+   "cik": 1352010,
+   "rank": 385,
+   "order_key": "01702b01885676684509011d6936bd27b27c65a5eb8bf7d3c61abbbcb1fecb8b",
+   "sic": 7371,
+   "annual_revenue_values_before_cutoff": 11,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1635,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000167232699,
+    "on": "2021-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 510.96,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "EPAM",
+  "cik": 1352010,
+  "rank": 385
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:55:15+00:00"
+}

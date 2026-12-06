@@ -1,0 +1,122 @@
+{
+ "cio-630": {
+  "case": "FB63-CASE-1",
+  "made": "2026-12-06T13:48:49+00:00",
+  "rule": "The question (pre-registered): does the CIO's own two-line rule have historical support? Each month from Dec 2016 to\nAug 2025, in the FB40 universe (the 1,000 most traded US stocks, delisted ones included), hold equal weights in every\nstock whose\n  fundamental stance = SUPPORTIVE  (tools/fb46/cio.py fundamental_view on first-filed annual values, filed before the\n                                    month's last day minus one), and\n  trend stance       = SUPPORTIVE  (monthly version of tools/fb46/cio.py technical_view: close above its 10-month\n                                    average, 3-month average above the 10-month, 12-1 month momentum > 0),\nrebalanced monthly with 20 bp per unit of turnover, and compare it with the equal-weight universe. The last return month\nis September 2025, which ended at the decision date's close.",
+  "pass_rule": "PASS (pre-registered): mean monthly excess over the equal-weight universe > 0 with t >= 2.0 over the whole window AND\na positive mean excess in both halves (2017-2020 and 2021-2025). Anything else: no validated edge.",
+  "first_return_month": "2017-01",
+  "last_return_month": "2019-12",
+  "months": 36,
+  "excess_vs_equal_weight_universe": {
+   "full": {
+    "months": 36,
+    "mean_monthly": -0.0003159675591780804,
+    "annualised": -0.003791610710136965,
+    "sd_monthly": 0.015923278030229623,
+    "t": -0.11905873598824197
+   },
+   "halves": {
+    "2017-01..2020-12": {
+     "months": 36,
+     "mean_monthly": -0.0003159675591780804,
+     "annualised": -0.003791610710136965,
+     "sd_monthly": 0.015923278030229623,
+     "t": -0.11905873598824197
+    },
+    "2021-01..2019-12": {
+     "months": 0
+    }
+   }
+  },
+  "excess_vs_spy": {
+   "months": 36,
+   "mean_monthly": -0.002173978082493638,
+   "annualised": -0.026087736989923654,
+   "sd_monthly": 0.01199667499621162,
+   "t": -1.0872903116139176
+  },
+  "growth_per_year": {
+   "rule": 0.12003717795187785,
+   "ew": 0.12066679215862175,
+   "spy": 0.14910283194266172,
+   "fund_only": 0.12350422330045419,
+   "trend_only": 0.12216452601544403
+  },
+  "diagnostics_not_used_for_the_decision": {
+   "fundamental_only_excess_vs_ew": {
+    "months": 36,
+    "mean_monthly": 0.0001979836617028962,
+    "annualised": 0.0023758039404347545,
+    "sd_monthly": 0.005404547044414352,
+    "t": 0.21979676750988494
+   },
+   "trend_only_excess_vs_ew": {
+    "months": 36,
+    "mean_monthly": -0.00012832363330745564,
+    "annualised": -0.0015398835996894677,
+    "sd_monthly": 0.014296627010370459,
+    "t": -0.053854786816934855
+   }
+  },
+  "holdings": {
+   "min": 0,
+   "median": 191,
+   "max": 227,
+   "last": {
+    "month": "2019-11",
+    "universe": 1000,
+    "rule_holdings": 216,
+    "fundamental_supportive": 367,
+    "trend_supportive": 561
+   }
+  },
+  "validated_edge": false,
+  "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+  "limitations": [
+   "monthly trend proxy, not FB45's daily/weekly analysis (no daily bars for 1,000 stocks in the cache)",
+   "news is not part of the tested rule (no historical news classification exists)",
+   "the universe uses today's Alpaca symbol mapping; delisted stocks with no bar in a month earn 0",
+   "one rule, one test: no search over variants, so no multiple-testing haircut is needed beyond the t >= 2 bar"
+  ],
+  "sources": {
+   "sec_extract_generated": "2026-12-05",
+   "cache": "tools/factor_data.py (FB40-PROTOCOL-A1)"
+  },
+  "window": {
+   "first_formation": "2016-12",
+   "last_formation": "2019-11",
+   "halves": [
+    [
+     "2017-01",
+     "2020-12"
+    ],
+    [
+     "2021-01",
+     "2019-12"
+    ]
+   ]
+  }
+ },
+ "cio-631": {
+  "version": "cio-631",
+  "as_of": "2019-12-31",
+  "closed_trades": 1503,
+  "formation_months": 32,
+  "first_month": "2017-03",
+  "last_month": "2019-11",
+  "rule": "63.1's quant line at decision day d: the exact strategy's backtest trades of this version that were CLOSED before\n    d (chronologically valid). Each formation month's trades are averaged (excess return over SPY with the same\n    dates and notional); PASS (as 63.0's bar): mean > 0, t >= 2 over the months, and a positive mean in both halves\n    of the closed history, with at least 24 formation months. Anything else: no validated edge.",
+  "validated_edge": false,
+  "mean": -0.04226156778212245,
+  "t": -2.3170120498072957,
+  "halves": [
+   0.01874712490094265,
+   -0.10327026046518756
+  ],
+  "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+  "evidence": [
+   "1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+  ],
+  "backtest_trades_sha256": "cb7d41efb35e11b904dfc5ec807f03d88bbc48916b8f9dff70bc03e334ca1f64",
+  "backtest_summary_sha256": "4d91bd2069c0746571d8cc9a672cfc0eeb2282b43b038c6729ad1a4525c323f9"
+ }
+}

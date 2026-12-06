@@ -1,0 +1,44 @@
+{
+ "case": "FB64-B-2018-12-31-XLV",
+ "stratum": "XLV",
+ "stratum_rule": "FB64 sector stratum XLV (Health Care), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2018-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "ALXN",
+   "cik": 899866,
+   "rank": 256,
+   "order_key": "007be0eacc55b0f32cb9df15a4211ee66917eba889cf1bb7a879eb951e3044c7",
+   "sic": 2834,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: the price source has no such symbol (often a delisted ticker)"
+  },
+  {
+   "symbol": "HAE",
+   "cik": 313143,
+   "rank": 671,
+   "order_key": "009806bc5f7f72f827c52d06fd74c8cca18063d3c2bac4a67005aea70aa09973",
+   "sic": 3841,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1006,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999694976739,
+    "on": "2018-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 100.05,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "HAE",
+  "cik": 313143,
+  "rank": 671
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:45:10+00:00"
+}

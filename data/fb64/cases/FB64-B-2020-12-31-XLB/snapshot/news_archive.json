@@ -1,0 +1,110 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-10-02T21:30:00+00:00",
+  "2020-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001564590-20-047204",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000156459020047204/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2020-10-22T14:57:00.000Z",
+   "event_at": "2020-10-22",
+   "retrieved_at": "2026-12-06T13:54:36+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Nucor Reports Results for Third Quarter of 2020",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/73309/000156459020047204/nue-ex991_6.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-296596",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312520296596/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-11-18T13:41:32.000Z",
+   "event_at": "2020-11-18",
+   "retrieved_at": "2026-12-06T13:54:36+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Nucor Announces Commencement",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/73309/000119312520296596/d15469dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-309652",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312520309652/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-12-03T22:15:01.000Z",
+   "event_at": "2020-12-03",
+   "retrieved_at": "2026-12-06T13:54:36+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Nucor Announces Early Tender Results of Previously Announced Private Exchange Offers",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/73309/000119312520309652/d47315dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-311812",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312520311812/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2020-12-07T21:45:56.000Z",
+   "event_at": "2020-12-07",
+   "retrieved_at": "2026-12-06T13:54:36+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-320839",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312520320839/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2020-12-18T14:15:54.000Z",
+   "event_at": "2020-12-17",
+   "retrieved_at": "2026-12-06T13:54:36+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 5 filings (complete for company disclosures; 3 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

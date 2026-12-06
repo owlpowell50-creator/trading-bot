@@ -1,0 +1,78 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-11-03T21:55:45.000Z: https://www.sec.gov/Archives/edgar/data/92122/000009212221000092/so-20210930_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 1059803931.0,
+   "as_of": "2021-09-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SO",
+   "title": "Common Stock, par value $5 per share",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Series2016A5.25JuniorSubordinatedNotesDue2076Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SOJB",
+   "title": "Series 2016A 5.25% Junior Subordinated Notes due 2076",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Series2017B5.25JuniorSubordinatedNotesDue2077Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SOJC",
+   "title": "Series 2017B 5.25% Junior Subordinated Notes due 2077",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Series2020A4.95JuniorSubordinatedNotesDue2080Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SOJD",
+   "title": "Series 2020A 4.95% Junior Subordinated Notes due 2080",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Series2020C420JuniorSubordinatedNotesDue2060Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SOJE",
+   "title": "Series 2020C 4.20% Junior Subordinated Notes due 2060",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Series2021B1875FixedToFixedResetRateJuniorSubordinatedNotesDue2081Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SO 81",
+   "title": "Series 2021B 1.875% Fixed-to-Fixed Reset Rate Junior Subordinated Notes due 2081",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "TwoThousandNineteenSeriesACorporateUnitsMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "SOLN",
+   "title": "2019 Series A Corporate Units",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 1059803931,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-12-31",
+ "status": "RECONCILED",
+ "market_cap": 72681355528.53896,
+ "shares_used": 1059803931.0,
+ "as_of": "2021-09-30",
+ "why": "one class: 1,059,803,931 shares (cover page, as of 2021-09-30) x 68.58"
+}

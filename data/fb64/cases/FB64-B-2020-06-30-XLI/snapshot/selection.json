@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-06-30-XLI",
+ "stratum": "XLI",
+ "stratum_rule": "FB64 sector stratum XLI (Industrials), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "FLS",
+   "cik": 30625,
+   "rank": 801,
+   "order_key": "0011c91d792bd459e9d556f06e09a86a2ce70bbb186125585e2e1e463b51c4ee",
+   "sic": 3561,
+   "annual_revenue_values_before_cutoff": 13,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999839493806,
+    "on": "2020-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 28.52,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "FLS",
+  "cik": 30625,
+  "rank": 801
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:52:09+00:00"
+}

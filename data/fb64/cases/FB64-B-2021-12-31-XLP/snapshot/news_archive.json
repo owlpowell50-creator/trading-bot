@@ -1,0 +1,95 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2021-10-02T21:30:00+00:00",
+  "2021-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764180-21-000125",
+   "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418021000125/",
+   "title": "8-K: 2.02 results, 5.02 officer change, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2021-10-28T11:11:45.000Z",
+   "event_at": "2021-10-27",
+   "retrieved_at": "2026-12-06T13:56:57+00:00",
+   "entities": {
+    "cik": 764180,
+    "ticker": "MO"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "ALTRIA GROUP, INC. PRESS RELEASE DATED OCTOBER 28, 2021",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/764180/000076418021000125/exhibit991erq32021.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2021,
+    "month": "January",
+    "days": "26-27",
+    "statement_date": "2021-01-27"
+   },
+   {
+    "year": 2021,
+    "month": "March",
+    "days": "16-17",
+    "statement_date": "2021-03-17"
+   },
+   {
+    "year": 2021,
+    "month": "April",
+    "days": "27-28",
+    "statement_date": "2021-04-28"
+   },
+   {
+    "year": 2021,
+    "month": "June",
+    "days": "15-16",
+    "statement_date": "2021-06-16"
+   },
+   {
+    "year": 2021,
+    "month": "July",
+    "days": "27-28",
+    "statement_date": "2021-07-28"
+   },
+   {
+    "year": 2021,
+    "month": "September",
+    "days": "21-22",
+    "statement_date": "2021-09-22"
+   },
+   {
+    "year": 2021,
+    "month": "November",
+    "days": "2-3",
+    "statement_date": "2021-11-03"
+   },
+   {
+    "year": 2021,
+    "month": "December",
+    "days": "14-15",
+    "statement_date": "2021-12-15"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 1 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

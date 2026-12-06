@@ -1,0 +1,40 @@
+{
+ "case": "FB64-B-2020-06-30-XLY",
+ "symbol_at_decision": "AN",
+ "cik": 350698,
+ "name_at_decision": "AUTONATION, INC.",
+ "sic": "5500",
+ "sic_description": "Retail-Auto Dealers & Gasoline Stations",
+ "sector_etf_for_context": "XLY",
+ "universe_rank": 910,
+ "dollar_volume_3m": 841913642,
+ "former_names_until_decision": [
+  {
+   "name": "AUTONATION INC /FL",
+   "from": "1999-06-04T04:00:00.000Z",
+   "to": "2009-08-06T04:00:00.000Z"
+  },
+  {
+   "name": "REPUBLIC INDUSTRIES INC",
+   "from": "1995-12-22T05:00:00.000Z",
+   "to": "1999-02-16T05:00:00.000Z"
+  },
+  {
+   "name": "REPUBLIC WASTE INDUSTRIES INC",
+   "from": "1995-10-31T05:00:00.000Z",
+   "to": "1995-09-21T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2020-06-30T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "8 merger-process filings before the cutoff (S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2020-06-30 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

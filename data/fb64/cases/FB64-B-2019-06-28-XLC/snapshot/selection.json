@@ -1,0 +1,85 @@
+{
+ "case": "FB64-B-2019-06-28-XLC",
+ "stratum": "XLC",
+ "stratum_rule": "FB64 sector stratum XLC (Communication Services), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-06-28",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "FWONK",
+   "cik": 1560385,
+   "rank": 917,
+   "order_key": "00e554c88b906ff3a86e4ca907b6010f5397b82b3c53e1e67cf00c446758e446",
+   "sic": 4833,
+   "annual_revenue_values_before_cutoff": 9,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.0342890428066138,
+    "on": "2019-06-28",
+    "why": "ratio 1.0343 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.0343 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "LBTYK",
+   "cik": 1570585,
+   "rank": 571,
+   "order_key": "0a56bf5fc86c2f9a20aa02246cdd66f730c0617fc1e6f1a1209996a5b474ff3f",
+   "sic": 4841,
+   "annual_revenue_values_before_cutoff": 8,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.910000070718566,
+    "on": "2019-06-28",
+    "why": "ratio 1.9100 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.9100 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "T",
+   "cik": 732717,
+   "rank": 27,
+   "order_key": "15e5628d43a6c0f555cb096eab50e8b43b4016c0e0b60e6c6f27cbe3a1318d69",
+   "sic": 4813,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.3240000045216285,
+    "on": "2019-06-28",
+    "why": "ratio 1.3240 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.3240 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "NWSA",
+   "cik": 1564708,
+   "rank": 769,
+   "order_key": "292986b425cae322b23b4eac0b58baa02b681e1ce3c584a5b2635cf516b0a1e7",
+   "sic": 2711,
+   "annual_revenue_values_before_cutoff": 7,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000169667784,
+    "on": "2019-06-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 13.49,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "NWSA",
+  "cik": 1564708,
+  "rank": 769
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:48:40+00:00"
+}

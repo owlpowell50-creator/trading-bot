@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2018-12-31-XLE",
+ "symbol_at_decision": "HP",
+ "cik": 46765,
+ "name_at_decision": "Helmerich & Payne, Inc.",
+ "sic": "1381",
+ "sic_description": "Drilling Oil & Gas Wells",
+ "sector_etf_for_context": "XLE",
+ "universe_rank": 517,
+ "dollar_volume_3m": 1913497801,
+ "former_names_until_decision": [
+  {
+   "name": "HELMERICH & PAYNE INC",
+   "from": "1994-01-26T05:00:00.000Z",
+   "to": "2015-08-07T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2018-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "14 merger-process filings before the cutoff (425, S-4)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2018-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

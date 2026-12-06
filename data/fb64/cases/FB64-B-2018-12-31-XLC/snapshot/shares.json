@@ -1,0 +1,36 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2018-11-02T12:46:35.000Z: https://www.sec.gov/Archives/edgar/data/1051512/000105151218000058/tds-20180930.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "TDS",
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 7281091.0,
+   "as_of": "2018-09-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 105632416.0,
+   "as_of": "2018-09-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2018-12-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of TDS cannot be identified"
+}

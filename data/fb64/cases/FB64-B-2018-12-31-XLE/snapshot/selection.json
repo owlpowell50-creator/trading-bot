@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2018-12-31-XLE",
+ "stratum": "XLE",
+ "stratum_rule": "FB64 sector stratum XLE (Energy), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2018-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "HP",
+   "cik": 46765,
+   "rank": 517,
+   "order_key": "040b394e5a842644e73ebaae2ecb51f01cd72037931162f5a40cb0fe272d320b",
+   "sic": 1381,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1006,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000286460378,
+    "on": "2018-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 47.94,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "HP",
+  "cik": 46765,
+  "rank": 517
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:45:18+00:00"
+}

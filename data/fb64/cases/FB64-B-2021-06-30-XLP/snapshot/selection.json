@@ -1,0 +1,51 @@
+{
+ "case": "FB64-B-2021-06-30-XLP",
+ "stratum": "XLP",
+ "stratum_rule": "FB64 sector stratum XLP (Consumer Staples), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "BYND",
+   "cik": 1655210,
+   "rank": 131,
+   "order_key": "0118d27013d7274bcf83ea9cbd66353caa3b61bf1ef7ed6327e03ca26a05e97f",
+   "sic": 2000,
+   "annual_revenue_values_before_cutoff": 4,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 546,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 0.03333333195537994,
+    "on": "2021-06-30",
+    "why": "ratio 0.0333 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 0.0333 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "MKC",
+   "cik": 63754,
+   "rank": 475,
+   "order_key": "071005488d6f34e69323e0c3da908316885c6917bfbd0bb4e6d61c12462be7b1",
+   "sic": 2090,
+   "annual_revenue_values_before_cutoff": 13,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1635,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000034553416,
+    "on": "2021-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 88.32,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "MKC",
+  "cik": 63754,
+  "rank": 475
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:55:52+00:00"
+}

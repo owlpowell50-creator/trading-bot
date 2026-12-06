@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-12-31-XLI",
+ "stratum": "XLI",
+ "stratum_rule": "FB64 sector stratum XLI (Industrials), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "AAL",
+   "cik": 6201,
+   "rank": 38,
+   "order_key": "026a331d0dfdb41843b5d682a227670a6a209a95caec18f7163713a4a1cc3ba8",
+   "sic": 4512,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1511,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.999999970972501,
+    "on": "2020-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 15.77,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "AAL",
+  "cik": 6201,
+  "rank": 38
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:54:07+00:00"
+}

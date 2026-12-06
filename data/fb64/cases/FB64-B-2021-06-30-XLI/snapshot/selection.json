@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2021-06-30-XLI",
+ "stratum": "XLI",
+ "stratum_rule": "FB64 sector stratum XLI (Industrials), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "ALK",
+   "cik": 766421,
+   "rank": 560,
+   "order_key": "00ff94492840e2db73135e965f73c996079652e2327e2da716d07f687dc05878",
+   "sic": 4512,
+   "annual_revenue_values_before_cutoff": 13,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1635,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999772294648,
+    "on": "2021-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 60.31,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "ALK",
+  "cik": 766421,
+  "rank": 560
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:55:35+00:00"
+}

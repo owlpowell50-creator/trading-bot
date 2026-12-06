@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2019-12-31-XLU",
+ "symbol_at_decision": "NEE",
+ "cik": 753308,
+ "name_at_decision": "NEXTERA ENERGY INC",
+ "sic": "4911",
+ "sic_description": "Electric Services",
+ "sector_etf_for_context": "XLU",
+ "universe_rank": 63,
+ "dollar_volume_3m": 11280134133,
+ "former_names_until_decision": [
+  {
+   "name": "FPL GROUP INC",
+   "from": "1994-02-28T05:00:00.000Z",
+   "to": "2010-05-21T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2019-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "127 merger-process filings before the cutoff (425, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2019-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

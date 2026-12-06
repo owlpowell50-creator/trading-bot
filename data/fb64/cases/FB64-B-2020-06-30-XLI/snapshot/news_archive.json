@@ -1,0 +1,108 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-04-01T20:30:00+00:00",
+  "2020-06-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001157523-20-000471",
+   "url": "https://www.sec.gov/Archives/edgar/data/30625/000115752320000471/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2020-04-06T20:39:17.000Z",
+   "event_at": "2020-04-06",
+   "retrieved_at": "2026-12-06T13:52:09+00:00",
+   "entities": {
+    "cik": 30625,
+    "ticker": "FLS"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Flowserve Provides Coronavirus (COVID-19) Update",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/30625/000115752320000471/a52199770ex99_1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001157523-20-000705",
+   "url": "https://www.sec.gov/Archives/edgar/data/30625/000115752320000705/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2020-05-07T20:08:35.000Z",
+   "event_at": "2020-05-07",
+   "retrieved_at": "2026-12-06T13:52:09+00:00",
+   "entities": {
+    "cik": 30625,
+    "ticker": "FLS"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Flowserve Corporation Reports First Quarter 2020 Results and Updates COVID-19 Response",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/30625/000115752320000705/a52216920ex99_1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-142815",
+   "url": "https://www.sec.gov/Archives/edgar/data/30625/000119312520142815/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2020-05-14T20:20:50.000Z",
+   "event_at": "2020-05-11",
+   "retrieved_at": "2026-12-06T13:52:09+00:00",
+   "entities": {
+    "cik": 30625,
+    "ticker": "FLS"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-151586",
+   "url": "https://www.sec.gov/Archives/edgar/data/30625/000119312520151586/",
+   "title": "8-K: 5.03, 5.07 shareholder vote, 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-05-26T20:37:20.000Z",
+   "event_at": "2020-05-20",
+   "retrieved_at": "2026-12-06T13:52:09+00:00",
+   "entities": {
+    "cik": 30625,
+    "ticker": "FLS"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-163553",
+   "url": "https://www.sec.gov/Archives/edgar/data/30625/000119312520163553/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2020-06-08T20:46:20.000Z",
+   "event_at": "2020-06-02",
+   "retrieved_at": "2026-12-06T13:52:09+00:00",
+   "entities": {
+    "cik": 30625,
+    "ticker": "FLS"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 5 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

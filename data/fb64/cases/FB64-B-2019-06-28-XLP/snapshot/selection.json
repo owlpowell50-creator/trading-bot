@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2019-06-28-XLP",
+ "stratum": "XLP",
+ "stratum_rule": "FB64 sector stratum XLP (Consumer Staples), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-06-28",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "SAM",
+   "cik": 949870,
+   "rank": 647,
+   "order_key": "1484f79df793ffd59f6a6364fcc2d05d611a84ced9b97804fa2a8601a13b31fb",
+   "sic": 2082,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999741486003,
+    "on": "2019-06-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 377.76,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SAM",
+  "cik": 949870,
+  "rank": 647
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:47:35+00:00"
+}

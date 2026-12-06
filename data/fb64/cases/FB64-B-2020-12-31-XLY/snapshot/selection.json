@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-12-31-XLY",
+ "stratum": "XLY",
+ "stratum_rule": "FB64 sector stratum XLY (Consumer Discretionary), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "HLF",
+   "cik": 1180262,
+   "rank": 846,
+   "order_key": "03419abc7d2c1821ded630234630b5f8315de9106024997543ba0b0071785fca",
+   "sic": 5122,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1511,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000158780324,
+    "on": "2020-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 48.05,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "HLF",
+  "cik": 1180262,
+  "rank": 846
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:54:16+00:00"
+}

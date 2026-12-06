@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2021-12-31-XLU",
+ "stratum": "XLU",
+ "stratum_rule": "FB64 sector stratum XLU (Utilities), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "SO",
+   "cik": 92122,
+   "rank": 243,
+   "order_key": "03b45ff5a08e319b2af990be7cdb20e31eacdded13a8bb4cfc87deabc2e8ae01",
+   "sic": 4911,
+   "annual_revenue_values_before_cutoff": 14,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1763,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999733004573,
+    "on": "2021-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 68.58,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SO",
+  "cik": 92122,
+  "rank": 243
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:57:02+00:00"
+}

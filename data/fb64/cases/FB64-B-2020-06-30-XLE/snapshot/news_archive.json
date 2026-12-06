@@ -1,0 +1,110 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-04-01T20:30:00+00:00",
+  "2020-06-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-097387",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520097387/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-04-03T14:59:48.000Z",
+   "event_at": "2020-04-02",
+   "retrieved_at": "2026-12-06T13:52:01+00:00",
+   "entities": {
+    "cik": 1792580,
+    "ticker": "OVV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Ovintiv Restructures Crude Oil Derivatives to Provide Additional Downside Protection; Company Now Plans to Reduce Second",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520097387/d906224dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-128994",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520128994/",
+   "title": "8-K: 5.07 shareholder vote, 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-04-30T21:22:10.000Z",
+   "event_at": "2020-04-29",
+   "retrieved_at": "2026-12-06T13:52:01+00:00",
+   "entities": {
+    "cik": 1792580,
+    "ticker": "OVV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Ovintiv Announces Results of Annual Meeting",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520128994/d924044dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-137071",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520137071/",
+   "title": "8-K: 2.02 results, 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-05-08T13:07:40.000Z",
+   "event_at": "2020-05-07",
+   "retrieved_at": "2026-12-06T13:52:01+00:00",
+   "entities": {
+    "cik": 1792580,
+    "ticker": "OVV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Ovintiv Reports First Quarter Financial and Operating Results",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520137071/d928241dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-153945",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520153945/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2020-05-28T14:41:40.000Z",
+   "event_at": "2020-05-27",
+   "retrieved_at": "2026-12-06T13:52:01+00:00",
+   "entities": {
+    "cik": 1792580,
+    "ticker": "OVV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-172664",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312520172664/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2020-06-18T21:33:40.000Z",
+   "event_at": "2020-06-15",
+   "retrieved_at": "2026-12-06T13:52:01+00:00",
+   "entities": {
+    "cik": 1792580,
+    "ticker": "OVV"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 5 filings (complete for company disclosures; 3 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

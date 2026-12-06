@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2019-12-31-XLE",
+ "symbol_at_decision": "SM",
+ "cik": 893538,
+ "name_at_decision": "SM Energy Co",
+ "sic": "1311",
+ "sic_description": "Crude Petroleum & Natural Gas",
+ "sector_etf_for_context": "XLE",
+ "universe_rank": 850,
+ "dollar_volume_3m": 762142555,
+ "former_names_until_decision": [
+  {
+   "name": "ST MARY LAND & EXPLORATION CO",
+   "from": "1996-10-10T04:00:00.000Z",
+   "to": "2010-05-27T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2019-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "10 merger-process filings before the cutoff (S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2019-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

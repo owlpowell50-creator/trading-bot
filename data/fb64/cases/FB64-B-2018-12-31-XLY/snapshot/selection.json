@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2018-12-31-XLY",
+ "stratum": "XLY",
+ "stratum_rule": "FB64 sector stratum XLY (Consumer Discretionary), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2018-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CZR",
+   "cik": 1590895,
+   "rank": 666,
+   "order_key": "029bbb9c9d2191842c32917a5884b6da1ae0bef20a3fc849188d35f58454d699",
+   "sic": 7011,
+   "annual_revenue_values_before_cutoff": 6,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1006,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000252838268,
+    "on": "2018-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 36.21,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "CZR",
+  "cik": 1590895,
+  "rank": 666
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:45:36+00:00"
+}

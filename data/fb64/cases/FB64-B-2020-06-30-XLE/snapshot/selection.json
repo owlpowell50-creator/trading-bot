@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-06-30-XLE",
+ "stratum": "XLE",
+ "stratum_rule": "FB64 sector stratum XLE (Energy), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "OVV",
+   "cik": 1792580,
+   "rank": 584,
+   "order_key": "07837f62a2fbc6b2854dc2f55d60aa35a70bc27a6b8a51be8b0756749394cb8c",
+   "sic": 1311,
+   "annual_revenue_values_before_cutoff": 3,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999800277635,
+    "on": "2020-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 9.55,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "OVV",
+  "cik": 1792580,
+  "rank": 584
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:52:01+00:00"
+}

@@ -1,0 +1,78 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-03-30T20:30:00+00:00",
+  "2019-06-28T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-117163",
+   "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312519117163/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-04-24T20:24:55.000Z",
+   "event_at": "2019-04-24",
+   "retrieved_at": "2026-12-06T13:47:35+00:00",
+   "entities": {
+    "cik": 949870,
+    "ticker": "SAM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Investor Relations Contact:",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/949870/000119312519117163/d738665dex99.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-143046",
+   "url": "https://www.sec.gov/Archives/edgar/data/949870/000119312519143046/",
+   "title": "8-K: 1.01 material agreement, 8.01 other events",
+   "published_at": "2019-05-09T20:35:59.000Z",
+   "event_at": "2019-05-08",
+   "retrieved_at": "2026-12-06T13:47:35+00:00",
+   "entities": {
+    "cik": 949870,
+    "ticker": "SAM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "The Boston Beer Company and Dogfish Head Brewery to Merge, Creating the Most",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/949870/000119312519143046/d689622dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001564590-19-019828",
+   "url": "https://www.sec.gov/Archives/edgar/data/949870/000156459019019828/",
+   "title": "8-K: 5.07 shareholder vote, 8.01 other events",
+   "published_at": "2019-05-20T20:04:43.000Z",
+   "event_at": "2019-05-20",
+   "retrieved_at": "2026-12-06T13:47:35+00:00",
+   "entities": {
+    "cik": 949870,
+    "ticker": "SAM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

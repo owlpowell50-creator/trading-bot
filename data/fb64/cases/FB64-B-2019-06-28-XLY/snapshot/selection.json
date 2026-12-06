@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2019-06-28-XLY",
+ "stratum": "XLY",
+ "stratum_rule": "FB64 sector stratum XLY (Consumer Discretionary), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-06-28",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "GAP",
+   "cik": 39911,
+   "rank": 381,
+   "order_key": "00c3b50e972187b71938f924704859e950091f19a5f8fbf42da79fee0f033d79",
+   "sic": 5651,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1130,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000382106584,
+    "on": "2019-06-28",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 17.97,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "GAP",
+  "cik": 39911,
+  "rank": 381
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:47:14+00:00"
+}

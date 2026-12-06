@@ -1,0 +1,51 @@
+{
+ "case": "FB64-B-2021-12-31-XLC",
+ "stratum": "XLC",
+ "stratum_rule": "FB64 sector stratum XLC (Communication Services), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "LBTYK",
+   "cik": 1570585,
+   "rank": 789,
+   "order_key": "015c118b34625f8205088c4b86735774aef74fa5765e73367061470a68c551ee",
+   "sic": 4841,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1763,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.910000012969156,
+    "on": "2021-12-31",
+    "why": "ratio 1.9100 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.9100 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "NWSA",
+   "cik": 1564708,
+   "rank": 668,
+   "order_key": "02e9c9d18db5683cd535da3ddfbeec3b429adbc49edb1a11698d8cd743f56c92",
+   "sic": 2711,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1763,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.000000023938038,
+    "on": "2021-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 22.31,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "NWSA",
+  "cik": 1564708,
+  "rank": 668
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:57:17+00:00"
+}

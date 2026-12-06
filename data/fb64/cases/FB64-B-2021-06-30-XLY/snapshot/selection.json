@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2021-06-30-XLY",
+ "stratum": "XLY",
+ "stratum_rule": "FB64 sector stratum XLY (Consumer Discretionary), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2021-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "GME",
+   "cik": 1326380,
+   "rank": 19,
+   "order_key": "016240d8ed22e23d8be44643c2e7b575b148247c50d65cf90c342b77007827c6",
+   "sic": 5734,
+   "annual_revenue_values_before_cutoff": 14,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1635,
+   "later_split_check": {
+    "factor": 4.0,
+    "raw_ratio": 4.0000000114009815,
+    "on": "2021-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 214.14,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "GME",
+  "cik": 1326380,
+  "rank": 19
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:55:41+00:00"
+}

@@ -1,0 +1,76 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-10-02T21:30:00+00:00",
+  "2019-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-266472",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312519266472/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2019-10-11T15:03:43.000Z",
+   "event_at": "2019-10-08",
+   "retrieved_at": "2026-12-06T13:51:00+00:00",
+   "entities": {
+    "cik": 89800,
+    "ticker": "SHW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-271239",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312519271239/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-10-22T11:55:10.000Z",
+   "event_at": "2019-10-22",
+   "retrieved_at": "2026-12-06T13:51:00+00:00",
+   "entities": {
+    "cik": 89800,
+    "ticker": "SHW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Company        &#149;        101 West Prospect Avenue        &#149;         Cleveland,",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/89800/000119312519271239/d821815dex99.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-292920",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312519292920/",
+   "title": "8-K: 7.01 Regulation FD",
+   "published_at": "2019-11-15T14:08:39.000Z",
+   "event_at": "2019-11-11",
+   "retrieved_at": "2026-12-06T13:51:00+00:00",
+   "entities": {
+    "cik": 89800,
+    "ticker": "SHW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

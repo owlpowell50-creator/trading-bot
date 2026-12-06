@@ -1,0 +1,44 @@
+{
+ "case": "FB64-B-2019-12-31-XLK",
+ "stratum": "XLK",
+ "stratum_rule": "FB64 sector stratum XLK (Information Technology), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "RP",
+   "cik": 1286225,
+   "rank": 839,
+   "order_key": "005fa3a85ca8b92c6b3fd24bed67314c8f7b1e7a85819aa8c59f3355d1a64ef9",
+   "sic": 7372,
+   "annual_revenue_values_before_cutoff": 10,
+   "entity_type": "OPERATING COMPANY",
+   "result": "skip: the price source has no such symbol (often a delisted ticker)"
+  },
+  {
+   "symbol": "SABR",
+   "cik": 1597033,
+   "rank": 800,
+   "order_key": "0066e291b211572b6c717c289f75387b1cc35b95dea88308f0d28f5327d6eb06",
+   "sic": 7370,
+   "annual_revenue_values_before_cutoff": 7,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1258,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999762006415,
+    "on": "2019-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 22.44,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SABR",
+  "cik": 1597033,
+  "rank": 800
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:49:12+00:00"
+}

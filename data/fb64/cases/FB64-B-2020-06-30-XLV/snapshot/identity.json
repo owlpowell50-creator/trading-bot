@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2020-06-30-XLV",
+ "symbol_at_decision": "GILD",
+ "cik": 882095,
+ "name_at_decision": "GILEAD SCIENCES INC",
+ "sic": "2836",
+ "sic_description": "Biological Products, (No Diagnostic Substances)",
+ "sector_etf_for_context": "XLV",
+ "universe_rank": 22,
+ "dollar_volume_3m": 32052411638,
+ "former_names_until_decision": [
+  {
+   "name": "GILEAD SCIENCES INC",
+   "from": "1994-02-14T05:00:00.000Z",
+   "to": "2022-02-17T05:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2020-06-30T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "2 merger-process filings before the cutoff (DEFM14A, S-4)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2020-06-30 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

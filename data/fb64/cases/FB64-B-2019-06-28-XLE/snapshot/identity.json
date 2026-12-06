@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2019-06-28-XLE",
+ "symbol_at_decision": "RRC",
+ "cik": 315852,
+ "name_at_decision": "RANGE RESOURCES CORP",
+ "sic": "1311",
+ "sic_description": "Crude Petroleum & Natural Gas",
+ "sector_etf_for_context": "XLE",
+ "universe_rank": 596,
+ "dollar_volume_3m": 1433787778,
+ "former_names_until_decision": [
+  {
+   "name": "LOMAK PETROLEUM INC",
+   "from": "1994-03-28T00:00:00.000Z",
+   "to": "1998-07-16T00:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2019-06-28T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "35 merger-process filings before the cutoff (425, DEFM14A, PREM14A, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2019-06-28 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

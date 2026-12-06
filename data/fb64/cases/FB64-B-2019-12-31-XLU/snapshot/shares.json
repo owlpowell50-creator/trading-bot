@@ -1,0 +1,38 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2019-10-23T19:02:01.000Z: https://www.sec.gov/Archives/edgar/data/753308/000075330819000207/nee10q3q2019_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 488775903.0,
+   "as_of": "2019-09-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "NEE",
+   "title": "Common Stock, $0.01 Par Value",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "CorporateUnitsMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "NEE.PRO",
+   "title": "4.872% Corporate Units",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 488775903,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2019-12-31",
+ "status": "RECONCILED",
+ "market_cap": 118361974460.43082,
+ "shares_used": 488775903.0,
+ "as_of": "2019-09-30",
+ "why": "one class: 488,775,903 shares (cover page, as of 2019-09-30) x 242.16"
+}

@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2018-12-31-XLK",
+ "stratum": "XLK",
+ "stratum_rule": "FB64 sector stratum XLK (Information Technology), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2018-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "GDDY",
+   "cik": 1609711,
+   "rank": 404,
+   "order_key": "038b28855862e2ea3fe5cd11ac622205da6603adba69b40c2b0c3cda963e79e7",
+   "sic": 7373,
+   "annual_revenue_values_before_cutoff": 5,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 946,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999581441342,
+    "on": "2018-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 65.62,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "GDDY",
+  "cik": 1609711,
+  "rank": 404
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:44:42+00:00"
+}

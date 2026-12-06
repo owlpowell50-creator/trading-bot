@@ -1,0 +1,36 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-11-06T15:20:04.000Z: https://www.sec.gov/Archives/edgar/data/47111/000004711120000053/hsy-20200927_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "HSY",
+   "title": "Common Stock, one dollar par value",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 60613777.0,
+   "as_of": "2020-10-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": 147529729.0,
+   "as_of": "2020-10-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-12-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of HSY cannot be identified"
+}

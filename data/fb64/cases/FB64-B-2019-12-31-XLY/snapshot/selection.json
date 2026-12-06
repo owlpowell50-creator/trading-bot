@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2019-12-31-XLY",
+ "stratum": "XLY",
+ "stratum_rule": "FB64 sector stratum XLY (Consumer Discretionary), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2019-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "SHW",
+   "cik": 89800,
+   "rank": 148,
+   "order_key": "000b199072ae9efb6d7c10640dd59b0be4232806e851621b72a15c355cfff5b4",
+   "sic": 5200,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1258,
+   "later_split_check": {
+    "factor": 3.0,
+    "raw_ratio": 2.9999999560702517,
+    "on": "2019-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 583.54,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "SHW",
+  "cik": 89800,
+  "rank": 148
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:51:00+00:00"
+}

@@ -1,0 +1,93 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2018-10-02T21:30:00+00:00",
+  "2018-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001418135-18-000029",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813518000029/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2018-11-06T22:56:30.000Z",
+   "event_at": "2018-11-06",
+   "retrieved_at": "2026-12-06T13:45:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001418135-18-000032",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813518000032/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2018-11-07T21:36:35.000Z",
+   "event_at": "2018-11-07",
+   "retrieved_at": "2026-12-06T13:45:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "ex991-keurigdrpepperreport.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813518000032/ex991-keurigdrpepperreport.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-18-070827",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465918070827/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2018-11-30T21:10:08.000Z",
+   "event_at": "2018-11-30",
+   "retrieved_at": "2026-12-06T13:45:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-18-071104",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465918071104/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2018-12-03T22:10:27.000Z",
+   "event_at": "2018-12-03",
+   "retrieved_at": "2026-12-06T13:45:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "T: 972-673-6769/ steve.alexander@dpsg.com",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465918071104/a18-41026_1ex99d1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 4 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

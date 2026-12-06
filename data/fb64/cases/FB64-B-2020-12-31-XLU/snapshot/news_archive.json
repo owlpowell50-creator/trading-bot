@@ -1,0 +1,108 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-10-02T21:30:00+00:00",
+  "2020-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-271136",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520271136/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2020-10-16T20:30:59.000Z",
+   "event_at": "2020-10-09",
+   "retrieved_at": "2026-12-06T13:54:29+00:00",
+   "entities": {
+    "cik": 1692819,
+    "ticker": "VST"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-285108",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520285108/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2020-11-04T11:31:33.000Z",
+   "event_at": "2020-11-04",
+   "retrieved_at": "2026-12-06T13:54:29+00:00",
+   "entities": {
+    "cik": 1692819,
+    "ticker": "VST"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Vistra Reports Third Quarter 2020 Results Above Expectations and Reaffirms 2020 and 2021 Guidance",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520285108/d39314dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-294828",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520294828/",
+   "title": "8-K: 7.01 Regulation FD",
+   "published_at": "2020-11-16T21:31:04.000Z",
+   "event_at": "2020-11-13",
+   "retrieved_at": "2026-12-06T13:54:29+00:00",
+   "entities": {
+    "cik": 1692819,
+    "ticker": "VST"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-312231",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520312231/",
+   "title": "8-K: 5.02 officer change, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2020-12-08T12:00:56.000Z",
+   "event_at": "2020-12-04",
+   "retrieved_at": "2026-12-06T13:54:29+00:00",
+   "entities": {
+    "cik": 1692819,
+    "ticker": "VST"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "FOR IMMEDIATE PUBLICATION",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520312231/d945673dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-327778",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000119312520327778/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2020-12-28T22:17:04.000Z",
+   "event_at": "2020-12-21",
+   "retrieved_at": "2026-12-06T13:54:29+00:00",
+   "entities": {
+    "cik": 1692819,
+    "ticker": "VST"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 5 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

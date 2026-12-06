@@ -1,0 +1,91 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-03-30T20:30:00+00:00",
+  "2019-06-28T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-097920",
+   "url": "https://www.sec.gov/Archives/edgar/data/1384905/000119312519097920/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2019-04-04T20:24:02.000Z",
+   "event_at": "2019-04-01",
+   "retrieved_at": "2026-12-06T13:46:32+00:00",
+   "entities": {
+    "cik": 1384905,
+    "ticker": "RNG"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-099396",
+   "url": "https://www.sec.gov/Archives/edgar/data/1384905/000119312519099396/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2019-04-05T21:05:32.000Z",
+   "event_at": "2019-04-01",
+   "retrieved_at": "2026-12-06T13:46:32+00:00",
+   "entities": {
+    "cik": 1384905,
+    "ticker": "RNG"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-19-138309",
+   "url": "https://www.sec.gov/Archives/edgar/data/1384905/000119312519138309/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2019-05-06T20:22:02.000Z",
+   "event_at": "2019-05-06",
+   "retrieved_at": "2026-12-06T13:46:32+00:00",
+   "entities": {
+    "cik": 1384905,
+    "ticker": "RNG"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "RingCentral Announces First Quarter 2019 Results",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1384905/000119312519138309/d743697dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001384905-19-000008",
+   "url": "https://www.sec.gov/Archives/edgar/data/1384905/000138490519000008/",
+   "title": "8-K: 5.07 shareholder vote",
+   "published_at": "2019-05-13T20:54:58.000Z",
+   "event_at": "2019-05-10",
+   "retrieved_at": "2026-12-06T13:46:32+00:00",
+   "entities": {
+    "cik": 1384905,
+    "ticker": "RNG"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 4 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

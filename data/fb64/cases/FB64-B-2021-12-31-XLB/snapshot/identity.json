@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2021-12-31-XLB",
+ "symbol_at_decision": "MOS",
+ "cik": 1285785,
+ "name_at_decision": "MOSAIC CO",
+ "sic": "2870",
+ "sic_description": "Agricultural Chemicals",
+ "sector_etf_for_context": "XLB",
+ "universe_rank": 356,
+ "dollar_volume_3m": 4470927504,
+ "former_names_until_decision": [
+  {
+   "name": "GLOBAL NUTRITION SOLUTIONS INC",
+   "from": "2004-04-08T04:00:00.000Z",
+   "to": "2004-06-18T04:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2021-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "11 merger-process filings before the cutoff (425, DEFM14A, PREM14A, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2021-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

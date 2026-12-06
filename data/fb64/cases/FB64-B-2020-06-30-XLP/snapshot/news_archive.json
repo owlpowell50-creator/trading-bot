@@ -1,0 +1,127 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-04-01T20:30:00+00:00",
+  "2020-06-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-20-045968",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465920045968/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-04-13T20:37:44.000Z",
+   "event_at": "2020-04-07",
+   "retrieved_at": "2026-12-06T13:52:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Pepper Announces Closing of its Successful Senior Notes Offering",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465920045968/tm2015044d3_ex99-1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-20-046908",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465920046908/",
+   "title": "8-K: 1.01 material agreement, 1.02, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2020-04-15T20:17:37.000Z",
+   "event_at": "2020-04-14",
+   "retrieved_at": "2026-12-06T13:52:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001418135-20-000010",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813520000010/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2020-04-27T20:16:18.000Z",
+   "event_at": "2020-04-27",
+   "retrieved_at": "2026-12-06T13:52:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "ex991-keurigdrpepperre.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813520000010/ex991-keurigdrpepperre.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001418135-20-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813520000016/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-04-29T20:17:08.000Z",
+   "event_at": "2020-04-29",
+   "retrieved_at": "2026-12-06T13:52:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "exhibit991keurigdrpepp.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813520000016/exhibit991keurigdrpepp.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-20-065409",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465920065409/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-05-22T20:38:13.000Z",
+   "event_at": "2020-05-20",
+   "retrieved_at": "2026-12-06T13:52:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Keurig Dr Pepper Announces Closing",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1418135/000110465920065409/tm2018466d8_ex99-1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001418135-20-000020",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813520000020/",
+   "title": "8-K: 5.07 shareholder vote",
+   "published_at": "2020-06-25T20:40:40.000Z",
+   "event_at": "2020-06-24",
+   "retrieved_at": "2026-12-06T13:52:57+00:00",
+   "entities": {
+    "cik": 1418135,
+    "ticker": "KDP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 6 filings (complete for company disclosures; 4 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

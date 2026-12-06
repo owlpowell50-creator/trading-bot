@@ -1,0 +1,61 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-10-02T21:30:00+00:00",
+  "2020-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-284433",
+   "url": "https://www.sec.gov/Archives/edgar/data/1754301/000119312520284433/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2020-11-03T13:08:04.000Z",
+   "event_at": "2020-11-03",
+   "retrieved_at": "2026-12-06T13:55:06+00:00",
+   "entities": {
+    "cik": 1754301,
+    "ticker": "FOXA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "EARNINGS RELEASE FOR THE QUARTER ENDED SEPTEMBER 30, 2020",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1754301/000119312520284433/d53983dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-20-291648",
+   "url": "https://www.sec.gov/Archives/edgar/data/1754301/000119312520291648/",
+   "title": "8-K: 5.07 shareholder vote",
+   "published_at": "2020-11-12T21:06:04.000Z",
+   "event_at": "2020-11-12",
+   "retrieved_at": "2026-12-06T13:55:06+00:00",
+   "entities": {
+    "cik": 1754301,
+    "ticker": "FOXA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

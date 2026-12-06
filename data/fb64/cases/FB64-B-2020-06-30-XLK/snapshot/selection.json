@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-06-30-XLK",
+ "stratum": "XLK",
+ "stratum_rule": "FB64 sector stratum XLK (Information Technology), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "AYI",
+   "cik": 1144215,
+   "rank": 756,
+   "order_key": "01059f86f9fa456a153b3f434d554cb300b32168888429be2242e607b88e1e03",
+   "sic": 3640,
+   "annual_revenue_values_before_cutoff": 11,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000223128318,
+    "on": "2020-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 95.74,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "AYI",
+  "cik": 1144215,
+  "rank": 756
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:51:45+00:00"
+}

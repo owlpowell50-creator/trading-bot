@@ -1,0 +1,68 @@
+{
+ "case": "FB64-B-2020-12-31-XLC",
+ "stratum": "XLC",
+ "stratum_rule": "FB64 sector stratum XLC (Communication Services), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-12-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CMCSA",
+   "cik": 1166691,
+   "rank": 47,
+   "order_key": "1581c051bac9a65ae4b5b1a7c71e7c103c71e12f549d70e67fe9d83b4b4aa24b",
+   "sic": 4841,
+   "annual_revenue_values_before_cutoff": 13,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1511,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.066999994795632,
+    "on": "2020-12-31",
+    "why": "ratio 1.0670 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.0670 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "ZD",
+   "cik": 1084048,
+   "rank": 807,
+   "order_key": "1888278ee4a442997e24176ac8591ede7efadc610fa8d1a1ecdabff8e58a74b8",
+   "sic": 4822,
+   "annual_revenue_values_before_cutoff": 12,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1511,
+   "later_split_check": {
+    "factor": null,
+    "raw_ratio": 1.1500000476007386,
+    "on": "2020-12-31",
+    "why": "ratio 1.1500 matches no split ratio: data disagree"
+   },
+   "result": "skip: price sources disagree (ratio 1.1500 matches no split ratio: data disagree)"
+  },
+  {
+   "symbol": "FOXA",
+   "cik": 1754301,
+   "rank": 396,
+   "order_key": "31ad1fa2d981fa37d140bb5e37878e69854250f82b94e1bc940bbb0d3cfadee0",
+   "sic": 4833,
+   "annual_revenue_values_before_cutoff": 4,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 458,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999711801726,
+    "on": "2020-12-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 29.12,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "FOXA",
+  "cik": 1754301,
+  "rank": 396
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:55:06+00:00"
+}

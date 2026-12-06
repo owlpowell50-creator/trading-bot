@@ -1,0 +1,134 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2018-10-02T21:30:00+00:00",
+  "2018-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000072",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000072/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2018-10-10T20:13:49.000Z",
+   "event_at": "2018-10-10",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000074",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000074/",
+   "title": "8-K: 7.01 Regulation FD, 8.01 other events, 9.01 exhibits",
+   "published_at": "2018-10-25T20:08:46.000Z",
+   "event_at": "2018-10-25",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000076",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000076/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2018-10-30T20:28:49.000Z",
+   "event_at": "2018-10-30",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000080",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000080/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2018-11-21T00:18:24.000Z",
+   "event_at": "2018-11-20",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000082",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000082/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2018-11-27T21:31:51.000Z",
+   "event_at": "2018-11-27",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000084",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000084/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2018-12-06T13:57:30.000Z",
+   "event_at": "2018-12-06",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001039684-18-000086",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968418000086/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2018-12-20T21:09:31.000Z",
+   "event_at": "2018-12-20",
+   "retrieved_at": "2026-12-06T13:46:03+00:00",
+   "entities": {
+    "cik": 1039684,
+    "ticker": "OKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 7 filings (complete for company disclosures; 0 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

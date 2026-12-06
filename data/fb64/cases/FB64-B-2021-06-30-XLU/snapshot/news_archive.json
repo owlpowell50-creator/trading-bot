@@ -1,0 +1,163 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2021-04-01T20:30:00+00:00",
+  "2021-06-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000024/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2021-04-01T20:39:31.000Z",
+   "event_at": "2021-03-30",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000030",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000030/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2021-05-05T12:30:31.000Z",
+   "event_at": "2021-05-05",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "a8-kpnw03312021exhibit991.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000030/a8-kpnw03312021exhibit991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000033",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000033/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2021-05-06T23:53:11.000Z",
+   "event_at": "2021-05-03",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000035",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000035/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2021-05-12T20:50:02.000Z",
+   "event_at": "2021-05-12",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000038",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000038/",
+   "title": "8-K: 5.02 officer change, 5.07 shareholder vote, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2021-05-21T00:06:45.000Z",
+   "event_at": "2021-05-19",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "PROPOSAL 3 &#8211; APPROVAL OF THE PINNACLE WEST CAPITAL CORPORATION",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000038/exhibit9912021ltip.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000040",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000040/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2021-05-25T21:24:10.000Z",
+   "event_at": "2021-05-25",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000764622-21-000042",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462221000042/",
+   "title": "8-K: 1.01 material agreement, 1.02, 2.03 new debt",
+   "published_at": "2021-05-28T20:30:24.000Z",
+   "event_at": "2021-05-28",
+   "retrieved_at": "2026-12-06T13:55:57+00:00",
+   "entities": {
+    "cik": 764622,
+    "ticker": "PNW"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [
+   {
+    "year": 2021,
+    "month": "January",
+    "days": "26-27",
+    "statement_date": "2021-01-27"
+   },
+   {
+    "year": 2021,
+    "month": "March",
+    "days": "16-17",
+    "statement_date": "2021-03-17"
+   },
+   {
+    "year": 2021,
+    "month": "April",
+    "days": "27-28",
+    "statement_date": "2021-04-28"
+   },
+   {
+    "year": 2021,
+    "month": "June",
+    "days": "15-16",
+    "statement_date": "2021-06-16"
+   }
+  ],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 7 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: available",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

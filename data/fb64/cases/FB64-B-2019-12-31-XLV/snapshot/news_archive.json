@@ -1,0 +1,78 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2019-10-02T21:30:00+00:00",
+  "2019-12-31T21:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001438133-19-000016",
+   "url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813319000016/",
+   "title": "8-K: 2.02 results",
+   "published_at": "2019-11-04T21:10:01.000Z",
+   "event_at": "2019-11-04",
+   "retrieved_at": "2026-12-06T13:49:46+00:00",
+   "entities": {
+    "cik": 1438133,
+    "ticker": "TNDM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "exhibit991-pressreleas.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813319000016/exhibit991-pressreleas.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001438133-19-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813319000024/",
+   "title": "8-K: 1.01 material agreement",
+   "published_at": "2019-11-19T21:23:55.000Z",
+   "event_at": "2019-11-14",
+   "retrieved_at": "2026-12-06T13:49:46+00:00",
+   "entities": {
+    "cik": 1438133,
+    "ticker": "TNDM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001438133-19-000030",
+   "url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813319000030/",
+   "title": "8-K: 8.01 other events",
+   "published_at": "2019-12-13T22:13:07.000Z",
+   "event_at": "2019-12-13",
+   "retrieved_at": "2026-12-06T13:49:46+00:00",
+   "entities": {
+    "cik": 1438133,
+    "ticker": "TNDM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "exhibit991-pressreleas.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1438133/000143813319000030/exhibit991-pressreleas.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

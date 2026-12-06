@@ -1,0 +1,30 @@
+{
+ "case": "FB64-B-2021-12-31-XLI",
+ "symbol_at_decision": "IR",
+ "cik": 1699150,
+ "name_at_decision": "Ingersoll Rand Inc.",
+ "sic": "3560",
+ "sic_description": "General Industrial Machinery & Equipment",
+ "sector_etf_for_context": "XLI",
+ "universe_rank": 502,
+ "dollar_volume_3m": 2675388337,
+ "former_names_until_decision": [
+  {
+   "name": "GARDNER DENVER HOLDINGS, INC.",
+   "from": "2017-02-28T00:00:00.000Z",
+   "to": "2020-02-26T00:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2021-12-31T21:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "34 merger-process filings before the cutoff (425, S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2021-12-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

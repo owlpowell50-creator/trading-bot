@@ -1,0 +1,34 @@
+{
+ "case": "FB64-B-2020-06-30-XLC",
+ "stratum": "XLC",
+ "stratum_rule": "FB64 sector stratum XLC (Communication Services), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2020-06-30",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CCOI",
+   "cik": 1158324,
+   "rank": 950,
+   "order_key": "106739eba5f08db1ba64e09321c499719aff300bb57de1973f3d91cf2006fc80",
+   "sic": 4899,
+   "annual_revenue_values_before_cutoff": 11,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 1383,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999921102436,
+    "on": "2020-06-30",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 77.36,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "CCOI",
+  "cik": 1158324,
+  "rank": 950
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:53:33+00:00"
+}

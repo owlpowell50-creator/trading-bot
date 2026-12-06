@@ -1,0 +1,40 @@
+{
+ "case": "FB64-B-2019-06-28-XLB",
+ "symbol_at_decision": "NEM",
+ "cik": 1164727,
+ "name_at_decision": "NEWMONT GOLDCORP CORP /DE/",
+ "sic": "1040",
+ "sic_description": "Gold and Silver Ores",
+ "sector_etf_for_context": "XLB",
+ "universe_rank": 83,
+ "dollar_volume_3m": 9533032780,
+ "former_names_until_decision": [
+  {
+   "name": "NEWMONT GOLDCORP CORP /DE/",
+   "from": "2019-04-22T04:00:00.000Z",
+   "to": "2020-01-03T05:00:00.000Z"
+  },
+  {
+   "name": "NEWMONT MINING CORP /DE/",
+   "from": "2002-03-12T05:00:00.000Z",
+   "to": "2019-04-16T04:00:00.000Z"
+  },
+  {
+   "name": "DELTA HOLDCO CORP",
+   "from": "2002-02-15T05:00:00.000Z",
+   "to": "2002-02-05T05:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2019-06-28T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "24 merger-process filings before the cutoff (425, DEFM14A, PREM14A, S-4)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2019-06-28 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

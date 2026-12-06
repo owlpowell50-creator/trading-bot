@@ -1,0 +1,63 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2020-04-01T20:30:00+00:00",
+  "2020-06-30T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001144215-20-000047",
+   "url": "https://www.sec.gov/Archives/edgar/data/1144215/000114421520000047/",
+   "title": "8-K: 2.02 results, 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-04-02T13:16:35.000Z",
+   "event_at": "2020-03-27",
+   "retrieved_at": "2026-12-06T13:51:45+00:00",
+   "entities": {
+    "cik": 1144215,
+    "ticker": "AYI"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "ayi-20200402x8xkex991.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1144215/000114421520000047/ayi-20200402x8xkex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001144215-20-000084",
+   "url": "https://www.sec.gov/Archives/edgar/data/1144215/000114421520000084/",
+   "title": "8-K: 2.02 results, 5.02 officer change, 8.01 other events, 9.01 exhibits",
+   "published_at": "2020-06-30T13:24:49.000Z",
+   "event_at": "2020-06-25",
+   "retrieved_at": "2026-12-06T13:51:45+00:00",
+   "entities": {
+    "cik": 1144215,
+    "ticker": "AYI"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Laura O&#8217;Shaughnessy to the Board of Directors",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1144215/000114421520000084/ayi-20200630x8kex992.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}
