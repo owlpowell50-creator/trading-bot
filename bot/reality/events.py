@@ -11,10 +11,10 @@ Statuses (never mixed):
   scheduled   on a recurring official schedule whose occurrence is not yet published with a time
 
 Expectations: a surprise is computed only against an expectation that has a SOURCE, a SOURCE TYPE and a TIMESTAMP
-before the event. Types: 'consensus' (analyst estimates, only from the connected provider: Benzinga through the Alpaca
-news API, see bot/reality/consensus.py; any other source is refused), 'company guidance' (the issuer's own outlook,
+before the event. Types: 'consensus' (analyst estimates, only from the connected feed: the Alpaca news API, whose items
+are Fiscal.ai's (Benzinga's form is parsed too), see bot/reality/consensus.py; any other source is refused), 'company guidance' (the issuer's own outlook,
 from its filing, with the filing's acceptance time), 'model baseline' (a stated naive model on point-in-time data,
-labelled as such). One exception to 'before the event', for consensus only: a publisher's results headline that QUOTES
+labelled as such). One exception to 'before the event', for consensus only: a publisher's item that QUOTES
 the pre-release estimate after the release is accepted to measure the surprise, flagged as not visible before the
 event (never usable for a decision taken before it). A positive
 surprise is never read as a positive return: the market reaction is measured separately, or reported as missing.
@@ -32,7 +32,8 @@ from ..data import ROOT
 
 STATUSES = ("historical", "confirmed", "tentative", "scheduled")
 SOURCE_TYPES = ("consensus", "company guidance", "model baseline")
-CONSENSUS_PROVIDERS: tuple = ("Benzinga (Alpaca news API)",)   # the owner's existing Alpaca data subscription (FB43's feed)
+CONSENSUS_PROVIDERS: tuple = ("Alpaca news API (Fiscal.ai / Benzinga items)", "Fiscal.ai (Alpaca news API)")   # the owner's
+# existing Alpaca data subscription (FB43's feed): estimates as its items state them, see bot/reality/consensus.py
 OUT = ROOT / "state" / "reality"
 
 

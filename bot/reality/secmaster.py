@@ -294,7 +294,7 @@ def actions_from_alpaca(payload: dict, sec_of_symbol) -> tuple[list[dict], list[
         out.append({"type": "reverse_split" if rev else "forward_split", "security_id": sid(it["symbol"], it["ex_date"]),
                     "symbol": it["symbol"], "ex_date": it["ex_date"], "record_date": it.get("record_date"),
                     "payable_date": it.get("payable_date"), "ratio": float(it["new_rate"]) / float(it["old_rate"]),
-                    "source": src, "source_id": it["id"]})
+                    "old_cusip": it.get("old_cusip"), "new_cusip": it.get("new_cusip"), "source": src, "source_id": it["id"]})
     for it in acts.get("cash_dividends", []):
         out.append({"type": "cash_dividend", "security_id": sid(it["symbol"], it["ex_date"]), "symbol": it["symbol"],
                     "ex_date": it["ex_date"], "record_date": it.get("record_date"), "payable_date": it.get("payable_date"),
@@ -344,7 +344,20 @@ def actions_from_alpaca(payload: dict, sec_of_symbol) -> tuple[list[dict], list[
         d = it.get("process_date")
         out.append({"type": "redemption", "security_id": sid(it["symbol"], d), "symbol": it["symbol"], "rate": float(it.get("rate") or 0),
                     "effective_date": d, "source": src, "source_id": it["id"]})
-    return [a for a in out if a["security_id"]], probs
+    # Alpaca can report one conversion twice: a stock merger into a NEW CUSIP and, on the same date, a split of the old
+    # CUSIP into that new one (Sirius XM, 10 Sept 2024: merger x0.1 and reverse split 10:1). Applied twice, 100 shares
+    # would become 1 instead of 10. The split is dropped and the reason kept.
+    conv = {(a.get("old_cusip"), a.get("effective_date")) for a in out
+            if a["type"] in ("stock_merger", "stock_and_cash_merger", "share_class_change", "reorganization") and a.get("old_cusip")}
+    kept = []
+    for a in out:
+        if a["type"] in ("forward_split", "reverse_split") and a.get("old_cusip") and a.get("new_cusip") \
+                and a["old_cusip"] != a["new_cusip"] and (a["old_cusip"], a["ex_date"]) in conv:
+            probs.append(f"duplicate: {a['type']} of {a['symbol']} on {a['ex_date']} (CUSIP {a['old_cusip']} -> {a['new_cusip']}) is the "
+                         "same conversion as the stock merger of that CUSIP on that date; counted once, as the merger")
+            continue
+        kept.append(a)
+    return [a for a in kept if a["security_id"]], probs
 
 
 def same_issuer(cusip_a: str | None, cusip_b: str | None) -> bool:
@@ -547,6 +560,8 @@ def validate_history(ca_payload: dict, issuers_payload: dict | None, pit_payload
 REORG_VALIDATION = {   # the real events checked (symbols and windows only; the terms come from Alpaca's records)
     "Liberty Sirius XM split-off and combination with Sirius XM Holdings (Sept 2024)": (["LSXMA", "LSXMB", "LSXMK", "SIRI"], "2024-08-15", "2024-10-15"),
     "Constellation Brands Class B reclassified into Class A (Nov 2022)": (["STZ", "STZ.B"], "2022-10-15", "2022-12-15"),
+    "Discovery's three classes into Warner Bros. Discovery (Apr 2022)": (["DISCA", "DISCB", "DISCK", "WBD"], "2022-03-20", "2022-05-15"),
+    "Lions Gate separation into Lionsgate Studios and Starz (May 2025)": (["LGF.A", "LGF.B", "LION", "STRZ"], "2025-04-15", "2025-06-15"),
 }
 
 
@@ -577,7 +592,10 @@ def validate_reorganizations(ca_payload: dict) -> dict:
         old = [s for s in hits if s["listings"][0]["from"] is None]       # on the effective date the converting (old) one
         return (old or hits or [{}])[0].get("security_id")
 
-    actions, probs = actions_from_alpaca({"corporate_actions": {k: acts.get(k, []) for k in ("stock_mergers", "stock_and_cash_mergers")}}, sec_of)
+    actions, probs = actions_from_alpaca({"corporate_actions": {k: acts.get(k, []) for k in
+                                                                ("stock_mergers", "stock_and_cash_mergers", "forward_splits", "reverse_splits")}}, sec_of)
+    dup = [p for p in probs if p.startswith("duplicate:")]
+    actions = [a for a in actions if a["type"] not in ("forward_split", "reverse_split")]
     groups = mark_groups(actions)
     for a in actions:
         new = [it for it in recs if it["id"] == a["source_id"]][0]
@@ -633,8 +651,67 @@ def validate_reorganizations(ca_payload: dict) -> dict:
         ck(f"{a['symbol']} on {before} resolves, on {d} it does not (converted, kept in the history)",
            [bool(m.resolve(a["symbol"], before)), m.resolve(a["symbol"], d) is None, m.securities[a["security_id"]]["status"]],
            [True, True, "converted"])
-    return {"checks": checks, "passed": sum(c["ok"] for c in checks), "total": len(checks), "groups": [
+    for it in acts.get("reverse_splits", []) + acts.get("forward_splits", []):
+        if it.get("old_cusip") and it.get("new_cusip") and it["old_cusip"] != it["new_cusip"] and any(
+                r.get("acquiree_cusip") == it["old_cusip"] and (r.get("effective_date") or r.get("process_date")) == it["ex_date"] for r in recs):
+            ck(f"Alpaca also reports {it['symbol']}'s conversion on {it['ex_date']} as a split ({it['old_rate']}:{it['new_rate']}, CUSIP "
+               f"{it['old_cusip']} -> {it['new_cusip']}): recognised as the same event and counted once",
+               any(it["symbol"] in p and it["ex_date"] in p for p in dup), True)
+    return {"checks": checks, "passed": sum(c["ok"] for c in checks), "total": len(checks), "duplicates_dropped": dup, "groups": [
         {k: g[k] for k in ("effective_date", "new_symbol", "old_symbols", "ticker_reused")} for g in groups],
         "share_class_changes": [{"symbol": a["symbol"], "new_symbol": a["new_symbol"], "effective_date": a["effective_date"],
                                  "ratio": a["ratio"], "cash_per_share": a.get("cash_per_share")} for a in actions if a["type"] == "share_class_change"],
         "records": len(recs), "problems": probs}
+
+
+def scan_conversions(payload: dict) -> dict:
+    """Every stock merger, stock-and-cash merger, unit split and CUSIP-changing split Alpaca reported in a window
+    (all symbols), through the master and the ledger on a 100-share holding at 100: share-class changes found by the
+    CUSIP issuer number, grouped reorganizations, duplicate reports, and the ledger's invariants on each."""
+    from . import ledger as L
+    acts = payload.get("actions") or payload.get("corporate_actions") or {}
+    parsed, probs = actions_from_alpaca({"corporate_actions": acts}, lambda s, d: f"SYM:{s}")
+    groups = mark_groups(parsed)
+    m = Master()
+    fails, scc, groups_ok, refused, singles = [], [], 0, 0, 0
+    for a in parsed:
+        if a["type"] not in ("stock_merger", "stock_and_cash_merger", "share_class_change", "reorganization") or a.get("group"):
+            continue
+        tx = m.ledger_transaction(a, a["symbol"])
+        base = [{"type": "DEPOSIT", "at": "2000-01-03T15:00:00Z", "amount": 1e6, "source_id": "dep"},
+                {"type": "FILL", "at": "2000-01-04T15:00:00Z", "symbol": a["symbol"], "side": "buy", "qty": 100, "price": 100.0, "source_id": "f"}]
+        b = L.Book().apply_all(base + [tx, dict(tx)])
+        legs = a.get("legs") or [{"new_symbol": a["new_symbol"], "ratio": a["ratio"], "cost_fraction": 1.0}]
+        if len(legs) > 1 and any(l.get("cost_fraction") is None for l in legs):
+            refused += 1
+            if a["symbol"] not in b.positions() or not any("cost-allocation" in e for e in b.errors):
+                fails.append({"event": a["source_id"], "why": "multi-leg conversion without cost fractions was not refused"})
+            continue
+        singles += 1
+        if a["type"] == "share_class_change":
+            scc.append({"symbol": a["symbol"], "new_symbol": a["new_symbol"], "date": a.get("effective_date"), "ratio": a["ratio"],
+                        "cash_per_share": a.get("cash_per_share"), "old_cusip": a.get("old_cusip"), "new_cusip": a.get("new_cusip")})
+        if legs[0]["new_symbol"] != a["symbol"]:
+            p = b.positions().get(legs[0]["new_symbol"], {})
+            want_q = 100 * float(legs[0]["ratio"])
+            want_c = max(0.0, 10_000 - 100 * float(a.get("cash_per_share") or 0))
+            if abs(p.get("qty", 0) - want_q) > 1e-6 or abs(p.get("qty", 0) * p.get("avg", 0) - want_c) > 0.01:
+                fails.append({"event": a["source_id"], "why": f"{a['symbol']} -> {legs[0]['new_symbol']}: {p} vs {want_q:g} shares, cost {want_c:,.2f}"})
+        if len([e for e in b.errors if "applied twice" in e]) != 1:
+            fails.append({"event": a["source_id"], "why": "fed twice was not applied exactly once"})
+    for g in groups:
+        tx = m.group_transaction(g, g["old_symbols"])
+        txs = [{"type": "DEPOSIT", "at": "2000-01-03T15:00:00Z", "amount": 1e7, "source_id": "dep"}]
+        txs += [{"type": "FILL", "at": "2000-01-04T15:00:00Z", "symbol": s, "side": "buy", "qty": 100, "price": 100.0, "source_id": f"f{i}"}
+                for i, s in enumerate(g["old_symbols"])]
+        b = L.Book().apply_all(txs + [tx])
+        want = sum(100 * float(a["ratio"]) for a in g["actions"] if a.get("ratio"))
+        got = b.positions().get(g["new_symbol"], {}).get("qty", 0)
+        if abs(got - want) > 1e-6:
+            fails.append({"event": f"group {g['effective_date']} {g['new_symbol']}", "why": f"{got:g} shares, expected {want:g}"})
+        else:
+            groups_ok += 1
+    return {"records": {k: len(v) for k, v in acts.items()}, "conversions_checked": singles, "share_class_changes": scc,
+            "groups": [{k: g[k] for k in ("effective_date", "new_symbol", "old_symbols", "ticker_reused")} for g in groups],
+            "groups_ok": groups_ok, "multi_leg_refused": refused, "duplicates_dropped": [p for p in probs if p.startswith("duplicate:")],
+            "failures": fails}

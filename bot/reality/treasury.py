@@ -8,8 +8,9 @@ connect unless that grant (or a later one) is valid, so the approval is enforced
 Reads (GitHub only; the sandbox cannot reach the site):
   announced  /announced?format=json&days=N   auctions Treasury has announced: auction date, competitive close (ET),
                                               offering amount, CUSIP, term
-  search     /search?format=json&dateFieldName=auctionDate&startDate=MM/DD/YYYY&endDate=MM/DD/YYYY&pagesize&pagenum
-             the auction history with results (high yield or discount rate, bid-to-cover, bidder classes)
+  auctioned  /auctioned?format=json&type=T&days=N   held auctions of each type with results (high yield or discount
+             rate, bid-to-cover, bidder classes); at most 250 per type, newest first (bills: about the last 25 weeks)
+  (the /search endpoint answered HTTP 500 to a dated query on 6 Dec 2026, so it is not used)
 
 Statuses (as in bot/reality/events.py):
   confirmed   announced by Treasury for this date; the time is the competitive close from the announcement
@@ -156,8 +157,31 @@ def result(rec: dict) -> dict | None:
             "offering_amount": num(rec.get("offeringAmount"))}
 
 
+# The service's live field names (seen 6 Dec 2026) differ from its documentation's list; both are read.
+LIVE_NAMES = {"auctionDate": "competitiveAuctionCloseDate", "closingTimeCompetitive": "competitiveAuctionCloseTime",
+              "closingTimeNoncompetitive": "noncompetitiveAuctionCloseTime", "tips": "inflationProtected",
+              "cashManagementBillCMB": "cashManagementBill", "indirectBidderAccepted": "indirectBiddersCompetitiveParAwarded",
+              "directBidderAccepted": "directBiddersCompetitiveParAwarded", "primaryDealerAccepted": "primaryDealersCompetitiveParAwarded",
+              "competitiveAccepted": "subtotalCompetitiveParAwardedInsideOfOfferingAmount", "totalAccepted": "grandTotalParAwarded",
+              "totalTendered": "grandTotalParRecognized", "allocationPercentage": "allottedAtHighYieldPercentage",
+              "pdfFilenameCompetitiveResults": "treasuryAuctionResultsPressReleaseFileName",
+              "pdfFilenameAnnouncement": "treasuryOfferingAnnouncementPressReleaseFileName"}
+
+
+def normalize(rec: dict) -> dict:
+    """One record in the documented names, whichever names the service used."""
+    r = dict(rec)
+    for doc, live in LIVE_NAMES.items():
+        if r.get(doc) in (None, "") and r.get(live) not in (None, ""):
+            r[doc] = r[live]
+    if r.get("highDiscountRate") in (None, "") and (r.get("securityType") or "").title() == "Bill" and r.get("highRate") not in (None, ""):
+        r["highDiscountRate"] = r["highRate"]               # bills: the high rate is the discount rate
+    return r
+
+
 def slim(rec: dict) -> dict:
-    return {k: rec.get(k) for k in KEEP if rec.get(k) not in (None, "")}
+    r = normalize(rec)
+    return {k: r.get(k) for k in KEEP if r.get(k) not in (None, "")}
 
 
 # ---------------------------------------------------------------------------------------------------- the reads (GitHub)
@@ -176,29 +200,37 @@ def _get(path: str, params: dict, http=None, grant_path=None) -> list[dict]:
     return d if isinstance(d, list) else (d.get("securityList") or d.get("securities") or [])
 
 
+TYPES = ("Bill", "Note", "Bond", "CMB", "TIPS", "FRN")
+
+
 def fetch(days_back: int = 400, http=None, grant_path=None, today: date | None = None) -> dict:
-    """Announced auctions plus the auction history of the last `days_back` days (paged search)."""
+    """Announced auctions plus every type's auctions of the last `days_back` days (each type at most 250, newest first)."""
     today = today or datetime.now(timezone.utc).date()
-    ann = _get("announced", {"format": "json", "days": 14}, http, grant_path)
-    hist, page = [], 1
-    start = (today - timedelta(days=days_back)).strftime("%m/%d/%Y")
-    end = (today + timedelta(days=21)).strftime("%m/%d/%Y")
-    while page <= 20:
-        rows = _get("search", {"format": "json", "dateFieldName": "auctionDate", "startDate": start, "endDate": end,
-                               "pagesize": 250, "pagenum": page}, http, grant_path)
+    try:
+        ann = _get("announced", {"format": "json", "days": 14}, http, grant_path)
+    except RuntimeError:
+        ann = _get("announced", {"format": "json"}, http, grant_path)
+    hist, errors, truncated = [], [], []
+    for typ in TYPES:
+        try:
+            rows = _get("auctioned", {"format": "json", "type": typ, "days": days_back}, http, grant_path)
+        except RuntimeError as e:
+            errors.append(f"auctioned {typ}: {e}")
+            continue
         hist += rows
-        if len(rows) < 250:
-            break
-        page += 1
+        if len(rows) >= 250:
+            truncated.append(typ)
+    if errors and not hist:
+        raise RuntimeError("; ".join(errors))
     by = {}
-    for r in hist + ann:                                  # the announcement wins only where history has no row
+    for r in [normalize(x) for x in hist + ann]:         # the announcement wins only where history has no row
         k = auction_id(r)
         if k not in by or (has_result(r) and not has_result(by[k])):
             by[k] = r
     recs = sorted((slim(r) for r in by.values()), key=lambda r: (r.get("auctionDate") or "", r.get("cusip") or ""))
     return {"fetched_at": now(), "source": f"TreasuryDirect securities web service ({BASE}), public domain",
-            "approval": (approved(grant_path) or {}).get("id"), "window": [start, end], "announced": len(ann),
-            "history_rows": len(hist), "auctions": recs}
+            "approval": (approved(grant_path) or {}).get("id"), "days_back": days_back, "announced": len(ann),
+            "history_rows": len(hist), "truncated_at_250": truncated, "errors": errors, "auctions": recs}
 
 
 # ---------------------------------------------------------------------------------------------------- analysis
@@ -292,7 +324,9 @@ def calendar_events(d: dict | None = None, now_at: str | None = None, bots: dict
                       ("; result published" if held else ("" if status == "confirmed" else "; result not in the data yet")),
              "result_known_from": (at + timedelta(minutes=RESULT_DELAY_MIN)).isoformat(),
              "links": {"instruments": inst, "bots": b, "notes": ["00 - Daily Market Intelligence"]},
-             "url": f"https://{HOST}/auctions/upcoming/" if status == "confirmed" else f"https://{HOST}/auctions/auction-query/"}
+             "url": (f"https://{HOST}/instit/annceresult/press/preanre/{r['auctionDate'][:4]}/{r['pdfFilenameCompetitiveResults']}"
+                     if held and r.get("pdfFilenameCompetitiveResults") else
+                     f"https://{HOST}/auctions/upcoming/" if status == "confirmed" else f"https://{HOST}/auctions/auction-query/")}
         if held:
             e["result"] = result(r)
             a = assess_auction(recs, r, reactions.get(auction_id(r)))

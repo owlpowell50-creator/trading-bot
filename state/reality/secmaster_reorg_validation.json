@@ -1,0 +1,1146 @@
+{
+ "checks": [
+  {
+   "check": "SIRI on 2024-09-09 is the old security 82968B103",
+   "ok": true,
+   "got": "82968B103",
+   "expected": "82968B103"
+  },
+  {
+   "check": "SIRI on 2024-09-10 is the new security 829933100",
+   "ok": true,
+   "got": "829933100",
+   "expected": "829933100"
+  },
+  {
+   "check": "the old SIRI security is in the universe on 2024-09-09 and converted on 2024-09-10",
+   "ok": true,
+   "got": [
+    true,
+    "converted"
+   ],
+   "expected": [
+    true,
+    "converted"
+   ]
+  },
+  {
+   "check": "2024-09-10 reorganization into SIRI: 100 shares of each of LSXMA, LSXMB, LSXMK, SIRI become 261.25 SIRI in one grouped conversion",
+   "ok": true,
+   "got": 261.25,
+   "expected": 261.25
+  },
+  {
+   "check": "... cost carried over (4 x 10,000 less cash 0.00)",
+   "ok": true,
+   "got": 40000.0,
+   "expected": 40000.0
+  },
+  {
+   "check": "... fed twice, applied once (the second is reported as an error, not applied)",
+   "ok": true,
+   "got": [
+    1,
+    [
+     "SIRI"
+    ]
+   ],
+   "expected": [
+    1,
+    [
+     "SIRI"
+    ]
+   ]
+  },
+  {
+   "check": "LION on 2025-05-06 is the old security 53626M104",
+   "ok": true,
+   "got": "53626M104",
+   "expected": "53626M104"
+  },
+  {
+   "check": "LION on 2025-05-07 is the new security 53626N102",
+   "ok": true,
+   "got": "53626N102",
+   "expected": "53626N102"
+  },
+  {
+   "check": "the old LION security is in the universe on 2025-05-06 and converted on 2025-05-07",
+   "ok": true,
+   "got": [
+    true,
+    "converted"
+   ],
+   "expected": [
+    true,
+    "converted"
+   ]
+  },
+  {
+   "check": "2025-05-07 reorganization into LION: 100 shares of each of LGF.A, LGF.B, LION become 310.963 LION in one grouped conversion",
+   "ok": true,
+   "got": 310.9632,
+   "expected": 310.9632
+  },
+  {
+   "check": "... cost carried over (3 x 10,000 less cash 0.00)",
+   "ok": true,
+   "got": 30000.0,
+   "expected": 30000.0
+  },
+  {
+   "check": "... fed twice, applied once (the second is reported as an error, not applied)",
+   "ok": true,
+   "got": [
+    1,
+    [
+     "LION"
+    ]
+   ],
+   "expected": [
+    1,
+    [
+     "LION"
+    ]
+   ]
+  },
+  {
+   "check": "Alpaca also reports SIRI's conversion on 2024-09-10 as a split (10:1, CUSIP 82968B103 -> 829933100): recognised as the same event and counted once",
+   "ok": true,
+   "got": true,
+   "expected": true
+  }
+ ],
+ "passed": 13,
+ "total": 13,
+ "duplicates_dropped": [
+  "duplicate: reverse_split of SIRI on 2024-09-10 (CUSIP 82968B103 -> 829933100) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger"
+ ],
+ "groups": [
+  {
+   "effective_date": "2024-09-10",
+   "new_symbol": "SIRI",
+   "old_symbols": [
+    "LSXMA",
+    "LSXMB",
+    "LSXMK",
+    "SIRI"
+   ],
+   "ticker_reused": true
+  },
+  {
+   "effective_date": "2025-05-07",
+   "new_symbol": "LION",
+   "old_symbols": [
+    "LGF.A",
+    "LGF.B",
+    "LION"
+   ],
+   "ticker_reused": true
+  }
+ ],
+ "share_class_changes": [],
+ "records": 7,
+ "problems": [
+  "duplicate: reverse_split of SIRI on 2024-09-10 (CUSIP 82968B103 -> 829933100) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger"
+ ],
+ "built": "2026-12-06T12:50:46Z",
+ "windows": {
+  "Liberty Sirius XM split-off and combination with Sirius XM Holdings (Sept 2024)": {
+   "symbols": [
+    "LSXMA",
+    "LSXMB",
+    "LSXMK",
+    "SIRI"
+   ],
+   "start": "2024-08-15",
+   "end": "2024-10-15",
+   "kinds": {
+    "cash_dividends": 1,
+    "reverse_splits": 1,
+    "stock_mergers": 4
+   },
+   "errors": []
+  },
+  "Constellation Brands Class B reclassified into Class A (Nov 2022)": {
+   "symbols": [
+    "STZ",
+    "STZ.B"
+   ],
+   "start": "2022-10-15",
+   "end": "2022-12-15",
+   "kinds": {
+    "cash_dividends": 2
+   },
+   "errors": []
+  },
+  "Discovery's three classes into Warner Bros. Discovery (Apr 2022)": {
+   "symbols": [
+    "DISCA",
+    "DISCB",
+    "DISCK",
+    "WBD"
+   ],
+   "start": "2022-03-20",
+   "end": "2022-05-15",
+   "kinds": {
+    "name_changes": 1
+   },
+   "errors": []
+  },
+  "Lions Gate separation into Lionsgate Studios and Starz (May 2025)": {
+   "symbols": [
+    "LGF.A",
+    "LGF.B",
+    "LION",
+    "STRZ"
+   ],
+   "start": "2025-04-15",
+   "end": "2025-06-15",
+   "kinds": {
+    "stock_mergers": 3
+   },
+   "errors": []
+  }
+ },
+ "scan": {
+  "records": {
+   "forward_splits": 440,
+   "reverse_splits": 3367,
+   "stock_and_cash_mergers": 204,
+   "stock_mergers": 1369,
+   "unit_splits": 321
+  },
+  "conversions_checked": 1227,
+  "share_class_changes": [
+   {
+    "symbol": "23248B208",
+    "new_symbol": "CXAI",
+    "date": "2023-09-19",
+    "ratio": 1.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "23248B208",
+    "new_cusip": "23248B109"
+   },
+   {
+    "symbol": "APE",
+    "new_symbol": "AMC",
+    "date": "2023-08-25",
+    "ratio": 0.1,
+    "cash_per_share": 0.0,
+    "old_cusip": "00165C203",
+    "new_cusip": "00165C302"
+   },
+   {
+    "symbol": "AUSAX",
+    "new_symbol": "ACRNX",
+    "date": "2023-04-21",
+    "ratio": 1.05301,
+    "cash_per_share": 0.0,
+    "old_cusip": "197199805",
+    "new_cusip": "197199409"
+   },
+   {
+    "symbol": "BAFTX",
+    "new_symbol": "BAISX",
+    "date": "2023-06-23",
+    "ratio": 1.00361,
+    "cash_per_share": 0.0,
+    "old_cusip": "115233538",
+    "new_cusip": "115233389"
+   },
+   {
+    "symbol": "BFSAX",
+    "new_symbol": "BFSIX",
+    "date": "2023-11-03",
+    "ratio": 1.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "92046L643",
+    "new_cusip": "92046L346"
+   },
+   {
+    "symbol": "BIATX",
+    "new_symbol": "BASBX",
+    "date": "2023-06-23",
+    "ratio": 1.00281,
+    "cash_per_share": 0.0,
+    "old_cusip": "115233520",
+    "new_cusip": "115233447"
+   },
+   {
+    "symbol": "CAPBX",
+    "new_symbol": "CAPAX",
+    "date": "2023-02-03",
+    "ratio": 1.00251,
+    "cash_per_share": 0.0,
+    "old_cusip": "31420C860",
+    "new_cusip": "31420C878"
+   },
+   {
+    "symbol": "CBSTX",
+    "new_symbol": "CBSAX",
+    "date": "2023-12-08",
+    "ratio": 0.99219,
+    "cash_per_share": 0.0,
+    "old_cusip": "19765P257",
+    "new_cusip": "19765P299"
+   },
+   {
+    "symbol": "CGBCX",
+    "new_symbol": "CUGAX",
+    "date": "2023-02-27",
+    "ratio": 0.96886,
+    "cash_per_share": 0.0,
+    "old_cusip": "003021748",
+    "new_cusip": "003021755"
+   },
+   {
+    "symbol": "CHNA",
+    "new_symbol": "CNCR",
+    "date": "2023-10-24",
+    "ratio": 1.38485475,
+    "cash_per_share": 0.0,
+    "old_cusip": "26922A370",
+    "new_cusip": "26922A826"
+   },
+   {
+    "symbol": "CMNCX",
+    "new_symbol": "CMNWX",
+    "date": "2023-05-19",
+    "ratio": 0.57597,
+    "cash_per_share": 0.0,
+    "old_cusip": "74254V323",
+    "new_cusip": "74254V349"
+   },
+   {
+    "symbol": "CNMCX",
+    "new_symbol": "CMPIX",
+    "date": "2023-05-19",
+    "ratio": 1.01189,
+    "cash_per_share": 0.0,
+    "old_cusip": "74254V612",
+    "new_cusip": "74254V638"
+   },
+   {
+    "symbol": "CNRYX",
+    "new_symbol": "RIMIX",
+    "date": "2023-01-03",
+    "ratio": 0.99731,
+    "cash_per_share": 0.0,
+    "old_cusip": "46141T174",
+    "new_cusip": "46141T182"
+   },
+   {
+    "symbol": "CRSS",
+    "new_symbol": "",
+    "date": "2023-07-10",
+    "ratio": 1.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "22766K103",
+    "new_cusip": "22766K202"
+   },
+   {
+    "symbol": "CUSAX",
+    "new_symbol": "CEARX",
+    "date": "2023-04-21",
+    "ratio": 1.07613,
+    "cash_per_share": 0.0,
+    "old_cusip": "197199375",
+    "new_cusip": "197199490"
+   },
+   {
+    "symbol": "CUSYX",
+    "new_symbol": "CRBYX",
+    "date": "2023-04-21",
+    "ratio": 1.07078,
+    "cash_per_share": 0.0,
+    "old_cusip": "197199359",
+    "new_cusip": "197199474"
+   },
+   {
+    "symbol": "CVQTX",
+    "new_symbol": "RLCAX",
+    "date": "2023-12-08",
+    "ratio": 0.99518,
+    "cash_per_share": 0.0,
+    "old_cusip": "19763T483",
+    "new_cusip": "19763T558"
+   },
+   {
+    "symbol": "CYSRX",
+    "new_symbol": "CRBRX",
+    "date": "2023-04-21",
+    "ratio": 1.0711,
+    "cash_per_share": 0.0,
+    "old_cusip": "197199367",
+    "new_cusip": "197199482"
+   },
+   {
+    "symbol": "EAXFX",
+    "new_symbol": "EAAFX",
+    "date": "2023-06-16",
+    "ratio": 0.99769,
+    "cash_per_share": 0.0,
+    "old_cusip": "94985D392",
+    "new_cusip": "94985D442"
+   },
+   {
+    "symbol": "EKORX",
+    "new_symbol": "EKOAX",
+    "date": "2023-06-16",
+    "ratio": 0.90317,
+    "cash_per_share": 0.0,
+    "old_cusip": "94985D509",
+    "new_cusip": "94985D103"
+   },
+   {
+    "symbol": "EMIAX",
+    "new_symbol": "ODMAX",
+    "date": "2023-06-23",
+    "ratio": 0.19658,
+    "cash_per_share": 0.0,
+    "old_cusip": "00143W776",
+    "new_cusip": "00143W701"
+   },
+   {
+    "symbol": "EMIMX",
+    "new_symbol": "DVMFX",
+    "date": "2023-06-23",
+    "ratio": 0.19954,
+    "cash_per_share": 0.0,
+    "old_cusip": "00143W735",
+    "new_cusip": "00143W867"
+   },
+   {
+    "symbol": "EMIRX",
+    "new_symbol": "ODVNX",
+    "date": "2023-06-23",
+    "ratio": 0.20144,
+    "cash_per_share": 0.0,
+    "old_cusip": "00143W750",
+    "new_cusip": "00143W883"
+   },
+   {
+    "symbol": "EMIYX",
+    "new_symbol": "ODVYX",
+    "date": "2023-06-23",
+    "ratio": 0.20462,
+    "cash_per_share": 0.0,
+    "old_cusip": "00143W743",
+    "new_cusip": "00143W875"
+   },
+   {
+    "symbol": "EMVCX",
+    "new_symbol": "ODVCX",
+    "date": "2023-06-23",
+    "ratio": 0.2026,
+    "cash_per_share": 0.0,
+    "old_cusip": "00143W768",
+    "new_cusip": "00143W800"
+   },
+   {
+    "symbol": "EMVIX",
+    "new_symbol": "ODVIX",
+    "date": "2023-06-23",
+    "ratio": 0.20732,
+    "cash_per_share": 0.0,
+    "old_cusip": "00143W727",
+    "new_cusip": "00143W859"
+   },
+   {
+    "symbol": "EVONX",
+    "new_symbol": "EVOAX",
+    "date": "2023-07-21",
+    "ratio": 1.00291,
+    "cash_per_share": 0.0,
+    "old_cusip": "66537Y587",
+    "new_cusip": "66537Y629"
+   },
+   {
+    "symbol": "FBYDP",
+    "new_symbol": "FBYD",
+    "date": "2023-11-07",
+    "ratio": 0.90909,
+    "cash_per_share": 0.0,
+    "old_cusip": "306121203",
+    "new_cusip": "306121104"
+   },
+   {
+    "symbol": "FDBBX",
+    "new_symbol": "FDBAX",
+    "date": "2023-02-03",
+    "ratio": 1.00837,
+    "cash_per_share": 0.0,
+    "old_cusip": "31420F202",
+    "new_cusip": "31420F103"
+   },
+   {
+    "symbol": "FFRFX",
+    "new_symbol": "FRSAX",
+    "date": "2023-12-01",
+    "ratio": 1.0004,
+    "cash_per_share": 0.0,
+    "old_cusip": "31420C514",
+    "new_cusip": "31420C647"
+   },
+   {
+    "symbol": "FGFBX",
+    "new_symbol": "FGFAX",
+    "date": "2023-02-03",
+    "ratio": 0.91549,
+    "cash_per_share": 0.0,
+    "old_cusip": "31428U839",
+    "new_cusip": "31428U847"
+   },
+   {
+    "symbol": "FHBBX",
+    "new_symbol": "FHIIX",
+    "date": "2023-02-03",
+    "ratio": 0.9955,
+    "cash_per_share": 0.0,
+    "old_cusip": "314195207",
+    "new_cusip": "314195108"
+   },
+   {
+    "symbol": "FIUUX",
+    "new_symbol": "FGIPX",
+    "date": "2023-03-15",
+    "ratio": 0.50197,
+    "cash_per_share": 0.0,
+    "old_cusip": "24611D508",
+    "new_cusip": "24611D862"
+   },
+   {
+    "symbol": "FKBSX",
+    "new_symbol": "FKASX",
+    "date": "2023-02-03",
+    "ratio": 0.81695,
+    "cash_per_share": 0.0,
+    "old_cusip": "314172628",
+    "new_cusip": "314172636"
+   },
+   {
+    "symbol": "FMNBX",
+    "new_symbol": "FMUAX",
+    "date": "2023-02-03",
+    "ratio": 1.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "31420C829",
+    "new_cusip": "31420C837"
+   },
+   {
+    "symbol": "FMOBX",
+    "new_symbol": "FMOAX",
+    "date": "2023-02-03",
+    "ratio": 0.99755,
+    "cash_per_share": 0.0,
+    "old_cusip": "313923856",
+    "new_cusip": "313923864"
+   },
+   {
+    "symbol": "FSBBX",
+    "new_symbol": "FSTBX",
+    "date": "2023-02-03",
+    "ratio": 0.97054,
+    "cash_per_share": 0.0,
+    "old_cusip": "314183203",
+    "new_cusip": "314183104"
+   },
+   {
+    "symbol": "FTRXX",
+    "new_symbol": "HGDXX",
+    "date": "2023-10-27",
+    "ratio": 1.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "404281883",
+    "new_cusip": "404281867"
+   },
+   {
+    "symbol": "FUSBX",
+    "new_symbol": "FUSGX",
+    "date": "2023-02-03",
+    "ratio": 1.00155,
+    "cash_per_share": 0.0,
+    "old_cusip": "31420C803",
+    "new_cusip": "31420C704"
+   },
+   {
+    "symbol": "FZRO",
+    "new_symbol": "",
+    "date": "2023-08-03",
+    "ratio": 500.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "33852L103",
+    "new_cusip": "33852L202"
+   },
+   {
+    "symbol": "GAEGX",
+    "new_symbol": "LEGAX",
+    "date": "2023-12-08",
+    "ratio": 0.98722,
+    "cash_per_share": 0.0,
+    "old_cusip": "19765P653",
+    "new_cusip": "19765P695"
+   },
+   {
+    "symbol": "GAVAX",
+    "new_symbol": "GAVIX",
+    "date": "2023-11-30",
+    "ratio": 0.9701,
+    "cash_per_share": 0.0,
+    "old_cusip": "461418667",
+    "new_cusip": "461418659"
+   },
+   {
+    "symbol": "GEQAX",
+    "new_symbol": "LBSAX",
+    "date": "2023-12-08",
+    "ratio": 1.00033,
+    "cash_per_share": 0.0,
+    "old_cusip": "19765N237",
+    "new_cusip": "19765N278"
+   },
+   {
+    "symbol": "GTICX",
+    "new_symbol": "NTFAX",
+    "date": "2023-04-30",
+    "ratio": 0.99887,
+    "cash_per_share": 0.0,
+    "old_cusip": "003020146",
+    "new_cusip": "003020161"
+   },
+   {
+    "symbol": "GTRNX",
+    "new_symbol": "GTRFX",
+    "date": "2023-01-30",
+    "ratio": 0.99915,
+    "cash_per_share": 0.0,
+    "old_cusip": "360875140",
+    "new_cusip": "360875587"
+   },
+   {
+    "symbol": "HCBAX",
+    "new_symbol": "HCIBX",
+    "date": "2023-06-23",
+    "ratio": 1.356,
+    "cash_per_share": 0.0,
+    "old_cusip": "40415H636",
+    "new_cusip": "40415H768"
+   },
+   {
+    "symbol": "HCBSX",
+    "new_symbol": "HCIMX",
+    "date": "2023-06-23",
+    "ratio": 0.92141,
+    "cash_per_share": 0.0,
+    "old_cusip": "40415H644",
+    "new_cusip": "40415H776"
+   },
+   {
+    "symbol": "HOPCX",
+    "new_symbol": "HSOAX",
+    "date": "2023-10-27",
+    "ratio": 0.16896,
+    "cash_per_share": 0.0,
+    "old_cusip": "404281768",
+    "new_cusip": "404281586"
+   },
+   {
+    "symbol": "IIVI",
+    "new_symbol": "COHR",
+    "date": "2023-07-03",
+    "ratio": 4.4523,
+    "cash_per_share": 0.0,
+    "old_cusip": "19247G206",
+    "new_cusip": "19247G107"
+   },
+   {
+    "symbol": "KAUBX",
+    "new_symbol": "KAUAX",
+    "date": "2023-02-03",
+    "ratio": 0.71944,
+    "cash_per_share": 0.0,
+    "old_cusip": "314172669",
+    "new_cusip": "314172677"
+   },
+   {
+    "symbol": "LAUAX",
+    "new_symbol": "LACAX",
+    "date": "2023-04-21",
+    "ratio": 1.02226,
+    "cash_per_share": 0.0,
+    "old_cusip": "197199508",
+    "new_cusip": "197199102"
+   },
+   {
+    "symbol": "LAUCX",
+    "new_symbol": "LIACX",
+    "date": "2023-04-21",
+    "ratio": 1.10224,
+    "cash_per_share": 0.0,
+    "old_cusip": "197199706",
+    "new_cusip": "197199300"
+   },
+   {
+    "symbol": "LEIBX",
+    "new_symbol": "LEIFX",
+    "date": "2023-02-03",
+    "ratio": 0.9889,
+    "cash_per_share": 0.0,
+    "old_cusip": "313915209",
+    "new_cusip": "313915100"
+   },
+   {
+    "symbol": "LMSBX",
+    "new_symbol": "LMSFX",
+    "date": "2023-02-03",
+    "ratio": 1.0,
+    "cash_per_share": 0.0,
+    "old_cusip": "313913204",
+    "new_cusip": "313913105"
+   },
+   {
+    "symbol": "MAGBX",
+    "new_symbol": "MAGSX",
+    "date": "2023-02-06",
+    "ratio": 0.96498,
+    "cash_per_share": 0.0,
+    "old_cusip": "557492568",
+    "new_cusip": "557492576"
+   },
+   {
+    "symbol": "MAKOX",
+    "new_symbol": "MIKOX",
+    "date": "2023-06-20",
+    "ratio": 0.98845,
+    "cash_per_share": 0.0,
+    "old_cusip": "577130305",
+    "new_cusip": "577130826"
+   },
+   {
+    "symbol": "MBLNX",
+    "new_symbol": "MBLAX",
+    "date": "2023-02-06",
+    "ratio": 1.01013,
+    "cash_per_share": 0.0,
+    "old_cusip": "557492709",
+    "new_cusip": "557492600"
+   },
+   {
+    "symbol": "MBOBX",
+    "new_symbol": "MBOAX",
+    "date": "2023-02-06",
+    "ratio": 0.9989,
+    "cash_per_share": 0.0,
+    "old_cusip": "557492402",
+    "new_cusip": "557492303"
+   },
+   {
+    "symbol": "MCNBX",
+    "new_symbol": "MCNAX",
+    "date": "2023-02-06",
+    "ratio": 1.01728,
+    "cash_per_share": 0.0,
+    "old_cusip": "557492634",
+    "new_cusip": "557492642"
+   },
+   {
+    "symbol": "MERBX",
+    "new_symbol": "MERAX",
+    "date": "2023-02-06",
+    "ratio": 0.74563,
+    "cash_per_share": 0.0,
+    "old_cusip": "557492733",
+    "new_cusip": "557492741"
+   }
+  ],
+  "groups": [
+   {
+    "effective_date": "2023-01-01",
+    "new_symbol": "KIM",
+    "old_symbols": [
+     "KIM"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-01-20",
+    "new_symbol": "GDEF",
+    "old_symbols": [
+     "GDEAX",
+     "GDECX",
+     "GDEIX",
+     "GDEJX",
+     "GDEPX",
+     "GDERX",
+     "GDESX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-01-20",
+    "new_symbol": "NWAUX",
+    "old_symbols": [
+     "NWGHX",
+     "NWGIX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-01-20",
+    "new_symbol": "SELXX",
+    "old_symbols": [
+     "SEIXX",
+     "SPIXX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-01-27",
+    "new_symbol": "DMUAX",
+    "old_symbols": [
+     "PSCTX",
+     "PSMAX",
+     "PTPAX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-01-27",
+    "new_symbol": "DMUCX",
+    "old_symbols": [
+     "PCMAX",
+     "PMCCX",
+     "PPACX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-01-27",
+    "new_symbol": "DRMBX",
+    "old_symbols": [
+     "DPENX",
+     "DPMZX",
+     "PMAZX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-02-10",
+    "new_symbol": "PEAK",
+    "old_symbols": [
+     "PEAK"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-02-16",
+    "new_symbol": "PMIAX",
+    "old_symbols": [
+     "PDMAX",
+     "PDMBX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-02-22",
+    "new_symbol": "SIHY",
+    "old_symbols": [
+     "HNHYX",
+     "HYFIX",
+     "HYFRX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-03-10",
+    "new_symbol": "DDIIX",
+    "old_symbols": [
+     "FITUX",
+     "FITVX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-03-15",
+    "new_symbol": "FGIQX",
+    "old_symbols": [
+     "FIUTX",
+     "FIUVX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-14",
+    "new_symbol": "HIYYX",
+    "old_symbols": [
+     "HIAYX",
+     "HIZYX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-17",
+    "new_symbol": "AIBBX",
+    "old_symbols": [
+     "PFFDX",
+     "PFQDX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-17",
+    "new_symbol": "AISBX",
+    "old_symbols": [
+     "PFACX",
+     "PFHCX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-17",
+    "new_symbol": "ARABX",
+    "old_symbols": [
+     "PFEAX",
+     "PFKAX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-26",
+    "new_symbol": "RYVFX",
+    "old_symbols": [
+     "RVFCX",
+     "RVVRX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-27",
+    "new_symbol": "MICGX",
+    "old_symbols": [
+     "MCCGX",
+     "MECGX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-04-27",
+    "new_symbol": "MILGX",
+    "old_symbols": [
+     "MALGX",
+     "MCLGX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-05-09",
+    "new_symbol": "ITEX",
+    "old_symbols": [
+     "ITEX"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-05-19",
+    "new_symbol": "NCEIX",
+    "old_symbols": [
+     "NCEAX",
+     "NCECX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-05-19",
+    "new_symbol": "NGRIX",
+    "old_symbols": [
+     "NGRAX",
+     "NGRCX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-06-02",
+    "new_symbol": "HTUS",
+    "old_symbols": [
+     "HTUS"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-06-05",
+    "new_symbol": "ECGR",
+    "old_symbols": [
+     "ECGR"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-06-23",
+    "new_symbol": "TRI",
+    "old_symbols": [
+     "TRI"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-07-28",
+    "new_symbol": "DULTX",
+    "old_symbols": [
+     "DLTAX",
+     "DLTCX",
+     "DLTLX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-07-28",
+    "new_symbol": "JPEF",
+    "old_symbols": [
+     "JPFAX",
+     "JPFCX",
+     "JPFRX",
+     "JPFSX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-07-28",
+    "new_symbol": "JPLD",
+    "old_symbols": [
+     "HLGFX",
+     "JUSUX",
+     "OGUCX",
+     "ONUAX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-07-31",
+    "new_symbol": "BVFL",
+    "old_symbols": [
+     "BVFL"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-07-31",
+    "new_symbol": "JFR",
+    "old_symbols": [
+     "JRO",
+     "JSD",
+     "NSL"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-08-11",
+    "new_symbol": "WEIFX",
+    "old_symbols": [
+     "WEFCX",
+     "WESFX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-08-14",
+    "new_symbol": "PSA",
+    "old_symbols": [
+     "PSA"
+    ],
+    "ticker_reused": true
+   },
+   {
+    "effective_date": "2023-09-08",
+    "new_symbol": "FCIKX",
+    "old_symbols": [
+     "MINEX",
+     "MINNX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-14",
+    "new_symbol": "NUPIX",
+    "old_symbols": [
+     "NUPAX",
+     "NUPCX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-15",
+    "new_symbol": "CXHYX",
+    "old_symbols": [
+     "IYIAX",
+     "IYIYX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-15",
+    "new_symbol": "DEGGX",
+    "old_symbols": [
+     "IAPOX",
+     "IYPOX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-15",
+    "new_symbol": "DGCAX",
+    "old_symbols": [
+     "ICKAX",
+     "ICKYX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-15",
+    "new_symbol": "DTFIX",
+    "old_symbols": [
+     "IMBIX",
+     "IMBNX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-15",
+    "new_symbol": "DTRIX",
+    "old_symbols": [
+     "ILMDX",
+     "ILTIX",
+     "IYLTX",
+     "WLTAX",
+     "WLTYX"
+    ],
+    "ticker_reused": false
+   },
+   {
+    "effective_date": "2023-09-15",
+    "new_symbol": "DUGIX",
+    "old_symbols": [
+     "IIPOX",
+     "IRPOX"
+    ],
+    "ticker_reused": false
+   }
+  ],
+  "groups_ok": 177,
+  "multi_leg_refused": 321,
+  "duplicates_dropped": [
+   "duplicate: reverse_split of HUT on 2023-12-04 (CUSIP 44812T102 -> 44812J104) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger",
+   "duplicate: reverse_split of TRI on 2023-06-23 (CUSIP 884903709 -> 884903808) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger",
+   "duplicate: reverse_split of QGEN on 2024-01-30 (CUSIP N72482123 -> N72482149) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger",
+   "duplicate: reverse_split of SIRI on 2024-09-10 (CUSIP 82968B103 -> 829933100) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger",
+   "duplicate: reverse_split of TRI on 2026-05-04 (CUSIP 884903808 -> 884903881) is the same conversion as the stock merger of that CUSIP on that date; counted once, as the merger"
+  ],
+  "failures": [],
+  "window": [
+   "2023-01-01",
+   "2026-12-05"
+  ],
+  "errors": [],
+  "source": "Alpaca market data GET /v1/corporate-actions (all symbols)"
+ }
+}

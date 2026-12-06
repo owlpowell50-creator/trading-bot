@@ -1,0 +1,210 @@
+{
+ "fetched_at": "2026-12-06T12:50:45Z",
+ "source": "Alpaca market data GET /v1/corporate-actions",
+ "windows": {
+  "Liberty Sirius XM split-off and combination with Sirius XM Holdings (Sept 2024)": {
+   "symbols": [
+    "LSXMA",
+    "LSXMB",
+    "LSXMK",
+    "SIRI"
+   ],
+   "start": "2024-08-15",
+   "end": "2024-10-15",
+   "kinds": {
+    "cash_dividends": 1,
+    "reverse_splits": 1,
+    "stock_mergers": 4
+   },
+   "errors": []
+  },
+  "Constellation Brands Class B reclassified into Class A (Nov 2022)": {
+   "symbols": [
+    "STZ",
+    "STZ.B"
+   ],
+   "start": "2022-10-15",
+   "end": "2022-12-15",
+   "kinds": {
+    "cash_dividends": 2
+   },
+   "errors": []
+  },
+  "Discovery's three classes into Warner Bros. Discovery (Apr 2022)": {
+   "symbols": [
+    "DISCA",
+    "DISCB",
+    "DISCK",
+    "WBD"
+   ],
+   "start": "2022-03-20",
+   "end": "2022-05-15",
+   "kinds": {
+    "name_changes": 1
+   },
+   "errors": []
+  },
+  "Lions Gate separation into Lionsgate Studios and Starz (May 2025)": {
+   "symbols": [
+    "LGF.A",
+    "LGF.B",
+    "LION",
+    "STRZ"
+   ],
+   "start": "2025-04-15",
+   "end": "2025-06-15",
+   "kinds": {
+    "stock_mergers": 3
+   },
+   "errors": []
+  }
+ },
+ "actions": {
+  "cash_dividends": [
+   {
+    "cusip": "82968B103",
+    "ex_date": "2024-08-09",
+    "foreign": false,
+    "id": "2a1b2113-5675-4abd-b317-cc4c19827622",
+    "payable_date": "2024-08-26",
+    "process_date": "2024-08-26",
+    "rate": 0.0266,
+    "record_date": "2024-08-09",
+    "special": false,
+    "symbol": "SIRI"
+   },
+   {
+    "cusip": "21036P108",
+    "ex_date": "2022-11-03",
+    "foreign": false,
+    "id": "0c7b16f4-0093-4244-b98e-b4cdd1dfda80",
+    "payable_date": "2022-11-18",
+    "process_date": "2022-11-18",
+    "rate": 0.8,
+    "record_date": "2022-11-04",
+    "special": false,
+    "symbol": "STZ"
+   },
+   {
+    "cusip": "21036P207",
+    "ex_date": "2022-11-03",
+    "foreign": false,
+    "id": "4a304930-ea48-48c7-8878-0fb6c13b1c97",
+    "payable_date": "2022-11-18",
+    "process_date": "2022-11-18",
+    "rate": 0.72,
+    "record_date": "2022-11-04",
+    "special": false,
+    "symbol": "STZ.B"
+   }
+  ],
+  "reverse_splits": [
+   {
+    "ex_date": "2024-09-10",
+    "id": "d49e05f3-3528-43af-bac1-584c3cde61b7",
+    "new_cusip": "829933100",
+    "new_rate": 1,
+    "old_cusip": "82968B103",
+    "old_rate": 10,
+    "process_date": "2024-09-10",
+    "symbol": "SIRI"
+   }
+  ],
+  "stock_mergers": [
+   {
+    "acquiree_cusip": "531229409",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LSXMA",
+    "acquirer_cusip": "829933100",
+    "acquirer_rate": 0.8375,
+    "acquirer_symbol": "SIRI",
+    "effective_date": "2024-09-10",
+    "id": "4594ae70-a178-489b-a5e0-01cf54bb1c22",
+    "payable_date": "2024-09-10",
+    "process_date": "2024-09-10"
+   },
+   {
+    "acquiree_cusip": "531229797",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LSXMB",
+    "acquirer_cusip": "829933100",
+    "acquirer_rate": 0.8375,
+    "acquirer_symbol": "SIRI",
+    "effective_date": "2024-09-10",
+    "id": "eaade17c-a84f-4c88-bc91-f8974f2688a6",
+    "payable_date": "2024-09-10",
+    "process_date": "2024-09-10"
+   },
+   {
+    "acquiree_cusip": "531229789",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LSXMK",
+    "acquirer_cusip": "829933100",
+    "acquirer_rate": 0.8375,
+    "acquirer_symbol": "SIRI",
+    "effective_date": "2024-09-10",
+    "id": "9c672223-4413-4657-a490-8aa4b338ca7a",
+    "payable_date": "2024-09-10",
+    "process_date": "2024-09-10"
+   },
+   {
+    "acquiree_cusip": "82968B103",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "SIRI",
+    "acquirer_cusip": "829933100",
+    "acquirer_rate": 0.1,
+    "acquirer_symbol": "SIRI",
+    "effective_date": "2024-09-10",
+    "id": "62d7d107-7aa1-417d-95ff-2dcb70b0407a",
+    "payable_date": "2024-09-10",
+    "process_date": "2024-09-10"
+   },
+   {
+    "acquiree_cusip": "535919401",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LGF.A",
+    "acquirer_cusip": "53626N102",
+    "acquirer_rate": 1.12,
+    "acquirer_symbol": "LION",
+    "effective_date": "2025-05-07",
+    "id": "9a1d1b06-c81b-46f4-8b7e-9c9cf1fe76c1",
+    "payable_date": "2025-05-07",
+    "process_date": "2025-05-07"
+   },
+   {
+    "acquiree_cusip": "535919500",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LGF.B",
+    "acquirer_cusip": "53626N102",
+    "acquirer_rate": 1,
+    "acquirer_symbol": "LION",
+    "effective_date": "2025-05-07",
+    "id": "82734da4-5693-46a5-8167-787a7a6dd818",
+    "payable_date": "2025-05-07",
+    "process_date": "2025-05-07"
+   },
+   {
+    "acquiree_cusip": "53626M104",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LION",
+    "acquirer_cusip": "53626N102",
+    "acquirer_rate": 0.989632,
+    "acquirer_symbol": "LION",
+    "effective_date": "2025-05-07",
+    "id": "ccfa257a-d31c-458f-b717-112a28e47d42",
+    "payable_date": "2025-05-07",
+    "process_date": "2025-05-07"
+   }
+  ],
+  "name_changes": [
+   {
+    "id": "281d2c82-d86b-43f7-9526-2dd9b09443e4",
+    "new_cusip": "934423104",
+    "new_symbol": "WBD",
+    "old_cusip": "934423104",
+    "old_symbol": "WBDWV",
+    "process_date": "2022-04-11"
+   }
+  ]
+ }
+}

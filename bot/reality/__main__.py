@@ -121,11 +121,11 @@ def main(argv=None) -> int:
         print("forward checks:", json.dumps(FR.forward_checks(), default=str))
         N.refresh()
         return 0
-    if c in ("treasury", "consensus", "level4", "reorg", "official-times", "ca-forward", "forward-checks", "fresh"):
+    if c in ("treasury", "consensus", "level4", "reorg", "official-times", "ca-forward", "forward-checks", "fresh", "consensus-diagnose", "treasury-raw"):
         from . import fresh as FR
         fn = {"treasury": FR.treasury, "consensus": lambda: FR.consensus(a.args or None), "level4": FR.level4, "reorg": FR.reorg,
               "official-times": FR.official_times, "ca-forward": FR.ca_forward, "forward-checks": FR.forward_checks,
-              "fresh": FR.everything}[c]
+              "fresh": FR.everything, "consensus-diagnose": FR.consensus_diagnose, "treasury-raw": FR.treasury_raw}[c]
         res = fn()
         if c != "fresh":
             print(json.dumps(res, indent=1, default=str)[:6000])
