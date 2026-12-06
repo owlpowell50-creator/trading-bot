@@ -42,6 +42,16 @@ Profile **UTILITY**:
 - fundamental stance: 4 NEGATIVE; 3 NEUTRAL; 2 SUPPORTIVE
 - HIGH research challenges: Leverage 7
 
+## Connected concepts
+
+- [[Interest-rate changes reach every sector through a different channel]]: interest-rate risk: refinancing cost before rate relief, interest cover of AEP and Duke
+- [[Utility leverage is judged against the rate base and cash flow, not against industrial companies]]: credit analysis, regulated returns and debt capacity against utility peers
+- [[Free cash flow can fall while revenue rises]]: Duke, Southern and AEP: revenue up 5-11% in 2025 while higher capital spending pushed free cash flow down
+- [[Derivative gains and losses are hedging results, so they are read beside the exposure they offset]]: fuel and power hedges: AEP's derivative result swung from a gain in 2022 to a loss in 2023
+- [[A bond portfolio's loss from a rise in yields is about its duration times the change in yield]]: how far bond values fell when 10-year yields rose about 2 points in 2022, the rise utilities refinance into
+- [[Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility]]: the FB64 failure: 7 of 9 utility cases flagged on an industrial threshold
+- [[Demo 2 - Utility leverage against the right peers (Southern Co)]]: a worked example against utility medians
+
 ## Data limits found in this sector
 
 - 13 PRIORITY_PICKS_SMALLER

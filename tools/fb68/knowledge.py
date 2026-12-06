@@ -635,7 +635,7 @@ latest presentation filed before the decision and never a value the shell filed 
 
 ## Related
 
-{company_link('SMR')} · {link('A backtest must use the numbers as first filed')} · {link('A ticker is an identity only on a date')}
+{company_link('SMR')} · {link('A backtest must use the numbers as first filed')} · {link('A ticker is an identity only on a date')} · {link('First-filed early years of a SPAC successor belong to the shell')} · {link("An SEC fact's fiscal-period tag describes the filing, not the figure")} · {link('Demo 4 - The reporting identity of a SPAC-born company (NuScale Power)')} · {link("Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company")}
 """
     return t, fm(t, "accounting", ["domain/private-markets"], ["https://www.sec.gov/corpfin/cf-manual/topic-12", "state/fb64/status_631.json"]) + body
 

@@ -39,6 +39,11 @@ Profile **MATERIALS**:
 - fundamental stance: 7 NEGATIVE; 2 NEUTRAL
 - HIGH research challenges: none
 
+## Connected concepts
+
+- [[Derivative gains and losses are hedging results, so they are read beside the exposure they offset]]: Nucor's undesignated hedge results
+- [[Lesson - extreme moves - a large one-day move is data until a second source confirms it]]: Howmet's unresolved move on 2020-03-24
+
 ## Data limits found in this sector
 
 - none in the registry

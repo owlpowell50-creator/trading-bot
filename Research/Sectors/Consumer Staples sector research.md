@@ -39,6 +39,13 @@ Profile **CONSUMER_STAPLES**:
 - fundamental stance: 4 NEUTRAL; 3 SUPPORTIVE; 2 NEGATIVE
 - HIGH research challenges: Leverage 1
 
+## Connected concepts
+
+- [[Gross margin and inventory turns show a consumer company's pricing power]]: pricing power through gross margin and inventory turns
+- [[A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately]]: Procter & Gamble's exchange-rate effects (fiscal year ending June)
+- [[Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income]]: excise taxes inside beverage revenue (Boston Beer: the two revenue concepts differ by 6.9% for 2016)
+- [[Position size is set by the risk budget and the distance to the stop, not by conviction]]: Tyson's FB64 order was vetoed a few cents over the risk limit
+
 ## Data limits found in this sector
 
 - 5 SHARE_CLASSES; 3 PRIORITY_PICKS_SMALLER

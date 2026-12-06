@@ -35,6 +35,13 @@ Profile **REIT**:
 
 - no case: the FB64 decision engine has no bank, insurer or REIT metrics and the protocol made the sector ineligible (14 strata in cohort B, 4 in cohort A). These research measures do not change that until a decision method using them is built and tested.
 
+## Connected concepts
+
+- [[A REIT's earnings are measured as funds from operations, not net income]]: FFO instead of net income; payout against FFO
+- [[A landlord's revenue moved to a lease-income tag in 2019]]: the reporting change behind Equity Residential's stale revenue
+- [[Interest-rate changes reach every sector through a different channel]]: refinancing cost and property values move with rates
+- [[Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income]]: lease income is revenue for a landlord
+
 ## Data limits found in this sector
 
 - 1 STALE_REVENUE; 1 MISSING_REVENUE_CONCEPT

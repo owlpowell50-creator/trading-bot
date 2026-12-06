@@ -11,7 +11,7 @@
   "held_out": 22
  },
  "old_corpus_notes": 565,
- "new_corpus_notes": 768,
+ "new_corpus_notes": 770,
  "summary": {
   "before_baseline_old_notes": {
    "all": {
@@ -32,13 +32,13 @@
     "questions": 24,
     "hit_at_5": 0.875,
     "recall_at_5": 0.7916666666666666,
-    "mrr": 0.7029431216931217
+    "mrr": 0.626736111111111
    },
    "held_out": {
     "questions": 22,
     "hit_at_5": 0.8636363636363636,
     "recall_at_5": 0.7727272727272727,
-    "mrr": 0.7123015873015873
+    "mrr": 0.6518939393939394
    }
   },
   "atlas": {
@@ -159,11 +159,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 1.0,
+    "rr": 0.5,
     "top3": [
+     "Utilities sector research",
      "Southern Co (SO)",
-     "A loss has no price-earnings ratio, so it cannot rank as expensive",
-     "Free cash flow can fall while revenue rises"
+     "A loss has no price-earnings ratio, so it cannot rank as expensive"
     ]
    },
    "atlas": {
@@ -173,7 +173,7 @@
     "top3": [
      "Southern Co (SO)",
      "Free cash flow can fall while revenue rises",
-     "Joby Aviation, Inc. (JOBY)"
+     "Utilities sector research"
     ],
     "intents": [
      "FCF_BRIDGE"
@@ -245,9 +245,9 @@
     "recall5": 0.0,
     "rr": 0.0,
     "top3": [
+     "Financials sector research",
      "Demo 2 - Utility leverage against the right peers (Southern Co)",
-     "Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)",
-     "Financials sector research"
+     "Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)"
     ]
    },
    "atlas": {
@@ -256,8 +256,8 @@
     "rr": 1.0,
     "top3": [
      "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
-     "Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)",
-     "Interest-rate changes reach every sector through a different channel"
+     "Financials sector research",
+     "Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)"
     ],
     "intents": [
      "BANK_HEALTH"
@@ -330,7 +330,7 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 0.25,
+    "rr": 0.2,
     "top3": [
      "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
      "Interest-rate changes reach every sector through a different channel",
@@ -372,11 +372,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 0.3333333333333333,
+    "rr": 0.25,
     "top3": [
      "Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)",
      "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins",
-     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins"
+     "Health Care sector research"
     ]
    },
    "atlas": {
@@ -414,11 +414,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 0.5,
+    "rr": 0.3333333333333333,
     "top3": [
+     "Real Estate sector research",
      "A landlord's revenue moved to a lease-income tag in 2019",
-     "A REIT's earnings are measured as funds from operations, not net income",
-     "Real Estate sector research"
+     "A REIT's earnings are measured as funds from operations, not net income"
     ]
    },
    "atlas": {
@@ -504,7 +504,7 @@
     "top3": [
      "A revenue concept the shared map does not know makes the latest year look years old",
      "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old",
-     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
+     "00 - Financial Brain Validation Command Center"
     ]
    },
    "atlas": {
@@ -542,7 +542,7 @@
    "baseline_new_notes": {
     "hit5": false,
     "recall5": 0.0,
-    "rr": 0.1111111111111111,
+    "rr": 0.1,
     "top3": [
      "00 - Financial Brain Validation Command Center",
      "Joby Aviation, Inc. (JOBY)",
@@ -714,7 +714,7 @@
     "top3": [
      "Interest-rate changes reach every sector through a different channel",
      "Demo 8 - Cross-sector effects of the 2022 rate increases",
-     "EV-20261204-FTS-regulation-or-legal-58c20b"
+     "Financials sector research"
     ]
    },
    "atlas": {
@@ -803,7 +803,7 @@
     "top3": [
      "A zero in a revenue tag can hide the real revenue under another concept",
      "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
-     "Lesson - accounting assumptions - zero tags, payout ratios and concept names each broke a calculation"
+     "Industrials sector research"
     ]
    },
    "atlas": {
@@ -813,7 +813,7 @@
     "top3": [
      "Flowserve Corp (FLS)",
      "A zero in a revenue tag can hide the real revenue under another concept",
-     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
+     "Industrials sector research"
     ],
     "intents": [
      "GENERAL"
@@ -842,11 +842,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 1.0,
+    "rr": 0.5,
     "top3": [
+     "Energy sector research",
      "Exxon Mobil Corp (XOM)",
-     "An oil producer's cash flow follows the commodity price, so leverage is tested at low prices",
-     "Energy sector research"
+     "An oil producer's cash flow follows the commodity price, so leverage is tested at low prices"
     ]
    },
    "atlas": {
@@ -885,11 +885,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 0.5,
-    "rr": 1.0,
+    "rr": 0.5,
     "top3": [
+     "Industrials sector research",
      "Order backlog and working capital show an industrial cycle before revenue does",
-     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle",
-     "Micron Technology Inc (MU)"
+     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle"
     ]
    },
    "atlas": {
@@ -899,7 +899,7 @@
     "top3": [
      "Caterpillar Inc (CAT)",
      "Order backlog and working capital show an industrial cycle before revenue does",
-     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle"
+     "Industrials sector research"
     ],
     "intents": [
      "GENERAL"
@@ -928,7 +928,7 @@
    "baseline_new_notes": {
     "hit5": false,
     "recall5": 0.0,
-    "rr": 0.14285714285714285,
+    "rr": 0.125,
     "top3": [
      "EV-20261204-SPGI-credit-rating-1c06ca",
      "00 - PROJECT TITAN Command Center",
@@ -1143,8 +1143,8 @@
     "rr": 1.0,
     "top3": [
      "Financial data defect registry",
-     "00 - PROJECT TITAN Command Center",
-     "Communication Services sector research"
+     "Health Care sector research",
+     "00 - PROJECT TITAN Command Center"
     ]
    },
    "atlas": {

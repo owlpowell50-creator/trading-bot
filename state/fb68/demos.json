@@ -9,8 +9,8 @@
     "INSMED Inc (INSM)",
     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
     "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins",
-    "Lessons from FB63 to FB65",
-    "Health Care sector research"
+    "Health Care sector research",
+    "Lessons from FB63 to FB65"
    ],
    "pass": true,
    "check": "independent reference calculator: operating cash flow FY2016 -$146.7m vs engine -$146.7m: PASS"
@@ -36,9 +36,9 @@
    "retrieved": [
     "Financial data defect registry",
     "A revenue concept the shared map does not know makes the latest year look years old",
+    "Health Care sector research",
     "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old",
-    "Lessons from FB63 to FB65",
-    "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history"
+    "Lessons from FB63 to FB65"
    ],
    "pass": true,
    "check": "HCA FY2016 revenue: reference calculator $41.49bn, FB68 engine $41.49bn from `HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts` 0001193125-17-052253: PASS"
@@ -52,7 +52,7 @@
     "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
     "Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company",
     "First-filed early years of a SPAC successor belong to the shell",
-    "Lessons from FB63 to FB65"
+    "00 - PROJECT REALITY Command Center"
    ],
    "pass": true,
    "check": "BOT 1's point-in-time store (state/reality/pit) and FB68's SEC snapshot agree on the operating company's FY2021 net income of -102,493,000; the contradiction detector classifies the sign flip as K2, resolved (shell vs operating company)"
@@ -77,10 +77,10 @@
    "question": "Retrieve the evidence for and against an investment in Cummins as of 28 June 2019",
    "retrieved": [
     "Cummins Inc (CMI)",
+    "Industrials sector research",
     "A zero in a revenue tag can hide the real revenue under another concept",
     "Demonstrations",
-    "Lesson - information leakage - every source must be dated before the decision, to the minute",
-    "Why FB64 approved no investments"
+    "Lesson - information leakage - every source must be dated before the decision, to the minute"
    ],
    "pass": true,
    "check": "every metric uses facts filed on or before 2019-06-28 (Statements as_of filter; contradiction check K5 found no later filing cited)"
@@ -92,9 +92,9 @@
    "retrieved": [
     "Flowserve Corp (FLS)",
     "Contradictions in the Brain's research",
+    "Industrials sector research",
     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
-    "A zero in a revenue tag can hide the real revenue under another concept",
-    "A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately"
+    "A zero in a revenue tag can hide the real revenue under another concept"
    ],
    "pass": true,
    "check": "resolution: ZERO_REVENUE_PICKED: BOT 3's table took the 0-valued concept; FB68 skips a zero when another concept has the figure; severity HIGH; owner BOT 3 and BOT 1 (shared concept map); the sealed decision stays as it is"
@@ -105,10 +105,10 @@
    "question": "Analyse the cross-sector implications of the 2022 interest-rate increases",
    "retrieved": [
     "Interest-rate changes reach every sector through a different channel",
+    "Financials sector research",
     "EV-20261204-FTS-regulation-or-legal-58c20b",
     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
-    "00 - Daily Market Intelligence",
-    "A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately"
+    "Utilities sector research"
    ],
    "pass": true,
    "check": "each figure from the company's 10-K facts (accessions in the company notes); SVB's ratio matches the reference calculator (benchmark numeric check)"

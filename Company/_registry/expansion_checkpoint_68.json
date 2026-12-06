@@ -1,7 +1,7 @@
 {
  "project": "Financial Brain 68.0 PROJECT ATLAS",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-06T15:27:09+00:00",
+ "updated": "2026-12-06T15:32:41+00:00",
  "baseline": {
   "recorded_at": "2026-12-06T14:22:59+00:00",
   "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
@@ -138,7 +138,7 @@
  },
  "head": {
   "branch": "main",
-  "commit": "6614b8b2a6bc21392b3b59a3a69a453f2e3ba01a"
+  "commit": "0cd9476ef38d2dab4e4108c58111cd9b211df8bc"
  },
  "existing_operational_tools": [
   "tools/fb64 (challenge, report, improve)",
@@ -248,13 +248,13 @@
     "questions": 24,
     "hit_at_5": 0.875,
     "recall_at_5": 0.7916666666666666,
-    "mrr": 0.7029431216931217
+    "mrr": 0.626736111111111
    },
    "held_out": {
     "questions": 22,
     "hit_at_5": 0.8636363636363636,
     "recall_at_5": 0.7727272727272727,
-    "mrr": 0.7123015873015873
+    "mrr": 0.6518939393939394
    }
   },
   "atlas": {
@@ -346,15 +346,15 @@
  "graph_health": {
   "repo_now": {
    "notes": 837,
-   "wikilinks": 4838,
-   "broken_links": 197,
+   "wikilinks": 4893,
+   "broken_links": 198,
    "orphan_count": 40
   },
   "research_links": {
-   "links": 1574,
-   "resolved": 1574,
+   "links": 1628,
+   "resolved": 1628,
    "broken": 0,
-   "distinct_targets": 225
+   "distinct_targets": 230
   },
   "vault_after": {
    "measured_at": "2026-12-06T15:21Z",

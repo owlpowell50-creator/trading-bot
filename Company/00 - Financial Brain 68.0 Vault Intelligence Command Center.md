@@ -11,7 +11,7 @@ updated: 2026-12-06
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-main at `6614b8b2a6bc`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+main at `0cd9476ef38d`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
@@ -89,12 +89,12 @@ Thinnest domains now: fixed-income (1), derivatives (1), quantitative (1), portf
 | Measure | Before | Now |
 |---|---|---|
 | Retrieval, held-out questions, hit@5 | 9% (search over pre-FB68 notes) | 100% (router + entities + cutoff); search alone over the new notes 86% |
-| Retrieval, held-out, mean reciprocal rank | 0.07 | 0.97 (search alone 0.71) |
+| Retrieval, held-out, mean reciprocal rank | 0.07 | 0.97 (search alone 0.65) |
 | Numeric answers matching an independent reference calculator | — | 10/10 (first run 7/10: reference-side mismatches, documented) |
 | FB68 tables vs BOT 3's tables | — | 108 agree, 2 differ with the reason found, 0 unexplained, of 111 |
 | Research demonstrations passing their independent checks | — | 10/10 |
 | Contradictions found / resolved by evidence / open with an owner | — | 24 / 10 / 14 (LOW 7, HIGH 3, MEDIUM 14) |
-| Wikilinks inside `Research/` resolving to a note | — | 1574 of 1574 (225 distinct targets) |
+| Wikilinks inside `Research/` resolving to a note | — | 1628 of 1628 (230 distinct targets) |
 
 Supported analytical methods: the router's 17 profiles (bank, insurer, REIT, utility, midstream, pre-revenue
 biotech, biopharma, health care, semiconductor, software and internet, energy producer, industrial, materials, consumer
@@ -154,7 +154,7 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 | Vault (Mac), simulated: FB68 merged, today's mirror rules (2026-12-06T15:21Z) | 627 | 3253 | 29 | 195 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
 | Vault (Mac), simulated: FB68 merged and Research/ mirrored (needs M-0086) (2026-12-06T15:21Z) | 830 | 4827 | 29 | 170 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (main 6614b8b2) | 837 | 4838 | 40 | 197 | — | — |
+| Repository, now (main 0cd9476e) | 837 | 4893 | 40 | 198 | — | — |
 
 Merging FB68 before Research/ is mirrored leaves 25 links from the Command Center and the Wiki lessons unresolved in the vault until BOT 3 adds Research/ to MIRROR_RX; with Research/ mirrored the vault has the same 170 broken links and 29 orphans as before (all pre-existing, none in FB68 notes)
 

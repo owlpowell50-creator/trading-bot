@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** INDUSTRIAL
 
-**Notes the retriever returned:** [[Cummins Inc (CMI)]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Demonstrations]] · [[Lesson - information leakage - every source must be dated before the decision, to the minute]] · [[Why FB64 approved no investments]]
+**Notes the retriever returned:** [[Cummins Inc (CMI)]] · [[Industrials sector research]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Demonstrations]] · [[Lesson - information leakage - every source must be dated before the decision, to the minute]]
 
 ## Result
 

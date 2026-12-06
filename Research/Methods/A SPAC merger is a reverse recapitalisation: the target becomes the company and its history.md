@@ -48,4 +48,4 @@ latest presentation filed before the decision and never a value the shell filed 
 
 ## Related
 
-[[NUSCALE POWER Corp (SMR)]] · [[A backtest must use the numbers as first filed]] · [[A ticker is an identity only on a date]]
+[[NUSCALE POWER Corp (SMR)]] · [[A backtest must use the numbers as first filed]] · [[A ticker is an identity only on a date]] · [[First-filed early years of a SPAC successor belong to the shell]] · [[An SEC fact's fiscal-period tag describes the filing, not the figure]] · [[Demo 4 - The reporting identity of a SPAC-born company (NuScale Power)]] · [[Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company]]

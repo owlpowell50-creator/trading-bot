@@ -40,6 +40,15 @@ Profile **BIOPHARMA**:
 - fundamental stance: 4 SUPPORTIVE; 2 NEUTRAL; 2 NEGATIVE; 1 None
 - HIGH research challenges: Statement staleness 1, Leverage 1
 
+## Connected concepts
+
+- [[A pre-revenue company is analysed by cash runway, burn and dilution, not by margins]]: cash burn, R&D, financing and dilution for clinical-stage companies
+- [[Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins]]: zero-revenue analysis: the Insmed engine crash and its replay
+- [[Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)]]: runway computed as of a historical date
+- [[Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income]]: hospital patient-service revenue and the provision for bad debts
+- [[Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old]]: HCA's statements looked two years stale to the engine
+- [[Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)]]: the staleness detected and explained
+
 ## Data limits found in this sector
 
 - 2 PRIORITY_PICKS_SMALLER; 1 STALE_REVENUE; 1 MISSING_REVENUE_CONCEPT; 1 NO_REVENUE_REPORTED

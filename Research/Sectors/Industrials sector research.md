@@ -41,6 +41,15 @@ Profile **INDUSTRIAL**:
 - fundamental stance: 3 NEGATIVE; 3 SUPPORTIVE; 2 NEUTRAL; 1 INSUFFICIENT
 - HIGH research challenges: none
 
+## Connected concepts
+
+- [[Order backlog and working capital show an industrial cycle before revenue does]]: backlog and working capital lead revenue
+- [[A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately]]: Caterpillar, Deere and Honeywell report exchange-rate effects on cash and transaction gains
+- [[Derivative gains and losses are hedging results, so they are read beside the exposure they offset]]: Caterpillar's undesignated hedge results
+- [[A zero in a revenue tag can hide the real revenue under another concept]]: Flowserve's zero revenue tag stopped an FB64 decision
+- [[Demo 6 - Evidence for a historical thesis, as known on the day (Cummins, 2019-06-28)]]: an industrial thesis with only the evidence known on the day
+- [[Demo 7 - A contradiction between two research sources (Flowserve)]]: two sources disagreeing on one company
+
 ## Data limits found in this sector
 
 - 3 ZERO_REVENUE_PICKED; 1 NO_MEANINGFUL_REVENUE; 1 SHARE_CLASSES

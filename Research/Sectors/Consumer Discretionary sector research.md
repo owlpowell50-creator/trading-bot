@@ -39,6 +39,12 @@ Profile **CONSUMER_DISCRETIONARY**:
 - fundamental stance: 6 NEGATIVE; 3 SUPPORTIVE
 - HIGH research challenges: Leverage 1
 
+## Connected concepts
+
+- [[Gross margin and inventory turns show a consumer company's pricing power]]: margins and inventory in retail and apparel
+- [[A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately]]: Nike's exchange-rate effects (fiscal year ending May)
+- [[Lesson - extreme moves - a large one-day move is data until a second source confirms it]]: GameStop's 2021 moves the price check could not confirm
+
 ## Data limits found in this sector
 
 - none in the registry

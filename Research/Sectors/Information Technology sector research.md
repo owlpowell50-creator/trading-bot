@@ -49,6 +49,12 @@ Profile **SOFTWARE_INTERNET**:
 - fundamental stance: 5 SUPPORTIVE; 3 NEUTRAL; 1 NEGATIVE
 - HIGH research challenges: Leverage 1
 
+## Connected concepts
+
+- [[Semiconductor results swing with the inventory cycle, so margins are read over a cycle]]: chip margins read over a cycle
+- [[Free cash flow can fall while revenue rises]]: why free cash flow and revenue can move apart
+- [[Research verdicts for the FB64 decisions]]: EPAM 2021 was one of four cases supportive on two research lines
+
 ## Data limits found in this sector
 
 - 4 SHARE_CLASSES

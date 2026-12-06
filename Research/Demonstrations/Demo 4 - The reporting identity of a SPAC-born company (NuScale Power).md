@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** SPAC / reverse recapitalisation
 
-**Notes the retriever returned:** [[NUSCALE POWER Corp (SMR)]] · [[A SPAC merger is a reverse recapitalisation: the target becomes the company and its history]] · [[Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company]] · [[First-filed early years of a SPAC successor belong to the shell]] · [[Lessons from FB63 to FB65]]
+**Notes the retriever returned:** [[NUSCALE POWER Corp (SMR)]] · [[A SPAC merger is a reverse recapitalisation: the target becomes the company and its history]] · [[Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company]] · [[First-filed early years of a SPAC successor belong to the shell]] · [[00 - PROJECT REALITY Command Center]]
 
 ## Result
 

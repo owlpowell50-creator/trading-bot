@@ -84,6 +84,71 @@ SHOW = {"BANK": ["net_interest_income", "loans_to_deposits", "equity_to_assets",
 DEFAULT = ["revenue", "revenue_growth", "gross_margin", "net_margin", "debt_to_ebitda"]
 
 
+# Cross-domain connections (FB68 Part 9): each target note holds evidence for the reason given; a missing note is skipped.
+FX_T = "A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately"
+FI_T = "A bond portfolio's loss from a rise in yields is about its duration times the change in yield"
+DV_T = "Derivative gains and losses are hedging results, so they are read beside the exposure they offset"
+RS_T = "Position size is set by the risk budget and the distance to the stop, not by conviction"
+YC_T = "The yield curve inverted before each recession since 2000, and the date of a recession is known only months later"
+RATES = "Interest-rate changes reach every sector through a different channel"
+CONNECT = {
+    "utilities": [(RATES, "interest-rate risk: refinancing cost before rate relief, interest cover of AEP and Duke"),
+                  ("Utility leverage is judged against the rate base and cash flow, not against industrial companies", "credit analysis, regulated returns and debt capacity against utility peers"),
+                  ("Free cash flow can fall while revenue rises", "Duke, Southern and AEP: revenue up 5-11% in 2025 while higher capital spending pushed free cash flow down"),
+                  (DV_T, "fuel and power hedges: AEP's derivative result swung from a gain in 2022 to a loss in 2023"),
+                  (FI_T, "how far bond values fell when 10-year yields rose about 2 points in 2022, the rise utilities refinance into"),
+                  ("Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility", "the FB64 failure: 7 of 9 utility cases flagged on an industrial threshold"),
+                  ("Demo 2 - Utility leverage against the right peers (Southern Co)", "a worked example against utility medians")],
+    "health-care": [("A pre-revenue company is analysed by cash runway, burn and dilution, not by margins", "cash burn, R&D, financing and dilution for clinical-stage companies"),
+                    ("Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins", "zero-revenue analysis: the Insmed engine crash and its replay"),
+                    ("Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)", "runway computed as of a historical date"),
+                    ("Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income", "hospital patient-service revenue and the provision for bad debts"),
+                    ("Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old", "HCA's statements looked two years stale to the engine"),
+                    ("Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)", "the staleness detected and explained")],
+    "financials": [("Banks are analysed through net interest income, credit losses and capital, not revenue and margins", "bank measures: net interest income, provisions, deposits, capital"),
+                   ("Insurers are analysed through underwriting results and reserves, not margins on revenue", "insurer measures: loss and combined ratios, reserves, float income"),
+                   (FI_T, "held-to-maturity losses and implied duration of seven banks' securities books at the end of 2022"),
+                   (RATES, "the same rate rise helps net interest income and hurts securities values"),
+                   (YC_T, "the yield curve as a credit-cycle signal, used point in time"),
+                   ("Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)", "a like-for-like bank comparison"),
+                   ("Demo 8 - Cross-sector effects of the 2022 rate increases", "net interest income and funding costs in 2022")],
+    "real-estate": [("A REIT's earnings are measured as funds from operations, not net income", "FFO instead of net income; payout against FFO"),
+                    ("A landlord's revenue moved to a lease-income tag in 2019", "the reporting change behind Equity Residential's stale revenue"),
+                    (RATES, "refinancing cost and property values move with rates"),
+                    ("Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income", "lease income is revenue for a landlord")],
+    "energy": [("An oil producer's cash flow follows the commodity price, so leverage is tested at low prices", "commodity-price leverage tests"),
+               (DV_T, "commodity hedges and where their results are reported"),
+               (FX_T, "Exxon's exchange-rate effects on cash"),
+               ("Lesson - extreme moves - a large one-day move is data until a second source confirms it", "Ovintiv's March 2020 moves were confirmed as market moves before its FB64 decision (2020-06-30)")],
+    "industrials": [("Order backlog and working capital show an industrial cycle before revenue does", "backlog and working capital lead revenue"),
+                    (FX_T, "Caterpillar, Deere and Honeywell report exchange-rate effects on cash and transaction gains"),
+                    (DV_T, "Caterpillar's undesignated hedge results"),
+                    ("A zero in a revenue tag can hide the real revenue under another concept", "Flowserve's zero revenue tag stopped an FB64 decision"),
+                    ("Demo 6 - Evidence for a historical thesis, as known on the day (Cummins, 2019-06-28)", "an industrial thesis with only the evidence known on the day"),
+                    ("Demo 7 - A contradiction between two research sources (Flowserve)", "two sources disagreeing on one company")],
+    "consumer-staples": [("Gross margin and inventory turns show a consumer company's pricing power", "pricing power through gross margin and inventory turns"),
+                         (FX_T, "Procter & Gamble's exchange-rate effects (fiscal year ending June)"),
+                         ("Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income", "excise taxes inside beverage revenue (Boston Beer: the two revenue concepts differ by 6.9% for 2016)"),
+                         (RS_T, "Tyson's FB64 order was vetoed a few cents over the risk limit")],
+    "consumer-discretionary": [("Gross margin and inventory turns show a consumer company's pricing power", "margins and inventory in retail and apparel"),
+                               (FX_T, "Nike's exchange-rate effects (fiscal year ending May)"),
+                               ("Lesson - extreme moves - a large one-day move is data until a second source confirms it", "GameStop's 2021 moves the price check could not confirm")],
+    "materials": [(DV_T, "Nucor's undesignated hedge results"),
+                  ("Lesson - extreme moves - a large one-day move is data until a second source confirms it", "Howmet's unresolved move on 2020-03-24")],
+    "communication-services": [("Share classes change who controls a company but not how its earnings are divided", "dual-class control at Alphabet and Meta"),
+                               ("Per-class share counts are missing from SEC companyfacts", "why per-class counts cannot be read from companyfacts"),
+                               ("Lesson - share counts - per-class counts and several registrants make a cover page ambiguous", "the FB63.1 and FB64 share-count failures"),
+                               (RATES, "for a company with little debt, rates are a valuation question, not a solvency one")],
+    "information-technology": [("Semiconductor results swing with the inventory cycle, so margins are read over a cycle", "chip margins read over a cycle"),
+                               ("Free cash flow can fall while revenue rises", "why free cash flow and revenue can move apart"),
+                               ("Research verdicts for the FB64 decisions", "EPAM 2021 was one of four cases supportive on two research lines")],
+}
+
+
+def _exists(t):
+    return any((ROOT / d / f"{t}.md").exists() for d in ("Research/Methods", "Research/Lessons", "Research/Demonstrations", "Research/Investigations", "Wiki"))
+
+
 def write() -> dict:
     idx = json.loads(N.INDEX.read_text())["rows"]
     rj = json.loads((ROOT / "state" / "fb68" / "rejections.json").read_text())
@@ -128,6 +193,9 @@ def write() -> dict:
                   "sector ineligible (14 strata in cohort B, 4 in cohort A). These research measures do not change that until a decision method "
                   "using them is built and tested.", ""]
         dfx = Counter(d["kind"] for r in reg["rows"] if any(x["cik"] == r["cik"] for x in rows) for d in r["defects"])
+        conn = [(t, why) for t, why in CONNECT.get(sec, []) if _exists(t)]
+        if conn:
+            L += ["## Connected concepts", ""] + [f"- [[{t}]]: {why}" for t, why in conn] + [""]
         L += ["## Data limits found in this sector", "", ("- " + "; ".join(f"{v} {k}" for k, v in dfx.most_common())) if dfx else "- none in the registry", "",
               "## Related", "", "[[Financial data defect registry]] · [[Why FB64 approved no investments]] · [[00 - Financial Brain 68.0 Vault Intelligence Command Center]]"]
         (OUT / f"{title}.md").write_text("\n".join(L) + "\n")

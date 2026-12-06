@@ -24,7 +24,7 @@ status: ESCALATED TO THE OWNER (no file moved or deleted)
 - The repository is public (GitHub API `visibility: public`, checked 2026-12-06), and the raw files are downloadable from
   `raw.githubusercontent.com` without signing in (HTTP 200 for the example file).
 - First committed: 3868e14 2026-12-05.
-- FB64 already keeps raw prices out of the repository: `.gitignore` has `__pycache__/`; `data/series_cache.json`; `# FB63.1 caches (SEC bulk extracts, Alpaca daily bars): Actions cache only, never committed`; `data/fb631/cache/`; `# FB64: raw Yahoo/Alpaca prices stay in the run's cache, never in the repo (their SHA-256 are in the case manifests)`; `data/fb64/cases/*/snapshot/prices_*.csv`; `data/fb64/cases/*/outcome/prices_*.csv`.
+- FB64 already keeps raw prices out of the repository: `.gitignore` has `__pycache__/`; `data/series_cache.json`; `# FB63.1 caches (SEC bulk extracts, Alpaca daily bars): Actions cache only, never committed`; `data/fb631/cache/`; `# FB64: raw Yahoo/Alpaca prices stay in the run's cache, never in the repo (their SHA-256 are in the case manifests)`; `data/fb64/cases/*/snapshot/prices_*.csv`; `data/fb64/cases/*/outcome/prices_*.csv`; `# FB69.1: SEC bulk archives and the classified per-filer facts stay in the Actions cache (fb691-sec-*), never committed`.
 
 ## Applicable terms (as published by Yahoo)
 

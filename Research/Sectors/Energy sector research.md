@@ -40,6 +40,13 @@ Profile **ENERGY_PRODUCER**:
 - fundamental stance: 7 NEGATIVE; 2 SUPPORTIVE
 - HIGH research challenges: none
 
+## Connected concepts
+
+- [[An oil producer's cash flow follows the commodity price, so leverage is tested at low prices]]: commodity-price leverage tests
+- [[Derivative gains and losses are hedging results, so they are read beside the exposure they offset]]: commodity hedges and where their results are reported
+- [[A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately]]: Exxon's exchange-rate effects on cash
+- [[Lesson - extreme moves - a large one-day move is data until a second source confirms it]]: Ovintiv's March 2020 moves were confirmed as market moves before its FB64 decision (2020-06-30)
+
 ## Data limits found in this sector
 
 - 3 PRIORITY_PICKS_SMALLER

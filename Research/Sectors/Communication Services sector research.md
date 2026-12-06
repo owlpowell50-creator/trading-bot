@@ -38,6 +38,13 @@ Profile **COMMUNICATION**:
 - fundamental stance: 3 NEGATIVE; 3 SUPPORTIVE; 1 NEUTRAL
 - HIGH research challenges: Leverage 2
 
+## Connected concepts
+
+- [[Share classes change who controls a company but not how its earnings are divided]]: dual-class control at Alphabet and Meta
+- [[Per-class share counts are missing from SEC companyfacts]]: why per-class counts cannot be read from companyfacts
+- [[Lesson - share counts - per-class counts and several registrants make a cover page ambiguous]]: the FB63.1 and FB64 share-count failures
+- [[Interest-rate changes reach every sector through a different channel]]: for a company with little debt, rates are a valuation question, not a solvency one
+
 ## Data limits found in this sector
 
 - 4 SHARE_CLASSES

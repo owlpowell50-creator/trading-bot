@@ -34,7 +34,7 @@
   {
    "dimension": "retrieval relevance (held-out questions)",
    "before": "hit@5 0.09, MRR 0.07 (search over the pre-FB68 notes)",
-   "after": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.71)"
+   "after": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.65)"
   },
   {
    "dimension": "knowledge freshness",
@@ -54,7 +54,7 @@
   {
    "dimension": "reproducibility",
    "before": "n/a",
-   "after": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 141d69feae6f7c72 (203 notes); identical: True"
+   "after": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 9af23e0dd12c133f (203 notes); identical: True"
   },
   {
    "dimension": "decision support (structured verdicts)",
@@ -101,11 +101,11 @@
   "point-in-time integrity": "0 notes cite a filing after their as-of date (contradiction check K5); FB64 frozen records unchanged: True (2009 files)",
   "research completeness": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 298, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}",
   "sector-specific appropriateness": "router with 17 profiles; 0 notes show industrial metrics for a bank or insurer (K6); the CIO's utility leverage threshold recorded as 7 open method contradictions",
-  "retrieval relevance (held-out questions)": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.71)",
+  "retrieval relevance (held-out questions)": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.65)",
   "knowledge freshness": "43 company notes on fiscal 2025 or later; 98 dated to an FB63.1/FB64 decision day (kept point in time on purpose)",
   "contradiction detection": "24 found ({'LOW': 7, 'HIGH': 3, 'MEDIUM': 14}); 10 resolved by evidence; 14 open with owners",
   "financial question answering": "10/10 demonstrations pass their independent checks",
-  "reproducibility": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 141d69feae6f7c72 (203 notes); identical: True",
+  "reproducibility": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 9af23e0dd12c133f (203 notes); identical: True",
   "decision support (structured verdicts)": "79 FB64 no-buys split into {'DATA INTEGRITY FAILURE': 6, 'INSUFFICIENT EVIDENCE': 0, 'UNATTRACTIVE OPPORTUNITY': 32, 'POTENTIALLY ATTRACTIVE OPPORTUNITY': 14, 'STRATEGY NOT VALIDATED': 27}; all labels kept per case; corr",
   "lessons from failures": "12 lessons with evidence levels {'TESTED IN CODE': 4, 'MEASURED': 6, 'VALIDATED ON UNTOUCHED': 2}",
   "uncertainty handling": "37 meaningless ratios suppressed with the reason; 34 measures named as not in XBRL rather than estimated",

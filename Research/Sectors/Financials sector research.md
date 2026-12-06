@@ -47,6 +47,16 @@ Profile **INSURER**:
 
 - no case: the FB64 decision engine has no bank, insurer or REIT metrics and the protocol made the sector ineligible (14 strata in cohort B, 4 in cohort A). These research measures do not change that until a decision method using them is built and tested.
 
+## Connected concepts
+
+- [[Banks are analysed through net interest income, credit losses and capital, not revenue and margins]]: bank measures: net interest income, provisions, deposits, capital
+- [[Insurers are analysed through underwriting results and reserves, not margins on revenue]]: insurer measures: loss and combined ratios, reserves, float income
+- [[A bond portfolio's loss from a rise in yields is about its duration times the change in yield]]: held-to-maturity losses and implied duration of seven banks' securities books at the end of 2022
+- [[Interest-rate changes reach every sector through a different channel]]: the same rate rise helps net interest income and hurts securities values
+- [[The yield curve inverted before each recession since 2000, and the date of a recession is known only months later]]: the yield curve as a credit-cycle signal, used point in time
+- [[Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)]]: a like-for-like bank comparison
+- [[Demo 8 - Cross-sector effects of the 2022 rate increases]]: net interest income and funding costs in 2022
+
 ## Data limits found in this sector
 
 - none in the registry

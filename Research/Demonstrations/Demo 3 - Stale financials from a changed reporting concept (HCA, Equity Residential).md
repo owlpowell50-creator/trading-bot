@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** registry
 
-**Notes the retriever returned:** [[Financial data defect registry]] · [[A revenue concept the shared map does not know makes the latest year look years old]] · [[Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old]] · [[Lessons from FB63 to FB65]] · [[A SPAC merger is a reverse recapitalisation: the target becomes the company and its history]]
+**Notes the retriever returned:** [[Financial data defect registry]] · [[A revenue concept the shared map does not know makes the latest year look years old]] · [[Health Care sector research]] · [[Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old]] · [[Lessons from FB63 to FB65]]
 
 ## Result
 
