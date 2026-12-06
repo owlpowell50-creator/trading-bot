@@ -1,0 +1,95 @@
+# Financial Brain 69.1 - PROJECT FOUNDATION (BOT 1): the FB40 data repair. Research only: never trades.
+# SEC bulk archives (public) and the FB40 caches (the licensed Alpaca bars stay in the Actions cache, read only) ->
+# the classified facts, the FB40 rebuild with its corrections, the truncation test and the independent verification.
+# Only DERIVED results are committed (state/fb691, state/fb40_factors_v2.json): no prices, no raw SEC archives.
+name: FB69.1 data integrity repair
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "all (sec + build + verify) | build (+ verify) | verify"
+        required: false
+        default: "all"
+      refresh:
+        description: "download the SEC archives again even if cached: yes | no"
+        required: false
+        default: "no"
+permissions:
+  contents: write
+concurrency:
+  group: fb691
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Self-tests (NuScale's real SEC records and synthetic data)
+        run: python -m unittest tests.test_fb691 -q
+      - name: The registered rule is the code that runs; FB40's frozen code is untouched
+        run: |
+          python - <<'PY'
+          import json
+          from tools.fb691 import registry as R
+          c = R.check(); print(json.dumps(c, indent=1))
+          assert c["chain_ok"] and c["registered"] and c["frozen_factor_data_untouched"], c
+          assert c["code_matches_last_registration"], "result code changed since the last registration: register an amendment first"
+          PY
+      - name: Restore the FB40 SEC extract (read only)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: factor-sec-fb691-none
+          restore-keys: factor-sec-
+      - name: Restore the FB40 monthly bars (read only, licensed)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-fb691-none
+          restore-keys: factor-prices-
+      - name: The FB40 caches are present
+        run: test -f data/factor/sec.json.gz && test -f data/factor/prices.npz && ls -la data/factor
+      - name: Restore the FB69.1 SEC inputs
+        if: inputs.refresh != 'yes'
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/fb691/sec.json.gz
+            data/fb691/rawlite.jsonl.gz
+          key: fb691-sec-${{ github.run_id }}
+          restore-keys: fb691-sec-
+      - name: SEC bulk archives -> classified facts of every listed filer
+        id: sec
+        if: inputs.stage == 'all' || inputs.stage == ''
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ ! -f data/fb691/sec.json.gz ]; then
+            python -m tools.fb691 sec && echo "fresh=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "FB69.1 SEC inputs restored from the cache"
+          fi
+      - name: Save the FB69.1 SEC inputs
+        if: steps.sec.outputs.fresh == 'yes'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            data/fb691/sec.json.gz
+            data/fb691/rawlite.jsonl.gz
+          key: fb691-sec-${{ github.run_id }}
+      - name: Reproduce FB40, build the corrected variants, truncation test, registry
+        if: inputs.stage != 'verify'
+        run: python -m tools.fb691 build
+      - name: Independent verification from data.sec.gov
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m tools.fb691 verify
+      - name: Save the derived results
+        if: always()
+        run: bash tools/save.sh "FB69.1 data $(date -u +%FT%TZ)" state/fb691 state/fb40_factors_v2.json

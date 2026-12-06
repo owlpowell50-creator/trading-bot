@@ -1,0 +1,113 @@
+{
+ "project": "FINANCIAL BRAIN 69.1 - PROJECT FOUNDATION: the financial data integrity and intelligence repair",
+ "owner_prompt": "6 Dec 2026 15:28 Rome (chat attachment)",
+ "session": "claude-1 (BOT 1, owner of FB40 and of PROJECT REALITY)",
+ "status_words": [
+  "IMPLEMENTED",
+  "TESTED WITH SYNTHETIC DATA",
+  "VALIDATED WITH HISTORICAL DATA",
+  "PROSPECTIVELY VALIDATED",
+  "OPERATIONAL",
+  "BLOCKED"
+ ],
+ "trust_labels": [
+  "VERIFIED",
+  "VERIFIED WITH LIMITATIONS",
+  "UNRESOLVED",
+  "INVALID",
+  "MISSING"
+ ],
+ "starting_state": {
+  "recorded_at": "2026-12-06T14:50:45Z",
+  "git_head": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
+  "origin_main": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
+  "commits_checked": {
+   "5553ede": {
+    "on_main": true,
+    "subject": "2026-12-06 14:15:23 +0100 PROJECT REALITY: the accounting history (FC-01's evidence) is a hash-chained log like every state/reality log; the one plain line writ"
+   },
+   "97c2d71": {
+    "on_main": true,
+    "subject": "2026-12-05 20:31:59 +0100 FB63.1 results: 32 audited historical decisions, scorecard, synthetic execution fixture, lessons; Wiki lessons"
+   },
+   "c0bb23b": {
+    "on_main": true,
+    "subject": "2026-12-05 19:10:56 +0000 FB63.1 strategy data 2026-12-05T19:10:55Z"
+   },
+   "383ad26": {
+    "on_main": true,
+    "subject": "2026-12-05 19:22:38 +0100 FB63.1 protocol FB631-PROTOCOL-1 frozen before any case selection and before the strategy backtest; stage: strategy"
+   },
+   "39dc7cc": {
+    "on_main": false,
+    "subject": "2026-12-06 13:08:26 +0100 FB63.1 follow-up: cio-631.1 (zero-revenue guard, shares from the rounded stop), backtest errors recorded, history before 2016 from Yah"
+   },
+   "ef2f18a": {
+    "on_main": false,
+    "subject": "2026-12-06 14:55:03 +0100 FB63.1 follow-up: cache the pre-2016 history backfill; strategy2 rerun with cio-631 and cio-631.1 (amendment 6)"
+   }
+  },
+  "latest_bot1_checkpoint": {
+   "commit": "5553ede",
+   "file": "Company/_registry/expansion_checkpoint_reality.json"
+  },
+  "bot3_631_fixes": {
+   "on_main": "FB63.1 rule (tools/fb631/pitfund.py, continuity.py; commit 97c2d71) and the affected list (c0bb23b)",
+   "not_on_main": "cio-631.1 follow-up (zero-revenue guard, shares from the rounded stop; tools/fb631/v2.py) on branch claude-3/fb631 (39dc7cc, ef2f18a: 4 commits ahead of main)"
+  },
+  "fb40": {
+   "code": "tools/factor_data.py (build) and tools/fb40_factors.py (evaluation)",
+   "data_generated": "2026-12-05",
+   "sec_extract_generated": "2026-12-05",
+   "window": [
+    "2017-01",
+    "2026-11"
+   ],
+   "tracks": [
+    "F1 quality + value + free cash flow",
+    "F2 growth + profitability + resilience",
+    "F3 low volatility",
+    "EW universe (all 1,000)",
+    "SPY"
+   ],
+   "evaluation": {
+    "holdout_looks": 2,
+    "n_trials": 40,
+    "eligible": [],
+    "sharpe": {
+     "F1 quality + value + free cash flow": 0.5387,
+     "F2 growth + profitability + resilience": 0.626,
+     "F3 low volatility": 0.5167,
+     "P1 S&P 500 fund (buy and hold)": 0.7943,
+     "P2 60/40 (S&P 500 fund / 5-10y Treasuries)": 0.7171,
+     "livecore (family walk-forward): the long-term rule's family": 0.551,
+     "tech (family walk-forward): best long-term family on 4 Dec": 0.9679,
+     "EW universe (all 1,000)": 0.5093,
+     "SPY (Alpaca, dividends reinvested)": 0.7953
+    }
+   },
+   "frozen_by": "FB64-PROTOCOL-1 lists tools/factor_data.py as decision code (SHA-256 a08061fe...); it cannot be edited: the repair lives in a new module and leaves it byte-identical"
+  },
+  "m0066_m0069": {
+   "affected_list": "data/fb631/strategy/bot1_affected.json",
+   "generated": "2026-12-05T19:10:49+00:00",
+   "filers_classified": 1929,
+   "spac_derived_filers": 117,
+   "shell_values_first_filed": 311,
+   "meaning": "exposure: shell values that FB40's first-filed rule keeps, with the months the filer was in the universe after the filing; not yet the values FB40 actually used"
+  },
+  "sha256": {
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb40_factors.py": "2fc4936dc4429532a294cb5a59c501bdb0f91135a6fc75ef4ac7e6dfadd2fdf4",
+   "state/fb40_factors.json": "73594ab25eb9c6e4cac90fbaaa47d2f44b2bfe669a89ff83ce853b01de933f1a",
+   "state/fb40_factors_eval.json": "43feeb0dfa3361c60152556b706bea8b415bb8e0f97e6b1900e3424cc08fbe1a",
+   "data/fb631/strategy/bot1_affected.json": "784264a888d4c23d9791b54c1066ab06ad325efe640429e54f23296850a764e2",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "data/fb64/protocol.json": "84b58b61e9a0b99de6387bc18537d3dd69d8bb8328017d657f07af45b27c53c5",
+   "state/reality/pit/CIK0001822966.json": "a14bc0bcce95e21f8c984b60404dd1fca5db1853375595c798ccef60d1e27a68",
+   "Wiki/First-filed early years of a SPAC successor belong to the shell.md": "9e496f321bd55ca0cb52e0541c3749024cc11b1c364ae84ed5f004e6cee65856"
+  }
+ },
+ "phases": {}
+}

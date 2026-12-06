@@ -1,0 +1,326 @@
+"""
+facts.py - FB40's first-filed lists rebuilt from raw SEC facts, with the accession and class of every value, and the
+corrected lists (standard library + tools/factor_data.py, imported read-only).
+
+A filer's inputs are kept as a "rawlite" record built once from its companyfacts and submissions documents:
+  facts  every annual-form fact of FB40's concepts (every form for the share counts), in companyfacts order:
+         [concept index, start, end, value, filed, accession, form]
+  acc    every accession among the filer's us-gaap facts: [form, None, filed, has revenue, has assets, revenue > 0,
+         latest period end]
+  cand   annual facts of revenue-like concepts outside FLOW["revenue"] (the stale-concept check)
+  ident  tools/fb691/classify.identity(submissions)
+derive(rawlite, at) then gives, as known at `at` (None = all): the class of every value, FB40's v1 lists (identical to
+factor_data.extract on the same document - checked for every filer in secdata.py), the corrected lists (usable classes
+only), the date the filer became a known operating company, and the quality checks of Phase 7.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date
+
+from tools import factor_data as FD
+from tools.fb691 import classify as CL
+
+LABELS = list(FD.FLOW) + list(FD.INSTANT)
+REV = set(FD.FLOW["revenue"])
+REV_LIKE = re.compile(r"Revenue|Sales")
+NOT_TOTAL = re.compile(r"Cost|Deferred|Unbilled|Receivable|Tax|Expense|Allowance|Payable|Proceeds|Gain|Loss|Unearned|"
+                       r"Liabilit|Discontinued|Percent|Number|Remaining|PerShare|IncreaseDecrease|Backlog|Obligation|"
+                       r"Return|Discount|Interest|Reserve|Asset|Impairment|Commission|Royalt|Segment|Intersegment|"
+                       r"Related|Affiliate|Other|Excise|Concentration|Recogni|Performance|Adjustment|Lease")
+SHARE_LOW, SHARE_HIGH = 0.5, 2.0
+
+
+# ------------------------------------------------------------------------------------------------ rawlite
+def rawlite(cf: dict, ident: dict, full: bool = True) -> dict:
+    """full=False keeps only the facts (enough to rebuild FB40's v1 lists: the parity check of filers FB40 cannot hold)."""
+    facts = cf.get("facts") or {}
+    g = facts.get("us-gaap") or {}
+    out = {"facts": {}, "acc": {}, "cand": {}, "ident": ident, "entity": cf.get("entityName") or ""}
+    for label, concepts in {**FD.FLOW, **FD.INSTANT}.items():
+        rows = []
+        for i, c in enumerate(concepts):
+            for o in ((g.get(c) or {}).get("units") or {}).get("USD") or []:
+                if o.get("form") in FD.ANNUAL:
+                    rows.append([i, o.get("start"), o.get("end"), o.get("val"), o.get("filed"), o.get("accn"), o.get("form")])
+        if rows:
+            out["facts"][label] = rows
+    for label, tax, c in FD.SHARES:
+        rows = [[0, o.get("start"), o.get("end"), o.get("val"), o.get("filed"), o.get("accn"), o.get("form")]
+                for o in (((facts.get(tax) or {}).get(c) or {}).get("units") or {}).get("shares") or []]
+        if rows:
+            out["facts"][label] = rows
+    if not full:
+        return out
+    acc = out["acc"]
+    for c, d in g.items():
+        rv, asr = c in REV, c == "Assets"
+        cand = REV_LIKE.search(c) and not rv and not NOT_TOTAL.search(c)
+        for unit, obs in (d.get("units") or {}).items():
+            for o in obs:
+                a = o.get("accn")
+                if not a:
+                    continue
+                m = acc.get(a)
+                if m is None:
+                    m = acc[a] = [o.get("form"), None, o.get("filed"), 0, 0, 0, ""]
+                e = o.get("end") or ""
+                if e > m[6]:
+                    m[6] = e
+                if rv and o.get("val") is not None:
+                    m[3] = 1
+                    if o["val"] > 0:
+                        m[5] = 1
+                if asr and o.get("val") is not None:
+                    m[4] = 1
+                if cand and unit == "USD" and o.get("form") in FD.ANNUAL and o.get("start") and o.get("val") is not None:
+                    try:
+                        dur = (date.fromisoformat(o["end"]) - date.fromisoformat(o["start"])).days
+                    except (TypeError, ValueError):
+                        continue
+                    if 330 <= dur <= 400:
+                        out["cand"].setdefault(c, []).append([o["end"], o["val"], o.get("filed"), a, o.get("form")])
+    return out
+
+
+def from_pit_store(doc: dict) -> dict:
+    """A rawlite record from a PROJECT REALITY point-in-time file (state/reality/pit/CIK*.json): its records carry the
+    same fields as companyfacts (concept, period, value, filed, accession, form) and its filing list the report dates."""
+    cf = {"facts": {}, "entityName": doc.get("entity")}
+    for r in doc.get("records") or []:
+        tax, c = r["concept"].split(":", 1)
+        unit = r.get("unit") or "USD"
+        cf["facts"].setdefault(tax, {}).setdefault(c, {"units": {}})["units"].setdefault(unit, []).append(
+            {"start": r.get("period_start"), "end": r.get("period_end"), "val": r.get("value"), "filed": r.get("filed"),
+             "accn": r.get("accession"), "form": r.get("form"), "fy": r.get("fy"), "fp": r.get("fp")})
+    F = doc.get("filings") or {}
+    rows = sorted(F.items(), key=lambda kv: kv[1].get("accepted_raw") or "", reverse=True)
+    sub = {"cik": doc.get("cik"), "name": doc.get("entity"), "sic": doc.get("sic"), "formerNames": doc.get("formerNames") or [],
+           "filings": {"recent": {"accessionNumber": [a for a, _ in rows], "form": [f.get("form") for _, f in rows],
+                                  "filingDate": [f.get("filed") for _, f in rows], "reportDate": [f.get("report_date") for _, f in rows],
+                                  "acceptanceDateTime": [f.get("accepted_raw") for _, f in rows], "items": [f.get("items") for _, f in rows]}}}
+    return rawlite(cf, CL.identity(sub))
+
+
+# ------------------------------------------------------------------------------------------------ lists
+def _lists(rl: dict, keep=None) -> tuple:
+    """factor_data.extract's lists from the rawlite facts that pass keep(row, label); with their provenance
+    {label: {end: [accession, concept, form, filed]}}. keep=None gives exactly extract(cf)."""
+    out, prov = {}, {}
+    F = rl["facts"]
+    for label, concepts in {**FD.FLOW, **FD.INSTANT}.items():
+        rows = F.get(label) or []
+        flow = label in FD.FLOW
+        merged, src = {}, {}
+        for i, c in enumerate(concepts):
+            units = [{"start": r[1], "end": r[2], "val": r[3], "filed": r[4], "form": r[6], "accn": r[5]}
+                     for r in rows if r[0] == i and (keep is None or keep(r, label))]
+            if not units:
+                continue
+            for end, v in FD._first_filed(units, flow).items():   # noqa: SLF001 - the frozen selection itself
+                cur = merged.get(end)
+                if cur is None or v[2] < cur[2]:
+                    merged[end] = list(v)
+                    src[end] = (c, units)
+        if merged:
+            out[label] = sorted(merged.values())
+            prov[label] = {end: _prov(units, end, merged[end], flow, c) for end, (c, units) in src.items()}
+    for label, _, c in FD.SHARES:
+        by_end, pv = {}, {}
+        for r in F.get(label) or []:
+            if keep is not None and not keep(r, label):
+                continue
+            end, filed, val = r[2], r[4], r[3]
+            if not end or not filed or not val or val <= 0:
+                continue
+            if c == "WeightedAverageNumberOfDilutedSharesOutstanding":
+                st = r[1]
+                if not st:
+                    continue
+                try:
+                    if not 80 <= (date.fromisoformat(end) - date.fromisoformat(st)).days <= 400:
+                        continue
+                except ValueError:
+                    continue
+            cur = by_end.get(end)
+            if cur is None or filed < cur[2]:
+                by_end[end] = [end, float(val), filed]
+                pv[end] = [r[5], c, r[6], filed]
+        if by_end:
+            out[label] = sorted(by_end.values())
+            prov[label] = pv
+    return out, prov
+
+
+def _prov(units, end, v, flow, concept):
+    for o in units:          # the observation factor_data._first_filed kept: the first, in order, with that end and date
+        if o.get("form") not in FD.ANNUAL or o.get("end") != end or o.get("filed") != v[2] or o.get("val") is None:
+            continue
+        st = o.get("start")
+        if flow:
+            try:
+                if not st or not 330 <= (date.fromisoformat(end) - date.fromisoformat(st)).days <= 400:
+                    continue
+            except ValueError:
+                continue
+        elif st:
+            continue
+        if float(o["val"]) == v[1]:
+            return [o.get("accn"), concept, o.get("form"), v[2]]
+    return [None, concept, None, v[2]]
+
+
+# ------------------------------------------------------------------------------------------------ derive
+def derive(rl: dict, at: str = None, verified: dict = None, share_check: bool = False) -> dict:
+    """Everything FB69.1 needs about one filer, as known at `at` (ISO date; None = the whole record).
+
+    verified: "auto" (v2.1) = the revenue-like concepts verified, as known at `at`, as this filer's own total revenue;
+    share_check: drop cover / balance-sheet share counts inconsistent with the diluted average (v2.1)."""
+    ident = rl["ident"]
+    comb = CL.combination(ident, at)
+    acc = rl["acc"]
+    cut = at[:10] if at else None
+    vis = (lambda r: (r[4] or "") < cut) if cut else (lambda r: True)
+    maxend = {a: m[6] for a, m in acc.items()}
+    posrev = {a: bool(m[5]) for a, m in acc.items()}
+    fc = {}
+
+    def fclass(a):
+        if a not in fc:
+            fc[a] = CL.filing_class(a, comb, ident, maxend, posrev)
+        return fc[a]
+
+    def cls(r, label):
+        return CL.fact_class(r[2] or "", fclass(r[5]), comb, cover_shares=label == "shares_dei")
+
+    v1, p1 = _lists(rl, keep=(lambda r, label: vis(r)) if cut else None)
+    v2, p2 = _lists(rl, keep=lambda r, label: vis(r) and cls(r, label) in CL.USABLE)
+    # the class of every value v1 selected
+    v1_cls = {label: {end: cls([None, None, end, None, p[3], p[0], p[2]], label) for end, p in pv.items()}
+              for label, pv in p1.items()}
+    counts = {}
+    for label, rows in rl["facts"].items():
+        for r in rows:
+            if vis(r):
+                k = cls(r, label)
+                counts.setdefault(label, {}).setdefault(k, 0)
+                counts[label][k] += 1
+    # operating status: revenue and total assets public in the filer's own (usable) reports, or an IPO prospectus
+    usable_acc = [(m[2], m[3], m[4]) for a, m in acc.items()
+                  if m[2] and (not cut or m[2] < cut) and fclass(a) in ("continuous", "registrant")]
+    fr = min((f for f, h, _ in usable_acc if h), default=None)
+    fa = min((f for f, _, h in usable_acc if h), default=None)
+    facts_op = max(fr, fa) if fr and fa else None
+    ipo = ident.get("ipo_prospectus")
+    ipo = ipo[:10] if ipo and (not cut or ipo[:10] < cut) else None
+    if comb["kind"] == "continuous":
+        op = (min(facts_op, ipo) if ipo else facts_op) if facts_op else None
+    elif comb["kind"] == "combined":
+        op = max(comb["known_at"][:10], facts_op) if facts_op else None
+    else:
+        op = None
+    out = {"comb": comb, "v1": v1, "p1": p1, "v1_class": v1_cls, "v2": v2, "p2": p2, "class_counts": counts,
+           "operating": {"first_revenue_fact": fr, "first_assets_fact": fa, "facts": facts_op, "ipo_prospectus": ipo, "op": op},
+           "first_registrant_month": CL.first_registrant_month(comb)}
+    # ---- Phase 7A: revenue-like concepts outside the map, verified against the mapped revenue where both exist
+    out["stale"] = stale_concepts(rl, v1, cut)
+    if verified == "auto":
+        verified = {"revenue": [x for x in out["stale"] if x["status"].startswith("verified")]}
+    if verified and any(verified.values()):
+        out["v21"], out["p21"] = fill_verified(rl, v2, p2, verified, vis, cls)
+    if share_check:
+        base = out.get("v21") or v2
+        out["v21"], out["share_flags"] = check_shares(base, out.get("p21") or p2)
+    return out
+
+
+def stale_concepts(rl: dict, v1: dict, cut: str = None) -> list:
+    """Revenue-like concepts outside FLOW["revenue"] that carry fiscal years the mapped list lacks (while net income has
+    them), each with its verification against the mapped revenue in the years both report."""
+    ni = {e for e, _, f in v1.get("net_income") or [] if not cut or f < cut}
+    mapped = {e: (v, f) for e, v, f in v1.get("revenue") or [] if not cut or f < cut}
+    gap = sorted(e for e in ni if not any(abs(_d(e, m)) <= 20 for m in mapped))
+    out = []
+    if not gap:
+        return out
+    for c, rows in (rl.get("cand") or {}).items():
+        rows = [r for r in rows if not cut or (r[2] or "") < cut]
+        fills = sorted({e for e in gap if any(abs(_d(e, r[0])) <= 3 for r in rows)})
+        if not fills:
+            continue
+        same, diff, when = [], [], []
+        for e, (v, vf) in mapped.items():
+            vals = [(float(r[1]), r[2]) for r in rows if abs(_d(e, r[0])) <= 3]
+            if not vals:
+                continue
+            eq = [f for x, f in vals if abs(x - v) <= max(1.0, 1e-6 * abs(v))]
+            if eq:
+                same.append(e)
+                when.append(max(min(eq), vf))      # both figures public: the equivalence is known from then
+            else:
+                diff.append(e)
+        status = ("verified: equal to the mapped revenue in " + ", ".join(sorted(same)[-3:]) if same and not diff else
+                  "rejected: differs from the mapped revenue in " + ", ".join(sorted(diff)[-3:]) if diff else
+                  "unverified: no year reported under both concepts")
+        out.append({"concept": c, "fills": fills, "status": status, "overlap_equal": sorted(same),
+                    "overlap_different": sorted(diff), "evidence_public": min(when) if same and not diff else None})
+    return out
+
+
+def fill_verified(rl, v2, p2, verified, vis, cls):
+    """v2 lists plus, for fiscal years the mapped concepts lack, the first-filed value of a VERIFIED equivalent; a
+    filled value counts from its filing or from the day the equivalence evidence was public, whichever is later."""
+    out = {k: [list(x) for x in v] for k, v in v2.items()}
+    prov = {k: dict(v) for k, v in p2.items()}
+    for label, entries in verified.items():
+        have = {e for e, _, _ in out.get(label) or []}
+        for x in entries:
+            c, ev = x["concept"], x["evidence_public"]
+            rows = [r for r in (rl.get("cand") or {}).get(c, [])
+                    if vis([None, None, r[0], r[1], r[2], r[3], r[4]]) and cls([None, None, r[0], r[1], r[2], r[3], r[4]], label) in CL.USABLE]
+            first = {}
+            for e, v, f, a, form in rows:
+                if e not in first or f < first[e][2]:
+                    first[e] = [e, float(v), f, a, form]
+            for e, y in first.items():
+                if not any(abs(_d(e, h)) <= 20 for h in have):
+                    usable_from = max(y[2], ev)
+                    out.setdefault(label, []).append([e, y[1], usable_from])
+                    prov.setdefault(label, {})[e] = [y[3], c + " (verified equivalent)", y[4], usable_from]
+                    have.add(e)
+        if label in out:
+            out[label] = sorted(out[label])
+    return out, prov
+
+
+def check_shares(lists: dict, prov: dict) -> tuple:
+    """Cover and balance-sheet share counts checked against the diluted weighted average of the latest period that ended
+    up to 200 days before: a count below half or above twice it is not used (often one class of several); a count with
+    no average to compare stays, labelled unverified. Nothing is estimated: only reported counts are kept or dropped."""
+    wad = sorted(lists.get("shares_wad") or [])
+    out = {k: [list(x) for x in v] for k, v in lists.items()}
+    flags = []
+    for label in ("shares_dei", "shares_cs"):
+        keep = []
+        for end, val, filed in lists.get(label) or []:
+            ref = [w for w in wad if -10 <= _d(w[0], end) <= 200 and w[2] <= filed]   # period ended <=200 days before
+            if not ref:
+                keep.append([end, val, filed])
+                flags.append([label, end, val, None, None, "unverified: no diluted average to compare"])
+                continue
+            w = max(ref, key=lambda x: x[0])
+            ratio = val / w[1] if w[1] else None
+            if ratio is not None and not SHARE_LOW <= ratio <= SHARE_HIGH:
+                flags.append([label, end, val, w[1], round(ratio, 3), "dropped: inconsistent with the diluted average"])
+            else:
+                keep.append([end, val, filed])
+        if keep:
+            out[label] = keep
+        else:
+            out.pop(label, None)
+    return out, flags
+
+
+def _d(a: str, b: str) -> int:
+    """days from a to b"""
+    return (date.fromisoformat(b[:10]) - date.fromisoformat(a[:10])).days

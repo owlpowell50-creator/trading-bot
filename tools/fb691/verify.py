@@ -1,0 +1,223 @@
+"""
+verify.py - GitHub: an INDEPENDENT re-derivation of the FB69.1 repair for a pre-registered sample (Phase 6).
+
+It reads the SEC's per-filer APIs (data.sec.gov companyfacts and submissions, not the bulk archives the build used) and
+derives, with its own code, what the registry and the audit should say: the closing (8-K item 5.06 report date), the
+report period of every filing, the first-filed annual value of each affected year (the FB40 rule) and the first value the
+registrant itself presented (the corrected rule). It imports nothing from tools/fb691's logic or tools/factor_data.py;
+the FB40 concept lists below are the protocol's data, restated. Expected and actual answers therefore come from
+different code and different downloads.
+
+Sample (registered in state/fb691/registry.jsonl before any result): NuScale plus 11 supported defects drawn with
+random.Random(691) from the registry sorted by CIK, and 6 controls drawn the same way from the audit's control filers.
+NuScale is also checked against PROJECT REALITY's own point-in-time store (state/reality/pit/CIK0001822966.json).
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import os
+import random
+import time
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE = ROOT / "state" / "fb691"
+NUSCALE = 1822966
+ANNUAL = ("10-K", "10-K/A", "10-KT", "10-KT/A")
+CONCEPTS = {  # FB40-PROTOCOL-A1's lists (tools/factor_data.py FLOW / INSTANT), restated as data
+    "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueGoodsNet", "SalesRevenueServicesNet",
+                "RevenuesNetOfInterestExpense", "RegulatedAndUnregulatedOperatingRevenue", "ElectricUtilityRevenue", "OilAndGasRevenue"],
+    "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfServices"],
+    "gross_profit": ["GrossProfit"],
+    "net_income": ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
+    "ocf": ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
+    "assets": ["Assets"], "liabilities": ["Liabilities"],
+    "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
+    "equity_total": ["StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "StockholdersEquity"],
+}
+FLOWS = {"revenue", "cogs", "gross_profit", "net_income", "ocf", "capex"}
+
+
+def get(url: str) -> dict:
+    ua = os.environ.get("SEC_USER_AGENT") or "TradingBotResearch admin@tradingbot-research.example"
+    for i in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=60) as r:
+                time.sleep(0.15)
+                return json.loads(r.read())
+        except Exception:  # noqa: BLE001
+            if i == 4:
+                raise
+            time.sleep(2 * (i + 1))
+
+
+def submissions(cik: int) -> dict:
+    """{accession: (form, reportDate, acceptance, items)} over all pages, plus former names."""
+    s = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+    blocks = [s["filings"]["recent"]] + [get("https://data.sec.gov/submissions/" + f["name"]) for f in s["filings"].get("files", [])]
+    acc = {}
+    for b in blocks:
+        for i, a in enumerate(b["accessionNumber"]):
+            acc[a] = (b["form"][i], b["reportDate"][i] or None, b["acceptanceDateTime"][i], b.get("items", [""] * len(b["form"]))[i] or "")
+    return {"name": s.get("name"), "former": s.get("formerNames") or [], "sic": str(s.get("sic") or ""), "acc": acc}
+
+
+def closing_of(sub: dict) -> dict:
+    """Latest change in shell status: 8-K item 5.06 report dates grouped within 31 days; else a dropped SPAC name."""
+    ev = sorted((v[1] or "", v[2], a) for a, v in sub["acc"].items() if v[0].startswith("8-K") and "5.06" in v[3])
+    groups = []
+    for rd, acc, a in ev:
+        if groups and (date.fromisoformat(rd) - date.fromisoformat(groups[-1][0][0])).days <= 31:
+            groups[-1].append((rd, acc, a))
+        else:
+            groups.append([(rd, acc, a)])
+    if groups:
+        g = groups[-1]
+        return {"closing": g[0][0], "known": min(x[1] for x in g), "basis": "8-K 5.06", "groups": len(groups)}
+    def spac_like(name):
+        words = "".join(ch if ch.isalnum() else " " for ch in (name or "").upper()).split()
+        return "BLANK CHECK" in " ".join(words) or any(w in ("ACQUISITION", "ACQUISITIONS", "SPAC") for w in words)
+    spac = [n for n in sub["former"] if spac_like(n.get("name"))]
+    if spac and not spac_like(sub["name"]) and sub["sic"] != "6770":
+        last = max(spac, key=lambda n: n.get("to") or "")
+        return {"closing": (last.get("to") or "")[:10], "known": last.get("to"), "basis": "rename date", "groups": 0}
+    if spac_like(sub["name"]) or sub["sic"] == "6770":
+        return {"closing": None, "basis": "still a shell", "groups": 0}
+    return {"closing": None, "basis": None, "groups": 0}
+
+
+def first_filed(cf: dict, label: str, end: str, accept=None):
+    """FB40's rule, written again: among annual-form facts of the label's concepts for that period end (flows: 330-400
+    day periods; instants: no start), the earliest filing date wins; ties go to the earlier concept, then list order."""
+    best = None
+    g = (cf.get("facts") or {}).get("us-gaap") or {}
+    for ci, c in enumerate(CONCEPTS[label]):
+        for li, o in enumerate(((g.get(c) or {}).get("units") or {}).get("USD") or []):
+            if o.get("form") not in ANNUAL or o.get("end") != end or o.get("val") is None or not o.get("filed"):
+                continue
+            if label in FLOWS:
+                if not o.get("start"):
+                    continue
+                d = (date.fromisoformat(o["end"]) - date.fromisoformat(o["start"])).days
+                if not 330 <= d <= 400:
+                    continue
+            elif o.get("start"):
+                continue
+            if accept and not accept(o):
+                continue
+            key = (o["filed"], ci, li)
+            if best is None or key < best[0]:
+                best = (key, float(o["val"]), o.get("accn"), c)
+    return None if best is None else {"value": best[1], "accession": best[2], "filed": best[0][0], "concept": best[3]}
+
+
+def check_case(cik: int, entry: dict, audit_rows: list) -> dict:
+    cf = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
+    sub = submissions(cik)
+    cl = closing_of(sub)
+    out = {"cik": cik, "company": cf.get("entityName"), "checks": []}
+
+    def ck(what, expected, actual):
+        out["checks"].append({"check": what, "expected": expected, "actual": actual, "pass": expected == actual})
+
+    if entry is not None:                                          # a former shell from the registry
+        ck("closing date", cl["closing"], entry.get("merger_date"))
+        rd = lambda a: (sub["acc"].get(a) or (None, None))[1]       # noqa: E731
+        for r in entry.get("original_source_records") or []:
+            lab = "revenue" if r["label"] == "revenue_prior_year" else r["label"]
+            exp = first_filed(cf, lab, r["fiscal_year_end"])
+            ck(f"v1 first-filed {r['label']} {r['fiscal_year_end']}", [exp and exp["value"], exp and exp["accession"]], [r["value"], r["accession"]])
+            rep = rd(r["accession"])
+            exp_cls = "shell" if rep and cl["closing"] and rep < cl["closing"] else "not shell"
+            ck(f"class of {r['accession']} (report period {rep})", exp_cls, "shell" if r.get("class") == "shell" else "not shell")
+        for r in entry.get("correct_source_records") or []:
+            lab = "revenue" if r["label"] == "revenue_prior_year" else r["label"]
+            exp = first_filed(cf, lab, r["fiscal_year_end"],
+                              accept=lambda o: bool(rd(o.get("accn")) and cl["closing"] and rd(o.get("accn")) >= cl["closing"]))
+            ck(f"corrected {r['label']} {r['fiscal_year_end']} (registrant's first presentation)",
+               [exp and exp["value"], exp and exp["accession"]], [r.get("value"), r.get("accession")])
+    else:                                                          # a control: no shell history, nothing changes
+        ck("no change in shell status and no SPAC name", None, cl["closing"])
+    for row in audit_rows[:3]:                                     # what FB40 read in sampled stock-months
+        for k, x in (row.get("records_v1") or {}).items():
+            if k in ("shares", "revenue_prior_year"):
+                continue
+            exp = first_filed(cf, k, x["end"])
+            ck(f"{row['month']} v1 read {k} {x['end']}", [exp and exp["value"], exp and exp["filed"]], [x["value"], x["filed"]])
+        if entry is None:
+            ck(f"{row['month']} v2 reads the same records as v1 (control)", row.get("records_v1"), row.get("records_v2"))
+    return out
+
+
+def nuscale_vs_reality() -> dict:
+    """PROJECT REALITY's own point-in-time store (a third ingestion path) against the registry's NuScale entry."""
+    p = ROOT / "state" / "reality" / "pit" / "CIK0001822966.json"
+    if not p.exists():
+        return {"status": "REALITY store not present"}
+    d = json.loads(p.read_text())
+    recs = [r for r in d["records"] if r["concept"] == "us-gaap:NetIncomeLoss" and r["form"] in ANNUAL
+            and r["period_end"] == "2021-12-31" and r.get("period_start") == "2021-01-01"]
+    first = min(recs, key=lambda r: r["filed"])
+    later = [r for r in recs if r["accepted_raw"] > "2022-05-05T20:31:57Z"]
+    reg = json.loads((STATE / "registry.json").read_text())
+    e = next((x for x in reg["entries"] if x["cik"] == NUSCALE), None)
+    o = next((r for r in (e or {}).get("original_source_records", []) if r["label"] == "net_income" and r["fiscal_year_end"] == "2021-12-31"), None)
+    c = next((r for r in (e or {}).get("correct_source_records", []) if r["label"] == "net_income" and r["fiscal_year_end"] == "2021-12-31"), None)
+    rows = [{"check": "FY2021 net income first filed (shell 10-K)", "expected": [first["value"], first["accession"]],
+             "actual": [o and o["value"], o and o["accession"]]},
+            {"check": "FY2021 net income, the registrant's first presentation", "expected": [min(later, key=lambda r: r["filed"])["value"]] if later else None,
+             "actual": [c and c["value"]]}]
+    for r in rows:
+        r["pass"] = r["expected"] == r["actual"]
+    return {"source": str(p.relative_to(ROOT)), "checks": rows, "in_registry": e is not None}
+
+
+def cmd_verify(log=print):
+    reg = json.loads((STATE / "registry.json").read_text())
+    with gzip.open(STATE / "audit.json.gz", "rt") as fh:
+        audit = json.load(fh)["rows"]
+    checks = json.loads((STATE / "checks.json").read_text())
+    defects = sorted(e["cik"] for e in reg["entries"] if e["supported_defect"] and e["cik"] != NUSCALE)
+    rnd = random.Random(691)
+    sample = ([NUSCALE] if any(e["cik"] == NUSCALE for e in reg["entries"]) else []) + sorted(rnd.sample(defects, min(11, len(defects))))
+    controls = sorted(random.Random(691).sample(sorted(int(c) for c in checks["controls"]), min(6, len(checks["controls"]))))
+    by = {}
+    for r in audit:
+        if r.get("v1f"):
+            by.setdefault(r["cik"], []).append(r)
+    cases = []
+    for cik in sample + controls:
+        entry = next((e for e in reg["entries"] if e["cik"] == cik), None) if cik in sample else None
+        rows = sorted(by.get(cik, []), key=lambda r: r["month"])
+        pick = [rows[i] for i in sorted({0, len(rows) // 2, len(rows) - 1})] if rows else []
+        try:
+            c = check_case(cik, entry, pick)
+        except Exception as e:  # noqa: BLE001
+            c = {"cik": cik, "error": f"{type(e).__name__}: {e}", "checks": []}
+        c["role"] = "former shell" if cik in sample else "control"
+        c["pass"] = bool(c["checks"]) and all(x["pass"] for x in c["checks"])
+        cases.append(c)
+        log(f"{c['role']} {cik} {c.get('company')}: {sum(x['pass'] for x in c['checks'])}/{len(c['checks'])} checks pass", flush=True)
+    nus = nuscale_vs_reality()
+    res = {"generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "source": "data.sec.gov per-filer APIs",
+           "sample_rule": "NuScale + random.Random(691).sample(supported defects sorted by CIK, 11); controls: "
+                          "random.Random(691).sample(audit controls sorted by CIK, 6)",
+           "former_shells": sample, "controls": controls, "cases": cases, "nuscale_vs_reality_store": nus,
+           "summary": {"cases": len(cases), "cases_pass": sum(c["pass"] for c in cases),
+                       "checks": sum(len(c["checks"]) for c in cases), "checks_pass": sum(x["pass"] for c in cases for x in c["checks"]),
+                       "reality_store_checks_pass": all(x["pass"] for x in nus.get("checks", [])) if nus.get("checks") else None}}
+    (STATE / "verification.json").write_text(json.dumps(res, indent=1) + "\n")
+    for e in reg["entries"]:                                       # the registry's validation status, for sampled entries
+        c = next((x for x in cases if x["cik"] == e["cik"]), None)
+        if c is not None:
+            e["validation_status"] = ("VERIFIED (independent re-derivation from data.sec.gov)" if c["pass"] else
+                                      "FAILED independent re-derivation: see state/fb691/verification.json")
+        elif e["validation_status"].startswith("CLASSIFIED"):
+            e["validation_status"] = "CLASSIFIED (rule and EDGAR evidence); not in the independent sample"
+    (STATE / "registry.json").write_text(json.dumps(reg, indent=1) + "\n")
+    log("verification:", json.dumps(res["summary"]), flush=True)
