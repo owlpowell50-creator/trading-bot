@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-06T15:30Z",
+ "checked_at": "2026-12-06T15:27Z",
  "channel": "Company/_coordination/coord.py in the owner's vault (all three chats); messages are read by each chat at its next inbox check",
  "completed": [
   {
@@ -16,7 +16,7 @@
   },
   {
    "item": "M-0088 to BOT 1: revenue concepts, CECL HTM concepts, share classes, price checks",
-   "status": "sent 6 Dec 15:29 UTC (FYI, no change to BOT 1 files)"
+   "status": "sent 6 Dec 15:23 UTC (FYI, no change to BOT 1 files)"
   },
   {
    "item": "F-025 finding: five verdicts, two misfiring engine flags",
@@ -25,9 +25,17 @@
   {
    "item": "T-025 FB68 task",
    "status": "READY FOR INTEGRATION"
+  },
+  {
+   "item": "REQ-0004 (owner grant request for FB67 shadow forecasts)",
+   "status": "registered by BOT 1 as a request only (M-0089); nothing starts without the owner's grant"
   }
  ],
  "pending": [
+  {
+   "item": "M-0090 to BOT 1: Checks fail on main because expansion_checkpoint_69_1.json has no time stamp (contract CM-1)",
+   "status": "reported 6 Dec 15:26 UTC; BOT 1's file, not edited by BOT 2"
+  },
   {
    "item": "M-0085: BOT 3 review of FB64 (sent 6 Dec 14:09 UTC)",
    "status": "no reply yet"
@@ -38,7 +46,7 @@
   },
   {
    "item": "cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding",
-   "status": "not merged into main (checked 6 Dec 15:30 UTC)"
+   "status": "not merged into main (checked 6 Dec 15:27 UTC)"
   },
   {
    "item": "Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts",

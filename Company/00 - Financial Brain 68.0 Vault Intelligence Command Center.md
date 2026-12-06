@@ -11,14 +11,14 @@ updated: 2026-12-06
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-claude-2/fb68 at `e0d09e8d3f7e`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+main at `6614b8b2a6bc`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
 
 | Measure | Before FB68 | Now |
 |---|---|---|
-| Notes in the repository | 630 | 837 (207 added, 2 existing notes changed since `e6926ffc`) |
+| Notes in the repository | 630 | 837 (207 added, 4 existing notes changed since `e6926ffc`) |
 | Substantive notes (150+ words with numbers or sources) | 367 | 573 |
 | Research notes (new folder `Research/`) | 0 | 203 (Companies 141, Demonstrations 10, Investigations 6, Lessons 12, Methods 23, Sectors 11) |
 | Notes tagged with a financial domain | 0 | 43 |
@@ -154,7 +154,7 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 | Vault (Mac), simulated: FB68 merged, today's mirror rules (2026-12-06T15:21Z) | 627 | 3253 | 29 | 195 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
 | Vault (Mac), simulated: FB68 merged and Research/ mirrored (needs M-0086) (2026-12-06T15:21Z) | 830 | 4827 | 29 | 170 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (claude-2/fb68 e0d09e8d) | 837 | 4838 | 40 | 197 | — | — |
+| Repository, now (main 6614b8b2) | 837 | 4838 | 40 | 197 | — | — |
 
 Merging FB68 before Research/ is mirrored leaves 25 links from the Command Center and the Wiki lessons unresolved in the vault until BOT 3 adds Research/ to MIRROR_RX; with Research/ mirrored the vault has the same 170 broken links and 29 orphans as before (all pre-existing, none in FB68 notes)
 
@@ -170,12 +170,14 @@ BOT 3 adds it to the vault-galaxy mirror list (requested in M-0086).
 | Shared data contracts (FB66) on the bots' real outputs | PASS (check_done validation group, 6 Dec) |
 | FB68 tables vs BOT 3's fundamental tables (111 FB64/FB63.1 cases) | 108 agree, 2 differ with the reason found (HCA, FLS), 0 unexplained |
 | FB64 frozen records (2,009 files) | unchanged; cohort C never read |
-| M-0088 to BOT 1: revenue concepts, CECL HTM concepts, share classes, price checks | sent 6 Dec 15:29 UTC (FYI, no change to BOT 1 files) |
+| M-0088 to BOT 1: revenue concepts, CECL HTM concepts, share classes, price checks | sent 6 Dec 15:23 UTC (FYI, no change to BOT 1 files) |
 | F-025 finding: five verdicts, two misfiring engine flags | recorded |
 | T-025 FB68 task | READY FOR INTEGRATION |
+| REQ-0004 (owner grant request for FB67 shadow forecasts) | registered by BOT 1 as a request only (M-0089); nothing starts without the owner's grant |
+| M-0090 to BOT 1: Checks fail on main because expansion_checkpoint_69_1.json has no time stamp (contract CM-1) | reported 6 Dec 15:26 UTC; BOT 1's file, not edited by BOT 2 |
 | M-0085: BOT 3 review of FB64 (sent 6 Dec 14:09 UTC) | no reply yet |
 | M-0086 / M-0087 / I-014: Research/ in the vault-galaxy mirror (BOT 3) | requested; 25 vault links unresolved until done |
-| cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding | not merged into main (checked 6 Dec 15:30 UTC) |
+| cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding | not merged into main (checked 6 Dec 15:27 UTC) |
 | Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts | handed over in M-0087; nothing changed by BOT 2 |
 | Licensing of 163 committed Yahoo price files (data/fb63, data/fb631) | escalated to the owner; BOT 3 asked not to move or delete |
 | GDELT historical news (REQ-0003) | waiting for the owner |
