@@ -1,0 +1,4181 @@
+{
+ "version": "fb68-rejections-1",
+ "cases": 79,
+ "by_cohort": {
+  "A": 16,
+  "B": 63
+ },
+ "decisive_gate": {
+  "G3 track record not validated": 72,
+  "G2 two negative lines": 3,
+  "G0 engine error": 1,
+  "G1 missing evidence": 3
+ },
+ "decisive_gate_by_cohort": {
+  "A": {
+   "G3 track record not validated": 14,
+   "G2 two negative lines": 1,
+   "G0 engine error": 1
+  },
+  "B": {
+   "G3 track record not validated": 58,
+   "G2 two negative lines": 2,
+   "G1 missing evidence": 3
+  }
+ },
+ "gates_that_would_block": {
+  "G3": 78,
+  "G6": 72,
+  "G5": 7,
+  "G4": 9,
+  "G7": 14,
+  "G2": 4,
+  "G1": 3
+ },
+ "without_the_track_record_gate": {
+  "still blocked": 74,
+  "passes every other gate": 4
+ },
+ "second_blockers": {
+  "G6": 72,
+  "G5": 7,
+  "G4": 9,
+  "G7": 14,
+  "G2": 4,
+  "G1": 3
+ },
+ "risk_officer": {
+  "position size (risk a few cents over $500 after rounding: the stop-rounding defect)": 5,
+  "data quality (a large one-day move the price check could not confirm)": 2
+ },
+ "supportive_lines": {
+  "0": 45,
+  "1": 27,
+  "2": 6
+ },
+ "stance_counts": {
+  "fundamental": {
+   "NEGATIVE": 35,
+   "NEUTRAL": 17,
+   "SUPPORTIVE": 25,
+   "INSUFFICIENT": 1
+  },
+  "technical": {
+   "NEUTRAL": 53,
+   "SUPPORTIVE": 14,
+   "NEGATIVE": 9,
+   "INSUFFICIENT": 2
+  },
+  "news": {
+   "NEUTRAL": 75,
+   "NEGATIVE": 3
+  },
+  "quant": {
+   "NEGATIVE": 78
+  },
+  "exposure": {
+   "NEUTRAL": 78
+  }
+ },
+ "track_record_by_date": {
+  "2017-03-31": [
+   "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+  ],
+  "2017-09-29": [
+   "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+   "None"
+  ],
+  "2018-12-31": [
+   "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+  ],
+  "2019-06-28": [
+   "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+  ],
+  "2019-12-31": [
+   "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+  ],
+  "2020-06-30": [
+   "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+  ],
+  "2020-12-31": [
+   "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+  ],
+  "2021-06-30": [
+   "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+  ],
+  "2021-12-31": [
+   "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+  ]
+ },
+ "data_limits": {
+  "third_party_news": {
+   "INCOMPLETE": 79
+  },
+  "valuation": {
+   "available": 69,
+   "no shares outstanding or no annual report": 9,
+   "not computed": 1
+  },
+  "share_classes": {
+   "RECONCILED": 66,
+   "UNRESOLVED": 11,
+   "PARTIAL": 2
+  },
+  "stale_statements": [
+   "FB64-A-2017-03-31-XLV"
+  ]
+ },
+ "high_challenges_by_sector": {
+  "Communication Services": {
+   "Leverage": 2
+  },
+  "Consumer Discretionary": {
+   "Leverage": 1
+  },
+  "Consumer Staples": {
+   "Leverage": 1
+  },
+  "Health Care": {
+   "Statement staleness": 1,
+   "Leverage": 1
+  },
+  "Information Technology": {
+   "Leverage": 1
+  },
+  "Utilities": {
+   "Leverage": 7
+  }
+ },
+ "rows": [
+  {
+   "case": "FB64-A-2017-03-31-XLB",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Materials",
+   "symbol": "LYB",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": 0.05881837519204347
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLE",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Energy",
+   "symbol": "MTDR",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": -0.18874622541327346
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLI",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Industrials",
+   "symbol": "DAN",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": 0.20868824985521606
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLK",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Information Technology",
+   "symbol": "XYZ",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": 1.71375255349779
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLP",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Consumer Staples",
+   "symbol": "TSN",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": "position size (risk a few cents over $500 after rounding: the stop-rounding defect)",
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G5, G6"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-10-01"
+   },
+   "candidate_excess_vs_spy": 0.06144151641262319
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLU",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Utilities",
+   "symbol": "AEP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6, G7"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": -0.07692028033521492
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLV",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Health Care",
+   "symbol": "HCA",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G7 HIGH challenges": [
+     "Statement staleness"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G7"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": true,
+    "latest_fiscal_year": "2014-12-31"
+   },
+   "candidate_excess_vs_spy": -0.21974387352636293
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLY",
+   "cohort": "A",
+   "date": "2017-03-31",
+   "sector": "Consumer Discretionary",
+   "symbol": "CAKE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3"
+    ],
+    "without_the_track_record_gate": "would pass every other gate (a research candidate the track-record rule alone stopped)"
+   },
+   "quant": {
+    "formation_months": 0,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-01-03"
+   },
+   "candidate_excess_vs_spy": -0.19871461904990628
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLB",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Materials",
+   "symbol": "NUE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": -0.004869527745192892
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLE",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Energy",
+   "symbol": "HAL",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": -0.2575450022392687
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLI",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Industrials",
+   "symbol": "DCI",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-07-31"
+   },
+   "candidate_excess_vs_spy": 0.10645228670448725
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLK",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Information Technology",
+   "symbol": "AOS",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": -0.26944138890138625
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLP",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Consumer Staples",
+   "symbol": "HAIN",
+   "engine_decision": "REJECTED",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G2 two negative lines",
+   "why_recorded": "two or more independent lines are negative (fundamental, news)",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEGATIVE",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental",
+     "news"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G2",
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G2, G6"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-06-30"
+   },
+   "candidate_excess_vs_spy": -0.17415569219442872
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLU",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Utilities",
+   "symbol": "D",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2016-12-31"
+   },
+   "candidate_excess_vs_spy": -0.1958361692416457
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLV",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Health Care",
+   "symbol": "INSM",
+   "engine_decision": "ERROR",
+   "protocol_decision": "ERROR",
+   "decisive_gate": "G0 engine error",
+   "why_recorded": "ZeroDivisionError: float division by zero",
+   "stances": null,
+   "cascade": null,
+   "quant": {
+    "formation_months": null,
+    "verdict": "None"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "not computed",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": null
+   },
+   "candidate_excess_vs_spy": null
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLY",
+   "cohort": "A",
+   "date": "2017-09-29",
+   "sector": "Consumer Discretionary",
+   "symbol": "WSM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 5,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-01-29"
+   },
+   "candidate_excess_vs_spy": 0.17254675885070347
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLB",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Materials",
+   "symbol": "EL",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-06-30"
+   },
+   "candidate_excess_vs_spy": 0.2717412891967945
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLC",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Communication Services",
+   "symbol": "TDS",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-12-31"
+   },
+   "candidate_excess_vs_spy": -0.32728227284762623
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLE",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Energy",
+   "symbol": "HP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-09-30"
+   },
+   "candidate_excess_vs_spy": -0.290490199948487
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLI",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Industrials",
+   "symbol": "GM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-12-31"
+   },
+   "candidate_excess_vs_spy": -0.17053259848475344
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLK",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Information Technology",
+   "symbol": "GDDY",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6, G7"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-12-31"
+   },
+   "candidate_excess_vs_spy": -0.27727818560661843
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLP",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Consumer Staples",
+   "symbol": "KDP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": "position size (risk a few cents over $500 after rounding: the stop-rounding defect)",
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G5, G6"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-12-31"
+   },
+   "candidate_excess_vs_spy": -0.16209002804684225
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLU",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Utilities",
+   "symbol": "OKE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-12-31"
+   },
+   "candidate_excess_vs_spy": 0.16132830373820228
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLV",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Health Care",
+   "symbol": "HAE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-03-31"
+   },
+   "candidate_excess_vs_spy": -0.24998097144477893
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLY",
+   "cohort": "B",
+   "date": "2018-12-31",
+   "sector": "Consumer Discretionary",
+   "symbol": "CZR",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 21,
+    "verdict": "NO VALIDATED EDGE: 21 formation months with closed trades before 2018-12-31 (minimum 24)"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2017-12-31"
+   },
+   "candidate_excess_vs_spy": 0.35126943894616014
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLB",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Materials",
+   "symbol": "NEM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 0.5629503936780762
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLC",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Communication Services",
+   "symbol": "NWSA",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-06-30"
+   },
+   "candidate_excess_vs_spy": -0.18638838437761684
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLE",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Energy",
+   "symbol": "RRC",
+   "engine_decision": "REJECTED",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G2 two negative lines",
+   "why_recorded": "two or more independent lines are negative (fundamental, technical)",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": "position size (risk a few cents over $500 after rounding: the stop-rounding defect)",
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G2",
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G2, G5, G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.17371193673390695
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLI",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Industrials",
+   "symbol": "CMI",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3"
+    ],
+    "without_the_track_record_gate": "would pass every other gate (a research candidate the track-record rule alone stopped)"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.1148436584841731
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLK",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Information Technology",
+   "symbol": "RNG",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 1.427876992300536
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLP",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Consumer Staples",
+   "symbol": "SAM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-29"
+   },
+   "candidate_excess_vs_spy": -0.017210424347873676
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLU",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Utilities",
+   "symbol": "WTRG",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 0.023307860567697403
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLV",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Health Care",
+   "symbol": "BMY",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 0.2652621022077182
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLY",
+   "cohort": "B",
+   "date": "2019-06-28",
+   "sector": "Consumer Discretionary",
+   "symbol": "GAP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 25,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-02-02"
+   },
+   "candidate_excess_vs_spy": -0.10872683493344537
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLB",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Materials",
+   "symbol": "HUN",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.15160824199424316
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLC",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Communication Services",
+   "symbol": "OPTU",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.005247586309430785
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLE",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Energy",
+   "symbol": "SM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": "position size (risk a few cents over $500 after rounding: the stop-rounding defect)",
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G5, G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.18498280814232027
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLI",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Industrials",
+   "symbol": "KEX",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.1696165930071445
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLK",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Information Technology",
+   "symbol": "SABR",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": -0.20079524918969716
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLP",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Consumer Staples",
+   "symbol": "PEP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-29"
+   },
+   "candidate_excess_vs_spy": 0.08870810523902983
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLU",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Utilities",
+   "symbol": "NEE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 0.024011139465234144
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLV",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Health Care",
+   "symbol": "TNDM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 0.08320231158490787
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLY",
+   "cohort": "B",
+   "date": "2019-12-31",
+   "sector": "Consumer Discretionary",
+   "symbol": "SHW",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 32,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1503 cio-631 backtest trades closed before 2019-12-31 in 32 formation months (2017-03..2019-11): mean excess over SPY -4.23% per trade, t = -2.32, halves +1.87% / -10.33%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2018-12-31"
+   },
+   "candidate_excess_vs_spy": 0.06714136126044967
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLB",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Materials",
+   "symbol": "HWM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": "data quality (a large one-day move the price check could not confirm)",
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G5, G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": 0.7615401659859276
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLC",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Communication Services",
+   "symbol": "CCOI",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.25221119497017064
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLE",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Energy",
+   "symbol": "OVV",
+   "engine_decision": "INSUFFICIENT EVIDENCE",
+   "protocol_decision": "INSUFFICIENT EVIDENCE",
+   "decisive_gate": "G1 missing evidence",
+   "why_recorded": "missing evidence: technical",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "INSUFFICIENT",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [
+     "technical"
+    ],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G1",
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G1, G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.18522444937284444
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLI",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Industrials",
+   "symbol": "FLS",
+   "engine_decision": "INSUFFICIENT EVIDENCE",
+   "protocol_decision": "INSUFFICIENT EVIDENCE",
+   "decisive_gate": "G1 missing evidence",
+   "why_recorded": "missing evidence: fundamental",
+   "stances": {
+    "fundamental": "INSUFFICIENT",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [
+     "fundamental"
+    ],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G1",
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G1, G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": 0.032437826063472563
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLK",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Information Technology",
+   "symbol": "AYI",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-08-31"
+   },
+   "candidate_excess_vs_spy": 0.5380559255191648
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLP",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Consumer Staples",
+   "symbol": "KDP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.13539182173726827
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLU",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Utilities",
+   "symbol": "AEP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.302967489928635
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLV",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Health Care",
+   "symbol": "GILD",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.27395340527344825
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLY",
+   "cohort": "B",
+   "date": "2020-06-30",
+   "sector": "Consumer Discretionary",
+   "symbol": "AN",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 36,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": 1.1245642437831938
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLB",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Materials",
+   "symbol": "NUE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": 0.8560811158269739
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLC",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Communication Services",
+   "symbol": "FOXA",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "PARTIAL",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-06-30"
+   },
+   "candidate_excess_vs_spy": -0.0026911576826358363
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLE",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Energy",
+   "symbol": "HP",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-09-30"
+   },
+   "candidate_excess_vs_spy": -0.22064066536548488
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLI",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Industrials",
+   "symbol": "AAL",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": "position size (risk a few cents over $500 after rounding: the stop-rounding defect)",
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G5, G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.14733854204050023
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLK",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Information Technology",
+   "symbol": "FFIV",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-09-30"
+   },
+   "candidate_excess_vs_spy": 0.10942222413734592
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLP",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Consumer Staples",
+   "symbol": "HSY",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": 0.005967217951159842
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLU",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Utilities",
+   "symbol": "VST",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.17874939675031942
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLV",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Health Care",
+   "symbol": "ABBV",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3"
+    ],
+    "without_the_track_record_gate": "would pass every other gate (a research candidate the track-record rule alone stopped)"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": 0.031041789184540702
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLY",
+   "cohort": "B",
+   "date": "2020-12-31",
+   "sector": "Consumer Discretionary",
+   "symbol": "HLF",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 43,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2375 cio-631 backtest trades closed before 2020-12-31 in 43 formation months (2017-03..2020-11): mean excess over SPY -3.79% per trade, t = -2.56, halves +2.44% / -9.74%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2019-12-31"
+   },
+   "candidate_excess_vs_spy": -0.3884789026794264
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLB",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Materials",
+   "symbol": "LIN",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": 0.11407575204316922
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLC",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Communication Services",
+   "symbol": "CHTR",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G7"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.2403303014873478
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLE",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Energy",
+   "symbol": "VLO",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.1785103149026016
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLI",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Industrials",
+   "symbol": "ALK",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.2538788727642999
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLK",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Information Technology",
+   "symbol": "EPAM",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental",
+     "technical"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3"
+    ],
+    "without_the_track_record_gate": "would pass every other gate (a research candidate the track-record rule alone stopped)"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.18146961500623626
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLP",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Consumer Staples",
+   "symbol": "MKC",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "UNRESOLVED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-11-30"
+   },
+   "candidate_excess_vs_spy": 0.07398510495456723
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLU",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Utilities",
+   "symbol": "PNW",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.16658469196803183
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLV",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Health Care",
+   "symbol": "XRAY",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.25239253555212326
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLY",
+   "cohort": "B",
+   "date": "2021-06-30",
+   "sector": "Consumer Discretionary",
+   "symbol": "GME",
+   "engine_decision": "INSUFFICIENT EVIDENCE",
+   "protocol_decision": "INSUFFICIENT EVIDENCE",
+   "decisive_gate": "G1 missing evidence",
+   "why_recorded": "missing evidence: technical",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "INSUFFICIENT",
+    "news": "NEGATIVE",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [
+     "technical"
+    ],
+    "G2 two negative lines": [
+     "fundamental",
+     "news"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "G4 contradictions": [],
+    "G5 risk officer": "data quality (a large one-day move the price check could not confirm)",
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G1",
+     "G2",
+     "G3",
+     "G5",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G1, G2, G5, G6"
+   },
+   "quant": {
+    "formation_months": 50,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2021-01-30"
+   },
+   "candidate_excess_vs_spy": -0.1597621650422909
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLB",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Materials",
+   "symbol": "MOS",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": 0.30808297031795684
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLC",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Communication Services",
+   "symbol": "NWSA",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "no shares outstanding or no annual report",
+    "share_classes": "PARTIAL",
+    "stale_statements": false,
+    "latest_fiscal_year": "2021-06-30"
+   },
+   "candidate_excess_vs_spy": -0.014798793225513251
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLE",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Energy",
+   "symbol": "MUR",
+   "engine_decision": "REJECTED",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G2 two negative lines",
+   "why_recorded": "two or more independent lines are negative (fundamental, news)",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEGATIVE",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental",
+     "news"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G2",
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G2, G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": 0.8513951620092852
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLI",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Industrials",
+   "symbol": "IR",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEUTRAL",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.040312208714890274
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLK",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Information Technology",
+   "symbol": "ADSK",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "technical"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [
+     "fundamental vs technical"
+    ],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G4",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G4, G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2021-01-31"
+   },
+   "candidate_excess_vs_spy": -0.06802294771140283
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLP",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Consumer Staples",
+   "symbol": "MO",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [
+     "fundamental"
+    ],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": 0.2260676350939761
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLU",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Utilities",
+   "symbol": "SO",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [
+     "Leverage"
+    ],
+    "gates_that_block": [
+     "G3",
+     "G6",
+     "G7"
+    ],
+    "without_the_track_record_gate": "still blocked by G6, G7"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": 0.2652058165278315
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLV",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Health Care",
+   "symbol": "PODD",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2020-12-31"
+   },
+   "candidate_excess_vs_spy": -0.0653371568936264
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLY",
+   "cohort": "B",
+   "date": "2021-12-31",
+   "sector": "Consumer Discretionary",
+   "symbol": "FIVE",
+   "engine_decision": "NO TRADE",
+   "protocol_decision": "NO TRADE",
+   "decisive_gate": "G3 track record not validated",
+   "why_recorded": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+   "stances": {
+    "fundamental": "NEGATIVE",
+    "technical": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "cascade": {
+    "G1 missing evidence": [],
+    "G2 two negative lines": [
+     "fundamental"
+    ],
+    "G3 track record": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%",
+    "G4 contradictions": [],
+    "G5 risk officer": null,
+    "G6 supportive lines": [],
+    "G7 HIGH challenges": [],
+    "gates_that_block": [
+     "G3",
+     "G6"
+    ],
+    "without_the_track_record_gate": "still blocked by G6"
+   },
+   "quant": {
+    "formation_months": 55,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2829 cio-631 backtest trades closed before 2021-12-31 in 55 formation months (2017-03..2021-11): mean excess over SPY -4.99% per trade, t = -3.26, halves +1.29% / -11.04%"
+   },
+   "data_limits": {
+    "third_party_news": "INCOMPLETE",
+    "valuation": "available",
+    "share_classes": "RECONCILED",
+    "stale_statements": false,
+    "latest_fiscal_year": "2021-01-30"
+   },
+   "candidate_excess_vs_spy": -0.13848242227758045
+  }
+ ],
+ "fundamental_stance_by_sector": {
+  "Communication Services": {
+   "NEGATIVE": 3,
+   "NEUTRAL": 1,
+   "SUPPORTIVE": 3
+  },
+  "Consumer Discretionary": {
+   "SUPPORTIVE": 3,
+   "NEGATIVE": 6
+  },
+  "Consumer Staples": {
+   "NEGATIVE": 2,
+   "NEUTRAL": 4,
+   "SUPPORTIVE": 3
+  },
+  "Energy": {
+   "NEGATIVE": 7,
+   "SUPPORTIVE": 2
+  },
+  "Health Care": {
+   "SUPPORTIVE": 4,
+   "NEUTRAL": 2,
+   "NEGATIVE": 2
+  },
+  "Industrials": {
+   "NEGATIVE": 3,
+   "SUPPORTIVE": 3,
+   "NEUTRAL": 2,
+   "INSUFFICIENT": 1
+  },
+  "Information Technology": {
+   "NEUTRAL": 3,
+   "SUPPORTIVE": 5,
+   "NEGATIVE": 1
+  },
+  "Materials": {
+   "NEGATIVE": 7,
+   "NEUTRAL": 2
+  },
+  "Utilities": {
+   "NEGATIVE": 4,
+   "SUPPORTIVE": 2,
+   "NEUTRAL": 3
+  }
+ },
+ "outcome_informed_B": {
+  "label": "diagnosis with known outcomes: not a validation, not used to change any rule",
+  "cases_beating_spy_by_10_points": 16,
+  "of_which_pass_every_gate_but_the_track_record": 0,
+  "their_supportive_lines": {
+   "0": 12,
+   "1": 4
+  },
+  "their_fundamental_stance": {
+   "NEUTRAL": 4,
+   "SUPPORTIVE": 3,
+   "NEGATIVE": 9
+  },
+  "their_technical_stance": {
+   "NEGATIVE": 2,
+   "NEUTRAL": 13,
+   "SUPPORTIVE": 1
+  },
+  "cases": [
+   {
+    "case": "FB64-B-2018-12-31-XLB",
+    "symbol": "EL",
+    "excess": 0.2717,
+    "stances": {
+     "fundamental": "NEUTRAL",
+     "technical": "NEGATIVE",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLU",
+    "symbol": "OKE",
+    "excess": 0.1613,
+    "stances": {
+     "fundamental": "NEUTRAL",
+     "technical": "NEGATIVE",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6, G7"
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLY",
+    "symbol": "CZR",
+    "excess": 0.3513,
+    "stances": {
+     "fundamental": "SUPPORTIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6, G7"
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLB",
+    "symbol": "NEM",
+    "excess": 0.563,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLK",
+    "symbol": "RNG",
+    "excess": 1.4279,
+    "stances": {
+     "fundamental": "NEUTRAL",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLV",
+    "symbol": "BMY",
+    "excess": 0.2653,
+    "stances": {
+     "fundamental": "SUPPORTIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLB",
+    "symbol": "HWM",
+    "excess": 0.7615,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G5, G6"
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLK",
+    "symbol": "AYI",
+    "excess": 0.5381,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLY",
+    "symbol": "AN",
+    "excess": 1.1246,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLB",
+    "symbol": "NUE",
+    "excess": 0.8561,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLK",
+    "symbol": "FFIV",
+    "excess": 0.1094,
+    "stances": {
+     "fundamental": "NEUTRAL",
+     "technical": "SUPPORTIVE",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLB",
+    "symbol": "LIN",
+    "excess": 0.1141,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLB",
+    "symbol": "MOS",
+    "excess": 0.3081,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLE",
+    "symbol": "MUR",
+    "excess": 0.8514,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEGATIVE",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G2, G6"
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLP",
+    "symbol": "MO",
+    "excess": 0.2261,
+    "stances": {
+     "fundamental": "SUPPORTIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6"
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLU",
+    "symbol": "SO",
+    "excess": 0.2652,
+    "stances": {
+     "fundamental": "NEGATIVE",
+     "technical": "NEUTRAL",
+     "news": "NEUTRAL",
+     "quant": "NEGATIVE",
+     "exposure": "NEUTRAL"
+    },
+    "without_track_record_gate": "still blocked by G6, G7"
+   }
+  ]
+ },
+ "research_candidates_stopped_only_by_the_track_record": [
+  {
+   "case": "FB64-A-2017-03-31-XLY",
+   "symbol": "CAKE",
+   "cohort": "A",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "outcome_excess_vs_spy": -0.1987
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLI",
+   "symbol": "CMI",
+   "cohort": "B",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "outcome_excess_vs_spy": -0.1148
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLV",
+   "symbol": "ABBV",
+   "cohort": "B",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "outcome_excess_vs_spy": 0.031
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLK",
+   "symbol": "EPAM",
+   "cohort": "B",
+   "stances": {
+    "fundamental": "SUPPORTIVE",
+    "technical": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "exposure": "NEUTRAL"
+   },
+   "outcome_excess_vs_spy": -0.1815
+  }
+ ]
+}
