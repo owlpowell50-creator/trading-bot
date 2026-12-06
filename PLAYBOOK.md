@@ -313,6 +313,21 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] New notes use the existing `domain/*`, `sector/*` and `type/*` tags; the 136 colour groups and BOT 3's colour registry are not edited
 - [ ] A lesson states its evidence level (MEASURED, TESTED IN CODE, VALIDATED ON UNTOUCHED, NOT VALIDATED); writing it down validates nothing
 - [ ] Fixes to the decision engine (BOT 3) or the factor data (BOT 1) are handed to their owners through coordination, not made here
+## 22. Financial data integrity (Financial Brain 69.1 PROJECT FOUNDATION, BOT 1, 6 Dec 2026)
+
+`tools/fb691` ([[00 - Financial Brain 69.1 Data Integrity Repair]]): FB40's SEC data repaired at the source. Each SEC value gets a class from EDGAR evidence known at the time (`classify.py`: shell / accounting predecessor / post-merger / valid continuous / unresolved; the closing is the 8-K item 5.06 report date, made public at its acceptance; a report describes the registrant as of its PERIOD END, not its filing date). FB40 is rebuilt beside the frozen `tools/factor_data.py` (FB64 decision code, never edited) in variants v1 / v2-spac / v2 / v2.1 (`build.py`), in GitHub (Actions -> FB69.1 data integrity repair; SEC archives in the cache `fb691-sec-*`), with an independent re-derivation from data.sec.gov (`verify.py`). The rule, the evaluation plan and the verification sample are registered in the hash-chained `state/fb691/registry.jsonl` before any corrected result; every later change to result code is an amendment. Research only.
+
+- [ ] `auto: foundation` tools/fb691 places no order, reads no broker and changes no strategy
+- [ ] `auto: foundation` `tools/factor_data.py` stays byte-identical to its FB64-frozen hash; `state/fb40_factors.json` (the frozen FB40) is never overwritten: the repaired tracks are `state/fb40_factors_v2.json`
+- [ ] `auto: foundation` The registry is an intact chain; the code that produced the results is the registered code or an amendment's (`R.amend(what, why, results_seen)` BEFORE the run that uses it)
+- [ ] `auto: foundation` The rebuilt FB40 reproduces the frozen one exactly, and the rebuilt first-filed lists equal `factor_data.extract` for every SEC filer, before any corrected number is reported
+- [ ] `auto: foundation` Point in time: the truncation test (each formation month recomputed from data cut at its cutoff) selects what the full run selected, apart from the documented shell-status proxy
+- [ ] `auto: foundation` The pre-registered sample passes the independent re-derivation; a failed check stays on record
+- [ ] `auto: foundation` No SEC archive, bar file or per-filer cache is committed (only derived results in `state/fb691`)
+- [ ] A company is listed as a supported defect only when FB40 actually read the shell's values or trading (`state/fb691/registry.json`); a former shell FB40 never read is "exposure only"
+- [ ] A value is never deleted or merged across presenters: unresolved years stay unresolved; a revenue concept outside the map is used only when verified equal to the mapped revenue, from the day that evidence was public; a share count inconsistent with the diluted average is dropped, never estimated
+- [ ] Corrected tracks are evaluated once, as a registered holdout look (`python -m tools.fb691 evaluate`); no variant is chosen by its returns; nothing is recommended on that window
+- [ ] Another bot's files are changed only by its owner: findings go out as coordination messages and handoffs (`state/fb691/handoff.json`)
 
 ---
 

@@ -143,15 +143,105 @@ def check_case(cik: int, entry: dict, audit_rows: list) -> dict:
                [exp and exp["value"], exp and exp["accession"]], [r.get("value"), r.get("accession")])
     else:                                                          # a control: no shell history, nothing changes
         ck("no change in shell status and no SPAC name", None, cl["closing"])
-    for row in audit_rows[:3]:                                     # what FB40 read in sampled stock-months
+    for row in audit_rows[:3]:                                     # sampled stock-months: what FB40 read before and after
+        m = row["month"]
+        cutoff = _cutoff(m)
         for k, x in (row.get("records_v1") or {}).items():
             if k in ("shares", "revenue_prior_year"):
                 continue
             exp = first_filed(cf, k, x["end"])
-            ck(f"{row['month']} v1 read {k} {x['end']}", [exp and exp["value"], exp and exp["filed"]], [x["value"], x["filed"]])
+            ck(f"{m} v1 read {k} {x['end']}", [exp and exp["value"], exp and exp["filed"]], [x["value"], x["filed"]])
+        mine = own_inputs(cf, sub, cl, cutoff) if entry is not None else own_inputs(cf, sub, {"closing": None}, cutoff)
+        for k, x in (row.get("records_v2") or {}).items():
+            if k == "shares":
+                continue
+            a = x.get("accession")
+            acc_t = (sub["acc"].get(a) or (None, None, None))[2]
+            ck(f"{m} v2 {k} {x['end']}: public before the decision cutoff {cutoff}", True, bool(acc_t and acc_t[:10] < cutoff))
+            rep = (sub["acc"].get(a) or (None, None))[1]
+            if cl["closing"]:
+                ck(f"{m} v2 {k} {x['end']}: not from a report of the shell's period", True, bool(rep and rep >= cl["closing"]))
+        v2 = (row.get("v2") or {}).get("inputs") if row.get("v2") else None
+        if v2 is not None:
+            for k in ("roe", "gpa", "accruals", "leverage", "rev_growth"):
+                ck(f"{m} v2 {k} recomputed independently", _r(mine.get(k)), _r(v2.get(k)))
+        if entry is not None and cl["closing"]:
+            frm = _next_month(cl["closing"][:7])
+            ck(f"{m} in the corrected universe only after the shell's last month", True, row.get("v2") is None or m >= _add(frm, 2))
         if entry is None:
-            ck(f"{row['month']} v2 reads the same records as v1 (control)", row.get("records_v1"), row.get("records_v2"))
+            ck(f"{m} v2 reads the same records as v1 (control)", _strip(row.get("records_v1")), _strip(row.get("records_v2")))
     return out
+
+
+def _cutoff(month: str) -> str:
+    y, m = int(month[:4]), int(month[5:7])
+    nxt = date(y + (m == 12), 1 if m == 12 else m + 1, 1)
+    from datetime import timedelta
+    return (nxt - timedelta(days=2)).isoformat()          # the month's last day minus one: FB40's cutoff
+
+
+def _next_month(m: str) -> str:
+    return _add(m, 1)
+
+
+def _add(m: str, k: int) -> str:
+    y, mo = int(m[:4]), int(m[5:7]) + k
+    while mo > 12:
+        y, mo = y + 1, mo - 12
+    return f"{y:04d}-{mo:02d}"
+
+
+def _r(x):
+    return None if x is None else round(float(x), 6)
+
+
+def _strip(recs):
+    return {k: {f: v.get(f) for f in ("end", "value", "filed", "accession")} for k, v in (recs or {}).items()}
+
+
+def own_inputs(cf: dict, sub: dict, cl: dict, cutoff: str) -> dict:
+    """FB40's SEC-derived inputs at one cutoff, recomputed here from the registrant's own presentations (the corrected
+    rule): the latest net income first filed before the cutoff (period ended within 487 days of the month end), the other
+    values at that fiscal year end (within 20 days), revenue a year earlier for growth."""
+    from datetime import timedelta
+    def ok(o):
+        rep = (sub["acc"].get(o.get("accn")) or (None, None))[1]
+        return o["filed"] < cutoff and (not cl.get("closing") or bool(rep and rep >= cl["closing"]))
+    g = (cf.get("facts") or {}).get("us-gaap") or {}
+    ends = set()
+    for c in CONCEPTS["net_income"]:
+        for o in ((g.get(c) or {}).get("units") or {}).get("USD") or []:
+            if o.get("form") in ANNUAL and o.get("start") and o.get("end") and o.get("filed") and o["filed"] < cutoff:
+                d = (date.fromisoformat(o["end"]) - date.fromisoformat(o["start"])).days
+                if 330 <= d <= 400 and ok(o):
+                    ends.add(o["end"])
+    me = date.fromisoformat(cutoff) + timedelta(days=1)
+    if not ends:
+        return {}
+    fye = max(ends)
+    if (me - date.fromisoformat(fye)).days > 487:
+        return {}
+    def at(label, end):
+        best = None
+        for e in sorted({o.get("end") for c in CONCEPTS[label] for o in ((g.get(c) or {}).get("units") or {}).get("USD") or [] if o.get("end")}):
+            if abs((date.fromisoformat(e) - date.fromisoformat(end)).days) > 20:
+                continue
+            r = first_filed(cf, label, e, accept=ok)
+            if r and (best is None or abs((date.fromisoformat(e) - date.fromisoformat(end)).days) < best[0]):
+                best = (abs((date.fromisoformat(e) - date.fromisoformat(end)).days), r["value"])
+        return None if best is None else best[1]
+    ni, rev, cogs, gp = at("net_income", fye), at("revenue", fye), at("cogs", fye), at("gross_profit", fye)
+    if gp is None and rev is not None and cogs is not None:
+        gp = rev - cogs
+    assets, eq, eqt, liab, ocf = at("assets", fye), at("equity", fye), at("equity_total", fye), at("liabilities", fye), at("ocf", fye)
+    if liab is None and assets is not None and eqt is not None:
+        liab = assets - eqt
+    prev = at("revenue", (date.fromisoformat(fye) - timedelta(days=365)).isoformat())
+    return {"roe": ni / eq if ni is not None and eq and eq > 0 else None,
+            "gpa": gp / assets if gp is not None and assets and assets > 0 else None,
+            "accruals": (ni - ocf) / assets if ni is not None and ocf is not None and assets and assets > 0 else None,
+            "leverage": liab / assets if liab is not None and assets and assets > 0 else None,
+            "rev_growth": rev / prev - 1 if rev is not None and prev and prev > 0 else None}
 
 
 def nuscale_vs_reality() -> dict:

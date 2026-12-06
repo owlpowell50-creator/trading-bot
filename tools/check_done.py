@@ -11,6 +11,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py learning       the learning journal: chains intact, no trading code, approval gates, notes
     python tools/check_done.py opportunity    the opportunity agent: never trades, setup record intact, no demo notes in Company/
     python tools/check_done.py news           the market intelligence agent: research only, sourced, nothing licensed kept
+    python tools/check_done.py foundation     FB69.1: FB40's data repair registered, reproduced, point in time, verified
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -788,10 +789,59 @@ def check_tests(r: Report):
              "\n".join("      " + l for l in b.stderr.strip().splitlines()[-8:]) if b.returncode else "")
 
 
+def check_foundation(r: Report):
+    """Financial Brain 69.1 (tools/fb691): FB40's frozen code untouched, the repair registered before its results, the
+    rebuilt FB40 reproducing the frozen one, point in time, independently verified, research only."""
+    r.head("foundation")
+    fp = ROOT / "tools" / "fb691"
+    if not fp.exists():
+        r.warn("tools/fb691 not present"); return
+    import hashlib
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood", "strategy_config.set",
+                          "paper-api.alpaca", "api.alpaca.markets") if w in code]
+    r.ok(not banned, "FB69.1 places no order, reads no broker and changes no strategy (tools/fb691)" + (f" (found: {', '.join(banned)})" if banned else ""))
+    fd = hashlib.sha256((ROOT / "tools" / "factor_data.py").read_bytes()).hexdigest()
+    r.ok(fd == "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+         "tools/factor_data.py is byte-identical to the FB64-frozen decision code (the repair lives in tools/fb691)")
+    from tools.fb691 import registry as REG
+    c = REG.check()
+    r.ok(c["chain_ok"] and c["registered"], f"The FB69.1 registry is an intact hash chain with the rule registered ({c['entries']} entries)")
+    r.ok(c["code_matches_last_registration"], "The code producing FB69.1's results is the registered code or a registered amendment's"
+         + ("" if c["code_matches_last_registration"] else f" (changed: {c['changed_since']})"), "python -c \"from tools.fb691 import registry as R; R.amend(what, why, results_seen)\"")
+    tracked = subprocess.run(["git", "ls-files", "data/fb691", "state/fb691"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    raw = [t for t in tracked if t.startswith("data/fb691/") or t.endswith((".npz", ".csv"))]
+    r.ok(not raw, "No SEC archive, bar file or per-filer cache of FB69.1 is committed (Actions cache fb691-sec-*)" + (f" ({raw[:3]})" if raw else ""))
+    st = ROOT / "state" / "fb691"
+    if not (st / "checks.json").exists():
+        r.warn("FB69.1 results not built yet (GitHub: Actions -> FB69.1 data integrity repair)"); return
+    ck = json.loads((st / "checks.json").read_text())
+    rep = ck.get("reproduction") or {}
+    r.ok(rep.get("factor_data_build_equals_frozen") and rep.get("fb691_v1_equals_factor_data_build"),
+         "The rebuilt FB40 reproduces state/fb40_factors.json exactly before any corrected variant is reported")
+    par = ck.get("parity_with_factor_data_extract") or {}
+    r.ok(par.get("mismatch") == 0, f"First-filed lists rebuilt with provenance equal factor_data.extract for every SEC filer ({par.get('equal')} of {par.get('filers')})")
+    tr = (ck.get("truncation") or {}).get("months") or {}
+    bad = [(m, v) for m, x in tr.items() for v, y in x.items() if not y.get("identical") and
+           y.get("differences", 0) > 2 * len(y.get("explained_by_shell_proxy") or [])]
+    r.ok(tr and not bad, f"Point in time: v2's selection from data cut at each cutoff equals the full run's in {sum(1 for x in tr.values() for y in x.values() if y.get('identical'))} "
+         f"of {sum(len(x) for x in tr.values())} runs (the rest explained by the documented shell-status proxy)" + (f" (unexplained: {bad[:3]})" if bad else ""))
+    vp = st / "verification.json"
+    if vp.exists():
+        v = json.loads(vp.read_text())["summary"]
+        r.ok(v["cases_pass"] == v["cases"], f"Independent re-derivation from data.sec.gov: {v['cases_pass']} of {v['cases']} cases, {v['checks_pass']} of {v['checks']} checks pass")
+    else:
+        r.warn("FB69.1 independent verification not run yet")
+    r.ok((ROOT / "Company" / "00 - Financial Brain 69.1 Data Integrity Repair.md").exists(), "The FB69.1 note exists", "run: python -m tools.fb691 note")
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_69_1.json"
+    r.ok(cp.exists() and json.loads(cp.read_text()).get("updated"), "The FB69.1 checkpoint exists with its time stamp (CM-1)", "run: python -m tools.fb691 note")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
-          "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas, "tests": check_tests}
+          "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
+          "foundation": check_foundation, "tests": check_tests}
 
 
 def main(argv):

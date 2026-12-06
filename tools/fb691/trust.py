@@ -70,6 +70,10 @@ def label(rec: dict, as_of: str) -> dict:
     if lab.startswith("shares"):
         c["shares"] = "ok" if sc == "consistent" else "inconsistent with the diluted average" if sc == "inconsistent" else "unverified"
     c["revision"] = "restated later" if rec.get("restated_later") else "ok"
+    info = {}                                    # filer-level facts reported beside the label, never folded into a score
+    for k in ("continuity", "completeness", "independent_verification", "corporate_actions"):
+        if rec.get(k) is not None:
+            info[k] = rec[k]
     if c["availability"] != "ok":
         out = "MISSING"
     elif cls == "shell" or c["validity"] == "invalid number" or c.get("shares", "").startswith("inconsistent"):
@@ -81,7 +85,28 @@ def label(rec: dict, as_of: str) -> dict:
     else:
         out = "VERIFIED"
     why = [f"{k}: {x}" for k, x in c.items() if x != "ok"]
-    return {"label": out, "components": c, "limitations": why, "as_of": as_of}
+    return {"label": out, "components": c, "limitations": why, "filer": info, "as_of": as_of}
+
+
+def profile(filer: dict, verification: dict = None) -> dict:
+    """Filer-level components (Phase 11) from a state/fb691 filer record: identity continuity, period completeness
+    (fiscal years with both net income and revenue, between the first and the last), independent verification."""
+    comb = filer.get("comb") or {}
+    lists = filer.get("v2")
+    lists = lists[-1][1] if isinstance(lists, list) else (lists or {})
+    ni = sorted({e[:4] for e, _, _ in lists.get("net_income") or []})
+    rv = {e[:4] for e, _, _ in lists.get("revenue") or []}
+    span = list(range(int(ni[0]), int(ni[-1]) + 1)) if ni else []
+    have = [y for y in span if str(y) in ni and str(y) in rv]
+    v = None
+    if verification:
+        case = next((c for c in verification.get("cases", []) if str(c.get("cik")) == str(filer.get("cik"))), None)
+        v = None if case is None else ("passed" if case.get("pass") else "failed")
+    return {"continuity": "continuous" if comb.get("kind") == "continuous" else
+            f"identity changed at {comb.get('closing')} ({comb.get('basis')})" if comb.get("kind") == "combined" else "a shell",
+            "completeness": f"{len(have)} of {len(span)} fiscal years with net income and revenue" if span else "no annual data",
+            "independent_verification": v or "not sampled",
+            "corporate_actions": "market value uses the split factor of the bars at the share count's date (FB40)"}
 
 
 def record_of(x: dict, label_: str, basis=None) -> dict:
