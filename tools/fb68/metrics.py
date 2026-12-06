@@ -275,6 +275,10 @@ def compute(S: Statements, profile: dict, years: int = 5) -> dict:
         if meaningful:
             out["net_margin"] = ratio(S, "net_margin", "net_income", "revenue", y, "net income / revenue")
             out["gross_margin"] = ratio(S, "gross_margin", "gross_profit", "revenue", y, "gross profit / revenue")
+            if out["gross_margin"]["status"] != "OK":
+                rv, cr = S.get("revenue", y), S.get("cost_of_revenue", y)
+                if rv and cr and rv["value"]:
+                    out["gross_margin"] = _m("gross_margin", (rv["value"] - cr["value"]) / rv["value"], y, [rv, cr], "(revenue - cost of revenue) / revenue (no gross profit line filed)")
             out["operating_margin"] = ratio(S, "operating_margin", "operating_income", "revenue", y, "operating income / revenue")
         else:
             for k in ("net_margin", "gross_margin", "operating_margin"):

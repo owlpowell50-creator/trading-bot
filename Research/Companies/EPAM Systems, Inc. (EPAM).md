@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $475.6m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001352010-21-000010; `PaymentsToAcquirePropertyPlantAndEquipment` 0001352010-21-000010 |
 | Total debt | $25.0m | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0001352010-21-000010 |
 | Net margin | 12.3% | net income / revenue | `NetIncomeLoss` 0001352010-21-000010; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001352010-21-000010 |
+| Gross margin | 34.9% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `RevenueFromContractWithCustomerExcludingAssessedTax` 0001352010-21-000010; `CostOfRevenue` 0001352010-21-000010 |
 | Operating margin | 14.3% | operating income / revenue | `OperatingIncomeLoss` 0001352010-21-000010; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001352010-21-000010 |
 | Revenue growth | 15.9% | revenue / prior-year revenue - 1 | `RevenueFromContractWithCustomerExcludingAssessedTax` 0001352010-21-000010; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001352010-21-000010 |
 | EBITDA | $442.2m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001352010-21-000010; `DepreciationAndAmortization` 0001352010-21-000010 |
@@ -53,7 +54,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - R&D expense: UNAVAILABLE: none of ['ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost'] filed for 2020-12-31
 - R&D / revenue: UNAVAILABLE: missing rnd (concepts ['ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost'])
 

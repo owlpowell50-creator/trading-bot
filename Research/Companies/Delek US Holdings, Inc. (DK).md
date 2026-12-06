@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $113.9m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001694426-23-000007; `PaymentsToAcquirePropertyPlantAndEquipment` 0001694426-23-000007 |
 | Total debt | $3.05bn | LongTermDebt | `LongTermDebt` 0001694426-23-000007 |
 | Net margin | 1.3% | net income / revenue | `NetIncomeLoss` 0001694426-23-000007; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001694426-23-000007 |
+| Gross margin | 4.6% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `RevenueFromContractWithCustomerExcludingAssessedTax` 0001694426-23-000007; `CostOfRevenue` 0001694426-23-000007 |
 | Operating margin | 2.4% | operating income / revenue | `OperatingIncomeLoss` 0001694426-23-000007; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001694426-23-000007 |
 | Revenue growth | 90.1% | revenue / prior-year revenue - 1 | `RevenueFromContractWithCustomerExcludingAssessedTax` 0001694426-23-000007; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001694426-23-000007 |
 | EBITDA | $776.5m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001694426-23-000007; `DepreciationDepletionAndAmortization` 0001694426-23-000007 |
@@ -54,10 +55,6 @@ sources:
 | Capex / revenue | 1.5% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001694426-23-000007; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001694426-23-000007 |
 | Dividend payout | 16.6% | dividends paid / net income | `PaymentsOfDividends` 0001694426-23-000007; `NetIncomeLoss` 0001694426-23-000007 |
 | Shares outstanding (cover page) | 64.8m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001694426-23-000071 |
-
-Not reported as a number, with the reason:
-
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 
 ## Five fiscal years
 

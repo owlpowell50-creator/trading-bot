@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $73.27bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001652044-26-000018; `PaymentsToAcquirePropertyPlantAndEquipment` 0001652044-26-000018 |
 | Total debt | $49.09bn | LongTermDebt | `LongTermDebt` 0001652044-26-000018 |
 | Net margin | 32.8% | net income / revenue | `NetIncomeLoss` 0001652044-26-000018; `Revenues` 0001652044-26-000018 |
+| Gross margin | 59.7% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001652044-26-000018; `CostOfRevenue` 0001652044-26-000018 |
 | Operating margin | 32.0% | operating income / revenue | `OperatingIncomeLoss` 0001652044-26-000018; `Revenues` 0001652044-26-000018 |
 | Revenue growth | 15.1% | revenue / prior-year revenue - 1 | `Revenues` 0001652044-26-000018; `Revenues` 0001652044-26-000018 |
 | EBITDA | $150.18bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001652044-26-000018; `Depreciation` 0001652044-26-000018 |
@@ -54,7 +55,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Shares outstanding (cover page): UNAVAILABLE: no cover-page count
 
 ## Five fiscal years

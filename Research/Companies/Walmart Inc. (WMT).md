@@ -43,6 +43,7 @@ sources:
 | Free cash flow | $14.92bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000104169-26-000055; `PaymentsToAcquirePropertyPlantAndEquipment` 0000104169-26-000055 |
 | Total debt | $42.34bn | notes + secured debt + credit line + short-term borrowings (REIT-style tagging) | `UnsecuredDebt` 0000104169-26-000055; `LongTermDebtCurrent` 0000104169-26-000055 |
 | Net margin | 3.1% | net income / revenue | `NetIncomeLoss` 0000104169-26-000055; `Revenues` 0000104169-26-000055 |
+| Gross margin | 24.9% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0000104169-26-000055; `CostOfRevenue` 0000104169-26-000055 |
 | Operating margin | 4.2% | operating income / revenue | `OperatingIncomeLoss` 0000104169-26-000055; `Revenues` 0000104169-26-000055 |
 | Revenue growth | 4.7% | revenue / prior-year revenue - 1 | `Revenues` 0000104169-26-000055; `Revenues` 0000104169-26-000055 |
 | EBITDA | $44.03bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000104169-26-000055; `DepreciationAmortizationAndAccretionNet` 0000104169-26-000055 |
@@ -56,7 +57,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Receivable days: UNAVAILABLE: missing receivables (concepts ['AccountsReceivableNetCurrent'])
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2026-01-31
 

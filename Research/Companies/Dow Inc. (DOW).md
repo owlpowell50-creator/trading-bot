@@ -43,6 +43,7 @@ sources:
 | Free cash flow | -$1.45bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001751788-26-000018; `PaymentsToAcquireProductiveAssets` 0001751788-26-000018 |
 | Total debt | $17.85bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0001751788-26-000018 |
 | Net margin | -6.1% | net income / revenue | `ProfitLoss` 0001751788-26-000018; `Revenues` 0001751788-26-000018 |
+| Gross margin | 6.3% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001751788-26-000018; `CostOfGoodsAndServicesSold` 0001751788-26-000018 |
 | Revenue growth | -7.0% | revenue / prior-year revenue - 1 | `Revenues` 0001751788-26-000018; `Revenues` 0001751788-26-000018 |
 | EBITDA | $1.19bn | pre-tax income + interest expense (no operating income line filed) + depreciation and amortisation | `InterestExpenseDebt` 0001751788-26-000018; `DepreciationDepletionAndAmortization` 0001751788-26-000018 |
 | Debt / EBITDA | 15.02x | total debt / EBITDA | `LongTermDebtAndCapitalLeaseObligations` 0001751788-26-000018; `InterestExpenseDebt` 0001751788-26-000018 |
@@ -57,7 +58,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Operating margin: UNAVAILABLE: missing operating_income (concepts ['OperatingIncomeLoss'])
 - Interest coverage: SUPPRESSED: operating loss: there is no operating profit to cover interest
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2025-12-31

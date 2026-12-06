@@ -43,6 +43,7 @@ sources:
 | Free cash flow | $803.0m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001039684-18-000021; `PaymentsToAcquirePropertyPlantAndEquipment` 0001039684-18-000021 |
 | Total debt | $8.52bn | long-term debt (non-current) + current debt | `LongTermDebtNoncurrent` 0001039684-18-000021; `LongTermDebtCurrent` 0001039684-18-000021 |
 | Net margin | 3.2% | net income / revenue | `NetIncomeLoss` 0001039684-18-000021; `Revenues` 0001039684-18-000021 |
+| Gross margin | 21.7% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001039684-18-000021; `CostOfRevenue` 0001039684-18-000021 |
 | Operating margin | 11.3% | operating income / revenue | `OperatingIncomeLoss` 0001039684-18-000021; `Revenues` 0001039684-18-000021 |
 | Revenue growth | 36.5% | revenue / prior-year revenue - 1 | `Revenues` 0001039684-18-000021; `Revenues` 0001039684-18-000021 |
 | EBITDA | $1.79bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001039684-18-000021; `DepreciationDepletionAndAmortization` 0001039684-18-000021 |
@@ -58,7 +59,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Rate base: NOT IN XBRL: a utility's rate base is set by its regulators and disclosed in text, not as a us-gaap fact
 - Allowed ROE: NOT IN XBRL: the allowed return on equity is in rate orders, not in XBRL
 

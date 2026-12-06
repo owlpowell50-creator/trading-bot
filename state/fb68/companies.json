@@ -243,6 +243,10 @@
     "median": 0.1181702696522371,
     "n": 4
    },
+   "gross_margin": {
+    "median": 0.3631309762063598,
+    "n": 3
+   },
    "operating_margin": {
     "median": 0.16498246756128956,
     "n": 3
@@ -298,10 +302,6 @@
    "shares_outstanding_cover": {
     "median": 317358518,
     "n": 3
-   },
-   "gross_margin": {
-    "median": 0.3631309762063598,
-    "n": 1
    }
   },
   "BANK": {
@@ -478,6 +478,10 @@
    "shares_outstanding_cover": {
     "median": 1965421686,
     "n": 3
+   },
+   "gross_margin": {
+    "median": 0.5243918643724201,
+    "n": 2
    }
   },
   "MATERIALS": {
@@ -519,6 +523,10 @@
    },
    "net_margin": {
     "median": -0.0037387360494661494,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.09136040521344263,
     "n": 2
    },
    "revenue_growth": {
@@ -609,6 +617,10 @@
    },
    "net_margin": {
     "median": 0.10753370978129308,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.37551823098620224,
     "n": 2
    },
    "operating_margin": {
@@ -1009,6 +1021,10 @@
     "median": -1.4516460905349795,
     "n": 3
    },
+   "gross_margin": {
+    "median": 0.6753857313426843,
+    "n": 2
+   },
    "operating_margin": {
     "median": -1.581275720164609,
     "n": 3
@@ -1081,6 +1097,10 @@
    },
    "net_margin": {
     "median": 0.31446786857378156,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.7082587888891929,
     "n": 2
    },
    "operating_margin": {
@@ -1383,6 +1403,7 @@
     "free_cash_flow": 8918000000,
     "total_debt": 36210000000,
     "net_margin": 0.13141191614020034,
+    "gross_margin": 0.33788042432940274,
     "operating_margin": 0.16498246756128956,
     "revenue_growth": 0.04289527689055528,
     "ebitda": 13413000000,
@@ -1507,6 +1528,7 @@
     "free_cash_flow": 62000000,
     "total_debt": 1664000000,
     "net_margin": 0.10985238585650532,
+    "gross_margin": 0.1448678338482664,
     "revenue_growth": -0.03861386138613865,
     "ebitda": 501000000,
     "debt_to_ebitda": 3.3213572854291415,
@@ -1827,6 +1849,7 @@
     "free_cash_flow": -2501000000,
     "total_debt": 12377000000,
     "net_margin": -0.36274941776295083,
+    "gross_margin": 0.7626990621262668,
     "operating_margin": -0.426638131805879,
     "revenue_growth": -0.32776202767316887,
     "ebitda": -5275000000,
@@ -2175,6 +2198,7 @@
     "free_cash_flow": -188000000,
     "total_debt": 6975000000,
     "net_margin": 0.05367144703637595,
+    "gross_margin": 0.11934510986643689,
     "revenue_growth": 0.05726556907659264,
     "ebitda": 3964000000,
     "debt_to_ebitda": 1.7595862764883956,
@@ -2325,6 +2349,7 @@
     "free_cash_flow": 15147000000,
     "total_debt": 29299000000,
     "net_margin": 0.18436896773600514,
+    "gross_margin": 0.5017694641051568,
     "operating_margin": 0.22690504641970768,
     "revenue_growth": 0.03260405296378899,
     "ebitda": 22908000000,
@@ -2565,6 +2590,7 @@
     "free_cash_flow": 16592000000,
     "total_debt": 42126000000,
     "net_margin": 0.0650634022990938,
+    "gross_margin": 0.427533050134634,
     "revenue_growth": -0.06785770641839917,
     "ebitda": 41092000000,
     "debt_to_ebitda": 1.0251630487686167,
@@ -2647,6 +2673,7 @@
     "free_cash_flow": 14923000000,
     "total_debt": 42344000000,
     "net_margin": 0.03069845182658102,
+    "gross_margin": 0.24926699786724774,
     "operating_margin": 0.041820733829433104,
     "revenue_growth": 0.047252142117667706,
     "ebitda": 44028000000,
@@ -2862,6 +2889,7 @@
     "free_cash_flow": 989213000,
     "total_debt": 3869329000,
     "net_margin": -0.5320346854442073,
+    "gross_margin": 0.8488880156093638,
     "revenue_growth": 0.25722224562720464,
     "ocf_to_debt": 0.2560366409783195,
     "debt_to_equity": 0.9531702842097821,
@@ -3603,6 +3631,7 @@
     "free_cash_flow": 5422000000,
     "total_debt": 34939000000,
     "net_margin": 0.12630201378131511,
+    "gross_margin": 0.3693445862934672,
     "operating_margin": 0.2170557128358528,
     "revenue_growth": 0.07849180516749721,
     "ebitda": 9515000000,
@@ -3872,6 +3901,7 @@
     "free_cash_flow": 8319000000,
     "total_debt": 24593000000,
     "net_margin": 0.23992160007127267,
+    "gross_margin": 0.7917501893180097,
     "operating_margin": 0.19096619003073634,
     "revenue_growth": 0.014552356849098391,
     "ebitda": 4542000000,
@@ -3919,6 +3949,7 @@
     "free_cash_flow": 186699000,
     "total_debt": 0,
     "net_margin": 0.06129667151348651,
+    "gross_margin": 0.7685883011039588,
     "operating_margin": 0.0883206582183477,
     "revenue_growth": 0.08336153943927682,
     "ebitda": 289003000,
@@ -3962,6 +3993,7 @@
     "free_cash_flow": 720629000,
     "total_debt": 2448439000,
     "net_margin": 0.24595514815158834,
+    "gross_margin": 0.7642235006811567,
     "operating_margin": 0.40459983977336056,
     "revenue_growth": 0.8302779588020288,
     "ebitda": 836337000,
@@ -4101,6 +4133,7 @@
     "free_cash_flow": 6629000000,
     "total_debt": 5897000000,
     "net_margin": 0.028952301603832536,
+    "gross_margin": 0.1261333134213391,
     "operating_margin": 0.036490039417888566,
     "revenue_growth": 0.05020017334599025,
     "ebitda": 11522000000,
@@ -4330,6 +4363,7 @@
     "free_cash_flow": -1488000000,
     "total_debt": 13736000000,
     "net_margin": -0.021891175745624845,
+    "gross_margin": -0.011400049297510475,
     "operating_margin": -0.02432524032536357,
     "revenue_growth": -0.40076068092020234,
     "ebitda": -1531000000,
@@ -4375,6 +4409,7 @@
     "free_cash_flow": 803019000,
     "total_debt": 8524279000,
     "net_margin": 0.03185838367255475,
+    "gross_margin": 0.21651734319968108,
     "operating_margin": 0.11343071702453453,
     "revenue_growth": 0.3646448903220223,
     "ebitda": 1787230000,
@@ -4423,6 +4458,7 @@
     "free_cash_flow": 1476000000,
     "total_debt": 11246000000,
     "net_margin": 0.23921628189550426,
+    "gross_margin": 0.7380012150668287,
     "operating_margin": 0.3248784933171324,
     "revenue_growth": 0.1648973814578909,
     "ebitda": 2303000000,
@@ -4587,6 +4623,7 @@
     "free_cash_flow": 91000000,
     "total_debt": 2457000000,
     "net_margin": 0.030333068992862807,
+    "gross_margin": 0.7630848532910388,
     "operating_margin": -0.020816812053925455,
     "revenue_growth": -0.021532492725509167,
     "ebitda": 712000000,
@@ -4771,6 +4808,7 @@
     "free_cash_flow": -967575000,
     "total_debt": 546770000,
     "net_margin": -2.1054198142220857,
+    "gross_margin": 0.7972735202985375,
     "operating_margin": -2.055939500975392,
     "revenue_growth": 0.667339369327508,
     "ebitda": -1236320000,
@@ -4997,6 +5035,7 @@
     "free_cash_flow": 101851000,
     "total_debt": 798123000,
     "net_margin": 0.06869794327292968,
+    "gross_margin": 0.5975512625444239,
     "operating_margin": 0.18356742267361703,
     "revenue_growth": 0.049916088836258865,
     "ebitda": 180504000,
@@ -5041,6 +5080,7 @@
     "free_cash_flow": 19796000000,
     "total_debt": 23444000000,
     "net_margin": 0.1355184581976113,
+    "gross_margin": 0.6212506786102063,
     "revenue_growth": 0.07670106859073877,
     "ebitda": 25332000000,
     "debt_to_ebitda": 0.9254697615663983,
@@ -5482,6 +5522,7 @@
     "free_cash_flow": 46109000000,
     "total_debt": 58744000000,
     "net_margin": 0.3008369574952977,
+    "gross_margin": 0.8199944269179861,
     "operating_margin": 0.41437855159579234,
     "revenue_growth": 0.22167038498246217,
     "ebitda": 101892000000,
@@ -5517,6 +5558,7 @@
     "free_cash_flow": 475614000,
     "total_debt": 25038000,
     "net_margin": 0.12301662205891532,
+    "gross_margin": 0.3485480985366301,
     "operating_margin": 0.14263099751154174,
     "revenue_growth": 0.15942118704436914,
     "ebitda": 442198000,
@@ -5781,6 +5823,7 @@
     "cash": 15512000000,
     "free_cash_flow": 8875000000,
     "net_margin": -0.02654064895458417,
+    "gross_margin": 0.21099953292853807,
     "operating_margin": 0.06879687886364261,
     "revenue_growth": -0.024104461604461558,
     "ebitda": 21983000000,
@@ -5869,6 +5912,7 @@
     "free_cash_flow": 3363000000,
     "total_debt": 8979000000,
     "net_margin": 0.13144639002158792,
+    "gross_margin": 0.20532501798992564,
     "operating_margin": 0.17338861666038446,
     "revenue_growth": -0.10850771345654497,
     "ebitda": 6124000000,
@@ -6093,6 +6137,7 @@
     "free_cash_flow": 22062000000,
     "total_debt": 59385000000,
     "net_margin": 0.0895283331492323,
+    "gross_margin": 0.6241577377664862,
     "operating_margin": 0.23485768990021724,
     "revenue_growth": -0.06435387742446685,
     "ebitda": 13509000000,
@@ -6296,6 +6341,7 @@
     "free_cash_flow": 440857000,
     "total_debt": 3431855000,
     "net_margin": 0.08728596860165981,
+    "gross_margin": 0.27813660150257724,
     "operating_margin": 0.1453380902187664,
     "revenue_growth": 0.07460697338101263,
     "ebitda": 865628000,
@@ -6429,6 +6475,7 @@
     "free_cash_flow": 73266000000,
     "total_debt": 49085000000,
     "net_margin": 0.3280987796522654,
+    "gross_margin": 0.5965231508603998,
     "operating_margin": 0.32032638592380025,
     "revenue_growth": 0.1509008108154437,
     "ebitda": 150175000000,
@@ -6506,6 +6553,7 @@
     "free_cash_flow": -2065000000,
     "total_debt": 590000000,
     "net_margin": -1.4516460905349795,
+    "gross_margin": 0.5534979423868313,
     "operating_margin": -1.581275720164609,
     "revenue_growth": -0.39925834363411616,
     "ebitda": -2863000000,
@@ -6588,6 +6636,7 @@
     "free_cash_flow": 113900000,
     "total_debt": 3053700000,
     "net_margin": 0.01269893014847524,
+    "gross_margin": 0.045668731292416206,
     "operating_margin": 0.024177854172223373,
     "revenue_growth": 0.9013354369752635,
     "ebitda": 776500000,
@@ -6872,6 +6921,7 @@
     "free_cash_flow": 72371000,
     "total_debt": 2203552000,
     "net_margin": 0.06362712285626401,
+    "gross_margin": 0.18154558806454177,
     "operating_margin": 0.09191353963174288,
     "revenue_growth": 1.3235143493542627,
     "ebitda": 483658000,
@@ -6917,6 +6967,7 @@
     "free_cash_flow": -1447000000,
     "total_debt": 17849000000,
     "net_margin": -0.06114891913530825,
+    "gross_margin": 0.06337570056044836,
     "revenue_growth": -0.06973279955311429,
     "ebitda": 1188000000,
     "debt_to_ebitda": 15.024410774410775,

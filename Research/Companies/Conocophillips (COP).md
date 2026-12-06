@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $19.80bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001163165-26-000009 |
 | Total debt | $23.44bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0001163165-26-000009; `DebtCurrent` 0001163165-26-000009 |
 | Net margin | 13.6% | net income / revenue | `NetIncomeLoss` 0001163165-26-000009; `Revenues` 0001163165-26-000009 |
+| Gross margin | 62.1% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001163165-26-000009; `CostOfGoodsAndServicesSold` 0001163165-26-000009 |
 | Revenue growth | 7.7% | revenue / prior-year revenue - 1 | `Revenues` 0001163165-26-000009; `Revenues` 0001163165-26-000009 |
 | EBITDA | $25.33bn | pre-tax income + interest expense (no operating income line filed) + depreciation and amortisation | `InterestExpenseDebt` 0001163165-26-000009; `DepreciationDepletionAndAmortization` 0001163165-26-000009 |
 | Debt / EBITDA | 0.93x | total debt / EBITDA | `LongTermDebtAndCapitalLeaseObligations` 0001163165-26-000009; `DebtCurrent` 0001163165-26-000009 |
@@ -54,7 +55,6 @@ sources:
 Not reported as a number, with the reason:
 
 - Capital expenditure: UNAVAILABLE: none of ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate', 'PaymentsForCapitalImprovements'] filed for 2025-12-31
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Operating margin: UNAVAILABLE: missing operating_income (concepts ['OperatingIncomeLoss'])
 - Capex / depreciation: UNAVAILABLE: missing capex (concepts ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate'])
 - Capex / operating cash flow: UNAVAILABLE: missing capex (concepts ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate'])

@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $91.0m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001051512-18-000009; `PaymentsToAcquireProductiveAssets` 0001051512-18-000009 |
 | Total debt | $2.46bn | DebtAndCapitalLeaseObligations | `DebtAndCapitalLeaseObligations` 0001051512-18-000009 |
 | Net margin | 3.0% | net income / revenue | `NetIncomeLoss` 0001051512-18-000009; `Revenues` 0001051512-18-000009 |
+| Gross margin | 76.3% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001051512-18-000009; `CostOfGoodsSold` 0001051512-18-000009 |
 | Operating margin | -2.1% | operating income / revenue | `OperatingIncomeLoss` 0001051512-18-000009; `Revenues` 0001051512-18-000009 |
 | Revenue growth | -2.2% | revenue / prior-year revenue - 1 | `Revenues` 0001051512-18-000009; `Revenues` 0001051512-18-000009 |
 | EBITDA | $712.0m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001051512-18-000009; `DepreciationDepletionAndAmortization` 0001051512-18-000009 |
@@ -55,7 +56,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Interest coverage: SUPPRESSED: operating loss: there is no operating profit to cover interest
 - Dividend payout: UNAVAILABLE: no dividends or net income
 

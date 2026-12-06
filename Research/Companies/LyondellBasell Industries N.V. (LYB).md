@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $3.36bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001193125-17-047661; `PaymentsToAcquirePropertyPlantAndEquipment` 0001193125-17-047661 |
 | Total debt | $8.98bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0001193125-17-047661; `ShortTermBorrowings` 0001193125-17-047661 |
 | Net margin | 13.1% | net income / revenue | `NetIncomeLoss` 0001193125-17-047661; `SalesRevenueNet` 0001193125-17-047661 |
+| Gross margin | 20.5% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `SalesRevenueNet` 0001193125-17-047661; `CostOfGoodsSold` 0001193125-17-047661 |
 | Operating margin | 17.3% | operating income / revenue | `OperatingIncomeLoss` 0001193125-17-047661; `SalesRevenueNet` 0001193125-17-047661 |
 | Revenue growth | -10.9% | revenue / prior-year revenue - 1 | `SalesRevenueNet` 0001193125-17-047661; `SalesRevenueNet` 0001193125-17-047661 |
 | EBITDA | $6.12bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001193125-17-047661; `DepreciationDepletionAndAmortization` 0001193125-17-047661 |
@@ -58,7 +59,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2016-12-31
 
 ## Five fiscal years

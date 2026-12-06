@@ -41,6 +41,7 @@ sources:
 | Cash | $15.51bn | cash | `CashAndCashEquivalentsAtCarryingValue` 0001467858-18-000022 |
 | Free cash flow | $8.88bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001467858-18-000022; `PaymentsToAcquirePropertyPlantAndEquipment` 0001467858-18-000022 |
 | Net margin | -2.7% | net income / revenue | `NetIncomeLoss` 0001467858-18-000022; `Revenues` 0001467858-18-000022 |
+| Gross margin | 21.1% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001467858-18-000022; `CostOfGoodsAndServicesSold` 0001467858-18-000022 |
 | Operating margin | 6.9% | operating income / revenue | `OperatingIncomeLoss` 0001467858-18-000022; `Revenues` 0001467858-18-000022 |
 | Revenue growth | -2.4% | revenue / prior-year revenue - 1 | `Revenues` 0001467858-18-000022; `Revenues` 0001467858-18-000022 |
 | EBITDA | $21.98bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001467858-18-000022; `DepreciationDepletionAndAmortization` 0001467858-18-000022 |
@@ -51,7 +52,6 @@ sources:
 Not reported as a number, with the reason:
 
 - Total debt: UNAVAILABLE: no debt concepts filed
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Debt / EBITDA: UNAVAILABLE: debt or positive EBITDA missing
 - Operating cash flow / debt: UNAVAILABLE: no debt or no operating cash flow
 - Long-term debt / equity: UNAVAILABLE: debt or equity missing

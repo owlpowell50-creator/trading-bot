@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $440.9m | ocf - capex | `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` 0001597033-19-000018; `PaymentsToAcquirePropertyPlantAndEquipment` 0001597033-19-000018 |
 | Total debt | $3.43bn | DebtLongtermAndShorttermCombinedAmount | `DebtLongtermAndShorttermCombinedAmount` 0001597033-19-000018 |
 | Net margin | 8.7% | net income / revenue | `NetIncomeLoss` 0001597033-19-000018; `Revenues` 0001597033-19-000018 |
+| Gross margin | 27.8% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001597033-19-000018; `CostOfRevenue` 0001597033-19-000018 |
 | Operating margin | 14.5% | operating income / revenue | `OperatingIncomeLoss` 0001597033-19-000018; `Revenues` 0001597033-19-000018 |
 | Revenue growth | 7.5% | revenue / prior-year revenue - 1 | `Revenues` 0001597033-19-000018; `Revenues` 0001597033-19-000018 |
 | EBITDA | $865.6m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001597033-19-000018; `DepreciationDepletionAndAmortization` 0001597033-19-000018 |
@@ -53,7 +54,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - R&D expense: UNAVAILABLE: none of ['ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost'] filed for 2018-12-31
 - R&D / revenue: UNAVAILABLE: missing rnd (concepts ['ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost'])
 

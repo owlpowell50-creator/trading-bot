@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $1.48bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001041061-22-000009; `PaymentsToAcquirePropertyPlantAndEquipment` 0001041061-22-000009 |
 | Total debt | $11.25bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0001041061-22-000009; `DebtCurrent` 0001041061-22-000009 |
 | Net margin | 23.9% | net income / revenue | `NetIncomeLoss` 0001041061-22-000009; `Revenues` 0001041061-22-000009 |
+| Gross margin | 73.8% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001041061-22-000009; `CostOfGoodsAndServicesSold` 0001041061-22-000009 |
 | Operating margin | 32.5% | operating income / revenue | `OperatingIncomeLoss` 0001041061-22-000009; `Revenues` 0001041061-22-000009 |
 | Revenue growth | 16.5% | revenue / prior-year revenue - 1 | `Revenues` 0001041061-22-000009; `Revenues` 0001041061-22-000009 |
 | EBITDA | $2.30bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001041061-22-000009; `DepreciationDepletionAndAmortization` 0001041061-22-000009 |
@@ -52,7 +53,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Long-term debt / equity: SUPPRESSED: negative equity (buybacks or losses): the ratio is meaningless
 - Inventory days: UNAVAILABLE: missing inventory (concepts ['InventoryNet'])
 - Receivable days: UNAVAILABLE: missing receivables (concepts ['AccountsReceivableNetCurrent'])

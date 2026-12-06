@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $8.92bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000018230-26-000008; `PaymentsToAcquirePropertyPlantAndEquipment` 0000018230-26-000008 |
 | Total debt | $36.21bn | long-term debt (non-current) + current debt | `LongTermDebtNoncurrent` 0000018230-26-000008; `ShortTermBorrowings` 0000018230-26-000008 |
 | Net margin | 13.1% | net income / revenue | `ProfitLoss` 0000018230-26-000008; `Revenues` 0000018230-26-000008 |
+| Gross margin | 33.8% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0000018230-26-000008; `CostOfRevenue` 0000018230-26-000008 |
 | Operating margin | 16.5% | operating income / revenue | `OperatingIncomeLoss` 0000018230-26-000008; `Revenues` 0000018230-26-000008 |
 | Revenue growth | 4.3% | revenue / prior-year revenue - 1 | `Revenues` 0000018230-26-000008; `Revenues` 0000018230-26-000008 |
 | EBITDA | $13.41bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000018230-26-000008; `DepreciationDepletionAndAmortization` 0000018230-26-000008 |
@@ -56,10 +57,6 @@ sources:
 | Receivable days | 59 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000018230-26-000008; `Revenues` 0000018230-26-000008 |
 | Remaining performance obligations (backlog) | $30.10bn | backlog | `RevenueRemainingPerformanceObligation` 0000018230-26-000008 |
 | Shares outstanding (cover page) | 457.6m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000018230-26-000057 |
-
-Not reported as a number, with the reason:
-
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 
 ## Five fiscal years
 
@@ -79,6 +76,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 - Free cash flow was $8.92bn against net income of $8.88bn: cash earnings exceeded accounting earnings.
 - Debt / EBITDA of 2.70x is at the median of the 3 industrial companies in this set (2.70x).
 - Interest coverage of 6.05x is at the median of the 3 industrial companies in this set (6.05x).
+- Gross margin of 33.8% is below the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

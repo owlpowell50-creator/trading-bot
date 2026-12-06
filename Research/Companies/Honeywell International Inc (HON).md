@@ -43,6 +43,7 @@ sources:
 | Free cash flow | $5.42bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000773840-26-000013; `PaymentsToAcquirePropertyPlantAndEquipment` 0000773840-26-000013 |
 | Total debt | $34.94bn | long-term debt (non-current) + current debt | `LongTermDebt` 0000773840-26-000013; `ShortTermBorrowings` 0000773840-26-000013 |
 | Net margin | 12.6% | net income / revenue | `NetIncomeLoss` 0000773840-26-000013; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000773840-26-000013 |
+| Gross margin | 36.9% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `RevenueFromContractWithCustomerExcludingAssessedTax` 0000773840-26-000013; `CostOfGoodsAndServicesSold` 0000773840-26-000013 |
 | Operating margin | 21.7% | operating income / revenue | `OperatingIncomeLoss` 0000773840-26-000013; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000773840-26-000013 |
 | Revenue growth | 7.8% | revenue / prior-year revenue - 1 | `RevenueFromContractWithCustomerExcludingAssessedTax` 0000773840-26-000013; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000773840-26-000013 |
 | EBITDA | $9.52bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000773840-26-000013; `DepreciationDepletionAndAmortization` 0000773840-26-000013 |
@@ -57,10 +58,6 @@ sources:
 | Receivable days | 74 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000773840-26-000013; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000773840-26-000013 |
 | Remaining performance obligations (backlog) | $37.48bn | backlog | `RevenueRemainingPerformanceObligation` 0000773840-26-000013 |
 | Shares outstanding (cover page) | 317.4m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000773840-26-000143 |
-
-Not reported as a number, with the reason:
-
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 
 ## Five fiscal years
 
@@ -80,6 +77,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 - Free cash flow was $5.42bn against net income of $4.73bn: cash earnings exceeded accounting earnings.
 - Debt / EBITDA of 3.67x is above the median of the 3 industrial companies in this set (2.70x).
 - Interest coverage of 6.25x is above the median of the 3 industrial companies in this set (6.05x).
+- Gross margin of 36.9% is above the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

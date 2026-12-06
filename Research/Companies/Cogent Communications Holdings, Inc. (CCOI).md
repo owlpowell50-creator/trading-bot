@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $101.9m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001104659-20-026777; `PaymentsToAcquirePropertyPlantAndEquipment` 0001104659-20-026777 |
 | Total debt | $798.1m | LongTermDebt | `LongTermDebt` 0001104659-20-026777 |
 | Net margin | 6.9% | net income / revenue | `ProfitLoss` 0001104659-20-026777; `RevenueFromContractWithCustomerIncludingAssessedTax` 0001104659-20-026777 |
+| Gross margin | 59.8% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `RevenueFromContractWithCustomerIncludingAssessedTax` 0001104659-20-026777; `CostOfGoodsAndServicesSold` 0001104659-20-026777 |
 | Operating margin | 18.4% | operating income / revenue | `OperatingIncomeLoss` 0001104659-20-026777; `RevenueFromContractWithCustomerIncludingAssessedTax` 0001104659-20-026777 |
 | Revenue growth | 5.0% | revenue / prior-year revenue - 1 | `RevenueFromContractWithCustomerIncludingAssessedTax` 0001104659-20-026777; `RevenueFromContractWithCustomerIncludingAssessedTax` 0001104659-20-026777 |
 | EBITDA | $180.5m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001104659-20-026777; `DepreciationDepletionAndAmortization` 0001104659-20-026777 |
@@ -56,7 +57,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Long-term debt / equity: SUPPRESSED: negative equity (buybacks or losses): the ratio is meaningless
 
 ## Five fiscal years

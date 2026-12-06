@@ -79,6 +79,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 - Free cash flow was $365.9m against net income of $326.5m: cash earnings exceeded accounting earnings.
 - Debt / EBITDA of 0.56x is below the median of the 3 industrial companies in this set (2.70x).
 - Interest coverage of 70.55x is above the median of the 3 industrial companies in this set (6.05x).
+- Gross margin of 41.7% is above the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

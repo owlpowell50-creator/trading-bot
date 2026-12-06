@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $62.0m | ocf - capex | `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` 0000026780-17-000004; `PaymentsToAcquireProductiveAssets` 0000026780-17-000004 |
 | Total debt | $1.66bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0000026780-17-000004; `DebtCurrent` 0000026780-17-000004 |
 | Net margin | 11.0% | net income / revenue | `NetIncomeLoss` 0000026780-17-000004; `SalesRevenueNet` 0000026780-17-000004 |
+| Gross margin | 14.5% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `SalesRevenueNet` 0000026780-17-000004; `CostOfGoodsSold` 0000026780-17-000004 |
 | Revenue growth | -3.9% | revenue / prior-year revenue - 1 | `SalesRevenueNet` 0000026780-17-000004; `SalesRevenueNet` 0000026780-17-000004 |
 | EBITDA | $501.0m | pre-tax income + interest expense (no operating income line filed) + depreciation and amortisation | `InterestExpense` 0000026780-17-000004; `Depreciation` 0000026780-17-000004 |
 | Debt / EBITDA | 3.32x | total debt / EBITDA | `LongTermDebtAndCapitalLeaseObligations` 0000026780-17-000004; `DebtCurrent` 0000026780-17-000004 |
@@ -57,7 +58,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Operating margin: UNAVAILABLE: missing operating_income (concepts ['OperatingIncomeLoss'])
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2016-12-31
 
@@ -79,6 +79,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 - Free cash flow was $62.0m against net income of $640.0m: cash earnings fell short of accounting earnings.
 - Debt / EBITDA of 3.32x is above the median of the 3 industrial companies in this set (2.70x).
 - Interest coverage of 2.90x is below the median of the 3 industrial companies in this set (6.05x).
+- Gross margin of 14.5% is below the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

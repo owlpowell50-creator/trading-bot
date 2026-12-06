@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $989.2m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001564590-19-004113; `PaymentsToAcquirePropertyPlantAndEquipment` 0001564590-19-004113 |
 | Total debt | $3.87bn | long-term debt (non-current) + current debt | `LongTermDebtNoncurrent` 0001564590-19-004113 |
 | Net margin | -53.2% | net income / revenue | `NetIncomeLoss` 0001564590-19-004113; `Revenues` 0001564590-19-004113 |
+| Gross margin | 84.9% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0001564590-19-004113; `CostOfGoodsAndServicesSold` 0001564590-19-004113 |
 | Revenue growth | 25.7% | revenue / prior-year revenue - 1 | `Revenues` 0001564590-19-004113; `Revenues` 0001564590-19-004113 |
 | Operating cash flow / debt | 25.6% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivities` 0001564590-19-004113; `LongTermDebtNoncurrent` 0001564590-19-004113 |
 | Long-term debt / equity | 0.95x | total debt / equity | `LongTermDebtNoncurrent` 0001564590-19-004113; `StockholdersEquity` 0001564590-19-004113 |
@@ -52,7 +53,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Operating margin: UNAVAILABLE: missing operating_income (concepts ['OperatingIncomeLoss'])
 - EBITDA: UNAVAILABLE: no operating income
 - Debt / EBITDA: UNAVAILABLE: debt or positive EBITDA missing

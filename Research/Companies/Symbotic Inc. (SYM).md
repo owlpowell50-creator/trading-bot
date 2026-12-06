@@ -77,6 +77,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 
 - Revenue grew +133.8% a year from fiscal 2020 to 2023 ($92.1m to $1.18bn).
 - Free cash flow was $215.1m against net income of -$23.9m: cash earnings exceeded accounting earnings.
+- Gross margin of 16.1% is below the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

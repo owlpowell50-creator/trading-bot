@@ -42,6 +42,7 @@ sources:
 | Free cash flow | -$1.49bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001035002-21-000051; `PaymentsToAcquireProductiveAssets` 0001035002-21-000051 |
 | Total debt | $13.74bn | long-term debt (non-current) + current debt | `LongTermDebt` 0001035002-21-000051; `DebtCurrent` 0001035002-21-000051 |
 | Net margin | -2.2% | net income / revenue | `NetIncomeLoss` 0001035002-21-000051; `RevenueFromContractWithCustomerIncludingAssessedTax` 0001035002-21-000051 |
+| Gross margin | -1.1% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `RevenueFromContractWithCustomerIncludingAssessedTax` 0001035002-21-000051; `CostOfRevenue` 0001035002-21-000051 |
 | Operating margin | -2.4% | operating income / revenue | `OperatingIncomeLoss` 0001035002-21-000051; `RevenueFromContractWithCustomerIncludingAssessedTax` 0001035002-21-000051 |
 | Revenue growth | -40.1% | revenue / prior-year revenue - 1 | `RevenueFromContractWithCustomerIncludingAssessedTax` 0001035002-21-000051; `RevenueFromContractWithCustomerIncludingAssessedTax` 0001035002-21-000051 |
 | EBITDA | -$1.53bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001035002-21-000051; `DepreciationAndAmortization` 0001035002-21-000051 |
@@ -54,7 +55,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Debt / EBITDA: UNAVAILABLE: debt or positive EBITDA missing
 - Interest coverage: SUPPRESSED: operating loss: there is no operating profit to cover interest
 - Dividend payout: SUPPRESSED: a payout ratio on a loss is meaningless

@@ -76,6 +76,7 @@ Not reported as a number, with the reason:
 Observations from the figures above; they are not forecasts or recommendations.
 
 - Free cash flow was -$119.0m against net income of -$51.6m: cash earnings fell short of accounting earnings.
+- Gross margin of -274.7% is below the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

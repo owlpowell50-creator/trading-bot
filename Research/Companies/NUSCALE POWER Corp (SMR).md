@@ -78,6 +78,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 
 - Revenue grew +82.1% a year from fiscal 2021 to 2025 ($2.9m to $31.5m).
 - Free cash flow was -$460.1m against net income of -$355.8m: cash earnings fell short of accounting earnings.
+- Gross margin of 36.3% is at the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

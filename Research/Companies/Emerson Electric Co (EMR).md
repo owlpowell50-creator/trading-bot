@@ -77,6 +77,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 
 - Revenue grew +3.0% a year from fiscal 2018 to 2022 ($17.41bn to $19.63bn).
 - Free cash flow was $2.39bn against net income of $3.23bn: cash earnings fell short of accounting earnings.
+- Gross margin of 41.7% is above the median of the 3 industrial companies in this set (36.3%).
 
 ## Data coverage and known limits
 

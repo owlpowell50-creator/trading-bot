@@ -41,6 +41,7 @@ sources:
 | Free cash flow | $720.6m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000893538-19-000012 |
 | Total debt | $2.45bn | long-term debt (non-current) + current debt | `SeniorLongTermNotes` 0000893538-19-000012 |
 | Net margin | 24.6% | net income / revenue | `NetIncomeLoss` 0000893538-19-000012; `Revenues` 0000893538-19-000012 |
+| Gross margin | 76.4% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0000893538-19-000012; `CostOfGoodsAndServicesSold` 0000893538-19-000012 |
 | Operating margin | 40.5% | operating income / revenue | `OperatingIncomeLoss` 0000893538-19-000012; `Revenues` 0000893538-19-000012 |
 | Revenue growth | 83.0% | revenue / prior-year revenue - 1 | `Revenues` 0000893538-19-000012; `Revenues` 0000893538-19-000012 |
 | EBITDA | $836.3m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000893538-19-000012 |
@@ -54,7 +55,6 @@ sources:
 Not reported as a number, with the reason:
 
 - Capital expenditure: UNAVAILABLE: none of ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate', 'PaymentsForCapitalImprovements'] filed for 2018-12-31
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Capex / depreciation: UNAVAILABLE: missing capex, da (concepts ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate'])
 - Capex / operating cash flow: UNAVAILABLE: missing capex (concepts ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate'])
 - Capex / revenue: UNAVAILABLE: missing capex (concepts ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate'])

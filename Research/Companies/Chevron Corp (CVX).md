@@ -43,6 +43,7 @@ sources:
 | Free cash flow | $16.59bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000093410-26-000078; `PaymentsToAcquireProductiveAssets` 0000093410-26-000078 |
 | Total debt | $42.13bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0000093410-26-000078; `LongTermDebtCurrent` 0000093410-26-000078 |
 | Net margin | 6.5% | net income / revenue | `NetIncomeLoss` 0000093410-26-000078; `Revenues` 0000093410-26-000078 |
+| Gross margin | 42.8% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0000093410-26-000078; `CostOfGoodsAndServicesSold` 0000093410-26-000078 |
 | Revenue growth | -6.8% | revenue / prior-year revenue - 1 | `Revenues` 0000093410-26-000078; `Revenues` 0000093410-26-000078 |
 | EBITDA | $41.09bn | pre-tax income + interest expense (no operating income line filed) + depreciation and amortisation | `InterestExpenseDebt` 0000093410-26-000078; `DepreciationDepletionAndAmortization` 0000093410-26-000078 |
 | Debt / EBITDA | 1.03x | total debt / EBITDA | `LongTermDebtAndCapitalLeaseObligations` 0000093410-26-000078; `LongTermDebtCurrent` 0000093410-26-000078 |
@@ -57,7 +58,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Operating margin: UNAVAILABLE: missing operating_income (concepts ['OperatingIncomeLoss'])
 
 ## Five fiscal years

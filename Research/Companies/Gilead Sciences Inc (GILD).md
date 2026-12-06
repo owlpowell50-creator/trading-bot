@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $8.32bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000882095-20-000006; `PaymentsToAcquireProductiveAssets` 0000882095-20-000006 |
 | Total debt | $24.59bn | long-term debt (non-current) + current debt | `LongTermDebtNoncurrent` 0000882095-20-000006; `LongTermDebtCurrent` 0000882095-20-000006 |
 | Net margin | 24.0% | net income / revenue | `NetIncomeLoss` 0000882095-20-000006; `Revenues` 0000882095-20-000006 |
+| Gross margin | 79.2% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0000882095-20-000006; `CostOfGoodsAndServicesSold` 0000882095-20-000006 |
 | Operating margin | 19.1% | operating income / revenue | `OperatingIncomeLoss` 0000882095-20-000006; `Revenues` 0000882095-20-000006 |
 | Revenue growth | 1.5% | revenue / prior-year revenue - 1 | `Revenues` 0000882095-20-000006; `Revenues` 0000882095-20-000006 |
 | EBITDA | $4.54bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000882095-20-000006; `Depreciation` 0000882095-20-000006 |
@@ -53,10 +54,6 @@ sources:
 | R&D expense | $9.11bn | rnd | `ResearchAndDevelopmentExpense` 0000882095-20-000006 |
 | R&D / revenue | 40.6% | R&D / revenue | `ResearchAndDevelopmentExpense` 0000882095-20-000006; `Revenues` 0000882095-20-000006 |
 | Shares outstanding (cover page) | 1,254.4m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000882095-20-000013 |
-
-Not reported as a number, with the reason:
-
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 
 ## Five fiscal years
 

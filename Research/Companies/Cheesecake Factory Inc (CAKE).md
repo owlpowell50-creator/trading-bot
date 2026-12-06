@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $186.7m | ocf - capex | `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` 0001104659-17-013246; `PaymentsToAcquirePropertyPlantAndEquipment` 0001104659-17-013246 |
 | Total debt | $0 | notes + secured debt + credit line + short-term borrowings (REIT-style tagging) | `LineOfCredit` 0001104659-17-013246 |
 | Net margin | 6.1% | net income / revenue | `NetIncomeLossAvailableToCommonStockholdersBasic` 0001104659-17-013246; `SalesRevenueNet` 0001104659-17-013246 |
+| Gross margin | 76.9% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `SalesRevenueNet` 0001104659-17-013246; `CostOfGoodsAndServicesSold` 0001104659-17-013246 |
 | Operating margin | 8.8% | operating income / revenue | `OperatingIncomeLoss` 0001104659-17-013246; `SalesRevenueNet` 0001104659-17-013246 |
 | Revenue growth | 8.3% | revenue / prior-year revenue - 1 | `SalesRevenueNet` 0001104659-17-013246; `SalesRevenueNet` 0001104659-17-013246 |
 | EBITDA | $289.0m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001104659-17-013246; `DepreciationDepletionAndAmortization` 0001104659-17-013246 |
@@ -53,7 +54,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Interest coverage: UNAVAILABLE: no interest expense or operating income
 - Operating cash flow / debt: UNAVAILABLE: no debt or no operating cash flow
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2017-01-03

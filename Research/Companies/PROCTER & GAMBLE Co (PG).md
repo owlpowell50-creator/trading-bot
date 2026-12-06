@@ -42,6 +42,7 @@ sources:
 | Free cash flow | $15.15bn | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0000080424-26-000103; `PaymentsToAcquirePropertyPlantAndEquipment` 0000080424-26-000103 |
 | Total debt | $29.30bn | long-term debt (non-current) + current debt | `LongTermDebtNoncurrent` 0000080424-26-000103; `LongTermDebtCurrent` 0000080424-26-000103 |
 | Net margin | 18.4% | net income / revenue | `NetIncomeLoss` 0000080424-26-000103; `Revenues` 0000080424-26-000103 |
+| Gross margin | 50.2% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `Revenues` 0000080424-26-000103; `CostOfGoodsAndServicesSold` 0000080424-26-000103 |
 | Operating margin | 22.7% | operating income / revenue | `OperatingIncomeLoss` 0000080424-26-000103; `Revenues` 0000080424-26-000103 |
 | Revenue growth | 3.3% | revenue / prior-year revenue - 1 | `Revenues` 0000080424-26-000103; `Revenues` 0000080424-26-000103 |
 | EBITDA | $22.91bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000080424-26-000103; `DepreciationDepletionAndAmortization` 0000080424-26-000103 |
@@ -56,7 +57,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2026-06-30
 
 ## Five fiscal years

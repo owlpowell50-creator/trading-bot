@@ -42,6 +42,7 @@ sources:
 | Free cash flow | -$188.0m | ocf - capex | `NetCashProvidedByUsedInOperatingActivities` 0001193125-26-071575; `PaymentsToAcquirePropertyPlantAndEquipment` 0001193125-26-071575 |
 | Total debt | $6.97bn | long-term debt (non-current) + current debt | `LongTermDebtAndCapitalLeaseObligations` 0001193125-26-071575; `LongTermDebtCurrent` 0001193125-26-071575 |
 | Net margin | 5.4% | net income / revenue | `NetIncomeLoss` 0001193125-26-071575; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001193125-26-071575 |
+| Gross margin | 11.9% | (revenue - cost of revenue) / revenue (no gross profit line filed) | `RevenueFromContractWithCustomerExcludingAssessedTax` 0001193125-26-071575; `CostOfGoodsAndServicesSold` 0001193125-26-071575 |
 | Revenue growth | 5.7% | revenue / prior-year revenue - 1 | `RevenueFromContractWithCustomerExcludingAssessedTax` 0001193125-26-071575; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001193125-26-071575 |
 | EBITDA | $3.96bn | pre-tax income + interest expense (no operating income line filed) + depreciation and amortisation | `InterestExpense` 0001193125-26-071575; `Depreciation` 0001193125-26-071575 |
 | Debt / EBITDA | 1.76x | total debt / EBITDA | `LongTermDebtAndCapitalLeaseObligations` 0001193125-26-071575; `LongTermDebtCurrent` 0001193125-26-071575 |
@@ -57,7 +58,6 @@ sources:
 
 Not reported as a number, with the reason:
 
-- Gross margin: UNAVAILABLE: missing gross_profit (concepts ['GrossProfit'])
 - Operating margin: UNAVAILABLE: missing operating_income (concepts ['OperatingIncomeLoss'])
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2025-12-31
 
