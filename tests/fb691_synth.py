@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-SPAC, STALE, MULTI, IPO, REVERSE, CONTRA = "1001", "1002", "1003", "1004", "1005", "1006"
+SPAC, STALE, MULTI, IPO, REVERSE, CONTRA, ZERO = "1001", "1002", "1003", "1004", "1005", "1006", "1007"
 CLOSING, KNOWN = "2019-06-03", "2019-06-05T21:10:00Z"
 
 
@@ -41,6 +41,7 @@ def docs(sec: dict) -> tuple:
     _make_late_revenue(cfs[IPO], subs[IPO])
     _make_reverse_merger(subs[REVERSE])
     _make_stale(cfs[CONTRA], contradiction=True)
+    _make_zero_shadow(cfs[ZERO])
     return cfs, subs
 
 
@@ -147,6 +148,19 @@ def _make_reverse_merger(sub: dict):
     F["0001005000-23-000506"] = {"form": "8-K", "filingDate": "2023-03-03", "reportDate": "2023-03-01",
                                  "acceptanceDateTime": "2023-03-03T21:00:00.000Z", "items": "2.01,5.06,9.01"}
     sub["filings"]["recent"] = _cols(F)
+
+
+def _make_zero_shadow(cf: dict):
+    """FY2016-2018 10-Ks tag Revenues = 0 and the real figure under RevenueFromContractWithCustomerExcludingAssessedTax
+    in the same filing (the Flowserve pattern)."""
+    g = cf["facts"]["us-gaap"]
+    rev = g["Revenues"]["units"]["USD"]
+    alt = []
+    for o in rev:
+        if "2016-12-31" <= o["end"] <= "2018-12-31":
+            alt.append(dict(o))
+            o["val"] = 0.0
+    g["RevenueFromContractWithCustomerExcludingAssessedTax"] = {"units": {"USD": alt}}
 
 
 def spac_prices(P: dict, M: list, sym_index: int):

@@ -293,6 +293,17 @@ class TestBuild(unittest.TestCase):
         T = self.D["trunc"]["2020-12"][self.SY.CONTRA]
         self.assertNotIn("v21", T)                         # as known in Dec 2020: the same lists as the full run then
 
+    def test_a_zero_shadow_is_replaced_by_the_same_filings_figure(self):
+        """B (invalid observation): FB40's merge keeps a 0 tagged under an earlier concept although the same 10-K files
+        the revenue under another mapped concept; v2.1 uses that filing's figure; v1 and v2 are untouched."""
+        f = self.D["filers"][self.SY.ZERO]
+        v1 = {e: v for e, v, _ in f["v1"]["revenue"]}
+        v21 = {e: (v, d) for e, v, d in f["v21"]["revenue"]}
+        self.assertEqual(v1["2017-12-31"], 0.0)
+        self.assertGreater(v21["2017-12-31"][0], 0)
+        self.assertEqual(v21["2017-12-31"][1], {e: d for e, _, d in f["v1"]["revenue"]}["2017-12-31"])   # same filing date
+        self.assertEqual(len(f["zero_shadows"]), 3)
+
     def test_partial_share_count_is_dropped_not_estimated(self):
         f = self.D["filers"][self.SY.MULTI]
         dropped = [x for x in f["share_flags"] if x[5].startswith("dropped")]

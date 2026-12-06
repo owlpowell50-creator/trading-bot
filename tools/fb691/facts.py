@@ -236,6 +236,9 @@ def derive(rl: dict, at: str = None, verified: dict = None, share_check: bool = 
     per, flags = [], []
     for frm, act in windows:          # a concept counts from its evidence until a contradiction was public (amendment 7)
         lists, prov = fill_verified(rl, v2, p2, {"revenue": act}, vis, cls) if act else (v2, p2)
+        lists, prov, zs = unshadow_zero(rl, lists, prov, vis, cls)
+        if frm == "0000":
+            out["zero_shadows"] = zs
         if share_check:
             lists, fl = check_shares(lists, prov)
             flags = flags or fl
@@ -323,6 +326,36 @@ def fill_verified(rl, v2, p2, verified, vis, cls):
         if label in out:
             out[label] = sorted(out[label])
     return out, prov
+
+
+def unshadow_zero(rl: dict, lists: dict, prov: dict, vis, cls) -> tuple:
+    """A revenue of 0 that FB40's merge picked (the earlier concept wins a tie) while another mapped revenue concept in
+    the SAME filing reports a positive figure for the same year (Flowserve FY2016-2019, found by BOT 2's FB68): the zero
+    is a shadow, an invalid observation, not the company's revenue. v2.1 uses the positive figure of that filing (same
+    filing, same availability: nothing earlier or later enters); a 0 with no such twin stays 0 (a real zero)."""
+    rows = [r for r in rl["facts"].get("revenue") or [] if vis(r) and cls(r, "revenue") in CL.USABLE]
+    out = {k: [list(x) for x in v] for k, v in lists.items()}
+    pv = {k: dict(v) for k, v in prov.items()}
+    flags = []
+    for i, (e, v, f) in enumerate(out.get("revenue") or []):
+        if v != 0:
+            continue
+        acc = ((pv.get("revenue") or {}).get(e) or [None])[0]
+        alts = []
+        for r in rows:
+            if r[2] != e or r[5] != acc or not r[3] or r[3] <= 0 or not r[1]:
+                continue
+            try:
+                if 330 <= _d(r[1], r[2]) <= 400:
+                    alts.append(r)
+            except ValueError:
+                continue
+        if alts:
+            b = min(alts, key=lambda r: r[0])                  # the earliest concept of the map that has the figure
+            out["revenue"][i] = [e, float(b[3]), f]
+            pv.setdefault("revenue", {})[e] = [acc, FD.FLOW["revenue"][b[0]] + " (zero shadow replaced)", b[6], f]
+            flags.append([e, FD.FLOW["revenue"][b[0]], b[3], acc])
+    return out, pv, flags
 
 
 def check_shares(lists: dict, prov: dict) -> tuple:

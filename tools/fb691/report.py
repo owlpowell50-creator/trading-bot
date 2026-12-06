@@ -152,6 +152,10 @@ def quality(filers: dict, D: dict, res: dict) -> dict:
         rev["years with net income but no mapped revenue (missing)"] += sum(1 for e in ni if not any(abs(_dd(e, x[0])) <= 20 for x in r))
         if f["comb"]["kind"] == "shell":
             rev["filers that are shells (not applicable)"] += 1
+        zs = f.get("zero_shadows") or []
+        rev["zero shadowed by a positive figure in the same filing (invalid; repaired in v2.1)"] += len(zs)
+        if zs:
+            rev["filers with a zero shadow"] += 1
     shares = Counter()
     top = []
     for c, f in filers.items():
@@ -177,9 +181,12 @@ def quality(filers: dict, D: dict, res: dict) -> dict:
                              "counts": dict(st), "cases": sorted(stale, key=lambda x: (x["status"], x["cik"]))[:300]},
         "B_revenue_states": {"meaning": {"zero": "reported as 0 (a pre-revenue company); a growth rate from it is undefined, not "
                                                  "infinite", "negative (invalid)": "never a valid total revenue",
+                                         "zero shadow (invalid)": "a 0 under one concept while the same filing reports the figure under another (Flowserve)",
                                          "missing": "no mapped revenue for a year the filer reported (see A)",
                                          "not applicable": "a shell has no operating revenue"},
-                             "counts": dict(rev)},
+                             "counts": dict(rev),
+                             "zero_shadow_cases": sorted([{"cik": int(c), "company": f.get("entity"), "cases": f.get("zero_shadows")}
+                                                          for c, f in filers.items() if f.get("zero_shadows")], key=lambda x: x["cik"])[:60]},
         "C_share_counts": {"rule": "a cover or balance-sheet count below half or above twice the latest diluted weighted average "
                                    "(filed no later) is not used; no count is estimated", "counts": dict(shares),
                            "most_dropped": sorted(top, key=lambda x: -x["dropped"])[:40]},
