@@ -15,6 +15,22 @@ from datetime import date
 from . import protocol as PR
 
 
+# Amendment 1 (after the first pilot attempt, before any FB64 decision): BOT 3's frozen snapshot code fetches the sector
+# fund of the pick for context and stops when it has no prices. XLC began trading on NYSE Arca on 2018-06-19 (State Street
+# fund page: inception 2018-06-18), so a Communication Services stratum dated before that cannot be snapshotted by the
+# frozen code. Such a stratum is INELIGIBLE for that date, recorded with this reason, never filled from another sector.
+FUND_START = {"XLC": "2018-06-19"}
+
+
+def ineligible_why(d: str, s: str):
+    if s in PR.INELIGIBLE:
+        return PR.INELIGIBLE[s]
+    if s in FUND_START and d < FUND_START[s]:
+        return (f"the sector fund {s} began trading {FUND_START[s]}; the frozen snapshot code (tools/fb631/collect.snapshot_case) needs "
+                f"its prices for context, so this stratum cannot be built on {d} (amendment 1)")
+    return None
+
+
 def order_key(d: str, sector: str, sym: str) -> str:
     return hashlib.sha256(f"FB64|{d}|{sector}|{sym}".encode()).hexdigest()
 
@@ -120,7 +136,7 @@ def select_cohort(cohort: str) -> dict:
         t = L["M"].index(d[:7])
         ranked = [{"symbol": L["syms"][j], "cik": int(L["cik_of"][j]), "rank": i + 1, "dollar_volume_3m": round(a)}
                   for i, (j, a) in enumerate(Q.universe_at(L, t))]
-        todo = [s for s in PR.SECTORS if s not in PR.INELIGIBLE and not (CO.CASES / PR.case_id(cohort, d, s) / "snapshot" / "MANIFEST.json").exists()
+        todo = [s for s in PR.SECTORS if not ineligible_why(d, s) and not (CO.CASES / PR.case_id(cohort, d, s) / "snapshot" / "MANIFEST.json").exists()
                 and not (CO.CASES / PR.case_id(cohort, d, s) / "EMPTY.json").exists()]
         picked = set()
         for s in PR.SECTORS:
@@ -133,8 +149,10 @@ def select_cohort(cohort: str) -> dict:
         print(f"{d}: universe {len(ranked)}; quant 631 {q631['verdict'][:80]} ({time.time() - t0:.0f}s)", flush=True)
         for s in PR.SECTORS:
             cid = PR.case_id(cohort, d, s)
-            if s in PR.INELIGIBLE:
-                CO.write_json(CO.CASES / cid / "INELIGIBLE.json", {"case": cid, "sector": PR.SECTORS[s], "why": PR.INELIGIBLE[s], "made": CO.now()})
+            why = ineligible_why(d, s)
+            if why:
+                if not (CO.CASES / cid / "INELIGIBLE.json").exists():
+                    CO.write_json(CO.CASES / cid / "INELIGIBLE.json", {"case": cid, "sector": PR.SECTORS[s], "why": why, "made": CO.now()})
                 out["strata"].append({"case": cid, "result": "INELIGIBLE"})
                 continue
             if s not in todo:

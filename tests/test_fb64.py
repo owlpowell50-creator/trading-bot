@@ -126,5 +126,73 @@ class Status631(unittest.TestCase):
         self.assertEqual(r["latest_before_decision"]["value"], -102493000)
 
 
+class Selection(unittest.TestCase):
+    def test_a_stratum_before_its_sector_fund_existed_is_ineligible_with_a_reason(self):
+        from tools.fb64 import select as SE
+        self.assertIn("began trading 2018-06-19", SE.ineligible_why("2017-03-31", "XLC"))
+        self.assertIsNone(SE.ineligible_why("2018-12-31", "XLC"))            # cohort B is unaffected
+        self.assertIsNone(SE.ineligible_why("2017-03-31", "XLK"))
+        self.assertIn("SIC 6000-6799", SE.ineligible_why("2019-06-28", "XLF"))
+        self.assertTrue(all(d >= SE.FUND_START["XLC"] for d in PR.COHORTS["B"]["dates"] + PR.COHORTS["C"]["dates"]))
+
+    def test_the_amendment_is_recorded_and_the_protocol_still_checks(self):
+        a = json.loads((PR.DATA / "amendments.json").read_text())
+        self.assertTrue(any("tools/fb64/select.py" in x["files"] for x in a))
+        self.assertTrue(PR.check()["ok"])
+
+
+def _case(root: Path, cid: str, excess: float, fund: str = "NEUTRAL", tech: str = "NEUTRAL", ok: bool = True):
+    d = root / cid
+    (d / "snapshot").mkdir(parents=True)
+    (d / "snapshot" / "MANIFEST.json").write_text("{}")
+    (d / "snapshot" / "selection.json").write_text(json.dumps({"picked": {"symbol": "T" + cid[-3:]}}))
+    (d / "decision").mkdir()
+    (d / "decision" / "decision.json").write_text(json.dumps({"protocol_decision": "NO TRADE", "company": {"symbol": "X"},
+        "decision": {"final_engine_decision": "NO TRADE", "stances": {"fundamental": fund, "technical": tech},
+                     "risk_review": {"decision": "APPROVE (paper only)", "checks": []}}, "comparison_cio_630": {"final_engine_decision": "NO TRADE"}}))
+    (d / "results").mkdir()
+    (d / "results" / "simulation.json").write_text(json.dumps({"counterfactual_candidate_order": {"excess": excess, "return": excess}}))
+    (d / "results" / "audit.json").write_text(json.dumps({"process": "GOOD", "quality": "good process, positive outcome",
+        "checks": [{"n": n, "result": "PASS" if (ok or n != "A8") else "FAIL"} for n in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8")]}))
+    return {"subject": cid, "verdict": "PASS", "checks": [{"check": f"S{i} x", "result": "PASS"} for i in range(1, 7)]}
+
+
+class Report(unittest.TestCase):
+    def _run(self, rows):
+        from tools.fb64 import report as R
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            cases = tmp / "cases"
+            ind = [_case(cases, *r) for r in rows]
+            (tmp / "ind.json").write_text(json.dumps({"cases": ind, "summary": {"fail": 0}}))
+            old = R.CASES, R.INDEP
+            R.CASES, R.INDEP = cases, tmp / "ind.json"
+            try:
+                return R.build()
+            finally:
+                R.CASES, R.INDEP = old
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_small_groups_are_inconclusive_and_failed_simulations_are_not_valid(self):
+        rows = [(f"FB64-B-2019-06-28-X{i:02d}", 0.01 * i) for i in range(8)]
+        rows += [("FB64-B-2019-12-31-S01", 0.3, "SUPPORTIVE", "SUPPORTIVE"), ("FB64-B-2019-12-31-S02", 0.9, "SUPPORTIVE", "SUPPORTIVE", False)]
+        r = self._run(rows)
+        self.assertEqual(r["H-FB64-1"]["verdict"], "INCONCLUSIVE")
+        self.assertEqual(r["H-FB64-1"]["supportive"], 1)                 # the case whose simulation failed A8 is not an observation
+        self.assertEqual(r["cohort_B"]["reliability"]["valid_observations"], 9)
+        self.assertEqual(r["cohort_B"]["reliability"]["corporate_action_or_execution_errors"], ["FB64-B-2019-12-31-S02"])
+        self.assertIn("no approved buy", r["strategy_performance"])
+
+    def test_the_preregistered_test_is_deterministic_and_finds_a_planted_difference(self):
+        rows = [(f"FB64-B-2019-06-28-O{i:02d}", -0.05 + 0.01 * (i % 5)) for i in range(10)]
+        rows += [(f"FB64-B-2019-12-31-S{i:02d}", 0.40 + 0.01 * i, "SUPPORTIVE", "SUPPORTIVE") for i in range(6)]
+        a, b = self._run(rows)["H-FB64-1"], self._run(rows)["H-FB64-1"]
+        self.assertEqual(a["p_value"], b["p_value"])
+        self.assertEqual(a["verdict"], "SUPPORTED (higher)")
+        self.assertLess(a["p_value"], 0.01)
+        self.assertLess(a["ci95_others"][1], a["ci95_supportive"][0])
+
+
 if __name__ == "__main__":
     unittest.main()

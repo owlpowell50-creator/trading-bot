@@ -25,7 +25,10 @@ def main(argv) -> int:
         if not c["ok"]:
             print(json.dumps(c, indent=1))
             return 1
+        from . import report as RP
         PR.register("evaluation_config_frozen", {"cohort": "B", "protocol_check": c, "code_sha256": PR.code_hashes(),
+                                                 "analysis_code": {"tools/fb64/report.py": RP.code_sha()},
+                                                 "analysis": "H-FB64-1 and the phase 8-9 reports as tools/fb64/report.py computes them at this hash",
                                                  "note": " ".join(argv[2:]) or "after the cohort A pilot"})
         print("evaluation configuration frozen for cohort B")
         return 0

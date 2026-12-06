@@ -1,0 +1,15 @@
+[
+ {
+  "n": 1,
+  "made": "2026-12-06T13:34:05+00:00",
+  "files": [
+   "tools/fb64/select.py"
+  ],
+  "kind": "eligibility",
+  "what": "a sector stratum is INELIGIBLE on a date before its sector fund began trading (FUND_START: XLC 2018-06-19); affects FB64-A-2017-03-31-XLC and FB64-A-2017-09-29-XLC only (cohort A: 16 cases instead of 18); cohort B is unaffected (first date 2018-12-31)",
+  "why": "BOT 3's frozen snapshot code fetches the pick's sector fund for context and stops without it; found by the cohort A pilot (its purpose), before any FB64 decision or outcome; the decision code is unchanged",
+  "new_sha256": {
+   "tools/fb64/select.py": "eacbddc1fda3553cd77a8c166475d6076bc8f0e0f81ff40c07e8983e36bffedf"
+  }
+ }
+]
