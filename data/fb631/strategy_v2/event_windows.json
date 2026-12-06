@@ -1,0 +1,116 @@
+{
+ "observations": 20979,
+ "with_estimate_and_actual": 20301,
+ "estimate_error_days": {
+  "median_abs": 1,
+  "within_7": 0.8180385202699374,
+  "within_14": 0.8818777400128073,
+  "bias_mean": -0.3578641446234176
+ },
+ "all_stop_on_results": 642,
+ "windows": {
+  "7": {
+   "share_flagged": 0.05911038865080538,
+   "stop_gapped_on_results_if_flagged": 0.03916666666666667,
+   "if_not_flagged": 0.030574315480864877,
+   "share_of_all_results_gaps_caught": 0.07448494453248812,
+   "stop_within_60_sessions_if_flagged": 0.39666666666666667,
+   "if_not_flagged_": 0.2597246217475525,
+   "mean_63_session_return_flagged": 0.03410680701943649,
+   "not_flagged": 0.03620389774308412
+  },
+  "14": {
+   "share_flagged": 0.08881335894783508,
+   "stop_gapped_on_results_if_flagged": 0.03494176372712146,
+   "if_not_flagged": 0.030706022272678126,
+   "share_of_all_results_gaps_caught": 0.09984152139461172,
+   "stop_within_60_sessions_if_flagged": 0.35884636716583473,
+   "if_not_flagged_": 0.25894691317980323,
+   "mean_63_session_return_flagged": 0.033389070667838715,
+   "not_flagged": 0.03634199311998216
+  },
+  "30": {
+   "share_flagged": 0.47529678340968423,
+   "stop_gapped_on_results_if_flagged": 0.025287594569385428,
+   "if_not_flagged": 0.03633120540743522,
+   "share_of_all_results_gaps_caught": 0.3866877971473851,
+   "stop_within_60_sessions_if_flagged": 0.22872836563374443,
+   "if_not_flagged_": 0.3032294404806609,
+   "mean_63_session_return_flagged": 0.04598267225610593,
+   "not_flagged": 0.027117772069159562
+  },
+  "45": {
+   "share_flagged": 0.8119304467760209,
+   "stop_gapped_on_results_if_flagged": 0.03045562094278954,
+   "if_not_flagged": 0.03378732320586694,
+   "share_of_all_results_gaps_caught": 0.7955625990491284,
+   "stop_within_60_sessions_if_flagged": 0.25790208093186917,
+   "if_not_flagged_": 0.3106338397066527,
+   "mean_63_session_return_flagged": 0.03749390921980664,
+   "not_flagged": 0.0299780392436599
+  },
+  "60": {
+   "share_flagged": 0.9214324417516379,
+   "stop_gapped_on_results_if_flagged": 0.030899176734737518,
+   "if_not_flagged": 0.03322884012539185,
+   "share_of_all_results_gaps_caught": 0.9160063391442155,
+   "stop_within_60_sessions_if_flagged": 0.2643002245268898,
+   "if_not_flagged_": 0.3090909090909091,
+   "mean_63_session_return_flagged": 0.03550825813324276,
+   "not_flagged": 0.04277517871973096
+  }
+ },
+ "hindsight_oracle": {
+  "7": {
+   "share_flagged": 0.023693414117531154,
+   "stop_gapped_on_results_if_flagged": 0.02079002079002079,
+   "if_not_flagged": 0.031331987891019174,
+   "share_of_all_results_gaps_caught": 0.01584786053882726,
+   "stop_within_60_sessions_if_flagged": 0.2765072765072765,
+   "if_not_flagged_": 0.2676084762865792,
+   "mean_63_session_return_flagged": 0.07830537730296558,
+   "not_flagged": 0.03505292465293044
+  },
+  "14": {
+   "share_flagged": 0.05433229890153195,
+   "stop_gapped_on_results_if_flagged": 0.021758839528558477,
+   "if_not_flagged": 0.03161787686217314,
+   "share_of_all_results_gaps_caught": 0.03803486529318542,
+   "stop_within_60_sessions_if_flagged": 0.28377153218495016,
+   "if_not_flagged_": 0.26690280237524744,
+   "mean_63_session_return_flagged": 0.051320608915390385,
+   "not_flagged": 0.03520403219087814
+  },
+  "30": {
+   "share_flagged": 0.40924092409240925,
+   "stop_gapped_on_results_if_flagged": 0.02226769378911892,
+   "if_not_flagged": 0.03718835987659468,
+   "share_of_all_results_gaps_caught": 0.2931854199683043,
+   "stop_within_60_sessions_if_flagged": 0.2019740009629273,
+   "if_not_flagged_": 0.31343283582089554,
+   "mean_63_session_return_flagged": 0.04756354214695802,
+   "not_flagged": 0.02812622309422602
+  },
+  "45": {
+   "share_flagged": 0.8166592778680853,
+   "stop_gapped_on_results_if_flagged": 0.02943482719102479,
+   "if_not_flagged": 0.038420204191295,
+   "share_of_all_results_gaps_caught": 0.7733755942947702,
+   "stop_within_60_sessions_if_flagged": 0.2506182520055492,
+   "if_not_flagged_": 0.3444384739387426,
+   "mean_63_session_return_flagged": 0.03881509493806925,
+   "not_flagged": 0.02390707859360652
+  },
+  "60": {
+   "share_flagged": 0.9372444707157283,
+   "stop_gapped_on_results_if_flagged": 0.03064066852367688,
+   "if_not_flagged": 0.03767660910518053,
+   "share_of_all_results_gaps_caught": 0.9239302694136292,
+   "stop_within_60_sessions_if_flagged": 0.26141798496872864,
+   "if_not_flagged_": 0.36342229199372056,
+   "mean_63_session_return_flagged": 0.035571691170838096,
+   "not_flagged": 0.043668301996717805
+  }
+ },
+ "rule_kept": "30 days (63.0), MEDIUM severity, never a veto: kept unchanged in 63.1 for comparison; a different window needs a later version and the owner's approval (pre-declared before this evaluation ran)"
+}

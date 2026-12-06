@@ -1,0 +1,135 @@
+{
+ "v1": {
+  "cio-630": {
+   "approved": 5188,
+   "filled": 5188,
+   "mean_excess": -0.015375562615262796,
+   "t_by_month": -2.5275924196729673,
+   "first_month": "2017-03",
+   "account": 0.9821066485934378,
+   "validated_edge_dec_2026": false
+  },
+  "cio-631": {
+   "approved": 5439,
+   "filled": 5439,
+   "mean_excess": -0.011030377843707145,
+   "t_by_month": -2.1581300939822285,
+   "first_month": "2017-03",
+   "account": 1.0682671110985398,
+   "validated_edge_dec_2026": false
+  }
+ },
+ "v2": {
+  "cio-631": {
+   "approved": 5618,
+   "filled": 5618,
+   "mean_excess": -0.00863836430085348,
+   "t_by_month": -1.9129437816605062,
+   "first_month": "2016-12",
+   "account": 1.1448455854374098,
+   "validated_edge_dec_2026": false
+  },
+  "cio-631.1": {
+   "approved": 5678,
+   "filled": 5678,
+   "mean_excess": -0.008619964124729866,
+   "t_by_month": -1.919539127709887,
+   "first_month": "2016-12",
+   "account": 0.9880725779612829,
+   "validated_edge_dec_2026": false
+  }
+ },
+ "errors_v2": [
+  {
+   "version": "cio-631",
+   "month": "2018-01",
+   "symbol": "CHDN",
+   "final": "ERROR",
+   "why": "ZeroDivisionError: float division by zero",
+   "risk": null,
+   "risk_failed": [],
+   "high_challenges": []
+  },
+  {
+   "version": "cio-631",
+   "month": "2018-05",
+   "symbol": "CHDN",
+   "final": "ERROR",
+   "why": "ZeroDivisionError: float division by zero",
+   "risk": null,
+   "risk_failed": [],
+   "high_challenges": []
+  },
+  {
+   "version": "cio-631",
+   "month": "2018-06",
+   "symbol": "CHDN",
+   "final": "ERROR",
+   "why": "ZeroDivisionError: float division by zero",
+   "risk": null,
+   "risk_failed": [],
+   "high_challenges": []
+  },
+  {
+   "version": "cio-631",
+   "month": "2024-02",
+   "symbol": "CRSP",
+   "final": "ERROR",
+   "why": "ZeroDivisionError: float division by zero",
+   "risk": null,
+   "risk_failed": [],
+   "high_challenges": []
+  }
+ ],
+ "history_backfill": {
+  "asked": 1131,
+  "filled": 1022,
+  "no_yahoo": 104,
+  "disagree": 5,
+  "first_day": "2016-01-04",
+  "rule": "Daily bars before Alpaca's first SIP day (4 Jan 2016) from Yahoo, so the chart analyst has history at the first\n    formations (FB45 needs about 300 sessions). Each symbol's Yahoo series is scaled to Alpaca's split-adjusted close\n    on the first common day, and kept only if the two sources' daily returns agree over the first 20 common sessions\n    (median gap under 0.5%); dividends before 2016 are applied to the total-return series. Prices stay in the cache."
+ },
+ "cohort_quant_recheck": [
+  {
+   "date": "2022-03-31",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 3302 cio-631 backtest trades closed before 2022-03-31 in 62 formation months (2016-12..2022-02): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 3333 cio-631.1 backtest trades closed before 2022-03-31 in 62 formation months (2016-12..2022-02): mean excess o"
+  },
+  {
+   "date": "2022-09-30",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 3596 cio-631 backtest trades closed before 2022-09-30 in 68 formation months (2016-12..2022-08): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 3633 cio-631.1 backtest trades closed before 2022-09-30 in 68 formation months (2016-12..2022-08): mean excess o"
+  },
+  {
+   "date": "2023-03-31",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 3760 cio-631 backtest trades closed before 2023-03-31 in 74 formation months (2016-12..2023-02): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 3799 cio-631.1 backtest trades closed before 2023-03-31 in 74 formation months (2016-12..2023-02): mean excess o"
+  },
+  {
+   "date": "2023-09-29",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 3897 cio-631 backtest trades closed before 2023-09-29 in 80 formation months (2016-12..2023-08): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 3938 cio-631.1 backtest trades closed before 2023-09-29 in 80 formation months (2016-12..2023-08): mean excess o"
+  },
+  {
+   "date": "2024-03-28",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 4116 cio-631 backtest trades closed before 2024-03-28 in 86 formation months (2016-12..2024-02): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 4163 cio-631.1 backtest trades closed before 2024-03-28 in 86 formation months (2016-12..2024-02): mean excess o"
+  },
+  {
+   "date": "2024-09-30",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 4450 cio-631 backtest trades closed before 2024-09-30 in 92 formation months (2016-12..2024-08): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 4498 cio-631.1 backtest trades closed before 2024-09-30 in 92 formation months (2016-12..2024-08): mean excess o"
+  },
+  {
+   "date": "2025-03-31",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 4955 cio-631 backtest trades closed before 2025-03-31 in 98 formation months (2016-12..2025-02): mean excess ove",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 5008 cio-631.1 backtest trades closed before 2025-03-31 in 98 formation months (2016-12..2025-02): mean excess o"
+  },
+  {
+   "date": "2025-09-30",
+   "cio-631": "NO VALIDATED EDGE under the pre-registered bar: 5301 cio-631 backtest trades closed before 2025-09-30 in 104 formation months (2016-12..2025-08): mean excess ov",
+   "cio-631.1": "NO VALIDATED EDGE under the pre-registered bar: 5357 cio-631.1 backtest trades closed before 2025-09-30 in 104 formation months (2016-12..2025-08): mean excess "
+  }
+ ],
+ "any_cohort_edge": false
+}
