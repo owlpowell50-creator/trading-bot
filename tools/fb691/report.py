@@ -176,7 +176,8 @@ def quality(filers: dict, D: dict, res: dict) -> dict:
         "A_stale_concepts": {"rule": "a revenue-like concept outside FLOW['revenue'] that carries fiscal years the mapped list "
                                       "lacks (while net income has them) is used only when it equals the mapped revenue in a "
                                       "year both report, from the day that evidence was public (v2.1); otherwise listed",
-                             "counts": dict(st), "cases": sorted(stale, key=lambda x: (x["status"], x["cik"]))[:300]},
+                             "counts": dict(st),
+                             "cases": sorted(stale, key=lambda x: (not x["status"].startswith("verified"), x["status"].split(":")[0], x["cik"]))[:600]},
         "B_revenue_states": {"meaning": {"zero": "reported as 0 (a pre-revenue company); a growth rate from it is undefined, not "
                                                  "infinite", "negative (invalid)": "never a valid total revenue",
                                          "zero shadow (invalid)": "a 0 under one concept while the same filing reports the figure under another (Flowserve)",
