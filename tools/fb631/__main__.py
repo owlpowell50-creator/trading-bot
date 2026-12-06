@@ -1,4 +1,4 @@
-"""python -m tools.fb631 <stage>: freeze | check | strategy | diagnose | snapshot | decide | decide-one CASE [OUT] | outcome | simulate | audit | stage"""
+"""python -m tools.fb631 <stage>: freeze | check | strategy | strategy2 | diagnose | snapshot | decide | decide-one CASE [OUT] | outcome | simulate | audit | stage"""
 from __future__ import annotations
 
 import json
@@ -19,6 +19,9 @@ def main(argv) -> int:
         CO.require_protocol()
         from . import backtest
         return backtest.run()
+    if cmd == "strategy2":
+        from . import diagnose
+        return diagnose.strategy2()
     if cmd == "diagnose":
         from . import diagnose
         return diagnose.run()

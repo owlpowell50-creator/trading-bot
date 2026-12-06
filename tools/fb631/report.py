@@ -68,7 +68,8 @@ def build() -> str:
     AM = rj(D / "amendments.json", [])
     PV = rj(D / "pricecheck_validation.json")
     man = rj(D / "fb63_frozen_manifest.json", {})
-    L = ["---", "categories:", '  - "[[Bot docs]]"', '  - "[[Research]]"', "type: command-center", "created: 2026-12-05", "updated: 2026-12-05",
+    L = ["---", "categories:", '  - "[[Research]]"', '  - "[[Decisions]]"', "type: command-center", "created: 2026-12-05",
+         f"updated: {CO.now()[:10]}",
          "tags:", "  - financial-brain", "  - fb63-1", "---", "", "# Financial Brain 63.1: historical validation and repair", "",
          "> [!info] Research only", "> Hypothetical $100,000 research accounts on past dates. No order was sent anywhere, the paper bots and the owner's "
          "30-day experiment were not touched, no paid data was bought. Financial Brain 63.0 (NuScale, 30 Sep 2025) is frozen: "
@@ -209,6 +210,9 @@ def build() -> str:
                   f"- **Solution:** {x['solution']}", f"- **Verified:** {x['verification']}", f"- **Transfers to:** {x['transferability']}",
                   f"- **Uncertain:** {x['uncertainty']}", ""]
         L += [""]
+    op = rj(D / "results" / "open_items.json", [])
+    if op:
+        L += ["## Open items", ""] + [f"- **{x['item']}:** {x['status']}" for x in op] + [""]
     L += ["## Reproduce", "", "```bash", "python -m tools.fb631 check                 # protocol intact, decision code unchanged",
           "python -m unittest tests.test_fb631         # 63.0 preserved, PIT, SPAC, price checks, strategy exactness, 20 adversarial tests",
           "python -m tools.fb631 decide-one <CASE> /tmp/x   # re-run one decision from its frozen snapshot (guarded)",

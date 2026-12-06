@@ -785,5 +785,103 @@ class Adversarial(unittest.TestCase):
         self.assertAlmostEqual(t["exit_price"], 15.0 * 0.999)
 
 
+
+@NEEDS_NP
+class Version6311(unittest.TestCase):
+    """Owner's request of 6 Dec 2026: the open gaps closed without editing frozen code."""
+
+    def test_zero_revenue_quarter_no_longer_crashes_the_fact_sheet(self):
+        from tools.fb63 import research as R
+        from tools.fb631 import v2 as V
+        C, L = nuscale_case()
+        cf = json.loads(json.dumps(C["cf"]))
+        q = [v for v in cf["facts"]["us-gaap"]["Revenues"]["units"]["USD"] if v.get("form") == "10-Q"] if "Revenues" in cf["facts"]["us-gaap"] else []
+        if not q:
+            tag = next(t for t in ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues") if t in cf["facts"]["us-gaap"])
+            q = [v for v in cf["facts"]["us-gaap"][tag]["units"]["USD"] if v.get("form") == "10-Q"]
+        for v in q:
+            v["val"] = 0
+        with self.assertRaises(ZeroDivisionError):
+            R.fact_sheet(cf)                                   # 63.0's code, unchanged: the crash the backtest met
+        fs = V.fact_sheet_fixed()(cf)
+        self.assertIsNone(fs["latest_quarter"]["operating_margin"])
+        self.assertEqual(hashlib.sha256((HERE / "tools/fb63/research.py").read_bytes()).hexdigest(),
+                         json.loads((HERE / "data/fb63/decision/decision.json").read_text())["integrity"]["engine_source_sha256"]["tools/fb63/research.py"])
+
+    def test_order_risk_never_exceeds_500(self):
+        import random
+        from tools.fb631 import strategy as ST, v2 as V
+        rnd = random.Random(631)
+        with V.patched():
+            worst = max((c - o["stop"]) * o["qty"] for c in (round(rnd.uniform(5, 3000), 2) for _ in range(5000))
+                        for o in [ST.order_for("X", c, date(2025, 9, 30))])
+        self.assertLessEqual(worst, 500.0 + 1e-9)
+        self.assertIs(ST.order_for, V._ORIG["order_for"])       # the pinned function is restored
+
+    def test_same_decision_as_cio_631_when_nothing_is_hit(self):
+        from tools.fb631 import strategy as ST, v2 as V
+        C, L = nuscale_case()
+        a = V.decide(C, quant={"validated_edge": False, "verdict": "t"})
+        b = ST.decide("cio-631", C, quant={"validated_edge": False, "verdict": "t"})
+        self.assertEqual((a["version"], a["final"], a["stances"]), ("cio-631.1", b["final"], b["stances"]))
+
+    def test_backtest_records_errors_and_runs_the_new_version(self):
+        import gzip
+        import tempfile
+        import fb631_synth as W
+        from tools.fb631 import backtest as BT, strategy as ST
+        BT.yahoo_index = lambda s: {}
+        BT.log = lambda *a: None
+        L, SEC, B, U = W.world()
+        old = ST.technical
+        calls = {"n": 0}
+        def flaky(sym, rows, at):
+            calls["n"] += 1
+            if calls["n"] == 3:
+                raise ZeroDivisionError("float division by zero")
+            return old(sym, rows, at)
+        ST.technical = flaky
+        try:
+            out = Path(tempfile.mkdtemp())
+            BT.run(L=L, SEC=SEC, B=B, out=out, universe=U, versions=["cio-631", "cio-631.1"])
+        finally:
+            ST.technical = old
+        r = json.loads((out / "backtest.json").read_text())
+        self.assertIn("cio-631.1", r["versions"])
+        self.assertGreater(r["versions"]["cio-631.1"]["filled"], 10)
+        self.assertEqual(len(r["errors"]), 1)
+        dec = [json.loads(l) for l in gzip.open(out / "decisions.jsonl.gz", "rt")]
+        self.assertEqual(sum(1 for d in dec if d["final"] == "ERROR"), 1)
+
+    def test_history_backfill_scales_and_checks_the_second_source(self):
+        import numpy as np
+        import fb631_synth as W
+        from tools.fb631 import backtest as BT
+        from tools.fb63 import fetch as FX
+        BT.log = lambda *a: None
+        L, SEC, B, U = W.world()
+        D = B["dates"]
+        cut = D.index(next(x for x in D if x >= "2016-01-04"))
+        full = {k: B[k].copy() for k in ("c", "o", "h", "l", "v", "all")}
+        for k in ("c", "o", "h", "l", "v", "all", "raw"):
+            B[k][:, :cut] = np.nan                            # the provider's history starts 4 Jan 2016
+        def fake_yahoo(sym, start, end):
+            j = {"AAA": 0, "BBB": 1, "SPY": 2}[sym]
+            k = 1.0 if sym != "BBB" else 1.0
+            rows = [{"date": D[i], "open": full["o"][j, i] / 3, "high": full["h"][j, i] / 3, "low": full["l"][j, i] / 3,
+                     "close": full["c"][j, i] / 3 * (1.03 ** (i % 2) if sym == "BBB" else k), "volume": 1e6} for i in range(len(D)) if D[i] <= end.isoformat()]
+            return {"rows": rows, "dividends": [], "splits": []}
+        old = FX.yahoo
+        FX.yahoo = fake_yahoo
+        try:
+            rep = BT.extend_history(B, ["AAA", "BBB"])
+        finally:
+            FX.yahoo = old
+        self.assertEqual(rep["filled"], 2)                   # AAA and SPY (the same series at a third of the price)
+        self.assertEqual(rep["disagree"], ["BBB"])           # BBB's daily returns differ: not used
+        self.assertAlmostEqual(B["c"][0, cut - 10], full["c"][0, cut - 10], places=6)
+        self.assertTrue(np.isnan(B["c"][1, cut - 10]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -72,3 +72,36 @@ def run() -> int:
     BT.OUT.mkdir(parents=True, exist_ok=True)
     (BT.OUT / "diagnose.json").write_text(json.dumps(out, indent=1, default=float))
     return 0
+
+
+def strategy2() -> int:
+    """Owner's request of 6 Dec 2026: the backtest again with the open gaps closed, into data/fb631/strategy_v2 (the frozen
+    data/fb631/strategy stays as it is): Yahoo history before 2016 for the first formations, crashes recorded as ERROR,
+    and version cio-631.1 (tools/fb631/v2.py) beside cio-630 and cio-631. Then: would any of the 32 frozen cases have
+    seen a validated edge with these trades?"""
+    from tools.fb631 import cohort as CO
+    out = CO.DATA / "strategy_v2"
+    rc = BT.run(out=out, versions=["cio-630", "cio-631", "cio-631.1"], extend=True)
+    compare(out)
+    return rc
+
+
+def compare(out) -> dict:
+    import gzip
+    from datetime import date as _d
+    from tools.fb631 import cohort as CO, strategy as ST
+    v1 = json.loads((CO.DATA / "strategy" / "backtest.json").read_text())
+    v2 = json.loads((out / "backtest.json").read_text())
+    trades = [json.loads(l) for l in gzip.open(out / "trades.jsonl.gz", "rt")]
+    P = json.loads(CO.PROTO.read_text())
+    row = lambda x: {"approved": x["approved"], "filled": x["filled"], "mean_excess": x["per_trade"]["all"]["excess_vs_spy"].get("mean"),  # noqa: E731
+                     "t_by_month": x["by_formation_month"]["all"].get("t"), "first_month": x["edge_at_end"].get("first_month"),
+                     "account": x["account_100k"].get("total_return"), "validated_edge_dec_2026": x["edge_at_end"]["validated_edge"]}
+    res = {"v1": {v: row(x) for v, x in v1["versions"].items()}, "v2": {v: row(x) for v, x in v2["versions"].items()},
+           "errors_v2": v2.get("errors"), "history_backfill": {k: (len(v) if isinstance(v, list) else v) for k, v in (v2.get("history_backfill") or {}).items()},
+           "cohort_quant_recheck": [{"date": d, **{v: ST.validated_edge(trades, v, _d.fromisoformat(d))["verdict"][:160] for v in ("cio-631", "cio-631.1")}}
+                                    for d in P["decision_dates"]]}
+    res["any_cohort_edge"] = any("PASS" in r[v] for r in res["cohort_quant_recheck"] for v in ("cio-631", "cio-631.1"))
+    (out / "compare.json").write_text(json.dumps(res, indent=1, default=float))
+    print(json.dumps({k: res[k] for k in ("v1", "v2", "any_cohort_edge")}, indent=1, default=float), flush=True)
+    return res
