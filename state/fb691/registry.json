@@ -2,10 +2,11 @@
  "class_version": "fb691-class-1",
  "filers_classified": 3819,
  "former_shells": 404,
- "supported_defects": 40,
- "exposure_only": 364,
+ "supported_defects": 37,
+ "exposure_only": 367,
  "by_kind": {
-  "combined": 404
+  "combined (an operating company before it became a shell)": 46,
+  "combined": 358
  },
  "by_evidence": {
   "8-K 5.06": 394,
@@ -57,7 +58,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2006-07-31",
    "merger_public": "2006-08-15T23:53:39Z",
@@ -1787,7 +1788,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2017-05-30",
    "merger_public": "2017-06-05T21:21:20Z",
@@ -2042,7 +2043,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2016-10-21",
    "merger_public": "2016-10-27T21:18:38Z",
@@ -2393,7 +2394,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2019-08-19",
    "merger_public": "2019-08-23T21:08:21Z",
@@ -2799,7 +2800,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2023-03-01",
    "merger_public": "2023-03-01T22:09:20Z",
@@ -2816,307 +2817,16 @@
     "report_period": "2023-03-31",
     "meaning": "the operating company whose history the registrant presents (named in that filing)"
    },
-   "periods_affected": [
-    "2016-03-31",
-    "2017-03-31"
-   ],
-   "metrics_affected": [
-    "assets",
-    "cogs",
-    "equity",
-    "equity_total",
-    "gross_profit",
-    "liabilities",
-    "net_income",
-    "ocf",
-    "revenue",
-    "revenue_prior_year"
-   ],
-   "original_source_records": [
-    {
-     "label": "assets",
-     "fiscal_year_end": "2017-03-31",
-     "value": 2432000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "Assets",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "cogs",
-     "fiscal_year_end": "2017-03-31",
-     "value": 853000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "CostOfGoodsSold",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2017-03-31",
-     "value": -601000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2017-03-31",
-     "value": -601000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "gross_profit",
-     "fiscal_year_end": "2017-03-31",
-     "value": 1431000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "GrossProfit",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "liabilities",
-     "fiscal_year_end": "2017-03-31",
-     "value": 3033000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "Liabilities",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2017-03-31",
-     "value": -509000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "NetIncomeLoss",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2017-03-31",
-     "value": -203000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "NetCashProvidedByUsedInOperatingActivities",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2017-03-31",
-     "value": 2284000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2016-03-31",
-     "value": 3181000.0,
-     "accession": "0001011060-17-000008",
-     "filed": "2017-06-26",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-06"
-     ]
-    }
-   ],
-   "correct_source_records": [
-    {
-     "label": "assets",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "cogs",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "gross_profit",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "liabilities",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2017-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2016-03-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    }
-   ],
-   "correct_at_the_time": {
-    "assets 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "cogs 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity_total 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "gross_profit 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "liabilities 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "net_income 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "ocf 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue 2017-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue_prior_year 2016-03-31": {
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    }
-   },
-   "universe_months_on_shell_trading": [
-    "2017-06"
-   ],
+   "periods_affected": [],
+   "metrics_affected": [],
+   "original_source_records": [],
+   "correct_source_records": [],
+   "correct_at_the_time": {},
+   "universe_months_on_shell_trading": [],
    "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [
-    "2017-06"
-   ],
-   "supported_defect": true,
-   "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
+   "fb40_months_affected": [],
+   "supported_defect": false,
+   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
    "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
@@ -3334,7 +3044,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2013-04-12",
    "merger_public": "2013-04-12T21:21:31Z",
@@ -3587,7 +3297,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2013-11-18",
    "merger_public": "2013-11-22T22:27:54Z",
@@ -3974,7 +3684,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2017-07-24",
    "merger_public": "2017-07-28T18:01:01Z",
@@ -5451,7 +5161,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2016-02-08",
    "merger_public": "2016-02-12T22:35:39Z",
@@ -6015,7 +5725,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2025-06-13",
    "merger_public": "2025-06-18T21:28:58Z",
@@ -6029,373 +5739,16 @@
     "report_period": "2025-06-30",
     "meaning": "the operating company whose history the registrant presents (named in that filing)"
    },
-   "periods_affected": [
-    "2015-12-31",
-    "2016-12-31"
-   ],
-   "metrics_affected": [
-    "assets",
-    "capex",
-    "equity",
-    "equity_total",
-    "liabilities",
-    "net_income",
-    "ocf",
-    "revenue",
-    "revenue_prior_year"
-   ],
-   "original_source_records": [
-    {
-     "label": "assets",
-     "fiscal_year_end": "2016-12-31",
-     "value": 42388327.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "Assets",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "capex",
-     "fiscal_year_end": "2016-12-31",
-     "value": 704202.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2016-12-31",
-     "value": 35301131.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2016-12-31",
-     "value": 35301131.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "liabilities",
-     "fiscal_year_end": "2016-12-31",
-     "value": 7087196.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "Liabilities",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2016-12-31",
-     "value": -31809838.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "NetIncomeLoss",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2016-12-31",
-     "value": -29731265.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2016-12-31",
-     "value": 18500.0,
-     "accession": "0001558370-17-001198",
-     "filed": "2017-03-01",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2015-12-31",
-     "value": 20070750.0,
-     "accession": "0001558370-16-003688",
-     "filed": "2016-02-29",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-05",
-      "2017-06",
-      "2017-07"
-     ]
-    }
-   ],
-   "correct_source_records": [
-    {
-     "label": "assets",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "capex",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "liabilities",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    }
-   ],
-   "correct_at_the_time": {
-    "assets 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "capex 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity_total 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "liabilities 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "net_income 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "ocf 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue 2016-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue_prior_year 2015-12-31": {
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    }
-   },
-   "universe_months_on_shell_trading": [
-    "2017-05",
-    "2017-06",
-    "2017-07"
-   ],
+   "periods_affected": [],
+   "metrics_affected": [],
+   "original_source_records": [],
+   "correct_source_records": [],
+   "correct_at_the_time": {},
+   "universe_months_on_shell_trading": [],
    "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [
-    "2017-05",
-    "2017-06",
-    "2017-07"
-   ],
-   "supported_defect": true,
-   "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
+   "fb40_months_affected": [],
+   "supported_defect": false,
+   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
    "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
@@ -6493,7 +5846,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2023-01-23",
    "merger_public": "2023-01-27T17:24:41Z",
@@ -6885,7 +6238,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2011-08-25",
    "merger_public": "2011-08-25T14:24:32Z",
@@ -7626,7 +6979,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2025-04-15",
    "merger_public": "2025-04-15T20:06:29Z",
@@ -7643,722 +6996,16 @@
     "report_period": "2025-06-30",
     "meaning": "the operating company whose history the registrant presents (named in that filing)"
    },
-   "periods_affected": [
-    "2014-12-31",
-    "2015-12-31",
-    "2016-12-31"
-   ],
-   "metrics_affected": [
-    "assets",
-    "capex",
-    "equity",
-    "equity_total",
-    "net_income",
-    "ocf",
-    "revenue",
-    "revenue_prior_year"
-   ],
-   "original_source_records": [
-    {
-     "label": "assets",
-     "fiscal_year_end": "2015-12-31",
-     "value": 110897000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "Assets",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "assets",
-     "fiscal_year_end": "2016-12-31",
-     "value": 63828000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "Assets",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "capex",
-     "fiscal_year_end": "2015-12-31",
-     "value": 20000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "capex",
-     "fiscal_year_end": "2016-12-31",
-     "value": 717000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2015-12-31",
-     "value": 105044000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2016-12-31",
-     "value": 50725000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2015-12-31",
-     "value": 105044000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2016-12-31",
-     "value": 50725000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "StockholdersEquity",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2015-12-31",
-     "value": -24690000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "NetIncomeLoss",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2016-12-31",
-     "value": -57280000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "NetIncomeLoss",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2015-12-31",
-     "value": -21478000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2016-12-31",
-     "value": -47381000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2015-12-31",
-     "value": 3803000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2016-12-31",
-     "value": 86000.0,
-     "accession": "0001193125-17-077107",
-     "filed": "2017-03-10",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2014-12-31",
-     "value": 3177000.0,
-     "accession": "0001193125-15-107249",
-     "filed": "2015-03-27",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-02"
-     ]
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2015-12-31",
-     "value": 3803000.0,
-     "accession": "0001193125-16-500345",
-     "filed": "2016-03-11",
-     "concept": "Revenues",
-     "class": "unresolved",
-     "fb40_months_read": [
-      "2017-03",
-      "2017-04",
-      "2017-05",
-      "2017-06",
-      "2017-07",
-      "2017-08",
-      "2017-09"
-     ]
-    }
-   ],
-   "correct_source_records": [
-    {
-     "label": "assets",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "assets",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "capex",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "capex",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "equity_total",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "net_income",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "ocf",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue",
-     "fiscal_year_end": "2016-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2014-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    },
-    {
-     "label": "revenue_prior_year",
-     "fiscal_year_end": "2015-12-31",
-     "value": null,
-     "accession": null,
-     "filed": null,
-     "concept": null,
-     "status": "UNRESOLVED: never presented by the registrant"
-    }
-   ],
-   "correct_at_the_time": {
-    "assets 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "assets 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "capex 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "capex 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity_total 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "equity_total 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "net_income 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "net_income 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "ocf 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "ocf 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue 2015-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue 2016-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue_prior_year 2014-12-31": {
-     "2017-02": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    },
-    "revenue_prior_year 2015-12-31": {
-     "2017-03": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-04": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-05": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-06": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-07": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-08": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     },
-     "2017-09": {
-      "status": "UNRESOLVED",
-      "why": "no registrant presentation of that year public yet"
-     }
-    }
-   },
-   "universe_months_on_shell_trading": [
-    "2017-02",
-    "2017-03",
-    "2017-04",
-    "2017-05",
-    "2017-06",
-    "2017-07",
-    "2017-08",
-    "2017-09"
-   ],
+   "periods_affected": [],
+   "metrics_affected": [],
+   "original_source_records": [],
+   "correct_source_records": [],
+   "correct_at_the_time": {},
+   "universe_months_on_shell_trading": [],
    "months_with_volatility_from_shell_trading": [],
-   "fb40_months_affected": [
-    "2017-02",
-    "2017-03",
-    "2017-04",
-    "2017-05",
-    "2017-06",
-    "2017-07",
-    "2017-08",
-    "2017-09"
-   ],
-   "supported_defect": true,
-   "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
+   "fb40_months_affected": [],
+   "supported_defect": false,
+   "classification": "EXPOSURE ONLY: FB40 never read the shell's data",
    "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
@@ -9138,7 +7785,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2014-10-27",
    "merger_public": "2014-10-31T20:48:37Z",
@@ -12684,7 +11331,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2012-01-10",
    "merger_public": "2012-01-17T20:34:13Z",
@@ -12793,7 +11440,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2014-04-28",
    "merger_public": "2014-04-30T21:15:09Z",
@@ -13282,7 +11929,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2017-07-20",
    "merger_public": "2017-07-20T21:00:40Z",
@@ -13977,7 +12624,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2015-05-29",
    "merger_public": "2015-08-13T16:07:34Z",
@@ -14560,7 +13207,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2014-01-15",
    "merger_public": "2014-01-23T02:50:35Z",
@@ -14677,7 +13324,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2014-05-20",
    "merger_public": "2014-05-27T21:19:29Z",
@@ -14791,7 +13438,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2023-03-01",
    "merger_public": "2023-03-06T13:55:46Z",
@@ -14924,7 +13571,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2014-10-16",
    "merger_public": "2014-10-22T20:40:19Z",
@@ -15273,7 +13920,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2024-12-13",
    "merger_public": "2024-12-14T02:53:05Z",
@@ -16255,7 +14902,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2020-03-04",
    "merger_public": "2020-03-10T21:12:28Z",
@@ -16859,7 +15506,7 @@
     "sic": "7330",
     "former_names": []
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2018-05-15",
    "merger_public": "2018-05-15T16:49:12Z",
@@ -17325,7 +15972,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2024-03-25",
    "merger_public": "2024-03-27T01:57:06Z",
@@ -19743,7 +18390,7 @@
     "sic": "2000",
     "former_names": []
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2017-07-07",
    "merger_public": "2017-07-13T21:19:16Z",
@@ -20730,7 +19377,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2021-07-07",
    "merger_public": "2021-07-07T21:20:48Z",
@@ -21221,7 +19868,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "post-merger": 6
@@ -21631,7 +20278,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2026-11-06",
    "merger_public": "2026-11-10T21:45:24Z",
@@ -21951,7 +20598,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2026-11-19",
    "merger_public": "2026-11-25T21:02:16Z",
@@ -22387,7 +21034,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2025-03-18",
    "merger_public": "2025-03-18T21:04:06Z",
@@ -22959,7 +21606,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2026-09-08",
    "merger_public": "2026-09-11T20:25:17Z",
@@ -23925,7 +22572,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -25279,7 +23926,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -27437,7 +26084,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -27628,7 +26275,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2020-05-12",
    "merger_public": "2020-07-07T14:39:27Z",
@@ -28038,7 +26685,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2023-12-22",
    "merger_public": "2024-01-02T22:21:43Z",
@@ -29744,7 +28391,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -29859,7 +28506,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -29986,7 +28633,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 8,
@@ -30456,7 +29103,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 2,
@@ -35372,7 +34019,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -37019,7 +35666,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "post-merger": 18,
@@ -37441,7 +36088,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
+   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
    "class_counts": {
     "revenue": {
      "post-merger": 12,
@@ -38196,7 +36843,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "rename date (weaker)",
    "merger_date": "2021-07-07",
    "merger_public": "2021-07-07",
@@ -39399,7 +38046,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 2,
@@ -40534,7 +39181,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2025-07-25",
    "merger_public": "2025-07-29T10:04:46Z",
@@ -45261,7 +43908,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2023-11-07",
    "merger_public": "2023-11-13T22:26:50Z",
@@ -46472,7 +45119,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "accounting predecessor": 3,
@@ -48847,7 +47494,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2025-02-14",
    "merger_public": "2025-02-14T21:58:24Z",
@@ -49311,7 +47958,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2021-11-09",
    "merger_public": "2021-11-10T22:24:05Z",
@@ -49856,7 +48503,7 @@
     "sic": "2080",
     "former_names": []
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2022-02-09",
    "merger_public": "2022-02-10T22:24:00Z",
@@ -50403,7 +49050,7 @@
     "sic": "7374",
     "former_names": []
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2022-08-05",
    "merger_public": "2022-08-10T23:59:41Z",
@@ -50505,7 +49152,7 @@
     "sic": "1311",
     "former_names": []
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2022-10-24",
    "merger_public": "2022-10-28T20:16:09Z",
@@ -51621,7 +50268,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2024-10-02",
    "merger_public": "2024-10-09T01:20:16Z",
@@ -51826,7 +50473,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2024-09-26",
    "merger_public": "2024-10-02T21:19:34Z",
@@ -52048,7 +50695,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2025-04-04",
    "merger_public": "2025-04-10T21:00:25Z",
@@ -52282,7 +50929,7 @@
    ],
    "supported_defect": true,
    "classification": "SUPPORTED DEFECT: FB40 read the shell's data",
-   "validation_status": "CLASSIFIED (rule and EDGAR evidence); not in the independent sample",
+   "validation_status": "VERIFIED (independent re-derivation from data.sec.gov)",
    "class_counts": {
     "revenue": {
      "post-merger": 5,
@@ -52863,7 +51510,7 @@
      }
     ]
    },
-   "kind": "combined",
+   "kind": "combined (an operating company before it became a shell)",
    "evidence": "8-K 5.06",
    "merger_date": "2026-08-27",
    "merger_public": "2026-09-02T14:55:29Z",
