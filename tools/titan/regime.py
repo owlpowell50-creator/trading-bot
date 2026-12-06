@@ -7,7 +7,7 @@ Measurements (sources in brackets):
   trend           SPY total return vs its 200-day average and the average's 20-day slope [data/history.csv]
   volatility      20-day realised volatility, its percentile in the last 252 days (method R1 of bot/learn/regime.py), VIX [universe.csv]
   rates           10-year yield change over 63 sessions, 10y-3m curve [universe.csv ^TNX, ^IRX; FRED T10Y3M]
-  credit          high-yield spread (FRED BAMLH0A0HYM2) and its 63-day change; high-yield fund vs Treasuries [VWEHX, VFITX]
+  credit          Moody's Baa minus 10-year (label), high-yield spread band (FRED BAMLH0A0HYM2, ICE: bands only); fund proxy [VWEHX, VFITX]
   liquidity       Chicago Fed NFCI (above 0 = tighter than average) [FRED]
   correlation     average pairwise 63-day correlation of ten sector funds [universe.csv]
   breadth         share of the ten sector funds above their own 200-day average
@@ -70,7 +70,7 @@ class Data:
         pub = (jread(ROOT / "state" / "titan" / "credit_history.json") or {}).get("series", {})
         self.credit = {k: v.get("monthly", {}) for k, v in full.items() if v.get("monthly")}
         self.credit_labels = (pub.get("BAA10Y") or {}).get("labels", {})
-        self.credit_latest = {k: v.get("latest") for k, v in pub.items() if v.get("latest")}
+        self.hy_bands = (m.get("BAMLH0A0HYM2") or {}).get("bands") or []
 
     def credit_at(self, sid, d, months_back=0):
         """A monthly average is known once its month has ended: on date d the latest usable month is the one before d's month."""
@@ -79,6 +79,13 @@ class Data:
             return None
         m = ms[-1 - months_back]
         return m, self.credit[sid][m]
+
+    def hy_band_at(self, d):
+        """The high-yield band PUBLISHED by date d (week date + lag), from the derived bands in state/macro.json."""
+        from datetime import date, timedelta
+        cut = (date.fromisoformat(d) - timedelta(days=LAG["BAMLH0A0HYM2"])).isoformat()
+        rows = [b for b in (getattr(self, "hy_bands", None) or []) if b[0] <= cut]
+        return tuple(rows[-1]) if rows else None
 
     def credit_label_at(self, d):
         """The derived Baa label of the last complete month before d's month (point in time, like credit_at)."""
@@ -128,20 +135,18 @@ def measure(D: Data, d):
     irx, _ = D.upto("^IRX", d, 1)
     out["rates"] = {"ten_year": r(tnx[-1], 3) if tnx else None, "change_63d_pp": r(tnx[-1] - tnx[0], 3) if len(tnx) >= 60 else None,
                     "curve_10y_3m_pp": r(tnx[-1] - irx[-1], 3) if tnx and irx else None}
-    hy = D.fred_at("BAMLH0A0HYM2", d)
-    hy63 = D.fred_at("BAMLH0A0HYM2", _shift(d, -91))
-    out["credit"] = {"hy_spread": hy[1] if hy else None, "hy_spread_date": hy[0] if hy else None,
-                     "hy_change_3m": r(hy[1] - hy63[1], 2) if hy and hy63 else None}
+    # licensed series (ICE high-yield, Moody's Baa): only labels leave this function, never a value (public repo)
+    out["credit"] = {}
+    hb = D.hy_band_at(d) if hasattr(D, "hy_band_at") else None
+    if hb:
+        out["credit"].update(hy_band=hb[1], hy_widening=hb[2], hy_date=hb[0])
     baa, baa3 = D.credit_at("BAA10Y", d), D.credit_at("BAA10Y", d, 3)
     if baa:
-        out["credit"].update(baa_spread=baa[1], baa_month=baa[0], baa_change_3m=r(baa[1] - baa3[1], 2) if baa3 else None)
+        out["credit"].update(baa_label=baa_label(baa[1], baa[1] - baa3[1] if baa3 else None), baa_month=baa[0])
     else:
         lab = D.credit_label_at(d) if hasattr(D, "credit_label_at") else None
         if lab:
             out["credit"].update(baa_label=lab[1], baa_month=lab[0])
-            lt = (getattr(D, "credit_latest", {}) or {}).get("BAA10Y")
-            if lt and lt["month"] == lab[0]:
-                out["credit"]["baa_spread_cited"] = lt["value"]
     a, _ = D.upto("VWEHX", d, 64)
     b, _ = D.upto("VFITX", d, 64)
     if len(a) >= 60 and len(b) >= 60:
@@ -196,10 +201,10 @@ def classify(m):
         L["rates"] = ("rising" if rt["change_63d_pp"] > 0.4 else "falling" if rt["change_63d_pp"] < -0.4 else "stable", "10-year yield change over 63 sessions beyond 0.4 pp")
     if cr.get("baa_spread") is not None:                                 # one consistent series since 1986 (Moody's Baa minus 10-year)
         L["credit"] = (baa_label(cr["baa_spread"], cr.get("baa_change_3m")), BAA_RULE)
-    elif cr.get("baa_label"):                                            # outside the run: the committed derived label
-        L["credit"] = (cr["baa_label"], BAA_RULE + " (derived label: the Moody's values are licensed and stay inside the GitHub run)")
-    elif cr.get("hy_spread") is not None:
-        L["credit"] = ("stressed" if cr["hy_spread"] > 6 else "widening" if (cr.get("hy_change_3m") or 0) > 1.0 else "calm", "HY spread above 6, or up 1 pp in 3 months")
+    elif cr.get("baa_label"):                                            # derived label (Moody's values are licensed: never saved)
+        L["credit"] = (cr["baa_label"], BAA_RULE)
+    elif cr.get("hy_band"):                                              # ICE high-yield spread: derived weekly band (tools/macro.py)
+        L["credit"] = ("stressed" if cr["hy_band"] == "above 6" else "widening" if cr.get("hy_widening") else "calm", "HY spread above 6, or up 1 pp in 13 weeks")
     elif cr.get("hy_minus_treasuries_63d") is not None:                 # the FRED spread in the repo starts Dec 2023: long-history proxy
         x = cr["hy_minus_treasuries_63d"]
         L["credit"] = ("stressed" if x < -0.08 else "widening" if x < -0.03 else "calm",
@@ -368,7 +373,7 @@ def assess(d=None, with_sensitivity=False, D=None):
     res = {"timestamp": now(), "as_of": d, "measurements": m, "classification": cl, "change_points": cp, "analogues": an, "uncertainty": unc,
            "portfolio_vulnerabilities": vuln or ["none flagged by the documented rules"], "what_would_change_it": change,
            "sources": ["data/history.csv (SPY, Yahoo)", "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
-                       "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags",
+                       "state/macro.json (FRED: NFCI, T10Y3M, SAHM values; BAMLH0A0HYM2 as derived bands only) with publication lags",
                        "FRED BAA10Y / AAA10Y monthly averages (Moody's; used once the month has ended; the series stays inside the GitHub run, state/titan/credit_history.json keeps derived labels)"],
            "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model"}
     if with_sensitivity:

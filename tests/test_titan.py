@@ -225,7 +225,7 @@ class Regime(unittest.TestCase):
         D2.fred = self.D.fred
         D2.credit = {k: {m: v for m, v in ser.items() if m < d[:7]} for k, ser in self.D.credit.items()}
         D2.credit_labels = {m: v for m, v in self.D.credit_labels.items() if m < d[:7]}
-        D2.credit_latest = self.D.credit_latest
+        D2.hy_bands = self.D.hy_bands          # hy_band_at applies the publication lag itself
         self.assertEqual(m1, RG.measure(D2, d))                     # data after d changes nothing
 
     def test_fred_publication_lag(self):
@@ -399,6 +399,48 @@ class DataAndReality(unittest.TestCase):
              "recession": {"sahm": None}, "sector_stress": []}
         self.assertEqual(RG.classify(m)["labels"]["credit"], "stressed")
 
+    def test_ice_high_yield_values_are_not_saved_only_bands(self):
+        # ICE forbids reproduction without permission: macro.json keeps the light and derived bands, the plugin fetches values itself
+        import tools.macro as MA
+        rows = [(f"2020-{1 + i // 4:02d}-{1 + 7 * (i % 4):02d}", 4.0 + (2.5 if i >= 15 else 0)) for i in range(16)]
+        orig = MA.fred
+        MA.fred = lambda sid, start="2000-01-01": rows if sid == "BAMLH0A0HYM2" else (_ for _ in ()).throw(RuntimeError("offline"))
+        try:
+            d = MA.build()
+        finally:
+            MA.fred = orig
+        hy = d["series"]["BAMLH0A0HYM2"]
+        self.assertEqual((hy["dates"], hy["values"]), ([], []))
+        self.assertNotIn("latest", hy)
+        self.assertTrue(hy["warn"] and hy["licensed"])
+        self.assertEqual(hy["bands"][-1][1:], ["above 6", True])
+        self.assertEqual(hy["bands"][0][1:], ["below 5", False])
+        self.assertFalse(any(isinstance(x, float) for b in hy["bands"] for x in b))
+        p = ROOT / "state" / "macro.json"
+        if p.exists():                          # the committed file, once macro.yml has run with this code
+            cur = json.loads(p.read_text())["series"].get("BAMLH0A0HYM2") or {}
+            if cur.get("licensed"):
+                self.assertEqual(cur.get("values"), [])
+
+    def test_learning_regime_reads_the_band(self):
+        from bot.learn import regime as LR
+        orig = LR.ROOT
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "state").mkdir()
+        (tmp / "state" / "macro.json").write_text(json.dumps({"series": {"BAMLH0A0HYM2": {"dates": [], "values": [], "bands": [
+            ["2020-03-13", "5 to 6", True], ["2020-03-20", "above 6", True]]}}}))
+        LR.ROOT = tmp
+        try:
+            self.assertEqual(LR._hy_spread("2020-03-20"), ("2020-03-13", "5 to 6"))     # strictly before the day
+            self.assertIsNone(LR._hy_spread("2020-03-01"))
+        finally:
+            LR.ROOT = orig
+            shutil.rmtree(tmp)
+
+    def test_regime_outputs_hold_no_licensed_value(self):
+        m = RG.measure(RG.Data(), "2026-12-04")
+        self.assertFalse({"hy_spread", "hy_change_3m", "baa_spread", "baa_change_3m", "baa_spread_cited"} & set(m["credit"]))
+
     def test_moodys_series_is_not_committed_only_labels(self):
         # Moody's data (BAA10Y, AAA10Y) may not be redistributed or stored: the full series stays in the GitHub run,
         # the committed file keeps per-month labels and the last complete month as one cited figure
@@ -412,7 +454,8 @@ class DataAndReality(unittest.TestCase):
         self.assertEqual(b["labels"], {"2008-07": "calm", "2008-08": "calm", "2008-09": "calm", "2008-10": "stressed", "2008-11": "stressed"})
         self.assertEqual(DT.credit_public({"series": {"BAA10Y": {"monthly": {"2020-01": 2.0, "2020-02": 2.1, "2020-03": 2.2, "2020-04": 2.8}, "last": "2020-05-01"}}})
                          ["series"]["BAA10Y"]["labels"]["2020-04"], "widening")             # +0.8 pp in 3 months, still below 3.5
-        self.assertEqual(b["latest"]["month"], "2008-10")                 # November is still partial on 20 Nov
+        self.assertEqual(b["last_complete_month"], "2008-10")             # November is still partial on 20 Nov
+        self.assertNotIn("latest", b)                                      # not even one Moody's value is kept
         self.assertNotIn("labels", pub["series"]["AAA10Y"])
         self.assertTrue(committed_has_no_series())
         D = RG.Data.__new__(RG.Data)

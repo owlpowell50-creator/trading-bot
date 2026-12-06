@@ -59,7 +59,7 @@ def monthly_avg(rows):
 
 CREDIT_RUN_ONLY = ROOT / "data" / "titan_credit_history.json"     # full series: inside the GitHub run only, never committed
 CREDIT_LICENSE = ("Moody's data via FRED: Moody's forbids copying, redistributing or storing it for later use without consent, so the "
-                  "monthly series stays inside the run; the repo keeps derived credit labels and the latest month only")
+                  "monthly series stays inside the run; the repo keeps derived credit labels only, never a value")
 
 
 def credit_history(save=True):
@@ -79,7 +79,7 @@ def credit_history(save=True):
 
 
 def credit_public(full):
-    """What may be committed: per-month credit labels (derived with regime.baa_label) and the latest month as one cited figure."""
+    """What may be committed: per-month credit labels (derived with regime.baa_label), never a Moody's value."""
     from .regime import baa_label
     pub = {"generated": full.get("generated"), "source": full.get("source"), "license": CREDIT_LICENSE, "errors": full.get("errors", []), "series": {}}
     for sid, ser in (full.get("series") or {}).items():
@@ -87,7 +87,7 @@ def credit_public(full):
         ks = sorted(m)
         done = [k for k in ks if k < (ser.get("last") or "9999-99")[:7]]      # the last month is partial until it ends
         x = {"first": ser.get("first"), "last": ser.get("last"), "days": ser.get("days"), "months": len(ks),
-             "latest": {"month": done[-1], "value": m[done[-1]], "note": "the last complete month: one cited figure"} if done else None}
+             "last_complete_month": done[-1] if done else None}
         if sid == "BAA10Y":
             x["labels"] = {k: baa_label(m[k], m[k] - m[ks[i - 3]] if i >= 3 else None) for i, k in enumerate(ks)}
         pub["series"][sid] = x

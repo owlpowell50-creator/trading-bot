@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-05T18:57:56Z",
+ "timestamp": "2026-12-06T12:06:54Z",
  "as_of": "2026-12-04",
  "measurements": {
   "as_of": "2026-12-04",
@@ -21,12 +21,11 @@
    "curve_10y_3m_pp": 0.853
   },
   "credit": {
-   "hy_spread": 3.68,
-   "hy_spread_date": "2026-11-27",
-   "hy_change_3m": 1.08,
-   "baa_spread": 1.5463,
+   "hy_band": "below 5",
+   "hy_widening": true,
+   "hy_date": "2026-11-27",
+   "baa_label": "calm",
    "baa_month": "2026-11",
-   "baa_change_3m": -0.09,
    "hy_minus_treasuries_63d": -0.0127
   },
   "liquidity": {
@@ -116,7 +115,7 @@
  "sources": [
   "data/history.csv (SPY, Yahoo)",
   "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
-  "state/macro.json (FRED: BAMLH0A0HYM2, NFCI, T10Y3M, SAHM) with publication lags",
+  "state/macro.json (FRED: NFCI, T10Y3M, SAHM values; BAMLH0A0HYM2 as derived bands only) with publication lags",
   "FRED BAA10Y / AAA10Y monthly averages (Moody's; used once the month has ended; the series stays inside the GitHub run, state/titan/credit_history.json keeps derived labels)"
  ],
  "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model",

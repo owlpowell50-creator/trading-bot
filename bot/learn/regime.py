@@ -11,7 +11,7 @@ the previous trading day. The labels are descriptions, not forecasts, and nothin
     rates       7-10-year Treasury fund 63-day total return: below -2% rising rates, above +2% falling, else flat
                 (a price proxy: the repo has no daily yield series)
     stress      S&P 500 more than 10% below its 252-day high, or the high-yield spread above 5 points
-                (weekly FRED series in state/macro.json, latest value published before the day)
+                (weekly FRED series in state/macro.json, latest band published before the day; the value itself is ICE's)
     liquidity   not classified: the daily data has no volume. Intraday liquidity is judged per trade from its fills.
 """
 from __future__ import annotations
@@ -35,11 +35,15 @@ def series():
 
 
 def _hy_spread(before: str):
+    """The high-yield spread's derived band in the last week before `before` (ICE data: state/macro.json keeps bands, not values)."""
     try:
         m = json.loads((ROOT / "state" / "macro.json").read_text())
         s = m["series"]["BAMLH0A0HYM2"]
-        vals = [(d, v) for d, v in zip(s["dates"], s["values"]) if d < before and v is not None]
-        return vals[-1] if vals else None
+        rows = [b for b in (s.get("bands") or []) if b[0] < before]
+        if rows:
+            return rows[-1][0], rows[-1][1]
+        vals = [(d, v) for d, v in zip(s.get("dates") or [], s.get("values") or []) if d < before and v is not None]   # older files
+        return (vals[-1][0], "above 6" if vals[-1][1] > 6 else "5 to 6" if vals[-1][1] > 5 else "below 5") if vals else None
     except Exception:  # noqa: BLE001
         return None
 
@@ -75,10 +79,10 @@ def classify(day: str, s=None) -> dict:
         out["rates"] = "unknown"
     dd = px[-1] / max(px[-252:]) - 1
     hy = _hy_spread(day)
-    out["stress"] = "stress" if (dd < -0.10 or (hy and hy[1] > 5.0)) else "calm"
+    out["stress"] = "stress" if (dd < -0.10 or (hy and hy[1] != "below 5")) else "calm"
     out["drawdown_252"] = round(dd, 4)
     if hy:
-        out["hy_spread"] = {"date": hy[0], "value": hy[1]}
+        out["hy_spread"] = {"date": hy[0], "band": hy[1]}      # a band, not the value: ICE data is not redistributed
     out["liquidity"] = "not classified (no volume data)"
     return out
 

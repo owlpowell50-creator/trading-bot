@@ -7,7 +7,7 @@ computer running Obsidian cannot reach FRED. Run by .github/workflows/macro.yml 
   10Y-3M curve (T10Y3M)            light on when inverted (below 0)
   Sahm rule (from UNRATE)          on at 0.5 pp or more
   Initial jobless claims (ICSA)    on when 20% or more above a year earlier
-  High-yield spread (BAMLH0A0HYM2) on above 6 percentage points
+  High-yield spread (BAMLH0A0HYM2) on above 6 percentage points (licensed: only the light and derived bands are saved)
   Chicago Fed NFCI (NFCI)          on above 0 (tighter than average)
 """
 from __future__ import annotations
@@ -22,6 +22,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "state" / "macro.json"
+# Series whose owner forbids redistribution: FRED's FAQ says copyrighted series may not be shared beyond personal use without
+# the owner's permission, and the repo is public. Their values are used inside this run only; the file keeps derived bands
+# (and the warning light), never a value. The vault plugin fetches the series itself on the owner's computer (personal use).
+LICENSED = {"BAMLH0A0HYM2": "ICE Data Indices, LLC: reproduction prohibited without ICE's prior written permission (FRED series notes); "
+                            "values are not stored here, only derived bands"}
+
+
+def hy_bands(rows):
+    """Derived weekly bands for the high-yield spread: level band and whether it rose more than 1 pp over 13 weeks."""
+    out = []
+    for i, (d, v) in enumerate(rows):
+        band = "above 6" if v > 6 else "5 to 6" if v > 5 else "below 5"
+        out.append([d, band, bool(i >= 13 and v - rows[i - 13][1] > 1.0)])
+    return out
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 trading-bot macro job"
 
 
@@ -56,6 +70,10 @@ def build():
     series, errors = {}, {}
 
     def add(sid, name, rows, warn, note, unit=""):
+        if sid in LICENSED:      # empty dates/values keep the shape the vault plugin expects; the plugin then fetches the series itself
+            series[sid] = {"name": name, "unit": unit, "dates": [], "values": [], "latest_date": rows[-1][0], "warn": bool(warn),
+                           "note": f"{note} · light {'on' if warn else 'off'}", "licensed": LICENSED[sid], "bands": hy_bands(rows)}
+            return
         series[sid] = {"name": name, "unit": unit, "dates": [d for d, _ in rows], "values": [round(v, 4) for _, v in rows],
                        "latest": rows[-1][1], "latest_date": rows[-1][0], "warn": bool(warn), "note": note}
 
@@ -99,7 +117,8 @@ def main():
     if not d["series"]:
         print("no series could be downloaded:", d["errors"]); return 1
     OUT.write_text(json.dumps(d, separators=(",", ":")))
-    print(f"{d['lights_on']} of {d['lights']} recession lights on; " + ", ".join(f"{k} {v['latest']:.2f} ({v['latest_date']})" for k, v in d["series"].items()))
+    print(f"{d['lights_on']} of {d['lights']} recession lights on; " + ", ".join(
+        f"{k} {('light ' + ('on' if v['warn'] else 'off')) if k in LICENSED else format(v['latest'], '.2f')} ({v['latest_date']})" for k, v in d["series"].items()))
     if d["errors"]:
         print("could not download:", d["errors"])
     return 0

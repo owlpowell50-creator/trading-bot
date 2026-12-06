@@ -589,6 +589,47 @@ def check_reality(r: Report):
     r.ok(cp.exists() and json.loads(cp.read_text()).get("starting_state"), "REALITY checkpoint with its frozen starting state")
 
 
+def check_titan(r: Report):
+    """PROJECT TITAN (tools/titan, Financial Brain 47.0-54.0): research only, journals intact, no licensed data committed."""
+    r.head("titan")
+    tp = ROOT / "tools" / "titan"
+    if not tp.exists():
+        r.warn("tools/titan not present"); return
+    code = "\n".join(f.read_text() for f in tp.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood") if w in code.lower() or w in code]
+    logged = [f.name for f in tp.glob("*.py") if "cro.gate(" in f.read_text() and "log_path" in f.read_text()]
+    r.ok(not banned and not logged, "Never trades: no order placement, order endpoint or personal-brokerage code in tools/titan; "
+         "risk-officer checks are dry runs (no log_path)" + (f" (found: {', '.join(banned + logged)})" if banned or logged else ""))
+    from tools.titan.common import chain_verify
+    logs = sorted((ROOT / "state" / "titan").glob("*.jsonl"))
+    bad = [p.name for p in logs if not chain_verify(p)[0]]
+    r.ok(not bad, f"{len(logs)} Titan journals (experiments, reviews, decisions, releases, security audit): hash chains intact"
+         + (f" (broken: {', '.join(bad)})" if bad else ""))
+    st = ROOT / "state" / "titan"
+    leaks = []
+    ss = json.loads((st / "stock_stats.json").read_text()) if (st / "stock_stats.json").exists() else {}
+    if any("last_close" in x for x in (ss.get("stats") or {}).values()):
+        leaks.append("stock_stats.json holds closes")
+    ch = json.loads((st / "credit_history.json").read_text()) if (st / "credit_history.json").exists() else {}
+    if any("monthly" in x or "latest" in x for x in (ch.get("series") or {}).values()):
+        leaks.append("credit_history.json holds Moody's values")
+    rg = json.loads((st / "regime.json").read_text()) if (st / "regime.json").exists() else {}
+    cr = ((rg.get("measurements") or {}).get("credit") or {})
+    if {"hy_spread", "hy_change_3m", "baa_spread", "baa_change_3m", "baa_spread_cited"} & set(cr):
+        leaks.append("regime.json holds a licensed spread value")
+    mj = json.loads((ROOT / "state" / "macro.json").read_text()) if (ROOT / "state" / "macro.json").exists() else {}
+    hy = (mj.get("series") or {}).get("BAMLH0A0HYM2") or {}
+    if hy.get("values"):
+        leaks.append("macro.json holds ICE high-yield values")
+    r.ok(not leaks, "No licensed data committed: no Alpaca closes, Moody's or ICE values, only derived figures and labels"
+         + (f" ({'; '.join(leaks)})" if leaks else ""))
+    sec = json.loads((st / "security.json").read_text()) if (st / "security.json").exists() else {}
+    r.ok(sec.get("ok") is True, "The last Titan security gate passed (state/titan/security.json)", "run: python -m tools.titan security --save")
+    for n in ("00 - PROJECT TITAN Command Center.md", "00 - Financial Brain Production Readiness.md"):
+        r.ok((ROOT / "Company" / n).exists(), f"{n} exists", "run: python -m tools.titan dashboards")
+    r.ok((ROOT / "Company" / "_registry" / "expansion_checkpoint_titan.json").exists(), "Titan checkpoint exists")
+
+
 def check_tests(r: Report):
     r.head("tests")
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
@@ -617,7 +658,7 @@ def check_tests(r: Report):
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
-          "reality": check_reality, "tests": check_tests}
+          "reality": check_reality, "titan": check_titan, "tests": check_tests}
 
 
 def main(argv):

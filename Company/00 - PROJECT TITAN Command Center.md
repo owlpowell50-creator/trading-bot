@@ -64,7 +64,7 @@ tags:
 ## 4. Market regimes
 
 - As of 2026-12-04: trend **sideways / transition**, volatility **high**, rates **stable**, credit **calm**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**, sector stress **FSELX**
-- SPY vs 200-day -0.3%, 20-day vol 26.8% (percentile 98%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), HY spread 3.68, Baa-Treasury spread 1.5463 (2026-11; Moody's via FRED), NFCI -0.407, sector correlation 0.285, breadth 50%
+- SPY vs 200-day -0.3%, 20-day vol 26.8% (percentile 98%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5 (up more than 1 pp in 13 weeks), Baa credit label calm (2026-11; licensed series: labels only), NFCI -0.407, sector correlation 0.285, breadth 50%
 - Change points (weekly volatility): 2021-12-09 (10% -> 21%), 2023-04-12 (20% -> 11%)
 - Analogues: 2000-10-31 (SPY next 63 sessions -3.2%), 2000-02-29 (SPY next 63 sessions +4.0%), 2025-03-31 (SPY next 63 sessions +10.7%)
 - Uncertainty: trend is between thresholds: a small move changes the label

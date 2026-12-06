@@ -250,6 +250,21 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Promoting a strategy to paper orders, starting a forward experiment, raising a limit, a new service, paid data or scheduled inference: the owner's written grant first (`python -m bot.reality approvals grant ...` with the owner's own words); a request is not a grant
 - [ ] Status words are never mixed: IMPLEMENTED, TESTED WITH SYNTHETIC DATA, VALIDATED WITH HISTORICAL DATA, PROSPECTIVELY VALIDATED, OPERATIONAL, BLOCKED
 
+## 18. Titan review (PROJECT TITAN, Financial Brain 47.0-54.0, 5 Dec 2026)
+
+`tools/titan` ([[00 - PROJECT TITAN Command Center]], [[00 - Financial Brain Production Readiness]]): adversarial review of the Brain's theses (47), the economic relationship network (48), pre-registered experiments (49), market regimes (50), role-based permissions and untrusted-content quarantine (51), performance rebuilt from raw records (52), allocation comparisons with a risk-officer dry run (53) and the production-readiness registry with its release gate (54). Research and paper only. It runs in GitHub (Actions → *Titan*, weekdays 22:47 UTC and on demand): a data step (single-stock statistics, valuation snapshot, Moody's credit labels), then `python -m tools.titan all --save`, `verify` and the security gate. Locally: `python -m tools.titan readiness | review | lab | regime | allocate | workflow | questions | security | verify`.
+
+- [ ] `auto: titan` tools/titan has no order placement, order endpoint or personal-brokerage code; the risk-officer check is a dry run with no log
+- [ ] `auto: titan` Titan journals in `state/titan/*.jsonl`: hash chains intact; corrections are new records, never edits
+- [ ] `auto: titan` No licensed data is committed: no Alpaca closes, no Moody's or ICE spread values, only derived figures and labels ([[Licensed market data stays inside the run and only derived figures are committed]])
+- [ ] `auto: titan` The last security gate passed; the dashboards and the Titan checkpoint exist
+- [ ] An experiment's protocol is registered and committed before it runs (`python -m tools.titan lab`); a changed protocol is a new experiment, and a rejected or inconclusive result stays on record
+- [ ] A component's status follows the ladder in `tools/titan/inventory.py`; code that is not on main is never rated above INTEGRATION TESTED, and nothing is called production ready without its release requirements
+- [ ] An adversarial verdict (CONTESTED, REJECTED) is evidence for the owner, not a decision: only the owner marks a hypothesis alive or retires a rule (section 2), and only `bot.strategy_config` changes a bot (section 13)
+- [ ] A performance figure counts as verified only when it is reproduced from the broker's orders and the repo's prices; a gap is named DISCREPANCY or EXPLAINED with its cause
+- [ ] Valuation ranks profitable companies only ([[A loss has no price-earnings ratio, so it cannot rank as expensive]]); a question without data is answered INSUFFICIENT EVIDENCE, never estimated
+- [ ] A new schedule, a new data service or anything that would place an order needs the owner's written approval first
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
