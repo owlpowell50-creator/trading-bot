@@ -829,7 +829,7 @@ class Version6311(unittest.TestCase):
         import gzip
         import tempfile
         import fb631_synth as W
-        from tools.fb631 import backtest as BT, strategy as ST
+        from tools.fb631 import backtest2 as BT, strategy as ST
         BT.yahoo_index = lambda s: {}
         BT.log = lambda *a: None
         L, SEC, B, U = W.world()
@@ -856,7 +856,7 @@ class Version6311(unittest.TestCase):
     def test_history_backfill_scales_and_checks_the_second_source(self):
         import numpy as np
         import fb631_synth as W
-        from tools.fb631 import backtest as BT
+        from tools.fb631 import backtest2 as BT
         from tools.fb63 import fetch as FX
         BT.log = lambda *a: None
         L, SEC, B, U = W.world()

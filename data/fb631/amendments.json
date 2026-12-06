@@ -72,5 +72,24 @@
   "what": "the history backfill is cached (data/fb631/cache/daily_ext.*, Actions cache only); strategy2 runs cio-631 and cio-631.1 (cio-630 is in the frozen first run)",
   "why": "the first strategy2 run (GitHub run 47647579271) spent 45 minutes on the Yahoo backfill (1,022 of 1,131 symbols filled) and was cancelled by claude-3 at 1,100 of 1,929 filers in the mistaken belief that it had stalled; nothing from it was saved or used.",
   "new_sha256": "0200b10dae1c3ea6a5ed6a3a1e1b95c72b5ca45e998435417274a8a55c61d209"
+ },
+ {
+  "n": 7,
+  "made": "2026-12-06T15:39:32+00:00",
+  "files": [
+   "tools/fb631/backtest.py",
+   "tools/fb631/__main__.py",
+   "tools/fb631/backtest2.py",
+   "tools/fb631/diagnose.py",
+   ".github/workflows/fb631.yml"
+  ],
+  "kind": "code location only (no behaviour change)",
+  "what": "the follow-up backtest moved to tools/fb631/backtest2.py (byte-for-byte the backtest.py of commit ef2f18a that produced data/fb631/strategy_v2, plus a header); tools/fb631/backtest.py and __main__.py restored to their 5 Dec versions; diagnose and strategy2 run as python -m tools.fb631.diagnose",
+  "why": "FB64-PROTOCOL-1 (claude-2, frozen 6 Dec 13:27 UTC) pins tools/fb631/backtest.py and __main__.py; the merge of amendments 4-6 into main (b49651b) changed them and turned tests/test_fb64 red. Restoring them keeps FB64's check intact; nothing re-runs.",
+  "new_sha256": {
+   "tools/fb631/backtest.py": "c345b6dbee76bf7d97805075e54cdab05d9f57b71f3464b5fe0a05d798cde9e4",
+   "tools/fb631/__main__.py": "b42d85f493001befe0fca23811aa3f2524d5068bfca96d3faf19be588c54b68a",
+   "tools/fb631/backtest2.py": "6d91de4eee612606984554a063c479597da651f892b87b2d51567f4e180a9eaf"
+  }
  }
 ]

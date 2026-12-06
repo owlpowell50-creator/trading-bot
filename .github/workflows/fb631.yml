@@ -79,7 +79,11 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python -m tools.fb631 "${{ steps.st.outputs.stage }}"
+        run: |
+          case "${{ steps.st.outputs.stage }}" in
+            diagnose|strategy2) python -m tools.fb631.diagnose "${{ steps.st.outputs.stage }}" ;;
+            *) python -m tools.fb631 "${{ steps.st.outputs.stage }}" ;;
+          esac
       - name: Keep the SEC extracts for the next run
         if: always() && (steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'strategy2') && hashFiles('data/fb631/cache/sec/DONE') != ''
         uses: actions/cache/save@v5
