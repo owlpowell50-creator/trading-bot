@@ -283,6 +283,7 @@ def projected(recs: list[dict], today: str, terms=("2-Year", "3-Year", "5-Year",
     for term in terms:
         rs = sorted([r for r in recs if (r.get("originalSecurityTerm") or r.get("securityTerm")) == term and kind(r) in ("Note", "Bond")
                      and r.get("auctionDate")], key=lambda r: r["auctionDate"])
+        recs_dated = [r for r in recs if r.get("auctionDate")]
         if len(rs) < 4:
             continue
         ds = [date.fromisoformat(r["auctionDate"][:10]) for r in rs[-7:]]
@@ -290,7 +291,7 @@ def projected(recs: list[dict], today: str, terms=("2-Year", "3-Year", "5-Year",
         nxt = ds[-1] + timedelta(days=round(gap))
         while nxt.isoformat() <= today:
             nxt += timedelta(days=round(gap))
-        if any(r["auctionDate"][:10] > today and (r.get("originalSecurityTerm") or r.get("securityTerm")) == term for r in recs):
+        if any(r["auctionDate"][:10] > today and (r.get("originalSecurityTerm") or r.get("securityTerm")) == term for r in recs_dated):
             continue                                       # announced already: the confirmed date stands
         out.append({"term": term, "date": nxt.isoformat(), "basis": f"last {term} auction {ds[-1]} + median gap of the last "
                     f"{len(ds) - 1} ({gap:g} days); a projection, not Treasury's schedule", "tolerance_days": 4})

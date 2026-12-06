@@ -32,7 +32,7 @@ def treasury(days_back: int = 400, reaction_days: int = 200) -> dict:
     try:
         before = json.loads(T.FILE.read_text(encoding="utf-8"))
         old = before.get("reactions") or {}
-        prev = {T.auction_id(r): r for r in before.get("auctions") or []}
+        prev = {T.auction_id(r): r for r in (T.slim(x) for x in before.get("auctions") or []) if r.get("auctionDate")}
     except (OSError, ValueError):
         pass
     merged = {**prev, **{T.auction_id(r): r for r in d["auctions"]}}      # a shorter daily window keeps the history
