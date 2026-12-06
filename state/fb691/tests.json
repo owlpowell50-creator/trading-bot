@@ -1,0 +1,6 @@
+{
+ "recorded_at": "2026-12-06T21:48:41+00:00",
+ "fb691": "30 of 30 pass (python -m unittest tests.test_fb691)",
+ "crossbot": "yes: tools.fb66 crossbot (BOT 2's test, run read-only): all 8 run stages PASS, decision NO TRADE; the 9th stage (research memory update) was not run because it appends to BOT 2's own file (--save is BOT 2's to run); FB69.1 demo 5: BOT 3's frozen ENVX decision reads FB69.1-annotated records with an identical table and an unchanged sealed hash",
+ "suite": "yes: python run.py test 692 tests OK; python tools/check_done.py all PASSED (0 failed, 0 warnings)"
+}

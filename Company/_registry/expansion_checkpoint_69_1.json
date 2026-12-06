@@ -1,7 +1,7 @@
 {
  "project": "FINANCIAL BRAIN 69.1 - PROJECT FOUNDATION: the financial data integrity and intelligence repair",
  "version": "fb691-1",
- "updated": "2026-12-06T15:53:18+00:00",
+ "updated": "2026-12-06T21:48:41+00:00",
  "owner_prompt": "6 Dec 2026 15:28 Rome (chat attachment)",
  "session": "claude-1 (BOT 1, owner of FB40 and of PROJECT REALITY)",
  "status_words": [
@@ -111,5 +111,309 @@
    "Wiki/First-filed early years of a SPAC successor belong to the shell.md": "9e496f321bd55ca0cb52e0541c3749024cc11b1c364ae84ed5f004e6cee65856"
   }
  },
- "phases": {}
+ "phases": {},
+ "results": {
+  "counts": {
+   "defects": 37,
+   "former_shells": 404,
+   "exposure_only": 367,
+   "periods": 25,
+   "observations": 144,
+   "value_reads": 780,
+   "stock_months": 282,
+   "price_months": 63,
+   "vol_months": 187,
+   "ranking_changes": {
+    "F1 quality + value + free cash flow": {
+     "entered": 565,
+     "left": 565,
+     "own": 566,
+     "displaced": 564,
+     "months_changed": 114
+    },
+    "F2 growth + profitability + resilience": {
+     "entered": 541,
+     "left": 541,
+     "own": 542,
+     "displaced": 540,
+     "months_changed": 109
+    },
+    "F3 low volatility": {
+     "entered": 423,
+     "left": 423,
+     "own": 578,
+     "displaced": 268,
+     "months_changed": 108
+    },
+    "universe": {
+     "entered": 2789,
+     "left": 2789,
+     "own": 2789,
+     "displaced": 2789,
+     "months_changed": 119
+    }
+   },
+   "truncation_identical": 16,
+   "truncation_runs": 16
+  },
+  "reproduction": {
+   "frozen_file": "state/fb40_factors.json",
+   "frozen_sha256": "73594ab25eb9c6e4cac90fbaaa47d2f44b2bfe669a89ff83ce853b01de933f1a",
+   "frozen_generated": "2026-12-05",
+   "cached_sec_generated": "2026-12-05",
+   "factor_data_build_equals_frozen": true,
+   "fb691_v1_equals_factor_data_build": true,
+   "tracks_compared": [
+    "F1 quality + value + free cash flow",
+    "F2 growth + profitability + resilience",
+    "F3 low volatility",
+    "EW universe (all 1,000)",
+    "SPY"
+   ]
+  },
+  "parity": {
+   "filers": 20641,
+   "with_annual_data": 16870,
+   "equal": 20641,
+   "mismatch": 0,
+   "examples": []
+  },
+  "verification": {
+   "cases": 18,
+   "cases_pass": 18,
+   "checks": 1268,
+   "checks_pass": 1268,
+   "reality_store_checks_pass": true
+  },
+  "registry_check": {
+   "chain_ok": true,
+   "entries": [
+    {
+     "seq": 1,
+     "kind": "correction_rule_registered",
+     "at": "2026-12-06T15:14:19+00:00",
+     "what": ""
+    },
+    {
+     "seq": 2,
+     "kind": "amendment",
+     "at": "2026-12-06T15:16:38+00:00",
+     "what": "added tools/fb691/evaluate.py: tools/fb40_factors.run statistics without side effects (same benchmark, months, N = 40, E1-E5); checked to reproduce state/fb40_factors_eval.json number for number before any use"
+    },
+    {
+     "seq": 3,
+     "kind": "amendment",
+     "at": "2026-12-06T15:24:30+00:00",
+     "what": "verify.py: Phase 6 steps 4-8 added (SEC-derived inputs recomputed by separate code, every value read public before the decision cutoff, no value from a report of the shell period, the former shell in the universe only after 3 own months); trust.py: filer-level components (identity continuity, period completeness, independent verification, corporate actions) reported beside the label, label rules unchanged"
+    },
+    {
+     "seq": 4,
+     "kind": "amendment",
+     "at": "2026-12-06T15:31:30+00:00",
+     "what": "facts.derive: a filer with no shell history is a known operating company only once revenue AND total-assets facts were public (the IPO-prospectus shortcut is removed); pipeline: the 25 controls are drawn (seed 691) only from filers FB40 held in its universe at least once; verify: the NuScale check compares PROJECT REALITY's store with data.sec.gov directly (FB40 never read NuScale's shell values); secdata.rederive: the per-filer derivation again from the cached raw inputs; tests: a synthetic filer with an IPO prospectus years before its first revenue fact"
+    },
+    {
+     "seq": 5,
+     "kind": "amendment",
+     "at": "2026-12-06T15:33:46+00:00",
+     "what": "classify.combination (and, separately written, verify.closing_of): the weaker rename-date evidence now needs at least one periodic report (10-K / 10-Q / 20-F and their small-company forms) filed under the SPAC-like name; without one the filer has no shell history"
+    },
+    {
+     "seq": 6,
+     "kind": "amendment",
+     "at": "2026-12-06T15:42:59+00:00",
+     "what": "secdata.periods: a former shell whose own pre-closing reports show operating revenue keeps that history as an identity period from the start, derived as known just before the 8-K 5.06 (its old trading and reports are its own until the change is public); pipeline/report: classes and shell-trading months follow the period in force; the proxy explanation applies only to filers with no operating revenue before the closing; test: a synthetic operating company that reverse-merged in 2023 (the old rule fails the truncation test)"
+    },
+    {
+     "seq": 7,
+     "kind": "amendment",
+     "at": "2026-12-06T15:52:38+00:00",
+     "what": "facts.stale_concepts / fill_verified (v2.1 only): a verified revenue concept joins the first-filed merge as the lowest-priority concept, available from its own filing or from the day the equivalence was public (whichever is later) and only until a contradiction was public (validity windows as identity-like periods); which years it supplies is decided by the mapped values public at that time, never by later ones; tests: a synthetic concept verified in 2018 and contradicted in 2021"
+    },
+    {
+     "seq": 8,
+     "kind": "amendment",
+     "at": "2026-12-06T15:55:08+00:00",
+     "what": "facts.unshadow_zero (v2.1 only): a revenue of 0 picked by the first-filed merge while another mapped revenue concept in the SAME filing reports a positive figure for the same year is an invalid observation (a shadow): v2.1 uses that filing's figure (same filing date, so no other availability); a 0 with no such twin stays a real zero; quality B counts them; test: a synthetic filer with three shadowed years"
+    },
+    {
+     "seq": 9,
+     "kind": "amendment",
+     "at": "2026-12-06T15:58:52+00:00",
+     "what": "pipeline: a diagnostic only - the filers the point-in-time operating test keeps out of the universe (v2-spac -> v2), with their first mapped revenue and asset fact dates, in checks.json; no rule, variant or number of the tracks changes"
+    },
+    {
+     "seq": 10,
+     "kind": "amendment",
+     "at": "2026-12-06T16:09:07+00:00",
+     "what": "pipeline: the amendment-9 diagnostic crashed on a filer with no revenue fact (None[:4]); fixed"
+    },
+    {
+     "seq": 11,
+     "kind": "amendment",
+     "at": "2026-12-06T16:11:26+00:00",
+     "what": "facts.check_shares (v2.1 only): a count is dropped only when it is below half the latest diluted average (the one-class-of-several symptom); a ~1,000x gap either way is a scale mismatch (one of the two tagged in thousands) and is kept, left to FB40's own turnover guard; a count above twice the average is kept and labelled; the report counts consistent counts too (share_stats)"
+    },
+    {
+     "seq": 12,
+     "kind": "amendment",
+     "at": "2026-12-06T16:19:18+00:00",
+     "what": "facts.rawlite/derive: the point-in-time operating test also accepts a sector's own revenue line public at the time - bank interest income (InterestAndDividendIncomeOperating, InterestAndFeeIncomeLoansAndLeases), insurance premiums (PremiumsEarnedNet*), REIT lease income (OperatingLeaseLeaseIncome, OperatingLeasesIncomeStatementLeaseRevenue, RealEstateRevenueNet); used for universe eligibility only, never as a factor input; needs a fresh SEC pass (the cached raw inputs lack the flag)"
+    },
+    {
+     "seq": 13,
+     "kind": "amendment",
+     "at": "2026-12-06T16:20:11+00:00",
+     "what": "report.quality: the stale-concept case list puts verified concepts first and keeps up to 600 (it was cut at 300 sorted by status, so every verified case fell off the end)"
+    },
+    {
+     "seq": 14,
+     "kind": "evaluation_look",
+     "at": "2026-12-06T21:42:12+00:00",
+     "what": ""
+    }
+   ],
+   "code_matches_last_registration": true,
+   "frozen_factor_data_untouched": true
+  },
+  "evaluation_looks": 3
+ },
+ "answers": [
+  {
+   "n": 1,
+   "question": "Was the FB40 SPAC contamination fixed?",
+   "answer": "Yes, in a repaired FB40 built beside the frozen one: 37 filers where FB40 actually read a shell's values or trading are corrected (v2); the frozen FB40 (tools/factor_data.py, state/fb40_factors.json) is unchanged because it is FB64 decision code, and is reproduced exactly."
+  },
+  {
+   "n": 2,
+   "question": "Which companies were affected?",
+   "answer": "37 supported defects (registry: state/fb691/registry.json); largest first: Trump Media & Technology Group Corp. (DJT), Vertiv Holdings Co (VRT), ChargePoint Holdings, Inc. (CHPT), Lucid Group, Inc. (LCID), STEM, INC. (STEM), HYLIION HOLDINGS CORP. (HYLN), Virgin Galactic Holdings, Inc. (SPCE), Desktop Metal, Inc. (DM), Opendoor Technologies Inc. (OPEN), FIRY INC. (FIRY), CLOVER HEALTH INVESTMENTS, CORP. /DE (CLOV), Butterfly Network, Inc. (BFLY), Spruce Power Holding Corporation (SPRU), USA Rare Earth, Inc. (USAR), PERMIAN RESOURCES CORPORATION (PR), UWM HOLDINGS CORPORATION (UWMC), Playboy, Inc. (PLBY), SkinHealth Systems Inc. (SKIN), RUM Group Inc. (RUM), MP Materials Corp. / DE (MP), Alight, Inc. / Delaware (ALIT), BAKKT, INC. (BKKT), BLUE OWL CAPITAL INC. (OWL), IonQ, Inc. (IONQ), NRX Pharmaceuticals, Inc. (NRXP) ..."
+  },
+  {
+   "n": 3,
+   "question": "How many financial periods were affected?",
+   "answer": "25 filer fiscal years whose first-filed value was the shell's and was read by FB40"
+  },
+  {
+   "n": 4,
+   "question": "How many financial observations were corrected?",
+   "answer": "144 distinct shell values (label x fiscal year) replaced or left unresolved; FB40 had read them 780 times (stock-months x values)"
+  },
+  {
+   "n": 5,
+   "question": "How many factor calculations were regenerated?",
+   "answer": "All of FB40 (119 formation months x 1,000 stocks x 3 composites, in 4 variants); 282 stock-months of former shells changed their own inputs or membership"
+  },
+  {
+   "n": 6,
+   "question": "Which factor rankings changed?",
+   "answer": "F1 quality + value + free cash flow: 565 entered / 565 left the top 20% over 114 months (566 own, 564 displaced); F2 growth + profitability + resilience: 541 entered / 541 left the top 20% over 109 months (542 own, 540 displaced); F3 low volatility: 423 entered / 423 left the top 20% over 108 months (578 own, 268 displaced); universe: 2789 entered / 2789 left the top 20% over 119 months (2789 own, 2789 displaced) (v1 on fresh data -> v2; month by month in state/fb691/changes.json)"
+  },
+  {
+   "n": 7,
+   "question": "Did all point-in-time validation tests pass?",
+   "answer": "truncation test: 16 of 16 month-variant runs identical; unit tests: 30 of 30 pass (python -m unittest tests.test_fb691)"
+  },
+  {
+   "n": 8,
+   "question": "Did unaffected company controls remain correct?",
+   "answer": "6 of 6 sampled controls pass every independent check"
+  },
+  {
+   "n": 9,
+   "question": "Was the NuScale history independently verified?",
+   "answer": "yes: 115/115 checks against data.sec.gov; REALITY store True"
+  },
+  {
+   "n": 10,
+   "question": "Were stale SEC concept issues repaired?",
+   "answer": "{'verified': 100, 'rejected': 254, 'unverified': 96, 'verified, later contradicted': 8}: verified equivalents fill missing years in v2.1 from the day the evidence was public; unverified and rejected ones are listed, not used"
+  },
+  {
+   "n": 11,
+   "question": "Does zero-revenue handling work correctly?",
+   "answer": "in FB40's formulas yes (growth needs prior revenue > 0, ratios need positive denominators); the data layer labels {'values': 45198, 'zero': 763, 'negative (invalid)': 34, 'years with net income but no mapped revenue (missing)': 3624, 'zero shadowed by a positive figure in the same filing (invalid; repaired in v2.1)': 52, 'filers with a zero shadow': 18}; BOT 3's engine guard (cio-631.1) is on claude-3/fb631, not merged"
+  },
+  {
+   "n": 12,
+   "question": "Did share-count coverage improve?",
+   "answer": "accuracy, not coverage: {'consistent': 229802, 'dropped: below half the diluted average': 1049, 'kept: 1,000x scale mismatch': 4208, 'kept: above twice the diluted average': 3309, 'kept: no average to compare': 43709}: inconsistent counts are dropped in v2.1, none invented; no new share source was added"
+  },
+  {
+   "n": 13,
+   "question": "Which data quality limitations remain?",
+   "answer": "see Material weaknesses"
+  },
+  {
+   "n": 14,
+   "question": "Are Treasury auction and consensus integrations intact?",
+   "answer": "yes: unchanged code; their tests pass; wording corrected (post-release estimates are surprise measurements only)"
+  },
+  {
+   "n": 15,
+   "question": "Is quote-aware execution still validated?",
+   "answer": "yes, as VALIDATED WITH HISTORICAL DATA against Alpaca PAPER fills (a simulated engine): not evidence of live execution; no depth exists"
+  },
+  {
+   "n": 16,
+   "question": "Which prospective checks have actually completed?",
+   "answer": "none: the first judgments are due from Mon 7 Dec 2026"
+  },
+  {
+   "n": 17,
+   "question": "Which checks remain pending?",
+   "answer": "FC-01 (deadline 2026-12-23), FC-02 (deadline 2026-12-23), FC-05 (deadline 2026-12-31), FC-06 (deadline 2027-03-31), FC-07 (deadline 2026-12-14), FC-08 (deadline 2027-02-05), FC-03 (deadline 2026-12-14), FC-04 (deadline 2027-01-29)"
+  },
+  {
+   "n": 18,
+   "question": "Did Bot 2 receive the corrected research contract?",
+   "answer": "SENT (Git handoff on main + coordination message); acknowledgment pending"
+  },
+  {
+   "n": 19,
+   "question": "Did Bot 3 receive the corrected data contract?",
+   "answer": "SENT (Git handoff on main + coordination message); acknowledgment pending"
+  },
+  {
+   "n": 20,
+   "question": "Did independent cross-bot tests pass?",
+   "answer": "yes: tools.fb66 crossbot (BOT 2's test, run read-only): all 8 run stages PASS, decision NO TRADE; the 9th stage (research memory update) was not run because it appends to BOT 2's own file (--save is BOT 2's to run); FB69.1 demo 5: BOT 3's frozen ENVX decision reads FB69.1-annotated records with an identical table and an unchanged sealed hash"
+  },
+  {
+   "n": 21,
+   "question": "Did the complete test suite pass?",
+   "answer": "yes: python run.py test 692 tests OK; python tools/check_done.py all PASSED (0 failed, 0 warnings)"
+  },
+  {
+   "n": 22,
+   "question": "What material weaknesses remain?",
+   "answer": "FB40's universe still excludes banks and insurers without a mapped total-revenue concept ({'filers_with_annual_data': 16870, 'operating_by_fb40_map': 10793, 'bank_income_but_no_mapped_revenue': 796, 'insurance_income_but_no_mapped_revenue': 8, 'real estate_income_but_no_mapped_revenue': 124}) and F1/F2 cannot score them (no gross profit): a definition choice of FB40, not repaired here; a shell's status before its 8-K 5.06 is taken from that later 8-K when no SPAC name or SIC code showed it; the status was public in the shell's own filings, which this system does not parse (the truncation test measures the cases); multi-class share counts: companyfacts carries no class dimension, so a total across classes is often unavailable; inconsistent counts are dropped, none is summed or estimated; a de-SPAC that registered a NEW filer (holding company) is caught only through its first revenue and asset facts, not through a disclosed closing date; the corrected evaluation is the window's third look: no factor can be recommended on it; FB40's first-filed rule ignores later restatements by design; BOT 3's CIO uses the latest presentation: both are point in time, they answer different questions"
+  },
+  {
+   "n": 23,
+   "question": "Which systems should be upgraded next?",
+   "answer": "BOT 3's continuity rule (tools/fb631/continuity.value_class): date the presenter by the report period, not the acceptance time (real case: Enovix's shell 10-Q accepted after the closing) - BOT 3 owns the code; a parsed cover-page shell flag (dei:EntityShellCompany from the filings' inline XBRL) to date shell status without hindsight; share counts by class from the filings' own XBRL (dimensions), to value multi-class companies; sector-specific factor definitions for banks, insurers and REITs, as a NEW pre-registered FB40 version, not a data fix; the owner's decision on which FB40 version (frozen v1 or repaired v2) the research reads by default"
+  },
+  {
+   "n": 24,
+   "question": "What exact commands reproduce the results?",
+   "answer": "see Commands"
+  }
+ ],
+ "outputs": [
+  "state/fb691/audit.json.gz",
+  "state/fb691/changes.json",
+  "state/fb691/checks.json",
+  "state/fb691/demos.json",
+  "state/fb691/evaluation.json",
+  "state/fb691/failure_memory.json",
+  "state/fb691/handoff.json",
+  "state/fb691/quality.json",
+  "state/fb691/registry.json",
+  "state/fb691/registry.jsonl",
+  "state/fb691/reproduction.json",
+  "state/fb691/tests.json",
+  "state/fb691/verification.json",
+  "state/fb40_factors_v2.json"
+ ]
 }

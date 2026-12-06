@@ -1,0 +1,777 @@
+{
+ "generated": "2026-12-06T21:42:17+00:00",
+ "contract_file": "state/fb691/handoff.json",
+ "contract": {
+  "id": "FD-691",
+  "version": "fb691-1",
+  "class_version": "fb691-class-1",
+  "producer": "BOT 1 (claude-1), tools/fb691",
+  "consumers": [
+   "BOT 2 research and retrieval (FB66/FB68)",
+   "BOT 3 decisions and audits (FB63.1/FB64)",
+   "the CIO and the risk officer (FB46)"
+  ],
+  "files": {
+   "state/fb40_factors_v2.json": "repaired FB40 monthly tracks: 'tracks' = v2 (primary), 'variants' = v1f / v2-spac / v2.1; same shape as state/fb40_factors.json (which stays the frozen v1)",
+   "state/fb691/registry.json": "affected-company registry: per former shell, canonical identity (CIK, names over time, SIC), closing date and its 8-K accession, reporting and accounting predecessors, the shell values FB40 read (accession, value, filing date, class, months read) and the correct records (registrant's first presentation, or UNRESOLVED), validation status",
+   "state/fb691/audit.json.gz": "per stock-month of every former shell plus 25 seeded controls: inputs and composite percentiles in each variant; the SEC records read before and after, each with accession, filing date, class and evidence basis",
+   "state/fb691/changes.json": "holdings that entered / left each composite and the universe, month by month, per pair of variants (CIKs), split into own and displaced",
+   "state/fb691/quality.json": "stale revenue concepts (verified / unverified / rejected), revenue states (zero / missing / invalid / not applicable), share-count checks, sectors, trust-label counts",
+   "state/fb691/verification.json": "the independent re-derivation from data.sec.gov (sample registered before the results)",
+   "state/fb691/checks.json": "reproduction of the frozen FB40, parity with factor_data.extract for every SEC filer, SEC data drift, truncation test",
+   "state/fb691/demos.json": "the five demonstrations"
+  },
+  "classes": {
+   "shell": "value in a report whose period ended before the closing: never used for the operating company",
+   "accounting predecessor": "pre-closing period presented in the registrant's own report (period ended on or after the closing): usable from that report's filing",
+   "post-merger": "period ending on or after the closing in the registrant's report; also a cover share count dated after the closing",
+   "valid continuous": "filer with no shell history",
+   "unresolved": "presenter cannot be established (no report date; revenue reported before a shell-status change): never used, never merged"
+  },
+  "availability_rules": [
+   "a value is usable at a decision time only if its filing was accepted before it (FB40: filed before the formation cutoff, the month's last day minus one)",
+   "the presenter is dated by the report's PERIOD END (EDGAR reportDate), not by its acceptance time",
+   "a combination is known from the 8-K item 5.06 acceptance (closing = its report date); the EDGAR rename date is weaker evidence",
+   "a former shell's own trading starts the month after the closing month; it enters FB40 after 3 such months, has a volatility after 12 own returns",
+   "a filer is an operating company at a date only if revenue and total-assets facts (any report) or an IPO prospectus were public before it",
+   "a revenue concept outside the map is used only once verified equal to the mapped revenue, from the day that evidence was public",
+   "a share count outside 0.5-2x the latest diluted average filed no later is not used; no count is estimated"
+  ],
+  "functions": {
+   "tools/fb691/classify.py": "identity(submissions, pages) / combination(ident, at) / filing_class(...) / fact_class(...): standard library, bare Python 3.11",
+   "tools/fb691/trust.py": "label(record, as_of) -> VERIFIED / VERIFIED WITH LIMITATIONS / UNRESOLVED / INVALID / MISSING with components; profile(filer): standard library",
+   "tools/fb691/facts.py": "rawlite(companyfacts, ident) and derive(rawlite, at): v1 / corrected lists with provenance (needs numpy through tools/factor_data)"
+  },
+  "fixtures": [
+   "state/reality/pit/CIK0001822966.json - NuScale (real SEC records): FY2021 net income 3,202,748 shell (0001104659-22-032501) vs -102,493,000 registrant (0001822966-23-000059)",
+   "data/fb631/cases/FB631-2023-09-29-S4/snapshot - Enovix (real): its SPAC's 10-Q for 30 Jun 2021 accepted 13 Aug 2021, after the 13 Jul closing (25,900,057 shares = the SPAC's)",
+   "tests/fb691_synth.py - synthetic SPAC with a post-closing shell 10-K, a stale revenue concept, a one-class-of-two share count"
+  ],
+  "commands": [
+   "python -m unittest tests.test_fb691",
+   "gh workflow run fb691.yml -f stage=all",
+   "python -m tools.fb691 evaluate",
+   "python -m tools.fb691 demo",
+   "python -m tools.fb691 trust CIK [YYYY-MM]",
+   "python tools/check_done.py foundation"
+  ]
+ },
+ "bot2": {
+  "status": "SENT (Git handoff on main + coordination message); acknowledgment pending",
+  "files": [
+   "state/fb40_factors_v2.json",
+   "state/fb691/registry.json",
+   "state/fb691/audit.json.gz",
+   "state/fb691/changes.json",
+   "state/fb691/quality.json",
+   "state/fb691/verification.json",
+   "state/fb691/checks.json",
+   "state/fb691/demos.json"
+  ],
+  "items": {
+   "corrected company identities": "registry canonical_identity per former shell",
+   "revised financial histories": "registry original vs correct source records; audit records_v1 / records_v2",
+   "source provenance": "every record: accession, filing date, concept, class, evidence basis",
+   "financial concept corrections": "quality.json A (verified equivalents with the date their evidence was public)",
+   "company-specific reporting issues": "registry notes (multiple shell-status changes, rename-date evidence), quality.json C (share counts)",
+   "sector-specific financial limitations": "quality.json D: banks, insurers and REITs have no gross profit, so FB40's F1/F2 leave them unscored; FB40's universe drops filers without a mapped total-revenue concept",
+   "research notes that require correction": [
+    {
+     "note": "Research/Companies/AdaptHealth Corp. (AHCO).md",
+     "cik": 1725255,
+     "company": "AdaptHealth Corp.",
+     "closing": "2019-11-07",
+     "note_as_of": "2022-09-30",
+     "check": "fiscal years ending before 2019-11-07 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/Enovix Corp (ENVX).md",
+     "cik": 1828318,
+     "company": "Enovix Corporation",
+     "closing": "2021-07-13",
+     "note_as_of": "2023-09-29",
+     "check": "fiscal years ending before 2021-07-13 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/Joby Aviation, Inc. (JOBY).md",
+     "cik": 1819848,
+     "company": "Joby Aviation, Inc.",
+     "closing": "2021-08-10",
+     "note_as_of": "2025-09-30",
+     "check": "fiscal years ending before 2021-08-10 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/Magnolia Oil & Gas Corp (MGY).md",
+     "cik": 1698990,
+     "company": "Magnolia Oil & Gas Corp",
+     "closing": "2018-07-31",
+     "note_as_of": "2025-03-31",
+     "check": "fiscal years ending before 2018-07-31 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/NUSCALE POWER Corp (SMR).md",
+     "cik": 1822966,
+     "company": "NUSCALE POWER CORPORATION",
+     "closing": "2022-04-29",
+     "note_as_of": "2026-12-06",
+     "check": "fiscal years ending before 2022-04-29 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/Permian Resources Corp (PR).md",
+     "cik": 1658566,
+     "company": "PERMIAN RESOURCES CORPORATION",
+     "closing": "2016-10-11",
+     "note_as_of": "2023-03-31",
+     "check": "fiscal years ending before 2016-10-11 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/Rumble Inc. (RUM).md",
+     "cik": 1830081,
+     "company": "RUM Group Inc.",
+     "closing": "2022-09-16",
+     "note_as_of": "2024-03-28",
+     "check": "fiscal years ending before 2022-09-16 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/Symbotic Inc. (SYM).md",
+     "cik": 1837240,
+     "company": "SYMBOTIC INC.",
+     "closing": "2022-06-07",
+     "note_as_of": "2024-09-30",
+     "check": "fiscal years ending before 2022-06-07 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    },
+    {
+     "note": "Research/Companies/WillScot Mobile Mini Holdings Corp. (WSC).md",
+     "cik": 1647088,
+     "company": "WILLSCOT HOLDINGS CORPORATION",
+     "closing": "2017-11-29",
+     "note_as_of": "2022-03-31",
+     "check": "fiscal years ending before 2017-11-29 must come from a report whose period ended on or after the closing (accounting predecessor) or stay blank; years only the shell reported: none read by FB40"
+    }
+   ]
+  },
+  "not_changed": "tools/fb68, Research/ (generated by BOT 2), the vault: untouched"
+ },
+ "bot3": {
+  "status": "SENT (Git handoff on main + coordination message); acknowledgment pending",
+  "files": [
+   "state/fb40_factors_v2.json",
+   "state/fb691/registry.json",
+   "state/fb691/audit.json.gz",
+   "state/fb691/changes.json",
+   "state/fb691/quality.json",
+   "state/fb691/verification.json",
+   "state/fb691/checks.json",
+   "state/fb691/demos.json",
+   "tools/fb691/classify.py",
+   "tools/fb691/trust.py"
+  ],
+  "items": {
+   "corrected FB40 factor outputs": "state/fb40_factors_v2.json (frozen v1 untouched)",
+   "point-in-time source contracts": "FD-691 availability rules above; FS-1 records can carry fb691_class without changing tools/fb631/pitfund.table (demo 5: table and sealed decision unchanged)",
+   "SPAC history classifications": "state/fb691/registry.json (all former shells) and audit.json.gz",
+   "regression fixtures": [
+    "state/reality/pit/CIK0001822966.json - NuScale (real SEC records): FY2021 net income 3,202,748 shell (0001104659-22-032501) vs -102,493,000 registrant (0001822966-23-000059)",
+    "data/fb631/cases/FB631-2023-09-29-S4/snapshot - Enovix (real): its SPAC's 10-Q for 30 Jun 2021 accepted 13 Aug 2021, after the 13 Jul closing (25,900,057 shares = the SPAC's)",
+    "tests/fb691_synth.py - synthetic SPAC with a post-closing shell 10-K, a stale revenue concept, a one-class-of-two share count"
+   ],
+   "corrected availability rules": "report period, not acceptance time, dates the presenter: 56 shell values FB40 read were accepted after their combination was public (an acceptance-time rule would call them the operating company's)",
+   "company identity mappings": "registry canonical_identity (CIK, names with dates, symbols) per former shell",
+   "reproducible validation commands": [
+    "python -m unittest tests.test_fb691",
+    "gh workflow run fb691.yml -f stage=all",
+    "python -m tools.fb691 evaluate",
+    "python -m tools.fb691 demo",
+    "python -m tools.fb691 trust CIK [YYYY-MM]",
+    "python tools/check_done.py foundation"
+   ]
+  },
+  "shell_reports_accepted_after_the_combination": [
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "assets",
+    "fiscal_year_end": "2019-12-31",
+    "value": 709053424.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "equity",
+    "fiscal_year_end": "2019-12-31",
+    "value": 5000007.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "equity_total",
+    "fiscal_year_end": "2019-12-31",
+    "value": 5000007.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "liabilities",
+    "fiscal_year_end": "2019-12-31",
+    "value": 30752104.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "net_income",
+    "fiscal_year_end": "2019-12-31",
+    "value": 4389796.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "ocf",
+    "fiscal_year_end": "2019-12-31",
+    "value": 9723262.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "revenue",
+    "fiscal_year_end": "2019-12-31",
+    "value": 0.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1674101,
+    "company": "Vertiv Holdings Co",
+    "label": "revenue_prior_year",
+    "fiscal_year_end": "2019-12-31",
+    "value": 0.0,
+    "accession": "0001104659-20-032055",
+    "filed": "2020-03-12",
+    "closing_public": "2020-02-07T22:17:52Z"
+   },
+   {
+    "cik": 1783398,
+    "company": "UWM HOLDINGS CORPORATION",
+    "label": "assets",
+    "fiscal_year_end": "2020-12-31",
+    "value": 425565768.0,
+    "accession": "0001564590-21-014601",
+    "filed": "2021-03-22",
+    "closing_public": "2021-01-22T22:52:05Z"
+   },
+   {
+    "cik": 1783398,
+    "company": "UWM HOLDINGS CORPORATION",
+    "label": "equity",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000009.0,
+    "accession": "0001564590-21-014601",
+    "filed": "2021-03-22",
+    "closing_public": "2021-01-22T22:52:05Z"
+   },
+   {
+    "cik": 1783398,
+    "company": "UWM HOLDINGS CORPORATION",
+    "label": "equity_total",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000009.0,
+    "accession": "0001564590-21-014601",
+    "filed": "2021-03-22",
+    "closing_public": "2021-01-22T22:52:05Z"
+   },
+   {
+    "cik": 1783398,
+    "company": "UWM HOLDINGS CORPORATION",
+    "label": "liabilities",
+    "fiscal_year_end": "2020-12-31",
+    "value": 20072819.0,
+    "accession": "0001564590-21-014601",
+    "filed": "2021-03-22",
+    "closing_public": "2021-01-22T22:52:05Z"
+   },
+   {
+    "cik": 1783398,
+    "company": "UWM HOLDINGS CORPORATION",
+    "label": "net_income",
+    "fiscal_year_end": "2020-12-31",
+    "value": -5807306.0,
+    "accession": "0001564590-21-014601",
+    "filed": "2021-03-22",
+    "closing_public": "2021-01-22T22:52:05Z"
+   },
+   {
+    "cik": 1783398,
+    "company": "UWM HOLDINGS CORPORATION",
+    "label": "ocf",
+    "fiscal_year_end": "2020-12-31",
+    "value": -1799206.0,
+    "accession": "0001564590-21-014601",
+    "filed": "2021-03-22",
+    "closing_public": "2021-01-22T22:52:05Z"
+   },
+   {
+    "cik": 1801170,
+    "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+    "label": "assets",
+    "fiscal_year_end": "2020-12-31",
+    "value": 856420161.0,
+    "accession": "0001193125-21-102551",
+    "filed": "2021-03-31",
+    "closing_public": "2021-01-12T22:18:02Z"
+   },
+   {
+    "cik": 1801170,
+    "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+    "label": "equity",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000007.0,
+    "accession": "0001193125-21-102551",
+    "filed": "2021-03-31",
+    "closing_public": "2021-01-12T22:18:02Z"
+   },
+   {
+    "cik": 1801170,
+    "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+    "label": "equity_total",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000007.0,
+    "accession": "0001193125-21-102551",
+    "filed": "2021-03-31",
+    "closing_public": "2021-01-12T22:18:02Z"
+   },
+   {
+    "cik": 1801170,
+    "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+    "label": "liabilities",
+    "fiscal_year_end": "2020-12-31",
+    "value": 62913978.0,
+    "accession": "0001193125-21-102551",
+    "filed": "2021-03-31",
+    "closing_public": "2021-01-12T22:18:02Z"
+   },
+   {
+    "cik": 1801170,
+    "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+    "label": "net_income",
+    "fiscal_year_end": "2020-12-31",
+    "value": -6744840.0,
+    "accession": "0001193125-21-102551",
+    "filed": "2021-03-31",
+    "closing_public": "2021-01-12T22:18:02Z"
+   },
+   {
+    "cik": 1801170,
+    "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+    "label": "ocf",
+    "fiscal_year_end": "2020-12-31",
+    "value": -2227118.0,
+    "accession": "0001193125-21-102551",
+    "filed": "2021-03-31",
+    "closing_public": "2021-01-12T22:18:02Z"
+   },
+   {
+    "cik": 1803914,
+    "company": "Playboy, Inc.",
+    "label": "assets",
+    "fiscal_year_end": "2020-12-31",
+    "value": 58772057.0,
+    "accession": "0001104659-21-050869",
+    "filed": "2021-04-15",
+    "closing_public": "2021-02-16T21:55:24Z"
+   },
+   {
+    "cik": 1803914,
+    "company": "Playboy, Inc.",
+    "label": "equity",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000008.0,
+    "accession": "0001104659-21-050869",
+    "filed": "2021-04-15",
+    "closing_public": "2021-02-16T21:55:24Z"
+   },
+   {
+    "cik": 1803914,
+    "company": "Playboy, Inc.",
+    "label": "equity_total",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000008.0,
+    "accession": "0001104659-21-050869",
+    "filed": "2021-04-15",
+    "closing_public": "2021-02-16T21:55:24Z"
+   },
+   {
+    "cik": 1803914,
+    "company": "Playboy, Inc.",
+    "label": "liabilities",
+    "fiscal_year_end": "2020-12-31",
+    "value": 2769200.0,
+    "accession": "0001104659-21-050869",
+    "filed": "2021-04-15",
+    "closing_public": "2021-02-16T21:55:24Z"
+   },
+   {
+    "cik": 1803914,
+    "company": "Playboy, Inc.",
+    "label": "net_income",
+    "fiscal_year_end": "2020-12-31",
+    "value": -1061802.0,
+    "accession": "0001104659-21-050869",
+    "filed": "2021-04-15",
+    "closing_public": "2021-02-16T21:55:24Z"
+   },
+   {
+    "cik": 1803914,
+    "company": "Playboy, Inc.",
+    "label": "ocf",
+    "fiscal_year_end": "2020-12-31",
+    "value": -371622.0,
+    "accession": "0001104659-21-050869",
+    "filed": "2021-04-15",
+    "closing_public": "2021-02-16T21:55:24Z"
+   },
+   {
+    "cik": 1804176,
+    "company": "Butterfly Network, Inc.",
+    "label": "assets",
+    "fiscal_year_end": "2020-12-31",
+    "value": 414651984.0,
+    "accession": "0001104659-21-043278",
+    "filed": "2021-03-29",
+    "closing_public": "2021-02-16T21:10:10Z"
+   },
+   {
+    "cik": 1804176,
+    "company": "Butterfly Network, Inc.",
+    "label": "equity",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000010.0,
+    "accession": "0001104659-21-043278",
+    "filed": "2021-03-29",
+    "closing_public": "2021-02-16T21:10:10Z"
+   },
+   {
+    "cik": 1804176,
+    "company": "Butterfly Network, Inc.",
+    "label": "equity_total",
+    "fiscal_year_end": "2020-12-31",
+    "value": 5000010.0,
+    "accession": "0001104659-21-043278",
+    "filed": "2021-03-29",
+    "closing_public": "2021-02-16T21:10:10Z"
+   },
+   {
+    "cik": 1804176,
+    "company": "Butterfly Network, Inc.",
+    "label": "liabilities",
+    "fiscal_year_end": "2020-12-31",
+    "value": 17293684.0,
+    "accession": "0001104659-21-043278",
+    "filed": "2021-03-29",
+    "closing_public": "2021-02-16T21:10:10Z"
+   },
+   {
+    "cik": 1804176,
+    "company": "Butterfly Network, Inc.",
+    "label": "net_income",
+    "fiscal_year_end": "2020-12-31",
+    "value": -3454848.0,
+    "accession": "0001104659-21-043278",
+    "filed": "2021-03-29",
+    "closing_public": "2021-02-16T21:10:10Z"
+   },
+   {
+    "cik": 1804176,
+    "company": "Butterfly Network, Inc.",
+    "label": "ocf",
+    "fiscal_year_end": "2020-12-31",
+    "value": -1166549.0,
+    "accession": "0001104659-21-043278",
+    "filed": "2021-03-29",
+    "closing_public": "2021-02-16T21:10:10Z"
+   },
+   {
+    "cik": 1820875,
+    "company": "CXApp Inc.",
+    "label": "assets",
+    "fiscal_year_end": "2022-12-31",
+    "value": 4151829.0,
+    "accession": "0001410578-23-000307",
+    "filed": "2023-03-21",
+    "closing_public": "2023-03-20T21:30:44Z"
+   },
+   {
+    "cik": 1820875,
+    "company": "CXApp Inc.",
+    "label": "equity",
+    "fiscal_year_end": "2022-12-31",
+    "value": -3715384.0,
+    "accession": "0001410578-23-000307",
+    "filed": "2023-03-21",
+    "closing_public": "2023-03-20T21:30:44Z"
+   },
+   {
+    "cik": 1820875,
+    "company": "CXApp Inc.",
+    "label": "equity_total",
+    "fiscal_year_end": "2022-12-31",
+    "value": -3715384.0,
+    "accession": "0001410578-23-000307",
+    "filed": "2023-03-21",
+    "closing_public": "2023-03-20T21:30:44Z"
+   },
+   {
+    "cik": 1820875,
+    "company": "CXApp Inc.",
+    "label": "liabilities",
+    "fiscal_year_end": "2022-12-31",
+    "value": 3952948.0,
+    "accession": "0001410578-23-000307",
+    "filed": "2023-03-21",
+    "closing_public": "2023-03-20T21:30:44Z"
+   },
+   {
+    "cik": 1820875,
+    "company": "CXApp Inc.",
+    "label": "net_income",
+    "fiscal_year_end": "2022-12-31",
+    "value": 17634910.0,
+    "accession": "0001410578-23-000307",
+    "filed": "2023-03-21",
+    "closing_public": "2023-03-20T21:30:44Z"
+   },
+   {
+    "cik": 1820875,
+    "company": "CXApp Inc.",
+    "label": "ocf",
+    "fiscal_year_end": "2022-12-31",
+    "value": -761098.0,
+    "accession": "0001410578-23-000307",
+    "filed": "2023-03-21",
+    "closing_public": "2023-03-20T21:30:44Z"
+   },
+   {
+    "cik": 1844452,
+    "company": "INTUITIVE MACHINES, INC.",
+    "label": "assets",
+    "fiscal_year_end": "2022-12-31",
+    "value": 334940408.0,
+    "accession": "0001213900-23-024857",
+    "filed": "2023-03-31",
+    "closing_public": "2023-02-14T21:01:36Z"
+   },
+   {
+    "cik": 1844452,
+    "company": "INTUITIVE MACHINES, INC.",
+    "label": "equity",
+    "fiscal_year_end": "2022-12-31",
+    "value": 9787413.0,
+    "accession": "0001213900-23-024857",
+    "filed": "2023-03-31",
+    "closing_public": "2023-02-14T21:01:36Z"
+   },
+   {
+    "cik": 1844452,
+    "company": "INTUITIVE MACHINES, INC.",
+    "label": "equity_total",
+    "fiscal_year_end": "2022-12-31",
+    "value": 9787413.0,
+    "accession": "0001213900-23-024857",
+    "filed": "2023-03-31",
+    "closing_public": "2023-02-14T21:01:36Z"
+   },
+   {
+    "cik": 1844452,
+    "company": "INTUITIVE MACHINES, INC.",
+    "label": "liabilities",
+    "fiscal_year_end": "2022-12-31",
+    "value": 4433297.0,
+    "accession": "0001213900-23-024857",
+    "filed": "2023-03-31",
+    "closing_public": "2023-02-14T21:01:36Z"
+   },
+   {
+    "cik": 1844452,
+    "company": "INTUITIVE MACHINES, INC.",
+    "label": "net_income",
+    "fiscal_year_end": "2022-12-31",
+    "value": -190408.0,
+    "accession": "0001213900-23-024857",
+    "filed": "2023-03-31",
+    "closing_public": "2023-02-14T21:01:36Z"
+   },
+   {
+    "cik": 1844452,
+    "company": "INTUITIVE MACHINES, INC.",
+    "label": "ocf",
+    "fiscal_year_end": "2022-12-31",
+    "value": -969678.0,
+    "accession": "0001213900-23-024857",
+    "filed": "2023-03-31",
+    "closing_public": "2023-02-14T21:01:36Z"
+   },
+   {
+    "cik": 1849635,
+    "company": "Trump Media & Technology Group Corp.",
+    "label": "assets",
+    "fiscal_year_end": "2023-12-31",
+    "value": 311018094.0,
+    "accession": "0001140361-24-017011",
+    "filed": "2024-04-01",
+    "closing_public": "2024-03-30T01:12:48Z"
+   },
+   {
+    "cik": 1849635,
+    "company": "Trump Media & Technology Group Corp.",
+    "label": "equity",
+    "fiscal_year_end": "2023-12-31",
+    "value": -63866106.0,
+    "accession": "0001140361-24-017011",
+    "filed": "2024-04-01",
+    "closing_public": "2024-03-30T01:12:48Z"
+   },
+   {
+    "cik": 1849635,
+    "company": "Trump Media & Technology Group Corp.",
+    "label": "equity_total",
+    "fiscal_year_end": "2023-12-31",
+    "value": -63866106.0,
+    "accession": "0001140361-24-017011",
+    "filed": "2024-04-01",
+    "closing_public": "2024-03-30T01:12:48Z"
+   },
+   {
+    "cik": 1849635,
+    "company": "Trump Media & Technology Group Corp.",
+    "label": "liabilities",
+    "fiscal_year_end": "2023-12-31",
+    "value": 66239195.0,
+    "accession": "0001140361-24-017011",
+    "filed": "2024-04-01",
+    "closing_public": "2024-03-30T01:12:48Z"
+   },
+   {
+    "cik": 1849635,
+    "company": "Trump Media & Technology Group Corp.",
+    "label": "net_income",
+    "fiscal_year_end": "2023-12-31",
+    "value": -21890641.0,
+    "accession": "0001140361-24-017011",
+    "filed": "2024-04-01",
+    "closing_public": "2024-03-30T01:12:48Z"
+   },
+   {
+    "cik": 1849635,
+    "company": "Trump Media & Technology Group Corp.",
+    "label": "ocf",
+    "fiscal_year_end": "2023-12-31",
+    "value": -5135588.0,
+    "accession": "0001140361-24-017011",
+    "filed": "2024-04-01",
+    "closing_public": "2024-03-30T01:12:48Z"
+   },
+   {
+    "cik": 1970622,
+    "company": "USA Rare Earth, Inc.",
+    "label": "assets",
+    "fiscal_year_end": "2024-12-31",
+    "value": 24135931.0,
+    "accession": "0001213900-25-026445",
+    "filed": "2025-03-31",
+    "closing_public": "2025-03-19T21:30:30Z"
+   },
+   {
+    "cik": 1970622,
+    "company": "USA Rare Earth, Inc.",
+    "label": "equity",
+    "fiscal_year_end": "2024-12-31",
+    "value": -17031223.0,
+    "accession": "0001213900-25-026445",
+    "filed": "2025-03-31",
+    "closing_public": "2025-03-19T21:30:30Z"
+   },
+   {
+    "cik": 1970622,
+    "company": "USA Rare Earth, Inc.",
+    "label": "equity_total",
+    "fiscal_year_end": "2024-12-31",
+    "value": -17031223.0,
+    "accession": "0001213900-25-026445",
+    "filed": "2025-03-31",
+    "closing_public": "2025-03-19T21:30:30Z"
+   },
+   {
+    "cik": 1970622,
+    "company": "USA Rare Earth, Inc.",
+    "label": "liabilities",
+    "fiscal_year_end": "2024-12-31",
+    "value": 17091719.0,
+    "accession": "0001213900-25-026445",
+    "filed": "2025-03-31",
+    "closing_public": "2025-03-19T21:30:30Z"
+   },
+   {
+    "cik": 1970622,
+    "company": "USA Rare Earth, Inc.",
+    "label": "net_income",
+    "fiscal_year_end": "2024-12-31",
+    "value": 7899035.0,
+    "accession": "0001213900-25-026445",
+    "filed": "2025-03-31",
+    "closing_public": "2025-03-19T21:30:30Z"
+   },
+   {
+    "cik": 1970622,
+    "company": "USA Rare Earth, Inc.",
+    "label": "ocf",
+    "fiscal_year_end": "2024-12-31",
+    "value": -1398564.0,
+    "accession": "0001213900-25-026445",
+    "filed": "2025-03-31",
+    "closing_public": "2025-03-19T21:30:30Z"
+   }
+  ],
+  "not_changed": "tools/fb631 (pinned by FB631-PROTOCOL-1 and FB64-PROTOCOL-1), data/fb631, data/fb64: untouched"
+ },
+ "evidence": {
+  "verification": {
+   "cases": 18,
+   "cases_pass": 18,
+   "checks": 1268,
+   "checks_pass": 1268,
+   "reality_store_checks_pass": true
+  },
+  "reproduction": {
+   "frozen_file": "state/fb40_factors.json",
+   "frozen_sha256": "73594ab25eb9c6e4cac90fbaaa47d2f44b2bfe669a89ff83ce853b01de933f1a",
+   "frozen_generated": "2026-12-05",
+   "cached_sec_generated": "2026-12-05",
+   "factor_data_build_equals_frozen": true,
+   "fb691_v1_equals_factor_data_build": true,
+   "tracks_compared": [
+    "F1 quality + value + free cash flow",
+    "F2 growth + profitability + resilience",
+    "F3 low volatility",
+    "EW universe (all 1,000)",
+    "SPY"
+   ]
+  }
+ }
+}

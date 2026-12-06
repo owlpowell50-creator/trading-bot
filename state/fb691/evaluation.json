@@ -1,0 +1,313 @@
+{
+ "generated": "2026-12-06T21:42:08Z",
+ "protocol": "FB40-PROTOCOL-A1 statistics; FB69.1 data repair",
+ "frozen_reproduced": {
+  "ok": true,
+  "mismatches": [],
+  "rows_compared": 9
+ },
+ "frozen": {
+  "F1 quality + value + free cash flow": {
+   "sharpe": 0.5387,
+   "cagr": 0.1198,
+   "vol": 0.204,
+   "maxdd": -0.3282,
+   "deflated_sharpe": 0.307,
+   "excess_vs_bench_pa": -0.0128,
+   "p_vs_bench": 0.6532,
+   "worst_year": -0.135,
+   "positive_years": 8,
+   "eligible": false
+  },
+  "F2 growth + profitability + resilience": {
+   "sharpe": 0.626,
+   "cagr": 0.1364,
+   "vol": 0.1968,
+   "maxdd": -0.3302,
+   "deflated_sharpe": 0.407,
+   "excess_vs_bench_pa": 0.0004,
+   "p_vs_bench": 0.4938,
+   "worst_year": -0.2605,
+   "positive_years": 8,
+   "eligible": false
+  },
+  "F3 low volatility": {
+   "sharpe": 0.5167,
+   "cagr": 0.0907,
+   "vol": 0.1399,
+   "maxdd": -0.2222,
+   "deflated_sharpe": 0.282,
+   "excess_vs_bench_pa": -0.0497,
+   "p_vs_bench": 0.9632,
+   "worst_year": -0.0786,
+   "positive_years": 8,
+   "eligible": false
+  }
+ },
+ "variants": {
+  "v2 (primary: identity repair + point-in-time operating status)": {
+   "F1 quality + value + free cash flow": {
+    "sharpe": 0.5257,
+    "cagr": 0.1169,
+    "vol": 0.2041,
+    "maxdd": -0.3299,
+    "deflated_sharpe": 0.293,
+    "excess_vs_bench_pa": -0.0154,
+    "p_vs_bench": 0.6815,
+    "worst_year": -0.1392,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F2 growth + profitability + resilience": {
+    "sharpe": 0.6153,
+    "cagr": 0.1346,
+    "vol": 0.1978,
+    "maxdd": -0.3313,
+    "deflated_sharpe": 0.395,
+    "excess_vs_bench_pa": -0.0011,
+    "p_vs_bench": 0.5162,
+    "worst_year": -0.2624,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F3 low volatility": {
+    "sharpe": 0.5176,
+    "cagr": 0.0907,
+    "vol": 0.1395,
+    "maxdd": -0.2222,
+    "deflated_sharpe": 0.283,
+    "excess_vs_bench_pa": -0.0497,
+    "p_vs_bench": 0.9633,
+    "worst_year": -0.0753,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "EW universe (all 1,000)": {
+    "sharpe": 0.5153,
+    "cagr": 0.109,
+    "vol": 0.1888,
+    "maxdd": -0.2826,
+    "deflated_sharpe": 0.282,
+    "excess_vs_bench_pa": -0.0255,
+    "p_vs_bench": 0.8605,
+    "worst_year": -0.2035,
+    "positive_years": 8,
+    "eligible": null
+   },
+   "SPY (Alpaca, dividends reinvested)": {
+    "sharpe": 0.7953,
+    "cagr": 0.1441,
+    "vol": 0.1544,
+    "maxdd": -0.2393,
+    "deflated_sharpe": 0.611,
+    "excess_vs_bench_pa": -0.0001,
+    "p_vs_bench": 0.5221,
+    "worst_year": -0.1818,
+    "positive_years": 8,
+    "eligible": null
+   }
+  },
+  "v2-spac (identity repair only)": {
+   "F1 quality + value + free cash flow": {
+    "sharpe": 0.5381,
+    "cagr": 0.1197,
+    "vol": 0.2039,
+    "maxdd": -0.3282,
+    "deflated_sharpe": 0.307,
+    "excess_vs_bench_pa": -0.013,
+    "p_vs_bench": 0.6553,
+    "worst_year": -0.1352,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F2 growth + profitability + resilience": {
+    "sharpe": 0.6259,
+    "cagr": 0.1363,
+    "vol": 0.1966,
+    "maxdd": -0.3288,
+    "deflated_sharpe": 0.407,
+    "excess_vs_bench_pa": 0.0003,
+    "p_vs_bench": 0.4958,
+    "worst_year": -0.2591,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F3 low volatility": {
+    "sharpe": 0.5209,
+    "cagr": 0.0914,
+    "vol": 0.1399,
+    "maxdd": -0.2222,
+    "deflated_sharpe": 0.286,
+    "excess_vs_bench_pa": -0.049,
+    "p_vs_bench": 0.9614,
+    "worst_year": -0.0764,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "EW universe (all 1,000)": {
+    "sharpe": 0.5133,
+    "cagr": 0.1089,
+    "vol": 0.1895,
+    "maxdd": -0.2825,
+    "deflated_sharpe": 0.28,
+    "excess_vs_bench_pa": -0.0255,
+    "p_vs_bench": 0.8602,
+    "worst_year": -0.2062,
+    "positive_years": 8,
+    "eligible": null
+   },
+   "SPY (Alpaca, dividends reinvested)": {
+    "sharpe": 0.7953,
+    "cagr": 0.1441,
+    "vol": 0.1544,
+    "maxdd": -0.2393,
+    "deflated_sharpe": 0.611,
+    "excess_vs_bench_pa": -0.0001,
+    "p_vs_bench": 0.5221,
+    "worst_year": -0.1818,
+    "positive_years": 8,
+    "eligible": null
+   }
+  },
+  "v2.1 (v2 + stale concepts + share counts)": {
+   "F1 quality + value + free cash flow": {
+    "sharpe": 0.525,
+    "cagr": 0.1168,
+    "vol": 0.2041,
+    "maxdd": -0.3298,
+    "deflated_sharpe": 0.293,
+    "excess_vs_bench_pa": -0.0156,
+    "p_vs_bench": 0.6828,
+    "worst_year": -0.1399,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F2 growth + profitability + resilience": {
+    "sharpe": 0.6137,
+    "cagr": 0.1341,
+    "vol": 0.1977,
+    "maxdd": -0.3311,
+    "deflated_sharpe": 0.393,
+    "excess_vs_bench_pa": -0.0014,
+    "p_vs_bench": 0.5223,
+    "worst_year": -0.2623,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F3 low volatility": {
+    "sharpe": 0.5176,
+    "cagr": 0.0907,
+    "vol": 0.1395,
+    "maxdd": -0.2222,
+    "deflated_sharpe": 0.283,
+    "excess_vs_bench_pa": -0.0497,
+    "p_vs_bench": 0.9633,
+    "worst_year": -0.0753,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "EW universe (all 1,000)": {
+    "sharpe": 0.5153,
+    "cagr": 0.109,
+    "vol": 0.1888,
+    "maxdd": -0.2826,
+    "deflated_sharpe": 0.282,
+    "excess_vs_bench_pa": -0.0255,
+    "p_vs_bench": 0.8605,
+    "worst_year": -0.2035,
+    "positive_years": 8,
+    "eligible": null
+   },
+   "SPY (Alpaca, dividends reinvested)": {
+    "sharpe": 0.7953,
+    "cagr": 0.1441,
+    "vol": 0.1544,
+    "maxdd": -0.2393,
+    "deflated_sharpe": 0.611,
+    "excess_vs_bench_pa": -0.0001,
+    "p_vs_bench": 0.5221,
+    "worst_year": -0.1818,
+    "positive_years": 8,
+    "eligible": null
+   }
+  },
+  "v1f (frozen rules, same fresh SEC data)": {
+   "F1 quality + value + free cash flow": {
+    "sharpe": 0.5387,
+    "cagr": 0.1198,
+    "vol": 0.204,
+    "maxdd": -0.3282,
+    "deflated_sharpe": 0.307,
+    "excess_vs_bench_pa": -0.0128,
+    "p_vs_bench": 0.6532,
+    "worst_year": -0.135,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F2 growth + profitability + resilience": {
+    "sharpe": 0.626,
+    "cagr": 0.1364,
+    "vol": 0.1968,
+    "maxdd": -0.3302,
+    "deflated_sharpe": 0.407,
+    "excess_vs_bench_pa": 0.0004,
+    "p_vs_bench": 0.4938,
+    "worst_year": -0.2605,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "F3 low volatility": {
+    "sharpe": 0.5167,
+    "cagr": 0.0907,
+    "vol": 0.1399,
+    "maxdd": -0.2222,
+    "deflated_sharpe": 0.282,
+    "excess_vs_bench_pa": -0.0497,
+    "p_vs_bench": 0.9632,
+    "worst_year": -0.0786,
+    "positive_years": 8,
+    "eligible": false
+   },
+   "EW universe (all 1,000)": {
+    "sharpe": 0.5093,
+    "cagr": 0.1081,
+    "vol": 0.1896,
+    "maxdd": -0.2822,
+    "deflated_sharpe": 0.276,
+    "excess_vs_bench_pa": -0.0262,
+    "p_vs_bench": 0.866,
+    "worst_year": -0.2075,
+    "positive_years": 8,
+    "eligible": null
+   },
+   "SPY (Alpaca, dividends reinvested)": {
+    "sharpe": 0.7953,
+    "cagr": 0.1441,
+    "vol": 0.1544,
+    "maxdd": -0.2393,
+    "deflated_sharpe": 0.611,
+    "excess_vs_bench_pa": -0.0001,
+    "p_vs_bench": 0.5221,
+    "worst_year": -0.1818,
+    "positive_years": 8,
+    "eligible": null
+   }
+  }
+ },
+ "n_trials": 40,
+ "benchmark": {
+  "months": 119,
+  "cagr": 0.1441,
+  "vol": 0.1547,
+  "sharpe": 0.7943,
+  "maxdd": -0.2396,
+  "win_months": 0.6807,
+  "cash_cagr": 0.0246
+ },
+ "window": [
+  "2017-01",
+  "2026-11"
+ ],
+ "holdout_looks": 3,
+ "recommendable": []
+}

@@ -21,10 +21,12 @@ The rule that replaced it has two parts. First, a value is known from its EDGAR 
 
 ## Why it matters
 
-Point-in-time research needs both rules: a value counts only from its first filing, and only if it describes the same business. Without the second rule, every SPAC-era listing (hundreds of stocks from 2020-2022) carries invented growth and margin histories into fundamental scores and factor backtests. The FB40 factor data uses the same first-filed rule, so it is exposed too; the list of affected filers and years was handed to its owner (bot 1) on 5 Dec 2026.
+Point-in-time research needs both rules: a value counts only from its first filing, and only if it describes the same business. Without the second rule, every SPAC-era listing (hundreds of stocks from 2020-2022) carries invented growth and margin histories into fundamental scores and factor backtests. The FB40 factor data used the same first-filed rule. Financial Brain 69.1 (6 Dec 2026) measured what FB40 actually read: of 404 former shells among its 3,819 listed filers, 37 had their shell values or their shell trading read between 2017 and 2026; NuScale was not among them, because it entered FB40's universe only in May 2024, after its own reports. The repaired FB40 is built beside the frozen one and dates each report's presenter by its period end, not by its filing date ([[A report describes the company on its period end, not on its filing date]]).
 
 ## Related
 
 - [[A backtest must use the numbers as first filed]]
+- [[A shell's trading under its successor's ticker is not the successor's history]]
+- [[00 - Financial Brain 69.1 Data Integrity Repair]]
 - [[00 - Financial Brain 40.0 Strategy Optimization]]
 - [[A small sample cannot tell skill from luck]]
