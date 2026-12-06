@@ -1,0 +1,6178 @@
+{
+ "generated": "2026-12-06T15:26:26Z",
+ "source": "data.sec.gov per-filer APIs",
+ "sample_rule": "NuScale + random.Random(691).sample(supported defects sorted by CIK, 11); controls: random.Random(691).sample(audit controls sorted by CIK, 6)",
+ "former_shells": [
+  1822966,
+  1719406,
+  1758766,
+  1759631,
+  1777393,
+  1801170,
+  1801368,
+  1801661,
+  1803914,
+  1809104,
+  1820302,
+  1849635
+ ],
+ "controls": [
+  98222,
+  103730,
+  1127537,
+  1360565,
+  1634432,
+  1728117
+ ],
+ "cases": [
+  {
+   "cik": 1822966,
+   "company": "NUSCALE POWER CORPORATION",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2022-04-29",
+     "actual": "2022-04-29",
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read net_income 2023-12-31",
+     "expected": [
+      -58362000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      -58362000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read revenue 2023-12-31",
+     "expected": [
+      22810000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      22810000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read cogs 2023-12-31",
+     "expected": [
+      18961000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      18961000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read gross_profit 2023-12-31",
+     "expected": [
+      3849000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      3849000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read assets 2023-12-31",
+     "expected": [
+      224858000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      224858000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read equity 2023-12-31",
+     "expected": [
+      93457000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      93457000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read equity_total 2023-12-31",
+     "expected": [
+      129338000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      129338000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read liabilities 2023-12-31",
+     "expected": [
+      95520000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      95520000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read ocf 2023-12-31",
+     "expected": [
+      -183254000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      -183254000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-05 v1 read capex 2023-12-31",
+     "expected": [
+      1725000.0,
+      "2024-03-15"
+     ],
+     "actual": [
+      1725000.0,
+      "2024-03-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read net_income 2024-12-31",
+     "expected": [
+      -136623000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      -136623000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read revenue 2024-12-31",
+     "expected": [
+      37045000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      37045000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read cogs 2024-12-31",
+     "expected": [
+      4937000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      4937000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read gross_profit 2024-12-31",
+     "expected": [
+      32108000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      32108000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read assets 2024-12-31",
+     "expected": [
+      544673000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      544673000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read equity 2024-12-31",
+     "expected": [
+      618695000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      618695000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read equity_total 2024-12-31",
+     "expected": [
+      453120000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      453120000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read liabilities 2024-12-31",
+     "expected": [
+      91553000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      91553000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read ocf 2024-12-31",
+     "expected": [
+      -108666000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      -108666000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-08 v1 read capex 2024-12-31",
+     "expected": [
+      44000.0,
+      "2025-03-03"
+     ],
+     "actual": [
+      44000.0,
+      "2025-03-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read net_income 2025-12-31",
+     "expected": [
+      -355794000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      -355794000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read revenue 2025-12-31",
+     "expected": [
+      31479000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      31479000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read cogs 2025-12-31",
+     "expected": [
+      20048000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      20048000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read gross_profit 2025-12-31",
+     "expected": [
+      11431000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      11431000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read assets 2025-12-31",
+     "expected": [
+      1412512000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      1412512000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read equity 2025-12-31",
+     "expected": [
+      1168841000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      1168841000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read equity_total 2025-12-31",
+     "expected": [
+      1113551000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      1113551000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read liabilities 2025-12-31",
+     "expected": [
+      298961000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      298961000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read ocf 2025-12-31",
+     "expected": [
+      -459610000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      -459610000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read capex 2025-12-31",
+     "expected": [
+      508000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      508000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1719406,
+   "company": "NRX Pharmaceuticals, Inc.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-05-24",
+     "actual": "2021-05-24",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2020-12-31",
+     "expected": [
+      6050405.0,
+      "0001654954-21-003783"
+     ],
+     "actual": [
+      6050405.0,
+      "0001654954-21-003783"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001654954-21-003783 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2020-12-31",
+     "expected": [
+      2768859.0,
+      "0001654954-21-003783"
+     ],
+     "actual": [
+      2768859.0,
+      "0001654954-21-003783"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001654954-21-003783 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2020-12-31",
+     "expected": [
+      2768859.0,
+      "0001654954-21-003783"
+     ],
+     "actual": [
+      2768859.0,
+      "0001654954-21-003783"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001654954-21-003783 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2020-12-31",
+     "expected": [
+      3281546.0,
+      "0001654954-21-003783"
+     ],
+     "actual": [
+      3281546.0,
+      "0001654954-21-003783"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001654954-21-003783 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2020-12-31",
+     "expected": [
+      -434412.0,
+      "0001654954-21-003783"
+     ],
+     "actual": [
+      -434412.0,
+      "0001654954-21-003783"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001654954-21-003783 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2020-12-31",
+     "expected": [
+      -598617.0,
+      "0001654954-21-003783"
+     ],
+     "actual": [
+      -598617.0,
+      "0001654954-21-003783"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001654954-21-003783 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      2941000.0,
+      "0001558370-22-004899"
+     ],
+     "actual": [
+      2941000.0,
+      "0001558370-22-004899"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -43771000.0,
+      "0001558370-22-004899"
+     ],
+     "actual": [
+      -43771000.0,
+      "0001558370-22-004899"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -43771000.0,
+      "0001558370-22-004899"
+     ],
+     "actual": [
+      -43771000.0,
+      "0001558370-22-004899"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      46712000.0,
+      "0001558370-22-004899"
+     ],
+     "actual": [
+      46712000.0,
+      "0001558370-22-004899"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -51777000.0,
+      "0001558370-22-004899"
+     ],
+     "actual": [
+      -51777000.0,
+      "0001558370-22-004899"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -2265000.0,
+      "0001558370-22-004899"
+     ],
+     "actual": [
+      -2265000.0,
+      "0001558370-22-004899"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read net_income 2020-12-31",
+     "expected": [
+      -434412.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      -434412.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read assets 2020-12-31",
+     "expected": [
+      6050405.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      6050405.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read equity 2020-12-31",
+     "expected": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read equity_total 2020-12-31",
+     "expected": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read liabilities 2020-12-31",
+     "expected": [
+      3281546.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      3281546.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read ocf 2020-12-31",
+     "expected": [
+      -598617.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      -598617.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read net_income 2020-12-31",
+     "expected": [
+      -434412.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      -434412.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read assets 2020-12-31",
+     "expected": [
+      6050405.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      6050405.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read equity 2020-12-31",
+     "expected": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read equity_total 2020-12-31",
+     "expected": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read liabilities 2020-12-31",
+     "expected": [
+      3281546.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      3281546.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read ocf 2020-12-31",
+     "expected": [
+      -598617.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      -598617.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-09 v1 read net_income 2020-12-31",
+     "expected": [
+      -434412.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      -434412.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-09 v1 read assets 2020-12-31",
+     "expected": [
+      6050405.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      6050405.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-09 v1 read equity 2020-12-31",
+     "expected": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-09 v1 read equity_total 2020-12-31",
+     "expected": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      2768859.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-09 v1 read liabilities 2020-12-31",
+     "expected": [
+      3281546.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      3281546.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-09 v1 read ocf 2020-12-31",
+     "expected": [
+      -598617.0,
+      "2021-04-01"
+     ],
+     "actual": [
+      -598617.0,
+      "2021-04-01"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1758766,
+   "company": "STEM, INC.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-04-28",
+     "actual": "2021-04-28",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2020-12-31",
+     "expected": [
+      385286084.0,
+      "0001104659-21-031725"
+     ],
+     "actual": [
+      385286084.0,
+      "0001104659-21-031725"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-031725 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2020-12-31",
+     "expected": [
+      5000003.0,
+      "0001104659-21-031725"
+     ],
+     "actual": [
+      5000003.0,
+      "0001104659-21-031725"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-031725 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2020-12-31",
+     "expected": [
+      5000003.0,
+      "0001104659-21-031725"
+     ],
+     "actual": [
+      5000003.0,
+      "0001104659-21-031725"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-031725 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2020-12-31",
+     "expected": [
+      16438821.0,
+      "0001104659-21-031725"
+     ],
+     "actual": [
+      16438821.0,
+      "0001104659-21-031725"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-031725 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2020-12-31",
+     "expected": [
+      -3363468.0,
+      "0001104659-21-031725"
+     ],
+     "actual": [
+      -3363468.0,
+      "0001104659-21-031725"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-031725 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2020-12-31",
+     "expected": [
+      -1838477.0,
+      "0001104659-21-031725"
+     ],
+     "actual": [
+      -1838477.0,
+      "0001104659-21-031725"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-031725 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      205850000.0,
+      "0001758766-22-000032"
+     ],
+     "actual": [
+      205850000.0,
+      "0001758766-22-000032"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -177409000.0,
+      "0001758766-22-000032"
+     ],
+     "actual": [
+      -177409000.0,
+      "0001758766-22-000032"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -177409000.0,
+      "0001758766-22-000032"
+     ],
+     "actual": [
+      -177409000.0,
+      "0001758766-22-000032"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      383259000.0,
+      "0001758766-22-000032"
+     ],
+     "actual": [
+      383259000.0,
+      "0001758766-22-000032"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -156124000.0,
+      "0001758766-22-000032"
+     ],
+     "actual": [
+      -156124000.0,
+      "0001758766-22-000032"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -33671000.0,
+      "0001758766-22-000032"
+     ],
+     "actual": [
+      -33671000.0,
+      "0001758766-22-000032"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-02 v1 read net_income 2020-12-31",
+     "expected": [
+      -3363468.0,
+      "2021-03-04"
+     ],
+     "actual": [
+      -3363468.0,
+      "2021-03-04"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-02 v1 read assets 2020-12-31",
+     "expected": [
+      385286084.0,
+      "2021-03-04"
+     ],
+     "actual": [
+      385286084.0,
+      "2021-03-04"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-02 v1 read equity 2020-12-31",
+     "expected": [
+      5000003.0,
+      "2021-03-04"
+     ],
+     "actual": [
+      5000003.0,
+      "2021-03-04"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-02 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000003.0,
+      "2021-03-04"
+     ],
+     "actual": [
+      5000003.0,
+      "2021-03-04"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-02 v1 read liabilities 2020-12-31",
+     "expected": [
+      16438821.0,
+      "2021-03-04"
+     ],
+     "actual": [
+      16438821.0,
+      "2021-03-04"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-02 v1 read ocf 2020-12-31",
+     "expected": [
+      -1838477.0,
+      "2021-03-04"
+     ],
+     "actual": [
+      -1838477.0,
+      "2021-03-04"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read net_income 2022-12-31",
+     "expected": [
+      -124054000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      -124054000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read revenue 2022-12-31",
+     "expected": [
+      362980000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      362980000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read cogs 2022-12-31",
+     "expected": [
+      329888000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      329888000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read gross_profit 2022-12-31",
+     "expected": [
+      33092000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      33092000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read assets 2022-12-31",
+     "expected": [
+      1421893000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      1421893000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read equity 2022-12-31",
+     "expected": [
+      551626000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      551626000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read equity_total 2022-12-31",
+     "expected": [
+      552167000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      552167000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read liabilities 2022-12-31",
+     "expected": [
+      869726000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      869726000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-07 v1 read ocf 2022-12-31",
+     "expected": [
+      -106030000.0,
+      "2023-02-17"
+     ],
+     "actual": [
+      -106030000.0,
+      "2023-02-17"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1759631,
+   "company": "HYLIION HOLDINGS CORP.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2020-10-01",
+     "actual": "2020-10-01",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2019-12-31",
+     "expected": [
+      237148974.0,
+      "0001213900-20-007159"
+     ],
+     "actual": [
+      237148974.0,
+      "0001213900-20-007159"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-20-007159 (report period 2019-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2019-12-31",
+     "expected": [
+      5000008.0,
+      "0001213900-20-007159"
+     ],
+     "actual": [
+      5000008.0,
+      "0001213900-20-007159"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-20-007159 (report period 2019-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2019-12-31",
+     "expected": [
+      5000008.0,
+      "0001213900-20-007159"
+     ],
+     "actual": [
+      5000008.0,
+      "0001213900-20-007159"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-20-007159 (report period 2019-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2019-12-31",
+     "expected": [
+      8486205.0,
+      "0001213900-20-007159"
+     ],
+     "actual": [
+      8486205.0,
+      "0001213900-20-007159"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-20-007159 (report period 2019-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2019-12-31",
+     "expected": [
+      2324388.0,
+      "0001213900-20-007159"
+     ],
+     "actual": [
+      2324388.0,
+      "0001213900-20-007159"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-20-007159 (report period 2019-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2019-12-31",
+     "expected": [
+      -1246666.0,
+      "0001213900-20-007159"
+     ],
+     "actual": [
+      -1246666.0,
+      "0001213900-20-007159"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-20-007159 (report period 2019-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2019-12-31 (registrant's first presentation)",
+     "expected": [
+      14096000.0,
+      "0001213900-21-011788"
+     ],
+     "actual": [
+      14096000.0,
+      "0001213900-21-011788"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2019-12-31 (registrant's first presentation)",
+     "expected": [
+      -18069000.0,
+      "0001213900-21-011788"
+     ],
+     "actual": [
+      -18069000.0,
+      "0001213900-21-011788"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2019-12-31 (registrant's first presentation)",
+     "expected": [
+      -18069000.0,
+      "0001213900-21-011788"
+     ],
+     "actual": [
+      -18069000.0,
+      "0001213900-21-011788"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2019-12-31 (registrant's first presentation)",
+     "expected": [
+      32165000.0,
+      "0001213900-21-011788"
+     ],
+     "actual": [
+      32165000.0,
+      "0001213900-21-011788"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2019-12-31 (registrant's first presentation)",
+     "expected": [
+      -14113000.0,
+      "0001213900-21-011788"
+     ],
+     "actual": [
+      -14113000.0,
+      "0001213900-21-011788"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2019-12-31 (registrant's first presentation)",
+     "expected": [
+      -11072000.0,
+      "0001213900-21-011788"
+     ],
+     "actual": [
+      -11072000.0,
+      "0001213900-21-011788"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2020-06 v1 read net_income 2019-12-31",
+     "expected": [
+      2324388.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      2324388.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2020-06 v1 read assets 2019-12-31",
+     "expected": [
+      237148974.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      237148974.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2020-06 v1 read equity 2019-12-31",
+     "expected": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2020-06 v1 read equity_total 2019-12-31",
+     "expected": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2020-06 v1 read liabilities 2019-12-31",
+     "expected": [
+      8486205.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      8486205.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2020-06 v1 read ocf 2019-12-31",
+     "expected": [
+      -1246666.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      -1246666.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-01 v1 read net_income 2019-12-31",
+     "expected": [
+      2324388.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      2324388.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-01 v1 read assets 2019-12-31",
+     "expected": [
+      237148974.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      237148974.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-01 v1 read equity 2019-12-31",
+     "expected": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-01 v1 read equity_total 2019-12-31",
+     "expected": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      5000008.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-01 v1 read liabilities 2019-12-31",
+     "expected": [
+      8486205.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      8486205.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-01 v1 read ocf 2019-12-31",
+     "expected": [
+      -1246666.0,
+      "2020-03-23"
+     ],
+     "actual": [
+      -1246666.0,
+      "2020-03-23"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read net_income 2020-12-31",
+     "expected": [
+      -39182000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      -39182000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read assets 2020-12-31",
+     "expected": [
+      650807000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      650807000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read equity 2020-12-31",
+     "expected": [
+      640168000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      640168000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read equity_total 2020-12-31",
+     "expected": [
+      640168000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      640168000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read liabilities 2020-12-31",
+     "expected": [
+      10639000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      10639000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read ocf 2020-12-31",
+     "expected": [
+      -22944000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      -22944000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-08 v1 read capex 2020-12-31",
+     "expected": [
+      311000.0,
+      "2021-02-26"
+     ],
+     "actual": [
+      311000.0,
+      "2021-02-26"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1777393,
+   "company": "ChargePoint Holdings, Inc.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-02-26",
+     "actual": "2021-02-26",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2020-12-31",
+     "expected": [
+      317341509.0,
+      "0001213900-21-008053"
+     ],
+     "actual": [
+      317341509.0,
+      "0001213900-21-008053"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-21-008053 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2020-12-31",
+     "expected": [
+      5000001.0,
+      "0001213900-21-008053"
+     ],
+     "actual": [
+      5000001.0,
+      "0001213900-21-008053"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-21-008053 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2020-12-31",
+     "expected": [
+      5000001.0,
+      "0001213900-21-008053"
+     ],
+     "actual": [
+      5000001.0,
+      "0001213900-21-008053"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-21-008053 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2020-12-31",
+     "expected": [
+      16852448.0,
+      "0001213900-21-008053"
+     ],
+     "actual": [
+      16852448.0,
+      "0001213900-21-008053"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-21-008053 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2020-12-31",
+     "expected": [
+      -4990755.0,
+      "0001213900-21-008053"
+     ],
+     "actual": [
+      -4990755.0,
+      "0001213900-21-008053"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-21-008053 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2020-12-31",
+     "expected": [
+      -2124756.0,
+      "0001213900-21-008053"
+     ],
+     "actual": [
+      -2124756.0,
+      "0001213900-21-008053"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001213900-21-008053 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-03 v1 read net_income 2020-12-31",
+     "expected": [
+      -4990755.0,
+      "2021-02-10"
+     ],
+     "actual": [
+      -4990755.0,
+      "2021-02-10"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-03 v1 read assets 2020-12-31",
+     "expected": [
+      317341509.0,
+      "2021-02-10"
+     ],
+     "actual": [
+      317341509.0,
+      "2021-02-10"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-03 v1 read equity 2020-12-31",
+     "expected": [
+      5000001.0,
+      "2021-02-10"
+     ],
+     "actual": [
+      5000001.0,
+      "2021-02-10"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-03 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000001.0,
+      "2021-02-10"
+     ],
+     "actual": [
+      5000001.0,
+      "2021-02-10"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-03 v1 read liabilities 2020-12-31",
+     "expected": [
+      16852448.0,
+      "2021-02-10"
+     ],
+     "actual": [
+      16852448.0,
+      "2021-02-10"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-03 v1 read ocf 2020-12-31",
+     "expected": [
+      -2124756.0,
+      "2021-02-10"
+     ],
+     "actual": [
+      -2124756.0,
+      "2021-02-10"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read net_income 2023-01-31",
+     "expected": [
+      -345108000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      -345108000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read revenue 2023-01-31",
+     "expected": [
+      468094000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      468094000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read cogs 2023-01-31",
+     "expected": [
+      382161000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      382161000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read gross_profit 2023-01-31",
+     "expected": [
+      85933000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      85933000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read assets 2023-01-31",
+     "expected": [
+      1079957000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      1079957000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read equity 2023-01-31",
+     "expected": [
+      354992000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      354992000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read equity_total 2023-01-31",
+     "expected": [
+      354992000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      354992000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read liabilities 2023-01-31",
+     "expected": [
+      724965000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      724965000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read ocf 2023-01-31",
+     "expected": [
+      -267049000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      -267049000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-08 v1 read capex 2023-01-31",
+     "expected": [
+      18563000.0,
+      "2023-04-03"
+     ],
+     "actual": [
+      18563000.0,
+      "2023-04-03"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1801170,
+   "company": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-01-07",
+     "actual": "2021-01-07",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2020-12-31",
+     "expected": [
+      856420161.0,
+      "0001193125-21-102551"
+     ],
+     "actual": [
+      856420161.0,
+      "0001193125-21-102551"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-21-102551 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2020-12-31",
+     "expected": [
+      5000007.0,
+      "0001193125-21-102551"
+     ],
+     "actual": [
+      5000007.0,
+      "0001193125-21-102551"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-21-102551 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2020-12-31",
+     "expected": [
+      5000007.0,
+      "0001193125-21-102551"
+     ],
+     "actual": [
+      5000007.0,
+      "0001193125-21-102551"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-21-102551 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2020-12-31",
+     "expected": [
+      62913978.0,
+      "0001193125-21-102551"
+     ],
+     "actual": [
+      62913978.0,
+      "0001193125-21-102551"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-21-102551 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2020-12-31",
+     "expected": [
+      -6744840.0,
+      "0001193125-21-102551"
+     ],
+     "actual": [
+      -6744840.0,
+      "0001193125-21-102551"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-21-102551 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2020-12-31",
+     "expected": [
+      -2227118.0,
+      "0001193125-21-102551"
+     ],
+     "actual": [
+      -2227118.0,
+      "0001193125-21-102551"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-21-102551 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      267252000.0,
+      "0001801170-22-000015"
+     ],
+     "actual": [
+      267252000.0,
+      "0001801170-22-000015"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -617096000.0,
+      "0001801170-22-000015"
+     ],
+     "actual": [
+      -617096000.0,
+      "0001801170-22-000015"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -613193000.0,
+      "0001801170-22-000015"
+     ],
+     "actual": [
+      -613193000.0,
+      "0001801170-22-000015"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      432698000.0,
+      "0001801170-22-000015"
+     ],
+     "actual": [
+      432698000.0,
+      "0001801170-22-000015"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -136392000.0,
+      "0001801170-22-000015"
+     ],
+     "actual": [
+      -136392000.0,
+      "0001801170-22-000015"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -118498000.0,
+      "0001801170-22-000015"
+     ],
+     "actual": [
+      -118498000.0,
+      "0001801170-22-000015"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-05 v1 read net_income 2020-12-31",
+     "expected": [
+      -6744840.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      -6744840.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-05 v1 read assets 2020-12-31",
+     "expected": [
+      856420161.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      856420161.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-05 v1 read equity 2020-12-31",
+     "expected": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-05 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-05 v1 read liabilities 2020-12-31",
+     "expected": [
+      62913978.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      62913978.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-05 v1 read ocf 2020-12-31",
+     "expected": [
+      -2227118.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      -2227118.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-10 v1 read net_income 2020-12-31",
+     "expected": [
+      -6744840.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      -6744840.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-10 v1 read assets 2020-12-31",
+     "expected": [
+      856420161.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      856420161.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-10 v1 read equity 2020-12-31",
+     "expected": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-10 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      5000007.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-10 v1 read liabilities 2020-12-31",
+     "expected": [
+      62913978.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      62913978.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-10 v1 read ocf 2020-12-31",
+     "expected": [
+      -2227118.0,
+      "2021-03-31"
+     ],
+     "actual": [
+      -2227118.0,
+      "2021-03-31"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1801368,
+   "company": "MP Materials Corp. / DE",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2020-11-17",
+     "actual": "2020-11-17",
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read net_income 2022-12-31",
+     "expected": [
+      289004000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      289004000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read revenue 2022-12-31",
+     "expected": [
+      527510000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      527510000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read assets 2022-12-31",
+     "expected": [
+      2237787000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      2237787000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read equity 2022-12-31",
+     "expected": [
+      1312634000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      1312634000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read equity_total 2022-12-31",
+     "expected": [
+      1312634000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      1312634000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read liabilities 2022-12-31",
+     "expected": [
+      925153000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      925153000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read ocf 2022-12-31",
+     "expected": [
+      343514000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      343514000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-11 v1 read capex 2022-12-31",
+     "expected": [
+      326595000.0,
+      "2023-02-28"
+     ],
+     "actual": [
+      326595000.0,
+      "2023-02-28"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read net_income 2025-12-31",
+     "expected": [
+      -85874000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      -85874000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read revenue 2025-12-31",
+     "expected": [
+      224441000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      224441000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read assets 2025-12-31",
+     "expected": [
+      3864160000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      3864160000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read equity 2025-12-31",
+     "expected": [
+      1978757000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      1978757000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read equity_total 2025-12-31",
+     "expected": [
+      1978757000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      1978757000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read liabilities 2025-12-31",
+     "expected": [
+      1471792000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      1471792000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read ocf 2025-12-31",
+     "expected": [
+      -155755000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      -155755000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read capex 2025-12-31",
+     "expected": [
+      172375000.0,
+      "2026-02-26"
+     ],
+     "actual": [
+      172375000.0,
+      "2026-02-26"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1801661,
+   "company": "FIRY INC.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2020-12-16",
+     "actual": "2020-12-16",
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read net_income 2020-12-31",
+     "expected": [
+      -122461000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      -122461000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read revenue 2020-12-31",
+     "expected": [
+      230115000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      230115000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read cogs 2020-12-31",
+     "expected": [
+      12281000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      12281000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read assets 2020-12-31",
+     "expected": [
+      282421000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      282421000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read equity 2020-12-31",
+     "expected": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read equity_total 2020-12-31",
+     "expected": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read liabilities 2020-12-31",
+     "expected": [
+      47402000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      47402000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read ocf 2020-12-31",
+     "expected": [
+      -56232000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      -56232000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-06 v1 read capex 2020-12-31",
+     "expected": [
+      3246000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      3246000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read net_income 2020-12-31",
+     "expected": [
+      -122461000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      -122461000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read revenue 2020-12-31",
+     "expected": [
+      230115000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      230115000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read cogs 2020-12-31",
+     "expected": [
+      12281000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      12281000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read assets 2020-12-31",
+     "expected": [
+      282421000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      282421000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read equity 2020-12-31",
+     "expected": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read equity_total 2020-12-31",
+     "expected": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      235019000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read liabilities 2020-12-31",
+     "expected": [
+      47402000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      47402000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read ocf 2020-12-31",
+     "expected": [
+      -56232000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      -56232000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-12 v1 read capex 2020-12-31",
+     "expected": [
+      3246000.0,
+      "2021-03-12"
+     ],
+     "actual": [
+      3246000.0,
+      "2021-03-12"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1803914,
+   "company": "Playboy, Inc.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-02-10",
+     "actual": "2021-02-10",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2020-12-31",
+     "expected": [
+      58772057.0,
+      "0001104659-21-050869"
+     ],
+     "actual": [
+      58772057.0,
+      "0001104659-21-050869"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-050869 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2020-12-31",
+     "expected": [
+      5000008.0,
+      "0001104659-21-050869"
+     ],
+     "actual": [
+      5000008.0,
+      "0001104659-21-050869"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-050869 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2020-12-31",
+     "expected": [
+      5000008.0,
+      "0001104659-21-050869"
+     ],
+     "actual": [
+      5000008.0,
+      "0001104659-21-050869"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-050869 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2020-12-31",
+     "expected": [
+      2769200.0,
+      "0001104659-21-050869"
+     ],
+     "actual": [
+      2769200.0,
+      "0001104659-21-050869"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-050869 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2020-12-31",
+     "expected": [
+      -1061802.0,
+      "0001104659-21-050869"
+     ],
+     "actual": [
+      -1061802.0,
+      "0001104659-21-050869"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-050869 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2020-12-31",
+     "expected": [
+      -371622.0,
+      "0001104659-21-050869"
+     ],
+     "actual": [
+      -371622.0,
+      "0001104659-21-050869"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001104659-21-050869 (report period 2020-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      412127000.0,
+      "0001803914-22-000011"
+     ],
+     "actual": [
+      412127000.0,
+      "0001803914-22-000011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      83019000.0,
+      "0001803914-22-000011"
+     ],
+     "actual": [
+      83019000.0,
+      "0001803914-22-000011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      83019000.0,
+      "0001803914-22-000011"
+     ],
+     "actual": [
+      83019000.0,
+      "0001803914-22-000011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      329316000.0,
+      "0001803914-22-000011"
+     ],
+     "actual": [
+      329316000.0,
+      "0001803914-22-000011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      -5271000.0,
+      "0001803914-22-000011"
+     ],
+     "actual": [
+      -5271000.0,
+      "0001803914-22-000011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2020-12-31 (registrant's first presentation)",
+     "expected": [
+      813000.0,
+      "0001803914-22-000011"
+     ],
+     "actual": [
+      813000.0,
+      "0001803914-22-000011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-04 v1 read net_income 2020-12-31",
+     "expected": [
+      -1061802.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      -1061802.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-04 v1 read assets 2020-12-31",
+     "expected": [
+      58772057.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      58772057.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-04 v1 read equity 2020-12-31",
+     "expected": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-04 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-04 v1 read liabilities 2020-12-31",
+     "expected": [
+      2769200.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      2769200.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-04 v1 read ocf 2020-12-31",
+     "expected": [
+      -371622.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      -371622.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read net_income 2020-12-31",
+     "expected": [
+      -1061802.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      -1061802.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read assets 2020-12-31",
+     "expected": [
+      58772057.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      58772057.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read equity 2020-12-31",
+     "expected": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read liabilities 2020-12-31",
+     "expected": [
+      2769200.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      2769200.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2021-07 v1 read ocf 2020-12-31",
+     "expected": [
+      -371622.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      -371622.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-01 v1 read net_income 2020-12-31",
+     "expected": [
+      -1061802.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      -1061802.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-01 v1 read assets 2020-12-31",
+     "expected": [
+      58772057.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      58772057.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-01 v1 read equity 2020-12-31",
+     "expected": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-01 v1 read equity_total 2020-12-31",
+     "expected": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      5000008.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-01 v1 read liabilities 2020-12-31",
+     "expected": [
+      2769200.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      2769200.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2022-01 v1 read ocf 2020-12-31",
+     "expected": [
+      -371622.0,
+      "2021-04-15"
+     ],
+     "actual": [
+      -371622.0,
+      "2021-04-15"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1809104,
+   "company": "Alight, Inc. / Delaware",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-07-02",
+     "actual": "2021-07-02",
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read net_income 2022-12-31",
+     "expected": [
+      -62000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      -62000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read revenue 2022-12-31",
+     "expected": [
+      3132000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      3132000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read gross_profit 2022-12-31",
+     "expected": [
+      996000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      996000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read assets 2022-12-31",
+     "expected": [
+      11235000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      11235000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read equity 2022-12-31",
+     "expected": [
+      4439000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      4439000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read equity_total 2022-12-31",
+     "expected": [
+      5089000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      5089000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read liabilities 2022-12-31",
+     "expected": [
+      6146000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      6146000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read ocf 2022-12-31",
+     "expected": [
+      286000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      286000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-02 v1 read capex 2022-12-31",
+     "expected": [
+      148000000.0,
+      "2023-03-01"
+     ],
+     "actual": [
+      148000000.0,
+      "2023-03-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read net_income 2024-12-31",
+     "expected": [
+      -157000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      -157000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read revenue 2024-12-31",
+     "expected": [
+      2332000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      2332000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read gross_profit 2024-12-31",
+     "expected": [
+      794000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      794000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read assets 2024-12-31",
+     "expected": [
+      8193000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      8193000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read equity 2024-12-31",
+     "expected": [
+      4309000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      4309000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read equity_total 2024-12-31",
+     "expected": [
+      4313000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      4313000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read liabilities 2024-12-31",
+     "expected": [
+      3880000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      3880000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read ocf 2024-12-31",
+     "expected": [
+      252000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      252000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-04 v1 read capex 2024-12-31",
+     "expected": [
+      121000000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      121000000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1820302,
+   "company": "BAKKT, INC.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2021-10-15",
+     "actual": "2021-10-15",
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read net_income 2024-12-31",
+     "expected": [
+      -46659000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      -46659000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read revenue 2024-12-31",
+     "expected": [
+      3490220000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      3490220000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read assets 2024-12-31",
+     "expected": [
+      269377000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      269377000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read equity 2024-12-31",
+     "expected": [
+      33894000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      33894000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read equity_total 2024-12-31",
+     "expected": [
+      62853000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      62853000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read liabilities 2024-12-31",
+     "expected": [
+      206524000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      206524000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read ocf 2024-12-31",
+     "expected": [
+      -21203000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      -21203000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-11 v1 read capex 2024-12-31",
+     "expected": [
+      3087000.0,
+      "2025-03-20"
+     ],
+     "actual": [
+      3087000.0,
+      "2025-03-20"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 1849635,
+   "company": "Trump Media & Technology Group Corp.",
+   "checks": [
+    {
+     "check": "closing date",
+     "expected": "2024-03-25",
+     "actual": "2024-03-25",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2021-12-31",
+     "expected": [
+      293990852.0,
+      "0001193125-22-103731"
+     ],
+     "actual": [
+      293990852.0,
+      "0001193125-22-103731"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-22-103731 (report period 2021-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2022-12-31",
+     "expected": [
+      300499990.0,
+      "0001193125-23-116102"
+     ],
+     "actual": [
+      300499990.0,
+      "0001193125-23-116102"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-23-116102 (report period 2022-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed assets 2023-12-31",
+     "expected": [
+      311018094.0,
+      "0001140361-24-017011"
+     ],
+     "actual": [
+      311018094.0,
+      "0001140361-24-017011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001140361-24-017011 (report period 2023-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2021-12-31",
+     "expected": [
+      -10005183.0,
+      "0001193125-22-103731"
+     ],
+     "actual": [
+      -10005183.0,
+      "0001193125-22-103731"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-22-103731 (report period 2021-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2022-12-31",
+     "expected": [
+      -30986538.0,
+      "0001193125-23-116102"
+     ],
+     "actual": [
+      -30986538.0,
+      "0001193125-23-116102"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-23-116102 (report period 2022-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity 2023-12-31",
+     "expected": [
+      -63866106.0,
+      "0001140361-24-017011"
+     ],
+     "actual": [
+      -63866106.0,
+      "0001140361-24-017011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001140361-24-017011 (report period 2023-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2021-12-31",
+     "expected": [
+      -10005183.0,
+      "0001193125-22-103731"
+     ],
+     "actual": [
+      -10005183.0,
+      "0001193125-22-103731"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-22-103731 (report period 2021-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2022-12-31",
+     "expected": [
+      -30986538.0,
+      "0001193125-23-116102"
+     ],
+     "actual": [
+      -30986538.0,
+      "0001193125-23-116102"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-23-116102 (report period 2022-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed equity_total 2023-12-31",
+     "expected": [
+      -63866106.0,
+      "0001140361-24-017011"
+     ],
+     "actual": [
+      -63866106.0,
+      "0001140361-24-017011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001140361-24-017011 (report period 2023-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2021-12-31",
+     "expected": [
+      10746035.0,
+      "0001193125-22-103731"
+     ],
+     "actual": [
+      10746035.0,
+      "0001193125-22-103731"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-22-103731 (report period 2021-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2022-12-31",
+     "expected": [
+      32535352.0,
+      "0001193125-23-116102"
+     ],
+     "actual": [
+      32535352.0,
+      "0001193125-23-116102"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-23-116102 (report period 2022-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed liabilities 2023-12-31",
+     "expected": [
+      66239195.0,
+      "0001140361-24-017011"
+     ],
+     "actual": [
+      66239195.0,
+      "0001140361-24-017011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001140361-24-017011 (report period 2023-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2021-12-31",
+     "expected": [
+      -1384495.0,
+      "0001193125-22-103731"
+     ],
+     "actual": [
+      -1384495.0,
+      "0001193125-22-103731"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-22-103731 (report period 2021-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2022-12-31",
+     "expected": [
+      -15221263.0,
+      "0001193125-23-116102"
+     ],
+     "actual": [
+      -15221263.0,
+      "0001193125-23-116102"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-23-116102 (report period 2022-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed net_income 2023-12-31",
+     "expected": [
+      -21890641.0,
+      "0001140361-24-017011"
+     ],
+     "actual": [
+      -21890641.0,
+      "0001140361-24-017011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001140361-24-017011 (report period 2023-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2021-12-31",
+     "expected": [
+      -1114081.0,
+      "0001193125-22-103731"
+     ],
+     "actual": [
+      -1114081.0,
+      "0001193125-22-103731"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-22-103731 (report period 2021-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2022-12-31",
+     "expected": [
+      -1378277.0,
+      "0001193125-23-116102"
+     ],
+     "actual": [
+      -1378277.0,
+      "0001193125-23-116102"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001193125-23-116102 (report period 2022-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "v1 first-filed ocf 2023-12-31",
+     "expected": [
+      -5135588.0,
+      "0001140361-24-017011"
+     ],
+     "actual": [
+      -5135588.0,
+      "0001140361-24-017011"
+     ],
+     "pass": true
+    },
+    {
+     "check": "class of 0001140361-24-017011 (report period 2023-12-31)",
+     "expected": "shell",
+     "actual": "shell",
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2021-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2022-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected assets 2023-12-31 (registrant's first presentation)",
+     "expected": [
+      3363600.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      3363600.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2021-12-31 (registrant's first presentation)",
+     "expected": [
+      -59096400.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -59096400.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2022-12-31 (registrant's first presentation)",
+     "expected": [
+      -8572700.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -8572700.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity 2023-12-31 (registrant's first presentation)",
+     "expected": [
+      -66761900.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -66761900.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2021-12-31 (registrant's first presentation)",
+     "expected": [
+      -59096400.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -59096400.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2022-12-31 (registrant's first presentation)",
+     "expected": [
+      -8572700.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -8572700.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected equity_total 2023-12-31 (registrant's first presentation)",
+     "expected": [
+      -66761900.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -66761900.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2021-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2022-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected liabilities 2023-12-31 (registrant's first presentation)",
+     "expected": [
+      70125500.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      70125500.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2021-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2022-12-31 (registrant's first presentation)",
+     "expected": [
+      50523700.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      50523700.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected net_income 2023-12-31 (registrant's first presentation)",
+     "expected": [
+      -58189200.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -58189200.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2021-12-31 (registrant's first presentation)",
+     "expected": [
+      null,
+      null
+     ],
+     "actual": [
+      null,
+      null
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2022-12-31 (registrant's first presentation)",
+     "expected": [
+      -24201500.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -24201500.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "corrected ocf 2023-12-31 (registrant's first presentation)",
+     "expected": [
+      -9733500.0,
+      "0001140361-25-004822"
+     ],
+     "actual": [
+      -9733500.0,
+      "0001140361-25-004822"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-07 v1 read net_income 2023-12-31",
+     "expected": [
+      -21890641.0,
+      "2024-04-01"
+     ],
+     "actual": [
+      -21890641.0,
+      "2024-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-07 v1 read assets 2023-12-31",
+     "expected": [
+      311018094.0,
+      "2024-04-01"
+     ],
+     "actual": [
+      311018094.0,
+      "2024-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-07 v1 read equity 2023-12-31",
+     "expected": [
+      -63866106.0,
+      "2024-04-01"
+     ],
+     "actual": [
+      -63866106.0,
+      "2024-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-07 v1 read equity_total 2023-12-31",
+     "expected": [
+      -63866106.0,
+      "2024-04-01"
+     ],
+     "actual": [
+      -63866106.0,
+      "2024-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-07 v1 read liabilities 2023-12-31",
+     "expected": [
+      66239195.0,
+      "2024-04-01"
+     ],
+     "actual": [
+      66239195.0,
+      "2024-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-07 v1 read ocf 2023-12-31",
+     "expected": [
+      -5135588.0,
+      "2024-04-01"
+     ],
+     "actual": [
+      -5135588.0,
+      "2024-04-01"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read net_income 2024-12-31",
+     "expected": [
+      -400864800.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      -400864800.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read revenue 2024-12-31",
+     "expected": [
+      3618800.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      3618800.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read cogs 2024-12-31",
+     "expected": [
+      619000.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      619000.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read assets 2024-12-31",
+     "expected": [
+      938287500.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      938287500.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read equity 2024-12-31",
+     "expected": [
+      913590100.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      913590100.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read equity_total 2024-12-31",
+     "expected": [
+      913590100.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      913590100.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read liabilities 2024-12-31",
+     "expected": [
+      24697400.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      24697400.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read ocf 2024-12-31",
+     "expected": [
+      -60982700.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      -60982700.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-02 v1 read capex 2024-12-31",
+     "expected": [
+      5033800.0,
+      "2025-02-14"
+     ],
+     "actual": [
+      5033800.0,
+      "2025-02-14"
+     ],
+     "pass": true
+    }
+   ],
+   "role": "former shell",
+   "pass": true
+  },
+  {
+   "cik": 98222,
+   "company": "TIDEWATER INC",
+   "checks": [
+    {
+     "check": "no change in shell status and no SPAC name",
+     "expected": null,
+     "actual": null,
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read net_income 2021-12-31",
+     "expected": [
+      -128969000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      -128969000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read revenue 2021-12-31",
+     "expected": [
+      371033000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      371033000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read assets 2021-12-31",
+     "expected": [
+      1095780000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      1095780000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read equity 2021-12-31",
+     "expected": [
+      701303000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      701303000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read equity_total 2021-12-31",
+     "expected": [
+      701769000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      701769000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read ocf 2021-12-31",
+     "expected": [
+      15006000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      15006000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v1 read capex 2021-12-31",
+     "expected": [
+      8951000.0,
+      "2022-03-09"
+     ],
+     "actual": [
+      8951000.0,
+      "2022-03-09"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2023-02 v2 reads the same records as v1 (control)",
+     "expected": {
+      "net_income": {
+       "end": "2021-12-31",
+       "value": -128969000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2021-12-31",
+       "value": 371033000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2021-12-31",
+       "value": 1095780000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2021-12-31",
+       "value": 701303000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2021-12-31",
+       "value": 701769000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2021-12-31",
+       "value": 15006000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2021-12-31",
+       "value": 8951000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2020-12-31",
+       "value": 397038000.0,
+       "filed": "2021-03-04",
+       "accession": "0001437749-21-005037",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2022-10-31",
+       "value": 46505642.0,
+       "filed": "2022-11-03",
+       "accession": "0001437749-22-025789",
+       "concept": "EntityCommonStockSharesOutstanding",
+       "label": "shares_dei",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "actual": {
+      "net_income": {
+       "end": "2021-12-31",
+       "value": -128969000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2021-12-31",
+       "value": 371033000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2021-12-31",
+       "value": 1095780000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2021-12-31",
+       "value": 701303000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2021-12-31",
+       "value": 701769000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2021-12-31",
+       "value": 15006000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2021-12-31",
+       "value": 8951000.0,
+       "filed": "2022-03-09",
+       "accession": "0001437749-22-005725",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2020-12-31",
+       "value": 397038000.0,
+       "filed": "2021-03-04",
+       "accession": "0001437749-21-005037",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2022-10-31",
+       "value": 46505642.0,
+       "filed": "2022-11-03",
+       "accession": "0001437749-22-025789",
+       "concept": "EntityCommonStockSharesOutstanding",
+       "label": "shares_dei",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read net_income 2023-12-31",
+     "expected": [
+      97185000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      97185000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read revenue 2023-12-31",
+     "expected": [
+      1009985000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      1009985000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read assets 2023-12-31",
+     "expected": [
+      2062774000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      2062774000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read equity 2023-12-31",
+     "expected": [
+      1039239000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      1039239000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read equity_total 2023-12-31",
+     "expected": [
+      1037697000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      1037697000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read ocf 2023-12-31",
+     "expected": [
+      104705000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      104705000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v1 read capex 2023-12-31",
+     "expected": [
+      31588000.0,
+      "2024-02-29"
+     ],
+     "actual": [
+      31588000.0,
+      "2024-02-29"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2024-03 v2 reads the same records as v1 (control)",
+     "expected": {
+      "net_income": {
+       "end": "2023-12-31",
+       "value": 97185000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2023-12-31",
+       "value": 1009985000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2023-12-31",
+       "value": 2062774000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2023-12-31",
+       "value": 1039239000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2023-12-31",
+       "value": 1037697000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2023-12-31",
+       "value": 104705000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2023-12-31",
+       "value": 31588000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2022-12-31",
+       "value": 647684000.0,
+       "filed": "2023-02-28",
+       "accession": "0001437749-23-004829",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2024-02-15",
+       "value": 52271097.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "EntityCommonStockSharesOutstanding",
+       "label": "shares_dei",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "actual": {
+      "net_income": {
+       "end": "2023-12-31",
+       "value": 97185000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2023-12-31",
+       "value": 1009985000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2023-12-31",
+       "value": 2062774000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2023-12-31",
+       "value": 1039239000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2023-12-31",
+       "value": 1037697000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2023-12-31",
+       "value": 104705000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2023-12-31",
+       "value": 31588000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2022-12-31",
+       "value": 647684000.0,
+       "filed": "2023-02-28",
+       "accession": "0001437749-23-004829",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2024-02-15",
+       "value": 52271097.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "EntityCommonStockSharesOutstanding",
+       "label": "shares_dei",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read net_income 2024-12-31",
+     "expected": [
+      180656000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      180656000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read revenue 2024-12-31",
+     "expected": [
+      1345835000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      1345835000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read assets 2024-12-31",
+     "expected": [
+      2074904000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      2074904000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read equity 2024-12-31",
+     "expected": [
+      1114111000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      1114111000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read equity_total 2024-12-31",
+     "expected": [
+      1111185000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      1111185000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read ocf 2024-12-31",
+     "expected": [
+      273849000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      273849000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v1 read capex 2024-12-31",
+     "expected": [
+      27580000.0,
+      "2025-02-27"
+     ],
+     "actual": [
+      27580000.0,
+      "2025-02-27"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2025-03 v2 reads the same records as v1 (control)",
+     "expected": {
+      "net_income": {
+       "end": "2024-12-31",
+       "value": 180656000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2024-12-31",
+       "value": 1345835000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2024-12-31",
+       "value": 2074904000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2024-12-31",
+       "value": 1114111000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2024-12-31",
+       "value": 1111185000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2024-12-31",
+       "value": 273849000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2024-12-31",
+       "value": 27580000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2023-12-31",
+       "value": 1009985000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2025-02-14",
+       "value": 51470224.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "EntityCommonStockSharesOutstanding",
+       "label": "shares_dei",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "actual": {
+      "net_income": {
+       "end": "2024-12-31",
+       "value": 180656000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2024-12-31",
+       "value": 1345835000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2024-12-31",
+       "value": 2074904000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2024-12-31",
+       "value": 1114111000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2024-12-31",
+       "value": 1111185000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2024-12-31",
+       "value": 273849000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2024-12-31",
+       "value": 27580000.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2023-12-31",
+       "value": 1009985000.0,
+       "filed": "2024-02-29",
+       "accession": "0001437749-24-006108",
+       "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2025-02-14",
+       "value": 51470224.0,
+       "filed": "2025-02-27",
+       "accession": "0001437749-25-005487",
+       "concept": "EntityCommonStockSharesOutstanding",
+       "label": "shares_dei",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "pass": true
+    }
+   ],
+   "role": "control",
+   "pass": true
+  },
+  {
+   "cik": 103730,
+   "company": "Vishay Intertechnology, Inc.",
+   "checks": [
+    {
+     "check": "no change in shell status and no SPAC name",
+     "expected": null,
+     "actual": null,
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read net_income 2015-12-31",
+     "expected": [
+      -108514000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      -108514000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read revenue 2015-12-31",
+     "expected": [
+      2300488000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      2300488000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read cogs 2015-12-31",
+     "expected": [
+      1758268000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      1758268000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read gross_profit 2015-12-31",
+     "expected": [
+      542220000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      542220000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read assets 2015-12-31",
+     "expected": [
+      3152986000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      3152986000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read equity 2015-12-31",
+     "expected": [
+      1622476000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      1622476000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read equity_total 2015-12-31",
+     "expected": [
+      1628043000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      1628043000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read liabilities 2015-12-31",
+     "expected": [
+      1524943000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      1524943000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read ocf 2015-12-31",
+     "expected": [
+      245331000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      245331000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v1 read capex 2015-12-31",
+     "expected": [
+      147142000.0,
+      "2016-02-17"
+     ],
+     "actual": [
+      147142000.0,
+      "2016-02-17"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2016-12 v2 reads the same records as v1 (control)",
+     "expected": {
+      "net_income": {
+       "end": "2015-12-31",
+       "value": -108514000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2015-12-31",
+       "value": 2300488000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "cogs": {
+       "end": "2015-12-31",
+       "value": 1758268000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "CostOfGoodsSold",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "gross_profit": {
+       "end": "2015-12-31",
+       "value": 542220000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "GrossProfit",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2015-12-31",
+       "value": 3152986000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2015-12-31",
+       "value": 1622476000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2015-12-31",
+       "value": 1628043000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "liabilities": {
+       "end": "2015-12-31",
+       "value": 1524943000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "Liabilities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2015-12-31",
+       "value": 245331000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2015-12-31",
+       "value": 147142000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2014-12-31",
+       "value": 2493282000.0,
+       "filed": "2015-02-19",
+       "accession": "0000103730-15-000008",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2016-10-01",
+       "value": 150125000.0,
+       "filed": "2016-11-07",
+       "accession": "0000103730-16-000107",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "label": "shares_wad",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "actual": {
+      "net_income": {
+       "end": "2015-12-31",
+       "value": -108514000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2015-12-31",
+       "value": 2300488000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "cogs": {
+       "end": "2015-12-31",
+       "value": 1758268000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "CostOfGoodsSold",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "gross_profit": {
+       "end": "2015-12-31",
+       "value": 542220000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "GrossProfit",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2015-12-31",
+       "value": 3152986000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2015-12-31",
+       "value": 1622476000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2015-12-31",
+       "value": 1628043000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "liabilities": {
+       "end": "2015-12-31",
+       "value": 1524943000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "Liabilities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2015-12-31",
+       "value": 245331000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2015-12-31",
+       "value": 147142000.0,
+       "filed": "2016-02-17",
+       "accession": "0000103730-16-000061",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2014-12-31",
+       "value": 2493282000.0,
+       "filed": "2015-02-19",
+       "accession": "0000103730-15-000008",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2016-10-01",
+       "value": 150125000.0,
+       "filed": "2016-11-07",
+       "accession": "0000103730-16-000107",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "label": "shares_wad",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read net_income 2017-12-31",
+     "expected": [
+      -20344000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      -20344000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read revenue 2017-12-31",
+     "expected": [
+      2603522000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      2603522000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read cogs 2017-12-31",
+     "expected": [
+      1903910000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      1903910000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read gross_profit 2017-12-31",
+     "expected": [
+      699612000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      699612000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read assets 2017-12-31",
+     "expected": [
+      3459189000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      3459189000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read equity 2017-12-31",
+     "expected": [
+      1428157000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      1428157000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read equity_total 2017-12-31",
+     "expected": [
+      1430189000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      1430189000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read liabilities 2017-12-31",
+     "expected": [
+      1776930000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      1776930000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read ocf 2017-12-31",
+     "expected": [
+      368777000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      368777000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v1 read capex 2017-12-31",
+     "expected": [
+      170432000.0,
+      "2018-02-16"
+     ],
+     "actual": [
+      170432000.0,
+      "2018-02-16"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2018-09 v2 reads the same records as v1 (control)",
+     "expected": {
+      "net_income": {
+       "end": "2017-12-31",
+       "value": -20344000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2017-12-31",
+       "value": 2603522000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "cogs": {
+       "end": "2017-12-31",
+       "value": 1903910000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "CostOfGoodsSold",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "gross_profit": {
+       "end": "2017-12-31",
+       "value": 699612000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "GrossProfit",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2017-12-31",
+       "value": 3459189000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2017-12-31",
+       "value": 1428157000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2017-12-31",
+       "value": 1430189000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "liabilities": {
+       "end": "2017-12-31",
+       "value": 1776930000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "Liabilities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2017-12-31",
+       "value": 368777000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2017-12-31",
+       "value": 170432000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2016-12-31",
+       "value": 2323431000.0,
+       "filed": "2017-02-17",
+       "accession": "0000103730-17-000007",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2018-06-30",
+       "value": 158580000.0,
+       "filed": "2018-08-07",
+       "accession": "0000103730-18-000031",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "label": "shares_wad",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "actual": {
+      "net_income": {
+       "end": "2017-12-31",
+       "value": -20344000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2017-12-31",
+       "value": 2603522000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "cogs": {
+       "end": "2017-12-31",
+       "value": 1903910000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "CostOfGoodsSold",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "gross_profit": {
+       "end": "2017-12-31",
+       "value": 699612000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "GrossProfit",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2017-12-31",
+       "value": 3459189000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2017-12-31",
+       "value": 1428157000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2017-12-31",
+       "value": 1430189000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "liabilities": {
+       "end": "2017-12-31",
+       "value": 1776930000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "Liabilities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2017-12-31",
+       "value": 368777000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2017-12-31",
+       "value": 170432000.0,
+       "filed": "2018-02-16",
+       "accession": "0000103730-18-000008",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2016-12-31",
+       "value": 2323431000.0,
+       "filed": "2017-02-17",
+       "accession": "0000103730-17-000007",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2018-06-30",
+       "value": 158580000.0,
+       "filed": "2018-08-07",
+       "accession": "0000103730-18-000031",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "label": "shares_wad",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read net_income 2025-12-31",
+     "expected": [
+      -8978000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      -8978000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read revenue 2025-12-31",
+     "expected": [
+      3069048000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      3069048000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read cogs 2025-12-31",
+     "expected": [
+      2474165000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      2474165000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read gross_profit 2025-12-31",
+     "expected": [
+      594883000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      594883000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read assets 2025-12-31",
+     "expected": [
+      4234160000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      4234160000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read equity 2025-12-31",
+     "expected": [
+      2088273000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      2088273000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read equity_total 2025-12-31",
+     "expected": [
+      2088273000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      2088273000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read liabilities 2025-12-31",
+     "expected": [
+      2145887000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      2145887000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read ocf 2025-12-31",
+     "expected": [
+      184308000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      184308000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v1 read capex 2025-12-31",
+     "expected": [
+      273293000.0,
+      "2026-02-13"
+     ],
+     "actual": [
+      273293000.0,
+      "2026-02-13"
+     ],
+     "pass": true
+    },
+    {
+     "check": "2026-10 v2 reads the same records as v1 (control)",
+     "expected": {
+      "net_income": {
+       "end": "2025-12-31",
+       "value": -8978000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2025-12-31",
+       "value": 3069048000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "cogs": {
+       "end": "2025-12-31",
+       "value": 2474165000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "CostOfGoodsAndServicesSold",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "gross_profit": {
+       "end": "2025-12-31",
+       "value": 594883000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "GrossProfit",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2025-12-31",
+       "value": 4234160000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2025-12-31",
+       "value": 2088273000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2025-12-31",
+       "value": 2088273000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "liabilities": {
+       "end": "2025-12-31",
+       "value": 2145887000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "Liabilities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2025-12-31",
+       "value": 184308000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2025-12-31",
+       "value": 273293000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2024-12-31",
+       "value": 2937587000.0,
+       "filed": "2025-02-14",
+       "accession": "0000103730-25-000017",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2026-07-04",
+       "value": 142680000.0,
+       "filed": "2026-08-05",
+       "accession": "0000103730-26-000065",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "label": "shares_wad",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "actual": {
+      "net_income": {
+       "end": "2025-12-31",
+       "value": -8978000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "NetIncomeLoss",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue": {
+       "end": "2025-12-31",
+       "value": 3069048000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "cogs": {
+       "end": "2025-12-31",
+       "value": 2474165000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "CostOfGoodsAndServicesSold",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "gross_profit": {
+       "end": "2025-12-31",
+       "value": 594883000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "GrossProfit",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "assets": {
+       "end": "2025-12-31",
+       "value": 4234160000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "Assets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity": {
+       "end": "2025-12-31",
+       "value": 2088273000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "StockholdersEquity",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "equity_total": {
+       "end": "2025-12-31",
+       "value": 2088273000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "liabilities": {
+       "end": "2025-12-31",
+       "value": 2145887000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "Liabilities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "ocf": {
+       "end": "2025-12-31",
+       "value": 184308000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "capex": {
+       "end": "2025-12-31",
+       "value": 273293000.0,
+       "filed": "2026-02-13",
+       "accession": "0000103730-26-000019",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "revenue_prior_year": {
+       "end": "2024-12-31",
+       "value": 2937587000.0,
+       "filed": "2025-02-14",
+       "accession": "0000103730-25-000017",
+       "concept": "Revenues",
+       "class": "valid continuous",
+       "basis": null
+      },
+      "shares": {
+       "end": "2026-07-04",
+       "value": 142680000.0,
+       "filed": "2026-08-05",
+       "accession": "0000103730-26-000065",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "label": "shares_wad",
+       "class": "valid continuous",
+       "basis": null
+      }
+     },
+     "pass": true
+    }
+   ],
+   "role": "control",
+   "pass": true
+  },
+  {
+   "cik": 1127537,
+   "company": "PULMONX CORPORATION",
+   "checks": [
+    {
+     "check": "no change in shell status and no SPAC name",
+     "expected": null,
+     "actual": null,
+     "pass": true
+    }
+   ],
+   "role": "control",
+   "pass": true
+  },
+  {
+   "cik": 1360565,
+   "company": "WHERE FOOD COMES FROM, INC.",
+   "checks": [
+    {
+     "check": "no change in shell status and no SPAC name",
+     "expected": null,
+     "actual": null,
+     "pass": true
+    }
+   ],
+   "role": "control",
+   "pass": true
+  },
+  {
+   "cik": 1634432,
+   "company": "STRONGBRIDGE BIOPHARMA plc",
+   "checks": [
+    {
+     "check": "no change in shell status and no SPAC name",
+     "expected": null,
+     "actual": null,
+     "pass": true
+    }
+   ],
+   "role": "control",
+   "pass": true
+  },
+  {
+   "cik": 1728117,
+   "company": "Gossamer Bio, Inc.",
+   "checks": [
+    {
+     "check": "no change in shell status and no SPAC name",
+     "expected": null,
+     "actual": null,
+     "pass": true
+    }
+   ],
+   "role": "control",
+   "pass": true
+  }
+ ],
+ "nuscale_vs_reality_store": {
+  "source": "state/reality/pit/CIK0001822966.json",
+  "checks": [
+   {
+    "check": "FY2021 net income first filed (shell 10-K)",
+    "expected": [
+     3202748,
+     "0001104659-22-032501"
+    ],
+    "actual": [
+     null,
+     null
+    ],
+    "pass": false
+   },
+   {
+    "check": "FY2021 net income, the registrant's first presentation",
+    "expected": [
+     -102493000
+    ],
+    "actual": [
+     null
+    ],
+    "pass": false
+   }
+  ],
+  "in_registry": true
+ },
+ "summary": {
+  "cases": 18,
+  "cases_pass": 18,
+  "checks": 440,
+  "checks_pass": 440,
+  "reality_store_checks_pass": false
+ }
+}

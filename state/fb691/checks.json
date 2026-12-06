@@ -1,0 +1,961 @@
+{
+ "generated": "2026-12-06T15:26:08Z",
+ "version": "fb691-1",
+ "class_version": "fb691-class-1",
+ "code_sha256": {
+  "tools/fb691/__init__.py": "63a02b6e0e9e312c051bac9ba2c48d325b6eec9eb61afe8d32dc4111b233465e",
+  "tools/fb691/classify.py": "1614ebece8d45544a5a58bd517e6518d9a7f861a3803f115e07045a37ac20a39",
+  "tools/fb691/facts.py": "8625fb50b1d62976d1c21ae3c90200ce95a1ed04bf2d73c2c4896a240e9f6463",
+  "tools/fb691/build.py": "3aa5101bf73408ef5d9ab4282d939bfda4e7c9b1a0916a1481421a5b593b9c62",
+  "tools/fb691/secdata.py": "41d8e56edc7d3db5478bfe7c9a13e9c6827137a51180416c27a1c06a8fa98129",
+  "tools/fb691/pipeline.py": "bfec303020462d6d883559febdeb62b37678b10e943efddee73210d623153f7d",
+  "tools/fb691/report.py": "fe0166010df00f206dd2a942d4be3f642ec0e1028a370a13ac0ef4a946513c73",
+  "tools/fb691/verify.py": "0f175597fd87c7ae2c3c28592564f6895d564e23671812c3856571635fa58241",
+  "tools/fb691/trust.py": "7262773efa1822df7400eef98b407dd4c618deae50488ca91f6ed497882f5b24",
+  "tools/fb691/evaluate.py": null,
+  "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+  "tools/fb40_factors.py": "2fc4936dc4429532a294cb5a59c501bdb0f91135a6fc75ef4ac7e6dfadd2fdf4"
+ },
+ "sec_generated": "2026-12-06T15:23:45Z",
+ "reproduction": {
+  "frozen_file": "state/fb40_factors.json",
+  "frozen_sha256": "73594ab25eb9c6e4cac90fbaaa47d2f44b2bfe669a89ff83ce853b01de933f1a",
+  "frozen_generated": "2026-12-05",
+  "cached_sec_generated": "2026-12-05",
+  "factor_data_build_equals_frozen": true,
+  "fb691_v1_equals_factor_data_build": true,
+  "tracks_compared": [
+   "F1 quality + value + free cash flow",
+   "F2 growth + profitability + resilience",
+   "F3 low volatility",
+   "EW universe (all 1,000)",
+   "SPY"
+  ]
+ },
+ "parity_with_factor_data_extract": {
+  "filers": 20641,
+  "with_annual_data": 16870,
+  "equal": 20641,
+  "mismatch": 0,
+  "examples": []
+ },
+ "data_drift_vs_cache": {
+  "filers_compared": 3819,
+  "filers_differing": 0,
+  "labels_differing": {},
+  "records_added": 0,
+  "records_changed": 0,
+  "records_removed": 0,
+  "examples": []
+ },
+ "truncation": {
+  "months": {
+   "2018-06": {
+    "v2": {
+     "cutoff": "2018-06-29",
+     "identical": false,
+     "differences": 124,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        40987,
+        48898,
+        66740,
+        868857,
+        1158449,
+        1385157
+       ],
+       "truncated_only": [
+        29644,
+        763744,
+        896264,
+        912603,
+        1020859,
+        1474735
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        29905,
+        56873,
+        313927,
+        711404,
+        743316,
+        912615,
+        1013488,
+        1070081,
+        1319947
+       ],
+       "truncated_only": [
+        29644,
+        763744,
+        856982,
+        896264,
+        912603,
+        933974,
+        1020859,
+        1388658,
+        1410384
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        109380,
+        790816,
+        1025996,
+        1035443,
+        1045609,
+        1212545,
+        1289490,
+        1298675,
+        1504008,
+        1556593,
+        1594012,
+        1687229
+       ],
+       "truncated_only": [
+        29644,
+        40533,
+        73309,
+        352541,
+        906107,
+        912595,
+        914208,
+        1002910,
+        1094285,
+        1232524,
+        1398659,
+        1405495
+       ]
+      },
+      "universe": {
+       "full_only": [
+        35527,
+        70318,
+        109380,
+        785161,
+        790816,
+        798941,
+        888491,
+        893949,
+        921082,
+        927066,
+        1004434,
+        1025996,
+        1035443,
+        1040593,
+        1045609,
+        1058090,
+        1212545,
+        1289490,
+        1295810,
+        1298675,
+        1298946,
+        1299709,
+        1474098,
+        1479094,
+        1504008,
+        1520697,
+        1556593,
+        1580608,
+        1581068,
+        1594012,
+        1604464,
+        1650372,
+        1652130,
+        1680247,
+        1687229
+       ],
+       "truncated_only": [
+        7431,
+        17843,
+        28823,
+        29644,
+        39368,
+        215466,
+        356309,
+        763744,
+        856982,
+        879407,
+        896264,
+        912093,
+        912603,
+        933974,
+        1020859,
+        1073349,
+        1078271,
+        1222840,
+        1227654,
+        1316835,
+        1376139,
+        1376339,
+        1388658,
+        1405495,
+        1410384,
+        1474735,
+        1500435,
+        1530804,
+        1574135,
+        1587523,
+        1610092,
+        1614178,
+        1689796,
+        1692115,
+        1710366
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2018-06-29",
+     "identical": false,
+     "differences": 126,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        40987,
+        48898,
+        66740,
+        868857,
+        1050797,
+        1158449,
+        1385157
+       ],
+       "truncated_only": [
+        29644,
+        763744,
+        896264,
+        912603,
+        1020859,
+        1474735,
+        1534504
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        29905,
+        56873,
+        313927,
+        711404,
+        743316,
+        912615,
+        1013488,
+        1070081,
+        1319947
+       ],
+       "truncated_only": [
+        29644,
+        763744,
+        856982,
+        896264,
+        912603,
+        933974,
+        1020859,
+        1388658,
+        1410384
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        109380,
+        790816,
+        1025996,
+        1035443,
+        1045609,
+        1212545,
+        1289490,
+        1298675,
+        1504008,
+        1556593,
+        1594012,
+        1687229
+       ],
+       "truncated_only": [
+        29644,
+        40533,
+        73309,
+        352541,
+        906107,
+        912595,
+        914208,
+        1002910,
+        1094285,
+        1232524,
+        1398659,
+        1405495
+       ]
+      },
+      "universe": {
+       "full_only": [
+        35527,
+        70318,
+        109380,
+        785161,
+        790816,
+        798941,
+        888491,
+        893949,
+        921082,
+        927066,
+        1004434,
+        1025996,
+        1035443,
+        1040593,
+        1045609,
+        1058090,
+        1212545,
+        1289490,
+        1295810,
+        1298675,
+        1298946,
+        1299709,
+        1474098,
+        1479094,
+        1504008,
+        1520697,
+        1556593,
+        1580608,
+        1581068,
+        1594012,
+        1604464,
+        1650372,
+        1652130,
+        1680247,
+        1687229
+       ],
+       "truncated_only": [
+        7431,
+        17843,
+        28823,
+        29644,
+        39368,
+        215466,
+        356309,
+        763744,
+        856982,
+        879407,
+        896264,
+        912093,
+        912603,
+        933974,
+        1020859,
+        1073349,
+        1078271,
+        1222840,
+        1227654,
+        1316835,
+        1376139,
+        1376339,
+        1388658,
+        1405495,
+        1410384,
+        1474735,
+        1500435,
+        1530804,
+        1574135,
+        1587523,
+        1610092,
+        1614178,
+        1689796,
+        1692115,
+        1710366
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2020-12": {
+    "v2": {
+     "cutoff": "2020-12-30",
+     "identical": false,
+     "differences": 4,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1650372
+       ],
+       "truncated_only": [
+        784977,
+        1615165
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2020-12-30",
+     "identical": false,
+     "differences": 4,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1650372
+       ],
+       "truncated_only": [
+        784977,
+        1615165
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2021-06": {
+    "v2": {
+     "cutoff": "2021-06-29",
+     "identical": false,
+     "differences": 6,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1650372,
+        1818874
+       ],
+       "truncated_only": [
+        1041657,
+        1395942,
+        1803599
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2021-06-29",
+     "identical": false,
+     "differences": 6,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1650372,
+        1818874
+       ],
+       "truncated_only": [
+        1041657,
+        1395942,
+        1803599
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2021-12": {
+    "v2": {
+     "cutoff": "2021-12-30",
+     "identical": false,
+     "differences": 14,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        1002047
+       ],
+       "truncated_only": [
+        1070494
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        1722684
+       ],
+       "truncated_only": [
+        921082
+       ]
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1650372,
+        1828108,
+        1832038,
+        1868941
+       ],
+       "truncated_only": [
+        717605,
+        874015,
+        921082,
+        1070494,
+        1486957
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2021-12-30",
+     "identical": false,
+     "differences": 14,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        1002047
+       ],
+       "truncated_only": [
+        1070494
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        1722684
+       ],
+       "truncated_only": [
+        921082
+       ]
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1650372,
+        1828108,
+        1832038,
+        1868941
+       ],
+       "truncated_only": [
+        717605,
+        874015,
+        921082,
+        1070494,
+        1486957
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2022-06": {
+    "v2": {
+     "cutoff": "2022-06-29",
+     "identical": false,
+     "differences": 16,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        822818,
+        1056696
+       ],
+       "truncated_only": [
+        887596,
+        1050797
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        59478,
+        1082554
+       ],
+       "truncated_only": [
+        887596,
+        1050797
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        920148
+       ],
+       "truncated_only": [
+        1050797
+       ]
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1579428,
+        1650372
+       ],
+       "truncated_only": [
+        887596,
+        1013857,
+        1050797
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2022-06-29",
+     "identical": false,
+     "differences": 16,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        822818,
+        1056696
+       ],
+       "truncated_only": [
+        887596,
+        1050797
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        59478,
+        1082554
+       ],
+       "truncated_only": [
+        887596,
+        1050797
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        920148
+       ],
+       "truncated_only": [
+        1050797
+       ]
+      },
+      "universe": {
+       "full_only": [
+        1212545,
+        1579428,
+        1650372
+       ],
+       "truncated_only": [
+        887596,
+        1013857,
+        1050797
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2022-12": {
+    "v2": {
+     "cutoff": "2022-12-30",
+     "identical": false,
+     "differences": 8,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        1579241
+       ],
+       "truncated_only": [
+        913241
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        1561550
+       ],
+       "truncated_only": [
+        913241
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        887343,
+        1212545
+       ],
+       "truncated_only": [
+        913241,
+        1324948
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2022-12-30",
+     "identical": false,
+     "differences": 8,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        1579241
+       ],
+       "truncated_only": [
+        913241
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        1561550
+       ],
+       "truncated_only": [
+        913241
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        887343,
+        1212545
+       ],
+       "truncated_only": [
+        913241,
+        1324948
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2023-06": {
+    "v2": {
+     "cutoff": "2023-06-29",
+     "identical": false,
+     "differences": 12,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        730272
+       ],
+       "truncated_only": [
+        1370946
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        858877
+       ],
+       "truncated_only": [
+        1692115
+       ]
+      },
+      "universe": {
+       "full_only": [
+        46195,
+        887343,
+        1212545,
+        1711279
+       ],
+       "truncated_only": [
+        707179,
+        1517302,
+        1655210,
+        1692115
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2023-06-29",
+     "identical": false,
+     "differences": 12,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        730272
+       ],
+       "truncated_only": [
+        1370946
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [
+        858877
+       ],
+       "truncated_only": [
+        1692115
+       ]
+      },
+      "universe": {
+       "full_only": [
+        46195,
+        887343,
+        1212545,
+        1711279
+       ],
+       "truncated_only": [
+        707179,
+        1517302,
+        1655210,
+        1692115
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   },
+   "2024-06": {
+    "v2": {
+     "cutoff": "2024-06-29",
+     "identical": false,
+     "differences": 8,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        745732
+       ],
+       "truncated_only": [
+        874499
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        97476
+       ],
+       "truncated_only": [
+        874499
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        1030894,
+        1878848
+       ],
+       "truncated_only": [
+        874499,
+        1273813
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    },
+    "v2.1": {
+     "cutoff": "2024-06-29",
+     "identical": false,
+     "differences": 8,
+     "detail": {
+      "F1 quality + value + free cash flow": {
+       "full_only": [
+        731802
+       ],
+       "truncated_only": [
+        874499
+       ]
+      },
+      "F2 growth + profitability + resilience": {
+       "full_only": [
+        97476
+       ],
+       "truncated_only": [
+        874499
+       ]
+      },
+      "F3 low volatility": {
+       "full_only": [],
+       "truncated_only": []
+      },
+      "universe": {
+       "full_only": [
+        1030894,
+        1878848
+       ],
+       "truncated_only": [
+        874499,
+        1273813
+       ]
+      }
+     },
+     "explained_by_shell_proxy": []
+    }
+   }
+  },
+  "rule": "selection at month m from data cut at its cutoff (facts filed before, EDGAR evidence accepted before, bars up to m) must equal the full run's selection at m"
+ },
+ "kinds": {
+  "continuous": 3404,
+  "combined": 415
+ },
+ "controls": [
+  "31462",
+  "56873",
+  "65596",
+  "98222",
+  "103730",
+  "711377",
+  "725363",
+  "740664",
+  "769520",
+  "1127537",
+  "1130310",
+  "1196501",
+  "1210677",
+  "1286225",
+  "1360565",
+  "1375151",
+  "1518715",
+  "1528287",
+  "1560327",
+  "1579684",
+  "1585521",
+  "1609702",
+  "1634432",
+  "1728117",
+  "1733186"
+ ]
+}
