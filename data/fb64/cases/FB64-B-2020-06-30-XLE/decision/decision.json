@@ -1,0 +1,1124 @@
+{
+ "case": "FB64-B-2020-06-30-XLE",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2020-06-30T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:57:53+00:00",
+ "company": {
+  "symbol": "OVV",
+  "cik": 1792580,
+  "name": "Ovintiv Inc.",
+  "sic": "1311"
+ },
+ "protocol_decision": "INSUFFICIENT EVIDENCE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "INSUFFICIENT EVIDENCE",
+  "spec_decision": "INSUFFICIENT EVIDENCE",
+  "cio_engine_decision": "INSUFFICIENT EVIDENCE",
+  "why": "missing evidence: technical",
+  "stances": {
+   "fundamental": "NEGATIVE",
+   "technical": "INSUFFICIENT",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "OVV: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2020-06-30 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 349, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 499.07 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 499.07 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.67 USD at 10 bp a side vs planned risk 499.07"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2020: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "OVV",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [
+     {
+      "symbol": "OVV",
+      "date": "2020-03-09",
+      "move": -0.7204030226700251,
+      "classification": "CONFIRMED MARKET MOVE",
+      "cause": [
+       "Alpaca SIP one-day return (index) agrees",
+       "volume 8.9x median",
+       "disclosure: S-3ASR  at 2020-03-06T21:08",
+       "market/sector: SPY -7.81%, sector -20.14%"
+      ],
+      "stages": {
+       "1 bar integrity": "pass",
+       "2 corporate actions": "none recorded or implied",
+       "3 second source": "Alpaca SIP one-day return (index): -72.04% vs -72.04% (gap 0.00%)",
+       "4 volume": "8.9x the 20-session median",
+       "5 bad-tick reversal": "no",
+       "6 stale catch-up": "no",
+       "7 halt / reopening": "no",
+       "8 disclosure": "S-3ASR  at 2020-03-06T21:08",
+       "9 market and sector": "SPY -7.81%, sector -20.14%"
+      },
+      "observation": {
+       "open": 5.33,
+       "high": 5.41,
+       "low": 2.21,
+       "close": 2.22,
+       "volume": 38542100.0
+      },
+      "previous_close": 7.94,
+      "series": "as traded",
+      "version": "fb631-pricecheck-1"
+     },
+     {
+      "symbol": "OVV",
+      "date": "2020-03-10",
+      "move": 0.3423423423423422,
+      "classification": "CONFIRMED MARKET MOVE",
+      "cause": [
+       "Alpaca SIP one-day return (index) agrees",
+       "volume 9.5x median",
+       "disclosure: 8-K 8.01,9.01 at 2020-03-10T19:34",
+       "market/sector: SPY +5.17%, sector +4.74%"
+      ],
+      "stages": {
+       "1 bar integrity": "pass",
+       "2 corporate actions": "none recorded or implied",
+       "3 second source": "Alpaca SIP one-day return (index): +34.23% vs +34.23% (gap 0.00%)",
+       "4 volume": "9.5x the 20-session median",
+       "5 bad-tick reversal": "no",
+       "6 stale catch-up": "no",
+       "7 halt / reopening": "no",
+       "8 disclosure": "8-K 8.01,9.01 at 2020-03-10T19:34",
+       "9 market and sector": "SPY +5.17%, sector +4.74%"
+      },
+      "observation": {
+       "open": 3.86,
+       "high": 3.86,
+       "low": 2.31,
+       "close": 2.98,
+       "volume": 40754600.0
+      },
+      "previous_close": 2.22,
+      "series": "as traded",
+      "version": "fb631-pricecheck-1"
+     }
+    ],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 2,921,000,000 vs net income 234,000,000 (ratio 12.48)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -14.6%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +36.0% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA 2.60",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "operating income / interest 1.6x",
+    "resolution": "noted: thin coverage"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.77",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2019-12-31 (182 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2020-03-31 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "OVV traded on 2020-06-30 (True); SEC CIK 1792580 'Ovintiv Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2020-07-01 (1 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "60-day volatility 127% a year: a 3-day 1-sigma move is 13.8% vs the 15% stop",
+    "resolution": "noted: stop likely to be hit by noise"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2020-07-01",
+   "days_after_decision": 1,
+   "method": "filing rhythm (median gap of the last six)",
+   "last_results": {
+    "date": "2020-05-08",
+    "source": "10-Q / 10-K acceptance"
+   },
+   "overdue_at_decision": true,
+   "deadline": {
+    "quarter_end": "2020-06-30",
+    "latest_10q": "2020-08-14",
+    "latest_10k": "2020-09-28",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "10-Q / 10-K acceptance"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "OVV traded on 2020-06-30 (True); SEC CIK 1792580 'Ovintiv Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 9.55,
+   "shares_outstanding": 259821141.0,
+   "shares_as_of": "2020-05-01",
+   "market_cap": 2481291896.55,
+   "enterprise_value": 9265291896.55,
+   "net_cash": -6784000000.0,
+   "pe_ttm": 10.60381152371795,
+   "ev_to_ebitda": 3.545844583448144,
+   "ev_to_sales_ttm": 1.3775337342476954,
+   "fcf_yield": -0.016926666329905398,
+   "earnings_yield": 0.09430571240947294,
+   "assumptions": {
+    "discount_rate": 0.056400000000000006,
+    "built_as": "10-year Treasury 0.64% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -42000000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.23038286669213703,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "revenue growth +33.7%, +13.3% (fiscal years to 2019-12-31, filed 2020-02-21)",
+     "net margin 18.61%, 18.00%, 3.48%",
+     "operating cash flow / net income 1.27, 2.15, 12.48",
+     "free cash flow latest 0.29 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.33670943056493363,
+      0.13251389122747947
+     ],
+     "net_margin": [
+      0.18613549403556157,
+      0.17999663242970196,
+      0.03479036574487065
+     ],
+     "cash_conversion": [
+      1.2696493349455864,
+      2.1515434985968196,
+      12.482905982905983
+     ]
+    }
+   },
+   "technical": {
+    "stance": "INSUFFICIENT",
+    "evidence": [
+     "stale data"
+    ],
+    "fb45_summary": {
+     "stance": "INSUFFICIENT",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 5: 2020-04-03 8.01 other events, 9.01 exhibits; 2020-04-30 5.07 shareholder vote, 8.01 other events, 9.01 exhibits; 2020-05-08 2.02 results, 8.01 other events, 9.01 exhibits; 2020-05-28 5.02 director or officer change, 9.01 exhibits; 2020-06-18 5.02 director or officer change, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-K accepted 2020-02-21 (period 2019-12-31), 10-Q accepted 2020-05-08 (period 2020-03-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2020-04-03T14:59:48.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-097387"
+     },
+     {
+      "accepted": "2020-04-30T21:22:10.000Z",
+      "form": "8-K",
+      "items": [
+       "5.07 shareholder vote",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-128994"
+     },
+     {
+      "accepted": "2020-05-08T13:07:40.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-137071"
+     },
+     {
+      "accepted": "2020-05-28T14:41:40.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-153945"
+     },
+     {
+      "accepted": "2020-06-18T21:33:40.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-172664"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001564590-20-005663",
+      "filingDate": "2020-02-21",
+      "reportDate": "2019-12-31",
+      "acceptanceDateTime": "2020-02-21T15:34:17.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "ovv-10k_20191231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001564590-20-023338",
+      "filingDate": "2020-05-08",
+      "reportDate": "2020-03-31",
+      "acceptanceDateTime": "2020-05-08T15:33:20.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "ovv-10q_20200331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%",
+    "evidence": [
+     "2308 cio-631 backtest trades closed before 2020-06-30 in 36 formation months (2017-03..2020-05): mean excess over SPY -0.85% per trade, t = -0.86, halves +1.90% / -3.60%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 2.03"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2020-06-30T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2017-12-31",
+     "filed": "2020-02-21",
+     "revenue": 4443000000.0,
+     "net_income": 827000000.0,
+     "ocf": 1050000000.0,
+     "gross_profit": null,
+     "capex": 1796000000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-31",
+     "filed": "2020-02-21",
+     "revenue": 5939000000.0,
+     "net_income": 1069000000.0,
+     "ocf": 2300000000.0,
+     "gross_profit": null,
+     "capex": 1975000000.0
+    },
+    {
+     "fiscal_year_end": "2019-12-31",
+     "filed": "2020-02-21",
+     "revenue": 6726000000.0,
+     "net_income": 234000000.0,
+     "ocf": 2921000000.0,
+     "gross_profit": null,
+     "capex": 2626000000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 4443000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 4443000000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 827000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 827000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 1050000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 1050000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1796000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 1796000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 5939000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 5939000000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 1069000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 1069000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 2300000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 2300000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1975000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 1975000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 6726000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 6726000000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 234000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 234000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 2921000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 2921000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 2626000000.0,
+      "accession": "0001564590-20-005663",
+      "form": "10-K",
+      "available_at": "2020-02-21T15:35:17Z",
+      "revision": 1,
+      "first_reported": 2626000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2020-06-30T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [
+     "7 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 12
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2020-06-30T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "OVV",
+   "side": "buy",
+   "qty": 349,
+   "price": 9.55,
+   "stop": 8.12,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2020-07-01T13:30:00+00:00",
+   "data_as_of": "2020-06-30",
+   "notional": 3332.9500000000003,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "INSUFFICIENT EVIDENCE",
+  "spec_decision": "INSUFFICIENT EVIDENCE",
+  "cio_engine_decision": "INSUFFICIENT EVIDENCE",
+  "why": "missing evidence: technical",
+  "stances": {
+   "fundamental": "NEGATIVE",
+   "technical": "INSUFFICIENT",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "REJECT",
+   "failed": [
+    "Market data valid",
+    "No unresolved data issues"
+   ],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "OVV: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "FAIL",
+     "detail": "price as of 2020-06-30 (1 days before the order, limit 4); data-quality FAIL on this symbol"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 349, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 499.07 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 499.07 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.67 USD at 10 bp a side vs planned risk 499.07"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2020: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "FAIL",
+     "detail": "one-day move above 25%: 2020-03-09 -72.0%; one-day move above 25%: 2020-03-10 +34.2%"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "OVV",
+      "status": "FAIL",
+      "issues": [
+       "one-day move above 25%: 2020-03-09 -72.0%",
+       "one-day move above 25%: 2020-03-10 +34.2%"
+      ]
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 2,921,000,000 vs net income 234,000,000 (ratio 12.48)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -14.6%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +36.0% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA 2.60",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "operating income / interest 1.6x",
+    "resolution": "noted: thin coverage"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.77",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2019-12-31 (182 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2020-03-31 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "OVV traded on 2020-06-30 (True); SEC CIK 1792580 'Ovintiv Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2020-07-24 (24 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "60-day volatility 127% a year: a 3-day 1-sigma move is 13.8% vs the 15% stop",
+    "resolution": "noted: stop likely to be hit by noise"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2020-05-08",
+   "median_gap_days": 77,
+   "expected_around": "2020-07-24",
+   "days_after_decision": 24
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "OVV traded on 2020-06-30 (True); SEC CIK 1792580 'Ovintiv Inc.'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 9.55,
+   "shares_outstanding": 259821141.0,
+   "shares_as_of": "2020-05-01",
+   "market_cap": 2481291896.55,
+   "enterprise_value": 9265291896.55,
+   "net_cash": -6784000000.0,
+   "pe_ttm": 10.60381152371795,
+   "ev_to_ebitda": 3.545844583448144,
+   "ev_to_sales_ttm": 1.3775337342476954,
+   "fcf_yield": -0.016926666329905398,
+   "earnings_yield": 0.09430571240947294,
+   "assumptions": {
+    "discount_rate": 0.056400000000000006,
+    "built_as": "10-year Treasury 0.64% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -42000000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.23038286669213703,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "revenue growth +33.7%, +13.3% (fiscal years to 2019-12-31, filed 2020-02-21)",
+     "net margin 18.61%, 18.00%, 3.48%",
+     "operating cash flow / net income 1.27, 2.15, 12.48",
+     "free cash flow latest 0.29 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.33670943056493363,
+      0.13251389122747947
+     ],
+     "net_margin": [
+      0.18613549403556157,
+      0.17999663242970196,
+      0.03479036574487065
+     ],
+     "cash_conversion": [
+      1.2696493349455864,
+      2.1515434985968196,
+      12.482905982905983
+     ]
+    }
+   },
+   "technical": {
+    "stance": "INSUFFICIENT",
+    "evidence": [
+     "stale data"
+    ],
+    "fb45_summary": {
+     "stance": "INSUFFICIENT",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 5: 2020-04-03 8.01 other events, 9.01 exhibits; 2020-04-30 5.07 shareholder vote, 8.01 other events, 9.01 exhibits; 2020-05-08 2.02 results, 8.01 other events, 9.01 exhibits; 2020-05-28 5.02 director or officer change, 9.01 exhibits; 2020-06-18 5.02 director or officer change, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-K accepted 2020-02-21 (period 2019-12-31), 10-Q accepted 2020-05-08 (period 2020-03-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2020-04-03T14:59:48.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-097387"
+     },
+     {
+      "accepted": "2020-04-30T21:22:10.000Z",
+      "form": "8-K",
+      "items": [
+       "5.07 shareholder vote",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-128994"
+     },
+     {
+      "accepted": "2020-05-08T13:07:40.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-137071"
+     },
+     {
+      "accepted": "2020-05-28T14:41:40.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-153945"
+     },
+     {
+      "accepted": "2020-06-18T21:33:40.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-20-172664"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001564590-20-005663",
+      "filingDate": "2020-02-21",
+      "reportDate": "2019-12-31",
+      "acceptanceDateTime": "2020-02-21T15:34:17.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "ovv-10k_20191231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001564590-20-023338",
+      "filingDate": "2020-05-08",
+      "reportDate": "2020-03-31",
+      "acceptanceDateTime": "2020-05-08T15:33:20.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "ovv-10q_20200331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 2.03"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2020-06-29",
+   "years": [
+    {
+     "fiscal_year_end": "2017-12-31",
+     "filed": "2020-02-21",
+     "revenue": 4443000000.0,
+     "net_income": 827000000.0,
+     "ocf": 1050000000.0,
+     "gross_profit": null,
+     "capex": 1796000000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-31",
+     "filed": "2020-02-21",
+     "revenue": 5939000000.0,
+     "net_income": 1069000000.0,
+     "ocf": 2300000000.0,
+     "gross_profit": null,
+     "capex": 1975000000.0
+    },
+    {
+     "fiscal_year_end": "2019-12-31",
+     "filed": "2020-02-21",
+     "revenue": 6726000000.0,
+     "net_income": 234000000.0,
+     "ocf": 2921000000.0,
+     "gross_profit": null,
+     "capex": 2626000000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "OVV",
+   "side": "buy",
+   "qty": 349,
+   "price": 9.55,
+   "stop": 8.12,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2020-07-01T13:30:00+00:00",
+   "data_as_of": "2020-06-30",
+   "notional": 3332.9500000000003,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "264a491a66f2505a4f208aad8552101612ddcd07c0b9ccd06c2454983222af9b",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1319 @@
+{
+ "case": "FB64-B-2021-06-30-XLU",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2021-06-30T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:58:04+00:00",
+ "company": {
+  "symbol": "PNW",
+  "cik": 764622,
+  "name": "PINNACLE WEST CAPITAL CORP",
+  "sic": "4911"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "NEUTRAL",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "PNW: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2021-06-30 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 40, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 492.00 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 492.00 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.56 USD at 10 bp a side vs planned risk 492.00"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2021: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "PNW",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 966,365,000 vs net income 570,052,000 (ratio 1.70)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -2.1%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +0.2% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "HIGH",
+    "detail": "net debt / EBITDA 4.36",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating income / interest 3.4x",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.88",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2020-12-31 (181 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2021-03-31 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "PNW traded on 2021-06-30 (True); SEC CIK 764622 'PINNACLE WEST CAPITAL CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2021-08-05 (36 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 21% a year: a 3-day 1-sigma move is 2.3% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2021-08-05",
+   "days_after_decision": 36,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2021-05-05",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2021-06-30",
+    "latest_10q": "2021-08-14",
+    "latest_10k": "2021-09-28",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "PNW traded on 2021-06-30 (True); SEC CIK 764622 'PINNACLE WEST CAPITAL CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 81.970001,
+   "shares_outstanding": 112750962.0,
+   "shares_as_of": "2021-04-28",
+   "market_cap": 9242196467.89096,
+   "enterprise_value": 15665494467.89096,
+   "net_cash": -6423298000.0,
+   "pe_ttm": 16.21290069658726,
+   "ev_to_ebitda": 10.624960216420156,
+   "ev_to_sales_ttm": 4.367318951667714,
+   "fcf_yield": -0.017887703127825037,
+   "earnings_yield": 0.06167927742939271,
+   "assumptions": {
+    "discount_rate": 0.0649,
+    "built_as": "10-year Treasury 1.49% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -165321666.66666666,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.002023411187202173,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "revenue growth +1.9%, +3.5%, -6.0%, +3.3% (fiscal years to 2020-12-31, filed 2021-02-24)",
+     "net margin 13.19%, 14.25%, 14.37%, 16.07%, 15.89%",
+     "operating cash flow / net income 2.22, 2.20, 2.41, 1.72, 1.70",
+     "free cash flow latest -0.36 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.019039741251134057,
+      0.035326940596236645,
+      -0.05961074942966427,
+      0.033352356484440904
+     ],
+     "net_margin": [
+      0.13191453238676737,
+      0.14247035870233496,
+      0.14372920587541282,
+      0.16069703668087978,
+      0.15892245904774543
+     ],
+     "cash_conversion": [
+      2.2174000654349584,
+      2.201079242207387,
+      2.4072529875221473,
+      1.7151375102408872,
+      1.6952225411015136
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend neutral, daily trend bearish (mixed or inconclusive (weekly neutral, daily bearish))",
+     "weekly trend: neutral - SMA30 (weekly): close 82.63 vs 80.7043, slope -0.085%; lower highs, higher lows (contracting)",
+     "daily trend: bearish - SMA50 (daily): close 81.97 vs 84.8834, slope -0.297%; lower highs, higher lows (contracting)",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 40.909 rising; MACD histogram (12, 26, 9) -0.392 rising; Rate of change 21 -0.029 rising",
+     "volume: bearish - up-day share 0.364, 20/50-day volume steady, relative volume 0.65",
+     "location vs support / resistance: bearish - resistance zone 83.4-84.24 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0178 of price, percentile 0.091 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 7: 2021-05-05 2.02 results, 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-06 5.02 director or officer change; 2021-05-12 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-21 5.02 director or officer change, 5.07 shareholder vote, 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-25 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-28 1.01 material agreement, 1.02 agreement terminated, 2.03 new debt obligation",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-K accepted 2020-02-21 (period 2019-12-31), 10-Q accepted 2020-05-08 (period 2020-03-31), 10-Q accepted 2020-08-06 (period 2020-06-30), 10-Q accepted 2020-10-30 (period 2020-09-30), 10-K accepted 2021-02-24 (period 2020-12-31), 10-Q accepted 2021-05-05 (period 2021-03-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2021-04-01T20:39:31.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change"
+      ],
+      "accession": "0000764622-21-000024"
+     },
+     {
+      "accepted": "2021-05-05T12:30:31.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000030"
+     },
+     {
+      "accepted": "2021-05-06T23:53:11.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change"
+      ],
+      "accession": "0000764622-21-000033"
+     },
+     {
+      "accepted": "2021-05-12T20:50:02.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000035"
+     },
+     {
+      "accepted": "2021-05-21T00:06:45.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "5.07 shareholder vote",
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000038"
+     },
+     {
+      "accepted": "2021-05-25T21:24:10.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000040"
+     },
+     {
+      "accepted": "2021-05-28T20:30:24.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "1.02 agreement terminated",
+       "2.03 new debt obligation"
+      ],
+      "accession": "0000764622-21-000042"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000764622-20-000017",
+      "filingDate": "2020-02-21",
+      "reportDate": "2019-12-31",
+      "acceptanceDateTime": "2020-02-21T13:37:06.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "pnw2019123110-kfinal.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-20-000038",
+      "filingDate": "2020-05-08",
+      "reportDate": "2020-03-31",
+      "acceptanceDateTime": "2020-05-08T12:36:34.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-0331202010q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-20-000060",
+      "filingDate": "2020-08-06",
+      "reportDate": "2020-06-30",
+      "acceptanceDateTime": "2020-08-06T12:34:20.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-0630202010q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-20-000077",
+      "filingDate": "2020-10-30",
+      "reportDate": "2020-09-30",
+      "acceptanceDateTime": "2020-10-30T12:33:16.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-20200930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-21-000013",
+      "filingDate": "2021-02-24",
+      "reportDate": "2020-12-31",
+      "acceptanceDateTime": "2021-02-24T13:32:56.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "pnw-20201231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-21-000031",
+      "filingDate": "2021-05-05",
+      "reportDate": "2021-03-31",
+      "acceptanceDateTime": "2021-05-05T12:33:07.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-20210331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%",
+    "evidence": [
+     "2486 cio-631 backtest trades closed before 2021-06-30 in 50 formation months (2017-03..2021-05): mean excess over SPY -5.81% per trade, t = -3.56, halves +1.71% / -13.34%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.51"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2021-06-30T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2019-02-22",
+     "revenue": 3498682000.0,
+     "net_income": 461527000.0,
+     "ocf": 1023390000.0,
+     "gross_profit": null,
+     "capex": 1275472000.0
+    },
+    {
+     "fiscal_year_end": "2017-12-31",
+     "filed": "2020-02-21",
+     "revenue": 3565296000.0,
+     "net_income": 507949000.0,
+     "ocf": 1118036000.0,
+     "gross_profit": null,
+     "capex": 1408774000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-31",
+     "filed": "2021-02-24",
+     "revenue": 3691247000.0,
+     "net_income": 530540000.0,
+     "ocf": 1277144000.0,
+     "gross_profit": null,
+     "capex": 1178169000.0
+    },
+    {
+     "fiscal_year_end": "2019-12-31",
+     "filed": "2021-02-24",
+     "revenue": 3471209000.0,
+     "net_income": 557813000.0,
+     "ocf": 956726000.0,
+     "gross_profit": null,
+     "capex": 1191447000.0
+    },
+    {
+     "fiscal_year_end": "2020-12-31",
+     "filed": "2021-02-24",
+     "revenue": 3586982000.0,
+     "net_income": 570052000.0,
+     "ocf": 966365000.0,
+     "gross_profit": null,
+     "capex": 1326584000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 3498682000.0,
+      "accession": "0000764622-19-000019",
+      "form": "10-K",
+      "available_at": "2019-02-22T13:38:14Z",
+      "revision": 1,
+      "first_reported": 3498682000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 461527000.0,
+      "accession": "0000764622-19-000019",
+      "form": "10-K",
+      "available_at": "2019-02-22T13:38:14Z",
+      "revision": 3,
+      "first_reported": 461527000,
+      "class": "registrant",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 1023390000.0,
+      "accession": "0000764622-19-000019",
+      "form": "10-K",
+      "available_at": "2019-02-22T13:38:14Z",
+      "revision": 3,
+      "first_reported": 1023390000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1275472000.0,
+      "accession": "0000764622-19-000019",
+      "form": "10-K",
+      "available_at": "2019-02-22T13:38:14Z",
+      "revision": 3,
+      "first_reported": 1275472000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3565296000.0,
+      "accession": "0000764622-20-000017",
+      "form": "10-K",
+      "available_at": "2020-02-21T13:38:06Z",
+      "revision": 2,
+      "first_reported": 3565296000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 507949000.0,
+      "accession": "0000764622-20-000017",
+      "form": "10-K",
+      "available_at": "2020-02-21T13:38:06Z",
+      "revision": 3,
+      "first_reported": 507949000,
+      "class": "registrant",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 1118036000.0,
+      "accession": "0000764622-20-000017",
+      "form": "10-K",
+      "available_at": "2020-02-21T13:38:06Z",
+      "revision": 3,
+      "first_reported": 1118036000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1408774000.0,
+      "accession": "0000764622-20-000017",
+      "form": "10-K",
+      "available_at": "2020-02-21T13:38:06Z",
+      "revision": 3,
+      "first_reported": 1408774000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3691247000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 3,
+      "first_reported": 3691247000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 530540000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 3,
+      "first_reported": 530540000,
+      "class": "registrant",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 1277144000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 3,
+      "first_reported": 1277144000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1178169000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 3,
+      "first_reported": 1178169000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3471209000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 2,
+      "first_reported": 3471209000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 557813000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 2,
+      "first_reported": 557813000,
+      "class": "registrant",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 956726000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 2,
+      "first_reported": 956726000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1191447000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 2,
+      "first_reported": 1191447000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 3586982000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 1,
+      "first_reported": 3586982000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 570052000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 1,
+      "first_reported": 570052000,
+      "class": "registrant",
+      "concept": "us-gaap:ProfitLoss"
+     },
+     "ocf": {
+      "value": 966365000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 1,
+      "first_reported": 966365000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 1326584000.0,
+      "accession": "0000764622-21-000013",
+      "form": "10-K",
+      "available_at": "2021-02-24T13:33:56Z",
+      "revision": 1,
+      "first_reported": 1326584000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2021-06-30T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 20
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2021-06-30T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "PNW",
+   "side": "buy",
+   "qty": 40,
+   "price": 81.970001,
+   "stop": 69.67,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2021-07-01T13:30:00+00:00",
+   "data_as_of": "2021-06-30",
+   "notional": 3278.80004,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "NEUTRAL",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "PNW: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2021-06-30 (1 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 40, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 492.00 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 492.00 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.56 USD at 10 bp a side vs planned risk 492.00"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2021: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "PNW",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 966,365,000 vs net income 570,052,000 (ratio 1.70)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -2.1%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +0.2% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "HIGH",
+    "detail": "net debt / EBITDA 4.36",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating income / interest 3.4x",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.88",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2020-12-31 (181 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2021-03-31 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "PNW traded on 2021-06-30 (True); SEC CIK 764622 'PINNACLE WEST CAPITAL CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2021-07-29 (29 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 21% a year: a 3-day 1-sigma move is 2.3% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2021-05-05",
+   "median_gap_days": 85,
+   "expected_around": "2021-07-29",
+   "days_after_decision": 29
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "PNW traded on 2021-06-30 (True); SEC CIK 764622 'PINNACLE WEST CAPITAL CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 81.970001,
+   "shares_outstanding": 112750962.0,
+   "shares_as_of": "2021-04-28",
+   "market_cap": 9242196467.89096,
+   "enterprise_value": 15665494467.89096,
+   "net_cash": -6423298000.0,
+   "pe_ttm": 16.21290069658726,
+   "ev_to_ebitda": 10.624960216420156,
+   "ev_to_sales_ttm": 4.367318951667714,
+   "fcf_yield": -0.017887703127825037,
+   "earnings_yield": 0.06167927742939271,
+   "assumptions": {
+    "discount_rate": 0.0649,
+    "built_as": "10-year Treasury 1.49% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -165321666.66666666,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.002023411187202173,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "revenue growth +1.9%, +3.5%, -6.0%, +3.3% (fiscal years to 2020-12-31, filed 2021-02-24)",
+     "net margin 13.19%, 14.25%, 14.37%, 16.07%, 15.89%",
+     "operating cash flow / net income 2.22, 2.20, 2.41, 1.72, 1.70",
+     "free cash flow latest -0.36 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.019039741251134057,
+      0.035326940596236645,
+      -0.05961074942966427,
+      0.033352356484440904
+     ],
+     "net_margin": [
+      0.13191453238676737,
+      0.14247035870233496,
+      0.14372920587541282,
+      0.16069703668087978,
+      0.15892245904774543
+     ],
+     "cash_conversion": [
+      2.2174000654349584,
+      2.201079242207387,
+      2.4072529875221473,
+      1.7151375102408872,
+      1.6952225411015136
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend neutral, daily trend bearish (mixed or inconclusive (weekly neutral, daily bearish))",
+     "weekly trend: neutral - SMA30 (weekly): close 82.63 vs 80.7043, slope -0.085%; lower highs, higher lows (contracting)",
+     "daily trend: bearish - SMA50 (daily): close 81.97 vs 84.8834, slope -0.297%; lower highs, higher lows (contracting)",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 40.909 rising; MACD histogram (12, 26, 9) -0.392 rising; Rate of change 21 -0.029 rising",
+     "volume: bearish - up-day share 0.364, 20/50-day volume steady, relative volume 0.65",
+     "location vs support / resistance: bearish - resistance zone 83.4-84.24 (daily) within 1 ATR overhead",
+     "volatility: neutral - ATR 0.0178 of price, percentile 0.091 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 7: 2021-05-05 2.02 results, 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-06 5.02 director or officer change; 2021-05-12 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-21 5.02 director or officer change, 5.07 shareholder vote, 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-25 7.01 Regulation FD disclosure, 9.01 exhibits; 2021-05-28 1.01 material agreement, 1.02 agreement terminated, 2.03 new debt obligation",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-K accepted 2020-02-21 (period 2019-12-31), 10-Q accepted 2020-05-08 (period 2020-03-31), 10-Q accepted 2020-08-06 (period 2020-06-30), 10-Q accepted 2020-10-30 (period 2020-09-30), 10-K accepted 2021-02-24 (period 2020-12-31), 10-Q accepted 2021-05-05 (period 2021-03-31)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2021-04-01T20:39:31.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change"
+      ],
+      "accession": "0000764622-21-000024"
+     },
+     {
+      "accepted": "2021-05-05T12:30:31.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000030"
+     },
+     {
+      "accepted": "2021-05-06T23:53:11.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change"
+      ],
+      "accession": "0000764622-21-000033"
+     },
+     {
+      "accepted": "2021-05-12T20:50:02.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000035"
+     },
+     {
+      "accepted": "2021-05-21T00:06:45.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "5.07 shareholder vote",
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000038"
+     },
+     {
+      "accepted": "2021-05-25T21:24:10.000Z",
+      "form": "8-K",
+      "items": [
+       "7.01 Regulation FD disclosure",
+       "9.01 exhibits"
+      ],
+      "accession": "0000764622-21-000040"
+     },
+     {
+      "accepted": "2021-05-28T20:30:24.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "1.02 agreement terminated",
+       "2.03 new debt obligation"
+      ],
+      "accession": "0000764622-21-000042"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000764622-20-000017",
+      "filingDate": "2020-02-21",
+      "reportDate": "2019-12-31",
+      "acceptanceDateTime": "2020-02-21T13:37:06.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "pnw2019123110-kfinal.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-20-000038",
+      "filingDate": "2020-05-08",
+      "reportDate": "2020-03-31",
+      "acceptanceDateTime": "2020-05-08T12:36:34.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-0331202010q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-20-000060",
+      "filingDate": "2020-08-06",
+      "reportDate": "2020-06-30",
+      "acceptanceDateTime": "2020-08-06T12:34:20.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-0630202010q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-20-000077",
+      "filingDate": "2020-10-30",
+      "reportDate": "2020-09-30",
+      "acceptanceDateTime": "2020-10-30T12:33:16.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-20200930.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-21-000013",
+      "filingDate": "2021-02-24",
+      "reportDate": "2020-12-31",
+      "acceptanceDateTime": "2021-02-24T13:32:56.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "pnw-20201231.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000764622-21-000031",
+      "filingDate": "2021-05-05",
+      "reportDate": "2021-03-31",
+      "acceptanceDateTime": "2021-05-05T12:33:07.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "pnw-20210331.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.51"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2021-06-29",
+   "years": [
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2017-02-24",
+     "revenue": 3498682000.0,
+     "net_income": 461527000.0,
+     "ocf": 1023390000.0,
+     "gross_profit": null,
+     "capex": 1275472000.0
+    },
+    {
+     "fiscal_year_end": "2017-12-31",
+     "filed": "2018-02-23",
+     "revenue": 3565296000.0,
+     "net_income": 507949000.0,
+     "ocf": 1118036000.0,
+     "gross_profit": null,
+     "capex": 1408774000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-31",
+     "filed": "2019-02-22",
+     "revenue": 3691247000.0,
+     "net_income": 530540000.0,
+     "ocf": 1277144000.0,
+     "gross_profit": null,
+     "capex": 1178169000.0
+    },
+    {
+     "fiscal_year_end": "2019-12-31",
+     "filed": "2020-02-21",
+     "revenue": 3471209000.0,
+     "net_income": 557813000.0,
+     "ocf": 956726000.0,
+     "gross_profit": null,
+     "capex": 1191447000.0
+    },
+    {
+     "fiscal_year_end": "2020-12-31",
+     "filed": "2021-02-24",
+     "revenue": 3586982000.0,
+     "net_income": 570052000.0,
+     "ocf": 966365000.0,
+     "gross_profit": null,
+     "capex": 1326584000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "PNW",
+   "side": "buy",
+   "qty": 40,
+   "price": 81.970001,
+   "stop": 69.67,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2021-07-01T13:30:00+00:00",
+   "data_as_of": "2021-06-30",
+   "notional": 3278.80004,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "66a12026c53cee6c679836a3af09b7397ba50de343ecd85f014217d133eb3c76",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

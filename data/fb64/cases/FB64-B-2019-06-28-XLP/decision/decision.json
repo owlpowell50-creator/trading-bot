@@ -1,0 +1,1253 @@
+{
+ "case": "FB64-B-2019-06-28-XLP",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2019-06-28T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:57:48+00:00",
+ "company": {
+  "symbol": "SAM",
+  "cik": 949870,
+  "name": "BOSTON BEER CO INC",
+  "sic": "2082"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "NEUTRAL",
+   "technical": "SUPPORTIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "technical: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "SAM: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2019-06-28 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 8, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 453.28 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 453.28 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.04 USD at 10 bp a side vs planned risk 453.28"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2019: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "SAM",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 163,447,000 vs net income 92,663,000 (ratio 1.76)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -11.7%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares -3.7% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA -0.65",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 1.92",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2018-12-29 (181 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2019-03-30 (90 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "SAM traded on 2019-06-28 (True); SEC CIK 949870 'BOSTON BEER CO INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2019-07-25 (27 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 35% a year: a 3-day 1-sigma move is 3.8% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2019-07-25",
+   "days_after_decision": 27,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2019-04-24",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2019-06-30",
+    "latest_10q": "2019-08-14",
+    "latest_10k": "2019-09-28",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "SAM traded on 2019-06-28 (True); SEC CIK 949870 'BOSTON BEER CO INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": false,
+   "why": "no shares outstanding or no annual report"
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "revenue growth +6.3%, -5.6%, -4.8%, +15.4% (fiscal years to 2018-12-29, filed 2019-02-20)",
+     "net margin 10.05%, 10.25%, 9.64%, 11.48%, 9.31%",
+     "operating cash flow / net income 1.56, 1.71, 1.77, 1.37, 1.76",
+     "free cash flow latest 0.11 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.0630415932545374,
+      -0.05572049745086638,
+      -0.04793887335814817,
+      0.1537175315646031
+     ],
+     "net_margin": [
+      0.10048980794168816,
+      0.1025216316955124,
+      0.0963642621843993,
+      0.11477394923707288,
+      0.09306793860085232
+     ],
+     "cash_conversion": [
+      1.5561641118323177,
+      1.71401426626293,
+      1.7652062416284102,
+      1.3728760512473623,
+      1.7638863408264356
+     ]
+    }
+   },
+   "technical": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "weekly trend bullish, daily trend bullish (weekly bullish / daily bullish)",
+     "weekly trend: bullish - SMA30 (weekly): close 377.76 vs 291.5077, slope 2.379%; higher highs and higher lows",
+     "daily trend: bullish - SMA50 (daily): close 377.76 vs 328.2146, slope 5.338%; higher highs and higher lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 77.333 rising; MACD histogram (12, 26, 9) 3.645 rising; Rate of change 21 0.189 rising",
+     "volume: bullish - up-day share 0.763, 20/50-day volume falling, relative volume 1.8",
+     "location vs support / resistance: neutral - no zone within 1 ATR",
+     "volatility: neutral - ATR 0.0275 of price, percentile 0.107 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "SUPPORTIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 3: 2019-04-24 2.02 results, 9.01 exhibits; 2019-05-09 1.01 material agreement, 8.01 other events; 2019-05-20 5.07 shareholder vote, 8.01 other events",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-K accepted 2018-02-21 (period 2017-12-30), 10-Q accepted 2018-04-25 (period 2018-03-31), 10-Q accepted 2018-07-26 (period 2018-06-30), 10-Q accepted 2018-10-25 (period 2018-09-29), 10-K accepted 2019-02-20 (period 2018-12-29), 10-Q accepted 2019-04-24 (period 2019-03-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2019-04-24T20:24:55.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-19-117163"
+     },
+     {
+      "accepted": "2019-05-09T20:35:59.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "8.01 other events"
+      ],
+      "accession": "0001193125-19-143046"
+     },
+     {
+      "accepted": "2019-05-20T20:04:43.000Z",
+      "form": "8-K",
+      "items": [
+       "5.07 shareholder vote",
+       "8.01 other events"
+      ],
+      "accession": "0001564590-19-019828"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001193125-18-052024",
+      "filingDate": "2018-02-21",
+      "reportDate": "2017-12-30",
+      "acceptanceDateTime": "2018-02-21T21:31:16.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d518850d10k.htm",
+      "primaryDocDescription": "FORM 10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-18-131461",
+      "filingDate": "2018-04-25",
+      "reportDate": "2018-03-31",
+      "acceptanceDateTime": "2018-04-25T20:40:55.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d557767d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-18-227834",
+      "filingDate": "2018-07-26",
+      "reportDate": "2018-06-30",
+      "acceptanceDateTime": "2018-07-26T20:31:01.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d474143d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-18-307770",
+      "filingDate": "2018-10-25",
+      "reportDate": "2018-09-29",
+      "acceptanceDateTime": "2018-10-25T20:32:39.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d637897d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-19-045425",
+      "filingDate": "2019-02-20",
+      "reportDate": "2018-12-29",
+      "acceptanceDateTime": "2019-02-20T21:33:00.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d681882d10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-19-117188",
+      "filingDate": "2019-04-24",
+      "reportDate": "2019-03-30",
+      "acceptanceDateTime": "2019-04-24T20:34:06.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d699592d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar: 1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%",
+    "evidence": [
+     "1314 cio-631 backtest trades closed before 2019-06-28 in 25 formation months (2017-03..2019-04): mean excess over SPY -3.50% per trade, t = -2.12, halves +1.93% / -8.51%"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.60"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2019-06-28T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2014-12-27",
+     "filed": "2017-02-22",
+     "revenue": 903007000.0,
+     "net_income": 90743000.0,
+     "ocf": 141211000.0,
+     "gross_profit": 465011000.0,
+     "capex": 151784000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-26",
+     "filed": "2018-02-21",
+     "revenue": 959934000.0,
+     "net_income": 98414000.0,
+     "ocf": 168683000.0,
+     "gross_profit": 501617000.0,
+     "capex": 74187000.0
+    },
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2019-02-20",
+     "revenue": 906446000.0,
+     "net_income": 87349000.0,
+     "ocf": 154189000.0,
+     "gross_profit": 459670000.0,
+     "capex": 49913000.0
+    },
+    {
+     "fiscal_year_end": "2017-12-30",
+     "filed": "2019-02-20",
+     "revenue": 862992000.0,
+     "net_income": 99049000.0,
+     "ocf": 135982000.0,
+     "gross_profit": 449901000.0,
+     "capex": 32987000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-29",
+     "filed": "2019-02-20",
+     "revenue": 995649000.0,
+     "net_income": 92663000.0,
+     "ocf": 163447000.0,
+     "gross_profit": 512243000.0,
+     "capex": 55460000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 903007000.0,
+      "accession": "0001193125-17-052150",
+      "form": "10-K",
+      "available_at": "2017-02-22T21:37:07Z",
+      "revision": 3,
+      "first_reported": 903007000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 465011000.0,
+      "accession": "0001193125-17-052150",
+      "form": "10-K",
+      "available_at": "2017-02-22T21:37:07Z",
+      "revision": 3,
+      "first_reported": 465011000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 90743000.0,
+      "accession": "0001193125-17-052150",
+      "form": "10-K",
+      "available_at": "2017-02-22T21:37:07Z",
+      "revision": 3,
+      "first_reported": 90743000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 141211000.0,
+      "accession": "0001193125-17-052150",
+      "form": "10-K",
+      "available_at": "2017-02-22T21:37:07Z",
+      "revision": 3,
+      "first_reported": 141211000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 151784000.0,
+      "accession": "0001193125-17-052150",
+      "form": "10-K",
+      "available_at": "2017-02-22T21:37:07Z",
+      "revision": 3,
+      "first_reported": 151784000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 959934000.0,
+      "accession": "0001193125-18-052024",
+      "form": "10-K",
+      "available_at": "2018-02-21T21:32:16Z",
+      "revision": 3,
+      "first_reported": 959934000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 501617000.0,
+      "accession": "0001193125-18-052024",
+      "form": "10-K",
+      "available_at": "2018-02-21T21:32:16Z",
+      "revision": 3,
+      "first_reported": 501617000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 98414000.0,
+      "accession": "0001193125-18-052024",
+      "form": "10-K",
+      "available_at": "2018-02-21T21:32:16Z",
+      "revision": 3,
+      "first_reported": 98414000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 168683000.0,
+      "accession": "0001193125-18-052024",
+      "form": "10-K",
+      "available_at": "2018-02-21T21:32:16Z",
+      "revision": 3,
+      "first_reported": 168683000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 74187000.0,
+      "accession": "0001193125-18-052024",
+      "form": "10-K",
+      "available_at": "2018-02-21T21:32:16Z",
+      "revision": 3,
+      "first_reported": 74187000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 906446000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 3,
+      "first_reported": 906446000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 459670000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 3,
+      "first_reported": 459670000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 87349000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 3,
+      "first_reported": 87349000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 154189000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 154189000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 49913000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 3,
+      "first_reported": 49913000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 862992000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 2,
+      "first_reported": 862992000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 449901000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 2,
+      "first_reported": 449901000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 99049000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 2,
+      "first_reported": 99049000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 135982000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 135982000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 32987000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 2,
+      "first_reported": 32987000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 995649000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 995649000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 512243000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 512243000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 92663000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 92663000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 163447000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 163447000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 55460000.0,
+      "accession": "0001193125-19-045425",
+      "form": "10-K",
+      "available_at": "2019-02-20T21:34:00Z",
+      "revision": 1,
+      "first_reported": 55460000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2019-06-28T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 25
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2019-06-28T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "SAM",
+   "side": "buy",
+   "qty": 8,
+   "price": 377.76001,
+   "stop": 321.1,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2019-07-01T13:30:00+00:00",
+   "data_as_of": "2019-06-28",
+   "notional": 3022.08008,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "NEUTRAL",
+   "technical": "SUPPORTIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "technical: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "SAM: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2019-06-28 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 8, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 453.28 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 453.28 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.04 USD at 10 bp a side vs planned risk 453.28"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2019: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "SAM",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 163,447,000 vs net income 92,663,000 (ratio 1.76)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -11.7%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares -3.7% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA -0.65",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 1.92",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2018-12-29 (181 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2019-03-30 (90 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "SAM traded on 2019-06-28 (True); SEC CIK 949870 'BOSTON BEER CO INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2019-07-24 (26 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 35% a year: a 3-day 1-sigma move is 3.8% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2019-04-24",
+   "median_gap_days": 91,
+   "expected_around": "2019-07-24",
+   "days_after_decision": 26
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "SAM traded on 2019-06-28 (True); SEC CIK 949870 'BOSTON BEER CO INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": false,
+   "why": "no shares outstanding or no annual report"
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "revenue growth +6.3%, -5.6%, -4.8%, +15.4% (fiscal years to 2018-12-29, filed 2019-02-20)",
+     "net margin 10.05%, 10.25%, 9.64%, 11.48%, 9.31%",
+     "operating cash flow / net income 1.56, 1.71, 1.77, 1.37, 1.76",
+     "free cash flow latest 0.11 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.0630415932545374,
+      -0.05572049745086638,
+      -0.04793887335814817,
+      0.1537175315646031
+     ],
+     "net_margin": [
+      0.10048980794168816,
+      0.1025216316955124,
+      0.0963642621843993,
+      0.11477394923707288,
+      0.09306793860085232
+     ],
+     "cash_conversion": [
+      1.5561641118323177,
+      1.71401426626293,
+      1.7652062416284102,
+      1.3728760512473623,
+      1.7638863408264356
+     ]
+    }
+   },
+   "technical": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "weekly trend bullish, daily trend bullish (weekly bullish / daily bullish)",
+     "weekly trend: bullish - SMA30 (weekly): close 377.76 vs 291.5077, slope 2.379%; higher highs and higher lows",
+     "daily trend: bullish - SMA50 (daily): close 377.76 vs 328.2146, slope 5.338%; higher highs and higher lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 77.333 rising; MACD histogram (12, 26, 9) 3.645 rising; Rate of change 21 0.189 rising",
+     "volume: bullish - up-day share 0.763, 20/50-day volume falling, relative volume 1.8",
+     "location vs support / resistance: neutral - no zone within 1 ATR",
+     "volatility: neutral - ATR 0.0275 of price, percentile 0.107 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "SUPPORTIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 3: 2019-04-24 2.02 results, 9.01 exhibits; 2019-05-09 1.01 material agreement, 8.01 other events; 2019-05-20 5.07 shareholder vote, 8.01 other events",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-K accepted 2018-02-21 (period 2017-12-30), 10-Q accepted 2018-04-25 (period 2018-03-31), 10-Q accepted 2018-07-26 (period 2018-06-30), 10-Q accepted 2018-10-25 (period 2018-09-29), 10-K accepted 2019-02-20 (period 2018-12-29), 10-Q accepted 2019-04-24 (period 2019-03-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2019-04-24T20:24:55.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-19-117163"
+     },
+     {
+      "accepted": "2019-05-09T20:35:59.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "8.01 other events"
+      ],
+      "accession": "0001193125-19-143046"
+     },
+     {
+      "accepted": "2019-05-20T20:04:43.000Z",
+      "form": "8-K",
+      "items": [
+       "5.07 shareholder vote",
+       "8.01 other events"
+      ],
+      "accession": "0001564590-19-019828"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001193125-18-052024",
+      "filingDate": "2018-02-21",
+      "reportDate": "2017-12-30",
+      "acceptanceDateTime": "2018-02-21T21:31:16.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d518850d10k.htm",
+      "primaryDocDescription": "FORM 10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-18-131461",
+      "filingDate": "2018-04-25",
+      "reportDate": "2018-03-31",
+      "acceptanceDateTime": "2018-04-25T20:40:55.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d557767d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-18-227834",
+      "filingDate": "2018-07-26",
+      "reportDate": "2018-06-30",
+      "acceptanceDateTime": "2018-07-26T20:31:01.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d474143d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-18-307770",
+      "filingDate": "2018-10-25",
+      "reportDate": "2018-09-29",
+      "acceptanceDateTime": "2018-10-25T20:32:39.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d637897d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-19-045425",
+      "filingDate": "2019-02-20",
+      "reportDate": "2018-12-29",
+      "acceptanceDateTime": "2019-02-20T21:33:00.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d681882d10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-19-117188",
+      "filingDate": "2019-04-24",
+      "reportDate": "2019-03-30",
+      "acceptanceDateTime": "2019-04-24T20:34:06.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d699592d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.60"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2019-06-27",
+   "years": [
+    {
+     "fiscal_year_end": "2014-12-27",
+     "filed": "2015-02-24",
+     "revenue": 903007000.0,
+     "net_income": 90743000.0,
+     "ocf": 141211000.0,
+     "gross_profit": 465011000.0,
+     "capex": 151784000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-26",
+     "filed": "2016-02-18",
+     "revenue": 959934000.0,
+     "net_income": 98414000.0,
+     "ocf": 168683000.0,
+     "gross_profit": 501617000.0,
+     "capex": 74187000.0
+    },
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2017-02-22",
+     "revenue": 906446000.0,
+     "net_income": 87349000.0,
+     "ocf": 154189000.0,
+     "gross_profit": 459670000.0,
+     "capex": 49913000.0
+    },
+    {
+     "fiscal_year_end": "2017-12-30",
+     "filed": "2018-02-21",
+     "revenue": 862992000.0,
+     "net_income": 99049000.0,
+     "ocf": 135982000.0,
+     "gross_profit": 449901000.0,
+     "capex": 32987000.0
+    },
+    {
+     "fiscal_year_end": "2018-12-29",
+     "filed": "2019-02-20",
+     "revenue": 995649000.0,
+     "net_income": 92663000.0,
+     "ocf": 163447000.0,
+     "gross_profit": 512243000.0,
+     "capex": 55460000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "SAM",
+   "side": "buy",
+   "qty": 8,
+   "price": 377.76001,
+   "stop": 321.1,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2019-07-01T13:30:00+00:00",
+   "data_as_of": "2019-06-28",
+   "notional": 3022.08008,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "2ab90ed71c24bae90137184ca0437daf2d04f4eae23f486c76a7a6f6129641f2",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}
