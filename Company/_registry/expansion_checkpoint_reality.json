@@ -816,21 +816,21 @@
   "57": {
    "title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "calendar {'historical': 1767, 'confirmed': 78, 'tentative': 8, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
+   "evidence": "calendar {'historical': 1767, 'confirmed': 78, 'tentative': 8, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); Treasury auctions and consensus: units 57b and 57c",
    "tests": "7",
    "command": "python -m bot.reality events (GitHub); catalysts",
    "status_at_start": "NOT STARTED"
   },
   "57b": {
-   "title": "Treasury auction calendar",
-   "status": "BLOCKED",
-   "evidence": "needs a new external service (TreasuryDirect): owner approval REQ-0001 pending",
-   "tests": "—",
-   "command": "—",
+   "title": "Treasury auction calendar (TreasuryDirect, owner's GRANT-0001)",
+   "status": "VALIDATED WITH HISTORICAL DATA",
+   "evidence": "213 auctions read (207 held with results, 6 confirmed ahead); every held auction's bidder shares add up to 100%; 30 long-end auctions against a model baseline (no tail: needs when-issued yields), 11 of 19 moved the bond fund with the demand reading (a description, not a rule); the service's live field names differ from its documentation (mapped)",
+   "tests": "test_reality_fresh: TestTreasury (6)",
+   "command": "python -m bot.reality treasury (GitHub; daily from 7 Dec)",
    "status_at_start": "MISSING"
   },
   "58": {
-   "title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused)",
+   "title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 on bars (level 4: unit 58b)",
    "status": "VALIDATED WITH HISTORICAL DATA",
    "evidence": "21 real day trades simulated on real 5-minute bars; on 7 with recorded plans: idealized 146.57, simulated -57.55, actual 58.21",
    "tests": "8, 9, 10, 11, 12, 20",
@@ -868,6 +868,38 @@
    "tests": "21",
    "command": "audit-strategy NAME; review-performance",
    "status_at_start": "NOT STARTED"
+  },
+  "56b": {
+   "title": "Share-class changes and reorganizations: atomic conversions, cost carried, cash in lieu; CUSIP issuer test; grouped events",
+   "status": "VALIDATED WITH HISTORICAL DATA",
+   "evidence": "13/13 checks on Alpaca's records of Sirius XM (10 Sep 2024: 4 securities into a new SIRI that reuses the ticker; the old SIRI conversion reported twice, as a merger and as a reverse split, counted once) and Lions Gate (7 May 2025); a scan of every conversion Alpaca reported 2023-01-01..2026-12-05: 1227 conversions, 60 share-class changes found by the CUSIP issuer number, 177 grouped events, 321 unit splits refused without cost fractions, 5 double reports dropped, 0 failures. Constellation Brands' 2022 class B reclassification is not in Alpaca's records (checked, not guessed)",
+   "tests": "test_reality_fresh: TestReorganizations (8)",
+   "command": "python -m bot.reality reorg (GitHub)",
+   "status_at_start": "MISSING"
+  },
+  "57c": {
+   "title": "Consensus expectations with source and timestamp (Alpaca news feed; Fiscal.ai items)",
+   "status": "VALIDATED WITH HISTORICAL DATA",
+   "evidence": "5 of the 8 releases inside the feed's archive (it starts April-May 2026; the 16 earlier releases have no items) measured; 2 rejected by the cross-checks (the item's stated actual matched no filed revenue: another figure or period) and 1 not measurable yet (no filed revenue for the quarter); 1 estimate published before its release; 3 of 5 beats were followed by a loss against SPY; estimates stay in the run",
+   "tests": "test_reality_fresh: TestConsensus (7)",
+   "command": "python -m bot.reality consensus (GitHub; daily on a new results 8-K)",
+   "status_at_start": "MISSING"
+  },
+  "58b": {
+   "title": "Level 4 execution: quote-aware fills on SIP NBBO quotes and trade prints (no depth)",
+   "status": "VALIDATED WITH HISTORICAL DATA",
+   "evidence": "pre-registered criteria {'a_market_median_abs_bps': True, 'b_not_worse_than_level3': True, 'c_first_leg_agreement': True}: on 32 real paper market orders the median |level 4 - paper fill| is 0.95 bps vs 4.99 at level 3; 14/14 brackets name the broker's first leg (no bar held both legs: the ordering case is shown on synthetic data only); the paper engine fills a median 3.9 s after receiving an order; compared with Alpaca's paper engine, not real money",
+   "tests": "test_reality_fresh: TestLevel4 (8)",
+   "command": "python -m bot.reality level4 (GitHub)",
+   "status_at_start": "MISSING"
+  },
+  "62b": {
+   "title": "Fresh-data checks registered before the data, judged by the daily job",
+   "status": "IMPLEMENTED",
+   "evidence": "8 checks in state/reality/forward_checks.jsonl, all registered on 6 Dec 2026 before their first data (results now: {'PENDING': 8}); first judgments from Mon 7 Dec; PROSPECTIVELY VALIDATED needs a check's PASS. The owner's separate 30-day experiment is not started (REQ-0002 pending)",
+   "tests": "test_reality_fresh: TestForwardChecks (7)",
+   "command": "python -m bot.reality forward-checks; daily",
+   "status_at_start": "MISSING"
   }
  },
  "measurements": {
@@ -878,7 +910,7 @@
   },
   "Corporate-action support": {
    "before": "1 of 12 action types in any accounting (cash distributions, reported as owed); splits only through adjusted bars",
-   "after": "splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs (cost fraction required), delistings, worthless removals in the ledger and master (10 of 12 types; suspensions recorded, share-class changes/reorganizations not modelled)",
+   "after": "all 12 types: splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs (cost fraction required), delistings, worthless removals, suspensions, share-class changes and reorganizations (6 Dec 2026; 1227 real conversions 2023-2026 run through, 0 failures)",
    "how": "types handled by ledger + security master with a passing test"
   },
   "Security identity accuracy": {
@@ -888,12 +920,12 @@
   },
   "Market catalyst coverage": {
    "before": "BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources",
-   "after": "{'historical': 1767, 'confirmed': 78, 'tentative': 8, 'scheduled': 0}; expectation checks on 24 results releases (3 companies)",
+   "after": "{'historical': 1767, 'confirmed': 78, 'tentative': 8, 'scheduled': 0}; expectation checks on 24 results releases (3 companies); Treasury auctions (213); consensus surprises on 5 releases",
    "how": "calendar sources and statuses"
   },
   "Execution simulator capabilities": {
    "before": "fixed basis-point costs at bar prices; 0 of 4 order types, 0 of 9 order states",
-   "after": "4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 refused",
+   "after": "4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 on quotes and prints (no depth): VALIDATED WITH HISTORICAL DATA (against the paper broker's fills)",
    "how": "order types/states covered by tests"
   },
   "Ledger reconciliation accuracy": {
@@ -947,7 +979,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-06T13:05:03Z",
+ "updated": "2026-12-06T13:08:08Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",
@@ -983,9 +1015,9 @@
  "dependencies": [
   "Alpaca paper and market-data APIs (keys only in GitHub secrets): broker history, bars, corporate actions, calendar",
   "SEC EDGAR (submissions, companyfacts, filing indexes): public, contact User-Agent",
-  "No licensed analyst-consensus provider: consensus surprises stay refused",
-  "TreasuryDirect for Treasury auctions: BLOCKED until the owner approves a new service (REQ-0001)",
-  "Quote or order-book history: none, so execution level 4 stays NOT SUPPORTED"
+  "TreasuryDirect securities web service (public domain) under the owner's GRANT-0001 of 6 Dec 2026",
+  "Alpaca news API (the owner's data subscription; items are Fiscal.ai's): consensus estimates as stated, used in the run only",
+  "Alpaca SIP quotes and trade prints (day-trader keys): level 4, used in the run only; no order-book depth exists for US stocks here"
  ],
  "problems": [
   "PDBC's repository price file is unadjusted for its 4.48708 distribution of 3 Dec 2026 (-25.5% on that day); FB46 flags it FAILING and readiness item 1 is NOT MET until the file is adjusted (secmaster.adjusted can derive the total-return series)",
@@ -993,24 +1025,31 @@
   "The learning journal holds two day trades twice (SK- and DT- records for the V and COST trades of 3-4 Dec): FB39 counts should be checked; journal lines are hash-chained, so a fix is an amendment",
   "Two paper-account identifiers are in the history of commit 5b0e688 (removed from the files 5 minutes later); purging history is the owner's decision",
   "Press-release parsing works for NVIDIA's format only; Visa's numbers were all rejected by the XBRL check and Costco's were not found",
-  "The 30-day experiment is NOT READY (4 of 12): market-data FAIL (PDBC), no authorized strategy, a failed Heartbeat run (5 Dec 00:05 UTC), no owner authorization"
+  "The Alpaca news feed this account receives is Fiscal.ai's (not Benzinga's, as Alpaca documents) and its archive starts April-May 2026: consensus exists for 5 of 24 releases; estimates are as the provider's text states them",
+  "Alpaca reports some conversions twice (a merger and a CUSIP-changing split on the same day: 5 cases in 2023-2026, Sirius XM 2024 among them); the master drops the split, any other consumer of Alpaca corporate actions must do the same",
+  "TreasuryDirect's live field names differ from its documentation, and its dated search answered HTTP 500 (6 Dec 2026): the reader uses the per-type 'auctioned' list (213 auctions; bills only ~3 months back)",
+  "Level 4 is validated against Alpaca's PAPER engine (fills a median 3.9 s after receipt), not real-money executions; no bar in the 14 real bracket exits held both legs, so the ordering case is shown on synthetic data only",
+  "The 30-day experiment is NOT READY: see readiness in the Control Center (market data, authorized strategy, scheduler, owner authorization)"
  ],
  "commands": [
   "python -m bot.reality audit | verify-accounting | review-portfolio | check-health | check-news | scan-opportunities",
   "python -m bot.reality review-performance | pending-research | audit-strategy orb-pair@v1 | replay-decision <ID>",
   "python -m bot.reality analyze-company NVDA 2024-03-01   (point in time)",
   "python -m bot.reality approvals list | check   ·   journal   ·   catalysts   ·   secmaster   ·   demos   ·   notes",
-  "GitHub (keys): Actions -> Reality checks -> Run workflow with daily | pit <CIK> | events | replay | any command above",
-  "python tools/check_done.py reality   ·   python -m unittest tests.test_reality"
+  "python -m bot.reality treasury | consensus | level4 | reorg | official-times | ca-forward | forward-checks | fresh   (GitHub)",
+  "GitHub (keys): Actions -> Reality checks -> Run workflow with daily | fresh | pit <CIK> | events | replay | any command above",
+  "python tools/check_done.py reality   ·   python -m unittest tests.test_reality tests.test_reality_fresh"
  ],
  "continuation": [
-  "Mon 7 Dec 22:10 UTC: the first scheduled Reality checks run; when it and the next ones are green, accounting becomes OPERATIONAL",
+  "Mon 7 Dec 22:10 UTC: the first scheduled Reality run (daily) adds the first accounting-history line, refreshes Treasury auctions, official release times and corporate actions, and judges the 8 fresh-data checks (state/reality/forward_checks.jsonl); accounting becomes OPERATIONAL only after several green runs",
+  "9-10 Dec: FOMC statement and CPI times (FC-07); 7-11 Dec auctions (FC-03); Costco's results, projected around 10 Dec (FC-05: point in time + consensus + reaction within 2 sessions)",
+  "22-23 Dec: FC-01 (10 sessions of reconciliation) and FC-02 (shadow predictions) can be judged; a PASS is what allows PROSPECTIVELY VALIDATED for that scope",
   "Fix the PDBC price adjustment at the data source (owner of bot/data.py / the risk agent's file), then readiness item 1",
   "Record new shadow predictions through bot/reality/forward.predict from the bots' shadow decisions so level C builds prospectively",
   "Add press-release parsers for the bots' other companies, each validated against XBRL before use",
   "Pre-register the counterfactual hypotheses (catalyst-day restriction, current rule) as tests on new days before any rule change",
-  "Owner decisions waiting: REQ-0001 (TreasuryDirect), REQ-0002 (the 30-day experiment), and whether to purge commit 5b0e688",
-  "Add the entity-break filter (bot/reality/pit.entity_breaks, 25% rule) to tools/factor_data.py and re-run the FB40 factor job: SPAC shell years may sit in FB40's factor tracks (claude-3, M-0062)"
+  "Add the entity-break filter (bot/reality/pit.entity_breaks, 25% rule) to tools/factor_data.py and re-run the FB40 factor job: SPAC shell years may sit in FB40's factor tracks (claude-3, M-0062)",
+  "Owner decisions waiting: REQ-0002 (the owner's 30-day experiment, not started), REQ-0003 (claude-3's GDELT request), whether to purge commit 5b0e688; FC-06 (level 4 on new paper orders) stays PENDING while the bots are in no-trade mode"
  ],
  "knowledge": [
   {
@@ -1036,6 +1075,30 @@
   {
    "note": "First-filed early years of a SPAC successor belong to the shell",
    "what": "claude-3's FB63 lesson; bot/reality/pit.entity_breaks now flags these (19 for NuScale)"
+  },
+  {
+   "note": "A merger and a split can be the same conversion reported twice",
+   "what": "Sirius XM 2024 in Alpaca's records: x0.1 merger and 10:1 split of the same CUSIP; 5 such pairs 2023-2026 (new)"
+  },
+  {
+   "note": "A data feed's live payload can differ from its documentation",
+   "what": "TreasuryDirect field names; Alpaca news is Fiscal.ai's, not Benzinga's (new)"
+  },
+  {
+   "note": "The paper broker fills a market order seconds after it receives it",
+   "what": "median 3.9 s on 32 orders; level 4 within 0.95 bps of the paper fill vs 4.99 at level 3 (new)"
   }
- ]
+ ],
+ "items_6_dec": {
+  "owner_words": "do this",
+  "results": {
+   "Treasury auctions": "57b VALIDATED WITH HISTORICAL DATA",
+   "consensus": "57c VALIDATED WITH HISTORICAL DATA (5 of 8 releases in the feed's archive)",
+   "order-book execution": "58b VALIDATED WITH HISTORICAL DATA against paper fills (quote-aware, no depth)",
+   "share-class/reorganization": "56b VALIDATED WITH HISTORICAL DATA",
+   "fresh data": "62b IMPLEMENTED: 8 checks registered before the data; nothing PROSPECTIVELY VALIDATED yet"
+  },
+  "where": "chat, 6 Dec 2026 13:00 Rome",
+  "on": "Treasury auctions, consensus, order-book execution, share-class/reorganization modelling, and anything confirmed on fresh data"
+ }
 }

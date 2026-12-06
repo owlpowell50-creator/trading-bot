@@ -97,6 +97,23 @@ def command_center(cp: dict, path: Path | None = None) -> str:
         L += ["", "## The eight upgrades and the pieces under them", ""]
         L += _table([[k, u.get("title"), u.get("status_at_start", "—"), f"**{u.get('status')}**", u.get("evidence"), u.get("tests"), u.get("command")]
                      for k, u in units.items()], ["Unit", "What", "At the start", "Now", "Evidence", "Tests", "Command"])
+    six = cp.get("items_6_dec") or {}
+    if six:
+        L += ["", "## The five items done on 6 Dec 2026", "",
+              f"The owner's words: \"{six.get('owner_words')}\" ({six.get('where')}), on the report's not-done list: {six.get('on')}.", ""]
+        L += _table([[k, v] for k, v in (six.get("results") or {}).items()], ["Item", "Result (unit and status)"])
+    try:
+        from . import forward_checks as FCK
+        fcs = FCK.status() if FCK.FILE.exists() else []
+    except Exception:                                    # noqa: BLE001
+        fcs = []
+    if fcs:
+        L += ["", "## Fresh-data checks (registered before the data, judged by the daily run)", "",
+              "Registered in `state/reality/forward_checks.jsonl` (hash-chained). A PASS is what allows PROSPECTIVELY VALIDATED for that "
+              "check's scope; a FAIL stays on record.", ""]
+        L += _table([[x["id"], x["capability"], x["statement"] + (" (amended: " + x["amendments"][0] + ")" if x.get("amendments") else ""),
+                      x["registered_at"].replace("T", " ")[:16], x["deadline"], f"**{x['result']}**", x.get("judged_on") or "—"] for x in fcs],
+                    ["Check", "Capability", "What must happen", "Registered (UTC)", "Deadline", "Result", "Judged on"])
     meas = cp.get("measurements") or {}
     if meas:
         L += ["", "## Before and after (Phase 15)", "", "Measured, not estimated; where a value could not be measured the row says why.", ""]
@@ -174,6 +191,28 @@ def current_state() -> dict:
         b, e, sp = navl["broker_view"], navl["economic_view"], navl["spy_same_days"]
         nav_txt = (f"; daily NAV rebuilt from the ledger ({b['days']} sessions to {b['last'][0][:10]}): long-term {b['cumulative']:+.2%} broker view, "
                    f"{e['cumulative']:+.2%} economic, SPY {sp['cumulative']:+.2%} (time-weighted)")
+    ust = _j(S / "treasury_auctions.json", {}) or {}
+    cons = (_j(S / "consensus_summary.json", {}) or {}).get("summary") or {}
+    l4 = (_j(S / "level4_validation.json", {}) or {}).get("summary") or {}
+    rg = _j(S / "secmaster_reorg_validation.json", {}) or {}
+    rgs = rg.get("scan") or {}
+    fcs = []
+    try:
+        from . import forward_checks as FCK
+        fcs = FCK.status() if (S / "forward_checks.jsonl").exists() else []
+    except Exception:                                    # noqa: BLE001
+        fcs = []
+    fc_counts = {}
+    for x in fcs:
+        fc_counts[x["result"]] = fc_counts.get(x["result"], 0) + 1
+    ust_s = ust.get("summary") or {}
+    crow = [r for sym in ("NVDA", "COST", "V") for r in ((_j(S / f"consensus_{sym}.json", {}) or {}).get("rows") or [])]
+    inside = [r for r in crow if r.get("items_in_window")]
+    c_meas = [r for r in inside if r["assessment"]["status"] == "MEASURED"]
+    c_rej = [r for r in inside if r["assessment"]["status"] != "MEASURED" and r.get("rejected_items")]
+    c_txt = (f"{len(c_meas)} of the {len(inside)} releases inside the feed's archive (it starts April-May 2026; the {len(crow) - len(inside)} "
+             f"earlier releases have no items) measured; {len(c_rej)} rejected by the cross-checks (the item's stated actual matched no filed "
+             f"revenue: another figure or period) and {len(inside) - len(c_meas) - len(c_rej)} not measurable yet (no filed revenue for the quarter)")
     preds = F.shadow_summary() if (S / "predictions.jsonl").exists() else {"by_strategy": {}}
     shadow_txt = (f"; shadow-trial predictions recorded: {sum(v['predictions'] for v in preds['by_strategy'].values())}, resolved: "
                   f"{sum(v['resolved'] for v in preds['by_strategy'].values())} (ingested from the day trader's no-trade decisions by the daily run)")
@@ -193,11 +232,33 @@ def current_state() -> dict:
         "57": {"title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
                          "status": "VALIDATED WITH HISTORICAL DATA",
                          "evidence": f"calendar {cal.get('counts')}; NVIDIA {nv_valid}/8 press-release revenues validated against XBRL; "
-                                     "Visa and Costco release formats not parsed (rejected or not found, never guessed); consensus refused",
+                                     "Visa and Costco release formats not parsed (rejected or not found, never guessed); "
+                                     "Treasury auctions and consensus: units 57b and 57c",
                          "tests": "7", "command": "python -m bot.reality events (GitHub); catalysts"},
-        "57b": {"title": "Treasury auction calendar", "status": "BLOCKED",
-                                 "evidence": "needs a new external service (TreasuryDirect): owner approval REQ-0001 pending", "tests": "—", "command": "—"},
-        "58": {"title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 (4 refused)",
+        "56b": {"title": "Share-class changes and reorganizations: atomic conversions, cost carried, cash in lieu; CUSIP issuer test; grouped events",
+                "status": "VALIDATED WITH HISTORICAL DATA",
+                "evidence": f"{rg.get('passed')}/{rg.get('total')} checks on Alpaca's records of Sirius XM (10 Sep 2024: 4 securities into a new SIRI that "
+                            "reuses the ticker; the old SIRI conversion reported twice, as a merger and as a reverse split, counted once) and Lions Gate "
+                            f"(7 May 2025); a scan of every conversion Alpaca reported {(rgs.get('window') or ['?', '?'])[0]}..{(rgs.get('window') or ['?', '?'])[1]}: "
+                            f"{rgs.get('conversions_checked')} conversions, {len(rgs.get('share_class_changes') or [])} share-class changes found by the CUSIP issuer "
+                            f"number, {rgs.get('groups_ok')} grouped events, {rgs.get('multi_leg_refused')} unit splits refused without cost fractions, "
+                            f"{len(rgs.get('duplicates_dropped') or [])} double reports dropped, {len(rgs.get('failures') or [])} failures. Constellation "
+                            "Brands' 2022 class B reclassification is not in Alpaca's records (checked, not guessed)",
+                "tests": "test_reality_fresh: TestReorganizations (8)", "command": "python -m bot.reality reorg (GitHub)"},
+        "57b": {"title": "Treasury auction calendar (TreasuryDirect, owner's GRANT-0001)",
+                "status": "VALIDATED WITH HISTORICAL DATA",
+                "evidence": f"{len(ust.get('auctions') or [])} auctions read ({ust_s.get('with_results')} held with results, {ust_s.get('upcoming_confirmed')} "
+                            f"confirmed ahead); every held auction's bidder shares add up to 100%; {ust_s.get('major_with_baseline')} long-end auctions "
+                            f"against a model baseline (no tail: needs when-issued yields), {ust_s.get('reaction_same_direction_as_demand')} of "
+                            f"{ust_s.get('major_with_reaction')} moved the bond fund with the demand reading (a description, not a rule); "
+                            "the service's live field names differ from its documentation (mapped)",
+                "tests": "test_reality_fresh: TestTreasury (6)", "command": "python -m bot.reality treasury (GitHub; daily from 7 Dec)"},
+        "57c": {"title": "Consensus expectations with source and timestamp (Alpaca news feed; Fiscal.ai items)",
+                "status": "VALIDATED WITH HISTORICAL DATA",
+                "evidence": f"{c_txt}; {cons.get('with_point_in_time_preview')} estimate published before its release; "
+                            f"{cons.get('beats_followed_by_loss_vs_spy')} of {cons.get('beats')} beats were followed by a loss against SPY; estimates stay in the run",
+                "tests": "test_reality_fresh: TestConsensus (7)", "command": "python -m bot.reality consensus (GitHub; daily on a new results 8-K)"},
+        "58": {"title": "Order states, market/limit/stop/stop-limit, partial fills, gaps, costs; levels 1-3 on bars (level 4: unit 58b)",
                          "status": "VALIDATED WITH HISTORICAL DATA",
                          "evidence": f"{rp.get('decisions')} real day trades simulated on real 5-minute bars; on {rp.get('compared_trades')} with recorded plans: "
                                      f"idealized {rp.get('on_compared_trades', {}).get('idealized')}, simulated {rp.get('on_compared_trades', {}).get('realistic')}, "
@@ -208,6 +269,15 @@ def current_state() -> dict:
                           "evidence": f"long-term {lt.get('reconciliation', {}).get('status')}, day trader {dt.get('reconciliation', {}).get('status')} "
                                       f"against the broker ({acc.get('checked_at')}){nav_txt}; scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
                           "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23", "command": "python -m bot.reality verify-accounting | review-portfolio"},
+        "58b": {"title": "Level 4 execution: quote-aware fills on SIP NBBO quotes and trade prints (no depth)",
+                "status": l4.get("status", "TESTED WITH SYNTHETIC DATA").split(" (")[0] if l4 else "TESTED WITH SYNTHETIC DATA",
+                "evidence": (f"pre-registered criteria {l4.get('criteria_met')}: on {l4.get('market_orders')} real paper market orders the median "
+                             f"|level 4 - paper fill| is {l4.get('level4_median_abs_bps', 0):.2f} bps vs {l4.get('level3_median_abs_bps_same_orders', 0):.2f} "
+                             f"at level 3; {l4.get('level4_same_first_leg')}/{l4.get('bracket_exits_through_a_leg')} brackets name the broker's first leg "
+                             f"(no bar held both legs: the ordering case is shown on synthetic data only); the paper engine fills a median "
+                             f"{l4.get('paper_delay_s_median', 0):.1f} s after receiving an order; compared with Alpaca's paper engine, not real money")
+                            if l4 else "not run yet",
+                "tests": "test_reality_fresh: TestLevel4 (8)", "command": "python -m bot.reality level4 (GitHub)"},
         "60": {"title": "Decision dossiers, replay with today's rule on point-in-time bars, pre-registered counterfactuals",
                       "status": "VALIDATED WITH HISTORICAL DATA",
                       "evidence": f"{rp.get('decisions')} distinct trades, {rp.get('leaks')} leaks; today's rule repeats side/stop/target for "
@@ -218,6 +288,12 @@ def current_state() -> dict:
                               "evidence": f"approvals log intact {appr['chain_intact']}: {appr['requests']} requests, {appr['grants']} grants; "
                                           "promotion refused without a grant in bot/strategy_config.py; limit/service/inference checks",
                               "tests": "19, 24", "command": "see the Control Center's Commands"},
+        "62b": {"title": "Fresh-data checks registered before the data, judged by the daily job",
+                "status": "IMPLEMENTED",
+                "evidence": f"{len(fcs)} checks in state/reality/forward_checks.jsonl, all registered on 6 Dec 2026 before their first data "
+                            f"(results now: {fc_counts}); first judgments from Mon 7 Dec; PROSPECTIVELY VALIDATED needs a check's PASS. "
+                            "The owner's separate 30-day experiment is not started (REQ-0002 pending)",
+                "tests": "test_reality_fresh: TestForwardChecks (7)", "command": "python -m bot.reality forward-checks; daily"},
         "62": {"title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
                                "status": "VALIDATED WITH HISTORICAL DATA",
                                "evidence": f"evidence levels and scorecard computed from the bots' real records; readiness {rd['verdict']}; "
@@ -227,12 +303,15 @@ def current_state() -> dict:
     meas = {
         "Point-in-time data coverage": {"after": f"{sum(v.get('with_acceptance_time', 0) for v in pits.values())} SEC values with acceptance times "
                                                  f"({len(pits)} companies: NVIDIA, Costco, Visa, NuScale); clock verified {clock.get('clock')}"},
-        "Corporate-action support": {"after": "splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, spin-offs "
-                                              "(cost fraction required), delistings, worthless removals in the ledger and master (10 of 12 types; "
-                                              "suspensions recorded, share-class changes/reorganizations not modelled)"},
+        "Corporate-action support": {"after": "all 12 types: splits, reverse splits, cash and stock dividends, ticker changes, cash and stock mergers, "
+                                              "spin-offs (cost fraction required), delistings, worthless removals, suspensions, share-class changes and "
+                                              f"reorganizations (6 Dec 2026; {rgs.get('conversions_checked')} real conversions 2023-2026 run through, "
+                                              f"{len(rgs.get('failures') or [])} failures)"},
         "Security identity accuracy": {"after": f"{smv.get('passed')}/{smv.get('total')} source-data checks pass; ticker-on-date resolution"},
-        "Market catalyst coverage": {"after": f"{cal.get('counts')}; expectation checks on 24 results releases (3 companies)"},
-        "Execution simulator capabilities": {"after": "4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; level 4 refused"},
+        "Market catalyst coverage": {"after": f"{cal.get('counts')}; expectation checks on 24 results releases (3 companies); Treasury auctions "
+                                              f"({len(ust.get('auctions') or [])}); consensus surprises on {cons.get('with_consensus')} releases"},
+        "Execution simulator capabilities": {"after": "4 of 4 order types, 9 of 9 states, partial fills, expiry, gaps, ambiguity rule; level 3 on 5-minute bars; "
+                                                      f"level 4 on quotes and prints (no depth): {l4.get('status', 'not run')}"},
         "Ledger reconciliation accuracy": {"after": "both paper accounts reconcile to the cent with the broker; the -1.55 and -17.77 gaps itemised as REG/CAT fees"},
         "Strategy performance discrepancies": {"after": f"7 trades with recorded plans: idealized {rp.get('on_compared_trades', {}).get('idealized')} vs "
                                                         f"actual {rp.get('on_compared_trades', {}).get('actual')} vs simulated {rp.get('on_compared_trades', {}).get('realistic')}"},

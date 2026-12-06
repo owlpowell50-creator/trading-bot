@@ -431,6 +431,13 @@ class TestForwardChecks(unittest.TestCase):
         FC.evaluate(self.root, self.log, today="2026-12-08")
         self.assertEqual(len(self.log.read_text().splitlines()), n)
 
+    def test_amendment_only_before_the_data(self):
+        FC.register(path=self.log)
+        self.assertTrue(FC.amend("FC-05", "wording", "test", path=self.log, at="2026-12-06T13:00:00Z").startswith("AMEND-FC-05"))
+        with self.assertRaises(ValueError):
+            FC.amend("FC-05", "too late", "test", path=self.log, at="2026-12-08T13:00:00Z")
+        self.assertEqual(FC.status(self.log)[[x["id"] for x in FC.status(self.log)].index("FC-05")]["amendments"], ["wording"])
+
     def test_treasury_checks_list_the_auctions(self):
         recs = [auction("2026-12-08", cusip="W1"), auction("2026-12-09", cusip="W2"), auction("2026-12-15", cusip="LATER")]
         cs = FC.treasury_checks({"auctions": recs}, "2026-12-06")

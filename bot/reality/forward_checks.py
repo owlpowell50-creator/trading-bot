@@ -113,6 +113,22 @@ def register(checks: list[dict] | None = None, path: Path | None = None, at: str
     return added
 
 
+def amend(check_id: str, note: str, by: str, path: Path | None = None, at: str | None = None) -> str:
+    """A dated correction of a registered check's wording, kept next to it (the registration is never edited). Only
+    allowed before the check's earliest date, i.e. before any data it is judged on exists."""
+    L = Log(path or FILE)
+    reg = L.get(check_id)
+    if not reg:
+        raise ValueError(f"no check {check_id}")
+    at = at or now()
+    if at[:10] >= reg["data"]["earliest"]:
+        raise ValueError(f"{check_id} is judged from {reg['data']['earliest']}: its wording can no longer be amended")
+    n = sum(1 for r in L.load() if r["kind"] == "amendment" and r.get("ref") == check_id) + 1
+    rid = f"AMEND-{check_id}-{n}"
+    L.append("amendment", rid, {"note": note, "by": by, "at": at, "criteria_changed": False}, "bot/reality/forward_checks.py", ref=check_id)
+    return rid
+
+
 def treasury_checks(d: dict, today: str) -> list[dict]:
     """FC-03 / FC-04, built from the first Treasury fetch (before 7 Dec): the announced auctions of 7-11 Dec and the
     projected coupon auctions of the next six weeks, listed by id so they cannot be chosen after the fact."""
@@ -247,7 +263,11 @@ def _fc05(c, root, today):
     ok_pit = bool(av) and datetime.fromisoformat(av.replace("Z", "+00:00")) >= acc + timedelta(minutes=1)
     cons = _load(root / "state" / "reality" / "consensus_COST.json", {}) or {}
     row = next((r for r in cons.get("rows") or [] if r.get("accession") == accn), None)
-    measured = bool(row and row["assessment"]["status"] == "MEASURED")
+    c0 = (row or {}).get("consensus") or {}
+    est_at = c0.get("published_at") or ((c0.get("eps") or {}).get("published_at"))
+    in_time = bool(est_at) and (c0.get("point_in_time", {}).get("usable_before_the_release") or
+                                datetime.fromisoformat(est_at.replace("Z", "+00:00")) <= acc + timedelta(hours=c["criteria"]["consensus_within_hours"]))
+    measured = bool(row and row["assessment"]["status"] == "MEASURED" and in_time)
     reaction = bool(row and row["assessment"].get("abnormal_return") is not None)
     ev = {"accession": accn, "accepted": acc_raw, "available_at": av, "basis": basis, "pit_rule_ok": ok_pit, "consensus": (row or {}).get("assessment"),
           "consensus_point_in_time": ((row or {}).get("consensus") or {}).get("point_in_time")}
@@ -339,10 +359,12 @@ def evaluate(root: Path | None = None, path: Path | None = None, today: str | No
 def status(path: Path | None = None) -> list[dict]:
     L = Log(path or FILE)
     recs = L.load()
-    last = {}
+    last, amends = {}, {}
     for r in recs:
         if r["kind"] == "evaluation":
             last[r["ref"]] = r["data"]
+        if r["kind"] == "amendment":
+            amends.setdefault(r["ref"], []).append(r["data"]["note"])
     return [{"id": r["id"], "capability": r["data"]["capability"], "statement": r["data"]["statement"], "registered_at": r["data"]["registered_at"],
              "deadline": r["data"]["deadline"], "result": (last.get(r["id"]) or {}).get("result", "PENDING"),
-             "judged_on": (last.get(r["id"]) or {}).get("judged_on")} for r in recs if r["kind"] == "check"]
+             "judged_on": (last.get(r["id"]) or {}).get("judged_on"), "amendments": amends.get(r["id"], [])} for r in recs if r["kind"] == "check"]
