@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-11-05T12:48:58.000Z: https://www.sec.gov/Archives/edgar/data/1699150/000162828021021900/iri-20210930_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 407584625.0,
+   "as_of": "2021-10-29",
+   "trading_symbol": "IR",
+   "title": "Common Stock, $0.01 Par Value per share",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 407584625,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-12-31",
+ "status": "RECONCILED",
+ "market_cap": 25217260341.165375,
+ "shares_used": 407584625.0,
+ "as_of": "2021-10-29",
+ "why": "one class: 407,584,625 shares (cover page, as of 2021-10-29) x 61.87",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-05-06T11:19:05.000Z: https://www.sec.gov/Archives/edgar/data/4904/000000490420000046/aep20201q10q_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 495583133.0,
+   "as_of": "2020-05-06",
+   "trading_symbol": "AEP PR B",
+   "title": "6.125% Corporate Units",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 495583133,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-06-30",
+ "status": "RECONCILED",
+ "market_cap": 39468240216.536865,
+ "shares_used": 495583133.0,
+ "as_of": "2020-05-06",
+ "why": "one class: 495,583,133 shares (cover page, as of 2020-05-06) x 79.64",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

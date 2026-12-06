@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-06-28-XLY",
+ "symbol": "GAP",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 18.258239999999997,
+  "qty": 185,
+  "exit": "2019-08-15",
+  "exit_price": 15.25473,
+  "reason": "stop",
+  "dividends": 44.955,
+  "return": -0.15119255744255722,
+  "spy_same_dates": -0.04246572250911185,
+  "excess": -0.10872683493344537,
+  "pnl_usd": -510.69434999999913
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.030439567637149167,
+  "spy": 0.012914655290102495,
+  "difference": -0.04335422292725166,
+  "cio_rule_verdict": "fine",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

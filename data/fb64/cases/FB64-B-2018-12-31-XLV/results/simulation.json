@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2018-12-31-XLV",
+ "symbol": "HAE",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2019-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-01-02",
+  "fill": 99.00891400399999,
+  "qty": 33,
+  "exit": "2019-02-05",
+  "exit_price": 84.95496,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1419463504410543,
+  "spy_same_dates": 0.10803462100372463,
+  "excess": -0.24998097144477893,
+  "pnl_usd": -463.78048213199975
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.11544230538403888,
+  "spy": 0.14917975071366651,
+  "difference": -0.2646220560977054,
+  "cio_rule_verdict": "fine",
+  "date": "2019-04-02"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-06-28-XLI",
+ "symbol": "CMI",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 173.17299999999997,
+  "qty": 19,
+  "exit": "2019-08-14",
+  "exit_price": 145.49436,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1598323064219016,
+  "spy_same_dates": -0.0449886479377285,
+  "excess": -0.1148436584841731,
+  "pnl_usd": -525.8941599999993
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.05094544883729313,
+  "spy": 0.012914655290102495,
+  "difference": -0.06386010412739562,
+  "cio_rule_verdict": "fine",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

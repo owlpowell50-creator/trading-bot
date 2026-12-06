@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-10-22T11:01:54.000Z: https://www.sec.gov/Archives/edgar/data/6201/000000620120000101/aal-20200930_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 1000.0,
+   "as_of": "2020-10-16",
+   "trading_symbol": "AAL",
+   "title": "Common Stock, $0.01 par value per share",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 508631777,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-12-31",
+ "status": "RECONCILED",
+ "market_cap": 15770.0,
+ "shares_used": 1000.0,
+ "as_of": "2020-10-16",
+ "why": "one class: 1,000 shares (cover page, as of 2020-10-16) x 15.77",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

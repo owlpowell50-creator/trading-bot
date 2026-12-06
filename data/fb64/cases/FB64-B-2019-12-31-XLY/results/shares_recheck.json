@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2019-10-22T16:48:27.000Z: https://www.sec.gov/Archives/edgar/data/89800/000008980019000023/shw-201993010q_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 92309240.0,
+   "as_of": "2019-09-30",
+   "trading_symbol": "SHW",
+   "title": "Common Stock, par value of $1.00 per share",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 92309240,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2019-12-31",
+ "status": "RECONCILED",
+ "market_cap": 53866134740.38316,
+ "shares_used": 92309240.0,
+ "as_of": "2019-09-30",
+ "why": "one class: 92,309,240 shares (cover page, as of 2019-09-30) x 583.54",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

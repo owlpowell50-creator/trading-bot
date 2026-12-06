@@ -1,0 +1,28 @@
+{
+ "case": "FB64-B-2018-12-31-XLC",
+ "fetched": "2026-12-06T13:58:15+00:00",
+ "decision_sha256": "8747bbfefdd5cb2e0739258cee9530160e2ae6662ad89554b980f605af2dc248",
+ "window": [
+  "2018-12-31",
+  "2020-01-10"
+ ],
+ "series": {
+  "TDS": {
+   "rows": 1993,
+   "first": "2019-01-02",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 1993,
+   "first": "2019-01-02",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_SPY.json": "ec36a6c7a31a2353dec7b510f25db80adc5181460d33e8fe2d197d89bc6833ea",
+  "actions_TDS.json": "12bdffa52dce7ba1908814f6c30961590114759d09565cd9c3a3933dc03801bd",
+  "prices_SPY.csv": "c33e2400b3c2ff6e9f01b88e0df690b5fcf47aa53ad0a7178c93827789fb6637",
+  "prices_TDS.csv": "6112f9323b44a16a7d393ffc8eb4ecdb7cc183c8d6ed8d6e0aa6c0f4b2609577",
+  "sec_after.json": "984e9fb5fb9d53c219d058aa2703476f731acef035300522f71457f851e2805e"
+ }
+}

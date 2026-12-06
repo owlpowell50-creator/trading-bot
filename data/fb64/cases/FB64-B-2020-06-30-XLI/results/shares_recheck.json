@@ -1,0 +1,39 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-05-07T20:02:56.000Z: https://www.sec.gov/Archives/edgar/data/30625/000003062520000066/fls-20200331_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 130125926.0,
+   "as_of": "2020-05-02",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "A2022SeniornotesMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "FLS22A",
+   "title": "1.25% Senior Notes due 2022",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "FLS",
+   "title": "Common Stock, $1.25 Par Value",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 130125926,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-06-30",
+ "status": "RECONCILED",
+ "market_cap": 3711191409.52,
+ "shares_used": 130125926.0,
+ "as_of": "2020-05-02",
+ "why": "one class: 130,125,926 shares (cover page, as of 2020-05-02) x 28.52",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

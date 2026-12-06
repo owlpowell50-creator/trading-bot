@@ -1,0 +1,39 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-11-04T12:46:43.000Z: https://www.sec.gov/Archives/edgar/data/1692819/000169281920000019/vistra-20200930_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 489133516.0,
+   "as_of": "2020-10-30",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "VST",
+   "title": "Common stock, par value $0.01 per share",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "WarrantMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "VST.WS.A",
+   "title": "Warrants",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 489133516,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-12-31",
+ "status": "RECONCILED",
+ "market_cap": 9616364924.56,
+ "shares_used": 489133516.0,
+ "as_of": "2020-10-30",
+ "why": "one class: 489,133,516 shares (cover page, as of 2020-10-30) x 19.66",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

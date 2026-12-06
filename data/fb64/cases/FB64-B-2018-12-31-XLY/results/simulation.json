@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2018-12-31-XLY",
+ "symbol": "CZR",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2019-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-01-02",
+  "fill": 35.46543,
+  "qty": 92,
+  "exit": "2019-12-31",
+  "exit_price": 59.580359001000005,
+  "reason": "horizon",
+  "dividends": 0.0,
+  "return": 0.6799559176640466,
+  "spy_same_dates": 0.3286864787178865,
+  "excess": 0.35126943894616014,
+  "pnl_usd": 2218.573468092001
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.32201050323144154,
+  "spy": 0.14917975071366651,
+  "difference": 0.17283075251777502,
+  "cio_rule_verdict": "costly",
+  "date": "2019-04-02"
+ },
+ "corporate_events_after": [
+  "2019-12-10 8-K 2.01,9.01"
+ ],
+ "outcome_class": "negative"
+}

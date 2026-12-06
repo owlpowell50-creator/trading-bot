@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2020-06-30-XLE",
+ "symbol": "OVV",
+ "decision": "INSUFFICIENT EVIDENCE",
+ "comparison_630": "INSUFFICIENT EVIDENCE",
+ "horizon_end": "2021-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-07-01",
+  "fill": 9.519509999999999,
+  "qty": 349,
+  "exit": "2020-09-24",
+  "exit_price": 8.11188,
+  "reason": "stop",
+  "dividends": 32.806,
+  "return": -0.13799344714171202,
+  "spy_same_dates": 0.04723100223113241,
+  "excess": -0.18522444937284444,
+  "pnl_usd": -458.4568699999996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.13151832460733004,
+  "spy": 0.08220589970517755,
+  "difference": -0.2137242243125076,
+  "cio_rule_verdict": "fine",
+  "date": "2020-09-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,818 @@
+{
+ "cohort": "B",
+ "started": "2026-12-06T13:44:35+00:00",
+ "selection": {
+  "cohort": "B",
+  "strata": [
+   {
+    "case": "FB64-B-2018-12-31-XLK",
+    "result": "PICKED",
+    "symbol": "GDDY",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 8,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLV",
+    "result": "PICKED",
+    "symbol": "HAE",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 4,
+     "sic_unknown": 0,
+     "reached_in_sector": 2
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLE",
+    "result": "PICKED",
+    "symbol": "HP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 11,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 2
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLI",
+    "result": "PICKED",
+    "symbol": "GM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 12,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 5
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLY",
+    "result": "PICKED",
+    "symbol": "CZR",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 9,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLP",
+    "result": "PICKED",
+    "symbol": "KDP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 21,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 4
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLU",
+    "result": "PICKED",
+    "symbol": "OKE",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 0,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLB",
+    "result": "PICKED",
+    "symbol": "EL",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 18,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 2
+    }
+   },
+   {
+    "case": "FB64-B-2018-12-31-XLC",
+    "result": "PICKED",
+    "symbol": "TDS",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 28,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLK",
+    "result": "PICKED",
+    "symbol": "RNG",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 2,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLV",
+    "result": "PICKED",
+    "symbol": "BMY",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 0,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLE",
+    "result": "PICKED",
+    "symbol": "RRC",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 33,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 4
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLI",
+    "result": "PICKED",
+    "symbol": "CMI",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 3,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLY",
+    "result": "PICKED",
+    "symbol": "GAP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 3,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLP",
+    "result": "PICKED",
+    "symbol": "SAM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 79,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 6
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLU",
+    "result": "PICKED",
+    "symbol": "WTRG",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 5,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLB",
+    "result": "PICKED",
+    "symbol": "NEM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 43,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 2
+    }
+   },
+   {
+    "case": "FB64-B-2019-06-28-XLC",
+    "result": "PICKED",
+    "symbol": "NWSA",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 156,
+     "sic_unknown": 0,
+     "reached_in_sector": 4,
+     "fewer_than_3_revenue_years": 7
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLK",
+    "result": "PICKED",
+    "symbol": "SABR",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 3,
+     "sic_unknown": 0,
+     "reached_in_sector": 2
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLV",
+    "result": "PICKED",
+    "symbol": "TNDM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 44,
+     "sic_unknown": 0,
+     "reached_in_sector": 3,
+     "fewer_than_3_revenue_years": 6
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLE",
+    "result": "PICKED",
+    "symbol": "SM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 80,
+     "sic_unknown": 0,
+     "reached_in_sector": 2,
+     "fewer_than_3_revenue_years": 6
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLI",
+    "result": "PICKED",
+    "symbol": "KEX",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 11,
+     "sic_unknown": 0,
+     "reached_in_sector": 2,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLY",
+    "result": "PICKED",
+    "symbol": "SHW",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 0,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLP",
+    "result": "PICKED",
+    "symbol": "PEP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 32,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 4
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLU",
+    "result": "PICKED",
+    "symbol": "NEE",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 1,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLB",
+    "result": "PICKED",
+    "symbol": "HUN",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 10,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 2
+    }
+   },
+   {
+    "case": "FB64-B-2019-12-31-XLC",
+    "result": "PICKED",
+    "symbol": "OPTU",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 52,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 3
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLK",
+    "result": "PICKED",
+    "symbol": "AYI",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 2,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLV",
+    "result": "PICKED",
+    "symbol": "GILD",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 1,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLE",
+    "result": "PICKED",
+    "symbol": "OVV",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 29,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLI",
+    "result": "PICKED",
+    "symbol": "FLS",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 0,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLY",
+    "result": "PICKED",
+    "symbol": "AN",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 2,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLP",
+    "result": "PICKED",
+    "symbol": "KDP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 87,
+     "sic_unknown": 0,
+     "reached_in_sector": 4,
+     "fewer_than_3_revenue_years": 3
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLU",
+    "result": "PICKED",
+    "symbol": "AEP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 19,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLB",
+    "result": "PICKED",
+    "symbol": "HWM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 11,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-06-30-XLC",
+    "result": "PICKED",
+    "symbol": "CCOI",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 65,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLK",
+    "result": "PICKED",
+    "symbol": "FFIV",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 10,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLV",
+    "result": "PICKED",
+    "symbol": "ABBV",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 0,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLE",
+    "result": "PICKED",
+    "symbol": "HP",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 45,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 7
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLI",
+    "result": "PICKED",
+    "symbol": "AAL",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 9,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLY",
+    "result": "PICKED",
+    "symbol": "HLF",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 10,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLP",
+    "result": "PICKED",
+    "symbol": "HSY",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 4,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLU",
+    "result": "PICKED",
+    "symbol": "VST",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 6,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLB",
+    "result": "PICKED",
+    "symbol": "NUE",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 9,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2020-12-31-XLC",
+    "result": "PICKED",
+    "symbol": "FOXA",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 193,
+     "sic_unknown": 0,
+     "reached_in_sector": 3,
+     "fewer_than_3_revenue_years": 13
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLK",
+    "result": "PICKED",
+    "symbol": "EPAM",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 6,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLV",
+    "result": "PICKED",
+    "symbol": "XRAY",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 3,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLE",
+    "result": "PICKED",
+    "symbol": "VLO",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 6,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLI",
+    "result": "PICKED",
+    "symbol": "ALK",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 2,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLY",
+    "result": "PICKED",
+    "symbol": "GME",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 7,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLP",
+    "result": "PICKED",
+    "symbol": "MKC",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 15,
+     "sic_unknown": 0,
+     "reached_in_sector": 2,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLU",
+    "result": "PICKED",
+    "symbol": "PNW",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 7,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLB",
+    "result": "PICKED",
+    "symbol": "LIN",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 4,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-06-30-XLC",
+    "result": "PICKED",
+    "symbol": "CHTR",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 1,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLK",
+    "result": "PICKED",
+    "symbol": "ADSK",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 10,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLV",
+    "result": "PICKED",
+    "symbol": "PODD",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 10,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLF",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLE",
+    "result": "PICKED",
+    "symbol": "MUR",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 49,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 3
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLI",
+    "result": "PICKED",
+    "symbol": "IR",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 2,
+     "sic_unknown": 0,
+     "reached_in_sector": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLY",
+    "result": "PICKED",
+    "symbol": "FIVE",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 24,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 2
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLP",
+    "result": "PICKED",
+    "symbol": "MO",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 27,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 1
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLU",
+    "result": "PICKED",
+    "symbol": "SO",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 5,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 2
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLRE",
+    "result": "INELIGIBLE"
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLB",
+    "result": "PICKED",
+    "symbol": "MOS",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 52,
+     "sic_unknown": 0,
+     "reached_in_sector": 1,
+     "fewer_than_3_revenue_years": 5
+    }
+   },
+   {
+    "case": "FB64-B-2021-12-31-XLC",
+    "result": "PICKED",
+    "symbol": "NWSA",
+    "funnel": {
+     "universe": 1000,
+     "other_sector": 8,
+     "sic_unknown": 0,
+     "reached_in_sector": 2,
+     "fewer_than_3_revenue_years": 1
+    }
+   }
+  ]
+ },
+ "sealed_snapshots": "save: pushed (FB64 cohort B: snapshots sealed (no decision yet))",
+ "decide_rc": 0,
+ "decisions_verified": "all decision records exist and match their hashes",
+ "sealed_decisions": "save: pushed (FB64 cohort B: decisions sealed before any outcome is downloaded)",
+ "outcome_rc": 0,
+ "simulate_rc": 0,
+ "bot3_audit_rc": 1,
+ "bot2_audit": {
+  "cases": 79,
+  "pass": 78,
+  "pass_with_warnings": 0,
+  "fail": 1,
+  "checks": {
+   "PASS": 469,
+   "FAIL": 1,
+   "WARN": 0,
+   "NOT APPLICABLE": 4
+  },
+  "failed_cases": [
+   {
+    "case": "FB64-A-2017-03-31-XLV",
+    "failed": [
+     "S3 SEC values: STALE: BOT 3's latest fiscal year is 2014-12-31 but an annual balance sheet for 2016-12-31 was public (a revenue concept outside the shared map); net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2"
+    ]
+   }
+  ]
+ },
+ "earnings_checks": 79,
+ "finished": "2026-12-06T14:02:16+00:00"
+}

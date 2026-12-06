@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLE",
+ "symbol": "MUR",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 26.28626,
+  "qty": 127,
+  "exit": "2022-12-30",
+  "exit_price": 42.966988002,
+  "reason": "horizon",
+  "dividends": 104.775,
+  "return": 0.665964956673182,
+  "spy_same_dates": -0.18543020533610322,
+  "excess": 0.8513951620092852,
+  "pnl_usd": 2223.2274562539997
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.5924932365954332,
+  "spy": -0.04352783053678311,
+  "difference": 0.6360210671322163,
+  "cio_rule_verdict": "costly",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-12-31-XLY",
+ "symbol": "SHW",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 3.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 585.6350389889999,
+  "qty": 5,
+  "exit": "2020-03-12",
+  "exit_price": 486.183314016,
+  "reason": "stop",
+  "dividends": 6.700005,
+  "return": -0.1675304881729297,
+  "spy_same_dates": -0.23467184943337938,
+  "excess": 0.06714136126044967,
+  "pnl_usd": -490.55861986499934
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.26942453572193725,
+  "spy": -0.23085811987470262,
+  "difference": -0.038566415847234636,
+  "cio_rule_verdict": "fine",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

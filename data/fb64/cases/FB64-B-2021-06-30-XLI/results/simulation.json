@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-06-30-XLI",
+ "symbol": "ALK",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2021-07-01",
+  "fill": 60.92086100099999,
+  "qty": 55,
+  "exit": "2021-11-19",
+  "exit_price": 51.20874,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1594219261090314,
+  "spy_same_dates": 0.09445694665526849,
+  "excess": -0.2538788727642999,
+  "pnl_usd": -534.1666550549995
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.0023213397061625507,
+  "spy": 0.01826382758615064,
+  "difference": -0.015942487879988088,
+  "cio_rule_verdict": "fine",
+  "date": "2021-09-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

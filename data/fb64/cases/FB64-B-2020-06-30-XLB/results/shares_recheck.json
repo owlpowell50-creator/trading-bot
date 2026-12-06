@@ -1,0 +1,39 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-05-07T13:14:25.000Z: https://www.sec.gov/Archives/edgar/data/4281/000000428120000109/arnc-20200331_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 436103413.0,
+   "as_of": "2020-05-01",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "HWM",
+   "title": "Common Stock, par value $1.00 per share",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "PreferredStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "HWM PR",
+   "title": "$3.75 Cumulative Preferred Stock, par value $100 per share",
+   "exchange": "NYSEAMER"
+  }
+ ],
+ "companyfacts_undimensioned_value": 436103413,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-06-30",
+ "status": "RECONCILED",
+ "market_cap": 6912239096.05,
+ "shares_used": 436103413.0,
+ "as_of": "2020-05-01",
+ "why": "one class: 436,103,413 shares (cover page, as of 2020-05-01) x 15.85",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

@@ -1,0 +1,39 @@
+{
+ "case": "FB64-B-2019-06-28-XLV",
+ "symbol": "BMY",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 45.755708999,
+  "qty": 73,
+  "exit": "2020-06-26",
+  "exit_price": 57.482460999,
+  "reason": "horizon",
+  "dividends": 125.56,
+  "return": 0.29388140396412354,
+  "spy_same_dates": 0.02861930175640537,
+  "excess": 0.2652621022077182,
+  "pnl_usd": 981.6128960000001
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.11642785518976217,
+  "spy": 0.012914655290102495,
+  "difference": 0.10351319989965968,
+  "cio_rule_verdict": "costly",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [
+  "2019-11-20 8-K 1.01,2.01,2.03,5.02,8.01,9.01",
+  "2019-11-22 8-K 1.01,1.02,2.01,2.03,8.01,9.01",
+  "2020-02-05 8-K/A 2.01,9.01"
+ ],
+ "outcome_class": "negative"
+}

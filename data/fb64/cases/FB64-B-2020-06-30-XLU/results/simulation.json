@@ -1,0 +1,39 @@
+{
+ "case": "FB64-B-2020-06-30-XLU",
+ "symbol": "AEP",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2021-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-07-01",
+  "fill": 79.83976200199999,
+  "qty": 41,
+  "exit": "2021-06-30",
+  "exit_price": 84.505406004,
+  "reason": "horizon",
+  "dividends": 119.72,
+  "return": 0.09501085438869383,
+  "spy_same_dates": 0.3979783443173288,
+  "excess": -0.302967489928635,
+  "pnl_usd": 311.0114040819997
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.025489729099569702,
+  "spy": 0.08220589970517755,
+  "difference": -0.05671617060560785,
+  "cio_rule_verdict": "fine",
+  "date": "2020-09-29"
+ },
+ "corporate_events_after": [
+  "2020-09-15 8-K 3.01,9.01",
+  "2020-09-16 8-K/A 3.01,9.01",
+  "2020-09-30 25 "
+ ],
+ "outcome_class": "positive"
+}

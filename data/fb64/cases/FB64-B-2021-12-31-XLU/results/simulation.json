@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2021-12-31-XLU",
+ "symbol": "SO",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 68.56849999999999,
+  "qty": 48,
+  "exit": "2022-12-30",
+  "exit_price": 71.338593996,
+  "reason": "horizon",
+  "dividends": 129.6,
+  "return": 0.07977561119172827,
+  "spy_same_dates": -0.18543020533610322,
+  "excess": 0.2652058165278315,
+  "pnl_usd": 262.56451180800093
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.09040537794093395,
+  "spy": -0.04352783053678311,
+  "difference": 0.13393320847771706,
+  "cio_rule_verdict": "costly",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [
+  "2022-08-01 25-NSE "
+ ],
+ "outcome_class": "negative"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-12-02T21:33:20.000Z: https://www.sec.gov/Archives/edgar/data/1177609/000117760921000033/five-20211030_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 56025386.0,
+   "as_of": "2021-12-01",
+   "trading_symbol": "FIVE",
+   "title": "Common stock",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 56025386,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-12-31",
+ "status": "RECONCILED",
+ "market_cap": 11591092053.514614,
+ "shares_used": 56025386.0,
+ "as_of": "2021-12-01",
+ "why": "one class: 56,025,386 shares (cover page, as of 2021-12-01) x 206.89",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

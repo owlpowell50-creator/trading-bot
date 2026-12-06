@@ -1,0 +1,38 @@
+{
+ "case": "FB64-B-2020-06-30-XLV",
+ "symbol": "GILD",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2021-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-07-01",
+  "fill": 77.177097998,
+  "qty": 43,
+  "exit": "2020-08-26",
+  "exit_price": 65.33460000000001,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15344575405396665,
+  "spy_same_dates": 0.12050765121948159,
+  "excess": -0.27395340527344825,
+  "pnl_usd": -509.22741391399956
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.18403955851209886,
+  "spy": 0.08220589970517755,
+  "difference": -0.2662454582172764,
+  "cio_rule_verdict": "fine",
+  "date": "2020-09-29"
+ },
+ "corporate_events_after": [
+  "2020-10-23 8-K 2.01,8.01,9.01",
+  "2021-01-06 8-K/A 2.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2018-11-09T00:37:30.000Z: https://www.sec.gov/Archives/edgar/data/1590895/000156459018028699/eri-20180930.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 77391244.0,
+   "as_of": "2018-11-06",
+   "trading_symbol": "ERI",
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 77391244,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2018-12-31",
+ "status": "RECONCILED",
+ "market_cap": 2802336867.8487563,
+ "shares_used": 77391244.0,
+ "as_of": "2018-11-06",
+ "why": "one class: 77,391,244 shares (cover page, as of 2018-11-06) x 36.21",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

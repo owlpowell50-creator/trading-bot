@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2019-06-28-XLP",
+ "symbol": "SAM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 381.28089399399994,
+  "qty": 8,
+  "exit": "2020-03-12",
+  "exit_price": 315.454219011,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.17264614099450737,
+  "spy_same_dates": -0.1554357166466337,
+  "excess": -0.017210424347873676,
+  "pnl_usd": -526.6133998639995
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.06771499450140317,
+  "spy": 0.012914655290102495,
+  "difference": -0.08062964979150566,
+  "cio_rule_verdict": "fine",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [
+  "2019-07-03 8-K 1.01,2.01,3.02,8.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-06-09T20:16:14.000Z: https://www.sec.gov/Archives/edgar/data/1326380/000132638021000066/gme-20210501_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 71815131.0,
+   "as_of": "2021-06-01",
+   "trading_symbol": "GME",
+   "title": "Class A Common Stock",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 71815131,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-06-30",
+ "status": "RECONCILED",
+ "market_cap": 15378492080.524868,
+ "shares_used": 71815131.0,
+ "as_of": "2021-06-01",
+ "why": "one class: 71,815,131 shares (cover page, as of 2021-06-01) x 214.14",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

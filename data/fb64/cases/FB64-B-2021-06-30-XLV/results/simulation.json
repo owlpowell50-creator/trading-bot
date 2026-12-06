@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2021-06-30-XLV",
+ "symbol": "XRAY",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2021-07-01",
+  "fill": 63.77370899899999,
+  "qty": 52,
+  "exit": "2021-11-18",
+  "exit_price": 53.71623,
+  "reason": "stop",
+  "dividends": 5.72,
+  "return": -0.15598087605593047,
+  "spy_same_dates": 0.09641165949619279,
+  "excess": -0.25239253555212326,
+  "pnl_usd": -517.2689079479998
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.07461268019641742,
+  "spy": 0.01826382758615064,
+  "difference": -0.09287650778256806,
+  "cio_rule_verdict": "fine",
+  "date": "2021-09-29"
+ },
+ "corporate_events_after": [
+  "2022-05-18 8-K 3.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

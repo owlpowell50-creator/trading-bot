@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-11-04T10:40:19.000Z: https://www.sec.gov/Archives/edgar/data/717423/000071742321000046/mur-20210930_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 154459128.0,
+   "as_of": "2021-10-31",
+   "trading_symbol": "MUR",
+   "title": "Common Stock, $1.00 Par Value",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 154459128,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-12-31",
+ "status": "RECONCILED",
+ "market_cap": 4032927986.5391283,
+ "shares_used": 154459128.0,
+ "as_of": "2021-10-31",
+ "why": "one class: 154,459,128 shares (cover page, as of 2021-10-31) x 26.11",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

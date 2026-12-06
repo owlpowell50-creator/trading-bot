@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2019-04-30T17:16:48.000Z: https://www.sec.gov/Archives/edgar/data/26172/000002617219000015/cmi2019q110-qdoc_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 157492272.0,
+   "as_of": "2019-03-31",
+   "trading_symbol": "CMI",
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 157492272,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2019-06-28",
+ "status": "RECONCILED",
+ "market_cap": 26984725254.510914,
+ "shares_used": 157492272.0,
+ "as_of": "2019-03-31",
+ "why": "one class: 157,492,272 shares (cover page, as of 2019-03-31) x 171.34",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

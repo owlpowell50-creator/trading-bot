@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLY",
+ "symbol": "FIVE",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 209.91971700699997,
+  "qty": 16,
+  "exit": "2022-01-10",
+  "exit_price": 175.68414,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.16308890605954063,
+  "spy_same_dates": -0.024606483781960176,
+  "excess": -0.13848242227758045,
+  "pnl_usd": -547.7692321119996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.21368846350083837,
+  "spy": -0.04352783053678311,
+  "difference": -0.17016063296405526,
+  "cio_rule_verdict": "fine",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-06-30-XLU",
+ "symbol": "PNW",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2021-07-01",
+  "fill": 82.132053003,
+  "qty": 40,
+  "exit": "2021-10-07",
+  "exit_price": 69.60033,
+  "reason": "stop",
+  "dividends": 33.199999999999996,
+  "return": -0.14247449777704424,
+  "spy_same_dates": 0.02411019419098759,
+  "excess": -0.16658469196803183,
+  "pnl_usd": -468.06892012000014
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.10662436127089958,
+  "spy": 0.01826382758615064,
+  "difference": -0.12488818885705022,
+  "cio_rule_verdict": "fine",
+  "date": "2021-09-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

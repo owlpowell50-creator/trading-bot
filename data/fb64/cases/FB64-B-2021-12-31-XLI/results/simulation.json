@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLI",
+ "symbol": "IR",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 62.262201000999994,
+  "qty": 53,
+  "exit": "2022-02-23",
+  "exit_price": 52.53741,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1561909287601927,
+  "spy_same_dates": -0.11587872004530242,
+  "excess": -0.040312208714890274,
+  "pnl_usd": -515.4139230529994
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.1874898850410519,
+  "spy": -0.04352783053678311,
+  "difference": -0.1439620545042688,
+  "cio_rule_verdict": "fine",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2019-05-31T18:29:18.000Z: https://www.sec.gov/Archives/edgar/data/39911/000003991119000066/gps-20190504.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 377971511.0,
+   "as_of": "2019-05-24",
+   "trading_symbol": "GPS",
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 377971511,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2019-06-28",
+ "status": "RECONCILED",
+ "market_cap": 6792147674.698489,
+ "shares_used": 377971511.0,
+ "as_of": "2019-05-24",
+ "why": "one class: 377,971,511 shares (cover page, as of 2019-05-24) x 17.97",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

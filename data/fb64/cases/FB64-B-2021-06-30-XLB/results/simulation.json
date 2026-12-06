@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-06-30-XLB",
+ "symbol": "LIN",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2021-07-01",
+  "fill": 289.979692002,
+  "qty": 11,
+  "exit": "2022-06-30",
+  "exit_price": 287.24246900099996,
+  "reason": "horizon",
+  "dividends": 49.059999999999995,
+  "return": 0.005941026377074943,
+  "spy_same_dates": -0.10813472566609428,
+  "excess": 0.11407575204316922,
+  "pnl_usd": 18.95054698899945
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.038395049358802114,
+  "spy": 0.01826382758615064,
+  "difference": 0.020131221772651475,
+  "cio_rule_verdict": "fine",
+  "date": "2021-09-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

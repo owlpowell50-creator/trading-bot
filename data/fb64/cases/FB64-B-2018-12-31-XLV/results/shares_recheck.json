@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2018-11-06T21:22:21.000Z: https://www.sec.gov/Archives/edgar/data/313143/000031314318000058/hae-20180929.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 51684326.0,
+   "as_of": "2018-11-02",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 51684326,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2018-12-31",
+ "status": "RECONCILED",
+ "market_cap": 5171016971.352978,
+ "shares_used": 51684326.0,
+ "as_of": "2018-11-02",
+ "why": "one class: 51,684,326 shares (cover page, as of 2018-11-02) x 100.05",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

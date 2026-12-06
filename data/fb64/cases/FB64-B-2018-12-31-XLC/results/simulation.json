@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2018-12-31-XLC",
+ "symbol": "TDS",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2019-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-01-02",
+  "fill": 32.112082001999994,
+  "qty": 102,
+  "exit": "2019-08-02",
+  "exit_price": 27.63234,
+  "reason": "stop",
+  "dividends": 33.660000000000004,
+  "return": -0.12922681256673252,
+  "spy_same_dates": 0.1980554602808937,
+  "excess": -0.32728227284762623,
+  "pnl_usd": -423.2736842039998
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.04840202678543237,
+  "spy": 0.14917975071366651,
+  "difference": -0.1975817774990989,
+  "cio_rule_verdict": "fine",
+  "date": "2019-04-02"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

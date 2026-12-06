@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-12-31-XLE",
+ "symbol": "SM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 11.381369999999999,
+  "qty": 296,
+  "exit": "2020-01-23",
+  "exit_price": 9.54045,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.16174854169577124,
+  "spy_same_dates": 0.023234266446549023,
+  "excess": -0.18498280814232027,
+  "pnl_usd": -544.9123199999999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.9083629893238434,
+  "spy": -0.23085811987470262,
+  "difference": -0.6775048694491408,
+  "cio_rule_verdict": "fine",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

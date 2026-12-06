@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2020-12-31-XLU",
+ "symbol": "VST",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2021-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2021-01-04",
+  "fill": 19.659638999,
+  "qty": 169,
+  "exit": "2021-03-02",
+  "exit_price": 16.69329,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15088522221343348,
+  "spy_same_dates": 0.027864174536885944,
+  "excess": -0.17874939675031942,
+  "pnl_usd": -501.31298083099966
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.09308240081383534,
+  "spy": 0.09029094776009772,
+  "difference": -0.18337334857393306,
+  "cio_rule_verdict": "fine",
+  "date": "2021-04-05"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

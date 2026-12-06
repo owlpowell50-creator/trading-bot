@@ -1,0 +1,37 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-11-05T11:04:44.000Z: https://www.sec.gov/Archives/edgar/data/1564708/000156470821000040/nws-20210930_htm.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 393037782.0,
+   "as_of": "2021-10-29",
+   "trading_symbol": "NWSA",
+   "title": "Class A Common Stock, par value $0.01 per share",
+   "exchange": "NASDAQ"
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 199630240.0,
+   "as_of": "2021-10-29",
+   "trading_symbol": "NWS",
+   "title": "Class B Common Stock, par value $0.01 per share",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-12-31",
+ "status": "PARTIAL",
+ "market_cap": 8768672523.38222,
+ "listed_classes_priced": [
+  "NWSA"
+ ],
+ "listed_classes_unpriced": [
+  "NWS"
+ ],
+ "unlisted_classes": [],
+ "if_exchanged": null,
+ "why": "2 listed and 0 unlisted classes; market cap of the listed classes priced on the decision day (some listed classes have no price here: PARTIAL)",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

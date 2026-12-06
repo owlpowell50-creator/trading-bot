@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2019-12-31-XLB",
+ "symbol": "HUN",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 24.404378999,
+  "qty": 137,
+  "exit": "2020-01-31",
+  "exit_price": 20.51946,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15918942248680834,
+  "spy_same_dates": -0.007581180492565176,
+  "excess": -0.15160824199424316,
+  "pnl_usd": -532.2339028630005
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.44110099337748343,
+  "spy": -0.23085811987470262,
+  "difference": -0.2102428735027808,
+  "cio_rule_verdict": "fine",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [
+  "2020-01-09 8-K 2.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

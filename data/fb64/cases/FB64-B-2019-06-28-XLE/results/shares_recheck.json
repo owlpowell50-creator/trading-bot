@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2019-04-22T21:06:44.000Z: https://www.sec.gov/Archives/edgar/data/315852/000156459019012316/rrc-10q_20190331_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 251148010.0,
+   "as_of": "2019-04-19",
+   "trading_symbol": "RRC",
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 251148010,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2019-06-28",
+ "status": "RECONCILED",
+ "market_cap": 1753013109.8000002,
+ "shares_used": 251148010.0,
+ "as_of": "2019-04-19",
+ "why": "one class: 251,148,010 shares (cover page, as of 2019-04-19) x 6.98",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

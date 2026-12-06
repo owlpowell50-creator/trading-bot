@@ -1,0 +1,29 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2018-11-06T23:19:45.000Z: https://www.sec.gov/Archives/edgar/data/1609711/000160971118000228/gddy-20180930.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 167222303.0,
+   "as_of": "2018-11-02",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 6294297.0,
+   "as_of": "2018-11-02",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2018-12-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of GDDY cannot be identified",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

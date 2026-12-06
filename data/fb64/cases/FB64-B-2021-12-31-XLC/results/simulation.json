@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLC",
+ "symbol": "NWSA",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 22.402378999,
+  "qty": 149,
+  "exit": "2022-05-06",
+  "exit_price": 18.94104,
+  "reason": "stop",
+  "dividends": 14.9,
+  "return": -0.15004384128801862,
+  "spy_same_dates": -0.13524504806250537,
+  "excess": -0.014798793225513251,
+  "pnl_usd": -500.8395108509996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.012550381557614565,
+  "spy": -0.04352783053678311,
+  "difference": 0.030977448979168543,
+  "cio_rule_verdict": "fine",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

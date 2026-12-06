@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-05-11T18:27:41.000Z: https://www.sec.gov/Archives/edgar/data/350698/000035069820000079/an10q3312020_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 87215132.0,
+   "as_of": "2020-05-08",
+   "trading_symbol": "AN",
+   "title": "Common stock, par value $0.01 per share",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 87215132,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-06-30",
+ "status": "RECONCILED",
+ "market_cap": 3277544834.990264,
+ "shares_used": 87215132.0,
+ "as_of": "2020-05-08",
+ "why": "one class: 87,215,132 shares (cover page, as of 2020-05-08) x 37.58",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

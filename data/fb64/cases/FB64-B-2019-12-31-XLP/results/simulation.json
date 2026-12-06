@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-12-31-XLP",
+ "symbol": "PEP",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 137.00686499499997,
+  "qty": 24,
+  "exit": "2020-03-12",
+  "exit_price": 116.05383,
+  "reason": "stop",
+  "dividends": 22.919999999999998,
+  "return": -0.14596374419434954,
+  "spy_same_dates": -0.23467184943337938,
+  "excess": 0.08870810523902983,
+  "pnl_usd": -479.952839879999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.12874072771991996,
+  "spy": -0.23085811987470262,
+  "difference": 0.10211739215478266,
+  "cio_rule_verdict": "costly",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

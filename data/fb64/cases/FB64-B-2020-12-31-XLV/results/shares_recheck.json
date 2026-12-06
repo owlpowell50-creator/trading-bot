@@ -1,0 +1,63 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-11-04T14:53:25.000Z: https://www.sec.gov/Archives/edgar/data/1551152/000155115220000032/abbv-20200930x10q_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 1765473923.0,
+   "as_of": "2020-10-27",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockMember",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "ABBV",
+   "title": "Common Stock, par value $0.01 per share",
+   "exchange": "CHX"
+  },
+  {
+   "class": "Sec0.750SeniorNotesDue2027Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "ABBV27",
+   "title": "0.750% Senior Notes due 2027",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Sec1.250SeniorNotesdue2031Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "ABBV31",
+   "title": "1.250% Senior Notes due 2031",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Sec1.375SeniorNotesDue2024Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "ABBV24",
+   "title": "1.375% Senior Notes due 2024",
+   "exchange": "NYSE"
+  },
+  {
+   "class": "Sec2.125SeniorNotesdue2028Member",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "ABBV28",
+   "title": "2.125% Senior Notes due 2028",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 1765473923,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-12-31",
+ "status": "RECONCILED",
+ "market_cap": 189170534380.39786,
+ "shares_used": 1765473923.0,
+ "as_of": "2020-10-27",
+ "why": "one class: 1,765,473,923 shares (cover page, as of 2020-10-27) x 107.15",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

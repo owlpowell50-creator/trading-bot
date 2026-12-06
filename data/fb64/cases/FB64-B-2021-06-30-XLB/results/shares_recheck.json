@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2021-05-06T17:15:34.000Z: https://www.sec.gov/Archives/edgar/data/1707925/000162828021009226/lin-20210331_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 520208493.0,
+   "as_of": "2021-03-31",
+   "trading_symbol": "LIN",
+   "title": "Ordinary shares (\u20ac0.001 nominal value per share)",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 520208493,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2021-06-30",
+ "status": "RECONCILED",
+ "market_cap": 150392278447.55096,
+ "shares_used": 520208493.0,
+ "as_of": "2021-03-31",
+ "why": "one class: 520,208,493 shares (cover page, as of 2021-03-31) x 289.10",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

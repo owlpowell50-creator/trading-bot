@@ -1,0 +1,38 @@
+{
+ "case": "FB64-B-2019-06-28-XLU",
+ "symbol": "WTRG",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 41.28124200199999,
+  "qty": 80,
+  "exit": "2020-03-12",
+  "exit_price": 35.12484,
+  "reason": "stop",
+  "dividends": 56.16000000000001,
+  "return": -0.1321278560789363,
+  "spy_same_dates": -0.1554357166466337,
+  "excess": 0.023307860567697403,
+  "pnl_usd": -436.3521601599996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.08542419834237847,
+  "spy": 0.012914655290102495,
+  "difference": 0.07250954305227597,
+  "cio_rule_verdict": "fine",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [
+  "2020-03-16 8-K 1.01,2.01,2.03,3.02,5.02,8.01,9.01",
+  "2020-03-18 8-K/A 2.01,9.01"
+ ],
+ "outcome_class": "positive"
+}

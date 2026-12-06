@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-12-31-XLI",
+ "symbol": "KEX",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 90.38029100099999,
+  "qty": 37,
+  "exit": "2020-01-30",
+  "exit_price": 76.0239,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15884426617791214,
+  "spy_same_dates": 0.010772326829232348,
+  "excess": -0.1696165930071445,
+  "pnl_usd": -531.186467037
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.5524405177308223,
+  "spy": -0.23085811987470262,
+  "difference": -0.32158239785611964,
+  "cio_rule_verdict": "fine",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

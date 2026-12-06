@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-12-31-XLC",
+ "symbol": "OPTU",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 27.617589999999996,
+  "qty": 121,
+  "exit": "2020-03-09",
+  "exit_price": 23.216759999999997,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1593488063223475,
+  "spy_same_dates": -0.1541012200129167,
+  "excess": -0.005247586309430785,
+  "pnl_usd": -532.50043
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.1971470007315289,
+  "spy": -0.23085811987470262,
+  "difference": 0.03371111914317371,
+  "cio_rule_verdict": "fine",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

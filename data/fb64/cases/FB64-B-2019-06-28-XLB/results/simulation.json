@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2019-06-28-XLB",
+ "symbol": "NEM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 37.667631001,
+  "qty": 86,
+  "exit": "2020-06-26",
+  "exit_price": 59.280660000000005,
+  "reason": "horizon",
+  "dividends": 57.620000000000005,
+  "return": 0.5915696954344816,
+  "spy_same_dates": 0.02861930175640537,
+  "excess": 0.5629503936780762,
+  "pnl_usd": 1916.3404939140003
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.001819625635050004,
+  "spy": 0.012914655290102495,
+  "difference": -0.01109502965505249,
+  "cio_rule_verdict": "fine",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [
+  "2019-07-05 8-K 1.01,2.01,9.01"
+ ],
+ "outcome_class": "negative"
+}

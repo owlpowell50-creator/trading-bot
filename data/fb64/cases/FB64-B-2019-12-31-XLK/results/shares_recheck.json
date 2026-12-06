@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2019-10-31T20:53:43.000Z: https://www.sec.gov/Archives/edgar/data/1597033/000159703319000121/q32019sabr9301910-q_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 273886152.0,
+   "as_of": "2019-10-25",
+   "trading_symbol": "SABR",
+   "title": "Common Stock, $.01 par value",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 273886152,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2019-12-31",
+ "status": "RECONCILED",
+ "market_cap": 6146005524.766151,
+ "shares_used": 273886152.0,
+ "as_of": "2019-10-25",
+ "why": "one class: 273,886,152 shares (cover page, as of 2019-10-25) x 22.44",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

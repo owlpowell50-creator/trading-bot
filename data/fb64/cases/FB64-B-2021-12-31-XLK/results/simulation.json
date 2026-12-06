@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLK",
+ "symbol": "ADSK",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 281.01074101099994,
+  "qty": 11,
+  "exit": "2022-01-21",
+  "exit_price": 238.77098999999998,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.1503136529907464,
+  "spy_same_dates": -0.08229070527934357,
+  "excess": -0.06802294771140283,
+  "pnl_usd": -464.6372611209995
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.24236284546134035,
+  "spy": -0.04352783053678311,
+  "difference": -0.19883501492455724,
+  "cio_rule_verdict": "fine",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

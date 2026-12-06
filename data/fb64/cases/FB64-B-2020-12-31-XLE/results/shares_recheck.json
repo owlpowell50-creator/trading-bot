@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2020-11-20T22:09:13.000Z: https://www.sec.gov/Archives/edgar/data/46765/000004676520000032/hp-20200930x10k_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 107601988.0,
+   "as_of": "2020-11-12",
+   "trading_symbol": "HP",
+   "title": "Common Stock ($0.10 par value)",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 107601988,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-12-31",
+ "status": "RECONCILED",
+ "market_cap": 2492062042.08,
+ "shares_used": 107601988.0,
+ "as_of": "2020-11-12",
+ "why": "one class: 107,601,988 shares (cover page, as of 2020-11-12) x 23.16",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

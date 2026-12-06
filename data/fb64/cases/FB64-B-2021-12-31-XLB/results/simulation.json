@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLB",
+ "symbol": "MOS",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 39.5395,
+  "qty": 84,
+  "exit": "2022-12-30",
+  "exit_price": 43.826129001,
+  "reason": "horizon",
+  "dividends": 47.292,
+  "return": 0.12265276498185362,
+  "spy_same_dates": -0.18543020533610322,
+  "excess": 0.30808297031795684,
+  "pnl_usd": 407.36883608400007
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.6796384657765728,
+  "spy": -0.04352783053678311,
+  "difference": 0.7231662963133559,
+  "cio_rule_verdict": "costly",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

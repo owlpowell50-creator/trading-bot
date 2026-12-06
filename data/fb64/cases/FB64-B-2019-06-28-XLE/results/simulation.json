@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-06-28-XLE",
+ "symbol": "RRC",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-06-26",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-07-01",
+  "fill": 7.097089999999999,
+  "qty": 477,
+  "exit": "2019-07-16",
+  "exit_price": 5.9240699999999995,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.16528182677689018,
+  "spy_same_dates": 0.008430109957016763,
+  "excess": -0.17371193673390695,
+  "pnl_usd": -559.5305399999996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.42120343839541563,
+  "spy": 0.012914655290102495,
+  "difference": -0.4341180936855181,
+  "cio_rule_verdict": "fine",
+  "date": "2019-09-27"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

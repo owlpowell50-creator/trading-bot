@@ -1,0 +1,37 @@
+{
+ "case": "FB64-B-2020-12-31-XLK",
+ "symbol": "FFIV",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2021-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2021-01-04",
+  "fill": 176.176,
+  "qty": 18,
+  "exit": "2021-12-31",
+  "exit_price": 244.46529699299998,
+  "reason": "horizon",
+  "dividends": 0.0,
+  "return": 0.38761974952888023,
+  "spy_same_dates": 0.2781975253915343,
+  "excess": 0.10942222413734592,
+  "pnl_usd": 1229.2073458739999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.22359893459589708,
+  "spy": 0.09029094776009772,
+  "difference": 0.13330798683579936,
+  "cio_rule_verdict": "costly",
+  "date": "2021-04-05"
+ },
+ "corporate_events_after": [
+  "2021-01-25 8-K 2.01,7.01,9.01"
+ ],
+ "outcome_class": "negative"
+}

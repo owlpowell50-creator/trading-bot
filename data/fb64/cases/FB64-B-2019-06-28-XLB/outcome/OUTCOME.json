@@ -1,0 +1,28 @@
+{
+ "case": "FB64-B-2019-06-28-XLB",
+ "fetched": "2026-12-06T13:58:22+00:00",
+ "decision_sha256": "20a350c8eac93df0f2f38a8797c8eb533923306eba5d633de92ed7af9e4b0185",
+ "window": [
+  "2019-06-28",
+  "2020-07-06"
+ ],
+ "series": {
+  "NEM": {
+   "rows": 1869,
+   "first": "2019-07-01",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 1869,
+   "first": "2019-07-01",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_NEM.json": "55ca5ea1921a58af04762c3fc6d2830897770886e18cf04247bf7cda9ab6b521",
+  "actions_SPY.json": "f84f68365d90f8f25cbbd2562c420d960e3712bffdae0418189e14055c9761ae",
+  "prices_NEM.csv": "05660a67d91d165f4881acfcc4898b5fb2f4cfe353b80e3bb1b4ac67577cc762",
+  "prices_SPY.csv": "b1b20cc7224c22544a334960a2af4f98b339745d90d60fc8e5e02c4ebffe7882",
+  "sec_after.json": "c1e1d4914a73fc4da6d0aacf744f159dc620b899dae76f9c4f021175a2e8605e"
+ }
+}

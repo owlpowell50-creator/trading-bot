@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2019-12-31-XLV",
+ "symbol": "TNDM",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2020-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-01-02",
+  "fill": 59.89984,
+  "qty": 55,
+  "exit": "2020-03-16",
+  "exit_price": 49.300648002,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.17694858613979592,
+  "spy_same_dates": -0.2601508977247038,
+  "excess": 0.08320231158490787,
+  "pnl_usd": -582.9555598899996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.007381278185182527,
+  "spy": -0.23085811987470262,
+  "difference": 0.23823939805988514,
+  "cio_rule_verdict": "costly",
+  "date": "2020-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2021-12-31-XLP",
+ "symbol": "MO",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2022-12-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2022-01-03",
+  "fill": 47.417368999,
+  "qty": 70,
+  "exit": "2022-12-30",
+  "exit_price": 45.664289001,
+  "reason": "horizon",
+  "dividends": 257.6,
+  "return": 0.04063742975787288,
+  "spy_same_dates": -0.18543020533610322,
+  "excess": 0.2260676350939761,
+  "pnl_usd": 134.8844001400001
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.13125132161323738,
+  "spy": -0.04352783053678311,
+  "difference": 0.1747791521500205,
+  "cio_rule_verdict": "costly",
+  "date": "2022-04-01"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

@@ -1,0 +1,28 @@
+{
+ "case": "FB64-B-2019-12-31-XLC",
+ "fetched": "2026-12-06T13:58:31+00:00",
+ "decision_sha256": "ac6d93a02f325e178b83a52580b645e0a9651e1a570348f041888aee3c3103c8",
+ "window": [
+  "2019-12-31",
+  "2021-01-10"
+ ],
+ "series": {
+  "OPTU": {
+   "rows": 1741,
+   "first": "2020-01-02",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 1741,
+   "first": "2020-01-02",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_OPTU.json": "445a537951c8190a904849ae01024f3ed7845b00a0ca1a8b2a743f9a4ae0c5cc",
+  "actions_SPY.json": "e84dc1bf3840f2aa0d3dbc8dc4328922a4d16945f43a16665afe17fb2aed6b55",
+  "prices_OPTU.csv": "958a9a612d9107b04f758947ffc97a6ec54f4721bba2e606e4c6fc2a20807e8b",
+  "prices_SPY.csv": "b182d7337b84fd4987b55b3a07799e52ccec365b0499ebe1fed222a23da11e22",
+  "sec_after.json": "96f51d89e8e5f98cdbcb103da7ace3ae8becfcb8fed9122ca06e0a19f1b5ac64"
+ }
+}

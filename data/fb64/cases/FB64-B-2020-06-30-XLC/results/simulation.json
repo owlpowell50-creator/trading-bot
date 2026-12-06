@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2020-06-30-XLC",
+ "symbol": "CCOI",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2021-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-07-01",
+  "fill": 78.838762002,
+  "qty": 43,
+  "exit": "2020-08-21",
+  "exit_price": 65.69424000000001,
+  "reason": "stop",
+  "dividends": 30.314999999999998,
+  "return": -0.15778433965876348,
+  "spy_same_dates": 0.09442685531140715,
+  "excess": -0.25221119497017064,
+  "pnl_usd": -534.8994460859993
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.20352896582821922,
+  "spy": 0.08220589970517755,
+  "difference": -0.2857348655333968,
+  "cio_rule_verdict": "fine",
+  "date": "2020-09-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2018-12-31-XLE",
+ "symbol": "HP",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2019-12-31",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2019-01-02",
+  "fill": 47.217167997999994,
+  "qty": 69,
+  "exit": "2019-08-13",
+  "exit_price": 40.70925,
+  "reason": "stop",
+  "dividends": 146.96999999999997,
+  "return": -0.09271877547135898,
+  "spy_same_dates": 0.19777142447712803,
+  "excess": -0.290490199948487,
+  "pnl_usd": -302.0763418619999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.20379643729237462,
+  "spy": 0.14917975071366651,
+  "difference": 0.05461668657870811,
+  "cio_rule_verdict": "fine",
+  "date": "2019-04-02"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

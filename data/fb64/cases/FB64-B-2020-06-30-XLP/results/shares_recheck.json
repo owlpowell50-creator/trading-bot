@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-04-30T21:29:54.000Z: https://www.sec.gov/Archives/edgar/data/1418135/000141813520000018/kdp-10qx33120_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 1407151408.0,
+   "as_of": "2020-04-28",
+   "trading_symbol": "KDP",
+   "title": "Common stock",
+   "exchange": "NYSE"
+  }
+ ],
+ "companyfacts_undimensioned_value": 1407151408,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-06-30",
+ "status": "RECONCILED",
+ "market_cap": 39963099987.2,
+ "shares_used": 1407151408.0,
+ "as_of": "2020-04-28",
+ "why": "one class: 1,407,151,408 shares (cover page, as of 2020-04-28) x 28.40",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

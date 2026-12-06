@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2020-05-05T23:03:19.000Z: https://www.sec.gov/Archives/edgar/data/882095/000088209520000013/q120form10-q_htm.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 1254373400.0,
+   "as_of": "2020-04-30",
+   "trading_symbol": "GILD",
+   "title": "Common Stock, par value, $0.001 per share",
+   "exchange": "NASDAQ"
+  }
+ ],
+ "companyfacts_undimensioned_value": 1254373400,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2020-06-30",
+ "status": "RECONCILED",
+ "market_cap": 96511491904.74681,
+ "shares_used": 1254373400.0,
+ "as_of": "2020-04-30",
+ "why": "one class: 1,254,373,400 shares (cover page, as of 2020-04-30) x 76.94",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

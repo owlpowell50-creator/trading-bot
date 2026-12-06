@@ -1,0 +1,35 @@
+{
+ "case": "FB64-B-2020-06-30-XLY",
+ "symbol": "AN",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2021-06-30",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2020-07-01",
+  "fill": 37.547507998,
+  "qty": 88,
+  "exit": "2021-06-30",
+  "exit_price": 94.71518800199999,
+  "reason": "horizon",
+  "dividends": 0.0,
+  "return": 1.5225425881005226,
+  "spy_same_dates": 0.3979783443173288,
+  "excess": 1.1245642437831938,
+  "pnl_usd": 5030.755840351999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.38477909075151184,
+  "spy": 0.08220589970517755,
+  "difference": 0.3025731910463343,
+  "cio_rule_verdict": "costly",
+  "date": "2020-09-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}
