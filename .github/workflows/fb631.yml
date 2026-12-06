@@ -28,21 +28,21 @@ jobs:
         id: st
         run: echo "stage=$(head -1 data/fb631/STAGE)" >> "$GITHUB_OUTPUT"
       - name: Restore the FB40 SEC extract
-        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'snapshot'
+        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'snapshot' || steps.st.outputs.stage == 'diagnose'
         uses: actions/cache/restore@v5
         with:
           path: data/factor/sec.json.gz
           key: factor-sec-${{ github.run_id }}
           restore-keys: factor-sec-
       - name: Restore the FB40 monthly bars
-        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'snapshot'
+        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'snapshot' || steps.st.outputs.stage == 'diagnose'
         uses: actions/cache/restore@v5
         with:
           path: data/factor/prices.npz
           key: factor-prices-${{ github.run_id }}
           restore-keys: factor-prices-
       - name: Rebuild the FB40 data if the cache expired
-        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'snapshot'
+        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'snapshot' || steps.st.outputs.stage == 'diagnose'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
@@ -52,14 +52,14 @@ jobs:
           [ -f data/factor/prices.npz ] || python -m tools.factor_data prices
           ls -la data/factor
       - name: Restore the FB63.1 SEC extracts
-        if: steps.st.outputs.stage == 'strategy'
+        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'diagnose'
         uses: actions/cache/restore@v5
         with:
           path: data/fb631/cache/sec
           key: fb631-sec-${{ github.run_id }}
           restore-keys: fb631-sec-
       - name: Restore the FB63.1 daily bars
-        if: steps.st.outputs.stage == 'strategy'
+        if: steps.st.outputs.stage == 'strategy' || steps.st.outputs.stage == 'diagnose'
         uses: actions/cache/restore@v5
         with:
           path: data/fb631/cache/daily.npz
