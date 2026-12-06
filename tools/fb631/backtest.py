@@ -238,6 +238,96 @@ def load_bars(L, symbols: list, inactive: set) -> dict:
     return {"symbols": syms, "pos": pos, "dates": S, **A}
 
 
+def extend_history(B, symbols: list) -> dict:
+    """Daily bars before Alpaca's first SIP day (4 Jan 2016) from Yahoo, so the chart analyst has history at the first
+    formations (FB45 needs about 300 sessions). Each symbol's Yahoo series is scaled to Alpaca's split-adjusted close
+    on the first common day, and kept only if the two sources' daily returns agree over the first 20 common sessions
+    (median gap under 0.5%); dividends before 2016 are applied to the total-return series. Prices stay in the cache."""
+    import numpy as np
+    from datetime import date as _d
+    from tools.fb63 import fetch as FX
+    D = B["dates"]
+    col = {x: i for i, x in enumerate(D)}
+    first_alpaca = min(i for i in range(len(D)) if np.isfinite(B["c"][B["pos"]["SPY"], i]))
+    rep = {"asked": 0, "filled": 0, "no_yahoo": [], "disagree": [], "first_day": D[first_alpaca], "rule": extend_history.__doc__.split("\n\n")[0]}
+    for s in sorted(set(symbols) | {"SPY"}):
+        j = B["pos"].get(s)
+        if j is None:
+            continue
+        c = B["c"][j]
+        fin = np.where(np.isfinite(c))[0]
+        if not len(fin) or fin[0] > first_alpaca + 5:
+            continue                                      # listed later: nothing to fill
+        rep["asked"] += 1
+        try:
+            y = FX.yahoo(s.replace(".", "-"), _d(2014, 6, 1), _d(2016, 2, 15))
+        except Exception:  # noqa: BLE001
+            rep["no_yahoo"].append(s)
+            continue
+        finally:
+            time.sleep(0.35)
+        ys = {r["date"]: r for r in y["rows"] if r.get("close")}
+        common = [D[i] for i in fin[:25] if D[i] in ys]
+        if len(common) < 10:
+            rep["no_yahoo"].append(s)
+            continue
+        ra = [c[col[b]] / c[col[a]] - 1 for a, b in zip(common, common[1:])]
+        rb = [ys[b]["close"] / ys[a]["close"] - 1 for a, b in zip(common, common[1:])]
+        gap = sorted(abs(x - z) for x, z in zip(ra, rb))[len(ra) // 2]
+        if gap > 0.005:
+            rep["disagree"].append(s)
+            continue
+        a0 = common[0]
+        k0 = col[a0]
+        sc = c[k0] / ys[a0]["close"]
+        tr = {}                                           # total-return factor before the first common day, from Yahoo's dividends
+        f = 1.0
+        prev = None
+        divs = {x["date"]: x["amount"] for x in y["dividends"]}
+        for dd in sorted(ys, reverse=True):
+            if dd >= a0:
+                prev = dd
+                continue
+            if prev and prev in divs and ys[dd]["close"]:
+                f *= 1 - divs[prev] / ys[dd]["close"]
+            tr[dd] = f
+            prev = dd
+        sa = B["all"][j, k0] / c[k0] if np.isfinite(B["all"][j, k0]) and c[k0] else 1.0
+        n = 0
+        for dd, r in ys.items():
+            i = col.get(dd)
+            if i is None or dd >= a0 or np.isfinite(c[i]):
+                continue
+            B["o"][j, i], B["h"][j, i], B["l"][j, i], c[i] = (r["open"] or r["close"]) * sc, (r["high"] or r["close"]) * sc, \
+                (r["low"] or r["close"]) * sc, r["close"] * sc
+            B["v"][j, i] = (r["volume"] or 0) / sc
+            B["all"][j, i] = r["close"] * sc * sa * tr.get(dd, 1.0)
+            n += 1
+        if n:
+            rep["filled"] += 1
+    log(f"history backfill: {rep['filled']} of {rep['asked']} symbols; no Yahoo {len(rep['no_yahoo'])}; sources disagree {len(rep['disagree'])}")
+    return rep
+
+
+def extended(B, symbols: list) -> dict:
+    """extend_history once, then from the Actions cache (data/fb631/cache/daily_ext.npz + .json): the backfill takes
+    about 45 minutes of Yahoo requests."""
+    import numpy as np
+    f, fj = CACHE / "daily_ext.npz", CACHE / "daily_ext.json"
+    if f.exists() and fj.exists():
+        z = np.load(f, allow_pickle=False)
+        if [str(x) for x in z["symbols"]] == list(B["symbols"]):
+            for k in ("o", "h", "l", "c", "v", "all"):
+                B[k] = z[k]
+            log("history backfill from cache")
+            return json.loads(fj.read_text())
+    rep = extend_history(B, symbols)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(f, symbols=np.array(B["symbols"]), **{k: B[k] for k in ("o", "h", "l", "c", "v", "all")})
+    fj.write_text(json.dumps(rep))
+    return rep
+
+
 def rows_asof(B, j: int, k: int, n: int = NBARS) -> list:
     """63.0-format rows for symbol row j up to session k: split-adjusted on day k's share basis; adjclose_pit = total
     return with dividends to day k only (both rescaled to day k's as-traded close)."""
@@ -376,16 +466,17 @@ def case_for(sym, cik, fu, sec, rows, spy_rows, d, at, filings) -> dict:
             "former_names": [f for f in fu.former if (f.get("from") or "")[:10] <= ds], "news": {"items": []}}
 
 
-def run(L=None, SEC=None, B=None, out: Path = None, universe=None) -> int:
+def run(L=None, SEC=None, B=None, out: Path = None, universe=None, versions=None, extend: bool = False) -> int:
     """The whole pass, filer by filer. L, SEC, B, out and universe (a function (L, t) -> [(row, dollar volume)]) can be
     injected (the synthetic end-to-end test does); in GitHub they come from the caches and downloads."""
     import numpy as np
     from tools.fb63 import quant as Q
-    from tools.fb631 import strategy as ST, events as EV
+    from tools.fb631 import strategy as ST, events as EV, v2 as V2
     t_start = time.time()
     L = L or Q.load()
     universe = universe or Q.universe_at
     OUT = out or globals()["OUT"]
+    VERS = tuple(versions or ST.VERSIONS)
     F = formations(L)
     U = {m: [j for j, _ in universe(L, t)] for t, m, _ in F}
     js = sorted({j for v in U.values() for j in v})
@@ -394,6 +485,7 @@ def run(L=None, SEC=None, B=None, out: Path = None, universe=None) -> int:
     log(f"{len(F)} formations, {len(js)} symbols, {len(ciks)} filers in the universe over time")
     SEC = SEC or load_sec(ciks)
     B = B or load_bars(L, [syms[j] for j in js], {L["syms"][j] for j in L["inactive"]})
+    backfill = extended(B, [syms[j] for j in js if any(j in U[m] for m in U if m <= "2018-06")]) if extend else None
     spy = B["pos"]["SPY"]
     D = B["dates"]
     kpos = {d: i for i, d in enumerate(D)}
@@ -410,8 +502,9 @@ def run(L=None, SEC=None, B=None, out: Path = None, universe=None) -> int:
         after, divs = rows_after(B, spy, k, hz)
         FM[m] = {"t": t, "d": d, "ds": ds, "at": ST.decision_time(d), "k": k, "hz": hz, "spy_rows": rows_asof(B, spy, k), "spy_after": after,
                  "spy_divs": divs, "regime": "SPY above its 10-month average" if spy_close[k] >= sum(ma) / len(ma) else "SPY below its 10-month average"}
-    counts = {m: {"month": m, "date": FM[m]["ds"], "universe": len(U[m]), "no_bar": 0, "no_sec": 0, "fund_S": {v: 0 for v in ST.VERSIONS},
-                  "tech_S": 0, "decided": {v: 0 for v in ST.VERSIONS}, "approved": {v: 0 for v in ST.VERSIONS}, "regime": FM[m]["regime"]} for _, m, _ in F}
+    counts = {m: {"month": m, "date": FM[m]["ds"], "universe": len(U[m]), "no_bar": 0, "no_sec": 0, "fund_S": {v: 0 for v in VERS},
+                  "tech_S": 0, "decided": {v: 0 for v in VERS}, "approved": {v: 0 for v in VERS}, "errors": {v: 0 for v in VERS},
+                  "regime": FM[m]["regime"]} for _, m, _ in F}
     members = {}
     for _, m, _ in F:
         for j in U[m]:
@@ -449,9 +542,9 @@ def run(L=None, SEC=None, B=None, out: Path = None, universe=None) -> int:
                 except Exception as e:  # noqa: BLE001
                     log(f"events {sym} {ds}: {type(e).__name__} {str(e)[:80]}")
             rows, tech = None, None
-            for v in ST.VERSIONS:
+            for v in VERS:
                 try:
-                    fv = ST.cio(v).fundamental_view(fu.fd(v, d, at))["stance"]
+                    fv = ST.cio(V2.base(v)).fundamental_view(fu.fd(V2.base(v), d, at))["stance"]
                 except Exception as e:  # noqa: BLE001
                     log(f"{v} fund {sym} {ds}: {type(e).__name__} {str(e)[:80]}")
                     continue
@@ -467,14 +560,17 @@ def run(L=None, SEC=None, B=None, out: Path = None, universe=None) -> int:
                 if tech != "SUPPORTIVE":
                     continue
                 C = case_for(sym, cik, fu, sec, rows, fm["spy_rows"], d, at, fu.filings_before(at))
-                if v == "cio-631" and big_moves(rows):
+                if v != "cio-630" and big_moves(rows):
                     y = yahoo_index(sym)
                     if y:
                         C["second"], C["second_label"] = y, "Yahoo (split-adjusted close)"
                 try:
-                    r = ST.decide(v, C, quant=None)
+                    r = V2.engine_decide(v, C, quant=None)
                 except Exception as e:  # noqa: BLE001
                     log(f"{v} decide {sym} {ds}: {type(e).__name__} {str(e)[:120]}")
+                    c["errors"][v] += 1                        # recorded, never dropped silently (protocol: an engine error is ERROR)
+                    decisions.append({"version": v, "month": m, "symbol": sym, "final": "ERROR", "why": f"{type(e).__name__}: {str(e)[:160]}",
+                                      "risk": None, "risk_failed": [], "high_challenges": []})
                     continue
                 c["decided"][v] += 1
                 decisions.append({"version": v, "month": m, "symbol": sym, "final": r["final"], "why": r["why"][:200],
@@ -504,7 +600,9 @@ def run(L=None, SEC=None, B=None, out: Path = None, universe=None) -> int:
             log(f"{n_done} of {len(members)} filers, {len(trades)} trades, {len(decisions)} full decisions ({time.time() - t_start:.0f}s)")
     counts = [counts[m] for _, m, _ in F]
     OUT.mkdir(parents=True, exist_ok=True)
-    res = summarise(trades, counts, B, kpos)
+    res = summarise(trades, counts, B, kpos, VERS)
+    res["errors"] = [x for x in decisions if x["final"] == "ERROR"]
+    res["history_backfill"] = backfill
     res["missing_inputs"] = MISSING
     res["generated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     res["code"] = os.environ.get("GITHUB_SHA")
@@ -627,10 +725,10 @@ def account(trades: list, version: str, B, kpos: dict, cash0=100_000.0) -> dict:
             "by_year": {y: {"account": v[2] / v[0] - 1, "spy": v[3] / v[1] - 1} for y, v in yearly.items()}}
 
 
-def summarise(trades: list, counts: list, B, kpos) -> dict:
+def summarise(trades: list, counts: list, B, kpos, versions=("cio-630", "cio-631")) -> dict:
     out = {"formations": len(counts), "first": counts[0]["month"] if counts else None, "last": counts[-1]["month"] if counts else None,
            "rule": __doc__.strip().split("\n\n")[1], "counts": counts, "versions": {}}
-    for v in ("cio-630", "cio-631"):
+    for v in versions:
         T = [t for t in trades if t["version"] == v and t.get("filled")]
         ins = [t for t in T if t["formed"] <= DEV_LAST]
         oos = [t for t in T if t["formed"] > DEV_LAST]

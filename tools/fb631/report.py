@@ -68,7 +68,8 @@ def build() -> str:
     AM = rj(D / "amendments.json", [])
     PV = rj(D / "pricecheck_validation.json")
     man = rj(D / "fb63_frozen_manifest.json", {})
-    L = ["---", "categories:", '  - "[[Bot docs]]"', '  - "[[Research]]"', "type: command-center", "created: 2026-12-05", "updated: 2026-12-05",
+    L = ["---", "categories:", '  - "[[Research]]"', '  - "[[Decisions]]"', "type: command-center", "created: 2026-12-05",
+         f"updated: {CO.now()[:10]}",
          "tags:", "  - financial-brain", "  - fb63-1", "---", "", "# Financial Brain 63.1: historical validation and repair", "",
          "> [!info] Research only", "> Hypothetical $100,000 research accounts on past dates. No order was sent anywhere, the paper bots and the owner's "
          "30-day experiment were not touched, no paid data was bought. Financial Brain 63.0 (NuScale, 30 Sep 2025) is frozen: "
@@ -116,6 +117,19 @@ def build() -> str:
             L += [f"**{v} by regime:** " + "; ".join(f"{k}: {pct(s.get('mean'))} (n {s.get('n')})" for k, s in x["regimes"].items()) +
                   f". **Costs at 25 bp a side:** mean excess {pct(x['cost_sensitivity']['25_bp_each_way'].get('mean'))}.", ""]
         L += ["**Inputs the exact strategy could not have:** " + "; ".join(f"{m['input']} ({m['effect']})" for m in BT["missing_inputs"]), ""]
+    CMP = rj(D / "strategy_v2" / "compare.json")
+    if CMP:
+        hb = CMP["history_backfill"]
+        L += ["### Re-run of 6 Dec 2026: gaps closed", "",
+              f"The owner asked for the open gaps to be closed. Daily bars before Alpaca's first SIP day ({hb['first_day']}) came from Yahoo for "
+              f"{hb['filled']:,} of {hb['asked']:,} symbols ({hb['no_yahoo']} not on Yahoo, {hb['disagree']} where the two sources disagreed). Engine "
+              f"errors are now recorded ({len(CMP['errors_v2'] or [])} under cio-631). cio-631.1 adds the zero-revenue guard and sizes shares from the "
+              "rounded stop (tools/fb631/v2.py). The frozen first run stays in data/fb631/strategy.", ""]
+        L += tbl(["Run", "Version", "Trades", "Mean excess vs SPY", "t (by month)", "First month", "$100k account", "Validated edge"],
+                 [[run, v, x["filled"], pct(x["mean_excess"]), num(x["t_by_month"]), x["first_month"], pct(x["account"]), "PASS" if x["validated_edge_dec_2026"] else "no"]
+                  for run in ("v1", "v2") for v, x in CMP[run].items()])
+        L += ["", "**Would any of the 32 frozen decisions change?** " + ("Yes: a validated edge appears at some decision day." if CMP["any_cohort_edge"] else
+              "No. Recomputed with these trades, the quant line still shows no validated edge at any of the 8 decision days, for either version."), ""]
     # ---------------------------------------------------------------- events
     L += ["## Report windows (development data 2017-2021 only)", ""]
     if EVW:
@@ -209,6 +223,9 @@ def build() -> str:
                   f"- **Solution:** {x['solution']}", f"- **Verified:** {x['verification']}", f"- **Transfers to:** {x['transferability']}",
                   f"- **Uncertain:** {x['uncertainty']}", ""]
         L += [""]
+    op = rj(D / "results" / "open_items.json", [])
+    if op:
+        L += ["## Open items", ""] + [f"- **{x['item']}:** {x['status']}" for x in op] + [""]
     L += ["## Reproduce", "", "```bash", "python -m tools.fb631 check                 # protocol intact, decision code unchanged",
           "python -m unittest tests.test_fb631         # 63.0 preserved, PIT, SPAC, price checks, strategy exactness, 20 adversarial tests",
           "python -m tools.fb631 decide-one <CASE> /tmp/x   # re-run one decision from its frozen snapshot (guarded)",

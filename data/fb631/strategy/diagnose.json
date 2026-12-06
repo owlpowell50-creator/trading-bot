@@ -1,0 +1,262 @@
+{
+ "crashes": [
+  {
+   "version": "cio-631",
+   "symbol": "CHDN",
+   "date": "2018-01-31",
+   "cik": 20212,
+   "rows": 524,
+   "last_rows": [
+    {
+     "date": "2018-01-29",
+     "open": 259.1199907343062,
+     "high": 259.71994440583734,
+     "low": 256.4801945795691,
+     "close": 258.6400277970813,
+     "volume": 618576.0
+    },
+    {
+     "date": "2018-01-30",
+     "open": 257.02015288394716,
+     "high": 259.7799397729905,
+     "low": 257.02015288394716,
+     "close": 258.6400277970813,
+     "volume": 382302.0
+    },
+    {
+     "date": "2018-01-31",
+     "open": 259.0,
+     "high": 259.9599258744498,
+     "low": 258.0400741255501,
+     "close": 259.0,
+     "volume": 572604.0
+    }
+   ],
+   "error": "ZeroDivisionError: float division by zero",
+   "traceback": [
+    "Traceback (most recent call last):",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/diagnose.py\", line 49, in run",
+    "    r = ST.decide(v, C, quant=None)",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/strategy.py\", line 297, in decide",
+    "    fs = R.fact_sheet(facts_pit_registrant(C[\"cf\"], C[\"filings\"], C.get(\"former_names\") or [], C.get(\"name\") or \"\", at))",
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb63/research.py\", line 185, in fact_sheet",
+    "    lq[\"operating_margin\"] = lq[\"operating_income\"] / lq[\"revenue\"] if lq.get(\"operating_income\") is not None else None",
+    "                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~",
+    "ZeroDivisionError: float division by zero"
+   ]
+  },
+  {
+   "version": "cio-631",
+   "symbol": "CHDN",
+   "date": "2018-05-31",
+   "cik": 20212,
+   "rows": 600,
+   "last_rows": [
+    {
+     "date": "2018-05-29",
+     "open": 305.70000000000005,
+     "high": 306.84000000000003,
+     "low": 302.82,
+     "close": 305.46,
+     "volume": 580734.0
+    },
+    {
+     "date": "2018-05-30",
+     "open": 305.70000000000005,
+     "high": 309.0,
+     "low": 303.96,
+     "close": 304.68,
+     "volume": 979500.0
+    },
+    {
+     "date": "2018-05-31",
+     "open": 304.38,
+     "high": 305.28000000000003,
+     "low": 298.44,
+     "close": 299.4,
+     "volume": 650094.0
+    }
+   ],
+   "error": "ZeroDivisionError: float division by zero",
+   "traceback": [
+    "Traceback (most recent call last):",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/diagnose.py\", line 49, in run",
+    "    r = ST.decide(v, C, quant=None)",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/strategy.py\", line 297, in decide",
+    "    fs = R.fact_sheet(facts_pit_registrant(C[\"cf\"], C[\"filings\"], C.get(\"former_names\") or [], C.get(\"name\") or \"\", at))",
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb63/research.py\", line 185, in fact_sheet",
+    "    lq[\"operating_margin\"] = lq[\"operating_income\"] / lq[\"revenue\"] if lq.get(\"operating_income\") is not None else None",
+    "                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~",
+    "ZeroDivisionError: float division by zero"
+   ]
+  },
+  {
+   "version": "cio-631",
+   "symbol": "CHDN",
+   "date": "2018-06-29",
+   "cik": 20212,
+   "rows": 600,
+   "last_rows": [
+    {
+     "date": "2018-06-27",
+     "open": 293.3202144880615,
+     "high": 294.76011736139213,
+     "low": 287.0806353702954,
+     "close": 287.3806151355726,
+     "volume": 418134.0
+    },
+    {
+     "date": "2018-06-28",
+     "open": 286.60066774585187,
+     "high": 292.90024281667337,
+     "low": 285.4607446377984,
+     "close": 292.42027519222984,
+     "volume": 365700.0
+    },
+    {
+     "date": "2018-06-29",
+     "open": 292.4802711452853,
+     "high": 299.19981788749493,
+     "low": 292.4802711452853,
+     "close": 296.5,
+     "volume": 847278.0
+    }
+   ],
+   "error": "ZeroDivisionError: float division by zero",
+   "traceback": [
+    "Traceback (most recent call last):",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/diagnose.py\", line 49, in run",
+    "    r = ST.decide(v, C, quant=None)",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/strategy.py\", line 297, in decide",
+    "    fs = R.fact_sheet(facts_pit_registrant(C[\"cf\"], C[\"filings\"], C.get(\"former_names\") or [], C.get(\"name\") or \"\", at))",
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb63/research.py\", line 185, in fact_sheet",
+    "    lq[\"operating_margin\"] = lq[\"operating_income\"] / lq[\"revenue\"] if lq.get(\"operating_income\") is not None else None",
+    "                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~",
+    "ZeroDivisionError: float division by zero"
+   ]
+  },
+  {
+   "version": "cio-630",
+   "symbol": "CRSP",
+   "date": "2024-02-29",
+   "cik": 1674416,
+   "rows": 600,
+   "last_rows": [
+    {
+     "date": "2024-02-27",
+     "open": 87.11,
+     "high": 89.61,
+     "low": 84.66,
+     "close": 89.12,
+     "volume": 2594402.0
+    },
+    {
+     "date": "2024-02-28",
+     "open": 88.24,
+     "high": 90.62,
+     "low": 87.32,
+     "close": 87.68,
+     "volume": 2131598.0
+    },
+    {
+     "date": "2024-02-29",
+     "open": 89.39,
+     "high": 89.88,
+     "low": 83.04,
+     "close": 84.22,
+     "volume": 2522523.0
+    }
+   ],
+   "error": "ZeroDivisionError: float division by zero",
+   "traceback": [
+    "Traceback (most recent call last):",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/diagnose.py\", line 49, in run",
+    "    r = ST.decide(v, C, quant=None)",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/strategy.py\", line 294, in decide",
+    "    fs = R.fact_sheet(facts_filed_before(C[\"cf\"], C[\"date\"]))",
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb63/research.py\", line 185, in fact_sheet",
+    "    lq[\"operating_margin\"] = lq[\"operating_income\"] / lq[\"revenue\"] if lq.get(\"operating_income\") is not None else None",
+    "                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~",
+    "ZeroDivisionError: float division by zero"
+   ]
+  },
+  {
+   "version": "cio-631",
+   "symbol": "CRSP",
+   "date": "2024-02-29",
+   "cik": 1674416,
+   "rows": 600,
+   "last_rows": [
+    {
+     "date": "2024-02-27",
+     "open": 87.11,
+     "high": 89.61,
+     "low": 84.66,
+     "close": 89.12,
+     "volume": 2594402.0
+    },
+    {
+     "date": "2024-02-28",
+     "open": 88.24,
+     "high": 90.62,
+     "low": 87.32,
+     "close": 87.68,
+     "volume": 2131598.0
+    },
+    {
+     "date": "2024-02-29",
+     "open": 89.39,
+     "high": 89.88,
+     "low": 83.04,
+     "close": 84.22,
+     "volume": 2522523.0
+    }
+   ],
+   "error": "ZeroDivisionError: float division by zero",
+   "traceback": [
+    "Traceback (most recent call last):",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/diagnose.py\", line 49, in run",
+    "    r = ST.decide(v, C, quant=None)",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb631/strategy.py\", line 297, in decide",
+    "    fs = R.fact_sheet(facts_pit_registrant(C[\"cf\"], C[\"filings\"], C.get(\"former_names\") or [], C.get(\"name\") or \"\", at))",
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/runner/work/trading-bot/trading-bot/tools/fb63/research.py\", line 185, in fact_sheet",
+    "    lq[\"operating_margin\"] = lq[\"operating_income\"] / lq[\"revenue\"] if lq.get(\"operating_income\") is not None else None",
+    "                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~",
+    "ZeroDivisionError: float division by zero"
+   ]
+  }
+ ],
+ "history": {
+  "calendar_first_session": "2015-01-02",
+  "spy_first_bar": "2016-01-04",
+  "earliest_first_bar": "2016-01-04",
+  "median_first_bar": "2016-01-04",
+  "symbols_with_bars": 1933,
+  "sessions_to_2016-12": {
+   "median": 252,
+   "min": 43
+  },
+  "sessions_to_2017-01": {
+   "median": 272,
+   "min": 55
+  },
+  "sessions_to_2017-02": {
+   "median": 291,
+   "min": 54
+  },
+  "sessions_to_2017-03": {
+   "median": 314,
+   "min": 45
+  }
+ }
+}

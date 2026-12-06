@@ -35,5 +35,42 @@
    "tools/fb631/shares.py": "bc6db59efa1c30a6e6fba7a21b28b7b6e25b6be176099144b868a8e8b7e27db4",
    "tools/fb631/collect.py": "3551ef2a4efa994bdebb10834bc916647e32da09fc89a56aee1dc5d8090ee1ae"
   }
+ },
+ {
+  "n": 4,
+  "made": "2026-12-06T12:02:09+00:00",
+  "files": [
+   "tools/fb631/__main__.py"
+  ],
+  "kind": "command line (not decision code)",
+  "what": "a 'diagnose' stage (tools/fb631/diagnose.py, new) re-runs the five backtest decisions that crashed and reports the daily-history coverage",
+  "why": "owner's request of 6 Dec 2026 ('do this' on the open items): find the cause of the five ZeroDivisionError crashes and the reason the chart analysis had no stance before March 2017. Read-only; the frozen cohort and backtest results are not changed.",
+  "new_sha256": "8ae726a19ad33c1e89d1f1db745e88aaf4f68301833415abd0b39663c1393ad6"
+ },
+ {
+  "n": 5,
+  "made": "2026-12-06T12:08:02+00:00",
+  "files": [
+   "tools/fb631/backtest.py",
+   "tools/fb631/__main__.py"
+  ],
+  "kind": "backtest and command line (not decision code; the 32 frozen decisions are not re-decided)",
+  "what": "backtest: engine errors are recorded as ERROR rows; a version list; an optional Yahoo history before Alpaca's first SIP day (4 Jan 2016). New stage 'strategy2' runs cio-630, cio-631 and the new cio-631.1 (tools/fb631/v2.py: the zero-revenue guard and shares from the rounded stop) into data/fb631/strategy_v2; data/fb631/strategy stays as it was",
+  "why": "owner's request of 6 Dec 2026 ('do this' on the open items). The diagnose stage (data/fb631/strategy/diagnose.json) found the five crashes in 63.0's fact_sheet (operating income / a zero quarterly revenue) and that Alpaca's daily bars begin 4 Jan 2016, so the first formations had under 300 sessions for the chart analyst.",
+  "new_sha256": {
+   "tools/fb631/backtest.py": "a65a808b2d74bbb8c5e43b37cf319b19bdff4dece6957f798650f7f21cbe1788",
+   "tools/fb631/__main__.py": "27d67ad89a71cb35b93a304fd9a3c4f0758023d35bb07b164dd5ca00aafe6204"
+  }
+ },
+ {
+  "n": 6,
+  "made": "2026-12-06T13:55:03+00:00",
+  "files": [
+   "tools/fb631/backtest.py"
+  ],
+  "kind": "backtest (not decision code)",
+  "what": "the history backfill is cached (data/fb631/cache/daily_ext.*, Actions cache only); strategy2 runs cio-631 and cio-631.1 (cio-630 is in the frozen first run)",
+  "why": "the first strategy2 run (GitHub run 47647579271) spent 45 minutes on the Yahoo backfill (1,022 of 1,131 symbols filled) and was cancelled by claude-3 at 1,100 of 1,929 filers in the mistaken belief that it had stalled; nothing from it was saved or used.",
+  "new_sha256": "0200b10dae1c3ea6a5ed6a3a1e1b95c72b5ca45e998435417274a8a55c61d209"
  }
 ]
