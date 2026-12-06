@@ -254,3 +254,54 @@ class CrossBot(unittest.TestCase):
         after = R.dossier(str(cik), first["recorded_at"])
         self.assertFalse([x for x in before["items"] if x["category"] == "research memory (FB66)"])
         self.assertTrue([x for x in after["items"] if x["category"] == "research memory (FB66)"])
+
+
+class IndependentAudit(unittest.TestCase):
+    """BOT 2's audit of the FB63.1 cases passes them as they are and catches tampering."""
+
+    def test_a_real_case_passes_and_a_tampered_one_fails(self):
+        import shutil
+        import tempfile
+        from tools.fb66 import audit631 as A
+        from tools.fb631 import strategy as ST
+        ST.env_dir()
+        ST.sessions()
+        a = A.audit_case(CASE)
+        self.assertEqual(a["verdict"], "PASS", a["checks"])
+        tmp = Path(tempfile.mkdtemp()) / CASE.name
+        shutil.copytree(CASE, tmp)
+        try:
+            d = json.loads((tmp / "decision" / "decision.json").read_text())
+            d["protocol_decision"] = "BUY CANDIDATE APPROVED FOR HISTORICAL SIMULATION"        # rewrite history
+            (tmp / "decision" / "decision.json").write_text(json.dumps(d))
+            b = A.audit_case(tmp)
+            self.assertEqual(b["verdict"], "FAIL")
+            self.assertEqual(next(c for c in b["checks"] if c["check"].startswith("S1"))["result"], "FAIL")
+            (tmp / "snapshot" / "prices_JNJ.csv").write_text((tmp / "snapshot" / "prices_JNJ.csv").read_text() + "2023-01-03,1,1,1,1,1,1\n")
+            c = A.audit_case(tmp)
+            self.assertIn("FAIL", [x["result"] for x in c["checks"] if x["check"][:2] in ("S1", "S2")])
+        finally:
+            shutil.rmtree(tmp.parent)
+
+
+class Dashboard(unittest.TestCase):
+    """The Validation Command Center shows only what files say."""
+
+    def test_missing_sources_are_said_not_filled_in(self):
+        from tools.fb66 import dashboard as D
+        g = D.gather()
+        g["fb64"] = {"found": []}
+        g["indep"], g["crossbot"], g["gate"], g["contracts"] = None, None, None, None
+        txt = D.note(g)
+        self.assertIn("NOT STARTED", txt)
+        self.assertNotIn("Readiness: READY", txt)
+        self.assertNotIn("independent audit** (", txt)
+        self.assertIn("Approved historical investments: 0", txt)
+        self.assertNotIn("Sharpe", txt)
+
+    def test_checkpoint_meets_the_checkpoint_contract(self):
+        from tools.fb66 import dashboard as D
+        cp = D.checkpoint(D.gather())
+        self.assertEqual(K.check_checkpoint(cp), [])
+        self.assertFalse(cp["status"]["FB67"]["started"])
+        self.assertTrue(cp["not_done"])
