@@ -31,6 +31,34 @@ def _d(x) -> str:
     return "; ".join(f"{v} {k}" for k, v in sorted(x.items(), key=lambda kv: (-kv[1], str(kv[0])))) or "none"
 
 
+def _baselines(cohort: str) -> list:
+    """Descriptive, computed by this note after the evaluation (not part of the pre-registered analysis): what the frozen
+    strategy did (it held cash) against SPY over the same one-year windows, per decision day, and the spread of the candidate
+    orders' excess returns. SPY's one-year figure is taken from a candidate order that ran to the horizon (entry at the next
+    open, 10 bp costs, dividends), so it is a derived figure from BOT 3's simulation records."""
+    from statistics import mean, pstdev
+    from . import report as RP
+    cs = [c for c in RP.load_cases(cohort) if RP.valid(c)]
+    if not cs:
+        return []
+    spy = {}
+    for c in cs:
+        o = RP._order(c)[1]
+        if o.get("reason") == "horizon" and o.get("spy_same_dates") is not None:
+            spy.setdefault(c["date"], o["spy_same_dates"])
+    ex = [RP._order(c)[1]["excess"] for c in cs]
+    bought = [c["case"] for c in RP.load_cases(cohort) if (c.get("simulation") or {}).get("trade")]
+    head = ("- the frozen strategy held cash in every case (net return 0, no costs, no drawdown); SPY over the same one-year windows: " if not bought else
+            f"- the frozen strategy bought in {len(bought)} cases (see decision quality) and held cash in the rest; SPY over the same one-year windows: ")
+    out = [head
+           + ("; ".join(f"{d} {_pct(v)}" for d, v in sorted(spy.items())) or "n/a")
+           + " (cash trailed SPY by these amounts; the per-day rows are the regime view)",
+           f"- spread of the candidate orders' excess returns: standard deviation {pstdev(ex):.1%} across {len(ex)} cases (mean {mean(ex):+.1%}); "
+           "no risk-adjusted ratio is given: with no approved trade there is no strategy return to adjust, and the candidate orders overlap in time",
+           "  - *descriptive figures computed by the note after the evaluation, not part of the pre-registered analysis*"]
+    return out
+
+
 def note() -> str:
     rep = _j(PR.ROOT / "state" / "fb64" / "report.json") or {}
     imp = _j(PR.ROOT / "state" / "fb64" / "improve.json") or {}
@@ -98,6 +126,7 @@ def note() -> str:
                   f"{cand['trailed_spy_by_more_than_10_points']}.",
                   "- per decision day (overlapping one-year windows are never added up): "
                   + "; ".join(f"{d} {_pct(x['mean_excess'])} (n {x['n']})" for d, x in cand["per_decision_day"].items())]
+        L += _baselines(co)
         L += [f"- decision quality (BOT 3's rule): {_d(dq['by_quality'])}; costly NO TRADEs: "
               + (", ".join(f"{x['symbol']} {_pct(x['candidate_excess'])}" for x in dq["costly_no_trades"]) or "none")]
         if ed.get("with_estimate_and_report"):

@@ -1,4 +1,4 @@
-"""python -m tools.fb64 status | freeze | run A|B | freeze-eval | stage | strip | report | improve | note"""
+"""python -m tools.fb64 status | freeze | run A|B | freeze-eval | stage (pilot | evaluate | reaudit) | strip | report | improve | note"""
 from __future__ import annotations
 
 import hashlib
@@ -40,6 +40,10 @@ def main(argv) -> int:
         PL.env()
         if cmd == "stage":
             stage = (PL.PR.DATA / "STAGE").read_text().split()[0]
+            if stage == "reaudit":
+                from . import reaudit as RA
+                print(json.dumps(RA.run(), indent=1, default=str))
+                return 0
             cohort = {"pilot": "A", "evaluate": "B"}[stage]
         else:
             cohort = argv[2]
