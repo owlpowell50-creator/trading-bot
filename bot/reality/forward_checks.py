@@ -156,7 +156,7 @@ def treasury_checks(d: dict, today: str) -> list[dict]:
 # ---------------------------------------------------------------------------------------------------- evaluators
 def _fc01(c, root, today):
     days = sessions(root, START, c["criteria"]["sessions"])
-    hist = _jsonl(root / "state" / "reality" / "accounting_history.jsonl")
+    hist = [r["data"] for r in Log(root / "state" / "reality" / "accounting_history.jsonl").load() if r.get("kind") == "accounting"]
     seen = {}
     for h in hist:
         if h.get("session") in days:

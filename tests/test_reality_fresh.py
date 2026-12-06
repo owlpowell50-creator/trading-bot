@@ -396,9 +396,11 @@ class TestForwardChecks(unittest.TestCase):
         self.d.cleanup()
 
     def hist(self, days, ok=True):
-        with (self.root / "state" / "reality" / "accounting_history.jsonl").open("a") as f:
-            for d in days:
-                f.write(json.dumps({"session": d, "accounts": {"day-trader (broker history)": {"ok": ok}, "long-term (broker history)": {"ok": True}}}) + "\n")
+        from bot.learn.core import Log
+        L = Log(self.root / "state" / "reality" / "accounting_history.jsonl")
+        for d in days:
+            L.append("accounting", f"ACC-{d}-{ok}", {"session": d, "accounts": {"day-trader (broker history)": {"ok": ok},
+                                                                                  "long-term (broker history)": {"ok": True}}}, "test")
 
     def test_registered_once_and_never_edited(self):
         self.assertEqual(len(FC.register(path=self.log, at="2026-12-06T13:00:00Z")), len(FC.BASE_CHECKS))

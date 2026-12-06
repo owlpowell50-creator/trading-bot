@@ -311,8 +311,11 @@ def accounting_history(acc: dict) -> dict:
     line = {"session": done[-1] if done else None, "checked_at": now(),
             "accounts": {k: {"ok": bool((v.get("reconciliation") or {}).get("ok")), "status": (v.get("reconciliation") or {}).get("status")}
                          for k, v in acc.items() if isinstance(v, dict) and v.get("status") != "BLOCKED"}}
-    with (OUT / "accounting_history.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps(line, sort_keys=True) + "\n")
+    from ..learn.core import Log
+    L = Log(OUT / "accounting_history.jsonl")              # hash-chained like every log in state/reality
+    rid = f"ACC-{line['session']}-{line['checked_at']}"
+    if not L.get(rid):
+        L.append("accounting", rid, line, "bot/reality/fresh.py")
     return line
 
 
