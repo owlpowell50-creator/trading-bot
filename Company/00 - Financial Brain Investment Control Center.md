@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-06 13:08 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-06 13:12 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 2.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -23,22 +23,22 @@ tags:
 
 - **day-trader**: mode `no-trade`, active none, shadow ['orb-pair@v1', 'skill-pack@v1'] (since 2026-12-04T21:31)
 - **long-term**: mode `cash`, active none, shadow ['core@v1'] (since 2026-12-04T21:31)
-- **long-term account**: NAV 92,102.18 at the broker, 97,849.05 counting the distribution Alpaca paper never credits; reconciled (2026-12-05T16:44 UTC)
+- **long-term account**: NAV 92,102.18 at the broker, 97,849.05 counting the distribution Alpaca paper never credits; reconciled (2026-12-06T13:12 UTC)
   - PDBC: 1,280.76 shares, average cost 18.31, 17% of NAV
   - SGOV: 386.38 shares, average cost 100.42, 40% of NAV
   - VNQ: 366.01 shares, average cost 94.74, 36% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-05T16:44 UTC)
+- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-06T13:12 UTC)
 
 ## Readiness for a genuine forward test
 
-**NOT READY: 4 of 12 requirements not met.** The experiment has not been started.
+**NOT READY: 5 of 12 requirements not met.** The experiment has not been started.
 
 - ❌ Verified market data: FB46 data quality: {'OK': 30, 'WARN': 26, 'FAIL': 1}; failing: ['PDBC']
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ✅ Accurate portfolio ledger: reconciled with fresh broker data
 - ❌ Persistent scheduler: 30 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-05T00:05 schedule failure)']; not run on main yet: 9
-- ✅ Immutable trade records: 15/15 hash-chained logs intact
+- ❌ Immutable trade records: 15/16 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ✅ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
 - ✅ Kill-switch functionality: bot/killswitch.py with its tests; limits unchanged
@@ -70,7 +70,7 @@ tags:
 - **Prediction calibration**: Brier 0.539 vs climatology 0.553 (better than always forecasting the base rates)
 - **Benchmark comparison**: long-term paper account 2026-11-12 to 2026-12-04 (time-weighted, from its own ledger): -7.76% broker view, -2.01% economic (with the uncredited PDBC distribution); SPY -3.84% over the same sessions; worst drawdown -8.02% / -7.35% vs SPY -8.89%. Three weeks: no conclusion about skill
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-05T16:44:16Z
+- **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-06T13:12:24Z
 - **System uptime**: 20/30 workflows healthy at 2026-12-05T22:53:22+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
