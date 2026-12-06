@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "state" / "fb68" / "data_defects.json"
 SNAP_DIRS = [("FB63.1", ROOT / "data" / "fb631" / "cases"), ("FB64", ROOT / "data" / "fb64" / "cases")]
 FB68_SEC = ROOT / "data" / "fb68" / "sec"
-REV_RX = re.compile(r"(Revenue|Revenues|Sales)", re.I)
+REV_RX = re.compile(r"(Revenue|Revenues|Sales|LeaseIncome|RentalIncome)", re.I)
 NOT_REV = re.compile(r"(Cost|Expense|Receivable|Deferred|Tax|Unbilled|Payable|Allowance|Percent|Proceeds|Gain|Marketable|Securities|"
                      r"Discontinued|Remaining|Liabilit|Obligation|Unearned|Concentration|Reserve|Provision|Benefit|Impairment|"
                      r"Interest(?!AndDividendIncome)|Acquisition|Pro ?Forma|Business ?Combination|Segment|Increase|Decrease|Excise|Shipping|"
@@ -168,7 +168,7 @@ def snapshots() -> list:
                         "sic": ident.get("sic"), "cutoff": man["decision_day"], "path": p,
                         "shares": json.loads(sr.read_text()) if sr.exists() else None})
     if FB68_SEC.exists():
-        for p in sorted(FB68_SEC.glob("CIK*.json.gz")):
+        for p in sorted(x for x in FB68_SEC.glob("CIK*.json.gz") if ".submissions." not in x.name):
             meta = json.loads(p.with_name(p.name.replace(".json.gz", ".meta.json")).read_text())
             out.append({"source": "FB68", "case": None, "cik": meta["cik"], "symbol": meta.get("ticker"), "name": meta.get("name"), "sic": meta.get("sic"),
                         "cutoff": meta["fetched_at"][:10], "path": p, "shares": None})
