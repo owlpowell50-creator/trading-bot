@@ -1,6 +1,6 @@
 {
  "project": "Financial Brain 64.0-67.0 PROJECT VALIDATION",
- "updated": "2026-12-06T14:06:32+00:00",
+ "updated": "2026-12-06T14:12:05+00:00",
  "written_by": "claude-2 (BOT 2)",
  "roles": {
   "BOT 1": "claude-1: data integrity, company identity, source financials, factor systems",
@@ -157,7 +157,7 @@
   "Company/00 - Financial Brain Validation Command Center.md"
  ],
  "reproducibility": {
-  "code_commit_when_written": "dfc596e22576ac68b76c983a4b13f19962718ed8",
+  "code_commit_when_written": "edc169eb359c415c937fe4b201e755e793b660f3",
   "code_sha256": {
    "tools/fb64/__init__.py": "e7fdc28cfb8bcc7d898bb40a6a9faa1e1c6cb030200bcd4bc646c2631f192ff3",
    "tools/fb64/__main__.py": "2638c21c20d6ce2137b52be78ef71d6ce3f2686c3837fe0782fdac7e70d140bf",
@@ -174,7 +174,7 @@
    "tools/fb66/audit631.py": "a8030606a5580ca7c99f19b0393588d05bf01861b36adda5c8de5f83e4cc5aa4",
    "tools/fb66/contracts.py": "8dae8a01e5ac4fa2f6585789d52f1fb8ccad9b0eee47c2368e4525dcc0fdbba1",
    "tools/fb66/crossbot.py": "ed9ec411123b83390ca29f5892d600aef0141b26e6c4d1ffd394915dc8794004",
-   "tools/fb66/dashboard.py": "6c451f886e045c6e3c1c7eed750eb4a9b91b1beb2549d78b890d9e18a1bbe72b",
+   "tools/fb66/dashboard.py": "6b0577127e268941bb066ac9c5ffba1036896bc0295b8e42c14fce11e35cf118",
    "tools/fb66/research.py": "6fa1c8e2386d39efd3e01202e445b0ca9a9661099362e8e3dfafc00147f8c9a6",
    "tools/fb67/__init__.py": "510437a4d419a28e10a2521f97253ee07fad75d410839adca4aaa60000b21169",
    "tools/fb67/__main__.py": "3702d713e1294ad63a3281304c7b87c926c7a1ec1bf9defc5b6ad888a5f27efd",
@@ -199,6 +199,8 @@
   "check_prospective_readiness": "python -m tools.fb67 gate",
   "tests": "python -m unittest tests.test_fb66 tests.test_fb67",
   "run_historical_cohort": "write 'pilot' (cohort A) or 'evaluate' (cohort B) to data/fb64/STAGE on branch claude-2/fb64 (GitHub: FB64 historical decisions)",
+  "reproduce_individual_decisions": "FB631_DATA=data/fb64 python -m tools.fb631 decide-one FB64-B-2019-06-28-XLK /tmp/redo (writes to /tmp/redo, never over the sealed record; needs the case's raw prices from the run cache fb64-cases-* or re-fetched and matched to the manifest SHA-256); all cases at once: write 'reaudit' to data/fb64/STAGE on claude-2/fb64 (BOT 3's A6 re-decides each case in a fresh guarded process and compares)",
+  "audit_fb64_accounting": "write 'reaudit' to data/fb64/STAGE on claude-2/fb64 (BOT 3 A8 and BOT 2 S5/S6 re-simulate and reconcile every candidate order)",
   "review_strategy_performance": "python -m tools.fb64 report",
   "review_mistakes_and_challengers": "python -m tools.fb64 improve",
   "fb64_tests": "python -m unittest tests.test_fb64"

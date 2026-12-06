@@ -248,6 +248,11 @@ def checkpoint(g: dict) -> dict:
                      "reproduce_a_dossier": "python -m tools.fb66 dossier 200406 2022-03-31T20:30:00Z",
                      "check_prospective_readiness": "python -m tools.fb67 gate", "tests": "python -m unittest tests.test_fb66 tests.test_fb67",
                      "run_historical_cohort": "write 'pilot' (cohort A) or 'evaluate' (cohort B) to data/fb64/STAGE on branch claude-2/fb64 (GitHub: FB64 historical decisions)",
+                     "reproduce_individual_decisions": "FB631_DATA=data/fb64 python -m tools.fb631 decide-one FB64-B-2019-06-28-XLK /tmp/redo (writes to /tmp/redo, "
+                                                       "never over the sealed record; needs the case's raw prices from the run cache fb64-cases-* or re-fetched and "
+                                                       "matched to the manifest SHA-256); all cases at once: write 'reaudit' to data/fb64/STAGE on claude-2/fb64 (BOT 3's A6 "
+                                                       "re-decides each case in a fresh guarded process and compares)",
+                     "audit_fb64_accounting": "write 'reaudit' to data/fb64/STAGE on claude-2/fb64 (BOT 3 A8 and BOT 2 S5/S6 re-simulate and reconcile every candidate order)",
                      "review_strategy_performance": "python -m tools.fb64 report", "review_mistakes_and_challengers": "python -m tools.fb64 improve",
                      "fb64_tests": "python -m unittest tests.test_fb64"},
         "not_done": ["cohort C (18 cases) reserved, not selected: no challenger needs it",
