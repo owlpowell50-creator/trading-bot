@@ -8,7 +8,7 @@ tags:
   - method
   - sector/real-estate
 sources:
-  - https://www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf
+  - www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf
   - data/fb68/sec
 ---
 
@@ -52,8 +52,8 @@ Residential the newest revenue it finds is 2019: see [[Financial data defect reg
 
 ## Sources
 
-- Nareit, Funds From Operations White Paper, 2018 restatement: https://www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf
-- Nareit glossary, FFO: https://reit.com/glossary-detail/funds-operation-ffo
+- Nareit, Funds From Operations White Paper, 2018 restatement: www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf
+- Nareit glossary, FFO: reit.com/glossary-detail/funds-operation-ffo
 - SEC companyfacts (`data/fb68/sec/`)
 
 ## Related

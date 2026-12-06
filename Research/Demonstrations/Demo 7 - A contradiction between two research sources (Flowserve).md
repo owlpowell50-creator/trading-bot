@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** contradiction detector
 
-**Notes the retriever returned:** [[Flowserve Corp (FLS)]] · [[Contradictions in the Brain's research]] · [[Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Research verdicts for the FB64 decisions]]
+**Notes the retriever returned:** [[Flowserve Corp (FLS)]] · [[Contradictions in the Brain's research]] · [[Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately]]
 
 ## Result
 

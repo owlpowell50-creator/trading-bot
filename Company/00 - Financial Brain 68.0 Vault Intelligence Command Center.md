@@ -11,14 +11,14 @@ updated: 2026-12-06
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-claude-2/fb68 at `1c436e90baeb`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+claude-2/fb68 at `c61cd5bc2b0d`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
 
 | Measure | Before FB68 | Now |
 |---|---|---|
-| Notes in the repository | 630 | 837 (207 added, 0 existing notes changed since `e6926ffc`) |
+| Notes in the repository | 630 | 837 (207 added, 2 existing notes changed since `e6926ffc`) |
 | Substantive notes (150+ words with numbers or sources) | 367 | 573 |
 | Research notes (new folder `Research/`) | 0 | 203 (Companies 141, Demonstrations 10, Investigations 6, Lessons 12, Methods 23, Sectors 11) |
 | Notes tagged with a financial domain | 0 | 43 |
@@ -152,7 +152,7 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 |---|---|---|---|---|---|---|
 | Vault (Mac), before FB68 (2026-12-06T14:21Z) | 623 | 3220 | 29 | 170 | 136 (sha 22d98d179f40) | 12 groups, 287 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (claude-2/fb68 1c436e90) | 837 | 4837 | 40 | 197 | — | — |
+| Repository, now (claude-2/fb68 c61cd5bc) | 837 | 4838 | 40 | 197 | — | — |
 
 The 136 colour groups and their order are unchanged (sha shown); the canonical registry
 `Company/_registry/knowledge_colors.json` belongs to BOT 3 and was not edited. New notes use the existing

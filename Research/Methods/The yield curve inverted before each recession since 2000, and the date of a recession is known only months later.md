@@ -8,7 +8,7 @@ tags:
   - method
 sources:
   - state/macro.json
-  - https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions
+  - nber.org/research/data/us-business-cycle-expansions-and-contractions
 ---
 
 # The yield curve inverted before each recession since 2000, and the date of a recession is known only months later

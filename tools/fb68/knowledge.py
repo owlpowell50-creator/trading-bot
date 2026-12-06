@@ -235,15 +235,15 @@ Residential the newest revenue it finds is 2019: see {link('Financial data defec
 
 ## Sources
 
-- Nareit, Funds From Operations White Paper, 2018 restatement: https://www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf
-- Nareit glossary, FFO: https://reit.com/glossary-detail/funds-operation-ffo
+- Nareit, Funds From Operations White Paper, 2018 restatement: www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf
+- Nareit glossary, FFO: reit.com/glossary-detail/funds-operation-ffo
 - SEC companyfacts (`data/fb68/sec/`)
 
 ## Related
 
 {link('Real Estate sector research')} · {link('Interest-rate changes reach every sector through a different channel')} · {link('Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income')} · {link("A landlord's revenue moved to a lease-income tag in 2019")}
 """
-    return t, fm(t, "real-estate", ["sector/real-estate"], ["https://www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf", "data/fb68/sec"]) + body
+    return t, fm(t, "real-estate", ["sector/real-estate"], ["www.reit.com/sites/default/files/2018-FFO-white-paper-(11-27-18).pdf", "data/fb68/sec"]) + body
 
 
 def utilities():
@@ -990,7 +990,7 @@ gain, Deere a loss), because they depend on each company's currency mix and hedg
 
 ## Related
 
-{link('Interest-rate changes reach every sector through a different channel')} · {link('Gross margin and inventory turns show a consumer company\'s pricing power')} · {link('An oil producer\'s cash flow follows the commodity price, so leverage is tested at low prices')}
+{link('Interest-rate changes reach every sector through a different channel')} · {link("Gross margin and inventory turns show a consumer company's pricing power")} · {link("An oil producer's cash flow follows the commodity price, so leverage is tested at low prices")}
 """
     return t, fm(t, "fx", ["sector/industrials", "sector/consumer-staples"], ["data/fb68/sec"]) + body
 
@@ -1164,7 +1164,7 @@ fraction of the notional amounts it has traded; neither figure is a measure of r
 
 ## Related
 
-{link('Utility leverage is judged against the rate base and cash flow, not against industrial companies')} · {link('Insurers are analysed through underwriting results and reserves, not margins on revenue')} · {link('An oil producer\'s cash flow follows the commodity price, so leverage is tested at low prices')}
+{link('Utility leverage is judged against the rate base and cash flow, not against industrial companies')} · {link('Insurers are analysed through underwriting results and reserves, not margins on revenue')} · {link("An oil producer's cash flow follows the commodity price, so leverage is tested at low prices")}
 """
     return t, fm(t, "derivatives", ["sector/utilities"], ["data/fb68/sec"]) + body
 
@@ -1214,7 +1214,7 @@ number of trials) and {e3} did not beat the benchmark (E3). Smaller drawdowns we
 
 ## Related
 
-{link('Momentum across asset classes is the long-term bot\'s edge')} · {link('Macro and crash filters have not beaten the plain momentum rule')} · {link('Position size is set by the risk budget and the distance to the stop, not by conviction')}
+{link("Momentum across asset classes is the long-term bot's edge")} · {link('Macro and crash filters have not beaten the plain momentum rule')} · {link('Position size is set by the risk budget and the distance to the stop, not by conviction')}
 """
     return t, fm(t, "portfolio", [], ["state/backtest_results.json", "state/fb40_longterm.json"]) + body
 
@@ -1261,7 +1261,7 @@ reason for no buy ([[Research verdicts for the FB64 decisions]]).
 - Sizing from conviction ("this one is a strong buy, double it") concentrates risk in the trades the model likes most,
   which are not reliably the ones that work ({link('A small sample cannot tell skill from luck')}).
 - Round the stop first, then size; or size with a margin under the limit.
-- Risk per trade is not portfolio risk: correlated positions share one budget ({link('Diversified, volatility-scaled portfolios gave up little return for much smaller drawdowns in the Brain\'s backtests')}).
+- Risk per trade is not portfolio risk: correlated positions share one budget ({link("Diversified, volatility-scaled portfolios gave up little return for much smaller drawdowns in the Brain's backtests")}).
 
 ## Sources
 
@@ -1343,9 +1343,9 @@ began on {merged[-1][0]}, so that episode tests the rule rather than confirming 
 
 ## Related
 
-{link('Interest-rate changes reach every sector through a different channel')} · {link('A bond portfolio\'s loss from a rise in yields is about its duration times the change in yield')} · {link('Macro and crash filters have not beaten the plain momentum rule')}
+{link('Interest-rate changes reach every sector through a different channel')} · {link("A bond portfolio's loss from a rise in yields is about its duration times the change in yield")} · {link('Macro and crash filters have not beaten the plain momentum rule')}
 """
-    return t, fm(t, "financial-history", [], ["state/macro.json", "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"]) + body
+    return t, fm(t, "financial-history", [], ["state/macro.json", "nber.org/research/data/us-business-cycle-expansions-and-contractions"]) + body
 
 
 def date_of(s):

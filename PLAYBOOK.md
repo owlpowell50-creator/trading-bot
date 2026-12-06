@@ -299,6 +299,21 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Performance is reported only on valid observations (BOT 3's A8, BOT 2's S5 and S6 pass); overlapping cases are never added up; intervals resample decision days
 - [ ] A NO TRADE that missed a gain is an outcome, not a process mistake, when the rule was applied correctly; report it apart from process errors
 
+## 21. Vault intelligence (Financial Brain 68.0 PROJECT ATLAS, BOT 2, 6 Dec 2026)
+
+`tools/fb68` ([[00 - Financial Brain 68.0 Vault Intelligence Command Center]]): research notes in `Research/` (companies, sectors, methods, investigations, demonstrations, lessons) generated from the Brain's SEC snapshots with every figure's filing named; a router that picks sector methods and a historical cutoff for each question; retrieval with a frozen held-out benchmark; a contradiction detector; structured verdicts for the FB64 decisions; a lesson network with evidence levels. `python -m tools.fb68 all` rebuilds everything without network; `python -m tools.fb68 ask "question"` answers with routed retrieval. Research only.
+
+- [ ] `auto: atlas` tools/fb68 places no order, changes no strategy and touches no switch
+- [ ] `auto: atlas` FB64's frozen records are unchanged and cohort C is never read; a repair that would change a historical conclusion is recorded as a separate CORRECTED RESEARCH REPLAY, never written into the original record
+- [ ] `auto: atlas` The retrieval benchmark's questions and retriever are frozen (hashes); a change is a new benchmark version, and the numeric answers match the independent reference calculator
+- [ ] `auto: atlas` Every wikilink in `Research/` resolves; every note has tags and categories; no near-empty or duplicate notes
+- [ ] `auto: atlas` `Research/` regenerates byte-identically from the snapshots (`python -m tools.fb68 reproduce`)
+- [ ] Every number in a research note is computed from a filing or a sealed record and names its source; a figure that is not in XBRL is called NOT IN XBRL, a meaningless ratio is SUPPRESSED with the reason, never estimated
+- [ ] A company is analysed with its sector's methods (banks: net interest income, credit, capital; insurers: underwriting; REITs: FFO; utilities: rate base and interest cover; pre-revenue: runway, burn, dilution)
+- [ ] New notes use the existing `domain/*`, `sector/*` and `type/*` tags; the 136 colour groups and BOT 3's colour registry are not edited
+- [ ] A lesson states its evidence level (MEASURED, TESTED IN CODE, VALIDATED ON UNTOUCHED, NOT VALIDATED); writing it down validates nothing
+- [ ] Fixes to the decision engine (BOT 3) or the factor data (BOT 1) are handed to their owners through coordination, not made here
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
