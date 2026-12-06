@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T12:37:45Z",
+ "fetched_at": "2026-12-06T12:50:45Z",
  "source": "Alpaca market data GET /v1/corporate-actions",
  "windows": {
   "Liberty Sirius XM split-off and combination with Sirius XM Holdings (Sept 2024)": {
@@ -27,6 +27,34 @@
    "end": "2022-12-15",
    "kinds": {
     "cash_dividends": 2
+   },
+   "errors": []
+  },
+  "Discovery's three classes into Warner Bros. Discovery (Apr 2022)": {
+   "symbols": [
+    "DISCA",
+    "DISCB",
+    "DISCK",
+    "WBD"
+   ],
+   "start": "2022-03-20",
+   "end": "2022-05-15",
+   "kinds": {
+    "name_changes": 1
+   },
+   "errors": []
+  },
+  "Lions Gate separation into Lionsgate Studios and Starz (May 2025)": {
+   "symbols": [
+    "LGF.A",
+    "LGF.B",
+    "LION",
+    "STRZ"
+   ],
+   "start": "2025-04-15",
+   "end": "2025-06-15",
+   "kinds": {
+    "stock_mergers": 3
    },
    "errors": []
   }
@@ -130,6 +158,52 @@
     "id": "62d7d107-7aa1-417d-95ff-2dcb70b0407a",
     "payable_date": "2024-09-10",
     "process_date": "2024-09-10"
+   },
+   {
+    "acquiree_cusip": "535919401",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LGF.A",
+    "acquirer_cusip": "53626N102",
+    "acquirer_rate": 1.12,
+    "acquirer_symbol": "LION",
+    "effective_date": "2025-05-07",
+    "id": "9a1d1b06-c81b-46f4-8b7e-9c9cf1fe76c1",
+    "payable_date": "2025-05-07",
+    "process_date": "2025-05-07"
+   },
+   {
+    "acquiree_cusip": "535919500",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LGF.B",
+    "acquirer_cusip": "53626N102",
+    "acquirer_rate": 1,
+    "acquirer_symbol": "LION",
+    "effective_date": "2025-05-07",
+    "id": "82734da4-5693-46a5-8167-787a7a6dd818",
+    "payable_date": "2025-05-07",
+    "process_date": "2025-05-07"
+   },
+   {
+    "acquiree_cusip": "53626M104",
+    "acquiree_rate": 1,
+    "acquiree_symbol": "LION",
+    "acquirer_cusip": "53626N102",
+    "acquirer_rate": 0.989632,
+    "acquirer_symbol": "LION",
+    "effective_date": "2025-05-07",
+    "id": "ccfa257a-d31c-458f-b717-112a28e47d42",
+    "payable_date": "2025-05-07",
+    "process_date": "2025-05-07"
+   }
+  ],
+  "name_changes": [
+   {
+    "id": "281d2c82-d86b-43f7-9526-2dd9b09443e4",
+    "new_cusip": "934423104",
+    "new_symbol": "WBD",
+    "old_cusip": "934423104",
+    "old_symbol": "WBDWV",
+    "process_date": "2022-04-11"
    }
   ]
  }
