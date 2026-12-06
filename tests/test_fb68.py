@@ -117,5 +117,34 @@ class Registry(unittest.TestCase):
         self.assertTrue(c["ok"], c)
 
 
+class RetrievalAndContradictions(unittest.TestCase):
+    def test_retrieval_puts_the_company_and_the_method_first(self):
+        from tools.fb68 import retrieve as RT
+        docs = RT.corpus()
+        a = RT.atlas("Why did this company's free cash flow deteriorate even though revenue increased? (Southern Company)", docs)
+        top = [n["note"] for n in a["notes"][:2]]
+        self.assertIn("Southern Co (SO)", top)
+        self.assertIn("Free cash flow can fall while revenue rises", top)
+        b = RT.atlas("Explain an investment thesis for Southern Company from 2019", docs)
+        self.assertEqual(b["plan"]["historical_cutoff"], "2019-12-31")
+        self.assertTrue(any("Southern Co (SO)" in w for w in b["warnings"]))   # the note is dated after the cutoff: said, not hidden
+
+    def test_benchmark_is_frozen_and_atlas_beats_the_baseline(self):
+        r = json.loads((ROOT / "state" / "fb68" / "benchmark.json").read_text())
+        from tools.fb68 import benchmark as B
+        self.assertEqual(r["frozen"]["questions_sha256"], B._qhash())
+        self.assertEqual(r["frozen"]["retriever_sha256"], B._rhash())
+        s = r["summary"]
+        self.assertGreaterEqual(s["atlas"]["held_out"]["mrr"], s["baseline_new_notes"]["held_out"]["mrr"])
+        self.assertEqual(r["numeric_summary"]["pass"], r["numeric_summary"]["checks"])
+
+    def test_contradictions_keep_both_sides_and_an_owner(self):
+        r = json.loads((ROOT / "state" / "fb68" / "contradictions.json").read_text())
+        self.assertGreater(r["found"], 0)
+        for f in r["items"]:
+            self.assertTrue(f["sides"] and f["owner"] and f["resolution"])
+        self.assertFalse([f for f in r["items"] if f["check"] == "K5 leakage"])  # no note cites a filing after its own as-of date
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,559 @@
+{
+ "version": "fb68-contradictions-1",
+ "found": 24,
+ "by_check": {
+  "K1 different value": 7,
+  "K2 sign flip": 1,
+  "K3 BOT 3 table vs FB68 reading": 2,
+  "K4 classification": 6,
+  "K6 method": 7,
+  "K7 internal": 1
+ },
+ "by_severity": {
+  "LOW": 7,
+  "HIGH": 3,
+  "MEDIUM": 14
+ },
+ "resolved": 10,
+ "unresolved": 14,
+ "by_owner_unresolved": {
+  "BOT 3 (SIC map) / owner decision on a GICS-based source": 6,
+  "BOT 3": 7,
+  "BOT 3 (tools/fb631/events.py)": 1
+ },
+ "items": [
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "NUE CIK 73309 ocf FY2015",
+   "sides": [
+    {
+     "source": "FB64-A-2017-09-29-XLB",
+     "as_of": "2017-09-29",
+     "value": 2157043000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "accession": "0001193125-17-062124",
+     "filed": "2017-02-28"
+    },
+    {
+     "source": "FB64-B-2020-12-31-XLB",
+     "as_of": "2020-12-31",
+     "value": 2168761000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "accession": "0001193125-18-064018",
+     "filed": "2018-02-28"
+    }
+   ],
+   "difference": 0.0054324369055229775,
+   "resolution": "restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "NUE CIK 73309 ocf FY2016",
+   "sides": [
+    {
+     "source": "FB64-A-2017-09-29-XLB",
+     "as_of": "2017-09-29",
+     "value": 1737533000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "accession": "0001193125-17-062124",
+     "filed": "2017-02-28"
+    },
+    {
+     "source": "FB64-B-2020-12-31-XLB",
+     "as_of": "2020-12-31",
+     "value": 1750001000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0001193125-19-057744",
+     "filed": "2019-02-28"
+    }
+   ],
+   "difference": 0.007175691051623192,
+   "resolution": "different concepts (NetCashProvidedByUsedInOperatingActivitiesContinuingOperations vs NetCashProvidedByUsedInOperatingActivities): restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "NUE CIK 73309 ocf FY2015",
+   "sides": [
+    {
+     "source": "FB64-A-2017-09-29-XLB",
+     "as_of": "2017-09-29",
+     "value": 2157043000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "accession": "0001193125-17-062124",
+     "filed": "2017-02-28"
+    },
+    {
+     "source": "FB68",
+     "as_of": "2026-12-06",
+     "value": 2168761000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "accession": "0001193125-18-064018",
+     "filed": "2018-02-28"
+    }
+   ],
+   "difference": 0.0054324369055229775,
+   "resolution": "restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "NUE CIK 73309 ocf FY2016",
+   "sides": [
+    {
+     "source": "FB64-A-2017-09-29-XLB",
+     "as_of": "2017-09-29",
+     "value": 1737533000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+     "accession": "0001193125-17-062124",
+     "filed": "2017-02-28"
+    },
+    {
+     "source": "FB68",
+     "as_of": "2026-12-06",
+     "value": 1750001000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0001193125-19-057744",
+     "filed": "2019-02-28"
+    }
+   ],
+   "difference": 0.007175691051623192,
+   "resolution": "different concepts (NetCashProvidedByUsedInOperatingActivitiesContinuingOperations vs NetCashProvidedByUsedInOperatingActivities): restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "D CIK 715957 ocf FY2016",
+   "sides": [
+    {
+     "source": "FB64-A-2017-09-29-XLU",
+     "as_of": "2017-09-29",
+     "value": 4127000000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0001193125-17-060413",
+     "filed": "2017-02-28"
+    },
+    {
+     "source": "FB68",
+     "as_of": "2026-12-06",
+     "value": 4151000000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0001193125-19-057924",
+     "filed": "2019-02-28"
+    }
+   ],
+   "difference": 0.005815362248606736,
+   "resolution": "restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "HP CIK 46765 ocf FY2017",
+   "sides": [
+    {
+     "source": "FB64-B-2018-12-31-XLE",
+     "as_of": "2018-12-31",
+     "value": 361631000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0001558370-18-009412",
+     "filed": "2018-11-16"
+    },
+    {
+     "source": "FB64-B-2020-12-31-XLE",
+     "as_of": "2020-12-31",
+     "value": 371199000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0000046765-19-000019",
+     "filed": "2019-11-15"
+    }
+   ],
+   "difference": 0.0264579087522917,
+   "resolution": "restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K1 different value",
+   "severity": "LOW",
+   "subject": "HP CIK 46765 ocf FY2018",
+   "sides": [
+    {
+     "source": "FB64-B-2018-12-31-XLE",
+     "as_of": "2018-12-31",
+     "value": 544531000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0001558370-18-009412",
+     "filed": "2018-11-16"
+    },
+    {
+     "source": "FB64-B-2020-12-31-XLE",
+     "as_of": "2020-12-31",
+     "value": 557852000,
+     "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+     "accession": "0000046765-20-000032",
+     "filed": "2020-11-20"
+    }
+   ],
+   "difference": 0.024463253699054784,
+   "resolution": "restatement or re-presentation filed after the earlier snapshot's cutoff: both values are right as known on their own dates",
+   "resolved": true,
+   "owner": "none (point-in-time history)"
+  },
+  {
+   "check": "K2 sign flip",
+   "severity": "HIGH",
+   "subject": "CIK0001822966 NetIncomeLoss 2021-01-01..2021-12-31",
+   "sides": [
+    {
+     "value": 3202748,
+     "accession": "0001104659-22-032501",
+     "available_at": "2022-03-10T22:17:36Z"
+    },
+    {
+     "value": -102493000,
+     "accession": "0001822966-24-000039",
+     "available_at": "2024-03-15T21:05:41Z"
+    }
+   ],
+   "resolution": "the first value was filed by the SPAC shell for itself; the later one is the operating company's re-presented history (reverse recapitalisation). FB63.1 uses the latest presentation before the decision and never a shell value",
+   "resolved": true,
+   "owner": "BOT 3 (continuity.py), verified by FB64 status_631"
+  },
+  {
+   "check": "K3 BOT 3 table vs FB68 reading",
+   "severity": "HIGH",
+   "subject": "HCA FB64-A-2017-03-31-XLV",
+   "sides": [
+    {
+     "source": "BOT 3 sealed fundamental table",
+     "values": {
+      "revenue": 36918000000.0,
+      "net_income": 1875000000.0,
+      "ocf": 4448000000.0
+     },
+     "fiscal_year": "2014-12-31"
+    },
+    {
+     "source": "FB68 metrics engine, same snapshot",
+     "values": {
+      "revenue": 36918000000,
+      "net_income": 1875000000,
+      "ocf": 4448000000
+     }
+    }
+   ],
+   "resolution": "FB68 finds newer fiscal years ['2015-12-31', '2016-12-31']: STALE_REVENUE in BOT 3's map (a revenue concept it lacks)",
+   "resolved": true,
+   "owner": "BOT 3 and BOT 1 (shared concept map); the sealed decision stays as it is"
+  },
+  {
+   "check": "K3 BOT 3 table vs FB68 reading",
+   "severity": "HIGH",
+   "subject": "FLS FB64-B-2020-06-30-XLI",
+   "sides": [
+    {
+     "source": "BOT 3 sealed fundamental table",
+     "values": {
+      "revenue": 0.0,
+      "net_income": 253668000.0,
+      "ocf": 312741000.0
+     },
+     "fiscal_year": "2019-12-31"
+    },
+    {
+     "source": "FB68 metrics engine, same snapshot",
+     "values": {
+      "revenue": 3944850000,
+      "net_income": 253668000,
+      "ocf": 312741000
+     }
+    }
+   ],
+   "resolution": "ZERO_REVENUE_PICKED: BOT 3's table took the 0-valued concept; FB68 skips a zero when another concept has the figure",
+   "resolved": true,
+   "owner": "BOT 3 and BOT 1 (shared concept map); the sealed decision stays as it is"
+  },
+  {
+   "check": "K4 classification",
+   "severity": "MEDIUM",
+   "subject": "AOS FB64-A-2017-09-29-XLK",
+   "sides": [
+    {
+     "source": "FB64 stratum (BOT 3 tools/fb63/fetch.SECTOR_ETF, SIC ranges)",
+     "sector": "information-technology"
+    },
+    {
+     "source": "FB68 router (SIC profile)",
+     "sector": "industrials",
+     "profile": "INDUSTRIAL"
+    }
+   ],
+   "evidence": "SIC 3630 Household Appliances",
+   "resolution": "SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+   "resolved": false,
+   "owner": "BOT 3 (SIC map) / owner decision on a GICS-based source"
+  },
+  {
+   "check": "K4 classification",
+   "severity": "MEDIUM",
+   "subject": "EL FB64-B-2018-12-31-XLB",
+   "sides": [
+    {
+     "source": "FB64 stratum (BOT 3 tools/fb63/fetch.SECTOR_ETF, SIC ranges)",
+     "sector": "materials"
+    },
+    {
+     "source": "FB68 router (SIC profile)",
+     "sector": "consumer-staples",
+     "profile": "CONSUMER_STAPLES"
+    }
+   ],
+   "evidence": "SIC 2844 Perfumes, Cosmetics & Other Toilet Preparations",
+   "resolution": "SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+   "resolved": false,
+   "owner": "BOT 3 (SIC map) / owner decision on a GICS-based source"
+  },
+  {
+   "check": "K4 classification",
+   "severity": "MEDIUM",
+   "subject": "GM FB64-B-2018-12-31-XLI",
+   "sides": [
+    {
+     "source": "FB64 stratum (BOT 3 tools/fb63/fetch.SECTOR_ETF, SIC ranges)",
+     "sector": "industrials"
+    },
+    {
+     "source": "FB68 router (SIC profile)",
+     "sector": "consumer-discretionary",
+     "profile": "CONSUMER_DISCRETIONARY"
+    }
+   ],
+   "evidence": "SIC 3711 Motor Vehicles & Passenger Car Bodies",
+   "resolution": "SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+   "resolved": false,
+   "owner": "BOT 3 (SIC map) / owner decision on a GICS-based source"
+  },
+  {
+   "check": "K4 classification",
+   "severity": "MEDIUM",
+   "subject": "AYI FB64-B-2020-06-30-XLK",
+   "sides": [
+    {
+     "source": "FB64 stratum (BOT 3 tools/fb63/fetch.SECTOR_ETF, SIC ranges)",
+     "sector": "information-technology"
+    },
+    {
+     "source": "FB68 router (SIC profile)",
+     "sector": "industrials",
+     "profile": "INDUSTRIAL"
+    }
+   ],
+   "evidence": "SIC 3640 Electric Lighting & Wiring Equipment",
+   "resolution": "SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+   "resolved": false,
+   "owner": "BOT 3 (SIC map) / owner decision on a GICS-based source"
+  },
+  {
+   "check": "K4 classification",
+   "severity": "MEDIUM",
+   "subject": "HLF FB64-B-2020-12-31-XLY",
+   "sides": [
+    {
+     "source": "FB64 stratum (BOT 3 tools/fb63/fetch.SECTOR_ETF, SIC ranges)",
+     "sector": "consumer-discretionary"
+    },
+    {
+     "source": "FB68 router (SIC profile)",
+     "sector": "health-care",
+     "profile": "HEALTH_CARE"
+    }
+   ],
+   "evidence": "SIC 5122 Wholesale-Drugs, Proprietaries & Druggists' Sundries",
+   "resolution": "SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+   "resolved": false,
+   "owner": "BOT 3 (SIC map) / owner decision on a GICS-based source"
+  },
+  {
+   "check": "K4 classification",
+   "severity": "MEDIUM",
+   "subject": "FIVE FB64-B-2021-12-31-XLY",
+   "sides": [
+    {
+     "source": "FB64 stratum (BOT 3 tools/fb63/fetch.SECTOR_ETF, SIC ranges)",
+     "sector": "consumer-discretionary"
+    },
+    {
+     "source": "FB68 router (SIC profile)",
+     "sector": "consumer-staples",
+     "profile": "CONSUMER_STAPLES"
+    }
+   ],
+   "evidence": "SIC 5331 Retail-Variety Stores",
+   "resolution": "SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+   "resolved": false,
+   "owner": "BOT 3 (SIC map) / owner decision on a GICS-based source"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "AEP FB64-A-2017-03-31-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "D FB64-A-2017-09-29-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "OKE FB64-B-2018-12-31-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "WTRG FB64-B-2019-06-28-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "AEP FB64-B-2020-06-30-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "PNW FB64-B-2021-06-30-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K6 method",
+   "severity": "MEDIUM",
+   "subject": "SO FB64-B-2021-12-31-XLU",
+   "sides": [
+    {
+     "source": "CIO leverage challenge (one threshold for all sectors)",
+     "result": "HIGH"
+    },
+    {
+     "source": "FB68 router",
+     "profile": "UTILITY",
+     "method": "leverage against utility peers and cash flow"
+    }
+   ],
+   "resolution": "industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "resolved": false,
+   "owner": "BOT 3"
+  },
+  {
+   "check": "K7 internal",
+   "severity": "MEDIUM",
+   "subject": "FB64-B-2018-12-31-XLP",
+   "sides": [
+    {
+     "estimate": "2019-08-07",
+     "method": "same quarter last year (+364 days)"
+    },
+    {
+     "latest_filing_deadline": "2019-03-31"
+    }
+   ],
+   "resolution": "the estimate is later than the filing deadline stated in the same record; a cap at the deadline fixes it",
+   "resolved": false,
+   "owner": "BOT 3 (tools/fb631/events.py)"
+  }
+ ]
+}
