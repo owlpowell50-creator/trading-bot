@@ -113,10 +113,10 @@ def note(c: dict) -> str:
     pend = coord.get("pending") or []
     done = coord.get("completed") or []
     vrow = (lambda v: f"| Vault (Mac), {v.get('label', 'after')} | {v.get('notes')} | {v.get('wikilinks')} | {v.get('orphan_count')} | {v.get('broken_links')} | {v.get('colour_groups')} (sha {str(v.get('colour_groups_sha256', ''))[:12]}) | {v.get('colour_groups_matching_a_note')} groups, {v.get('notes_coloured')} notes |")
-    graph_rows = [f"| Vault (Mac), before FB68 ({bv.get('measured_at', '?')}) | {bv.get('notes')} | {bv.get('wikilinks')} | {bv.get('orphan_count')} | {bv.get('broken_links')} | {bv.get('colour_groups')} (sha {str(bv.get('colour_groups_sha256', ''))[:12]}) | {bv.get('colour_groups_matching_a_note')} groups, {bv.get('notes_coloured')} notes |"]
+    graph_rows = [] if va else [f"| Vault (Mac), before FB68 ({bv.get('measured_at', '?')}) | {bv.get('notes')} | {bv.get('wikilinks')} | {bv.get('orphan_count')} | {bv.get('broken_links')} | {bv.get('colour_groups')} (sha {str(bv.get('colour_groups_sha256', ''))[:12]}) | {bv.get('colour_groups_matching_a_note')} groups, {bv.get('notes_coloured')} notes |"]
     if va:
-        for v in (va.get("rows") or [])[1:]:
-            v = dict(v, label=v["label"] + f" ({va.get('measured_at')})")
+        for i, v in enumerate(va.get("rows") or []):
+            v = dict(v, label=v["label"] + (f" ({bv.get('measured_at', '?')})" if i == 0 else f" ({va.get('measured_at')})"))
             graph_rows.append(vrow(v))
     graph_rows.append(f"| Repository, before FB68 | {br.get('notes')} | {br.get('wikilinks')} | {br.get('orphan_count')} | {br.get('broken_links')} | — | — |")
     graph_rows.append(f"| Repository, now ({c['branch']} {c['head'][:8]}) | {n['notes']} | {n['wikilinks']} | {n['orphan_count']} | {n['broken_links']} | — | — |")

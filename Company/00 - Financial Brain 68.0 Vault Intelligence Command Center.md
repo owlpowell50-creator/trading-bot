@@ -11,7 +11,7 @@ updated: 2026-12-06
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-main at `0cd9476ef38d`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+main at `dc66622d17e0`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
@@ -151,12 +151,12 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 | Where | Notes | Wikilinks | Orphans | Broken links | Colour groups | Groups matching a note |
 |---|---|---|---|---|---|---|
 | Vault (Mac), before FB68 (2026-12-06T14:21Z) | 623 | 3220 | 29 | 170 | 136 (sha 22d98d179f40) | 12 groups, 287 notes |
-| Vault (Mac), simulated: FB68 merged, today's mirror rules (2026-12-06T15:21Z) | 627 | 3253 | 29 | 195 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
-| Vault (Mac), simulated: FB68 merged and Research/ mirrored (needs M-0086) (2026-12-06T15:21Z) | 830 | 4827 | 29 | 170 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
+| Vault (Mac), measured: FB68 on main and mirrored (Research/ not yet mirrored) (2026-12-06T15:33Z) | 627 | 3254 | 29 | 196 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
+| Vault (Mac), simulated: Research/ mirrored too (needs BOT 3, M-0086) (2026-12-06T15:33Z) | 830 | 4882 | 29 | 171 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (main 0cd9476e) | 837 | 4893 | 40 | 198 | — | — |
+| Repository, now (main dc66622d) | 837 | 4893 | 40 | 198 | — | — |
 
-Merging FB68 before Research/ is mirrored leaves 25 links from the Command Center and the Wiki lessons unresolved in the vault until BOT 3 adds Research/ to MIRROR_RX; with Research/ mirrored the vault has the same 170 broken links and 29 orphans as before (all pre-existing, none in FB68 notes)
+The vault already mirrors FB68's Command Center and Wiki notes (vault-galaxy synced main at 15:32 UTC); their 26 links to Research/ notes stay unresolved until BOT 3 adds Research/ to MIRROR_RX (M-0086, M-0087). With Research/ mirrored the vault has 171 broken links, none in an FB68 note (170 before FB68; the extra one is outside FB68), and the same 29 orphans, none of them an FB68 note.
 
 The 136 colour groups and their order are unchanged (sha shown); the canonical registry
 `Company/_registry/knowledge_colors.json` belongs to BOT 3 and was not edited. New notes use the existing

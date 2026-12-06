@@ -1,7 +1,7 @@
 {
  "project": "Financial Brain 68.0 PROJECT ATLAS",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-06T15:32:41+00:00",
+ "updated": "2026-12-06T15:33:44+00:00",
  "baseline": {
   "recorded_at": "2026-12-06T14:22:59+00:00",
   "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
@@ -138,7 +138,7 @@
  },
  "head": {
   "branch": "main",
-  "commit": "0cd9476ef38d2dab4e4108c58111cd9b211df8bc"
+  "commit": "dc66622d17e063d17086e1c5b873d6c2b6aa8870"
  },
  "existing_operational_tools": [
   "tools/fb64 (challenge, report, improve)",
@@ -357,16 +357,18 @@
    "distinct_targets": 230
   },
   "vault_after": {
-   "measured_at": "2026-12-06T15:21Z",
-   "where": "the owner's vault on the Mac, through the desktop app; simulations copy the vault outside it and add the files the vault-galaxy mirror would write (its MIRROR_RX read from the plugin), then run tools/fb68/vaultscan.py with the vault's graph.json",
-   "source_branch": "claude-2/fb68 (shallow clone in the desktop VM)",
-   "graph_json_sha256": "ff30ad5ba9c7e4e45c5a6a5aec1c9ef8bf8bc4ec978d85d0646d3501090145e1",
+   "measured_at": "2026-12-06T15:33Z",
+   "main_commit": "dc66622",
+   "vault_mirror_commit": "50193d5 (synced 2026-12-06T15:32Z)",
+   "where": "the owner's vault on the Mac through the desktop app; the simulation copies the vault outside it, adds every Research/ note from main, and runs tools/fb68/vaultscan.py with the vault's own graph.json",
    "colour_groups_sha256_of_groups": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
    "colour_groups_unchanged": true,
-   "note": "Merging FB68 before Research/ is mirrored leaves 25 links from the Command Center and the Wiki lessons unresolved in the vault until BOT 3 adds Research/ to MIRROR_RX; with Research/ mirrored the vault has the same 170 broken links and 29 orphans as before (all pre-existing, none in FB68 notes)",
+   "note": "The vault already mirrors FB68's Command Center and Wiki notes (vault-galaxy synced main at 15:32 UTC); their 26 links to Research/ notes stay unresolved until BOT 3 adds Research/ to MIRROR_RX (M-0086, M-0087). With Research/ mirrored the vault has 171 broken links, none in an FB68 note (170 before FB68; the extra one is outside FB68), and the same 29 orphans, none of them an FB68 note.",
+   "fb68_notes_with_broken_links_after_mirroring": 0,
+   "fb68_orphans_after_mirroring": 0,
    "rows": [
     {
-     "label": "measured now (before the merge)",
+     "label": "before FB68",
      "notes": 623,
      "substantive_notes": 359,
      "wikilinks": 3220,
@@ -384,13 +386,13 @@
      "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
     },
     {
-     "label": "simulated: FB68 merged, today's mirror rules",
+     "label": "measured: FB68 on main and mirrored (Research/ not yet mirrored)",
      "notes": 627,
      "substantive_notes": 363,
-     "wikilinks": 3253,
+     "wikilinks": 3254,
      "resolved_links": 3058,
-     "broken_links": 195,
-     "broken_targets": 78,
+     "broken_links": 196,
+     "broken_targets": 79,
      "orphan_count": 29,
      "colour_groups": 136,
      "colour_groups_matching_a_note": 13,
@@ -402,13 +404,13 @@
      "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
     },
     {
-     "label": "simulated: FB68 merged and Research/ mirrored (needs M-0086)",
+     "label": "simulated: Research/ mirrored too (needs BOT 3, M-0086)",
      "notes": 830,
      "substantive_notes": 565,
-     "wikilinks": 4827,
-     "resolved_links": 4657,
-     "broken_links": 170,
-     "broken_targets": 56,
+     "wikilinks": 4882,
+     "resolved_links": 4711,
+     "broken_links": 171,
+     "broken_targets": 57,
      "orphan_count": 29,
      "colour_groups": 136,
      "colour_groups_matching_a_note": 43,
