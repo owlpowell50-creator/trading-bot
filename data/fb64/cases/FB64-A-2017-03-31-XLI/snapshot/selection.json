@@ -1,0 +1,34 @@
+{
+ "case": "FB64-A-2017-03-31-XLI",
+ "stratum": "XLI",
+ "stratum_rule": "FB64 sector stratum XLI (Industrials), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2017-03-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "DAN",
+   "cik": 26780,
+   "rank": 811,
+   "order_key": "032223f350772883c8a81781a09b19c30cf2c14218efcb5da0b3a3e319886145",
+   "sic": 3714,
+   "annual_revenue_values_before_cutoff": 8,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 566,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000276570498,
+    "on": "2017-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 19.31,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "DAN",
+  "cik": 26780,
+  "rank": 811
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:28:47+00:00"
+}

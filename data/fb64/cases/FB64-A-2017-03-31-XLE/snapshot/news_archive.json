@@ -1,0 +1,140 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2016-12-31T20:30:00+00:00",
+  "2017-03-31T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001520006-17-000002",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000002/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2017-01-09T13:43:55.000Z",
+   "event_at": "2017-01-06",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001520006-17-000005",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000005/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-02-03T13:21:51.000Z",
+   "event_at": "2017-02-02",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "exhibit991mallonresults.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000005/exhibit991mallonresults.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001520006-17-000065",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000065/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2017-02-21T13:25:01.000Z",
+   "event_at": "2017-02-15",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001520006-17-000072",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000072/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-02-23T11:55:24.000Z",
+   "event_at": "2017-02-22",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-056449",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000119312517056449/",
+   "title": "8-K: 1.01 material agreement, 2.01 acquisition or disposal, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-02-24T21:51:56.000Z",
+   "event_at": "2017-02-17",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "MATADOR RESOURCES COMPANY",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1520006/000119312517056449/d348512dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001520006-17-000083",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000083/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-03-09T13:20:24.000Z",
+   "event_at": "2017-03-09",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "mtdr8-k03082017xexhibit991.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000083/mtdr8-k03082017xexhibit991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001520006-17-000097",
+   "url": "https://www.sec.gov/Archives/edgar/data/1520006/000152000617000097/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-03-23T11:05:47.000Z",
+   "event_at": "2017-03-23",
+   "retrieved_at": "2026-12-06T13:28:37+00:00",
+   "entities": {
+    "cik": 1520006,
+    "ticker": "MTDR"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 7 filings (complete for company disclosures; 3 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

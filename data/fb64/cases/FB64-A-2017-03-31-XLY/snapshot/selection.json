@@ -1,0 +1,34 @@
+{
+ "case": "FB64-A-2017-03-31-XLY",
+ "stratum": "XLY",
+ "stratum_rule": "FB64 sector stratum XLY (Consumer Discretionary), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2017-03-31",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "CAKE",
+   "cik": 887596,
+   "rank": 619,
+   "order_key": "04e7e728bf413b65cf757957f5a9496097b01c3670596a6dd6b2d30e3b502f47",
+   "sic": 5812,
+   "annual_revenue_values_before_cutoff": 9,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 566,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 0.9999999903669262,
+    "on": "2017-03-31",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 63.36,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "CAKE",
+  "cik": 887596,
+  "rank": 619
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:29:01+00:00"
+}

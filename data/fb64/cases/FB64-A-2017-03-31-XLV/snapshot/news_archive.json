@@ -1,0 +1,93 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2016-12-31T20:30:00+00:00",
+  "2017-03-31T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-005220",
+   "url": "https://www.sec.gov/Archives/edgar/data/860730/000119312517005220/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-01-09T13:50:55.000Z",
+   "event_at": "2017-01-09",
+   "retrieved_at": "2026-12-06T13:28:27+00:00",
+   "entities": {
+    "cik": 860730,
+    "ticker": "HCA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "HCA Previews 2016 Operating Results",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/860730/000119312517005220/d286165dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-024683",
+   "url": "https://www.sec.gov/Archives/edgar/data/860730/000119312517024683/",
+   "title": "8-K: 2.02 results, 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-01-31T13:56:32.000Z",
+   "event_at": "2017-01-31",
+   "retrieved_at": "2026-12-06T13:28:27+00:00",
+   "entities": {
+    "cik": 860730,
+    "ticker": "HCA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "HCA Reports Fourth Quarter 2016 Results",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/860730/000119312517024683/d328703dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-045415",
+   "url": "https://www.sec.gov/Archives/edgar/data/860730/000119312517045415/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2017-02-15T22:14:02.000Z",
+   "event_at": "2017-02-15",
+   "retrieved_at": "2026-12-06T13:28:27+00:00",
+   "entities": {
+    "cik": 860730,
+    "ticker": "HCA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-089394",
+   "url": "https://www.sec.gov/Archives/edgar/data/860730/000119312517089394/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2017-03-20T20:32:58.000Z",
+   "event_at": "2017-03-20",
+   "retrieved_at": "2026-12-06T13:28:27+00:00",
+   "entities": {
+    "cik": 860730,
+    "ticker": "HCA"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 4 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

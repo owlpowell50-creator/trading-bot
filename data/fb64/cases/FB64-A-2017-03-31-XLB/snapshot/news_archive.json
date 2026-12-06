@@ -1,0 +1,123 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2016-12-31T20:30:00+00:00",
+  "2017-03-31T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-012473",
+   "url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517012473/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2017-01-18T22:26:02.000Z",
+   "event_at": "2017-01-18",
+   "retrieved_at": "2026-12-06T13:30:14+00:00",
+   "entities": {
+    "cik": 1489393,
+    "ticker": "LYB"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-029768",
+   "url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517029768/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2017-02-03T11:45:32.000Z",
+   "event_at": "2017-02-03",
+   "retrieved_at": "2026-12-06T13:30:14+00:00",
+   "entities": {
+    "cik": 1489393,
+    "ticker": "LYB"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "HOUSTON and LONDON, February 3, 2017",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517029768/d336397dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-054011",
+   "url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517054011/",
+   "title": "8-K: 5.02 officer change, 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-02-23T21:14:03.000Z",
+   "event_at": "2017-02-16",
+   "retrieved_at": "2026-12-06T13:30:14+00:00",
+   "entities": {
+    "cik": 1489393,
+    "ticker": "LYB"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-054171",
+   "url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517054171/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-02-23T22:12:55.000Z",
+   "event_at": "2017-02-21",
+   "retrieved_at": "2026-12-06T13:30:14+00:00",
+   "entities": {
+    "cik": 1489393,
+    "ticker": "LYB"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Wells Fargo Bank, National Association",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517054171/d332648dex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-067870",
+   "url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517067870/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-03-02T21:59:03.000Z",
+   "event_at": "2017-03-02",
+   "retrieved_at": "2026-12-06T13:30:14+00:00",
+   "entities": {
+    "cik": 1489393,
+    "ticker": "LYB"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001193125-17-076318",
+   "url": "https://www.sec.gov/Archives/edgar/data/1489393/000119312517076318/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2017-03-09T17:45:03.000Z",
+   "event_at": "2017-03-06",
+   "retrieved_at": "2026-12-06T13:30:14+00:00",
+   "entities": {
+    "cik": 1489393,
+    "ticker": "LYB"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 6 filings (complete for company disclosures; 2 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

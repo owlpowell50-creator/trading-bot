@@ -1,0 +1,35 @@
+{
+ "case": "FB64-A-2017-03-31-XLI",
+ "symbol_at_decision": "DAN",
+ "cik": 26780,
+ "name_at_decision": "DANA Inc",
+ "sic": "3714",
+ "sic_description": "Motor Vehicle Parts & Accessories",
+ "sector_etf_for_context": "XLI",
+ "universe_rank": 811,
+ "dollar_volume_3m": 611774872,
+ "former_names_until_decision": [
+  {
+   "name": "DANA HOLDING CORP",
+   "from": "2008-01-31T05:00:00.000Z",
+   "to": "2016-07-21T04:00:00.000Z"
+  },
+  {
+   "name": "DANA CORP",
+   "from": "1994-09-23T04:00:00.000Z",
+   "to": "2007-12-31T05:00:00.000Z"
+  }
+ ],
+ "continuity": {
+  "at": "2017-03-31T20:30:00+00:00",
+  "entity_type": "OPERATING COMPANY",
+  "combination_at": null,
+  "combination_accession": null,
+  "combination_basis": null,
+  "evidence": [
+   "8 merger-process filings before the cutoff (S-4, S-4/A)"
+  ],
+  "status": "RESOLVED: no shell history"
+ },
+ "ticker_evidence": "the symbol traded on 2017-03-31 (Yahoo and Alpaca bars dated that day) and is the FB40 universe member"
+}

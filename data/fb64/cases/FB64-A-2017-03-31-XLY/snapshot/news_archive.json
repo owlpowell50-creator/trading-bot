@@ -1,0 +1,112 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2016-12-31T20:30:00+00:00",
+  "2017-03-31T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-003540",
+   "url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917003540/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-01-23T21:17:18.000Z",
+   "event_at": "2017-01-23",
+   "retrieved_at": "2026-12-06T13:29:01+00:00",
+   "entities": {
+    "cik": 887596,
+    "ticker": "CAKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "investorrelations@thecheesecakefactory.com",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917003540/a17-2925_1ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-010852",
+   "url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917010852/",
+   "title": "8-K: 2.02 results, 5.02 officer change, 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-02-22T21:19:38.000Z",
+   "event_at": "2017-02-16",
+   "retrieved_at": "2026-12-06T13:29:01+00:00",
+   "entities": {
+    "cik": 887596,
+    "ticker": "CAKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "investorrelations@thecheesecakefactory.com",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917010852/a17-6981_1ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-011759",
+   "url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917011759/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-02-27T13:30:45.000Z",
+   "event_at": "2017-02-27",
+   "retrieved_at": "2026-12-06T13:29:01+00:00",
+   "entities": {
+    "cik": 887596,
+    "ticker": "CAKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Safe Harbor   Statement This presentation contains forward-looking statements about our   financial condition, results of operations, performance, plans, goals and   other matters. These statements ar",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917011759/a17-7151_1ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-015200",
+   "url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917015200/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2017-03-08T21:22:53.000Z",
+   "event_at": "2017-03-02",
+   "retrieved_at": "2026-12-06T13:29:01+00:00",
+   "entities": {
+    "cik": 887596,
+    "ticker": "CAKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-015541",
+   "url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917015541/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-03-09T22:02:39.000Z",
+   "event_at": "2017-03-09",
+   "retrieved_at": "2026-12-06T13:29:01+00:00",
+   "entities": {
+    "cik": 887596,
+    "ticker": "CAKE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "THE CHEESECAKE FACTORY ONCE AGAIN NAMED TO FORTUNE&#146;S",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/887596/000110465917015541/a17-8035_1ex99d1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 5 filings (complete for company disclosures; 4 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

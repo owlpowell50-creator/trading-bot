@@ -1,0 +1,76 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2016-12-31T20:30:00+00:00",
+  "2017-03-31T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000004904-17-000003",
+   "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490417000003/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2017-01-26T12:22:48.000Z",
+   "event_at": "2017-01-26",
+   "retrieved_at": "2026-12-06T13:29:27+00:00",
+   "entities": {
+    "cik": 4904,
+    "ticker": "AEP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "a4q20168kpressreleaseex991.htm",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/4904/000000490417000003/a4q20168kpressreleaseex991.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000004904-17-000006",
+   "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490417000006/",
+   "title": "8-K: 2.01 acquisition or disposal, 9.01 exhibits",
+   "published_at": "2017-02-03T21:48:54.000Z",
+   "event_at": "2017-01-30",
+   "retrieved_at": "2026-12-06T13:29:27+00:00",
+   "entities": {
+    "cik": 4904,
+    "ticker": "AEP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000004904-17-000017",
+   "url": "https://www.sec.gov/Archives/edgar/data/4904/000000490417000017/",
+   "title": "8-K: 5.02 officer change",
+   "published_at": "2017-02-27T21:49:21.000Z",
+   "event_at": "2017-02-21",
+   "retrieved_at": "2026-12-06T13:29:27+00:00",
+   "entities": {
+    "cik": 4904,
+    "ticker": "AEP"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}
