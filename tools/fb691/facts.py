@@ -228,30 +228,48 @@ def derive(rl: dict, at: str = None, verified: dict = None, share_check: bool = 
     # ---- Phase 7A: revenue-like concepts outside the map, verified against the mapped revenue where both exist
     out["stale"] = stale_concepts(rl, v1, cut)
     if verified == "auto":
-        verified = {"revenue": [x for x in out["stale"] if x["status"].startswith("verified")]}
-    if verified and any(verified.values()):
-        out["v21"], out["p21"] = fill_verified(rl, v2, p2, verified, vis, cls)
-    if share_check:
-        base = out.get("v21") or v2
-        out["v21"], out["share_flags"] = check_shares(base, out.get("p21") or p2)
+        verified = {"revenue": [x for x in out["stale"] if x.get("evidence_public")]}
+    entries = (verified or {}).get("revenue") or []
+    bounds = sorted({x["contradiction_public"] for x in entries if x.get("contradiction_public")})
+    windows = [("0000", [x for x in entries])] + [(b, [x for x in entries if not x.get("contradiction_public") or x["contradiction_public"] > b])
+                                                 for b in bounds]
+    per, flags = [], []
+    for frm, act in windows:          # a concept counts from its evidence until a contradiction was public (amendment 7)
+        lists, prov = fill_verified(rl, v2, p2, {"revenue": act}, vis, cls) if act else (v2, p2)
+        if share_check:
+            lists, fl = check_shares(lists, prov)
+            flags = flags or fl
+        per.append([frm, lists])
+        if frm == "0000":
+            out["p21"] = prov
+    if share_check or entries:
+        out["v21"] = per[0][1] if len(per) == 1 else per
+        out["share_flags"] = flags
     return out
 
 
 def stale_concepts(rl: dict, v1: dict, cut: str = None) -> list:
-    """Revenue-like concepts outside FLOW["revenue"] that carry fiscal years the mapped list lacks (while net income has
-    them), each with its verification against the mapped revenue in the years both report."""
-    ni = {e for e, _, f in v1.get("net_income") or [] if not cut or f < cut}
+    """Revenue-like concepts outside FLOW["revenue"] that carry a fiscal year's revenue EARLIER than the mapped concepts
+    (or where the mapped ones have none): the stale-concept case. Each is checked against the mapped revenue in the years
+    both report: equal -> verified from the day both figures were public; different -> contradicted from that day."""
     mapped = {e: (v, f) for e, v, f in v1.get("revenue") or [] if not cut or f < cut}
-    gap = sorted(e for e in ni if not any(abs(_d(e, m)) <= 20 for m in mapped))
     out = []
-    if not gap:
-        return out
     for c, rows in (rl.get("cand") or {}).items():
         rows = [r for r in rows if not cut or (r[2] or "") < cut]
-        fills = sorted({e for e in gap if any(abs(_d(e, r[0])) <= 3 for r in rows)})
+        if not rows:
+            continue
+        first = {}
+        for r in rows:
+            if r[0] not in first or (r[2] or "") < first[r[0]]:
+                first[r[0]] = r[2]
+
+        def mapped_filed(e):
+            hits = [(abs(_d(e, m)), mv[1]) for m, mv in mapped.items() if abs(_d(e, m)) <= 20]
+            return min(hits)[1] if hits else None
+        fills = sorted(e for e, f in first.items() if mapped_filed(e) is None or mapped_filed(e) > f)
         if not fills:
             continue
-        same, diff, when = [], [], []
+        same, diff, when, against = [], [], [], []
         for e, (v, vf) in mapped.items():
             vals = [(float(r[1]), r[2]) for r in rows if abs(_d(e, r[0])) <= 3]
             if not vals:
@@ -262,21 +280,28 @@ def stale_concepts(rl: dict, v1: dict, cut: str = None) -> list:
                 when.append(max(min(eq), vf))      # both figures public: the equivalence is known from then
             else:
                 diff.append(e)
+                against.append(max(min(f for _, f in vals), vf))   # the contradiction is known from then
+        ev = min(when) if when else None
+        con = min(against) if against else None
         status = ("verified: equal to the mapped revenue in " + ", ".join(sorted(same)[-3:]) if same and not diff else
                   "rejected: differs from the mapped revenue in " + ", ".join(sorted(diff)[-3:]) if diff else
                   "unverified: no year reported under both concepts")
+        if ev and con and ev < con:
+            status = f"verified from {ev} until contradicted on {con} (" + status + ")"
         out.append({"concept": c, "fills": fills, "status": status, "overlap_equal": sorted(same),
-                    "overlap_different": sorted(diff), "evidence_public": min(when) if same and not diff else None})
+                    "overlap_different": sorted(diff), "evidence_public": ev if ev and (not con or ev < con) else None,
+                    "contradiction_public": con})
     return out
 
 
 def fill_verified(rl, v2, p2, verified, vis, cls):
-    """v2 lists plus, for fiscal years the mapped concepts lack, the first-filed value of a VERIFIED equivalent; a
-    filled value counts from its filing or from the day the equivalence evidence was public, whichever is later."""
+    """A verified equivalent joins FB40's first-filed merge as the lowest-priority revenue concept, available from its
+    own filing or from the day the equivalence was public, whichever is later: for a fiscal year it supplies the value
+    only when no mapped value was public by then (amendment 7: deciding that with mapped values filed LATER was a
+    look-ahead)."""
     out = {k: [list(x) for x in v] for k, v in v2.items()}
     prov = {k: dict(v) for k, v in p2.items()}
     for label, entries in verified.items():
-        have = {e for e, _, _ in out.get(label) or []}
         for x in entries:
             c, ev = x["concept"], x["evidence_public"]
             rows = [r for r in (rl.get("cand") or {}).get(c, [])
@@ -285,12 +310,16 @@ def fill_verified(rl, v2, p2, verified, vis, cls):
             for e, v, f, a, form in rows:
                 if e not in first or f < first[e][2]:
                     first[e] = [e, float(v), f, a, form]
-            for e, y in first.items():
-                if not any(abs(_d(e, h)) <= 20 for h in have):
-                    usable_from = max(y[2], ev)
-                    out.setdefault(label, []).append([e, y[1], usable_from])
-                    prov.setdefault(label, {})[e] = [y[3], c + " (verified equivalent)", y[4], usable_from]
-                    have.add(e)
+            for e, y in sorted(first.items()):
+                u = max(y[2], ev)
+                cur = out.get(label) or []
+                near = [r for r in cur if abs(_d(e, r[0])) <= 20]
+                if near and min(r[2] for r in near) <= u:
+                    continue                                   # a mapped value was public first: first filed wins
+                gone = {r[0] for r in near}
+                out[label] = [r for r in cur if r[0] not in gone] + [[e, y[1], u]]
+                prov[label] = {k: v for k, v in (prov.get(label) or {}).items() if k not in gone}
+                prov[label][e] = [y[3], c + " (verified equivalent)", y[4], u]
         if label in out:
             out[label] = sorted(out[label])
     return out, prov

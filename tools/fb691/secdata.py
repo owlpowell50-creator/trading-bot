@@ -187,8 +187,10 @@ def per_filer(c: str, rl: dict, ident: dict, cuts: dict) -> tuple:
         base = B.facts_at(facts_v2, cut) if n_periods else full["v2"]
         if d["v2"] != _cut(base, cut):
             t["v2"] = d["v2"]
-        if not n_periods and (d.get("v21") or {}) != _cut(full.get("v21") or {}, cut):
-            t["v21"] = d.get("v21")
+        if not n_periods:
+            asof = B.facts_at(d.get("v21"), cut) if d.get("v21") is not None else {}
+            if asof != _cut(B.facts_at(full.get("v21"), cut), cut):
+                t["v21"] = asof
         tr[m] = t
     return rec, tr
 

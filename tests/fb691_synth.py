@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-SPAC, STALE, MULTI, IPO, REVERSE = "1001", "1002", "1003", "1004", "1005"
+SPAC, STALE, MULTI, IPO, REVERSE, CONTRA = "1001", "1002", "1003", "1004", "1005", "1006"
 CLOSING, KNOWN = "2019-06-03", "2019-06-05T21:10:00Z"
 
 
@@ -40,6 +40,7 @@ def docs(sec: dict) -> tuple:
     _make_multiclass(cfs[MULTI])
     _make_late_revenue(cfs[IPO], subs[IPO])
     _make_reverse_merger(subs[REVERSE])
+    _make_stale(cfs[CONTRA], contradiction=True)
     return cfs, subs
 
 
@@ -92,8 +93,10 @@ def _make_spac(cf: dict, sub: dict):
     sub["formerNames"] = [{"name": "SYNTHETIC ACQUISITION CORP", "from": "2015-01-10T00:00:00.000Z", "to": CLOSING + "T00:00:00.000Z"}]
 
 
-def _make_stale(cf: dict):
-    """Revenue moves to a concept outside the map from FY2017; the FY2017 10-K repeats FY2016 under the new concept."""
+def _make_stale(cf: dict, contradiction: bool = False):
+    """Revenue moves to a concept outside the map from FY2017; the FY2017 10-K repeats FY2016 under the new concept.
+    contradiction: the FY2020 10-K (filed 2021-02-20) also reports a mapped-concept FY2019 revenue that DIFFERS from the
+    new concept's FY2019 value - from that day the two are known not to be the same line."""
     g = cf["facts"]["us-gaap"]
     rev = g["Revenues"]["units"]["USD"]
     old = [o for o in rev if o["end"] < "2017-01-01"]
@@ -106,6 +109,10 @@ def _make_stale(cf: dict):
     new.append({**fy16, "filed": fy17["filed"], "accn": fy17["accn"]})            # the comparative, same value
     g["Revenues"]["units"]["USD"] = old
     g["HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts"] = {"units": {"USD": new}}
+    if contradiction:
+        fy19 = next(o for o in new if o["end"] == "2019-12-31")
+        fy20 = next(o for o in new if o["end"] == "2020-12-31")
+        g["Revenues"]["units"]["USD"].append({**fy19, "val": fy19["val"] * 0.8, "filed": fy20["filed"], "accn": fy20["accn"]})
 
 
 def _make_multiclass(cf: dict):

@@ -140,7 +140,7 @@ def quality(filers: dict, D: dict, res: dict) -> dict:
     for c, f in filers.items():
         for x in f.get("stale") or []:
             stale.append({"cik": int(c), "company": f.get("entity"), **x})
-    st = Counter(x["status"].split(":")[0] for x in stale)
+    st = Counter(("verified, later contradicted" if x["status"].startswith("verified from") else x["status"].split(":")[0]) for x in stale)
     rev = Counter()
     for c, f in filers.items():
         L = _lists_of(f["v2"])

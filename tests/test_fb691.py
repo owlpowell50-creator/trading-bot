@@ -279,6 +279,20 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(before(v1["audit"]), before(v2["audit"]))                       # same months as the frozen FB40
         self.assertFalse([r for r in v2["audit"] if "2023-03" <= r["month"] < "2023-06"])  # 3 own months after the closing
 
+    def test_a_later_contradiction_does_not_reach_back(self):
+        """Amendment 7: a concept verified in 2018 and contradicted by a filing of 2021 is used from 2018 until 2021, not
+        removed from the earlier years by the later filing (the full run's v2.1 had rejected it retroactively)."""
+        f = self.D["filers"][self.SY.CONTRA]
+        x = f["stale"][0]
+        self.assertEqual((x["evidence_public"], x["contradiction_public"]), ("2018-02-20", "2021-02-20"))
+        self.assertEqual([p[0] for p in f["v21"]], ["0000", "2021-02-20"])
+        before = {e for e, _, _ in f["v21"][0][1]["revenue"]}
+        after = {e for e, _, _ in f["v21"][1][1]["revenue"]}
+        self.assertIn("2017-12-31", before)
+        self.assertNotIn("2017-12-31", after)
+        T = self.D["trunc"]["2020-12"][self.SY.CONTRA]
+        self.assertNotIn("v21", T)                         # as known in Dec 2020: the same lists as the full run then
+
     def test_partial_share_count_is_dropped_not_estimated(self):
         f = self.D["filers"][self.SY.MULTI]
         dropped = [x for x in f["share_flags"] if x[5].startswith("dropped")]
