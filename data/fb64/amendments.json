@@ -24,5 +24,18 @@
   "new_sha256": {
    "tools/fb64/pipeline.py": "28235d8cebd88510a6221f595178bf24586324511a8a6edc962863666aa9ded8"
   }
+ },
+ {
+  "n": 3,
+  "made": "2026-12-06T14:05:57+00:00",
+  "files": [
+   "tools/fb64/select.py"
+  ],
+  "kind": "selection record",
+  "what": "ineligible strata are recorded for every date, including a date whose other strata are already selected",
+  "why": "the cohort A pilot skipped 2017-03-31 on attempt 2 (its eight picks existed from attempt 1), so FB64-A-2017-03-31-XLC had no INELIGIBLE record and the funnel showed 21 strata instead of 22; the record is written now from amendment 1's rule. No pick or decision is affected",
+  "new_sha256": {
+   "tools/fb64/select.py": "45807f2a80a5f3b903cc1949388c4c3f60894a631960f711e4ee3d78ef093aae"
+  }
  }
 ]

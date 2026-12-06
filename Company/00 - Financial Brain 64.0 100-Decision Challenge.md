@@ -22,9 +22,10 @@ tags:
 - **FB64-PROTOCOL-1** frozen 2026-12-06T13:27 UTC before any case was selected: config `c3adba8b7d35`, code commit `084d693`; strategy cio-631 (cio-630 compared), decision code pinned.
 - cohorts: A development 2017-03-31, 2017-09-29; B frozen evaluation 2018-12-31, 2019-06-28, 2019-12-31, 2020-06-30, 2020-12-31, 2021-06-30, 2021-12-31; C reserved 2024-06-28, 2024-12-31 (not selected). Purged: each cohort starts after the previous one's last one-year horizon.
 - one case per (decision day, sector), the first universe member in SHA-256 order passing every check; delisted stocks included; Financials and Real Estate ineligible (the engine has no bank or REIT metrics).
-- registry: 12 hash-chained entries (`state/fb64/registry.jsonl`); amendments: 2
+- registry: 17 hash-chained entries (`state/fb64/registry.jsonl`); amendments: 3
   - amendment 1 (eligibility, 2026-12-06): a sector stratum is INELIGIBLE on a date before its sector fund began trading (FUND_START: XLC 2018-06-19); affects FB64-A-2017-03-31-XLC and FB64-A-2017-09-29-XLC only (cohort A: 16 cases instead of 18); cohort B is unaffected (first date 2018-12-31)
   - amendment 2 (process evidence, 2026-12-06): the pipeline commits and pushes after selection (snapshots) and again after the decisions are verified, before any outcome is downloaded; raw prices are git-ignored (data/fb64/cases/*/snapshot|outcome/prices_*.csv) so these intermediate commits never contain them
+  - amendment 3 (selection record, 2026-12-06): ineligible strata are recorded for every date, including a date whose other strata are already selected
 - evaluation configuration for cohort B frozen 2026-12-06T13:44 UTC, before cohort B was selected; analysis code `report.py` 2d7d861c40, `improve.py` df83251205, `audit631.py` a8030606a5, `research.py` 6fa1c8e238
 
 ## FB63.1 status (phase 1)
@@ -48,10 +49,10 @@ tags:
 
 | Reliability (phase 8) | Count |
 |---|---|
-| strata | 21 |
+| strata | 22 |
 | selected | 16 |
 | empty strata | 0 |
-| ineligible strata | 5 |
+| ineligible strata | 6 |
 | completed | 15 |
 | blocked | 1 |
 | invalid source data | 0 |
@@ -72,17 +73,55 @@ tags:
 | valid observations | 15 |
 
 - blocked: FB64-A-2017-09-29-XLV: engine ERROR: ZeroDivisionError: float division by zero
-- ineligible: 2017-03-31-XLF, 2017-03-31-XLRE, 2017-09-29-XLC, 2017-09-29-XLF, 2017-09-29-XLRE
+- ineligible: 2017-03-31-XLC, 2017-03-31-XLF, 2017-03-31-XLRE, 2017-09-29-XLC, 2017-09-29-XLF, 2017-09-29-XLRE
+- BOT 3's A4 (seal order read from git) fails on 16 cases: decisions and outcomes were committed together in the pilot; amendment 2 seals each stage with its own commit (cohort B: A4 passes)
 
-**Performance (phase 9).** Approved buys: 0. With no approved buy there is no strategy return, benchmark comparison or drawdown to report.
+**Performance (phase 9).** Approved buys: 0. With no approved buy, the strategy's result is cash in every case: no traded return, drawdown or risk-adjusted figure exists.
 - candidate orders (what the rule would have bought; nobody earned these): 15 valid on 2 decision days; mean excess vs SPY +4.9%, median -7.7%, 95% interval -8.9% to +17.0% (resampling decision days); beat SPY 6, by more than 10 points 4, trailed by more than 10 points 7.
 - per decision day (overlapping one-year windows are never added up): 2017-03-31 +17.0% (n 8); 2017-09-29 -8.9% (n 7)
+- the frozen strategy held cash in every case (net return 0, no costs, no drawdown); SPY over the same one-year windows: 2017-03-31 +13.4%; 2017-09-29 +17.4% (a positive figure is what cash gave up that year, a negative one what cash avoided; the per-day rows are the regime view)
+- spread of the candidate orders' excess returns: standard deviation 47.1% across 15 cases (mean +4.9%); no risk-adjusted ratio is given: with no approved trade there is no strategy return to adjust, and the candidate orders overlap in time
+  - *descriptive figures computed by the note after the evaluation, not part of the pre-registered analysis*
 - decision quality (BOT 3's rule): 11 bad process, positive outcome; 4 bad process, negative outcome; costly NO TRADEs: DAN +20.9%, XYZ +171.4%, DCI +10.6%, WSM +17.3%
 - next report date estimates checked against EDGAR: 15; median miss 1 days; within 7 days 12, within 14 days 13; worst 20 days
 
 ## Cohort B: frozen historical evaluation
 
-- NOT RUN
+| Reliability (phase 8) | Count |
+|---|---|
+| strata | 77 |
+| selected | 63 |
+| empty strata | 0 |
+| ineligible strata | 14 |
+| completed | 63 |
+| blocked | 0 |
+| invalid source data | 2 |
+| look-ahead violations | 0 |
+| BOT 3 audit (A1-A8) | 63 GOOD |
+| BOT 2 independent audit (S1-S6) | 63 PASS |
+| auditors agree | 63 of 63 |
+| accounting failures | 0 |
+| decisions (cio-631) | 60 NO TRADE; 3 INSUFFICIENT EVIDENCE |
+| engine decisions (cio-630) | 58 NO TRADE; 3 INSUFFICIENT EVIDENCE; 2 REJECTED |
+| risk vetoes of the candidate order | 6 |
+| rule violations | 0 |
+| provenance failures | 0 |
+| corporate-action or execution errors | 0 |
+| share counts not reconciled | 10 |
+| missing data | 3 |
+| repeatable | 63 of 63 |
+| valid observations | 63 |
+
+- ineligible: 2018-12-31-XLF, 2018-12-31-XLRE, 2019-06-28-XLF, 2019-06-28-XLRE, 2019-12-31-XLF, 2019-12-31-XLRE, 2020-06-30-XLF, 2020-06-30-XLRE, 2020-12-31-XLF, 2020-12-31-XLRE, 2021-06-30-XLF, 2021-06-30-XLRE, 2021-12-31-XLF, 2021-12-31-XLRE
+
+**Performance (phase 9).** Approved buys: 0. With no approved buy, the strategy's result is cash in every case: no traded return, drawdown or risk-adjusted figure exists.
+- candidate orders (what the rule would have bought; nobody earned these): 63 valid on 7 decision days; mean excess vs SPY +3.2%, median -6.8%, 95% interval -5.5% to +11.8% (resampling decision days); beat SPY 25, by more than 10 points 16, trailed by more than 10 points 31.
+- per decision day (overlapping one-year windows are never added up): 2018-12-31 -7.7% (n 9); 2019-06-28 +18.7% (n 9); 2019-12-31 -5.0% (n 9); 2020-06-30 +14.5% (n 9); 2020-12-31 +0.7% (n 9); 2021-06-30 -13.8% (n 9); 2021-12-31 +14.7% (n 9)
+- the frozen strategy held cash in every case (net return 0, no costs, no drawdown); SPY over the same one-year windows: 2018-12-31 +32.9%; 2019-06-28 +2.9%; 2019-12-31 n/a (no candidate order ran to the horizon); 2020-06-30 +39.8%; 2020-12-31 +27.8%; 2021-06-30 -10.8%; 2021-12-31 -18.5% (a positive figure is what cash gave up that year, a negative one what cash avoided; the per-day rows are the regime view)
+- spread of the candidate orders' excess returns: standard deviation 35.5% across 63 cases (mean +3.2%); no risk-adjusted ratio is given: with no approved trade there is no strategy return to adjust, and the candidate orders overlap in time
+  - *descriptive figures computed by the note after the evaluation, not part of the pre-registered analysis*
+- decision quality (BOT 3's rule): 47 good process, positive outcome; 16 good process, negative outcome; costly NO TRADEs: EL +27.2%, OKE +16.1%, CZR +35.1%, NEM +56.3%, RNG +142.8%, BMY +26.5%, HWM +76.2%, AYI +53.8%, AN +112.5%, NUE +85.6%, FFIV +10.9%, LIN +11.4%, MOS +30.8%, MUR +85.1%, MO +22.6%, SO +26.5%
+- next report date estimates checked against EDGAR: 63; median miss 1 days; within 7 days 52, within 14 days 57; worst 160 days
 
 ## Cohort C
 
@@ -93,40 +132,50 @@ tags:
 > In cohort B, do the cases where the CIO's fundamental and technical views are both SUPPORTIVE beat SPY by more than the other cases?
 > Evidence about the research view, not a return anyone earned.
 
-- **verdict: NOT RUN (no valid cohort B case yet)**
-- valid cases 0: supportive 0, others 0; mean excess n/a vs n/a
+- **verdict: INCONCLUSIVE** (groups of 4 and 59; the pre-registered minimum is 5)
+- valid cases 63: supportive 4, others 59; mean excess -12.6% vs +4.2%
 - test: two-sided permutation test of the difference in means, 10000 permutations, numpy default_rng(6400); bootstrap 95% percentile intervals per group, 10000 resamples, default_rng(6401); alpha 0.05; fewer than 5 cases in a group = INCONCLUSIVE
+- direction in this sample: the supportive group did worse than the others (the opposite of the hypothesis); the pre-registered rule draws no conclusion from so few cases
 
 ## FB65: mistakes, challengers, scorecard
 
 - cohort A (development: recurring mistakes may motivate a challenger): SEAL_ORDER_NOT_PROVEN 15; COSTLY_NO_TRADE 4; SHARES_UNRESOLVED 3; HIGH_CHALLENGE 3; REPORT_DATE_MISS 2; RISK_SIZE_VETO 1; AUDIT_FAIL 1; STALE_FUNDAMENTALS 1; ENGINE_ERROR 1
-- cohort B (frozen evaluation: reported, never used to tune): no mistake class found
+- cohort B (frozen evaluation: reported, never used to tune): COSTLY_NO_TRADE 16; HIGH_CHALLENGE 11; SHARES_UNRESOLVED 10; REPORT_DATE_MISS 6; RISK_SIZE_VETO 4; MISSING_EVIDENCE 3; DATA_INVALID 2; RISK_OTHER_VETO 2
 - recurring development mistakes (at least 2 cohort A cases, outcome-only classes excluded): SEAL_ORDER_NOT_PROVEN, SHARES_UNRESOLVED, HIGH_CHALLENGE, REPORT_DATE_MISS
 
 | Challenger | Change | Untouched test | Status |
 |---|---|---|---|
-| CH-1 research view without the quant gate | buy (same order, stop and execution rule) when the CIO's fundamental AND technical stances are both SUPPORTIVE, ignoring the quant stance | cohort B, pre-registered as H-FB64-1 (permutation p < 0.05, both groups >= 5) | WAITING for cohort B |
-| CH-2 cio-631.1 (BOT 3's engineering corrections) | the zero-revenue crash and the stop rounding that let candidate risk exceed $500 (claude-3/fb631 39dc7cc, not on main) | none needed for a decision effect: the quant stance is NEGATIVE in 15 of 15 completed FB64 cases, which blocks a buy before the risk review or a crash fix can change the final decision; the corrections are verified by BOT 3's unit tests and belong in a versioned re-run next to this evaluation once merged | ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as frozen |
-| CH-4 sector-aware leverage challenge | judge leverage against the company's sector (regulated utilities carry debt by design) instead of one threshold | none that can show a decision effect while the quant stance blocks every buy; a forward test after the quant record validates an edge, or cohort C if the owner wants it measured | DEFERRED: no measurable decision effect now; recorded for BOT 3 |
+| CH-1 research view without the quant gate | buy (same order, stop and execution rule) when the CIO's fundamental AND technical stances are both SUPPORTIVE, ignoring the quant stance | cohort B, pre-registered as H-FB64-1 (permutation p < 0.05, both groups >= 5) | INCONCLUSIVE on cohort B (groups too small for the pre-registered test): not promoted; a further test needs untouched cases (cohort C or forward), only if the owner wants this question pursued |
+| CH-2 cio-631.1 (BOT 3's engineering corrections) | the zero-revenue crash and the stop rounding that let candidate risk exceed $500 (claude-3/fb631 39dc7cc, not on main) | none needed for a decision effect: the quant stance is NEGATIVE in 78 of 78 completed FB64 cases, which blocks a buy before the risk review or a crash fix can change the final decision; the corrections are verified by BOT 3's unit tests and belong in a versioned re-run next to this evaluation once merged | ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as frozen |
 | CH-3 stop rule | the 15% stop (tools/fb631/strategy.STOP) against a wider stop or none | forward only (FB67 shadow forecasts, after the owner's grant) | DEFERRED to prospective testing: no historical test of it would be honest |
+| CH-4 sector-aware leverage challenge | judge leverage against the company's sector (regulated utilities carry debt by design) instead of one threshold | none that can show a decision effect while the quant stance blocks every buy; a forward test after the quant record validates an edge, or cohort C if the owner wants it measured | DEFERRED: no measurable decision effect now; recorded for BOT 3 |
 
 | Scorecard | Cohort A | Cohort B |
 |---|---|---|
-| process: completed | 15/16 | n/a |
-| process: BOT 3 audit good | 0/15 | n/a |
-| process: BOT 2 audit pass | 14/15 | n/a |
-| process: look-ahead violations | 0 | n/a |
-| process: repeatable | 16/16 | n/a |
-| data: missing evidence | 1 | n/a |
-| data: risk vetoes | 1 | n/a |
-| estimates: median report-date miss (days) | 1.0 | n/a |
-| returns: approved trades | 0 | n/a |
-| returns: candidate mean excess vs SPY | +4.9% | n/a |
+| process: completed | 15/16 | 63/63 |
+| process: BOT 3 audit good | 0/15 | 63/63 |
+| process: BOT 2 audit pass | 14/15 | 63/63 |
+| process: look-ahead violations | 0 | 0 |
+| process: repeatable | 16/16 | 63/63 |
+| data: missing evidence | 1 | 3 |
+| data: risk vetoes | 1 | 6 |
+| estimates: median report-date miss (days) | 1.0 | 1.0 |
+| returns: approved trades | 0 | 0 |
+| returns: candidate mean excess vs SPY | +4.9% | +3.2% |
 
 Lessons (with their evidence level):
 - cohort A: 15 of 16 selected cases completed every stage; 0 look-ahead violations; 0 accounting failures (FB64 cohort A, both auditors; MEASURED)
+- cohort B: 63 of 63 selected cases completed every stage; 0 look-ahead violations; 0 accounting failures (FB64 cohort B, both auditors; MEASURED)
 - recurring development mistakes: SEAL_ORDER_NOT_PROVEN, SHARES_UNRESOLVED, HIGH_CHALLENGE, REPORT_DATE_MISS (cohort A classifier; DEVELOPMENT (not yet tested on untouched cases))
-- CH-1 (research view without the quant gate): WAITING for cohort B (H-FB64-1 on cohort B; UNTOUCHED TEST)
+- mistake classes in the frozen evaluation: COSTLY_NO_TRADE 16, HIGH_CHALLENGE 11, SHARES_UNRESOLVED 10, REPORT_DATE_MISS 6, RISK_SIZE_VETO 4, MISSING_EVIDENCE 3, DATA_INVALID 2, RISK_OTHER_VETO 2 (cohort B classifier (same code); MEASURED, not used to tune)
+- CH-1 (research view without the quant gate): INCONCLUSIVE on cohort B (groups too small for the pre-registered test): not promoted; a further test needs untouched cases (cohort C or forward), only if the owner wants this question pursued (H-FB64-1 on cohort B; UNTOUCHED TEST)
+
+## Checks written after cohort B was seen (descriptive, not used to tune)
+
+- report-date estimates later than the SEC filing deadline the same record states: 1: FB64-B-2018-12-31-XLP (estimate 2019-08-07, latest filing deadline 2019-03-31, last results 2018-11-07)
+  - such an estimate cannot be right; a cap at the deadline would have caught it (for BOT 3's events estimator; not tested here)
+- risk vetoes for a data issue on a large one-day move: 2: FB64-B-2020-06-30-XLB: No unresolved data issues: one-day move +26.4% on 2020-03-24: UNRESOLVED (no second source and no conclusive e | FB64-B-2021-06-30-XLY: No unresolved data issues: one-day move +67.9% on 2021-01-29: UNRESOLVED (second source agrees but nothing cor
+  - the price-move check (63.1 item 'price jumps', PARTIALLY FIXED) still leaves some real moves UNRESOLVED when no second source covers the day
 
 ## Not done
 
@@ -142,7 +191,11 @@ python -m tools.fb64 report          # phases 8-9 and H-FB64-1 from the stored c
 python -m tools.fb64 improve         # FB65: mistakes, challengers, scorecard
 python -m tools.fb64 note            # this note
 python -m unittest tests.test_fb64   # the tests
-# cohorts run in GitHub: write 'pilot' or 'evaluate' to data/fb64/STAGE on claude-2/fb64 (Actions -> FB64 historical decisions)
+python tools/check_done.py validation   # protocol intact, registry chain, no raw prices, C reserved, frozen analysis code
+# cohorts run in GitHub: write 'pilot', 'evaluate' or 'reaudit' to data/fb64/STAGE on claude-2/fb64 (Actions -> FB64 historical decisions);
+# 'reaudit' re-runs BOT 3's A1-A8 (A6 re-decides every case in a fresh guarded process and compares) and BOT 2's S1-S6, never re-deciding
+# one decision, with the raw prices restored from the run cache or re-fetched and matched to the manifest SHA-256:
+FB631_DATA=data/fb64 python -m tools.fb631 decide-one FB64-B-2019-06-28-XLK /tmp/redo   # writes to /tmp/redo, never over the sealed record
 ```
 
 Related: [[00 - Financial Brain Validation Command Center]] · [[Licensed market data stays inside the run and only derived figures are committed]] · [[A revenue concept the shared map does not know makes the latest year look years old]] · [[A one-job pipeline must still commit each seal on its own]]

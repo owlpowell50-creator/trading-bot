@@ -46,17 +46,43 @@ def _baselines(cohort: str) -> list:
         o = RP._order(c)[1]
         if o.get("reason") == "horizon" and o.get("spy_same_dates") is not None:
             spy.setdefault(c["date"], o["spy_same_dates"])
+    for d in sorted({c["date"] for c in cs}):
+        spy.setdefault(d, None)
     ex = [RP._order(c)[1]["excess"] for c in cs]
     bought = [c["case"] for c in RP.load_cases(cohort) if (c.get("simulation") or {}).get("trade")]
     head = ("- the frozen strategy held cash in every case (net return 0, no costs, no drawdown); SPY over the same one-year windows: " if not bought else
             f"- the frozen strategy bought in {len(bought)} cases (see decision quality) and held cash in the rest; SPY over the same one-year windows: ")
     out = [head
-           + ("; ".join(f"{d} {_pct(v)}" for d, v in sorted(spy.items())) or "n/a")
-           + " (cash trailed SPY by these amounts; the per-day rows are the regime view)",
+           + ("; ".join(f"{d} {_pct(v)}" if v is not None else f"{d} n/a (no candidate order ran to the horizon)" for d, v in sorted(spy.items())) or "n/a")
+           + " (a positive figure is what cash gave up that year, a negative one what cash avoided; the per-day rows are the regime view)",
            f"- spread of the candidate orders' excess returns: standard deviation {pstdev(ex):.1%} across {len(ex)} cases (mean {mean(ex):+.1%}); "
            "no risk-adjusted ratio is given: with no approved trade there is no strategy return to adjust, and the candidate orders overlap in time",
            "  - *descriptive figures computed by the note after the evaluation, not part of the pre-registered analysis*"]
     return out
+
+
+def _post_checks(imp: dict) -> list:
+    """Checks written after cohort B was seen: they describe what happened and are not used to tune anything."""
+    import glob
+    L = []
+    late = []
+    for p in sorted(glob.glob(str(PR.DATA / "cases" / "*" / "decision" / "decision.json"))):
+        d = json.loads(open(p).read())["decision"]
+        nr = d.get("next_report") or {}
+        dl = (nr.get("deadline") or {}).get("latest_10k")
+        if nr.get("expected_around") and dl and nr["expected_around"] > dl:
+            late.append(f"{p.split('/')[-3]} (estimate {nr['expected_around']}, latest filing deadline {dl}, last results {(nr.get('last_results') or {}).get('date')})")
+    L += [f"- report-date estimates later than the SEC filing deadline the same record states: {len(late)}" + (": " + "; ".join(late) if late else ""),
+          "  - such an estimate cannot be right; a cap at the deadline would have caught it (for BOT 3's events estimator; not tested here)"]
+    moves = []
+    for co in ("A", "B"):
+        for cid, ms in ((imp.get("mistakes") or {}).get(co) or {}).get("per_case", {}).items():
+            for m in ms:
+                if m["class"] == "RISK_OTHER_VETO":
+                    moves.append(f"{cid}: " + "; ".join(str(x)[:110] for x in m["detail"] if "move" in str(x)))
+    L += [f"- risk vetoes for a data issue on a large one-day move: {len(moves)}" + (": " + " | ".join(moves) if moves else ""),
+          "  - the price-move check (63.1 item 'price jumps', PARTIALLY FIXED) still leaves some real moves UNRESOLVED when no second source covers the day"]
+    return L
 
 
 def note() -> str:
@@ -115,8 +141,12 @@ def note() -> str:
               f"| repeatable | {rel['repeatable']['pass']} of {rel['repeatable']['of']} |", f"| valid observations | {rel['valid_observations']} |", ""]
         L += [f"- blocked: {b['case']}: {b['why']}" for b in rel["blocked"]]
         L += [f"- ineligible: {', '.join(x.split('-', 2)[2] for x in rel['ineligible_strata'])}" if rel["ineligible_strata"] else ""]
+        if rel.get("seal_order_not_proven"):
+            L += [f"- BOT 3's A4 (seal order read from git) fails on {len(rel['seal_order_not_proven'])} cases: "
+                  + ("decisions and outcomes were committed together in the pilot; amendment 2 seals each stage with its own commit (cohort B: A4 passes)"
+                     if co == "A" else "see the registry")]
         L += ["", f"**Performance (phase 9).** Approved buys: {len(dq['approved_trades'])}. "
-              + ("With no approved buy there is no strategy return, benchmark comparison or drawdown to report." if not dq["approved_trades"] else "")]
+              + ("With no approved buy, the strategy's result is cash in every case: no traded return, drawdown or risk-adjusted figure exists." if not dq["approved_trades"] else "")]
         if cand.get("n"):
             ci = cand.get("mean_95ci_resampling_decision_days")
             L += [f"- candidate orders (what the rule would have bought; nobody earned these): {cand['n']} valid on {cand['decision_days']} decision days; "
@@ -144,6 +174,10 @@ def note() -> str:
           f"- valid cases {h.get('valid_cases')}: supportive {h.get('supportive')}, others {h.get('others')}; mean excess {_pct(h.get('mean_supportive'))} vs {_pct(h.get('mean_others'))}"
           + (f"; difference {_pct(h['difference'])}, permutation p = {h['p_value']:.4f}" if h.get("p_value") is not None else ""),
           f"- test: {h.get('test', '')}"]
+    if h.get("mean_supportive") is not None and h.get("mean_others") is not None:
+        L += [f"- direction in this sample: the supportive group did {'better' if h['mean_supportive'] > h['mean_others'] else 'worse'} than the others"
+              + (" (the opposite of the hypothesis)" if h["mean_supportive"] <= h["mean_others"] else "")
+              + "; the pre-registered rule draws no conclusion" + (" from so few cases" if str(h.get("verdict")).startswith("INCONCLUSIVE") else " beyond its verdict")]
     if h.get("caveat"):
         L += [f"- caveat: {h['caveat']}"]
     L += [""]
@@ -174,6 +208,8 @@ def note() -> str:
         L += [f"- {x['claim']} ({x['evidence']}; {x['level']})" for x in imp.get("lessons", [])]
     else:
         L += ["- NOT RUN"]
+    if imp:
+        L += ["", "## Checks written after cohort B was seen (descriptive, not used to tune)", ""] + _post_checks(imp)
     L += ["", "## Not done", "",
           "- no strategy was promoted, no rule adopted and no bot changed: a challenger that passes is a candidate for the owner's review only",
           "- the owner's 30-day forward experiment was not started; shadow forecasts wait for the owner's grant (see [[00 - Financial Brain Validation Command Center]])",
@@ -184,7 +220,11 @@ def note() -> str:
           "python -m tools.fb64 improve         # FB65: mistakes, challengers, scorecard",
           "python -m tools.fb64 note            # this note",
           "python -m unittest tests.test_fb64   # the tests",
-          "# cohorts run in GitHub: write 'pilot' or 'evaluate' to data/fb64/STAGE on claude-2/fb64 (Actions -> FB64 historical decisions)",
+          "python tools/check_done.py validation   # protocol intact, registry chain, no raw prices, C reserved, frozen analysis code",
+          "# cohorts run in GitHub: write 'pilot', 'evaluate' or 'reaudit' to data/fb64/STAGE on claude-2/fb64 (Actions -> FB64 historical decisions);",
+          "# 'reaudit' re-runs BOT 3's A1-A8 (A6 re-decides every case in a fresh guarded process and compares) and BOT 2's S1-S6, never re-deciding",
+          "# one decision, with the raw prices restored from the run cache or re-fetched and matched to the manifest SHA-256:",
+          "FB631_DATA=data/fb64 python -m tools.fb631 decide-one FB64-B-2019-06-28-XLK /tmp/redo   # writes to /tmp/redo, never over the sealed record",
           "```", "", "Related: [[00 - Financial Brain Validation Command Center]] · [[Licensed market data stays inside the run and only derived figures are committed]] · "
           "[[A revenue concept the shared map does not know makes the latest year look years old]] · [[A one-job pipeline must still commit each seal on its own]]"]
     return "\n".join(L) + "\n"

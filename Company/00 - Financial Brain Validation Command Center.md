@@ -18,10 +18,10 @@ tags:
 ## Historical evaluation
 
 - **FB64 100-decision challenge** ([[00 - Financial Brain 64.0 100-Decision Challenge]]; run by BOT 2 with BOT 3's FB63.1 pipeline because BOT 3 was not working on it): FB64-PROTOCOL-1 frozen 2026-12-06 (config `c3adba8b7d35`), registry `state/fb64/registry.jsonl`.
-  - cohort A: 16 selected of 21 strata, 15 completed, 1 blocked; decisions 15 NO TRADE; 1 ERROR; BOT 3 audit 15 BAD; BOT 2 audit 14 PASS; 1 FAIL; look-ahead violations 0
-  - cohort B: NOT RUN
-  - cohort C: reserved, not selected; H-FB64-1 (pre-registered): **NOT RUN (no valid cohort B case yet)**
-- **Latest historical evaluation on record: FB63.1** (FB631-PROTOCOL-1, BOT 3): 32 cases selected and completed, 0 blocked; decisions: 30 NO TRADE; 2 INSUFFICIENT EVIDENCE; approved buys: 0; risk reviews of the candidate orders: 29 APPROVE (paper only); 3 REJECT.
+  - cohort A: 16 selected of 22 strata, 15 completed, 1 blocked; decisions 15 NO TRADE; 1 ERROR; BOT 3 audit 15 BAD; BOT 2 audit 14 PASS; 1 FAIL; look-ahead violations 0
+  - cohort B: 63 selected of 77 strata, 63 completed, 0 blocked; decisions 60 NO TRADE; 3 INSUFFICIENT EVIDENCE; BOT 3 audit 63 GOOD; BOT 2 audit 63 PASS; look-ahead violations 0
+  - cohort C: reserved, not selected; H-FB64-1 (pre-registered): **INCONCLUSIVE**
+- **Earlier evaluation: FB63.1** (FB631-PROTOCOL-1, BOT 3): 32 cases selected and completed, 0 blocked; decisions: 30 NO TRADE; 2 INSUFFICIENT EVIDENCE; approved buys: 0; risk reviews of the candidate orders: 29 APPROVE (paper only); 3 REJECT.
 - BOT 3's own audit: process 32 GOOD, failed checks 0. **BOT 2's independent audit** (`state/fb66/audit_fb631.json`, code BOT 3 did not write): 32 of 32 cases pass, 192 checks pass, 0 fail.
 - FB63.0 (NuScale, the preserved original case): on record, immutable; used only to investigate defects.
 
@@ -44,7 +44,7 @@ tags:
 - look-ahead violations in the FB63.1 strategy inputs (independent SIN-1 check): 0 of 32 cases
 - accounting: the independent ledger reconciles for 32 of 32 FB63.1 candidate orders
 - paper accounts (PROJECT REALITY, BOT 1): ledgers checked 2026-12-06T13:12; see [[00 - PROJECT REALITY Command Center]]
-- corporate actions and execution: 0 errors in FB64 (cohort A: BOT 3's A8 and BOT 2's S5 both re-simulate each candidate order); accounting failures 0
+- corporate actions and execution: 0 errors in FB64 (cohort B: BOT 3's A8 and BOT 2's S5 both re-simulate each candidate order); accounting failures 0
 
 ## Investment performance
 
@@ -53,10 +53,11 @@ tags:
 - Statistical uncertainty: 32 overlapping cases from 8 decision dates are not 32 independent observations; no confidence interval is claimed.
 - **FB64:** no approved buy in any case: there is no strategy return to report (pre-registered expectation: the quant record validates no edge at these dates).
   - cohort A candidate orders (not earned): 15 on 2 days, mean excess vs SPY +4.90%, 95% interval -8.90% to +16.98% resampling decision days
+  - cohort B candidate orders (not earned): 63 on 7 days, mean excess vs SPY +3.15%, 95% interval -5.50% to +11.78% resampling decision days
 
 ## Research improvement
 
-- **FB65** ([[00 - Financial Brain 64.0 100-Decision Challenge]]): recurring development mistakes SEAL_ORDER_NOT_PROVEN, SHARES_UNRESOLVED, HIGH_CHALLENGE, REPORT_DATE_MISS; challengers: CH-1 research view without the quant gate: WAITING for cohort B; CH-2 cio-631.1 (BOT 3's engineering corrections): ENGINEERING CORRECTION, NOT A STRATEGY CHANGE; CH-4 sector-aware leverage challenge: DEFERRED; CH-3 stop rule: DEFERRED to prospective testing. Nothing promoted (owner only).
+- **FB65** ([[00 - Financial Brain 64.0 100-Decision Challenge]]): recurring development mistakes SEAL_ORDER_NOT_PROVEN, SHARES_UNRESOLVED, HIGH_CHALLENGE, REPORT_DATE_MISS; challengers: CH-1 research view without the quant gate: INCONCLUSIVE on cohort B (groups too small for the pre-registered test); CH-2 cio-631.1 (BOT 3's engineering corrections): ENGINEERING CORRECTION, NOT A STRATEGY CHANGE; CH-3 stop rule: DEFERRED to prospective testing; CH-4 sector-aware leverage challenge: DEFERRED. Nothing promoted (owner only).
 - FB63.1 lessons on record (BOT 3, `data/fb631/results/lessons.json`): 6; first: The CIO's exact approach (growth fundamentals + FB45 chart trend + risk gate) trailed SPY from 2017 to 2025.
 - ideas in the hypothesis ledger: 38 dead; 6 testing; 2 alive (only the owner marks an idea alive)
 - found and fixed by BOT 2 while integrating (6 Dec): SEC's fiscal-period tag describes the filing, not the figure (quarterly values slipped into an annual pick: [[An SEC fact's fiscal-period tag describes the filing, not the figure]]); a BOT 3 snapshot holds data only up to its own cutoff (a 2022 snapshot cannot answer for 2024). Both caught by comparing with BOT 3's table.

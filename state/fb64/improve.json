@@ -1,6 +1,6 @@
 {
  "version": "fb65-improve-1",
- "made": "2026-12-06T13:43:01+00:00",
+ "made": "2026-12-06T14:05:57+00:00",
  "protocol": "FB64-PROTOCOL-1",
  "report_version": "fb64-report-1",
  "mistakes": {
@@ -303,11 +303,521 @@
   },
   "B": {
    "cohort": "B",
-   "cases": 0,
-   "by_class": {},
+   "cases": 63,
+   "by_class": {
+    "COSTLY_NO_TRADE": {
+     "cases": 16,
+     "kind": "OUTCOME ONLY",
+     "meaning": "no buy, and the candidate order beat SPY by more than 10 points; a mistake of process only if the rule was misapplied",
+     "examples": [
+      "FB64-B-2018-12-31-XLB",
+      "FB64-B-2018-12-31-XLU",
+      "FB64-B-2018-12-31-XLY",
+      "FB64-B-2019-06-28-XLB",
+      "FB64-B-2019-06-28-XLK",
+      "FB64-B-2019-06-28-XLV"
+     ]
+    },
+    "HIGH_CHALLENGE": {
+     "cases": 11,
+     "kind": "RESEARCH",
+     "meaning": "a HIGH-severity research challenge was raised",
+     "examples": [
+      "FB64-B-2018-12-31-XLK",
+      "FB64-B-2018-12-31-XLU",
+      "FB64-B-2018-12-31-XLY",
+      "FB64-B-2019-06-28-XLU",
+      "FB64-B-2019-12-31-XLC",
+      "FB64-B-2020-06-30-XLP"
+     ]
+    },
+    "SHARES_UNRESOLVED": {
+     "cases": 10,
+     "kind": "DATA",
+     "meaning": "the share count could not be reconciled by class",
+     "examples": [
+      "FB64-B-2018-12-31-XLB",
+      "FB64-B-2018-12-31-XLC",
+      "FB64-B-2018-12-31-XLK",
+      "FB64-B-2019-06-28-XLC",
+      "FB64-B-2019-06-28-XLK",
+      "FB64-B-2019-06-28-XLP"
+     ]
+    },
+    "REPORT_DATE_MISS": {
+     "cases": 6,
+     "kind": "ESTIMATE",
+     "meaning": "the next report came more than 14 days from the estimate",
+     "examples": [
+      "FB64-B-2018-12-31-XLP",
+      "FB64-B-2019-12-31-XLE",
+      "FB64-B-2019-12-31-XLK",
+      "FB64-B-2019-12-31-XLY",
+      "FB64-B-2020-06-30-XLE",
+      "FB64-B-2020-12-31-XLK"
+     ]
+    },
+    "RISK_SIZE_VETO": {
+     "cases": 4,
+     "kind": "RISK",
+     "meaning": "the risk officer rejected the candidate order's size (risk above $500 after rounding: the cio-631 stop-rounding defect)",
+     "examples": [
+      "FB64-B-2018-12-31-XLP",
+      "FB64-B-2019-06-28-XLE",
+      "FB64-B-2019-12-31-XLE",
+      "FB64-B-2020-12-31-XLI"
+     ]
+    },
+    "MISSING_EVIDENCE": {
+     "cases": 3,
+     "kind": "DATA",
+     "meaning": "the decision was INSUFFICIENT EVIDENCE (too little SEC history)",
+     "examples": [
+      "FB64-B-2020-06-30-XLE",
+      "FB64-B-2020-06-30-XLI",
+      "FB64-B-2021-06-30-XLY"
+     ]
+    },
+    "DATA_INVALID": {
+     "cases": 2,
+     "kind": "DATA",
+     "meaning": "the data report or the risk officer's data checks failed",
+     "examples": [
+      "FB64-B-2020-06-30-XLB",
+      "FB64-B-2021-06-30-XLY"
+     ]
+    },
+    "RISK_OTHER_VETO": {
+     "cases": 2,
+     "kind": "RISK",
+     "meaning": "the risk officer rejected the candidate order for another reason",
+     "examples": [
+      "FB64-B-2020-06-30-XLB",
+      "FB64-B-2021-06-30-XLY"
+     ]
+    }
+   },
    "recurring": null,
    "use": "frozen evaluation: reported, never used to tune",
-   "per_case": {}
+   "per_case": {
+    "FB64-B-2018-12-31-XLB": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of EL cannot be identified"
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +27.2%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2018-12-31-XLC": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of TDS cannot be identified"
+     }
+    ],
+    "FB64-B-2018-12-31-XLE": [],
+    "FB64-B-2018-12-31-XLI": [],
+    "FB64-B-2018-12-31-XLK": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of GDDY cannot be identified"
+     },
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2018-12-31-XLP": [
+     {
+      "class": "RISK_SIZE_VETO",
+      "kind": "RISK",
+      "detail": [
+       "risk 500.50 USD vs limit 500.00 (min of $500 and 1% of equity)"
+      ]
+     },
+     {
+      "class": "REPORT_DATE_MISS",
+      "kind": "ESTIMATE",
+      "detail": "-160 days (same quarter last year (+364 days))"
+     }
+    ],
+    "FB64-B-2018-12-31-XLU": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +16.1%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2018-12-31-XLV": [],
+    "FB64-B-2018-12-31-XLY": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +35.1%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2019-06-28-XLB": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +56.3%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2019-06-28-XLC": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of NWSA cannot be identified"
+     }
+    ],
+    "FB64-B-2019-06-28-XLE": [
+     {
+      "class": "RISK_SIZE_VETO",
+      "kind": "RISK",
+      "detail": [
+       "risk 500.85 USD vs limit 500.00 (min of $500 and 1% of equity)"
+      ]
+     }
+    ],
+    "FB64-B-2019-06-28-XLI": [],
+    "FB64-B-2019-06-28-XLK": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of RNG cannot be identified"
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +142.8%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2019-06-28-XLP": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of SAM cannot be identified"
+     }
+    ],
+    "FB64-B-2019-06-28-XLU": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2019-06-28-XLV": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +26.5%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2019-06-28-XLY": [],
+    "FB64-B-2019-12-31-XLB": [],
+    "FB64-B-2019-12-31-XLC": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2019-12-31-XLE": [
+     {
+      "class": "RISK_SIZE_VETO",
+      "kind": "RISK",
+      "detail": [
+       "risk 500.24 USD vs limit 500.00 (min of $500 and 1% of equity)"
+      ]
+     },
+     {
+      "class": "REPORT_DATE_MISS",
+      "kind": "ESTIMATE",
+      "detail": "+16 days (same quarter last year (+364 days))"
+     }
+    ],
+    "FB64-B-2019-12-31-XLI": [],
+    "FB64-B-2019-12-31-XLK": [
+     {
+      "class": "REPORT_DATE_MISS",
+      "kind": "ESTIMATE",
+      "detail": "+15 days (same quarter last year (+364 days))"
+     }
+    ],
+    "FB64-B-2019-12-31-XLP": [],
+    "FB64-B-2019-12-31-XLU": [],
+    "FB64-B-2019-12-31-XLV": [],
+    "FB64-B-2019-12-31-XLY": [
+     {
+      "class": "REPORT_DATE_MISS",
+      "kind": "ESTIMATE",
+      "detail": "+16 days (same quarter last year (+364 days))"
+     }
+    ],
+    "FB64-B-2020-06-30-XLB": [
+     {
+      "class": "DATA_INVALID",
+      "kind": "DATA",
+      "detail": [
+       "HWM",
+       "Market data valid",
+       "No unresolved data issues"
+      ]
+     },
+     {
+      "class": "RISK_OTHER_VETO",
+      "kind": "RISK",
+      "detail": [
+       "Market data valid: price as of 2020-06-30 (1 days before the order, limit 4); data-quality FAIL on this symbol",
+       "No unresolved data issues: one-day move +26.4% on 2020-03-24: UNRESOLVED (no second source and no conclusive evidence)"
+      ]
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +76.2%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2020-06-30-XLC": [],
+    "FB64-B-2020-06-30-XLE": [
+     {
+      "class": "MISSING_EVIDENCE",
+      "kind": "DATA",
+      "detail": "missing evidence: technical"
+     },
+     {
+      "class": "REPORT_DATE_MISS",
+      "kind": "ESTIMATE",
+      "detail": "+28 days (filing rhythm (median gap of the last six))"
+     }
+    ],
+    "FB64-B-2020-06-30-XLI": [
+     {
+      "class": "MISSING_EVIDENCE",
+      "kind": "DATA",
+      "detail": "missing evidence: fundamental"
+     }
+    ],
+    "FB64-B-2020-06-30-XLK": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +53.8%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2020-06-30-XLP": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2020-06-30-XLU": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2020-06-30-XLV": [],
+    "FB64-B-2020-06-30-XLY": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +112.5%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2020-12-31-XLB": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +85.6%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2020-12-31-XLC": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 listed and 0 unlisted classes; market cap of the listed classes priced on the decision day (some listed classes have no price here: PARTIAL)"
+     }
+    ],
+    "FB64-B-2020-12-31-XLE": [],
+    "FB64-B-2020-12-31-XLI": [
+     {
+      "class": "RISK_SIZE_VETO",
+      "kind": "RISK",
+      "detail": [
+       "risk 500.07 USD vs limit 500.00 (min of $500 and 1% of equity)"
+      ]
+     }
+    ],
+    "FB64-B-2020-12-31-XLK": [
+     {
+      "class": "REPORT_DATE_MISS",
+      "kind": "ESTIMATE",
+      "detail": "-18 days (same quarter last year (+364 days))"
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +10.9%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2020-12-31-XLP": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 classes and no trading symbol per class on this cover page: the class of HSY cannot be identified"
+     }
+    ],
+    "FB64-B-2020-12-31-XLU": [],
+    "FB64-B-2020-12-31-XLV": [],
+    "FB64-B-2020-12-31-XLY": [],
+    "FB64-B-2021-06-30-XLB": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +11.4%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2021-06-30-XLC": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2021-06-30-XLE": [],
+    "FB64-B-2021-06-30-XLI": [],
+    "FB64-B-2021-06-30-XLK": [],
+    "FB64-B-2021-06-30-XLP": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "share counts dated 2021-02-28: more than 120 days old"
+     }
+    ],
+    "FB64-B-2021-06-30-XLU": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2021-06-30-XLV": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     }
+    ],
+    "FB64-B-2021-06-30-XLY": [
+     {
+      "class": "DATA_INVALID",
+      "kind": "DATA",
+      "detail": [
+       "GME",
+       "Market data valid",
+       "No unresolved data issues"
+      ]
+     },
+     {
+      "class": "MISSING_EVIDENCE",
+      "kind": "DATA",
+      "detail": "missing evidence: technical"
+     },
+     {
+      "class": "RISK_OTHER_VETO",
+      "kind": "RISK",
+      "detail": [
+       "Market data valid: price as of 2021-06-30 (1 days before the order, limit 4); data-quality FAIL on this symbol",
+       "No unresolved data issues: one-day move +67.9% on 2021-01-29: UNRESOLVED (second source agrees but nothing corroborates the move); one-day move -30.8% on 2021-02-01: UNRESOLVED (second source agrees but nothing corroborates the move); one-day move -42.1% on 2021-02-04: UNRESOLVED (second source agrees but nothing corroborates the move)"
+      ]
+     }
+    ],
+    "FB64-B-2021-12-31-XLB": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +30.8%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2021-12-31-XLC": [
+     {
+      "class": "SHARES_UNRESOLVED",
+      "kind": "DATA",
+      "detail": "2 listed and 0 unlisted classes; market cap of the listed classes priced on the decision day (some listed classes have no price here: PARTIAL)"
+     }
+    ],
+    "FB64-B-2021-12-31-XLE": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +85.1%; quant stance NEGATIVE; why: two or more independent lines are negative (fundamental, news)"
+     }
+    ],
+    "FB64-B-2021-12-31-XLI": [],
+    "FB64-B-2021-12-31-XLK": [],
+    "FB64-B-2021-12-31-XLP": [
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +22.6%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2021-12-31-XLU": [
+     {
+      "class": "HIGH_CHALLENGE",
+      "kind": "RESEARCH",
+      "detail": [
+       "Leverage"
+      ]
+     },
+     {
+      "class": "COSTLY_NO_TRADE",
+      "kind": "OUTCOME ONLY",
+      "detail": "candidate beat SPY by +26.5%; quant stance NEGATIVE; why: no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not pro"
+     }
+    ],
+    "FB64-B-2021-12-31-XLV": [],
+    "FB64-B-2021-12-31-XLY": []
+   }
   }
  },
  "challengers": [
@@ -319,11 +829,13 @@
    "developed_on": "FB63.1's 32 cases (BOT 3, 2022-2025) and the question as written in FB64-PROTOCOL-1 before any FB64 selection",
    "untouched_test": "cohort B, pre-registered as H-FB64-1 (permutation p < 0.05, both groups >= 5)",
    "result": {
-    "verdict": "NOT RUN (no valid cohort B case yet)",
-    "supportive": 0,
-    "others": 0
+    "verdict": "INCONCLUSIVE",
+    "supportive": 4,
+    "others": 59,
+    "mean_supportive": -0.12640044644830412,
+    "mean_others": 0.042237440815778855
    },
-   "status": "WAITING for cohort B"
+   "status": "INCONCLUSIVE on cohort B (groups too small for the pre-registered test): not promoted; a further test needs untouched cases (cohort C or forward), only if the owner wants this question pursued"
   },
   {
    "id": "CH-2",
@@ -331,17 +843,8 @@
    "change": "the zero-revenue crash and the stop rounding that let candidate risk exceed $500 (claude-3/fb631 39dc7cc, not on main)",
    "addresses": "ENGINE_ERROR (1 development cases) and RISK_SIZE_VETO (1 development cases)",
    "developed_on": "FB63.1's cases (BOT 3)",
-   "untouched_test": "none needed for a decision effect: the quant stance is NEGATIVE in 15 of 15 completed FB64 cases, which blocks a buy before the risk review or a crash fix can change the final decision; the corrections are verified by BOT 3's unit tests and belong in a versioned re-run next to this evaluation once merged",
+   "untouched_test": "none needed for a decision effect: the quant stance is NEGATIVE in 78 of 78 completed FB64 cases, which blocks a buy before the risk review or a crash fix can change the final decision; the corrections are verified by BOT 3's unit tests and belong in a versioned re-run next to this evaluation once merged",
    "status": "ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as frozen"
-  },
-  {
-   "id": "CH-4",
-   "name": "sector-aware leverage challenge",
-   "change": "judge leverage against the company's sector (regulated utilities carry debt by design) instead of one threshold",
-   "addresses": "HIGH_CHALLENGE 'Leverage' raised on utilities (2 development cases)",
-   "developed_on": "cohort A and FB63.1 (BOT 3)",
-   "untouched_test": "none that can show a decision effect while the quant stance blocks every buy; a forward test after the quant record validates an edge, or cohort C if the owner wants it measured",
-   "status": "DEFERRED: no measurable decision effect now; recorded for BOT 3"
   },
   {
    "id": "CH-3",
@@ -351,6 +854,15 @@
    "developed_on": "would be chosen by looking at FB63.1 and FB64 outcomes, which makes every historical cohort touched for it",
    "untouched_test": "forward only (FB67 shadow forecasts, after the owner's grant)",
    "status": "DEFERRED to prospective testing: no historical test of it would be honest"
+  },
+  {
+   "id": "CH-4",
+   "name": "sector-aware leverage challenge",
+   "change": "judge leverage against the company's sector (regulated utilities carry debt by design) instead of one threshold",
+   "addresses": "HIGH_CHALLENGE 'Leverage' raised on utilities (2 development cases)",
+   "developed_on": "cohort A and FB63.1 (BOT 3)",
+   "untouched_test": "none that can show a decision effect while the quant stance blocks every buy; a forward test after the quant record validates an edge, or cohort C if the owner wants it measured",
+   "status": "DEFERRED: no measurable decision effect now; recorded for BOT 3"
   }
  ],
  "cohort_C": "RESERVED: no challenger developed on cohort A needs an untouched historical test that cohort B has not already given (CH-1) or that history can honestly give (CH-3); C stays unselected",
@@ -393,7 +905,41 @@
    }
   },
   "B": {
-   "status": "NOT RUN"
+   "process": {
+    "completed": "63/63",
+    "bot3_audit_good": "63/63",
+    "bot2_audit_pass": "63/63",
+    "auditors_agree": "63/63",
+    "look_ahead_violations": 0,
+    "rule_violations": 0,
+    "provenance_failures": 0,
+    "accounting_failures": 0,
+    "repeatable": "63/63",
+    "blocked": 0,
+    "process_score": 1.0
+   },
+   "data": {
+    "invalid_source_data": 2,
+    "missing_evidence": 3,
+    "shares_unresolved": 10,
+    "risk_vetoes": 6
+   },
+   "estimates": {
+    "report_dates_checked": 63,
+    "median_abs_error_days": 1.0,
+    "within_14_days": 57
+   },
+   "returns_kept_apart": {
+    "approved_trades": 0,
+    "valid_candidate_orders": 63,
+    "candidate_mean_excess_vs_spy": 0.03153027337044024,
+    "candidate_95ci_by_decision_day": [
+     -0.05504588969148135,
+     0.11783741651082781
+    ],
+    "costly_no_trades": 16,
+    "note": "candidate orders are what the rule would have bought; no account earned them"
+   }
   }
  },
  "lessons": [
@@ -403,12 +949,22 @@
    "level": "MEASURED"
   },
   {
+   "claim": "cohort B: 63 of 63 selected cases completed every stage; 0 look-ahead violations; 0 accounting failures",
+   "evidence": "FB64 cohort B, both auditors",
+   "level": "MEASURED"
+  },
+  {
    "claim": "recurring development mistakes: SEAL_ORDER_NOT_PROVEN, SHARES_UNRESOLVED, HIGH_CHALLENGE, REPORT_DATE_MISS",
    "evidence": "cohort A classifier",
    "level": "DEVELOPMENT (not yet tested on untouched cases)"
   },
   {
-   "claim": "CH-1 (research view without the quant gate): WAITING for cohort B",
+   "claim": "mistake classes in the frozen evaluation: COSTLY_NO_TRADE 16, HIGH_CHALLENGE 11, SHARES_UNRESOLVED 10, REPORT_DATE_MISS 6, RISK_SIZE_VETO 4, MISSING_EVIDENCE 3, DATA_INVALID 2, RISK_OTHER_VETO 2",
+   "evidence": "cohort B classifier (same code)",
+   "level": "MEASURED, not used to tune"
+  },
+  {
+   "claim": "CH-1 (research view without the quant gate): INCONCLUSIVE on cohort B (groups too small for the pre-registered test): not promoted; a further test needs untouched cases (cohort C or forward), only if the owner wants this question pursued",
    "evidence": "H-FB64-1 on cohort B",
    "level": "UNTOUCHED TEST"
   }
@@ -424,14 +980,14 @@
    "REPORT_DATE_MISS"
   ],
   "challengers": {
-   "CH-1": "WAITING for cohort B",
+   "CH-1": "INCONCLUSIVE on cohort B (groups too small for the pre-registered test): not promoted; a f",
    "CH-2": "ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as f",
-   "CH-4": "DEFERRED: no measurable decision effect now; recorded for BOT 3",
-   "CH-3": "DEFERRED to prospective testing: no historical test of it would be honest"
+   "CH-3": "DEFERRED to prospective testing: no historical test of it would be honest",
+   "CH-4": "DEFERRED: no measurable decision effect now; recorded for BOT 3"
   },
   "process_score": {
    "A": 0.0,
-   "B": null
+   "B": 1.0
   }
  }
 }

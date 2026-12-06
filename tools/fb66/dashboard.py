@@ -101,7 +101,7 @@ def note(g: dict) -> str:
         L += ["- **FB64 100-decision challenge: NOT STARTED.** No FB64 registry, cohort or results on main (looked in " + ", ".join(f"`{p}`" for p in FB64_PLACES)
               + "). It is BOT 3's part; no case has been selected, decided or evaluated."]
     if sc:
-        L += [f"- **Latest historical evaluation on record: FB63.1** ({(g['fb631_protocol'] or {}).get('id', 'FB631-PROTOCOL-1')}, BOT 3): {sc['cases']} cases selected and completed, "
+        L += [f"- **Earlier evaluation: FB63.1** ({(g['fb631_protocol'] or {}).get('id', 'FB631-PROTOCOL-1')}, BOT 3): {sc['cases']} cases selected and completed, "
               f"0 blocked; decisions: {_d(sc['decisions_cio_631'])}; approved buys: {sc['approved_buys']}; risk reviews of the candidate orders: {_d(g['fb631_risk'])}.",
               f"- BOT 3's own audit: process {_d(sc['process'])}, failed checks {len(sc.get('failed_checks') or [])}. "
               + (f"**BOT 2's independent audit** (`state/fb66/audit_fb631.json`, code BOT 3 did not write): {ia['summary']['pass']} of {ia['summary']['cases']} cases pass, "

@@ -1,6 +1,6 @@
 {
  "version": "fb64-report-1",
- "made": "2026-12-06T13:42:25+00:00",
+ "made": "2026-12-06T14:05:57+00:00",
  "protocol": "FB64-PROTOCOL-1",
  "analysis_code_sha256": "2d7d861c406754d2476d7a84fc7dca293ba85a8965a3e0ec271ed17c5f5749bd",
  "protocol_check": {
@@ -18,10 +18,11 @@
  "cohort_A": {
   "role": "ENGINEERING AND DEVELOPMENT: debugging, calculation checks, the FB65 search for recurring mistakes",
   "reliability": {
-   "strata": 21,
+   "strata": 22,
    "selected": 16,
    "empty_strata": [],
    "ineligible_strata": [
+    "FB64-A-2017-03-31-XLC",
     "FB64-A-2017-03-31-XLF",
     "FB64-A-2017-03-31-XLRE",
     "FB64-A-2017-09-29-XLC",
@@ -141,7 +142,7 @@
      {
       "case": "FB64-A-2017-03-31-XLV",
       "failed": [
-       "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+       "S3 SEC values: STALE: BOT 3's latest fiscal year is 2014-12-31 but an annual balance sheet for 2016-12-31 was public (a revenue concept outside the shared map); net_income: BO"
       ]
      }
     ],
@@ -307,7 +308,348 @@
   }
  },
  "cohort_B": {
-  "status": "NOT RUN"
+  "role": "FROZEN HISTORICAL EVALUATION: selected by this protocol, never used to adjust the strategy being evaluated",
+  "reliability": {
+   "strata": 77,
+   "selected": 63,
+   "empty_strata": [],
+   "ineligible_strata": [
+    "FB64-B-2018-12-31-XLF",
+    "FB64-B-2018-12-31-XLRE",
+    "FB64-B-2019-06-28-XLF",
+    "FB64-B-2019-06-28-XLRE",
+    "FB64-B-2019-12-31-XLF",
+    "FB64-B-2019-12-31-XLRE",
+    "FB64-B-2020-06-30-XLF",
+    "FB64-B-2020-06-30-XLRE",
+    "FB64-B-2020-12-31-XLF",
+    "FB64-B-2020-12-31-XLRE",
+    "FB64-B-2021-06-30-XLF",
+    "FB64-B-2021-06-30-XLRE",
+    "FB64-B-2021-12-31-XLF",
+    "FB64-B-2021-12-31-XLRE"
+   ],
+   "completed": 63,
+   "blocked": [],
+   "invalid_source_data": [
+    "FB64-B-2020-06-30-XLB",
+    "FB64-B-2021-06-30-XLY"
+   ],
+   "look_ahead_violations": [],
+   "audits": {
+    "bot3_process": {
+     "GOOD": 63
+    },
+    "bot2_verdict": {
+     "PASS": 63
+    },
+    "bot3_failed_checks": [],
+    "bot2_failed_checks": [],
+    "agree": 63
+   },
+   "accounting_failures": [],
+   "decisions": {
+    "NO TRADE": 60,
+    "INSUFFICIENT EVIDENCE": 3
+   },
+   "engine_decisions": {
+    "NO TRADE": 58,
+    "REJECTED": 2,
+    "INSUFFICIENT EVIDENCE": 3
+   },
+   "decisions_cio_630": {
+    "NO TRADE": 58,
+    "REJECTED": 2,
+    "INSUFFICIENT EVIDENCE": 3
+   },
+   "risk_vetoes": [
+    {
+     "case": "FB64-B-2018-12-31-XLP",
+     "decision": "REJECT",
+     "failed": [
+      "Position size within limits"
+     ]
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLE",
+     "decision": "REJECT",
+     "failed": [
+      "Position size within limits"
+     ]
+    },
+    {
+     "case": "FB64-B-2019-12-31-XLE",
+     "decision": "REJECT",
+     "failed": [
+      "Position size within limits"
+     ]
+    },
+    {
+     "case": "FB64-B-2020-06-30-XLB",
+     "decision": "REJECT",
+     "failed": [
+      "Market data valid",
+      "No unresolved data issues"
+     ]
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLI",
+     "decision": "REJECT",
+     "failed": [
+      "Position size within limits"
+     ]
+    },
+    {
+     "case": "FB64-B-2021-06-30-XLY",
+     "decision": "REJECT",
+     "failed": [
+      "Market data valid",
+      "No unresolved data issues"
+     ]
+    }
+   ],
+   "rule_violations": [],
+   "provenance_failures": [],
+   "seal_order_not_proven": [],
+   "corporate_action_or_execution_errors": [],
+   "share_count_flags": [
+    {
+     "case": "FB64-B-2018-12-31-XLB",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of EL cannot be identified"
+    },
+    {
+     "case": "FB64-B-2018-12-31-XLC",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of TDS cannot be identified"
+    },
+    {
+     "case": "FB64-B-2018-12-31-XLK",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of GDDY cannot be identified"
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLC",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of NWSA cannot be identified"
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLK",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of RNG cannot be identified"
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLP",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of SAM cannot be identified"
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLC",
+     "status": "PARTIAL",
+     "why": "2 listed and 0 unlisted classes; market cap of the listed classes priced on the decision day (some listed classes have no price here: PARTIAL)"
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLP",
+     "status": "UNRESOLVED",
+     "why": "2 classes and no trading symbol per class on this cover page: the class of HSY cannot be identified"
+    },
+    {
+     "case": "FB64-B-2021-06-30-XLP",
+     "status": "UNRESOLVED",
+     "why": "share counts dated 2021-02-28: more than 120 days old"
+    },
+    {
+     "case": "FB64-B-2021-12-31-XLC",
+     "status": "PARTIAL",
+     "why": "2 listed and 0 unlisted classes; market cap of the listed classes priced on the decision day (some listed classes have no price here: PARTIAL)"
+    }
+   ],
+   "missing_data": [
+    "FB64-B-2020-06-30-XLE",
+    "FB64-B-2020-06-30-XLI",
+    "FB64-B-2021-06-30-XLY"
+   ],
+   "repeatable": {
+    "pass": 63,
+    "of": 63,
+    "check": "BOT 3's A6: a fresh guarded process reproduces the decision, stances, risk review, challenges and order"
+   },
+   "valid_observations": 63
+  },
+  "candidate_orders": {
+   "n": 63,
+   "decision_days": 7,
+   "mean_excess_vs_spy": 0.03153027337044024,
+   "median_excess_vs_spy": -0.06802294771140283,
+   "beat_spy": 25,
+   "beat_spy_by_more_than_10_points": 16,
+   "trailed_spy_by_more_than_10_points": 31,
+   "mean_95ci_resampling_decision_days": [
+    -0.05504588969148135,
+    0.11783741651082781
+   ],
+   "per_decision_day": {
+    "2018-12-31": {
+     "n": 9,
+     "mean_excess": -0.07703502494421659
+    },
+    "2019-06-28": {
+     "n": 9,
+     "mean_excess": 0.18650178998633465
+    },
+    "2019-12-31": {
+     "n": 9,
+     "mean_excess": -0.049909729010357146
+    },
+    "2020-06-30": {
+     "n": 9,
+     "mean_excess": 0.14520553334104358
+    },
+    "2020-12-31": {
+     "n": 9,
+     "mean_excess": 0.007179298064628174
+    },
+    "2021-06-30": {
+     "n": 9,
+     "mean_excess": -0.13831862663613279
+    },
+    "2021-12-31": {
+     "n": 9,
+     "mean_excess": 0.14708867279178184
+    }
+   },
+   "note": "candidate orders under the frozen execution rule; descriptive, seed 6402; overlapping windows are never summed"
+  },
+  "decision_quality": {
+   "by_quality": {
+    "good process, negative outcome": 16,
+    "good process, positive outcome": 47
+   },
+   "costly_no_trades": [
+    {
+     "case": "FB64-B-2018-12-31-XLB",
+     "symbol": "EL",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.2717412891967945
+    },
+    {
+     "case": "FB64-B-2018-12-31-XLU",
+     "symbol": "OKE",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.16132830373820228
+    },
+    {
+     "case": "FB64-B-2018-12-31-XLY",
+     "symbol": "CZR",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.35126943894616014
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLB",
+     "symbol": "NEM",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.5629503936780762
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLK",
+     "symbol": "RNG",
+     "decision": "NO TRADE",
+     "candidate_excess": 1.427876992300536
+    },
+    {
+     "case": "FB64-B-2019-06-28-XLV",
+     "symbol": "BMY",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.2652621022077182
+    },
+    {
+     "case": "FB64-B-2020-06-30-XLB",
+     "symbol": "HWM",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.7615401659859276
+    },
+    {
+     "case": "FB64-B-2020-06-30-XLK",
+     "symbol": "AYI",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.5380559255191648
+    },
+    {
+     "case": "FB64-B-2020-06-30-XLY",
+     "symbol": "AN",
+     "decision": "NO TRADE",
+     "candidate_excess": 1.1245642437831938
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLB",
+     "symbol": "NUE",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.8560811158269739
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLK",
+     "symbol": "FFIV",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.10942222413734592
+    },
+    {
+     "case": "FB64-B-2021-06-30-XLB",
+     "symbol": "LIN",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.11407575204316922
+    },
+    {
+     "case": "FB64-B-2021-12-31-XLB",
+     "symbol": "MOS",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.30808297031795684
+    },
+    {
+     "case": "FB64-B-2021-12-31-XLE",
+     "symbol": "MUR",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.8513951620092852
+    },
+    {
+     "case": "FB64-B-2021-12-31-XLP",
+     "symbol": "MO",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.2260676350939761
+    },
+    {
+     "case": "FB64-B-2021-12-31-XLU",
+     "symbol": "SO",
+     "decision": "NO TRADE",
+     "candidate_excess": 0.2652058165278315
+    }
+   ],
+   "rule": "a NO TRADE is costly when the candidate order beat SPY by more than 10 points (FB63.1); process = BOT 3's audit",
+   "approved_trades": []
+  },
+  "earnings_dates": {
+   "checked": 63,
+   "with_estimate_and_report": 63,
+   "no_estimate": 0,
+   "errors": 0,
+   "no_report_within_200_days": 0,
+   "median_abs_error_days": 1.0,
+   "within_7_days": 52,
+   "within_14_days": 57,
+   "worst": 160,
+   "early": 13,
+   "late": 26,
+   "by_method": {
+    "same quarter last year (+364 days)": {
+     "n": 62,
+     "median_abs_error_days": 1.0
+    },
+    "filing rhythm (median gap of the last six)": {
+     "n": 1,
+     "median_abs_error_days": 28.0
+    }
+   },
+   "note": "error = first 10-Q/10-K/8-K item 2.02 accepted after the decision minus the estimated date (EDGAR), positive = later than estimated"
+  }
  },
  "cohort_C": {
   "status": "RESERVED: not selected, decided or revealed",
@@ -319,23 +661,26 @@
  "H-FB64-1": {
   "hypothesis": "H-FB64-1",
   "cohort": "B",
-  "valid_cases": 0,
-  "supportive": 0,
-  "others": 0,
+  "valid_cases": 63,
+  "supportive": 4,
+  "others": 59,
   "test": "two-sided permutation test of the difference in means, 10000 permutations, numpy default_rng(6400); bootstrap 95% percentile intervals per group, 10000 resamples, default_rng(6401); alpha 0.05; fewer than 5 cases in a group = INCONCLUSIVE",
   "evidence_kind": "about the research view (candidate orders nobody placed), not a return anyone earned",
-  "verdict": "NOT RUN (no valid cohort B case yet)"
+  "mean_supportive": -0.12640044644830412,
+  "mean_others": 0.042237440815778855,
+  "verdict": "INCONCLUSIVE",
+  "why": "groups of 4 and 59; the pre-registered minimum is 5"
  },
  "independent_audit": {
   "auditor": "claude-2 (BOT 2), read only",
-  "ran_at": "2026-12-06T13:40:24+00:00",
+  "ran_at": "2026-12-06T14:04:45+00:00",
   "summary": {
-   "cases": 16,
-   "pass": 15,
+   "cases": 79,
+   "pass": 78,
    "pass_with_warnings": 0,
    "fail": 1,
    "checks": {
-    "PASS": 91,
+    "PASS": 469,
     "FAIL": 1,
     "WARN": 0,
     "NOT APPLICABLE": 4
@@ -344,7 +689,7 @@
     {
      "case": "FB64-A-2017-03-31-XLV",
      "failed": [
-      "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+      "S3 SEC values: STALE: BOT 3's latest fiscal year is 2014-12-31 but an annual balance sheet for 2016-12-31 was public (a revenue concept outside the shared map); net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2"
      ]
     }
    ]
@@ -362,9 +707,18 @@
      "NO TRADE": 15,
      "ERROR": 1
     }
+   },
+   "B": {
+    "selected": 63,
+    "completed": 63,
+    "valid": 63,
+    "decisions": {
+     "NO TRADE": 60,
+     "INSUFFICIENT EVIDENCE": 3
+    }
    }
   },
-  "H-FB64-1": "NOT RUN (no valid cohort B case yet)",
+  "H-FB64-1": "INCONCLUSIVE",
   "strategy_performance": "no approved buy in any case: there is no strategy return to report (pre-registered expectation: the quant record validates no edge at these dates)",
   "independent_audit": 1
  }

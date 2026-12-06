@@ -143,6 +143,11 @@ def select_cohort(cohort: str) -> dict:
             p = CO.CASES / PR.case_id(cohort, d, s) / "snapshot" / "identity.json"
             if p.exists():
                 picked.add(json.loads(p.read_text())["symbol_at_decision"])
+        for s in PR.SECTORS:                 # amendment 3: ineligible strata are recorded even when nothing else is left to select that day
+            why = ineligible_why(d, s)
+            cid = PR.case_id(cohort, d, s)
+            if why and not (CO.CASES / cid / "INELIGIBLE.json").exists():
+                CO.write_json(CO.CASES / cid / "INELIGIBLE.json", {"case": cid, "sector": PR.SECTORS[s], "why": why, "made": CO.now()})
         if not todo:
             continue
         q630, q631 = CL.quant_630_at(L, d), CL.quant_631_at(d)

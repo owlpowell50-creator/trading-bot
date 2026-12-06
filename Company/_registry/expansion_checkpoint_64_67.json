@@ -1,6 +1,6 @@
 {
  "project": "Financial Brain 64.0-67.0 PROJECT VALIDATION",
- "updated": "2026-12-06T13:44:05+00:00",
+ "updated": "2026-12-06T14:06:32+00:00",
  "written_by": "claude-2 (BOT 2)",
  "roles": {
   "BOT 1": "claude-1: data integrity, company identity, source financials, factor systems",
@@ -34,15 +34,15 @@
   },
   "FB64": {
    "protocol": "FB64-PROTOCOL-1",
-   "H-FB64-1": "NOT RUN (no valid cohort B case yet)",
+   "H-FB64-1": "INCONCLUSIVE",
    "strategy_performance": "no approved buy in any case: there is no strategy return to report (pre-registered expectation: the quant record validates no edge at these dates)",
    "independent_audit": {
-    "cases": 16,
-    "pass": 15,
+    "cases": 79,
+    "pass": 78,
     "pass_with_warnings": 0,
     "fail": 1,
     "checks": {
-     "PASS": 91,
+     "PASS": 469,
      "FAIL": 1,
      "WARN": 0,
      "NOT APPLICABLE": 4
@@ -51,13 +51,13 @@
      {
       "case": "FB64-A-2017-03-31-XLV",
       "failed": [
-       "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+       "S3 SEC values: STALE: BOT 3's latest fiscal year is 2014-12-31 but an annual balance sheet for 2016-12-31 was public (a revenue concept outside the shared map); net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2"
       ]
      }
     ]
    },
    "cohort_A": {
-    "strata": 21,
+    "strata": 22,
     "selected": 16,
     "completed": 15,
     "valid_observations": 15,
@@ -69,7 +69,19 @@
     "look_ahead_violations": 0,
     "accounting_failures": 0
    },
-   "cohort_B": "NOT RUN",
+   "cohort_B": {
+    "strata": 77,
+    "selected": 63,
+    "completed": 63,
+    "valid_observations": 63,
+    "decisions": {
+     "NO TRADE": 60,
+     "INSUFFICIENT EVIDENCE": 3
+    },
+    "blocked": 0,
+    "look_ahead_violations": 0,
+    "accounting_failures": 0
+   },
    "cohort_C": "RESERVED, not selected"
   },
   "FB65": {
@@ -80,14 +92,14 @@
     "REPORT_DATE_MISS"
    ],
    "challengers": {
-    "CH-1": "WAITING for cohort B",
+    "CH-1": "INCONCLUSIVE on cohort B (groups too small for the pre-registered test): not promoted; a f",
     "CH-2": "ENGINEERING CORRECTION, NOT A STRATEGY CHANGE: for BOT 3 to merge; FB64 keeps cio-631 as f",
-    "CH-4": "DEFERRED: no measurable decision effect now; recorded for BOT 3",
-    "CH-3": "DEFERRED to prospective testing: no historical test of it would be honest"
+    "CH-3": "DEFERRED to prospective testing: no historical test of it would be honest",
+    "CH-4": "DEFERRED: no measurable decision effect now; recorded for BOT 3"
    },
    "process_score": {
     "A": 0.0,
-    "B": null
+    "B": 1.0
    }
   },
   "FB66": {
@@ -145,23 +157,24 @@
   "Company/00 - Financial Brain Validation Command Center.md"
  ],
  "reproducibility": {
-  "code_commit_when_written": "0c20147eba3be638238433ab473bed86c07c2544",
+  "code_commit_when_written": "dfc596e22576ac68b76c983a4b13f19962718ed8",
   "code_sha256": {
    "tools/fb64/__init__.py": "e7fdc28cfb8bcc7d898bb40a6a9faa1e1c6cb030200bcd4bc646c2631f192ff3",
-   "tools/fb64/__main__.py": "b76dfc06b04f48aee0dec1e772612987255b8b41f296193133293f1f3a0e58c8",
+   "tools/fb64/__main__.py": "2638c21c20d6ce2137b52be78ef71d6ce3f2686c3837fe0782fdac7e70d140bf",
    "tools/fb64/improve.py": "df83251205385b1cb220f1339cc0ad962d677c76854a1ec90b324a15925f875c",
-   "tools/fb64/note.py": "6d43234556395745a4a1611270883049c6d3e43721f09a52e0d7ccafe823f434",
+   "tools/fb64/note.py": "c1b89c601022acaec64f9281cba78b25fd5096081d1678192a7d1b0a0b6219d2",
    "tools/fb64/pipeline.py": "28235d8cebd88510a6221f595178bf24586324511a8a6edc962863666aa9ded8",
    "tools/fb64/protocol.py": "f3a91c3f44c0bd9e740673ada21d2b507e74f816409acae448a7a82a4aa7866d",
+   "tools/fb64/reaudit.py": "105bd6953276cf4c15756a608dbaab4fdd5a82fa5471994b520069298a5137a1",
    "tools/fb64/report.py": "2d7d861c406754d2476d7a84fc7dca293ba85a8965a3e0ec271ed17c5f5749bd",
-   "tools/fb64/select.py": "eacbddc1fda3553cd77a8c166475d6076bc8f0e0f81ff40c07e8983e36bffedf",
+   "tools/fb64/select.py": "45807f2a80a5f3b903cc1949388c4c3f60894a631960f711e4ee3d78ef093aae",
    "tools/fb64/status631.py": "53e485125bfebc4c70e836b9fecf0dfc04432c3bcbf6289e86b3ab9b02686beb",
    "tools/fb66/__init__.py": "df00d3e598149857c1530b1ce682982431c2c3724d451db988f71b1073a62e57",
    "tools/fb66/__main__.py": "aafd68e14a477037baa16e6fdf901c43e1b3b58831f752051494e1ad683ce629",
    "tools/fb66/audit631.py": "a8030606a5580ca7c99f19b0393588d05bf01861b36adda5c8de5f83e4cc5aa4",
    "tools/fb66/contracts.py": "8dae8a01e5ac4fa2f6585789d52f1fb8ccad9b0eee47c2368e4525dcc0fdbba1",
    "tools/fb66/crossbot.py": "ed9ec411123b83390ca29f5892d600aef0141b26e6c4d1ffd394915dc8794004",
-   "tools/fb66/dashboard.py": "1e9ea3cf1390e4c3181d90ddb0120e1819ab4515379b90e1752261011215b38b",
+   "tools/fb66/dashboard.py": "6c451f886e045c6e3c1c7eed750eb4a9b91b1beb2549d78b890d9e18a1bbe72b",
    "tools/fb66/research.py": "6fa1c8e2386d39efd3e01202e445b0ca9a9661099362e8e3dfafc00147f8c9a6",
    "tools/fb67/__init__.py": "510437a4d419a28e10a2521f97253ee07fad75d410839adca4aaa60000b21169",
    "tools/fb67/__main__.py": "3702d713e1294ad63a3281304c7b87c926c7a1ec1bf9defc5b6ad888a5f27efd",
