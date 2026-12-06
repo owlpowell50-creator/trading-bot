@@ -1,0 +1,115 @@
+{
+ "version": "fb68-scorecard-1",
+ "dimensions": [
+  {
+   "dimension": "factual accuracy (independent reference)",
+   "before": "not measured",
+   "after": "10/10 numeric answers match a separately written reference calculator (first run 7/10: reference mismatches, documented)"
+  },
+  {
+   "dimension": "financial calculation accuracy (two codebases)",
+   "before": "not measured",
+   "after": "108/110 BOT 3 tables reproduced by FB68's engine; 2 differences, 0 unexplained"
+  },
+  {
+   "dimension": "source traceability",
+   "before": "no company research notes",
+   "after": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)"
+  },
+  {
+   "dimension": "point-in-time integrity",
+   "before": "FB64: 0 look-ahead violations (both auditors)",
+   "after": "0 notes cite a filing after their as-of date (contradiction check K5); FB64 frozen records unchanged: True (2009 files)"
+  },
+  {
+   "dimension": "research completeness",
+   "before": "no sector metrics for banks, insurers, REITs; no runway analysis",
+   "after": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 298, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}"
+  },
+  {
+   "dimension": "sector-specific appropriateness",
+   "before": "one template for every company; leverage challenge HIGH on 7 of 9 utility cases",
+   "after": "router with 17 profiles; 0 notes show industrial metrics for a bank or insurer (K6); the CIO's utility leverage threshold recorded as 7 open method contradictions"
+  },
+  {
+   "dimension": "retrieval relevance (held-out questions)",
+   "before": "hit@5 0.09, MRR 0.07 (search over the pre-FB68 notes)",
+   "after": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.71)"
+  },
+  {
+   "dimension": "knowledge freshness",
+   "before": "no dated company research",
+   "after": "43 company notes on fiscal 2025 or later; 98 dated to an FB63.1/FB64 decision day (kept point in time on purpose)"
+  },
+  {
+   "dimension": "contradiction detection",
+   "before": "none",
+   "after": "24 found ({'LOW': 7, 'HIGH': 3, 'MEDIUM': 14}); 10 resolved by evidence; 14 open with owners"
+  },
+  {
+   "dimension": "financial question answering",
+   "before": "no demonstration",
+   "after": "10/10 demonstrations pass their independent checks"
+  },
+  {
+   "dimension": "reproducibility",
+   "before": "n/a",
+   "after": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 141d69feae6f7c72 (203 notes); identical: True"
+  },
+  {
+   "dimension": "decision support (structured verdicts)",
+   "before": "one word for every case: no buy",
+   "after": "79 FB64 no-buys split into {'DATA INTEGRITY FAILURE': 6, 'INSUFFICIENT EVIDENCE': 0, 'UNATTRACTIVE OPPORTUNITY': 32, 'POTENTIALLY ATTRACTIVE OPPORTUNITY': 14, 'STRATEGY NOT VALIDATED': 27}; all labels kept per case; corrected replays 3, decisions changed 0"
+  },
+  {
+   "dimension": "lessons from failures",
+   "before": "lessons scattered in reports",
+   "after": "12 lessons with evidence levels {'TESTED IN CODE': 4, 'MEASURED': 6, 'VALIDATED ON UNTOUCHED': 2}"
+  },
+  {
+   "dimension": "uncertainty handling",
+   "before": "margins computed on zero revenue (engine crash)",
+   "after": "37 meaningless ratios suppressed with the reason; 34 measures named as not in XBRL rather than estimated"
+  },
+  {
+   "dimension": "data defects found",
+   "before": "3 known from FB64 (HCA, Insmed, share classes)",
+   "after": "44 findings across 155 snapshots: {'PRIORITY_PICKS_SMALLER': 21, 'SHARE_CLASSES': 14, 'NO_MEANINGFUL_REVENUE': 1, 'STALE_REVENUE': 2, 'MISSING_REVENUE_CONCEPT': 2, 'NO_REVENUE_REPORTED': 1, 'ZERO_REVENUE_PICKED': 3}"
+  },
+  {
+   "dimension": "investment performance",
+   "before": "0 approved buys in FB64",
+   "after": "unchanged and not claimed: FB68 improves research, not returns; no strategy was changed or promoted"
+  }
+ ],
+ "note_stats": {
+  "metric_rows": 2898,
+  "rows_with_accession": 2898,
+  "status_counts": {
+   "SUPPRESSED": 37,
+   "UNAVAILABLE": 298,
+   "NOT IN XBRL": 34,
+   "NOT APPLICABLE": 0
+  },
+  "current_fy2025_or_later": 43,
+  "historical_as_of_case": 98
+ },
+ "summary": {
+  "factual accuracy (independent reference)": "10/10 numeric answers match a separately written reference calculator (first run 7/10: reference mismatches, documented)",
+  "financial calculation accuracy (two codebases)": "108/110 BOT 3 tables reproduced by FB68's engine; 2 differences, 0 unexplained",
+  "source traceability": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
+  "point-in-time integrity": "0 notes cite a filing after their as-of date (contradiction check K5); FB64 frozen records unchanged: True (2009 files)",
+  "research completeness": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 298, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}",
+  "sector-specific appropriateness": "router with 17 profiles; 0 notes show industrial metrics for a bank or insurer (K6); the CIO's utility leverage threshold recorded as 7 open method contradictions",
+  "retrieval relevance (held-out questions)": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.71)",
+  "knowledge freshness": "43 company notes on fiscal 2025 or later; 98 dated to an FB63.1/FB64 decision day (kept point in time on purpose)",
+  "contradiction detection": "24 found ({'LOW': 7, 'HIGH': 3, 'MEDIUM': 14}); 10 resolved by evidence; 14 open with owners",
+  "financial question answering": "10/10 demonstrations pass their independent checks",
+  "reproducibility": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 141d69feae6f7c72 (203 notes); identical: True",
+  "decision support (structured verdicts)": "79 FB64 no-buys split into {'DATA INTEGRITY FAILURE': 6, 'INSUFFICIENT EVIDENCE': 0, 'UNATTRACTIVE OPPORTUNITY': 32, 'POTENTIALLY ATTRACTIVE OPPORTUNITY': 14, 'STRATEGY NOT VALIDATED': 27}; all labels kept per case; corr",
+  "lessons from failures": "12 lessons with evidence levels {'TESTED IN CODE': 4, 'MEASURED': 6, 'VALIDATED ON UNTOUCHED': 2}",
+  "uncertainty handling": "37 meaningless ratios suppressed with the reason; 34 measures named as not in XBRL rather than estimated",
+  "data defects found": "44 findings across 155 snapshots: {'PRIORITY_PICKS_SMALLER': 21, 'SHARE_CLASSES': 14, 'NO_MEANINGFUL_REVENUE': 1, 'STALE_REVENUE': 2, 'MISSING_REVENUE_CONCEPT': 2, 'NO_REVENUE_REPORTED': 1, 'ZERO_REVENUE_PICKED': 3}",
+  "investment performance": "unchanged and not claimed: FB68 improves research, not returns; no strategy was changed or promoted"
+ }
+}

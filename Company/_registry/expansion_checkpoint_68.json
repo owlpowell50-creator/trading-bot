@@ -1,0 +1,506 @@
+{
+ "project": "Financial Brain 68.0 PROJECT ATLAS",
+ "written_by": "claude-2 (BOT 2)",
+ "updated": "2026-12-06T15:23:53+00:00",
+ "baseline": {
+  "recorded_at": "2026-12-06T14:22:59+00:00",
+  "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
+  "vault": {
+   "measured_at": "2026-12-06T14:21Z",
+   "notes": 623,
+   "notes_by_top_folder": {
+    "Bot": 561,
+    "Company": 14,
+    "Categories": 13,
+    "copilot": 11,
+    ".claude": 11,
+    "Templates": 8,
+    "(root)": 2,
+    "Notes": 2,
+    "Daily": 1
+   },
+   "substantive_notes": 359,
+   "wikilinks": 3220,
+   "broken_links": 170,
+   "broken_targets": 56,
+   "orphan_count": 29,
+   "domain_tags": {},
+   "sector_tags": {},
+   "colour_groups": 136,
+   "colour_groups_matching_a_note": 12,
+   "notes_coloured": 287,
+   "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+  },
+  "repo": {
+   "notes": 630,
+   "notes_by_top_folder": {
+    "Company": 264,
+    "Evolution": 132,
+    "Hypotheses": 46,
+    "Wiki": 43,
+    "vault-kit": 34,
+    "(root)": 26,
+    "Journal": 22,
+    "vendor": 12,
+    "Day Trades": 11,
+    ".claude": 11,
+    "Brain": 10,
+    "Research Desk": 9,
+    "state": 6,
+    "review": 2,
+    "data": 2
+   },
+   "substantive_notes": 367,
+   "wikilinks": 3231,
+   "broken_links": 197,
+   "broken_targets": 55,
+   "orphan_count": 40,
+   "domain_tags": {},
+   "sector_tags": {}
+  },
+  "tests": {
+   "ran": 636,
+   "ok": true,
+   "skipped": 0
+  },
+  "fb64_recount": {
+   "A": {
+    "strata": 22,
+    "selected": 16,
+    "completed": 15,
+    "blocked": [
+     "FB64-A-2017-09-29-XLV"
+    ],
+    "decisions": {
+     "NO TRADE": 15,
+     "ERROR": 1
+    },
+    "approved_trades": 0,
+    "bot3_audit": {
+     "BAD": 16
+    },
+    "bot2_audit": {
+     "PASS": 15,
+     "FAIL": 1
+    }
+   },
+   "B": {
+    "strata": 77,
+    "selected": 63,
+    "completed": 63,
+    "blocked": [],
+    "decisions": {
+     "NO TRADE": 60,
+     "INSUFFICIENT EVIDENCE": 3
+    },
+    "approved_trades": 0,
+    "bot3_audit": {
+     "GOOD": 63
+    },
+    "bot2_audit": {
+     "PASS": 63
+    }
+   },
+   "C": {
+    "strata": 0,
+    "selected": 0,
+    "completed": 0,
+    "blocked": [],
+    "decisions": {},
+    "approved_trades": 0,
+    "bot3_audit": {},
+    "bot2_audit": {}
+   }
+  },
+  "fb64_reconciliation": [
+   "selected 79 = A 16 + B 63; completed 78; blocked 1 (FB64-A-2017-09-29-XLV)",
+   "BOT 2's audit covers every case with a decision record, the blocked one included: 78 PASS of 79. The blocked Insmed case is a PASS there because each check it could run passed and the rest were NOT APPLICABLE (S3 SEC values, S4 risk, S5 execution, S6 accounting): an audit PASS on a blocked case means 'nothing checkable failed', not 'the case succeeded'",
+   "HCA (FB64-A-2017-03-31-XLV) fails both auditors for different reasons: BOT 2 ['S3 SEC values'] (stale fundamentals), BOT 3 ['A4 seal order'] (seal order, like every cohort A case)",
+   "BOT 3's audit: cohort B {'GOOD': 63}; cohort A {'BAD': 16} (A4 seal order: decisions and outcomes shared a commit in the pilot); so 'cases passing independent audit' is 63 of 63 in B for both auditors, and in A 0 of 16 for BOT 3 and 15 of 16 for BOT 2",
+   "a green GitHub check means the code's tests passed, not that every research case passed its audit"
+  ],
+  "fb64_frozen_manifest": {
+   "file": "state/fb68/fb64_frozen_manifest.json",
+   "files": 2009,
+   "combined_sha256": "a385a316bd128ff8bb39a32098beb19499305932178b628e1497bf5414bcac83"
+  },
+  "reported_vs_found": {
+   "79 selected, 78 completed, 1 blocked": "CONFIRMED",
+   "16 cohort A, 63 cohort B": "CONFIRMED",
+   "18 cohort C untouched": "CONFIRMED: no FB64-C case directory exists; 18 is the number of eligible C strata planned (2 dates x 9 sectors)",
+   "zero investments approved": "CONFIRMED (0 trades in every simulation record)",
+   "75 NO TRADE, 3 INSUFFICIENT EVIDENCE, 1 ERROR": "CONFIRMED (A 15 + B 60; B 3; A 1)",
+   "636 tests passing": "CONFIRMED: 636 ran, ok True",
+   "136 graph colour groups": "CONFIRMED: 136 in .obsidian/graph.json; but only 12 of them match any note, and no note carries a domain/ or sector/ tag",
+   "no accounting reconciliation failures": "CONFIRMED for the 78 completed candidate orders (BOT 2 S6, BOT 3 A8)",
+   "vault holds tens of thousands of notes": "NOT SO: 623 Markdown notes in the vault (561 of them the repo mirror under Bot/); the vault was stripped down in early December 2026"
+  }
+ },
+ "head": {
+  "branch": "claude-2/fb68",
+  "commit": "e0d09e8d3f7ed5db7965ccd2cad9cf78fe369ce5"
+ },
+ "existing_operational_tools": [
+  "tools/fb64 (challenge, report, improve)",
+  "tools/fb66 (contracts, dossier, crossbot, dashboard)",
+  "tools/fb67 (shadow readiness gate)",
+  "tools/fb631 (BOT 3: decision engine, audit)",
+  "tools/fb46 (risk officer, CIO)",
+  "bot/ (paper bots, kill switch)"
+ ],
+ "new_capabilities": {
+  "tools/fb68/rejections.py": "gate-by-gate reading of every FB64 no-buy (OPERATIONAL)",
+  "tools/fb68/verdicts.py": "five research verdicts per case, corrected research replays kept apart (OPERATIONAL; research layer only, not wired into the engine)",
+  "tools/fb68/coverage.py": "data-defect registry over every SEC snapshot (OPERATIONAL)",
+  "tools/fb68/metrics.py": "sector-aware, point-in-time metrics with provenance (OPERATIONAL)",
+  "tools/fb68/router.py": "question and SIC routing to methods and metric families (OPERATIONAL)",
+  "tools/fb68/retrieve.py": "router-decomposed, entity-resolved retrieval with cutoff warnings (OPERATIONAL, frozen for the benchmark)",
+  "tools/fb68/contradictions.py": "contradiction detector K1-K7 with owners (OPERATIONAL)",
+  "tools/fb68/benchmark.py": "frozen held-out retrieval benchmark + independent numeric reference (OPERATIONAL)",
+  "tools/fb68/lessons.py": "lesson network with evidence levels (OPERATIONAL)",
+  "tools/fb68/licensing.py": "licensing scan of committed raw data (OPERATIONAL; decision ESCALATED)",
+  "tools/fb68/demos.py": "10 research demonstrations with independent checks (OPERATIONAL)",
+  "tools/fb68/scorecard.py, dashboard.py": "quality scorecard, command center, this checkpoint (OPERATIONAL)"
+ },
+ "research_repairs": [
+  "zero revenue tag skipped when another concept holds a value",
+  "patient-service and lease-income revenue concepts",
+  "pre-revenue routing to runway, burn, dilution",
+  "CECL-era held-to-maturity concepts (JPM, BAC, WFC, PNC)",
+  "total debt from three readings",
+  "ratios on negative equity or operating losses suppressed",
+  "REIT payout vs FFO",
+  "EBIT fallback for companies without operating income",
+  "share counts from the latest 10-K cover page",
+  "demonstrations retrieve from research notes only (byte-identical regeneration)"
+ ],
+ "knowledge_expansion": {
+  "research_notes": 203,
+  "by_folder": {
+   "Sectors": 11,
+   "Companies": 141,
+   "Investigations": 6,
+   "Lessons": 12,
+   "Demonstrations": 10,
+   "Methods": 23
+  },
+  "added_since_baseline": 207,
+  "wiki_lessons_added": [
+   "Wiki/A landlord's revenue moved to a lease-income tag in 2019.md",
+   "Wiki/A zero in a revenue tag can hide the real revenue under another concept.md",
+   "Wiki/Per-class share counts are missing from SEC companyfacts.md"
+  ],
+  "notes_now": 837,
+  "substantive_now": 573
+ },
+ "domain_coverage": {
+  "domain/accounting": 6,
+  "domain/banking-insurance": 2,
+  "domain/commodities": 1,
+  "domain/corporate-finance": 3,
+  "domain/credit": 2,
+  "domain/derivatives": 1,
+  "domain/equities": 2,
+  "domain/financial-history": 1,
+  "domain/fixed-income": 1,
+  "domain/fx": 1,
+  "domain/industry": 1,
+  "domain/macro": 1,
+  "domain/methods": 11,
+  "domain/portfolio": 1,
+  "domain/private-markets": 1,
+  "domain/quantitative": 1,
+  "domain/real-estate": 1,
+  "domain/risk": 1,
+  "domain/trading": 3,
+  "domain/valuation": 2
+ },
+ "sector_coverage": {
+  "sector/communication-services": 8,
+  "sector/consumer-discretionary": 13,
+  "sector/consumer-staples": 19,
+  "sector/energy": 16,
+  "sector/financials": 15,
+  "sector/health-care": 17,
+  "sector/industrials": 28,
+  "sector/information-technology": 19,
+  "sector/materials": 9,
+  "sector/real-estate": 7,
+  "sector/utilities": 14
+ },
+ "retrieval_benchmark": {
+  "before_baseline_old_notes": {
+   "all": {
+    "questions": 24,
+    "hit_at_5": 0.08333333333333333,
+    "recall_at_5": 0.0625,
+    "mrr": 0.0625
+   },
+   "held_out": {
+    "questions": 22,
+    "hit_at_5": 0.09090909090909091,
+    "recall_at_5": 0.06818181818181818,
+    "mrr": 0.06818181818181818
+   }
+  },
+  "baseline_new_notes": {
+   "all": {
+    "questions": 24,
+    "hit_at_5": 0.875,
+    "recall_at_5": 0.7916666666666666,
+    "mrr": 0.7029431216931217
+   },
+   "held_out": {
+    "questions": 22,
+    "hit_at_5": 0.8636363636363636,
+    "recall_at_5": 0.7727272727272727,
+    "mrr": 0.7123015873015873
+   }
+  },
+  "atlas": {
+   "all": {
+    "questions": 24,
+    "hit_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.9722222222222222
+   },
+   "held_out": {
+    "questions": 22,
+    "hit_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.9696969696969696
+   }
+  }
+ },
+ "numeric_checks": {
+  "checks": 10,
+  "pass": 10
+ },
+ "contradictions": {
+  "found": 24,
+  "resolved": 10,
+  "unresolved": 14,
+  "by_severity": {
+   "LOW": 7,
+   "HIGH": 3,
+   "MEDIUM": 14
+  },
+  "by_owner_unresolved": {
+   "BOT 3 (SIC map) / owner decision on a GICS-based source": 6,
+   "BOT 3": 7,
+   "BOT 3 (tools/fb631/events.py)": 1
+  }
+ },
+ "verdicts": {
+  "primary": {
+   "DATA INTEGRITY FAILURE": 6,
+   "INSUFFICIENT EVIDENCE": 0,
+   "UNATTRACTIVE OPPORTUNITY": 32,
+   "POTENTIALLY ATTRACTIVE OPPORTUNITY": 14,
+   "STRATEGY NOT VALIDATED": 27
+  },
+  "all_labels": {
+   "DATA INTEGRITY FAILURE": 6,
+   "INSUFFICIENT EVIDENCE": 0,
+   "UNATTRACTIVE OPPORTUNITY": 35,
+   "POTENTIALLY ATTRACTIVE OPPORTUNITY": 14,
+   "STRATEGY NOT VALIDATED": 78
+  },
+  "corrected_replays": {
+   "cases": [
+    "FB64-A-2017-03-31-XLV",
+    "FB64-A-2017-09-29-XLV",
+    "FB64-B-2020-06-30-XLI"
+   ],
+   "decisions_changed": 0
+  },
+  "potentially_attractive": {
+   "cases": 14,
+   "with_two_supportive_lines": 4,
+   "two_line_cases": [
+    "FB64-A-2017-03-31-XLY CAKE",
+    "FB64-B-2019-06-28-XLI CMI",
+    "FB64-B-2020-12-31-XLV ABBV",
+    "FB64-B-2021-06-30-XLK EPAM"
+   ]
+  }
+ },
+ "source_provenance": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
+ "independent_tests": {
+  "recorded_at": "2026-12-06T15:27Z",
+  "summary": "657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings",
+  "before": {
+   "ran": 636
+  },
+  "after": {
+   "ran": 657,
+   "fb68": 21,
+   "bare_py311": 607
+  },
+  "check_done_all": {
+   "passed": 112,
+   "failed": 0,
+   "warnings": 0
+  }
+ },
+ "graph_health": {
+  "repo_now": {
+   "notes": 837,
+   "wikilinks": 4838,
+   "broken_links": 197,
+   "orphan_count": 40
+  },
+  "research_links": {
+   "links": 1574,
+   "resolved": 1574,
+   "broken": 0,
+   "distinct_targets": 225
+  },
+  "vault_after": {
+   "measured_at": "2026-12-06T15:21Z",
+   "where": "the owner's vault on the Mac, through the desktop app; simulations copy the vault outside it and add the files the vault-galaxy mirror would write (its MIRROR_RX read from the plugin), then run tools/fb68/vaultscan.py with the vault's graph.json",
+   "source_branch": "claude-2/fb68 (shallow clone in the desktop VM)",
+   "graph_json_sha256": "ff30ad5ba9c7e4e45c5a6a5aec1c9ef8bf8bc4ec978d85d0646d3501090145e1",
+   "colour_groups_sha256_of_groups": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
+   "colour_groups_unchanged": true,
+   "note": "Merging FB68 before Research/ is mirrored leaves 25 links from the Command Center and the Wiki lessons unresolved in the vault until BOT 3 adds Research/ to MIRROR_RX; with Research/ mirrored the vault has the same 170 broken links and 29 orphans as before (all pre-existing, none in FB68 notes)",
+   "rows": [
+    {
+     "label": "measured now (before the merge)",
+     "notes": 623,
+     "substantive_notes": 359,
+     "wikilinks": 3220,
+     "resolved_links": 3050,
+     "broken_links": 170,
+     "broken_targets": 56,
+     "orphan_count": 29,
+     "colour_groups": 136,
+     "colour_groups_matching_a_note": 12,
+     "notes_coloured": 287,
+     "domain_tagged": 0,
+     "sector_tagged": 0,
+     "domains": 0,
+     "sectors": 0,
+     "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+    },
+    {
+     "label": "simulated: FB68 merged, today's mirror rules",
+     "notes": 627,
+     "substantive_notes": 363,
+     "wikilinks": 3253,
+     "resolved_links": 3058,
+     "broken_links": 195,
+     "broken_targets": 78,
+     "orphan_count": 29,
+     "colour_groups": 136,
+     "colour_groups_matching_a_note": 13,
+     "notes_coloured": 288,
+     "domain_tagged": 1,
+     "sector_tagged": 0,
+     "domains": 1,
+     "sectors": 0,
+     "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+    },
+    {
+     "label": "simulated: FB68 merged and Research/ mirrored (needs M-0086)",
+     "notes": 830,
+     "substantive_notes": 565,
+     "wikilinks": 4827,
+     "resolved_links": 4657,
+     "broken_links": 170,
+     "broken_targets": 56,
+     "orphan_count": 29,
+     "colour_groups": 136,
+     "colour_groups_matching_a_note": 43,
+     "notes_coloured": 491,
+     "domain_tagged": 43,
+     "sector_tagged": 165,
+     "domains": 20,
+     "sectors": 11,
+     "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+    }
+   ]
+  }
+ },
+ "fb64_frozen_check": {
+  "ok": true,
+  "changed_or_missing": 0,
+  "added": 0,
+  "cohort_c_cases": []
+ },
+ "cross_bot_dependencies": {
+  "checked_at": "2026-12-06T15:30Z",
+  "channel": "Company/_coordination/coord.py in the owner's vault (all three chats); messages are read by each chat at its next inbox check",
+  "completed": [
+   {
+    "item": "Shared data contracts (FB66) on the bots' real outputs",
+    "status": "PASS (check_done validation group, 6 Dec)"
+   },
+   {
+    "item": "FB68 tables vs BOT 3's fundamental tables (111 FB64/FB63.1 cases)",
+    "status": "108 agree, 2 differ with the reason found (HCA, FLS), 0 unexplained"
+   },
+   {
+    "item": "FB64 frozen records (2,009 files)",
+    "status": "unchanged; cohort C never read"
+   },
+   {
+    "item": "M-0088 to BOT 1: revenue concepts, CECL HTM concepts, share classes, price checks",
+    "status": "sent 6 Dec 15:29 UTC (FYI, no change to BOT 1 files)"
+   },
+   {
+    "item": "F-025 finding: five verdicts, two misfiring engine flags",
+    "status": "recorded"
+   },
+   {
+    "item": "T-025 FB68 task",
+    "status": "READY FOR INTEGRATION"
+   }
+  ],
+  "pending": [
+   {
+    "item": "M-0085: BOT 3 review of FB64 (sent 6 Dec 14:09 UTC)",
+    "status": "no reply yet"
+   },
+   {
+    "item": "M-0086 / M-0087 / I-014: Research/ in the vault-galaxy mirror (BOT 3)",
+    "status": "requested; 25 vault links unresolved until done"
+   },
+   {
+    "item": "cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding",
+    "status": "not merged into main (checked 6 Dec 15:30 UTC)"
+   },
+   {
+    "item": "Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts",
+    "status": "handed over in M-0087; nothing changed by BOT 2"
+   },
+   {
+    "item": "Licensing of 163 committed Yahoo price files (data/fb63, data/fb631)",
+    "status": "escalated to the owner; BOT 3 asked not to move or delete"
+   },
+   {
+    "item": "GDELT historical news (REQ-0003)",
+    "status": "waiting for the owner"
+   }
+  ]
+ },
+ "remaining_blockers": [
+  "Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX (M-0086)",
+  "cio-631.1 (BOT 3) not merged: zero-revenue guard and stop rounding stay out of the engine",
+  "concept-map, SIC and sector-threshold fixes in the engine and factor data need BOT 3 / BOT 1",
+  "licensing of committed Yahoo price files: owner decision",
+  "per-class share counts need filing-level XBRL (BOT 1)",
+  "third-party historical news: no free licensed archive (GDELT REQ-0003 waits for the owner)",
+  "no background work continues after the session ends"
+ ],
+ "continuation_commands": [
+  "git fetch origin && git checkout claude-2/fb68 && git pull --ff-only",
+  "python -m tools.fb68 baseline-check          # FB64 frozen records unchanged (exit 1 if not)",
+  "python -m tools.fb68 all                     # rebuild every FB68 note and state file (no network)",
+  "python -m tools.fb68 benchmark               # frozen retrieval benchmark + 10 numeric checks",
+  "python -m pytest -q tests/test_fb68.py && python run.py test && python tools/check_done.py all",
+  "python -m tools.fb68 ask \"How should a regional bank be analysed as of 2022-12-31?\"",
+  "# SEC refresh (network): Actions -> FB68 SEC fetch (.github/workflows/fb68_sec.yml), then python -m tools.fb68 companies",
+  "# vault after-scan on the Mac: python3 tools/fb68/vaultscan.py \"<vault>\" \"<vault>/.obsidian/graph.json\""
+ ]
+}

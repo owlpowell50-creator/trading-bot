@@ -1,0 +1,2659 @@
+{
+ "version": "fb68-validate-1",
+ "cases": 111,
+ "agree": 108,
+ "differ": 2,
+ "no_table": 1,
+ "unexplained": [],
+ "rows": [
+  {
+   "case": "FB631-2022-03-31-S1",
+   "symbol": "JNJ",
+   "fiscal_year": "2022-01-02",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 93775000000,
+     "bot3": 93775000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 20878000000,
+     "bot3": 20878000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 23410000000,
+     "bot3": 23410000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-03-31-S2",
+   "symbol": "LII",
+   "fiscal_year": "2021-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 4194100000,
+     "bot3": 4194100000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 464000000,
+     "bot3": 464000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 515500000,
+     "bot3": 515500000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-03-31-S3",
+   "symbol": "SFM",
+   "fiscal_year": "2022-01-02",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6099869000,
+     "bot3": 6099869000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 244157000,
+     "bot3": 244157000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 364799000,
+     "bot3": 364799000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-03-31-S4",
+   "symbol": "WSC",
+   "fiscal_year": "2021-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1894897000,
+     "bot3": 1894897000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 160144000,
+     "bot3": 160144000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 539902000,
+     "bot3": 539902000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-09-30-S1",
+   "symbol": "YUM",
+   "fiscal_year": "2021-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6584000000,
+     "bot3": 6584000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1575000000,
+     "bot3": 1575000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1706000000,
+     "bot3": 1706000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-09-30-S2",
+   "symbol": "TRMB",
+   "fiscal_year": "2021-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3659400000,
+     "bot3": 3659400000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 492700000,
+     "bot3": 492700000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 750500000,
+     "bot3": 750500000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-09-30-S3",
+   "symbol": "AGCO",
+   "fiscal_year": "2021-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 11138300000,
+     "bot3": 11138300000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 897000000,
+     "bot3": 897000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 660200000,
+     "bot3": 660200000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2022-09-30-S4",
+   "symbol": "AHCO",
+   "fiscal_year": "2021-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2454535000,
+     "bot3": 2454535000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 156175000,
+     "bot3": 156175000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 275679000,
+     "bot3": 275679000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-03-31-S1",
+   "symbol": "RUN",
+   "fiscal_year": "2022-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2321422000,
+     "bot3": 2321422000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 173377000,
+     "bot3": 173377000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -848793000,
+     "bot3": -848793000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-03-31-S2",
+   "symbol": "GAP",
+   "fiscal_year": "2023-01-28",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 15616000000,
+     "bot3": 15616000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -202000000,
+     "bot3": -202000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 607000000,
+     "bot3": 607000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-03-31-S3",
+   "symbol": "TMDX",
+   "fiscal_year": "2022-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 93459000,
+     "bot3": 93459000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -36231000,
+     "bot3": -36231000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -45817000,
+     "bot3": -45817000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-03-31-S4",
+   "symbol": "PR",
+   "fiscal_year": "2022-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2131265000,
+     "bot3": 2131265000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 515037000,
+     "bot3": 515037000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1371671000,
+     "bot3": 1371671000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-09-29-S1",
+   "symbol": "EMR",
+   "fiscal_year": "2022-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 19629000000,
+     "bot3": 19629000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 3231000000,
+     "bot3": 3231000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2922000000,
+     "bot3": 2922000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-09-29-S2",
+   "symbol": "CHD",
+   "fiscal_year": "2022-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5375600000,
+     "bot3": 5375600000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 413900000,
+     "bot3": 413900000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 885200000,
+     "bot3": 885200000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-09-29-S3",
+   "symbol": "DK",
+   "fiscal_year": "2022-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 20245800000,
+     "bot3": 20245800000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 257100000,
+     "bot3": 257100000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 425300000,
+     "bot3": 425300000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2023-09-29-S4",
+   "symbol": "ENVX",
+   "fiscal_year": "2023-01-01",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6202000,
+     "bot3": 6202000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -51622000,
+     "bot3": -51622000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -82740000,
+     "bot3": -82740000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-03-28-S1",
+   "symbol": "TDG",
+   "fiscal_year": "2023-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6585000000,
+     "bot3": 6585000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1298000000,
+     "bot3": 1298000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1375000000,
+     "bot3": 1375000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-03-28-S2",
+   "symbol": "LII",
+   "fiscal_year": "2023-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 4981900000,
+     "bot3": 4981900000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 590100000,
+     "bot3": 590100000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 736200000,
+     "bot3": 736200000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-03-28-S3",
+   "symbol": "POST",
+   "fiscal_year": "2023-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6991000000,
+     "bot3": 6991000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 301300000,
+     "bot3": 301300000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 750300000,
+     "bot3": 750300000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-03-28-S4",
+   "symbol": "RUM",
+   "fiscal_year": "2023-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 80963451,
+     "bot3": 80963451.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -116420462,
+     "bot3": -116420462.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -92911313,
+     "bot3": -92911313.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-09-30-S1",
+   "symbol": "ABBV",
+   "fiscal_year": "2023-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 54318000000,
+     "bot3": 54318000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 4863000000,
+     "bot3": 4863000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 22839000000,
+     "bot3": 22839000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-09-30-S2",
+   "symbol": "NTAP",
+   "fiscal_year": "2024-04-26",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6268000000,
+     "bot3": 6268000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 986000000,
+     "bot3": 986000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1685000000,
+     "bot3": 1685000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-09-30-S3",
+   "symbol": "HE",
+   "fiscal_year": "2023-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3682166000,
+     "bot3": 3682166000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 201128000,
+     "bot3": 201128000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 551471000,
+     "bot3": 551471000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2024-09-30-S4",
+   "symbol": "SYM",
+   "fiscal_year": "2023-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1176891000,
+     "bot3": 1176891000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -23866000,
+     "bot3": -23866000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 230794000,
+     "bot3": 230794000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-03-31-S1",
+   "symbol": "COST",
+   "fiscal_year": "2024-09-01",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 254453000000,
+     "bot3": 254453000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 7367000000,
+     "bot3": 7367000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 11339000000,
+     "bot3": 11339000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-03-31-S2",
+   "symbol": "BLDR",
+   "fiscal_year": "2024-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 16400492000,
+     "bot3": 16400492000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1077898000,
+     "bot3": 1077898000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1872692000,
+     "bot3": 1872692000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-03-31-S3",
+   "symbol": "FRSH",
+   "fiscal_year": "2024-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 720420000,
+     "bot3": 720420000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -95368000,
+     "bot3": -95368000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 160646000,
+     "bot3": 160646000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-03-31-S4",
+   "symbol": "MGY",
+   "fiscal_year": "2024-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1315886000,
+     "bot3": 1315886000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 366027000,
+     "bot3": 366027000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 920850000,
+     "bot3": 920850000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-09-30-S1",
+   "symbol": "TWLO",
+   "fiscal_year": "2024-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 4458036000,
+     "bot3": 4458036000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -109403000,
+     "bot3": -109403000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 716241000,
+     "bot3": 716241000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-09-30-S2",
+   "symbol": "EVRG",
+   "fiscal_year": "2024-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5847300000,
+     "bot3": 5847300000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 873500000,
+     "bot3": 873500000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1983700000,
+     "bot3": 1983700000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-09-30-S3",
+   "symbol": "TTMI",
+   "fiscal_year": "2024-12-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2442753000,
+     "bot3": 2442753000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 56299000,
+     "bot3": 56299000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 236894000,
+     "bot3": 236894000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB631-2025-09-30-S4",
+   "symbol": "JOBY",
+   "fiscal_year": "2024-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 136000,
+     "bot3": 136000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -608034000,
+     "bot3": -608034000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -436267000,
+     "bot3": -436267000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLB",
+   "symbol": "LYB",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 29183000000,
+     "bot3": 29183000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 3836000000,
+     "bot3": 3836000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 5606000000,
+     "bot3": 5606000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLE",
+   "symbol": "MTDR",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 264422000,
+     "bot3": 264422000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -97057000,
+     "bot3": -97057000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 134086000,
+     "bot3": 134086000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLI",
+   "symbol": "DAN",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5826000000,
+     "bot3": 5826000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 640000000,
+     "bot3": 640000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 384000000,
+     "bot3": 384000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLK",
+   "symbol": "XYZ",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1708721000,
+     "bot3": 1708721000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -171590000,
+     "bot3": -171590000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 23131000,
+     "bot3": 23131000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLP",
+   "symbol": "TSN",
+   "fiscal_year": "2016-10-01",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 36881000000,
+     "bot3": 36881000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1768000000,
+     "bot3": 1768000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2716000000,
+     "bot3": 2716000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLU",
+   "symbol": "AEP",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 16380100000,
+     "bot3": 16380100000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 618000000,
+     "bot3": 618000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 4521800000,
+     "bot3": 4521800000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLV",
+   "symbol": "HCA",
+   "fiscal_year": "2014-12-31",
+   "result": "DIFFER",
+   "compare": {
+    "revenue": {
+     "fb68": 36918000000,
+     "bot3": 36918000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1875000000,
+     "bot3": 1875000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 4448000000,
+     "bot3": 4448000000.0,
+     "agree": true
+    }
+   },
+   "why": [
+    "FB68 finds newer fiscal years ['2015-12-31', '2016-12-31']: STALE_REVENUE in BOT 3's map (a revenue concept it lacks)"
+   ]
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLY",
+   "symbol": "CAKE",
+   "fiscal_year": "2017-01-03",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2275719000,
+     "bot3": 2275719000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 139494000,
+     "bot3": 139494000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 302520000,
+     "bot3": 302520000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLB",
+   "symbol": "NUE",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 16208122000,
+     "bot3": 16208122000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 796271000,
+     "bot3": 796271000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1737533000,
+     "bot3": 1737533000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLE",
+   "symbol": "HAL",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 15887000000,
+     "bot3": 15887000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -5763000000,
+     "bot3": -5763000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -1703000000,
+     "bot3": -1703000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLI",
+   "symbol": "DCI",
+   "fiscal_year": "2017-07-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2371900000,
+     "bot3": 2371900000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 232800000,
+     "bot3": 232800000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 310300000,
+     "bot3": 310300000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLK",
+   "symbol": "AOS",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2685900000,
+     "bot3": 2685900000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 326500000,
+     "bot3": 326500000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 446600000,
+     "bot3": 446600000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLP",
+   "symbol": "HAIN",
+   "fiscal_year": "2017-06-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2853111000,
+     "bot3": 2853111000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 67430000,
+     "bot3": 67430000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 216624000,
+     "bot3": 216624000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLU",
+   "symbol": "D",
+   "fiscal_year": "2016-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 11737000000,
+     "bot3": 11737000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 2123000000,
+     "bot3": 2123000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 4127000000,
+     "bot3": 4127000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLV",
+   "symbol": "INSM",
+   "result": "NO BOT 3 TABLE"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLY",
+   "symbol": "WSM",
+   "fiscal_year": "2017-01-29",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5083812000,
+     "bot3": 5083812000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 305387000,
+     "bot3": 305387000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 524709000,
+     "bot3": 524709000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLB",
+   "symbol": "EL",
+   "fiscal_year": "2018-06-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 13683000000,
+     "bot3": 13683000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1108000000,
+     "bot3": 1108000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2573000000,
+     "bot3": 2573000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLC",
+   "symbol": "TDS",
+   "fiscal_year": "2017-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5044000000,
+     "bot3": 5044000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 153000000,
+     "bot3": 153000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 776000000,
+     "bot3": 776000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLE",
+   "symbol": "HP",
+   "fiscal_year": "2018-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2487268000,
+     "bot3": 2487268000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 482672000,
+     "bot3": 482672000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 544531000,
+     "bot3": 544531000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLI",
+   "symbol": "GM",
+   "fiscal_year": "2017-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 145588000000,
+     "bot3": 145588000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -3864000000,
+     "bot3": -3864000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 17328000000,
+     "bot3": 17328000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLK",
+   "symbol": "GDDY",
+   "fiscal_year": "2017-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2231900000,
+     "bot3": 2231900000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 136400000,
+     "bot3": 136400000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 475600000,
+     "bot3": 475600000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLP",
+   "symbol": "KDP",
+   "fiscal_year": "2017-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6690000000,
+     "bot3": 6690000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1076000000,
+     "bot3": 1076000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1038000000,
+     "bot3": 1038000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLU",
+   "symbol": "OKE",
+   "fiscal_year": "2017-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 12173907000,
+     "bot3": 12173907000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 387841000,
+     "bot3": 387841000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1315412000,
+     "bot3": 1315412000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLV",
+   "symbol": "HAE",
+   "fiscal_year": "2018-03-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 903923000,
+     "bot3": 903923000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 45572000,
+     "bot3": 45572000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 220350000,
+     "bot3": 220350000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLY",
+   "symbol": "CZR",
+   "fiscal_year": "2017-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1473504000,
+     "bot3": 1473504000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 73940000,
+     "bot3": 73940000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 130241000,
+     "bot3": 130241000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLB",
+   "symbol": "NEM",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 7253000000,
+     "bot3": 7253000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 341000000,
+     "bot3": 341000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1827000000,
+     "bot3": 1827000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLC",
+   "symbol": "NWSA",
+   "fiscal_year": "2018-06-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 9024000000,
+     "bot3": 9024000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -1514000000,
+     "bot3": -1514000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 757000000,
+     "bot3": 757000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLE",
+   "symbol": "RRC",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3282645000,
+     "bot3": 3282645000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -1746481000,
+     "bot3": -1746481000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 990690000,
+     "bot3": 990690000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLI",
+   "symbol": "CMI",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 23771000000,
+     "bot3": 23771000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 2187000000,
+     "bot3": 2187000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2378000000,
+     "bot3": 2378000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLK",
+   "symbol": "RNG",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 673624000,
+     "bot3": 673624000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -26203000,
+     "bot3": -26203000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 72130000,
+     "bot3": 72130000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLP",
+   "symbol": "SAM",
+   "fiscal_year": "2018-12-29",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 995649000,
+     "bot3": 995649000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 92663000,
+     "bot3": 92663000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 163447000,
+     "bot3": 163447000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLU",
+   "symbol": "WTRG",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 838091000,
+     "bot3": 838091000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 191988000,
+     "bot3": 191988000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 368522000,
+     "bot3": 368522000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLV",
+   "symbol": "BMY",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 22561000000,
+     "bot3": 22561000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 4920000000,
+     "bot3": 4920000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 5940000000,
+     "bot3": 5940000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLY",
+   "symbol": "GAP",
+   "fiscal_year": "2019-02-02",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 16580000000,
+     "bot3": 16580000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1003000000,
+     "bot3": 1003000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1381000000,
+     "bot3": 1381000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLB",
+   "symbol": "HUN",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 9379000000,
+     "bot3": 9379000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 337000000,
+     "bot3": 337000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1207000000,
+     "bot3": 1207000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLC",
+   "symbol": "OPTU",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 9566608000,
+     "bot3": 9566608000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 18833000,
+     "bot3": 18833000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2508317000,
+     "bot3": 2508317000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLE",
+   "symbol": "SM",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2067072000,
+     "bot3": 2067072000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 508407000,
+     "bot3": 508407000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 720629000,
+     "bot3": 720629000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLI",
+   "symbol": "KEX",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2970697000,
+     "bot3": 2970697000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 78452000,
+     "bot3": 78452000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 346999000,
+     "bot3": 346999000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLK",
+   "symbol": "SABR",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3866956000,
+     "bot3": 3866956000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 337531000,
+     "bot3": 337531000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 724797000,
+     "bot3": 724797000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLP",
+   "symbol": "PEP",
+   "fiscal_year": "2018-12-29",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 64661000000,
+     "bot3": 64661000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 12515000000,
+     "bot3": 12515000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 9415000000,
+     "bot3": 9415000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLU",
+   "symbol": "NEE",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 15400000000,
+     "bot3": 15400000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 6638000000,
+     "bot3": 6638000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 6593000000,
+     "bot3": 6593000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLV",
+   "symbol": "TNDM",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 183866000,
+     "bot3": 183866000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -122611000,
+     "bot3": -122611000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -8319000,
+     "bot3": -8319000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLY",
+   "symbol": "SHW",
+   "fiscal_year": "2018-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 17534493000,
+     "bot3": 17534493000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1108746000,
+     "bot3": 1108746000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1943700000,
+     "bot3": 1943700000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLB",
+   "symbol": "HWM",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 14192000000,
+     "bot3": 14192000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 470000000,
+     "bot3": 470000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 406000000,
+     "bot3": 406000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLC",
+   "symbol": "CCOI",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 546159000,
+     "bot3": 546159000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 37520000,
+     "bot3": 37520000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 148809000,
+     "bot3": 148809000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLE",
+   "symbol": "OVV",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 6726000000,
+     "bot3": 6726000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 234000000,
+     "bot3": 234000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2921000000,
+     "bot3": 2921000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLI",
+   "symbol": "FLS",
+   "fiscal_year": "2019-12-31",
+   "result": "DIFFER",
+   "compare": {
+    "revenue": {
+     "fb68": 3944850000,
+     "bot3": 0.0,
+     "agree": false
+    },
+    "net_income": {
+     "fb68": 253668000,
+     "bot3": 253668000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 312741000,
+     "bot3": 312741000.0,
+     "agree": true
+    }
+   },
+   "why": [
+    "ZERO_REVENUE_PICKED: BOT 3's table took the 0-valued concept; FB68 skips a zero when another concept has the figure"
+   ]
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLK",
+   "symbol": "AYI",
+   "fiscal_year": "2019-08-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3672700000,
+     "bot3": 3672700000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 330400000,
+     "bot3": 330400000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 494700000,
+     "bot3": 494700000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLP",
+   "symbol": "KDP",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 11120000000,
+     "bot3": 11120000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1254000000,
+     "bot3": 1254000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2474000000,
+     "bot3": 2474000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLU",
+   "symbol": "AEP",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 15561400000,
+     "bot3": 15561400000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1919800000,
+     "bot3": 1919800000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 4270100000,
+     "bot3": 4270100000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLV",
+   "symbol": "GILD",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 22449000000,
+     "bot3": 22449000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 5386000000,
+     "bot3": 5386000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 9144000000,
+     "bot3": 9144000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLY",
+   "symbol": "AN",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 21335700000,
+     "bot3": 21335700000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 450000000,
+     "bot3": 450000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 769200000,
+     "bot3": 769200000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLB",
+   "symbol": "NUE",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 22588858000,
+     "bot3": 22588858000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1271143000,
+     "bot3": 1271143000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2809413000,
+     "bot3": 2809413000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLC",
+   "symbol": "FOXA",
+   "fiscal_year": "2020-06-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 12303000000,
+     "bot3": 12303000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1062000000,
+     "bot3": 1062000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2365000000,
+     "bot3": 2365000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLE",
+   "symbol": "HP",
+   "fiscal_year": "2020-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1773927000,
+     "bot3": 1773927000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -494497000,
+     "bot3": -494497000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 538881000,
+     "bot3": 538881000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLI",
+   "symbol": "AAL",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 45768000000,
+     "bot3": 45768000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1686000000,
+     "bot3": 1686000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 3815000000,
+     "bot3": 3815000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLK",
+   "symbol": "FFIV",
+   "fiscal_year": "2020-09-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2350822000,
+     "bot3": 2350822000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 307441000,
+     "bot3": 307441000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 660898000,
+     "bot3": 660898000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLP",
+   "symbol": "HSY",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 7986252000,
+     "bot3": 7986252000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1149692000,
+     "bot3": 1149692000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1763873000,
+     "bot3": 1763873000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLU",
+   "symbol": "VST",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 11809000000,
+     "bot3": 11809000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 928000000,
+     "bot3": 928000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 2736000000,
+     "bot3": 2736000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLV",
+   "symbol": "ABBV",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 33266000000,
+     "bot3": 33266000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 7882000000,
+     "bot3": 7882000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 13324000000,
+     "bot3": 13324000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLY",
+   "symbol": "HLF",
+   "fiscal_year": "2019-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 4877100000,
+     "bot3": 4877100000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 311000000,
+     "bot3": 311000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 457500000,
+     "bot3": 457500000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLB",
+   "symbol": "LIN",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 27243000000,
+     "bot3": 27243000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 2501000000,
+     "bot3": 2501000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 7429000000,
+     "bot3": 7429000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLC",
+   "symbol": "CHTR",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 48097000000,
+     "bot3": 48097000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 3222000000,
+     "bot3": 3222000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 14562000000,
+     "bot3": 14562000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLE",
+   "symbol": "VLO",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 64912000000,
+     "bot3": 64912000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -1421000000,
+     "bot3": -1421000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 948000000,
+     "bot3": 948000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLI",
+   "symbol": "ALK",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3566000000,
+     "bot3": 3566000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -1324000000,
+     "bot3": -1324000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": -234000000,
+     "bot3": -234000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLK",
+   "symbol": "EPAM",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 2659478000,
+     "bot3": 2659478000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 327160000,
+     "bot3": 327160000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 544407000,
+     "bot3": 544407000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLP",
+   "symbol": "MKC",
+   "fiscal_year": "2020-11-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5601300000,
+     "bot3": 5601300000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 747400000,
+     "bot3": 747400000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1041300000,
+     "bot3": 1041300000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLU",
+   "symbol": "PNW",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3586982000,
+     "bot3": 3586982000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 570052000,
+     "bot3": 570052000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 966365000,
+     "bot3": 966365000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLV",
+   "symbol": "XRAY",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3342000000,
+     "bot3": 3342000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -83000000,
+     "bot3": -83000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 635000000,
+     "bot3": 635000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLY",
+   "symbol": "GME",
+   "fiscal_year": "2021-01-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 5089800000,
+     "bot3": 5089800000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -215300000,
+     "bot3": -215300000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 123700000,
+     "bot3": 123700000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLB",
+   "symbol": "MOS",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 8681700000,
+     "bot3": 8681700000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 666100000,
+     "bot3": 666100000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1582600000,
+     "bot3": 1582600000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLC",
+   "symbol": "NWSA",
+   "fiscal_year": "2021-06-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 9358000000,
+     "bot3": 9358000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 330000000,
+     "bot3": 330000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1237000000,
+     "bot3": 1237000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLE",
+   "symbol": "MUR",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1967341000,
+     "bot3": 1967341000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -1148777000,
+     "bot3": -1148777000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 802708000,
+     "bot3": 802708000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLI",
+   "symbol": "IR",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 4910200000,
+     "bot3": 4910200000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": -33300000,
+     "bot3": -33300000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 914300000,
+     "bot3": 914300000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLK",
+   "symbol": "ADSK",
+   "fiscal_year": "2021-01-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 3790400000,
+     "bot3": 3790400000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 1208200000,
+     "bot3": 1208200000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 1437200000,
+     "bot3": 1437200000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLP",
+   "symbol": "MO",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 26153000000,
+     "bot3": 26153000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 4467000000,
+     "bot3": 4467000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 8385000000,
+     "bot3": 8385000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLU",
+   "symbol": "SO",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 20375000000,
+     "bot3": 20375000000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 3103000000,
+     "bot3": 3103000000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 6696000000,
+     "bot3": 6696000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLV",
+   "symbol": "PODD",
+   "fiscal_year": "2020-12-31",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 904400000,
+     "bot3": 904400000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 6800000,
+     "bot3": 6800000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 84000000,
+     "bot3": 84000000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLY",
+   "symbol": "FIVE",
+   "fiscal_year": "2021-01-30",
+   "result": "AGREE",
+   "compare": {
+    "revenue": {
+     "fb68": 1962137000,
+     "bot3": 1962137000.0,
+     "agree": true
+    },
+    "net_income": {
+     "fb68": 123361000,
+     "bot3": 123361000.0,
+     "agree": true
+    },
+    "ocf": {
+     "fb68": 365966000,
+     "bot3": 365966000.0,
+     "agree": true
+    }
+   },
+   "why": []
+  }
+ ]
+}

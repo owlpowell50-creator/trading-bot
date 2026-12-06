@@ -707,6 +707,62 @@ def check_validation(r: Report):
         r.ok(not any("PROMOTED" in x.upper().replace("NOT PROMOTED", "") for x in st), "FB65 promotes nothing: challengers end as candidates for the owner")
 
 
+def check_atlas(r: Report):
+    """Financial Brain 68.0 PROJECT ATLAS (tools/fb68, Research/): research only, FB64 untouched, benchmark frozen, notes sound."""
+    r.head("atlas")
+    fb = ROOT / "tools" / "fb68"
+    if not fb.exists():
+        r.warn("tools/fb68 not present"); return
+    code = "\n".join(f.read_text() for f in fb.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood", "strategy_config", "halt.json", "off_switch")
+              if w in code or w in code.lower()]
+    r.ok(not banned, "Research only: tools/fb68 places no order, changes no strategy and touches no switch" + (f" (found: {', '.join(banned)})" if banned else ""))
+    from tools.fb68 import baseline as B68
+    c = B68.check_fb64()
+    r.ok(c["ok"], f"FB64 frozen records unchanged ({c['files']} files; cohort C cases: {c['cohort_c_cases']})"
+         + ("" if c["ok"] else f" (changed: {c['changed_or_missing'][:3]})"), "never edit data/fb64 or state/fb64; a corrected replay is a separate record")
+    st = ROOT / "state" / "fb68"
+    leaked = []
+    for name in ("rejections.json", "verdicts.json"):
+        if (st / name).exists():
+            leaked += [x["case"] for x in json.loads((st / name).read_text()).get("rows", []) if x["case"].startswith("FB64-C-")]
+    r.ok(not leaked, "Cohort C is never read by FB68" + (f" ({leaked[:3]})" if leaked else ""))
+    bp = st / "benchmark.json"
+    if bp.exists():
+        from tools.fb68 import benchmark as BM
+        d = json.loads(bp.read_text())
+        same = d["frozen"]["questions_sha256"] == BM._qhash() and d["frozen"]["retriever_sha256"] == BM._rhash()
+        r.ok(same and d["numeric_summary"]["pass"] == d["numeric_summary"]["checks"],
+             "Retrieval benchmark frozen (questions and retriever hashes unchanged) and every numeric answer matches the reference",
+             "the retriever and the questions are frozen: a change is a new benchmark version, not an edit")
+    names = {f.stem.lower() for f in ROOT.rglob("*.md") if ".git" not in f.parts} | {"research"}
+    notes = list((ROOT / "Research").rglob("*.md"))
+    broken, nofm, short, titles = [], [], [], {}
+    for f in notes:
+        t = f.read_text()
+        fm = frontmatter(t)[0]
+        if not fm or not fm.get("tags") or not fm.get("categories"):
+            nofm.append(f.name)
+        if len(t) < 600:
+            short.append(f.name)
+        titles.setdefault(f.stem.lower(), []).append(str(f))
+        broken += [l for l in wikilinks(t) if l.strip().lower() not in names]
+    dup = [k for k, v in titles.items() if len(v) > 1]
+    r.ok(notes and not broken, f"{len(notes)} Research notes: every wikilink resolves" + (f" (broken: {sorted(set(broken))[:4]})" if broken else ""))
+    r.ok(not nofm and not short and not dup, "Research notes have tags and categories, none is near-empty, no duplicate titles"
+         + (f" (no frontmatter: {nofm[:3]}; short: {short[:3]}; duplicates: {dup[:3]})" if nofm or short or dup else ""))
+    rp = st / "reproducibility.json"
+    if rp.exists():
+        d = json.loads(rp.read_text())
+        r.ok(d.get("identical"), f"Research notes regenerate byte-identically (checked {d.get('checked_at', '?')[:10]})", "run: python -m tools.fb68 reproduce")
+    vd = st / "verdicts.json"
+    if vd.exists():
+        d = json.loads(vd.read_text())
+        r.ok(d["corrected_replays"]["decisions_changed"] == 0 and d.get("new_validation_experiments") == 0,
+             "Corrected research replays are kept apart from the original decisions; no new experiment was started")
+    r.ok((ROOT / "Company" / "00 - Financial Brain 68.0 Vault Intelligence Command Center.md").exists(), "The FB68 Command Center exists", "run: python -m tools.fb68 dashboard")
+
+
 def check_tests(r: Report):
     r.head("tests")
     p = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=ROOT, capture_output=True, text=True)
@@ -735,7 +791,7 @@ def check_tests(r: Report):
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
-          "reality": check_reality, "titan": check_titan, "validation": check_validation, "tests": check_tests}
+          "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas, "tests": check_tests}
 
 
 def main(argv):

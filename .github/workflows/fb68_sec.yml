@@ -1,0 +1,30 @@
+# Financial Brain 68.0 (BOT 2): SEC EDGAR research snapshots for sector research (banks, insurers, REITs, utilities,
+# pre-revenue biotech and others). Public-domain SEC data only, reduced to annual 10-K facts and the filing list.
+# Runs when data/fb68/SEC_REQUEST.json changes on the claude-2/fb68 branch. Research only: no orders, no other bot's files.
+name: FB68 SEC research snapshots
+on:
+  push:
+    branches: [claude-2/fb68]
+    paths: [data/fb68/SEC_REQUEST.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fb68-sec
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Fetch SEC companyfacts and submissions
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m tools.fb68.secfetch
+      - name: Save to this branch
+        if: always()
+        run: bash tools/save.sh "FB68 SEC research snapshots $(date -u +%FT%TZ)" data/fb68/sec

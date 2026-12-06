@@ -1,0 +1,7334 @@
+{
+ "version": "fb68-companies-1",
+ "companies": 141,
+ "peer_medians": {
+  "SEMICONDUCTOR": {
+   "revenue": {
+    "median": 93020500000.0,
+    "n": 4
+   },
+   "net_income": {
+    "median": 44652000000.0,
+    "n": 4
+   },
+   "operating_cash_flow": {
+    "median": 49686000000.0,
+    "n": 4
+   },
+   "capital_expenditure": {
+    "median": 10344000000.0,
+    "n": 4
+   },
+   "total_assets": {
+    "median": 201345500000.0,
+    "n": 4
+   },
+   "equity": {
+    "median": 126329500000.0,
+    "n": 4
+   },
+   "cash": {
+    "median": 12435000000.0,
+    "n": 4
+   },
+   "free_cash_flow": {
+    "median": 32849000000.0,
+    "n": 4
+   },
+   "total_debt": {
+    "median": 6823500000.0,
+    "n": 4
+   },
+   "net_margin": {
+    "median": 0.3405866476123268,
+    "n": 4
+   },
+   "gross_margin": {
+    "median": 0.6029226268167489,
+    "n": 4
+   },
+   "operating_margin": {
+    "median": 0.3552298188903411,
+    "n": 4
+   },
+   "revenue_growth": {
+    "median": 0.4990566454038383,
+    "n": 4
+   },
+   "ebitda": {
+    "median": 58693000000.0,
+    "n": 4
+   },
+   "debt_to_ebitda": {
+    "median": 0.41398603490659003,
+    "n": 4
+   },
+   "interest_coverage": {
+    "median": 503.42471042471044,
+    "n": 3
+   },
+   "ocf_to_debt": {
+    "median": 7.261375134988053,
+    "n": 4
+   },
+   "debt_to_equity": {
+    "median": 0.052489751990553654,
+    "n": 4
+   },
+   "capex_to_da": {
+    "median": 1.9973508020170092,
+    "n": 4
+   },
+   "capex_to_ocf": {
+    "median": 0.23441350579807751,
+    "n": 4
+   },
+   "capex_to_revenue": {
+    "median": 0.129354969606614,
+    "n": 4
+   },
+   "rnd_expense": {
+    "median": 10932500000.0,
+    "n": 4
+   },
+   "rnd_to_revenue": {
+    "median": 0.1596197463066576,
+    "n": 4
+   },
+   "inventory_days": {
+    "median": 136.22095886477936,
+    "n": 4
+   },
+   "receivable_days": {
+    "median": 65.78092463052687,
+    "n": 4
+   },
+   "backlog": {
+    "median": 2300000000,
+    "n": 3
+   },
+   "shares_outstanding_cover": {
+    "median": 4127910843.0,
+    "n": 4
+   }
+  },
+  "UTILITY": {
+   "revenue": {
+    "median": 25800000000,
+    "n": 5
+   },
+   "net_income": {
+    "median": 4341000000,
+    "n": 5
+   },
+   "operating_cash_flow": {
+    "median": 9802000000,
+    "n": 5
+   },
+   "capital_expenditure": {
+    "median": 12737000000,
+    "n": 3
+   },
+   "total_assets": {
+    "median": 155720000000,
+    "n": 5
+   },
+   "equity": {
+    "median": 36016000000,
+    "n": 5
+   },
+   "cash": {
+    "median": 250000000,
+    "n": 5
+   },
+   "free_cash_flow": {
+    "median": 3491000000,
+    "n": 5
+   },
+   "total_debt": {
+    "median": 66371000000,
+    "n": 5
+   },
+   "net_margin": {
+    "median": 0.1689522764673615,
+    "n": 5
+   },
+   "operating_margin": {
+    "median": 0.26741790863928266,
+    "n": 5
+   },
+   "revenue_growth": {
+    "median": 0.1058599012123933,
+    "n": 5
+   },
+   "ebitda": {
+    "median": 13315000000,
+    "n": 5
+   },
+   "debt_to_ebitda": {
+    "median": 5.501285976729945,
+    "n": 5
+   },
+   "interest_coverage": {
+    "median": 2.453585325180656,
+    "n": 5
+   },
+   "ocf_to_debt": {
+    "median": 0.13725010018255487,
+    "n": 5
+   },
+   "debt_to_equity": {
+    "median": 1.70407266334603,
+    "n": 5
+   },
+   "capex_to_da": {
+    "median": 1.8203530633437175,
+    "n": 3
+   },
+   "capex_to_ocf": {
+    "median": 1.1373884833738848,
+    "n": 3
+   },
+   "capex_to_revenue": {
+    "median": 0.43098839373329273,
+    "n": 3
+   },
+   "dividend_payout": {
+    "median": 0.6896257372795113,
+    "n": 4
+   },
+   "shares_outstanding_cover": {
+    "median": 878785631,
+    "n": 5
+   }
+  },
+  "INDUSTRIAL": {
+   "revenue": {
+    "median": 41563000000.0,
+    "n": 4
+   },
+   "net_income": {
+    "median": 4878000000.0,
+    "n": 4
+   },
+   "operating_cash_flow": {
+    "median": 6933500000.0,
+    "n": 4
+   },
+   "capital_expenditure": {
+    "median": 1173000000.0,
+    "n": 4
+   },
+   "total_assets": {
+    "median": 86133000000.0,
+    "n": 4
+   },
+   "equity": {
+    "median": 17611000000.0,
+    "n": 4
+   },
+   "cash": {
+    "median": 9128000000.0,
+    "n": 4
+   },
+   "free_cash_flow": {
+    "median": 5760500000.0,
+    "n": 4
+   },
+   "total_debt": {
+    "median": 34939000000,
+    "n": 3
+   },
+   "net_margin": {
+    "median": 0.1181702696522371,
+    "n": 4
+   },
+   "gross_margin": {
+    "median": 0.3631309762063598,
+    "n": 3
+   },
+   "operating_margin": {
+    "median": 0.16498246756128956,
+    "n": 3
+   },
+   "revenue_growth": {
+    "median": -0.03687087033343689,
+    "n": 4
+   },
+   "ebitda": {
+    "median": 10585500000.0,
+    "n": 4
+   },
+   "debt_to_ebitda": {
+    "median": 2.699619771863118,
+    "n": 3
+   },
+   "interest_coverage": {
+    "median": 6.0537459283387625,
+    "n": 3
+   },
+   "ocf_to_debt": {
+    "median": 0.32419221209610605,
+    "n": 3
+   },
+   "debt_to_equity": {
+    "median": 1.6985645933014355,
+    "n": 3
+   },
+   "capex_to_da": {
+    "median": 0.6602568577941026,
+    "n": 4
+   },
+   "capex_to_ocf": {
+    "median": 0.1681001166761149,
+    "n": 4
+   },
+   "capex_to_revenue": {
+    "median": 0.02805189289621697,
+    "n": 4
+   },
+   "inventory_days": {
+    "median": 121.57989994162892,
+    "n": 2
+   },
+   "receivable_days": {
+    "median": 66.63188681913591,
+    "n": 2
+   },
+   "backlog": {
+    "median": 30100000000,
+    "n": 3
+   },
+   "shares_outstanding_cover": {
+    "median": 465287332,
+    "n": 3
+   }
+  },
+  "BANK": {
+   "revenue": {
+    "median": 83699000000,
+    "n": 7
+   },
+   "net_income": {
+    "median": 14306000000,
+    "n": 7
+   },
+   "operating_cash_flow": {
+    "median": 2864000000,
+    "n": 7
+   },
+   "total_assets": {
+    "median": 2148631000000,
+    "n": 7
+   },
+   "equity": {
+    "median": 181117000000,
+    "n": 7
+   },
+   "cash": {
+    "median": 172593000000,
+    "n": 7
+   },
+   "free_cash_flow": {
+    "median": 2649000000,
+    "n": 7
+   },
+   "total_debt": {
+    "median": 64776000000,
+    "n": 7
+   },
+   "dividend_payout": {
+    "median": 0.33346401983114704,
+    "n": 6
+   },
+   "net_interest_income": {
+    "median": 47484000000,
+    "n": 7
+   },
+   "provision_for_credit_losses": {
+    "median": 3658000000,
+    "n": 7
+   },
+   "deposits": {
+    "median": 1403573000000,
+    "n": 7
+   },
+   "loans": {
+    "median": 558356500000.0,
+    "n": 6
+   },
+   "loans_to_deposits": {
+    "median": 0.5771340421418307,
+    "n": 6
+   },
+   "equity_to_assets": {
+    "median": 0.08429413891915363,
+    "n": 7
+   },
+   "roa": {
+    "median": 0.009930974653162875,
+    "n": 7
+   },
+   "roe": {
+    "median": 0.11549063299496574,
+    "n": 7
+   },
+   "efficiency_ratio": {
+    "median": 0.5989003852980649,
+    "n": 7
+   },
+   "provision_to_loans": {
+    "median": 0.0057010751505691916,
+    "n": 6
+   },
+   "htm_unrealized_loss_to_equity": {
+    "median": -0.13944748669335666,
+    "n": 7
+   },
+   "shares_outstanding_cover": {
+    "median": 1749319009,
+    "n": 7
+   },
+   "capital_expenditure": {
+    "median": 3367500000.0,
+    "n": 2
+   }
+  },
+  "ENERGY_PRODUCER": {
+   "revenue": {
+    "median": 189031000000,
+    "n": 3
+   },
+   "net_income": {
+    "median": 12299000000,
+    "n": 3
+   },
+   "operating_cash_flow": {
+    "median": 33939000000,
+    "n": 3
+   },
+   "capital_expenditure": {
+    "median": 22852500000.0,
+    "n": 2
+   },
+   "total_assets": {
+    "median": 324012000000,
+    "n": 3
+   },
+   "equity": {
+    "median": 186450000000,
+    "n": 3
+   },
+   "cash": {
+    "median": 7285000000,
+    "n": 3
+   },
+   "free_cash_flow": {
+    "median": 19796000000,
+    "n": 3
+   },
+   "total_debt": {
+    "median": 40441000000,
+    "n": 3
+   },
+   "net_margin": {
+    "median": 0.08681728158729586,
+    "n": 3
+   },
+   "revenue_growth": {
+    "median": -0.049621694294663676,
+    "n": 3
+   },
+   "ebitda": {
+    "median": 41092000000,
+    "n": 3
+   },
+   "debt_to_ebitda": {
+    "median": 0.9254697615663983,
+    "n": 3
+   },
+   "interest_coverage": {
+    "median": 17.222678718159408,
+    "n": 3
+   },
+   "ocf_to_debt": {
+    "median": 0.8443951544105102,
+    "n": 3
+   },
+   "debt_to_equity": {
+    "median": 0.22593724859211584,
+    "n": 3
+   },
+   "capex_to_da": {
+    "median": 0.9763245293714888,
+    "n": 2
+   },
+   "capex_to_ocf": {
+    "median": 0.5283919276036692,
+    "n": 2
+   },
+   "capex_to_revenue": {
+    "median": 0.08856124584516292,
+    "n": 2
+   },
+   "dividend_payout": {
+    "median": 0.5973859381500486,
+    "n": 3
+   },
+   "shares_outstanding_cover": {
+    "median": 1995385539,
+    "n": 3
+   },
+   "gross_margin": {
+    "median": 0.5243918643724201,
+    "n": 2
+   }
+  },
+  "MATERIALS": {
+   "revenue": {
+    "median": 36231000000.0,
+    "n": 2
+   },
+   "net_income": {
+    "median": -350000000.0,
+    "n": 2
+   },
+   "operating_cash_flow": {
+    "median": 2133000000.0,
+    "n": 2
+   },
+   "capital_expenditure": {
+    "median": 2950500000.0,
+    "n": 2
+   },
+   "total_assets": {
+    "median": 46821000000.0,
+    "n": 2
+   },
+   "equity": {
+    "median": 18472000000.0,
+    "n": 2
+   },
+   "cash": {
+    "median": 3038000000.0,
+    "n": 2
+   },
+   "free_cash_flow": {
+    "median": -817500000.0,
+    "n": 2
+   },
+   "total_debt": {
+    "median": 12412000000.0,
+    "n": 2
+   },
+   "net_margin": {
+    "median": -0.0037387360494661494,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.09136040521344263,
+    "n": 2
+   },
+   "revenue_growth": {
+    "median": -0.006233615238260826,
+    "n": 2
+   },
+   "ebitda": {
+    "median": 2576000000.0,
+    "n": 2
+   },
+   "debt_to_ebitda": {
+    "median": 8.391998525449585,
+    "n": 2
+   },
+   "interest_coverage": {
+    "median": 16.105882352941176,
+    "n": 1
+   },
+   "ocf_to_debt": {
+    "median": 0.2607371395765071,
+    "n": 2
+   },
+   "debt_to_equity": {
+    "median": 0.7240815969546752,
+    "n": 2
+   },
+   "capex_to_da": {
+    "median": 1.8329631104935293,
+    "n": 2
+   },
+   "capex_to_ocf": {
+    "median": 1.730132063396183,
+    "n": 2
+   },
+   "capex_to_revenue": {
+    "median": 0.08366818477863475,
+    "n": 2
+   },
+   "inventory_days": {
+    "median": 66.98557942610728,
+    "n": 2
+   },
+   "receivable_days": {
+    "median": 39.18300895255504,
+    "n": 2
+   },
+   "shares_outstanding_cover": {
+    "median": 472654343.5,
+    "n": 2
+   }
+  },
+  "CONSUMER_STAPLES": {
+   "revenue": {
+    "median": 400097500000.0,
+    "n": 2
+   },
+   "net_income": {
+    "median": 18969500000.0,
+    "n": 2
+   },
+   "operating_cash_flow": {
+    "median": 30560500000.0,
+    "n": 2
+   },
+   "capital_expenditure": {
+    "median": 15525500000.0,
+    "n": 2
+   },
+   "total_assets": {
+    "median": 205594500000.0,
+    "n": 2
+   },
+   "equity": {
+    "median": 76964000000.0,
+    "n": 2
+   },
+   "cash": {
+    "median": 10334500000.0,
+    "n": 2
+   },
+   "free_cash_flow": {
+    "median": 15035000000.0,
+    "n": 2
+   },
+   "total_debt": {
+    "median": 35821500000.0,
+    "n": 2
+   },
+   "net_margin": {
+    "median": 0.10753370978129308,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.37551823098620224,
+    "n": 2
+   },
+   "operating_margin": {
+    "median": 0.1343628901245704,
+    "n": 2
+   },
+   "revenue_growth": {
+    "median": 0.03992809754072835,
+    "n": 2
+   },
+   "ebitda": {
+    "median": 33468000000.0,
+    "n": 2
+   },
+   "debt_to_ebitda": {
+    "median": 1.120368559928267,
+    "n": 2
+   },
+   "interest_coverage": {
+    "median": 17.69218465767387,
+    "n": 2
+   },
+   "ocf_to_debt": {
+    "median": 0.8245330569963335,
+    "n": 2
+   },
+   "debt_to_equity": {
+    "median": 0.48226757670809617,
+    "n": 2
+   },
+   "dividend_payout": {
+    "median": 0.4902808487399303,
+    "n": 2
+   },
+   "inventory_days": {
+    "median": 54.44605196144714,
+    "n": 2
+   },
+   "receivable_days": {
+    "median": 25.398014523393694,
+    "n": 1
+   },
+   "shares_outstanding_cover": {
+    "median": 5148417780.5,
+    "n": 2
+   }
+  },
+  "INSURER": {
+   "revenue": {
+    "median": 63543500000.0,
+    "n": 4
+   },
+   "net_income": {
+    "median": 10296000000.0,
+    "n": 4
+   },
+   "operating_cash_flow": {
+    "median": 11711000000.0,
+    "n": 4
+   },
+   "capital_expenditure": {
+    "median": 288000000.0,
+    "n": 2
+   },
+   "total_assets": {
+    "median": 133373500000.0,
+    "n": 4
+   },
+   "equity": {
+    "median": 31752000000.0,
+    "n": 4
+   },
+   "cash": {
+    "median": 760000000.0,
+    "n": 4
+   },
+   "free_cash_flow": {
+    "median": 11711000000.0,
+    "n": 4
+   },
+   "total_debt": {
+    "median": 8378500000.0,
+    "n": 4
+   },
+   "dividend_payout": {
+    "median": 0.1508340829945975,
+    "n": 4
+   },
+   "premiums_earned": {
+    "median": 57231500000.0,
+    "n": 4
+   },
+   "loss_ratio": {
+    "median": 0.6403194772455907,
+    "n": 4
+   },
+   "expense_ratio_approx": {
+    "median": 0.18942095765497924,
+    "n": 4
+   },
+   "combined_ratio_approx": {
+    "median": 0.8297404349005699,
+    "n": 4
+   },
+   "investment_income": {
+    "median": 3754000000.0,
+    "n": 4
+   },
+   "claim_reserves_to_equity": {
+    "median": 1.3851505859761906,
+    "n": 4
+   },
+   "shares_outstanding_cover": {
+    "median": 324846197.0,
+    "n": 4
+   }
+  },
+  "CONSUMER_DISCRETIONARY": {
+   "revenue": {
+    "median": 105540500000.0,
+    "n": 2
+   },
+   "net_income": {
+    "median": 8632000000.0,
+    "n": 2
+   },
+   "operating_cash_flow": {
+    "median": 9596500000.0,
+    "n": 2
+   },
+   "capital_expenditure": {
+    "median": 2181500000.0,
+    "n": 2
+   },
+   "total_assets": {
+    "median": 71752500000.0,
+    "n": 2
+   },
+   "equity": {
+    "median": 13839000000.0,
+    "n": 2
+   },
+   "cash": {
+    "median": 4476000000.0,
+    "n": 2
+   },
+   "free_cash_flow": {
+    "median": 7415000000.0,
+    "n": 2
+   },
+   "total_debt": {
+    "median": 30901500000.0,
+    "n": 2
+   },
+   "net_margin": {
+    "median": 0.07647236548152087,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.38114504492629037,
+    "n": 2
+   },
+   "revenue_growth": {
+    "median": 0.01716327592562894,
+    "n": 2
+   },
+   "ebitda": {
+    "median": 14687000000.0,
+    "n": 2
+   },
+   "debt_to_ebitda": {
+    "median": 1.902522073928574,
+    "n": 2
+   },
+   "interest_coverage": {
+    "median": 10.867582880232481,
+    "n": 2
+   },
+   "ocf_to_debt": {
+    "median": 0.33210655503827713,
+    "n": 2
+   },
+   "debt_to_equity": {
+    "median": 2.3689482325239966,
+    "n": 2
+   },
+   "receivable_days": {
+    "median": 29.531290997088366,
+    "n": 2
+   },
+   "shares_outstanding_cover": {
+    "median": 925681527.5,
+    "n": 2
+   },
+   "operating_margin": {
+    "median": 0.12684976591390731,
+    "n": 1
+   },
+   "inventory_days": {
+    "median": 85.80747236336484,
+    "n": 1
+   },
+   "backlog": {
+    "median": 1100000000,
+    "n": 1
+   }
+  },
+  "REIT": {
+   "revenue": {
+    "median": 5749377000,
+    "n": 5
+   },
+   "net_income": {
+    "median": 1784348000,
+    "n": 5
+   },
+   "operating_cash_flow": {
+    "median": 3994754000,
+    "n": 5
+   },
+   "capital_expenditure": {
+    "median": 934346000,
+    "n": 5
+   },
+   "total_assets": {
+    "median": 40606466000,
+    "n": 5
+   },
+   "equity": {
+    "median": 11041499000,
+    "n": 5
+   },
+   "cash": {
+    "median": 434842000,
+    "n": 5
+   },
+   "free_cash_flow": {
+    "median": 3202205000,
+    "n": 5
+   },
+   "total_debt": {
+    "median": 25586508000,
+    "n": 5
+   },
+   "ebitda": {
+    "median": 4601819000,
+    "n": 5
+   },
+   "debt_to_ebitda": {
+    "median": 5.01684060979179,
+    "n": 5
+   },
+   "interest_coverage": {
+    "median": 4.347673054360579,
+    "n": 5
+   },
+   "ocf_to_debt": {
+    "median": 0.1561273621238193,
+    "n": 5
+   },
+   "debt_to_equity": {
+    "median": 0.7995872661855061,
+    "n": 5
+   },
+   "ffo": {
+    "median": 4054125000,
+    "n": 5
+   },
+   "ffo_per_share": {
+    "median": 6.2167412879167925,
+    "n": 5
+   },
+   "dividends_to_ffo": {
+    "median": 0.6962544894817855,
+    "n": 3
+   },
+   "debt_to_real_estate_gross": {
+    "median": 0.3683097886208753,
+    "n": 5
+   },
+   "shares_outstanding_cover": {
+    "median": 377547108,
+    "n": 5
+   }
+  },
+  "COMMUNICATION": {
+   "revenue": {
+    "median": 138191000000,
+    "n": 1
+   },
+   "net_income": {
+    "median": 17174000000,
+    "n": 1
+   },
+   "operating_cash_flow": {
+    "median": 37137000000,
+    "n": 1
+   },
+   "total_assets": {
+    "median": 404258000000,
+    "n": 1
+   },
+   "equity": {
+    "median": 105741000000,
+    "n": 1
+   },
+   "cash": {
+    "median": 19048000000,
+    "n": 1
+   },
+   "free_cash_flow": {
+    "median": 37137000000,
+    "n": 1
+   },
+   "total_debt": {
+    "median": 158150000000,
+    "n": 1
+   },
+   "net_margin": {
+    "median": 0.12427726841834852,
+    "n": 1
+   },
+   "operating_margin": {
+    "median": 0.2117286943433364,
+    "n": 1
+   },
+   "revenue_growth": {
+    "median": 0.02524705463394361,
+    "n": 1
+   },
+   "ebitda": {
+    "median": 47608000000,
+    "n": 1
+   },
+   "debt_to_ebitda": {
+    "median": 3.321920685599059,
+    "n": 1
+   },
+   "interest_coverage": {
+    "median": 4.370929190319689,
+    "n": 1
+   },
+   "ocf_to_debt": {
+    "median": 0.2348213721150806,
+    "n": 1
+   },
+   "debt_to_equity": {
+    "median": 1.4956355623646458,
+    "n": 1
+   },
+   "dividend_payout": {
+    "median": 0.6685105391871433,
+    "n": 1
+   },
+   "shares_outstanding_cover": {
+    "median": 4217684168,
+    "n": 1
+   }
+  },
+  "BIOPHARMA": {
+   "revenue": {
+    "median": 958403000,
+    "n": 3
+   },
+   "net_income": {
+    "median": -1276775000,
+    "n": 3
+   },
+   "operating_cash_flow": {
+    "median": -935014000,
+    "n": 3
+   },
+   "capital_expenditure": {
+    "median": 32561000,
+    "n": 3
+   },
+   "total_assets": {
+    "median": 2264558000,
+    "n": 3
+   },
+   "equity": {
+    "median": 738976000,
+    "n": 3
+   },
+   "cash": {
+    "median": 510445000,
+    "n": 3
+   },
+   "free_cash_flow": {
+    "median": -967575000,
+    "n": 3
+   },
+   "total_debt": {
+    "median": 546770000,
+    "n": 3
+   },
+   "net_margin": {
+    "median": -1.4516460905349795,
+    "n": 3
+   },
+   "gross_margin": {
+    "median": 0.6753857313426843,
+    "n": 2
+   },
+   "operating_margin": {
+    "median": -1.581275720164609,
+    "n": 3
+   },
+   "revenue_growth": {
+    "median": 0.667339369327508,
+    "n": 3
+   },
+   "ebitda": {
+    "median": -1236320000,
+    "n": 3
+   },
+   "ocf_to_debt": {
+    "median": -1.7100682188122978,
+    "n": 3
+   },
+   "debt_to_equity": {
+    "median": 0.5639409380293983,
+    "n": 3
+   },
+   "rnd_expense": {
+    "median": 771093000,
+    "n": 3
+   },
+   "rnd_to_revenue": {
+    "median": 1.2715431307849472,
+    "n": 3
+   },
+   "shares_outstanding_cover": {
+    "median": 215551896,
+    "n": 3
+   }
+  },
+  "SOFTWARE_INTERNET": {
+   "revenue": {
+    "median": 301901000000.0,
+    "n": 2
+   },
+   "net_income": {
+    "median": 96314000000.0,
+    "n": 2
+   },
+   "operating_cash_flow": {
+    "median": 140256500000.0,
+    "n": 2
+   },
+   "capital_expenditure": {
+    "median": 80569000000.0,
+    "n": 2
+   },
+   "total_assets": {
+    "median": 480651000000.0,
+    "n": 2
+   },
+   "equity": {
+    "median": 316254000000.0,
+    "n": 2
+   },
+   "cash": {
+    "median": 33290500000.0,
+    "n": 2
+   },
+   "free_cash_flow": {
+    "median": 59687500000.0,
+    "n": 2
+   },
+   "total_debt": {
+    "median": 53914500000.0,
+    "n": 2
+   },
+   "net_margin": {
+    "median": 0.31446786857378156,
+    "n": 2
+   },
+   "gross_margin": {
+    "median": 0.7082587888891929,
+    "n": 2
+   },
+   "operating_margin": {
+    "median": 0.3673524687597963,
+    "n": 2
+   },
+   "revenue_growth": {
+    "median": 0.18628559789895294,
+    "n": 2
+   },
+   "ebitda": {
+    "median": 126033500000.0,
+    "n": 2
+   },
+   "debt_to_ebitda": {
+    "median": 0.4516920101413241,
+    "n": 2
+   },
+   "interest_coverage": {
+    "median": 123.40313666262362,
+    "n": 2
+   },
+   "ocf_to_debt": {
+    "median": 2.6634669441935452,
+    "n": 2
+   },
+   "debt_to_equity": {
+    "median": 0.19430425092602993,
+    "n": 2
+   },
+   "rnd_expense": {
+    "median": 59229500000.0,
+    "n": 2
+   },
+   "rnd_to_revenue": {
+    "median": 0.21856174092937228,
+    "n": 2
+   }
+  }
+ },
+ "rows": [
+  {
+   "title": "Advanced Micro Devices Inc (AMD)",
+   "cik": 2488,
+   "ticker": "AMD",
+   "sector": "information-technology",
+   "profile": "SEMICONDUCTOR",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-27",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 34639000000,
+    "net_income": 4335000000,
+    "operating_cash_flow": 7709000000,
+    "capital_expenditure": 974000000,
+    "total_assets": 76926000000,
+    "equity": 62999000000,
+    "cash": 5539000000,
+    "free_cash_flow": 6735000000,
+    "total_debt": 3222000000,
+    "net_margin": 0.12514795461762754,
+    "gross_margin": 0.4951644100580271,
+    "operating_margin": 0.10664280146655504,
+    "revenue_growth": 0.3433779329067288,
+    "ebitda": 4215000000,
+    "debt_to_ebitda": 0.7644128113879004,
+    "interest_coverage": 28.198473282442748,
+    "ocf_to_debt": 2.392613283674736,
+    "debt_to_equity": 0.051143668947126145,
+    "capex_to_da": 1.8694817658349328,
+    "capex_to_ocf": 0.12634582954987678,
+    "capex_to_revenue": 0.02811859464765149,
+    "rnd_expense": 8091000000,
+    "rnd_to_revenue": 0.23358064609255463,
+    "inventory_days": 165.31137416366442,
+    "receivable_days": 66.54276971044199,
+    "backlog": 315000000,
+    "shares_outstanding_cover": 3260821686
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Howmet Aerospace Inc. (HWM)",
+   "cik": 4281,
+   "ticker": "HWM",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLB"
+   ],
+   "metrics": {
+    "revenue": 14192000000,
+    "net_income": 470000000,
+    "operating_cash_flow": 406000000,
+    "capital_expenditure": 586000000,
+    "total_assets": 17578000000,
+    "equity": 4607000000,
+    "cash": 1648000000,
+    "free_cash_flow": -180000000,
+    "total_debt": 5909000000,
+    "net_margin": 0.033117249154453215,
+    "operating_margin": 0.07292841037204059,
+    "revenue_growth": 0.012701584130155652,
+    "ebitda": 1571000000,
+    "debt_to_ebitda": 3.761298535964354,
+    "interest_coverage": 3.062130177514793,
+    "ocf_to_debt": 0.06870874936537485,
+    "debt_to_equity": 1.2826134143694379,
+    "capex_to_da": 1.0932835820895523,
+    "capex_to_ocf": 1.4433497536945812,
+    "capex_to_revenue": 0.04129086809470124,
+    "receivable_days": 24.86999718151071,
+    "shares_outstanding_cover": 435918568
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLB",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 14192000000.0,
+      "net_income": 470000000.0,
+      "ocf": 406000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "American Electric Power Co Inc (AEP)",
+   "cik": 4904,
+   "ticker": "AEP",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [
+    "FB64-A-2017-03-31-XLU",
+    "FB64-B-2020-06-30-XLU"
+   ],
+   "metrics": {
+    "revenue": 21876000000,
+    "net_income": 3696000000,
+    "operating_cash_flow": 6944000000,
+    "capital_expenditure": 3453000000,
+    "total_assets": 114460000000,
+    "equity": 31138000000,
+    "cash": 197000000,
+    "free_cash_flow": 3491000000,
+    "total_debt": 47322000000,
+    "net_margin": 0.1689522764673615,
+    "operating_margin": 0.24314317059791551,
+    "revenue_growth": 0.1092743775670606,
+    "ebitda": 8644000000,
+    "debt_to_ebitda": 5.474548819990745,
+    "interest_coverage": 2.625370187561698,
+    "ocf_to_debt": 0.14673936012848146,
+    "debt_to_equity": 1.5197507868199627,
+    "capex_to_da": 1.0384962406015037,
+    "capex_to_ocf": 0.49726382488479265,
+    "capex_to_revenue": 0.15784421283598465,
+    "dividend_payout": 0.5432900432900433,
+    "shares_outstanding_cover": 540861473
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLU",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 16380100000.0,
+      "net_income": 618000000.0,
+      "ocf": 4521800000.0
+     }
+    },
+    {
+     "case": "FB64-B-2020-06-30-XLU",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 15561400000.0,
+      "net_income": 1919800000.0,
+      "ocf": 4270100000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "American Airlines Group Inc. (AAL)",
+   "cik": 6201,
+   "ticker": "AAL",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-12-31-XLI"
+   ],
+   "metrics": {
+    "revenue": 45768000000,
+    "net_income": 1686000000,
+    "operating_cash_flow": 3815000000,
+    "capital_expenditure": 4268000000,
+    "total_assets": 59995000000,
+    "equity": -118000000,
+    "cash": 290000000,
+    "free_cash_flow": -453000000,
+    "total_debt": 23645000000,
+    "net_margin": 0.036837965390665965,
+    "operating_margin": 0.0669681873798287,
+    "revenue_growth": 0.02754765272445603,
+    "ebitda": 5665000000,
+    "debt_to_ebitda": 4.1738746690203,
+    "interest_coverage": 2.7990867579908674,
+    "ocf_to_debt": 0.16134489321209558,
+    "capex_to_da": 1.6415384615384616,
+    "capex_to_ocf": 1.1187418086500656,
+    "capex_to_revenue": 0.09325292780982346,
+    "shares_outstanding_cover": 426058744
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLI",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 45768000000.0,
+      "net_income": 1686000000.0,
+      "ocf": 3815000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bristol Myers Squibb Co (BMY)",
+   "cik": 14272,
+   "ticker": "BMY",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLV"
+   ],
+   "metrics": {
+    "revenue": 22561000000,
+    "net_income": 4920000000,
+    "operating_cash_flow": 5940000000,
+    "capital_expenditure": 951000000,
+    "total_assets": 34986000000,
+    "equity": 14031000000,
+    "cash": 6911000000,
+    "free_cash_flow": 4989000000,
+    "total_debt": 6895000000,
+    "net_margin": 0.21807543991844333,
+    "gross_margin": 0.7098089623686893,
+    "revenue_growth": 0.08591644204851745,
+    "ebitda": 6788000000,
+    "debt_to_ebitda": 1.0157631113730112,
+    "interest_coverage": 33.612021857923494,
+    "ocf_to_debt": 0.8614938361131255,
+    "debt_to_equity": 0.49141187370821754,
+    "dividend_payout": 0.5310975609756098,
+    "rnd_expense": 6345000000,
+    "rnd_to_revenue": 0.28123753379726074,
+    "shares_outstanding_cover": 1632675877
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLV",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 22561000000.0,
+      "net_income": 4920000000.0,
+      "ocf": 5940000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Caterpillar Inc (CAT)",
+   "cik": 18230,
+   "ticker": "CAT",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 67589000000,
+    "net_income": 8882000000,
+    "operating_cash_flow": 11739000000,
+    "capital_expenditure": 2821000000,
+    "total_assets": 98585000000,
+    "equity": 21318000000,
+    "cash": 9980000000,
+    "free_cash_flow": 8918000000,
+    "total_debt": 36210000000,
+    "net_margin": 0.13141191614020034,
+    "gross_margin": 0.33788042432940274,
+    "operating_margin": 0.16498246756128956,
+    "revenue_growth": 0.04289527689055528,
+    "ebitda": 13413000000,
+    "debt_to_ebitda": 2.699619771863118,
+    "interest_coverage": 6.0537459283387625,
+    "ocf_to_debt": 0.32419221209610605,
+    "debt_to_equity": 1.6985645933014355,
+    "capex_to_da": 1.2471264367816093,
+    "capex_to_ocf": 0.24031007751937986,
+    "capex_to_revenue": 0.041737560845699746,
+    "inventory_days": 147.91014926707186,
+    "receivable_days": 58.97113435618221,
+    "backlog": 30100000000,
+    "shares_outstanding_cover": 465287332
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "JPMorgan Chase & Co (JPM)",
+   "cik": 19617,
+   "ticker": "JPM",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 182447000000,
+    "net_income": 57048000000,
+    "operating_cash_flow": -147782000000,
+    "total_assets": 4424900000000,
+    "equity": 362438000000,
+    "cash": 343338000000,
+    "free_cash_flow": -147782000000,
+    "total_debt": 64776000000,
+    "dividend_payout": 0.2914212592904221,
+    "net_interest_income": 95443000000,
+    "provision_for_credit_losses": 14212000000,
+    "deposits": 2559320000000,
+    "loans": 1467664000000,
+    "loans_to_deposits": 0.5734585749339668,
+    "equity_to_assets": 0.08190874370042261,
+    "roa": 0.01289249474564397,
+    "roe": 0.1574007140531622,
+    "efficiency_ratio": 0.5242070299867907,
+    "provision_to_loans": 0.009683415277611225,
+    "htm_unrealized_loss_to_equity": -0.04632516457987297,
+    "shares_outstanding_cover": 2697032375
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Cummins Inc (CMI)",
+   "cik": 26172,
+   "ticker": "CMI",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLI"
+   ],
+   "metrics": {
+    "revenue": 23771000000,
+    "net_income": 2187000000,
+    "operating_cash_flow": 2378000000,
+    "capital_expenditure": 709000000,
+    "total_assets": 19062000000,
+    "equity": 7348000000,
+    "cash": 1303000000,
+    "free_cash_flow": 1669000000,
+    "total_debt": 1642000000,
+    "net_margin": 0.09200286062849691,
+    "gross_margin": 0.24134449539354677,
+    "operating_margin": 0.11720163224096589,
+    "revenue_growth": 0.16364793420794976,
+    "ebitda": 3397000000,
+    "debt_to_ebitda": 0.48336767736237857,
+    "interest_coverage": 24.43859649122807,
+    "ocf_to_debt": 1.4482338611449452,
+    "debt_to_equity": 0.22346216657593904,
+    "capex_to_da": 1.160392798690671,
+    "capex_to_ocf": 0.2981497056349874,
+    "capex_to_revenue": 0.02982625888687897,
+    "inventory_days": 76.08045913274925,
+    "backlog": 710000000,
+    "shares_outstanding_cover": 157338874
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLI",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 23771000000.0,
+      "net_income": 2187000000.0,
+      "ocf": 2378000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "DANA Inc (DAN)",
+   "cik": 26780,
+   "ticker": "DAN",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLI"
+   ],
+   "metrics": {
+    "revenue": 5826000000,
+    "net_income": 640000000,
+    "operating_cash_flow": 384000000,
+    "capital_expenditure": 322000000,
+    "total_assets": 4860000000,
+    "equity": 1157000000,
+    "cash": 707000000,
+    "free_cash_flow": 62000000,
+    "total_debt": 1664000000,
+    "net_margin": 0.10985238585650532,
+    "gross_margin": 0.1448678338482664,
+    "revenue_growth": -0.03861386138613865,
+    "ebitda": 501000000,
+    "debt_to_ebitda": 3.3213572854291415,
+    "interest_coverage": 2.9026548672566372,
+    "ocf_to_debt": 0.23076923076923078,
+    "debt_to_equity": 1.4382022471910112,
+    "capex_to_da": 1.861271676300578,
+    "capex_to_ocf": 0.8385416666666666,
+    "capex_to_revenue": 0.05526948163405424,
+    "inventory_days": 46.74227217984745,
+    "receivable_days": 45.17078613113628,
+    "shares_outstanding_cover": 144016355
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLI",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 5826000000.0,
+      "net_income": 640000000.0,
+      "ocf": 384000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "DONALDSON Co INC (DCI)",
+   "cik": 29644,
+   "ticker": "DCI",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2017-09-29",
+   "fiscal_year": "2017-07-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-09-29-XLI"
+   ],
+   "metrics": {
+    "revenue": 2371900000,
+    "net_income": 232800000,
+    "operating_cash_flow": 310300000,
+    "capital_expenditure": 65900000,
+    "total_assets": 1979700000,
+    "equity": 854500000,
+    "cash": 308400000,
+    "free_cash_flow": 244400000,
+    "total_debt": 611200000,
+    "net_margin": 0.0981491631181753,
+    "gross_margin": 0.34702137526877186,
+    "operating_margin": 0.13853872422952063,
+    "revenue_growth": 0.0682790613881008,
+    "ebitda": 403800000,
+    "debt_to_ebitda": 1.5136206042595344,
+    "interest_coverage": 16.851282051282052,
+    "ocf_to_debt": 0.5076897905759162,
+    "debt_to_equity": 0.7152720889409011,
+    "capex_to_da": 0.8763297872340425,
+    "capex_to_ocf": 0.21237512085078955,
+    "capex_to_revenue": 0.027783633374088283,
+    "inventory_days": 69.16806559917356,
+    "receivable_days": 76.58859985665501,
+    "shares_outstanding_cover": 129904887
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLI",
+     "fy": "2017-07-31",
+     "bot3": {
+      "revenue": 2371900000.0,
+      "net_income": 232800000.0,
+      "ocf": 310300000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Flowserve Corp (FLS)",
+   "cik": 30625,
+   "ticker": "FLS",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLI"
+   ],
+   "metrics": {
+    "revenue": 3944850000,
+    "net_income": 253668000,
+    "operating_cash_flow": 312741000,
+    "capital_expenditure": 66170000,
+    "total_assets": 4919642000,
+    "equity": 1790357000,
+    "cash": 670980000,
+    "free_cash_flow": 246571000,
+    "total_debt": 1377249000,
+    "net_margin": 0.06430358568766874,
+    "gross_margin": 0.3283698999961976,
+    "operating_margin": 0.10292913545508701,
+    "revenue_growth": 0.029270486914330762,
+    "ebitda": 510521000,
+    "debt_to_ebitda": 2.6977323165942244,
+    "interest_coverage": 7.3852309930883955,
+    "ocf_to_debt": 0.227076585279786,
+    "debt_to_equity": 0.7692594270304749,
+    "capex_to_da": 0.6333208908796815,
+    "capex_to_ocf": 0.21158082886477947,
+    "capex_to_revenue": 0.016773768330861756,
+    "inventory_days": 91.03880950224195,
+    "receivable_days": 73.60770878487142,
+    "backlog": 709000000,
+    "shares_outstanding_cover": 130901014
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLI",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 0.0,
+      "net_income": 253668000.0,
+      "ocf": 312741000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Emerson Electric Co (EMR)",
+   "cik": 32604,
+   "ticker": "EMR",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2023-09-29",
+   "fiscal_year": "2022-09-30",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-09-29-S1"
+   ],
+   "metrics": {
+    "revenue": 19629000000,
+    "net_income": 3231000000,
+    "operating_cash_flow": 2922000000,
+    "capital_expenditure": 531000000,
+    "total_assets": 35672000000,
+    "equity": 10364000000,
+    "cash": 1804000000,
+    "free_cash_flow": 2391000000,
+    "total_debt": 9291000000,
+    "net_margin": 0.1646033929390188,
+    "gross_margin": 0.4171379081970554,
+    "revenue_growth": 0.07638736565036197,
+    "ocf_to_debt": 0.31449790119470455,
+    "debt_to_equity": 0.8964685449633346,
+    "capex_to_da": 0.5110683349374399,
+    "capex_to_ocf": 0.18172484599589322,
+    "capex_to_revenue": 0.0270518110958276,
+    "inventory_days": 69.8990472860764,
+    "receivable_days": 55.93356768047278,
+    "backlog": 8100000000,
+    "shares_outstanding_cover": 591400000
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-09-29-S1",
+     "fy": "2022-09-30",
+     "bot3": {
+      "revenue": 19629000000.0,
+      "net_income": 3231000000.0,
+      "ocf": 2922000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Exxon Mobil Corp (XOM)",
+   "cik": 34088,
+   "ticker": "XOM",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 332238000000,
+    "net_income": 28844000000,
+    "operating_cash_flow": 51970000000,
+    "capital_expenditure": 28358000000,
+    "total_assets": 448980000000,
+    "equity": 259386000000,
+    "cash": 10681000000,
+    "free_cash_flow": 23612000000,
+    "total_debt": 40441000000,
+    "net_margin": 0.08681728158729586,
+    "revenue_growth": -0.049621694294663676,
+    "ebitda": 67864000000,
+    "debt_to_ebitda": 0.595912413061417,
+    "interest_coverage": 69.43781094527363,
+    "ocf_to_debt": 1.2850819712667838,
+    "debt_to_equity": 0.15591049632593895,
+    "capex_to_da": 1.0909860347016505,
+    "capex_to_ocf": 0.5456609582451414,
+    "capex_to_revenue": 0.08535447480420662,
+    "dividend_payout": 0.5973859381500486,
+    "shares_outstanding_cover": 4166763453
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "US Bancorp (USB)",
+   "cik": 36104,
+   "ticker": "USB",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 28656000000,
+    "net_income": 7570000000,
+    "operating_cash_flow": 7970000000,
+    "total_assets": 692345000000,
+    "equity": 65193000000,
+    "cash": 46890000000,
+    "free_cash_flow": 7970000000,
+    "total_debt": 17162000000,
+    "dividend_payout": 0.41849405548216645,
+    "net_interest_income": 16649000000,
+    "provision_for_credit_losses": 2186000000,
+    "deposits": 522216000000,
+    "loans": 383730000000,
+    "loans_to_deposits": 0.7348108828530723,
+    "equity_to_assets": 0.09416259234919007,
+    "roa": 0.010933855231134767,
+    "roe": 0.11611676100194807,
+    "efficiency_ratio": 0.5899439383321654,
+    "provision_to_loans": 0.0056967138352487425,
+    "htm_unrealized_loss_to_equity": -0.13944748669335666,
+    "shares_outstanding_cover": 1553695799
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Gap Inc (GAP)",
+   "cik": 39911,
+   "ticker": "GAP",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2023-03-31",
+   "fiscal_year": "2023-01-28",
+   "source": "FB63.1",
+   "cases": [
+    "FB64-B-2019-06-28-XLY",
+    "FB631-2023-03-31-S2"
+   ],
+   "metrics": {
+    "revenue": 15616000000,
+    "net_income": -202000000,
+    "operating_cash_flow": 607000000,
+    "capital_expenditure": 685000000,
+    "total_assets": 11386000000,
+    "equity": 2233000000,
+    "cash": 1215000000,
+    "free_cash_flow": -78000000,
+    "total_debt": 1836000000,
+    "net_margin": -0.012935450819672132,
+    "gross_margin": 0.34317366803278687,
+    "operating_margin": -0.004418545081967213,
+    "revenue_growth": -0.06322735452909423,
+    "ebitda": 471000000,
+    "debt_to_ebitda": 3.8980891719745223,
+    "ocf_to_debt": 0.33061002178649235,
+    "debt_to_equity": 0.8222122704881325,
+    "receivable_days": 7.946977459016393,
+    "shares_outstanding_cover": 366211735
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLY",
+     "fy": "2019-02-02",
+     "bot3": {
+      "revenue": 16580000000.0,
+      "net_income": 1003000000.0,
+      "ocf": 1381000000.0
+     }
+    },
+    {
+     "case": "FB631-2023-03-31-S2",
+     "fy": "2023-01-28",
+     "bot3": {
+      "revenue": 15616000000.0,
+      "net_income": -202000000.0,
+      "ocf": 607000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Halliburton Co (HAL)",
+   "cik": 45012,
+   "ticker": "HAL",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2017-09-29",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-09-29-XLE"
+   ],
+   "metrics": {
+    "revenue": 15887000000,
+    "net_income": -5763000000,
+    "operating_cash_flow": -1703000000,
+    "capital_expenditure": 798000000,
+    "total_assets": 27000000000,
+    "equity": 9409000000,
+    "cash": 4009000000,
+    "free_cash_flow": -2501000000,
+    "total_debt": 12377000000,
+    "net_margin": -0.36274941776295083,
+    "gross_margin": 0.7626990621262668,
+    "operating_margin": -0.426638131805879,
+    "revenue_growth": -0.32776202767316887,
+    "ebitda": -5275000000,
+    "ocf_to_debt": -0.13759392421426841,
+    "debt_to_equity": 1.3154426612817516,
+    "capex_to_da": 0.530938123752495,
+    "capex_to_ocf": -0.46858485026423957,
+    "capex_to_revenue": 0.05022974759237112,
+    "shares_outstanding_cover": 866933212
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLE",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 15887000000.0,
+      "net_income": -5763000000.0,
+      "ocf": -1703000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Helmerich & Payne, Inc. (HP)",
+   "cik": 46765,
+   "ticker": "HP",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2020-09-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLE",
+    "FB64-B-2020-12-31-XLE"
+   ],
+   "metrics": {
+    "revenue": 1773927000,
+    "net_income": -494497000,
+    "operating_cash_flow": 538881000,
+    "capital_expenditure": 140795000,
+    "total_assets": 4829621000,
+    "equity": 3318514000,
+    "cash": 487884000,
+    "free_cash_flow": 398086000,
+    "total_debt": 480727000,
+    "net_margin": -0.278758370553016,
+    "operating_margin": -0.34961246996071427,
+    "revenue_growth": -0.3661127965438504,
+    "ebitda": -138302000,
+    "ocf_to_debt": 1.1209709460879043,
+    "debt_to_equity": 0.1448621280488797,
+    "capex_to_da": 0.2921755190553763,
+    "capex_to_ocf": 0.2612728969846775,
+    "capex_to_revenue": 0.07936910594404392,
+    "shares_outstanding_cover": 107601988
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLE",
+     "fy": "2018-09-30",
+     "bot3": {
+      "revenue": 2487268000.0,
+      "net_income": 482672000.0,
+      "ocf": 544531000.0
+     }
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLE",
+     "fy": "2020-09-30",
+     "bot3": {
+      "revenue": 1773927000.0,
+      "net_income": -494497000.0,
+      "ocf": 538881000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Hershey Co (HSY)",
+   "cik": 47111,
+   "ticker": "HSY",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-12-31-XLP"
+   ],
+   "metrics": {
+    "revenue": 7986252000,
+    "net_income": 1149692000,
+    "operating_cash_flow": 1763873000,
+    "capital_expenditure": 318192000,
+    "total_assets": 8140395000,
+    "equity": 1739222000,
+    "cash": 493262000,
+    "free_cash_flow": 1445681000,
+    "total_debt": 4234203000,
+    "net_margin": 0.14395889335823614,
+    "gross_margin": 0.4535892431142919,
+    "operating_margin": 0.19983742060731366,
+    "revenue_growth": 0.02505214624591301,
+    "ebitda": 1887496000,
+    "debt_to_ebitda": 2.243291111610303,
+    "interest_coverage": 10.491263591065065,
+    "ocf_to_debt": 0.4165773346247216,
+    "debt_to_equity": 2.4345385465455243,
+    "dividend_payout": 0.5308482619692927,
+    "inventory_days": 68.19019843832426,
+    "receivable_days": 25.982874695163638,
+    "shares_outstanding_cover": 223805223
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLP",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 7986252000.0,
+      "net_income": 1149692000.0,
+      "ocf": 1763873000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Intel Corp (INTC)",
+   "cik": 50863,
+   "ticker": "INTC",
+   "sector": "information-technology",
+   "profile": "SEMICONDUCTOR",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-27",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 52853000000,
+    "net_income": -267000000,
+    "operating_cash_flow": 9697000000,
+    "capital_expenditure": 14646000000,
+    "total_assets": 211429000000,
+    "equity": 114281000000,
+    "cash": 14265000000,
+    "free_cash_flow": -4949000000,
+    "total_debt": 46585000000,
+    "net_margin": -0.005051747299112633,
+    "gross_margin": 0.34766238434904356,
+    "operating_margin": -0.04188976973870925,
+    "revenue_growth": -0.004670345191239322,
+    "ebitda": 8543000000,
+    "debt_to_ebitda": 5.4530024581528735,
+    "ocf_to_debt": 0.20815713212407427,
+    "debt_to_equity": 0.4076355649670549,
+    "capex_to_da": 1.3615320256577113,
+    "capex_to_ocf": 1.510364030112406,
+    "capex_to_revenue": 0.2771082057782907,
+    "rnd_expense": 13774000000,
+    "rnd_to_revenue": 0.26060961534823,
+    "inventory_days": 122.99350310342828,
+    "receivable_days": 26.511929313378616,
+    "shares_outstanding_cover": 4995000000
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Kirby Corp (KEX)",
+   "cik": 56047,
+   "ticker": "KEX",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLI"
+   ],
+   "metrics": {
+    "revenue": 2970697000,
+    "net_income": 78452000,
+    "operating_cash_flow": 346999000,
+    "capital_expenditure": 301861000,
+    "total_assets": 5871594000,
+    "equity": 3213187000,
+    "cash": 7800000,
+    "free_cash_flow": 45138000,
+    "total_debt": 1410188000,
+    "net_margin": 0.02640861723696493,
+    "operating_margin": 0.05227359101247956,
+    "revenue_growth": 0.3415249514770924,
+    "ebitda": 380261000,
+    "debt_to_ebitda": 3.7084739165993885,
+    "interest_coverage": 3.31417534574014,
+    "ocf_to_debt": 0.24606577279057829,
+    "debt_to_equity": 0.43887517284241473,
+    "capex_to_da": 1.341771420443433,
+    "capex_to_ocf": 0.8699189334839582,
+    "capex_to_revenue": 0.10161285381848098,
+    "receivable_days": 51.31457701677417,
+    "backlog": 80123000,
+    "shares_outstanding_cover": 59875000
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLI",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 2970697000.0,
+      "net_income": 78452000.0,
+      "ocf": 346999000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mccormick & Co Inc (MKC)",
+   "cik": 63754,
+   "ticker": "MKC",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-11-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLP"
+   ],
+   "metrics": {
+    "revenue": 5601300000,
+    "net_income": 747400000,
+    "operating_cash_flow": 1041300000,
+    "capital_expenditure": 225300000,
+    "total_assets": 12089700000,
+    "equity": 3926100000,
+    "cash": 423600000,
+    "free_cash_flow": 816000000,
+    "total_debt": 4017700000,
+    "net_margin": 0.1334333101244354,
+    "gross_margin": 0.4106903754485566,
+    "operating_margin": 0.178440719118776,
+    "revenue_growth": 0.04748101881288114,
+    "ebitda": 1164500000,
+    "debt_to_ebitda": 3.4501502790897383,
+    "interest_coverage": 7.37094395280236,
+    "ocf_to_debt": 0.2591781367449038,
+    "debt_to_equity": 1.0233310409821452,
+    "dividend_payout": 0.4416644367139417,
+    "inventory_days": 114.18067799690992,
+    "receivable_days": 34.43888025993966
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLP",
+     "fy": "2020-11-30",
+     "bot3": {
+      "revenue": 5601300000.0,
+      "net_income": 747400000.0,
+      "ocf": 1041300000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bank Of America Corp (BAC)",
+   "cik": 70858,
+   "ticker": "BAC",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 113097000000,
+    "net_income": 30509000000,
+    "operating_cash_flow": 12613000000,
+    "total_assets": 3411738000000,
+    "equity": 303243000000,
+    "cash": 231845000000,
+    "free_cash_flow": 12613000000,
+    "total_debt": 338216000000,
+    "net_interest_income": 60096000000,
+    "provision_for_credit_losses": 5595000000,
+    "deposits": 2018729000000,
+    "loans": 1172497000000,
+    "loans_to_deposits": 0.5808095093496948,
+    "equity_to_assets": 0.08888226469910644,
+    "roa": 0.008942363100566338,
+    "roe": 0.10060908248500378,
+    "efficiency_ratio": 0.6165238688913057,
+    "provision_to_loans": 0.004771867220129348,
+    "htm_unrealized_loss_to_equity": -0.26457329600353513,
+    "shares_outstanding_cover": 7176682170
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Wells Fargo & Company (WFC)",
+   "cik": 72971,
+   "ticker": "WFC",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 83699000000,
+    "net_income": 21338000000,
+    "operating_cash_flow": -19001000000,
+    "total_assets": 2148631000000,
+    "equity": 181117000000,
+    "cash": 172593000000,
+    "free_cash_flow": -19001000000,
+    "total_debt": 193035000000,
+    "dividend_payout": 0.254663042459462,
+    "net_interest_income": 47484000000,
+    "provision_for_credit_losses": 3658000000,
+    "deposits": 1426207000000,
+    "equity_to_assets": 0.08429413891915363,
+    "roa": 0.009930974653162875,
+    "roe": 0.11781334717337412,
+    "efficiency_ratio": 0.6552288557808337,
+    "htm_unrealized_loss_to_equity": -0.1779291838977015,
+    "shares_outstanding_cover": 3085635641
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Nucor Corp (NUE)",
+   "cik": 73309,
+   "ticker": "NUE",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [
+    "FB64-A-2017-09-29-XLB",
+    "FB64-B-2020-12-31-XLB"
+   ],
+   "metrics": {
+    "revenue": 32494000000,
+    "net_income": 1744000000,
+    "operating_cash_flow": 3234000000,
+    "capital_expenditure": 3422000000,
+    "total_assets": 35104000000,
+    "equity": 20936000000,
+    "cash": 2260000000,
+    "free_cash_flow": -188000000,
+    "total_debt": 6975000000,
+    "net_margin": 0.05367144703637595,
+    "gross_margin": 0.11934510986643689,
+    "revenue_growth": 0.05726556907659264,
+    "ebitda": 3964000000,
+    "debt_to_ebitda": 1.7595862764883956,
+    "interest_coverage": 16.105882352941176,
+    "ocf_to_debt": 0.46365591397849465,
+    "debt_to_equity": 0.3331581964081009,
+    "capex_to_da": 2.7911908646003263,
+    "capex_to_ocf": 1.0581323438466295,
+    "capex_to_revenue": 0.1053117498615129,
+    "inventory_days": 69.66836734693877,
+    "receivable_days": 34.8779774727642,
+    "shares_outstanding_cover": 227774615
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLB",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 16208122000.0,
+      "net_income": 796271000.0,
+      "ocf": 1737533000.0
+     }
+    },
+    {
+     "case": "FB64-B-2020-12-31-XLB",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 22588858000.0,
+      "net_income": 1271143000.0,
+      "ocf": 2809413000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Pepsico Inc (PEP)",
+   "cik": 77476,
+   "ticker": "PEP",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-29",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLP"
+   ],
+   "metrics": {
+    "revenue": 64661000000,
+    "net_income": 12515000000,
+    "operating_cash_flow": 9415000000,
+    "capital_expenditure": 3282000000,
+    "total_assets": 77648000000,
+    "equity": 14518000000,
+    "cash": 8721000000,
+    "free_cash_flow": 6133000000,
+    "total_debt": 32321000000,
+    "net_margin": 0.19354788821700872,
+    "gross_margin": 0.5456148219173845,
+    "operating_margin": 0.15635390730115525,
+    "revenue_growth": 0.017882723337268702,
+    "ebitda": 12509000000,
+    "debt_to_ebitda": 2.5838196498521064,
+    "interest_coverage": 6.629508196721312,
+    "ocf_to_debt": 0.29129668017697474,
+    "debt_to_equity": 2.2262708362033337,
+    "dividend_payout": 0.39392728725529363,
+    "inventory_days": 38.859126646472205,
+    "shares_outstanding_cover": 1404686108
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLP",
+     "fy": "2018-12-29",
+     "bot3": {
+      "revenue": 64661000000.0,
+      "net_income": 12515000000.0,
+      "ocf": 9415000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Aqua America Inc (WTRG)",
+   "cik": 78128,
+   "ticker": "WTRG",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLU"
+   ],
+   "metrics": {
+    "revenue": 838091000,
+    "net_income": 191988000,
+    "operating_cash_flow": 368522000,
+    "capital_expenditure": 495737000,
+    "total_assets": 6964496000,
+    "equity": 2009364000,
+    "cash": 3627000,
+    "free_cash_flow": -127215000,
+    "total_debt": 2543009000,
+    "net_margin": 0.22907774931361868,
+    "operating_margin": 0.385612063606458,
+    "revenue_growth": 0.03528735987152953,
+    "ebitda": 469851000,
+    "debt_to_ebitda": 5.412373284296511,
+    "interest_coverage": 3.267658894663404,
+    "ocf_to_debt": 0.14491572778546988,
+    "debt_to_equity": 1.2655790588464808,
+    "capex_to_da": 3.3798790506773573,
+    "capex_to_ocf": 1.3452032714464808,
+    "capex_to_revenue": 0.5915073661452038,
+    "dividend_payout": 0.7851324041085901,
+    "shares_outstanding_cover": 178145692
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLU",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 838091000.0,
+      "net_income": 191988000.0,
+      "ocf": 368522000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "PROCTER & GAMBLE Co (PG)",
+   "cik": 80424,
+   "ticker": "PG",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2026-06-30",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 87032000000,
+    "net_income": 16046000000,
+    "operating_cash_flow": 19556000000,
+    "capital_expenditure": 4409000000,
+    "total_assets": 126521000000,
+    "equity": 54311000000,
+    "cash": 9942000000,
+    "free_cash_flow": 15147000000,
+    "total_debt": 29299000000,
+    "net_margin": 0.18436896773600514,
+    "gross_margin": 0.5017694641051568,
+    "operating_margin": 0.22690504641970768,
+    "revenue_growth": 0.03260405296378899,
+    "ebitda": 22908000000,
+    "debt_to_ebitda": 1.2789855072463767,
+    "interest_coverage": 22.517673888255416,
+    "ocf_to_debt": 0.6674630533465306,
+    "debt_to_equity": 0.5394671429360535,
+    "dividend_payout": 0.637666708213885,
+    "inventory_days": 68.77104377104378,
+    "receivable_days": 25.398014523393694,
+    "shares_outstanding_cover": 2324433060
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Progressive Corp (PGR)",
+   "cik": 80661,
+   "ticker": "PGR",
+   "sector": "financials",
+   "profile": "INSURER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 87671000000,
+    "net_income": 11308000000,
+    "operating_cash_flow": 17548000000,
+    "capital_expenditure": 348000000,
+    "total_assets": 123039000000,
+    "equity": 30323000000,
+    "cash": 138000000,
+    "free_cash_flow": 17200000000,
+    "total_debt": 6897000000,
+    "dividend_payout": 0.2538910505836576,
+    "premiums_earned": 81661000000,
+    "loss_ratio": 0.6607682982084471,
+    "expense_ratio_approx": 0.2133821530473543,
+    "combined_ratio_approx": 0.8741504512558014,
+    "investment_income": 3549000000,
+    "claim_reserves_to_equity": 1.42828875770867,
+    "shares_outstanding_cover": 585906353
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Travelers Companies, Inc. (TRV)",
+   "cik": 86312,
+   "ticker": "TRV",
+   "sector": "financials",
+   "profile": "INSURER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 48828000000,
+    "net_income": 6288000000,
+    "operating_cash_flow": 10606000000,
+    "total_assets": 143708000000,
+    "equity": 32894000000,
+    "cash": 842000000,
+    "free_cash_flow": 10606000000,
+    "total_debt": 9267000000,
+    "dividend_payout": 0.15569338422391857,
+    "premiums_earned": 43914000000,
+    "loss_ratio": 0.6198706562827344,
+    "expense_ratio_approx": 0.16545976226260417,
+    "combined_ratio_approx": 0.7853304185453386,
+    "investment_income": 3959000000,
+    "claim_reserves_to_equity": 1.998449565270262,
+    "shares_outstanding_cover": 216237902
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Sherwin Williams Co (SHW)",
+   "cik": 89800,
+   "ticker": "SHW",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLY"
+   ],
+   "metrics": {
+    "revenue": 17534493000,
+    "net_income": 1108746000,
+    "operating_cash_flow": 1943700000,
+    "capital_expenditure": 250957000,
+    "total_assets": 19134279000,
+    "equity": 3730745000,
+    "cash": 155505000,
+    "free_cash_flow": 1692743000,
+    "total_debt": 9015248000,
+    "net_margin": 0.0632322816519417,
+    "gross_margin": 0.4230839180807794,
+    "operating_margin": 0.1489065010319945,
+    "revenue_growth": 0.17023098564928985,
+    "ebitda": 2889169000,
+    "debt_to_ebitda": 3.1203602143038363,
+    "interest_coverage": 7.119601673147295,
+    "ocf_to_debt": 0.21560139000058567,
+    "debt_to_equity": 2.4164739214285618,
+    "inventory_days": 65.49821019933806,
+    "receivable_days": 42.022904226543645,
+    "shares_outstanding_cover": 92718270
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLY",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 17534493000.0,
+      "net_income": 1108746000.0,
+      "ocf": 1943700000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Smith A O Corp (AOS)",
+   "cik": 91142,
+   "ticker": "AOS",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2017-09-29",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-09-29-XLK"
+   ],
+   "metrics": {
+    "revenue": 2685900000,
+    "net_income": 326500000,
+    "operating_cash_flow": 446600000,
+    "capital_expenditure": 80700000,
+    "total_assets": 2891000000,
+    "equity": 1515300000,
+    "cash": 330400000,
+    "free_cash_flow": 365900000,
+    "total_debt": 323600000,
+    "net_margin": 0.12156074314010201,
+    "gross_margin": 0.41673182173573103,
+    "operating_margin": 0.19174206038944117,
+    "revenue_growth": 0.058900059136605565,
+    "ebitda": 580100000,
+    "debt_to_ebitda": 0.5578348560593002,
+    "interest_coverage": 70.54794520547945,
+    "ocf_to_debt": 1.3800988875154512,
+    "debt_to_equity": 0.2135550716029829,
+    "capex_to_da": 1.23963133640553,
+    "capex_to_ocf": 0.18069861173309448,
+    "capex_to_revenue": 0.030045794705685244,
+    "inventory_days": 58.50344695518958
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLK",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 2685900000.0,
+      "net_income": 326500000.0,
+      "ocf": 446600000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Southern Co (SO)",
+   "cik": 92122,
+   "ticker": "SO",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [
+    "FB64-B-2021-12-31-XLU"
+   ],
+   "metrics": {
+    "revenue": 29553000000,
+    "net_income": 4341000000,
+    "operating_cash_flow": 9802000000,
+    "capital_expenditure": 12737000000,
+    "total_assets": 155720000000,
+    "equity": 36016000000,
+    "cash": 1639000000,
+    "free_cash_flow": -2935000000,
+    "total_debt": 66371000000,
+    "net_margin": 0.14688864074713226,
+    "operating_margin": 0.24650627685852536,
+    "revenue_growth": 0.1058599012123933,
+    "ebitda": 13315000000,
+    "debt_to_ebitda": 4.984678933533608,
+    "interest_coverage": 2.7061664190193166,
+    "ocf_to_debt": 0.14768498289915777,
+    "debt_to_equity": 1.8428198578409596,
+    "capex_to_da": 2.112271973466003,
+    "capex_to_ocf": 1.2994286880228525,
+    "capex_to_revenue": 0.43098839373329273,
+    "dividend_payout": 0.6945404284727021,
+    "shares_outstanding_cover": 1119391291
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLU",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 20375000000.0,
+      "net_income": 3103000000.0,
+      "ocf": 6696000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Chevron Corp (CVX)",
+   "cik": 93410,
+   "ticker": "CVX",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 189031000000,
+    "net_income": 12299000000,
+    "operating_cash_flow": 33939000000,
+    "capital_expenditure": 17347000000,
+    "total_assets": 324012000000,
+    "equity": 186450000000,
+    "cash": 7285000000,
+    "free_cash_flow": 16592000000,
+    "total_debt": 42126000000,
+    "net_margin": 0.0650634022990938,
+    "gross_margin": 0.427533050134634,
+    "revenue_growth": -0.06785770641839917,
+    "ebitda": 41092000000,
+    "debt_to_ebitda": 1.0251630487686167,
+    "interest_coverage": 17.222678718159408,
+    "ocf_to_debt": 0.8056544651759009,
+    "debt_to_equity": 0.22593724859211584,
+    "capex_to_da": 0.8616630240413272,
+    "capex_to_ocf": 0.5111228969621969,
+    "capex_to_revenue": 0.09176801688611921,
+    "dividend_payout": 1.0367509553622245,
+    "shares_outstanding_cover": 1995385539
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Tyson Foods Inc (TSN)",
+   "cik": 100493,
+   "ticker": "TSN",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2016-10-01",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLP"
+   ],
+   "metrics": {
+    "revenue": 36881000000,
+    "net_income": 1768000000,
+    "operating_cash_flow": 2716000000,
+    "capital_expenditure": 695000000,
+    "total_assets": 22373000000,
+    "equity": 9608000000,
+    "cash": 349000000,
+    "free_cash_flow": 2021000000,
+    "total_debt": 6279000000,
+    "net_margin": 0.04793796263658794,
+    "gross_margin": 0.12735554892763212,
+    "operating_margin": 0.07681461999403487,
+    "revenue_growth": -0.10857322408333936,
+    "ebitda": 3530000000,
+    "debt_to_ebitda": 1.7787535410764872,
+    "interest_coverage": 11.706611570247935,
+    "ocf_to_debt": 0.43255295429208473,
+    "debt_to_equity": 0.6535179017485429,
+    "dividend_payout": 0.12217194570135746,
+    "inventory_days": 30.983718617946806,
+    "receivable_days": 15.260703343184838
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLP",
+     "fy": "2016-10-01",
+     "bot3": {
+      "revenue": 36881000000.0,
+      "net_income": 1768000000.0,
+      "ocf": 2716000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Walmart Inc. (WMT)",
+   "cik": 104169,
+   "ticker": "WMT",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2026-01-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 713163000000,
+    "net_income": 21893000000,
+    "operating_cash_flow": 41565000000,
+    "capital_expenditure": 26642000000,
+    "total_assets": 284668000000,
+    "equity": 99617000000,
+    "cash": 10727000000,
+    "free_cash_flow": 14923000000,
+    "total_debt": 42344000000,
+    "net_margin": 0.03069845182658102,
+    "gross_margin": 0.24926699786724774,
+    "operating_margin": 0.041820733829433104,
+    "revenue_growth": 0.047252142117667706,
+    "ebitda": 44028000000,
+    "debt_to_ebitda": 0.9617516126101572,
+    "interest_coverage": 12.86669542709232,
+    "ocf_to_debt": 0.9816030606461364,
+    "debt_to_equity": 0.4250680104801389,
+    "dividend_payout": 0.34289498926597545,
+    "inventory_days": 40.1210601518505,
+    "shares_outstanding_cover": 7972402501
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Johnson & Johnson (JNJ)",
+   "cik": 200406,
+   "ticker": "JNJ",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2022-03-31",
+   "fiscal_year": "2022-01-02",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-03-31-S1"
+   ],
+   "metrics": {
+    "revenue": 93775000000,
+    "net_income": 20878000000,
+    "operating_cash_flow": 23410000000,
+    "capital_expenditure": 3652000000,
+    "total_assets": 182018000000,
+    "equity": 74023000000,
+    "cash": 14487000000,
+    "free_cash_flow": 19758000000,
+    "total_debt": 32116000000,
+    "net_margin": 0.22263929618768327,
+    "gross_margin": 0.6816315649160224,
+    "revenue_growth": 0.13551051051051055,
+    "ebitda": 30349000000,
+    "debt_to_ebitda": 1.0582226762002043,
+    "interest_coverage": 125.45901639344262,
+    "ocf_to_debt": 0.7289201644040354,
+    "debt_to_equity": 0.43386515002093945,
+    "rnd_expense": 14714000000,
+    "rnd_to_revenue": 0.15690749133564383,
+    "shares_outstanding_cover": 2629268158
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-03-31-S1",
+     "fy": "2022-01-02",
+     "bot3": {
+      "revenue": 93775000000.0,
+      "net_income": 20878000000.0,
+      "ocf": 23410000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Haemonetics Corp (HAE)",
+   "cik": 313143,
+   "ticker": "HAE",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2018-03-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLV"
+   ],
+   "metrics": {
+    "revenue": 903923000,
+    "net_income": 45572000,
+    "operating_cash_flow": 220350000,
+    "capital_expenditure": 74799000,
+    "total_assets": 1237339000,
+    "equity": 752429000,
+    "cash": 180169000,
+    "free_cash_flow": 145551000,
+    "total_debt": 253682000,
+    "net_margin": 0.05041579869081769,
+    "gross_margin": 0.4556892567176629,
+    "operating_margin": 0.06212586691565543,
+    "revenue_growth": 0.020095563109118864,
+    "ebitda": 145404000,
+    "debt_to_ebitda": 1.7446700228329344,
+    "interest_coverage": 7.328330940884771,
+    "ocf_to_debt": 0.8686071538382699,
+    "debt_to_equity": 0.3371507477781957,
+    "capex_to_da": 0.8381122054522842,
+    "capex_to_ocf": 0.3394554118447924,
+    "capex_to_revenue": 0.08274930497398561,
+    "rnd_expense": 39228000,
+    "rnd_to_revenue": 0.04339750177835944,
+    "shares_outstanding_cover": 52206831
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLV",
+     "fy": "2018-03-31",
+     "bot3": {
+      "revenue": 903923000.0,
+      "net_income": 45572000.0,
+      "ocf": 220350000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Church & Dwight Co Inc (CHD)",
+   "cik": 313927,
+   "ticker": "CHD",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2023-09-29",
+   "fiscal_year": "2022-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-09-29-S2"
+   ],
+   "metrics": {
+    "revenue": 5375600000,
+    "net_income": 413900000,
+    "operating_cash_flow": 885200000,
+    "capital_expenditure": 178800000,
+    "total_assets": 8345600000,
+    "equity": 3489900000,
+    "cash": 270300000,
+    "free_cash_flow": 706400000,
+    "total_debt": 2673500000,
+    "net_margin": 0.07699605625418558,
+    "gross_margin": 0.41855792841729295,
+    "operating_margin": 0.11120619093682566,
+    "revenue_growth": 0.03574112252172412,
+    "ebitda": 816800000,
+    "debt_to_ebitda": 3.273139079333986,
+    "interest_coverage": 6.671875,
+    "ocf_to_debt": 0.3311015522723022,
+    "debt_to_equity": 0.7660677956388435,
+    "dividend_payout": 0.6160908431988403,
+    "inventory_days": 75.508382390581,
+    "receivable_days": 28.653545650718062,
+    "shares_outstanding_cover": 244040705
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-09-29-S2",
+     "fy": "2022-12-31",
+     "bot3": {
+      "revenue": 5375600000.0,
+      "net_income": 413900000.0,
+      "ocf": 885200000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Deere & Co (DE)",
+   "cik": 315189,
+   "ticker": "DE",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-11-02",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 45684000000,
+    "net_income": 5027000000,
+    "operating_cash_flow": 7459000000,
+    "capital_expenditure": 1360000000,
+    "total_assets": 105996000000,
+    "equity": 25950000000,
+    "cash": 8276000000,
+    "free_cash_flow": 6099000000,
+    "total_debt": 20392000000,
+    "net_margin": 0.1100385255231591,
+    "revenue_growth": -0.11663701755742906,
+    "ebitda": 11656000000,
+    "debt_to_ebitda": 1.7494852436513384,
+    "interest_coverage": 2.9738170347003154,
+    "ocf_to_debt": 0.3657806983130639,
+    "debt_to_equity": 0.7858188824662813,
+    "capex_to_da": 0.6101390758187528,
+    "capex_to_ocf": 0.1823300710551012,
+    "capex_to_revenue": 0.029769722441117242,
+    "backlog": 1810000000,
+    "shares_outstanding_cover": 270445437
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Range Resources Corp (RRC)",
+   "cik": 315852,
+   "ticker": "RRC",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLE"
+   ],
+   "metrics": {
+    "revenue": 3282645000,
+    "net_income": -1746481000,
+    "operating_cash_flow": 990690000,
+    "capital_expenditure": 1477000,
+    "total_assets": 9708154000,
+    "equity": 4059431000,
+    "cash": 545000,
+    "free_cash_flow": 989213000,
+    "total_debt": 3869329000,
+    "net_margin": -0.5320346854442073,
+    "gross_margin": 0.8488880156093638,
+    "revenue_growth": 0.25722224562720464,
+    "ocf_to_debt": 0.2560366409783195,
+    "debt_to_equity": 0.9531702842097821,
+    "capex_to_da": 0.0022444045641797894,
+    "capex_to_ocf": 0.0014908800936720872,
+    "capex_to_revenue": 0.0004499420436873314,
+    "shares_outstanding_cover": 250161892
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLE",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 3282645000.0,
+      "net_income": -1746481000.0,
+      "ocf": 990690000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "NIKE, Inc. (NKE)",
+   "cik": 320187,
+   "ticker": "NKE",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2026-05-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 46398000000,
+    "net_income": 3108000000,
+    "operating_cash_flow": 2868000000,
+    "capital_expenditure": 684000000,
+    "total_assets": 38410000000,
+    "equity": 14865000000,
+    "cash": 7563000000,
+    "free_cash_flow": 2184000000,
+    "total_debt": 7942000000,
+    "net_margin": 0.06698564593301436,
+    "gross_margin": 0.42913487650329757,
+    "revenue_growth": 0.0019218726381480256,
+    "ebitda": 4970000000,
+    "debt_to_ebitda": 1.5979879275653923,
+    "interest_coverage": 13.074303405572756,
+    "ocf_to_debt": 0.3611181062704608,
+    "debt_to_equity": 0.5342751429532459,
+    "receivable_days": 46.65750678908574,
+    "shares_outstanding_cover": 855351589
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Autonation, Inc. (AN)",
+   "cik": 350698,
+   "ticker": "AN",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLY"
+   ],
+   "metrics": {
+    "revenue": 21335700000,
+    "net_income": 450000000,
+    "operating_cash_flow": 769200000,
+    "capital_expenditure": 269300000,
+    "total_assets": 10543300000,
+    "equity": 3162100000,
+    "cash": 42000000,
+    "free_cash_flow": 499900000,
+    "total_debt": 1748500000,
+    "net_margin": 0.021091410171684078,
+    "gross_margin": 0.1651223067440956,
+    "operating_margin": 0.038601967594220014,
+    "revenue_growth": -0.003600650078457779,
+    "ebitda": 823600000,
+    "debt_to_ebitda": 2.122996600291404,
+    "interest_coverage": 7.71883786316776,
+    "ocf_to_debt": 0.4399199313697455,
+    "debt_to_equity": 0.5529553145061826,
+    "inventory_days": 67.73914117455523,
+    "receivable_days": 11.32514986618672,
+    "backlog": 89500000,
+    "shares_outstanding_cover": 89474267
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLY",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 21335700000.0,
+      "net_income": 450000000.0,
+      "ocf": 769200000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Hawaiian Electric Industries Inc (HE)",
+   "cik": 354707,
+   "ticker": "HE",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2024-09-30",
+   "fiscal_year": "2023-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2024-09-30-S3"
+   ],
+   "metrics": {
+    "revenue": 3682166000,
+    "net_income": 201128000,
+    "operating_cash_flow": 551471000,
+    "capital_expenditure": 448296000,
+    "total_assets": 17243821000,
+    "equity": 2344841000,
+    "cash": 679546000,
+    "free_cash_flow": 103175000,
+    "total_debt": 2842429000,
+    "net_margin": 0.0546221979128589,
+    "operating_margin": 0.09575994129542231,
+    "revenue_growth": -0.015985900531402475,
+    "ebitda": 663401000,
+    "debt_to_ebitda": 4.284631768719071,
+    "interest_coverage": 1.6925344047156181,
+    "ocf_to_debt": 0.19401399296165356,
+    "debt_to_equity": 1.2122054331189194,
+    "capex_to_da": 1.4424077452485062,
+    "capex_to_ocf": 0.8129094730275934,
+    "capex_to_revenue": 0.12174790598794297,
+    "dividend_payout": 0.5616174774273099,
+    "shares_outstanding_cover": 110151798
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2024-09-30-S3",
+     "fy": "2023-12-31",
+     "bot3": {
+      "revenue": 3682166000.0,
+      "net_income": 201128000.0,
+      "ocf": 551471000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Home Depot, Inc. (HD)",
+   "cik": 354950,
+   "ticker": "HD",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2026-02-01",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 164683000000,
+    "net_income": 14156000000,
+    "operating_cash_flow": 16325000000,
+    "capital_expenditure": 3679000000,
+    "total_assets": 105095000000,
+    "equity": 12813000000,
+    "cash": 1389000000,
+    "free_cash_flow": 12646000000,
+    "total_debt": 53861000000,
+    "net_margin": 0.08595908503002739,
+    "gross_margin": 0.33315521334928316,
+    "operating_margin": 0.12684976591390731,
+    "revenue_growth": 0.032404679213109855,
+    "ebitda": 24404000000,
+    "debt_to_ebitda": 2.2070562202917556,
+    "interest_coverage": 8.660862354892206,
+    "ocf_to_debt": 0.30309500380609344,
+    "debt_to_equity": 4.203621322094747,
+    "inventory_days": 85.80747236336484,
+    "receivable_days": 12.405075205090993,
+    "backlog": 1100000000,
+    "shares_outstanding_cover": 996011466
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "PNC Financial Services Group, Inc. (PNC)",
+   "cik": 713676,
+   "ticker": "PNC",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 23099000000,
+    "net_income": 6997000000,
+    "operating_cash_flow": 4384000000,
+    "total_assets": 573572000000,
+    "equity": 60585000000,
+    "cash": 39713000000,
+    "free_cash_flow": 4384000000,
+    "total_debt": 57101000000,
+    "dividend_payout": 0.37658996712876946,
+    "net_interest_income": 14410000000,
+    "provision_for_credit_losses": 660000000,
+    "deposits": 440866000000,
+    "loans": 327071000000,
+    "loans_to_deposits": 0.7418830211447469,
+    "equity_to_assets": 0.10562754109335881,
+    "roa": 0.012198991582573766,
+    "roe": 0.11549063299496574,
+    "efficiency_ratio": 0.5989003852980649,
+    "provision_to_loans": 0.0020179104842679416,
+    "htm_unrealized_loss_to_equity": -0.035091194189981016,
+    "shares_outstanding_cover": 403370923
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Dominion Energy, Inc (D)",
+   "cik": 715957,
+   "ticker": "D",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [
+    "FB64-A-2017-09-29-XLU"
+   ],
+   "metrics": {
+    "revenue": 16506000000,
+    "net_income": 2998000000,
+    "operating_cash_flow": 5361000000,
+    "total_assets": 115857000000,
+    "equity": 29083000000,
+    "cash": 250000000,
+    "free_cash_flow": 5361000000,
+    "total_debt": 48789000000,
+    "net_margin": 0.18163092208893736,
+    "operating_margin": 0.26741790863928266,
+    "revenue_growth": 0.14157272287156797,
+    "ebitda": 6801000000,
+    "debt_to_ebitda": 7.173797970886635,
+    "interest_coverage": 2.453585325180656,
+    "ocf_to_debt": 0.10988132570866384,
+    "debt_to_equity": 1.6775779665096449,
+    "dividend_payout": 0.7598398932621748,
+    "shares_outstanding_cover": 878785631
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLU",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 11737000000.0,
+      "net_income": 2123000000.0,
+      "ocf": 4127000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Murphy Oil Corp (MUR)",
+   "cik": 717423,
+   "ticker": "MUR",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLE"
+   ],
+   "metrics": {
+    "revenue": 1967341000,
+    "net_income": -1148777000,
+    "operating_cash_flow": 802708000,
+    "total_assets": 10620852000,
+    "equity": 4214337000,
+    "cash": 310606000,
+    "free_cash_flow": 802708000,
+    "total_debt": 2788067000,
+    "net_margin": -0.5839236817613215,
+    "operating_margin": -0.6924620591956351,
+    "revenue_growth": -0.30459379870225123,
+    "ebitda": -375070000,
+    "ocf_to_debt": 0.2879084326165763,
+    "debt_to_equity": 0.6615671694029215,
+    "shares_outstanding_cover": 153598625
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLE",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 1967341000.0,
+      "net_income": -1148777000.0,
+      "ocf": 802708000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "SVB Financial Group (SIVB)",
+   "cik": 719739,
+   "ticker": "SIVB",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2022-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 1503000000,
+    "net_income": 1609000000,
+    "operating_cash_flow": 2864000000,
+    "capital_expenditure": 215000000,
+    "total_assets": 211793000000,
+    "equity": 16004000000,
+    "cash": 13803000000,
+    "free_cash_flow": 2649000000,
+    "total_debt": 18935000000,
+    "dividend_payout": 0.10130515848353014,
+    "net_interest_income": 4485000000,
+    "provision_for_credit_losses": 420000000,
+    "deposits": 173109000000,
+    "loans": 73614000000,
+    "loans_to_deposits": 0.42524652097811205,
+    "equity_to_assets": 0.07556434820792,
+    "roa": 0.0075970405065323215,
+    "roe": 0.10053736565858536,
+    "efficiency_ratio": 0.582810236600676,
+    "provision_to_loans": 0.005705436465889641,
+    "htm_unrealized_loss_to_equity": -0.9471382154461385,
+    "shares_outstanding_cover": 59200925
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Williams Sonoma Inc (WSM)",
+   "cik": 719955,
+   "ticker": "WSM",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2017-09-29",
+   "fiscal_year": "2017-01-29",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-09-29-XLY"
+   ],
+   "metrics": {
+    "revenue": 5083812000,
+    "net_income": 305387000,
+    "operating_cash_flow": 524709000,
+    "capital_expenditure": 197414000,
+    "total_assets": 2476879000,
+    "equity": 1248220000,
+    "cash": 213713000,
+    "free_cash_flow": 327295000,
+    "total_debt": 0,
+    "net_margin": 0.06007047467530271,
+    "gross_margin": 0.3704523298658566,
+    "operating_margin": 0.09296154145747325,
+    "revenue_growth": 0.021647920355138295,
+    "ebitda": 645794000,
+    "debt_to_ebitda": 0.0,
+    "debt_to_equity": 0.0,
+    "shares_outstanding_cover": 86840278
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLY",
+     "fy": "2017-01-29",
+     "bot3": {
+      "revenue": 5083812000.0,
+      "net_income": 305387000.0,
+      "ocf": 524709000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Micron Technology Inc (MU)",
+   "cik": 723125,
+   "ticker": "MU",
+   "sector": "information-technology",
+   "profile": "SEMICONDUCTOR",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2026-09-03",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 133188000000,
+    "net_income": 84969000000,
+    "operating_cash_flow": 89675000000,
+    "capital_expenditure": 30712000000,
+    "total_assets": 195888000000,
+    "equity": 138378000000,
+    "cash": 38364000000,
+    "free_cash_flow": 58963000000,
+    "total_debt": 5179000000,
+    "net_margin": 0.6379628795386971,
+    "gross_margin": 0.8071598041865633,
+    "operating_margin": 0.7458629906598192,
+    "revenue_growth": 2.563272513243084,
+    "ebitda": 108843000000,
+    "debt_to_ebitda": 0.047582297437593596,
+    "interest_coverage": 937.1698113207547,
+    "ocf_to_debt": 17.315118748793203,
+    "debt_to_equity": 0.03742646952550261,
+    "capex_to_da": 3.231821530043144,
+    "capex_to_ocf": 0.34248118204627825,
+    "capex_to_revenue": 0.23059134456557648,
+    "rnd_expense": 5650000000,
+    "rnd_to_revenue": 0.042421239150674236,
+    "inventory_days": 147.39838031459274,
+    "receivable_days": 87.12830735501697,
+    "backlog": 134000000000,
+    "shares_outstanding_cover": 1131423212
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Realty Income Corp (O)",
+   "cik": 726728,
+   "ticker": "O",
+   "sector": "real-estate",
+   "profile": "REIT",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 5749377000,
+    "net_income": 1058590000,
+    "operating_cash_flow": 3994754000,
+    "capital_expenditure": 131800000,
+    "total_assets": 72795612000,
+    "equity": 39438695000,
+    "cash": 434842000,
+    "free_cash_flow": 3862954000,
+    "total_debt": 25586508000,
+    "ebitda": 4751813000,
+    "debt_to_ebitda": 5.384578054734056,
+    "interest_coverage": 2.0770594246627456,
+    "ocf_to_debt": 0.1561273621238193,
+    "debt_to_equity": 0.6487665983877002,
+    "ffo": 4054125000,
+    "ffo_per_share": 4.463253604951483,
+    "dividends_to_ffo": 0.7204748250238954,
+    "debt_to_real_estate_gross": 0.4114086601427547,
+    "shares_outstanding_cover": 932440218
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Verizon Communications Inc (VZ)",
+   "cik": 732712,
+   "ticker": "VZ",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 138191000000,
+    "net_income": 17174000000,
+    "operating_cash_flow": 37137000000,
+    "total_assets": 404258000000,
+    "equity": 105741000000,
+    "cash": 19048000000,
+    "free_cash_flow": 37137000000,
+    "total_debt": 158150000000,
+    "net_margin": 0.12427726841834852,
+    "operating_margin": 0.2117286943433364,
+    "revenue_growth": 0.02524705463394361,
+    "ebitda": 47608000000,
+    "debt_to_ebitda": 3.321920685599059,
+    "interest_coverage": 4.370929190319689,
+    "ocf_to_debt": 0.2348213721150806,
+    "debt_to_equity": 1.4956355623646458,
+    "dividend_payout": 0.6685105391871433,
+    "shares_outstanding_cover": 4217684168
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "NextEra Energy Inc (NEE)",
+   "cik": 753308,
+   "ticker": "NEE",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [
+    "FB64-B-2019-12-31-XLU"
+   ],
+   "metrics": {
+    "revenue": 25800000000,
+    "net_income": 6835000000,
+    "operating_cash_flow": 12485000000,
+    "total_assets": 212721000000,
+    "equity": 54608000000,
+    "cash": 2812000000,
+    "free_cash_flow": 12485000000,
+    "total_debt": 93056000000,
+    "net_margin": 0.26492248062015505,
+    "operating_margin": 0.3209302325581395,
+    "revenue_growth": 0.09787234042553195,
+    "ebitda": 14860000000,
+    "debt_to_ebitda": 6.262180349932705,
+    "interest_coverage": 2.365038560411311,
+    "ocf_to_debt": 0.13416652338376892,
+    "debt_to_equity": 1.70407266334603,
+    "dividend_payout": 0.6847110460863204,
+    "shares_outstanding_cover": 2083521964
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLU",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 15400000000.0,
+      "net_income": 6638000000.0,
+      "ocf": 6593000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Altria Group, Inc. (MO)",
+   "cik": 764180,
+   "ticker": "MO",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLP"
+   ],
+   "metrics": {
+    "revenue": 26153000000,
+    "net_income": 4467000000,
+    "operating_cash_flow": 8385000000,
+    "capital_expenditure": 231000000,
+    "total_assets": 47414000000,
+    "equity": 2839000000,
+    "cash": 4945000000,
+    "free_cash_flow": 8154000000,
+    "total_debt": 29471000000,
+    "net_margin": 0.17080258478950788,
+    "gross_margin": 0.4979543455817688,
+    "operating_margin": 0.4157458035407028,
+    "revenue_growth": 0.04153723616089211,
+    "ebitda": 11130000000,
+    "debt_to_ebitda": 2.6478885893980233,
+    "interest_coverage": 8.890433360588716,
+    "ocf_to_debt": 0.28451698279664756,
+    "debt_to_equity": 10.38076787601268,
+    "dividend_payout": 1.4081038728453101,
+    "inventory_days": 91.78690202097722,
+    "shares_outstanding_cover": 1858689654
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLP",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 26153000000.0,
+      "net_income": 4467000000.0,
+      "ocf": 8385000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Pinnacle West Capital Corp (PNW)",
+   "cik": 764622,
+   "ticker": "PNW",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLU"
+   ],
+   "metrics": {
+    "revenue": 3586982000,
+    "net_income": 570052000,
+    "operating_cash_flow": 966365000,
+    "capital_expenditure": 1326584000,
+    "total_assets": 20020421000,
+    "equity": 5633503000,
+    "cash": 59968000,
+    "free_cash_flow": -360219000,
+    "total_debt": 6483266000,
+    "net_margin": 0.15892245904774543,
+    "operating_margin": 0.21972566352437786,
+    "revenue_growth": 0.033352356484440904,
+    "ebitda": 1474405000,
+    "debt_to_ebitda": 4.397208365408419,
+    "interest_coverage": 3.4421476955597,
+    "ocf_to_debt": 0.14905527553550943,
+    "debt_to_equity": 1.1508409598787823,
+    "capex_to_da": 1.9330829883439489,
+    "capex_to_ocf": 1.3727566706161751,
+    "capex_to_revenue": 0.36983291245955513,
+    "dividend_payout": 0.6149912639548673,
+    "shares_outstanding_cover": 112691601
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLU",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 3586982000.0,
+      "net_income": 570052000.0,
+      "ocf": 966365000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Alaska Air Group, Inc. (ALK)",
+   "cik": 766421,
+   "ticker": "ALK",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLI"
+   ],
+   "metrics": {
+    "revenue": 3566000000,
+    "net_income": -1324000000,
+    "operating_cash_flow": -234000000,
+    "capital_expenditure": 206000000,
+    "total_assets": 14046000000,
+    "equity": 2988000000,
+    "cash": 1370000000,
+    "free_cash_flow": -440000000,
+    "total_debt": 3495000000,
+    "net_margin": -0.3712843522153674,
+    "operating_margin": -0.4977565900168256,
+    "revenue_growth": -0.5938959116273773,
+    "ebitda": -1355000000,
+    "ocf_to_debt": -0.06695278969957082,
+    "debt_to_equity": 1.1696787148594376,
+    "capex_to_da": 0.49047619047619045,
+    "capex_to_ocf": -0.8803418803418803,
+    "capex_to_revenue": 0.05776780706674145,
+    "shares_outstanding_cover": 124226396
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLI",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 3566000000.0,
+      "net_income": -1324000000.0,
+      "ocf": -234000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Autodesk, Inc. (ADSK)",
+   "cik": 769397,
+   "ticker": "ADSK",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2021-01-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLK"
+   ],
+   "metrics": {
+    "revenue": 3790400000,
+    "net_income": 1208200000,
+    "operating_cash_flow": 1437200000,
+    "capital_expenditure": 91100000,
+    "total_assets": 7279800000,
+    "equity": 965500000,
+    "cash": 1772200000,
+    "free_cash_flow": 1346100000,
+    "total_debt": 1650000000,
+    "net_margin": 0.3187526382439848,
+    "gross_margin": 0.9110647952722668,
+    "operating_margin": 0.16597192908400168,
+    "revenue_growth": 0.15762147634608925,
+    "ebitda": 752900000,
+    "debt_to_ebitda": 2.1915260990835437,
+    "interest_coverage": 10.033492822966506,
+    "ocf_to_debt": 0.871030303030303,
+    "debt_to_equity": 1.7089590885551527,
+    "rnd_expense": 932500000,
+    "rnd_to_revenue": 0.2460162515829464,
+    "shares_outstanding_cover": 219592294
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLK",
+     "fy": "2021-01-31",
+     "bot3": {
+      "revenue": 3790400000.0,
+      "net_income": 1208200000.0,
+      "ocf": 1437200000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Honeywell International Inc (HON)",
+   "cik": 773840,
+   "ticker": "HON",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 37442000000,
+    "net_income": 4729000000,
+    "operating_cash_flow": 6408000000,
+    "capital_expenditure": 986000000,
+    "total_assets": 73681000000,
+    "equity": 13904000000,
+    "cash": 12487000000,
+    "free_cash_flow": 5422000000,
+    "total_debt": 34939000000,
+    "net_margin": 0.12630201378131511,
+    "gross_margin": 0.3693445862934672,
+    "operating_margin": 0.2170557128358528,
+    "revenue_growth": 0.07849180516749721,
+    "ebitda": 9515000000,
+    "debt_to_ebitda": 3.671991592222806,
+    "interest_coverage": 6.251538461538462,
+    "ocf_to_debt": 0.1834053636337617,
+    "debt_to_equity": 2.512873993095512,
+    "capex_to_da": 0.7103746397694525,
+    "capex_to_ocf": 0.15387016229712858,
+    "capex_to_revenue": 0.026334063351316703,
+    "inventory_days": 95.24965061618599,
+    "receivable_days": 74.29263928208962,
+    "backlog": 37475000000,
+    "shares_outstanding_cover": 635675701
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "DENTSPLY SIRONA Inc. (XRAY)",
+   "cik": 818479,
+   "ticker": "XRAY",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLV"
+   ],
+   "metrics": {
+    "revenue": 3342000000,
+    "net_income": -83000000,
+    "operating_cash_flow": 635000000,
+    "capital_expenditure": 87000000,
+    "total_assets": 9342000000,
+    "equity": 4967000000,
+    "cash": 438000000,
+    "free_cash_flow": 548000000,
+    "total_debt": 2284000000,
+    "net_margin": -0.02483542788749252,
+    "gross_margin": 0.4958108916816278,
+    "operating_margin": -0.003590664272890485,
+    "revenue_growth": -0.1705137751303053,
+    "ebitda": 322000000,
+    "debt_to_ebitda": 7.093167701863354,
+    "ocf_to_debt": 0.27802101576182137,
+    "debt_to_equity": 0.4598349104086974,
+    "capex_to_da": 0.26047904191616766,
+    "capex_to_ocf": 0.13700787401574804,
+    "capex_to_revenue": 0.026032315978456014,
+    "rnd_expense": 115000000,
+    "rnd_to_revenue": 0.03441053261520048,
+    "shares_outstanding_cover": 219048498
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLV",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 3342000000.0,
+      "net_income": -83000000.0,
+      "ocf": 635000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Citigroup Inc (C)",
+   "cik": 831001,
+   "ticker": "C",
+   "sector": "financials",
+   "profile": "BANK",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 85225000000,
+    "net_income": 14306000000,
+    "operating_cash_flow": -67632000000,
+    "capital_expenditure": 6520000000,
+    "total_assets": 2657202000000,
+    "equity": 212291000000,
+    "cash": 349579000000,
+    "free_cash_flow": -74152000000,
+    "total_debt": 367705000000,
+    "dividend_payout": 0.37550678037187196,
+    "net_interest_income": 59792000000,
+    "provision_for_credit_losses": 9497000000,
+    "deposits": 1403573000000,
+    "loans": 732983000000,
+    "loans_to_deposits": 0.5222264891102921,
+    "equity_to_assets": 0.07989268410907413,
+    "roa": 0.0053838586603502485,
+    "roe": 0.06738863164241536,
+    "efficiency_ratio": 0.6468993839835729,
+    "provision_to_loans": 0.012956644287793851,
+    "htm_unrealized_loss_to_equity": -0.048570123085764354,
+    "shares_outstanding_cover": 1749319009
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "HCA Holdings, Inc. (HCA)",
+   "cik": 860730,
+   "ticker": "HCA",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLV"
+   ],
+   "metrics": {
+    "revenue": 41490000000,
+    "net_income": 2890000000,
+    "operating_cash_flow": 5653000000,
+    "capital_expenditure": 2760000000,
+    "total_assets": 33758000000,
+    "equity": -7302000000,
+    "cash": 646000000,
+    "free_cash_flow": 2893000000,
+    "total_debt": 31376000000,
+    "net_margin": 0.06965533863581586,
+    "revenue_growth": 0.04566762437622862,
+    "ebitda": 8483000000,
+    "debt_to_ebitda": 3.6986915006483554,
+    "interest_coverage": 3.817809021675454,
+    "ocf_to_debt": 0.18016955634880163,
+    "capex_to_da": 1.4038657171922686,
+    "capex_to_ocf": 0.48823633468954536,
+    "capex_to_revenue": 0.06652205350686913,
+    "shares_outstanding_cover": 370153000
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLV",
+     "fy": "2014-12-31",
+     "bot3": {
+      "revenue": 36918000000.0,
+      "net_income": 1875000000.0,
+      "ocf": 4448000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Trimble Inc. (TRMB)",
+   "cik": 864749,
+   "ticker": "TRMB",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2022-09-30",
+   "fiscal_year": "2021-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-09-30-S2"
+   ],
+   "metrics": {
+    "revenue": 3659400000,
+    "net_income": 492700000,
+    "operating_cash_flow": 750500000,
+    "capital_expenditure": 46100000,
+    "total_assets": 7099600000,
+    "equity": 3944700000,
+    "cash": 325700000,
+    "free_cash_flow": 704400000,
+    "total_debt": 1293200000,
+    "net_margin": 0.1346395583975515,
+    "gross_margin": 0.5560201125867629,
+    "operating_margin": 0.15330382029840958,
+    "revenue_growth": 0.1609771573604062,
+    "ebitda": 602300000,
+    "debt_to_ebitda": 2.147102772704632,
+    "interest_coverage": 9.077669902912621,
+    "ocf_to_debt": 0.5803433343643675,
+    "debt_to_equity": 0.3278322812888179,
+    "capex_to_da": 1.116222760290557,
+    "capex_to_ocf": 0.0614257161892072,
+    "capex_to_revenue": 0.012597693610974476,
+    "inventory_days": 81.63291061314948,
+    "receivable_days": 62.31950592993387,
+    "backlog": 1800000000,
+    "shares_outstanding_cover": 251215563
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-09-30-S2",
+     "fy": "2021-12-31",
+     "bot3": {
+      "revenue": 3659400000.0,
+      "net_income": 492700000.0,
+      "ocf": 750500000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Agco Corp (AGCO)",
+   "cik": 880266,
+   "ticker": "AGCO",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2022-09-30",
+   "fiscal_year": "2021-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-09-30-S3"
+   ],
+   "metrics": {
+    "revenue": 11138300000,
+    "net_income": 897000000,
+    "operating_cash_flow": 660200000,
+    "capital_expenditure": 269800000,
+    "total_assets": 9182100000,
+    "equity": 3415900000,
+    "cash": 889100000,
+    "free_cash_flow": 390400000,
+    "total_debt": 1413300000,
+    "net_margin": 0.08053293590583842,
+    "gross_margin": 0.2309418852068987,
+    "operating_margin": 0.08990600001795607,
+    "revenue_growth": 0.2173404592500301,
+    "ebitda": 1222100000,
+    "debt_to_ebitda": 1.1564520088372474,
+    "interest_coverage": 39.425196850393704,
+    "ocf_to_debt": 0.46713365881270785,
+    "debt_to_equity": 0.41374162007084514,
+    "capex_to_da": 1.2224739465337562,
+    "capex_to_ocf": 0.40866404119963645,
+    "capex_to_revenue": 0.024222726987062657,
+    "inventory_days": 110.5183866448751,
+    "shares_outstanding_cover": 74536804
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-09-30-S3",
+     "fy": "2021-12-31",
+     "bot3": {
+      "revenue": 11138300000.0,
+      "net_income": 897000000.0,
+      "ocf": 660200000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Gilead Sciences Inc (GILD)",
+   "cik": 882095,
+   "ticker": "GILD",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLV"
+   ],
+   "metrics": {
+    "revenue": 22449000000,
+    "net_income": 5386000000,
+    "operating_cash_flow": 9144000000,
+    "capital_expenditure": 825000000,
+    "total_assets": 61627000000,
+    "equity": 22525000000,
+    "cash": 11631000000,
+    "free_cash_flow": 8319000000,
+    "total_debt": 24593000000,
+    "net_margin": 0.23992160007127267,
+    "gross_margin": 0.7917501893180097,
+    "operating_margin": 0.19096619003073634,
+    "revenue_growth": 0.014552356849098391,
+    "ebitda": 4542000000,
+    "debt_to_ebitda": 5.414575077058564,
+    "interest_coverage": 4.30854271356784,
+    "ocf_to_debt": 0.37181311755377544,
+    "debt_to_equity": 1.0918091009988902,
+    "dividend_payout": 0.5982176011882658,
+    "rnd_expense": 9106000000,
+    "rnd_to_revenue": 0.4056305403358724,
+    "shares_outstanding_cover": 1263636656
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLV",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 22449000000.0,
+      "net_income": 5386000000.0,
+      "ocf": 9144000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Cheesecake Factory Inc (CAKE)",
+   "cik": 887596,
+   "ticker": "CAKE",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2017-01-03",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLY"
+   ],
+   "metrics": {
+    "revenue": 2275719000,
+    "net_income": 139494000,
+    "operating_cash_flow": 302520000,
+    "capital_expenditure": 115821000,
+    "total_assets": 1293319000,
+    "equity": 603207000,
+    "cash": 53839000,
+    "free_cash_flow": 186699000,
+    "total_debt": 0,
+    "net_margin": 0.06129667151348651,
+    "gross_margin": 0.7685883011039588,
+    "operating_margin": 0.0883206582183477,
+    "revenue_growth": 0.08336153943927682,
+    "ebitda": 289003000,
+    "debt_to_ebitda": 0.0,
+    "debt_to_equity": 0.0,
+    "inventory_days": 24.206821513478207,
+    "receivable_days": 2.5071988237563603,
+    "shares_outstanding_cover": 47725557
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLY",
+     "fy": "2017-01-03",
+     "bot3": {
+      "revenue": 2275719000.0,
+      "net_income": 139494000.0,
+      "ocf": 302520000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "SM Energy Co (SM)",
+   "cik": 893538,
+   "ticker": "SM",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLE"
+   ],
+   "metrics": {
+    "revenue": 2067072000,
+    "net_income": 508407000,
+    "operating_cash_flow": 720629000,
+    "total_assets": 6352862000,
+    "equity": 2920322000,
+    "cash": 77965000,
+    "free_cash_flow": 720629000,
+    "total_debt": 2448439000,
+    "net_margin": 0.24595514815158834,
+    "gross_margin": 0.7642235006811567,
+    "operating_margin": 0.40459983977336056,
+    "revenue_growth": 0.8302779588020288,
+    "ebitda": 836337000,
+    "debt_to_ebitda": 2.927574649931786,
+    "interest_coverage": 5.1976744186046515,
+    "ocf_to_debt": 0.2943218107537088,
+    "debt_to_equity": 0.838414051601159,
+    "dividend_payout": 0.02201189204711973,
+    "shares_outstanding_cover": 112243245
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLE",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 2067072000.0,
+      "net_income": 508407000.0,
+      "ocf": 720629000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Chubb Ltd (CB)",
+   "cik": 896159,
+   "ticker": "CB",
+   "sector": "financials",
+   "profile": "INSURER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 59402000000,
+    "net_income": 10310000000,
+    "operating_cash_flow": 12816000000,
+    "total_assets": 272327000000,
+    "equity": 73757000000,
+    "cash": 2470000000,
+    "free_cash_flow": 12816000000,
+    "total_debt": 17227000000,
+    "dividend_payout": 0.14597478176527642,
+    "premiums_earned": 53014000000,
+    "loss_ratio": 0.5036405477798317,
+    "expense_ratio_approx": 0.27070207869619345,
+    "combined_ratio_approx": 0.7743426264760253,
+    "investment_income": 6465000000,
+    "claim_reserves_to_equity": 1.193351139552856,
+    "shares_outstanding_cover": 390156552
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Allstate Corp (ALL)",
+   "cik": 899051,
+   "ticker": "ALL",
+   "sector": "financials",
+   "profile": "INSURER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 67685000000,
+    "net_income": 10282000000,
+    "operating_cash_flow": 10110000000,
+    "capital_expenditure": 228000000,
+    "total_assets": 119758000000,
+    "equity": 30610000000,
+    "cash": 678000000,
+    "free_cash_flow": 9882000000,
+    "total_debt": 7490000000,
+    "dividend_payout": 0.10075860727484925,
+    "premiums_earned": 61449000000,
+    "loss_ratio": 0.9134729613175153,
+    "expense_ratio_approx": 0.13651971553646114,
+    "combined_ratio_approx": 1.0499926768539765,
+    "investment_income": 3449000000,
+    "claim_reserves_to_equity": 1.3420124142437113,
+    "shares_outstanding_cover": 259535842
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Vivmark Residential (EQR)",
+   "cik": 906107,
+   "ticker": "EQR",
+   "sector": "real-estate",
+   "profile": "REIT",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 3093959000,
+    "net_income": 1120089000,
+    "operating_cash_flow": 1648763000,
+    "capital_expenditure": 661594000,
+    "total_assets": 20746023000,
+    "equity": 11041499000,
+    "cash": 55904000,
+    "free_cash_flow": 987169000,
+    "total_debt": 8828642000,
+    "ebitda": 2489727000,
+    "debt_to_ebitda": 3.5460281388280723,
+    "interest_coverage": 4.82182739131285,
+    "ocf_to_debt": 0.18675159781085246,
+    "debt_to_equity": 0.7995872661855061,
+    "ffo": 1502679000,
+    "ffo_per_share": 3.8489668580034886,
+    "dividends_to_ffo": 0.6962544894817855,
+    "debt_to_real_estate_gross": 0.28988329959214076,
+    "shares_outstanding_cover": 377547108
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Costco Wholesale Corp (COST)",
+   "cik": 909832,
+   "ticker": "COST",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2025-03-31",
+   "fiscal_year": "2024-09-01",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-03-31-S1"
+   ],
+   "metrics": {
+    "revenue": 254453000000,
+    "net_income": 7367000000,
+    "operating_cash_flow": 11339000000,
+    "capital_expenditure": 4710000000,
+    "total_assets": 69831000000,
+    "equity": 23622000000,
+    "cash": 9906000000,
+    "free_cash_flow": 6629000000,
+    "total_debt": 5897000000,
+    "net_margin": 0.028952301603832536,
+    "gross_margin": 0.1261333134213391,
+    "operating_margin": 0.036490039417888566,
+    "revenue_growth": 0.05020017334599025,
+    "ebitda": 11522000000,
+    "debt_to_ebitda": 0.5118035063357056,
+    "interest_coverage": 54.94082840236686,
+    "ocf_to_debt": 1.9228421231134476,
+    "debt_to_equity": 0.24964016594699856,
+    "dividend_payout": 1.227229537125017,
+    "inventory_days": 30.608995403808272,
+    "shares_outstanding_cover": 443073537
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-03-31-S1",
+     "fy": "2024-09-01",
+     "bot3": {
+      "revenue": 254453000000.0,
+      "net_income": 7367000000.0,
+      "ocf": 11339000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Hain Celestial Group Inc (HAIN)",
+   "cik": 910406,
+   "ticker": "HAIN",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2017-09-29",
+   "fiscal_year": "2017-06-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-09-29-XLP"
+   ],
+   "metrics": {
+    "revenue": 2853111000,
+    "net_income": 67430000,
+    "operating_cash_flow": 216624000,
+    "total_assets": 2931104000,
+    "equity": 1712832000,
+    "cash": 146992000,
+    "free_cash_flow": 216624000,
+    "total_debt": 750148000,
+    "net_margin": 0.023633850908709828,
+    "gross_margin": 0.1897479628377585,
+    "operating_margin": 0.03883655420346422,
+    "revenue_growth": -0.011181566063879433,
+    "ebitda": 179502000,
+    "debt_to_ebitda": 4.179050929794654,
+    "ocf_to_debt": 0.2887750150636941,
+    "debt_to_equity": 0.43795772148114936,
+    "inventory_days": 67.46757311270866,
+    "receivable_days": 31.782548943942242,
+    "shares_outstanding_cover": 103719173
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLP",
+     "fy": "2017-06-30",
+     "bot3": {
+      "revenue": 2853111000.0,
+      "net_income": 67430000.0,
+      "ocf": 216624000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Boston Beer Co Inc (SAM)",
+   "cik": 949870,
+   "ticker": "SAM",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-29",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLP"
+   ],
+   "metrics": {
+    "revenue": 995649000,
+    "net_income": 92663000,
+    "operating_cash_flow": 163447000,
+    "capital_expenditure": 55460000,
+    "total_assets": 639851000,
+    "equity": 460317000,
+    "cash": 108399000,
+    "free_cash_flow": 107987000,
+    "total_debt": 0,
+    "net_margin": 0.09306793860085232,
+    "gross_margin": 0.5144815090458585,
+    "operating_margin": 0.11638740158429325,
+    "revenue_growth": 0.1537175315646031,
+    "ebitda": 167849000,
+    "debt_to_ebitda": 0.0,
+    "debt_to_equity": 0.0,
+    "inventory_days": 53.042132286318335,
+    "receivable_days": 12.490993311900077
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLP",
+     "fy": "2018-12-29",
+     "bot3": {
+      "revenue": 995649000.0,
+      "net_income": 92663000.0,
+      "ocf": 163447000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Estee Lauder Companies Inc (EL)",
+   "cik": 1001250,
+   "ticker": "EL",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2018-06-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLB"
+   ],
+   "metrics": {
+    "revenue": 13683000000,
+    "net_income": 1108000000,
+    "operating_cash_flow": 2573000000,
+    "capital_expenditure": 629000000,
+    "total_assets": 12567000000,
+    "equity": 4688000000,
+    "cash": 2181000000,
+    "free_cash_flow": 1944000000,
+    "total_debt": 3544000000,
+    "net_margin": 0.08097639406562888,
+    "gross_margin": 0.7921508441131331,
+    "operating_margin": 0.14996711247533437,
+    "revenue_growth": 0.15722259810554795,
+    "ebitda": 2583000000,
+    "debt_to_ebitda": 1.3720480061943476,
+    "interest_coverage": 16.03125,
+    "ocf_to_debt": 0.7260158013544018,
+    "debt_to_equity": 0.7559726962457338,
+    "dividend_payout": 0.4927797833935018,
+    "inventory_days": 207.654711673699,
+    "receivable_days": 39.666374333114085
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLB",
+     "fy": "2018-06-30",
+     "bot3": {
+      "revenue": 13683000000.0,
+      "net_income": 1108000000.0,
+      "ocf": 2573000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "NetApp, Inc. (NTAP)",
+   "cik": 1002047,
+   "ticker": "NTAP",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2024-09-30",
+   "fiscal_year": "2024-04-26",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2024-09-30-S2"
+   ],
+   "metrics": {
+    "revenue": 6268000000,
+    "net_income": 986000000,
+    "operating_cash_flow": 1685000000,
+    "capital_expenditure": 155000000,
+    "total_assets": 9887000000,
+    "equity": 1146000000,
+    "cash": 1903000000,
+    "free_cash_flow": 1530000000,
+    "total_debt": 2392000000,
+    "net_margin": 0.15730695596681557,
+    "gross_margin": 0.7072431397574984,
+    "operating_margin": 0.1936821952776005,
+    "revenue_growth": -0.014775227915749811,
+    "ebitda": 1412000000,
+    "debt_to_ebitda": 1.6940509915014164,
+    "interest_coverage": 18.96875,
+    "ocf_to_debt": 0.7044314381270903,
+    "debt_to_equity": 2.087260034904014,
+    "rnd_expense": 1029000000,
+    "rnd_to_revenue": 0.16416719846841096,
+    "shares_outstanding_cover": 205801761
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2024-09-30-S2",
+     "fy": "2024-04-26",
+     "bot3": {
+      "revenue": 6268000000.0,
+      "net_income": 986000000.0,
+      "ocf": 1685000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Valero Energy Corp (VLO)",
+   "cik": 1035002,
+   "ticker": "VLO",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLE"
+   ],
+   "metrics": {
+    "revenue": 64912000000,
+    "net_income": -1421000000,
+    "operating_cash_flow": 948000000,
+    "capital_expenditure": 2436000000,
+    "total_assets": 51774000000,
+    "equity": 18801000000,
+    "cash": 3313000000,
+    "free_cash_flow": -1488000000,
+    "total_debt": 13736000000,
+    "net_margin": -0.021891175745624845,
+    "gross_margin": -0.011400049297510475,
+    "operating_margin": -0.02432524032536357,
+    "revenue_growth": -0.40076068092020234,
+    "ebitda": -1531000000,
+    "ocf_to_debt": 0.06901572510192196,
+    "debt_to_equity": 0.7305994362002021,
+    "capex_to_da": 50.75,
+    "capex_to_ocf": 2.569620253164557,
+    "capex_to_revenue": 0.037527729849642595,
+    "shares_outstanding_cover": 408562891
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLE",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 64912000000.0,
+      "net_income": -1421000000.0,
+      "ocf": 948000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Oneok Inc (OKE)",
+   "cik": 1039684,
+   "ticker": "OKE",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2017-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLU"
+   ],
+   "metrics": {
+    "revenue": 12173907000,
+    "net_income": 387841000,
+    "operating_cash_flow": 1315412000,
+    "capital_expenditure": 512393000,
+    "total_assets": 16845937000,
+    "equity": 5527867000,
+    "cash": 37193000,
+    "free_cash_flow": 803019000,
+    "total_debt": 8524279000,
+    "net_margin": 0.03185838367255475,
+    "gross_margin": 0.21651734319968108,
+    "operating_margin": 0.11343071702453453,
+    "revenue_growth": 0.3646448903220223,
+    "ebitda": 1787230000,
+    "debt_to_ebitda": 4.769547847786798,
+    "interest_coverage": 2.8433486115744,
+    "ocf_to_debt": 0.15431357889623276,
+    "debt_to_equity": 1.54205573325118,
+    "capex_to_da": 1.2610112345724587,
+    "capex_to_ocf": 0.389530428489325,
+    "capex_to_revenue": 0.0420894458944035,
+    "dividend_payout": 2.138541309454132,
+    "shares_outstanding_cover": 410634227
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLU",
+     "fy": "2017-12-31",
+     "bot3": {
+      "revenue": 12173907000.0,
+      "net_income": 387841000.0,
+      "ocf": 1315412000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Yum Brands Inc (YUM)",
+   "cik": 1041061,
+   "ticker": "YUM",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2022-09-30",
+   "fiscal_year": "2021-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-09-30-S1"
+   ],
+   "metrics": {
+    "revenue": 6584000000,
+    "net_income": 1575000000,
+    "operating_cash_flow": 1706000000,
+    "capital_expenditure": 230000000,
+    "total_assets": 5966000000,
+    "equity": -8373000000,
+    "cash": 486000000,
+    "free_cash_flow": 1476000000,
+    "total_debt": 11246000000,
+    "net_margin": 0.23921628189550426,
+    "gross_margin": 0.7380012150668287,
+    "operating_margin": 0.3248784933171324,
+    "revenue_growth": 0.1648973814578909,
+    "ebitda": 2303000000,
+    "debt_to_ebitda": 4.883195831524099,
+    "interest_coverage": 3.882032667876588,
+    "ocf_to_debt": 0.15169838164680777,
+    "shares_outstanding_cover": 288980982
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-09-30-S1",
+     "fy": "2021-12-31",
+     "bot3": {
+      "revenue": 6584000000.0,
+      "net_income": 1575000000.0,
+      "ocf": 1706000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Prologis, Inc. (PLD)",
+   "cik": 1045609,
+   "ticker": "PLD",
+   "sector": "real-estate",
+   "profile": "REIT",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 8790127000,
+    "net_income": 3328231000,
+    "operating_cash_flow": 5008434000,
+    "capital_expenditure": 1800527000,
+    "total_assets": 98724256000,
+    "equity": 53193178000,
+    "cash": 1145647000,
+    "free_cash_flow": 3207907000,
+    "total_debt": 35037073000,
+    "ebitda": 6983892000,
+    "debt_to_ebitda": 5.01684060979179,
+    "interest_coverage": 4.347673054360579,
+    "ocf_to_debt": 0.14294670105576457,
+    "debt_to_equity": 0.6586760618062715,
+    "ffo": 5948377000,
+    "ffo_per_share": 6.2167412879167925,
+    "dividends_to_ffo": 0.6329028909902651,
+    "debt_to_real_estate_gross": 0.3683097886208753,
+    "shares_outstanding_cover": 929559000
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Nvidia Corp (NVDA)",
+   "cik": 1045810,
+   "ticker": "NVDA",
+   "sector": "information-technology",
+   "profile": "SEMICONDUCTOR",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2026-01-25",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 215938000000,
+    "net_income": 120067000000,
+    "operating_cash_flow": 102718000000,
+    "capital_expenditure": 6042000000,
+    "total_assets": 206803000000,
+    "equity": 157293000000,
+    "cash": 10605000000,
+    "free_cash_flow": 96676000000,
+    "total_debt": 8468000000,
+    "net_margin": 0.5560253406070261,
+    "gross_margin": 0.7106808435754708,
+    "operating_margin": 0.6038168363141272,
+    "revenue_growth": 0.6547353579009478,
+    "ebitda": 133230000000,
+    "debt_to_ebitda": 0.0635592584252796,
+    "interest_coverage": 503.42471042471044,
+    "ocf_to_debt": 12.13013698630137,
+    "debt_to_equity": 0.05383583503398117,
+    "capex_to_da": 2.1252198381990857,
+    "capex_to_ocf": 0.05882123873128371,
+    "capex_to_revenue": 0.027980253591308617,
+    "rnd_expense": 18497000000,
+    "rnd_to_revenue": 0.08565884652076058,
+    "inventory_days": 125.043537414966,
+    "receivable_days": 65.01907955061175,
+    "backlog": 2300000000,
+    "shares_outstanding_cover": 24300000000
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "F5 Networks, Inc. (FFIV)",
+   "cik": 1048695,
+   "ticker": "FFIV",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2020-09-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-12-31-XLK"
+   ],
+   "metrics": {
+    "revenue": 2350822000,
+    "net_income": 307441000,
+    "operating_cash_flow": 660898000,
+    "capital_expenditure": 59940000,
+    "total_assets": 4677920000,
+    "equity": 2232268000,
+    "cash": 849556000,
+    "free_cash_flow": 600958000,
+    "total_debt": 388322000,
+    "net_margin": 0.13078021219811622,
+    "gross_margin": 0.8264917547989596,
+    "operating_margin": 0.16686376084620613,
+    "revenue_growth": 0.04832890141885171,
+    "ebitda": 488124000,
+    "debt_to_ebitda": 0.7955396579557653,
+    "interest_coverage": 59.7239646772229,
+    "ocf_to_debt": 1.7019329319482286,
+    "debt_to_equity": 0.17395850319047712,
+    "rnd_expense": 441324000,
+    "rnd_to_revenue": 0.18773178062822282,
+    "shares_outstanding_cover": 61603102
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLK",
+     "fy": "2020-09-30",
+     "bot3": {
+      "revenue": 2350822000.0,
+      "net_income": 307441000.0,
+      "ocf": 660898000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Telephone & Data Systems Inc (TDS)",
+   "cik": 1051512,
+   "ticker": "TDS",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2017-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLC"
+   ],
+   "metrics": {
+    "revenue": 5044000000,
+    "net_income": 153000000,
+    "operating_cash_flow": 776000000,
+    "capital_expenditure": 685000000,
+    "total_assets": 9295000000,
+    "equity": 4269000000,
+    "cash": 619000000,
+    "free_cash_flow": 91000000,
+    "total_debt": 2457000000,
+    "net_margin": 0.030333068992862807,
+    "gross_margin": 0.7630848532910388,
+    "operating_margin": -0.020816812053925455,
+    "revenue_growth": -0.021532492725509167,
+    "ebitda": 712000000,
+    "debt_to_ebitda": 3.4508426966292136,
+    "ocf_to_debt": 0.31583231583231586,
+    "debt_to_equity": 0.5755446240337315,
+    "capex_to_da": 0.8384332925336597,
+    "capex_to_ocf": 0.8827319587628866,
+    "capex_to_revenue": 0.13580491673275177
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLC",
+     "fy": "2017-12-31",
+     "bot3": {
+      "revenue": 5044000000.0,
+      "net_income": 153000000.0,
+      "ocf": 776000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Simon Property Group Inc. (SPG)",
+   "cik": 1063761,
+   "ticker": "SPG",
+   "sector": "real-estate",
+   "profile": "REIT",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 6364505000,
+    "net_income": 5364120000,
+    "operating_cash_flow": 4136551000,
+    "capital_expenditure": 934346000,
+    "total_assets": 40606466000,
+    "equity": 5208268000,
+    "cash": 823147000,
+    "free_cash_flow": 3202205000,
+    "total_debt": 28430175000,
+    "ebitda": 4601819000,
+    "debt_to_ebitda": 6.178029818208843,
+    "interest_coverage": 3.257367657090687,
+    "ocf_to_debt": 0.14549861195015507,
+    "debt_to_equity": 5.45866207345705,
+    "ffo": 6050698000,
+    "ffo_per_share": 18.53957300389704,
+    "debt_to_real_estate_gross": 0.5580445493466649,
+    "shares_outstanding_cover": 0
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Lennox International Inc (LII)",
+   "cik": 1069202,
+   "ticker": "LII",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2024-03-28",
+   "fiscal_year": "2023-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-03-31-S2",
+    "FB631-2024-03-28-S2"
+   ],
+   "metrics": {
+    "revenue": 4981900000,
+    "net_income": 590100000,
+    "operating_cash_flow": 736200000,
+    "capital_expenditure": 250200000,
+    "total_assets": 2798300000,
+    "equity": 285300000,
+    "cash": 60700000,
+    "free_cash_flow": 486000000,
+    "total_debt": 1305200000,
+    "net_margin": 0.11844878460025292,
+    "gross_margin": 0.3106846785363014,
+    "operating_margin": 0.158594110680664,
+    "revenue_growth": 0.05584520176330954,
+    "ebitda": 876100000,
+    "debt_to_ebitda": 1.4897842712019176,
+    "interest_coverage": 15.282398452611218,
+    "ocf_to_debt": 0.5640514863622433,
+    "debt_to_equity": 4.574833508587452,
+    "capex_to_da": 2.9093023255813955,
+    "capex_to_ocf": 0.33985330073349634,
+    "capex_to_revenue": 0.05022180292659427,
+    "inventory_days": 74.30520369237938,
+    "shares_outstanding_cover": 35586684
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-03-31-S2",
+     "fy": "2021-12-31",
+     "bot3": {
+      "revenue": 4194100000.0,
+      "net_income": 464000000.0,
+      "ocf": 515500000.0
+     }
+    },
+    {
+     "case": "FB631-2024-03-28-S2",
+     "fy": "2023-12-31",
+     "bot3": {
+      "revenue": 4981900000.0,
+      "net_income": 590100000.0,
+      "ocf": 736200000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Charter Communications, Inc. (CHTR)",
+   "cik": 1091667,
+   "ticker": "CHTR",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLC"
+   ],
+   "metrics": {
+    "revenue": 48097000000,
+    "net_income": 3222000000,
+    "operating_cash_flow": 14562000000,
+    "capital_expenditure": 7415000000,
+    "total_assets": 144206000000,
+    "equity": 23805000000,
+    "cash": 998000000,
+    "free_cash_flow": 7147000000,
+    "total_debt": 82752000000,
+    "net_margin": 0.06698962513254465,
+    "operating_margin": 0.17475102397238912,
+    "revenue_growth": 0.05097893540774412,
+    "ebitda": 18109000000,
+    "debt_to_ebitda": 4.56966149428461,
+    "interest_coverage": 2.1740817382307296,
+    "ocf_to_debt": 0.1759715777262181,
+    "debt_to_equity": 3.476244486452426,
+    "capex_to_da": 0.7641178895300906,
+    "capex_to_ocf": 0.5092020326878176,
+    "capex_to_revenue": 0.1541676196020542,
+    "shares_outstanding_cover": 112438828
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLC",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 48097000000.0,
+      "net_income": 3222000000.0,
+      "ocf": 14562000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "INSMED Inc (INSM)",
+   "cik": 1104506,
+   "ticker": "INSM",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [
+    "FB64-A-2017-09-29-XLV"
+   ],
+   "metrics": {
+    "revenue": 606423000,
+    "net_income": -1276775000,
+    "operating_cash_flow": -935014000,
+    "capital_expenditure": 32561000,
+    "total_assets": 2264558000,
+    "equity": 738976000,
+    "cash": 510445000,
+    "free_cash_flow": -967575000,
+    "total_debt": 546770000,
+    "net_margin": -2.1054198142220857,
+    "gross_margin": 0.7972735202985375,
+    "operating_margin": -2.055939500975392,
+    "revenue_growth": 0.667339369327508,
+    "ebitda": -1236320000,
+    "ocf_to_debt": -1.7100682188122978,
+    "debt_to_equity": 0.7399022431039709,
+    "rnd_expense": 771093000,
+    "rnd_to_revenue": 1.2715431307849472,
+    "shares_outstanding_cover": 215551896
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-09-29-XLV",
+     "fy": null,
+     "bot3": {
+      "revenue": null,
+      "net_income": null,
+      "ocf": null
+     }
+    }
+   ]
+  },
+  {
+   "title": "TTM Technologies Inc (TTMI)",
+   "cik": 1116942,
+   "ticker": "TTMI",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2025-09-30",
+   "fiscal_year": "2024-12-30",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-09-30-S3"
+   ],
+   "metrics": {
+    "revenue": 2442753000,
+    "net_income": 56299000,
+    "operating_cash_flow": 236894000,
+    "capital_expenditure": 185739000,
+    "total_assets": 3472494000,
+    "equity": 1563824000,
+    "cash": 503932000,
+    "free_cash_flow": 51155000,
+    "total_debt": 918154000,
+    "net_margin": 0.0230473568142174,
+    "gross_margin": 0.19542499794289475,
+    "operating_margin": 0.04750500766962521,
+    "revenue_growth": 0.09414543886028959,
+    "ebitda": 221276000,
+    "debt_to_ebitda": 4.149360979048789,
+    "interest_coverage": 2.4422392928548877,
+    "ocf_to_debt": 0.2580111833091181,
+    "debt_to_equity": 0.5871210571010549,
+    "capex_to_da": 1.7650261800005702,
+    "capex_to_ocf": 0.7840595371769652,
+    "capex_to_revenue": 0.07603675033865478,
+    "inventory_days": 41.783069211113585,
+    "receivable_days": 67.03216207287433,
+    "shares_outstanding_cover": 102108642
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-09-30-S3",
+     "fy": "2024-12-30",
+     "bot3": {
+      "revenue": 2442753000.0,
+      "net_income": 56299000.0,
+      "ocf": 236894000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Acuity Brands Inc (AYI)",
+   "cik": 1144215,
+   "ticker": "AYI",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-08-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLK"
+   ],
+   "metrics": {
+    "revenue": 3672700000,
+    "net_income": 330400000,
+    "operating_cash_flow": 494700000,
+    "capital_expenditure": 53000000,
+    "total_assets": 3172400000,
+    "equity": 1918900000,
+    "cash": 461000000,
+    "free_cash_flow": 441700000,
+    "total_debt": 356600000,
+    "net_margin": 0.08996106406730743,
+    "gross_margin": 0.4028916056307349,
+    "operating_margin": 0.12603806463909387,
+    "revenue_growth": -0.00201081492350752,
+    "ebitda": 551200000,
+    "debt_to_ebitda": 0.6469521044992743,
+    "interest_coverage": 12.717032967032967,
+    "ocf_to_debt": 1.3872686483454852,
+    "debt_to_equity": 0.1858356349992183,
+    "capex_to_da": 0.6002265005662514,
+    "capex_to_ocf": 0.10713563776025874,
+    "capex_to_revenue": 0.01443080022871457,
+    "inventory_days": 56.722298221614224,
+    "receivable_days": 55.75326054401394,
+    "shares_outstanding_cover": 39643111
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLK",
+     "fy": "2019-08-31",
+     "bot3": {
+      "revenue": 3672700000.0,
+      "net_income": 330400000.0,
+      "ocf": 494700000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Insulet Corp (PODD)",
+   "cik": 1145197,
+   "ticker": "PODD",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLV"
+   ],
+   "metrics": {
+    "revenue": 904400000,
+    "net_income": 6800000,
+    "operating_cash_flow": 84000000,
+    "capital_expenditure": 129000000,
+    "total_assets": 1872900000,
+    "equity": 603600000,
+    "cash": 907200000,
+    "free_cash_flow": -45000000,
+    "total_debt": 1059300000,
+    "net_margin": 0.007518796992481203,
+    "gross_margin": 0.6438522777532065,
+    "operating_margin": 0.056943830163644404,
+    "revenue_growth": 0.22514223787591447,
+    "ebitda": 106900000,
+    "debt_to_ebitda": 9.909260991580917,
+    "interest_coverage": 1.0706860706860706,
+    "ocf_to_debt": 0.07929764939110734,
+    "debt_to_equity": 1.7549701789264414,
+    "capex_to_da": 2.3285198555956677,
+    "capex_to_ocf": 1.5357142857142858,
+    "capex_to_revenue": 0.14263600176912872,
+    "rnd_expense": 146800000,
+    "rnd_to_revenue": 0.16231755860238833,
+    "shares_outstanding_cover": 66080324
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLV",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 904400000.0,
+      "net_income": 6800000.0,
+      "ocf": 84000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Madrigal Pharmaceuticals, Inc. (MDGL)",
+   "cik": 1157601,
+   "ticker": "MDGL",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 958403000,
+    "net_income": -288284000,
+    "operating_cash_flow": -189553000,
+    "capital_expenditure": 467000,
+    "total_assets": 1259589000,
+    "equity": 602689000,
+    "cash": 198693000,
+    "free_cash_flow": -190020000,
+    "total_debt": 339881000,
+    "net_margin": -0.30079622037910986,
+    "operating_margin": -0.31312193304904096,
+    "revenue_growth": 4.320529830736178,
+    "ebitda": -298591000,
+    "ocf_to_debt": -0.5577040199363895,
+    "debt_to_equity": 0.5639409380293983,
+    "rnd_expense": 388525000,
+    "rnd_to_revenue": 0.4053879213650208,
+    "shares_outstanding_cover": 22939969
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Cogent Communications Holdings, Inc. (CCOI)",
+   "cik": 1158324,
+   "ticker": "CCOI",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLC"
+   ],
+   "metrics": {
+    "revenue": 546159000,
+    "net_income": 37520000,
+    "operating_cash_flow": 148809000,
+    "capital_expenditure": 46958000,
+    "total_assets": 932124000,
+    "equity": -203679000,
+    "cash": 399422000,
+    "free_cash_flow": 101851000,
+    "total_debt": 798123000,
+    "net_margin": 0.06869794327292968,
+    "gross_margin": 0.5975512625444239,
+    "operating_margin": 0.18356742267361703,
+    "revenue_growth": 0.049916088836258865,
+    "ebitda": 180504000,
+    "debt_to_ebitda": 4.421636085626911,
+    "interest_coverage": 1.745026369380189,
+    "ocf_to_debt": 0.18644870527475088,
+    "capex_to_da": 0.5851682928956846,
+    "capex_to_ocf": 0.3155588707672251,
+    "capex_to_revenue": 0.08597862527212771,
+    "dividend_payout": 3.002318763326226,
+    "shares_outstanding_cover": 46850718
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLC",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 546159000.0,
+      "net_income": 37520000.0,
+      "ocf": 148809000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conocophillips (COP)",
+   "cik": 1163165,
+   "ticker": "COP",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 58944000000,
+    "net_income": 7988000000,
+    "operating_cash_flow": 19796000000,
+    "total_assets": 121939000000,
+    "equity": 64487000000,
+    "cash": 6497000000,
+    "free_cash_flow": 19796000000,
+    "total_debt": 23444000000,
+    "net_margin": 0.1355184581976113,
+    "gross_margin": 0.6212506786102063,
+    "revenue_growth": 0.07670106859073877,
+    "ebitda": 25332000000,
+    "debt_to_ebitda": 0.9254697615663983,
+    "interest_coverage": 11.761904761904763,
+    "ocf_to_debt": 0.8443951544105102,
+    "debt_to_equity": 0.36354614108269884,
+    "dividend_payout": 0.5001251877816725,
+    "shares_outstanding_cover": 1222339152
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Newmont Goldcorp Corp (NEM)",
+   "cik": 1164727,
+   "ticker": "NEM",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLB"
+   ],
+   "metrics": {
+    "revenue": 7253000000,
+    "net_income": 341000000,
+    "operating_cash_flow": 1827000000,
+    "capital_expenditure": 1032000000,
+    "total_assets": 20715000000,
+    "equity": 10502000000,
+    "cash": 3397000000,
+    "free_cash_flow": 795000000,
+    "total_debt": 4044000000,
+    "net_margin": 0.04701502826416655,
+    "revenue_growth": -0.01707548448299223,
+    "ebitda": 2141000000,
+    "debt_to_ebitda": 1.8888369920597852,
+    "interest_coverage": 4.925531914893617,
+    "ocf_to_debt": 0.45178041543026703,
+    "debt_to_equity": 0.38506951056941535,
+    "capex_to_da": 0.8493827160493828,
+    "capex_to_ocf": 0.5648604269293924,
+    "capex_to_revenue": 0.14228595064111402,
+    "receivable_days": 12.782296980559769,
+    "shares_outstanding_cover": 532669445
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLB",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 7253000000.0,
+      "net_income": 341000000.0,
+      "ocf": 1827000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Five Below, Inc (FIVE)",
+   "cik": 1177609,
+   "ticker": "FIVE",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2021-01-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLY"
+   ],
+   "metrics": {
+    "revenue": 1962137000,
+    "net_income": 123361000,
+    "operating_cash_flow": 365966000,
+    "capital_expenditure": 200189000,
+    "total_assets": 2314770000,
+    "equity": 881886000,
+    "cash": 268783000,
+    "free_cash_flow": 165777000,
+    "net_margin": 0.06287073736441441,
+    "gross_margin": 0.33245894654654595,
+    "operating_margin": 0.07889510263554482,
+    "revenue_growth": 0.062492622094188155,
+    "ebitda": 224148000,
+    "interest_coverage": 204.49537648612946,
+    "inventory_days": 78.37983382284565,
+    "shares_outstanding_cover": 55963161
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLY",
+     "fy": "2021-01-30",
+     "bot3": {
+      "revenue": 1962137000.0,
+      "net_income": 123361000.0,
+      "ocf": 365966000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Herbalife Nutrition Ltd. (HLF)",
+   "cik": 1180262,
+   "ticker": "HLF",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-12-31-XLY"
+   ],
+   "metrics": {
+    "revenue": 4877100000,
+    "net_income": 311000000,
+    "operating_cash_flow": 457500000,
+    "capital_expenditure": 106100000,
+    "total_assets": 2678600000,
+    "equity": -390000000,
+    "cash": 839400000,
+    "free_cash_flow": 351400000,
+    "total_debt": 1803000000,
+    "net_margin": 0.06376740275983679,
+    "gross_margin": 0.8035717947140719,
+    "operating_margin": 0.1164831559738369,
+    "revenue_growth": -0.00300502882374587,
+    "ebitda": 665800000,
+    "debt_to_ebitda": 2.708020426554521,
+    "interest_coverage": 3.7130718954248367,
+    "ocf_to_debt": 0.25374376039933444,
+    "capex_to_da": 1.0859774820880246,
+    "capex_to_ocf": 0.23191256830601092,
+    "capex_to_revenue": 0.021754731295236925,
+    "shares_outstanding_cover": 147525849
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLY",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 4877100000.0,
+      "net_income": 311000000.0,
+      "ocf": 457500000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "TransDigm Group INC (TDG)",
+   "cik": 1260221,
+   "ticker": "TDG",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2024-03-28",
+   "fiscal_year": "2023-09-30",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2024-03-28-S1"
+   ],
+   "metrics": {
+    "revenue": 6585000000,
+    "net_income": 1298000000,
+    "operating_cash_flow": 1375000000,
+    "capital_expenditure": 139000000,
+    "total_assets": 19970000000,
+    "equity": -1984000000,
+    "cash": 3472000000,
+    "free_cash_flow": 1236000000,
+    "total_debt": 19472000000,
+    "net_margin": 0.19711465451784357,
+    "gross_margin": 0.5834472285497343,
+    "operating_margin": 0.4438876233864844,
+    "revenue_growth": 0.2129305581138332,
+    "ebitda": 3191000000,
+    "debt_to_ebitda": 6.102162331557506,
+    "interest_coverage": 2.5198275862068966,
+    "ocf_to_debt": 0.07061421528348398,
+    "capex_to_da": 0.5186567164179104,
+    "capex_to_ocf": 0.10109090909090909,
+    "capex_to_revenue": 0.0211085801063022,
+    "inventory_days": 215.03463361283266,
+    "receivable_days": 68.17767653758543,
+    "shares_outstanding_cover": 55314104
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2024-03-28-S1",
+     "fy": "2023-09-30",
+     "bot3": {
+      "revenue": 6585000000.0,
+      "net_income": 1298000000.0,
+      "ocf": 1375000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mosaic Co (MOS)",
+   "cik": 1285785,
+   "ticker": "MOS",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLB"
+   ],
+   "metrics": {
+    "revenue": 8681700000,
+    "net_income": 666100000,
+    "operating_cash_flow": 1582600000,
+    "capital_expenditure": 1170600000,
+    "total_assets": 19789800000,
+    "equity": 9581400000,
+    "cash": 574000000,
+    "free_cash_flow": 412000000,
+    "total_debt": 4073800000,
+    "net_margin": 0.07672460462812583,
+    "gross_margin": 0.12266030846493198,
+    "operating_margin": 0.047559809714687214,
+    "revenue_growth": -0.025218104038714162,
+    "ebitda": 1260500000,
+    "debt_to_ebitda": 3.231892106307021,
+    "interest_coverage": 1.9285380663241476,
+    "ocf_to_debt": 0.388482497913496,
+    "debt_to_equity": 0.42517794894274324,
+    "capex_to_da": 1.3810759792354885,
+    "capex_to_ocf": 0.7396688992796664,
+    "capex_to_revenue": 0.13483534330833824,
+    "inventory_days": 83.34313622518643,
+    "shares_outstanding_cover": 379093342
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLB",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 8681700000.0,
+      "net_income": 666100000.0,
+      "ocf": 1582600000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Huntsman CORP (HUN)",
+   "cik": 1307954,
+   "ticker": "HUN",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLB"
+   ],
+   "metrics": {
+    "revenue": 9379000000,
+    "net_income": 337000000,
+    "operating_cash_flow": 1207000000,
+    "capital_expenditure": 313000000,
+    "total_assets": 7953000000,
+    "equity": 2520000000,
+    "cash": 340000000,
+    "free_cash_flow": 894000000,
+    "total_debt": 2320000000,
+    "net_margin": 0.03593133596332231,
+    "gross_margin": 0.21590787930482994,
+    "operating_margin": 0.11067277961403135,
+    "revenue_growth": 0.12215841110313463,
+    "ebitda": 1381000000,
+    "debt_to_ebitda": 1.6799420709630701,
+    "interest_coverage": 6.368098159509202,
+    "ocf_to_debt": 0.5202586206896552,
+    "debt_to_equity": 0.9206349206349206,
+    "capex_to_da": 0.9125364431486881,
+    "capex_to_ocf": 0.2593206296603148,
+    "capex_to_revenue": 0.03337242776415396,
+    "inventory_days": 56.28365515365787,
+    "shares_outstanding_cover": 233379080
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLB",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 9379000000.0,
+      "net_income": 337000000.0,
+      "ocf": 1207000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Builders FirstSource, Inc. (BLDR)",
+   "cik": 1316835,
+   "ticker": "BLDR",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2025-03-31",
+   "fiscal_year": "2024-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-03-31-S2"
+   ],
+   "metrics": {
+    "revenue": 16400492000,
+    "net_income": 1077898000,
+    "operating_cash_flow": 1872692000,
+    "capital_expenditure": 380569000,
+    "total_assets": 10583086000,
+    "equity": 4296470000,
+    "cash": 153624000,
+    "free_cash_flow": 1492123000,
+    "total_debt": 3700643000,
+    "net_margin": 0.06572351609939507,
+    "gross_margin": 0.3282245435075972,
+    "operating_margin": 0.09726836243693177,
+    "revenue_growth": -0.04075712406557053,
+    "ebitda": 2157178000,
+    "debt_to_ebitda": 1.7155019196376007,
+    "interest_coverage": 8.464970045581657,
+    "ocf_to_debt": 0.5060450305527985,
+    "debt_to_equity": 0.8613217362160099,
+    "inventory_days": 40.165097670531324,
+    "receivable_days": 25.886336519660507,
+    "shares_outstanding_cover": 113621373
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-03-31-S2",
+     "fy": "2024-12-31",
+     "bot3": {
+      "revenue": 16400492000.0,
+      "net_income": 1077898000.0,
+      "ocf": 1872692000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Duke Energy CORP (DUK)",
+   "cik": 1326160,
+   "ticker": "DUK",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 31741000000,
+    "net_income": 4968000000,
+    "operating_cash_flow": 12330000000,
+    "capital_expenditure": 14024000000,
+    "total_assets": 195736000000,
+    "equity": 51842000000,
+    "cash": 245000000,
+    "free_cash_flow": -1694000000,
+    "total_debt": 89836000000,
+    "net_margin": 0.15651680791405437,
+    "operating_margin": 0.27176207428877475,
+    "revenue_growth": 0.056272878535773785,
+    "ebitda": 16330000000,
+    "debt_to_ebitda": 5.501285976729945,
+    "interest_coverage": 2.3736929003852505,
+    "ocf_to_debt": 0.13725010018255487,
+    "debt_to_equity": 1.7328806758998496,
+    "capex_to_da": 1.8203530633437175,
+    "capex_to_ocf": 1.1373884833738848,
+    "capex_to_revenue": 0.44182602942566396,
+    "shares_outstanding_cover": 777670866
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "GameStop Corp. (GME)",
+   "cik": 1326380,
+   "ticker": "GME",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2021-01-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLY"
+   ],
+   "metrics": {
+    "revenue": 5089800000,
+    "net_income": -215300000,
+    "operating_cash_flow": 123700000,
+    "capital_expenditure": 60000000,
+    "total_assets": 2472600000,
+    "equity": 436700000,
+    "cash": 508500000,
+    "free_cash_flow": 63700000,
+    "total_debt": 362700000,
+    "net_margin": -0.04230028684820621,
+    "gross_margin": 0.24745569570513576,
+    "operating_margin": -0.046720892765924005,
+    "revenue_growth": -0.21283637488400864,
+    "ebitda": -157800000,
+    "ocf_to_debt": 0.34105321202095396,
+    "debt_to_equity": 0.830547286466682,
+    "inventory_days": 57.41391013758713,
+    "shares_outstanding_cover": 69935828
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLY",
+     "fy": "2021-01-30",
+     "bot3": {
+      "revenue": 5089800000.0,
+      "net_income": -215300000.0,
+      "ocf": 123700000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Meta Platforms, Inc. (META)",
+   "cik": 1326801,
+   "ticker": "META",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 200966000000,
+    "net_income": 60458000000,
+    "operating_cash_flow": 115800000000,
+    "capital_expenditure": 69691000000,
+    "total_assets": 366021000000,
+    "equity": 217243000000,
+    "cash": 35873000000,
+    "free_cash_flow": 46109000000,
+    "total_debt": 58744000000,
+    "net_margin": 0.3008369574952977,
+    "gross_margin": 0.8199944269179861,
+    "operating_margin": 0.41437855159579234,
+    "revenue_growth": 0.22167038498246217,
+    "ebitda": 101892000000,
+    "debt_to_ebitda": 0.57653201428964,
+    "interest_coverage": 71.48154506437768,
+    "ocf_to_debt": 1.9712651504834535,
+    "debt_to_equity": 0.27040687156778354,
+    "rnd_expense": 57372000000,
+    "rnd_to_revenue": 0.2854811261606441
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "EPAM Systems, Inc. (EPAM)",
+   "cik": 1352010,
+   "ticker": "EPAM",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLK"
+   ],
+   "metrics": {
+    "revenue": 2659478000,
+    "net_income": 327160000,
+    "operating_cash_flow": 544407000,
+    "capital_expenditure": 68793000,
+    "total_assets": 2721332000,
+    "equity": 1983018000,
+    "cash": 1322143000,
+    "free_cash_flow": 475614000,
+    "total_debt": 25038000,
+    "net_margin": 0.12301662205891532,
+    "gross_margin": 0.3485480985366301,
+    "operating_margin": 0.14263099751154174,
+    "revenue_growth": 0.15942118704436914,
+    "ebitda": 442198000,
+    "debt_to_ebitda": 0.056621694354112864,
+    "interest_coverage": 892.5270588235294,
+    "ocf_to_debt": 21.74323028995926,
+    "debt_to_equity": 0.012626209141823221,
+    "shares_outstanding_cover": 56179461
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLK",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 2659478000.0,
+      "net_income": 327160000.0,
+      "ocf": 544407000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "RingCentral Inc (RNG)",
+   "cik": 1384905,
+   "ticker": "RNG",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2019-06-28",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLK"
+   ],
+   "metrics": {
+    "revenue": 673624000,
+    "net_income": -26203000,
+    "operating_cash_flow": 72130000,
+    "capital_expenditure": 27123000,
+    "total_assets": 894326000,
+    "equity": 317609000,
+    "cash": 566329000,
+    "free_cash_flow": 45007000,
+    "net_margin": -0.03889855468332482,
+    "gross_margin": 0.7667407930833818,
+    "operating_margin": -0.024399368193532295,
+    "revenue_growth": 0.33757200412218014,
+    "ebitda": 6837000,
+    "rnd_expense": 101042000,
+    "rnd_to_revenue": 0.1499976247877154
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLK",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 673624000.0,
+      "net_income": -26203000.0,
+      "ocf": 72130000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Public Storage (PSA)",
+   "cik": 1393311,
+   "ticker": "PSA",
+   "sector": "real-estate",
+   "profile": "REIT",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 4824113000,
+    "net_income": 1784348000,
+    "operating_cash_flow": 3186449000,
+    "capital_expenditure": 945585000,
+    "total_assets": 20208604000,
+    "equity": 9248128000,
+    "cash": 318095000,
+    "free_cash_flow": 2240864000,
+    "total_debt": 10253881000,
+    "ebitda": 3246139000,
+    "debt_to_ebitda": 3.1587929537213286,
+    "interest_coverage": 6.8779421665380385,
+    "ocf_to_debt": 0.3107554105611329,
+    "debt_to_equity": 1.1087520631202337,
+    "ffo": 2740660000,
+    "ffo_per_share": 15.580607383656808,
+    "debt_to_real_estate_gross": 0.34090675533492515,
+    "shares_outstanding_cover": 175506447
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Keurig Dr Pepper Inc. (KDP)",
+   "cik": 1418135,
+   "ticker": "KDP",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLP",
+    "FB64-B-2020-06-30-XLP"
+   ],
+   "metrics": {
+    "revenue": 11120000000,
+    "net_income": 1254000000,
+    "operating_cash_flow": 2474000000,
+    "capital_expenditure": 330000000,
+    "total_assets": 49518000000,
+    "equity": 23257000000,
+    "cash": 75000000,
+    "free_cash_flow": 2144000000,
+    "total_debt": 13174000000,
+    "net_margin": 0.11276978417266187,
+    "gross_margin": 0.5703237410071943,
+    "operating_margin": 0.21384892086330937,
+    "revenue_growth": 0.4942219833378123,
+    "ebitda": 2736000000,
+    "debt_to_ebitda": 4.815058479532164,
+    "interest_coverage": 3.636085626911315,
+    "ocf_to_debt": 0.18779413997267344,
+    "debt_to_equity": 0.5664531108913445,
+    "dividend_payout": 0.6730462519936204,
+    "inventory_days": 49.96023440770197,
+    "receivable_days": 36.59847122302158,
+    "shares_outstanding_cover": 1406986313
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLP",
+     "fy": "2017-12-31",
+     "bot3": {
+      "revenue": 6690000000.0,
+      "net_income": 1076000000.0,
+      "ocf": 1038000000.0
+     }
+    },
+    {
+     "case": "FB64-B-2020-06-30-XLP",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 11120000000.0,
+      "net_income": 1254000000.0,
+      "ocf": 2474000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Tandem Diabetes Care Inc (TNDM)",
+   "cik": 1438133,
+   "ticker": "TNDM",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLV"
+   ],
+   "metrics": {
+    "revenue": 183866000,
+    "net_income": -122611000,
+    "operating_cash_flow": -8319000,
+    "capital_expenditure": 2986000,
+    "total_assets": 206294000,
+    "equity": 131275000,
+    "cash": 41826000,
+    "free_cash_flow": -11305000,
+    "net_margin": -0.6668497710289015,
+    "gross_margin": 0.48851881261353375,
+    "operating_margin": -0.24273655814560605,
+    "revenue_growth": 0.708775940744045,
+    "ebitda": -38810000,
+    "capex_to_da": 0.5129702800206151,
+    "capex_to_ocf": -0.35893737228032213,
+    "capex_to_revenue": 0.016240087890093874,
+    "rnd_expense": 29227000,
+    "rnd_to_revenue": 0.15895815430802868,
+    "shares_outstanding_cover": 57717618
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLV",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 183866000.0,
+      "net_income": -122611000.0,
+      "ocf": -8319000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Twilio Inc (TWLO)",
+   "cik": 1447669,
+   "ticker": "TWLO",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2025-09-30",
+   "fiscal_year": "2024-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-09-30-S1"
+   ],
+   "metrics": {
+    "revenue": 4458036000,
+    "net_income": -109403000,
+    "operating_cash_flow": 716241000,
+    "total_assets": 9865472000,
+    "equity": 7952966000,
+    "cash": 421297000,
+    "free_cash_flow": 716241000,
+    "total_debt": 990587000,
+    "net_margin": -0.024540627307630535,
+    "gross_margin": 0.5110349041595895,
+    "operating_margin": -0.01204745766970029,
+    "revenue_growth": 0.07320535057637989,
+    "ebitda": 152276000,
+    "debt_to_ebitda": 6.505207649268433,
+    "ocf_to_debt": 0.7230470418045059,
+    "debt_to_equity": 0.1245556689164772,
+    "rnd_expense": 1008747000,
+    "rnd_to_revenue": 0.22627610005841137,
+    "shares_outstanding_cover": 152633605
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-09-30-S1",
+     "fy": "2024-12-31",
+     "bot3": {
+      "revenue": 4458036000.0,
+      "net_income": -109403000.0,
+      "ocf": 716241000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "General Motors Co (GM)",
+   "cik": 1467858,
+   "ticker": "GM",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2017-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLI"
+   ],
+   "metrics": {
+    "revenue": 145588000000,
+    "net_income": -3864000000,
+    "operating_cash_flow": 17328000000,
+    "capital_expenditure": 8453000000,
+    "total_assets": 212482000000,
+    "equity": 35001000000,
+    "cash": 15512000000,
+    "free_cash_flow": 8875000000,
+    "net_margin": -0.02654064895458417,
+    "gross_margin": 0.21099953292853807,
+    "operating_margin": 0.06879687886364261,
+    "revenue_growth": -0.024104461604461558,
+    "ebitda": 21983000000,
+    "interest_coverage": 3.188793377905126,
+    "inventory_days": 33.88203083512523,
+    "shares_outstanding_cover": 1402630363
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLI",
+     "fy": "2017-12-31",
+     "bot3": {
+      "revenue": 145588000000.0,
+      "net_income": -3864000000.0,
+      "ocf": 17328000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sunrun Inc. (RUN)",
+   "cik": 1469367,
+   "ticker": "RUN",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2023-03-31",
+   "fiscal_year": "2022-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-03-31-S1"
+   ],
+   "metrics": {
+    "revenue": 2321422000,
+    "net_income": 173377000,
+    "operating_cash_flow": -848793000,
+    "capital_expenditure": 18203000,
+    "total_assets": 19268805000,
+    "equity": 6708122000,
+    "cash": 953023000,
+    "free_cash_flow": -866996000,
+    "total_debt": 8399149000,
+    "net_margin": 0.07468568834102546,
+    "operating_margin": -0.2852527459462347,
+    "revenue_growth": 0.4419182162968631,
+    "ebitda": -634992000,
+    "ocf_to_debt": -0.10105702375323976,
+    "debt_to_equity": 1.2520865005138546,
+    "capex_to_da": 0.6692279411764706,
+    "capex_to_ocf": -0.021445747078498528,
+    "capex_to_revenue": 0.007841314504644136,
+    "receivable_days": 33.687573823285895,
+    "shares_outstanding_cover": 214416497
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-03-31-S1",
+     "fy": "2022-12-31",
+     "bot3": {
+      "revenue": 2321422000.0,
+      "net_income": 173377000.0,
+      "ocf": -848793000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "LyondellBasell Industries N.V. (LYB)",
+   "cik": 1489393,
+   "ticker": "LYB",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLB"
+   ],
+   "metrics": {
+    "revenue": 29183000000,
+    "net_income": 3836000000,
+    "operating_cash_flow": 5606000000,
+    "capital_expenditure": 2243000000,
+    "total_assets": 23442000000,
+    "equity": 6048000000,
+    "cash": 875000000,
+    "free_cash_flow": 3363000000,
+    "total_debt": 8979000000,
+    "net_margin": 0.13144639002158792,
+    "gross_margin": 0.20532501798992564,
+    "operating_margin": 0.17338861666038446,
+    "revenue_growth": -0.10850771345654497,
+    "ebitda": 6124000000,
+    "debt_to_ebitda": 1.4661985630306988,
+    "interest_coverage": 15.714285714285714,
+    "ocf_to_debt": 0.6243456955117497,
+    "debt_to_equity": 1.4846230158730158,
+    "capex_to_da": 2.1080827067669174,
+    "capex_to_ocf": 0.4001070281840885,
+    "capex_to_revenue": 0.07685981564609533,
+    "inventory_days": 59.94933379328187,
+    "receivable_days": 33.969776924922044,
+    "shares_outstanding_cover": 402531335
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLB",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 29183000000.0,
+      "net_income": 3836000000.0,
+      "ocf": 5606000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Square, Inc. (XYZ)",
+   "cik": 1512673,
+   "ticker": "XYZ",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLK"
+   ],
+   "metrics": {
+    "revenue": 1708721000,
+    "net_income": -171590000,
+    "operating_cash_flow": 23131000,
+    "capital_expenditure": 25433000,
+    "total_assets": 1211362000,
+    "equity": 576153000,
+    "cash": 452030000,
+    "free_cash_flow": -2302000,
+    "total_debt": 0,
+    "net_margin": -0.10042013880557446,
+    "gross_margin": 0.3371164748370272,
+    "operating_margin": -0.09975472882934078,
+    "revenue_growth": 0.3485097678353555,
+    "ebitda": -132708000,
+    "debt_to_equity": 0.0,
+    "rnd_expense": 268537000,
+    "rnd_to_revenue": 0.15715672716610846
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLK",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 1708721000.0,
+      "net_income": -171590000.0,
+      "ocf": 23131000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Matador Resources Co (MTDR)",
+   "cik": 1520006,
+   "ticker": "MTDR",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2017-03-31",
+   "fiscal_year": "2016-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-A-2017-03-31-XLE"
+   ],
+   "metrics": {
+    "revenue": 264422000,
+    "net_income": -97057000,
+    "operating_cash_flow": 134086000,
+    "capital_expenditure": 454360000,
+    "total_assets": 1464665000,
+    "equity": 690125000,
+    "cash": 212884000,
+    "free_cash_flow": -320274000,
+    "total_debt": 0,
+    "net_margin": -0.36705342218121034,
+    "operating_margin": -0.6700161106110687,
+    "revenue_growth": -0.16857055714344105,
+    "ebitda": -55119000,
+    "debt_to_equity": 0.0,
+    "capex_to_da": 3.7227975878342945,
+    "capex_to_ocf": 3.3885715138045733,
+    "capex_to_revenue": 1.7183139073148226,
+    "shares_outstanding_cover": 100034559
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-A-2017-03-31-XLE",
+     "fy": "2016-12-31",
+     "bot3": {
+      "revenue": 264422000.0,
+      "net_income": -97057000.0,
+      "ocf": 134086000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Post Holdings, Inc. (POST)",
+   "cik": 1530950,
+   "ticker": "POST",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2024-03-28",
+   "fiscal_year": "2023-09-30",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2024-03-28-S3"
+   ],
+   "metrics": {
+    "revenue": 6991000000,
+    "net_income": 301300000,
+    "operating_cash_flow": 750300000,
+    "capital_expenditure": 303000000,
+    "total_assets": 11646700000,
+    "equity": 3842100000,
+    "cash": 93300000,
+    "free_cash_flow": 447300000,
+    "total_debt": 6040100000,
+    "net_margin": 0.04309826920326133,
+    "gross_margin": 0.2691603490201688,
+    "operating_margin": 0.08566728651122872,
+    "revenue_growth": 0.1947976483456384,
+    "ebitda": 1006000000,
+    "debt_to_ebitda": 6.004075546719682,
+    "interest_coverage": 2.1458258688642062,
+    "ocf_to_debt": 0.12421979768546879,
+    "debt_to_equity": 1.5720829754561307,
+    "inventory_days": 56.42915859315366,
+    "shares_outstanding_cover": 60354354
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2024-03-28-S3",
+     "fy": "2023-09-30",
+     "bot3": {
+      "revenue": 6991000000.0,
+      "net_income": 301300000.0,
+      "ocf": 750300000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Freshworks Inc. (FRSH)",
+   "cik": 1544522,
+   "ticker": "FRSH",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2025-03-31",
+   "fiscal_year": "2024-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-03-31-S3"
+   ],
+   "metrics": {
+    "revenue": 720420000,
+    "net_income": -95368000,
+    "operating_cash_flow": 160646000,
+    "capital_expenditure": 9177000,
+    "total_assets": 1611884000,
+    "equity": 1137921000,
+    "cash": 620315000,
+    "free_cash_flow": 151469000,
+    "net_margin": -0.13237833486022044,
+    "gross_margin": 0.8426889869798173,
+    "operating_margin": -0.19240165459037784,
+    "revenue_growth": 0.20788287684094753,
+    "ebitda": -119195000,
+    "rnd_expense": 164590000,
+    "rnd_to_revenue": 0.22846395158379834
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-03-31-S3",
+     "fy": "2024-12-31",
+     "bot3": {
+      "revenue": 720420000.0,
+      "net_income": -95368000.0,
+      "ocf": 160646000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "AbbVie Inc. (ABBV)",
+   "cik": 1551152,
+   "ticker": "ABBV",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2024-09-30",
+   "fiscal_year": "2023-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB64-B-2020-12-31-XLV",
+    "FB631-2024-09-30-S1"
+   ],
+   "metrics": {
+    "revenue": 54318000000,
+    "net_income": 4863000000,
+    "operating_cash_flow": 22839000000,
+    "capital_expenditure": 777000000,
+    "total_assets": 134711000000,
+    "equity": 10360000000,
+    "cash": 12814000000,
+    "free_cash_flow": 22062000000,
+    "total_debt": 59385000000,
+    "net_margin": 0.0895283331492323,
+    "gross_margin": 0.6241577377664862,
+    "operating_margin": 0.23485768990021724,
+    "revenue_growth": -0.06435387742446685,
+    "ebitda": 13509000000,
+    "debt_to_ebitda": 4.395958250055519,
+    "interest_coverage": 5.736061151079137,
+    "ocf_to_debt": 0.38459206870421825,
+    "debt_to_equity": 5.732142857142857,
+    "dividend_payout": 2.1671807526218383,
+    "rnd_expense": 7675000000,
+    "rnd_to_revenue": 0.1412975440921978,
+    "shares_outstanding_cover": 1766473359
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLV",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 33266000000.0,
+      "net_income": 7882000000.0,
+      "ocf": 13324000000.0
+     }
+    },
+    {
+     "case": "FB631-2024-09-30-S1",
+     "fy": "2023-12-31",
+     "bot3": {
+      "revenue": 54318000000.0,
+      "net_income": 4863000000.0,
+      "ocf": 22839000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "News Corp (NWSA)",
+   "cik": 1564708,
+   "ticker": "NWSA",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2021-06-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-06-28-XLC",
+    "FB64-B-2021-12-31-XLC"
+   ],
+   "metrics": {
+    "revenue": 9358000000,
+    "net_income": 330000000,
+    "operating_cash_flow": 1237000000,
+    "capital_expenditure": 390000000,
+    "total_assets": 16771000000,
+    "equity": 8211000000,
+    "cash": 2236000000,
+    "free_cash_flow": 847000000,
+    "total_debt": 2313000000,
+    "net_margin": 0.035263945287454586,
+    "revenue_growth": 0.03885435168738893,
+    "ebitda": 1185000000,
+    "debt_to_ebitda": 1.9518987341772152,
+    "interest_coverage": 9.181818181818182,
+    "ocf_to_debt": 0.5348032857760484,
+    "debt_to_equity": 0.2816952868103763,
+    "capex_to_da": 0.5735294117647058,
+    "capex_to_ocf": 0.3152789005658852,
+    "capex_to_revenue": 0.04167557170335542,
+    "dividend_payout": 0.49393939393939396
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-06-28-XLC",
+     "fy": "2018-06-30",
+     "bot3": {
+      "revenue": 9024000000.0,
+      "net_income": -1514000000.0,
+      "ocf": 757000000.0
+     }
+    },
+    {
+     "case": "FB64-B-2021-12-31-XLC",
+     "fy": "2021-06-30",
+     "bot3": {
+      "revenue": 9358000000.0,
+      "net_income": 330000000.0,
+      "ocf": 1237000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sprouts Farmers Market, Inc. (SFM)",
+   "cik": 1575515,
+   "ticker": "SFM",
+   "sector": "consumer-staples",
+   "profile": "CONSUMER_STAPLES",
+   "as_of": "2022-03-31",
+   "fiscal_year": "2022-01-02",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-03-31-S3"
+   ],
+   "metrics": {
+    "revenue": 6099869000,
+    "net_income": 244157000,
+    "operating_cash_flow": 364799000,
+    "capital_expenditure": 102378000,
+    "total_assets": 2923115000,
+    "equity": 959876000,
+    "cash": 245287000,
+    "free_cash_flow": 262421000,
+    "total_debt": 250000000,
+    "net_margin": 0.04002659729249923,
+    "gross_margin": 0.36217367946754264,
+    "operating_margin": 0.05476773353657267,
+    "revenue_growth": -0.05702639408888166,
+    "ebitda": 459617000,
+    "debt_to_ebitda": 0.5439311426687873,
+    "interest_coverage": 29.225439594086257,
+    "ocf_to_debt": 1.459196,
+    "debt_to_equity": 0.26045030816480463,
+    "inventory_days": 24.897145906205562,
+    "shares_outstanding_cover": 110905744
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-03-31-S3",
+     "fy": "2022-01-02",
+     "bot3": {
+      "revenue": 6099869000.0,
+      "net_income": 244157000.0,
+      "ocf": 364799000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Eldorado Resorts, Inc. (CZR)",
+   "cik": 1590895,
+   "ticker": "CZR",
+   "sector": "consumer-discretionary",
+   "profile": "CONSUMER_DISCRETIONARY",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2017-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLY"
+   ],
+   "metrics": {
+    "revenue": 1473504000,
+    "net_income": 73940000,
+    "operating_cash_flow": 130241000,
+    "capital_expenditure": 83522000,
+    "total_assets": 3546472000,
+    "equity": 945126000,
+    "cash": 134596000,
+    "free_cash_flow": 46719000,
+    "total_debt": 2210198000,
+    "net_margin": 0.05017970768996895,
+    "operating_margin": 0.06438326601081504,
+    "revenue_growth": 0.650252661004193,
+    "ebitda": 200760000,
+    "debt_to_ebitda": 11.009155210201236,
+    "interest_coverage": 0.9508865479257084,
+    "ocf_to_debt": 0.05892729972608789,
+    "debt_to_equity": 2.338522059492597,
+    "receivable_days": 11.344322784329055,
+    "shares_outstanding_cover": 77241115
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLY",
+     "fy": "2017-12-31",
+     "bot3": {
+      "revenue": 1473504000.0,
+      "net_income": 73940000.0,
+      "ocf": 130241000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sabre Corp (SABR)",
+   "cik": 1597033,
+   "ticker": "SABR",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLK"
+   ],
+   "metrics": {
+    "revenue": 3866956000,
+    "net_income": 337531000,
+    "operating_cash_flow": 724797000,
+    "capital_expenditure": 283940000,
+    "total_assets": 5806381000,
+    "equity": 974271000,
+    "cash": 509265000,
+    "free_cash_flow": 440857000,
+    "total_debt": 3431855000,
+    "net_margin": 0.08728596860165981,
+    "gross_margin": 0.27813660150257724,
+    "operating_margin": 0.1453380902187664,
+    "revenue_growth": 0.07460697338101263,
+    "ebitda": 865628000,
+    "debt_to_ebitda": 3.96458409386018,
+    "interest_coverage": 3.579332174223173,
+    "ocf_to_debt": 0.21119686000719728,
+    "debt_to_equity": 3.522485017002456,
+    "shares_outstanding_cover": 275405379
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLK",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 3866956000.0,
+      "net_income": 337531000.0,
+      "ocf": 724797000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "GoDaddy Inc. (GDDY)",
+   "cik": 1609711,
+   "ticker": "GDDY",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2018-12-31",
+   "fiscal_year": "2017-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2018-12-31-XLK"
+   ],
+   "metrics": {
+    "revenue": 2231900000,
+    "net_income": 136400000,
+    "operating_cash_flow": 475600000,
+    "capital_expenditure": 83200000,
+    "total_assets": 5738300000,
+    "equity": 486500000,
+    "cash": 582700000,
+    "free_cash_flow": 392400000,
+    "total_debt": 2427500000,
+    "net_margin": 0.061113849186791525,
+    "operating_margin": 0.029974461221380887,
+    "revenue_growth": 0.20780345256777966,
+    "ebitda": 272700000,
+    "debt_to_ebitda": 8.901723505683902,
+    "interest_coverage": 0.8060240963855422,
+    "ocf_to_debt": 0.19592173017507725,
+    "debt_to_equity": 4.9897225077081195
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2018-12-31-XLK",
+     "fy": "2017-12-31",
+     "bot3": {
+      "revenue": 2231900000.0,
+      "net_income": 136400000.0,
+      "ocf": 475600000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "WillScot Mobile Mini Holdings Corp. (WSC)",
+   "cik": 1647088,
+   "ticker": "WSC",
+   "sector": "industrials",
+   "profile": "GENERAL",
+   "as_of": "2022-03-31",
+   "fiscal_year": "2021-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-03-31-S4"
+   ],
+   "metrics": {
+    "revenue": 1894897000,
+    "net_income": 160144000,
+    "operating_cash_flow": 539902000,
+    "capital_expenditure": 30498000,
+    "total_assets": 5773599000,
+    "equity": 1996763000,
+    "cash": 12699000,
+    "free_cash_flow": 509404000,
+    "total_debt": 2694319000,
+    "net_margin": 0.08451330072294166,
+    "gross_margin": 0.5109554767356748,
+    "operating_margin": 0.1901280122349658,
+    "revenue_growth": 0.38551817174778535,
+    "ebitda": 438303000,
+    "debt_to_ebitda": 6.147160754090207,
+    "interest_coverage": 3.0534974192072006,
+    "ocf_to_debt": 0.20038532927986627,
+    "debt_to_equity": 1.3493434123128283,
+    "capex_to_da": 0.3908496732026144,
+    "capex_to_ocf": 0.05648802930902275,
+    "capex_to_revenue": 0.0160948062084641,
+    "shares_outstanding_cover": 223277733
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-03-31-S4",
+     "fy": "2021-12-31",
+     "bot3": {
+      "revenue": 1894897000.0,
+      "net_income": 160144000.0,
+      "ocf": 539902000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Alphabet Inc. (GOOGL)",
+   "cik": 1652044,
+   "ticker": "GOOGL",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 402836000000,
+    "net_income": 132170000000,
+    "operating_cash_flow": 164713000000,
+    "capital_expenditure": 91447000000,
+    "total_assets": 595281000000,
+    "equity": 415265000000,
+    "cash": 30708000000,
+    "free_cash_flow": 73266000000,
+    "total_debt": 49085000000,
+    "net_margin": 0.3280987796522654,
+    "gross_margin": 0.5965231508603998,
+    "operating_margin": 0.32032638592380025,
+    "revenue_growth": 0.1509008108154437,
+    "ebitda": 150175000000,
+    "debt_to_ebitda": 0.3268520059930082,
+    "interest_coverage": 175.32472826086956,
+    "ocf_to_debt": 3.3556687379036365,
+    "debt_to_equity": 0.1182016302842763,
+    "rnd_expense": 61087000000,
+    "rnd_to_revenue": 0.15164235569810047
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Permian Resources Corp (PR)",
+   "cik": 1658566,
+   "ticker": "PR",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2023-03-31",
+   "fiscal_year": "2022-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-03-31-S4"
+   ],
+   "metrics": {
+    "revenue": 2131265000,
+    "net_income": 515037000,
+    "operating_cash_flow": 1371671000,
+    "total_assets": 8492592000,
+    "equity": 2935748000,
+    "cash": 59545000,
+    "free_cash_flow": 1371671000,
+    "total_debt": 2140798000,
+    "net_margin": 0.24165788862483079,
+    "operating_margin": 0.47274083701463687,
+    "revenue_growth": 1.0694063066807007,
+    "ebitda": 1007536000,
+    "debt_to_ebitda": 2.1247856156008322,
+    "interest_coverage": 10.53412096816352,
+    "ocf_to_debt": 0.6407288310246927,
+    "debt_to_equity": 0.7292172216416395,
+    "dividend_payout": 0.028009638142502385,
+    "shares_outstanding_cover": 284810188
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-03-31-S4",
+     "fy": "2022-12-31",
+     "bot3": {
+      "revenue": 2131265000.0,
+      "net_income": 515037000.0,
+      "ocf": 1371671000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Moderna, Inc. (MRNA)",
+   "cik": 1682852,
+   "ticker": "MRNA",
+   "sector": "health-care",
+   "profile": "BIOPHARMA",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 1944000000,
+    "net_income": -2822000000,
+    "operating_cash_flow": -1873000000,
+    "capital_expenditure": 192000000,
+    "total_assets": 12338000000,
+    "equity": 8650000000,
+    "cash": 2595000000,
+    "free_cash_flow": -2065000000,
+    "total_debt": 590000000,
+    "net_margin": -1.4516460905349795,
+    "gross_margin": 0.5534979423868313,
+    "operating_margin": -1.581275720164609,
+    "revenue_growth": -0.39925834363411616,
+    "ebitda": -2863000000,
+    "ocf_to_debt": -3.1745762711864405,
+    "debt_to_equity": 0.06820809248554913,
+    "rnd_expense": 3132000000,
+    "rnd_to_revenue": 1.6111111111111112,
+    "shares_outstanding_cover": 394939424
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Vistra Corp. (VST)",
+   "cik": 1692819,
+   "ticker": "VST",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-12-31-XLU"
+   ],
+   "metrics": {
+    "revenue": 11809000000,
+    "net_income": 928000000,
+    "operating_cash_flow": 2736000000,
+    "capital_expenditure": 520000000,
+    "total_assets": 26616000000,
+    "equity": 7959000000,
+    "cash": 300000000,
+    "free_cash_flow": 2216000000,
+    "total_debt": 10452000000,
+    "net_margin": 0.07858413074773478,
+    "operating_margin": 0.1687695825218054,
+    "revenue_growth": 0.291447944006999,
+    "ebitda": 3633000000,
+    "debt_to_ebitda": 2.8769611890999176,
+    "interest_coverage": 2.5006273525721454,
+    "ocf_to_debt": 0.2617680826636051,
+    "debt_to_equity": 1.313230305314738,
+    "capex_to_da": 0.3170731707317073,
+    "capex_to_ocf": 0.19005847953216373,
+    "capex_to_revenue": 0.04403421119485138,
+    "dividend_payout": 0.26185344827586204,
+    "shares_outstanding_cover": 487734006
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLU",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 11809000000.0,
+      "net_income": 928000000.0,
+      "ocf": 2736000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Delek US Holdings, Inc. (DK)",
+   "cik": 1694426,
+   "ticker": "DK",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2023-09-29",
+   "fiscal_year": "2022-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-09-29-S3"
+   ],
+   "metrics": {
+    "revenue": 20245800000,
+    "net_income": 257100000,
+    "operating_cash_flow": 425300000,
+    "capital_expenditure": 311400000,
+    "total_assets": 8192800000,
+    "equity": 1069500000,
+    "cash": 841300000,
+    "free_cash_flow": 113900000,
+    "total_debt": 3053700000,
+    "net_margin": 0.01269893014847524,
+    "gross_margin": 0.045668731292416206,
+    "operating_margin": 0.024177854172223373,
+    "revenue_growth": 0.9013354369752635,
+    "ebitda": 776500000,
+    "debt_to_ebitda": 3.9326464906632324,
+    "interest_coverage": 2.621853240492769,
+    "ocf_to_debt": 0.1392736680093002,
+    "debt_to_equity": 2.855259467040673,
+    "capex_to_da": 1.0850174216027875,
+    "capex_to_ocf": 0.7321890430284506,
+    "capex_to_revenue": 0.015380967904454257,
+    "dividend_payout": 0.16647218980941267,
+    "shares_outstanding_cover": 66941871
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-09-29-S3",
+     "fy": "2022-12-31",
+     "bot3": {
+      "revenue": 20245800000.0,
+      "net_income": 257100000.0,
+      "ocf": 425300000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Magnolia Oil & Gas Corp (MGY)",
+   "cik": 1698990,
+   "ticker": "MGY",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2025-03-31",
+   "fiscal_year": "2024-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-03-31-S4"
+   ],
+   "metrics": {
+    "revenue": 1315886000,
+    "net_income": 366027000,
+    "operating_cash_flow": 920850000,
+    "total_assets": 2820835000,
+    "equity": 1967326000,
+    "cash": 260049000,
+    "free_cash_flow": 920850000,
+    "total_debt": 392513000,
+    "net_margin": 0.2781601141740242,
+    "operating_margin": 0.38908233691976357,
+    "revenue_growth": 0.0724600828539037,
+    "ebitda": 926475000,
+    "debt_to_ebitda": 0.42366280795488276,
+    "interest_coverage": 15.073100362116172,
+    "ocf_to_debt": 2.3460369465469935,
+    "debt_to_equity": 0.199515992773948,
+    "dividend_payout": 0.266701636764501
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-03-31-S4",
+     "fy": "2024-12-31",
+     "bot3": {
+      "revenue": 1315886000.0,
+      "net_income": 366027000.0,
+      "ocf": 920850000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Ingersoll Rand Inc. (IR)",
+   "cik": 1699150,
+   "ticker": "IR",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2021-12-31",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-12-31-XLI"
+   ],
+   "metrics": {
+    "revenue": 4910200000,
+    "net_income": -33300000,
+    "operating_cash_flow": 914300000,
+    "capital_expenditure": 48700000,
+    "total_assets": 16058600000,
+    "equity": 9119700000,
+    "cash": 1750900000,
+    "free_cash_flow": 865600000,
+    "total_debt": 3859100000,
+    "net_margin": -0.006781801148629384,
+    "gross_margin": 0.3285813205164759,
+    "operating_margin": 0.01745346421734349,
+    "revenue_growth": 1.0026102206452139,
+    "ebitda": 85700000,
+    "debt_to_ebitda": 45.030338389731625,
+    "interest_coverage": 0.7713771377137714,
+    "ocf_to_debt": 0.23692052551112955,
+    "debt_to_equity": 0.4231608495893505,
+    "capex_to_ocf": 0.053264792737613476,
+    "capex_to_revenue": 0.009918129607755285,
+    "inventory_days": 104.46918223732104,
+    "receivable_days": 71.85226671011364,
+    "shares_outstanding_cover": 418764695
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-12-31-XLI",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 4910200000.0,
+      "net_income": -33300000.0,
+      "ocf": 914300000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Altice USA, Inc. (OPTU)",
+   "cik": 1702780,
+   "ticker": "OPTU",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2019-12-31",
+   "fiscal_year": "2018-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2019-12-31-XLC"
+   ],
+   "metrics": {
+    "revenue": 9566608000,
+    "net_income": 18833000,
+    "operating_cash_flow": 2508317000,
+    "capital_expenditure": 1153589000,
+    "total_assets": 33613808000,
+    "equity": 3670941000,
+    "cash": 298781000,
+    "free_cash_flow": 1354728000,
+    "total_debt": 22681302000,
+    "net_margin": 0.001968618344140368,
+    "operating_margin": 0.1758595104973466,
+    "revenue_growth": 0.027899365527911835,
+    "ebitda": 4064718000,
+    "debt_to_ebitda": 5.580043191188171,
+    "interest_coverage": 1.0810245186926277,
+    "ocf_to_debt": 0.11058963898986046,
+    "debt_to_equity": 6.1786070655998016,
+    "capex_to_da": 0.48422537682504463,
+    "capex_to_ocf": 0.45990558609617527,
+    "capex_to_revenue": 0.12058495550355988,
+    "dividend_payout": 79.64397599957522
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2019-12-31-XLC",
+     "fy": "2018-12-31",
+     "bot3": {
+      "revenue": 9566608000.0,
+      "net_income": 18833000.0,
+      "ocf": 2508317000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Linde Plc (LIN)",
+   "cik": 1707925,
+   "ticker": "LIN",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2021-06-30",
+   "fiscal_year": "2020-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2021-06-30-XLB"
+   ],
+   "metrics": {
+    "revenue": 27243000000,
+    "net_income": 2501000000,
+    "operating_cash_flow": 7429000000,
+    "capital_expenditure": 3400000000,
+    "total_assets": 88229000000,
+    "equity": 47317000000,
+    "cash": 3754000000,
+    "free_cash_flow": 4029000000,
+    "total_debt": 16154000000,
+    "net_margin": 0.09180339903828506,
+    "operating_margin": 0.12193958080974929,
+    "revenue_growth": -0.03489443106135748,
+    "ebitda": 7948000000,
+    "debt_to_ebitda": 2.032460996477101,
+    "interest_coverage": 11.992779783393502,
+    "ocf_to_debt": 0.4598860963228922,
+    "debt_to_equity": 0.3413994970095315,
+    "capex_to_da": 0.7349762213575444,
+    "capex_to_ocf": 0.4576659038901602,
+    "capex_to_revenue": 0.12480270161142312,
+    "receivable_days": 55.82920383217707,
+    "shares_outstanding_cover": 522836425
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2021-06-30-XLB",
+     "fy": "2020-12-31",
+     "bot3": {
+      "revenue": 27243000000.0,
+      "net_income": 2501000000.0,
+      "ocf": 7429000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Evergy, Inc. (EVRG)",
+   "cik": 1711269,
+   "ticker": "EVRG",
+   "sector": "utilities",
+   "profile": "UTILITY",
+   "as_of": "2025-09-30",
+   "fiscal_year": "2024-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-09-30-S2"
+   ],
+   "metrics": {
+    "revenue": 5847300000,
+    "net_income": 873500000,
+    "operating_cash_flow": 1983700000,
+    "capital_expenditure": 2336600000,
+    "total_assets": 32282100000,
+    "equity": 9955000000,
+    "cash": 22000000,
+    "free_cash_flow": -352900000,
+    "total_debt": 12460900000,
+    "net_margin": 0.14938518632531253,
+    "operating_margin": 0.2510560429599986,
+    "revenue_growth": 0.06156276097454705,
+    "ebitda": 2582000000,
+    "debt_to_ebitda": 4.826065065840433,
+    "interest_coverage": 2.6069969809980464,
+    "ocf_to_debt": 0.15919395870282244,
+    "debt_to_equity": 1.2517227523857357,
+    "capex_to_da": 2.0974865350089766,
+    "capex_to_ocf": 1.1778998840550488,
+    "capex_to_revenue": 0.39960323568142564,
+    "dividend_payout": 0.6831139095592444,
+    "shares_outstanding_cover": 230009344
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-09-30-S2",
+     "fy": "2024-12-31",
+     "bot3": {
+      "revenue": 5847300000.0,
+      "net_income": 873500000.0,
+      "ocf": 1983700000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "AdaptHealth Corp. (AHCO)",
+   "cik": 1725255,
+   "ticker": "AHCO",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2022-09-30",
+   "fiscal_year": "2021-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2022-09-30-S4"
+   ],
+   "metrics": {
+    "revenue": 2454535000,
+    "net_income": 156175000,
+    "operating_cash_flow": 275679000,
+    "capital_expenditure": 203308000,
+    "total_assets": 5250484000,
+    "equity": 2061906000,
+    "cash": 149627000,
+    "free_cash_flow": 72371000,
+    "total_debt": 2203552000,
+    "net_margin": 0.06362712285626401,
+    "gross_margin": 0.18154558806454177,
+    "operating_margin": 0.09191353963174288,
+    "revenue_growth": 1.3235143493542627,
+    "ebitda": 483658000,
+    "debt_to_ebitda": 4.5560127197317115,
+    "interest_coverage": 2.3699248910131834,
+    "ocf_to_debt": 0.12510664599700846,
+    "debt_to_equity": 1.0686966331151857,
+    "capex_to_da": 0.7878536579694869,
+    "capex_to_ocf": 0.7374809107694094,
+    "capex_to_revenue": 0.08282953797766175,
+    "shares_outstanding_cover": 133908596
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2022-09-30-S4",
+     "fy": "2021-12-31",
+     "bot3": {
+      "revenue": 2454535000.0,
+      "net_income": 156175000.0,
+      "ocf": 275679000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Dow Inc. (DOW)",
+   "cik": 1751788,
+   "ticker": "DOW",
+   "sector": "materials",
+   "profile": "MATERIALS",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 39968000000,
+    "net_income": -2444000000,
+    "operating_cash_flow": 1032000000,
+    "capital_expenditure": 2479000000,
+    "total_assets": 58538000000,
+    "equity": 16008000000,
+    "cash": 3816000000,
+    "free_cash_flow": -1447000000,
+    "total_debt": 17849000000,
+    "net_margin": -0.06114891913530825,
+    "gross_margin": 0.06337570056044836,
+    "revenue_growth": -0.06973279955311429,
+    "ebitda": 1188000000,
+    "debt_to_ebitda": 15.024410774410775,
+    "ocf_to_debt": 0.05781836517451958,
+    "debt_to_equity": 1.1150049975012495,
+    "capex_to_da": 0.8747353563867325,
+    "capex_to_ocf": 2.4021317829457365,
+    "capex_to_revenue": 0.06202461969575661,
+    "inventory_days": 64.3027915052758,
+    "receivable_days": 43.488040432345876,
+    "shares_outstanding_cover": 717534072
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Fox Corp (FOXA)",
+   "cik": 1754301,
+   "ticker": "FOXA",
+   "sector": "communication-services",
+   "profile": "COMMUNICATION",
+   "as_of": "2020-12-31",
+   "fiscal_year": "2020-06-30",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-12-31-XLC"
+   ],
+   "metrics": {
+    "revenue": 12303000000,
+    "net_income": 1062000000,
+    "operating_cash_flow": 2365000000,
+    "capital_expenditure": 359000000,
+    "total_assets": 21750000000,
+    "equity": 10094000000,
+    "cash": 4645000000,
+    "free_cash_flow": 2006000000,
+    "total_debt": 7946000000,
+    "net_margin": 0.08632040965618142,
+    "revenue_growth": 0.08025287558170158,
+    "ebitda": 2091000000,
+    "debt_to_ebitda": 3.800095648015304,
+    "interest_coverage": 4.967479674796748,
+    "ocf_to_debt": 0.29763402970047825,
+    "debt_to_equity": 0.7872003170200119,
+    "capex_to_da": 1.3914728682170543,
+    "capex_to_ocf": 0.1517970401691332,
+    "capex_to_revenue": 0.0291798748272779,
+    "dividend_payout": 0.3154425612052731
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-12-31-XLC",
+     "fy": "2020-06-30",
+     "bot3": {
+      "revenue": 12303000000.0,
+      "net_income": 1062000000.0,
+      "ocf": 2365000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "TransMedics Group, Inc. (TMDX)",
+   "cik": 1756262,
+   "ticker": "TMDX",
+   "sector": "health-care",
+   "profile": "HEALTH_CARE",
+   "as_of": "2023-03-31",
+   "fiscal_year": "2022-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-03-31-S3"
+   ],
+   "metrics": {
+    "revenue": 93459000,
+    "net_income": -36231000,
+    "operating_cash_flow": -45817000,
+    "capital_expenditure": 11907000,
+    "total_assets": 277147000,
+    "equity": 187375000,
+    "cash": 201182000,
+    "free_cash_flow": -57724000,
+    "total_debt": 58696000,
+    "net_margin": -0.3876673193592912,
+    "gross_margin": 0.698402508051659,
+    "operating_margin": -0.33637209899528137,
+    "revenue_growth": 2.08832859692023,
+    "ebitda": -27959000,
+    "ocf_to_debt": -0.7805813002589614,
+    "debt_to_equity": 0.3132541694462975,
+    "capex_to_da": 3.423519263944796,
+    "capex_to_ocf": -0.2598817032979025,
+    "capex_to_revenue": 0.12740346034089814,
+    "rnd_expense": 26812000,
+    "rnd_to_revenue": 0.2868851581977124,
+    "shares_outstanding_cover": 32196219
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-03-31-S3",
+     "fy": "2022-12-31",
+     "bot3": {
+      "revenue": 93459000.0,
+      "net_income": -36231000.0,
+      "ocf": -45817000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Ovintiv Inc. (OVV)",
+   "cik": 1792580,
+   "ticker": "OVV",
+   "sector": "energy",
+   "profile": "ENERGY_PRODUCER",
+   "as_of": "2020-06-30",
+   "fiscal_year": "2019-12-31",
+   "source": "FB64",
+   "cases": [
+    "FB64-B-2020-06-30-XLE"
+   ],
+   "metrics": {
+    "revenue": 6726000000,
+    "net_income": 234000000,
+    "operating_cash_flow": 2921000000,
+    "capital_expenditure": 2626000000,
+    "total_assets": 21487000000,
+    "equity": 9930000000,
+    "cash": 190000000,
+    "free_cash_flow": 295000000,
+    "total_debt": 6974000000,
+    "net_margin": 0.03479036574487065,
+    "operating_margin": 0.08890871245911389,
+    "revenue_growth": 0.13251389122747947,
+    "ebitda": 2613000000,
+    "debt_to_ebitda": 2.668962877918102,
+    "interest_coverage": 1.5654450261780104,
+    "ocf_to_debt": 0.4188414109549756,
+    "debt_to_equity": 0.7023162134944613,
+    "capex_to_da": 1.303225806451613,
+    "capex_to_ocf": 0.8990071893187265,
+    "capex_to_revenue": 0.3904252155813262,
+    "dividend_payout": 0.4358974358974359,
+    "shares_outstanding_cover": 259821141
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB64-B-2020-06-30-XLE",
+     "fy": "2019-12-31",
+     "bot3": {
+      "revenue": 6726000000.0,
+      "net_income": 234000000.0,
+      "ocf": 2921000000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Joby Aviation, Inc. (JOBY)",
+   "cik": 1819848,
+   "ticker": "JOBY",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2025-09-30",
+   "fiscal_year": "2024-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2025-09-30-S4"
+   ],
+   "metrics": {
+    "revenue": 136000,
+    "net_income": -608034000,
+    "operating_cash_flow": -436267000,
+    "capital_expenditure": 40617000,
+    "total_assets": 1203465000,
+    "equity": 912363000,
+    "cash": 199627000,
+    "free_cash_flow": -476884000,
+    "ebitda": -561182000,
+    "capex_to_da": 1.141825030923198,
+    "capex_to_ocf": -0.09310124304611625,
+    "cash_and_short_investments": 932851000,
+    "operating_cash_burn": 436267000,
+    "runway_years": 2.1382570765150697,
+    "share_count_growth": 0.6107928267118787,
+    "shares_outstanding_cover": 787816925
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2025-09-30-S4",
+     "fy": "2024-12-31",
+     "bot3": {
+      "revenue": 136000.0,
+      "net_income": -608034000.0,
+      "ocf": -436267000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "NUSCALE POWER Corp (SMR)",
+   "cik": 1822966,
+   "ticker": "SMR",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2026-12-06",
+   "fiscal_year": "2025-12-31",
+   "source": "FB68",
+   "cases": [],
+   "metrics": {
+    "revenue": 31479000,
+    "net_income": -355794000,
+    "operating_cash_flow": -459610000,
+    "capital_expenditure": 508000,
+    "total_assets": 1412512000,
+    "equity": 1168841000,
+    "cash": 836417000,
+    "free_cash_flow": -460118000,
+    "net_margin": -11.302582674163729,
+    "gross_margin": 0.3631309762063598,
+    "operating_margin": -21.90574668826837,
+    "revenue_growth": -0.15024969631529217,
+    "ebitda": -688567000,
+    "capex_to_da": 0.5059760956175299,
+    "capex_to_ocf": -0.0011052849154718132,
+    "capex_to_revenue": 0.016137742622065503
+   },
+   "checks_vs_bot3": []
+  },
+  {
+   "title": "Enovix Corp (ENVX)",
+   "cik": 1828318,
+   "ticker": "ENVX",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2023-09-29",
+   "fiscal_year": "2023-01-01",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2023-09-29-S4"
+   ],
+   "metrics": {
+    "revenue": 6202000,
+    "net_income": -51622000,
+    "operating_cash_flow": -82740000,
+    "capital_expenditure": 36212000,
+    "total_assets": 440586000,
+    "equity": 356427000,
+    "cash": 322851000,
+    "free_cash_flow": -118952000,
+    "total_debt": 0,
+    "net_margin": -8.323444050306353,
+    "gross_margin": -2.747017091260884,
+    "operating_margin": -21.280070944856497,
+    "ebitda": -124554000,
+    "debt_to_equity": 0.0,
+    "capex_to_da": 4.877037037037037,
+    "capex_to_ocf": -0.43766014019821126,
+    "capex_to_revenue": 5.838761689777491,
+    "inventory_days": 9.957829510736262,
+    "receivable_days": 10.004837149306674,
+    "shares_outstanding_cover": 157780082
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2023-09-29-S4",
+     "fy": "2023-01-01",
+     "bot3": {
+      "revenue": 6202000.0,
+      "net_income": -51622000.0,
+      "ocf": -82740000.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rumble Inc. (RUM)",
+   "cik": 1830081,
+   "ticker": "RUM",
+   "sector": "information-technology",
+   "profile": "SOFTWARE_INTERNET",
+   "as_of": "2024-03-28",
+   "fiscal_year": "2023-12-31",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2024-03-28-S4"
+   ],
+   "metrics": {
+    "revenue": 80963451,
+    "net_income": -116420462,
+    "operating_cash_flow": -92911313,
+    "capital_expenditure": 14572933,
+    "total_assets": 295712888,
+    "equity": 251623148,
+    "cash": 218338658,
+    "free_cash_flow": -107484246,
+    "net_margin": -1.4379384841192109,
+    "operating_margin": -1.6741753263457113,
+    "revenue_growth": 1.0557299200869057,
+    "ebitda": -130696200,
+    "rnd_expense": 15721663,
+    "rnd_to_revenue": 0.19418222427302415
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2024-03-28-S4",
+     "fy": "2023-12-31",
+     "bot3": {
+      "revenue": 80963451.0,
+      "net_income": -116420462.0,
+      "ocf": -92911313.0
+     }
+    }
+   ]
+  },
+  {
+   "title": "Symbotic Inc. (SYM)",
+   "cik": 1837240,
+   "ticker": "SYM",
+   "sector": "industrials",
+   "profile": "INDUSTRIAL",
+   "as_of": "2024-09-30",
+   "fiscal_year": "2023-09-30",
+   "source": "FB63.1",
+   "cases": [
+    "FB631-2024-09-30-S4"
+   ],
+   "metrics": {
+    "revenue": 1176891000,
+    "net_income": -23866000,
+    "operating_cash_flow": 230794000,
+    "capital_expenditure": 15688000,
+    "total_assets": 1050710000,
+    "equity": 82000,
+    "cash": 258770000,
+    "free_cash_flow": 215106000,
+    "net_margin": -0.02027885335175475,
+    "gross_margin": 0.1612205378408026,
+    "operating_margin": -0.18967771866723426,
+    "revenue_growth": 0.9835954775902054,
+    "ebitda": -211919000,
+    "capex_to_da": 1.3869684378039078,
+    "capex_to_ocf": 0.06797403745331335,
+    "capex_to_revenue": 0.013330036511452632,
+    "inventory_days": 50.330815315169296,
+    "receivable_days": 21.463491521304864,
+    "backlog": 23300000000
+   },
+   "checks_vs_bot3": [
+    {
+     "case": "FB631-2024-09-30-S4",
+     "fy": "2023-09-30",
+     "bot3": {
+      "revenue": 1176891000.0,
+      "net_income": -23866000.0,
+      "ocf": 230794000.0
+     }
+    }
+   ]
+  }
+ ]
+}
