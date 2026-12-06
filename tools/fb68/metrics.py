@@ -55,6 +55,10 @@ C = {  # concept lists, in priority order (first available wins; each pick is re
     "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
     "short_investments": ["ShortTermInvestments", "AvailableForSaleSecuritiesDebtSecuritiesCurrent", "MarketableSecuritiesCurrent"],
     "lt_debt": ["LongTermDebtNoncurrent", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations", "SeniorLongTermNotes"],
+    "debt_total_combined": ["DebtLongtermAndShorttermCombinedAmount", "DebtAndCapitalLeaseObligations", "LongTermDebt"],
+    "notes_unsecured": ["SeniorNotes", "UnsecuredDebt", "NotesPayable", "SeniorLongTermNotes"],
+    "debt_secured": ["SecuredDebt", "SecuredLongTermDebt", "MortgageLoansOnRealEstate"],
+    "credit_line": ["LineOfCredit", "LongTermLineOfCredit"],
     "st_debt": ["LongTermDebtCurrent", "DebtCurrent", "ShortTermBorrowings", "CommercialPaper"],
     "inventory": ["InventoryNet"], "receivables": ["AccountsReceivableNetCurrent"], "payables": ["AccountsPayableCurrent"],
     "current_assets": ["AssetsCurrent"], "current_liabilities": ["LiabilitiesCurrent"],
@@ -92,7 +96,8 @@ C = {  # concept lists, in priority order (first available wins; each pick is re
     # shares
     "shares_diluted": ["WeightedAverageNumberOfDilutedSharesOutstanding"], "shares_basic": ["WeightedAverageNumberOfSharesOutstandingBasic"],
 }
-INSTANT = {"assets", "liabilities", "equity", "cash", "short_investments", "lt_debt", "st_debt", "inventory", "receivables", "payables",
+INSTANT = {"assets", "liabilities", "equity", "cash", "short_investments", "lt_debt", "st_debt", "debt_total_combined", "notes_unsecured",
+           "debt_secured", "credit_line", "inventory", "receivables", "payables",
            "current_assets", "current_liabilities", "ppe", "backlog", "deposits", "loans", "allowance", "htm_amortized", "htm_fair",
            "claim_reserves", "real_estate_gross", "real_estate_net"}
 NOT_IN_XBRL = {"cet1_ratio": "regulatory capital ratios are reported to bank supervisors (FR Y-9C, Call Reports) and in text, not as us-gaap facts",
@@ -214,6 +219,30 @@ def _sum(parts):
     return sum(p["value"] for p in parts)
 
 
+def total_debt(S: "Statements", y: str) -> tuple:
+    """Companies tag debt in different shapes. Three readings, each internally free of double counting; the largest is used
+    (each reading can only miss debt, not add it twice), and the others are recorded."""
+    st = S.get("st_debt", y)
+    readings = []
+    comb = S.get("debt_total_combined", y)
+    if comb:
+        extra = [x for x in (S.get("credit_line", y),) if x and comb["concept"].endswith("LongTermDebt")]
+        cp = S.get("st_debt", y) if comb["concept"].endswith("LongTermDebt") and st and st["concept"].split(":")[1] in ("ShortTermBorrowings", "CommercialPaper") else None
+        readings.append(([comb] + ([cp] if cp else []), f"{comb['concept'].split(':')[1]}" + (" + short-term borrowings" if cp else "")))
+    lt = S.get("lt_debt", y)
+    if lt or st:
+        readings.append(([x for x in (lt, st) if x], "long-term debt (non-current) + current debt"))
+    parts = [x for x in (S.get("notes_unsecured", y), S.get("debt_secured", y), S.get("credit_line", y), st) if x]
+    if parts:
+        readings.append((parts, "notes + secured debt + credit line + short-term borrowings (REIT-style tagging)"))
+    if not readings:
+        return [], "total debt", ""
+    readings.sort(key=lambda r: -_sum(r[0]))
+    best = readings[0]
+    alts = "; ".join(f"{h}: {_sum(p) / 1e9:,.2f}bn" for p, h in readings[1:])
+    return best[0], best[1], alts
+
+
 def revenue_meaningful(S: Statements, year: str) -> tuple:
     rev, opx, rnd = S.get("revenue", year), S.get("opex", year), S.get("rnd", year)
     base = opx or rnd
@@ -239,9 +268,9 @@ def compute(S: Statements, profile: dict, years: int = 5) -> dict:
     o, cx = S.get("ocf", y), S.get("capex", y)
     out["free_cash_flow"] = _m("free_cash_flow", (o["value"] - (cx["value"] if cx else 0)) if o else None, y, [o, cx], "ocf - capex",
                                "OK" if o else "UNAVAILABLE", "" if o else "no operating cash flow")
-    debt_parts = [p for p in (S.get("lt_debt", y), S.get("st_debt", y)) if p]
-    out["total_debt"] = _m("total_debt", _sum(debt_parts) if debt_parts else None, y, debt_parts, "long-term debt + current debt",
-                           "OK" if debt_parts else "UNAVAILABLE", "" if debt_parts else "no debt concepts filed")
+    debt_parts, debt_how, debt_alts = total_debt(S, y)
+    out["total_debt"] = _m("total_debt", _sum(debt_parts) if debt_parts else None, y, debt_parts, debt_how,
+                           "OK" if debt_parts else "UNAVAILABLE", ("other readings: " + debt_alts) if debt_parts and debt_alts else ("" if debt_parts else "no debt concepts filed"))
     if "margins" in fam:
         if meaningful:
             out["net_margin"] = ratio(S, "net_margin", "net_income", "revenue", y, "net income / revenue")
@@ -283,7 +312,12 @@ def compute(S: Statements, profile: dict, years: int = 5) -> dict:
         out["ocf_to_debt"] = _m("ocf_to_debt", o["value"] / td if o and td else None, y, [o] + debt_parts,
                                 "operating cash flow / total debt (an approximation of the agencies' FFO / debt)", "OK" if o and td else "UNAVAILABLE",
                                 "" if o and td else "no debt or no operating cash flow")
-        out["debt_to_equity"] = ratio(S, "debt_to_equity", "lt_debt", "equity", y, "long-term debt / equity")
+        eqv = S.get("equity", y)
+        if eqv and eqv["value"] <= 0:
+            out["debt_to_equity"] = _m("debt_to_equity", None, y, [eqv], "total debt / equity", "SUPPRESSED", "negative equity (buybacks or losses): the ratio is meaningless")
+        else:
+            out["debt_to_equity"] = _m("debt_to_equity", td / eqv["value"] if td is not None and eqv else None, y, debt_parts + [eqv], "total debt / equity",
+                                       "OK" if td is not None and eqv else "UNAVAILABLE", "" if td is not None and eqv else "debt or equity missing")
     if "capital_intensity" in fam:
         out["capex_to_da"] = ratio(S, "capex_to_da", "capex", "da", y, "capex / depreciation (above 1: the asset base, for a utility the rate base, grows)")
         out["capex_to_ocf"] = ratio(S, "capex_to_ocf", "capex", "ocf", y, "capex / operating cash flow")
@@ -334,7 +368,7 @@ def compute(S: Statements, profile: dict, years: int = 5) -> dict:
         out["loans_to_deposits"] = ratio(S, "loans_to_deposits", "loans", "deposits", y, "loans / deposits")
         out["equity_to_assets"] = ratio(S, "equity_to_assets", "equity", "assets", y, "equity / total assets (a simple leverage measure; not CET1)")
         out["roa"] = ratio(S, "roa", "net_income", "assets", y, "net income / year-end total assets")
-        out["roe"] = ratio(S, "roe", "net_income", "equity", y, "net income / year-end equity")
+        out["roe"] = ratio(S, "roe", "net_income", "equity", y, "net income / year-end equity", min_den=1.0)
         nx, ni_ = S.get("noninterest_expense", y), S.get("noninterest_income", y)
         if nx and nii and ni_ and (nii["value"] + ni_["value"]):
             out["efficiency_ratio"] = _m("efficiency_ratio", nx["value"] / (nii["value"] + ni_["value"]), y, [nx, nii, ni_],
@@ -383,7 +417,10 @@ def compute(S: Statements, profile: dict, years: int = 5) -> dict:
                                          "OK" if dv and ffo > 0 else "UNAVAILABLE")
         else:
             out["ffo"] = _m("ffo", None, y, [ni, da], "net income + real estate D&A - gains on sale", "UNAVAILABLE", "net income or depreciation missing")
-        out["debt_to_real_estate_gross"] = ratio(S, "debt_to_real_estate_gross", "lt_debt", "real_estate_gross", y, "debt / real estate at cost")
+        reg = S.get("real_estate_gross", y)
+        tdv = out["total_debt"]["value"]
+        out["debt_to_real_estate_gross"] = _m("debt_to_real_estate_gross", tdv / reg["value"] if tdv and reg and reg["value"] else None, y, debt_parts + [reg],
+                                              "total debt / real estate at cost", "OK" if tdv and reg else "UNAVAILABLE", "" if tdv and reg else "debt or real estate at cost missing")
         out["occupancy"] = _m("occupancy", None, y, [], "leased area / total area", "NOT IN XBRL", NOT_IN_XBRL["occupancy"])
     if "utility" in fam:
         out["rate_base"] = _m("rate_base", None, y, [], "regulated asset base", "NOT IN XBRL", NOT_IN_XBRL["rate_base"])
