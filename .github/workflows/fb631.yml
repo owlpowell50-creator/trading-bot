@@ -65,6 +65,15 @@ jobs:
           path: data/fb631/cache/daily.npz
           key: fb631-daily-${{ github.run_id }}
           restore-keys: fb631-daily-
+      - name: Restore the FB63.1 history backfill
+        if: steps.st.outputs.stage == 'strategy2'
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/fb631/cache/daily_ext.npz
+            data/fb631/cache/daily_ext.json
+          key: fb631-dailyext-${{ github.run_id }}
+          restore-keys: fb631-dailyext-
       - name: Run the stage (research only, no orders)
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -83,6 +92,14 @@ jobs:
         with:
           path: data/fb631/cache/daily.npz
           key: fb631-daily-${{ github.run_id }}
+      - name: Keep the history backfill for the next run
+        if: always() && steps.st.outputs.stage == 'strategy2' && hashFiles('data/fb631/cache/daily_ext.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            data/fb631/cache/daily_ext.npz
+            data/fb631/cache/daily_ext.json
+          key: fb631-dailyext-${{ github.run_id }}
       - name: Save to this branch
         if: always()
         run: bash tools/save.sh "FB63.1 ${{ steps.st.outputs.stage }} data $(date -u +%FT%TZ)" data/fb631/strategy data/fb631/strategy_v2 data/fb631/cases data/fb631/results

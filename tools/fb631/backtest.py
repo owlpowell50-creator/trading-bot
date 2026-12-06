@@ -309,6 +309,25 @@ def extend_history(B, symbols: list) -> dict:
     return rep
 
 
+def extended(B, symbols: list) -> dict:
+    """extend_history once, then from the Actions cache (data/fb631/cache/daily_ext.npz + .json): the backfill takes
+    about 45 minutes of Yahoo requests."""
+    import numpy as np
+    f, fj = CACHE / "daily_ext.npz", CACHE / "daily_ext.json"
+    if f.exists() and fj.exists():
+        z = np.load(f, allow_pickle=False)
+        if [str(x) for x in z["symbols"]] == list(B["symbols"]):
+            for k in ("o", "h", "l", "c", "v", "all"):
+                B[k] = z[k]
+            log("history backfill from cache")
+            return json.loads(fj.read_text())
+    rep = extend_history(B, symbols)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(f, symbols=np.array(B["symbols"]), **{k: B[k] for k in ("o", "h", "l", "c", "v", "all")})
+    fj.write_text(json.dumps(rep))
+    return rep
+
+
 def rows_asof(B, j: int, k: int, n: int = NBARS) -> list:
     """63.0-format rows for symbol row j up to session k: split-adjusted on day k's share basis; adjclose_pit = total
     return with dividends to day k only (both rescaled to day k's as-traded close)."""
@@ -466,7 +485,7 @@ def run(L=None, SEC=None, B=None, out: Path = None, universe=None, versions=None
     log(f"{len(F)} formations, {len(js)} symbols, {len(ciks)} filers in the universe over time")
     SEC = SEC or load_sec(ciks)
     B = B or load_bars(L, [syms[j] for j in js], {L["syms"][j] for j in L["inactive"]})
-    backfill = extend_history(B, [syms[j] for j in js if any(j in U[m] for m in U if m <= "2018-06")]) if extend else None
+    backfill = extended(B, [syms[j] for j in js if any(j in U[m] for m in U if m <= "2018-06")]) if extend else None
     spy = B["pos"]["SPY"]
     D = B["dates"]
     kpos = {d: i for i, d in enumerate(D)}

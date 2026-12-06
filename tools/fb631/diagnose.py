@@ -77,11 +77,11 @@ def run() -> int:
 def strategy2() -> int:
     """Owner's request of 6 Dec 2026: the backtest again with the open gaps closed, into data/fb631/strategy_v2 (the frozen
     data/fb631/strategy stays as it is): Yahoo history before 2016 for the first formations, crashes recorded as ERROR,
-    and version cio-631.1 (tools/fb631/v2.py) beside cio-630 and cio-631. Then: would any of the 32 frozen cases have
+    and version cio-631.1 (tools/fb631/v2.py) beside cio-631. Then: would any of the 32 frozen cases have
     seen a validated edge with these trades?"""
     from tools.fb631 import cohort as CO
     out = CO.DATA / "strategy_v2"
-    rc = BT.run(out=out, versions=["cio-630", "cio-631", "cio-631.1"], extend=True)
+    rc = BT.run(out=out, versions=["cio-631", "cio-631.1"], extend=True)   # cio-630 is in the frozen first run
     compare(out)
     return rc
 
