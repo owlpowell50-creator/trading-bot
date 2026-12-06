@@ -11,7 +11,7 @@ updated: 2026-12-06
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-main at `dc66622d17e0`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+main at `64646f39e7bd`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
@@ -154,7 +154,7 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 | Vault (Mac), measured: FB68 on main and mirrored (Research/ not yet mirrored) (2026-12-06T15:33Z) | 627 | 3254 | 29 | 196 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
 | Vault (Mac), simulated: Research/ mirrored too (needs BOT 3, M-0086) (2026-12-06T15:33Z) | 830 | 4882 | 29 | 171 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (main dc66622d) | 837 | 4893 | 40 | 198 | — | — |
+| Repository, now (main 64646f39) | 837 | 4893 | 40 | 198 | — | — |
 
 The vault already mirrors FB68's Command Center and Wiki notes (vault-galaxy synced main at 15:32 UTC); their 26 links to Research/ notes stay unresolved until BOT 3 adds Research/ to MIRROR_RX (M-0086, M-0087). With Research/ mirrored the vault has 171 broken links, none in an FB68 note (170 before FB68; the extra one is outside FB68), and the same 29 orphans, none of them an FB68 note.
 
@@ -183,4 +183,4 @@ BOT 3 adds it to the vault-galaxy mirror list (requested in M-0086).
 | GDELT historical news (REQ-0003) | waiting for the owner |
 
 Shared interfaces: FB64 frozen records unchanged: **True** (0 changed or missing, 0 added, cohort C cases []).
-Tests: 657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings.
+Tests: FB68 branch: 657 self-tests pass (636 before + 21 FB68), 607 on bare Python 3.11, check_done all 112/112. Main after merge: 682 of 683 pass; the 1 failure and 5 check_done failures are in BOT 1's FB69.1 work in progress (reported in M-0090); FB68's atlas group passes.
