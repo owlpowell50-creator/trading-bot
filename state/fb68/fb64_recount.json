@@ -1,0 +1,74 @@
+{
+ "recounted_at": "2026-12-06T14:21:41+00:00",
+ "source": "data/fb64/cases/* and state/fb64/audit_independent.json (read directly, not through tools/fb64)",
+ "A": {
+  "strata": 22,
+  "selected": 16,
+  "completed": 15,
+  "blocked": [
+   "FB64-A-2017-09-29-XLV"
+  ],
+  "ineligible": 6,
+  "decisions": {
+   "NO TRADE": 15,
+   "ERROR": 1
+  },
+  "approved_trades": 0,
+  "bot3_audit": {
+   "BAD": 16
+  },
+  "bot2_audit": {
+   "PASS": 15,
+   "FAIL": 1
+  },
+  "bot3_failed_checks": {
+   "A4 seal order": 16,
+   "A7 rules applied": 1
+  },
+  "bot2_failed_cases": {
+   "FB64-A-2017-03-31-XLV": [
+    "S3 SEC values"
+   ]
+  }
+ },
+ "B": {
+  "strata": 77,
+  "selected": 63,
+  "completed": 63,
+  "blocked": [],
+  "ineligible": 14,
+  "decisions": {
+   "NO TRADE": 60,
+   "INSUFFICIENT EVIDENCE": 3
+  },
+  "approved_trades": 0,
+  "bot3_audit": {
+   "GOOD": 63
+  },
+  "bot2_audit": {
+   "PASS": 63
+  },
+  "bot3_failed_checks": {},
+  "bot2_failed_cases": {}
+ },
+ "C": {
+  "strata": 0,
+  "selected": 0,
+  "completed": 0,
+  "blocked": [],
+  "ineligible": 0,
+  "decisions": {},
+  "approved_trades": 0,
+  "bot3_audit": {},
+  "bot2_audit": {},
+  "bot3_failed_checks": {},
+  "bot2_failed_cases": {}
+ },
+ "reconciliation": [
+  "selected 79 = A 16 + B 63; completed 78; blocked 1 (FB64-A-2017-09-29-XLV)",
+  "BOT 2's audit covers every case with a decision record, the blocked one included: 78 PASS of 79. The blocked Insmed case is a PASS there because each check it could run passed and the rest were NOT APPLICABLE (S3 SEC values, S4 risk, S5 execution, S6 accounting): an audit PASS on a blocked case means 'nothing checkable failed', not 'the case succeeded'",
+  "HCA (FB64-A-2017-03-31-XLV) fails both auditors for different reasons: BOT 2 ['S3 SEC values'] (stale fundamentals), BOT 3 ['A4 seal order'] (seal order, like every cohort A case)",
+  "BOT 3's audit: cohort B {'GOOD': 63}; cohort A {'BAD': 16} (A4 seal order: decisions and outcomes shared a commit in the pilot); so 'cases passing independent audit' is 63 of 63 in B for both auditors, and in A 0 of 16 for BOT 3 and 15 of 16 for BOT 2",
+  "a green GitHub check means the code's tests passed, not that every research case passed its audit"
+ ]
+}

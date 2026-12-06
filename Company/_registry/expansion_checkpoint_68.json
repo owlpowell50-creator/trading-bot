@@ -1,0 +1,139 @@
+{
+ "project": "Financial Brain 68.0 PROJECT ATLAS",
+ "written_by": "claude-2 (BOT 2)",
+ "updated": "2026-12-06T14:22:59+00:00",
+ "baseline": {
+  "recorded_at": "2026-12-06T14:22:59+00:00",
+  "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
+  "vault": {
+   "measured_at": "2026-12-06T14:21Z",
+   "notes": 623,
+   "notes_by_top_folder": {
+    "Bot": 561,
+    "Company": 14,
+    "Categories": 13,
+    "copilot": 11,
+    ".claude": 11,
+    "Templates": 8,
+    "(root)": 2,
+    "Notes": 2,
+    "Daily": 1
+   },
+   "substantive_notes": 359,
+   "wikilinks": 3220,
+   "broken_links": 170,
+   "broken_targets": 56,
+   "orphan_count": 29,
+   "domain_tags": {},
+   "sector_tags": {},
+   "colour_groups": 136,
+   "colour_groups_matching_a_note": 12,
+   "notes_coloured": 287,
+   "colour_groups_sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66"
+  },
+  "repo": {
+   "notes": 630,
+   "notes_by_top_folder": {
+    "Company": 264,
+    "Evolution": 132,
+    "Hypotheses": 46,
+    "Wiki": 43,
+    "vault-kit": 34,
+    "(root)": 26,
+    "Journal": 22,
+    "vendor": 12,
+    "Day Trades": 11,
+    ".claude": 11,
+    "Brain": 10,
+    "Research Desk": 9,
+    "state": 6,
+    "review": 2,
+    "data": 2
+   },
+   "substantive_notes": 367,
+   "wikilinks": 3231,
+   "broken_links": 197,
+   "broken_targets": 55,
+   "orphan_count": 40,
+   "domain_tags": {},
+   "sector_tags": {}
+  },
+  "tests": {
+   "ran": 636,
+   "ok": true,
+   "skipped": 0
+  },
+  "fb64_recount": {
+   "A": {
+    "strata": 22,
+    "selected": 16,
+    "completed": 15,
+    "blocked": [
+     "FB64-A-2017-09-29-XLV"
+    ],
+    "decisions": {
+     "NO TRADE": 15,
+     "ERROR": 1
+    },
+    "approved_trades": 0,
+    "bot3_audit": {
+     "BAD": 16
+    },
+    "bot2_audit": {
+     "PASS": 15,
+     "FAIL": 1
+    }
+   },
+   "B": {
+    "strata": 77,
+    "selected": 63,
+    "completed": 63,
+    "blocked": [],
+    "decisions": {
+     "NO TRADE": 60,
+     "INSUFFICIENT EVIDENCE": 3
+    },
+    "approved_trades": 0,
+    "bot3_audit": {
+     "GOOD": 63
+    },
+    "bot2_audit": {
+     "PASS": 63
+    }
+   },
+   "C": {
+    "strata": 0,
+    "selected": 0,
+    "completed": 0,
+    "blocked": [],
+    "decisions": {},
+    "approved_trades": 0,
+    "bot3_audit": {},
+    "bot2_audit": {}
+   }
+  },
+  "fb64_reconciliation": [
+   "selected 79 = A 16 + B 63; completed 78; blocked 1 (FB64-A-2017-09-29-XLV)",
+   "BOT 2's audit covers every case with a decision record, the blocked one included: 78 PASS of 79. The blocked Insmed case is a PASS there because each check it could run passed and the rest were NOT APPLICABLE (S3 SEC values, S4 risk, S5 execution, S6 accounting): an audit PASS on a blocked case means 'nothing checkable failed', not 'the case succeeded'",
+   "HCA (FB64-A-2017-03-31-XLV) fails both auditors for different reasons: BOT 2 ['S3 SEC values'] (stale fundamentals), BOT 3 ['A4 seal order'] (seal order, like every cohort A case)",
+   "BOT 3's audit: cohort B {'GOOD': 63}; cohort A {'BAD': 16} (A4 seal order: decisions and outcomes shared a commit in the pilot); so 'cases passing independent audit' is 63 of 63 in B for both auditors, and in A 0 of 16 for BOT 3 and 15 of 16 for BOT 2",
+   "a green GitHub check means the code's tests passed, not that every research case passed its audit"
+  ],
+  "fb64_frozen_manifest": {
+   "file": "state/fb68/fb64_frozen_manifest.json",
+   "files": 2009,
+   "combined_sha256": "a385a316bd128ff8bb39a32098beb19499305932178b628e1497bf5414bcac83"
+  },
+  "reported_vs_found": {
+   "79 selected, 78 completed, 1 blocked": "CONFIRMED",
+   "16 cohort A, 63 cohort B": "CONFIRMED",
+   "18 cohort C untouched": "CONFIRMED: no FB64-C case directory exists; 18 is the number of eligible C strata planned (2 dates x 9 sectors)",
+   "zero investments approved": "CONFIRMED (0 trades in every simulation record)",
+   "75 NO TRADE, 3 INSUFFICIENT EVIDENCE, 1 ERROR": "CONFIRMED (A 15 + B 60; B 3; A 1)",
+   "636 tests passing": "CONFIRMED: 636 ran, ok True",
+   "136 graph colour groups": "CONFIRMED: 136 in .obsidian/graph.json; but only 12 of them match any note, and no note carries a domain/ or sector/ tag",
+   "no accounting reconciliation failures": "CONFIRMED for the 78 completed candidate orders (BOT 2 S6, BOT 3 A8)",
+   "vault holds tens of thousands of notes": "NOT SO: 623 Markdown notes in the vault (561 of them the repo mirror under Bot/); the vault was stripped down in early December 2026"
+  }
+ }
+}
