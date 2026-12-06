@@ -1,0 +1,105 @@
+{
+ "checks": [
+  {
+   "check": "SIRI on 2024-09-09 is the old security 82968B103",
+   "ok": true,
+   "got": "82968B103",
+   "expected": "82968B103"
+  },
+  {
+   "check": "SIRI on 2024-09-10 is the new security 829933100",
+   "ok": true,
+   "got": "829933100",
+   "expected": "829933100"
+  },
+  {
+   "check": "the old SIRI security is in the universe on 2024-09-09 and converted on 2024-09-10",
+   "ok": true,
+   "got": [
+    true,
+    "converted"
+   ],
+   "expected": [
+    true,
+    "converted"
+   ]
+  },
+  {
+   "check": "2024-09-10 reorganization into SIRI: 100 shares of each of LSXMA, LSXMB, LSXMK, SIRI become 261.25 SIRI in one grouped conversion",
+   "ok": true,
+   "got": 261.25,
+   "expected": 261.25
+  },
+  {
+   "check": "... cost carried over (4 x 10,000 less cash 0.00)",
+   "ok": true,
+   "got": 40000.0,
+   "expected": 40000.0
+  },
+  {
+   "check": "... fed twice, applied once (the second is reported as an error, not applied)",
+   "ok": true,
+   "got": [
+    1,
+    [
+     "SIRI"
+    ]
+   ],
+   "expected": [
+    1,
+    [
+     "SIRI"
+    ]
+   ]
+  }
+ ],
+ "passed": 6,
+ "total": 6,
+ "groups": [
+  {
+   "effective_date": "2024-09-10",
+   "new_symbol": "SIRI",
+   "old_symbols": [
+    "LSXMA",
+    "LSXMB",
+    "LSXMK",
+    "SIRI"
+   ],
+   "ticker_reused": true
+  }
+ ],
+ "share_class_changes": [],
+ "records": 4,
+ "problems": [],
+ "built": "2026-12-06T12:37:45Z",
+ "windows": {
+  "Liberty Sirius XM split-off and combination with Sirius XM Holdings (Sept 2024)": {
+   "symbols": [
+    "LSXMA",
+    "LSXMB",
+    "LSXMK",
+    "SIRI"
+   ],
+   "start": "2024-08-15",
+   "end": "2024-10-15",
+   "kinds": {
+    "cash_dividends": 1,
+    "reverse_splits": 1,
+    "stock_mergers": 4
+   },
+   "errors": []
+  },
+  "Constellation Brands Class B reclassified into Class A (Nov 2022)": {
+   "symbols": [
+    "STZ",
+    "STZ.B"
+   ],
+   "start": "2022-10-15",
+   "end": "2022-12-15",
+   "kinds": {
+    "cash_dividends": 2
+   },
+   "errors": []
+  }
+ }
+}
