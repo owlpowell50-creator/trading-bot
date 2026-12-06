@@ -1,0 +1,35 @@
+{
+ "cohort": "A",
+ "started": "2026-12-06T13:40:09+00:00",
+ "selection": {
+  "cohort": "A",
+  "strata": []
+ },
+ "decide_rc": 0,
+ "decisions_verified": "all decision records exist and match their hashes",
+ "outcome_rc": 0,
+ "simulate_rc": 0,
+ "bot3_audit_rc": 1,
+ "bot2_audit": {
+  "cases": 16,
+  "pass": 15,
+  "pass_with_warnings": 0,
+  "fail": 1,
+  "checks": {
+   "PASS": 91,
+   "FAIL": 1,
+   "WARN": 0,
+   "NOT APPLICABLE": 4
+  },
+  "failed_cases": [
+   {
+    "case": "FB64-A-2017-03-31-XLV",
+    "failed": [
+     "S3 SEC values: net_income: BOT 2 None (None) vs BOT 3 1875000000.0 (2014-12-31); operating_cash_flow: BOT 2 None (None) vs BOT 3 4448000000.0 (2014-12-31)"
+    ]
+   }
+  ]
+ },
+ "earnings_checks": 16,
+ "finished": "2026-12-06T13:40:37+00:00"
+}

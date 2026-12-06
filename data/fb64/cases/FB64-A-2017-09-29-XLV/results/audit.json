@@ -23,8 +23,8 @@
   {
    "n": "A4",
    "check": "seal order",
-   "result": "NOT CHECKABLE",
-   "detail": "commit times not all available here (shallow clone or not committed yet): {'snapshot': None, 'decision': None, 'outcome': None}"
+   "result": "FAIL",
+   "detail": "snapshot 2026-12-06T13:37:58Z, decision 2026-12-06T13:37:58Z, outcome 2026-12-06T13:37:58Z"
   },
   {
    "n": "A5",
@@ -53,6 +53,7 @@
  ],
  "process": "BAD",
  "defects": [
+  "seal order",
   "rules applied"
  ],
  "outcome": null,

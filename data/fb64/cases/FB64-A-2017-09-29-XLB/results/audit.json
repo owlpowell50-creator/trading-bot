@@ -23,8 +23,8 @@
   {
    "n": "A4",
    "check": "seal order",
-   "result": "NOT CHECKABLE",
-   "detail": "commit times not all available here (shallow clone or not committed yet): {'snapshot': None, 'decision': None, 'outcome': None}"
+   "result": "FAIL",
+   "detail": "snapshot 2026-12-06T13:37:58Z, decision 2026-12-06T13:37:58Z, outcome 2026-12-06T13:37:58Z"
   },
   {
    "n": "A5",
@@ -51,10 +51,12 @@
    "detail": "counterfactual_candidate_order: P&L 552.89 vs independent 552.89; exit 2018-09-28 vs 2018-09-28; SPY 0.17360978170536412 vs 0.17360978170536412"
   }
  ],
- "process": "GOOD (with checks not run here)",
- "defects": [],
+ "process": "BAD",
+ "defects": [
+  "seal order"
+ ],
  "outcome": "positive",
  "decision": "NO TRADE",
  "comparison_630": "NO TRADE",
- "quality": "good process, positive outcome"
+ "quality": "bad process, positive outcome"
 }
