@@ -52,7 +52,7 @@ sources:
 | Long-term debt / equity | 2.23x | total debt / equity | `LongTermDebtNoncurrent` 0000077476-19-000017; `DebtCurrent` 0000077476-19-000017 |
 | Dividend payout | 39.4% | dividends paid / net income | `PaymentsOfDividends` 0000077476-19-000017; `NetIncomeLoss` 0000077476-19-000017 |
 | Inventory days | 39 days | inventory / cost of revenue x 365 | `InventoryNet` 0000077476-19-000017; `CostOfGoodsAndServicesSold` 0000077476-19-000017 |
-| Shares outstanding (cover page) | 1,394.4m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000077476-19-000093 |
+| Shares outstanding (cover page) | 1,404.7m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000077476-19-000017 |
 
 Not reported as a number, with the reason:
 

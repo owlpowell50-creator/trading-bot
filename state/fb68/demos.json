@@ -1,0 +1,146 @@
+{
+ "version": "fb68-demos-1",
+ "demos": [
+  {
+   "n": 1,
+   "title": "Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)",
+   "question": "Analyze Insmed as of 29 September 2017, a pre-revenue biotechnology company, without invalid revenue ratios",
+   "retrieved": [
+    "INSMED Inc (INSM)",
+    "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
+    "Health Care sector research",
+    "Johnson & Johnson (JNJ)",
+    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins"
+   ],
+   "pass": true,
+   "check": "independent reference calculator: operating cash flow FY2016 -$146.7m vs engine -$146.7m: PASS"
+  },
+  {
+   "n": 2,
+   "title": "Demo 2 - Utility leverage against the right peers (Southern Co)",
+   "question": "Analyze Southern Company, a regulated utility, with sector-appropriate leverage measures",
+   "retrieved": [
+    "Southern Co (SO)",
+    "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
+    "Utilities sector research",
+    "Evergy, Inc. (EVRG)",
+    "Pinnacle West Capital Corp (PNW)"
+   ],
+   "pass": true,
+   "check": "debt / EBITDA inputs: `LongTermDebtAndCapitalLeaseObligations` 0000092122-26-000006; `ShortTermBorrowings` 0000092122-26-000006; `OperatingIncomeLoss` 0000092122-26-000006; `Deprecia; total debt reading: long-term debt (non-current) + current debt"
+  },
+  {
+   "n": 3,
+   "title": "Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)",
+   "question": "Which companies' financial statements are stale because of a changed SEC reporting concept?",
+   "retrieved": [
+    "Financial data defect registry",
+    "A revenue concept the shared map does not know makes the latest year look years old",
+    "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
+    "A REIT's earnings are measured as funds from operations, not net income",
+    "Real Estate sector research"
+   ],
+   "pass": true,
+   "check": "HCA FY2016 revenue: reference calculator $41.49bn, FB68 engine $41.49bn from `HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts` 0001193125-17-052253: PASS"
+  },
+  {
+   "n": 4,
+   "title": "Demo 4 - The reporting identity of a SPAC-born company (NuScale Power)",
+   "question": "Reconstruct NuScale Power's financial reporting identity across its 2022 SPAC merger",
+   "retrieved": [
+    "NUSCALE POWER Corp (SMR)",
+    "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
+    "First-filed early years of a SPAC successor belong to the shell",
+    "00 - PROJECT REALITY Command Center",
+    "Share classes change who controls a company but not how its earnings are divided"
+   ],
+   "pass": true,
+   "check": "BOT 1's point-in-time store (state/reality/pit) and FB68's SEC snapshot agree on the operating company's FY2021 net income of -102,493,000; the contradiction detector classifies the sign flip as K2, resolved (shell vs operating company)"
+  },
+  {
+   "n": 5,
+   "title": "Demo 5 - Weighted-average shares vs period-end shares (JPMorgan, Insmed)",
+   "question": "Explain the difference between weighted-average shares and period-end shares outstanding",
+   "retrieved": [
+    "Share classes change who controls a company but not how its earnings are divided",
+    "Per-class share counts are missing from SEC companyfacts",
+    "Joby Aviation, Inc. (JOBY)",
+    "Desk Note 2026-11-26",
+    "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins"
+   ],
+   "pass": true,
+   "check": "all counts read from 10-K facts with their accession in the company notes; EPS uses the weighted counts, market value the cover-page count"
+  },
+  {
+   "n": 6,
+   "title": "Demo 6 - Evidence for a historical thesis, as known on the day (Cummins, 2019-06-28)",
+   "question": "Retrieve the evidence for and against an investment in Cummins as of 28 June 2019",
+   "retrieved": [
+    "Cummins Inc (CMI)",
+    "A zero in a revenue tag can hide the real revenue under another concept",
+    "Why FB64 approved no investments",
+    "Demonstrations",
+    "EV-20261205-BRRK-merger-or-acquisition-df8cbc"
+   ],
+   "pass": true,
+   "check": "every metric uses facts filed on or before 2019-06-28 (Statements as_of filter; contradiction check K5 found no later filing cited)"
+  },
+  {
+   "n": 7,
+   "title": "Demo 7 - A contradiction between two research sources (Flowserve)",
+   "question": "Identify a contradiction between two of the Brain's research sources (Flowserve 2019 revenue)",
+   "retrieved": [
+    "Flowserve Corp (FLS)",
+    "Contradictions in the Brain's research",
+    "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
+    "A zero in a revenue tag can hide the real revenue under another concept",
+    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins"
+   ],
+   "pass": true,
+   "check": "resolution: ZERO_REVENUE_PICKED: BOT 3's table took the 0-valued concept; FB68 skips a zero when another concept has the figure; severity HIGH; owner BOT 3 and BOT 1 (shared concept map); the sealed decision stays as it is"
+  },
+  {
+   "n": 8,
+   "title": "Demo 8 - Cross-sector effects of the 2022 rate increases",
+   "question": "Analyse the cross-sector implications of the 2022 interest-rate increases",
+   "retrieved": [
+    "Interest-rate changes reach every sector through a different channel",
+    "EV-20261204-FTS-regulation-or-legal-58c20b",
+    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+    "00 - Daily Market Intelligence",
+    "Fortis Inc. (FTS)"
+   ],
+   "pass": true,
+   "check": "each figure from the company's 10-K facts (accessions in the company notes); SVB's ratio matches the reference calculator (benchmark numeric check)"
+  },
+  {
+   "n": 9,
+   "title": "Demo 9 - Two banks compared with bank measures (JPMorgan, Bank of America)",
+   "question": "Compare JPMorgan and Bank of America with valid bank measures",
+   "retrieved": [
+    "JPMorgan Chase & Co (JPM)",
+    "Bank Of America Corp (BAC)",
+    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+    "Financials sector research",
+    "Interest-rate changes reach every sector through a different channel"
+   ],
+   "pass": true,
+   "check": "JPM NII reference $95.44bn vs engine $95.44bn: PASS; BAC NII reference $60.10bn vs engine $60.10bn: PASS"
+  },
+  {
+   "n": 10,
+   "title": "Demo 10 - Why the CIO refused AbbVie (2020-12-31), without re-deciding",
+   "question": "Explain why the historical CIO rejected AbbVie on 31 December 2020 without changing its decision",
+   "retrieved": [
+    "AbbVie Inc. (ABBV)",
+    "Why FB64 approved no investments",
+    "A strategy's own backtest is the first evidence against it",
+    "00 - PROJECT REALITY Command Center",
+    "Demonstrations"
+   ],
+   "pass": true,
+   "check": "the decision record's SHA-256 1dfd341837455c2d equals the sealed DECISION.sha256 1dfd341837455c2d: unchanged; decision NO TRADE, decisive gate G3 track record not validated"
+  }
+ ],
+ "passed": 10
+}

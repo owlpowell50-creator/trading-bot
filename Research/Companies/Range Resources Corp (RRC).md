@@ -49,7 +49,7 @@ sources:
 | Capex / depreciation | 0.00x | capex / depreciation (above 1: the asset base, for a utility the rate base, grows) | `PaymentsToAcquirePropertyPlantAndEquipment` 0001564590-19-004113; `DepreciationDepletionAndAmortization` 0001564590-19-004113 |
 | Capex / operating cash flow | 0.1% | capex / operating cash flow | `PaymentsToAcquirePropertyPlantAndEquipment` 0001564590-19-004113; `NetCashProvidedByUsedInOperatingActivities` 0001564590-19-004113 |
 | Capex / revenue | 0.0% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001564590-19-004113; `Revenues` 0001564590-19-004113 |
-| Shares outstanding (cover page) | 251.1m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001564590-19-012316 |
+| Shares outstanding (cover page) | 250.2m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001564590-19-004113 |
 
 Not reported as a number, with the reason:
 

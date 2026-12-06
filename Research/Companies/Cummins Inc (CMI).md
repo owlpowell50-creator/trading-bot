@@ -55,7 +55,7 @@ sources:
 | Capex / revenue | 3.0% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0000026172-19-000009; `Revenues` 0000026172-19-000009 |
 | Inventory days | 76 days | inventory / cost of revenue x 365 | `InventoryNet` 0000026172-19-000009; `CostOfRevenue` 0000026172-19-000009 |
 | Remaining performance obligations (backlog) | $710.0m | backlog | `RevenueRemainingPerformanceObligation` 0000026172-19-000009 |
-| Shares outstanding (cover page) | 157.5m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000026172-19-000015 |
+| Shares outstanding (cover page) | 157.3m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000026172-19-000009 |
 
 Not reported as a number, with the reason:
 

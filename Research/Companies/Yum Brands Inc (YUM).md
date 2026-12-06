@@ -49,7 +49,7 @@ sources:
 | Debt / EBITDA | 4.88x | total debt / EBITDA | `LongTermDebtAndCapitalLeaseObligations` 0001041061-22-000009; `DebtCurrent` 0001041061-22-000009 |
 | Interest coverage | 3.88x | operating income / interest expense | `OperatingIncomeLoss` 0001041061-22-000009; `InterestExpenseDebt` 0001041061-22-000009 |
 | Operating cash flow / debt | 15.2% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivities` 0001041061-22-000009; `LongTermDebtAndCapitalLeaseObligations` 0001041061-22-000009 |
-| Shares outstanding (cover page) | 284.5m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001041061-22-000033 |
+| Shares outstanding (cover page) | 289.0m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001041061-22-000009 |
 
 Not reported as a number, with the reason:
 

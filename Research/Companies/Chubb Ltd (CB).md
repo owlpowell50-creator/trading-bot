@@ -49,7 +49,7 @@ sources:
 | Combined ratio (approx.) | 77.4% | loss ratio + expense ratio, from the income statement (companies report their own definition in text) | `PolicyholderBenefitsAndClaimsIncurredNet` 0000896159-26-000005; `DeferredPolicyAcquisitionCostAmortizationExpense` 0000896159-26-000005 |
 | Net investment income | $6.46bn | investment_income | `NetInvestmentIncome` 0000896159-26-000005 |
 | Claim reserves / equity | 1.19x | claim reserves / equity | `LiabilityForClaimsAndClaimsAdjustmentExpense` 0000896159-26-000005; `StockholdersEquity` 0000896159-26-000005 |
-| Shares outstanding (cover page) | 382.1m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000896159-26-000021 |
+| Shares outstanding (cover page) | 390.2m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000896159-26-000005 |
 
 Not reported as a number, with the reason:
 

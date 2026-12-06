@@ -181,10 +181,11 @@ class Statements:
             return {"value": 0, "concept": f"us-gaap:{c}", "accession": r["accn"], "filed": r["filed"], "period_end": year, "form": r["form"]}
         return None
 
-    def shares_outstanding(self) -> Optional[dict]:
+    def shares_outstanding(self, annual: bool = True) -> Optional[dict]:
+        """The cover-page count of the latest 10-K (annual=True, consistent with the fiscal-year metrics) or of any report."""
         rows = []
         for u, rs in ((self.dei.get("EntityCommonStockSharesOutstanding") or {}).get("units") or {}).items():
-            rows += [r for r in rs if not self.as_of or (r.get("filed") or "9999") <= self.as_of]
+            rows += [r for r in rs if (not self.as_of or (r.get("filed") or "9999") <= self.as_of) and (not annual or str(r.get("form", "")).startswith("10-K"))]
         if not rows:
             return None
         last = max(r["end"] for r in rows)
@@ -433,7 +434,7 @@ def compute(S: Statements, profile: dict, years: int = 5) -> dict:
     out["shares_outstanding_cover"] = _m("shares_outstanding_cover", sh["total"] if sh else None, sh["as_of"] if sh else y,
                                          [{"concept": "dei:EntityCommonStockSharesOutstanding", "value": sh["total"], "accession": sh["accession"], "filed": None,
                                            "period_end": sh["as_of"]}] if sh else [],
-                                         "sum of the cover-page counts per class", "OK" if sh else "UNAVAILABLE",
+                                         "sum of the 10-K cover-page counts per class (dated after the fiscal year end)", "OK" if sh else "UNAVAILABLE",
                                          (f"{sh['classes_reported']} classes reported" if sh and sh["classes_reported"] > 1 else "") if sh else "no cover-page count")
     return {"version": VERSION, "cik": S.cik, "name": S.name, "as_of": S.as_of, "source": S.source, "fiscal_year": y, "years": ys,
             "revenue_meaningful": meaningful, "revenue_note": why_not, "profile": profile.get("profile"), "metrics": out}

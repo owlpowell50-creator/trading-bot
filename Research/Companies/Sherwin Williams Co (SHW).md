@@ -52,7 +52,7 @@ sources:
 | Long-term debt / equity | 2.42x | total debt / equity | `LongTermDebtNoncurrent` 0000089800-19-000004; `LongTermDebtCurrent` 0000089800-19-000004 |
 | Inventory days | 65 days | inventory / cost of revenue x 365 | `InventoryNet` 0000089800-19-000004; `CostOfRevenue` 0000089800-19-000004 |
 | Receivable days | 42 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000089800-19-000004; `Revenues` 0000089800-19-000004 |
-| Shares outstanding (cover page) | 92.3m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000089800-19-000023 |
+| Shares outstanding (cover page) | 92.7m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000089800-19-000004 |
 
 Not reported as a number, with the reason:
 

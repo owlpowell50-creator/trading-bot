@@ -52,7 +52,7 @@ sources:
 | FFO per diluted share | $3.85 | FFO / diluted weighted shares | `WeightedAverageNumberOfDilutedSharesOutstanding` 0001193125-26-051433 |
 | Dividends / FFO | 69.6% | dividends paid / FFO | `PaymentsOfDividendsCommonStock` 0001193125-26-051433 |
 | Debt / real estate at cost | 29.0% | total debt / real estate at cost | `LongTermDebt` 0001193125-26-051433; `CommercialPaper` 0001193125-26-051433 |
-| Shares outstanding (cover page) | 374.9m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001193125-26-326170 |
+| Shares outstanding (cover page) | 377.5m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001193125-26-051433 |
 
 Not reported as a number, with the reason:
 

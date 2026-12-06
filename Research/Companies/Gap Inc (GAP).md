@@ -50,7 +50,7 @@ sources:
 | Operating cash flow / debt | 33.1% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivities` 0000039911-23-000015; `NotesPayable` 0000039911-23-000015 |
 | Long-term debt / equity | 0.82x | total debt / equity | `NotesPayable` 0000039911-23-000015; `LineOfCredit` 0000039911-23-000015 |
 | Receivable days | 8 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000039911-23-000015; `Revenues` 0000039911-23-000015 |
-| Shares outstanding (cover page) | 366.2m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000039911-23-000015 |
+| Shares outstanding (cover page) | 366.2m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000039911-23-000015 |
 
 Not reported as a number, with the reason:
 

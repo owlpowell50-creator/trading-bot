@@ -53,7 +53,7 @@ sources:
 | Capex / operating cash flow | 45.8% | capex / operating cash flow | `PaymentsToAcquirePropertyPlantAndEquipment` 0001628280-21-003574; `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` 0001628280-21-003574 |
 | Capex / revenue | 12.5% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001628280-21-003574; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001628280-21-003574 |
 | Receivable days | 56 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0001628280-21-003574; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001628280-21-003574 |
-| Shares outstanding (cover page) | 520.2m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001628280-21-009226 |
+| Shares outstanding (cover page) | 522.8m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001628280-21-003574 |
 
 Not reported as a number, with the reason:
 

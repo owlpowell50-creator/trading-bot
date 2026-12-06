@@ -51,7 +51,7 @@ sources:
 | Operating cash flow / debt | 13.4% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivities` 0000753308-26-000015; `LongTermDebtNoncurrent` 0000753308-26-000015 |
 | Long-term debt / equity | 1.70x | total debt / equity | `LongTermDebtNoncurrent` 0000753308-26-000015; `LongTermDebtCurrent` 0000753308-26-000015 |
 | Dividend payout | 68.5% | dividends paid / net income | `PaymentsOfDividends` 0000753308-26-000015; `NetIncomeLoss` 0000753308-26-000015 |
-| Shares outstanding (cover page) | 2,085.3m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000753308-26-000031 |
+| Shares outstanding (cover page) | 2,083.5m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000753308-26-000015 |
 
 Not reported as a number, with the reason:
 

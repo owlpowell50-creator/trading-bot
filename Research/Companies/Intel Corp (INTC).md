@@ -56,7 +56,7 @@ sources:
 | R&D / revenue | 26.1% | R&D / revenue | `ResearchAndDevelopmentExpense` 0000050863-26-000011; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000050863-26-000011 |
 | Inventory days | 123 days | inventory / cost of revenue x 365 | `InventoryNet` 0000050863-26-000011; `CostOfGoodsAndServicesSold` 0000050863-26-000011 |
 | Receivable days | 27 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000050863-26-000011; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000050863-26-000011 |
-| Shares outstanding (cover page) | 5,315.0m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000050863-26-000191 |
+| Shares outstanding (cover page) | 4,995.0m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000050863-26-000011 |
 
 Not reported as a number, with the reason:
 

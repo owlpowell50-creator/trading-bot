@@ -48,7 +48,7 @@ sources:
 | Operating cash burn | $436.3m | - operating cash flow, when negative | `NetCashProvidedByUsedInOperatingActivities` 0001819848-25-000196 |
 | Cash runway (years) | 2.14x | (cash + short-term investments) / operating cash burn | `CashAndCashEquivalentsAtCarryingValue` 0001819848-25-000196; `ShortTermInvestments` 0001819848-25-000196 |
 | Share count growth (per year) | 61.1% | annualised growth of weighted-average basic shares (dilution from equity financing) | `WeightedAverageNumberOfSharesOutstandingBasic` 0001819848-23-000059; `WeightedAverageNumberOfSharesOutstandingBasic` 0001819848-25-000196 |
-| Shares outstanding (cover page) | 856.0m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001819848-25-000499 |
+| Shares outstanding (cover page) | 787.8m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001819848-25-000196 |
 
 Not reported as a number, with the reason:
 

@@ -51,7 +51,7 @@ sources:
 | Long-term debt / equity | 0.43x | total debt / equity | `LongTermDebt` 0000200406-22-000022; `StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest` 0000200406-22-000022 |
 | R&D expense | $14.71bn | rnd | `ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost` 0000200406-22-000022 |
 | R&D / revenue | 15.7% | R&D / revenue | `ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost` 0000200406-22-000022; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000200406-22-000022 |
-| Shares outstanding (cover page) | 2,629.3m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000200406-22-000022 |
+| Shares outstanding (cover page) | 2,629.3m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000200406-22-000022 |
 
 Not reported as a number, with the reason:
 

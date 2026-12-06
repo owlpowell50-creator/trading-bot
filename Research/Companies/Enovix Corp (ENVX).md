@@ -51,7 +51,7 @@ sources:
 | Capex / revenue | 583.9% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001828318-23-000071; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001828318-23-000071 |
 | Inventory days | 10 days | inventory / cost of revenue x 365 | `InventoryNet` 0001828318-23-000071; `CostOfGoodsAndServicesSold` 0001828318-23-000071 |
 | Receivable days | 10 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0001828318-23-000071; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001828318-23-000071 |
-| Shares outstanding (cover page) | 160.1m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001828318-23-000168 |
+| Shares outstanding (cover page) | 157.8m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001828318-23-000071 |
 
 Not reported as a number, with the reason:
 

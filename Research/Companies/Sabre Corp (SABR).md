@@ -50,7 +50,7 @@ sources:
 | Interest coverage | 3.58x | operating income / interest expense | `OperatingIncomeLoss` 0001597033-19-000018; `InterestExpense` 0001597033-19-000018 |
 | Operating cash flow / debt | 21.1% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivitiesContinuingOperations` 0001597033-19-000018; `DebtLongtermAndShorttermCombinedAmount` 0001597033-19-000018 |
 | Long-term debt / equity | 3.52x | total debt / equity | `DebtLongtermAndShorttermCombinedAmount` 0001597033-19-000018; `StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest` 0001597033-19-000018 |
-| Shares outstanding (cover page) | 273.9m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001597033-19-000121 |
+| Shares outstanding (cover page) | 275.4m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001597033-19-000018 |
 
 Not reported as a number, with the reason:
 

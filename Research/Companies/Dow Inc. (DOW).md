@@ -54,7 +54,7 @@ sources:
 | Capex / revenue | 6.2% | capex / revenue | `PaymentsToAcquireProductiveAssets` 0001751788-26-000018; `Revenues` 0001751788-26-000018 |
 | Inventory days | 64 days | inventory / cost of revenue x 365 | `InventoryNet` 0001751788-26-000018; `CostOfGoodsAndServicesSold` 0001751788-26-000018 |
 | Receivable days | 43 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0001751788-26-000018; `Revenues` 0001751788-26-000018 |
-| Shares outstanding (cover page) | 723.9m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001751788-26-000160 |
+| Shares outstanding (cover page) | 717.5m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001751788-26-000018 |
 
 Not reported as a number, with the reason:
 

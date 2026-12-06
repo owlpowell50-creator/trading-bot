@@ -52,7 +52,7 @@ sources:
 | Capex / operating cash flow | 18.2% | capex / operating cash flow | `PaymentsToAcquirePropertyPlantAndEquipment` 0001104659-25-122321; `NetCashProvidedByUsedInOperatingActivities` 0001104659-25-122321 |
 | Capex / revenue | 3.0% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001104659-25-122321; `Revenues` 0001104659-25-122321 |
 | Remaining performance obligations (backlog) | $1.81bn | backlog | `RevenueRemainingPerformanceObligation` 0001104659-25-122321 |
-| Shares outstanding (cover page) | 269.6m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001104659-26-102213 |
+| Shares outstanding (cover page) | 270.4m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001104659-25-122321 |
 
 Not reported as a number, with the reason:
 

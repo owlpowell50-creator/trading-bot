@@ -48,7 +48,7 @@ sources:
 | EBITDA | $645.8m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001193125-17-104341; `DepreciationDepletionAndAmortization` 0001193125-17-104341 |
 | Debt / EBITDA | 0.00x | total debt / EBITDA | `LineOfCredit` 0001193125-17-104341; `OperatingIncomeLoss` 0001193125-17-104341 |
 | Long-term debt / equity | 0.00x | total debt / equity | `LineOfCredit` 0001193125-17-104341; `StockholdersEquity` 0001193125-17-104341 |
-| Shares outstanding (cover page) | 85.1m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001193125-17-280597 |
+| Shares outstanding (cover page) | 86.8m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001193125-17-104341 |
 
 Not reported as a number, with the reason:
 

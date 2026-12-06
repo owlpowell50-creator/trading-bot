@@ -50,7 +50,7 @@ sources:
 | FFO (Nareit definition, consolidated) | $2.74bn | Nareit FFO: net income + real estate depreciation and amortisation - gains on sale + impairments (from consolidated figures; the company's own FFO also adjusts for joint ventures and non-controlling interests) | `NetIncomeLossAvailableToCommonStockholdersBasic` 0001628280-26-007696; `DepreciationDepletionAndAmortization` 0001628280-26-007696 |
 | FFO per diluted share | $15.58 | FFO / diluted weighted shares | `WeightedAverageNumberOfDilutedSharesOutstanding` 0001628280-26-007696 |
 | Debt / real estate at cost | 34.1% | total debt / real estate at cost | `LongTermDebt` 0001628280-26-007696; `RealEstateInvestmentPropertyAtCost` 0001628280-26-007696 |
-| Shares outstanding (cover page) | 186.8m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001628280-26-067286 |
+| Shares outstanding (cover page) | 175.5m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001628280-26-007696 |
 
 Not reported as a number, with the reason:
 

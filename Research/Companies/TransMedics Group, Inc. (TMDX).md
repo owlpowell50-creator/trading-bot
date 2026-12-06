@@ -52,7 +52,7 @@ sources:
 | Capex / revenue | 12.7% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0000950170-23-004652; `Revenues` 0000950170-23-004652 |
 | R&D expense | $26.8m | rnd | `ResearchAndDevelopmentExpense` 0000950170-23-004652 |
 | R&D / revenue | 28.7% | R&D / revenue | `ResearchAndDevelopmentExpense` 0000950170-23-004652; `Revenues` 0000950170-23-004652 |
-| Shares outstanding (cover page) | 32.2m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000950170-23-004652 |
+| Shares outstanding (cover page) | 32.2m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000950170-23-004652 |
 
 Not reported as a number, with the reason:
 

@@ -54,7 +54,7 @@ sources:
 | Capex / operating cash flow | 51.1% | capex / operating cash flow | `PaymentsToAcquireProductiveAssets` 0000093410-26-000078; `NetCashProvidedByUsedInOperatingActivities` 0000093410-26-000078 |
 | Capex / revenue | 9.2% | capex / revenue | `PaymentsToAcquireProductiveAssets` 0000093410-26-000078; `Revenues` 0000093410-26-000078 |
 | Dividend payout | 103.7% | dividends paid / net income | `PaymentsOfDividendsCommonStock` 0000093410-26-000078; `NetIncomeLoss` 0000093410-26-000078 |
-| Shares outstanding (cover page) | 1,965.4m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000093410-26-000200 |
+| Shares outstanding (cover page) | 1,995.4m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000093410-26-000078 |
 
 Not reported as a number, with the reason:
 

@@ -53,7 +53,7 @@ sources:
 | Dividend payout | 63.8% | dividends paid / net income | `PaymentsOfDividends` 0000080424-26-000103; `NetIncomeLoss` 0000080424-26-000103 |
 | Inventory days | 69 days | inventory / cost of revenue x 365 | `InventoryNet` 0000080424-26-000103; `CostOfGoodsAndServicesSold` 0000080424-26-000103 |
 | Receivable days | 25 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000080424-26-000103; `Revenues` 0000080424-26-000103 |
-| Shares outstanding (cover page) | 2,317.8m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000080424-26-000256 |
+| Shares outstanding (cover page) | 2,324.4m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000080424-26-000103 |
 
 Not reported as a number, with the reason:
 

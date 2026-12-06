@@ -46,7 +46,7 @@ sources:
 | EBITDA | -$375.1m | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0000717423-21-000014; `DepreciationDepletionAndAmortization` 0000717423-21-000014 |
 | Operating cash flow / debt | 28.8% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivities` 0000717423-21-000014; `LongTermDebt` 0000717423-21-000014 |
 | Long-term debt / equity | 0.66x | total debt / equity | `LongTermDebt` 0000717423-21-000014; `StockholdersEquity` 0000717423-21-000014 |
-| Shares outstanding (cover page) | 154.5m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000717423-21-000046 |
+| Shares outstanding (cover page) | 153.6m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000717423-21-000014 |
 
 Not reported as a number, with the reason:
 

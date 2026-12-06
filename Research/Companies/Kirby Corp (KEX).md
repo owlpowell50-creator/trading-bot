@@ -54,7 +54,7 @@ sources:
 | Capex / revenue | 10.2% | capex / revenue | `PaymentsToAcquireProductiveAssets` 0001140361-19-003795; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001140361-19-003795 |
 | Receivable days | 51 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0001140361-19-003795; `RevenueFromContractWithCustomerExcludingAssessedTax` 0001140361-19-003795 |
 | Remaining performance obligations (backlog) | $80.1m | backlog | `RevenueRemainingPerformanceObligation` 0001140361-19-003795 |
-| Shares outstanding (cover page) | 59.9m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001140361-19-020017 |
+| Shares outstanding (cover page) | 59.9m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001140361-19-003795 |
 
 Not reported as a number, with the reason:
 

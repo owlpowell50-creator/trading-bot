@@ -59,7 +59,7 @@ sources:
 | Inventory days | 125 days | inventory / cost of revenue x 365 | `InventoryNet` 0001045810-26-000021; `CostOfRevenue` 0001045810-26-000021 |
 | Receivable days | 65 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0001045810-26-000021; `Revenues` 0001045810-26-000021 |
 | Remaining performance obligations (backlog) | $2.30bn | backlog | `RevenueRemainingPerformanceObligation` 0001045810-26-000021 |
-| Shares outstanding (cover page) | 24,100.0m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001045810-26-000075 |
+| Shares outstanding (cover page) | 24,300.0m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001045810-26-000021 |
 
 ## Five fiscal years
 

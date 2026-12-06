@@ -55,7 +55,7 @@ sources:
 | Efficiency ratio | 58.3% | noninterest expense / (net interest income + noninterest income) | `NoninterestExpense` 0000719739-23-000021; `InterestIncomeExpenseNet` 0000719739-23-000021 |
 | Provision / loans | 0.6% | provision / loans | `ProvisionForLoanLeaseAndOtherLosses` 0000719739-23-000021; `NotesReceivableNet` 0000719739-23-000021 |
 | Unrealised HTM gain (loss) / equity | -94.7% | (held-to-maturity fair value - amortised cost) / equity: losses the balance sheet does not show | `HeldToMaturitySecurities` 0000719739-23-000021; `HeldToMaturitySecuritiesFairValue` 0000719739-23-000021 |
-| Shares outstanding (cover page) | 59.2m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000719739-23-000021 |
+| Shares outstanding (cover page) | 59.2m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000719739-23-000021 |
 
 Not reported as a number, with the reason:
 

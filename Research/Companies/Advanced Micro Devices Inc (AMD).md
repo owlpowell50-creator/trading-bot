@@ -58,7 +58,7 @@ sources:
 | Inventory days | 165 days | inventory / cost of revenue x 365 | `InventoryNet` 0000002488-26-000018; `CostOfGoodsAndServicesSold` 0000002488-26-000018 |
 | Receivable days | 67 days | receivables / revenue x 365 | `AccountsReceivableNetCurrent` 0000002488-26-000018; `RevenueFromContractWithCustomerExcludingAssessedTax` 0000002488-26-000018 |
 | Remaining performance obligations (backlog) | $315.0m | backlog | `RevenueRemainingPerformanceObligation` 0000002488-26-000018 |
-| Shares outstanding (cover page) | 1,640.1m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000002488-26-000191 |
+| Shares outstanding (cover page) | 3,260.8m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000002488-26-000018 |
 
 ## Five fiscal years
 
@@ -80,6 +80,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 - Interest coverage of 28.20x is below the median of the 3 semiconductor companies in this set (503.42x).
 - Gross margin of 49.5% is below the median of the 4 semiconductor companies in this set (60.3%).
 - R&D / revenue of 23.4% is above the median of the 4 semiconductor companies in this set (16.0%).
+- The cover page reports 2 share classes; the total of 3,260.8m shares adds them for market value.
 
 ## Data coverage and known limits
 

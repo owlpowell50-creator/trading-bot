@@ -53,7 +53,7 @@ sources:
 | Dividend payout | 59.8% | dividends paid / net income | `PaymentsOfDividends` 0000882095-20-000006; `NetIncomeLoss` 0000882095-20-000006 |
 | R&D expense | $9.11bn | rnd | `ResearchAndDevelopmentExpense` 0000882095-20-000006 |
 | R&D / revenue | 40.6% | R&D / revenue | `ResearchAndDevelopmentExpense` 0000882095-20-000006; `Revenues` 0000882095-20-000006 |
-| Shares outstanding (cover page) | 1,254.4m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000882095-20-000013 |
+| Shares outstanding (cover page) | 1,263.6m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000882095-20-000006 |
 
 ## Five fiscal years
 

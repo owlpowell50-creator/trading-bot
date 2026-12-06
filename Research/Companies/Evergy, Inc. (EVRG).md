@@ -54,7 +54,7 @@ sources:
 | Capex / operating cash flow | 117.8% | capex / operating cash flow | `PaymentsToAcquirePropertyPlantAndEquipment` 0001711269-25-000004; `NetCashProvidedByUsedInOperatingActivities` 0001711269-25-000004 |
 | Capex / revenue | 40.0% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001711269-25-000004; `Revenues` 0001711269-25-000004 |
 | Dividend payout | 68.3% | dividends paid / net income | `PaymentsOfDividends` 0001711269-25-000004; `NetIncomeLoss` 0001711269-25-000004 |
-| Shares outstanding (cover page) | 230.2m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001711269-25-000022 |
+| Shares outstanding (cover page) | 230.0m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001711269-25-000004 |
 
 Not reported as a number, with the reason:
 

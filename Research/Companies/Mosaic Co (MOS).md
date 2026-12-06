@@ -54,7 +54,7 @@ sources:
 | Capex / operating cash flow | 74.0% | capex / operating cash flow | `PaymentsToAcquirePropertyPlantAndEquipment` 0001618034-21-000003; `NetCashProvidedByUsedInOperatingActivities` 0001618034-21-000003 |
 | Capex / revenue | 13.5% | capex / revenue | `PaymentsToAcquirePropertyPlantAndEquipment` 0001618034-21-000003; `Revenues` 0001618034-21-000003 |
 | Inventory days | 83 days | inventory / cost of revenue x 365 | `InventoryNet` 0001618034-21-000003; `CostOfGoodsAndServicesSold` 0001618034-21-000003 |
-| Shares outstanding (cover page) | 378.9m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001618034-21-000013 |
+| Shares outstanding (cover page) | 379.1m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001618034-21-000003 |
 
 Not reported as a number, with the reason:
 

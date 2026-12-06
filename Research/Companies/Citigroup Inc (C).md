@@ -54,7 +54,7 @@ sources:
 | Return on equity | 6.7% | net income / year-end equity | `NetIncomeLoss` 0000831001-26-000011; `StockholdersEquity` 0000831001-26-000011 |
 | Efficiency ratio | 64.7% | noninterest expense / (net interest income + noninterest income) | `NoninterestExpense` 0000831001-26-000011; `InterestIncomeExpenseNet` 0000831001-26-000011 |
 | Provision / loans | 1.3% | provision / loans | `FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal` 0000831001-26-000011; `FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss` 0000831001-26-000011 |
-| Shares outstanding (cover page) | 1,749.3m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0000831001-26-000011 |
+| Shares outstanding (cover page) | 1,749.3m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000831001-26-000011 |
 
 Not reported as a number, with the reason:
 

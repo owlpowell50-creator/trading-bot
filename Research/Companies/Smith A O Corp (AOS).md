@@ -54,12 +54,12 @@ sources:
 | Capex / operating cash flow | 18.1% | capex / operating cash flow | `PaymentsToAcquireProductiveAssets` 0001193125-17-047795; `NetCashProvidedByUsedInOperatingActivities` 0001193125-17-047795 |
 | Capex / revenue | 3.0% | capex / revenue | `PaymentsToAcquireProductiveAssets` 0001193125-17-047795; `SalesRevenueGoodsNet` 0001193125-17-047795 |
 | Inventory days | 59 days | inventory / cost of revenue x 365 | `InventoryNet` 0001193125-17-047795; `CostOfGoodsSold` 0001193125-17-047795 |
-| Shares outstanding (cover page) | 75.7m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001193125-15-284570 |
 
 Not reported as a number, with the reason:
 
 - Receivable days: UNAVAILABLE: missing receivables (concepts ['AccountsReceivableNetCurrent'])
 - Remaining performance obligations (backlog): UNAVAILABLE: none of ['RevenueRemainingPerformanceObligation'] filed for 2016-12-31
+- Shares outstanding (cover page): UNAVAILABLE: no cover-page count
 
 ## Five fiscal years
 

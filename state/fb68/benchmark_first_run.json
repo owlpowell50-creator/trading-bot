@@ -1,0 +1,1176 @@
+{
+ "version": "fb68-benchmark-1",
+ "frozen": {
+  "frozen_at": "2026-12-06T14:46:30+00:00",
+  "questions_sha256": "ad0ea53241d3d774aa43532bc18e3be7372c5911e0ac9e381b7e01772c3f62fa",
+  "retriever_sha256": {
+   "retrieve.py": "7d773cb5428bfc73439dcb0a6e571c53bd323e1956a719031385d3b5bbbc5452",
+   "router.py": "605b9ab31abbd8590a02e00cd040ec3418b7cb794b2add80417a887e1ede340e"
+  },
+  "questions": 24,
+  "held_out": 22
+ },
+ "old_corpus_notes": 565,
+ "new_corpus_notes": 738,
+ "summary": {
+  "before_baseline_old_notes": {
+   "all": {
+    "questions": 24,
+    "hit_at_5": 0.08333333333333333,
+    "recall_at_5": 0.0625,
+    "mrr": 0.0625
+   },
+   "held_out": {
+    "questions": 22,
+    "hit_at_5": 0.09090909090909091,
+    "recall_at_5": 0.06818181818181818,
+    "mrr": 0.06818181818181818
+   }
+  },
+  "baseline_new_notes": {
+   "all": {
+    "questions": 24,
+    "hit_at_5": 0.9166666666666666,
+    "recall_at_5": 0.8333333333333334,
+    "mrr": 0.792063492063492
+   },
+   "held_out": {
+    "questions": 22,
+    "hit_at_5": 0.9090909090909091,
+    "recall_at_5": 0.8181818181818182,
+    "mrr": 0.8034632034632035
+   }
+  },
+  "atlas": {
+   "all": {
+    "questions": 24,
+    "hit_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.9722222222222222
+   },
+   "held_out": {
+    "questions": 22,
+    "hit_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 0.9696969696969696
+   }
+  }
+ },
+ "numeric": [
+  {
+   "check": "SVB FY2022 unrealised HTM loss / equity",
+   "fiscal_year": "2022-12-31",
+   "engine_fiscal_year": "2022-12-31",
+   "reference": -0.9471382154461385,
+   "engine": -0.9471382154461385,
+   "result": "PASS"
+  },
+  {
+   "check": "Insmed FY2016 operating cash flow",
+   "fiscal_year": "2016-12-31",
+   "engine_fiscal_year": "2016-12-31",
+   "reference": -146708000,
+   "engine": -146708000,
+   "result": "PASS"
+  },
+  {
+   "check": "JPMorgan latest net interest income",
+   "fiscal_year": "2025-12-31",
+   "engine_fiscal_year": "2025-12-31",
+   "reference": 95443000000,
+   "engine": 95443000000,
+   "result": "PASS"
+  },
+  {
+   "check": "Progressive latest loss ratio",
+   "fiscal_year": "2025-12-31",
+   "engine_fiscal_year": "2025-12-31",
+   "reference": 0.6607682982084471,
+   "engine": 0.6607682982084471,
+   "result": "PASS"
+  },
+  {
+   "check": "Flowserve FY2019 revenue (as of 2020-06-30)",
+   "fiscal_year": "2019-12-31",
+   "engine_fiscal_year": "2019-12-31",
+   "reference": 3944850000,
+   "engine": 3944850000,
+   "result": "PASS"
+  },
+  {
+   "check": "HCA FY2016 revenue (as of 2017-03-31)",
+   "fiscal_year": "2016-12-31",
+   "engine_fiscal_year": "2016-12-31",
+   "reference": 41490000000,
+   "engine": 41490000000,
+   "result": "PASS"
+  },
+  {
+   "check": "Realty Income latest FFO",
+   "fiscal_year": "2025-12-31",
+   "engine_fiscal_year": "2025-12-31",
+   "reference": 4054125000,
+   "engine": 4054125000,
+   "result": "PASS"
+  },
+  {
+   "check": "NVIDIA latest gross margin",
+   "fiscal_year": "2026-01-25",
+   "engine_fiscal_year": "2026-01-25",
+   "reference": 0.7106808435754708,
+   "engine": 0.7106808435754708,
+   "result": "PASS"
+  },
+  {
+   "check": "Exxon Mobil latest operating cash flow",
+   "fiscal_year": "2025-12-31",
+   "engine_fiscal_year": "2025-12-31",
+   "reference": 51970000000,
+   "engine": 51970000000,
+   "result": "PASS"
+  },
+  {
+   "check": "AEP FY2023 interest coverage (as of 2024-12-31)",
+   "fiscal_year": "2023-12-31",
+   "engine_fiscal_year": "2023-12-31",
+   "reference": 1.9681221982400796,
+   "engine": 1.9681221982400796,
+   "result": "PASS"
+  }
+ ],
+ "rows": [
+  {
+   "split": "dev",
+   "question": "Why did this company's free cash flow deteriorate even though revenue increased? (Southern Company)",
+   "references": [
+    "Southern Co (SO)",
+    "Free cash flow can fall while revenue rises"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "A loss has no price-earnings ratio, so it cannot rank as expensive",
+     "Scan 2026-12-05 1357 sp500 long",
+     "An SEC fact's fiscal-period tag describes the filing, not the figure"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Southern Co (SO)",
+     "Free cash flow can fall while revenue rises",
+     "A loss has no price-earnings ratio, so it cannot rank as expensive"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Southern Co (SO)",
+     "Free cash flow can fall while revenue rises",
+     "Joby Aviation, Inc. (JOBY)"
+    ],
+    "intents": [
+     "FCF_BRIDGE"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "dev",
+   "question": "Why is debt considered normal for some utilities but dangerous for certain growth companies?",
+   "references": [
+    "Utility leverage is judged against the rate base and cash flow, not against industrial companies"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "EV-20261204-ATO-regulation-or-legal-c8885f",
+     "03 - Backtest Report",
+     "00 - Financial Brain 64.0 100-Decision Challenge"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.3333333333333333,
+    "top3": [
+     "EV-20261204-ATO-regulation-or-legal-c8885f",
+     "Utilities sector research",
+     "Utility leverage is judged against the rate base and cash flow, not against industrial companies"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
+     "Share classes change who controls a company but not how its earnings are divided",
+     "EV-20261204-ATO-regulation-or-legal-c8885f"
+    ],
+    "intents": [
+     "LEVERAGE_BY_SECTOR"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Analyze a regional bank: which measures should be used and which avoided?",
+   "references": [
+    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "00 - Financial Brain 64.0 100-Decision Challenge",
+     "00 - Daily Market Intelligence",
+     "PLAYBOOK"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "Financials sector research",
+     "00 - Daily Market Intelligence",
+     "00 - Financial Brain 64.0 100-Decision Challenge"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+     "Interest-rate changes reach every sector through a different channel",
+     "Financials sector research"
+    ],
+    "intents": [
+     "BANK_HEALTH"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "How long could Insmed fund itself in 2017 without raising new money?",
+   "references": [
+    "INSMED Inc (INSM)",
+    "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "21 - Best Strategies",
+     "06 - False Intelligence Audit",
+     "05 - Research Findings"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 0.5,
+    "rr": 1.0,
+    "top3": [
+     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
+     "21 - Best Strategies",
+     "00 - Financial Brain 39.0 Trading Learning Command Center"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "INSMED Inc (INSM)",
+     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
+     "21 - Best Strategies"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": "2017-12-31",
+    "warnings": [
+     "INSMED Inc (INSM) is dated 2026-12-06, after the question's cutoff 2017-12-31: use only figures filed before the cutoff"
+    ]
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "How large were SVB Financial Group's unrealized losses on held-to-maturity securities compared with its equity?",
+   "references": [
+    "SVB Financial Group (SIVB)"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "00 - Financial Brain 40.0 Strategy Optimization",
+     "Strategy skill-pack v1",
+     "Large-cap specialists"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.3333333333333333,
+    "top3": [
+     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+     "Interest-rate changes reach every sector through a different channel",
+     "SVB Financial Group (SIVB)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "SVB Financial Group (SIVB)",
+     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+     "Interest-rate changes reach every sector through a different channel"
+    ],
+    "intents": [
+     "COMPARE_PEERS"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "How should a pre-revenue biotech company be analysed?",
+   "references": [
+    "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "00 - Daily Market Intelligence",
+     "A news ticker tag is trusted only when the headline names the company",
+     "EV-20261204-DD-regulation-or-legal-608927"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
+     "INSMED Inc (INSM)",
+     "Interest-rate changes reach every sector through a different channel"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
+     "INSMED Inc (INSM)",
+     "Health Care sector research"
+    ],
+    "intents": [
+     "PRE_REVENUE"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "What is FFO and why do REITs report it instead of net income?",
+   "references": [
+    "A REIT's earnings are measured as funds from operations, not net income"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "An SEC fact's fiscal-period tag describes the filing, not the figure",
+     "Desk Note 2026-12-03",
+     "First-filed early years of a SPAC successor belong to the shell"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.5,
+    "top3": [
+     "A landlord's revenue moved to a lease-income tag in 2019",
+     "A REIT's earnings are measured as funds from operations, not net income",
+     "Real Estate sector research"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A REIT's earnings are measured as funds from operations, not net income",
+     "Real Estate sector research",
+     "A landlord's revenue moved to a lease-income tag in 2019"
+    ],
+    "intents": [
+     "REIT_EARNINGS"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Is Progressive's underwriting profitable?",
+   "references": [
+    "Progressive Corp (PGR)",
+    "Insurers are analysed through underwriting results and reserves, not margins on revenue"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "Two markets breaking out together is a stronger signal than one",
+     "A loss has no price-earnings ratio, so it cannot rank as expensive",
+     "05 - Research Findings"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Insurers are analysed through underwriting results and reserves, not margins on revenue",
+     "Allstate Corp (ALL)",
+     "Progressive Corp (PGR)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Progressive Corp (PGR)",
+     "Insurers are analysed through underwriting results and reserves, not margins on revenue",
+     "Allstate Corp (ALL)"
+    ],
+    "intents": [
+     "INSURER_UNDERWRITING"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Why did HCA's financial table stop at 2014 in the 2017 decision?",
+   "references": [
+    "HCA Holdings, Inc. (HCA)",
+    "A revenue concept the shared map does not know makes the latest year look years old"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": true,
+    "recall5": 0.5,
+    "rr": 1.0,
+    "top3": [
+     "A revenue concept the shared map does not know makes the latest year look years old",
+     "03 - Backtest Report",
+     "00 - Financial Brain Validation Command Center"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 0.5,
+    "rr": 1.0,
+    "top3": [
+     "A revenue concept the shared map does not know makes the latest year look years old",
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
+     "00 - Financial Brain Validation Command Center"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "HCA Holdings, Inc. (HCA)",
+     "A revenue concept the shared map does not know makes the latest year look years old",
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Why did the Brain approve zero investments in the 100-decision challenge?",
+   "references": [
+    "Why FB64 approved no investments"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "00 - Financial Brain Validation Command Center",
+     "00 - Financial Brain 64.0 100-Decision Challenge",
+     "A revenue concept the shared map does not know makes the latest year look years old"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.2,
+    "top3": [
+     "Joby Aviation, Inc. (JOBY)",
+     "00 - Financial Brain Validation Command Center",
+     "Flowserve Corp (FLS)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Why FB64 approved no investments",
+     "A strategy's own backtest is the first evidence against it",
+     "Joby Aviation, Inc. (JOBY)"
+    ],
+    "intents": [
+     "WHY_REJECTED"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Which share count should be used for the market value of a company with Class A and Class B shares?",
+   "references": [
+    "Share classes change who controls a company but not how its earnings are divided"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "A ticker is an identity only on a date",
+     "EV-20261204-MUSA-regulation-or-legal-3c0e55",
+     "00 - Financial Brain 40.0 Strategy Optimization"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Share classes change who controls a company but not how its earnings are divided",
+     "Per-class share counts are missing from SEC companyfacts",
+     "News Corp (NWSA)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Share classes change who controls a company but not how its earnings are divided",
+     "Per-class share counts are missing from SEC companyfacts",
+     "Joby Aviation, Inc. (JOBY)"
+    ],
+    "intents": [
+     "SHARE_STRUCTURE"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "How does a SPAC merger change a company's historical financial statements?",
+   "references": [
+    "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "First-filed early years of a SPAC successor belong to the shell",
+     "A backtest must use the numbers as first filed",
+     "00 - PROJECT REALITY Command Center"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
+     "First-filed early years of a SPAC successor belong to the shell",
+     "Contradictions in the Brain's research"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
+     "First-filed early years of a SPAC successor belong to the shell",
+     "Contradictions in the Brain's research"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "When must a large accelerated filer file its 10-K?",
+   "references": [
+    "SEC filing deadlines bound every earnings-date estimate"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "First-filed early years of a SPAC successor belong to the shell",
+     "00 - Financial Brain 40.0 Strategy Optimization",
+     "00 - PROJECT TITAN Command Center"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "SEC filing deadlines bound every earnings-date estimate",
+     "First-filed early years of a SPAC successor belong to the shell",
+     "00 - Financial Brain 40.0 Strategy Optimization"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "SEC filing deadlines bound every earnings-date estimate",
+     "First-filed early years of a SPAC successor belong to the shell",
+     "00 - Financial Brain 40.0 Strategy Optimization"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "How do interest-rate increases affect banks, utilities and REITs differently?",
+   "references": [
+    "Interest-rate changes reach every sector through a different channel"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "EV-20261204-FTS-regulation-or-legal-58c20b",
+     "Fortis Inc. (FTS)",
+     "00 - PROJECT TITAN Command Center"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Interest-rate changes reach every sector through a different channel",
+     "EV-20261204-FTS-regulation-or-legal-58c20b",
+     "Fortis Inc. (FTS)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.3333333333333333,
+    "top3": [
+     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+     "A REIT's earnings are measured as funds from operations, not net income",
+     "Interest-rate changes reach every sector through a different channel"
+    ],
+    "intents": [
+     "BANK_HEALTH",
+     "REIT_EARNINGS",
+     "RATE_SHOCK"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Compare NVIDIA and Intel gross margins over the chip cycle",
+   "references": [
+    "Nvidia Corp (NVDA)",
+    "Intel Corp (INTC)",
+    "Semiconductor results swing with the inventory cycle, so margins are read over a cycle"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "00 - PROJECT TITAN Command Center",
+     "Desk Note 2026-12-01",
+     "Desk Note 2026-11-25"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle",
+     "Information Technology sector research",
+     "Intel Corp (INTC)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Intel Corp (INTC)",
+     "Nvidia Corp (NVDA)",
+     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle"
+    ],
+    "intents": [
+     "COMPARE_PEERS"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Why was Flowserve's 2020 decision insufficient evidence?",
+   "references": [
+    "Flowserve Corp (FLS)",
+    "A zero in a revenue tag can hide the real revenue under another concept"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "Demonstrations",
+     "EV-20261204-AMGN-regulation-or-legal-873ab0",
+     "Champion vs Challenger"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 0.5,
+    "rr": 1.0,
+    "top3": [
+     "A zero in a revenue tag can hide the real revenue under another concept",
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
+     "Enovix Corp (ENVX)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Flowserve Corp (FLS)",
+     "A zero in a revenue tag can hide the real revenue under another concept",
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "How much does Exxon Mobil's operating cash flow move with oil prices?",
+   "references": [
+    "Exxon Mobil Corp (XOM)",
+    "An oil producer's cash flow follows the commodity price, so leverage is tested at low prices"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "Desk Note 2026-12-01",
+     "Desk Note 2026-11-27",
+     "Desk Note 2026-11-30"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Exxon Mobil Corp (XOM)",
+     "An oil producer's cash flow follows the commodity price, so leverage is tested at low prices",
+     "Energy sector research"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Exxon Mobil Corp (XOM)",
+     "An oil producer's cash flow follows the commodity price, so leverage is tested at low prices",
+     "Energy sector research"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "What does Caterpillar's backlog tell us about its cycle?",
+   "references": [
+    "Caterpillar Inc (CAT)",
+    "Order backlog and working capital show an industrial cycle before revenue does"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "H-019",
+     "Desk Note 2026-12-01",
+     "19 - Scoreboard"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 0.5,
+    "rr": 1.0,
+    "top3": [
+     "Order backlog and working capital show an industrial cycle before revenue does",
+     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle",
+     "Advanced Micro Devices Inc (AMD)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Caterpillar Inc (CAT)",
+     "Order backlog and working capital show an industrial cycle before revenue does",
+     "Semiconductor results swing with the inventory cycle, so margins are read over a cycle"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Is Walmart's gross margin stable?",
+   "references": [
+    "Walmart Inc. (WMT)",
+    "Gross margin and inventory turns show a consumer company's pricing power"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "EV-20261204-SPGI-credit-rating-1c06ca",
+     "00 - PROJECT TITAN Command Center",
+     "Scan 2026-12-05 1357 sp500 long"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.14285714285714285,
+    "top3": [
+     "EV-20261204-SPGI-credit-rating-1c06ca",
+     "00 - PROJECT TITAN Command Center",
+     "S&P Global Inc. (SPGI)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Walmart Inc. (WMT)",
+     "Gross margin and inventory turns show a consumer company's pricing power",
+     "EV-20261204-SPGI-credit-rating-1c06ca"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Which revenue figure should be used for a brewer that collects excise taxes?",
+   "references": [
+    "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "An SEC fact's fiscal-period tag describes the filing, not the figure",
+     "A backtest must use the numbers as first filed",
+     "A revenue concept the shared map does not know makes the latest year look years old"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
+     "Boston Beer Co Inc (SAM)",
+     "Southern Co (SO)"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
+     "Boston Beer Co Inc (SAM)",
+     "Southern Co (SO)"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "What contradictions exist between the Brain's research sources?",
+   "references": [
+    "Contradictions in the Brain's research"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "PLAYBOOK",
+     "00 - Financial Brain Validation Command Center",
+     "00 - Financial Brain Investment Control Center"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Contradictions in the Brain's research",
+     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+     "Why FB64 approved no investments"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Contradictions in the Brain's research",
+     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+     "Why FB64 approved no investments"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Explain an investment thesis for AbbVie from 2020",
+   "references": [
+    "AbbVie Inc. (ABBV)"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.5,
+    "top3": [
+     "EV-20261204-ABBV-regulation-or-legal-ed3cfe",
+     "AbbVie Inc. (ABBV)",
+     "Demonstrations"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 0.5,
+    "top3": [
+     "EV-20261204-ABBV-regulation-or-legal-ed3cfe",
+     "AbbVie Inc. (ABBV)",
+     "Health Care sector research"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "AbbVie Inc. (ABBV)",
+     "EV-20261204-ABBV-regulation-or-legal-ed3cfe",
+     "Demonstrations"
+    ],
+    "intents": [
+     "THESIS_EVIDENCE"
+    ],
+    "cutoff": "2020-12-31",
+    "warnings": [
+     "AbbVie Inc. (ABBV) is dated 2024-09-30, after the question's cutoff 2020-12-31: use only figures filed before the cutoff"
+    ]
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "What happens to a stop-loss order when a stock gaps down at the open?",
+   "references": [
+    "A stop-loss order fills at the next available price, not at the stop"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "A stop fills at the open when the price gaps through it",
+     "The CIO's growth-and-trend approach trailed SPY from 2017 to 2025",
+     "01 - How the Bot Works"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A stop-loss order fills at the next available price, not at the stop",
+     "A stop fills at the open when the price gaps through it",
+     "The CIO's growth-and-trend approach trailed SPY from 2017 to 2025"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "A stop-loss order fills at the next available price, not at the stop",
+     "A stop fills at the open when the price gaps through it",
+     "The CIO's growth-and-trend approach trailed SPY from 2017 to 2025"
+    ],
+    "intents": [
+     "GENERAL"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  },
+  {
+   "split": "held-out",
+   "question": "Which companies have stale or truncated financial data in the Brain?",
+   "references": [
+    "Financial data defect registry"
+   ],
+   "before_baseline_old_notes": {
+    "hit5": false,
+    "recall5": 0.0,
+    "rr": 0.0,
+    "top3": [
+     "00 - PROJECT TITAN Command Center",
+     "Strategy Audit (Financial Brain 40.0)",
+     "00 - Financial Brain 64.0 100-Decision Challenge"
+    ]
+   },
+   "baseline_new_notes": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Financial data defect registry",
+     "00 - PROJECT TITAN Command Center",
+     "Communication Services sector research"
+    ]
+   },
+   "atlas": {
+    "hit5": true,
+    "recall5": 1.0,
+    "rr": 1.0,
+    "top3": [
+     "Financial data defect registry",
+     "A revenue concept the shared map does not know makes the latest year look years old",
+     "Communication Services sector research"
+    ],
+    "intents": [
+     "STALE_DATA"
+    ],
+    "cutoff": null,
+    "warnings": []
+   }
+  }
+ ],
+ "numeric_summary": {
+  "checks": 10,
+  "pass": 10
+ },
+ "numeric_first_run": {
+  "pass": 7,
+  "checks": 10,
+  "note": "first run: the reference calculator read one concept per quantity, so it compared a different fiscal year for three companies that had switched concepts (Insmed cash flow, Progressive claims) or that file no operating income line in the latest year (AEP); the reference was then made to read the concept each company reports for the year, and AEP was compared on a year both readings cover. The engine was not changed."
+ }
+}

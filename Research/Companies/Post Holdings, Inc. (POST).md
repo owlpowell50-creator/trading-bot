@@ -51,7 +51,7 @@ sources:
 | Operating cash flow / debt | 12.4% | operating cash flow / total debt (an approximation of the agencies' FFO / debt) | `NetCashProvidedByUsedInOperatingActivities` 0001530950-23-000350; `LongTermDebtNoncurrent` 0001530950-23-000350 |
 | Long-term debt / equity | 1.57x | total debt / equity | `LongTermDebtNoncurrent` 0001530950-23-000350; `LongTermDebtCurrent` 0001530950-23-000350 |
 | Inventory days | 56 days | inventory / cost of revenue x 365 | `InventoryNet` 0001530950-23-000350; `CostOfRevenue` 0001530950-23-000350 |
-| Shares outstanding (cover page) | 60.7m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001530950-24-000054 |
+| Shares outstanding (cover page) | 60.4m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001530950-23-000350 |
 
 Not reported as a number, with the reason:
 

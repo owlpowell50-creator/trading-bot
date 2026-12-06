@@ -47,7 +47,7 @@ sources:
 | EBITDA | $21.98bn | operating income + depreciation and amortisation | `OperatingIncomeLoss` 0001467858-18-000022; `DepreciationDepletionAndAmortization` 0001467858-18-000022 |
 | Interest coverage | 3.19x | operating income / interest expense | `OperatingIncomeLoss` 0001467858-18-000022; `InterestExpense` 0001467858-18-000022 |
 | Inventory days | 34 days | inventory / cost of revenue x 365 | `InventoryNet` 0001467858-18-000022; `CostOfGoodsAndServicesSold` 0001467858-18-000022 |
-| Shares outstanding (cover page) | 1,411.4m shares | sum of the cover-page counts per class | `EntityCommonStockSharesOutstanding` 0001467858-18-000104 |
+| Shares outstanding (cover page) | 1,402.6m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001467858-18-000022 |
 
 Not reported as a number, with the reason:
 
