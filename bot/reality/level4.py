@@ -34,6 +34,7 @@ from .execution import LEVEL4_LABEL, QuoteSimulator, Simulator, bracket_exit, ts
 
 NY = ZoneInfo("America/New_York")
 OUT = ROOT / "state" / "reality"
+TOUCH = ("at the touch", "inside the spread", "better than the far side", "worse than the touch")
 CRITERIA = {"market_median_abs_bps_max": 2.0, "level4_not_worse_than_level3": True, "bracket_first_leg_agreement_min": 0.90,
             "registered": "2026-12-06 (before the first run)"}
 
@@ -111,6 +112,27 @@ def signed_bps(side: str, sim: float, actual: float) -> float:
     return (sim - actual) / actual * 1e4 * (1 if side == "buy" else -1)
 
 
+def touch_label(side: str, px: float, bid: float, ask: float) -> str:
+    """Where a fill sits against the quote: at the touch (the ask for a buy, the bid for a sell), better, or worse."""
+    touch = ask if side == "buy" else bid
+    if abs(px - touch) < 0.005:
+        return "at the touch"
+    better = px < touch if side == "buy" else px > touch
+    if better:
+        return "inside the spread" if bid < px < ask else "better than the far side"
+    return "worse than the touch"
+
+
+def regular(bars: list[dict]) -> list[dict]:
+    """Bars of the regular session only: bracket legs at the paper broker do not trigger outside it."""
+    out = []
+    for b in bars:
+        t = ts_ns(b["t"]).astimezone(NY)
+        if t.weekday() < 5 and (9, 30) <= (t.hour, t.minute) < (16, 0):
+            out.append(b)
+    return out
+
+
 def level3_market(symbol: str, side: str, qty: float, at: str, bars: list[dict]) -> dict | None:
     sim = Simulator(level=3)
     sim.submit({"client_order_id": "L3", "symbol": symbol, "side": side, "qty": qty, "type": "market", "tif": "day"}, at)
@@ -134,9 +156,11 @@ def market_row(api, o: dict, hashes: dict) -> dict:
     sym, side = o["symbol"], o["side"]
     t0 = ts_ns(o["submitted_at"])
     qty, actual = float(o["filled_qty"]), float(o["filled_avg_price"])
-    q = quotes(api, sym, t0 - timedelta(seconds=5), t0 + timedelta(seconds=5))
+    tf = ts_ns(o["filled_at"]) if o.get("filled_at") else t0
+    q = quotes(api, sym, t0 - timedelta(seconds=5), min(max(t0 + timedelta(seconds=5), tf + timedelta(seconds=2)), t0 + timedelta(seconds=60)))
     hashes[f"{o['id']} quotes"] = _sha(q)
-    l4 = QuoteSimulator(q).market(side, qty, t0)
+    sim = QuoteSimulator(q)
+    l4 = sim.market(side, qty, t0)
     bars = minute_bars(api, sym, t0 - timedelta(minutes=3), t0 + timedelta(minutes=4))
     hashes[f"{o['id']} 1Min"] = _sha(bars)
     l3 = level3_market(sym, side, qty, _iso(t0), bars)
@@ -148,9 +172,10 @@ def market_row(api, o: dict, hashes: dict) -> dict:
     if l4.get("filled"):
         row["level4_error_bps"] = signed_bps(side, l4["price"], actual)
         row["level4_exact_cent"] = abs(l4["price"] - actual) < 0.005
-        nb = l4["nbbo"]
-        row["paper_fill_vs_nbbo"] = ("at the ask" if abs(actual - nb["ask"]) < 0.005 else "at the bid" if abs(actual - nb["bid"]) < 0.005
-                                     else "inside the spread" if nb["bid"] < actual < nb["ask"] else "outside the NBBO at submission")
+        row["paper_fill_vs_nbbo"] = touch_label(side, actual, l4["nbbo"]["bid"], l4["nbbo"]["ask"])
+        at_fill = sim.nbbo_at(tf)                          # diagnosis: the quote when the paper engine actually filled
+        if at_fill is not None and o.get("filled_at"):
+            row["paper_fill_vs_nbbo_at_fill_time"] = touch_label(side, actual, float(at_fill["bp"]), float(at_fill["ap"]))
     if l3:
         row["level3_error_bps"] = signed_bps(side, l3["price"], actual)
     if ideal:
@@ -173,7 +198,7 @@ def bracket_row(api, parent: dict, legs: list[dict], exit_order: dict | None, ha
     sp = float(stop["stop_price"]) if stop and stop.get("stop_price") else None
     tg = float(tp["limit_price"]) if tp and tp.get("limit_price") else None
     qty = float(parent["filled_qty"])
-    bars = minute_bars(api, sym, t_in - timedelta(minutes=1), t_end)
+    bars = regular(minute_bars(api, sym, t_in - timedelta(minutes=1), t_end))
     hashes[f"{parent['id']} 1Min exit"] = _sha(bars)
     after = [b for b in bars if ts_ns(b["t"]) + timedelta(minutes=1) > t_in]
     # level 3: bars in order, stop assumed first when one bar reaches both
@@ -275,8 +300,10 @@ def summarize(rows: list[dict]) -> dict:
          "level3_median_abs_bps_same_orders": med([abs(r["level3_error_bps"]) for r in both]),
          "level4_median_abs_bps_same_orders": med([abs(r["level4_error_bps"]) for r in both]),
          "idealized_median_abs_bps": med([abs(r["idealized_error_bps"]) for r in mk if "idealized_error_bps" in r]),
-         "paper_fill_vs_nbbo": {k: sum(1 for r in mk if r.get("paper_fill_vs_nbbo") == k) for k in
-                                ("at the ask", "at the bid", "inside the spread", "outside the NBBO at submission")},
+         "paper_fill_vs_nbbo_at_submission": {k: sum(1 for r in mk if r.get("paper_fill_vs_nbbo") == k) for k in TOUCH},
+         "paper_fill_vs_nbbo_at_fill_time": {k: sum(1 for r in mk if r.get("paper_fill_vs_nbbo_at_fill_time") == k) for k in TOUCH},
+         "paper_delay_s_median": med([r["paper_delay_s"] for r in mk if r.get("paper_delay_s") is not None]),
+         "paper_delay_s_max": max([r["paper_delay_s"] for r in mk if r.get("paper_delay_s") is not None], default=None),
          "bracket_exits_through_a_leg": len(br),
          "level4_same_first_leg": sum(1 for r in br if r.get("level4_same_leg")),
          "level3_same_first_leg": sum(1 for r in br if r.get("level3_same_leg")),

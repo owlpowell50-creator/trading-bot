@@ -141,9 +141,51 @@ def reorg() -> dict:
     v = SM.validate_reorganizations(merged)
     v["built"] = now()
     v["windows"] = merged["windows"]
+    v["scan"] = reorg_scan()
     _write("secmaster_reorg_validation.json", v)
+    sc = v["scan"]
     return {"passed": v["passed"], "total": v["total"], "groups": v["groups"], "share_class_changes": v["share_class_changes"],
-            "records": v["records"], "windows": {k: w["kinds"] for k, w in merged["windows"].items()}}
+            "duplicates_dropped": v.get("duplicates_dropped"), "records": v["records"],
+            "windows": {k: w["kinds"] for k, w in merged["windows"].items()},
+            "scan": {k: sc[k] for k in ("window", "records", "conversions_checked", "groups_ok", "multi_leg_refused")} |
+                    {"share_class_changes": len(sc["share_class_changes"]), "groups": len(sc["groups"]),
+                     "duplicates_dropped": len(sc["duplicates_dropped"]), "failures": len(sc["failures"])}}
+
+
+def reorg_scan(start: str = "2023-01-01", end: str = "2026-12-05") -> dict:
+    """Every conversion Alpaca reported for any US symbol in the window (types: stock merger, stock-and-cash merger,
+    unit split, reverse and forward split), through the master and the ledger (secmaster.scan_conversions). Only the
+    counts, the share-class changes found and any failures are saved."""
+    from datetime import date
+    from . import secmaster as SM
+    api = _api("long-term")
+    acts, errors = {}, []
+    a = date.fromisoformat(start)
+    stop = date.fromisoformat(end)
+    while a <= stop:
+        b = min(stop, date(a.year, 12, 31))
+        token = None
+        for _ in range(60):
+            q = {"types": "stock_merger,stock_and_cash_merger,unit_split,reverse_split,forward_split", "start": a.isoformat(),
+                 "end": b.isoformat(), "limit": 1000}
+            if token:
+                q["page_token"] = token
+            try:
+                r = api.get(BR.DATA, "/v1/corporate-actions", q) or {}
+            except RuntimeError as e:
+                errors.append(f"{a}..{b}: {str(e)[:120]}")
+                break
+            for k, items in (r.get("corporate_actions") or {}).items():
+                acts.setdefault(k, []).extend(items or [])
+            token = r.get("next_page_token")
+            if not token:
+                break
+        a = b + timedelta(days=1)
+    res = SM.scan_conversions({"actions": acts})
+    res.update({"window": [start, end], "errors": errors, "source": "Alpaca market data GET /v1/corporate-actions (all symbols)"})
+    res["groups"] = res["groups"][:40]
+    res["share_class_changes"] = res["share_class_changes"][:60]
+    return res
 
 
 def ca_forward(start: str = START) -> dict:
@@ -287,3 +329,56 @@ def everything() -> dict:
             out[name] = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
         print(f"== {name}:", json.dumps(out[name], default=str)[:1500], flush=True)
     return out
+
+
+# ---------------------------------------------------------------------------------------------------- diagnosis (stdout only)
+KEEP_WORDS = {"EPS", "Adj", "Adj.", "Adjusted", "Beats", "Beat", "Misses", "Miss", "Estimate", "Estimates", "Est", "Est.", "Sales", "Revenue",
+              "vs", "vs.", "Vs", "Versus", "In-Line", "Inline", "With", "Up", "Down", "From", "YoY", "Q1", "Q2", "Q3", "Q4", "FY", "Reports",
+              "Guidance", "Sees", "Above", "Below", "Consensus", "consensus", "Analyst", "Analysts", "analysts", "Expect", "Expected",
+              "expected", "expect", "estimate", "estimates", "estimated", "of", "on", "the", "a", "for", "per", "share", "earnings", "Earnings",
+              "Preview", "preview", "Results", "results", "revenue", "sales", "EPS,", "beat", "missed", "topped", "Street", "Wall"}
+
+
+def _mask(text: str) -> str:
+    """The structure of a sentence without its content: words outside a short finance vocabulary become 'x'
+    (numbers stay as '#'). Used to diagnose a feed's format without reproducing licensed text."""
+    out = []
+    for t in text.split():
+        core = t.strip(",.:;()\"'")
+        if core in KEEP_WORDS:
+            out.append(core)
+        elif re.match(r"^[\$\(\-]?[\d.,]+[BMK%)]?$", core):
+            out.append("$#" if "$" in core else "#")
+        else:
+            out.append("x")
+    return re.sub(r"(x )+x", "x…", " ".join(out))
+
+
+def consensus_diagnose(symbols=("NVDA", "COST", "V"), per_window: int = 6) -> dict:
+    """What the connected news feed actually carries around each results release: counts by publisher and the
+    masked shape of items that mention estimates. Printed to the run log only; nothing is saved."""
+    import collections
+    from . import consensus as C
+    api = _api()
+    out = {}
+    for sym in symbols:
+        d = json.loads((OUT / f"earnings_{sym}.json").read_text(encoding="utf-8"))
+        rows = []
+        for rel in d.get("releases") or []:
+            t0 = C._t(rel["at"])
+            if t0.isoformat() < "2026-04-01":
+                continue
+            items = C.news(api, sym, (t0 - timedelta(days=7)).isoformat().replace("+00:00", "Z"), (t0 + timedelta(days=2)).isoformat().replace("+00:00", "Z"))
+            pubs = collections.Counter((i.get("source") or "?") + "/" + (i.get("author") or "?")[:20] for i in items)
+            hits = []
+            for i in items:
+                txt = (i.get("headline") or "") + " || " + C.text_of(i)
+                if re.search(r"\bestimate|\bconsensus|analysts? expect|\bEPS\b|\bbeat|\bmiss", txt, re.I):
+                    sent = [s for s in re.split(r"(?<=[.!?])\s+", txt) if re.search(r"estimate|consensus|expect|EPS|beat|miss", s, re.I)][:2]
+                    hits.append({"at": i["created_at"], "offset_h": round((C._t(i["created_at"]) - t0).total_seconds() / 3600, 1),
+                                 "headline_shape": _mask(i.get("headline") or ""), "sentence_shapes": [_mask(s)[:220] for s in sent]})
+            rows.append({"release": rel["at"], "items": len(items), "publishers": dict(pubs.most_common(4)), "estimate_mentions": len(hits),
+                         "examples": hits[:per_window]})
+        out[sym] = rows
+        print(f"== {sym}:", json.dumps(rows, default=str)[:6000], flush=True)
+    return {"symbols": list(out), "note": "printed to the log only"}

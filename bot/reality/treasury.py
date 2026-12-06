@@ -8,8 +8,9 @@ connect unless that grant (or a later one) is valid, so the approval is enforced
 Reads (GitHub only; the sandbox cannot reach the site):
   announced  /announced?format=json&days=N   auctions Treasury has announced: auction date, competitive close (ET),
                                               offering amount, CUSIP, term
-  search     /search?format=json&dateFieldName=auctionDate&startDate=MM/DD/YYYY&endDate=MM/DD/YYYY&pagesize&pagenum
-             the auction history with results (high yield or discount rate, bid-to-cover, bidder classes)
+  auctioned  /auctioned?format=json&type=T&days=N   held auctions of each type with results (high yield or discount
+             rate, bid-to-cover, bidder classes); at most 250 per type, newest first (bills: about the last 25 weeks)
+  (the /search endpoint answered HTTP 500 to a dated query on 6 Dec 2026, so it is not used)
 
 Statuses (as in bot/reality/events.py):
   confirmed   announced by Treasury for this date; the time is the competitive close from the announcement
@@ -176,20 +177,28 @@ def _get(path: str, params: dict, http=None, grant_path=None) -> list[dict]:
     return d if isinstance(d, list) else (d.get("securityList") or d.get("securities") or [])
 
 
+TYPES = ("Bill", "Note", "Bond", "CMB", "TIPS", "FRN")
+
+
 def fetch(days_back: int = 400, http=None, grant_path=None, today: date | None = None) -> dict:
-    """Announced auctions plus the auction history of the last `days_back` days (paged search)."""
+    """Announced auctions plus every type's auctions of the last `days_back` days (each type at most 250, newest first)."""
     today = today or datetime.now(timezone.utc).date()
-    ann = _get("announced", {"format": "json", "days": 14}, http, grant_path)
-    hist, page = [], 1
-    start = (today - timedelta(days=days_back)).strftime("%m/%d/%Y")
-    end = (today + timedelta(days=21)).strftime("%m/%d/%Y")
-    while page <= 20:
-        rows = _get("search", {"format": "json", "dateFieldName": "auctionDate", "startDate": start, "endDate": end,
-                               "pagesize": 250, "pagenum": page}, http, grant_path)
+    try:
+        ann = _get("announced", {"format": "json", "days": 14}, http, grant_path)
+    except RuntimeError:
+        ann = _get("announced", {"format": "json"}, http, grant_path)
+    hist, errors, truncated = [], [], []
+    for typ in TYPES:
+        try:
+            rows = _get("auctioned", {"format": "json", "type": typ, "days": days_back}, http, grant_path)
+        except RuntimeError as e:
+            errors.append(f"auctioned {typ}: {e}")
+            continue
         hist += rows
-        if len(rows) < 250:
-            break
-        page += 1
+        if len(rows) >= 250:
+            truncated.append(typ)
+    if errors and not hist:
+        raise RuntimeError("; ".join(errors))
     by = {}
     for r in hist + ann:                                  # the announcement wins only where history has no row
         k = auction_id(r)
@@ -197,8 +206,8 @@ def fetch(days_back: int = 400, http=None, grant_path=None, today: date | None =
             by[k] = r
     recs = sorted((slim(r) for r in by.values()), key=lambda r: (r.get("auctionDate") or "", r.get("cusip") or ""))
     return {"fetched_at": now(), "source": f"TreasuryDirect securities web service ({BASE}), public domain",
-            "approval": (approved(grant_path) or {}).get("id"), "window": [start, end], "announced": len(ann),
-            "history_rows": len(hist), "auctions": recs}
+            "approval": (approved(grant_path) or {}).get("id"), "days_back": days_back, "announced": len(ann),
+            "history_rows": len(hist), "truncated_at_250": truncated, "errors": errors, "auctions": recs}
 
 
 # ---------------------------------------------------------------------------------------------------- analysis

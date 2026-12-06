@@ -86,9 +86,14 @@ class TestTreasury(unittest.TestCase):
                 calls.append(u)
                 if "/announced" in u:
                     return 200, json.dumps([auction("2026-12-09", cusip="A1")]).encode()
-                return 200, json.dumps([auction("2026-11-12", cusip="H1", btc=2.4, hy=4.0, ind=1, comp=2), auction("2026-12-09", cusip="A1")]).encode()
+                if "type=Note" in u:
+                    return 200, json.dumps([auction("2026-11-12", cusip="H1", btc=2.4, hy=4.0, ind=1, comp=2)]).encode()
+                if "type=TIPS" in u:
+                    return 500, b""                                   # one type failing does not lose the others
+                return 200, b"[]"
             out = T.fetch(http=http, grant_path=ap)
-            self.assertEqual(len(out["auctions"]), 2)                # the announcement and the history row are one auction
+            self.assertEqual(len(out["auctions"]), 2)                # the announced auction and the held one
+            self.assertEqual(out["errors"], ["auctioned TIPS: TreasuryDirect auctioned: HTTP 500"])
             self.assertTrue(all(u.startswith("https://www.treasurydirect.gov/TA_WS/securities/") for u in calls))
 
 
@@ -284,6 +289,35 @@ class TestReorganizations(unittest.TestCase):
         self.assertEqual(types, {"CLA.B": "share_class_change", "SPACU": "reorganization"})
         unit = [a for a in acts if a["symbol"] == "SPACU"][0]
         self.assertEqual([(l["new_symbol"], l["ratio"], l["cost_fraction"]) for l in unit["legs"]], [("SPAC", 1.0, None), ("SPACW", 0.5, None)])
+
+    def test_a_conversion_reported_twice_is_counted_once(self):
+        # the shape Alpaca used for Sirius XM (10 Sept 2024): a merger of the old CUSIP into the new one (x0.1) AND a
+        # 10:1 reverse split of the old CUSIP into the new one, same day. Both applied: 100 shares -> 1. Once: -> 10.
+        payload = {"corporate_actions": {
+            "stock_mergers": [{"id": "m", "acquirer_symbol": "ABC", "acquirer_cusip": "999999100", "acquirer_rate": "0.1", "acquiree_symbol": "ABC",
+                               "acquiree_cusip": "888888103", "acquiree_rate": "1", "effective_date": "2024-09-10"}],
+            "reverse_splits": [{"id": "s", "symbol": "ABC", "ex_date": "2024-09-10", "old_rate": "10", "new_rate": "1",
+                                "old_cusip": "888888103", "new_cusip": "999999100"}],
+            "forward_splits": [{"id": "n", "symbol": "XYZ", "ex_date": "2024-06-10", "old_rate": "1", "new_rate": "10",
+                                "old_cusip": "777777105", "new_cusip": "777777105"}]}}
+        acts, probs = SM.actions_from_alpaca(payload, lambda s, d: f"S:{s}")
+        self.assertEqual(sorted(a["type"] for a in acts), ["forward_split", "stock_merger"])   # an ordinary split stays
+        self.assertTrue(any(p.startswith("duplicate: reverse_split of ABC") for p in probs))
+        m = SM.Master()
+        b = L.Book().apply_all([DEP, {"type": "FILL", "at": "2024-01-03T15:00:00Z", "symbol": "ABC", "side": "buy", "qty": 100, "price": 4.0, "source_id": "f"}]
+                               + [m.ledger_transaction(a, "ABC") for a in acts if a["symbol"] == "ABC"])
+        self.assertAlmostEqual(b.positions()["ABC"]["qty"], 10.0)
+
+    def test_scan_counts_and_invariants(self):
+        payload = {"actions": {
+            "stock_and_cash_mergers": [{"id": "x", "acquirer_symbol": "CLA", "acquirer_cusip": "222222108", "acquirer_rate": "1", "acquiree_symbol": "CLA.B",
+                                        "acquiree_cusip": "222222207", "acquiree_rate": "1", "cash_rate": "64.64", "effective_date": "2022-11-10"}],
+            "stock_mergers": [{"id": "y", "acquirer_symbol": "BIG", "acquirer_cusip": "333333101", "acquirer_rate": "0.5", "acquiree_symbol": "SMALL",
+                               "acquiree_cusip": "444444102", "acquiree_rate": "1", "effective_date": "2023-05-01"}],
+            "unit_splits": [{"id": "u", "old_symbol": "SPACU", "old_rate": "1", "new_symbol": "SPAC", "new_rate": "1", "alternate_symbol": "SPACW",
+                             "alternate_rate": "0.5", "effective_date": "2021-03-01"}]}}
+        r = SM.scan_conversions(payload)
+        self.assertEqual((r["conversions_checked"], len(r["share_class_changes"]), r["multi_leg_refused"], r["failures"]), (2, 1, 1, []))
 
     def test_grouped_reorganization_on_alpaca_shaped_records(self):
         payload = {"actions": {"stock_mergers": [
