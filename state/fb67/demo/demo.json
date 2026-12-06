@@ -1,0 +1,48 @@
+{
+ "forecast": {
+  "id": "PRED-fb67-cio631-direction-1-SMR-2025-09-30T20:30:00Z",
+  "recorded_at": "2026-12-06T12:55:20Z",
+  "valid": false,
+  "problems": [
+   "recorded more than 5 minutes after the prediction time (backdated)"
+  ],
+  "outcome": {
+   "kind": "abstain",
+   "value": null,
+   "why": "engine decision 'NO TRADE': no directional call"
+  }
+ },
+ "evaluation": {
+  "journal": "/home/claude/trading-bot/state/fb67/demo/forecasts.jsonl",
+  "chain_intact": true,
+  "chain_problems": [],
+  "forecasts": 1,
+  "directional_calls": 0,
+  "abstentions": 0,
+  "invalid": [
+   {
+    "id": "PRED-fb67-cio631-direction-1-SMR-2025-09-30T20:30:00Z",
+    "problems": [
+     "recorded more than 5 minutes after the prediction time (backdated)"
+    ]
+   }
+  ],
+  "resolved": 0,
+  "missing_outcomes": [],
+  "coverage": null,
+  "directional_accuracy": null,
+  "accuracy_95ci": null,
+  "calibration_brier": null,
+  "calibration_note": "no probability was claimed by any forecast",
+  "mean_excess_vs_spy": null,
+  "excess_sd": null,
+  "excess_95ci": null,
+  "model_versions": {
+   "fb67-cio631-direction-1": 1
+  },
+  "rule_compliance": "0 of 1 forecasts valid under the journal's rules",
+  "status": "NO RESOLVED FORECASTS",
+  "note": "shadow accuracy only; not executable trading profitability (no costs, fills or orders); paper trading is evaluated by PROJECT REALITY"
+ },
+ "label": "DEMONSTRATION on a development case: a historical dry run, never a prospective forecast"
+}

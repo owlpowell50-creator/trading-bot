@@ -1,0 +1,100 @@
+{
+ "version": "fb67-gate-1",
+ "checked_at": "2026-12-06T12:55:19+00:00",
+ "status": "BLOCKED",
+ "met": 9,
+ "total": 12,
+ "blockers": [
+  "1. Verified current market data: PARTIAL: FB46 data quality: {'OK': 30, 'WARN': 26, 'FAIL': 1}; failing: ['PDBC'] (PROJECT REALITY live status)",
+  "6. Persistent scheduling: .github/workflows/shadow_forecasts.yml does not exist: no scheduled shadow-forecast job (a chat session is not a scheduler; creating one needs the owner's authorization)",
+  "12. Explicit authorization: owner grant START_FORWARD_EXPERIMENT {'experiment': 'FB67 research shadow forecasts'}: none in state/reality/approvals.jsonl"
+ ],
+ "items": [
+  {
+   "n": 1,
+   "requirement": "Verified current market data",
+   "status": "NOT MET",
+   "critical": true,
+   "evidence": "PARTIAL: FB46 data quality: {'OK': 30, 'WARN': 26, 'FAIL': 1}; failing: ['PDBC'] (PROJECT REALITY live status)"
+  },
+  {
+   "n": 2,
+   "requirement": "Correct security identities",
+   "status": "MET",
+   "critical": true,
+   "evidence": "FB66 contracts CI-1 PASS, SI-1 PASS, checked 2026-12-06T12:44:49+00:00 (fresh)"
+  },
+  {
+   "n": 3,
+   "requirement": "Valid research inputs",
+   "status": "MET",
+   "critical": true,
+   "evidence": "FB66 contracts FS-1 PASS, AT-1 PASS, PB-1 PASS, SIN-1 PASS"
+  },
+  {
+   "n": 4,
+   "requirement": "Working decision logic",
+   "status": "MET",
+   "critical": true,
+   "evidence": "cross-bot run 2026-12-06T12:52:28+00:00: BOT 2 retrieval PASS, BOT 3 decision PASS; research model ['fb67-cio631-direction-1']"
+  },
+  {
+   "n": 5,
+   "requirement": "Functioning risk controls",
+   "status": "MET",
+   "critical": true,
+   "evidence": "PROJECT REALITY: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None"
+  },
+  {
+   "n": 6,
+   "requirement": "Persistent scheduling",
+   "status": "NOT MET",
+   "critical": true,
+   "evidence": ".github/workflows/shadow_forecasts.yml does not exist: no scheduled shadow-forecast job (a chat session is not a scheduler; creating one needs the owner's authorization)"
+  },
+  {
+   "n": 7,
+   "requirement": "Immutable prediction storage",
+   "status": "MET",
+   "critical": true,
+   "evidence": "state/fb67/forecasts.jsonl: not created yet; the journal is the hash-chained Log of bot/learn/core.py; forecasts are never edited (resolutions and corrections are new records)"
+  },
+  {
+   "n": 8,
+   "requirement": "Independent evaluation",
+   "status": "MET",
+   "critical": true,
+   "evidence": "tools/fb67/evaluate.py reads only the journal and observed prices; it is separate from the forecaster and from BOT 3's engine"
+  },
+  {
+   "n": 9,
+   "requirement": "Data freshness checks",
+   "status": "MET",
+   "critical": true,
+   "evidence": "a call with prices older than 4 days is recorded INVALID; evidence dated after the call or a record written more than 5 minutes late is INVALID (bot/reality/forward.predict)"
+  },
+  {
+   "n": 10,
+   "requirement": "Restart recovery",
+   "status": "MET",
+   "critical": true,
+   "evidence": "forecast ids come from model, symbol and time: a re-run after a crash returns the existing record (bot/learn/core.Log.append is idempotent; a torn last line is set aside)"
+  },
+  {
+   "n": 11,
+   "requirement": "Resource limits",
+   "status": "MET",
+   "critical": true,
+   "evidence": "at most 50 forecasts per run; no paid data; no language-model calls in the loop"
+  },
+  {
+   "n": 12,
+   "requirement": "Explicit authorization",
+   "status": "NOT MET",
+   "critical": true,
+   "evidence": "owner grant START_FORWARD_EXPERIMENT {'experiment': 'FB67 research shadow forecasts'}: none in state/reality/approvals.jsonl"
+  }
+ ],
+ "started": false,
+ "monitoring": "none: no persistent service runs shadow forecasts (nothing is claimed to run 24/7)"
+}
