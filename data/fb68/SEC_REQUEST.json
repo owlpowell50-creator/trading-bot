@@ -1,0 +1,255 @@
+{
+ "made": "2026-12-06",
+ "by": "claude-2 (FB68)",
+ "why": "sector research needs real statements for banks, insurers, REITs, utilities and pre-revenue companies; the Brain's snapshots hold none of the first three",
+ "groups": [
+  {
+   "group": "banks",
+   "rule": "the six largest US bank holding companies by total assets (Federal Reserve large holding companies list), plus SVB Financial Group as the 2023 failure case",
+   "companies": [
+    {
+     "ticker": "JPM",
+     "cik": 19617
+    },
+    {
+     "ticker": "BAC",
+     "cik": 70858
+    },
+    {
+     "ticker": "WFC",
+     "cik": 72971
+    },
+    {
+     "ticker": "C",
+     "cik": 831001
+    },
+    {
+     "ticker": "USB",
+     "cik": 36104
+    },
+    {
+     "ticker": "PNC",
+     "cik": 713676
+    },
+    {
+     "ticker": "SIVB",
+     "cik": 719739
+    }
+   ]
+  },
+  {
+   "group": "insurers",
+   "rule": "four large US-listed property and casualty insurers that report combined ratios",
+   "companies": [
+    {
+     "ticker": "PGR",
+     "cik": 80661
+    },
+    {
+     "ticker": "TRV",
+     "cik": 86312
+    },
+    {
+     "ticker": "ALL",
+     "cik": 899051
+    },
+    {
+     "ticker": "CB",
+     "cik": 896159
+    }
+   ]
+  },
+  {
+   "group": "reits",
+   "rule": "five large equity REITs from different property types: industrial, net lease, retail, apartments, self storage",
+   "companies": [
+    {
+     "ticker": "PLD",
+     "cik": 1045609
+    },
+    {
+     "ticker": "O",
+     "cik": 726728
+    },
+    {
+     "ticker": "SPG",
+     "cik": 1063761
+    },
+    {
+     "ticker": "EQR",
+     "cik": 906107
+    },
+    {
+     "ticker": "PSA",
+     "cik": 1393311
+    }
+   ]
+  },
+  {
+   "group": "utilities",
+   "rule": "the four largest US electric utility holding companies by market value plus AEP, which FB64 flagged",
+   "companies": [
+    {
+     "ticker": "NEE",
+     "cik": 753308
+    },
+    {
+     "ticker": "DUK",
+     "cik": 1326160
+    },
+    {
+     "ticker": "SO",
+     "cik": 92122
+    },
+    {
+     "ticker": "D",
+     "cik": 715957
+    },
+    {
+     "ticker": "AEP",
+     "cik": 4904
+    }
+   ]
+  },
+  {
+   "group": "pre-revenue biotech",
+   "rule": "Insmed (the FB64 crash case) and two companies with years of no product revenue before approval",
+   "companies": [
+    {
+     "ticker": "INSM",
+     "cik": 1104506
+    },
+    {
+     "ticker": "MRNA",
+     "cik": 1682852
+    },
+    {
+     "ticker": "MDGL",
+     "cik": 1157601
+    }
+   ]
+  },
+  {
+   "group": "semiconductors",
+   "rule": "four large US semiconductor makers with different models: design-only GPU, integrated maker, fabless CPU/GPU, memory",
+   "companies": [
+    {
+     "ticker": "NVDA",
+     "cik": 1045810
+    },
+    {
+     "ticker": "INTC",
+     "cik": 50863
+    },
+    {
+     "ticker": "AMD",
+     "cik": 2488
+    },
+    {
+     "ticker": "MU",
+     "cik": 723125
+    }
+   ]
+  },
+  {
+   "group": "energy",
+   "rule": "the three largest US oil and gas producers",
+   "companies": [
+    {
+     "ticker": "XOM",
+     "cik": 34088
+    },
+    {
+     "ticker": "CVX",
+     "cik": 93410
+    },
+    {
+     "ticker": "COP",
+     "cik": 1163165
+    }
+   ]
+  },
+  {
+   "group": "industrials",
+   "rule": "three large machinery and diversified industrial makers with order backlogs",
+   "companies": [
+    {
+     "ticker": "CAT",
+     "cik": 18230
+    },
+    {
+     "ticker": "DE",
+     "cik": 315189
+    },
+    {
+     "ticker": "HON",
+     "cik": 773840
+    }
+   ]
+  },
+  {
+   "group": "consumer",
+   "rule": "two consumer staples and two consumer discretionary leaders",
+   "companies": [
+    {
+     "ticker": "WMT",
+     "cik": 104169
+    },
+    {
+     "ticker": "PG",
+     "cik": 80424
+    },
+    {
+     "ticker": "HD",
+     "cik": 354950
+    },
+    {
+     "ticker": "NKE",
+     "cik": 320187
+    }
+   ]
+  },
+  {
+   "group": "materials",
+   "rule": "a steelmaker (also an FB64 case) and a commodity chemicals maker",
+   "companies": [
+    {
+     "ticker": "NUE",
+     "cik": 73309
+    },
+    {
+     "ticker": "DOW",
+     "cik": 1751788
+    }
+   ]
+  },
+  {
+   "group": "communication services",
+   "rule": "two advertising platforms with multiple share classes and one telecom network",
+   "companies": [
+    {
+     "ticker": "GOOGL",
+     "cik": 1652044
+    },
+    {
+     "ticker": "META",
+     "cik": 1326801
+    },
+    {
+     "ticker": "VZ",
+     "cik": 732712
+    }
+   ]
+  },
+  {
+   "group": "spac",
+   "rule": "NuScale Power, the FB63.0 case: SPAC predecessor and reverse recapitalisation",
+   "companies": [
+    {
+     "ticker": "SMR",
+     "cik": 1822966
+    }
+   ]
+  }
+ ]
+}
