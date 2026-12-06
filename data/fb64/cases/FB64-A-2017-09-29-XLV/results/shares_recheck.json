@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2017-08-03T12:01:25.000Z: https://www.sec.gov/Archives/edgar/data/1104506/000110465917049121/insm-20170630.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 62377916.0,
+   "as_of": "2017-07-31",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 62377916,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-09-29",
+ "status": "RECONCILED",
+ "market_cap": 1946814695.982084,
+ "shares_used": 62377916.0,
+ "as_of": "2017-07-31",
+ "why": "one class: 62,377,916 shares (cover page, as of 2017-07-31) x 31.21",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

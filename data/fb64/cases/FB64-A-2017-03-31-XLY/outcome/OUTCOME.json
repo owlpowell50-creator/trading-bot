@@ -1,0 +1,28 @@
+{
+ "case": "FB64-A-2017-03-31-XLY",
+ "fetched": "2026-12-06T13:37:26+00:00",
+ "decision_sha256": "39f38703d73e475cdc349fa633741b6c2146fd9d716bc6246f088f3ff435a9ed",
+ "window": [
+  "2017-03-31",
+  "2018-04-08"
+ ],
+ "series": {
+  "CAKE": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_CAKE.json": "53b21549464fe2f0667b6b1968093388ff5a33d09bb189e6acf55ab79f256d2d",
+  "actions_SPY.json": "2edc41fdf5df46f53e61c516965e4a5fb82f048e83154805c39c566dc6f66a5b",
+  "prices_CAKE.csv": "42c92f9317bf50e3c918923c395c20a6ad278bdeb264ae0b915e0024b35a09b7",
+  "prices_SPY.csv": "f8a19eb81ddd146b25fa1d173381e73e4a95b179ecddc97b0e1240ff8c6462dd",
+  "sec_after.json": "d4cfbe2b41d6beaaba6ee81793af9aef2c470e99bb9a19751080c08843ae54f6"
+ }
+}

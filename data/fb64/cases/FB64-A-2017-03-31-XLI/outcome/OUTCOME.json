@@ -1,0 +1,28 @@
+{
+ "case": "FB64-A-2017-03-31-XLI",
+ "fetched": "2026-12-06T13:37:21+00:00",
+ "decision_sha256": "f016c3290ce5f6048ad88d5df86d065697de5662ff411727694b8eca33568484",
+ "window": [
+  "2017-03-31",
+  "2018-04-08"
+ ],
+ "series": {
+  "DAN": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_DAN.json": "a5c326f3a91bde9b8176baad27e5a68651345271d22e7335fd3173e3eb776589",
+  "actions_SPY.json": "73965e8f59fb6de9fc2f7208db74af25bb597f1b6d84359418461aae76f8710f",
+  "prices_DAN.csv": "bd46700e2db9b139230219a8d1dc91cebf3b6a7def8c1aa47bbe4cf9d30a9079",
+  "prices_SPY.csv": "f8a19eb81ddd146b25fa1d173381e73e4a95b179ecddc97b0e1240ff8c6462dd",
+  "sec_after.json": "e43c40c942c45f0b97e69b53bd7a45f21aaf80569edace14aa8092ab488f6ff9"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "case": "FB64-A-2017-03-31-XLE",
+ "fetched": "2026-12-06T13:37:20+00:00",
+ "decision_sha256": "41ffca397f8852860cfe37ae1b96f097c0a0f59edac0478b8ee835c02a0b6045",
+ "window": [
+  "2017-03-31",
+  "2018-04-08"
+ ],
+ "series": {
+  "MTDR": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_MTDR.json": "e1a2d5dc5fd2985952d0834186c7cc175f90679d72c96834a186de17be16f524",
+  "actions_SPY.json": "7d4c6a9feb2d85d564f95e53b30718324bd703cd40d42b0550dea06d0a1d2334",
+  "prices_MTDR.csv": "6cae5b8e2b4dc16c654d340defcb690abe3d93271616bbb1245ae0857217075c",
+  "prices_SPY.csv": "f8a19eb81ddd146b25fa1d173381e73e4a95b179ecddc97b0e1240ff8c6462dd",
+  "sec_after.json": "fe13c9c1b495ad2ca2e6626880fc74b300831c0e0e1a3c33a1e58e4b398db211"
+ }
+}

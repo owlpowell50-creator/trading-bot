@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2017-09-13T21:08:11.000Z: https://www.sec.gov/Archives/edgar/data/910406/000091040617000071/hain-20170630.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 103719173.0,
+   "as_of": "2017-09-06",
+   "trading_symbol": "HAIN",
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 103719173,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-09-29",
+ "status": "RECONCILED",
+ "market_cap": 4268044176.388346,
+ "shares_used": 103719173.0,
+ "as_of": "2017-09-06",
+ "why": "one class: 103,719,173 shares (cover page, as of 2017-09-06) x 41.15",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

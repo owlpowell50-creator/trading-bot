@@ -1,0 +1,36 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2017-08-08T17:23:32.000Z: https://www.sec.gov/Archives/edgar/data/91142/000119312517251065/aos-20170630.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": null,
+   "as_of": null,
+   "trading_symbol": "AOS",
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassAMember",
+   "shares": 26116675.0,
+   "as_of": "2017-08-02",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonStockClassUndefinedMember",
+   "shares": 146422258.0,
+   "as_of": "2017-08-02",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-09-29",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of AOS cannot be identified"
+}

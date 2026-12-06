@@ -1,0 +1,28 @@
+{
+ "case": "FB64-A-2017-03-31-XLV",
+ "fetched": "2026-12-06T13:37:25+00:00",
+ "decision_sha256": "48ec1f05033c15b5ea5e993c5a7684f567ed0437b468fbaf5f4fd810866bb038",
+ "window": [
+  "2017-03-31",
+  "2018-04-08"
+ ],
+ "series": {
+  "HCA": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  },
+  "SPY": {
+   "rows": 2433,
+   "first": "2017-04-03",
+   "last": "2026-12-04"
+  }
+ },
+ "files": {
+  "actions_HCA.json": "86caa842f24cbb7941f921ad963051dbfa95d66139fa934cdc81c5a85703bdc1",
+  "actions_SPY.json": "bfe296e711a3971c027c188d4770660083b7021c3febaaf27ece7b91b7681d2d",
+  "prices_HCA.csv": "052dd3931121a127680b33dc0640467b347bf3fd71392437026a154f463dad32",
+  "prices_SPY.csv": "f8a19eb81ddd146b25fa1d173381e73e4a95b179ecddc97b0e1240ff8c6462dd",
+  "sec_after.json": "a794534ddfe7ac07dc294fe8bc2e3c15b786250e79dc2a4e562e802d03ef3abf"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2017-02-25T02:42:05.000Z: https://www.sec.gov/Archives/edgar/data/1512673/000162828017001754/sq-20161231.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 208288497.0,
+   "as_of": "2017-02-17",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 158902579.0,
+   "as_of": "2017-02-17",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-03-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of XYZ cannot be identified",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

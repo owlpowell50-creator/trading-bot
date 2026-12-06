@@ -1,0 +1,1317 @@
+{
+ "case": "FB64-A-2017-09-29-XLK",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2017-09-29T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:37:18+00:00",
+ "company": {
+  "symbol": "AOS",
+  "cik": 91142,
+  "name": "SMITH A O CORP",
+  "sic": "3630"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "AOS: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-09-29 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 56, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 498.96 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 498.96 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.66 USD at 10 bp a side vs planned risk 498.96"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "AOS",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 446,600,000 vs net income 326,500,000 (ratio 1.37)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -4.3%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +97.6% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA -0.74",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating income / interest 70.5x",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 2.04",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2016-12-31 (272 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2017-06-30 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies -5.2% a year of free-cash-flow growth for 5 years vs 7.6% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "AOS traded on 2017-09-29 (True); SEC CIK 91142 'SMITH A O CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2017-10-25 (26 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 13% a year: a 3-day 1-sigma move is 1.4% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2017-10-25",
+   "days_after_decision": 26,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2017-07-26",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2017-09-30",
+    "latest_10q": "2017-11-14",
+    "latest_10k": "2017-12-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "AOS traded on 2017-09-29 (True); SEC CIK 91142 'SMITH A O CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 59.43,
+   "shares_outstanding": 75732188.0,
+   "shares_as_of": "2015-08-05",
+   "market_cap": 4500763932.84,
+   "enterprise_value": 4069763932.84,
+   "net_cash": 431000000.0,
+   "pe_ttm": 13.007988245202313,
+   "ev_to_ebitda": 7.0156247764868125,
+   "ev_to_sales_ttm": 1.4228948789734983,
+   "fcf_yield": 0.060389748064056566,
+   "earnings_yield": 0.07687583822723904,
+   "assumptions": {
+    "discount_rate": 0.0731,
+    "built_as": "10-year Treasury 2.31% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 271800000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.07636976212473767,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 59.299657233068345,
+     "vs_price": -0.002193214991278003
+    },
+    "base": {
+     "growth_5y": 0.07636976212473767,
+     "terminal_growth": 0.025,
+     "value_per_share": 101.45290278886836,
+     "vs_price": 0.7070991551214598
+    },
+    "bull": {
+     "growth_5y": 0.12636976212473766,
+     "terminal_growth": 0.03,
+     "value_per_share": 135.76994101373006,
+     "vs_price": 1.2845354368791866
+    },
+    "implied_growth_5y": -0.05190490773674333,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +11.1%, +9.4%, +7.7%, +5.9% (fiscal years to 2016-12-31, filed 2017-02-17)",
+     "net margin 8.18%, 7.88%, 8.82%, 11.15%, 12.16%",
+     "operating cash flow / net income 0.91, 1.65, 1.27, 1.24, 1.37",
+     "free cash flow latest 0.37 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.11060692002268868,
+      0.0938805831553533,
+      0.0766129032258065,
+      0.058900059136605565
+     ],
+     "net_margin": [
+      0.08183365131748568,
+      0.07879097409230197,
+      0.08820033955857386,
+      0.11153163808397398,
+      0.12156074314010201
+     ],
+     "cash_conversion": [
+      0.906112161310649,
+      1.6476134354743666,
+      1.2704523580365736,
+      1.2431954754330152,
+      1.3678407350689128
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 59.43 vs 54.6223, slope 2.091%; higher highs and higher lows",
+     "daily trend: neutral - SMA50 (daily): close 59.43 vs 55.7804, slope 0.6%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 71.624 falling; MACD histogram (12, 26, 9) 0.031 falling; Rate of change 21 0.079 falling",
+     "volume: bullish - up-day share 0.685, 20/50-day volume falling, relative volume 1.17",
+     "location vs support / resistance: neutral - no zone within 1 ATR",
+     "volatility: neutral - ATR 0.0113 of price, percentile 0.032 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 2: 2017-07-12 5.02 director or officer change, 9.01 exhibits; 2017-07-26 2.02 results, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2016-05-09 (period 2016-03-31), 10-Q accepted 2016-08-08 (period 2016-06-30), 10-Q accepted 2016-11-08 (period 2016-09-30), 10-K accepted 2017-02-17 (period 2016-12-31), 10-Q accepted 2017-05-08 (period 2017-03-31), 10-Q accepted 2017-08-08 (period 2017-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-07-12T18:57:02.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-226879"
+     },
+     {
+      "accepted": "2017-07-26T11:01:08.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-235648"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001193125-16-583538",
+      "filingDate": "2016-05-09",
+      "reportDate": "2016-03-31",
+      "acceptanceDateTime": "2016-05-09T18:17:33.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d156476d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-674828",
+      "filingDate": "2016-08-08",
+      "reportDate": "2016-06-30",
+      "acceptanceDateTime": "2016-08-08T18:09:59.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d191834d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-762609",
+      "filingDate": "2016-11-08",
+      "reportDate": "2016-09-30",
+      "acceptanceDateTime": "2016-11-08T16:18:02.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d144679d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-047795",
+      "filingDate": "2017-02-17",
+      "reportDate": "2016-12-31",
+      "acceptanceDateTime": "2017-02-17T19:36:14.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d280399d10k.htm",
+      "primaryDocDescription": "FORM 10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-162429",
+      "filingDate": "2017-05-08",
+      "reportDate": "2017-03-31",
+      "acceptanceDateTime": "2017-05-08T18:56:05.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d364949d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-251065",
+      "filingDate": "2017-08-08",
+      "reportDate": "2017-06-30",
+      "acceptanceDateTime": "2017-08-08T17:23:32.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d398405d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "evidence": [
+     "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.28"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-09-29T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2012-12-31",
+     "filed": "2015-02-18",
+     "revenue": 1939300000.0,
+     "net_income": 158700000.0,
+     "ocf": 143800000.0,
+     "gross_profit": 652000000.0,
+     "capex": 69900000.0
+    },
+    {
+     "fiscal_year_end": "2013-12-31",
+     "filed": "2016-02-17",
+     "revenue": 2153800000.0,
+     "net_income": 169700000.0,
+     "ocf": 279600000.0,
+     "gross_profit": 773800000.0,
+     "capex": 97700000.0
+    },
+    {
+     "fiscal_year_end": "2014-12-31",
+     "filed": "2017-02-17",
+     "revenue": 2356000000.0,
+     "net_income": 207800000.0,
+     "ocf": 264000000.0,
+     "gross_profit": 859300000.0,
+     "capex": 86100000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-31",
+     "filed": "2017-02-17",
+     "revenue": 2536500000.0,
+     "net_income": 282900000.0,
+     "ocf": 351700000.0,
+     "gross_profit": 1009800000.0,
+     "capex": 72700000.0
+    },
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2017-02-17",
+     "revenue": 2685900000.0,
+     "net_income": 326500000.0,
+     "ocf": 446600000.0,
+     "gross_profit": 1119300000.0,
+     "capex": 80700000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 1939300000.0,
+      "accession": "0001193125-15-050825",
+      "form": "10-K",
+      "available_at": "2015-02-18T11:00:00Z",
+      "revision": 3,
+      "first_reported": 1939300000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueGoodsNet"
+     },
+     "gross_profit": {
+      "value": 652000000.0,
+      "accession": "0001193125-15-050825",
+      "form": "10-K",
+      "available_at": "2015-02-18T11:00:00Z",
+      "revision": 3,
+      "first_reported": 652000000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 158700000.0,
+      "accession": "0001193125-15-050825",
+      "form": "10-K",
+      "available_at": "2015-02-18T11:00:00Z",
+      "revision": 2,
+      "first_reported": 158700000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 143800000.0,
+      "accession": "0001193125-15-050825",
+      "form": "10-K",
+      "available_at": "2015-02-18T11:00:00Z",
+      "revision": 3,
+      "first_reported": 143800000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 69900000.0,
+      "accession": "0001193125-15-050825",
+      "form": "10-K",
+      "available_at": "2015-02-18T11:00:00Z",
+      "revision": 3,
+      "first_reported": 69900000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2153800000.0,
+      "accession": "0001193125-16-467088",
+      "form": "10-K",
+      "available_at": "2016-02-17T21:06:53Z",
+      "revision": 3,
+      "first_reported": 2153800000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueGoodsNet"
+     },
+     "gross_profit": {
+      "value": 773800000.0,
+      "accession": "0001193125-16-467088",
+      "form": "10-K",
+      "available_at": "2016-02-17T21:06:53Z",
+      "revision": 3,
+      "first_reported": 773800000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 169700000.0,
+      "accession": "0001193125-16-467088",
+      "form": "10-K",
+      "available_at": "2016-02-17T21:06:53Z",
+      "revision": 2,
+      "first_reported": 169700000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 279600000.0,
+      "accession": "0001193125-16-467088",
+      "form": "10-K",
+      "available_at": "2016-02-17T21:06:53Z",
+      "revision": 3,
+      "first_reported": 279600000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 97700000.0,
+      "accession": "0001193125-16-467088",
+      "form": "10-K",
+      "available_at": "2016-02-17T21:06:53Z",
+      "revision": 3,
+      "first_reported": 97700000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2356000000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 3,
+      "first_reported": 2356000000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueGoodsNet"
+     },
+     "gross_profit": {
+      "value": 859300000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 3,
+      "first_reported": 859300000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 207800000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 3,
+      "first_reported": 207800000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 264000000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 3,
+      "first_reported": 263900000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 86100000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 3,
+      "first_reported": 86100000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2536500000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 2,
+      "first_reported": 2536500000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueGoodsNet"
+     },
+     "gross_profit": {
+      "value": 1009800000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 2,
+      "first_reported": 1009800000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 282900000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 2,
+      "first_reported": 282900000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 351700000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 2,
+      "first_reported": 344400000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 72700000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 2,
+      "first_reported": 72700000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2685900000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 1,
+      "first_reported": 2685900000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueGoodsNet"
+     },
+     "gross_profit": {
+      "value": 1119300000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 1,
+      "first_reported": 1119300000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 326500000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 1,
+      "first_reported": 326500000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 446600000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 1,
+      "first_reported": 446600000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 80700000.0,
+      "accession": "0001193125-17-047795",
+      "form": "10-K",
+      "available_at": "2017-02-17T19:37:14Z",
+      "revision": 1,
+      "first_reported": 80700000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquireProductiveAssets"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2017-09-29T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [
+     "10 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 25
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2017-09-29T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "AOS",
+   "side": "buy",
+   "qty": 56,
+   "price": 59.43,
+   "stop": 50.52,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-10-02T13:30:00+00:00",
+   "data_as_of": "2017-09-29",
+   "notional": 3328.08,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "AOS: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-09-29 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 56, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 498.96 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 498.96 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.66 USD at 10 bp a side vs planned risk 498.96"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "AOS",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 446,600,000 vs net income 326,500,000 (ratio 1.37)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -4.3%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "diluted shares +97.6% in the last fiscal year",
+    "resolution": "noted: per-share value grows slower than the business"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA -0.74",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating income / interest 70.5x",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 2.04",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2016-12-31 (272 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2017-06-30 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies -5.2% a year of free-cash-flow growth for 5 years vs 7.6% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "AOS traded on 2017-09-29 (True); SEC CIK 91142 'SMITH A O CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2017-11-08 (40 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 13% a year: a 3-day 1-sigma move is 1.4% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2017-08-08",
+   "median_gap_days": 92,
+   "expected_around": "2017-11-08",
+   "days_after_decision": 40
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "AOS traded on 2017-09-29 (True); SEC CIK 91142 'SMITH A O CORP'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 59.43,
+   "shares_outstanding": 75732188.0,
+   "shares_as_of": "2015-08-05",
+   "market_cap": 4500763932.84,
+   "enterprise_value": 4069763932.84,
+   "net_cash": 431000000.0,
+   "pe_ttm": 13.007988245202313,
+   "ev_to_ebitda": 7.0156247764868125,
+   "ev_to_sales_ttm": 1.4228948789734983,
+   "fcf_yield": 0.060389748064056566,
+   "earnings_yield": 0.07687583822723904,
+   "assumptions": {
+    "discount_rate": 0.0731,
+    "built_as": "10-year Treasury 2.31% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 271800000.0,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.07636976212473767,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 59.299657233068345,
+     "vs_price": -0.002193214991278003
+    },
+    "base": {
+     "growth_5y": 0.07636976212473767,
+     "terminal_growth": 0.025,
+     "value_per_share": 101.45290278886836,
+     "vs_price": 0.7070991551214598
+    },
+    "bull": {
+     "growth_5y": 0.12636976212473766,
+     "terminal_growth": 0.03,
+     "value_per_share": 135.76994101373006,
+     "vs_price": 1.2845354368791866
+    },
+    "implied_growth_5y": -0.05190490773674333,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +11.1%, +9.4%, +7.7%, +5.9% (fiscal years to 2016-12-31, filed 2017-02-17)",
+     "net margin 8.18%, 7.88%, 8.82%, 11.15%, 12.16%",
+     "operating cash flow / net income 0.91, 1.65, 1.27, 1.22, 1.37",
+     "free cash flow latest 0.37 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.11060692002268868,
+      0.0938805831553533,
+      0.0766129032258065,
+      0.058900059136605565
+     ],
+     "net_margin": [
+      0.08183365131748568,
+      0.07879097409230197,
+      0.08820033955857386,
+      0.11153163808397398,
+      0.12156074314010201
+     ],
+     "cash_conversion": [
+      0.906112161310649,
+      1.6476134354743666,
+      1.269971126082772,
+      1.2173913043478262,
+      1.3678407350689128
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 59.43 vs 54.6223, slope 2.091%; higher highs and higher lows",
+     "daily trend: neutral - SMA50 (daily): close 59.43 vs 55.7804, slope 0.6%; lower highs and lower lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 71.624 falling; MACD histogram (12, 26, 9) 0.031 falling; Rate of change 21 0.079 falling",
+     "volume: bullish - up-day share 0.685, 20/50-day volume falling, relative volume 1.17",
+     "location vs support / resistance: neutral - no zone within 1 ATR",
+     "volatility: neutral - ATR 0.0113 of price, percentile 0.032 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 2: 2017-07-12 5.02 director or officer change, 9.01 exhibits; 2017-07-26 2.02 results, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2016-05-09 (period 2016-03-31), 10-Q accepted 2016-08-08 (period 2016-06-30), 10-Q accepted 2016-11-08 (period 2016-09-30), 10-K accepted 2017-02-17 (period 2016-12-31), 10-Q accepted 2017-05-08 (period 2017-03-31), 10-Q accepted 2017-08-08 (period 2017-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-07-12T18:57:02.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-226879"
+     },
+     {
+      "accepted": "2017-07-26T11:01:08.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-235648"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001193125-16-583538",
+      "filingDate": "2016-05-09",
+      "reportDate": "2016-03-31",
+      "acceptanceDateTime": "2016-05-09T18:17:33.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d156476d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-674828",
+      "filingDate": "2016-08-08",
+      "reportDate": "2016-06-30",
+      "acceptanceDateTime": "2016-08-08T18:09:59.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d191834d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-762609",
+      "filingDate": "2016-11-08",
+      "reportDate": "2016-09-30",
+      "acceptanceDateTime": "2016-11-08T16:18:02.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d144679d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-047795",
+      "filingDate": "2017-02-17",
+      "reportDate": "2016-12-31",
+      "acceptanceDateTime": "2017-02-17T19:36:14.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d280399d10k.htm",
+      "primaryDocDescription": "FORM 10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-162429",
+      "filingDate": "2017-05-08",
+      "reportDate": "2017-03-31",
+      "acceptanceDateTime": "2017-05-08T18:56:05.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d364949d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-251065",
+      "filingDate": "2017-08-08",
+      "reportDate": "2017-06-30",
+      "acceptanceDateTime": "2017-08-08T17:23:32.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d398405d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 1.28"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-09-28",
+   "years": [
+    {
+     "fiscal_year_end": "2012-12-31",
+     "filed": "2013-02-27",
+     "revenue": 1939300000.0,
+     "net_income": 158700000.0,
+     "ocf": 143800000.0,
+     "gross_profit": 652000000.0,
+     "capex": 69900000.0
+    },
+    {
+     "fiscal_year_end": "2013-12-31",
+     "filed": "2014-02-20",
+     "revenue": 2153800000.0,
+     "net_income": 169700000.0,
+     "ocf": 279600000.0,
+     "gross_profit": 773800000.0,
+     "capex": 97700000.0
+    },
+    {
+     "fiscal_year_end": "2014-12-31",
+     "filed": "2015-02-18",
+     "revenue": 2356000000.0,
+     "net_income": 207800000.0,
+     "ocf": 263900000.0,
+     "gross_profit": 859300000.0,
+     "capex": 86100000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-31",
+     "filed": "2016-02-17",
+     "revenue": 2536500000.0,
+     "net_income": 282900000.0,
+     "ocf": 344400000.0,
+     "gross_profit": 1009800000.0,
+     "capex": 72700000.0
+    },
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2017-02-17",
+     "revenue": 2685900000.0,
+     "net_income": 326500000.0,
+     "ocf": 446600000.0,
+     "gross_profit": 1119300000.0,
+     "capex": 80700000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "AOS",
+   "side": "buy",
+   "qty": 56,
+   "price": 59.43,
+   "stop": 50.52,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-10-02T13:30:00+00:00",
+   "data_as_of": "2017-09-29",
+   "notional": 3328.08,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "c2b7e66c04e10f6db0a3333dd2da1a273a49df04f6d7c62b396d9c7f5b28c772",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

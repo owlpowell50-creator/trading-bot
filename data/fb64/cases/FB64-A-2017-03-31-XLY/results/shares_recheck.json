@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-K accepted 2017-03-02T13:01:51.000Z: https://www.sec.gov/Archives/edgar/data/887596/000110465917013246/cake-20170103.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 47725557.0,
+   "as_of": "2017-02-22",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 47725557,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-03-31",
+ "status": "RECONCILED",
+ "market_cap": 3023891339.245557,
+ "shares_used": 47725557.0,
+ "as_of": "2017-02-22",
+ "why": "one class: 47,725,557 shares (cover page, as of 2017-02-22) x 63.36",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

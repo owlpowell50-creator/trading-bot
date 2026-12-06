@@ -1,0 +1,60 @@
+{
+ "case": "FB64-A-2017-03-31-XLI",
+ "symbol": "DAN",
+ "checks": [
+  {
+   "n": "A1",
+   "check": "snapshot intact",
+   "result": "PASS",
+   "detail": "16 files; changed []; manifest violations []"
+  },
+  {
+   "n": "A2",
+   "check": "no future data",
+   "result": "PASS",
+   "detail": "re-checked against 2017-03-31T20:30:00+00:00: violations none"
+  },
+  {
+   "n": "A3",
+   "check": "protocol",
+   "result": "PASS",
+   "detail": "config c3adba8b7d35 vs c3adba8b7d35; decision code as frozen: True"
+  },
+  {
+   "n": "A4",
+   "check": "seal order",
+   "result": "NOT CHECKABLE",
+   "detail": "commit times not all available here (shallow clone or not committed yet): {'snapshot': '2026-12-06T13:30:57Z', 'decision': None, 'outcome': None}"
+  },
+  {
+   "n": "A5",
+   "check": "guard",
+   "result": "PASS",
+   "detail": "guard on: True; refused reads: 2 ['/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md', '/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md']"
+  },
+  {
+   "n": "A6",
+   "check": "reproducible",
+   "result": "PASS",
+   "detail": "fresh guarded process: identical decision, stances, risk review, challenges and order for both versions"
+  },
+  {
+   "n": "A7",
+   "check": "rules applied",
+   "result": "PASS",
+   "detail": "recomputed from the recorded lines: NO TRADE; recorded NO TRADE"
+  },
+  {
+   "n": "A8",
+   "check": "simulation",
+   "result": "PASS",
+   "detail": "counterfactual_candidate_order: P&L 1,142.92 vs independent 1,142.92; exit 2018-03-29 vs 2018-03-29; SPY 0.13437385599758733 vs 0.13437385599758733"
+  }
+ ],
+ "process": "GOOD (with checks not run here)",
+ "defects": [],
+ "outcome": "negative",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "quality": "good process, negative outcome"
+}

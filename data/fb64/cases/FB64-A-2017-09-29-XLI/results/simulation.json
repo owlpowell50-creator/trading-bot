@@ -1,0 +1,35 @@
+{
+ "case": "FB64-A-2017-09-29-XLI",
+ "symbol": "DCI",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2018-09-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2017-10-02",
+  "fill": 46.04599999999999,
+  "qty": 72,
+  "exit": "2018-09-28",
+  "exit_price": 58.201738002000006,
+  "reason": "horizon",
+  "dividends": 53.279999999999994,
+  "return": 0.2800620684098514,
+  "spy_same_dates": 0.17360978170536412,
+  "excess": 0.10645228670448725,
+  "pnl_usd": 928.493136144001
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.06943844295686641,
+  "spy": 0.06759140735726477,
+  "difference": 0.001847035599601643,
+  "cio_rule_verdict": "fine",
+  "date": "2017-12-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "negative"
+}

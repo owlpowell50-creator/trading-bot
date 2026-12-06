@@ -1,0 +1,1231 @@
+{
+ "case": "FB64-A-2017-09-29-XLU",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2017-09-29T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:37:18+00:00",
+ "company": {
+  "symbol": "D",
+  "cik": 715957,
+  "name": "DOMINION ENERGY INC /VA/",
+  "sic": "4911"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "D: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-09-29 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 43, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 496.22 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 496.22 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.62 USD at 10 bp a side vs planned risk 496.22"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "D",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 4,127,000,000 vs net income 2,123,000,000 (ratio 1.94)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -3.1%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +3.9% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "HIGH",
+    "detail": "net debt / EBITDA 6.11",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.52",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2016-12-31 (272 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2017-06-30 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "D traded on 2017-09-29 (True); SEC CIK 715957 'DOMINION ENERGY INC /VA/'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2017-10-30 (31 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 10% a year: a 3-day 1-sigma move is 1.1% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2017-10-30",
+   "days_after_decision": 31,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2017-08-02",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2017-09-30",
+    "latest_10q": "2017-11-14",
+    "latest_10k": "2017-12-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "D traded on 2017-09-29 (True); SEC CIK 715957 'DOMINION ENERGY INC /VA/'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 76.93,
+   "shares_outstanding": 642585953.0,
+   "shares_as_of": "2017-07-14",
+   "market_cap": 49434137364.29,
+   "enterprise_value": 81113137364.29001,
+   "net_cash": -31679000000.0,
+   "pe_ttm": 22.79121132516828,
+   "ev_to_ebitda": 15.640790081814503,
+   "ev_to_sales_ttm": 6.533478643921869,
+   "fcf_yield": -0.033472146069286064,
+   "earnings_yield": 0.04387656214199121,
+   "assumptions": {
+    "discount_rate": 0.0731,
+    "built_as": "10-year Treasury 2.31% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -1654666666.6666667,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": -0.036449628513932186,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +2.2%, -5.2%, -6.1%, +0.5% (fiscal years to 2016-12-31, filed 2017-02-28)",
+     "net margin 2.35%, 12.93%, 10.53%, 16.25%, 18.09%",
+     "operating cash flow / net income 13.70, 2.02, 2.63, 2.36, 1.94",
+     "free cash flow latest -1.96 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.02220490845344769,
+      -0.052134146341463405,
+      -0.06055001608234156,
+      0.004622100487888359
+     ],
+     "net_margin": [
+      0.023529411764705882,
+      0.12934451219512194,
+      0.10533933740752653,
+      0.1625438671574082,
+      0.18088097469540768
+     ],
+     "cash_conversion": [
+      13.698675496688741,
+      2.022981732469063,
+      2.6251908396946564,
+      2.356503422854134,
+      1.9439472444653791
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend neutral, daily trend neutral (mixed or inconclusive (weekly neutral, daily neutral))",
+     "weekly trend: neutral - SMA30 (weekly): close 76.93 vs 78.096, slope 0.515%; lower highs and lower lows",
+     "daily trend: neutral - SMA50 (daily): close 76.93 vs 78.155, slope 0.301%; lower highs, higher lows (contracting)",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 41.542 rising; MACD histogram (12, 26, 9) -0.192 rising; Rate of change 21 -0.024 rising",
+     "volume: neutral - up-day share 0.468, 20/50-day volume rising, relative volume 0.96",
+     "location vs support / resistance: neutral - no zone within 1 ATR",
+     "volatility: neutral - ATR 0.0121 of price, percentile 0.484 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 2: 2017-07-03 8.01 other events, 9.01 exhibits; 2017-08-02 2.02 results, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2016-05-05 (period 2016-03-31), 10-Q accepted 2016-08-03 (period 2016-06-30), 10-Q accepted 2016-11-09 (period 2016-09-30), 10-K accepted 2017-02-28 (period 2016-12-31), 10-Q accepted 2017-05-04 (period 2017-03-31), 10-Q accepted 2017-08-03 (period 2017-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-07-03T15:23:02.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-220821"
+     },
+     {
+      "accepted": "2017-08-02T12:19:33.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-245056"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001193125-16-579092",
+      "filingDate": "2016-05-05",
+      "reportDate": "2016-03-31",
+      "acceptanceDateTime": "2016-05-05T14:53:57.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d194158d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-669379",
+      "filingDate": "2016-08-03",
+      "reportDate": "2016-06-30",
+      "acceptanceDateTime": "2016-08-03T15:00:15.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d234681d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-763981",
+      "filingDate": "2016-11-09",
+      "reportDate": "2016-09-30",
+      "acceptanceDateTime": "2016-11-09T16:56:36.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d289364d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-060413",
+      "filingDate": "2017-02-28",
+      "reportDate": "2016-12-31",
+      "acceptanceDateTime": "2017-02-28T13:30:57.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d334692d10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-157920",
+      "filingDate": "2017-05-04",
+      "reportDate": "2017-03-31",
+      "acceptanceDateTime": "2017-05-04T16:16:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d377987d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001564590-17-015133",
+      "filingDate": "2017-08-03",
+      "reportDate": "2017-06-30",
+      "acceptanceDateTime": "2017-08-03T13:02:44.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d-10q_20170630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "evidence": [
+     "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.22"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-09-29T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2012-12-31",
+     "filed": "2015-02-27",
+     "revenue": 12835000000.0,
+     "net_income": 302000000.0,
+     "ocf": 4137000000.0,
+     "gross_profit": null,
+     "capex": 4145000000.0
+    },
+    {
+     "fiscal_year_end": "2013-12-31",
+     "filed": "2016-02-26",
+     "revenue": 13120000000.0,
+     "net_income": 1697000000.0,
+     "ocf": 3433000000.0,
+     "gross_profit": null,
+     "capex": 4065000000.0
+    },
+    {
+     "fiscal_year_end": "2014-12-31",
+     "filed": "2017-02-28",
+     "revenue": 12436000000.0,
+     "net_income": 1310000000.0,
+     "ocf": 3439000000.0,
+     "gross_profit": null,
+     "capex": 5345000000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-31",
+     "filed": "2017-02-28",
+     "revenue": 11683000000.0,
+     "net_income": 1899000000.0,
+     "ocf": 4475000000.0,
+     "gross_profit": null,
+     "capex": 5575000000.0
+    },
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2017-02-28",
+     "revenue": 11737000000.0,
+     "net_income": 2123000000.0,
+     "ocf": 4127000000.0,
+     "gross_profit": null,
+     "capex": 6085000000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 12835000000.0,
+      "accession": "0001193125-15-067777",
+      "form": "10-K",
+      "available_at": "2015-02-27T15:13:32Z",
+      "revision": 2,
+      "first_reported": 12835000000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "net_income": {
+      "value": 302000000.0,
+      "accession": "0001193125-15-067777",
+      "form": "10-K",
+      "available_at": "2015-02-27T15:13:32Z",
+      "revision": 3,
+      "first_reported": 302000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 4137000000.0,
+      "accession": "0001193125-15-067777",
+      "form": "10-K",
+      "available_at": "2015-02-27T15:13:32Z",
+      "revision": 3,
+      "first_reported": 4137000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 4145000000.0,
+      "accession": "0001193125-15-067777",
+      "form": "10-K",
+      "available_at": "2015-02-27T15:13:32Z",
+      "revision": 3,
+      "first_reported": 4145000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 13120000000.0,
+      "accession": "0001193125-16-480850",
+      "form": "10-K",
+      "available_at": "2016-02-26T17:52:50Z",
+      "revision": 3,
+      "first_reported": 13120000000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 1697000000.0,
+      "accession": "0001193125-16-480850",
+      "form": "10-K",
+      "available_at": "2016-02-26T17:52:50Z",
+      "revision": 3,
+      "first_reported": 1697000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 3433000000.0,
+      "accession": "0001193125-16-480850",
+      "form": "10-K",
+      "available_at": "2016-02-26T17:52:50Z",
+      "revision": 3,
+      "first_reported": 3433000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 4065000000.0,
+      "accession": "0001193125-16-480850",
+      "form": "10-K",
+      "available_at": "2016-02-26T17:52:50Z",
+      "revision": 3,
+      "first_reported": 4104000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 12436000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 3,
+      "first_reported": 12436000000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 1310000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 3,
+      "first_reported": 1310000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 3439000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 3,
+      "first_reported": 3439000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 5345000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 3,
+      "first_reported": 5345000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 11683000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 2,
+      "first_reported": 11683000000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 1899000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 2,
+      "first_reported": 1899000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 4475000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 2,
+      "first_reported": 4475000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 5575000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 2,
+      "first_reported": 5575000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 11737000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 1,
+      "first_reported": 11737000000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 2123000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 1,
+      "first_reported": 2123000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 4127000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 1,
+      "first_reported": 4127000000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     },
+     "capex": {
+      "value": 6085000000.0,
+      "accession": "0001193125-17-060413",
+      "form": "10-K",
+      "available_at": "2017-02-28T13:31:57Z",
+      "revision": 1,
+      "first_reported": 6085000000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2017-09-29T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [
+     "11 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 20
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2017-09-29T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "D",
+   "side": "buy",
+   "qty": 43,
+   "price": 76.93,
+   "stop": 65.39,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-10-02T13:30:00+00:00",
+   "data_as_of": "2017-09-29",
+   "notional": 3307.9900000000002,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "NEUTRAL",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "D: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-09-29 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 43, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 496.22 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 496.22 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.62 USD at 10 bp a side vs planned risk 496.22"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "D",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 4,127,000,000 vs net income 2,123,000,000 (ratio 1.94)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -3.1%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +3.9% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "HIGH",
+    "detail": "net debt / EBITDA 6.11",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.52",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2016-12-31 (272 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest quarter ends 2017-06-30 (91 days before)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no DCF possible",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "D traded on 2017-09-29 (True); SEC CIK 715957 'DOMINION ENERGY INC /VA/'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2017-11-02 (34 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 10% a year: a 3-day 1-sigma move is 1.1% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2017-08-03",
+   "median_gap_days": 91,
+   "expected_around": "2017-11-02",
+   "days_after_decision": 34
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "D traded on 2017-09-29 (True); SEC CIK 715957 'DOMINION ENERGY INC /VA/'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 76.93,
+   "shares_outstanding": 642585953.0,
+   "shares_as_of": "2017-07-14",
+   "market_cap": 49434137364.29,
+   "enterprise_value": 81113137364.29001,
+   "net_cash": -31679000000.0,
+   "pe_ttm": 22.79121132516828,
+   "ev_to_ebitda": 15.640790081814503,
+   "ev_to_sales_ttm": 6.533478643921869,
+   "fcf_yield": -0.033472146069286064,
+   "earnings_yield": 0.04387656214199121,
+   "assumptions": {
+    "discount_rate": 0.0731,
+    "built_as": "10-year Treasury 2.31% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": -1654666666.6666667,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": -0.036449628513932186,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "available": false,
+    "why": "free cash flow not positive or no growth history: no DCF (a price target would be invented)"
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +0.2%, -5.2%, -6.1%, +0.5% (fiscal years to 2016-12-31, filed 2017-02-28)",
+     "net margin 2.31%, 12.93%, 10.53%, 16.25%, 18.09%",
+     "operating cash flow / net income 13.70, 2.02, 2.63, 2.36, 1.94",
+     "free cash flow latest -1.96 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.0020621706255250505,
+      -0.052134146341463405,
+      -0.06055001608234156,
+      0.004622100487888359
+     ],
+     "net_margin": [
+      0.0230657603299473,
+      0.12934451219512194,
+      0.10533933740752653,
+      0.1625438671574082,
+      0.18088097469540768
+     ],
+     "cash_conversion": [
+      13.698675496688741,
+      2.022981732469063,
+      2.6251908396946564,
+      2.356503422854134,
+      1.9439472444653791
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend neutral, daily trend neutral (mixed or inconclusive (weekly neutral, daily neutral))",
+     "weekly trend: neutral - SMA30 (weekly): close 76.93 vs 78.096, slope 0.515%; lower highs and lower lows",
+     "daily trend: neutral - SMA50 (daily): close 76.93 vs 78.155, slope 0.301%; lower highs, higher lows (contracting)",
+     "momentum (RSI + MACD + ROC, one vote): bearish - RSI 14 41.542 rising; MACD histogram (12, 26, 9) -0.192 rising; Rate of change 21 -0.024 rising",
+     "volume: neutral - up-day share 0.468, 20/50-day volume rising, relative volume 0.96",
+     "location vs support / resistance: neutral - no zone within 1 ATR",
+     "volatility: neutral - ATR 0.0121 of price, percentile 0.484 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 2: 2017-07-03 8.01 other events, 9.01 exhibits; 2017-08-02 2.02 results, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2016-05-05 (period 2016-03-31), 10-Q accepted 2016-08-03 (period 2016-06-30), 10-Q accepted 2016-11-09 (period 2016-09-30), 10-K accepted 2017-02-28 (period 2016-12-31), 10-Q accepted 2017-05-04 (period 2017-03-31), 10-Q accepted 2017-08-03 (period 2017-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-07-03T15:23:02.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-220821"
+     },
+     {
+      "accepted": "2017-08-02T12:19:33.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-245056"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001193125-16-579092",
+      "filingDate": "2016-05-05",
+      "reportDate": "2016-03-31",
+      "acceptanceDateTime": "2016-05-05T14:53:57.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d194158d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-669379",
+      "filingDate": "2016-08-03",
+      "reportDate": "2016-06-30",
+      "acceptanceDateTime": "2016-08-03T15:00:15.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d234681d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-16-763981",
+      "filingDate": "2016-11-09",
+      "reportDate": "2016-09-30",
+      "acceptanceDateTime": "2016-11-09T16:56:36.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d289364d10q.htm",
+      "primaryDocDescription": "FORM 10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-060413",
+      "filingDate": "2017-02-28",
+      "reportDate": "2016-12-31",
+      "acceptanceDateTime": "2017-02-28T13:30:57.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "d334692d10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001193125-17-157920",
+      "filingDate": "2017-05-04",
+      "reportDate": "2017-03-31",
+      "acceptanceDateTime": "2017-05-04T16:16:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d377987d10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001564590-17-015133",
+      "filingDate": "2017-08-03",
+      "reportDate": "2017-06-30",
+      "acceptanceDateTime": "2017-08-03T13:02:44.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "d-10q_20170630.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.22"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-09-28",
+   "years": [
+    {
+     "fiscal_year_end": "2012-12-31",
+     "filed": "2013-02-28",
+     "revenue": 13093000000.0,
+     "net_income": 302000000.0,
+     "ocf": 4137000000.0,
+     "gross_profit": null,
+     "capex": 4145000000.0
+    },
+    {
+     "fiscal_year_end": "2013-12-31",
+     "filed": "2014-02-28",
+     "revenue": 13120000000.0,
+     "net_income": 1697000000.0,
+     "ocf": 3433000000.0,
+     "gross_profit": null,
+     "capex": 4104000000.0
+    },
+    {
+     "fiscal_year_end": "2014-12-31",
+     "filed": "2015-02-27",
+     "revenue": 12436000000.0,
+     "net_income": 1310000000.0,
+     "ocf": 3439000000.0,
+     "gross_profit": null,
+     "capex": 5345000000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-31",
+     "filed": "2016-02-26",
+     "revenue": 11683000000.0,
+     "net_income": 1899000000.0,
+     "ocf": 4475000000.0,
+     "gross_profit": null,
+     "capex": 5575000000.0
+    },
+    {
+     "fiscal_year_end": "2016-12-31",
+     "filed": "2017-02-28",
+     "revenue": 11737000000.0,
+     "net_income": 2123000000.0,
+     "ocf": 4127000000.0,
+     "gross_profit": null,
+     "capex": 6085000000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "D",
+   "side": "buy",
+   "qty": 43,
+   "price": 76.93,
+   "stop": 65.39,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-10-02T13:30:00+00:00",
+   "data_as_of": "2017-09-29",
+   "notional": 3307.9900000000002,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "c1c8d44450a339d372e21e2066a368ba1e53cec291314cfd74b031c19bfb51b4",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

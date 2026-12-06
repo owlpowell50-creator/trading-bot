@@ -1,0 +1,35 @@
+{
+ "case": "FB64-A-2017-03-31-XLV",
+ "symbol": "HCA",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2018-03-29",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2017-04-03",
+  "fill": 89.05897100099999,
+  "qty": 37,
+  "exit": "2017-09-19",
+  "exit_price": 75.56436,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15152444329104664,
+  "spy_same_dates": 0.06821943023531629,
+  "excess": -0.21974387352636293,
+  "pnl_usd": -499.3006070369996
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.02011463130946478,
+  "spy": 0.03072451788571051,
+  "difference": -0.05083914919517529,
+  "cio_rule_verdict": "fine",
+  "date": "2017-06-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

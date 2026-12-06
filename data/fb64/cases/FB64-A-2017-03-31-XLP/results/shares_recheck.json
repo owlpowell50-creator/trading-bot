@@ -1,0 +1,29 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2017-02-06T12:36:48.000Z: https://www.sec.gov/Archives/edgar/data/100493/000010049317000012/tsn-20161231.xml",
+ "classes": [
+  {
+   "class": "CommonClassAMember",
+   "shares": 286947904.0,
+   "as_of": "2016-12-31",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  },
+  {
+   "class": "CommonClassBMember",
+   "shares": 70010755.0,
+   "as_of": "2016-12-31",
+   "trading_symbol": null,
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": null,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-03-31",
+ "status": "UNRESOLVED",
+ "market_cap": null,
+ "why": "2 classes and no trading symbol per class on this cover page: the class of TSN cannot be identified",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

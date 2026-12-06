@@ -1,0 +1,35 @@
+{
+ "case": "FB64-A-2017-09-29-XLE",
+ "symbol": "HAL",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2018-09-28",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2017-10-02",
+  "fill": 45.27522999999999,
+  "qty": 72,
+  "exit": "2018-08-15",
+  "exit_price": 39.09087,
+  "reason": "stop",
+  "dividends": 38.879999999999995,
+  "return": -0.12466772670177462,
+  "spy_same_dates": 0.13287727553749407,
+  "excess": -0.2575450022392687,
+  "pnl_usd": -406.393919999999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.06560938660893734,
+  "spy": 0.06759140735726477,
+  "difference": -0.001982020748327429,
+  "cio_rule_verdict": "fine",
+  "date": "2017-12-29"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

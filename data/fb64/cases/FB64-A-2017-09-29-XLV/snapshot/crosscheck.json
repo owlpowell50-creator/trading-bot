@@ -1,0 +1,59 @@
+{
+ "INSM": {
+  "yahoo_vs_alpaca_raw": {
+   "days_compared": 440,
+   "median_abs_diff": 2.0103806397386847e-08,
+   "p99_abs_diff": 0.0003256044726307472,
+   "max_abs_diff": 0.0007942872354206321,
+   "worst_day": "2016-12-02",
+   "days_over_0_5pct": 0,
+   "yahoo_days": 692,
+   "alpaca_days": 440,
+   "note": "Alpaca SIP as-traded closes vs the frozen Yahoo closes; Alpaca prices themselves are not saved (exchange data)"
+  },
+  "later_split_check": {
+   "factor": 1.0,
+   "raw_ratio": 1.000000029334424,
+   "on": "2017-09-29",
+   "why": "matched a split ratio"
+  }
+ },
+ "SPY": {
+  "yahoo_vs_alpaca_raw": {
+   "days_compared": 440,
+   "median_abs_diff": 4.094513615782169e-05,
+   "p99_abs_diff": 0.00045391748981848945,
+   "max_abs_diff": 0.0010861006392228756,
+   "worst_day": "2016-02-29",
+   "days_over_0_5pct": 0,
+   "yahoo_days": 692,
+   "alpaca_days": 440,
+   "note": "Alpaca SIP as-traded closes vs the frozen Yahoo closes; Alpaca prices themselves are not saved (exchange data)"
+  },
+  "later_split_check": {
+   "factor": 1.0,
+   "raw_ratio": 0.9997213878568267,
+   "on": "2017-09-29",
+   "why": "matched a split ratio"
+  }
+ },
+ "XLV": {
+  "yahoo_vs_alpaca_raw": {
+   "days_compared": 440,
+   "median_abs_diff": 2.987317104796716e-08,
+   "p99_abs_diff": 0.000769886480405213,
+   "max_abs_diff": 0.0012561401452373389,
+   "worst_day": "2016-11-10",
+   "days_over_0_5pct": 0,
+   "yahoo_days": 692,
+   "alpaca_days": 440,
+   "note": "Alpaca SIP as-traded closes vs the frozen Yahoo closes; Alpaca prices themselves are not saved (exchange data)"
+  },
+  "later_split_check": {
+   "factor": 1.0,
+   "raw_ratio": 0.9999999589265454,
+   "on": "2017-09-29",
+   "why": "matched a split ratio"
+  }
+ }
+}

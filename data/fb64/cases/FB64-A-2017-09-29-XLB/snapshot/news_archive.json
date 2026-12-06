@@ -1,0 +1,61 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2017-07-01T20:30:00+00:00",
+  "2017-09-29T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001144204-17-037421",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000114420417037421/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2017-07-20T15:16:50.000Z",
+   "event_at": "2017-07-20",
+   "retrieved_at": "2026-12-06T13:37:11+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Nucor Reports Results for Second Quarter and First Half of 2017",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/73309/000114420417037421/v471112_ex99-1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001144204-17-048069",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000114420417048069/",
+   "title": "8-K: 5.02 officer change, 9.01 exhibits",
+   "published_at": "2017-09-14T20:44:10.000Z",
+   "event_at": "2017-09-14",
+   "retrieved_at": "2026-12-06T13:37:11+00:00",
+   "entities": {
+    "cik": 73309,
+    "ticker": "NUE"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 2 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

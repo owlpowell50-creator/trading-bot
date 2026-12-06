@@ -1,0 +1,23 @@
+{
+ "version": "fb631-shares-2",
+ "source": "10-Q accepted 2017-08-09T18:53:17.000Z: https://www.sec.gov/Archives/edgar/data/73309/000119312517252608/nue-20170701.xml",
+ "classes": [
+  {
+   "class": "(no class axis)",
+   "shares": 319425944.0,
+   "as_of": "2017-07-01",
+   "trading_symbol": "NUE",
+   "title": null,
+   "exchange": null
+  }
+ ],
+ "companyfacts_undimensioned_value": 319425944,
+ "weighted_average_diluted_not_used": null,
+ "decision_day": "2017-09-29",
+ "status": "RECONCILED",
+ "market_cap": 17900630221.185944,
+ "shares_used": 319425944.0,
+ "as_of": "2017-07-01",
+ "why": "one class: 319,425,944 shares (cover page, as of 2017-07-01) x 56.04",
+ "recheck": "shares.py version 2, fetched after the decision (a filed document does not change); the snapshot's version 1 result is kept"
+}

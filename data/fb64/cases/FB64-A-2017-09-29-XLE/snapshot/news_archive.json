@@ -1,0 +1,44 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2017-07-01T20:30:00+00:00",
+  "2017-09-29T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000045012-17-000154",
+   "url": "https://www.sec.gov/Archives/edgar/data/45012/000004501217000154/",
+   "title": "8-K: 2.02 results",
+   "published_at": "2017-07-24T20:32:10.000Z",
+   "event_at": "2017-07-24",
+   "retrieved_at": "2026-12-06T13:36:14+00:00",
+   "entities": {
+    "cik": 45012,
+    "ticker": "HAL"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 1 filings (complete for company disclosures; 0 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

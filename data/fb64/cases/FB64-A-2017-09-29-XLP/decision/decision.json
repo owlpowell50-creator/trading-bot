@@ -1,0 +1,1285 @@
+{
+ "case": "FB64-A-2017-09-29-XLP",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2017-09-29T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:37:18+00:00",
+ "company": {
+  "symbol": "HAIN",
+  "cik": 910406,
+  "name": "HAIN CELESTIAL GROUP INC",
+  "sic": "2000"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "REJECTED",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "REJECTED",
+  "why": "two or more independent lines are negative (fundamental, news)",
+  "stances": {
+   "fundamental": "NEGATIVE",
+   "technical": "NEUTRAL",
+   "news": "NEGATIVE",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "HAIN: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-09-29 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 81, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 499.77 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 499.77 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.67 USD at 10 bp a side vs planned risk 499.77"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "HAIN",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 216,624,000 vs net income 67,430,000 (ratio 3.21)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -5.0%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +0.1% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "net debt / EBITDA 3.36",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 2.57",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2017-06-30 (91 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2017-03-31 (182 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies 5.2% a year of free-cash-flow growth for 5 years vs 9.8% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "HAIN traded on 2017-09-29 (True); SEC CIK 910406 'HAIN CELESTIAL GROUP INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2017-11-27 (59 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "2017-07-13 3.01 delisting notice, 9.01 exhibits",
+    "resolution": "1.03 / 4.02 block an approval"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 24% a year: a 3-day 1-sigma move is 2.6% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2017-11-27",
+   "days_after_decision": 59,
+   "method": "filing rhythm (median gap of the last six)",
+   "last_results": {
+    "date": "2017-08-29",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2017-09-30",
+    "latest_10q": "2017-11-14",
+    "latest_10k": "2017-12-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "HAIN traded on 2017-09-29 (True); SEC CIK 910406 'HAIN CELESTIAL GROUP INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 41.150002,
+   "shares_outstanding": 103719173.0,
+   "shares_as_of": "2017-09-06",
+   "market_cap": 4268044176.388346,
+   "enterprise_value": 4871200176.388346,
+   "net_cash": -603156000.0,
+   "pe_ttm": 63.29592431244767,
+   "ev_to_ebitda": 27.13730307399553,
+   "ev_to_sales_ttm": 1.7073293595616665,
+   "fcf_yield": 0.04753785534580782,
+   "earnings_yield": 0.015798805544946306,
+   "assumptions": {
+    "discount_rate": 0.0731,
+    "built_as": "10-year Treasury 2.31% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 202893666.66666666,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.09829026920414252,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 23.404339952346312,
+     "vs_price": -0.4312432851802459
+    },
+    "base": {
+     "growth_5y": 0.09829026920414252,
+     "terminal_growth": 0.025,
+     "value_per_share": 51.490073666717805,
+     "vs_price": 0.2512775495543793
+    },
+    "bull": {
+     "growth_5y": 0.1482902692041425,
+     "terminal_growth": 0.03,
+     "value_per_share": 71.81246189202186,
+     "vs_price": 0.7451387217920877
+    },
+    "implied_growth_5y": 0.052004147535552714,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "revenue growth +21.5%, +23.8%, +10.6%, -1.1% (fiscal years to 2017-06-30, filed 2017-09-13)",
+     "net margin 6.61%, 6.16%, 6.32%, 1.64%, 2.36%",
+     "operating cash flow / net income 1.05, 1.42, 1.12, 4.36, 3.21",
+     "free cash flow latest 0.22 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.21510500765845975,
+      0.23806137330381794,
+      0.10567122404739715,
+      -0.011181566063879433
+     ],
+     "net_margin": [
+      0.06609622622692446,
+      0.061638032053940035,
+      0.06321320441000255,
+      0.01643773042940014,
+      0.023633850908709828
+     ],
+     "cash_conversion": [
+      1.0549993022606754,
+      1.4221455950493374,
+      1.1243922842836531,
+      4.355457631406945,
+      3.212576004745662
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 41.15 vs 38.5713, slope 1.635%; higher highs and higher lows",
+     "daily trend: neutral - SMA50 (daily): close 41.15 vs 41.7932, slope 0.255%; lower highs, higher lows (contracting)",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 54.189 rising; MACD histogram (12, 26, 9) 0.106 rising; Rate of change 21 0.038 rising",
+     "volume: bullish - up-day share 0.596, 20/50-day volume falling, relative volume 1.26",
+     "location vs support / resistance: bullish - just above support zone 37.41-40.37",
+     "volatility: bearish - ATR 0.0288 of price, percentile 0.869 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 3: 2017-07-13 3.01 delisting notice, 9.01 exhibits; 2017-08-29 2.02 results, 9.01 exhibits; 2017-09-28 1.01 material agreement, 5.02 director or officer change, 8.01 other events, 9.01 exhibits",
+     "negative 8-K items: 2017-07-13 3.01 (delisting notice)",
+     "latest periodic reports: 10-Q accepted 2016-05-10 (period 2016-03-31), 10-K accepted 2017-06-22 (period 2016-06-30), 10-Q accepted 2017-06-22 (period 2016-09-30), 10-Q accepted 2017-06-22 (period 2016-12-31), 10-Q accepted 2017-06-22 (period 2017-03-31), 10-K accepted 2017-09-13 (period 2017-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-07-13T20:50:11.000Z",
+      "form": "8-K",
+      "items": [
+       "3.01 delisting notice",
+       "9.01 exhibits"
+      ],
+      "accession": "0000910406-17-000059"
+     },
+     {
+      "accepted": "2017-08-29T12:09:24.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0000910406-17-000064"
+     },
+     {
+      "accepted": "2017-09-28T12:31:03.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "5.02 director or officer change",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-296744"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000910406-16-000117",
+      "filingDate": "2016-05-10",
+      "reportDate": "2016-03-31",
+      "acceptanceDateTime": "2016-05-10T20:52:17.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-03312016x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000028",
+      "filingDate": "2017-06-22",
+      "reportDate": "2016-06-30",
+      "acceptanceDateTime": "2017-06-22T11:41:11.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "hain-06302016x10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000030",
+      "filingDate": "2017-06-22",
+      "reportDate": "2016-09-30",
+      "acceptanceDateTime": "2017-06-22T11:54:49.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-09302016x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000032",
+      "filingDate": "2017-06-22",
+      "reportDate": "2016-12-31",
+      "acceptanceDateTime": "2017-06-22T12:04:56.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-12312016x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000034",
+      "filingDate": "2017-06-22",
+      "reportDate": "2017-03-31",
+      "acceptanceDateTime": "2017-06-22T12:15:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-03312017x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000071",
+      "filingDate": "2017-09-13",
+      "reportDate": "2017-06-30",
+      "acceptanceDateTime": "2017-09-13T21:08:11.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "hain-06302017x10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)",
+    "evidence": [
+     "NO VALIDATED EDGE: 5 formation months with closed trades before 2017-09-29 (minimum 24)"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.74"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-09-29T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2013-06-30",
+     "filed": "2015-08-21",
+     "revenue": 1734683000.0,
+     "net_income": 114656000.0,
+     "ocf": 120962000.0,
+     "gross_profit": 474860000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2014-06-30",
+     "filed": "2017-06-22",
+     "revenue": 2107822000.0,
+     "net_income": 129922000.0,
+     "ocf": 184768000.0,
+     "gross_profit": 528282000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2015-06-30",
+     "filed": "2017-09-13",
+     "revenue": 2609613000.0,
+     "net_income": 164962000.0,
+     "ocf": 185482000.0,
+     "gross_profit": 562855000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2016-06-30",
+     "filed": "2017-09-13",
+     "revenue": 2885374000.0,
+     "net_income": 47429000.0,
+     "ocf": 206575000.0,
+     "gross_profit": 614131000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2017-06-30",
+     "filed": "2017-09-13",
+     "revenue": 2853111000.0,
+     "net_income": 67430000.0,
+     "ocf": 216624000.0,
+     "gross_profit": 541372000.0,
+     "capex": null
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 1734683000.0,
+      "accession": "0000910406-15-000028",
+      "form": "10-K",
+      "available_at": "2015-08-21T21:02:28Z",
+      "revision": 3,
+      "first_reported": 1734683000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 474860000.0,
+      "accession": "0000910406-15-000028",
+      "form": "10-K",
+      "available_at": "2015-08-21T21:02:28Z",
+      "revision": 3,
+      "first_reported": 474860000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 114656000.0,
+      "accession": "0000910406-15-000028",
+      "form": "10-K",
+      "available_at": "2015-08-21T21:02:28Z",
+      "revision": 3,
+      "first_reported": 114656000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 120962000.0,
+      "accession": "0000910406-15-000028",
+      "form": "10-K",
+      "available_at": "2015-08-21T21:02:28Z",
+      "revision": 3,
+      "first_reported": 120962000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2107822000.0,
+      "accession": "0000910406-17-000028",
+      "form": "10-K",
+      "available_at": "2017-06-22T11:42:11Z",
+      "revision": 3,
+      "first_reported": 2153611000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 528282000.0,
+      "accession": "0000910406-17-000028",
+      "form": "10-K",
+      "available_at": "2017-06-22T11:42:11Z",
+      "revision": 3,
+      "first_reported": 567193000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 129922000.0,
+      "accession": "0000910406-17-000028",
+      "form": "10-K",
+      "available_at": "2017-06-22T11:42:11Z",
+      "revision": 3,
+      "first_reported": 139851000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 184768000.0,
+      "accession": "0000910406-17-000028",
+      "form": "10-K",
+      "available_at": "2017-06-22T11:42:11Z",
+      "revision": 3,
+      "first_reported": 184768000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2609613000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 3,
+      "first_reported": 2688515000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 562855000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 3,
+      "first_reported": 618617000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 164962000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 3,
+      "first_reported": 167896000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 185482000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 3,
+      "first_reported": 185482000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2885374000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 2,
+      "first_reported": 2885374000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 614131000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 2,
+      "first_reported": 614131000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 47429000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 2,
+      "first_reported": 47429000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 206575000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 2,
+      "first_reported": 206575000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2853111000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 1,
+      "first_reported": 2853111000,
+      "class": "registrant",
+      "concept": "us-gaap:Revenues"
+     },
+     "gross_profit": {
+      "value": 541372000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 1,
+      "first_reported": 541372000,
+      "class": "registrant",
+      "concept": "us-gaap:GrossProfit"
+     },
+     "net_income": {
+      "value": 67430000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 1,
+      "first_reported": 67430000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLoss"
+     },
+     "ocf": {
+      "value": 216624000.0,
+      "accession": "0000910406-17-000071",
+      "form": "10-K",
+      "available_at": "2017-09-13T21:09:11Z",
+      "revision": 1,
+      "first_reported": 216624000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2017-09-29T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [
+     "10 merger-process filings before the cutoff (425, S-4, S-4/A)"
+    ],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 20
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2017-09-29T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "HAIN",
+   "side": "buy",
+   "qty": 81,
+   "price": 41.150002,
+   "stop": 34.98,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-10-02T13:30:00+00:00",
+   "data_as_of": "2017-09-29",
+   "notional": 3333.150162,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "REJECTED",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "REJECTED",
+  "why": "two or more independent lines are negative (fundamental, news)",
+  "stances": {
+   "fundamental": "NEGATIVE",
+   "technical": "NEUTRAL",
+   "news": "NEGATIVE",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "HAIN: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-09-29 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 81, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 499.77 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 499.77 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.67 USD at 10 bp a side vs planned risk 499.77"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "HAIN",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 216,624,000 vs net income 67,430,000 (ratio 3.21)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -5.0%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares +0.1% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "net debt / EBITDA 3.36",
+    "resolution": "above 4x blocks an approval"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "PASS",
+    "severity": null,
+    "detail": "current ratio 2.57",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2017-06-30 (91 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2017-03-31 (182 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies 5.2% a year of free-cash-flow growth for 5 years vs 9.8% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "HAIN traded on 2017-09-29 (True); SEC CIK 910406 'HAIN CELESTIAL GROUP INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2017-09-13 (-16 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "2017-07-13 3.01 delisting notice, 9.01 exhibits",
+    "resolution": "1.03 / 4.02 block an approval"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 24% a year: a 3-day 1-sigma move is 2.6% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2017-09-13",
+   "median_gap_days": 0,
+   "expected_around": "2017-09-13",
+   "days_after_decision": -16
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "HAIN traded on 2017-09-29 (True); SEC CIK 910406 'HAIN CELESTIAL GROUP INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 41.150002,
+   "shares_outstanding": 103719173.0,
+   "shares_as_of": "2017-09-06",
+   "market_cap": 4268044176.388346,
+   "enterprise_value": 4871200176.388346,
+   "net_cash": -603156000.0,
+   "pe_ttm": 63.29592431244767,
+   "ev_to_ebitda": 27.13730307399553,
+   "ev_to_sales_ttm": 1.7073293595616665,
+   "fcf_yield": 0.04753785534580782,
+   "earnings_yield": 0.015798805544946306,
+   "assumptions": {
+    "discount_rate": 0.0731,
+    "built_as": "10-year Treasury 2.31% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 202893666.66666666,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.09829026920414252,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 23.404339952346312,
+     "vs_price": -0.4312432851802459
+    },
+    "base": {
+     "growth_5y": 0.09829026920414252,
+     "terminal_growth": 0.025,
+     "value_per_share": 51.490073666717805,
+     "vs_price": 0.2512775495543793
+    },
+    "bull": {
+     "growth_5y": 0.1482902692041425,
+     "terminal_growth": 0.03,
+     "value_per_share": 71.81246189202186,
+     "vs_price": 0.7451387217920877
+    },
+    "implied_growth_5y": 0.052004147535552714,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "revenue growth +24.2%, +24.8%, +7.3%, -1.1% (fiscal years to 2017-06-30, filed 2017-09-13)",
+     "net margin 6.61%, 6.49%, 6.24%, 1.64%, 2.36%",
+     "operating cash flow / net income 1.05, 1.32, 1.10, 4.36, 3.21",
+     "free cash flow latest 0.22 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.24150118494272443,
+      0.24837540298596172,
+      0.07322220631091891,
+      -0.011181566063879433
+     ],
+     "net_margin": [
+      0.06609622622692446,
+      0.06493791125695401,
+      0.062449344712601565,
+      0.01643773042940014,
+      0.023633850908709828
+     ],
+     "cash_conversion": [
+      1.0549993022606754,
+      1.3211775389521705,
+      1.1047434125887454,
+      4.355457631406945,
+      3.212576004745662
+     ]
+    }
+   },
+   "technical": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "weekly trend bullish, daily trend neutral (mixed or inconclusive (weekly bullish, daily neutral))",
+     "weekly trend: bullish - SMA30 (weekly): close 41.15 vs 38.5713, slope 1.635%; higher highs and higher lows",
+     "daily trend: neutral - SMA50 (daily): close 41.15 vs 41.7932, slope 0.255%; lower highs, higher lows (contracting)",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 54.189 rising; MACD histogram (12, 26, 9) 0.106 rising; Rate of change 21 0.038 rising",
+     "volume: bullish - up-day share 0.596, 20/50-day volume falling, relative volume 1.26",
+     "location vs support / resistance: bullish - just above support zone 37.41-40.37",
+     "volatility: bearish - ATR 0.0288 of price, percentile 0.869 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "NEUTRAL",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEGATIVE",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 3: 2017-07-13 3.01 delisting notice, 9.01 exhibits; 2017-08-29 2.02 results, 9.01 exhibits; 2017-09-28 1.01 material agreement, 5.02 director or officer change, 8.01 other events, 9.01 exhibits",
+     "negative 8-K items: 2017-07-13 3.01 (delisting notice)",
+     "latest periodic reports: 10-Q accepted 2016-05-10 (period 2016-03-31), 10-K accepted 2017-06-22 (period 2016-06-30), 10-Q accepted 2017-06-22 (period 2016-09-30), 10-Q accepted 2017-06-22 (period 2016-12-31), 10-Q accepted 2017-06-22 (period 2017-03-31), 10-K accepted 2017-09-13 (period 2017-06-30)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-07-13T20:50:11.000Z",
+      "form": "8-K",
+      "items": [
+       "3.01 delisting notice",
+       "9.01 exhibits"
+      ],
+      "accession": "0000910406-17-000059"
+     },
+     {
+      "accepted": "2017-08-29T12:09:24.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "9.01 exhibits"
+      ],
+      "accession": "0000910406-17-000064"
+     },
+     {
+      "accepted": "2017-09-28T12:31:03.000Z",
+      "form": "8-K",
+      "items": [
+       "1.01 material agreement",
+       "5.02 director or officer change",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001193125-17-296744"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0000910406-16-000117",
+      "filingDate": "2016-05-10",
+      "reportDate": "2016-03-31",
+      "acceptanceDateTime": "2016-05-10T20:52:17.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-03312016x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000028",
+      "filingDate": "2017-06-22",
+      "reportDate": "2016-06-30",
+      "acceptanceDateTime": "2017-06-22T11:41:11.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "hain-06302016x10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000030",
+      "filingDate": "2017-06-22",
+      "reportDate": "2016-09-30",
+      "acceptanceDateTime": "2017-06-22T11:54:49.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-09302016x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000032",
+      "filingDate": "2017-06-22",
+      "reportDate": "2016-12-31",
+      "acceptanceDateTime": "2017-06-22T12:04:56.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-12312016x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000034",
+      "filingDate": "2017-06-22",
+      "reportDate": "2017-03-31",
+      "acceptanceDateTime": "2017-06-22T12:15:08.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "hain-03312017x10q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0000910406-17-000071",
+      "filingDate": "2017-09-13",
+      "reportDate": "2017-06-30",
+      "acceptanceDateTime": "2017-09-13T21:08:11.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "hain-06302017x10k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.74"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-09-28",
+   "years": [
+    {
+     "fiscal_year_end": "2013-06-30",
+     "filed": "2013-08-29",
+     "revenue": 1734683000.0,
+     "net_income": 114656000.0,
+     "ocf": 120962000.0,
+     "gross_profit": 474860000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2014-06-30",
+     "filed": "2014-08-27",
+     "revenue": 2153611000.0,
+     "net_income": 139851000.0,
+     "ocf": 184768000.0,
+     "gross_profit": 567193000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2015-06-30",
+     "filed": "2015-08-21",
+     "revenue": 2688515000.0,
+     "net_income": 167896000.0,
+     "ocf": 185482000.0,
+     "gross_profit": 618617000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2016-06-30",
+     "filed": "2017-06-22",
+     "revenue": 2885374000.0,
+     "net_income": 47429000.0,
+     "ocf": 206575000.0,
+     "gross_profit": 614131000.0,
+     "capex": null
+    },
+    {
+     "fiscal_year_end": "2017-06-30",
+     "filed": "2017-09-13",
+     "revenue": 2853111000.0,
+     "net_income": 67430000.0,
+     "ocf": 216624000.0,
+     "gross_profit": 541372000.0,
+     "capex": null
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "HAIN",
+   "side": "buy",
+   "qty": 81,
+   "price": 41.150002,
+   "stop": 34.98,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-10-02T13:30:00+00:00",
+   "data_as_of": "2017-09-29",
+   "notional": 3333.150162,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "4bc979c5ae95350d9adc7192ea304dc2598914ed8fcb345624d8ea03eabeb886",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

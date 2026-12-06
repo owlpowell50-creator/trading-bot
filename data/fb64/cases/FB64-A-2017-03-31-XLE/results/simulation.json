@@ -1,0 +1,35 @@
+{
+ "case": "FB64-A-2017-03-31-XLE",
+ "symbol": "MTDR",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2018-03-29",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2017-04-03",
+  "fill": 23.853829999999995,
+  "qty": 140,
+  "exit": "2017-06-28",
+  "exit_price": 20.19978,
+  "reason": "stop",
+  "dividends": 0.0,
+  "return": -0.15318504407887512,
+  "spy_same_dates": 0.03556118133439834,
+  "excess": -0.18874622541327346,
+  "pnl_usd": -511.566999999999
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": -0.10172340892293374,
+  "spy": 0.03072451788571051,
+  "difference": -0.13244792680864426,
+  "cio_rule_verdict": "fine",
+  "date": "2017-06-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

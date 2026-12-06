@@ -1,0 +1,34 @@
+{
+ "case": "FB64-A-2017-09-29-XLI",
+ "stratum": "XLI",
+ "stratum_rule": "FB64 sector stratum XLI (Industrials), SIC map tools/fb63/fetch.SECTOR_ETF",
+ "decision_day": "2017-09-29",
+ "candidates_in_stratum": 1000,
+ "walk": [
+  {
+   "symbol": "DCI",
+   "cik": 29644,
+   "rank": 936,
+   "order_key": "008ac0018f11e0a993005ee05994ec257a3b2ddc331fabf0929c2066177f40e1",
+   "sic": 3564,
+   "annual_revenue_values_before_cutoff": 9,
+   "entity_type": "OPERATING COMPANY",
+   "daily_bars_to_decision": 692,
+   "later_split_check": {
+    "factor": 1.0,
+    "raw_ratio": 1.0000000298931444,
+    "on": "2017-09-29",
+    "why": "matched a split ratio"
+   },
+   "close_on_decision_day": 45.94,
+   "result": "PICKED: first member in hash order passing every check"
+  }
+ ],
+ "picked": {
+  "symbol": "DCI",
+  "cik": 29644,
+  "rank": 936
+ },
+ "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+ "made": "2026-12-06T13:36:21+00:00"
+}

@@ -1,0 +1,1323 @@
+{
+ "case": "FB64-A-2017-03-31-XLY",
+ "kind": "investment_decision",
+ "immutable": true,
+ "decision_timestamp": "2017-03-31T20:30:00+00:00",
+ "computed_at": "2026-12-06T13:37:16+00:00",
+ "company": {
+  "symbol": "CAKE",
+  "cik": 887596,
+  "name": "CHEESECAKE FACTORY INC",
+  "sic": "5812"
+ },
+ "protocol_decision": "NO TRADE",
+ "protocol_version": "cio-631",
+ "decision": {
+  "version": "cio-631",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "SUPPORTIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE",
+   "technical: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "CAKE: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-03-31 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 52, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 494.00 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 494.00 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.59 USD at 10 bp a side vs planned risk 494.00"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "CAKE",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "price_moves": [],
+    "source": "FB63.1 data report: FB41 bar checks and gaps over 260 sessions; one-day moves of 25% or more classified by tools/fb631/pricecheck.py (fb631-pricecheck-1); only LIKELY DATA ERROR or UNRESOLVED is a fault"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 302,520,000 vs net income 139,494,000 (ratio 2.17)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -12.9%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares -2.4% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA -0.19",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.59",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2017-01-03 (87 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2016-09-27 (185 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies 4.4% a year of free-cash-flow growth for 5 years vs 6.6% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "CAKE traded on 2017-03-31 (True); SEC CIK 887596 'CHEESECAKE FACTORY INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "next report expected around 2017-04-26 (26 days after the decision)",
+    "resolution": "noted: a results gap can jump the stop"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 17% a year: a 3-day 1-sigma move is 1.8% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "version": "fb631-events-1",
+   "status": "ESTIMATED",
+   "confirmed_available": false,
+   "confirmed_note": "no free historical source records announced report dates: a historical decision sees estimates only",
+   "available": true,
+   "expected_around": "2017-04-26",
+   "days_after_decision": 26,
+   "method": "same quarter last year (+364 days)",
+   "last_results": {
+    "date": "2017-02-22",
+    "source": "8-K item 2.02"
+   },
+   "overdue_at_decision": false,
+   "deadline": {
+    "quarter_end": "2017-04-30",
+    "latest_10q": "2017-06-14",
+    "latest_10k": "2017-07-29",
+    "rule": "SEC deadlines; filer status unknown, so the later (non-accelerated) ones"
+   },
+   "source": "8-K item 2.02"
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "CAKE traded on 2017-03-31 (True); SEC CIK 887596 'CHEESECAKE FACTORY INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 63.360001,
+   "shares_outstanding": 47725557.0,
+   "shares_as_of": "2017-02-22",
+   "market_cap": 3023891339.245557,
+   "enterprise_value": 2970052339.245557,
+   "net_cash": 53839000.0,
+   "pe_ttm": 21.67757279342163,
+   "ev_to_ebitda": 10.27689103312269,
+   "ev_to_sales_ttm": 1.3051050411960161,
+   "fcf_yield": 0.043415140273995734,
+   "earnings_yield": 0.04613062585602131,
+   "assumptions": {
+    "discount_rate": 0.0742,
+    "built_as": "10-year Treasury 2.42% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 131282666.66666667,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.0661409390934331,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 41.46596456030026,
+     "vs_price": -0.34554981209201274
+    },
+    "base": {
+     "growth_5y": 0.0661409390934331,
+     "terminal_growth": 0.025,
+     "value_per_share": 69.76579880176061,
+     "vs_price": 0.10110160512403743
+    },
+    "bull": {
+     "growth_5y": 0.11614093909343311,
+     "terminal_growth": 0.03,
+     "value_per_share": 94.21139564863823,
+     "vs_price": 0.48692225634021424
+    },
+    "implied_growth_5y": 0.043644600164412295,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +3.8%, +5.3%, +6.3%, +8.3% (fiscal years to 2017-01-03, filed 2017-03-02)",
+     "net margin 5.44%, 6.09%, 5.12%, 5.55%, 6.13%",
+     "operating cash flow / net income 1.99, 1.79, 2.37, 2.02, 2.17",
+     "free cash flow latest 0.19 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.038083113646803834,
+      0.05256588441405596,
+      0.06272563724815639,
+      0.08336153943927682
+     ],
+     "net_margin": [
+      0.054406896120931976,
+      0.060895357072490164,
+      0.05123685637733833,
+      0.05547105625083012,
+      0.06129667151348651
+     ],
+     "cash_conversion": [
+      1.9850136655050141,
+      1.7907674280317605,
+      2.3662960622457443,
+      2.0203994061258292,
+      2.168695427760334
+     ]
+    }
+   },
+   "technical": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "weekly trend bullish, daily trend bullish (weekly bullish / daily bullish)",
+     "weekly trend: bullish - SMA30 (weekly): close 63.36 vs 57.8627, slope 2.528%; lower highs, higher lows (contracting)",
+     "daily trend: bullish - SMA50 (daily): close 63.36 vs 61.2064, slope 0.865%; higher highs and higher lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 62.916 rising; MACD histogram (12, 26, 9) 0.092 rising; Rate of change 21 0.029 rising",
+     "volume: bullish - up-day share 0.581, 20/50-day volume falling, relative volume 0.68",
+     "location vs support / resistance: bullish - closed above a resistance zone (breakout)",
+     "volatility: neutral - ATR 0.0156 of price, percentile 0.044 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "SUPPORTIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 5: 2017-01-23 8.01 other events, 9.01 exhibits; 2017-02-22 2.02 results, 5.02 director or officer change, 8.01 other events, 9.01 exhibits; 2017-02-27 8.01 other events, 9.01 exhibits; 2017-03-08 5.02 director or officer change; 2017-03-09 8.01 other events, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2015-11-05 (period 2015-09-29), 10-K accepted 2016-02-25 (period 2015-12-29), 10-Q accepted 2016-05-05 (period 2016-03-29), 10-Q accepted 2016-08-04 (period 2016-06-28), 10-Q accepted 2016-11-03 (period 2016-09-27), 10-K accepted 2017-03-02 (period 2017-01-03)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-01-23T21:17:18.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-003540"
+     },
+     {
+      "accepted": "2017-02-22T21:19:38.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "5.02 director or officer change",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-010852"
+     },
+     {
+      "accepted": "2017-02-27T13:30:45.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-011759"
+     },
+     {
+      "accepted": "2017-03-08T21:22:53.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change"
+      ],
+      "accession": "0001104659-17-015200"
+     },
+     {
+      "accepted": "2017-03-09T22:02:39.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-015541"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001104659-15-076297",
+      "filingDate": "2015-11-05",
+      "reportDate": "2015-09-29",
+      "acceptanceDateTime": "2015-11-05T22:01:02.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a15-17939_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-100056",
+      "filingDate": "2016-02-25",
+      "reportDate": "2015-12-29",
+      "acceptanceDateTime": "2016-02-25T22:03:16.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "a15-23259_110k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-118350",
+      "filingDate": "2016-05-05",
+      "reportDate": "2016-03-29",
+      "acceptanceDateTime": "2016-05-05T21:01:16.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a16-6573_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-137076",
+      "filingDate": "2016-08-04",
+      "reportDate": "2016-06-28",
+      "acceptanceDateTime": "2016-08-04T21:02:05.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a16-11503_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-154628",
+      "filingDate": "2016-11-03",
+      "reportDate": "2016-09-27",
+      "acceptanceDateTime": "2016-11-03T21:01:28.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a16-17121_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-17-013246",
+      "filingDate": "2017-03-02",
+      "reportDate": "2017-01-03",
+      "acceptanceDateTime": "2017-03-02T13:01:51.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "a17-1046_110k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)",
+    "evidence": [
+     "NO VALIDATED EDGE: 0 formation months with closed trades before 2017-03-31 (minimum 24)"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.81"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-03-31T20:30:00+00:00",
+   "years": [
+    {
+     "fiscal_year_end": "2013-01-01",
+     "filed": "2015-03-02",
+     "revenue": 1809017000.0,
+     "net_income": 98423000.0,
+     "ocf": 195371000.0,
+     "gross_profit": null,
+     "capex": 86442000.0
+    },
+    {
+     "fiscal_year_end": "2013-12-31",
+     "filed": "2016-02-25",
+     "revenue": 1877910000.0,
+     "net_income": 114356000.0,
+     "ocf": 204785000.0,
+     "gross_profit": null,
+     "capex": 106289000.0
+    },
+    {
+     "fiscal_year_end": "2014-12-30",
+     "filed": "2017-03-02",
+     "revenue": 1976624000.0,
+     "net_income": 101276000.0,
+     "ocf": 239649000.0,
+     "gross_profit": null,
+     "capex": 113982000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-29",
+     "filed": "2017-03-02",
+     "revenue": 2100609000.0,
+     "net_income": 116523000.0,
+     "ocf": 235423000.0,
+     "gross_profit": null,
+     "capex": 153941000.0
+    },
+    {
+     "fiscal_year_end": "2017-01-03",
+     "filed": "2017-03-02",
+     "revenue": 2275719000.0,
+     "net_income": 139494000.0,
+     "ocf": 302520000.0,
+     "gross_profit": null,
+     "capex": 115821000.0
+    }
+   ],
+   "provenance": [
+    {
+     "revenue": {
+      "value": 1809017000.0,
+      "accession": "0001104659-15-015350",
+      "form": "10-K",
+      "available_at": "2015-03-02T11:00:00Z",
+      "revision": 3,
+      "first_reported": 1809017000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 98423000.0,
+      "accession": "0001104659-15-015350",
+      "form": "10-K",
+      "available_at": "2015-03-02T11:00:00Z",
+      "revision": 3,
+      "first_reported": 98423000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic"
+     },
+     "ocf": {
+      "value": 195371000.0,
+      "accession": "0001104659-15-015350",
+      "form": "10-K",
+      "available_at": "2015-03-02T11:00:00Z",
+      "revision": 3,
+      "first_reported": 195371000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 86442000.0,
+      "accession": "0001104659-15-015350",
+      "form": "10-K",
+      "available_at": "2015-03-02T11:00:00Z",
+      "revision": 3,
+      "first_reported": 86442000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 1877910000.0,
+      "accession": "0001104659-16-100056",
+      "form": "10-K",
+      "available_at": "2016-02-25T22:04:16Z",
+      "revision": 3,
+      "first_reported": 1877910000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 114356000.0,
+      "accession": "0001104659-16-100056",
+      "form": "10-K",
+      "available_at": "2016-02-25T22:04:16Z",
+      "revision": 3,
+      "first_reported": 114356000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic"
+     },
+     "ocf": {
+      "value": 204785000.0,
+      "accession": "0001104659-16-100056",
+      "form": "10-K",
+      "available_at": "2016-02-25T22:04:16Z",
+      "revision": 3,
+      "first_reported": 204785000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 106289000.0,
+      "accession": "0001104659-16-100056",
+      "form": "10-K",
+      "available_at": "2016-02-25T22:04:16Z",
+      "revision": 3,
+      "first_reported": 106289000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 1976624000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 3,
+      "first_reported": 1976624000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 101276000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 3,
+      "first_reported": 101276000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic"
+     },
+     "ocf": {
+      "value": 239649000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 3,
+      "first_reported": 239649000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 113982000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 3,
+      "first_reported": 113982000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2100609000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 2,
+      "first_reported": 2100609000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 116523000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 2,
+      "first_reported": 116523000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic"
+     },
+     "ocf": {
+      "value": 235423000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 2,
+      "first_reported": 235423000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 153941000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 2,
+      "first_reported": 153941000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    },
+    {
+     "revenue": {
+      "value": 2275719000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 1,
+      "first_reported": 2275719000,
+      "class": "registrant",
+      "concept": "us-gaap:SalesRevenueNet"
+     },
+     "net_income": {
+      "value": 139494000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 1,
+      "first_reported": 139494000,
+      "class": "registrant",
+      "concept": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic"
+     },
+     "ocf": {
+      "value": 302520000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 1,
+      "first_reported": 302520000,
+      "class": "registrant",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+     },
+     "capex": {
+      "value": 115821000.0,
+      "accession": "0001104659-17-013246",
+      "form": "10-K",
+      "available_at": "2017-03-02T13:02:51Z",
+      "revision": 1,
+      "first_reported": 115821000,
+      "class": "registrant",
+      "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+     }
+    }
+   ],
+   "excluded_shell_values": [],
+   "unresolved_periods": [],
+   "continuity": {
+    "at": "2017-03-31T20:30:00+00:00",
+    "entity_type": "OPERATING COMPANY",
+    "combination_at": null,
+    "combination_accession": null,
+    "combination_basis": null,
+    "evidence": [],
+    "status": "RESOLVED: no shell history"
+   },
+   "leak_check": {
+    "ok": true,
+    "violations": [],
+    "checked": 20
+   },
+   "method": "fb631-pitfund-1",
+   "diagnostic_63_0_entity_breaks": {},
+   "source": "SEC companyfacts + submissions CIK 0: latest 10-K presentation public before 2017-03-31T20:30:00+00:00 (fb631-pitfund-1)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "CAKE",
+   "side": "buy",
+   "qty": 52,
+   "price": 63.360001,
+   "stop": 53.86,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-04-03T13:30:00+00:00",
+   "data_as_of": "2017-03-31",
+   "notional": 3294.7200519999997,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "comparison_cio_630": {
+  "version": "cio-630",
+  "final_engine_decision": "NO TRADE",
+  "spec_decision": "NO TRADE",
+  "cio_engine_decision": "NO TRADE",
+  "why": "no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge",
+  "stances": {
+   "fundamental": "SUPPORTIVE",
+   "technical": "SUPPORTIVE",
+   "news": "NEUTRAL",
+   "quant": "NEGATIVE",
+   "exposure": "NEUTRAL"
+  },
+  "contradictions": [],
+  "dissent": [
+   "fundamental: SUPPORTIVE",
+   "technical: SUPPORTIVE"
+  ],
+  "risk_review": {
+   "decision": "APPROVE (paper only)",
+   "failed": [],
+   "checks": [
+    {
+     "n": 1,
+     "check": "Instrument eligible",
+     "result": "PASS",
+     "detail": "CAKE: US-listed stock or ETF"
+    },
+    {
+     "n": 2,
+     "check": "Market data valid",
+     "result": "PASS",
+     "detail": "price as of 2017-03-31 (3 days before the order, limit 4)"
+    },
+    {
+     "n": 3,
+     "check": "Approved strategy active",
+     "result": "PASS",
+     "detail": "research-account: mode paper, active ['cio-research-candidate']; order from cio-research-candidate"
+    },
+    {
+     "n": 4,
+     "check": "Order permitted",
+     "result": "PASS",
+     "detail": "side buy, qty 52, paper only"
+    },
+    {
+     "n": 5,
+     "check": "Position size within limits",
+     "result": "PASS",
+     "detail": "risk 494.00 USD vs limit 500.00 (min of $500 and 1% of equity)"
+    },
+    {
+     "n": 6,
+     "check": "Portfolio exposure acceptable",
+     "result": "PASS",
+     "detail": "combined risk with correlated same-direction positions 494.00 USD vs 750 (1.5R)"
+    },
+    {
+     "n": 7,
+     "check": "Estimated execution cost reasonable",
+     "result": "PASS",
+     "detail": "round-trip cost about 6.59 USD at 10 bp a side vs planned risk 494.00"
+    },
+    {
+     "n": 8,
+     "check": "Market open",
+     "result": "PASS",
+     "detail": "09:30 New York, session open (no NYSE holiday calendar for 2017: weekday hours only)"
+    },
+    {
+     "n": 9,
+     "check": "No unresolved data issues",
+     "result": "PASS",
+     "detail": "none on this symbol"
+    },
+    {
+     "n": 10,
+     "check": "No risk rule violated (kill switches clear)",
+     "result": "PASS",
+     "detail": "all clear"
+    }
+   ],
+   "data_report": {
+    "series": [
+     {
+      "symbol": "CAKE",
+      "status": "PASS",
+      "issues": []
+     }
+    ],
+    "source": "FB63 snapshot (bar validation of FB41 indicators.check_bars, gaps, 25% one-day jumps over the last 260 sessions)"
+   }
+  },
+  "challenges": [
+   {
+    "check": "Earnings quality: operating cash flow vs net income",
+    "result": "PASS",
+    "severity": null,
+    "detail": "operating cash flow 302,520,000 vs net income 139,494,000 (ratio 2.17)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Earnings quality: accruals",
+    "result": "PASS",
+    "severity": null,
+    "detail": "(net income - operating cash flow) / average assets -12.9%",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Dilution",
+    "result": "PASS",
+    "severity": null,
+    "detail": "diluted shares -2.4% in the last fiscal year",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Leverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "net debt / EBITDA -0.19",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Interest coverage",
+    "result": "PASS",
+    "severity": null,
+    "detail": "no interest expense reported",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Liquidity",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "current ratio 0.59",
+    "resolution": "noted"
+   },
+   {
+    "check": "Statement staleness",
+    "result": "PASS",
+    "severity": null,
+    "detail": "latest annual report covers the year to 2017-01-03 (87 days before the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quarterly freshness",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "latest quarter ends 2016-09-27 (185 days before)",
+    "resolution": "noted"
+   },
+   {
+    "check": "Valuation: growth the price implies",
+    "result": "PASS",
+    "severity": null,
+    "detail": "the price implies 4.4% a year of free-cash-flow growth for 5 years vs 6.6% base (3-year revenue growth)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Identity of the security",
+    "result": "PASS",
+    "severity": null,
+    "detail": "CAKE traded on 2017-03-31 (True); SEC CIK 887596 'CHEESECAKE FACTORY INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Quantitative support for the approach",
+    "result": "FLAG",
+    "severity": "MEDIUM",
+    "detail": "NO VALIDATED EDGE under the pre-registered bar",
+    "resolution": "without a validated edge the CIO rules already answer NO TRADE"
+   },
+   {
+    "check": "Event risk: next quarterly report within the first 30 days",
+    "result": "PASS",
+    "severity": null,
+    "detail": "next report expected around 2017-06-01 (62 days after the decision)",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Negative 8-K items (1.03, 2.04, 2.06, 3.01, 4.02)",
+    "result": "PASS",
+    "severity": null,
+    "detail": "none in 90 days",
+    "resolution": "nothing to resolve"
+   },
+   {
+    "check": "Volatility vs the stop",
+    "result": "PASS",
+    "severity": null,
+    "detail": "60-day volatility 17% a year: a 3-day 1-sigma move is 1.8% vs the 15% stop",
+    "resolution": "nothing to resolve"
+   }
+  ],
+  "challenge_veto": null,
+  "next_report": {
+   "available": true,
+   "last_report": "2017-03-02",
+   "median_gap_days": 91,
+   "expected_around": "2017-06-01",
+   "days_after_decision": 62
+  },
+  "identity_check": {
+   "ok": true,
+   "detail": "CAKE traded on 2017-03-31 (True); SEC CIK 887596 'CHEESECAKE FACTORY INC'; 0 of 0 tagged stories name the company or ticker in the headline",
+   "named": 0,
+   "tagged": 0
+  },
+  "valuation": {
+   "available": true,
+   "price": 63.360001,
+   "shares_outstanding": 47725557.0,
+   "shares_as_of": "2017-02-22",
+   "market_cap": 3023891339.245557,
+   "enterprise_value": 2970052339.245557,
+   "net_cash": 53839000.0,
+   "pe_ttm": 21.67757279342163,
+   "ev_to_ebitda": 10.27689103312269,
+   "ev_to_sales_ttm": 1.3051050411960161,
+   "fcf_yield": 0.043415140273995734,
+   "earnings_yield": 0.04613062585602131,
+   "assumptions": {
+    "discount_rate": 0.0742,
+    "built_as": "10-year Treasury 2.42% (FRED DGS10, last observation before the decision) + 5.0% equity risk premium (assumption)",
+    "base_fcf": 131282666.66666667,
+    "base_fcf_is": "average free cash flow of the last 3 fiscal years (filed)",
+    "revenue_cagr_3y": 0.0661409390934331,
+    "years_explicit": 5
+   },
+   "dcf": {
+    "bear": {
+     "growth_5y": -0.02,
+     "terminal_growth": 0.015,
+     "value_per_share": 41.46596456030026,
+     "vs_price": -0.34554981209201274
+    },
+    "base": {
+     "growth_5y": 0.0661409390934331,
+     "terminal_growth": 0.025,
+     "value_per_share": 69.76579880176061,
+     "vs_price": 0.10110160512403743
+    },
+    "bull": {
+     "growth_5y": 0.11614093909343311,
+     "terminal_growth": 0.03,
+     "value_per_share": 94.21139564863823,
+     "vs_price": 0.48692225634021424
+    },
+    "implied_growth_5y": 0.043644600164412295,
+    "note": "ESTIMATES. The scenarios change only the 5-year free-cash-flow growth and the terminal growth; base growth = the 3-year revenue growth capped between -5% and 15%; bear = 2 points below the lower of that and 0%; bull = 5 points above base, capped at 20%. No analyst forecast is used."
+   }
+  },
+  "views": {
+   "fundamental": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "revenue growth +3.8%, +5.3%, +6.3%, +8.3% (fiscal years to 2017-01-03, filed 2017-03-02)",
+     "net margin 5.44%, 6.09%, 5.12%, 5.55%, 6.13%",
+     "operating cash flow / net income 1.99, 1.79, 2.37, 2.02, 2.17",
+     "free cash flow latest 0.19 bn USD"
+    ],
+    "metrics": {
+     "rev_growth": [
+      0.038083113646803834,
+      0.05256588441405596,
+      0.06272563724815639,
+      0.08336153943927682
+     ],
+     "net_margin": [
+      0.054406896120931976,
+      0.060895357072490164,
+      0.05123685637733833,
+      0.05547105625083012,
+      0.06129667151348651
+     ],
+     "cash_conversion": [
+      1.9850136655050141,
+      1.7907674280317605,
+      2.3662960622457443,
+      2.0203994061258292,
+      2.168695427760334
+     ]
+    }
+   },
+   "technical": {
+    "stance": "SUPPORTIVE",
+    "evidence": [
+     "weekly trend bullish, daily trend bullish (weekly bullish / daily bullish)",
+     "weekly trend: bullish - SMA30 (weekly): close 63.36 vs 57.8627, slope 2.528%; lower highs, higher lows (contracting)",
+     "daily trend: bullish - SMA50 (daily): close 63.36 vs 61.2064, slope 0.865%; higher highs and higher lows",
+     "momentum (RSI + MACD + ROC, one vote): bullish - RSI 14 62.916 rising; MACD histogram (12, 26, 9) 0.092 rising; Rate of change 21 0.029 rising",
+     "volume: bullish - up-day share 0.581, 20/50-day volume falling, relative volume 0.68",
+     "location vs support / resistance: bullish - closed above a resistance zone (breakout)",
+     "volatility: neutral - ATR 0.0156 of price, percentile 0.044 of the last year (high volatility counts against new longs)",
+     "market regime (S&P 500, method R1): neutral - regime not classified"
+    ],
+    "fb45_summary": {
+     "stance": "SUPPORTIVE",
+     "rule_version": "ta-signal@1",
+     "assessment": "NO TRADE / INSUFFICIENT EVIDENCE"
+    }
+   },
+   "news": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "0 stories in the 180 days before the cutoff (0 in the last 30); headlines carry no direction here (no 2025 news classifier exists)",
+     "8-K filings in the last 90 days: 5: 2017-01-23 8.01 other events, 9.01 exhibits; 2017-02-22 2.02 results, 5.02 director or officer change, 8.01 other events, 9.01 exhibits; 2017-02-27 8.01 other events, 9.01 exhibits; 2017-03-08 5.02 director or officer change; 2017-03-09 8.01 other events, 9.01 exhibits",
+     "no negative 8-K item (1.03, 2.04, 2.06, 3.01, 4.02) in 90 days",
+     "latest periodic reports: 10-Q accepted 2015-11-05 (period 2015-09-29), 10-K accepted 2016-02-25 (period 2015-12-29), 10-Q accepted 2016-05-05 (period 2016-03-29), 10-Q accepted 2016-08-04 (period 2016-06-28), 10-Q accepted 2016-11-03 (period 2016-09-27), 10-K accepted 2017-03-02 (period 2017-01-03)"
+    ],
+    "eight_k": [
+     {
+      "accepted": "2017-01-23T21:17:18.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-003540"
+     },
+     {
+      "accepted": "2017-02-22T21:19:38.000Z",
+      "form": "8-K",
+      "items": [
+       "2.02 results",
+       "5.02 director or officer change",
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-010852"
+     },
+     {
+      "accepted": "2017-02-27T13:30:45.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-011759"
+     },
+     {
+      "accepted": "2017-03-08T21:22:53.000Z",
+      "form": "8-K",
+      "items": [
+       "5.02 director or officer change"
+      ],
+      "accession": "0001104659-17-015200"
+     },
+     {
+      "accepted": "2017-03-09T22:02:39.000Z",
+      "form": "8-K",
+      "items": [
+       "8.01 other events",
+       "9.01 exhibits"
+      ],
+      "accession": "0001104659-17-015541"
+     }
+    ],
+    "periodic": [
+     {
+      "accessionNumber": "0001104659-15-076297",
+      "filingDate": "2015-11-05",
+      "reportDate": "2015-09-29",
+      "acceptanceDateTime": "2015-11-05T22:01:02.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a15-17939_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-100056",
+      "filingDate": "2016-02-25",
+      "reportDate": "2015-12-29",
+      "acceptanceDateTime": "2016-02-25T22:03:16.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "a15-23259_110k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-118350",
+      "filingDate": "2016-05-05",
+      "reportDate": "2016-03-29",
+      "acceptanceDateTime": "2016-05-05T21:01:16.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a16-6573_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-137076",
+      "filingDate": "2016-08-04",
+      "reportDate": "2016-06-28",
+      "acceptanceDateTime": "2016-08-04T21:02:05.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a16-11503_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-16-154628",
+      "filingDate": "2016-11-03",
+      "reportDate": "2016-09-27",
+      "acceptanceDateTime": "2016-11-03T21:01:28.000Z",
+      "form": "10-Q",
+      "items": "",
+      "primaryDocument": "a16-17121_110q.htm",
+      "primaryDocDescription": "10-Q",
+      "isXBRL": 1
+     },
+     {
+      "accessionNumber": "0001104659-17-013246",
+      "filingDate": "2017-03-02",
+      "reportDate": "2017-01-03",
+      "acceptanceDateTime": "2017-03-02T13:01:51.000Z",
+      "form": "10-K",
+      "items": "",
+      "primaryDocument": "a17-1046_110k.htm",
+      "primaryDocDescription": "10-K",
+      "isXBRL": 1
+     }
+    ],
+    "headlines_last_30d": [],
+    "stories": 0,
+    "updated_after_cutoff": 0
+   },
+   "quant": {
+    "stance": "NEGATIVE",
+    "validated_edge": false,
+    "verdict": "NO VALIDATED EDGE under the pre-registered bar",
+    "evidence": [
+     "NO VALIDATED EDGE under the pre-registered bar"
+    ]
+   },
+   "exposure": {
+    "stance": "NEUTRAL",
+    "evidence": [
+     "one-year daily beta to SPY 0.81"
+    ]
+   }
+  },
+  "fundamental_table": {
+   "available": true,
+   "as_of": "2017-03-30",
+   "years": [
+    {
+     "fiscal_year_end": "2013-01-01",
+     "filed": "2013-02-28",
+     "revenue": 1809017000.0,
+     "net_income": 98423000.0,
+     "ocf": 195371000.0,
+     "gross_profit": null,
+     "capex": 86442000.0
+    },
+    {
+     "fiscal_year_end": "2013-12-31",
+     "filed": "2014-02-27",
+     "revenue": 1877910000.0,
+     "net_income": 114356000.0,
+     "ocf": 204785000.0,
+     "gross_profit": null,
+     "capex": 106289000.0
+    },
+    {
+     "fiscal_year_end": "2014-12-30",
+     "filed": "2015-03-02",
+     "revenue": 1976624000.0,
+     "net_income": 101276000.0,
+     "ocf": 239649000.0,
+     "gross_profit": null,
+     "capex": 113982000.0
+    },
+    {
+     "fiscal_year_end": "2015-12-29",
+     "filed": "2016-02-25",
+     "revenue": 2100609000.0,
+     "net_income": 116523000.0,
+     "ocf": 235423000.0,
+     "gross_profit": null,
+     "capex": 153941000.0
+    },
+    {
+     "fiscal_year_end": "2017-01-03",
+     "filed": "2017-03-02",
+     "revenue": 2275719000.0,
+     "net_income": 139494000.0,
+     "ocf": 302520000.0,
+     "gross_profit": null,
+     "capex": 115821000.0
+    }
+   ],
+   "source": "SEC companyfacts CIK 0, first-filed 10-K values (tools/factor_data.extract)"
+  },
+  "order": {
+   "bot": "research-account",
+   "symbol": "CAKE",
+   "side": "buy",
+   "qty": 52,
+   "price": 63.360001,
+   "stop": 53.86,
+   "strategy": "cio-research-candidate",
+   "equity": 100000.0,
+   "mode": "paper",
+   "time": "2017-04-03T13:30:00+00:00",
+   "data_as_of": "2017-03-31",
+   "notional": 3294.7200519999997,
+   "sizing_rule": "min($10,000, $500 / 15%) = $3,333.33, whole shares"
+  }
+ },
+ "integrity": {
+  "snapshot_manifest_sha256": "21c9d6e8e5093e43b4c25cb3e539732c4c585b05f6b833dbc9b10f78c7c5dfa2",
+  "protocol_config_sha256": "c3adba8b7d35a75545baf3a59774248b42520c70c6a10b37422e1969855c65e1",
+  "decision_code_sha256": {
+   "tools/fb631/strategy.py": "f79e23bd9567a8e6dffaabaaa1cc647802293e24697b9bda15081d33a337dd20",
+   "tools/fb631/pitfund.py": "bfd7911170392895c82c887dd9f2e512ab1befafbf70b2d2a04e2225f198a205",
+   "tools/fb631/continuity.py": "7feb69f27520528eede0a499a114ab4cfb243e1272ce91c61e45056f91d948f2",
+   "tools/fb631/pricecheck.py": "dd6bf67dc4f923f6319b5d08ebe2ca8c2607cfe5582954679a99fd27d3e8643b",
+   "tools/fb631/events.py": "d594dcace6797e243d94f03e94f703cf98579c7e32dd252b65115d6716abedb9",
+   "tools/fb631/frozen/cio_630.py": "3a1bd53b5e7da4381704753dc1a33049a710ea9778f542cbbc2ea973bc8292d9",
+   "tools/fb631/cohort.py": "21345544cee85987cf7a7a9fde60213fb9d28fd82bf4b2d9753318e7ab36b858",
+   "tools/fb46/cio.py": "5bf4e80c879b79b07b7f317abb80ce678c3667d20ffee32a88d0a6200e6bfeca",
+   "tools/fb46/cro.py": "a2afcd5f6ee8e2906a0d7d30aa7a3abc4c9da3ed4da9c1cfa30338403232736c",
+   "tools/fb46/common.py": "9ba269a2fa9fdf3f4306f55cf6cc357cc3a85016bfcec2601e9d1fde8f05712b",
+   "tools/fb46/dataq.py": "e1b58506ef8d796febc531af982c97e9f942435c3c4c2a00e7192c8e2379503f",
+   "bot/technical/agent.py": "808f1402cef90b8a6e9c86a385e8715a0c7e8df9fb55dd83115ffb020d1b90e4",
+   "bot/technical/signal.py": "89ff45baea0e76c1f53ffcd0e0e441b5540977505fe84e8b8d694729faf78920",
+   "bot/technical/analysis.py": "5c59f05fd54d6a5ac6b90dcd70c2b4c2004136cc38b3406a6aadeee1cbc8711c",
+   "bot/technical/weekly.py": "e1d39a4a1f6a726a978e4686dfd45a67cba14dfd4957d54799d43a86062da289",
+   "bot/opportunity/indicators.py": "0649001040d926bd7550f2d4e809fb038dcfa6d353c594d7bc8a16a3bf0f7803",
+   "bot/opportunity/agent.py": "c48625293ffbb0d84b6a6cc6a08d3b88429446f6a53030eb35399d14071217df",
+   "bot/reality/pit.py": "8894f5826257664d61a4aefacfdbe6a9990d731c1cb711f2a7dbb3cb369b0931",
+   "tools/factor_data.py": "a08061fed8b70f850a4b0e3184caef2d2e1bffa775f1d7de4cfc21e4df83b158",
+   "tools/fb63/research.py": "6464da239d48ed5e8bf8780b6ae1ac6582704e119c6a00696dccfa3827400a81",
+   "tools/fb63/decide.py": "dbf58daeb7df2d45a5b14393ed68aa88504a73072b445b5177da3a846a13b0f3",
+   "tools/fb63/quant.py": "805cbd47cbdaca665c838dd713bb5701ce5d85dff0af6ec54100152c2ff0c90e",
+   "tools/fb63/common.py": "17004aae53a4e127f8de0ee62fd5eaaf203f16e5144e008dfeeacf68d9b7efdd"
+  },
+  "guard": {
+   "on": true,
+   "blocked_attempts": [
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md",
+    "/home/runner/work/trading-bot/trading-bot/02 - Risk Limits.md"
+   ]
+  }
+ }
+}

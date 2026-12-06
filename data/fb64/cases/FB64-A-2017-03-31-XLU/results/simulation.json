@@ -1,0 +1,35 @@
+{
+ "case": "FB64-A-2017-03-31-XLU",
+ "symbol": "AEP",
+ "decision": "NO TRADE",
+ "comparison_630": "NO TRADE",
+ "horizon_end": "2018-03-29",
+ "split_factor_after_decision": 1.0,
+ "counterfactual_candidate_order": {
+  "entry": "2017-04-03",
+  "fill": 67.08701699699999,
+  "qty": 49,
+  "exit": "2018-03-29",
+  "exit_price": 68.521406004,
+  "reason": "horizon",
+  "dividends": 118.58,
+  "return": 0.057453575662372414,
+  "spy_same_dates": 0.13437385599758733,
+  "excess": -0.07692028033521492,
+  "pnl_usd": 188.86506134300015
+ },
+ "account": {
+  "start": 100000.0,
+  "end": 100000.0,
+  "note": "cash earns 0; only an approved buy changes the account"
+ },
+ "checkpoint_63_sessions": {
+  "stock": 0.04364671727901315,
+  "spy": 0.03072451788571051,
+  "difference": 0.012922199393302636,
+  "cio_rule_verdict": "fine",
+  "date": "2017-06-30"
+ },
+ "corporate_events_after": [],
+ "outcome_class": "positive"
+}

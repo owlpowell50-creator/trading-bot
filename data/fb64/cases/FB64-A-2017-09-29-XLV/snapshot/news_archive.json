@@ -1,0 +1,114 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2017-07-01T20:30:00+00:00",
+  "2017-09-29T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-045689",
+   "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917045689/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-07-19T12:16:28.000Z",
+   "event_at": "2017-07-19",
+   "retrieved_at": "2026-12-06T13:35:46+00:00",
+   "entities": {
+    "cik": 1104506,
+    "ticker": "INSM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Welcome &   Opening Remarks Will Lewis, President and Chief Executive Officer NTM and the   Unmet Medical Need Dr. Kevin L. Winthrop, M.D., M.P.H. Professor, School of   Public Health, Associate Profe",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917045689/a17-18012_1ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-049124",
+   "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917049124/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2017-08-03T12:06:03.000Z",
+   "event_at": "2017-08-03",
+   "retrieved_at": "2026-12-06T13:35:46+00:00",
+   "entities": {
+    "cik": 1104506,
+    "ticker": "INSM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Insmed Reports Second Quarter 2017 Financial Results and Provides Business Update",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917049124/a17-18741_1ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-055280",
+   "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917055280/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-09-05T11:02:28.000Z",
+   "event_at": "2017-09-05",
+   "retrieved_at": "2026-12-06T13:35:46+00:00",
+   "entities": {
+    "cik": 1104506,
+    "ticker": "INSM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Insmed Announces Positive Top-Line Results from Phase 3 CONVERT Study of ALIS (Amikacin Liposome Inhalation Suspension) in Adult Patients with Treatment-Refractory Nontuberculous Mycobacterial (NTM) L",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917055280/a17-21316_1ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-056416",
+   "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917056416/",
+   "title": "8-K: 8.01 other events, 9.01 exhibits",
+   "published_at": "2017-09-11T12:00:46.000Z",
+   "event_at": "2017-09-05",
+   "retrieved_at": "2026-12-06T13:35:46+00:00",
+   "entities": {
+    "cik": 1104506,
+    "ticker": "INSM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Insmed Announces Proposed Public Offering of Common Stock",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917056416/a17-21316_2ex99d1.htm"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001104659-17-056565",
+   "url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917056565/",
+   "title": "8-K: 7.01 Regulation FD, 9.01 exhibits",
+   "published_at": "2017-09-11T20:10:41.000Z",
+   "event_at": "2017-09-11",
+   "retrieved_at": "2026-12-06T13:35:46+00:00",
+   "entities": {
+    "cik": 1104506,
+    "ticker": "INSM"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Insmed Announces Closing of Public Offering",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/1104506/000110465917056565/a17-21316_3ex99d1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 5 filings (complete for company disclosures; 5 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}

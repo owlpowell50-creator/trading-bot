@@ -1,0 +1,76 @@
+{
+ "version": "fb631-news-1",
+ "window": [
+  "2017-07-01T20:30:00+00:00",
+  "2017-09-29T20:30:00+00:00"
+ ],
+ "sec_8k": [
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000029644-17-000012",
+   "url": "https://www.sec.gov/Archives/edgar/data/29644/000002964417000012/",
+   "title": "8-K: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2017-07-24T20:52:52.000Z",
+   "event_at": "2017-07-21",
+   "retrieved_at": "2026-12-06T13:36:21+00:00",
+   "entities": {
+    "cik": 29644,
+    "ticker": "DCI"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0000029644-17-000014",
+   "url": "https://www.sec.gov/Archives/edgar/data/29644/000002964417000014/",
+   "title": "8-K/A: 1.01 material agreement, 2.03 new debt, 9.01 exhibits",
+   "published_at": "2017-07-24T23:16:22.000Z",
+   "event_at": "2017-07-21",
+   "retrieved_at": "2026-12-06T13:36:21+00:00",
+   "entities": {
+    "cik": 29644,
+    "ticker": "DCI"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time"
+  },
+  {
+   "source": "SEC EDGAR",
+   "source_id": "0001157523-17-002462",
+   "url": "https://www.sec.gov/Archives/edgar/data/29644/000115752317002462/",
+   "title": "8-K: 2.02 results, 9.01 exhibits",
+   "published_at": "2017-09-07T11:00:24.000Z",
+   "event_at": "2017-09-07",
+   "retrieved_at": "2026-12-06T13:36:21+00:00",
+   "entities": {
+    "cik": 29644,
+    "ticker": "DCI"
+   },
+   "relevance": "company disclosure (the company's own filing)",
+   "provenance": "EDGAR submissions API, acceptance time",
+   "press_release_headline": "Reports Fourth Quarter and Full-Year 2017 Earnings",
+   "press_release_url": "https://www.sec.gov/Archives/edgar/data/29644/000115752317002462/a51679472ex99_1.htm"
+  }
+ ],
+ "alpaca": {
+  "items": [],
+  "count": 0,
+  "window_days": 180
+ },
+ "fomc": {
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "meetings_before_decision": [],
+  "available": true
+ },
+ "coverage": {
+  "label": "INCOMPLETE",
+  "why": "company disclosures are complete; third-party news stories are missing: the licensed newswire archive has nothing before May 2026 and no independent news index is connected",
+  "sources": [
+   "SEC 8-K: 3 filings (complete for company disclosures; 1 press-release headlines read)",
+   "Alpaca/Benzinga: 0 stories",
+   "FOMC calendar: unavailable",
+   "independent news index (GDELT or similar): not connected (needs the owner's CONNECT_EXTERNAL_SERVICE grant)"
+  ]
+ }
+}
