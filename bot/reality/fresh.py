@@ -385,15 +385,25 @@ def consensus_diagnose(symbols=("NVDA", "COST", "V"), per_window: int = 6) -> di
 
 
 def treasury_raw() -> dict:
-    """Print one raw record of each TreasuryDirect read (public domain) to see the service's real field names."""
+    """Print the real field names of TreasuryDirect's records and one record's dates, times and results (public
+    domain), to map the service's names onto the parser."""
     from . import treasury as T
     out = {}
-    for path, q in (("announced", {"format": "json"}), ("auctioned", {"format": "json", "type": "Note", "days": 40}),
-                    ("auctioned", {"format": "json", "type": "Bill", "days": 10})):
+    for path, q in (("announced", {"format": "json"}), ("auctioned", {"format": "json", "type": "Note", "days": 40})):
         try:
             rows = T._get(path, q)
-            out[f"{path} {q.get('type', '')}"] = {"rows": len(rows), "keys": sorted({k for r in rows for k in r}), "first": rows[0] if rows else None}
         except Exception as e:                            # noqa: BLE001
-            out[f"{path} {q.get('type', '')}"] = {"error": str(e)[:200]}
-        print(f"== {path} {q}:", json.dumps(out[f"{path} {q.get('type', '')}"], default=str)[:5000], flush=True)
+            print(f"== {path}: error {e}")
+            continue
+        keys = sorted({k for r in rows for k in r})
+        for i in range(0, len(keys), 40):
+            print(f"== {path} keys {i}:", ",".join(keys[i:i + 40]), flush=True)
+        if rows:
+            r = rows[0]
+            pick = {k: v for k, v in r.items() if re.search(r"auction|date|time|high|bid|dealer|total|term|type|cusip|offering|reopen|soma|award",
+                                                              k, re.I) and v not in (None, "")}
+            items = sorted(pick.items())
+            for i in range(0, len(items), 25):
+                print(f"== {path} first {i}:", json.dumps(dict(items[i:i + 25])), flush=True)
+        out[path] = {"rows": len(rows), "keys": len(keys)}
     return out

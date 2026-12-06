@@ -195,15 +195,22 @@ def bracket_row(api, parent: dict, legs: list[dict], exit_order: dict | None, ha
     actual_kind = ("stop" if filled_leg is stop else "target") if filled_leg else ("close order" if exit_order else "open")
     actual_exit = filled_leg or exit_order
     t_end = ts_ns(actual_exit["filled_at"]) + timedelta(minutes=5) if actual_exit and actual_exit.get("filled_at") else t_in + timedelta(hours=7)
+    # a leg can fill only while it exists: up to its fill, cancellation, expiry or replacement (the bot's own close
+    # cancels the legs first; on the days a position was carried overnight the legs were already gone)
+    if filled_leg:                                     # the OCO partner is cancelled at the fill: the fill's window stands
+        live_until = t_end
+    else:
+        ends = [ts_ns(l[k]) for l in legs for k in ("canceled_at", "expired_at", "replaced_at") if l.get(k)]
+        live_until = min([t_end] + ends) if ends else t_end
     sp = float(stop["stop_price"]) if stop and stop.get("stop_price") else None
     tg = float(tp["limit_price"]) if tp and tp.get("limit_price") else None
     qty = float(parent["filled_qty"])
     bars = regular(minute_bars(api, sym, t_in - timedelta(minutes=1), t_end))
     hashes[f"{parent['id']} 1Min exit"] = _sha(bars)
-    after = [b for b in bars if ts_ns(b["t"]) + timedelta(minutes=1) > t_in]
+    after = [b for b in bars if ts_ns(b["t"]) + timedelta(minutes=1) > t_in and ts_ns(b["t"]) <= live_until]
     # level 3: bars in order, stop assumed first when one bar reaches both
     l3 = None
-    for b in [b for b in bars if ts_ns(b["t"]) >= t_in]:     # level 3 starts with the first whole bar after the fill
+    for b in [b for b in bars if t_in <= ts_ns(b["t"]) and ts_ns(b["t"]) + timedelta(minutes=1) <= live_until + timedelta(minutes=1)]:
         if sp is None:
             break
         r = bracket_exit(pos, sp, tg if tg is not None else (1e12 if pos == "long" else -1e12), b)
@@ -230,7 +237,7 @@ def bracket_row(api, parent: dict, legs: list[dict], exit_order: dict | None, ha
     l4 = None
     if sp is not None and cand:
         sim = QuoteSimulator(qs, tr)
-        r = sim.bracket(pos, qty, sp, tg, t_in, cand[-1] + timedelta(minutes=1))
+        r = sim.bracket(pos, qty, sp, tg, t_in, min(cand[-1] + timedelta(minutes=1), live_until))
         if r.get("exit"):
             l4 = {"exit": r["exit"], "price": r["fill"].get("price"), "at": r["fill"].get("at"), "trigger_at": r.get("trigger_at"),
                   "other_leg_at": r.get("other_leg_at")}
@@ -238,7 +245,7 @@ def bracket_row(api, parent: dict, legs: list[dict], exit_order: dict | None, ha
            "stop": sp, "target": tg, "actual_exit": actual_kind,
            "actual_price": float(actual_exit["filled_avg_price"]) if actual_exit and actual_exit.get("filled_avg_price") else None,
            "actual_at": actual_exit.get("filled_at") if actual_exit else None, "level4": l4, "level3": l3,
-           "candidate_minutes": [_iso(c) for c in cand]}
+           "candidate_minutes": [_iso(c) for c in cand], "legs_live_until": _iso(live_until)}
     if actual_kind in ("stop", "target"):
         row["level4_same_leg"] = bool(l4 and l4["exit"] == actual_kind)
         row["level3_same_leg"] = bool(l3 and l3["exit"] == actual_kind)
