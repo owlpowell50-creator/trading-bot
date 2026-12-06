@@ -1,0 +1,400 @@
+{
+ "version": "fb66-contracts-1",
+ "checked_at": "2026-12-06T12:44:49+00:00",
+ "contracts": {
+  "CI-1": {
+   "name": "company identity",
+   "producers": "BOT 1 (security master), BOT 3 (case identity), FB43/FB45 (entities)",
+   "consumers": "all",
+   "sources": [
+    {
+     "source": "BOT 3 data/fb631/cases/*/snapshot/identity.json (32 cases)",
+     "checked": 32,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "FB43 state/news/events.json entities",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "FB45 state/learn/technical_signals.jsonl identities",
+     "checked": 89,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "cross-producer agreement: one CIK per ticker per day, across BOT 1, BOT 2 and BOT 3, and with the SEC ticker file",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0,
+     "note": "476 identities; 13 ticker-days seen by two producers; 444 compared with tools/ciks.tsv (file of 2026-11-30, +-31 days)"
+    }
+   ]
+  },
+  "FS-1": {
+   "name": "financial statement records (point in time)",
+   "producers": "BOT 1 bot/reality/pit.py; BOT 3 tools/fb631/pitfund.py calls it",
+   "consumers": "BOT 2 research, BOT 3 decisions",
+   "sources": [
+    {
+     "source": "BOT 1 state/reality/pit/CIK0000909832.json",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 1 state/reality/pit/CIK0001045810.json",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 1 state/reality/pit/CIK0001403161.json",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 1 state/reality/pit/CIK0001822966.json",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "AT-1": {
+   "name": "source availability times",
+   "producers": "every producer",
+   "consumers": "every consumer that applies a cutoff",
+   "sources": [
+    {
+     "source": "BOT 1 PIT available_at",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "FB43 article published_at",
+     "checked": 305,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 decision_timestamp",
+     "checked": 32,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "SI-1": {
+   "name": "security identifiers",
+   "producers": "BOT 1 security master",
+   "consumers": "BOT 2, BOT 3",
+   "sources": [
+    {
+     "source": "BOT 1 state/reality/secmaster.json securities",
+     "checked": 12,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "PB-1": {
+   "name": "historical price bars",
+   "producers": "BOT 1 data/history.csv; BOT 2 Alpaca bars; BOT 3 snapshot CSVs",
+   "consumers": "all",
+   "sources": [
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S1/snapshot/prices_JNJ.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S1/snapshot/prices_SPY.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S1/snapshot/prices_XLV.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S2/snapshot/prices_LII.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S2/snapshot/prices_SPY.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S3/snapshot/prices_SFM.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S3/snapshot/prices_SPY.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S3/snapshot/prices_XLP.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S4/snapshot/prices_SPY.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S4/snapshot/prices_WSC.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-03-31-S4/snapshot/prices_XLI.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 data/fb631/cases/FB631-2022-09-30-S1/snapshot/prices_SPY.csv",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 1 data/history.csv SPY",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0,
+     "note": "no high, low or volume in this file: range checks are skipped"
+    },
+    {
+     "source": "BOT 1 data/history.csv VNQ",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0,
+     "note": "no high, low or volume in this file: range checks are skipped"
+    },
+    {
+     "source": "BOT 2 Alpaca bar shape (synthetic fixture, bot/opportunity/synthetic.py)",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0,
+     "note": "real Alpaca bars are not stored in the repo (licence); the shape is checked on the fixture the live code is tested with"
+    }
+   ]
+  },
+  "SIN-1": {
+   "name": "strategy inputs at a decision cutoff",
+   "producers": "BOT 3 tools/fb631/cohort.load_case",
+   "consumers": "BOT 3 strategy, BOT 2 audit",
+   "sources": [
+    {
+     "source": "BOT 3 tools/fb631/cohort.load_case (8 cases)",
+     "checked": 8,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "RO-1": {
+   "name": "risk review outputs",
+   "producers": "FB46 CRO (tools/fb46/cro.py); BOT 3 decision risk_review",
+   "consumers": "BOT 3, BOT 2 dashboard",
+   "sources": [
+    {
+     "source": "FB46 tools/fb46/cro.gate (dry run, no log)",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 3 decision.json risk_review",
+     "checked": 32,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "AR-1": {
+   "name": "audit results",
+   "producers": "BOT 3 tools/fb631/audit.py; BOT 2 Titan perf",
+   "consumers": "dashboard, owner",
+   "sources": [
+    {
+     "source": "BOT 3 fb631 audits (32)",
+     "checked": 32,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "BOT 2 Titan performance audit",
+     "checked": 2,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "RN-1": {
+   "name": "research note and record ids",
+   "producers": "all (Obsidian notes, ledgers, journals)",
+   "consumers": "BOT 2 retrieval, Obsidian",
+   "sources": [
+    {
+     "source": "ledger ids (state/hypotheses.json)",
+     "checked": 46,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "FB45 signal ids",
+     "checked": 112,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "FB43 event ids",
+     "checked": 200,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "FB63.1 case ids",
+     "checked": 32,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "note names in Company/, Wiki/, Hypotheses/",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  },
+  "CM-1": {
+   "name": "checkpoint manifests",
+   "producers": "all (Company/_registry)",
+   "consumers": "owner, next session",
+   "sources": [
+    {
+     "source": "Company/_registry/expansion_checkpoint_39.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_40.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_41.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_43.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_45.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_reality.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_titan.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    }
+   ]
+  }
+ },
+ "summary": {
+  "CI-1": "PASS",
+  "FS-1": "PASS",
+  "AT-1": "PASS",
+  "SI-1": "PASS",
+  "PB-1": "PASS",
+  "SIN-1": "PASS",
+  "RO-1": "PASS",
+  "AR-1": "PASS",
+  "RN-1": "PASS",
+  "CM-1": "PASS"
+ }
+}
