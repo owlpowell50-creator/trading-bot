@@ -242,6 +242,19 @@ def cmd_build(log=print):
     (STATE / "changes.json").write_text(json.dumps({"generated": D["generated"], "note": "CIKs; universe: 'own' = left (excluded), "
                                                     "'displaced' = entered (moved up when others left); composites: 'own' = the filer's own inputs "
                                                     "or universe membership changed, 'displaced' = moved by others' changes", **ch}) + "\n")
+    # which filers the point-in-time operating test keeps out (v2-spac -> v2), and why: their own operating dates
+    from collections import Counter
+    left = Counter(c for m in ch["v2-spac -> v2"]["months"].values() for c in (m.get("universe") or {}).get("left", []))
+    pit_out = []
+    for c, n in left.most_common(60):
+        f = filers.get(str(c)) or {}
+        op = f.get("operating") or {}
+        pit_out.append({"cik": c, "company": f.get("entity"), "months_out": n, "first_revenue_fact": op.get("first_revenue_fact"),
+                        "first_assets_fact": op.get("first_assets_fact"), "ipo_prospectus": op.get("ipo_prospectus"),
+                        "kind": (f.get("comb") or {}).get("kind")})
+    by_year = Counter((filers.get(str(c), {}).get("operating") or {}).get("first_revenue_fact", "none")[:4] for c in left)
+    pit_summary = {"filers_kept_out_at_least_once": len(left), "stock_months": sum(left.values()),
+                   "filers_by_year_of_first_mapped_revenue_fact": dict(sorted(by_year.items())), "top": pit_out}
     rows = {v: {(r["month"], r["cik"]): r for r in res[v]["audit"]} for v in res}
     months_of = {}
     for v in rows:
@@ -287,7 +300,8 @@ def cmd_build(log=print):
     checks = {"generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "version": VERSION, "class_version": CLASS_VERSION,
               "code_sha256": code_hashes(), "sec_generated": D["generated"], "reproduction": repro,
               "parity_with_factor_data_extract": D["parity_with_factor_data_extract"], "data_drift_vs_cache": drift,
-              "truncation": trunc, "kinds": D.get("kinds"), "controls": sorted(controls, key=int)}
+              "truncation": trunc, "kinds": D.get("kinds"), "controls": sorted(controls, key=int),
+              "point_in_time_operating_exclusions": pit_summary}
     (STATE / "checks.json").write_text(json.dumps(checks, indent=1) + "\n")
     summ = {v: track_summary(res[v]["tracks"]) for v in res}
     out = {"generated": date.today().isoformat(), "protocol": "FB40-PROTOCOL-A1 rules with the FB69.1 data repair",
