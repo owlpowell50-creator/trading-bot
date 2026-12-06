@@ -117,6 +117,19 @@ def build() -> str:
             L += [f"**{v} by regime:** " + "; ".join(f"{k}: {pct(s.get('mean'))} (n {s.get('n')})" for k, s in x["regimes"].items()) +
                   f". **Costs at 25 bp a side:** mean excess {pct(x['cost_sensitivity']['25_bp_each_way'].get('mean'))}.", ""]
         L += ["**Inputs the exact strategy could not have:** " + "; ".join(f"{m['input']} ({m['effect']})" for m in BT["missing_inputs"]), ""]
+    CMP = rj(D / "strategy_v2" / "compare.json")
+    if CMP:
+        hb = CMP["history_backfill"]
+        L += ["### Re-run of 6 Dec 2026: gaps closed", "",
+              f"The owner asked for the open gaps to be closed. Daily bars before Alpaca's first SIP day ({hb['first_day']}) came from Yahoo for "
+              f"{hb['filled']:,} of {hb['asked']:,} symbols ({hb['no_yahoo']} not on Yahoo, {hb['disagree']} where the two sources disagreed). Engine "
+              f"errors are now recorded ({len(CMP['errors_v2'] or [])} under cio-631). cio-631.1 adds the zero-revenue guard and sizes shares from the "
+              "rounded stop (tools/fb631/v2.py). The frozen first run stays in data/fb631/strategy.", ""]
+        L += tbl(["Run", "Version", "Trades", "Mean excess vs SPY", "t (by month)", "First month", "$100k account", "Validated edge"],
+                 [[run, v, x["filled"], pct(x["mean_excess"]), num(x["t_by_month"]), x["first_month"], pct(x["account"]), "PASS" if x["validated_edge_dec_2026"] else "no"]
+                  for run in ("v1", "v2") for v, x in CMP[run].items()])
+        L += ["", "**Would any of the 32 frozen decisions change?** " + ("Yes: a validated edge appears at some decision day." if CMP["any_cohort_edge"] else
+              "No. Recomputed with these trades, the quant line still shows no validated edge at any of the 8 decision days, for either version."), ""]
     # ---------------------------------------------------------------- events
     L += ["## Report windows (development data 2017-2021 only)", ""]
     if EVW:

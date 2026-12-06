@@ -1,13 +1,13 @@
 [
  {
   "lesson": "The CIO's exact approach (growth fundamentals + FB45 chart trend + risk gate) trailed SPY from 2017 to 2025.",
-  "evidence": "data/fb631/strategy/backtest.json: cio-631 5,439 approved trades in 101 formation months (2017-03..2025-08), mean excess over SPY -1.10% per trade (t -2.89), by formation month -1.78% (t -2.16), negative in 2016-12..2021-12 (-1.09%) and 2022..2025-08 (-1.12%); cio-630 -1.54%. A $100,000 account taking them in hash order: +107% vs SPY +276% over the same dates (max drawdown -25.7% vs -33.8%).",
+  "evidence": "data/fb631/strategy/backtest.json: cio-631 5,439 approved trades in 101 formation months (2017-03..2025-08), mean excess over SPY -1.10% per trade (t -2.89), by formation month -1.78% (t -2.16), negative in 2016-12..2021-12 (-1.09%) and 2022..2025-08 (-1.12%); cio-630 -1.54%. A $100,000 account taking them in hash order: +107% vs SPY +276% over the same dates (max drawdown -25.7% vs -33.8%). Re-run on 6 Dec 2026 with the history gap closed (Yahoo bars before 2016) and crashes recorded (data/fb631/strategy_v2): cio-631 5,618 trades, mean excess -0.86% (t by month -1.91); cio-631.1 5,678 trades, -0.86% (t -1.92); no validated edge at any of the 8 cohort dates under either version, so none of the 32 frozen decisions would change.",
   "affected_cases": "every 63.1 case: the quant line was NO VALIDATED EDGE at all 8 decision days, so no buy was possible",
   "root_cause": "not established. 57.5% of trades hit the 15% stop (mean -15.2%); trades that reached the horizon averaged +31.5% (+15.2% vs SPY). The stop, not the selection, may dominate; this is a hypothesis and was not tuned.",
   "solution": "none adopted: the CIO keeps answering NO TRADE for this approach (validated_edge rule unchanged).",
   "verification": "strategy.validated_edge at 2026-12-01: NO VALIDATED EDGE; cio-630 reproduces the 63.0 NuScale record exactly (tests StrategyExact).",
   "transferability": "any rule that buys growing, trending single stocks with a fixed 15% stop and a 12-month hold.",
-  "uncertainty": "FB40 universe (1,000 most traded); daily bars begin June 2015, so the chart analyst had no stance before March 2017; 96 of 105,000 stock-months had no daily bar; 5 engine errors skipped (ZeroDivisionError, CHDN 2018 x3, CRSP 2024-02 x2)."
+  "uncertainty": "FB40 universe (1,000 most traded). The 6 Dec re-run filled the history before 2016 for 1,022 of 1,131 symbols (104 not on Yahoo, 5 where the sources disagreed) and recorded the engine errors (4 under cio-631, none under cio-631.1). With those gaps closed the shortfall is smaller and no longer clearly beyond chance (t -1.9), but it is negative in both halves."
  },
  {
   "lesson": "Point-in-time fundamentals change single cases but barely change the approach's result.",
@@ -58,5 +58,15 @@
   "verification": "NewsArchive tests; finalize_snapshot refuses any entry after the cutoff",
   "transferability": "every historical decision before May 2026",
   "uncertainty": "the CIO's news rule uses 8-K items only, so the gap did not change a decision here"
+ },
+ {
+  "lesson": "A frozen engine can only be fixed beside itself: a zero quarterly revenue crashed 63.0's fact sheet.",
+  "evidence": "data/fb631/strategy/diagnose.json: the 5 backtest crashes (CHDN 2018-01, -05, -06 under cio-631; CRSP 2024-02 under both) all raise in tools/fb63/research.py fact_sheet: operating income / latest-quarter revenue of 0 (the prior-year margin has the same flaw).",
+  "affected_cases": "none of the 32 cohort cases; 5 of 12,701 backtest decisions (recorded as ERROR from now on, never dropped)",
+  "root_cause": "a ratio without a zero guard in 63.0 code that is pinned by the 63.0 decision record's SHA-256",
+  "solution": "cio-631.1 (tools/fb631/v2.py) compiles 63.0's own fact_sheet source with two guards and refuses to run if that source changes; the same version sizes shares from the rounded stop; frozen files untouched",
+  "verification": "Version6311 tests: the 63.0 function still raises on a zero-revenue quarter and the fixed one does not; research.py hash equals the 63.0 record; order risk never above $500 over 5,000 random prices",
+  "transferability": "every frozen engine: fixes are new versions, never edits",
+  "uncertainty": "none on the cause"
  }
 ]

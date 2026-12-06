@@ -5,18 +5,18 @@
  },
  {
   "item": "FB40 fundamentals (bot 1)",
-  "status": "affected list, rules, tests and schema sent (coordination M-0066, M-0069); no reply yet; FB40 unchanged"
+  "status": "affected list, rules, tests and schema sent (coordination M-0066, M-0069, follow-up M-0071); claude-1 has not run since 5 Dec; FB40 unchanged"
  },
  {
-  "item": "Five backtest decisions that crashed (ZeroDivisionError: CHDN 2018 x3, CRSP Feb 2024 x2)",
-  "status": "diagnosis running (GitHub stage 'diagnose')"
+  "item": "Five backtest decisions that crashed",
+  "status": "DONE 6 Dec: cause found (63.0 fact_sheet divided by a zero quarterly revenue); fixed in cio-631.1 without editing frozen code; errors now recorded as ERROR rows"
  },
  {
   "item": "Chart history before March 2017",
-  "status": "diagnosis running: where the daily bars begin"
+  "status": "DONE 6 Dec: Alpaca's daily bars start 4 Jan 2016; Yahoo history before that filled for 1,022 of 1,131 symbols; the first formations now have chart stances"
  },
  {
   "item": "Stop rounding can exceed the $500 risk limit by cents",
-  "status": "fix proposed for the next version (shares from the rounded stop); decision code pinned in 63.1"
+  "status": "DONE 6 Dec in cio-631.1 (shares from the rounded stop); the pinned 63.1 version is unchanged"
  }
 ]
