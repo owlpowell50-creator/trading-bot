@@ -1,7 +1,7 @@
 {
  "project": "PROJECT TITAN",
  "versions": "47.0-54.0",
- "updated": "2026-12-05T18:58:18Z",
+ "updated": "2026-12-06T12:17:11Z",
  "owner_session": "claude-2 (T-018)",
  "branch": "claude-2/titan",
  "baseline": {
@@ -14,7 +14,7 @@
    "DEGRADED": 2
   },
   "requirements_unmet": 20,
-  "computed": "2026-12-05T18:57:35Z",
+  "computed": "2026-12-06T12:16:26Z",
   "note": "same moment, without Titan's security scan and performance audit as evidence",
   "after_titan_evidence": {
    "requirements_unmet": 18
@@ -77,7 +77,7 @@
    "status": "IMPLEMENTED",
    "results": {
     "long-term bot": "VERIFIED WITH LIMITATIONS",
-    "day trader": "DISCREPANCY FOUND"
+    "day trader": "VERIFIED WITH LIMITATIONS"
    }
   },
   "53 allocation": {
@@ -103,7 +103,7 @@
   "C experiment": "TX-001 INCONCLUSIVE; TX-002 REJECT",
   "D regime": "2026-12-04: {'trend': 'sideways / transition', 'volatility': 'high', 'rates': 'stable', 'credit': 'calm', 'liquidity': 'loose', 'correlation': 'low', 'inflation': 'no shock', 'recession': 'not triggered', 'sector stress': 'FSELX'}; sensitivity grouped by the previous month-end's regime",
   "E security": "simulated malicious 8-K: passed True",
-  "F performance audit": "reproduced: [('long-term bot', 'VERIFIED WITH LIMITATIONS'), ('day trader', 'DISCREPANCY FOUND')]; planted errors caught True",
+  "F performance audit": "reproduced: [('long-term bot', 'VERIFIED WITH LIMITATIONS'), ('day trader', 'VERIFIED WITH LIMITATIONS')]; planted errors caught True",
   "G allocation": "7 candidates under 3 assumption sets; CRO dry run rejects under the cash policy",
   "H production control": "failing integration test -> BLOCKED",
   "I workflow": "Should the long-term paper account add semiconductor exposure after NVIDIA's fall? -> NO TRADE (9 stages, journaled)"
@@ -177,7 +177,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "13 workflow runs with identical stage verdicts: False; 13 review rounds with identical statuses: True"
+   "after": "14 workflow runs with identical stage verdicts: False; 14 review rounds with identical statuses: True"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",

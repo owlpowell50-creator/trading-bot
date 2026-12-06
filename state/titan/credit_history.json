@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T18:55:14Z",
+ "generated": "2026-12-06T12:14:13Z",
  "source": "FRED, Federal Reserve Bank of St. Louis: Moody's Seasoned Baa / Aaa Corporate Bond Yield relative to the 10-Year Treasury Constant Maturity (BAA10Y, AAA10Y); monthly averages of daily values",
  "license": "Moody's data via FRED: Moody's forbids copying, redistributing or storing it for later use without consent, so the monthly series stays inside the run; the repo keeps derived credit labels only, never a value",
  "errors": [],
@@ -9,6 +9,7 @@
    "last": "2026-12-03",
    "days": 10230,
    "months": 492,
+   "last_complete_month": "2026-11",
    "labels": {
     "1986-01": "calm",
     "1986-02": "calm",
@@ -502,8 +503,7 @@
     "2026-10": "calm",
     "2026-11": "calm",
     "2026-12": "calm"
-   },
-   "last_complete_month": "2026-11"
+   }
   },
   "AAA10Y": {
    "first": "1986-01-02",

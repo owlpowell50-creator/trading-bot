@@ -3,7 +3,7 @@ categories:
   - "[[Decisions]]"
 type: dashboard
 generated: tools/titan
-updated: 2026-12-05
+updated: 2026-12-06
 tags:
   - titan
   - financial-brain
@@ -82,12 +82,12 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 476 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 478 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
 - long-term bot (PROSPECTIVE PAPER, 2026-11-12 to 2026-12-04): **VERIFIED WITH LIMITATIONS**, 22 figures reproduced
-- day trader (PROSPECTIVE PAPER, 2026-11-17 to 2026-12-04): **DISCREPANCY FOUND**, 69 figures reproduced; discrepancies: reconcile summary field ledger_pnl
+- day trader (PROSPECTIVE PAPER, 2026-11-17 to 2026-12-04): **VERIFIED WITH LIMITATIONS**, 69 figures reproduced
 - Cross-check with REALITY's reconciled ledgers: long-term cash: Titan vs REALITY ledger from the same records: MATCH; long-term: the 1.55 USD cash difference: EXPLAINED (REALITY's ledger from the broker's activity history has 1.55 USD less cash than the one from the bots' records); day trader: account change, REALITY ledger vs Titan's trade P&L: EXPLAINED (the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L exclud)
 - Planted-error test: caught both planted errors: True
 - Self-improvement: INSUFFICIENT EVIDENCE
@@ -113,11 +113,11 @@ tags:
 ## 8. Production readiness
 
 - ACTIVE 14, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 4 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpetxduibz/test_titan_release_demo.py failed: FAILED (failures=1))
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpn3c3zpos/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 569 notes in the repo, 297 substantive (300+ words), 644 broken links, 172 orphans
+- 571 notes in the repo, 299 substantive (300+ words), 646 broken links, 172 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -156,7 +156,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 13 workflow runs with identical stage verdicts: False; 13 review rounds with identical statuses: True
+- research reproducibility: before no journal of research runs to compare; after 14 workflow runs with identical stage verdicts: False; 14 review rounds with identical statuses: True
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related

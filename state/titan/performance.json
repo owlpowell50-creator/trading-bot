@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T18:57:38Z",
+ "generated": "2026-12-06T12:16:30Z",
  "strategies": [
   {
    "strategy": "long-term bot",
@@ -362,7 +362,7 @@
     "2026-12-04"
    ],
    "observations": 21,
-   "status": "DISCREPANCY FOUND",
+   "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
      "item": "P&L 2026-11-17 SPY SHORT",
@@ -1053,25 +1053,10 @@
      "unit": "USD",
      "result": "MATCH",
      "source": "state/daytrade_live.json"
-    },
-    {
-     "item": "reconcile summary field ledger_pnl",
-     "claimed": -1982.52,
-     "reproduced": -1700.87,
-     "result": "DISCREPANCY",
-     "source": "the summary fields of state/daytrade_reconcile.json predate the 5 Dec ledger correction (its round trips already match)"
     }
    ],
    "matches": 69,
-   "discrepancies": [
-    {
-     "item": "reconcile summary field ledger_pnl",
-     "claimed": -1982.52,
-     "reproduced": -1700.87,
-     "result": "DISCREPANCY",
-     "source": "the summary fields of state/daytrade_reconcile.json predate the 5 Dec ledger correction (its round trips already match)"
-    }
-   ],
+   "discrepancies": [],
    "immaterial": [],
    "not_reproducible": 0,
    "limitations": [

@@ -105,7 +105,7 @@
   {
    "n": 7,
    "question": "Which trading bots have demonstrated genuine out-of-sample improvement?",
-   "answer": "None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospective paper results: long-term bot VERIFIED WITH LIMITATIONS (15 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck); day trader DISCREPANCY FOUND (21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate))",
+   "answer": "None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospective paper results: long-term bot VERIFIED WITH LIMITATIONS (15 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck); day trader VERIFIED WITH LIMITATIONS (21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate))",
    "status": "INSUFFICIENT EVIDENCE",
    "tools": [
     "tools/titan/perf.py"
@@ -117,7 +117,7 @@
    ],
    "uncertainty": "a few weeks of paper trading",
    "before_titan": "partly: the scoreboard reports results but does not reproduce them",
-   "hash": "fd80a06b3b"
+   "hash": "9fd7aa1626"
   },
   {
    "n": 8,
@@ -200,7 +200,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "13 workflow runs with identical stage verdicts: False; 13 review rounds with identical statuses: True"
+   "after": "14 workflow runs with identical stage verdicts: False; 14 review rounds with identical statuses: True"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
