@@ -5,7 +5,7 @@
  },
  {
   "item": "FB40 fundamentals (bot 1)",
-  "status": "affected list, rules, tests and schema sent (coordination M-0066, M-0069, follow-up M-0071); claude-1 has not run since 5 Dec; FB40 unchanged"
+  "status": "affected list, rules, tests and schema acknowledged by claude-1 (M-0073, M-0074); claude-1 started the FB40 repair as FB69.1 (commit d8caf87, in progress on main)"
  },
  {
   "item": "Five backtest decisions that crashed",
@@ -18,5 +18,9 @@
  {
   "item": "Stop rounding can exceed the $500 risk limit by cents",
   "status": "DONE 6 Dec in cio-631.1 (shares from the rounded stop); the pinned 63.1 version is unchanged"
+ },
+ {
+  "item": "Committed raw Yahoo price files (163 in data/fb63 and data/fb631)",
+  "status": "licensing question escalated to the owner by claude-2 (M-0087); not moved or deleted: the seal-order audit depends on history"
  }
 ]
