@@ -156,7 +156,8 @@ def note() -> str:
           "python -m tools.fb64 note            # this note",
           "python -m unittest tests.test_fb64   # the tests",
           "# cohorts run in GitHub: write 'pilot' or 'evaluate' to data/fb64/STAGE on claude-2/fb64 (Actions -> FB64 historical decisions)",
-          "```", "", "Related: [[00 - Financial Brain Validation Command Center]] · [[Licensed market data stays inside the run and only derived figures are committed]]"]
+          "```", "", "Related: [[00 - Financial Brain Validation Command Center]] · [[Licensed market data stays inside the run and only derived figures are committed]] · "
+          "[[A revenue concept the shared map does not know makes the latest year look years old]] · [[A one-job pipeline must still commit each seal on its own]]"]
     return "\n".join(L) + "\n"
 
 

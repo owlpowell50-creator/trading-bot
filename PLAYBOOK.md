@@ -283,6 +283,22 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] An audit of another bot's work uses code that bot did not write, and says which parts reuse shared code (the FB46 risk officer)
 - [ ] The Validation Command Center shows only figures read from files; a missing source is written NOT STARTED or "no file", never filled in
 
+## 20. Historical decision challenge (Financial Brain 64.0-65.0, BOT 2 for BOT 3, 6 Dec 2026)
+
+`tools/fb64` ([[00 - Financial Brain 64.0 100-Decision Challenge]]): up to 100 historical decisions under FB64-PROTOCOL-1 (`data/fb64/protocol.json`, frozen before any case was chosen), run with BOT 3's FB63.1 pipeline pointed at `data/fb64`; cohorts A (development), B (frozen evaluation), C (reserved). Every registration, freeze, stage, amendment and result is a new entry in the hash-chained registry `state/fb64/registry.jsonl`. Cohorts run in GitHub when `data/fb64/STAGE` changes on `claude-2/fb64` (`pilot` = A, `evaluate` = B). Reports: `python -m tools.fb64 report | improve | note`. Research only.
+
+- [ ] `auto: validation` tools/fb64 places no order and changes no strategy
+- [ ] `auto: validation` The protocol, the decision code and the quant source are as frozen; any other code change is an amendment recorded before the stage that uses it (`python -c "from tools.fb64 import protocol as P; P.amend([...], kind, what, why)"`); decision code is never amended: a corrected strategy is a new, separately versioned evaluation
+- [ ] `auto: validation` The registry is an intact hash chain; nothing in it is edited
+- [ ] `auto: validation` No raw Yahoo or Alpaca price file is committed (they are git-ignored and stay in the run's cache `fb64-cases-*`; their SHA-256 are in the case manifests)
+- [ ] `auto: validation` Cohort C stays unselected until a challenger developed on cohort A needs an untouched test
+- [ ] `auto: validation` The cohort B report comes from the analysis code whose hash was registered before B was selected (`freeze-eval`)
+- [ ] `auto: validation` FB65 promotes nothing: a challenger that passes is a candidate for the owner's review (section 13)
+- [ ] Cohort A is for debugging and the search for recurring mistakes; cohort B is never used to adjust anything; a case is never re-decided to get a better answer
+- [ ] Each stage seals its records with its own commit (snapshots, then decisions, before any outcome is downloaded), so git shows the order
+- [ ] Performance is reported only on valid observations (BOT 3's A8, BOT 2's S5 and S6 pass); overlapping cases are never added up; intervals resample decision days
+- [ ] A NO TRADE that missed a gain is an outcome, not a process mistake, when the rule was applied correctly; report it apart from process errors
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

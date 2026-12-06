@@ -24,6 +24,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `bot/technical/` | Financial Brain 45.0 Technical Market Analyst: daily + weekly chart analysis, BUY / HOLD / SELL-REDUCE / NO TRADE with steps, signal records (`state/learn/technical_signals.jsonl`), pre-registered history replay; research only, never trades (PLAYBOOK section 16) |
 | `bot/reality/` | PROJECT REALITY (Financial Brain 55.0-62.0): point-in-time SEC records, security master and corporate actions, catalysts and expectations, execution simulator, the paper accounts' ledgers reconciled with the broker, decision replay, the owner's approval registry, evidence levels and readiness (PLAYBOOK section 17); read-only broker client, never trades |
 | `tools/titan/` | PROJECT TITAN (Financial Brain 47.0-54.0): adversarial review, economic network, experiment lab, market regimes, permissions, performance verification, allocation, production readiness; research only, never trades (PLAYBOOK section 18) |
+| `tools/fb64/` | Financial Brain 64.0-65.0 (BOT 2 for BOT 3): the historical decision challenge under FB64-PROTOCOL-1 (`data/fb64/`, registry `state/fb64/registry.jsonl`), reports, FB65 mistakes and challengers; runs BOT 3's FB63.1 pipeline in GitHub; research only, never trades (PLAYBOOK section 20) |
 | `tools/fb66/`, `tools/fb67/` | Financial Brain 66.0-67.0 (BOT 2): shared data contracts between the three bots, point-in-time company research retrieval, the cross-bot integration test, an independent audit of BOT 3's cases, the Validation Command Center; shadow-forecast journal and readiness gate (starts nothing without the owner's grant) (PLAYBOOK section 19) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
@@ -51,6 +52,7 @@ python -m bot.technical status              # the technical analyst (runs in Git
 python -m bot.reality verify-accounting | review-portfolio | check-health | pending-research | audit-strategy NAME   # PLAYBOOK section 17
 python -m bot.reality approvals list | check   # the owner's approvals (a grant needs the owner's own words)
 python -m tools.titan readiness | review | lab | regime | verify   # PROJECT TITAN (PLAYBOOK section 18; full run in GitHub: Actions -> Titan)
+python -m tools.fb64 status | report | improve | note   # FB64-65 (PLAYBOOK section 20; cohorts run in GitHub: data/fb64/STAGE on claude-2/fb64)
 python -m tools.fb66 contracts | dossier COMPANY AS_OF | crossbot --save | dashboard   # FB66 (PLAYBOOK section 19)
 python -m tools.fb67 gate | evaluate | demo   # FB67 shadow testing readiness (PLAYBOOK section 19)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json

@@ -22,10 +22,10 @@ tags:
 - **FB64-PROTOCOL-1** frozen 2026-12-06T13:27 UTC before any case was selected: config `c3adba8b7d35`, code commit `084d693`; strategy cio-631 (cio-630 compared), decision code pinned.
 - cohorts: A development 2017-03-31, 2017-09-29; B frozen evaluation 2018-12-31, 2019-06-28, 2019-12-31, 2020-06-30, 2020-12-31, 2021-06-30, 2021-12-31; C reserved 2024-06-28, 2024-12-31 (not selected). Purged: each cohort starts after the previous one's last one-year horizon.
 - one case per (decision day, sector), the first universe member in SHA-256 order passing every check; delisted stocks included; Financials and Real Estate ineligible (the engine has no bank or REIT metrics).
-- registry: 11 hash-chained entries (`state/fb64/registry.jsonl`); amendments: 2
+- registry: 12 hash-chained entries (`state/fb64/registry.jsonl`); amendments: 2
   - amendment 1 (eligibility, 2026-12-06): a sector stratum is INELIGIBLE on a date before its sector fund began trading (FUND_START: XLC 2018-06-19); affects FB64-A-2017-03-31-XLC and FB64-A-2017-09-29-XLC only (cohort A: 16 cases instead of 18); cohort B is unaffected (first date 2018-12-31)
   - amendment 2 (process evidence, 2026-12-06): the pipeline commits and pushes after selection (snapshots) and again after the decisions are verified, before any outcome is downloaded; raw prices are git-ignored (data/fb64/cases/*/snapshot|outcome/prices_*.csv) so these intermediate commits never contain them
-- evaluation configuration for cohort B: NOT FROZEN YET
+- evaluation configuration for cohort B frozen 2026-12-06T13:44 UTC, before cohort B was selected; analysis code `report.py` 2d7d861c40, `improve.py` df83251205, `audit631.py` a8030606a5, `research.py` 6fa1c8e238
 
 ## FB63.1 status (phase 1)
 
@@ -145,4 +145,4 @@ python -m unittest tests.test_fb64   # the tests
 # cohorts run in GitHub: write 'pilot' or 'evaluate' to data/fb64/STAGE on claude-2/fb64 (Actions -> FB64 historical decisions)
 ```
 
-Related: [[00 - Financial Brain Validation Command Center]] · [[Licensed market data stays inside the run and only derived figures are committed]]
+Related: [[00 - Financial Brain Validation Command Center]] · [[Licensed market data stays inside the run and only derived figures are committed]] · [[A revenue concept the shared map does not know makes the latest year look years old]] · [[A one-job pipeline must still commit each seal on its own]]

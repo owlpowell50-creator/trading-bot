@@ -643,7 +643,7 @@ def check_titan(r: Report):
 
 
 def check_validation(r: Report):
-    """Financial Brain 66.0-67.0 (tools/fb66, tools/fb67): research only, contracts current, journals intact, nothing started."""
+    """Financial Brain 64.0-67.0 (tools/fb64, tools/fb66, tools/fb67): research only, protocol frozen, contracts current, journals intact, nothing started."""
     r.head("validation")
     paths = [ROOT / "tools" / "fb66", ROOT / "tools" / "fb67"]
     if not all(p.exists() for p in paths):
@@ -676,6 +676,35 @@ def check_validation(r: Report):
     grant = AP.valid_grant("START_FORWARD_EXPERIMENT", {"experiment": "FB67 research shadow forecasts"})
     r.ok(not wf.exists() or bool(grant), "Shadow forecasts start nothing without the owner's grant" + (" (a workflow exists with no grant)" if wf.exists() and not grant else ""))
     r.ok((ROOT / "Company" / "00 - Financial Brain Validation Command Center.md").exists(), "The Validation Command Center exists", "run: python -m tools.fb66 dashboard")
+    # FB64-65 (tools/fb64): the historical decision challenge
+    fb = ROOT / "tools" / "fb64"
+    if not (fb.exists() and (ROOT / "data" / "fb64" / "protocol.json").exists()):
+        r.warn("FB64 not present (tools/fb64, data/fb64/protocol.json)"); return
+    code64 = "\n".join(f.read_text() for f in fb.glob("*.py"))
+    bad64 = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood", "strategy_config") if w in code64]
+    r.ok(not bad64, "FB64 places no order and changes no strategy (tools/fb64)" + (f" (found: {', '.join(bad64)})" if bad64 else ""))
+    from tools.fb64 import protocol as PR64
+    c64 = PR64.check()
+    r.ok(c64["ok"], "FB64-PROTOCOL-1 intact: config, decision code and quant source as frozen; other changes documented as amendments"
+         + ("" if c64["ok"] else f" ({c64})"))
+    r.ok(chain_verify(PR64.REGISTRY)[0], "The FB64 experiment registry is an intact hash chain (state/fb64/registry.jsonl)")
+    tracked = subprocess.run(["git", "ls-files", "data/fb64"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    raw = [t for t in tracked if t.rsplit("/", 1)[-1].startswith("prices_")]
+    r.ok(not raw, "No raw Yahoo/Alpaca price file is committed under data/fb64" + (f" ({len(raw)} found, e.g. {raw[0]})" if raw else ""))
+    csel = sorted(p.name for p in (ROOT / "data" / "fb64" / "cases").glob("FB64-C-*")) if (ROOT / "data" / "fb64" / "cases").exists() else []
+    r.ok(not csel, "Cohort C stays reserved: no FB64-C case selected" + (f" ({csel[:3]})" if csel else ""))
+    rep = ROOT / "state" / "fb64" / "report.json"
+    reg = PR64.registry()
+    froz = [x["body"] for x in reg if x["body"].get("kind") == "evaluation_config_frozen"]
+    if rep.exists() and any(x["body"].get("cohort") == "B" and x["body"].get("stage") == "completed" for x in reg):
+        d = json.loads(rep.read_text())
+        want = (froz[0].get("analysis_code") or {}).get("tools/fb64/report.py") if froz else None
+        r.ok(bool(want) and d.get("analysis_code_sha256") == want,
+             "The cohort B report was computed by the analysis code frozen before B was selected" + ("" if want else " (no frozen analysis code)"))
+    imp = ROOT / "state" / "fb64" / "improve.json"
+    if imp.exists():
+        st = [c["status"] for c in json.loads(imp.read_text()).get("challengers", [])]
+        r.ok(not any("PROMOTED" in x.upper().replace("NOT PROMOTED", "") for x in st), "FB65 promotes nothing: challengers end as candidates for the owner")
 
 
 def check_tests(r: Report):
