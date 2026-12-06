@@ -252,7 +252,7 @@ def cmd_build(log=print):
         pit_out.append({"cik": c, "company": f.get("entity"), "months_out": n, "first_revenue_fact": op.get("first_revenue_fact"),
                         "first_assets_fact": op.get("first_assets_fact"), "ipo_prospectus": op.get("ipo_prospectus"),
                         "kind": (f.get("comb") or {}).get("kind")})
-    by_year = Counter((filers.get(str(c), {}).get("operating") or {}).get("first_revenue_fact", "none")[:4] for c in left)
+    by_year = Counter(((filers.get(str(c), {}).get("operating") or {}).get("first_revenue_fact") or "none")[:4] for c in left)
     pit_summary = {"filers_kept_out_at_least_once": len(left), "stock_months": sum(left.values()),
                    "filers_by_year_of_first_mapped_revenue_fact": dict(sorted(by_year.items())), "top": pit_out}
     rows = {v: {(r["month"], r["cik"]): r for r in res[v]["audit"]} for v in res}
