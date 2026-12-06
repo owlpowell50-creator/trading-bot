@@ -304,6 +304,13 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(v21["2017-12-31"][1], {e: d for e, _, d in f["v1"]["revenue"]}["2017-12-31"])   # same filing date
         self.assertEqual(len(f["zero_shadows"]), 3)
 
+    def test_a_bank_is_operating_on_its_own_revenue_line(self):
+        """Amendment 12: the operating test accepts a sector's own revenue line (bank interest income), public at the
+        time; FB40's factor inputs still use only the mapped revenue concepts."""
+        f = self.D["filers"][self.SY.BANK]
+        self.assertEqual(f["operating"]["op"], "2014-02-20")
+        self.assertNotIn("2016-12-31", {e for e, _, _ in f["v2"]["revenue"]})
+
     def test_partial_share_count_is_dropped_not_estimated(self):
         f = self.D["filers"][self.SY.MULTI]
         dropped = [x for x in f["share_flags"] if x[5].startswith("dropped")]

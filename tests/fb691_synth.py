@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-SPAC, STALE, MULTI, IPO, REVERSE, CONTRA, ZERO = "1001", "1002", "1003", "1004", "1005", "1006", "1007"
+SPAC, STALE, MULTI, IPO, REVERSE, CONTRA, ZERO, BANK = "1001", "1002", "1003", "1004", "1005", "1006", "1007", "1008"
 CLOSING, KNOWN = "2019-06-03", "2019-06-05T21:10:00Z"
 
 
@@ -42,6 +42,7 @@ def docs(sec: dict) -> tuple:
     _make_reverse_merger(subs[REVERSE])
     _make_stale(cfs[CONTRA], contradiction=True)
     _make_zero_shadow(cfs[ZERO])
+    _make_bank(cfs[BANK])
     return cfs, subs
 
 
@@ -161,6 +162,15 @@ def _make_zero_shadow(cf: dict):
             alt.append(dict(o))
             o["val"] = 0.0
     g["RevenueFromContractWithCustomerExcludingAssessedTax"] = {"units": {"USD": alt}}
+
+
+def _make_bank(cf: dict):
+    """A bank: no FB40 revenue concept before FY2018 (it starts tagging Revenues in the FY2018 10-K), but interest
+    income every year - an operating company throughout (amendment 12)."""
+    g = cf["facts"]["us-gaap"]
+    rev = g["Revenues"]["units"]["USD"]
+    g["InterestAndDividendIncomeOperating"] = {"units": {"USD": [dict(o) for o in rev]}}
+    g["Revenues"]["units"]["USD"] = [o for o in rev if o["end"] >= "2018-01-01"]
 
 
 def spac_prices(P: dict, M: list, sym_index: int):

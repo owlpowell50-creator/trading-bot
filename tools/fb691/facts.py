@@ -6,7 +6,7 @@ A filer's inputs are kept as a "rawlite" record built once from its companyfacts
   facts  every annual-form fact of FB40's concepts (every form for the share counts), in companyfacts order:
          [concept index, start, end, value, filed, accession, form]
   acc    every accession among the filer's us-gaap facts: [form, None, filed, has revenue, has assets, revenue > 0,
-         latest period end]
+         latest period end, has a sector revenue line (bank interest income, insurance premiums, REIT lease income)]
   cand   annual facts of revenue-like concepts outside FLOW["revenue"] (the stale-concept check)
   ident  tools/fb691/classify.identity(submissions)
 derive(rawlite, at) then gives, as known at `at` (None = all): the class of every value, FB40's v1 lists (identical to
@@ -23,6 +23,11 @@ from tools.fb691 import classify as CL
 
 LABELS = list(FD.FLOW) + list(FD.INSTANT)
 REV = set(FD.FLOW["revenue"])
+# a sector's own revenue line, for the OPERATING TEST only (never a factor input; amendment 12): banks report interest
+# income, insurers premiums, REITs lease income, often without any FB40 revenue concept for years
+SECTOR_REV = {"InterestAndDividendIncomeOperating", "InterestAndFeeIncomeLoansAndLeases",                    # banks
+              "PremiumsEarnedNet", "PremiumsEarnedNetPropertyAndCasualty", "PremiumsEarnedNetLife",           # insurers
+              "OperatingLeaseLeaseIncome", "OperatingLeasesIncomeStatementLeaseRevenue", "RealEstateRevenueNet"}  # REITs
 REV_LIKE = re.compile(r"Revenue|Sales")
 NOT_TOTAL = re.compile(r"Cost|Deferred|Unbilled|Receivable|Tax|Expense|Allowance|Payable|Proceeds|Gain|Loss|Unearned|"
                        r"Liabilit|Discontinued|Percent|Number|Remaining|PerShare|IncreaseDecrease|Backlog|Obligation|"
@@ -54,7 +59,7 @@ def rawlite(cf: dict, ident: dict, full: bool = True) -> dict:
         return out
     acc = out["acc"]
     for c, d in g.items():
-        rv, asr = c in REV, c == "Assets"
+        rv, asr, srv = c in REV, c == "Assets", c in SECTOR_REV
         cand = REV_LIKE.search(c) and not rv and not NOT_TOTAL.search(c)
         for unit, obs in (d.get("units") or {}).items():
             for o in obs:
@@ -63,7 +68,7 @@ def rawlite(cf: dict, ident: dict, full: bool = True) -> dict:
                     continue
                 m = acc.get(a)
                 if m is None:
-                    m = acc[a] = [o.get("form"), None, o.get("filed"), 0, 0, 0, ""]
+                    m = acc[a] = [o.get("form"), None, o.get("filed"), 0, 0, 0, "", 0]
                 e = o.get("end") or ""
                 if e > m[6]:
                     m[6] = e
@@ -73,6 +78,8 @@ def rawlite(cf: dict, ident: dict, full: bool = True) -> dict:
                         m[5] = 1
                 if asr and o.get("val") is not None:
                     m[4] = 1
+                if srv and o.get("val") is not None:
+                    m[7] = 1
                 if cand and unit == "USD" and o.get("form") in FD.ANNUAL and o.get("start") and o.get("val") is not None:
                     try:
                         dur = (date.fromisoformat(o["end"]) - date.fromisoformat(o["start"])).days
@@ -206,7 +213,7 @@ def derive(rl: dict, at: str = None, verified: dict = None, share_check: bool = 
                 counts.setdefault(label, {}).setdefault(k, 0)
                 counts[label][k] += 1
     # operating status: revenue and total assets public in the filer's own (usable) reports, or an IPO prospectus
-    usable_acc = [(m[2], m[3], m[4]) for a, m in acc.items()
+    usable_acc = [(m[2], m[3] or (m[7] if len(m) > 7 else 0), m[4]) for a, m in acc.items()
                   if m[2] and (not cut or m[2] < cut) and fclass(a) in ("continuous", "registrant")]
     fr = min((f for f, h, _ in usable_acc if h), default=None)
     fa = min((f for f, _, h in usable_acc if h), default=None)
