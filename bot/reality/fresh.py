@@ -268,6 +268,9 @@ def official_times() -> dict:
         cur = {}
     try:
         for it in S.fed_press():
+            if re.search(r"FOMC statement", it["headline"], re.I):
+                if it["published_at"] > (cur.get("FOMC_last_seen") or {}).get("published_at", ""):
+                    cur["FOMC_last_seen"] = {"published_at": it["published_at"], "headline": it["headline"]}   # proves the parser works
             if re.search(r"FOMC statement", it["headline"], re.I) and it["published_at"] >= START:
                 if "FOMC" not in cur or it["published_at"] < cur["FOMC"]["published_at"]:
                     cur["FOMC"] = {"published_at": it["published_at"], "headline": it["headline"], "url": it["url"],
@@ -283,9 +286,12 @@ def official_times() -> dict:
             hh = int(h) % 12 + (12 if ap.lower() == "p" else 0)
             dt = datetime.strptime(f"{yr} {mon} {day} {hh}:{mi}", "%Y %B %d %H:%M").replace(tzinfo=ZoneInfo("America/New_York"))
             at = dt.astimezone(timezone.utc).isoformat()
+            cur["CPI_page_now"] = {"published_at": at, "seen_at": now()}                 # proves the parser works
             if at >= START and "CPI" not in cur:
                 cur["CPI"] = {"published_at": at, "source": "BLS CPI news release page (embargo time)",
                               "url": "https://www.bls.gov/news.release/cpi.nr0.htm"}
+        else:
+            cur.setdefault("errors", []).append(f"{now()} bls: page fetched but no embargo line found (format changed?)")
     else:
         cur.setdefault("errors", []).append(f"{now()} bls: HTTP {st}")
     cur["errors"] = (cur.get("errors") or [])[-10:]
