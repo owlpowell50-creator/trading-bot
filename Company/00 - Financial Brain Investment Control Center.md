@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-06 12:53 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-06 13:05 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 2.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -78,8 +78,10 @@ _no claim that the Brain is improving: two to three weeks of paper evidence and 
 
 ## Risk warnings and upcoming catalysts
 
+- 2026-12-08T18:00 UTC Treasury 9-Year 11-Month Note auction (reopening) (confirmed; day trader (SPY/QQQ), long-term (core@v1 shadow))
 - 2026-12-09T19:00 UTC FOMC statement and projections (confirmed; day trader, long-term)
 - 2026-12-10T13:30 UTC Consumer Price Index (confirmed; day trader, long-term)
+- 2026-12-10T18:00 UTC Treasury 29-Year 11-Month Bond auction (reopening) (confirmed; day trader (SPY/QQQ), long-term (core@v1 shadow))
 - FB46 health 2026-12-05T22:53: {'HEALTHY': 12, 'DEGRADED': 3, 'UNKNOWN': 2}
 
 ## System failures and blocked parts
