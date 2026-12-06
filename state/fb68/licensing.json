@@ -1,0 +1,28 @@
+{
+ "version": "fb68-licensing-1",
+ "committed_raw_price_files": 163,
+ "by_directory": {
+  "fb63": 6,
+  "fb631": 157
+ },
+ "bytes": 19540280,
+ "example": "data/fb63/outcome/prices_SMR.csv",
+ "example_columns": "date,open,high,low,close,volume,adjclose_pit",
+ "example_rows": 304,
+ "hashes_in_manifests": 163,
+ "hash_mismatches": [],
+ "without_manifest_entry": 0,
+ "first_commit_of_example": [
+  "3868e14 2026-12-05"
+ ],
+ "gitignore_rules": [
+  "__pycache__/",
+  "data/series_cache.json",
+  "# FB63.1 caches (SEC bulk extracts, Alpaca daily bars): Actions cache only, never committed",
+  "data/fb631/cache/",
+  "# FB64: raw Yahoo/Alpaca prices stay in the run's cache, never in the repo (their SHA-256 are in the case manifests)",
+  "data/fb64/cases/*/snapshot/prices_*.csv",
+  "data/fb64/cases/*/outcome/prices_*.csv"
+ ],
+ "source_in_code": "tools/fb631/collect.py: FX.yahoo(...) daily bars from 2015; FB63.1 cross-checks against Alpaca SIP"
+}

@@ -1,4 +1,4 @@
-"""python -m tools.fb68 baseline-check | rejections | coverage | companies | knowledge | sectors | validate | contradictions | benchmark | ask "question" | scorecard | demos | dashboard | all"""
+"""python -m tools.fb68 baseline-check | rejections | coverage | companies | knowledge | sectors | validate | contradictions | verdicts | lessons | licensing | benchmark | ask "question" | scorecard | demos | reproduce | dashboard | all"""
 from __future__ import annotations
 
 import json
@@ -26,6 +26,15 @@ def main(argv) -> int:
         r = V.run(); print({k: r[k] for k in ("cases", "agree", "differ", "unexplained")})
     if cmd in ("contradictions", "all"):
         r = CT.run(); print(CT.write_note(), {k: r[k] for k in ("found", "resolved", "unresolved")})
+    if cmd in ("verdicts", "all"):
+        from . import verdicts as VD
+        r = VD.write(); print(VD.write_note(), r["primary"])
+    if cmd in ("lessons", "all"):
+        from . import lessons as LS
+        print(LS.write())
+    if cmd in ("licensing", "all"):
+        from . import licensing as LC
+        print(LC.write())
     if cmd == "benchmark":
         from . import benchmark as BM
         r = BM.run(); print(json.dumps(r["summary"], indent=1), r["numeric_summary"])
@@ -33,15 +42,19 @@ def main(argv) -> int:
         from . import retrieve as RT
         r = RT.atlas(" ".join(argv[2:]), RT.corpus())
         print(json.dumps({k: r[k] for k in ("plan", "entities", "notes", "warnings")}, indent=1))
-    if cmd in ("scorecard", "all"):
-        from . import scorecard as S
-        print(json.dumps(S.write()["summary"], indent=1))
     if cmd in ("demos", "all"):
         from . import demos as D
         print(D.write())
+    if cmd in ("scorecard", "all"):
+        from . import scorecard as S
+        print(json.dumps(S.write()["summary"], indent=1))
+    if cmd == "reproduce":
+        from . import scorecard as S
+        r = S.reproduce(); print(r)
+        return 0 if r["identical"] else 1
     if cmd in ("dashboard", "all"):
         from . import dashboard as DB
-        print(DB.write())
+        print(DB.write(), DB.write_checkpoint()["checkpoint"])
     if not cmd:
         print(__doc__)
         return 2

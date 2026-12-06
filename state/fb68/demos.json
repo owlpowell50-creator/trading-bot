@@ -8,9 +8,9 @@
    "retrieved": [
     "INSMED Inc (INSM)",
     "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
-    "Health Care sector research",
-    "Johnson & Johnson (JNJ)",
-    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins"
+    "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins",
+    "Lessons from FB63 to FB65",
+    "Health Care sector research"
    ],
    "pass": true,
    "check": "independent reference calculator: operating cash flow FY2016 -$146.7m vs engine -$146.7m: PASS"
@@ -22,9 +22,9 @@
    "retrieved": [
     "Southern Co (SO)",
     "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
+    "Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility",
     "Utilities sector research",
-    "Evergy, Inc. (EVRG)",
-    "Pinnacle West Capital Corp (PNW)"
+    "Evergy, Inc. (EVRG)"
    ],
    "pass": true,
    "check": "debt / EBITDA inputs: `LongTermDebtAndCapitalLeaseObligations` 0000092122-26-000006; `ShortTermBorrowings` 0000092122-26-000006; `OperatingIncomeLoss` 0000092122-26-000006; `Deprecia; total debt reading: long-term debt (non-current) + current debt"
@@ -36,9 +36,9 @@
    "retrieved": [
     "Financial data defect registry",
     "A revenue concept the shared map does not know makes the latest year look years old",
-    "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
-    "A REIT's earnings are measured as funds from operations, not net income",
-    "Real Estate sector research"
+    "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old",
+    "Lessons from FB63 to FB65",
+    "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history"
    ],
    "pass": true,
    "check": "HCA FY2016 revenue: reference calculator $41.49bn, FB68 engine $41.49bn from `HealthCareOrganizationPatientServiceRevenueLessProvisionForBadDebts` 0001193125-17-052253: PASS"
@@ -50,9 +50,9 @@
    "retrieved": [
     "NUSCALE POWER Corp (SMR)",
     "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
+    "Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company",
     "First-filed early years of a SPAC successor belong to the shell",
-    "00 - PROJECT REALITY Command Center",
-    "Share classes change who controls a company but not how its earnings are divided"
+    "Lessons from FB63 to FB65"
    ],
    "pass": true,
    "check": "BOT 1's point-in-time store (state/reality/pit) and FB68's SEC snapshot agree on the operating company's FY2021 net income of -102,493,000; the contradiction detector classifies the sign flip as K2, resolved (shell vs operating company)"
@@ -64,9 +64,9 @@
    "retrieved": [
     "Share classes change who controls a company but not how its earnings are divided",
     "Per-class share counts are missing from SEC companyfacts",
+    "Lesson - share counts - per-class counts and several registrants make a cover page ambiguous",
     "Joby Aviation, Inc. (JOBY)",
-    "Desk Note 2026-11-26",
-    "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins"
+    "Desk Note 2026-11-26"
    ],
    "pass": true,
    "check": "all counts read from 10-K facts with their accession in the company notes; EPS uses the weighted counts, market value the cover-page count"
@@ -78,9 +78,9 @@
    "retrieved": [
     "Cummins Inc (CMI)",
     "A zero in a revenue tag can hide the real revenue under another concept",
-    "Why FB64 approved no investments",
     "Demonstrations",
-    "EV-20261205-BRRK-merger-or-acquisition-df8cbc"
+    "Lesson - information leakage - every source must be dated before the decision, to the minute",
+    "Why FB64 approved no investments"
    ],
    "pass": true,
    "check": "every metric uses facts filed on or before 2019-06-28 (Statements as_of filter; contradiction check K5 found no later filing cited)"
@@ -94,7 +94,7 @@
     "Contradictions in the Brain's research",
     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
     "A zero in a revenue tag can hide the real revenue under another concept",
-    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins"
+    "Research verdicts for the FB64 decisions"
    ],
    "pass": true,
    "check": "resolution: ZERO_REVENUE_PICKED: BOT 3's table took the 0-valued concept; FB68 skips a zero when another concept has the figure; severity HIGH; owner BOT 3 and BOT 1 (shared concept map); the sealed decision stays as it is"
@@ -108,7 +108,7 @@
     "EV-20261204-FTS-regulation-or-legal-58c20b",
     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
     "00 - Daily Market Intelligence",
-    "Fortis Inc. (FTS)"
+    "A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately"
    ],
    "pass": true,
    "check": "each figure from the company's 10-K facts (accessions in the company notes); SVB's ratio matches the reference calculator (benchmark numeric check)"

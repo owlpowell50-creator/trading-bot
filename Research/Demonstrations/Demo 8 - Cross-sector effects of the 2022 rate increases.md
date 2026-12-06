@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** RATE_SHOCK
 
-**Notes the retriever returned:** [[Interest-rate changes reach every sector through a different channel]] · [[EV-20261204-FTS-regulation-or-legal-58c20b]] · [[Banks are analysed through net interest income, credit losses and capital, not revenue and margins]] · [[00 - Daily Market Intelligence]] · [[Fortis Inc. (FTS)]]
+**Notes the retriever returned:** [[Interest-rate changes reach every sector through a different channel]] · [[EV-20261204-FTS-regulation-or-legal-58c20b]] · [[Banks are analysed through net interest income, credit losses and capital, not revenue and margins]] · [[00 - Daily Market Intelligence]] · [[A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately]]
 
 ## Result
 

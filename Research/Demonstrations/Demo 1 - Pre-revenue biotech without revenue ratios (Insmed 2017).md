@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** PRE_REVENUE_BIOTECH
 
-**Notes the retriever returned:** [[INSMED Inc (INSM)]] · [[A pre-revenue company is analysed by cash runway, burn and dilution, not by margins]] · [[Health Care sector research]] · [[Johnson & Johnson (JNJ)]] · [[Banks are analysed through net interest income, credit losses and capital, not revenue and margins]]
+**Notes the retriever returned:** [[INSMED Inc (INSM)]] · [[A pre-revenue company is analysed by cash runway, burn and dilution, not by margins]] · [[Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins]] · [[Lessons from FB63 to FB65]] · [[Health Care sector research]]
 
 ## Result
 

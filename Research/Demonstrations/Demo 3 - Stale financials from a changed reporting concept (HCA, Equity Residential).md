@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** registry
 
-**Notes the retriever returned:** [[Financial data defect registry]] · [[A revenue concept the shared map does not know makes the latest year look years old]] · [[A SPAC merger is a reverse recapitalisation: the target becomes the company and its history]] · [[A REIT's earnings are measured as funds from operations, not net income]] · [[Real Estate sector research]]
+**Notes the retriever returned:** [[Financial data defect registry]] · [[A revenue concept the shared map does not know makes the latest year look years old]] · [[Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old]] · [[Lessons from FB63 to FB65]] · [[A SPAC merger is a reverse recapitalisation: the target becomes the company and its history]]
 
 ## Result
 

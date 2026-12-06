@@ -11,7 +11,7 @@
   "held_out": 22
  },
  "old_corpus_notes": 565,
- "new_corpus_notes": 748,
+ "new_corpus_notes": 768,
  "summary": {
   "before_baseline_old_notes": {
    "all": {
@@ -32,13 +32,13 @@
     "questions": 24,
     "hit_at_5": 0.875,
     "recall_at_5": 0.7916666666666666,
-    "mrr": 0.7341269841269842
+    "mrr": 0.7029431216931217
    },
    "held_out": {
     "questions": 22,
     "hit_at_5": 0.8636363636363636,
     "recall_at_5": 0.7727272727272727,
-    "mrr": 0.7402597402597402
+    "mrr": 0.7123015873015873
    }
   },
   "atlas": {
@@ -201,11 +201,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 0.3333333333333333,
+    "rr": 0.2,
     "top3": [
+     "Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility",
      "EV-20261204-ATO-regulation-or-legal-c8885f",
-     "Utilities sector research",
-     "Utility leverage is judged against the rate base and cash flow, not against industrial companies"
+     "Utilities sector research"
     ]
    },
    "atlas": {
@@ -215,7 +215,7 @@
     "top3": [
      "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
      "Share classes change who controls a company but not how its earnings are divided",
-     "EV-20261204-ATO-regulation-or-legal-c8885f"
+     "Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility"
     ],
     "intents": [
      "LEVERAGE_BY_SECTOR"
@@ -330,11 +330,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 0.3333333333333333,
+    "rr": 0.25,
     "top3": [
      "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
      "Interest-rate changes reach every sector through a different channel",
-     "SVB Financial Group (SIVB)"
+     "A bond portfolio's loss from a rise in yields is about its duration times the change in yield"
     ]
    },
    "atlas": {
@@ -375,7 +375,7 @@
     "rr": 0.3333333333333333,
     "top3": [
      "Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)",
-     "Demo 5 - Weighted-average shares vs period-end shares (JPMorgan, Insmed)",
+     "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins",
      "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins"
     ]
    },
@@ -386,7 +386,7 @@
     "top3": [
      "A pre-revenue company is analysed by cash runway, burn and dilution, not by margins",
      "Demo 1 - Pre-revenue biotech without revenue ratios (Insmed 2017)",
-     "Demo 5 - Weighted-average shares vs period-end shares (JPMorgan, Insmed)"
+     "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins"
     ],
     "intents": [
      "PRE_REVENUE"
@@ -503,8 +503,8 @@
     "rr": 1.0,
     "top3": [
      "A revenue concept the shared map does not know makes the latest year look years old",
-     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
-     "00 - Financial Brain Validation Command Center"
+     "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old",
+     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
     ]
    },
    "atlas": {
@@ -514,7 +514,7 @@
     "top3": [
      "HCA Holdings, Inc. (HCA)",
      "A revenue concept the shared map does not know makes the latest year look years old",
-     "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income"
+     "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old"
     ],
     "intents": [
      "GENERAL"
@@ -542,7 +542,7 @@
    "baseline_new_notes": {
     "hit5": false,
     "recall5": 0.0,
-    "rr": 0.14285714285714285,
+    "rr": 0.1111111111111111,
     "top3": [
      "00 - Financial Brain Validation Command Center",
      "Joby Aviation, Inc. (JOBY)",
@@ -630,7 +630,7 @@
     "top3": [
      "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
      "Demo 4 - The reporting identity of a SPAC-born company (NuScale Power)",
-     "Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)"
+     "Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company"
     ]
    },
    "atlas": {
@@ -640,7 +640,7 @@
     "top3": [
      "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
      "Demo 4 - The reporting identity of a SPAC-born company (NuScale Power)",
-     "Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)"
+     "Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company"
     ],
     "intents": [
      "GENERAL"
@@ -803,7 +803,7 @@
     "top3": [
      "A zero in a revenue tag can hide the real revenue under another concept",
      "Which revenue figure is the revenue: totals, contract revenue, excise taxes and lease income",
-     "Enovix Corp (ENVX)"
+     "Lesson - accounting assumptions - zero tags, payout ratios and concept names each broke a calculation"
     ]
    },
    "atlas": {
@@ -1098,11 +1098,11 @@
    "baseline_new_notes": {
     "hit5": true,
     "recall5": 1.0,
-    "rr": 1.0,
+    "rr": 0.5,
     "top3": [
+     "Lesson - stop gaps - a stop limits the planned loss, not the realised one",
      "A stop-loss order fills at the next available price, not at the stop",
-     "A stop fills at the open when the price gaps through it",
-     "The CIO's growth-and-trend approach trailed SPY from 2017 to 2025"
+     "A stop fills at the open when the price gaps through it"
     ]
    },
    "atlas": {
@@ -1111,8 +1111,8 @@
     "rr": 1.0,
     "top3": [
      "A stop-loss order fills at the next available price, not at the stop",
-     "A stop fills at the open when the price gaps through it",
-     "The CIO's growth-and-trend approach trailed SPY from 2017 to 2025"
+     "Lesson - stop gaps - a stop limits the planned loss, not the realised one",
+     "A stop fills at the open when the price gaps through it"
     ],
     "intents": [
      "GENERAL"
@@ -1154,7 +1154,7 @@
     "top3": [
      "Financial data defect registry",
      "A revenue concept the shared map does not know makes the latest year look years old",
-     "Communication Services sector research"
+     "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old"
     ],
     "intents": [
      "STALE_DATA"

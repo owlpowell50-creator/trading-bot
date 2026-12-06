@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** INDUSTRIAL
 
-**Notes the retriever returned:** [[Cummins Inc (CMI)]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Why FB64 approved no investments]] · [[Demonstrations]] · [[EV-20261205-BRRK-merger-or-acquisition-df8cbc]]
+**Notes the retriever returned:** [[Cummins Inc (CMI)]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Demonstrations]] · [[Lesson - information leakage - every source must be dated before the decision, to the minute]] · [[Why FB64 approved no investments]]
 
 ## Result
 

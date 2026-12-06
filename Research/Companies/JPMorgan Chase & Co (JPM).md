@@ -53,12 +53,12 @@ sources:
 | Return on equity | 15.7% | net income / year-end equity | `NetIncomeLoss` 0001628280-26-008131; `StockholdersEquity` 0001628280-26-008131 |
 | Efficiency ratio | 52.4% | noninterest expense / (net interest income + noninterest income) | `NoninterestExpense` 0001628280-26-008131; `InterestIncomeExpenseNet` 0001628280-26-008131 |
 | Provision / loans | 1.0% | provision / loans | `ProvisionForLoanLeaseAndOtherLosses` 0001628280-26-008131; `FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss` 0001628280-26-008131 |
+| Unrealised HTM gain (loss) / equity | -4.6% | (held-to-maturity fair value - amortised cost) / equity: losses the balance sheet does not show | `DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLoss` 0001628280-26-008131; `HeldToMaturitySecuritiesFairValue` 0001628280-26-008131 |
 | Shares outstanding (cover page) | 2,697.0m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0001628280-26-008131 |
 
 Not reported as a number, with the reason:
 
 - Capital expenditure: UNAVAILABLE: none of ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate', 'PaymentsForCapitalImprovements'] filed for 2025-12-31
-- Unrealised HTM gain (loss) / equity: UNAVAILABLE: no held-to-maturity fair value or cost filed
 - CET1 ratio: NOT IN XBRL: regulatory capital ratios are reported to bank supervisors (FR Y-9C, Call Reports) and in text, not as us-gaap facts
 
 ## Five fiscal years
@@ -77,6 +77,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 
 - Efficiency ratio of 52.4% is below the median of the 7 bank companies in this set (59.9%).
 - Loans / deposits of 57.3% is below the median of the 6 bank companies in this set (57.7%).
+- Held-to-maturity securities carried an unrealised loss equal to 4.6% of equity, which the balance sheet does not show (they are held at amortised cost).
 
 ## Data coverage and known limits
 

@@ -69,12 +69,32 @@ def write() -> dict:
         {"dimension": "knowledge freshness", "before": "no dated company research", "after": f"{ns['current_fy2025_or_later']} company notes on fiscal 2025 or later; {ns['historical_as_of_case']} dated to an FB63.1/FB64 decision day (kept point in time on purpose)"},
         {"dimension": "contradiction detection", "before": "none", "after": f"{ct['found']} found ({ct['by_severity']}); {ct['resolved']} resolved by evidence; {ct['unresolved']} open with owners" if ct else "not run"},
         {"dimension": "financial question answering", "before": "no demonstration", "after": f"{dm['passed']}/{len(dm['demos'])} demonstrations pass their independent checks" if dm else "not run"},
-        {"dimension": "reproducibility", "before": "n/a", "after": f"notes regenerate byte-identically from the snapshots (Research/ tree SHA-256 {tree_hash(ROOT / 'Research')[:16]}); commands in the checkpoint"},
+        {"dimension": "reproducibility", "before": "n/a", "after": (lambda r: f"verified {r['checked_at'][:10]}: two full regenerations gave the same Research/ tree SHA-256 {r['first'][:16]} ({r['notes']} notes); identical: {r['identical']}"
+                                                                     if r else "not verified yet (python -m tools.fb68 reproduce)")(_j("state/fb68/reproducibility.json"))},
+        {"dimension": "decision support (structured verdicts)", "before": "one word for every case: no buy", "after": (lambda v: f"{v['cases']} FB64 no-buys split into {v['primary']}; all labels kept per case; corrected replays {len(v['corrected_replays']['cases'])}, decisions changed {v['corrected_replays']['decisions_changed']}" if v else "not run")(_j("state/fb68/verdicts.json"))},
+        {"dimension": "lessons from failures", "before": "lessons scattered in reports", "after": (lambda l: f"{len(l['lessons'])} lessons with evidence levels {l['levels']}" if l else "not run")(_j("state/fb68/lessons.json"))},
         {"dimension": "uncertainty handling", "before": "margins computed on zero revenue (engine crash)", "after": f"{ns['status_counts']['SUPPRESSED']} meaningless ratios suppressed with the reason; {ns['status_counts']['NOT IN XBRL']} measures named as not in XBRL rather than estimated"},
         {"dimension": "data defects found", "before": "3 known from FB64 (HCA, Insmed, share classes)", "after": f"{sum(reg['defects'].values())} findings across {reg['snapshots']} snapshots: {reg['defects']}" if reg else "not run"},
         {"dimension": "investment performance", "before": "0 approved buys in FB64", "after": "unchanged and not claimed: FB68 improves research, not returns; no strategy was changed or promoted"},
     ]
     res = {"version": "fb68-scorecard-1", "dimensions": dims, "note_stats": ns,
-           "summary": {d["dimension"]: d["after"][:140] for d in dims}}
+           "summary": {d["dimension"]: d["after"][:220] for d in dims}}
     OUT.write_text(json.dumps(res, indent=1, default=str) + "\n")
     return res
+
+
+def reproduce() -> dict:
+    """Regenerate every Research/ note twice from the snapshots and compare the tree hashes."""
+    from . import notes as N, knowledge as K, sectors as SC, rejections as RJ, coverage as CV, contradictions as CT, demos as D
+    from . import verdicts as VD, lessons as LS, licensing as LC
+
+    def regen():
+        N.write(); K.write(); SC.write(); RJ.write(); RJ.write_note(); CV.run(); CV.write_note(); CT.run(); CT.write_note()
+        VD.write(); VD.write_note(); LS.write(); LC.write(); D.write()
+        return tree_hash(ROOT / "Research")
+    a, b = regen(), regen()
+    from datetime import datetime, timezone
+    r = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "first": a, "second": b, "identical": a == b,
+         "notes": sum(1 for _ in (ROOT / "Research").rglob("*.md"))}
+    (ROOT / "state" / "fb68" / "reproducibility.json").write_text(json.dumps(r, indent=1) + "\n")
+    return r

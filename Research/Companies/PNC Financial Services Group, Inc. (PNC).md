@@ -53,12 +53,12 @@ sources:
 | Return on equity | 11.5% | net income / year-end equity | `ProfitLoss` 0000713676-26-000020; `StockholdersEquity` 0000713676-26-000020 |
 | Efficiency ratio | 59.9% | noninterest expense / (net interest income + noninterest income) | `NoninterestExpense` 0000713676-26-000020; `InterestIncomeExpenseNet` 0000713676-26-000020 |
 | Provision / loans | 0.2% | provision / loans | `FinancingReceivableExcludingAccruedInterestCreditLossExpenseReversal` 0000713676-26-000020; `FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss` 0000713676-26-000020 |
+| Unrealised HTM gain (loss) / equity | -3.5% | (held-to-maturity fair value - amortised cost) / equity: losses the balance sheet does not show | `DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLoss` 0000713676-26-000020; `HeldToMaturitySecuritiesFairValue` 0000713676-26-000020 |
 | Shares outstanding (cover page) | 403.4m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000713676-26-000020 |
 
 Not reported as a number, with the reason:
 
 - Capital expenditure: UNAVAILABLE: none of ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireRealEstate', 'PaymentsForCapitalImprovements'] filed for 2025-12-31
-- Unrealised HTM gain (loss) / equity: UNAVAILABLE: no held-to-maturity fair value or cost filed
 - CET1 ratio: NOT IN XBRL: regulatory capital ratios are reported to bank supervisors (FR Y-9C, Call Reports) and in text, not as us-gaap facts
 
 ## Five fiscal years
@@ -77,6 +77,7 @@ Observations from the figures above; they are not forecasts or recommendations.
 
 - Efficiency ratio of 59.9% is at the median of the 7 bank companies in this set (59.9%).
 - Loans / deposits of 74.2% is above the median of the 6 bank companies in this set (57.7%).
+- Held-to-maturity securities carried an unrealised loss equal to 3.5% of equity, which the balance sheet does not show (they are held at amortised cost).
 
 ## Data coverage and known limits
 

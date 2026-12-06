@@ -1,0 +1,162 @@
+{
+ "version": "fb68-lessons-1",
+ "lessons": [
+  {
+   "title": "Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company",
+   "level": "TESTED IN CODE",
+   "domain": "accounting",
+   "cases": [
+    "FB63 NuScale Power case (`data/fb63/results/audit.json`, stage 'Financial data integrity')"
+   ],
+   "companies": [
+    "SMR"
+   ]
+  },
+  {
+   "title": "Lesson - stale concepts - a revenue concept missing from the map makes current statements look years old",
+   "level": "TESTED IN CODE",
+   "domain": "accounting",
+   "cases": [
+    "FB64-A-2017-03-31-XLV (HCA)"
+   ],
+   "companies": [
+    "HCA",
+    "EQR"
+   ]
+  },
+  {
+   "title": "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins",
+   "level": "TESTED IN CODE",
+   "domain": "valuation",
+   "cases": [
+    "FB64-A-2017-09-29-XLV (INSM)"
+   ],
+   "companies": [
+    "INSM",
+    "MRNA",
+    "MDGL"
+   ]
+  },
+  {
+   "title": "Lesson - share counts - per-class counts and several registrants make a cover page ambiguous",
+   "level": "MEASURED",
+   "domain": "corporate-finance",
+   "cases": [
+    "FB64 cases with share classes UNRESOLVED (`state/fb68/rejections.json`)",
+    "FB63.1 Evergy and Hawaiian Electric (shares.py version 1)"
+   ],
+   "companies": [
+    "GOOGL",
+    "META",
+    "TSN"
+   ]
+  },
+  {
+   "title": "Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility",
+   "level": "MEASURED",
+   "domain": "credit",
+   "cases": [
+    "FB64-A-2017-03-31-XLU (AEP)",
+    "FB64-B-2021-12-31-XLU (SO)",
+    "the other utility cases in [[Research verdicts for the FB64 decisions]]"
+   ],
+   "companies": [
+    "AEP",
+    "SO",
+    "DUK",
+    "D",
+    "NEE"
+   ]
+  },
+  {
+   "title": "Lesson - event dates - historical results dates are estimates, bounded by SEC deadlines",
+   "level": "MEASURED",
+   "domain": "equities",
+   "cases": [
+    "FB65 class REPORT_DATE_MISS (`state/fb64/improve.json`)"
+   ],
+   "companies": []
+  },
+  {
+   "title": "Lesson - extreme moves - a large one-day move is data until a second source confirms it",
+   "level": "MEASURED",
+   "domain": "trading",
+   "cases": [
+    "FB64-B-2020-06-30-XLB (HWM)",
+    "FB64-B-2021-06-30-XLY (GME)"
+   ],
+   "companies": [
+    "HWM",
+    "GME"
+   ]
+  },
+  {
+   "title": "Lesson - stop gaps - a stop limits the planned loss, not the realised one",
+   "level": "MEASURED",
+   "domain": "trading",
+   "cases": [
+    "FB63.1 event windows (`data/fb631/strategy/event_windows.json`)",
+    "FB63.1 and FB64 stopped candidate orders"
+   ],
+   "companies": []
+  },
+  {
+   "title": "Lesson - rule approximations - rounding, quarter counting and fixed stances distort the CIO's gates",
+   "level": "MEASURED",
+   "domain": "methods",
+   "cases": [
+    "FB64 risk vetoes (`state/fb68/rejections.json`)",
+    "FB64 quarterly flags (`state/fb68/verdicts.json`)"
+   ],
+   "companies": [
+    "TSN",
+    "KDP",
+    "RRC",
+    "SM",
+    "AAL"
+   ]
+  },
+  {
+   "title": "Lesson - information leakage - every source must be dated before the decision, to the minute",
+   "level": "VALIDATED ON UNTOUCHED",
+   "domain": "methods",
+   "cases": [
+    "FB63 25% filter (FB63.1 investigation)"
+   ],
+   "companies": [
+    "SMR"
+   ]
+  },
+  {
+   "title": "Lesson - audit discrepancies - two auditors disagreed because the seal order was not provable",
+   "level": "VALIDATED ON UNTOUCHED",
+   "domain": "methods",
+   "cases": [
+    "FB64 cohort A (FB65 class SEAL_ORDER_NOT_PROVEN)"
+   ],
+   "companies": []
+  },
+  {
+   "title": "Lesson - accounting assumptions - zero tags, payout ratios and concept names each broke a calculation",
+   "level": "TESTED IN CODE",
+   "domain": "accounting",
+   "cases": [
+    "FB64-B-2020-06-30-XLI (FLS)"
+   ],
+   "companies": [
+    "FLS",
+    "O",
+    "BAC",
+    "JPM",
+    "WFC",
+    "PNC"
+   ]
+  }
+ ],
+ "levels": {
+  "TESTED IN CODE": 4,
+  "MEASURED": 6,
+  "VALIDATED ON UNTOUCHED": 2
+ },
+ "cio_631_1": "not merged into main"
+}

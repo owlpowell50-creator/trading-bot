@@ -50,6 +50,7 @@ sources:
 | Return on assets | 1.0% | net income / year-end total assets | `NetIncomeLoss` 0000072971-26-000133; `Assets` 0000072971-26-000133 |
 | Return on equity | 11.8% | net income / year-end equity | `NetIncomeLoss` 0000072971-26-000133; `StockholdersEquity` 0000072971-26-000133 |
 | Efficiency ratio | 65.5% | noninterest expense / (net interest income + noninterest income) | `NoninterestExpense` 0000072971-26-000133; `InterestIncomeExpenseNet` 0000072971-26-000133 |
+| Unrealised HTM gain (loss) / equity | -17.8% | (held-to-maturity fair value - amortised cost) / equity: losses the balance sheet does not show | `DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLoss` 0000072971-26-000133; `HeldToMaturitySecuritiesFairValue` 0000072971-26-000133 |
 | Shares outstanding (cover page) | 3,085.6m shares | sum of the 10-K cover-page counts per class (dated after the fiscal year end) | `EntityCommonStockSharesOutstanding` 0000072971-26-000133 |
 
 Not reported as a number, with the reason:
@@ -58,7 +59,6 @@ Not reported as a number, with the reason:
 - Loans: UNAVAILABLE: none of ['LoansAndLeasesReceivableNetReportedAmount', 'FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss', 'LoansAndLeasesReceivableNetOfDeferredIncome', 'NotesReceivableNet'] filed for 2025-12-31
 - Loans / deposits: UNAVAILABLE: missing loans (concepts ['LoansAndLeasesReceivableNetReportedAmount', 'FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss', 'LoansAndLeasesReceivableNetOfDeferredIncome'])
 - Provision / loans: UNAVAILABLE: provision / loans
-- Unrealised HTM gain (loss) / equity: UNAVAILABLE: no held-to-maturity fair value or cost filed
 - CET1 ratio: NOT IN XBRL: regulatory capital ratios are reported to bank supervisors (FR Y-9C, Call Reports) and in text, not as us-gaap facts
 
 ## Five fiscal years
@@ -76,6 +76,7 @@ Not reported as a number, with the reason:
 Observations from the figures above; they are not forecasts or recommendations.
 
 - Efficiency ratio of 65.5% is above the median of the 7 bank companies in this set (59.9%).
+- Held-to-maturity securities carried an unrealised loss equal to 17.8% of equity, which the balance sheet does not show (they are held at amortised cost).
 
 ## Data coverage and known limits
 

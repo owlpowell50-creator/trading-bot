@@ -921,7 +921,439 @@ From mid-2019 on, the record was long enough and negative every time. That is wh
     return t, fm(t, "quantitative", [], ["state/fb68/rejections.json"]) + body
 
 
-NOTES = [banks, insurers, reits, utilities, pre_revenue, semis, oil, industrial, consumer, shares, spac, deadlines, which_revenue, rates, fcf, stops, track_record]
+# ------------------------------------------------------------------------------------------------ the six domains without a method note before (FB68 Part 6)
+def _dur_series(S, concepts, last=8):
+    out = {}
+    for c in concepts:
+        for end, r in S.dur.get(c, {}).items():
+            out.setdefault(end[:4], (r["val"], c, r["accn"]))
+    return dict(sorted(out.items())[-last:])
+
+
+def fx():
+    t = "A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately"
+    co = (("CAT", 18230), ("DE", 315189), ("HON", 773840), ("PG", 80424), ("NKE", 320187), ("XOM", 34088))
+    cash = ["EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "EffectOfExchangeRateOnCashAndCashEquivalents"]
+    txn = ["ForeignCurrencyTransactionGainLossBeforeTax"]
+    years = [str(y) for y in range(2019, 2026)]
+    rows, neg22, n22, trows = [], 0, 0, []
+    for tk, cik in co:
+        S = M.Statements.load(cik)
+        cs, ts = _dur_series(S, cash, 12), _dur_series(S, txn, 12)
+        if any(y in cs for y in years):
+            rows.append([company_link(tk)] + [money(cs[y][0]) if y in cs else "—" for y in years])
+        if "2022" in cs:
+            n22 += 1
+            neg22 += cs["2022"][0] < 0
+        if ts:
+            trows.append([company_link(tk)] + [money(ts[y][0]) if y in ts else "—" for y in years])
+    body = f"""## Idea
+
+A US company that earns abroad is exposed to the dollar in three separate places, and the filings report each one on its
+own line:
+
+1. **Translation of foreign cash.** Cash held in euros or yen is worth fewer dollars when the dollar strengthens. The cash
+   flow statement shows this as the "effect of exchange rate changes on cash", a reconciling line outside operating,
+   investing and financing cash flow.
+2. **Translation of revenue and profit.** Foreign sales convert into fewer dollars. This is inside revenue and is not a
+   separate XBRL fact; companies describe it in the results discussion ("excluding currency, sales grew x%").
+3. **Transaction gains and losses.** Receivables, payables and loans in a foreign currency are revalued through the income
+   statement (`ForeignCurrencyTransactionGainLossBeforeTax`), net of any hedges.
+
+So "currency hurt the company" is three different claims. The research step is to say which channel is meant and read the
+matching line, and to compare growth "at constant currency" when the company gives it.
+
+## Evidence from the Brain's data: effect of exchange rates on cash (fiscal years)
+
+{table(["Company"] + years, rows)}
+
+In fiscal 2022, {neg22} of the {n22} companies reporting the line showed a negative effect on cash. Procter & Gamble's
+fiscal year ends in June and Nike's in May, so their "2022" covers mostly calendar 2021-2022; comparing fiscal years
+across companies needs that alignment first.
+
+## Transaction gains and losses through the income statement
+
+{table(["Company"] + years, trows) if trows else "No company in the set files the line."}
+
+Transaction gains and losses change sign from year to year and between companies in the same year (2021: Caterpillar a
+gain, Deere a loss), because they depend on each company's currency mix and hedging, not on the dollar alone.
+
+## Pitfalls
+
+- The cash line is not a profit or loss; excluding it from free cash flow is correct.
+- Revenue "at constant currency" is a company calculation, not an XBRL fact: quote it from the filing text with the source.
+- Hedging moves the effect between lines (into other comprehensive income for designated hedges).
+
+## Sources
+
+- SEC companyfacts snapshots in `data/fb68/sec/` (concepts named above, latest presentation filed per fiscal year)
+
+## Related
+
+{link('Interest-rate changes reach every sector through a different channel')} · {link('Gross margin and inventory turns show a consumer company\'s pricing power')} · {link('An oil producer\'s cash flow follows the commodity price, so leverage is tested at low prices')}
+"""
+    return t, fm(t, "fx", ["sector/industrials", "sector/consumer-staples"], ["data/fb68/sec"]) + body
+
+
+def _dgs10():
+    """10-year Treasury yields the FB64 and FB63.1 decision records sealed (FRED DGS10, last observation before each decision)."""
+    import glob
+    import re
+    out = {}
+    for p in sorted(glob.glob(str(ROOT / "data" / "fb64" / "cases" / "FB64-[AB]-*" / "decision" / "decision.json")) +
+                    glob.glob(str(ROOT / "data" / "fb631" / "cases" / "*" / "decision" / "decision.json"))):
+        d = json.loads(Path(p).read_text())
+        dd = d.get("decision") or d
+        a = ((dd.get("valuation") or {}).get("assumptions") or {}).get("built_as", "")
+        m = re.search(r"10-year Treasury ([\d.]+)%", a)
+        day = (d.get("decision_timestamp") or "")[:10]
+        if m and day:
+            out[day] = float(m.group(1))
+    return dict(sorted(out.items()))
+
+
+def fixed_income():
+    t = "A bond portfolio's loss from a rise in yields is about its duration times the change in yield"
+    y = _dgs10()
+    banks = (("SIVB", 719739), ("JPM", 19617), ("BAC", 70858), ("WFC", 72971), ("C", 831001), ("USB", 36104), ("PNC", 713676))
+    rows = []
+    d21, d22a, d22b = y.get("2021-12-31"), y.get("2022-09-30"), y.get("2023-03-31")
+    for tk, cik in banks:
+        S = M.Statements.load(cik)
+        ha, hf = S.get("htm_amortized", "2022-12-31"), S.get("htm_fair", "2022-12-31")
+        eq = S.get("equity", "2022-12-31")
+        if not (ha and hf and ha["value"]):
+            rows.append([company_link(tk), "—", "—", "—", "—", "—"])
+            continue
+        loss = hf["value"] / ha["value"] - 1
+        lo = -loss / ((d22a - d21) / 100) if d21 and d22a else None
+        hi = -loss / ((d22b - d21) / 100) if d21 and d22b else None
+        rng = f"{min(lo, hi):.1f} to {max(lo, hi):.1f} years" if lo and hi else "n/a"
+        rows.append([company_link(tk), money(ha["value"]), money(hf["value"]), pct(loss), rng,
+                     pct((hf["value"] - ha["value"]) / eq["value"]) if eq and eq["value"] else "—"])
+    S = M.Statements.load(719739)
+    buckets = []
+    for lab, c in (("within 1 year", "HeldToMaturitySecuritiesDebtMaturitiesWithinOneYearNetCarryingAmount"),
+                   ("1 to 5 years", "HeldToMaturitySecuritiesDebtMaturitiesAfterOneThroughFiveYearsNetCarryingAmount"),
+                   ("5 to 10 years", "HeldToMaturitySecuritiesDebtMaturitiesAfterFiveThroughTenYearsNetCarryingAmount"),
+                   ("after 10 years", "HeldToMaturitySecuritiesDebtMaturitiesAfterTenYearsNetCarryingAmount")):
+        r = S.inst.get(c, {}).get("2022-12-31")
+        if r:
+            buckets.append([lab, money(r["val"]), r["val"]])
+    tot = sum(b[2] for b in buckets)
+    long_share = buckets[-1][2] / tot if tot and buckets and buckets[-1][0] == "after 10 years" else None
+    buckets = [b[:2] for b in buckets]
+    ylines = ", ".join(f"{k} {v:.2f}%" for k, v in y.items() if k >= "2021-06-30" and k <= "2023-09-30")
+    body = f"""## Idea
+
+A fixed-rate bond's price falls when market yields rise. To a first approximation the percentage price change equals minus
+the bond's (modified) duration times the change in yield: a portfolio with a duration of 6 years loses about 6% for each
+1 percentage point rise. Duration is roughly the weighted average time to the cash flows, so long maturities and low
+coupons mean high duration. Mortgage-backed securities lengthen when rates rise, because fewer borrowers prepay.
+
+Working backwards gives a check that needs no portfolio detail: an observed loss divided by the yield change is the
+duration the portfolio behaved as if it had.
+
+## Evidence from the Brain's data: banks' held-to-maturity securities at the end of 2022
+
+The 10-year Treasury yields sealed in the FB64 and FB63.1 decision records (FRED DGS10, last observation before each
+decision): {ylines}. The end-2022 value is not among them, so the yield change since the end of 2021 is bracketed by the
+September 2022 and March 2023 observations.
+
+{table(["Bank", "HTM amortised cost", "HTM fair value", "Price change", "Implied duration (10-year yield change)", "Unrealised loss / equity"], rows)}
+
+SVB Financial's and Bank of America's held-to-maturity books lost a similar share of their value; at roughly the 2.0 to
+2.2 point rise in the 10-year yield, both behaved like portfolios with a duration of about 7 to 8 years. The difference
+that mattered was the last column: the size of the loss against equity, and whether depositors stayed (SVB failed on
+10 March 2023; see [[Banks are analysed through net interest income, credit losses and capital, not revenue and margins]]).
+
+SVB's 2022 10-K splits its held-to-maturity book by contractual maturity (carrying amounts):
+
+{table(["Maturity", "Carrying amount"], buckets)}
+
+{pct(long_share)} of it matures after ten years, the high-duration end.
+
+## Pitfalls
+
+- The implied duration uses the 10-year Treasury; mortgage-backed securities track mortgage rates and spreads, so treat it as
+  an approximation, not a measurement of the portfolio.
+- Held-to-maturity accounting keeps these losses out of earnings and regulatory capital (for most banks); they are real
+  economic losses if the securities must be sold.
+- Convexity makes the duration rule less accurate for large yield moves.
+
+## Sources
+
+- SEC companyfacts (`data/fb68/sec/`): held-to-maturity amortised cost and fair value, maturity buckets
+- SVB closure date: FDIC, Failed Bank List, Silicon Valley Bank (fdic.gov/resources/resolutions/bank-failures/failed-bank-list/silicon-valley.html)
+- 10-year Treasury yields: FRED series DGS10 as sealed in `data/fb64/cases/*/decision/decision.json` and `data/fb631/cases/*/decision/decision.json`
+
+## Related
+
+{link('Banks are analysed through net interest income, credit losses and capital, not revenue and margins')} · {link('Interest-rate changes reach every sector through a different channel')} · {link('The yield curve inverted before each recession since 2000, and the date of a recession is known only months later')}
+"""
+    return t, fm(t, "fixed-income", ["sector/financials"], ["data/fb68/sec", "data/fb64/cases/*/decision/decision.json"]) + body
+
+
+def derivatives():
+    t = "Derivative gains and losses are hedging results, so they are read beside the exposure they offset"
+    co = (("AEP", 4904, "GainLossOnDerivativeInstrumentsNetPretax"), ("DUK", 1326160, "GainLossOnDerivativeInstrumentsNetPretax"),
+          ("SO", 92122, "DerivativeGainLossOnDerivativeNet"), ("D", 715957, "DerivativeGainLossOnDerivativeNet"),
+          ("PGR", 80661, "DerivativeGainLossOnDerivativeNet"), ("ALL", 899051, "DerivativeGainLossOnDerivativeNet"),
+          ("CAT", 18230, "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet"),
+          ("XOM", 34088, "GainLossOnDerivativeInstrumentsNetPretax"), ("NUE", 73309, "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet"))
+    years = [str(y) for y in range(2017, 2026)]
+    rows, swings = [], []
+    for tk, cik, c in co:
+        try:
+            S = M.Statements.load(cik)
+        except FileNotFoundError:
+            continue
+        sr = _dur_series(S, [c], 12)
+        if not any(y in sr for y in years):
+            continue
+        rows.append([company_link(tk), c] + [money(sr[y][0]) if y in sr else "—" for y in years])
+        ks = [y for y in years if y in sr]
+        for a, b in zip(ks, ks[1:]):
+            if int(b) == int(a) + 1:
+                swings.append((abs(sr[b][0] - sr[a][0]), tk, a, sr[a][0], b, sr[b][0]))
+    bal = []
+    for tk, cik in (("JPM", 19617), ("C", 831001), ("WFC", 72971), ("CAT", 18230), ("CVX", 93410), ("INTC", 50863)):
+        S = M.Statements.load(cik)
+        a = sorted(S.inst.get("DerivativeAssets", {}).items())
+        l = sorted(S.inst.get("DerivativeLiabilities", {}).items())
+        eq = S.get("equity", a[-1][0]) if a else None
+        if a and l:
+            bal.append([company_link(tk), a[-1][0][:10], money(a[-1][1]["val"]), money(l[-1][1]["val"]), money(eq["value"]) if eq else "—"])
+    body = f"""## Idea
+
+Companies use derivatives (swaps, forwards, futures, options) mostly to offset an exposure they already have: a utility
+fixes the price of the fuel and power it buys, an insurer hedges its bond portfolio, a manufacturer hedges commodity
+inputs and currencies. The derivative's gain or loss is only half of the picture; the other half is the change in the
+cost or value it protects. A gain on a fuel hedge comes with a higher fuel bill.
+
+Accounting decides where the result appears. Designated cash-flow hedges park the result in other comprehensive income
+until the hedged item hits earnings; fair-value hedges and undesignated derivatives run through earnings at once, so
+earnings jump with market prices while the business has not changed. Research therefore asks three questions: what is
+hedged, which accounting applies, and is the derivative line large against earnings.
+
+## Evidence from the Brain's data: derivative gains (losses) recognised in income, fiscal years
+
+{table(["Company", "Concept"] + years, rows)}
+
+{(lambda w: f"The largest one-year swing in the table: {w[1]} went from {money(w[3])} in {w[2]} to {money(w[5])} in {w[4]}." if w else "")(max(swings) if swings else None)}
+Many companies file this line only in some years, or under a different concept, so blanks are common. A hedge result is
+not an operating result of the year, which is why analysts exclude undesignated hedge results from "adjusted" earnings
+and why the Brain treats the line as an explanation, not as evidence of profitability.
+
+## Derivative positions on the balance sheet (latest 10-K)
+
+{table(["Company", "Date", "Derivative assets", "Derivative liabilities", "Equity"], bal)}
+
+Balance-sheet derivative values are shown after netting agreements and collateral, so a dealer bank's are a small
+fraction of the notional amounts it has traded; neither figure is a measure of risk on its own.
+
+## Pitfalls
+
+- A derivative gain is not free income: look for the offsetting cost or value change.
+- Some companies file the hedge result under a different concept each year; check the concept before comparing years.
+- Notional amounts overstate exposure; fair values after netting understate gross positions.
+
+## Sources
+
+- SEC companyfacts (`data/fb68/sec/`), concepts named in the table
+
+## Related
+
+{link('Utility leverage is judged against the rate base and cash flow, not against industrial companies')} · {link('Insurers are analysed through underwriting results and reserves, not margins on revenue')} · {link('An oil producer\'s cash flow follows the commodity price, so leverage is tested at low prices')}
+"""
+    return t, fm(t, "derivatives", ["sector/utilities"], ["data/fb68/sec"]) + body
+
+
+def portfolio():
+    t = "Diversified, volatility-scaled portfolios gave up little return for much smaller drawdowns in the Brain's backtests"
+    bt = json.loads((ROOT / "state" / "backtest_results.json").read_text())
+    rows = [[k, pct(v["cagr"]), pct(v["vol"]), f"{v['sharpe']:.2f}", pct(v["max_dd"]), v.get("description", "")[:90]]
+            for k, v in bt["strategies"].items()]
+    lt = json.loads((ROOT / "state" / "fb40_longterm.json").read_text())
+    b = lt["benchmark"]
+    elig = sum(1 for r in lt["rows"] if r.get("eligible"))
+    e2 = sum(1 for r in lt["rows"] if not r.get("E2_luck_adjusted"))
+    e3 = sum(1 for r in lt["rows"] if not r.get("E3_beats_benchmark"))
+    body = f"""## Idea
+
+A portfolio's risk is not the sum of its holdings' risks: assets that do not fall together offset each other, so a mix
+can have lower volatility and shallower drawdowns than its parts. Two portfolio rules exploit this: spreading across
+asset classes, and sizing each holding by the inverse of its volatility (so a volatile asset gets a smaller weight)
+with the whole portfolio scaled to a volatility target. The price is usually some return in strong equity markets.
+
+The Brain's own bots apply the same idea to risk budgets: the FB46 risk officer limits each order to the smaller of
+$500 and 1% of equity at its stop, and limits correlated same-direction positions together to 1.5 times that (`$750`);
+the kill switch stops trading at a 2% daily loss or an 8% drawdown (`bot/killswitch.py`).
+
+## Evidence from the Brain's data: the long-term bot's backtests ({bt['start']} to {bt['end']}, {bt['cost_bps']} bp costs)
+
+{table(["Strategy", "CAGR", "Volatility", "Sharpe", "Max drawdown", "Rule"], rows)}
+
+The diversified, inverse-volatility portfolio (CORE) earned about the S&P 500's annual return with about half its
+volatility and less than a third of its worst drawdown. In the separate FB40 walk-forward study (1999-2026, {lt['n_trials']}
+trials), buying and holding the S&P 500 fund returned {pct(b['cagr'])} a year with a worst drawdown of {pct(b['maxdd'])}; {elig} of the {len(lt['rows'])}
+tested portfolios passed every eligibility test: {e2} failed the luck-adjusted test (E2, the result after allowing for the
+number of trials) and {e3} did not beat the benchmark (E3). Smaller drawdowns were common; a reliable excess return was not.
+
+## Pitfalls
+
+- These are backtests: the rules were chosen knowing history, and {lt['n_trials']} trials inflate the best result
+  ({link('A rule picked from many tests will do worse live')}).
+- Correlations rise in crises, so diversification is weakest when it is needed most.
+- Volatility targeting reacts after volatility rises; it does not prevent a fast crash.
+
+## Sources
+
+- `state/backtest_results.json` (long-term bot backtest, generated {bt['generated']}); `state/fb40_longterm.json`
+- Risk limits: `tools/fb46/cro.py`, `bot/killswitch.py`
+
+## Related
+
+{link('Momentum across asset classes is the long-term bot\'s edge')} · {link('Macro and crash filters have not beaten the plain momentum rule')} · {link('Position size is set by the risk budget and the distance to the stop, not by conviction')}
+"""
+    return t, fm(t, "portfolio", [], ["state/backtest_results.json", "state/fb40_longterm.json"]) + body
+
+
+def risk_sizing():
+    t = "Position size is set by the risk budget and the distance to the stop, not by conviction"
+    import glob
+    rs = []
+    for p in sorted(glob.glob(str(ROOT / "data" / "fb64" / "cases" / "FB64-[AB]-*" / "decision" / "decision.json"))):
+        d = json.loads(Path(p).read_text())
+        o = (d.get("decision") or {}).get("order") or {}
+        if o.get("qty") and o.get("price") and o.get("stop"):
+            rs.append((o["qty"] * (o["price"] - o["stop"]), o["qty"], o["price"], o["stop"], d["case"], o.get("sizing_rule", "")))
+    rs.sort()
+    over = [r for r in rs if r[0] > 500]
+    vals = [r[0] for r in rs]
+    med = sorted(vals)[len(vals) // 2] if vals else None
+    rows = [[r[4], r[1], f"${r[2]:,.2f}", f"${r[3]:,.2f}", f"${r[0]:,.2f}"] for r in over]
+    rule = rs[0][5] if rs else ""
+    body = f"""## Idea
+
+Fixed-fractional sizing starts from how much the account may lose if the trade is wrong, not from how good the idea
+looks. With a risk budget R per trade and a stop at distance (entry - stop), the position is R / (entry - stop) shares.
+A wider stop means fewer shares for the same risk. The FB63-FB64 CIO uses R = $500 (the smaller of $500 and 1% of
+equity) and a 15% stop, which gives a notional of about $3,333 ("{rule}").
+
+Two practical details matter. Share counts are whole numbers, and the stop is rounded to the cent after the share count is
+fixed, so the realised risk can land a few cents either side of R. And a stop is not a guaranteed exit: a gap through it
+makes the actual loss larger than R ({link('A stop-loss order fills at the next available price, not at the stop')}).
+
+## Evidence from the Brain's data: the {len(rs)} FB64 candidate orders
+
+Planned risk per order (shares x (entry - stop)): lowest ${min(vals):,.2f}, median ${med:,.2f}, highest ${max(vals):,.2f}.
+{len(over)} orders came out above the $500 limit after rounding, and the FB46 risk officer rejected them:
+
+{table(["Case", "Shares", "Entry", "Stop", "Planned risk"], rows)}
+
+That is the stop-rounding defect: correct risk control (the limit held), wrong sizing arithmetic upstream. BOT 3's
+cio-631.1 branch sizes from the rounded stop; it is not merged, and in none of these cases was the veto the decisive
+reason for no buy ([[Research verdicts for the FB64 decisions]]).
+
+## Pitfalls
+
+- Sizing from conviction ("this one is a strong buy, double it") concentrates risk in the trades the model likes most,
+  which are not reliably the ones that work ({link('A small sample cannot tell skill from luck')}).
+- Round the stop first, then size; or size with a margin under the limit.
+- Risk per trade is not portfolio risk: correlated positions share one budget ({link('Diversified, volatility-scaled portfolios gave up little return for much smaller drawdowns in the Brain\'s backtests')}).
+
+## Sources
+
+- FB64 candidate orders: `data/fb64/cases/*/decision/decision.json` (`order`, `risk_review`)
+- Limits: `tools/fb46/cro.py`, `bot/killswitch.py` (1% risk per order)
+
+## Related
+
+{link('A kill switch belongs in code, not in a prompt')} · {link('Why FB64 approved no investments')}
+"""
+    return t, fm(t, "risk", [], ["data/fb64/cases/*/decision/decision.json"]) + body
+
+
+NBER = [("2001-03", "2001-11", "2001-11-26"), ("2007-12", "2009-06", "2008-12-01"), ("2020-02", "2020-04", "2020-06-08")]
+
+
+def curve_history():
+    t = "The yield curve inverted before each recession since 2000, and the date of a recession is known only months later"
+    mac = json.loads((ROOT / "state" / "macro.json").read_text())
+    s = mac["series"]["T10Y3M"]
+    pts = list(zip(s["dates"], s["values"]))
+    eps, cur = [], None
+    for d, v in pts:
+        if v is None:
+            continue
+        if v < 0 and cur is None:
+            cur = [d, d, v]
+        elif v < 0:
+            cur[1], cur[2] = d, min(cur[2], v)
+        elif cur is not None:
+            eps.append(cur)
+            cur = None
+    if cur:
+        eps.append(cur)
+    # merge inversions separated by under 13 weeks of positive readings
+    merged = []
+    for e in eps:
+        if merged and (date_of(e[0]) - date_of(merged[-1][1])).days < 91:
+            merged[-1][1], merged[-1][2] = e[1], min(merged[-1][2], e[2])
+        else:
+            merged.append(list(e))
+    rows = []
+    for a, b, lo in merged:
+        nxt = next((n for n in NBER if n[0] >= a[:7]), None)
+        lead = ((int(nxt[0][:4]) - int(a[:4])) * 12 + int(nxt[0][5:7]) - int(a[5:7])) if nxt else None
+        rows.append([a, b, f"{lo:+.2f}", f"{nxt[0]} (announced {nxt[2]})" if nxt else "none dated by NBER as of the data",
+                     (f"{lead} month" + ("s" if lead != 1 else "")) if lead is not None else "—"])
+    longest = max(merged, key=lambda e: (date_of(e[1]) - date_of(e[0])).days)
+    deepest = min(merged, key=lambda e: e[2])
+    last = pts[-1]
+    body = f"""## Idea
+
+When short-term Treasury yields rise above long-term yields (an inverted curve), markets are pricing future rate cuts,
+usually because they expect weaker growth. The spread between the 10-year and the 3-month Treasury yield (FRED series
+T10Y3M) inverted before each of the three US recessions since 2000. Two cautions come with that history: the lead time
+varies by more than a year, and the official recession dates are fixed by the NBER's Business Cycle Dating Committee
+months after the fact, so a historical decision may never use a recession date before its announcement.
+
+## Evidence from the Brain's data: inversion episodes, weekly T10Y3M {s['dates'][0]} to {last[0]}
+
+{table(["Inversion began", "Last inverted week", "Deepest (pp)", "Next NBER peak (announced)", "Lead to peak"], rows)}
+
+Episodes separated by fewer than 13 weeks of positive readings are merged. The latest reading is {last[1]:+.2f} pp on {last[0]}.
+The longest episode began on {longest[0]} and lasted {(date_of(longest[1]) - date_of(longest[0])).days // 7} weeks; the deepest began on {deepest[0]} ({deepest[2]:+.2f} pp).
+Lead to peak counts from the first inverted week. As of the data, the NBER has dated no recession after the episode that
+began on {merged[-1][0]}, so that episode tests the rule rather than confirming it.
+
+## Point-in-time use
+
+- The NBER announced the March 2001 peak on 26 November 2001, the December 2007 peak on 1 December 2008 and the February 2020
+  peak on 8 June 2020. A replay that "knows" a recession started before those dates leaks future information.
+- The curve itself is known daily, without revision, so it can be used as of any date.
+- The Brain's macro panel treats the curve as context, not as a trading rule ({link('Recession lights are context, not trading rules')}).
+
+## Sources
+
+- FRED series T10Y3M, as stored in `state/macro.json` (source {mac['source']}, generated {mac['generated'][:10]})
+- NBER, US Business Cycle Expansions and Contractions, and Business Cycle Dating Committee announcements (nber.org/research/business-cycle-dating)
+
+## Related
+
+{link('Interest-rate changes reach every sector through a different channel')} · {link('A bond portfolio\'s loss from a rise in yields is about its duration times the change in yield')} · {link('Macro and crash filters have not beaten the plain momentum rule')}
+"""
+    return t, fm(t, "financial-history", [], ["state/macro.json", "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"]) + body
+
+
+def date_of(s):
+    from datetime import date as _d
+    return _d.fromisoformat(s[:10])
+
+
+NOTES = [banks, insurers, reits, utilities, pre_revenue, semis, oil, industrial, consumer, shares, spac, deadlines, which_revenue, rates, fcf, stops, track_record, fx, fixed_income, derivatives, portfolio, risk_sizing, curve_history]
 
 
 def write() -> dict:

@@ -77,7 +77,10 @@ C = {  # concept lists, in priority order (first available wins; each pick is re
     "allowance": ["FinancingReceivableAllowanceForCreditLossExcludingAccruedInterest", "FinancingReceivableAllowanceForCreditLosses",
                   "LoansAndLeasesReceivableAllowance"],
     "htm_amortized": ["HeldToMaturitySecurities", "HeldToMaturitySecuritiesAmortizedCostAfterAllowanceForCreditLoss",
-                      "DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLoss"],
+                      "DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLoss",
+                      # CECL-era names (2020 on) used by JPMorgan, Bank of America, Wells Fargo, PNC: without them those banks' HTM losses were UNAVAILABLE
+                      "DebtSecuritiesHeldToMaturityExcludingAccruedInterestAfterAllowanceForCreditLoss",
+                      "DebtSecuritiesHeldToMaturityExcludingAccruedInterestBeforeAllowanceForCreditLoss"],
     "htm_fair": ["HeldToMaturitySecuritiesFairValue", "DebtSecuritiesHeldToMaturityFairValue"],
     # insurers
     "premiums_earned": ["PremiumsEarnedNet", "PremiumsEarnedNetPropertyAndCasualty"],

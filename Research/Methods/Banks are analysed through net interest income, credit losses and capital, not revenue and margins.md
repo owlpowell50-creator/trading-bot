@@ -35,12 +35,12 @@ Brain reports it as NOT IN XBRL instead of approximating it.
 
 | Bank | FY | Net interest income | Provision / loans | Loans / deposits | Equity / assets | Efficiency | ROE | HTM gain (loss) / equity |
 |---|---|---|---|---|---|---|---|---|
-| [[JPMorgan Chase & Co (JPM)]] | 2025 | $95.44bn | 1.0% | 57.3% | 8.2% | 52.4% | 15.7% | n/a |
-| [[Bank Of America Corp (BAC)]] | 2025 | $60.10bn | 0.5% | 58.1% | 8.9% | 61.7% | 10.1% | n/a |
-| [[Wells Fargo & Company (WFC)]] | 2025 | $47.48bn | n/a | n/a | 8.4% | 65.5% | 11.8% | n/a |
-| [[Citigroup Inc (C)]] | 2025 | $59.79bn | 1.3% | 52.2% | 8.0% | 64.7% | 6.7% | n/a |
-| [[US Bancorp (USB)]] | 2025 | $16.65bn | 0.6% | 73.5% | 9.4% | 59.0% | 11.6% | n/a |
-| [[PNC Financial Services Group, Inc. (PNC)]] | 2025 | $14.41bn | 0.2% | 74.2% | 10.6% | 59.9% | 11.5% | n/a |
+| [[JPMorgan Chase & Co (JPM)]] | 2025 | $95.44bn | 1.0% | 57.3% | 8.2% | 52.4% | 15.7% | -4.6% |
+| [[Bank Of America Corp (BAC)]] | 2025 | $60.10bn | 0.5% | 58.1% | 8.9% | 61.7% | 10.1% | -26.5% |
+| [[Wells Fargo & Company (WFC)]] | 2025 | $47.48bn | n/a | n/a | 8.4% | 65.5% | 11.8% | -17.8% |
+| [[Citigroup Inc (C)]] | 2025 | $59.79bn | 1.3% | 52.2% | 8.0% | 64.7% | 6.7% | -4.9% |
+| [[US Bancorp (USB)]] | 2025 | $16.65bn | 0.6% | 73.5% | 9.4% | 59.0% | 11.6% | -13.9% |
+| [[PNC Financial Services Group, Inc. (PNC)]] | 2025 | $14.41bn | 0.2% | 74.2% | 10.6% | 59.9% | 11.5% | -3.5% |
 | [[SVB Financial Group (SIVB)]] | 2022 | $4.49bn | 0.6% | 42.5% | 7.6% | 58.3% | 10.1% | -94.7% |
 
 Blank cells are concepts the bank did not file without a dimension (Wells Fargo's total loans, most banks' HTM fair value

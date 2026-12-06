@@ -14,7 +14,7 @@
   {
    "dimension": "source traceability",
    "before": "no company research notes",
-   "after": "2892/2892 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)"
+   "after": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)"
   },
   {
    "dimension": "point-in-time integrity",
@@ -24,7 +24,7 @@
   {
    "dimension": "research completeness",
    "before": "no sector metrics for banks, insurers, REITs; no runway analysis",
-   "after": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 304, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}"
+   "after": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 298, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}"
   },
   {
    "dimension": "sector-specific appropriateness",
@@ -34,7 +34,7 @@
   {
    "dimension": "retrieval relevance (held-out questions)",
    "before": "hit@5 0.09, MRR 0.07 (search over the pre-FB68 notes)",
-   "after": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.74)"
+   "after": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.71)"
   },
   {
    "dimension": "knowledge freshness",
@@ -54,7 +54,17 @@
   {
    "dimension": "reproducibility",
    "before": "n/a",
-   "after": "notes regenerate byte-identically from the snapshots (Research/ tree SHA-256 e8659f36ff55bf2c); commands in the checkpoint"
+   "after": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 78d23d6019409694 (203 notes); identical: True"
+  },
+  {
+   "dimension": "decision support (structured verdicts)",
+   "before": "one word for every case: no buy",
+   "after": "79 FB64 no-buys split into {'DATA INTEGRITY FAILURE': 6, 'INSUFFICIENT EVIDENCE': 0, 'UNATTRACTIVE OPPORTUNITY': 32, 'POTENTIALLY ATTRACTIVE OPPORTUNITY': 14, 'STRATEGY NOT VALIDATED': 27}; all labels kept per case; corrected replays 3, decisions changed 0"
+  },
+  {
+   "dimension": "lessons from failures",
+   "before": "lessons scattered in reports",
+   "after": "12 lessons with evidence levels {'TESTED IN CODE': 4, 'MEASURED': 6, 'VALIDATED ON UNTOUCHED': 2}"
   },
   {
    "dimension": "uncertainty handling",
@@ -73,11 +83,11 @@
   }
  ],
  "note_stats": {
-  "metric_rows": 2892,
-  "rows_with_accession": 2892,
+  "metric_rows": 2898,
+  "rows_with_accession": 2898,
   "status_counts": {
    "SUPPRESSED": 37,
-   "UNAVAILABLE": 304,
+   "UNAVAILABLE": 298,
    "NOT IN XBRL": 34,
    "NOT APPLICABLE": 0
   },
@@ -87,17 +97,19 @@
  "summary": {
   "factual accuracy (independent reference)": "10/10 numeric answers match a separately written reference calculator (first run 7/10: reference mismatches, documented)",
   "financial calculation accuracy (two codebases)": "108/110 BOT 3 tables reproduced by FB68's engine; 2 differences, 0 unexplained",
-  "source traceability": "2892/2892 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
+  "source traceability": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
   "point-in-time integrity": "0 notes cite a filing after their as-of date (contradiction check K5); FB64 frozen records unchanged: True (2009 files)",
-  "research completeness": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 304, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}",
-  "sector-specific appropriateness": "router with 17 profiles; 0 notes show industrial metrics for a bank or insurer (K6); the CIO's utility leverage threshold recorded as 7 open",
-  "retrieval relevance (held-out questions)": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.74)",
+  "research completeness": "141 companies, 11 sectors; metric gaps stated, not filled: {'SUPPRESSED': 37, 'UNAVAILABLE': 298, 'NOT IN XBRL': 34, 'NOT APPLICABLE': 0}",
+  "sector-specific appropriateness": "router with 17 profiles; 0 notes show industrial metrics for a bank or insurer (K6); the CIO's utility leverage threshold recorded as 7 open method contradictions",
+  "retrieval relevance (held-out questions)": "hit@5 1.00, recall@5 1.00, MRR 0.97 (search alone on the new notes: hit@5 0.86, MRR 0.71)",
   "knowledge freshness": "43 company notes on fiscal 2025 or later; 98 dated to an FB63.1/FB64 decision day (kept point in time on purpose)",
   "contradiction detection": "24 found ({'LOW': 7, 'HIGH': 3, 'MEDIUM': 14}); 10 resolved by evidence; 14 open with owners",
   "financial question answering": "10/10 demonstrations pass their independent checks",
-  "reproducibility": "notes regenerate byte-identically from the snapshots (Research/ tree SHA-256 e8659f36ff55bf2c); commands in the checkpoint",
+  "reproducibility": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 78d23d6019409694 (203 notes); identical: True",
+  "decision support (structured verdicts)": "79 FB64 no-buys split into {'DATA INTEGRITY FAILURE': 6, 'INSUFFICIENT EVIDENCE': 0, 'UNATTRACTIVE OPPORTUNITY': 32, 'POTENTIALLY ATTRACTIVE OPPORTUNITY': 14, 'STRATEGY NOT VALIDATED': 27}; all labels kept per case; corr",
+  "lessons from failures": "12 lessons with evidence levels {'TESTED IN CODE': 4, 'MEASURED': 6, 'VALIDATED ON UNTOUCHED': 2}",
   "uncertainty handling": "37 meaningless ratios suppressed with the reason; 34 measures named as not in XBRL rather than estimated",
-  "data defects found": "44 findings across 155 snapshots: {'PRIORITY_PICKS_SMALLER': 21, 'SHARE_CLASSES': 14, 'NO_MEANINGFUL_REVENUE': 1, 'STALE_REVENUE': 2, 'MISSI",
+  "data defects found": "44 findings across 155 snapshots: {'PRIORITY_PICKS_SMALLER': 21, 'SHARE_CLASSES': 14, 'NO_MEANINGFUL_REVENUE': 1, 'STALE_REVENUE': 2, 'MISSING_REVENUE_CONCEPT': 2, 'NO_REVENUE_REPORTED': 1, 'ZERO_REVENUE_PICKED': 3}",
   "investment performance": "unchanged and not claimed: FB68 improves research, not returns; no strategy was changed or promoted"
  }
 }

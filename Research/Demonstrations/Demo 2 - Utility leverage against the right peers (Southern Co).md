@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** UTILITY
 
-**Notes the retriever returned:** [[Southern Co (SO)]] · [[Utility leverage is judged against the rate base and cash flow, not against industrial companies]] · [[Utilities sector research]] · [[Evergy, Inc. (EVRG)]] · [[Pinnacle West Capital Corp (PNW)]]
+**Notes the retriever returned:** [[Southern Co (SO)]] · [[Utility leverage is judged against the rate base and cash flow, not against industrial companies]] · [[Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility]] · [[Utilities sector research]] · [[Evergy, Inc. (EVRG)]]
 
 ## Result
 

@@ -146,5 +146,74 @@ class RetrievalAndContradictions(unittest.TestCase):
         self.assertFalse([f for f in r["items"] if f["check"] == "K5 leakage"])  # no note cites a filing after its own as-of date
 
 
+class VerdictsAndLessons(unittest.TestCase):
+    def test_every_no_buy_gets_one_of_five_verdicts_and_keeps_all_labels(self):
+        from tools.fb68 import verdicts as V
+        r = json.loads((ROOT / "state" / "fb68" / "verdicts.json").read_text())
+        self.assertEqual(r["cases"], 79)
+        self.assertEqual(sum(r["primary"].values()), 79)
+        self.assertEqual(set(r["primary"]), set(V.ORDER))
+        self.assertFalse(any(x["case"].startswith("FB64-C-") for x in r["rows"]))
+        by = {x["case"]: x for x in r["rows"]}
+        self.assertEqual(by["FB64-A-2017-09-29-XLV"]["verdict"]["primary"], V.DIF)        # Insmed: engine crash on zero revenue
+        self.assertEqual(by["FB64-B-2020-06-30-XLI"]["verdict"]["primary"], V.DIF)        # Flowserve: zero revenue tag
+        self.assertEqual(by["FB64-A-2017-09-29-XLP"]["verdict"]["primary"], V.UNA)        # Hain: two negative lines
+        self.assertEqual(by["FB64-B-2019-06-28-XLI"]["verdict"]["primary"], V.POT)        # Cummins: research for, strategy gate against
+        for x in r["rows"]:                                                                # the original decision is a copy, never rewritten
+            self.assertIn(x["original_historical_decision"]["engine"], ("NO TRADE", "INSUFFICIENT EVIDENCE", "REJECTED", "ERROR"))
+            self.assertIsNone(x["new_validation_experiment"])
+
+    def test_the_classifier_never_reads_an_outcome(self):
+        from tools.fb68 import verdicts as V
+        rej = json.loads((ROOT / "state" / "fb68" / "rejections.json").read_text())
+        row = dict(rej["rows"][0])
+        with self.assertRaises(AssertionError):
+            V.categorise(row, V._record(row["case"]), [])                                  # a row carrying an outcome is refused
+        row.pop("candidate_excess_vs_spy")
+        a = V.categorise(row, V._record(row["case"]), [])
+        row["stances"] = dict(row["stances"])
+        b = V.categorise(dict(row), V._record(row["case"]), [])
+        self.assertEqual(a, b)
+
+    def test_corrected_replays_change_no_decision_and_use_no_later_filing(self):
+        r = json.loads((ROOT / "state" / "fb68" / "verdicts.json").read_text())
+        reps = [x for x in r["rows"] if x["corrected_research_replay"]]
+        self.assertEqual({x["case"] for x in reps}, {"FB64-A-2017-03-31-XLV", "FB64-A-2017-09-29-XLV", "FB64-B-2020-06-30-XLI"})
+        for x in reps:
+            rp = x["corrected_research_replay"]
+            self.assertEqual(rp["values_filed_after_cutoff"], 0)
+            self.assertIn("unchanged", rp["decision_under_replay"])
+        self.assertEqual(r["values_filed_after_decision"], 0)
+
+    def test_lessons_carry_an_evidence_level_and_resolve_their_links(self):
+        import re
+        r = json.loads((ROOT / "state" / "fb68" / "lessons.json").read_text())
+        self.assertEqual(len(r["lessons"]), 12)
+        allowed = {"MEASURED", "TESTED IN CODE", "VALIDATED ON UNTOUCHED", "NOT VALIDATED"}
+        names = {p.stem for p in ROOT.rglob("*.md") if ".git" not in p.parts} | {"Research"}
+        for L in r["lessons"]:
+            self.assertIn(L["level"], allowed)
+            t = (ROOT / "Research" / "Lessons" / f"{L['title']}.md").read_text()
+            self.assertNotIn("links not yet in the vault", t)
+            for m in re.findall(r"\[\[([^\]|#]+)", t):
+                self.assertIn(m.strip(), names, (L["title"], m))
+
+    @unittest.skipUnless(HAVE_SEC, "FB68 SEC research snapshots not present")
+    def test_cecl_era_held_to_maturity_concepts_are_read(self):
+        from tools.fb68 import metrics as M
+        S = M.Statements.load(70858)                                                       # Bank of America, 10-K 2022
+        a, f = S.get("htm_amortized", "2022-12-31"), S.get("htm_fair", "2022-12-31")
+        self.assertEqual(a["value"], 632825000000)
+        self.assertEqual(f["value"], 524267000000)
+
+
+class Licensing(unittest.TestCase):
+    def test_every_committed_raw_price_file_is_hashed_and_nothing_was_removed(self):
+        r = json.loads((ROOT / "state" / "fb68" / "licensing.json").read_text())
+        self.assertEqual(r["hashes_in_manifests"], r["committed_raw_price_files"])
+        self.assertEqual(r["hash_mismatches"], [])
+        self.assertGreaterEqual(r["committed_raw_price_files"], 163)                       # FB68 deletes nothing: an owner decision
+
+
 if __name__ == "__main__":
     unittest.main()
