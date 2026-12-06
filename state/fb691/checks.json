@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-06T15:56:43Z",
+ "generated": "2026-12-06T16:16:24Z",
  "version": "fb691-1",
  "class_version": "fb691-class-1",
  "code_sha256": {
   "tools/fb691/__init__.py": "63a02b6e0e9e312c051bac9ba2c48d325b6eec9eb61afe8d32dc4111b233465e",
   "tools/fb691/classify.py": "3bdb66cf52aa759ec1e55f96f24494fca248b1ef732194346014af1e7cfc3191",
-  "tools/fb691/facts.py": "f938a13430434b028ee1c072419076f2d32a3f7a71aebb0433e545daeb8efd6e",
+  "tools/fb691/facts.py": "5fd9cc14dd665c8abc2dcd4f9b4e42159a61c602616510b5c57af00671848efc",
   "tools/fb691/build.py": "3aa5101bf73408ef5d9ab4282d939bfda4e7c9b1a0916a1481421a5b593b9c62",
-  "tools/fb691/secdata.py": "f09c060716d1dcd14bd5c3926bcfb2a341f882c270d6f4fbe48431a647aff5c9",
-  "tools/fb691/pipeline.py": "78a832f511d8823b9ecca82342555b335dde750a48fc475931fd60db414407bb",
-  "tools/fb691/report.py": "38a3cb2b303dd3504451d3e5057e785acbf9dffc5f581b790d64fefae91d2dc0",
+  "tools/fb691/secdata.py": "2e1e98c40c56df091516111bb1808d6f5ae534db936181ad2dd1d7082cfbc5f0",
+  "tools/fb691/pipeline.py": "f258eb49643bc7d80202fe2e216168f0023d3a29cd12f5218aef1c7442bfb699",
+  "tools/fb691/report.py": "6f37cda109339c30ad4dc59f82b1a82450a29dc445e7874677161971495bb8c3",
   "tools/fb691/verify.py": "70a0e09b023c4b0b6dd3d883e15bcbc39364f081ca38e4debb6237be25452974",
   "tools/fb691/trust.py": "cf93181f1527ba34c6d2c97ca982290e91d3cb971dad22f6d2d01345e34092d8",
   "tools/fb691/evaluate.py": "5a1d9906a3a0d397538e00e57c14a85a4504e2712f3842d1ee4a46eec503b60f",
@@ -483,5 +483,566 @@
   "1577526",
   "1590714",
   "1771515"
- ]
+ ],
+ "point_in_time_operating_exclusions": {
+  "filers_kept_out_at_least_once": 332,
+  "stock_months": 3493,
+  "filers_by_year_of_first_mapped_revenue_fact": {
+   "2012": 2,
+   "2016": 5,
+   "2017": 25,
+   "2018": 64,
+   "2019": 47,
+   "2020": 34,
+   "2021": 55,
+   "2022": 22,
+   "2023": 18,
+   "2024": 25,
+   "2025": 25,
+   "2026": 9,
+   "none": 1
+  },
+  "top": [
+   {
+    "cik": 1937926,
+    "company": "BROOKFIELD ASSET MANAGEMENT LTD.",
+    "months_out": 103,
+    "first_revenue_fact": "2025-05-09",
+    "first_assets_fact": "2023-04-03",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 2005951,
+    "company": "Smurfit Westrock plc",
+    "months_out": 97,
+    "first_revenue_fact": "2024-11-08",
+    "first_assets_fact": "2024-06-07",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 2012383,
+    "company": "BlackRock, Inc.",
+    "months_out": 97,
+    "first_revenue_fact": "2024-11-06",
+    "first_assets_fact": "2024-11-06",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1996862,
+    "company": "BUNGE GLOBAL SA",
+    "months_out": 88,
+    "first_revenue_fact": "2024-02-22",
+    "first_assets_fact": "2024-02-22",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1212545,
+    "company": "WESTERN ALLIANCE BANCORPORATION",
+    "months_out": 85,
+    "first_revenue_fact": "2024-02-28",
+    "first_assets_fact": "2011-08-05",
+    "ipo_prospectus": "2005-07-01",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1650372,
+    "company": "Atlassian Corporation",
+    "months_out": 71,
+    "first_revenue_fact": "2022-11-04",
+    "first_assets_fact": "2022-11-04",
+    "ipo_prospectus": "2015-12-10",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1915657,
+    "company": "HF SINCLAIR CORPORATION",
+    "months_out": 67,
+    "first_revenue_fact": "2022-05-09",
+    "first_assets_fact": "2022-05-09",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1858681,
+    "company": "APOLLO GLOBAL MANAGEMENT, INC.",
+    "months_out": 63,
+    "first_revenue_fact": "2022-05-10",
+    "first_assets_fact": "2022-05-10",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1973266,
+    "company": "TKO GROUP HOLDINGS, INC.",
+    "months_out": 62,
+    "first_revenue_fact": "2023-11-07",
+    "first_assets_fact": "2023-11-07",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1995807,
+    "company": "LandBridge Corporation",
+    "months_out": 58,
+    "first_revenue_fact": "2024-08-08",
+    "first_assets_fact": "2024-08-08",
+    "ipo_prospectus": "2024-06-28",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1835632,
+    "company": "MARVELL TECHNOLOGY, INC",
+    "months_out": 56,
+    "first_revenue_fact": "2021-06-09",
+    "first_assets_fact": "2021-06-09",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 2030781,
+    "company": "SailPoint, Inc.",
+    "months_out": 50,
+    "first_revenue_fact": "2025-06-12",
+    "first_assets_fact": "2025-06-12",
+    "ipo_prospectus": "2025-02-14",
+    "kind": "continuous"
+   },
+   {
+    "cik": 109380,
+    "company": "ZIONS BANCORPORATION, NATIONAL ASSOCIATION",
+    "months_out": 49,
+    "first_revenue_fact": "2020-11-04",
+    "first_assets_fact": "2010-08-09",
+    "ipo_prospectus": "1997-04-01",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1971213,
+    "company": "Sinclair,\u00a0Inc.",
+    "months_out": 46,
+    "first_revenue_fact": "2023-08-09",
+    "first_assets_fact": "2023-08-09",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1556593,
+    "company": "Rithm Capital Corp.",
+    "months_out": 45,
+    "first_revenue_fact": "2020-07-27",
+    "first_assets_fact": "2013-07-12",
+    "ipo_prospectus": "2014-04-28",
+    "kind": "continuous"
+   },
+   {
+    "cik": 2007855,
+    "company": "VENTURE GLOBAL, INC.",
+    "months_out": 45,
+    "first_revenue_fact": "2025-05-13",
+    "first_assets_fact": "2025-05-13",
+    "ipo_prospectus": "2025-01-24",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1800227,
+    "company": "People Incorporated",
+    "months_out": 44,
+    "first_revenue_fact": "2020-06-03",
+    "first_assets_fact": "2020-06-03",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1958086,
+    "company": "CORE LABORATORIES INC.",
+    "months_out": 40,
+    "first_revenue_fact": "2023-07-27",
+    "first_assets_fact": "2023-07-27",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1944013,
+    "company": "CRANE COMPANY",
+    "months_out": 38,
+    "first_revenue_fact": "2023-05-10",
+    "first_assets_fact": "2023-05-10",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1580608,
+    "company": "SANTANDER CONSUMER USA HOLDINGS INC.",
+    "months_out": 37,
+    "first_revenue_fact": "2020-02-27",
+    "first_assets_fact": "2014-05-15",
+    "ipo_prospectus": "2014-01-24",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1770450,
+    "company": "Xerox Holdings Corp",
+    "months_out": 37,
+    "first_revenue_fact": "2019-11-06",
+    "first_assets_fact": "2019-11-06",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1981792,
+    "company": "HOWARD HUGHES HOLDINGS INC.",
+    "months_out": 37,
+    "first_revenue_fact": "2023-11-06",
+    "first_assets_fact": "2023-11-06",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 2020795,
+    "company": "Uniti Group Inc.",
+    "months_out": 36,
+    "first_revenue_fact": "2025-11-07",
+    "first_assets_fact": "2025-11-07",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1504008,
+    "company": "BankUnited,\u00a0Inc.",
+    "months_out": 33,
+    "first_revenue_fact": "2019-08-06",
+    "first_assets_fact": "2011-08-12",
+    "ipo_prospectus": "2011-01-31",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1581068,
+    "company": "Brixmor Property Group Inc.",
+    "months_out": 33,
+    "first_revenue_fact": "2019-07-29",
+    "first_assets_fact": "2013-12-03",
+    "ipo_prospectus": "2013-10-31",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1792580,
+    "company": "Ovintiv Inc.",
+    "months_out": 33,
+    "first_revenue_fact": "2020-02-21",
+    "first_assets_fact": "2020-02-21",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 849395,
+    "company": "CRH PUBLIC LTD CO",
+    "months_out": 31,
+    "first_revenue_fact": "2024-02-29",
+    "first_assets_fact": "2024-02-29",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1744489,
+    "company": "WALT DISNEY CO/",
+    "months_out": 31,
+    "first_revenue_fact": "2019-05-08",
+    "first_assets_fact": "2019-05-08",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1757898,
+    "company": "STERIS plc",
+    "months_out": 31,
+    "first_revenue_fact": "2019-05-30",
+    "first_assets_fact": "2019-05-30",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1906324,
+    "company": "QUIDELORTHO CORP",
+    "months_out": 31,
+    "first_revenue_fact": "2022-08-05",
+    "first_assets_fact": "2022-08-05",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 921082,
+    "company": "HIGHWOODS PROPERTIES, INC.",
+    "months_out": 30,
+    "first_revenue_fact": "2019-04-23",
+    "first_assets_fact": "2010-07-28",
+    "ipo_prospectus": "1996-06-21",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1298675,
+    "company": "CUBESMART",
+    "months_out": 30,
+    "first_revenue_fact": "2019-04-26",
+    "first_assets_fact": "2011-08-09",
+    "ipo_prospectus": "2004-10-25",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1594012,
+    "company": "INVESTORS BANCORP, INC.",
+    "months_out": 30,
+    "first_revenue_fact": "2019-05-10",
+    "first_assets_fact": "2014-05-12",
+    "ipo_prospectus": "2014-05-02",
+    "kind": "continuous"
+   },
+   {
+    "cik": 2011641,
+    "company": "Ferguson Enterprises Inc.",
+    "months_out": 30,
+    "first_revenue_fact": "2024-09-25",
+    "first_assets_fact": "2024-09-25",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 794170,
+    "company": "Toll Brothers, Inc.",
+    "months_out": 29,
+    "first_revenue_fact": "2019-03-08",
+    "first_assets_fact": "2010-09-08",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1040593,
+    "company": "CARRIZO OIL & GAS INC",
+    "months_out": 29,
+    "first_revenue_fact": "2019-03-01",
+    "first_assets_fact": "2011-08-12",
+    "ipo_prospectus": "1997-08-06",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1754301,
+    "company": "Fox Corp",
+    "months_out": 29,
+    "first_revenue_fact": "2019-03-18",
+    "first_assets_fact": "2019-03-18",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 888491,
+    "company": "OMEGA HEALTHCARE INVESTORS, INC.",
+    "months_out": 28,
+    "first_revenue_fact": "2019-02-26",
+    "first_assets_fact": "2010-08-06",
+    "ipo_prospectus": "2007-03-29",
+    "kind": "continuous"
+   },
+   {
+    "cik": 893949,
+    "company": "Pediatrix Medical Group, Inc.",
+    "months_out": 28,
+    "first_revenue_fact": "2019-02-14",
+    "first_assets_fact": "2010-08-31",
+    "ipo_prospectus": "1996-07-30",
+    "kind": "continuous"
+   },
+   {
+    "cik": 899689,
+    "company": "Vornado Realty Trust",
+    "months_out": 28,
+    "first_revenue_fact": "2019-02-11",
+    "first_assets_fact": "2009-08-21",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1281761,
+    "company": "Regions Financial Corporation",
+    "months_out": 28,
+    "first_revenue_fact": "2019-02-22",
+    "first_assets_fact": "2009-08-05",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1289490,
+    "company": "EXTRA SPACE STORAGE INC.",
+    "months_out": 28,
+    "first_revenue_fact": "2019-02-26",
+    "first_assets_fact": "2010-08-06",
+    "ipo_prospectus": "2004-08-12",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1739940,
+    "company": "The Cigna Group",
+    "months_out": 28,
+    "first_revenue_fact": "2019-02-28",
+    "first_assets_fact": "2019-02-28",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1883685,
+    "company": "DRAFTKINGS INC.",
+    "months_out": 28,
+    "first_revenue_fact": "2022-05-06",
+    "first_assets_fact": "2022-05-06",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 35527,
+    "company": "Fifth Third Bancorp",
+    "months_out": 25,
+    "first_revenue_fact": "2018-11-06",
+    "first_assets_fact": "2009-08-10",
+    "ipo_prospectus": "1995-04-24",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1004434,
+    "company": "AFFILIATED MANAGERS GROUP,\u00a0INC.",
+    "months_out": 25,
+    "first_revenue_fact": "2018-11-01",
+    "first_assets_fact": "2010-08-09",
+    "ipo_prospectus": "1997-11-24",
+    "kind": "continuous"
+   },
+   {
+    "cik": 906345,
+    "company": "CAMDEN PROPERTY TRUST",
+    "months_out": 24,
+    "first_revenue_fact": "2018-10-26",
+    "first_assets_fact": "2010-07-30",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1058090,
+    "company": "CHIPOTLE MEXICAN GRILL, INC.",
+    "months_out": 24,
+    "first_revenue_fact": "2018-10-26",
+    "first_assets_fact": "2010-07-27",
+    "ipo_prospectus": "2006-05-19",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1474098,
+    "company": "PEBBLEBROOK HOTEL TRUST",
+    "months_out": 24,
+    "first_revenue_fact": "2018-11-01",
+    "first_assets_fact": "2011-08-02",
+    "ipo_prospectus": "2009-12-09",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1897982,
+    "company": "ASPEN TECHNOLOGY,\u00a0INC.",
+    "months_out": 24,
+    "first_revenue_fact": "2022-05-16",
+    "first_assets_fact": "2022-05-16",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 921825,
+    "company": "FIRST INDUSTRIAL REALTY TRUST, INC.",
+    "months_out": 23,
+    "first_revenue_fact": "2018-10-26",
+    "first_assets_fact": "2011-08-05",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 2074176,
+    "company": "Viper Energy, Inc.",
+    "months_out": 23,
+    "first_revenue_fact": "2025-11-05",
+    "first_assets_fact": "2025-11-05",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 70318,
+    "company": "TENET HEALTHCARE CORP",
+    "months_out": 22,
+    "first_revenue_fact": "2018-08-06",
+    "first_assets_fact": "2010-08-03",
+    "ipo_prospectus": "1995-02-22",
+    "kind": "continuous"
+   },
+   {
+    "cik": 785161,
+    "company": "Encompass Health Corporation",
+    "months_out": 22,
+    "first_revenue_fact": "2018-08-02",
+    "first_assets_fact": "2010-08-05",
+    "ipo_prospectus": "1994-06-24",
+    "kind": "continuous"
+   },
+   {
+    "cik": 927066,
+    "company": "DAVITA INC.",
+    "months_out": 22,
+    "first_revenue_fact": "2018-08-01",
+    "first_assets_fact": "2009-08-07",
+    "ipo_prospectus": "1996-10-31",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1035002,
+    "company": "VALERO ENERGY CORP/TX",
+    "months_out": 22,
+    "first_revenue_fact": "2018-08-06",
+    "first_assets_fact": "2009-08-07",
+    "ipo_prospectus": null,
+    "kind": "continuous"
+   },
+   {
+    "cik": 1025996,
+    "company": "KILROY REALTY CORP",
+    "months_out": 21,
+    "first_revenue_fact": "2018-07-26",
+    "first_assets_fact": "2010-08-04",
+    "ipo_prospectus": "1997-01-30",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1035443,
+    "company": "ALEXANDRIA REAL ESTATE EQUITIES, INC.",
+    "months_out": 21,
+    "first_revenue_fact": "2018-07-31",
+    "first_assets_fact": "2010-08-04",
+    "ipo_prospectus": "1997-05-29",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1045609,
+    "company": "Prologis, Inc.",
+    "months_out": 21,
+    "first_revenue_fact": "2018-07-23",
+    "first_assets_fact": "2011-09-08",
+    "ipo_prospectus": "1997-11-24",
+    "kind": "continuous"
+   },
+   {
+    "cik": 1295810,
+    "company": "Sunstone Hotel Investors, Inc.",
+    "months_out": 21,
+    "first_revenue_fact": "2018-08-01",
+    "first_assets_fact": "2011-05-06",
+    "ipo_prospectus": "2004-10-22",
+    "kind": "continuous"
+   }
+  ]
+ }
 }

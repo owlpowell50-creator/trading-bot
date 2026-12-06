@@ -6011,6 +6011,7 @@
   "meaning": {
    "zero": "reported as 0 (a pre-revenue company); a growth rate from it is undefined, not infinite",
    "negative (invalid)": "never a valid total revenue",
+   "zero shadow (invalid)": "a 0 under one concept while the same filing reports the figure under another (Flowserve)",
    "missing": "no mapped revenue for a year the filer reported (see A)",
    "not applicable": "a shell has no operating revenue"
   },
@@ -6018,183 +6019,453 @@
    "values": 45198,
    "zero": 763,
    "negative (invalid)": 34,
-   "years with net income but no mapped revenue (missing)": 3624
-  }
+   "years with net income but no mapped revenue (missing)": 3624,
+   "zero shadowed by a positive figure in the same filing (invalid; repaired in v2.1)": 52,
+   "filers with a zero shadow": 18
+  },
+  "zero_shadow_cases": [
+   {
+    "cik": 20212,
+    "company": "Churchill Downs Inc",
+    "cases": [
+     [
+      "2013-12-31",
+      "SalesRevenueServicesNet",
+      779325000,
+      "0000020212-14-000007"
+     ],
+     [
+      "2014-12-31",
+      "SalesRevenueServicesNet",
+      812934000,
+      "0000020212-15-000011"
+     ],
+     [
+      "2015-12-31",
+      "SalesRevenueServicesNet",
+      1212301000,
+      "0000020212-16-000065"
+     ]
+    ]
+   },
+   {
+    "cik": 30625,
+    "company": "FLOWSERVE CORP",
+    "cases": [
+     [
+      "2013-12-31",
+      "SalesRevenueNet",
+      4954619000,
+      "0000030625-14-000017"
+     ],
+     [
+      "2014-12-31",
+      "SalesRevenueNet",
+      4877885000,
+      "0000030625-15-000021"
+     ],
+     [
+      "2015-12-31",
+      "SalesRevenueNet",
+      4561030000,
+      "0000030625-16-000121"
+     ],
+     [
+      "2016-12-31",
+      "SalesRevenueNet",
+      3991462000,
+      "0000030625-17-000046"
+     ],
+     [
+      "2017-12-31",
+      "SalesRevenueNet",
+      3660831000,
+      "0001628280-18-002486"
+     ],
+     [
+      "2018-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      3832666000,
+      "0000030625-19-000009"
+     ],
+     [
+      "2019-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      3944850000,
+      "0000030625-20-000007"
+     ],
+     [
+      "2020-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      3728134000,
+      "0000030625-21-000034"
+     ],
+     [
+      "2021-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      3541060000,
+      "0000030625-22-000039"
+     ],
+     [
+      "2022-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      3615120000,
+      "0000030625-23-000077"
+     ],
+     [
+      "2023-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      4320577000,
+      "0000030625-24-000025"
+     ],
+     [
+      "2024-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      4557806000,
+      "0000030625-25-000039"
+     ],
+     [
+      "2025-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      4729260000,
+      "0000030625-26-000003"
+     ]
+    ]
+   },
+   {
+    "cik": 55529,
+    "company": "KEWAUNEE SCIENTIFIC CORPORATION",
+    "cases": [
+     [
+      "2014-04-30",
+      "SalesRevenueNet",
+      111166000,
+      "0001193125-14-272359"
+     ]
+    ]
+   },
+   {
+    "cik": 744825,
+    "company": "AMERICAN SHARED HOSPITAL SERVICES",
+    "cases": [
+     [
+      "2009-12-31",
+      "SalesRevenueServicesNet",
+      16768000,
+      "0001144204-12-018468"
+     ],
+     [
+      "2010-12-31",
+      "SalesRevenueServicesNet",
+      16675000,
+      "0001144204-12-018468"
+     ]
+    ]
+   },
+   {
+    "cik": 766421,
+    "company": "ALASKA AIR GROUP, INC.",
+    "cases": [
+     [
+      "2013-12-31",
+      "SalesRevenueNet",
+      5156000000,
+      "0000766421-14-000010"
+     ],
+     [
+      "2014-12-31",
+      "SalesRevenueNet",
+      5368000000,
+      "0000766421-15-000009"
+     ],
+     [
+      "2015-12-31",
+      "SalesRevenueNet",
+      5598000000,
+      "0000766421-16-000065"
+     ],
+     [
+      "2016-12-31",
+      "SalesRevenueNet",
+      5931000000,
+      "0000766421-17-000016"
+     ],
+     [
+      "2017-12-31",
+      "SalesRevenueNet",
+      7933000000,
+      "0000766421-18-000015"
+     ]
+    ]
+   },
+   {
+    "cik": 818479,
+    "company": "DENTSPLY SIRONA Inc.",
+    "cases": [
+     [
+      "2015-12-31",
+      "SalesRevenueNet",
+      2674300000,
+      "0000818479-16-000056"
+     ],
+     [
+      "2016-12-31",
+      "SalesRevenueNet",
+      3745300000,
+      "0000818479-17-000007"
+     ]
+    ]
+   },
+   {
+    "cik": 880807,
+    "company": "AMERICAN SUPERCONDUCTOR CORP /DE/",
+    "cases": [
+     [
+      "2015-03-31",
+      "SalesRevenueNet",
+      70530000,
+      "0001564590-15-004664"
+     ],
+     [
+      "2016-03-31",
+      "SalesRevenueNet",
+      96023000,
+      "0001564590-16-020115"
+     ]
+    ]
+   },
+   {
+    "cik": 1041803,
+    "company": "PriceSmart, Inc.",
+    "cases": [
+     [
+      "2014-08-31",
+      "SalesRevenueNet",
+      2517567000,
+      "0001041803-14-000053"
+     ],
+     [
+      "2015-08-31",
+      "SalesRevenueNet",
+      2802603000,
+      "0001041803-15-000046"
+     ]
+    ]
+   },
+   {
+    "cik": 1094038,
+    "company": "MARKER THERAPEUTICS,\u00a0INC.",
+    "cases": [
+     [
+      "2021-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      1241710,
+      "0001410578-22-000418"
+     ]
+    ]
+   },
+   {
+    "cik": 1130166,
+    "company": "Bio Green Med Solution, Inc.",
+    "cases": [
+     [
+      "2025-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      747000,
+      "0001493152-26-013669"
+     ]
+    ]
+   },
+   {
+    "cik": 1227654,
+    "company": "Compass Minerals International, Inc.",
+    "cases": [
+     [
+      "2013-12-31",
+      "SalesRevenueGoodsNet",
+      1129600000,
+      "0001140361-14-009227"
+     ]
+    ]
+   },
+   {
+    "cik": 1320461,
+    "company": "COOPER-STANDARD HOLDINGS INC.",
+    "cases": [
+     [
+      "2014-12-31",
+      "SalesRevenueGoodsNet",
+      3243987000,
+      "0001320461-15-000038"
+     ],
+     [
+      "2015-12-31",
+      "SalesRevenueGoodsNet",
+      3342804000,
+      "0001320461-16-000094"
+     ],
+     [
+      "2016-12-31",
+      "SalesRevenueGoodsNet",
+      3472891000,
+      "0001320461-17-000014"
+     ],
+     [
+      "2017-12-31",
+      "SalesRevenueGoodsNet",
+      3618126000,
+      "0001320461-18-000004"
+     ],
+     [
+      "2018-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      3629293000,
+      "0001320461-19-000009"
+     ],
+     [
+      "2019-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      3108400000,
+      "0001320461-20-000009"
+     ],
+     [
+      "2020-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      2375439000,
+      "0001320461-21-000045"
+     ],
+     [
+      "2021-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      2330191000,
+      "0001320461-22-000038"
+     ],
+     [
+      "2022-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      2525391000,
+      "0001320461-23-000047"
+     ],
+     [
+      "2023-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      2815879000,
+      "0001320461-24-000034"
+     ]
+    ]
+   },
+   {
+    "cik": 1551182,
+    "company": "EATON CORPORATION plc",
+    "cases": [
+     [
+      "2013-12-31",
+      "SalesRevenueNet",
+      22046000000,
+      "0001551182-14-000011"
+     ],
+     [
+      "2014-12-31",
+      "SalesRevenueNet",
+      22552000000,
+      "0001551182-15-000007"
+     ],
+     [
+      "2015-12-31",
+      "SalesRevenueNet",
+      20855000000,
+      "0001551182-16-000041"
+     ],
+     [
+      "2016-12-31",
+      "SalesRevenueNet",
+      19747000000,
+      "0001551182-17-000014"
+     ]
+    ]
+   },
+   {
+    "cik": 1566044,
+    "company": "YARROW BIOSCIENCE, INC.",
+    "cases": [
+     [
+      "2018-12-31",
+      "RevenueFromContractWithCustomerIncludingAssessedTax",
+      10640000,
+      "0001564590-19-005451"
+     ]
+    ]
+   },
+   {
+    "cik": 1579428,
+    "company": "AXSOME THERAPEUTICS, INC.",
+    "cases": [
+     [
+      "2022-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      50037106,
+      "0000950170-23-004728"
+     ]
+    ]
+   },
+   {
+    "cik": 1650101,
+    "company": "ADDENTAX GROUP CORP.",
+    "cases": [
+     [
+      "2026-03-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      5371183,
+      "0001493152-26-031055"
+     ]
+    ]
+   },
+   {
+    "cik": 1718939,
+    "company": "T Stamp Inc",
+    "cases": [
+     [
+      "2021-12-31",
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      3677896,
+      "0001410578-22-000838"
+     ]
+    ]
+   },
+   {
+    "cik": 1835856,
+    "company": "Better Home & Finance Holding Company",
+    "cases": [
+     [
+      "2023-12-31",
+      "RevenuesNetOfInterestExpense",
+      76820000,
+      "0001628280-24-015134"
+     ]
+    ]
+   }
+  ]
  },
  "C_share_counts": {
-  "rule": "a cover or balance-sheet count below half or above twice the latest diluted weighted average (filed no later) is not used; no count is estimated",
+  "rule": "a cover or balance-sheet count below half the latest diluted weighted average (filed no later) is not used (one class of several); a ~1,000x gap is a scale mismatch, kept and left to FB40's turnover guard; a count above twice the average is kept and labelled; no count is estimated",
   "counts": {
-   "counts checked": 52275,
-   "dropped (inconsistent with the diluted average)": 8566,
-   "unverified (no average to compare)": 43709
+   "consistent": 229802,
+   "dropped: below half the diluted average": 1049,
+   "kept: 1,000x scale mismatch": 4208,
+   "kept: above twice the diluted average": 3309,
+   "kept: no average to compare": 43709
   },
   "most_dropped": [
    {
-    "cik": 351998,
-    "company": "DATA I/O CORP",
-    "dropped": 92,
-    "example": [
-     "shares_cs",
-     "2025-09-30",
-     9390730.0,
-     9308.0,
-     1008.888
-    ]
-   },
-   {
-    "cik": 1434524,
-    "company": "CLEARSIGN TECHNOLOGIES CORPORATION",
-    "dropped": 75,
-    "example": [
-     "shares_cs",
-     "2021-06-30",
-     31479454.0,
-     3309651.0,
-     9.511
-    ]
-   },
-   {
-    "cik": 732026,
-    "company": "TRIO-TECH INTERNATIONAL",
-    "dropped": 64,
-    "example": [
-     "shares_cs",
-     "2021-06-30",
-     3913055.0,
-     3885.0,
-     1007.221
-    ]
-   },
-   {
-    "cik": 1040470,
-    "company": "AEHR TEST SYSTEMS",
-    "dropped": 50,
-    "example": [
-     "shares_cs",
-     "2022-05-31",
-     27120.0,
-     27774000.0,
-     0.001
-    ]
-   },
-   {
     "cik": 46619,
     "company": "HEICO CORPORATION",
-    "dropped": 48,
+    "dropped": 47,
     "example": [
      "shares_cs",
      "2025-10-31",
      55143000.0,
      140771000.0,
-     0.392
-    ]
-   },
-   {
-    "cik": 822663,
-    "company": "INTERPARFUMS, INC.",
-    "dropped": 48,
-    "example": [
-     "shares_cs",
-     "2024-09-30",
-     32029580.0,
-     32266.0,
-     992.673
-    ]
-   },
-   {
-    "cik": 932781,
-    "company": "FIRST COMMUNITY CORPORATION",
-    "dropped": 46,
-    "example": [
-     "shares_cs",
-     "2025-09-30",
-     7689694.0,
-     7781.0,
-     988.266
-    ]
-   },
-   {
-    "cik": 778164,
-    "company": "ALTO INGREDIENTS, INC.",
-    "dropped": 43,
-    "example": [
-     "shares_cs",
-     "2023-06-30",
-     75923000.0,
-     73603.0,
-     1031.52
-    ]
-   },
-   {
-    "cik": 1675644,
-    "company": "FVCBankcorp, Inc.",
-    "dropped": 43,
-    "example": [
-     "shares_cs",
-     "2025-09-30",
-     18074327.0,
-     18301.0,
-     987.614
-    ]
-   },
-   {
-    "cik": 718332,
-    "company": "RAVE RESTAURANT GROUP, INC.",
-    "dropped": 42,
-    "example": [
-     "shares_cs",
-     "2018-09-23",
-     15071311.0,
-     15897.0,
-     948.06
-    ]
-   },
-   {
-    "cik": 843006,
-    "company": "ACCESS Newswire Inc.",
-    "dropped": 42,
-    "example": [
-     "shares_cs",
-     "2025-09-30",
-     3868826.0,
-     3857.0,
-     1003.066
-    ]
-   },
-   {
-    "cik": 1041514,
-    "company": "LESAKA TECHNOLOGIES, INC.",
-    "dropped": 42,
-    "example": [
-     "shares_cs",
-     "2026-09-30",
-     83304774.0,
-     80878.0,
-     1030.005
-    ]
-   },
-   {
-    "cik": 844059,
-    "company": "FRP HOLDINGS, INC.",
-    "dropped": 41,
-    "example": [
-     "shares_cs",
-     "2020-12-31",
-     9363717.0,
-     9609.0,
-     974.474
-    ]
-   },
-   {
-    "cik": 730272,
-    "company": "REPLIGEN CORP",
-    "dropped": 40,
-    "example": [
-     "shares_cs",
-     "2025-12-31",
-     56325429.0,
-     56561.0,
-     995.835
+     0.3917
     ]
    },
    {
@@ -6206,217 +6477,349 @@
      "2026-03-31",
      2477655.0,
      6104521.0,
-     0.406
+     0.4059
     ]
    },
    {
-    "cik": 846617,
-    "company": "Dime Commercial Bancshares, Inc. /NY/",
-    "dropped": 38,
+    "cik": 275880,
+    "company": "Parsons Corporation",
+    "dropped": 23,
     "example": [
      "shares_cs",
-     "2020-12-31",
-     19743710.0,
-     19549.0,
-     1009.96
+     "2024-12-31",
+     52657447.0,
+     112174000.0,
+     0.4694
     ]
    },
    {
-    "cik": 889609,
-    "company": "CONSUMER PORTFOLIO SERVICES, INC.",
-    "dropped": 36,
-    "example": [
-     "shares_cs",
-     "2023-03-31",
-     20496144.0,
-     25392.0,
-     807.189
-    ]
-   },
-   {
-    "cik": 1484612,
-    "company": "Outset Medical, Inc.",
-    "dropped": 36,
-    "example": [
-     "shares_cs",
-     "2026-09-30",
-     18873000.0,
-     18609.0,
-     1014.187
-    ]
-   },
-   {
-    "cik": 1560293,
-    "company": "TENON MEDICAL, INC.",
-    "dropped": 36,
-    "example": [
-     "shares_cs",
-     "2026-09-30",
-     2682721.0,
-     630.0,
-     4258.287
-    ]
-   },
-   {
-    "cik": 1163165,
-    "company": "ConocoPhillips",
-    "dropped": 35,
-    "example": [
-     "shares_dei",
-     "2022-01-31",
-     1299526916.0,
-     1328151.0,
-     978.448
-    ]
-   },
-   {
-    "cik": 738214,
-    "company": "AEMETIS, INC",
-    "dropped": 34,
-    "example": [
-     "shares_cs",
-     "2021-12-31",
-     33461.0,
-     30682000.0,
-     0.001
-    ]
-   },
-   {
-    "cik": 1121788,
-    "company": "GARMIN LTD",
-    "dropped": 33,
-    "example": [
-     "shares_cs",
-     "2023-12-30",
-     191777000.0,
-     192058.0,
-     998.537
-    ]
-   },
-   {
-    "cik": 1811063,
-    "company": "Nuvation Bio Inc.",
-    "dropped": 32,
-    "example": [
-     "shares_cs",
-     "2026-09-30",
-     346503675.0,
-     349337.0,
-     991.889
-    ]
-   },
-   {
-    "cik": 798783,
-    "company": "UNIVERSAL HEALTH REALTY INCOME TRUST",
-    "dropped": 30,
-    "example": [
-     "shares_cs",
-     "2022-09-30",
-     13802200.0,
-     13792.0,
-     1000.74
-    ]
-   },
-   {
-    "cik": 879526,
-    "company": "WABASH NATIONAL CORPORATION",
-    "dropped": 30,
+    "cik": 1618756,
+    "company": "RESTAURANT BRANDS INTERNATIONAL INC.",
+    "dropped": 22,
     "example": [
      "shares_cs",
      "2017-09-30",
-     58975226.0,
-     62915.0,
-     937.379
+     237278477.0,
+     477700000.0,
+     0.4967
     ]
    },
    {
-    "cik": 1378590,
-    "company": "Bridgeline Digital, Inc.",
-    "dropped": 30,
+    "cik": 1045742,
+    "company": "LIVE VENTURES Inc",
+    "dropped": 21,
     "example": [
      "shares_cs",
-     "2019-09-30",
-     2798475.0,
-     1199322.0,
-     2.333
+     "2021-12-31",
+     1582334.0,
+     3202057.0,
+     0.4942
     ]
    },
    {
-    "cik": 910612,
-    "company": "CBL & ASSOCIATES PROPERTIES, INC.",
-    "dropped": 29,
+    "cik": 1527166,
+    "company": "Carlyle Group Inc.",
+    "dropped": 19,
     "example": [
      "shares_cs",
-     "2024-09-30",
-     31249272.0,
-     31151.0,
-     1003.155
+     "2016-12-31",
+     84610951.0,
+     308522990.0,
+     0.2742
     ]
    },
    {
-    "cik": 1035092,
-    "company": "SHORE BANCSHARES, INC.",
-    "dropped": 29,
+    "cik": 1910139,
+    "company": "Mobileye Global\u00a0Inc.",
+    "dropped": 19,
     "example": [
      "shares_cs",
-     "2023-06-30",
-     19907290.0,
-     19895.0,
-     1000.618
+     "2023-12-30",
+     94652348.0,
+     805000000.0,
+     0.1176
     ]
    },
    {
-    "cik": 924719,
-    "company": "Smith-Midland Corporation",
-    "dropped": 28,
+    "cik": 911216,
+    "company": "PALATIN TECHNOLOGIES INC",
+    "dropped": 16,
+    "example": [
+     "shares_cs",
+     "2026-09-30",
+     1780939.0,
+     3922464.0,
+     0.454
+    ]
+   },
+   {
+    "cik": 1718500,
+    "company": "AXIL BRANDS, INC.",
+    "dropped": 16,
+    "example": [
+     "shares_cs",
+     "2024-05-31",
+     5908939.0,
+     16168181.0,
+     0.3655
+    ]
+   },
+   {
+    "cik": 310764,
+    "company": "STRYKER CORP",
+    "dropped": 15,
+    "example": [
+     "shares_cs",
+     "2015-03-31",
+     378.0,
+     383500000.0,
+     0.0
+    ]
+   },
+   {
+    "cik": 872912,
+    "company": "DELCATH SYSTEMS, INC.",
+    "dropped": 13,
+    "example": [
+     "shares_cs",
+     "2019-12-31",
+     67091.0,
+     16166307.0,
+     0.0042
+    ]
+   },
+   {
+    "cik": 887733,
+    "company": "CENTRAL GARDEN & PET CO",
+    "dropped": 13,
+    "example": [
+     "shares_cs",
+     "2013-12-28",
+     12246751.0,
+     48094000.0,
+     0.2546
+    ]
+   },
+   {
+    "cik": 1809987,
+    "company": "Mirion Technologies, Inc.",
+    "dropped": 13,
     "example": [
      "shares_cs",
      "2025-09-30",
-     5304606.0,
-     5304.0,
-     1000.114
+     18750000.0,
+     256249000.0,
+     0.0732
     ]
    },
    {
-    "cik": 1057706,
-    "company": "FIRST BANCORP",
-    "dropped": 28,
+    "cik": 1350102,
+    "company": "Ascent Solar Technologies, Inc.",
+    "dropped": 12,
     "example": [
      "shares_cs",
-     "2022-03-31",
-     198700871.0,
-     199537.0,
-     995.81
+     "2021-06-30",
+     18345583473.0,
+     163341800140.0,
+     0.1123
     ]
    },
    {
-    "cik": 1109354,
-    "company": "BRUKER CORPORATION",
-    "dropped": 28,
+    "cik": 1589149,
+    "company": "GREENWAVE TECHNOLOGY SOLUTIONS, INC.",
+    "dropped": 12,
     "example": [
      "shares_cs",
-     "2025-03-31",
-     151520991.0,
-     151.9,
-     997504.878
+     "2021-12-31",
+     3331916.0,
+     8199137.0,
+     0.4064
     ]
    },
    {
-    "cik": 1425205,
-    "company": "IOVANCE BIOTHERAPEUTICS, INC.",
-    "dropped": 28,
+    "cik": 34956,
+    "company": "TENAX THERAPEUTICS, INC.",
+    "dropped": 11,
     "example": [
      "shares_cs",
-     "2026-06-30",
-     452971016.0,
-     434437.0,
-     1042.662
+     "2025-12-31",
+     9314130.0,
+     39217244.0,
+     0.2375
+    ]
+   },
+   {
+    "cik": 1232582,
+    "company": "ASHFORD HOSPITALITY TRUST, INC.",
+    "dropped": 11,
+    "example": [
+     "shares_cs",
+     "2026-09-30",
+     6469814.0,
+     89168000.0,
+     0.0726
+    ]
+   },
+   {
+    "cik": 1566044,
+    "company": "YARROW BIOSCIENCE, INC.",
+    "dropped": 11,
+    "example": [
+     "shares_cs",
+     "2025-06-30",
+     19773784.0,
+     42716000.0,
+     0.4629
+    ]
+   },
+   {
+    "cik": 1397016,
+    "company": "OPTEX SYSTEMS HOLDINGS, INC.",
+    "dropped": 10,
+    "example": [
+     "shares_cs",
+     "2015-03-29",
+     170913943.0,
+     921882510.0,
+     0.1854
+    ]
+   },
+   {
+    "cik": 1437925,
+    "company": "MERIDIAN HOLDINGS INC./NV",
+    "dropped": 10,
+    "example": [
+     "shares_cs",
+     "2017-10-31",
+     419484910.0,
+     1802029463.0,
+     0.2328
+    ]
+   },
+   {
+    "cik": 1800637,
+    "company": "RYTHM INC.",
+    "dropped": 10,
+    "example": [
+     "shares_cs",
+     "2026-09-30",
+     2180128.0,
+     7008789.0,
+     0.3111
+    ]
+   },
+   {
+    "cik": 748268,
+    "company": "Red Cat Holdings, Inc.",
+    "dropped": 9,
+    "example": [
+     "shares_cs",
+     "2015-06-30",
+     22787964.0,
+     117414664.0,
+     0.1941
+    ]
+   },
+   {
+    "cik": 929545,
+    "company": "Condor Hospitality Trust, Inc.",
+    "dropped": 8,
+    "example": [
+     "shares_cs",
+     "2017-03-31",
+     11554282.0,
+     35981052.0,
+     0.3211
+    ]
+   },
+   {
+    "cik": 1389545,
+    "company": "Stablecoin Development Corporation",
+    "dropped": 8,
+    "example": [
+     "shares_cs",
+     "2026-09-30",
+     51751359.0,
+     211789000.0,
+     0.2444
+    ]
+   },
+   {
+    "cik": 1549084,
+    "company": "ChronoScale Holdings Corp",
+    "dropped": 8,
+    "example": [
+     "shares_cs",
+     "2025-06-30",
+     2605000.0,
+     20161000.0,
+     0.1292
+    ]
+   },
+   {
+    "cik": 1624326,
+    "company": "PAVmed Inc.",
+    "dropped": 8,
+    "example": [
+     "shares_cs",
+     "2025-06-30",
+     20142463.0,
+     54272962.0,
+     0.3711
+    ]
+   },
+   {
+    "cik": 749647,
+    "company": "Imunon, Inc.",
+    "dropped": 7,
+    "example": [
+     "shares_cs",
+     "2025-07-25",
+     15.0,
+     1124730.0,
+     0.0
+    ]
+   },
+   {
+    "cik": 931148,
+    "company": "GRAFTECH INTERNATIONAL LTD.",
+    "dropped": 7,
+    "example": [
+     "shares_dei",
+     "2017-07-14",
+     100.0,
+     137152430.0,
+     0.0
+    ]
+   },
+   {
+    "cik": 1009829,
+    "company": "JAKKS PACIFIC INC",
+    "dropped": 7,
+    "example": [
+     "shares_cs",
+     "2020-07-09",
+     4239578.0,
+     29617000.0,
+     0.1431
+    ]
+   },
+   {
+    "cik": 1420720,
+    "company": "iBio,\u00a0Inc.",
+    "dropped": 7,
+    "example": [
+     "shares_cs",
+     "2026-09-30",
+     64307256.0,
+     151574000.0,
+     0.4243
     ]
    },
    {
     "cik": 109657,
     "company": "GT BIOPHARMA, INC.",
-    "dropped": 27,
+    "dropped": 6,
     "example": [
      "shares_cs",
      "2026-09-08",
@@ -6426,87 +6829,111 @@
     ]
    },
    {
-    "cik": 727273,
-    "company": "CADIZ INC",
-    "dropped": 27,
+    "cik": 1047862,
+    "company": "CONSOLIDATED EDISON INC",
+    "dropped": 6,
     "example": [
      "shares_cs",
-     "2021-09-30",
-     42508398.0,
-     37834.0,
-     1123.55
+     "2015-12-31",
+     21976200.0,
+     294400000.0,
+     0.0746
     ]
    },
    {
-    "cik": 788920,
-    "company": "PRO-DEX, INC.",
-    "dropped": 27,
+    "cik": 1187953,
+    "company": "CREATIVE MEDICAL TECHNOLOGY HOLDINGS, INC.",
+    "dropped": 6,
     "example": [
      "shares_cs",
-     "2024-03-31",
-     3451423.0,
-     3604.0,
-     957.665
+     "2023-06-30",
+     1431126.0,
+     10932035.0,
+     0.1309
     ]
    },
    {
-    "cik": 1785056,
-    "company": "INTERACTIVE STRENGTH INC.",
-    "dropped": 27,
+    "cik": 1734713,
+    "company": "BrightView Holdings, Inc.",
+    "dropped": 6,
     "example": [
      "shares_cs",
-     "2026-09-30",
-     1619907.0,
-     588660.0,
-     2.752
+     "2023-03-31",
+     93500000.0,
+     93362000000000.0,
+     0.0
     ]
    },
    {
-    "cik": 1790169,
-    "company": "ZeroStack Corp.",
-    "dropped": 27,
+    "cik": 1735707,
+    "company": "Garrett Motion Inc.",
+    "dropped": 6,
     "example": [
      "shares_cs",
-     "2026-09-30",
-     22276000.0,
-     18469.0,
-     1206.129
+     "2021-12-31",
+     64570950.0,
+     317503300.0,
+     0.2034
     ]
    },
    {
-    "cik": 2186,
-    "company": "BK Technologies Corp",
-    "dropped": 26,
+    "cik": 1828937,
+    "company": "FINANCE OF AMERICA COMPANIES INC.",
+    "dropped": 6,
     "example": [
-     "shares_cs",
-     "2021-09-30",
-     16814336.0,
-     14307847000.0,
-     0.001
+     "shares_dei",
+     "2022-08-05",
+     62642931.0,
+     188629076.0,
+     0.3321
     ]
    },
    {
-    "cik": 275880,
-    "company": "Parsons Corporation",
-    "dropped": 26,
+    "cik": 894556,
+    "company": "CitroTech Inc.",
+    "dropped": 5,
     "example": [
      "shares_cs",
-     "2025-03-31",
-     53922339.0,
-     111026.0,
-     485.673
+     "2024-06-30",
+     36552150.0,
+     96663470.0,
+     0.3781
     ]
    },
    {
-    "cik": 744218,
-    "company": "Celldex Therapeutics, Inc.",
-    "dropped": 26,
+    "cik": 1362988,
+    "company": "AIRCASTLE LIMITED",
+    "dropped": 5,
     "example": [
      "shares_cs",
-     "2025-09-30",
-     66446846.0,
-     66399.0,
-     1000.721
+     "2020-06-30",
+     14048.0,
+     75382282.0,
+     0.0002
+    ]
+   },
+   {
+    "cik": 1393818,
+    "company": "Blackstone Inc.",
+    "dropped": 5,
+    "example": [
+     "shares_dei",
+     "2017-02-17",
+     587607442.0,
+     1195114590.0,
+     0.4917
+    ]
+   },
+   {
+    "cik": 1396536,
+    "company": "Duos Technologies Group, Inc.",
+    "dropped": 5,
+    "example": [
+     "shares_cs",
+     "2019-12-31",
+     1980715.0,
+     24016713.0,
+     0.0825
     ]
    }
   ]
@@ -6654,28 +7081,28 @@
   },
   "v2.1": {
    "F1 quality + value + free cash flow": {
-    "2017": 615,
-    "2018": 624,
-    "2019": 609,
+    "2017": 616,
+    "2018": 625,
+    "2019": 610,
     "2020": 592,
-    "2021": 601,
+    "2021": 602,
     "2022": 586,
-    "2023": 589,
+    "2023": 591,
     "2024": 584,
-    "2025": 586,
-    "2026": 596
+    "2025": 590,
+    "2026": 597
    },
    "F2 growth + profitability + resilience": {
-    "2017": 618,
-    "2018": 628,
-    "2019": 609,
-    "2020": 609,
-    "2021": 618,
-    "2022": 591,
+    "2017": 621,
+    "2018": 631,
+    "2019": 611,
+    "2020": 610,
+    "2021": 619,
+    "2022": 592,
     "2023": 589,
-    "2024": 591,
-    "2025": 595,
-    "2026": 601
+    "2024": 592,
+    "2025": 596,
+    "2026": 602
    },
    "F3 low volatility": {
     "2017": 980,
