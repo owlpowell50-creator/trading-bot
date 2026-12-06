@@ -11,14 +11,14 @@ updated: 2026-12-06
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-main at `dc66622d17e0`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+main at `9a913c2506e9`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
 
 | Measure | Before FB68 | Now |
 |---|---|---|
-| Notes in the repository | 630 | 837 (207 added, 4 existing notes changed since `e6926ffc`) |
+| Notes in the repository | 630 | 837 (207 added, 5 existing notes changed since `e6926ffc`) |
 | Substantive notes (150+ words with numbers or sources) | 367 | 573 |
 | Research notes (new folder `Research/`) | 0 | 203 (Companies 141, Demonstrations 10, Investigations 6, Lessons 12, Methods 23, Sectors 11) |
 | Notes tagged with a financial domain | 0 | 43 |
@@ -142,7 +142,7 @@ inconclusive on cohort B).
 - **Strategy validation gap:** 78 of 79 cases had no validated edge on their date; 4 were supportive on two research lines and stopped only by it.
 - **Data limitations:** 6 data integrity failures; 3 corrected research replays, decisions changed: 0.
 - **Sector-specific issues:** utility leverage judged on an industrial threshold in 7 cases; the quarterly freshness flag was a false alarm in 11 of 12 cases.
-- **Pending decision-engine integrations (BOT 3):** cio-631.1 zero-revenue guard and stop rounding (not merged into main); revenue concept map; SEC-deadline cap on report dates; sector leverage thresholds; SIC classification conflicts.
+- **Decision-engine integrations (BOT 3):** cio-631.1 zero-revenue guard and stop rounding: merged into main (FB64's records stay on the frozen cio-631). Still pending: revenue concept map; SEC-deadline cap on report dates; sector leverage thresholds; SIC classification conflicts.
 
 See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 decisions]].
 
@@ -154,7 +154,7 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 | Vault (Mac), measured: FB68 on main and mirrored (Research/ not yet mirrored) (2026-12-06T15:33Z) | 627 | 3254 | 29 | 196 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
 | Vault (Mac), simulated: Research/ mirrored too (needs BOT 3, M-0086) (2026-12-06T15:33Z) | 830 | 4882 | 29 | 171 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (main dc66622d) | 837 | 4893 | 40 | 198 | — | — |
+| Repository, now (main 9a913c25) | 837 | 4893 | 40 | 198 | — | — |
 
 The vault already mirrors FB68's Command Center and Wiki notes (vault-galaxy synced main at 15:32 UTC); their 26 links to Research/ notes stay unresolved until BOT 3 adds Research/ to MIRROR_RX (M-0086, M-0087). With Research/ mirrored the vault has 171 broken links, none in an FB68 note (170 before FB68; the extra one is outside FB68), and the same 29 orphans, none of them an FB68 note.
 
@@ -174,13 +174,13 @@ BOT 3 adds it to the vault-galaxy mirror list (requested in M-0086).
 | F-025 finding: five verdicts, two misfiring engine flags | recorded |
 | T-025 FB68 task | READY FOR INTEGRATION |
 | REQ-0004 (owner grant request for FB67 shadow forecasts) | registered by BOT 1 as a request only (M-0089); nothing starts without the owner's grant |
+| cio-631.1 (BOT 3): zero-revenue guard and stop rounding | merged into main by BOT 3 at b49651b (6 Dec 15:34 UTC); FB64's records stay on cio-631 as frozen; re-running FB64 cases on cio-631.1 would be a new validation experiment, not an edit |
 | M-0090 to BOT 1: Checks fail on main because expansion_checkpoint_69_1.json has no time stamp (contract CM-1) | reported 6 Dec 15:26 UTC; BOT 1's file, not edited by BOT 2 |
 | M-0085: BOT 3 review of FB64 (sent 6 Dec 14:09 UTC) | no reply yet |
 | M-0086 / M-0087 / I-014: Research/ in the vault-galaxy mirror (BOT 3) | requested; 25 vault links unresolved until done |
-| cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding | not merged into main (checked 6 Dec 15:27 UTC) |
 | Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts | handed over in M-0087; nothing changed by BOT 2 |
 | Licensing of 163 committed Yahoo price files (data/fb63, data/fb631) | escalated to the owner; BOT 3 asked not to move or delete |
 | GDELT historical news (REQ-0003) | waiting for the owner |
 
 Shared interfaces: FB64 frozen records unchanged: **True** (0 changed or missing, 0 added, cohort C cases []).
-Tests: 657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings.
+Tests: FB68 branch: 657 self-tests pass (636 before + 21 FB68), 607 on bare Python 3.11, check_done all 112/112. Main after merge: 682 of 683 pass; the 1 failure and 5 check_done failures are in BOT 1's FB69.1 work in progress (reported in M-0090); FB68's atlas group passes.

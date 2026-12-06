@@ -1,7 +1,7 @@
 {
  "project": "Financial Brain 68.0 PROJECT ATLAS",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-06T15:33:44+00:00",
+ "updated": "2026-12-06T15:38:03+00:00",
  "baseline": {
   "recorded_at": "2026-12-06T14:22:59+00:00",
   "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
@@ -138,7 +138,7 @@
  },
  "head": {
   "branch": "main",
-  "commit": "dc66622d17e063d17086e1c5b873d6c2b6aa8870"
+  "commit": "9a913c2506e92542a4087c939e16e46a4d9ca657"
  },
  "existing_operational_tools": [
   "tools/fb64 (challenge, report, improve)",
@@ -328,7 +328,7 @@
  "source_provenance": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
  "independent_tests": {
   "recorded_at": "2026-12-06T15:27Z",
-  "summary": "657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings",
+  "summary": "FB68 branch: 657 self-tests pass (636 before + 21 FB68), 607 on bare Python 3.11, check_done all 112/112. Main after merge: 682 of 683 pass; the 1 failure and 5 check_done failures are in BOT 1's FB69.1 work in progress (reported in M-0090); FB68's atlas group passes",
   "before": {
    "ran": 636
   },
@@ -341,6 +341,18 @@
    "passed": 112,
    "failed": 0,
    "warnings": 0
+  },
+  "after_merge_on_main": {
+   "recorded_at": "2026-12-06T15:40Z",
+   "ran": 683,
+   "failed": 1,
+   "failure": "tests/test_fb66 Contracts: Company/_registry/expansion_checkpoint_69_1.json (BOT 1, FB69.1 in progress) has no time stamp (CM-1); reported in M-0090",
+   "check_done_all": {
+    "passed": 118,
+    "failed": 5,
+    "failures_all_in": "BOT 1's FB69.1 work in progress (its own group lists the missing note and checkpoint time stamp)",
+    "atlas_group": "PASSED"
+   }
   }
  },
  "graph_health": {
@@ -431,7 +443,7 @@
   "cohort_c_cases": []
  },
  "cross_bot_dependencies": {
-  "checked_at": "2026-12-06T15:27Z",
+  "checked_at": "2026-12-06T15:38Z",
   "channel": "Company/_coordination/coord.py in the owner's vault (all three chats); messages are read by each chat at its next inbox check",
   "completed": [
    {
@@ -461,6 +473,10 @@
    {
     "item": "REQ-0004 (owner grant request for FB67 shadow forecasts)",
     "status": "registered by BOT 1 as a request only (M-0089); nothing starts without the owner's grant"
+   },
+   {
+    "item": "cio-631.1 (BOT 3): zero-revenue guard and stop rounding",
+    "status": "merged into main by BOT 3 at b49651b (6 Dec 15:34 UTC); FB64's records stay on cio-631 as frozen; re-running FB64 cases on cio-631.1 would be a new validation experiment, not an edit"
    }
   ],
   "pending": [
@@ -475,10 +491,6 @@
    {
     "item": "M-0086 / M-0087 / I-014: Research/ in the vault-galaxy mirror (BOT 3)",
     "status": "requested; 25 vault links unresolved until done"
-   },
-   {
-    "item": "cio-631.1 (BOT 3, ef2f18a): zero-revenue guard, stop rounding",
-    "status": "not merged into main (checked 6 Dec 15:27 UTC)"
    },
    {
     "item": "Engine findings for BOT 3: revenue map, zero tag, quarterly flag, utility threshold, G6 structure, report-date cap, SIC conflicts",
@@ -496,7 +508,7 @@
  },
  "remaining_blockers": [
   "Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX (M-0086)",
-  "cio-631.1 (BOT 3) not merged: zero-revenue guard and stop rounding stay out of the engine",
+  "cio-631.1 (zero-revenue guard, stop rounding) is merged (BOT 3, b49651b); FB64 stays on cio-631: re-deciding FB64 cases on cio-631.1 would be a new, pre-registered validation, not an edit",
   "concept-map, SIC and sector-threshold fixes in the engine and factor data need BOT 3 / BOT 1",
   "licensing of committed Yahoo price files: owner decision",
   "per-class share counts need filing-level XBRL (BOT 1)",

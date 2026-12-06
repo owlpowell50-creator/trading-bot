@@ -219,7 +219,7 @@ def categorise(row: dict, rec: dict, defects: list) -> dict:
     rk = (row.get("cascade") or {}).get("G5 risk officer") or ""
     if "stop-rounding" in rk:
         extra.append("ENGINE DEFECT: the risk officer vetoed a position a few cents over $500 after stop rounding "
-                     "(BOT 3 cio-631.1 fixes it; not merged)")
+                     "(fixed by BOT 3 in cio-631.1, merged into main on 6 Dec 2026; this record stays on the frozen cio-631)")
     return {"primary": primary, "categories": {c: cats[c] for c in ORDER if c in cats}, "research_view": view,
             "also": extra, "high_challenges": high}
 

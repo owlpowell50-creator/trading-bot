@@ -1,6 +1,6 @@
 {
  "recorded_at": "2026-12-06T15:27Z",
- "summary": "657 self-tests pass (636 before FB68 + 21 FB68 tests); 607 on bare Python 3.11; check_done all: 112 checks, 0 failed, 0 warnings",
+ "summary": "FB68 branch: 657 self-tests pass (636 before + 21 FB68), 607 on bare Python 3.11, check_done all 112/112. Main after merge: 682 of 683 pass; the 1 failure and 5 check_done failures are in BOT 1's FB69.1 work in progress (reported in M-0090); FB68's atlas group passes",
  "before": {
   "ran": 636
  },
@@ -13,5 +13,17 @@
   "passed": 112,
   "failed": 0,
   "warnings": 0
+ },
+ "after_merge_on_main": {
+  "recorded_at": "2026-12-06T15:40Z",
+  "ran": 683,
+  "failed": 1,
+  "failure": "tests/test_fb66 Contracts: Company/_registry/expansion_checkpoint_69_1.json (BOT 1, FB69.1 in progress) has no time stamp (CM-1); reported in M-0090",
+  "check_done_all": {
+   "passed": 118,
+   "failed": 5,
+   "failures_all_in": "BOT 1's FB69.1 work in progress (its own group lists the missing note and checkpoint time stamp)",
+   "atlas_group": "PASSED"
+  }
  }
 }

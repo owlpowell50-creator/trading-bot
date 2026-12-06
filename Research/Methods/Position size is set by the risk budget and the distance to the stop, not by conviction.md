@@ -36,8 +36,8 @@ Planned risk per order (shares x (entry - stop)): lowest $432.88, median $496.22
 | FB64-B-2019-06-28-XLE | 477 | $6.98 | $5.93 | $500.85 |
 
 That is the stop-rounding defect: correct risk control (the limit held), wrong sizing arithmetic upstream. BOT 3's
-cio-631.1 branch sizes from the rounded stop; it is not merged, and in none of these cases was the veto the decisive
-reason for no buy ([[Research verdicts for the FB64 decisions]]).
+cio-631.1 (`tools/fb631/v2.py`, merged into main on 6 Dec 2026) sizes from the rounded stop; FB64's records stay on the
+frozen cio-631, and in none of these cases was the veto the decisive reason for no buy ([[Research verdicts for the FB64 decisions]]).
 
 ## Pitfalls
 

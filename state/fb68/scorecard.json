@@ -54,7 +54,7 @@
   {
    "dimension": "reproducibility",
    "before": "n/a",
-   "after": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 9af23e0dd12c133f (203 notes); identical: True"
+   "after": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 05f78d8d75e4c110 (203 notes); identical: True"
   },
   {
    "dimension": "decision support (structured verdicts)",
@@ -105,7 +105,7 @@
   "knowledge freshness": "43 company notes on fiscal 2025 or later; 98 dated to an FB63.1/FB64 decision day (kept point in time on purpose)",
   "contradiction detection": "24 found ({'LOW': 7, 'HIGH': 3, 'MEDIUM': 14}); 10 resolved by evidence; 14 open with owners",
   "financial question answering": "10/10 demonstrations pass their independent checks",
-  "reproducibility": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 9af23e0dd12c133f (203 notes); identical: True",
+  "reproducibility": "verified 2026-12-06: two full regenerations gave the same Research/ tree SHA-256 05f78d8d75e4c110 (203 notes); identical: True",
   "decision support (structured verdicts)": "79 FB64 no-buys split into {'DATA INTEGRITY FAILURE': 6, 'INSUFFICIENT EVIDENCE': 0, 'UNATTRACTIVE OPPORTUNITY': 32, 'POTENTIALLY ATTRACTIVE OPPORTUNITY': 14, 'STRATEGY NOT VALIDATED': 27}; all labels kept per case; corr",
   "lessons from failures": "12 lessons with evidence levels {'TESTED IN CODE': 4, 'MEASURED': 6, 'VALIDATED ON UNTOUCHED': 2}",
   "uncertainty handling": "37 meaningless ratios suppressed with the reason; 34 measures named as not in XBRL rather than estimated",

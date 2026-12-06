@@ -23,7 +23,7 @@ On 2017-09-29 the FB64 CIO stopped with ZeroDivisionError on Insmed (INSM), whic
 
 ## Corrected implementation
 
-BOT 3 cio-631.1 (`claude-3/fb631`): zero-revenue guard in the CIO (not merged into main). FB68 research layer: the router sends a company whose revenue is zero or under 1% of operating expenses to cash runway, burn and dilution (`tools/fb68/router.py`, `tools/fb68/metrics.py`).
+BOT 3 cio-631.1 (`claude-3/fb631`): zero-revenue guard in the CIO (merged into main). FB68 research layer: the router sends a company whose revenue is zero or under 1% of operating expenses to cash runway, burn and dilution (`tools/fb68/router.py`, `tools/fb68/metrics.py`).
 
 ## Validation
 
@@ -31,7 +31,7 @@ BOT 3 cio-631.1 (`claude-3/fb631`): zero-revenue guard in the CIO (not merged in
 
 ## Open question
 
-The engine fix is on BOT 3's branch; FB64's record stays an error (the original historical decision is never rewritten).
+The engine fix (cio-631.1) is merged into main; FB64's record stays an error (the original historical decision is never rewritten). Re-deciding the case on cio-631.1 would be a new validation.
 
 ## Related concepts and methods
 
