@@ -224,3 +224,31 @@ def med(xs):
 def latest_end(c: dict, max_end: str = None):
     es = [e for e in ends(c) if not max_end or e <= max_end]
     return es[-1] if es else None
+
+
+def oneoff(c: dict, end: str) -> dict:
+    """One-off items visible in the income statement's own lines (no estimate):
+    operating residual = operating income - (gross profit - SG&A - R&D): gains, impairments or other operating items outside the usual lines;
+    below the line     = net income - (pre-tax income - income tax): discontinued operations, minority interests, equity income."""
+    g = lambda f: val(c, end, f)  # noqa: E731
+    oi, gp, sga, rnd, ni, pt, tx, a = (g(f) for f in ("operating_income", "gross_profit", "sga", "rnd", "net_income", "pretax", "income_tax", "assets"))
+    out = {"operating_residual": oi - (gp - sga - (rnd or 0)) if None not in (oi, gp, sga) else None,
+           "below_the_line": ni - (pt - tx) if None not in (ni, pt, tx) else None, "assets": a}
+    out["largest_share_of_assets"] = max((abs(v) / a for v in (out["operating_residual"], out["below_the_line"]) if v is not None), default=None) if a else None
+    return out
+
+
+def abnormal_oneoff(c: dict, end: str) -> dict:
+    """The one-off items of oneoff(), minus each line's median over the company's three previous fiscal years, so a recurring
+    'other' line (amortisation, routine litigation) is not taken for a one-off."""
+    es = [e for e in ends(c) if e < end][-3:]
+    out = {}
+    cur = oneoff(c, end)
+    for k in ("operating_residual", "below_the_line"):
+        hist = [oneoff(c, e)[k] for e in es]
+        hist = [h for h in hist if h is not None]
+        base = med(hist) if hist else 0.0
+        out[k] = (cur[k] - base) if cur[k] is not None else None
+    out["assets"] = cur["assets"]
+    out["largest_share_of_assets"] = max((abs(v) / cur["assets"] for v in (out["operating_residual"], out["below_the_line"]) if v is not None), default=None) if cur["assets"] else None
+    return out

@@ -284,7 +284,36 @@ def x8():
     return res, ("SURVIVES" if d and res["median_difference"] <= 0.005 else "FAILS") if len(d) >= 30 else "INSUFFICIENT DATA"
 
 
-RUN = {"X1": x1, "X2": x2, "X3": x3, "X4": x4, "X5": x5, "X6": x6, "X7": x7, "X8": x8}
+def x9():
+    rows = []
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        for i, e in enumerate(es[:-1]):
+            n = es[i + 1]
+            if e < "2011-01-01" or E.prior_end(c, n) != e:
+                continue
+            a, ni, ocf, ni1 = E.val(c, e, "assets"), E.val(c, e, "net_income"), E.val(c, e, "ocf"), E.val(c, n, "net_income")
+            if not a or a < 1e9 or ni is None or ocf is None or ni1 is None:
+                continue
+            o = E.oneoff(c, e)
+            rows.append({"acc": (ni - ocf) / a, "dni": (ni1 - ni) / a, "oneoff": o["largest_share_of_assets"]})
+    full, n_full = _spread(rows)
+    clean = [r for r in rows if r["oneoff"] is not None and r["oneoff"] < 0.02]
+    d, n = _spread(clean)
+    flagged = [r for r in rows if r["oneoff"] is not None and r["oneoff"] >= 0.02]
+    unknown = sum(1 for r in rows if r["oneoff"] is None)
+    srt = sorted(rows, key=lambda r: r["acc"])
+    q = len(srt) // 5
+    res = {"full_difference": full, "n_full": n_full, "difference_without_one_offs": d, "n_clean": n, "flagged_company_years": len(flagged),
+           "unmeasurable_company_years": unknown, "share_of_top_quintile_flagged": sum(1 for r in srt[-q:] if r["oneoff"] is not None and r["oneoff"] >= 0.02) / q,
+           "share_of_bottom_quintile_flagged": sum(1 for r in srt[:q] if r["oneoff"] is not None and r["oneoff"] >= 0.02) / q}
+    v = "SURVIVES" if d is not None and d <= -0.5 * 0.0293 else ("FAILS" if d is None or d >= 0 else "NOT SUPPORTED")
+    return res, v
+
+
+RUN = {"X9": x9, "X1": x1, "X2": x2, "X3": x3, "X4": x4, "X5": x5, "X6": x6, "X7": x7, "X8": x8}
 
 
 def run(cid: str, registry=None) -> dict:

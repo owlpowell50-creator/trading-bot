@@ -136,6 +136,22 @@ def artifacts(idea: dict) -> list:
     nm = mt.get("net_margin") or []
     if det == "A07" and rev and max(rev) < 2e8 and nm and nm[-1] is not None and nm[-1] < -1:
         out.append(f"margins are not meaningful: revenue at most ${max(rev) / 1e6:,.0f}m and a net margin of {nm[-1]:.0%} the year before (a pre-revenue-style company is read by runway, burn and dilution)")
+    if det in ("A02", "A03"):
+        # one-off items in either compared year (added after FB71's forensic check of SOLV and EW): a gain in the base year or the
+        # latest year moves earnings against cash without any accrual reversing
+        try:
+            c = E.company(int(idea.get("subject_id")))
+        except (TypeError, ValueError):
+            c = None
+        nf = idea.get("newest_input_fiscal_year")
+        if c and nf:
+            cands = [(e, E.abnormal_oneoff(c, e)) for e in (nf, E.prior_end(c, nf)) if e]
+            cands = [(e, o) for e, o in cands if o.get("largest_share_of_assets") is not None and o["largest_share_of_assets"] >= 0.02]
+            if cands:
+                e, o = max(cands, key=lambda x: x[1]["largest_share_of_assets"])
+                k = "operating_residual" if abs(o.get("operating_residual") or 0) >= abs(o.get("below_the_line") or 0) else "below_the_line"
+                out.append(f"one-off item in fiscal {e[:4]}: {'an operating item outside gross profit, SG&A and R&D' if k == 'operating_residual' else 'an item below continuing pre-tax income'} "
+                           f"of ${o[k] / 1e9:+,.2f}bn beyond its usual level ({abs(o[k]) / o['assets']:.0%} of assets): earnings and cash part for a non-recurring reason, not an accrual reversing")
     if det in ("A02", "A04"):
         # only the two fiscal years the detector compares matter (corrected after BOT 1's rebuttal on D70-0052: a fallback
         # concept in an older year that is not compared is no artifact)
