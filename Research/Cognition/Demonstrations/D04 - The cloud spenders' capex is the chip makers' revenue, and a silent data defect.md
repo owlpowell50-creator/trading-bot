@@ -22,6 +22,7 @@ tags:
 
 - [[INV71-0014 Is there evidence for the mechanism 'The big cloud companies' capital]]: supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test
 - [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]]: corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75
+- [[INV71-0036 Challenge cycle does 'the cloud spenders' capex growth moves with]]: [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]]'s fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {"n": 13, "corr_capex_semis": 0.8841, "corr_capex_economy": 0.2667, "corr_semis_economy": 0.5094, "partial_corr": 0.90
 
 ## Evidence
 
@@ -43,6 +44,7 @@ tags:
 - Data-centre capex buys chips and equipment; supplier revenue follows the buyers' spending with a short delay.
 - both follow the general economic cycle
 - the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)
+- the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)
 
 ## Findings
 
@@ -52,6 +54,8 @@ tags:
 - lag1_corr: 0.2696966778398662
 - T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134
 - T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75
+- X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {"n": 13, "corr_capex_semis": 0.8841, "corr_capex_economy": 0.2667, "corr_semis_economy": 0.5094, "partial_corr": 0.9022}
+- X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {"lowest": 0.7345}
 
 ## Counterarguments
 
@@ -61,7 +65,7 @@ tags:
 - red team: What relevant information is missing? missing: dated capex guidance (8-K exhibits; not in an allowed structured source)
 - red team: Could this be a data artifact? sample 13; zero tags, concept switches and restatements could create the pattern
 
-**Conclusion.** corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75
+**Conclusion.** [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]]'s fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {"n": 13, "corr_capex_semis": 0.8841, "corr_capex_economy": 0.2667, "corr_semis_economy": 0.5094, "partial_corr": 0.9022} | X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {"lowest": 0.7345}
 
 **Uncertainty.** MODERATE confidence. Assumptions and gaps: dated capex guidance (8-K exhibits; not in an allowed structured source)
 
@@ -77,7 +81,7 @@ tags:
 
 ## Notes created
 
-- this note; [[INV71-0014 Is there evidence for the mechanism 'The big cloud companies' capital]], [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]], [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]], [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]]
+- this note; [[INV71-0014 Is there evidence for the mechanism 'The big cloud companies' capital]], [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]], [[INV71-0036 Challenge cycle does 'the cloud spenders' capex growth moves with]], [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]], [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]]
 
 ## Related
 

@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-items: 43
+items: 52
 tags:
   - type/registry
   - domain/methods
@@ -58,6 +58,15 @@ Every question the loop found, proposed or received, with its ten-criterion scor
 | Q71-0041 | owner_question | 1 | 21 | DEFERRED | proposed by [[INV71-0025 BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with]] | Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) |
 | Q71-0042 | owner_question | 1 | 21 | DEFERRED | coordination M-0102 (BOT 3) | BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev/eval/decisions.json); read them once claude-3/fb72 is on GitHub and record their bearing on H71-0005 |
 | Q71-0043 | bot1_ideas | 0 | 21 | DONE | BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC) | Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC) |
+| Q71-0044 | challenge | 0 | 22 | DONE | self-generated (intake scan) | Challenge cycle: does 'restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)' (H71-0001) survive 1 registered challenges (mean reversion, time, placebo, confounders)? |
+| Q71-0045 | challenge | 0 | 22 | DONE | self-generated (intake scan) | Challenge cycle: does 'the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)' (H71-0003) survive 2 registered challenges (mean reversion, time, placebo, confou |
+| Q71-0046 | challenge | 0 | 22 | DONE | self-generated (intake scan) | Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 5 registered challenges (mean reversion, time, placebo, confounders)? |
+| Q71-0047 | causal | 1 | 21 | DONE | self-generated (intake scan) | Causal chain C1: Interest rates -> financing costs -> corporate investment -> supplier revenue -> employment -> consumer spending: which links can be measured, and do they hold? |
+| Q71-0048 | causal | 1 | 21 | DONE | self-generated (intake scan) | Causal chain C2: Technology -> lower production costs -> wider access -> more demand -> industry expansion -> profitability: which links can be measured, and do they hold? |
+| Q71-0049 | bot1_ideas | 0 | 21 | DONE | FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW) | Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW) |
+| Q71-0050 | bot1_ideas | 0 | 21 | DONE | FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW) | Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW) |
+| Q71-0051 | challenge | 0 | 22 | DONE | self-generated (intake scan) | Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 1 registered challenges (mean reversion, time, placebo, confounders)? |
+| Q71-0052 | bot1_ideas | 0 | 21 | DONE | FB71's one-off check extended to margin ideas | Re-review BOT 1's FD-70 detector A07 (unexpected change in margins) after FB71's one-off check extended to margin ideas |
 
 The ten criteria: analytical value, evidence quality, importance of the missing evidence, falsifiability, novelty, economic plausibility, data accessibility, financial significance, research cost and the risk of a misleading conclusion (each 1-3).
 

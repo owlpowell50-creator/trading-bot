@@ -114,6 +114,11 @@
      "investigation": "INV71-0012",
      "question": "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)",
      "conclusion": "the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not re-proposed"
+    },
+    {
+     "investigation": "INV71-0035",
+     "question": "Challenge cycle: does 'restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)' (H71-0001) survive 1 registered challenges (mean reversion, time, placebo, confounders)?",
+     "conclusion": "The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"treated\": 81, \"pairs\": 38, \"median_difference\": -0.0136, \"share_treated_better\": 0.3684}"
     }
    ],
    "evidence": [
@@ -253,7 +258,8 @@
     "low margins simply revert to the mean",
     "companies that restructure were already cheap, so returns reflect value, not the charge",
     "the original effect is real beyond the simpler explanation",
-    "the simpler explanation (mean reversion) accounts for it"
+    "the simpler explanation (mean reversion) accounts for it",
+    "restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)"
    ],
    "findings": [
     "registered test T1: SUPPORTED",
@@ -271,7 +277,7 @@
     "alternative explanation: companies that restructure were already cheap, so returns reflect value, not the charge",
     "red team: Is there a simpler explanation? simpler explanation: low margins simply revert to the mean"
    ],
-   "conclusion": "the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not re-proposed",
+   "conclusion": "The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"treated\": 81, \"pairs\": 38, \"median_difference\": -0.0136, \"share_treated_better\": 0.3684}",
    "uncertainty": "MODERATE confidence. Assumptions and gaps: the stated biases",
    "hypotheses": {
     "H71-0001": {
@@ -295,6 +301,7 @@
    "records": [
     "INV71-0011",
     "INV71-0012",
+    "INV71-0035",
     "H71-0001"
    ]
   },
@@ -331,6 +338,16 @@
      "investigation": "INV71-0034",
      "question": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC)",
      "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA."
+    },
+    {
+     "investigation": "INV71-0037",
+     "question": "Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 5 registered challenges (mean reversion, time, placebo, confounders)?",
+     "conclusion": "H71-0005's fundamental premise survived 5 of 5 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X1 Time stability: does the accrual spread hold in both halves of the sample?: SURVIVES (stated beforehand: P(survive) = 0.75); {} | X2 Placebo: is the spread larger than shuffled accruals produce?: SURVIVES (stated beforehand: P(survive) = 0.90); {\"actual_difference\": -0.0293, \"n\": 4919, \"placebo_5th_percentile\": -0.003, \"placebo_median\": -0.0011, \"placebo_min\": -0.0038, \"share_of_placebos_below_actual\": 0.0} | X3 Confounder: is the accrual effect the asset-growth (investment) effect in disguise?: SURVIVES (stated beforehand: P(survive) = 0.65); {\"n\": 4845, \"corr_accruals_asset_growth\": 0.013, \"negative_terciles\": 3} | X4 Sector neutrality: does the spread hold when accruals are ranked within each sector?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"pooled_difference\": -0.0217, \"n\": 4919, \"sectors_negative\": 9, \"sectors_tested\": 9} | X5 Alternative definition: accruals and the outcome scaled by average assets: SURVIVES (stated beforehand: P(survive) = 0.92); {\"difference\": -0.0262, \"n\": 4843}"
+    },
+    {
+     "investigation": "INV71-0040",
+     "question": "Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 1 registered challenges (mean reversion, time, placebo, confounders)?",
+     "conclusion": "H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive without company-years carrying a large one-off item?: SURVIVES (stated beforehand: P(survive) = 0.75); {\"full_difference\": -0.0293, \"n_full\": 4919, \"difference_without_one_offs\": -0.0247, \"n_clean\": 4149, \"flagged_company_years\": 620, \"unmeasurable_company_years\": 150, \"share_of_top_quintile_flagged\": 0.1577, \"share_of_bottom_quintile_flagged\": 0.1485}"
     }
    ],
    "evidence": [
@@ -484,12 +501,12 @@
     "acquisitions changing the balance sheet",
     "red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits"
    ],
-   "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+   "conclusion": "H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive without company-years carrying a large one-off item?: SURVIVES (stated beforehand: P(survive) = 0.75); {\"full_difference\": -0.0293, \"n_full\": 4919, \"difference_without_one_offs\": -0.0247, \"n_clean\": 4149, \"flagged_company_years\": 620, \"unmeasurable_company_years\": 150, \"share_of_top_quintile_flagged\": 0.1577, \"share_of_bottom_quintile_flagged\": 0.1485}",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
    "hypotheses": {
     "H71-0005": {
      "status": "READY FOR FORMAL TESTING",
-     "confidence": "MODERATE",
+     "confidence": "HIGH",
      "path": [
       "DISCOVERED",
       "RESEARCHING",
@@ -514,6 +531,8 @@
     "INV71-0026",
     "INV71-0027",
     "INV71-0034",
+    "INV71-0037",
+    "INV71-0040",
     "H71-0005"
    ]
   },
@@ -535,6 +554,11 @@
      "investigation": "INV71-0022",
      "question": "Correct registered tests T4, T9: the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)",
      "conclusion": "corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75"
+    },
+    {
+     "investigation": "INV71-0036",
+     "question": "Challenge cycle: does 'the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)' (H71-0003) survive 2 registered challenges (mean reversion, time, placebo, confounders)?",
+     "conclusion": "H71-0003's fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {\"n\": 13, \"corr_capex_semis\": 0.8841, \"corr_capex_economy\": 0.2667, \"corr_semis_economy\": 0.5094, \"partial_corr\": 0.9022} | X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {\"lowest\": 0.7345}"
     }
    ],
    "evidence": [
@@ -672,7 +696,8 @@
    "explanations": [
     "Data-centre capex buys chips and equipment; supplier revenue follows the buyers' spending with a short delay.",
     "both follow the general economic cycle",
-    "the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)"
+    "the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)",
+    "the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)"
    ],
    "findings": [
     "registered test T4: SUPPORTED",
@@ -680,7 +705,9 @@
     "same_year_corr: 0.7805478120407277",
     "lag1_corr: 0.2696966778398662",
     "T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134",
-    "T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75"
+    "T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75",
+    "X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {\"n\": 13, \"corr_capex_semis\": 0.8841, \"corr_capex_economy\": 0.2667, \"corr_semis_economy\": 0.5094, \"partial_corr\": 0.9022}",
+    "X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {\"lowest\": 0.7345}"
    ],
    "counterarguments": [
     "lag1 corr +0.27: weak",
@@ -689,7 +716,7 @@
     "red team: What relevant information is missing? missing: dated capex guidance (8-K exhibits; not in an allowed structured source)",
     "red team: Could this be a data artifact? sample 13; zero tags, concept switches and restatements could create the pattern"
    ],
-   "conclusion": "corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75",
+   "conclusion": "H71-0003's fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {\"n\": 13, \"corr_capex_semis\": 0.8841, \"corr_capex_economy\": 0.2667, \"corr_semis_economy\": 0.5094, \"partial_corr\": 0.9022} | X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {\"lowest\": 0.7345}",
    "uncertainty": "MODERATE confidence. Assumptions and gaps: dated capex guidance (8-K exhibits; not in an allowed structured source)",
    "hypotheses": {
     "H71-0003": {
@@ -724,6 +751,7 @@
    "records": [
     "INV71-0014",
     "INV71-0022",
+    "INV71-0036",
     "H71-0003",
     "H71-0006"
    ]
@@ -1090,7 +1118,7 @@
     "red team: What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source"
    ],
    "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
-   "uncertainty": "LOW confidence. Assumptions and gaps: point-in-time consensus for more than one release; coverage beyond NVDA, COST and V; pre-event consensus estimates: NOT available in any allowed source",
+   "uncertainty": "LOW confidence. Assumptions and gaps: pre-event consensus estimates: NOT available in any allowed source; point-in-time consensus for more than one release; coverage beyond NVDA, COST and V",
    "hypotheses": {
     "H71-0007": {
      "status": "EVIDENCE INCOMPLETE",
@@ -1580,7 +1608,7 @@
     "shares issued for an acquisition that adds more earnings"
    ],
    "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition",
    "hypotheses": {},
    "mistakes": [],
    "lessons": [],

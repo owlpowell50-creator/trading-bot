@@ -167,9 +167,12 @@ def harvest_ledger() -> list:
 def harvest_wiki() -> list:
     """FB71's own method lessons, written to Wiki from registered tests."""
     from .notes import WIKI
-    tg = {0: {"reversal", "restructuring", "margin", "sample"}, 1: {"identity", "sample", "capex", "shares"}, 2: {"base rate", "sample", "capex"}}
-    return [_lesson(f"wiki:{w['title'][:60]}", "method lesson (FB71 Wiki)", w["title"], w["why"], "SUPPORTED", w["source"], w["why"], "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
-                    ["mechanism", "challenge", "causal", "followup_test", "bot1_ideas", "analogy"], tg[i], f"Wiki/{w['title']}.md") for i, w in enumerate(WIKI)]
+    extra = {"mean reversion": {"reversal", "restructuring", "margin", "sample"}, "silently drops": {"identity", "sample", "capex", "shares"},
+             "base rate": {"base rate", "sample", "capex"}, "one-off": {"accruals", "margin", "capex"}}
+    def tg(t):
+        return set().union(*[v for k, v in extra.items() if k in t.lower()]) | tags_of(t)
+    return [_lesson(f"wiki:{w['title'][:60]}", "method lesson (FB71 Wiki)", w["title"], w["why"], "SUPPORTED", w["source"], w["why"], "Wiki note (a reminder; registered tests hold the evidence)",
+                    ["mechanism", "challenge", "causal", "followup_test", "bot1_ideas", "analogy"], tg(w["title"]), f"Wiki/{w['title']}.md") for w in WIKI]
 
 
 def harvest(reg: Registry = None) -> dict:

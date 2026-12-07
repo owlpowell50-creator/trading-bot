@@ -314,9 +314,12 @@ def build() -> dict:
               "- [[00 - Financial Brain 70.0 Market Discovery Command Center]]"]
         W.put("", "Review of BOT 1's FD-70 discovery ideas", L)
 
+    # ------------------------------------------------------------------ FB71.1
+    t711 = fb711_notes(W, reg, names, hub, cc)
+
     # ------------------------------------------------------------------ agenda and hub
     W.put("", "Research agenda and question queue", agenda_note(reg, names, hub))
-    W.put("", hub, hub_note(reg, hs, invs, demos, know, g, names, cc))
+    W.put("", hub, hub_note(reg, hs, invs, demos, know, g, names, cc) + ["", "## FB71.1", ""] + [f"- [[{t}]]" for t in t711])
     out = W.flush()
     out["wiki"] = write_wiki(reg)
     return out
@@ -388,12 +391,49 @@ def knowledge(reg, hs, g) -> list:
          "evidence": ["HQ2: JPM and BAC 10-Ks (net interest income), PGR, TRV and CB 10-Ks (net investment income), all archived in data/fb68/sec"],
          "limits": ["two banks and three insurers, one rate-cut episode"], "graph_keys": ["bank net interest income", "insurer investment income"],
          "related": ["Banks are analysed through net interest income, credit losses and capital, not revenue and margins", "Insurers are analysed through underwriting results and reserves, not margins on revenue"]},
+        *fb711_knowledge(reg),
         {"title": "Utility stocks have moved more against the 10-year yield since 2013 than before", "domain": "macro", "tag": "domain/macro", "level": "MEASURED",
          "idea": "PROJECT TITAN's sector-fund regressions show utilities' monthly return sensitivity to the 10-year yield at about -0.014 per point before 2013 and -0.052 since; REITs moved further, banks the other way.",
          "evidence": [e for e in sum((x["evidence"] for x in g["edges"] if x["source"] == "10-year Treasury yield" and x["target"] in ("utilities", "real estate (REITs)", "banks")), [])][:6],
          "limits": ["fund proxies, not companies", "not stable across the two windows (PROJECT TITAN did not keep it)"], "graph_keys": ["10-year Treasury yield"],
          "related": ["Interest-rate changes reach every sector through a different channel", "Utilities sector research", "How interest rates reach a utility"]},
     ]
+
+
+def fb711_knowledge(reg) -> list:
+    def res(k):
+        r = [e["data"] for e in reg.of_type("TEST_RESULT") if e["key"] == k]
+        return r[-1] if r else None
+    out = []
+    c1, x9 = res("C1"), res("X9")
+    if c1:
+        x = c1["result"]
+        y = x["C1-L1"]["by_year"]
+        out.append({"title": "Large companies' borrowing costs rose slowly and far less than market rates in 2022-2024", "domain": "credit", "tag": "domain/credit", "level": "MEASURED",
+                    "idea": f"The implied interest rate on S&P 500 non-financial companies' debt (interest expense / average debt) was {y['2021']['implied_rate']:.2%} in fiscal 2021, "
+                            f"{y['2022']['implied_rate']:.2%} in 2022, {y['2023']['implied_rate']:.2%} in 2023 and {y['2024']['implied_rate']:.2%} in 2024: about "
+                            f"{x['C1-L1']['change_2021_2024_pp']:.2f} points over three years while market rates rose several points, because most of the debt is long-term and fixed.",
+                    "evidence": [f"registered chain C1, link C1-L1 (INV71-0038): {y['2024']['companies']} companies in fiscal 2024"],
+                    "limits": ["today's S&P 500 members", "interest expense includes capitalised-interest and swap effects as reported"],
+                    "graph_keys": ["financing costs"], "related": ["Interest-rate changes reach every sector through a different channel", "How interest rates reach a utility"]})
+        out.append({"title": "Higher borrowing costs did not visibly cut large companies' capex in 2021-2024; revenue growth did the work", "domain": "capital allocation",
+                     "tag": "domain/corporate-finance", "level": "MEASURED",
+                     "idea": f"Across {x['C1-L2']['n']} S&P 500 non-financial companies, the rise in each one's borrowing cost from fiscal 2021 to 2023 was unrelated to its capex growth to 2024 "
+                             f"(Spearman {x['C1-L2']['spearman']}; {x['C1-L2']['partial_given_revenue_growth']} after revenue growth), while capex tracked revenue growth "
+                             f"(Spearman {x['C1-L2']['spearman_capex_vs_revenue_growth']}). The textbook rates -> investment link did not show for large companies in this cycle.",
+                     "evidence": ["registered chain C1, link C1-L2 (INV71-0038)"],
+                     "limits": ["one rate cycle", "large companies with mostly fixed-rate debt; small and private companies may behave differently", "cross-sectional: it cannot see an economy-wide effect"],
+                     "graph_keys": ["corporate investment"], "related": ["Interest-rate changes reach every sector through a different channel", "Free cash flow can fall while revenue rises"]})
+    if x9:
+        out.append({"title": "One-off items split earnings from cash without any accrual that reverses", "domain": "accounting", "tag": "domain/accounting", "level": "MEASURED",
+                    "idea": f"{x9['result']['flagged_company_years']} of {x9['result']['n_full']} S&P 500 company-years carry an operating or below-the-line item of at least 2% of assets. "
+                            f"They sit at both accrual extremes ({x9['result']['share_of_top_quintile_flagged']:.0%} of the top quintile, {x9['result']['share_of_bottom_quintile_flagged']:.0%} of the bottom). "
+                            f"Removing them leaves the accrual effect at {x9['result']['difference_without_one_offs']:+.2%} of assets (from {x9['result']['full_difference']:+.2%}). "
+                            "BOT 1's two FD-70 'earnings ahead of cash' ideas that FB71 first kept (SOLV, EW) were both one-off items.",
+                    "evidence": ["registered challenge X9 (INV71-0040)", "INV71-0041, INV71-0042, INV71-0043"],
+                    "limits": ["the residual needs gross profit, SG&A and R&D lines; some companies do not tag them", "a recurring 'other' line is separated by comparing with the company's usual level"],
+                    "graph_keys": ["one-off items"], "related": ["Measure one-off items before calling an earnings-cash gap an accrual", "Free cash flow can fall while revenue rises"]})
+    return out
 
 
 def utilities_walk(g, names, hub) -> list:
@@ -459,6 +499,14 @@ def hub_note(reg, hs, invs, demos, know, g, names, cc) -> list:
 
 
 WIKI = [
+    {"title": "Measure one-off items before calling an earnings-cash gap an accrual",
+     "source": "FB71 registered challenge X9 and investigations INV71-0041 to INV71-0043 (state/fb71, 8 Dec 2026)",
+     "idea": "FB71 kept two of BOT 1's ideas because earnings had moved against operating cash flow, the pattern its accrual tests had measured. Both were one-off items: "
+             "Solventum's fiscal-2025 operating income held $1.55bn outside gross profit minus SG&A and R&D, and Edwards Lifesciences' fiscal-2024 net income held $2.78bn below "
+             "continuing pre-tax income. Across S&P 500 filings, about one company-year in eight carries such an item (registered test X9), at both accrual extremes.",
+     "why": "A gain on a sale or a disposal leaves earnings and cash apart for one year without any accrual that will reverse. Separate the operating residual and below-the-line "
+            "items, against the company's usual level, before reading an earnings-cash gap as a signal.",
+     "related": ["Free cash flow can fall while revenue rises", "A test that silently drops a named company is a broken test", "One-off items split earnings from cash without any accrual that reverses"]},
     {"title": "A recovery after a bad year is mostly mean reversion unless a matched control says otherwise",
      "source": "FB71 registered tests T1 and T7 on S&P 500 10-K filings (state/fb71/registry.jsonl, 7 Dec 2026)",
      "idea": "Margins of S&P 500 companies rose after restructuring years (registered test T1: median sector-relative underlying margin change {t1} over {n1} cases), which looks like evidence that charges are temporary. "
@@ -498,3 +546,172 @@ def write_wiki(reg) -> list:
             p.write_text(t)
         out.append(str(p.relative_to(ROOT)))
     return out
+
+
+# ====================================================================================== FB71.1 notes
+def _tbl(head, rows):
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(c).replace("|", "/") for c in r) + " |" for r in rows]
+
+
+def fb711_notes(W, reg, names, hub, cc):
+    """Notes for FB71.1's parts; each holds measured results, not descriptions of code."""
+    from . import causal as CA, challenge as CH, frameworks as F, lessons as LS, sealed as SE
+    titles = []
+
+    def res(k):
+        r = [e for e in reg.of_type("TEST_RESULT") if e["key"] == k]
+        return r[-1] if r else None
+
+    # --- causal chains
+    for cid, ch in CA.CHAINS.items():
+        r = res(cid)
+        if not r:
+            continue
+        t = {"C1": "Causal chain C1 - from interest rates to consumer spending", "C2": "Causal chain C2 - from technology to profitability"}.get(cid, f"Causal chain {cid}")
+        L = fm("Research", "causal chain", ["type/research", "domain/macro" if cid == "C1" else "domain/industry"], {"chain": cid, "spec_hash": CA.spec_hash(cid)})
+        L += [f"# {t}", "", f"> [!info] Registered before measuring (spec hash `{CA.spec_hash(cid)}`, measured {r['at']} UTC). Each link keeps its own evidence level: "
+              "DOCUMENTED MECHANISM (explained, not measured here), MEASURED RELATIONSHIP (an association with its confounder controlled) or SPECULATIVE. "
+              "A chain is no stronger than its weakest link.", "",
+              "## Links", ""] + _tbl(["Link", "From -> to", "Verdict", "Level", "P(supported) stated before", "Measured", "Timing and reverse causality", "Documented mechanism"],
+                                     [[l["id"], f"{l['from']} -> {l['to']}", r["data"]["result"][l["id"]]["verdict"], r["data"]["result"][l["id"]]["level"], l["p_supported"],
+                                       "; ".join(f"{k} {r['data']['result'][l['id']][k]}" for k in ("same_year_corr", "corr", "corr_without_2020", "spearman", "partial_given_revenue_growth",
+                                                                                                       "partial_given_other_revenue_growth", "change_2021_2024_pp", "n", "n_years", "sub_industries")
+                                                 if k in r["data"]["result"][l["id"]]) or "not measurable here",
+                                       ("leads: cause->effect " + str(r["data"]["result"][l["id"]].get("A_leads_B_corr")) + ", effect->cause " + str(r["data"]["result"][l["id"]].get("B_leads_A_corr"))
+                                        + (" (REVERSE CAUSALITY FLAG)" if r["data"]["result"][l["id"]].get("reverse_causality_flag") else "")) if "A_leads_B_corr" in r["data"]["result"][l["id"]] else "-",
+                                       l["documented"]] for l in ch["links"]])
+        L += ["", "## Measurements as registered", ""] + [f"- **{l['id']}** {l['measure']}. Supported if {l['supported_if'] or 'n/a'}; contradicted if {l['contradicted_if'] or 'n/a'}." for l in ch["links"]]
+        cx = [f"- {lid}: " + "; ".join(x.get("counterexamples") or x.get("counterexamples_among_fastest") or []) for lid, x in r["data"]["result"].items() if x.get("counterexamples") or x.get("counterexamples_among_fastest")]
+        L += ["", "## Counterexamples", ""] + (cx or ["- none beyond the stated thresholds"])
+        if cid == "C1":
+            x = r["data"]["result"]
+            L += ["", "## Reading", "", f"Companies' borrowing costs rose slowly and far less than market rates: the implied rate on S&P 500 non-financial debt went from "
+                  f"{x['C1-L1']['by_year']['2021']['implied_rate']:.2%} in fiscal 2021 to {x['C1-L1']['by_year']['2024']['implied_rate']:.2%} in fiscal 2024 (it was still falling in 2022), because most debt is "
+                  f"long-term and fixed. Across {x['C1-L2']['n']} companies, a larger rise in borrowing cost did not go with weaker capex (Spearman {x['C1-L2']['spearman']}, "
+                  f"{x['C1-L2']['partial_given_revenue_growth']} after revenue growth); capex followed revenue (Spearman {x['C1-L2']['spearman_capex_vs_revenue_growth']}). "
+                  "So in this cycle the chain breaks at its second link for large companies. The later links are business-cycle co-movements: they weaken sharply once the rest of the "
+                  "economy's revenue is controlled for, and jobless claims lead supplier revenue rather than follow it."]
+        else:
+            x = r["data"]["result"]
+            L += ["", "## Reading", "", f"The first two links (cost curves, price elasticity) cannot be measured from 10-K data and stay documented mechanisms. Across "
+                  f"{x['C2-L3']['sub_industries']} sub-industries, revenue growth in fiscal 2019-2024 did not go with margin gains (Spearman {x['C2-L3']['spearman']}); several of the "
+                  f"fastest-growing ones lost margin. Growth in 2014-2019 went with slightly lower margins later (Spearman {x['C2-L4']['spearman']} across {x['C2-L4']['sub_industries']}), "
+                  "which meets the registered rule for competition compressing margins but is far too weak and small a sample to rely on. Expansion is not profitability."]
+        L += ["", f"Investigation: [[{names.get('INV71-0038' if cid == 'C1' else 'INV71-0039', 'INV71-0038')}]]", "", "## Related", "", f"- [[{hub}]]", "- [[Cross-domain reasoning graph]]",
+              "- [[Interest-rate changes reach every sector through a different channel]]", "- [[How interest rates reach a utility]]"]
+        W.put("Causal", t, L)
+        titles.append(t)
+
+    # --- challenge cycle
+    t = "Challenge cycle - FB71's strongest conclusions under attack"
+    rows = []
+    for cid, sp in CH.CHALLENGES.items():
+        r = res(cid)
+        if r:
+            nums = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r["data"]["result"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+            rows.append([cid, sp["target"], sp["name"], sp["p_survive"], r["data"]["verdict"], json.dumps(nums)[:260]])
+    L = fm("Research", "challenge cycle", ["type/research", "domain/quantitative"], {"challenges": len(rows)})
+    L += [f"# {t}", "", "During each authorized research run the loop attacks the Brain's strongest conclusions with registered tests. Each test's specification, "
+          "including the probability that the conclusion survives, was committed to git before the code that runs it existed.", ""]
+    L += _tbl(["Test", "Conclusion", "Challenge", "P(survive) stated before", "Outcome", "Result"], rows)
+    surv = sum(1 for r in rows if r[4] == "SURVIVES")
+    L += ["", "## Reading", "", f"{surv} of {len(rows)} challenges survived. The accrual effect (H71-0005) held in both halves of the sample, against a placebo, inside every "
+          "asset-growth tercile and every sector, with average-asset scaling and without one-off items; its fundamental evidence support rose to HIGH. The cloud-capex link "
+          "(H71-0003) held against the business cycle and without any single spender, but stays CHALLENGED: it is same-year only and dated capex plans are missing. "
+          "The falsification of the restructuring idea (H71-0001) held when controls were also matched on size.", "",
+          "> [!warning] Every challenge survived, and the stated probabilities averaged well under 1. FB71 was under-confident on this set, or its challenges were too easy: "
+          "the next cycle should include tests more likely to fail (for example out-of-universe samples) [[Calibration report - FB71's stated and fitted probabilities]].", "",
+          "## Related", "", f"- [[{hub}]]", "- [[A small sample cannot tell skill from luck]]", "- [[A recovery after a bad year is mostly mean reversion unless a matched control says otherwise]]"]
+    W.put("Challenges", t, L)
+    titles.append(t)
+
+    # --- calibration
+    t = "Calibration report - FB71's stated and fitted probabilities"
+    cal = json.loads((ROOT / "state" / "fb71" / "calibration.json").read_text())
+    st = cal["stated_beforehand"]
+    L = fm("Research", "calibration", ["type/research", "domain/quantitative"], {"stated_n": st["n"], "stated_brier": st["brier"]})
+    L += [f"# {t}", "", "Are FB71's probabilities worth their numbers? Three measurements, kept apart.", "",
+          f"## 1. Probabilities stated before the result ({st['n']})", "", f"Brier score {st['brier']} (a constant 0.5 scores 0.25; lower is better). Mean stated probability "
+          f"{st['mean_p']}, observed hit rate {st['hit_rate']}: **under-confident** on this set. {st['note']}.", ""]
+    L += _tbl(["Bin", "n", "Mean stated", "Observed"], [[b["bin"], b["n"], b["mean_p"], b["observed"]] for b in st["reliability"]])
+    L += ["", _tbl(["Prediction", "Stated p", "Outcome", "What"], [[x["id"], x["p"], x["outcome"], x["what"]] for x in st["rows"]])[0]] + _tbl(["Prediction", "Stated p", "Outcome", "What"], [[x["id"], x["p"], x["outcome"], x["what"]] for x in st["rows"]])[1:]
+    L += ["", "## 2. Out of time (fitted on 2011-2016, scored on 2018-2023)", ""]
+    for k, v in cal["out_of_time"].items():
+        L += [f"**{k}**: Brier {v['brier_model']} vs {v['brier_base_rate']} for the training base rate, skill {v['skill_vs_base_rate']:+.1%} ({v['n_test']} company-years). "
+              f"Quintile probabilities {v['quintile_probabilities']}.", ""] + _tbl(["Bin", "n", "Mean p", "Observed"], [[b["bin"], b["n"], b["mean_p"], b["observed"]] for b in v["reliability"]]) + [""]
+    L += ["The probabilities stayed calibrated on years they never saw, and they beat the base rate, but only by a few per cent: the mechanisms are real and weak for any "
+          "single company. The mechanisms were chosen on the full sample, so this measures the probabilities, not the discovery.", "",
+          "## 3. Forward journal (resolves with filings not yet made)", ""] + _tbl(["Prediction", "p", "Claim", "Due", "Status", "Revises"],
+                                                                              [[p["id"], p["p"], p["claim"][:150], p["due"], p["status"], p.get("revises", "")] for p in cal["forward_journal"]])
+    L += ["", f"FB71 v1: {cal['fb71_v1']}.", "", "## Related", "", f"- [[{hub}]]", "- [[Challenge cycle - FB71's strongest conclusions under attack]]", "- [[A hit rate means little without its base rate]]"]
+    W.put("Calibration", t, L)
+    titles.append(t)
+
+    # --- lessons registry
+    t = "Lessons registry - what the Brain learnt from its failures"
+    ls = LS.all_lessons(reg)
+    sm = LS.summary(reg)
+    L = fm("Research", "registry", ["type/registry", "domain/methods"], {"lessons": len(ls)})
+    L += [f"# {t}", "", f"{len(ls)} lessons, each a failure with what happened, why, whether the explanation is supported, what the Brain does differently and what enforces it. "
+          "They are append-only registry events: a lesson is corrected by a new one, never rewritten. The research loop retrieves the relevant ones before every investigation "
+          "and records which it consulted.", "", "By kind: " + ", ".join(f"{k} {v}" for k, v in sm["by_kind"].items()) + ".", "",
+          "Explanation status: " + ", ".join(f"{k} {v}" for k, v in sm["by_status"].items()) + f". Lessons that name the code, test or check that carries them: {sm['enforced']}; "
+          "the rest are retrieval reminders only.", "", "## FB71's own failures and cross-bot lessons", ""]
+    L += _tbl(["Lesson", "What happened", "Why", "Status", "Do differently", "Enforced by"],
+              [[x["key"], x["what_happened"][:220], x["why"][:160], x["explanation_status"], x["do_differently"][:180], x["enforced_by"][:90]] for x in ls if not x["kind"].startswith("failed strategy")])
+    dead = [x for x in ls if x["kind"].startswith("failed strategy")]
+    L += ["", f"## The owner's dead strategies ({len(dead)})", "", "Retrieved for trading-rule questions only.", ""] + [f"- {x['what_happened'][:200]}" for x in dead]
+    L += ["", "## Related", "", f"- [[{hub}]]", "- [[Every trading idea is logged before it is tested]]", "- [[A test that silently drops a named company is a broken test]]"]
+    W.put("Lessons", t, L)
+    titles.append(t)
+
+    # --- intuition framework
+    t = "Intuition framework - sixteen ways investors read a company"
+    L = fm("Research", "framework", ["type/concept", "domain/methods"], {"frameworks": len(F.RUN)})
+    L += [f"# {t}", "", "Intuition is a way to form hypotheses, not evidence. Each framework is a procedure: questions, the evidence it needs, a rule for when it signals, "
+          "and a translation of any signal into competing hypotheses, a measurable prediction and the condition that would invalidate it (tools/fb71/frameworks.translate).", ""]
+    L += _tbl(["Framework", "Questions", "Evidence it needs"], [[k, " / ".join(F.QUESTIONS[k]), F.NEEDS[k]] for k in F.RUN])
+    L += ["", "## Worked examples (computed now)", ""]
+    for tk, fw in (("NVDA", "narrative_change"), ("NVDA", "technological_disruption"), ("INTC", "technological_disruption"), ("MSFT", "competitive_advantage"), ("ON", "fear_and_greed")):
+        a = F.apply(fw, tk)
+        tr = F.translate(a)
+        L += [f"**{tk}, {fw.replace('_', ' ')}**: {a['status']}. " + " / ".join(a["findings"][:3])]
+        if tr.get("competing_hypotheses"):
+            L += [f"- competing hypotheses: {tr['competing_hypotheses'][0]} | {tr['competing_hypotheses'][1]}", f"- measurable prediction: {tr['measurable_prediction']}", f"- invalidated if: {tr['invalidated_if']}"]
+        L.append("")
+    L += ["Positioning (short interest, fund holdings, options) has no allowed source, so that framework always answers INSUFFICIENT EVIDENCE rather than guessing from prices.", "",
+          "## Related", "", f"- [[{hub}]]"] + [f"- [[{fw_name(k)}]]" for k in list(FW_TITLES)[:4]]
+    W.put("Frameworks", t, L)
+    titles.append(t)
+
+    # --- perspectives lab
+    for p_ in sorted((ROOT / "state" / "fb71" / "lab").glob("*.json")):
+        o = json.loads(p_.read_text())
+        t = f"Research lab - {o['company']} - ten perspectives"
+        L = fm("Research", "lab", ["type/case-study", "domain/methods"], {"company": o["company"]})
+        L += [f"# {t}", "", f"> [!warning] {o['label']}.", "", f"**Question.** {o['question']} (fiscal year ended {o['fiscal_year_end']})", "", f"**Reading.** {o['reading']}", ""]
+        L += _tbl(["Perspective", "Method", "Stance", "Claim", "Cannot answer"], [[k, v["method"], v["stance"], v["claim"][:220], v["cannot_answer"]] for k, v in o["perspectives"].items()])
+        L += ["", "## Skeptical scientist's audit", ""] + [f"- {k}: {v['filing_figures']} figures naming their filing; " + "; ".join(v["issues"]) for k, v in o["skeptical_scientist"]["audit"].items()]
+        L += ["", "## Disagreements kept", ""] + [f"- {d}" for d in o["disagreements"]] + ["", "## Unresolved", ""] + [f"- {u}" for u in o["unresolved"]]
+        L += ["", "## Related", "", f"- [[{hub}]]", "- [[Review of BOT 1's FD-70 discovery ideas]]"]
+        W.put("Lab", t, L)
+        titles.append(t)
+
+    # --- proposals and benchmark protocol
+    t = "Research proposals for BOT 3 - P71-01 and P71-02"
+    L = fm("Research", "proposal", ["type/strategy", "domain/methods"])
+    L += [f"# {t}", "", "> [!warning] Requests for a test, not approvals. BOT 3 owns validation; nothing here claims a return.", ""]
+    for p_ in sorted((ROOT / "state" / "fb71" / "proposals").glob("*.json")):
+        d = json.loads(p_.read_text())
+        L += [f"## {d['id']}: {d['title']}", ""] + [f"- **{k.replace('_', ' ')}:** " + (json.dumps(v) if isinstance(v, (dict, list)) else str(v)) for k, v in d.items() if k not in ("id", "title")] + [""]
+    L += ["## Related", "", f"- [[{hub}]]", f"- [[{names.get('H71-0005', 'H71-0005')}]]", "- [[Challenge cycle - FB71's strongest conclusions under attack]]"]
+    W.put("Proposals", t, L)
+    titles.append(t)
+    t = "Independent assessment protocol - questions FB71 never sees"
+    L = fm("Research", "protocol", ["type/guide", "domain/methods"])
+    L += [f"# {t}", "", "FB71's own benchmark is a self-test: one author wrote its questions, its references and the system. This protocol takes that author out of the questions.", "",
+          (SE.__doc__ or "").strip().replace("\n    python -m", "\n\n    python -m"), "", "## Rubric by ability", ""] + _tbl(["Ability", "How it is graded"], list(SE.RUBRIC.items()))
+    L += ["", "## Status", ""] + [f"- {k}: {v}" for k, v in SE.PROTOCOL_STATUS.items()] + ["", "## Related", "", f"- [[{hub}]]", f"- [[{cc}]]"]
+    W.put("Assessment", t, L)
+    titles.append(t)
+    return titles

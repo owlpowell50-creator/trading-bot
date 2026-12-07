@@ -29,6 +29,14 @@
    "domain": "supply chains"
   },
   {
+   "id": "consumer spending",
+   "domain": "macro"
+  },
+  {
+   "id": "corporate investment",
+   "domain": "capital allocation"
+  },
+  {
    "id": "credit spreads",
    "domain": "credit"
   },
@@ -45,12 +53,24 @@
    "domain": "valuation"
   },
   {
+   "id": "employment",
+   "domain": "macro"
+  },
+  {
    "id": "energy capex",
    "domain": "capital allocation"
   },
   {
+   "id": "financing costs",
+   "domain": "credit"
+  },
+  {
    "id": "funding stress",
    "domain": "crises"
+  },
+  {
+   "id": "industry expansion",
+   "domain": "industry structure"
   },
   {
    "id": "insurer investment income",
@@ -59,6 +79,10 @@
   {
    "id": "interest rates",
    "domain": "macro"
+  },
+  {
+   "id": "lower production costs",
+   "domain": "industry structure"
   },
   {
    "id": "margin recovery",
@@ -81,8 +105,20 @@
    "domain": "economic history"
   },
   {
+   "id": "one-off items",
+   "domain": "accounting"
+  },
+  {
    "id": "price reaction",
    "domain": "market psychology"
+  },
+  {
+   "id": "profitability (same period)",
+   "domain": "business economics"
+  },
+  {
+   "id": "profitability (the next period)",
+   "domain": "business economics"
   },
   {
    "id": "rate recovery (rate cases)",
@@ -117,6 +153,14 @@
    "domain": "expectations"
   },
   {
+   "id": "supplier revenue",
+   "domain": "supply chains"
+  },
+  {
+   "id": "technological innovation",
+   "domain": "industry structure"
+  },
+  {
    "id": "ticker and CIK identity",
    "domain": "data"
   },
@@ -131,6 +175,10 @@
   {
    "id": "utility leverage",
    "domain": "credit"
+  },
+  {
+   "id": "wider access and demand",
+   "domain": "business economics"
   },
   {
    "id": "yield-curve regime",
@@ -533,11 +581,162 @@
     "[[A ticker is an identity only on a date]]"
    ],
    "notes": "a data link, not an economic one: it decides what every other edge can see"
+  },
+  {
+   "source": "interest rates",
+   "target": "financing costs",
+   "relation": "C1-L1: the 2022-2023 tightening cycle raised market rates; companies pay the new rate only as debt matures or floats (see [[Interest-rate changes reach every sector through a different channel]])",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C1, link C1-L1: SUPPORTED (change_2021_2024_pp 0.7469); P(supported) stated beforehand 0.9"
+   ],
+   "refs": [
+    "registry C1",
+    "INV71-0038"
+   ],
+   "notes": "a measured association; "
+  },
+  {
+   "source": "financing costs",
+   "target": "corporate investment",
+   "relation": "C1-L2: a higher cost of capital lowers the value of new projects (corporate finance)",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C1, link C1-L2: WEAK (spearman -0.0655; partial_given_revenue_growth -0.0396); P(supported) stated beforehand 0.35"
+   ],
+   "refs": [
+    "registry C1",
+    "INV71-0038"
+   ],
+   "notes": "a measured association; WEAK: below the registered threshold"
+  },
+  {
+   "source": "corporate investment",
+   "target": "supplier revenue",
+   "relation": "C1-L3: one company's capex is a capital-goods maker's revenue (T4 for cloud spenders and chip makers)",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C1, link C1-L3: SUPPORTED (same_year_corr 0.6398; partial_given_other_revenue_growth 0.2717; B_leads_A_corr 0.1318; reverse_causality_flag False); P(supported) stated beforehand 0.6"
+   ],
+   "refs": [
+    "registry C1",
+    "INV71-0038"
+   ],
+   "notes": "a measured association; "
+  },
+  {
+   "source": "supplier revenue",
+   "target": "employment",
+   "relation": "C1-L4: lower orders lead to lower hiring and layoffs",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C1, link C1-L4: SUPPORTED (corr -0.5096; corr_without_2020 -0.5645; partial_given_other_revenue_growth -0.2407; B_leads_A_corr 0.3782; reverse_causality_flag True); P(supported) stated beforehand 0.4"
+   ],
+   "refs": [
+    "registry C1",
+    "INV71-0038"
+   ],
+   "notes": "a measured association;  timing: the effect leads the cause (reverse causality or a common cause)"
+  },
+  {
+   "source": "employment",
+   "target": "consumer spending",
+   "relation": "C1-L5: household income from work funds most consumer spending",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C1, link C1-L5: WEAK (corr -0.4109; corr_without_2020 -0.8168; partial_given_other_revenue_growth -0.0409; B_leads_A_corr -0.0738; reverse_causality_flag False); P(supported) stated beforehand 0.45"
+   ],
+   "refs": [
+    "registry C1",
+    "INV71-0038"
+   ],
+   "notes": "a measured association; WEAK: below the registered threshold"
+  },
+  {
+   "source": "technological innovation",
+   "target": "lower production costs",
+   "relation": "C2-L1: learning curves: unit costs fall with cumulative output",
+   "sign": null,
+   "level": "DOCUMENTED",
+   "evidence": [
+    "registered chain C2, link C2-L1: NOT MEASURABLE"
+   ],
+   "refs": [
+    "registry C2",
+    "INV71-0039"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "lower production costs",
+   "target": "wider access and demand",
+   "relation": "C2-L2: price elasticity of demand",
+   "sign": null,
+   "level": "DOCUMENTED",
+   "evidence": [
+    "registered chain C2, link C2-L2: NOT MEASURABLE"
+   ],
+   "refs": [
+    "registry C2",
+    "INV71-0039"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "industry expansion",
+   "target": "profitability (same period)",
+   "relation": "C2-L3: operating leverage: fixed costs spread over more revenue",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C2, link C2-L3: WEAK (spearman 0.0012); P(supported) stated beforehand 0.6"
+   ],
+   "refs": [
+    "registry C2",
+    "INV71-0039"
+   ],
+   "notes": "a measured association; WEAK: below the registered threshold"
+  },
+  {
+   "source": "industry expansion",
+   "target": "profitability (the next period)",
+   "relation": "C2-L4: entry and competition: high growth attracts capacity that later compresses margins",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "registered chain C2, link C2-L4: SUPPORTED (spearman -0.1126); P(supported) stated beforehand 0.3"
+   ],
+   "refs": [
+    "registry C2",
+    "INV71-0039"
+   ],
+   "notes": "a measured association; "
+  },
+  {
+   "source": "one-off items",
+   "target": "accruals (earnings above cash)",
+   "relation": "gains and impairments move earnings away from cash without an accrual that reverses",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "X9: 620 of 4919 company-years carry one; the accrual effect without them -0.0247 (with -0.0293)"
+   ],
+   "refs": [
+    "registry X9",
+    "INV71-0040",
+    "INV71-0042"
+   ],
+   "notes": ""
   }
  ],
  "levels": {
-  "MEASURED": 16,
-  "DOCUMENTED": 3,
+  "MEASURED": 24,
+  "DOCUMENTED": 5,
   "ANECDOTE": 3,
   "HYPOTHESISED": 1,
   "REJECTED": 2

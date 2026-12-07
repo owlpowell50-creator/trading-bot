@@ -47,6 +47,7 @@ Signal: year-on-year growth in the five largest cloud spenders' capex, and their
 |---|---|---|---|---|
 | 2026-12-07T18:20:25+00:00 | None | MODERATE | new evidence | registered test T4: SUPPORTED |
 | 2026-12-07T18:26:11+00:00 | MODERATE | MODERATE | corrected historical fact | T4 corrected (the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skippe): verdict unchanged (SUPPORTED) |
+| 2026-12-07T23:20:30+00:00 | MODERATE | MODERATE | new evidence | survived 2 of 2 registered challenges |
 
 ## Debate
 
@@ -84,6 +85,7 @@ Director's decision: supported on fundamentals, but high-severity objections rem
 
 - [[INV71-0014 Is there evidence for the mechanism 'The big cloud companies' capital]]: supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test
 - [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]]: corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2
+- [[INV71-0036 Challenge cycle does 'the cloud spenders' capex growth moves with]]: H71-0003's fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the busi
 
 ## Connections
 

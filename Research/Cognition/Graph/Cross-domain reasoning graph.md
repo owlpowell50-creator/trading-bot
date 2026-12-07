@@ -3,8 +3,8 @@ categories:
   - "[[Research]]"
 type: graph
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-edges: 25
-nodes: 34
+edges: 35
+nodes: 46
 tags:
   - type/research
   - domain/methods
@@ -12,12 +12,12 @@ tags:
 
 # Cross-domain reasoning graph
 
-34 concepts and 25 links across 19 domains. Every link carries its evidence and one evidence level; a link without evidence is not written, and links the data rejected are kept so they are not assumed again.
+46 concepts and 35 links across 19 domains. Every link carries its evidence and one evidence level; a link without evidence is not written, and links the data rejected are kept so they are not assumed again.
 
 | Level | Links |
 |---|---|
-| MEASURED | 16 |
-| DOCUMENTED | 3 |
+| MEASURED | 24 |
+| DOCUMENTED | 5 |
 | ANECDOTE | 3 |
 | HYPOTHESISED | 1 |
 | REJECTED | 2 |
@@ -51,6 +51,16 @@ tags:
 | oil price falls | energy capex | producers cut capex after a price fall | MEASURED | 2014->2016: capex -54%, operating cash flow -54%, capex / operating cash flow after 0.83; 2019->2021: capex -43%, operating cash flow +12%, capex / operating cash flow after 0.25 | state/fb71/panel.json.gz, [[An oil producer's cash flow follows the commodity price, so leverage is tested at low prices]] |
 | credit spreads | funding stress | spread widening marks system-wide funding stress | MEASURED | Baa corporate spreads (FRED, PROJECT TITAN labels) were labelled stressed in 3 episodes: 2002-09 to 2002-11; 2008-09 to 2009-07; 2016-02 to 2016-02; the Chicago Fed financial conditions index peaked at +3.09 on 2008-11-28 in the stored series (positive = tighter than average) | state/titan/credit_history.json, state/macro.json (NFCI) |
 | ticker and CIK identity | return on assets | a member with no filings under its CIK is silently missing from every test | MEASURED | XOM is listed under CIK 2115436, which has no 10-K in the panel; the FB68 archive holds CIK 34088 (EXXON MOBIL CORP), no longer listed: possibly a predecessor after a holding-company reorganisation; FB71 does not merge the two; HONA is listed under CIK 2089271 with no 10-K yet; CIK 773840 (HONEYWELL INTERNATIONAL INC) is still a member as HON: HONA is most likely a spin-off of it, not its successor; no history is carried over; VYLR (Vylor) is listed under CIK 2128626 with no 10-K yet: most likel | [[INV71-0024 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]], [[A ticker is an identity only on a date]] |
+| interest rates | financing costs | C1-L1: the 2022-2023 tightening cycle raised market rates; companies pay the new rate only as debt matures or floats (see [[Interest-rate changes reach every sector through a different channel]]) | MEASURED | registered chain C1, link C1-L1: SUPPORTED (change_2021_2024_pp 0.7469); P(supported) stated beforehand 0.9 | registry C1, [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]] |
+| financing costs | corporate investment | C1-L2: a higher cost of capital lowers the value of new projects (corporate finance) | MEASURED | registered chain C1, link C1-L2: WEAK (spearman -0.0655; partial_given_revenue_growth -0.0396); P(supported) stated beforehand 0.35 | registry C1, [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]] |
+| corporate investment | supplier revenue | C1-L3: one company's capex is a capital-goods maker's revenue (T4 for cloud spenders and chip makers) | MEASURED | registered chain C1, link C1-L3: SUPPORTED (same_year_corr 0.6398; partial_given_other_revenue_growth 0.2717; B_leads_A_corr 0.1318; reverse_causality_flag False); P(supported) stated beforehand 0.6 | registry C1, [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]] |
+| supplier revenue | employment | C1-L4: lower orders lead to lower hiring and layoffs | MEASURED | registered chain C1, link C1-L4: SUPPORTED (corr -0.5096; corr_without_2020 -0.5645; partial_given_other_revenue_growth -0.2407; B_leads_A_corr 0.3782; reverse_causality_flag True); P(supported) stated beforehand 0.4 | registry C1, [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]] |
+| employment | consumer spending | C1-L5: household income from work funds most consumer spending | MEASURED | registered chain C1, link C1-L5: WEAK (corr -0.4109; corr_without_2020 -0.8168; partial_given_other_revenue_growth -0.0409; B_leads_A_corr -0.0738; reverse_causality_flag False); P(supported) stated beforehand 0.45 | registry C1, [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]] |
+| technological innovation | lower production costs | C2-L1: learning curves: unit costs fall with cumulative output | DOCUMENTED | registered chain C2, link C2-L1: NOT MEASURABLE | registry C2, [[INV71-0039 Causal chain C2 Technology - lower production costs - wider access -]] |
+| lower production costs | wider access and demand | C2-L2: price elasticity of demand | DOCUMENTED | registered chain C2, link C2-L2: NOT MEASURABLE | registry C2, [[INV71-0039 Causal chain C2 Technology - lower production costs - wider access -]] |
+| industry expansion | profitability (same period) | C2-L3: operating leverage: fixed costs spread over more revenue | MEASURED | registered chain C2, link C2-L3: WEAK (spearman 0.0012); P(supported) stated beforehand 0.6 | registry C2, [[INV71-0039 Causal chain C2 Technology - lower production costs - wider access -]] |
+| industry expansion | profitability (the next period) | C2-L4: entry and competition: high growth attracts capacity that later compresses margins | MEASURED | registered chain C2, link C2-L4: SUPPORTED (spearman -0.1126); P(supported) stated beforehand 0.3 | registry C2, [[INV71-0039 Causal chain C2 Technology - lower production costs - wider access -]] |
+| one-off items | accruals (earnings above cash) | gains and impairments move earnings away from cash without an accrual that reverses | MEASURED | X9: 620 of 4919 company-years carry one; the accrual effect without them -0.0247 (with -0.0293) | registry X9, [[INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings]], [[INV71-0042 Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality)]] |
 
 Data: `state/fb71/graph.json`.
 

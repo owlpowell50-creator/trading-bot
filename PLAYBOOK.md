@@ -359,6 +359,16 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] The debate is labelled scripted role-based analysis; no independent agents are claimed
 - [ ] Notes in `Research/Cognition/` are generated (never edited by hand) and use the existing `domain/*`, `sector/*` and `type/*` tags; the colour registry is not edited
 
+FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and read before each investigation (`python -m tools.fb71 lessons`); a challenge cycle that attacks the strongest conclusions with registered tests; causal chains measured link by link (timing, reverse causality, a confounder, counterexamples, evidence level); calibration of stated and fitted probabilities with a forward journal (`python -m tools.fb71 calibration`); sixteen intuition frameworks with a translate step; a ten-perspective lab (`python -m tools.fb71 lab TICKER`); formal research proposals for BOT 3; and the independent assessment harness (`python -m tools.fb71 sealed`).
+
+- [ ] `auto: cognition` Every lesson records what happened, why, whether the explanation is supported, what changes and what enforces it; lessons are never rewritten
+- [ ] `auto: cognition` Every challenge and causal chain carries the probability stated before its result; the specification is committed before the code that runs it
+- [ ] `auto: cognition` BOT 3 proposals carry mechanism, market, prediction, data, horizon, alternatives, falsification, limitations, costs and risks
+- [ ] `auto: cognition` A sealed (independent) run exists only against a recorded freeze, with the reviewer's hash committed before the freeze; FB71's own benchmark is always called a self-test
+- [ ] A revised forecast is a new prediction naming the one it revises; both are scored
+- [ ] An earnings-versus-cash idea is checked for one-off items before it is kept
+- [ ] The ten perspectives are labelled as one author's methods over the same data, never as independent validation
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

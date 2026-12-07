@@ -55,7 +55,7 @@ def stated(reg) -> dict:
     return {"n": len(pairs), "brier": round(b, 4) if b is not None else None, "brier_constant_half": 0.25 if pairs else None,
             "mean_p": round(sum(p for p, _ in pairs) / len(pairs), 3) if pairs else None, "hit_rate": round(sum(o for _, o in pairs) / len(pairs), 3) if pairs else None,
             "reliability": reliability(pairs), "rows": rows,
-            "note": "a small set: with 15 outcomes, one surprise moves the score; it shows direction (over- or under-confidence), not a settled calibration"}
+            "note": f"a small set: with {len(pairs)} outcomes one surprise moves the score; it shows the direction (over- or under-confidence), not a settled calibration"}
 
 
 def _company_years():
