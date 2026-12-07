@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (cash paper policy; CORE as shadow) | 2026-11-12 | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.21% on 2026-12-07 | -7.0% counting payouts; -8.3% broker (to 2026-12-04) | S&P 500 -3.89% to 2026-12-04 (price index) |
+| Long-term (cash paper policy; CORE as shadow) | 2026-11-12 | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.21% on 2026-12-07 | -7.0% counting payouts; -8.3% broker (to 2026-12-07) | S&P 500 -4.96% to 2026-12-07 (price index) |
 | Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.65 to +0.60) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers
