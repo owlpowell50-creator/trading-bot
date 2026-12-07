@@ -1,0 +1,52 @@
+{
+ "gate": {
+  "else": "EVAL FAILED or EVAL INCONCLUSIVE",
+  "pass_all": [
+   "mean monthly net excess has the hypothesis's sign with Newey-West |t| >= 2.0",
+   "Holm-adjusted one-sided p < 0.05 across every strategy evaluated",
+   "deflated Sharpe probability >= 0.95, with every development trial counted",
+   "factor alpha with the same sign and |t| >= 1.5",
+   "the sign survives the 25 bp cost stress",
+   "placebo: beats 95% of random portfolios (avoid list: below 5%)"
+  ],
+  "pass_means": "EVIDENCE IN ONE HELD-OUT WINDOW: approved for ADDITIONAL RESEARCH only. Never approved for trading here: that needs the owner, forward evidence and the risk officer"
+ },
+ "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+ "n_trials": 17,
+ "rule": "each strategy is run once, base definition only; no change after this file is recorded",
+ "strategies": [
+  "H72-14"
+ ],
+ "trial_srs": [
+  0.049440452570411964,
+  -0.027967855281237873,
+  0.0518284218447245,
+  -0.10838484011757951,
+  -0.13413455185491904,
+  -0.07207565257022128,
+  0.22741518009768072,
+  0.054244173499917815,
+  0.05637710798568438,
+  -0.09055074602870662,
+  -0.09916002527539797,
+  -0.04250123484983061,
+  0.4761019858900184,
+  0.49599439613742585,
+  0.4148553267758734,
+  0.27312171511278255
+ ],
+ "why": {
+  "H72-14": "preregistered child of H72-01 (written before H72-01 was tested): one test on the evaluation window"
+ },
+ "window": {
+  "formations": [
+   "2021-06",
+   "2024-04"
+  ],
+  "holding_months": [
+   "2021-07",
+   "2024-05"
+  ],
+  "rule": "opened once per strategy, after its development decision is recorded; only for strategies that passed the development gate, a preregistered child, or a confirmatory test without free parameters"
+ }
+}
