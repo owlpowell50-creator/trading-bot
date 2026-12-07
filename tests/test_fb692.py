@@ -72,6 +72,23 @@ class TestOverlap(unittest.TestCase):
         succ = self._ann({2024: 110.0}, {2024: 12.3}, {2024: 523.0}, "2025-02-20")      # revenue equal, the rest 0.6-2.5% apart
         self.assertEqual(self.CH.overlap(succ, pred, "2024-11-01")["verdict"], "NO OVERLAP")
 
+    def test_a_difference_in_one_label_does_not_split_one_entity(self):
+        # amendment 1: three labels match to the dollar, revenue differs in one year (a concept tagged differently)
+        pred = self._ann({2023: 17.9, 2024: 11.0}, {2023: 5.2, 2024: 5.5}, {2023: 120.0, 2024: 123.0}, "2024-02-20")
+        succ = self._ann({2023: 11.1, 2024: 11.0}, {2023: 5.2, 2024: 5.5}, {2023: 120.0, 2024: 123.0}, "2025-02-20")
+        ov = self.CH.overlap(succ, pred, "2024-11-01")
+        self.assertEqual(ov["contradictions"], 1)
+        self.assertEqual(ov["verdict"], "VERIFIED SUCCESSOR")
+        self.assertEqual(self.CH.verdict_of(2, 1), "UNRESOLVED")
+        self.assertEqual(self.CH.verdict_of(1, 3), "DIFFERENT REPORTING ENTITY")
+
+    def test_only_revenue_concepts_count_as_revenue(self):
+        self.assertTrue(self.CH.revenue_like("HomeBuildingRevenue"))
+        self.assertTrue(self.CH.revenue_like("OilAndGasSalesRevenue"))
+        for bad in ("BusinessAcquisitionsProFormaRevenue", "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
+                    "DeferredRevenue", "RevenueRemainingPerformanceObligation", "ContractWithCustomerLiabilityRevenueRecognized"):
+            self.assertFalse(self.CH.revenue_like(bad), bad)
+
 
 @unittest.skipUnless(HAVE_NP, "numpy is not installed")
 class TestMerge(unittest.TestCase):

@@ -12,9 +12,11 @@ IN.CONCEPTS.setdefault("equity_total", ["StockholdersEquityIncludingPortionAttri
 def recheck(gaps: list) -> dict:
     out = []
     for g in gaps:
-        if g.get("class") not in ("VERIFIED SUCCESSOR", "DIFFERENT REPORTING ENTITY"):
+        if g.get("class") not in ("VERIFIED SUCCESSOR", "DIFFERENT REPORTING ENTITY") and not \
+                (g.get("class") == "UNRESOLVED" and any(x.get("verdict") == "UNRESOLVED" for x in g.get("candidates") or [])):
             continue
-        pc = g.get("predecessor") or next((x["cik"] for x in g.get("candidates") or [] if x["verdict"] == "DIFFERENT REPORTING ENTITY"), None)
+        pc = g.get("predecessor") or next((x["cik"] for x in g.get("candidates") or []
+                                           if x["verdict"] in ("DIFFERENT REPORTING ENTITY", "UNRESOLVED")), None)
         cand = next((x for x in g.get("candidates") or [] if x["cik"] == pc), None)
         if not cand:
             continue
@@ -36,7 +38,13 @@ def recheck(gaps: list) -> dict:
         labs = len({x["label"] for x in rows if x["equal"]})
         contra = sum(1 for x in rows if x["successor"] is not None and x["predecessor"] is not None and
                      abs(x["successor"] - x["predecessor"]) > 0.05 * max(abs(x["predecessor"]), 1.0))
-        verdict = "VERIFIED SUCCESSOR" if labs >= 2 and not contra else "DIFFERENT REPORTING ENTITY" if contra else "NO OVERLAP"
+        # the protocol's rule (amendment 1), written out again here rather than imported
+        if labs >= 3:
+            verdict = "VERIFIED SUCCESSOR"
+        elif labs == 2:
+            verdict = "VERIFIED SUCCESSOR" if not contra else "UNRESOLVED"
+        else:
+            verdict = "DIFFERENT REPORTING ENTITY" if contra else "NO OVERLAP"
         out.append({"cik": g["cik"], "company": g.get("company"), "predecessor": pc, "ours": g["class"], "independent": verdict,
                     "agree": verdict == g["class"], "rows": rows})
     return {"cases": out, "n": len(out), "agree": sum(1 for x in out if x.get("agree")),

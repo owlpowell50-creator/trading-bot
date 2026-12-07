@@ -142,9 +142,24 @@ def overlap(succ: dict, pred: dict, before: str) -> dict:
             rows.append({"label": lab, "end": end, "successor": sv, "successor_filed": sf, "predecessor": pv[0],
                          "predecessor_filed": pv[1], "rel_diff": round(d, 6), "equal": ok})
     labs_eq = len({r["label"] for r in rows if r["equal"]})
-    verdict = ("VERIFIED SUCCESSOR" if labs_eq >= O["min_equal"] and not bad else
-               "DIFFERENT REPORTING ENTITY" if bad else "NO OVERLAP")
-    return {"verdict": verdict, "labels_equal": labs_eq, "contradictions": bad, "rows": rows}
+    return {"verdict": verdict_of(labs_eq, bad), "labels_equal": labs_eq, "contradictions": bad, "rows": rows}
+
+
+def verdict_of(labs_eq: int, bad: int) -> str:
+    """FB692-PROTOCOL-1 OVERLAP rule (amendment 1)."""
+    if labs_eq >= 3:
+        return "VERIFIED SUCCESSOR"
+    if labs_eq == 2:
+        return "VERIFIED SUCCESSOR" if not bad else "UNRESOLVED"
+    return "DIFFERENT REPORTING ENTITY" if bad else "NO OVERLAP"
+
+
+def revenue_like(concept: str) -> bool:
+    """A concept that states total or segment-free revenue (amendment 1: not pro forma, equity-method, deferred, ...)."""
+    low = concept.lower()
+    if not (low.endswith("revenue") or low.endswith("revenues") or "salesrevenue" in low):
+        return False
+    return not any(x.lower() in low for x in PR.REVENUE_CONCEPT_EXCLUDE)
 
 
 def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=print) -> dict:
@@ -173,7 +188,7 @@ def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=
         mapped = set(FD.FLOW["revenue"])
         early = []
         for concept, node in g.items():
-            if "revenue" not in concept.lower() or concept in mapped:
+            if not revenue_like(concept) or concept in mapped:
                 continue
             for o in ((node.get("units") or {}).get("USD") or []):
                 if o.get("form") in FD.ANNUAL and o.get("filed", "9999") < fr and o.get("start") and \
@@ -185,9 +200,12 @@ def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=
             out["why"] = f"annual {e[1]} {e[3]:,.0f} for {e[2]} filed {e[0]} ({e[4]}), before the first mapped revenue fact {fr}"
             out["evidence"] = [{"filed": x[0], "concept": x[1], "end": x[2], "value": x[3], "accession": x[4]} for x in sorted(early)[:5]]
             return out
+        # amendment 1: reporting long before any revenue, under no concept at all -> pre-revenue company
+        out["pre_revenue_candidate"] = True
     # predecessor candidates
     succ_names = [rec.get("entity") or ""] + [x.get("name") for x in ((submissions(c)[0].get("formerNames")) or [])]
-    keys = {NM.key(n) for n in succ_names if NM.key(n)}
+    keys = {NM.key(n) for n in succ_names if NM.key(n)} | {t for n in succ_names for t in NM.tokens(n)
+                                                             if len(t) >= 4 and t not in PR.GENERIC_TOKENS}
     cands = {}
     for k in keys:
         for pc, nms in (idx.get(k) or {}).items():
@@ -201,8 +219,7 @@ def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=
             continue
         last = pf[-1]["filed"]
         lo = (date.fromisoformat(first_periodic) - timedelta(days=548)).isoformat()
-        hi = (date.fromisoformat(first_periodic) + timedelta(days=456)).isoformat()
-        if not lo <= last <= hi:
+        if last < lo:                              # amendment 1: no upper bound
             continue
         if succ_vals is None:
             succ_vals = _annual(companyfacts(c))
@@ -217,6 +234,12 @@ def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=
         out["why"] = (f"{best['name']} (CIK {best['cik']}): {best['labels_equal']} labels equal to the successor's own comparatives, "
                       f"no contradiction")
         return out
+    if any(x["verdict"] == "UNRESOLVED" for x in checked):
+        x = next(x for x in checked if x["verdict"] == "UNRESOLVED")
+        out["class"] = "UNRESOLVED"
+        out["why"] = (f"{x['name']} (CIK {x['cik']}): 2 labels equal but another year differs by more than 5%: not enough to "
+                      "merge or to reject")
+        return out
     if any(x["verdict"] == "DIFFERENT REPORTING ENTITY" for x in checked):
         x = next(x for x in checked if x["verdict"] == "DIFFERENT REPORTING ENTITY")
         out["class"] = "DIFFERENT REPORTING ENTITY"
@@ -224,8 +247,14 @@ def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=
         return out
     ft = P_first.get(c)
     if ft and first_periodic and ft < (date.fromisoformat(first_periodic) - timedelta(days=730)).isoformat()[:7]:
-        out["class"] = "TICKER REUSE"
-        out["why"] = f"the symbol traded from {ft}, more than 2 years before the filer's first report ({first_periodic}), and no predecessor matches"
+        out["class"] = "EARLIER TRADING, NO PREDECESSOR"
+        out["why"] = (f"the symbol traded from {ft}, more than 2 years before the filer's first report ({first_periodic}), and no "
+                      "earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)")
+        return out
+    if out.get("pre_revenue_candidate"):
+        out["class"] = "PRE-REVENUE COMPANY"
+        out["why"] = (f"periodic reports from {first_periodic}, first revenue fact {fr}, and no revenue concept of any kind "
+                      "earlier: kept out by FB69.1's operating test by design")
         return out
     out["class"] = "NEW ISSUER" if first_periodic else "UNRESOLVED"
     out["why"] = "no earlier registrant matches by name, timing and figures" if first_periodic else "no periodic report found"
