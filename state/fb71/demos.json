@@ -1016,7 +1016,7 @@
     "red team: What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source"
    ],
    "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
-   "uncertainty": "LOW confidence. Assumptions and gaps: pre-event consensus estimates: NOT available in any allowed source; point-in-time consensus for more than one release; coverage beyond NVDA, COST and V",
+   "uncertainty": "LOW confidence. Assumptions and gaps: point-in-time consensus for more than one release; coverage beyond NVDA, COST and V; pre-event consensus estimates: NOT available in any allowed source",
    "hypotheses": {
     "H71-0007": {
      "status": "EVIDENCE INCOMPLETE",
@@ -1689,7 +1689,7 @@
    "steps": [
     {
      "question": "How could an increase in artificial intelligence infrastructure spending create both winners and losers?",
-     "conclusion": "4 mechanisms with 22 figures that name their filing"
+     "conclusion": "4 mechanisms with 25 figures that name their filing"
     }
    ],
    "evidence": [
@@ -1834,9 +1834,10 @@
     "the five largest cloud spenders' capex growth and S&P 500 semiconductor revenue growth correlated 0.88 in the same year over 13 years (registered test T4)",
     "META fiscal 2025: capex 60% of operating cash flow; depreciation +20%",
     "GOOGL fiscal 2025: capex 56% of operating cash flow; depreciation +38%",
-    "SO capex +42% in fiscal 2025",
-    "DUK capex +14% in fiscal 2025",
-    "AEP capex +765% in fiscal 2025",
+    "SO capex +42% in fiscal 2025 (2.1x depreciation)",
+    "DUK capex +14% in fiscal 2025 (1.8x depreciation)",
+    "ETR capex +59% in fiscal 2025 (3.3x depreciation)",
+    "left out: NEE, AEP, D: capex or depreciation missing, or standard-concept capex below half of depreciation (only part of construction spending is in us-gaap XBRL)",
     "after the 2021 surge, spender capex growth fell to -4% in 2023 and supplier revenue -10%: booms can end in an inventory and capacity correction"
    ],
    "counterarguments": [
@@ -2227,8 +2228,9 @@
      "name": "insurer reinvestment yield falls",
      "explanation": "insurers reinvest premiums and maturing bonds at lower yields, so investment income falls",
      "facts": [
-      "PGR net investment income -17.9% from 2019 to 2021 as reinvestment yields fell",
-      "TRV net investment income +22.9% from 2019 to 2021 as reinvestment yields fell"
+      "PGR net investment income -17.9% from 2019 to 2021 while reinvestment yields fell",
+      "TRV net investment income +22.9% from 2019 to 2021 while reinvestment yields fell: a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)",
+      "CB net investment income +0.9% from 2019 to 2021 while reinvestment yields fell: a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)"
      ],
      "evidence": [
       {
@@ -2306,7 +2308,7 @@
     "register a fundamental test for 'bank net interest income falls with rates' across the panel",
     "ask BOT 1 for the missing data named above"
    ],
-   "verified_figures": 10
+   "verified_figures": 12
   },
   {
    "id": "HQ3",
@@ -2440,9 +2442,10 @@
      "name": "power demand and utility investment",
      "explanation": "data centres need electricity: utilities invest more (rate base growth) but must finance it",
      "facts": [
-      "SO capex +42% in fiscal 2025",
-      "DUK capex +14% in fiscal 2025",
-      "AEP capex +765% in fiscal 2025"
+      "SO capex +42% in fiscal 2025 (2.1x depreciation)",
+      "DUK capex +14% in fiscal 2025 (1.8x depreciation)",
+      "ETR capex +59% in fiscal 2025 (3.3x depreciation)",
+      "left out: NEE, AEP, D: capex or depreciation missing, or standard-concept capex below half of depreciation (only part of construction spending is in us-gaap XBRL)"
      ],
      "evidence": [
       {
@@ -2472,6 +2475,19 @@
        "verifiable": true
       },
       {
+       "claim": "SO da for the year ended 2025-12-31",
+       "value": 6030000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "DepreciationAmortizationAndAccretionNet",
+       "period_end": "2025-12-31",
+       "accession": "0000092122-26-000006",
+       "filed": "2026-02-19",
+       "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
        "claim": "DUK capex for the year ended 2024-12-31",
        "value": 12280000000,
        "unit": "USD",
@@ -2482,19 +2498,6 @@
        "accession": "0001326160-25-000072",
        "filed": "2025-02-27",
        "source": "SEC 10-K as first filed (0001326160-25-000072), via state/fb71/panel.json.gz",
-       "verifiable": true
-      },
-      {
-       "claim": "DUK capex for the year ended 2025-12-31",
-       "value": 14024000000,
-       "unit": "USD",
-       "cik": 1326160,
-       "ticker": "DUK",
-       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-       "period_end": "2025-12-31",
-       "accession": "0001326160-26-000014",
-       "filed": "2026-02-26",
-       "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
        "verifiable": true
       }
      ]
@@ -2547,7 +2550,7 @@
     "register a fundamental test for 'suppliers gain revenue from the spending' across the panel",
     "ask BOT 1 for the missing data named above"
    ],
-   "verified_figures": 22
+   "verified_figures": 25
   },
   {
    "id": "HQ4",

@@ -106,9 +106,11 @@ def f_insurer_income():
     for cik, tk in ((80661, "PGR"), (86312, "TRV"), (896159, "CB")):
         a, b = _s68(cik, "investment_income", "2019"), _s68(cik, "investment_income", "2021")
         if a and b:
-            out.append(f"{tk} net investment income {b['value'] / a['value'] - 1:+.1%} from 2019 to 2021 as reinvestment yields fell")
+            g = b["value"] / a["value"] - 1
+            out.append(f"{tk} net investment income {g:+.1%} from 2019 to 2021 while reinvestment yields fell"
+                       + ("" if g < 0 else ": a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)"))
             ev += [a, b]
-    return out[:2], ev[:4]
+    return out[:3], ev[:6]
 
 
 def f_capex_suppliers():
@@ -140,15 +142,24 @@ def f_spender_burden():
 
 
 def f_utility_capex():
-    ev, out = [], []
-    for tk in ("SO", "DUK", "AEP"):
+    """Utility capex growth, with a sanity check: a utility's capex below half its depreciation means the standard XBRL
+    concept holds only part of its construction spending (AEP and ETR file the total under a company-specific concept)."""
+    ev, out, suspect = [], [], []
+    for tk in ("SO", "DUK", "NEE", "AEP", "D", "ETR"):
         c = E.company(tk)
+        if not c:
+            continue
         e = E.latest_end(c)
-        g, evg = E.growth(c, e, "capex")
-        if g is not None:
-            out.append(f"{tk} capex {g:+.0%} in fiscal {e[:4]}")
-            ev += evg
-    return out, ev
+        p = E.prior_end(c, e)
+        cx0, cx1, da0, da1 = E.val(c, p, "capex"), E.val(c, e, "capex"), E.val(c, p, "da"), E.val(c, e, "da")
+        if not (cx0 and cx1 and da0 and da1) or cx0 / da0 < 0.5 or cx1 / da1 < 0.5:
+            suspect.append(tk)
+            continue
+        out.append(f"{tk} capex {cx1 / cx0 - 1:+.0%} in fiscal {e[:4]} ({cx1 / da1:.1f}x depreciation)")
+        ev += [E.item(c, p, "capex"), E.item(c, e, "capex"), E.item(c, e, "da")]
+    if suspect:
+        out.append(f"left out: {', '.join(suspect)}: capex or depreciation missing, or standard-concept capex below half of depreciation (only part of construction spending is in us-gaap XBRL)")
+    return out, [x for x in ev if x]
 
 
 def f_overbuild():

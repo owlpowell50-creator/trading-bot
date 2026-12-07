@@ -329,6 +329,22 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Corrected tracks are evaluated once, as a registered holdout look (`python -m tools.fb691 evaluate`); no variant is chosen by its returns; nothing is recommended on that window
 - [ ] Another bot's files are changed only by its owner: findings go out as coordination messages and handoffs (`state/fb691/handoff.json`)
 
+## 23. Autonomous research (Financial Brain 71.0 PROJECT COGNITION, BOT 2, 7 Dec 2026)
+
+`tools/fb71` ([[00 - Financial Brain 71.0 Autonomous Research Command Center]], [[Financial Brain 71.0 Cognition hub]]): a bounded research loop that picks questions from its own approved queue (contradictions, data defects, corrections and BOT 1 packages first), runs fourteen steps per investigation, writes each investigation once to `state/fb71/investigations/`, and keeps hypotheses, tests, debates, red teams and confidence changes in the hash-chained `state/fb71/registry.jsonl`. Ideas start from mechanisms (ten economic-intuition frameworks), carry thirteen required fields, are de-duplicated against the vault, the owner's ledger and earlier hypotheses, and are tested on fundamentals with tests registered before they run. Hypotheses READY FOR FORMAL TESTING go to BOT 3 as a specification; BOT 1's contracts (FD-691, FB57 consensus) are validated on intake. `python -m tools.fb71 run` runs the loop once; `python -m tools.fb71 all` rebuilds handoffs, demonstrations, the graph, notes and the Command Center. Research only; no scheduler: the loop runs when started.
+
+- [ ] `auto: cognition` tools/fb71 places no order, changes no strategy and touches no switch; the policy allows no paid service and claims no scheduler
+- [ ] `auto: cognition` The registry is an intact chain; every mechanism test is registered (and committed) before its result; a defect is corrected by a new investigation that names the one it supersedes, never by editing a record
+- [ ] `auto: cognition` No hypothesis is marked VALIDATED FOR A SPECIFIC CONTEXT without BOT 3's validation record; no record calls an idea profitable or an approved strategy
+- [ ] `auto: cognition` The reasoning benchmark is frozen; its held-out set runs once per system; every change made after that run is listed in the Command Center and claims no held-out improvement
+- [ ] `auto: cognition` No investigation reads FB64 cohort C or cohort B outcomes
+- [ ] `auto: cognition` Every hypothesis has the thirteen fields; BOT 3 handoffs carry their required controls (point-in-time universe, filing-date signal, returns after costs)
+- [ ] `auto: cognition` Every link in the reasoning graph has evidence and an evidence level
+- [ ] A registered test stops when a named company is missing from its sample; identity gaps are research questions for BOT 1, never rows dropped silently
+- [ ] Missing data is a data request (state/fb71/requests.json, sent through coordination), never an estimate; the other bots' published contracts are checked before data is called unavailable
+- [ ] The debate is labelled scripted role-based analysis; no independent agents are claimed
+- [ ] Notes in `Research/Cognition/` are generated (never edited by hand) and use the existing `domain/*`, `sector/*` and `type/*` tags; the colour registry is not edited
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

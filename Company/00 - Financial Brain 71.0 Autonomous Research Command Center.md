@@ -1,0 +1,210 @@
+---
+categories:
+  - "[[Bot docs]]"
+tags:
+  - type/dashboard
+  - domain/methods
+generated: tools/fb71/dashboard.py (fb71-dashboard-1)
+updated: 2026-12-07
+---
+
+# Financial Brain 71.0 — Autonomous Research Command Center
+
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `ad2b83e405a0`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+
+> [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
+
+## At a glance
+
+| Measure | Value |
+|---|---|
+| Research-loop runs | 7 (24 investigations; each run stopped by a written rule) |
+| Questions in the agenda | 31: owner_question 7, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
+| Agenda status | DONE 25, DEFERRED 6 |
+| Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
+| Mechanism tests registered before running | 9 (T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED) |
+| Corrections on record | 2 test corrections, 2 investigations that supersede an earlier one |
+| Registry | 217 events, hash chain intact: True |
+| Notes in Research/Cognition | 83 ((hub) 2, Demonstrations 12, Frameworks 10, Graph 2, Hypotheses 7, Investigations 24, Knowledge 11, Mechanism tests 9, Questions 6) |
+| Reasoning graph | 34 concepts, 25 links: MEASURED 16, DOCUMENTED 3, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
+| Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
+| BOT 3 handoffs | 1 |
+| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; anomaly packages received: 0 |
+
+## Hypotheses
+
+| Hypothesis | Status | Support | Path | Fundamental test |
+|---|---|---|---|---|
+| [[H71-0001 Margins recover after a restructuring year by more than the charge itself]] | FALSIFIED | LOW | DISCOVERED → RESEARCHING → CHALLENGED → FALSIFIED | T1 SUPPORTED |
+| [[H71-0002 Short-term and maturing debt decides who pays for a rate rise first]] | EVIDENCE INCOMPLETE | LOW | DISCOVERED → RESEARCHING → EVIDENCE INCOMPLETE | T2 NOT SUPPORTED |
+| [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]] | CHALLENGED | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED | T4 SUPPORTED |
+| [[H71-0004 Companies that spend most of their cash flow on acquisitions earn lower returns afterwards]] | FALSIFIED | LOW | DISCOVERED → RESEARCHING → FALSIFIED | T5 FALSIFIED |
+| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED → PLAUSIBLE BUT UNTESTED → READY FOR FORMAL TESTING | T3 SUPPORTED |
+| [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]] | CHALLENGED | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED | T9 SUPPORTED |
+| [[H71-0007 Strong results can still disappoint when expectations were higher]] | EVIDENCE INCOMPLETE | LOW | DISCOVERED → RESEARCHING → EVIDENCE INCOMPLETE → RESEARCHING → EVIDENCE INCOMPLETE | T6 DESCRIPTIVE ONLY |
+
+Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H71-0004. Validated: none (only BOT 3 can).
+
+## Investigations (chosen by the loop from its own queue)
+
+| Investigation | Kind | Conclusion |
+|---|---|---|
+| [[INV71-0001 CCI's gross margin rose 24.8 points in the fiscal year ended]] | accounting_check | Not comparable as filed: CCI later re-presented 2024-12-31 revenue -32% and changed its cost concept. The margin jump mixes two presentations, most likely a divestiture shown as discontinued operations. Treat the expansion as UNVERIFIED unt |
+| [[INV71-0002 Resolve 6 open FB68 contradiction(s) 'K4 classification' SIC is not]] | contradiction | 6 of 6 conflicting companies now have a GICS label from the S&P 500 list. It is today's label, not a point-in-time one, so FB64's pre-registered strata stay; the GICS label is the better guide for analysis today. |
+| [[INV71-0003 Resolve 7 open FB68 contradiction(s) 'K6 method' industrial leverage]] | contradiction | Confirmed with today's data: an industrial-style leverage threshold flags most utilities by construction. Whether a utility-specific threshold would have changed any FB64 decision is a decision-rule change for BOT 3 (FB65 CH-4), not a resea |
+| [[INV71-0004 Resolve 1 open FB68 contradiction(s) 'K7 internal' the estimate is]] | contradiction | the fix (cap report-date estimates at the SEC filing deadline) belongs to BOT 3's tools/fb631/events.py; nothing new in the allowed sources changes the reading |
+| [[INV71-0005 TKO's revenue for the year ended 2024-12-31 was later presented 74%]] | restatement | a large INCREASE on re-presentation points to an entity change (common-control merger or change of reporting entity), not organic growth |
+| [[INV71-0006 DD's revenue for the year ended 2024-12-31 was later presented 46%]] | restatement | a large DECREASE on re-presentation most often means discontinued operations after a divestiture; growth computed across the two presentations is wrong in either direction |
+| [[INV71-0007 FTV's revenue for the year ended 2024-12-31 was later presented 35%]] | restatement | a large DECREASE on re-presentation most often means discontinued operations after a divestiture; growth computed across the two presentations is wrong in either direction |
+| [[INV71-0008 COHR's net income rose while operating cash flow fell sharply in the]] | earnings_quality | working capital grew faster than revenue: cash is lagging profit; this is the pattern registered test T3 links to weaker next-year earnings |
+| [[INV71-0009 SMCI's net income rose while operating cash flow fell sharply in the]] | earnings_quality | working capital grew faster than revenue: cash is lagging profit; this is the pattern registered test T3 links to weaker next-year earnings |
+| [[INV71-0010 SOLV's net income rose while operating cash flow fell sharply in the]] | earnings_quality | working capital does not explain the gap; look for a non-cash gain or one-off item in the income statement |
+| [[INV71-0011 Is there evidence for the mechanism 'Margins recover after a]] | mechanism | supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test |
+| [[INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean]] | followup_test | the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not  |
+| [[INV71-0013 Is there evidence for the mechanism 'Short-term and maturing debt]] | mechanism | not ready: the evidence the mechanism needs is not in an allowed source; file a data request |
+| [[INV71-0014 Is there evidence for the mechanism 'The big cloud companies' capital]] | mechanism | supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test |
+| [[INV71-0015 Is there evidence for the mechanism 'Companies that spend most of]] | mechanism | the premise failed its registered test: record the falsification and keep the idea from being re-proposed |
+| [[INV71-0016 Is there evidence for the mechanism 'Earnings far above operating]] | mechanism | supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test |
+| [[INV71-0017 Red-team follow-up does the accrual effect survive inside]] | followup_test | the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3 |
+| [[INV71-0018 Is the 2024-2025 data-centre capex boom like the 2021 surge that]] | analogy | Analogy, not a forecast: one earlier cycle is an anecdote, not a pattern; similarity is not a forecast. The idea it generated (H71-0006) was tested on every slowdown year (T9 SUPPORTED, 4 of 5 vs a 58% base rate): supported on fundamentals, |
+| [[INV71-0019 Is there evidence for the mechanism 'Strong results can still]] | expectations | This hypothesis is not ready because we lack credible pre-event estimates. Reported growth and price moves are measured (registered test T6), but what investors expected is not in any allowed source; a data request is filed. |
+| [[INV71-0020 BOT 1 package FD-691 (built 2026-12-06T214217+0000) does it pass]] | bot1_package | accepted and applied: shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports |
+| [[INV71-0021 BOT 1's consensus interface (built 2026-12-06T130123Z) does it pass]] | bot1_package | This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves  |
+| [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]] | correction | corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0 |
+| [[INV71-0023 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]] | identity_gap | 3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed |
+| [[INV71-0024 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]] | identity_gap | 3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed |
+
+## Evidence gaps
+
+- dated capex guidance (8-K exhibits, earnings calls)
+- dated capex guidance (8-K exhibits; not in an allowed structured source)
+- floating-rate share (NOT in XBRL; 10-K debt footnotes)
+- point-in-time GICS history (licensed, not in an allowed source)
+- point-in-time consensus for more than one release; coverage beyond NVDA, COST and V
+- pre-event consensus estimates: NOT available in any allowed source
+- the 8-K (item 2.01 or 4.02) or the 10-K note that explains the change; FB71 cannot read filing text
+- the income-statement detail of other income and gains (partly in XBRL, not in the panel)
+- the prior year's cost line as re-presented in the latest 10-K (in the filing, not in the first-filed panel)
+
+## Debates and red teams
+
+7 debates and 7 red-team reviews, one round each. Disagreements are kept in each hypothesis note. Open high-severity objections leave a hypothesis CHALLENGED; objections only a return test can answer are written into the BOT 3 handoff as required controls.
+
+## Contradictions and data defects
+
+- [[INV71-0001 CCI's gross margin rose 24.8 points in the fiscal year ended]]: Not comparable as filed: CCI later re-presented 2024-12-31 revenue -32% and changed its cost concept. The margin jump mixes two presentations, most likely a divestiture shown as discontinued operation
+- [[INV71-0002 Resolve 6 open FB68 contradiction(s) 'K4 classification' SIC is not]]: 6 of 6 conflicting companies now have a GICS label from the S&P 500 list. It is today's label, not a point-in-time one, so FB64's pre-registered strata stay; the GICS label is the better guide for ana
+- [[INV71-0003 Resolve 7 open FB68 contradiction(s) 'K6 method' industrial leverage]]: Confirmed with today's data: an industrial-style leverage threshold flags most utilities by construction. Whether a utility-specific threshold would have changed any FB64 decision is a decision-rule c
+- [[INV71-0004 Resolve 1 open FB68 contradiction(s) 'K7 internal' the estimate is]]: the fix (cap report-date estimates at the SEC filing deadline) belongs to BOT 3's tools/fb631/events.py; nothing new in the allowed sources changes the reading
+- [[INV71-0005 TKO's revenue for the year ended 2024-12-31 was later presented 74%]]: a large INCREASE on re-presentation points to an entity change (common-control merger or change of reporting entity), not organic growth
+- [[INV71-0006 DD's revenue for the year ended 2024-12-31 was later presented 46%]]: a large DECREASE on re-presentation most often means discontinued operations after a divestiture; growth computed across the two presentations is wrong in either direction
+- [[INV71-0007 FTV's revenue for the year ended 2024-12-31 was later presented 35%]]: a large DECREASE on re-presentation most often means discontinued operations after a divestiture; growth computed across the two presentations is wrong in either direction
+- [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]]: corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 
+- [[INV71-0023 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]]: 3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed
+- [[INV71-0024 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]]: 3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed
+
+## Knowledge added
+
+Notes in `Research/Cognition/Knowledge/`, each with its evidence level (MEASURED, ANECDOTE); see [[Financial Brain 71.0 Cognition hub]]. Three Wiki lessons: [[A recovery after a bad year is mostly mean reversion unless a matched control says otherwise]], [[A test that silently drops a named company is a broken test]], [[A hit rate means little without its base rate]].
+
+Domains with new FB71 evidence: accounting, restructuring, capital allocation, supply chains, economic history, credit, behavioural finance, macro, banking and insurance, model uncertainty, statistical inference. Not expanded (no new evidence, nothing padded): market microstructure, derivatives, portfolio risk, competitive advantage.
+
+## Source quality
+
+| Source | Use | Quality |
+|---|---|---|
+| SEC 10-K XBRL (first-filed, via the FB71 panel) | every fundamental test | primary; survivorship (today's members); 3 members without filings under their CIK; partial capex concepts for some utilities |
+| Raw SEC files archived in data/fb68/sec | figures anyone can re-check | primary; 44 companies |
+| FRED (state/macro.json, credit history) | rate regimes, spreads | primary, public |
+| PROJECT TITAN sensitivities | market links | derived from fund returns; unstable across windows for rates |
+| BOT 1 FD-691 | identities of former shells | verified 1268/1268 checks |
+| BOT 1 FB57 consensus | expectations | 5 usable of 24 releases, 1 point-in-time |
+
+## Relationships
+
+[[Cross-domain reasoning graph]] · [[How interest rates reach a utility]]
+
+## Handoffs
+
+| To | Item | Status |
+|---|---|---|
+| BOT 3 | [[H71-0005 Earnings far above operating cash flow tend to fade the next year]]: formal test specification (`state/fb71/handoffs/H71-0005.json`) | sent (M-0098); BOT 3 owns validation |
+| BOT 1 | Q71-0017: Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented | SENT (M-0097) |
+| BOT 3 | Q71-0018: Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data | SENT (M-0098) |
+| BOT 1 | Q71-0020: Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes) | SENT (M-0097) |
+| BOT 1 | Q71-0022: Data request (BOT 1 or the owner): dated capex guidance (8-K exhibits; not in an allowed structured source) | SENT (M-0097) |
+| BOT 1 | Q71-0027: Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates) | SENT (M-0097) |
+| BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | NOT SENT YET |
+
+## Validation results
+
+Nothing is validated. FB71's tests are on fundamentals only; return tests belong to BOT 3. H71-0005 is the only hypothesis ready for one.
+
+## Research-quality benchmark (frozen before any reasoning code)
+
+Held-out set: 25 items, run once at 2026-12-07T18:24:38+00:00. Development set: 4 items, run during development.
+
+| Kind | FB68 (before) | FB71 |
+|---|---|---|
+| causal | 0.217 | 0.6 |
+| contradiction | 0.333 | 1.0 |
+| falsifiability | 0.0 | 0.5 |
+| historical | 0.5 | 1.0 |
+| originality | 0.333 | 0.667 |
+| retrieval | 1.0 | 1.0 |
+| sector | 0.75 | 1.0 |
+| uncertainty | 0.0 | 1.0 |
+| weak_idea | 0.0 | 1.0 |
+| **mean** | **0.303** | **0.84** |
+
+Held-out items FB71 failed: C3 (0.00), C4 (0.00), O2 (0.00), F1 (0.00).
+
+> [!warning] Limits of this benchmark. One author wrote the items, the reference calculator and the system, and knew the held-out items while building it. The grader is deterministic and the numeric references come from raw SEC files, but this is a self-test, not an independent evaluation.
+
+**Changes after the held-out run.** These changes were made AFTER the single held-out run. The held-out score (FB71 0.84) is the score of the code before them; the held-out set is not re-run, so no improvement from these changes is claimed.
+
+| Item | Failure | Change | Effect |
+|---|---|---|---|
+| C3 | crash: TypeError (Alphabet listed as GOOG in the panel, so E.company('GOOGL') returned None) | evidence.by_ticker maps every member symbol, both share classes; T4/T9 stop instead of skipping a registered spender; T4 capex growth over spenders reporting in both years | T4 and T9 corrected and re-run (INV71-0022); verdicts unchanged, figures superseded |
+| C4 | crash: IndexError (XOM is listed under a new CIK with no 10-K in the panel) | the utility-vs-cyclical finder skips companies without history and says so; identity gaps became a queue item (INV71-0023/0024) | no crash; XOM named as a data gap |
+| F1 | the idea was not mapped to its mechanism (word overlap diluted by long descriptions) | ideas.from_question matches the prompt's distinctive word stems against the whole mechanism description; memory.recall maps re-worded ideas to a mechanism | the re-worded idea now maps to H71-0001 (FALSIFIED); not measured on held-out data |
+| C2 (passed) | none in the score, but the answer listed 'discount rate and multiple compression' (a rising-rate mechanism) for a falling-rate question | library mechanisms can name words that exclude them ('falling rates') | the irrelevant mechanism is no longer offered for falling-rate questions |
+| none (answer quality) | two finders asserted their mechanism whatever the sign or plausibility of the figure: TRV's investment income ROSE 23% while yields fell, and AEP's capex 'rose 765%' because its standard XBRL concept holds only part of its construction spending | the insurer finder labels a rise as a counterexample; the utility capex finder drops companies whose capex is below half their depreciation and says why | answers that cite these figures no longer misstate them |
+| O2 | the duplicate check missed the Wiki notes 'Recession lights are context, not trading rules' and 'Macro and crash filters have not beaten the plain momentum rule' | none: left as a known weakness of the originality check (title and body word overlap) | still failing |
+
+## Autonomy limits
+
+May: select approved research questions; retrieve allowed sources; investigate anomalies; generate hypotheses; challenge conclusions; write research notes; propose experiments; identify missing evidence; suggest improvements.
+
+May not: execute real-money trades; place paper trades; subscribe to paid services; change external permissions; modify frozen historical decisions; alter strategy approval standards after seeing results; access reserved evaluation data; promote a trading strategy without independent validation; ignore cost or execution limits; claim an unattended service is running without a verified scheduler.
+
+Budgets per run: max_investigations_per_run 12, max_steps_per_investigation 14, max_hypotheses_created_per_run 16, max_queue_items 40, max_redteam_rounds 1, max_debate_rounds 1, max_runtime_seconds_per_run 900, network_calls 0, model_calls 0, paid_services 0, orders 0.
+
+Stopping rules:
+
+- an investigation stops after its step budget, or earlier when its question is answered
+- it stops at EVIDENCE INCOMPLETE when the evidence it needs is not in an allowed source, and files a data request instead of guessing
+- it stops when the next step would need a forbidden action or source
+- a debate and a red team run one round each; objections still open after the response leave the hypothesis CHALLENGED
+- a run stops when the queue has no approved item, or at the investigation or time budget
+- a hypothesis is never marked VALIDATED FOR A SPECIFIC CONTEXT without a BOT 3 validation record
+
+Scheduler: none: the loop runs only when started by a command or a manually triggered workflow; no unattended service is claimed.
+
+## Reproduce
+
+```bash
+python -m tools.fb71 run            # one bounded research-loop run from the approved queue
+python -m tools.fb71 ask "question" # answer a hard question from computed evidence
+python -m tools.fb71 bench dev      # development benchmark (held-out runs once; refused after)
+python -m tools.fb71 demos && python -m tools.fb71 graph && python -m tools.fb71 notes && python -m tools.fb71 dashboard
+python -m tools.fb71 verify         # registry chain, frozen benchmark, research-only checks
+python tools/check_done.py cognition
+```
+
+## Related
+
+- [[Financial Brain 71.0 Cognition hub]]
+- [[Research agenda and question queue]]
+- [[00 - Financial Brain 68.0 Vault Intelligence Command Center]]
+- [[A strategy's own backtest is the first evidence against it]]

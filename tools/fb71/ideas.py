@@ -164,7 +164,7 @@ def originality(text: str, registry=None) -> dict:
 # --------------------------------------------------------------------------------------------------- weak ideas
 DEFECT_RULES = [
     ("uses future information (look-ahead): the signal is not known at the decision time",
-     re.compile(r"\b(next|future|will (beat|be|rise|grow|fall)|upcoming|tomorrow'?s)\b.*\b(earnings|results|price|return|beat)", re.I)),
+     re.compile(r"(?=.*\b(next|future|upcoming|tomorrow'?s|will (beat|be|rise|grow|fall|report|post|deliver|announce|exceed))\b)(?=.*\b(earnings|results|price|returns?|beat)\b)", re.I)),
     ("survivorship bias: the universe is chosen with knowledge of who survived (today's members judged on their past)",
      re.compile(r"(today'?s|current)\s+(s&p|index|members|constituents).*\b(19|20)\d\d\b|survivors?", re.I)),
     ("no mechanism / untestable: circular or tautological (the market rises when it is bullish)",

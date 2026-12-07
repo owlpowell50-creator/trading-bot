@@ -38,8 +38,10 @@ def _fb68_note(title):
 
 def answer_fb68(item: dict) -> dict:
     from tools.fb68 import retrieve as R68
-    if not hasattr(answer_fb68, "docs"):
-        answer_fb68.docs = R68.corpus()
+    if not hasattr(answer_fb68, "docs"):  # the system BEFORE FB71: FB71's own notes are not part of its corpus
+        answer_fb68.docs = {k: v for k, v in R68.corpus().items() if not v["path"].startswith("Research/Cognition") and "Financial Brain 71.0" not in k
+                            and k not in {"A recovery after a bad year is mostly mean reversion unless a matched control says otherwise",
+                                          "A test that silently drops a named company is a broken test", "A hit rate means little without its base rate"}}
     r = R68.atlas(item["prompt"], answer_fb68.docs, 5)
     titles = [n["note"] for n in r.get("notes", [])][:5]
     text, ev = [], []
@@ -77,6 +79,11 @@ POST_EVAL = [
      "effect": "the re-worded idea now maps to H71-0001 (FALSIFIED); not measured on held-out data"},
     {"item": "C2 (passed)", "failure": "none in the score, but the answer listed 'discount rate and multiple compression' (a rising-rate mechanism) for a falling-rate question",
      "change": "library mechanisms can name words that exclude them ('falling rates')", "effect": "the irrelevant mechanism is no longer offered for falling-rate questions"},
+    {"item": "none (answer quality)", "failure": "two finders asserted their mechanism whatever the sign or plausibility of the figure: TRV's investment income ROSE 23% while yields fell, and AEP's capex 'rose 765%' because its standard XBRL concept holds only part of its construction spending",
+     "change": "the insurer finder labels a rise as a counterexample; the utility capex finder drops companies whose capex is below half their depreciation and says why",
+     "effect": "answers that cite these figures no longer misstate them"},
+    {"item": "none (generality)", "failure": "the look-ahead rule caught 'next year's earnings will beat' but not 'will report strong earnings next quarter' (word order)",
+     "change": "the look-ahead rule looks for a future word and an outcome word anywhere in the idea", "effect": "found by FB71's own unit test, not by the benchmark"},
     {"item": "O2", "failure": "the duplicate check missed the Wiki notes 'Recession lights are context, not trading rules' and 'Macro and crash filters have not beaten the plain momentum rule'",
      "change": "none: left as a known weakness of the originality check (title and body word overlap)", "effect": "still failing"},
 ]
