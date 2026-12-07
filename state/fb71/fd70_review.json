@@ -1,12 +1,12 @@
 {
- "built": "2026-12-07T18:59:28+00:00",
+ "built": "2026-12-07T23:34:39+00:00",
  "contract": "FD-70",
  "reviewer": "BOT 2 (claude-2), tools/fb71/bot1ideas.py",
  "coordination_message": "M-0100",
  "ideas_reviewed": 35,
  "by_verdict": {
-  "NEEDS DATA": 33,
-  "KEEP": 2
+  "NEEDS DATA": 31,
+  "REJECT": 4
  },
  "by_detector": {
   "A01": {
@@ -14,11 +14,11 @@
   },
   "A02": {
    "NEEDS DATA": 8,
-   "KEEP": 1
+   "REJECT": 1
   },
   "A03": {
    "NEEDS DATA": 2,
-   "KEEP": 1
+   "REJECT": 1
   },
   "A04": {
    "NEEDS DATA": 4
@@ -30,7 +30,8 @@
    "NEEDS DATA": 5
   },
   "A07": {
-   "NEEDS DATA": 3
+   "NEEDS DATA": 1,
+   "REJECT": 2
   },
   "A09": {
    "NEEDS DATA": 3
@@ -39,7 +40,21 @@
    "NEEDS DATA": 2
   }
  },
- "reviewed_on": "2026-12-07",
+ "priority_order": [
+  "D70-0024 ON (NEEDS DATA, 10)",
+  "D70-0021 AGX (NEEDS DATA, 9)",
+  "D70-0048 HNGE (NEEDS DATA, 9)",
+  "D70-0049 PTGX (NEEDS DATA, 9)",
+  "D70-0050 RAL (NEEDS DATA, 9)",
+  "D70-0051 FIG (NEEDS DATA, 9)",
+  "D70-0009 FANG (NEEDS DATA, 9)",
+  "D70-0011 AHR (NEEDS DATA, 9)",
+  "D70-0039 EXE (NEEDS DATA, 9)",
+  "D70-0041 COF (NEEDS DATA, 9)",
+  "D70-0012 WDC (NEEDS DATA, 9)",
+  "D70-0023 TREX (NEEDS DATA, 8)"
+ ],
+ "reviewed_on": "2026-12-08",
  "handoff_generated": "2026-12-07T18:56:05Z",
  "withdrawn_by_bot1_since_review": [
   {
@@ -158,7 +173,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event ex; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0002",
@@ -178,7 +201,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event ex; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0004",
@@ -198,7 +229,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event ex; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0040",
@@ -218,7 +257,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event ex; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0021",
@@ -238,7 +285,15 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 3,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0023",
@@ -258,7 +313,15 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 2,
+    "total": 8,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0024",
@@ -279,7 +342,15 @@
     "not_checked": 0,
     "unconfirmed": 1
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 2,
+    "testability": 3,
+    "total": 10,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 12 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0025",
@@ -287,11 +358,13 @@
    "company_or_market": "Edwards Lifesciences Corp (EW, CIK 1099800)",
    "symbol": "EW",
    "observation": "free cash flow rose by +7.6% of assets against net income's -22.6%",
-   "verdict": "KEEP",
-   "why": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "verdict": "REJECT",
+   "why": "one-off item in fiscal 2024: an item below continuing pre-tax income of $+2.78bn beyond its usual level (21% of assets): earnings and cash part for a non-recurring reason, not an accrual reversing",
    "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
    "linked_hypothesis": "H71-0005",
-   "artifacts": [],
+   "artifacts": [
+    "one-off item in fiscal 2024: an item below continuing pre-tax income of $+2.78bn beyond its usual level (21% of assets): earnings and cash part for a non-recurring reason, not an accrual reversing"
+   ],
    "intake_problems": [],
    "earlier_fb71_work": [],
    "recheck": {
@@ -299,7 +372,11 @@
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "total": 0,
+    "why": "rejected"
+   }
   },
   {
    "idea_id": "D70-0048",
@@ -319,7 +396,15 @@
     "disagree": 0,
     "not_checked": 12
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 3,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0049",
@@ -339,7 +424,15 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 3,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0050",
@@ -359,7 +452,15 @@
     "disagree": 0,
     "not_checked": 12
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 3,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0051",
@@ -379,7 +480,15 @@
     "disagree": 0,
     "not_checked": 12
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 3,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0052",
@@ -399,7 +508,15 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:56:05Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 2,
+    "total": 8,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (low accruals, ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0026",
@@ -419,7 +536,15 @@
     "disagree": 0,
     "not_checked": 10
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 2,
+    "total": 8,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (high accruals ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0027",
@@ -439,7 +564,15 @@
     "disagree": 0,
     "not_checked": 10
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 2,
+    "total": 8,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: MEASURED by FB71: registered tests T3 and T8 (high accruals ; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0028",
@@ -447,21 +580,28 @@
    "company_or_market": "Solventum Corp (SOLV, CIK 1964738)",
    "symbol": "SOLV",
    "observation": "accruals rose from -4.9% to +8.3% of assets: net income up, operating cash flow down",
-   "verdict": "KEEP",
-   "why": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)",
+   "verdict": "REJECT",
+   "why": "one-off item in fiscal 2025: an operating item outside gross profit, SG&A and R&D of $+1.55bn beyond its usual level (11% of assets): earnings and cash part for a non-recurring reason, not an accrual reversing",
    "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)",
    "linked_hypothesis": "H71-0005",
-   "artifacts": [],
+   "artifacts": [
+    "one-off item in fiscal 2025: an operating item outside gross profit, SG&A and R&D of $+1.55bn beyond its usual level (11% of assets): earnings and cash part for a non-recurring reason, not an accrual reversing"
+   ],
    "intake_problems": [],
    "earlier_fb71_work": [
-    "INV71-0010: working capital does not explain the gap; look for a non-cash gain or one-off item in the income statement"
+    "INV71-0010: working capital does not explain the gap; look for a non-cash gain or one-off item in the income statement",
+    "INV71-0041: BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, REJECT 1. Independent re-check: 25 figures agree, 0 disagree. No idea"
    ],
    "recheck": {
     "agree": 10,
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z",
+   "priority": {
+    "total": 0,
+    "why": "rejected"
+   }
   },
   {
    "idea_id": "D70-0017",
@@ -481,7 +621,15 @@
     "disagree": 0,
     "not_checked": 7
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: registered tests T4 and T9 (capex is the suppliers' re; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0018",
@@ -501,7 +649,15 @@
     "disagree": 0,
     "not_checked": 7
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: registered tests T4 and T9 (capex is the suppliers' re; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0029",
@@ -521,7 +677,15 @@
     "disagree": 0,
     "not_checked": 7
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: registered tests T4 and T9 (capex is the suppliers' re; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0030",
@@ -541,7 +705,15 @@
     "disagree": 0,
     "not_checked": 7
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71: registered tests T4 and T9 (capex is the suppliers' re; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0059",
@@ -561,7 +733,15 @@
     "disagree": 0,
     "not_checked": 3
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 3,
+    "testability": 1,
+    "total": 8,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 4 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0060",
@@ -581,7 +761,15 @@
     "disagree": 0,
     "not_checked": 7
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 6,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0009",
@@ -601,7 +789,15 @@
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 3,
+    "testability": 1,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: prior art, not measured by FB71: net share issuance precedes; 4 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0010",
@@ -621,7 +817,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 7,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: prior art, not measured by FB71: net share issuance precedes; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0011",
@@ -641,7 +845,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 1,
+    "testability": 3,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: prior art, not measured by FB71: net share issuance precedes; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0039",
@@ -661,7 +873,15 @@
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 3,
+    "testability": 1,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: prior art, not measured by FB71: net share issuance precedes; 4 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0041",
@@ -681,7 +901,15 @@
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 3,
+    "testability": 1,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: prior art, not measured by FB71: net share issuance precedes; 4 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0012",
@@ -696,12 +924,20 @@
    "artifacts": [],
    "intake_problems": [],
    "earlier_fb71_work": [],
+   "priority": {
+    "novelty": 3,
+    "plausibility": 2,
+    "evidence_quality": 3,
+    "testability": 1,
+    "total": 9,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: FB71 memory: H71-0001 FALSIFIED (registered test T7): margin; 12 figures re-checked"
+   },
    "recheck": {
     "agree": 12,
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0013",
@@ -709,19 +945,28 @@
    "company_or_market": "Edwards Lifesciences Corp (EW, CIK 1099800)",
    "symbol": "EW",
    "observation": "gross margin 79.5% -> 78.0%; net margin 76.7% -> 17.7%",
-   "verdict": "NEEDS DATA",
-   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "verdict": "REJECT",
+   "why": "one-off item in fiscal 2024: an item below continuing pre-tax income of $+2.78bn beyond its usual level (21% of assets): the margin or the divergence reflects a non-recurring item",
    "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
    "linked_hypothesis": "H71-0001",
-   "artifacts": [],
+   "artifacts": [
+    "one-off item in fiscal 2024: an item below continuing pre-tax income of $+2.78bn beyond its usual level (21% of assets): the margin or the divergence reflects a non-recurring item"
+   ],
    "intake_problems": [],
-   "earlier_fb71_work": [],
+   "earlier_fb71_work": [
+    "INV71-0041: BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, REJECT 1. Independent re-check: 25 figures agree, 0 disagree. No idea",
+    "INV71-0042: BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, REJECT 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommend"
+   ],
+   "priority": {
+    "total": 0,
+    "why": "rejected"
+   },
    "recheck": {
     "agree": 12,
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0015",
@@ -729,19 +974,25 @@
    "company_or_market": "ILLUMINA, INC. (ILMN, CIK 1110803)",
    "symbol": "ILMN",
    "observation": "gross margin 65.4% -> 66.1%; net margin -28.0% -> 19.6%",
-   "verdict": "NEEDS DATA",
-   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "verdict": "REJECT",
+   "why": "one-off item in fiscal 2024: an operating item outside gross profit, SG&A and R&D of $-0.59bn beyond its usual level (9% of assets): the margin or the divergence reflects a non-recurring item",
    "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
    "linked_hypothesis": "H71-0001",
-   "artifacts": [],
+   "artifacts": [
+    "one-off item in fiscal 2024: an operating item outside gross profit, SG&A and R&D of $-0.59bn beyond its usual level (9% of assets): the margin or the divergence reflects a non-recurring item"
+   ],
    "intake_problems": [],
    "earlier_fb71_work": [],
+   "priority": {
+    "total": 0,
+    "why": "rejected"
+   },
    "recheck": {
     "agree": 12,
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0047",
@@ -761,7 +1012,15 @@
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 3,
+    "testability": 1,
+    "total": 8,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 4 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0054",
@@ -781,7 +1040,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 6,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0058",
@@ -801,7 +1068,15 @@
     "disagree": 0,
     "not_checked": 4
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 6,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0055",
@@ -821,7 +1096,15 @@
     "disagree": 0,
     "not_checked": 9
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 6,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 0 figures re-checked"
+   }
   },
   {
    "idea_id": "D70-0057",
@@ -841,7 +1124,15 @@
     "disagree": 0,
     "not_checked": 9
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:40:19Z",
+   "priority": {
+    "novelty": 3,
+    "plausibility": 1,
+    "evidence_quality": 1,
+    "testability": 1,
+    "total": 6,
+    "why": "originality: NO CLOSE MATCH IN THE VAULT OR LEDGER; basis: no FB71 measurement; 0 figures re-checked"
+   }
   }
  ]
 }

@@ -22,6 +22,7 @@ tags:
 
 - [[INV71-0011 Is there evidence for the mechanism 'Margins recover after a]]: supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test
 - [[INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean]]: the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; [[H71-0001 Margins recover after a restructuring year by more than the charge itself]] is falsified and stays in memory so it is not re-proposed
+- [[INV71-0035 Challenge cycle does 'restructuring recoveries are no larger than]]: The falsification of [[H71-0001 Margins recover after a restructuring year by more than the charge itself]] still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {"treated": 81, "pairs": 38, "median_difference": -0.0136, "share_treated_better": 0.3684}
 
 ## Evidence
 
@@ -45,6 +46,7 @@ tags:
 - companies that restructure were already cheap, so returns reflect value, not the charge
 - the original effect is real beyond the simpler explanation
 - the simpler explanation (mean reversion) accounts for it
+- restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)
 
 ## Findings
 
@@ -64,7 +66,7 @@ tags:
 - alternative explanation: companies that restructure were already cheap, so returns reflect value, not the charge
 - red team: Is there a simpler explanation? simpler explanation: low margins simply revert to the mean
 
-**Conclusion.** the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; [[H71-0001 Margins recover after a restructuring year by more than the charge itself]] is falsified and stays in memory so it is not re-proposed
+**Conclusion.** The falsification of [[H71-0001 Margins recover after a restructuring year by more than the charge itself]] still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {"treated": 81, "pairs": 38, "median_difference": -0.0136, "share_treated_better": 0.3684}
 
 **Uncertainty.** MODERATE confidence. Assumptions and gaps: the stated biases
 
@@ -78,7 +80,7 @@ tags:
 
 ## Notes created
 
-- this note; [[INV71-0011 Is there evidence for the mechanism 'Margins recover after a]], [[INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean]], [[H71-0001 Margins recover after a restructuring year by more than the charge itself]]
+- this note; [[INV71-0011 Is there evidence for the mechanism 'Margins recover after a]], [[INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean]], [[INV71-0035 Challenge cycle does 'restructuring recoveries are no larger than]], [[H71-0001 Margins recover after a restructuring year by more than the charge itself]]
 
 ## Related
 

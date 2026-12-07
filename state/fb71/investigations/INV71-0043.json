@@ -1,0 +1,237 @@
+{
+ "id": "INV71-0043",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0052",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T23:26:37+00:00",
+ "ended": "2026-12-07T23:26:38+00:00",
+ "question": "Re-review BOT 1's FD-70 detector A07 (unexpected change in margins) after FB71's one-off check extended to margin ideas",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Re-review BOT 1's FD-70 detector A07 (unexpected change in margins) after FB71's one-off check extended to margin ideas"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: [\"Review of BOT 1's FD-70 discovery ideas\", 'Research agenda and question queue', '00 - Financial Brain 71.0 Autonomous Research Command Center', 'INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in', 'Financial Brain 71.0 Cognition hub']; memory: 0 prior hypotheses, 3 prior investigations, 0 recorded failures; lessons consulted: fb70:amendment:2026-12-07T18:43:26+00:00, fb71:mistake:INV71-0021:1102df17, fb71:falsified:H71-0001, fb71:heldout:O2, wiki:A recovery after a bad year is mostly mean reversion unless "
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0012 WDC: NEEDS DATA: segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year wer | D70-0013 EW: REJECT: one-off item in fiscal 2024: an item below continuing pre-tax income of $+2.78bn beyond its usual level (21% of assets): the margin or the divergence reflects a non-recurring item | D70-0015 ILMN: REJECT: one-off item in fiscal 2024: an operating item outside gross profit, SG&A and R&D of $-0.59bn beyond its usual level (9% of assets): the margin or the divergence reflects a non-recurring item"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a change in cost classification | commodity input swings (C4) | one-off charges or gains"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0043.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+  "state/fb70/registry.jsonl"
+ ],
+ "verified_facts": [
+  {
+   "claim": "EW revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0013)",
+   "value": 6067600000.0,
+   "cik": 1099800,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2025-12-31",
+   "accession": "0001099800-26-000009",
+   "filed": "2026-02-25",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EW revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0013)",
+   "value": 5439500000.0,
+   "cik": 1099800,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2024-12-31",
+   "accession": "0001099800-25-000005",
+   "filed": "2025-02-28",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EW revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0013)",
+   "value": 6004800000.0,
+   "cik": 1099800,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2023-12-31",
+   "accession": "0001099800-24-000004",
+   "filed": "2024-02-12",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "ILMN revenue for the fiscal year ended 2025-12-28 (BOT 1, FD-70 D70-0015)",
+   "value": 4343000000.0,
+   "cik": 1110803,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2025-12-28",
+   "accession": "0001110803-26-000024",
+   "filed": "2026-02-12",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "ILMN revenue for the fiscal year ended 2024-12-29 (BOT 1, FD-70 D70-0015)",
+   "value": 4372000000.0,
+   "cik": 1110803,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2024-12-29",
+   "accession": "0001110803-25-000019",
+   "filed": "2025-02-12",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "ILMN revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0015)",
+   "value": 4504000000.0,
+   "cik": 1110803,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2023-12-31",
+   "accession": "0001110803-24-000010",
+   "filed": "2024-02-16",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?)"
+ ],
+ "counterarguments": [
+  "a change in cost classification",
+  "commodity input swings (C4)",
+  "one-off charges or gains"
+ ],
+ "conclusion": "BOT 1 detector A07 (unexpected change in margins): 3 ideas: REJECT 2, NEEDS DATA 1. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's one-off check extended to margin ideas: D70-0013 EW: NEEDS DATA -> REJECT; D70-0015 ILMN: NEEDS DATA -> REJECT.",
+ "test_outcomes": null,
+ "mistakes": [
+  "FB71 marked D70-0013 (EW) and D70-0015 (ILMN) NEEDS DATA although the one-off items behind their margin changes were measurable in the filings it already had (EW: $2.78bn below continuing pre-tax income in fiscal 2024; ILMN: a $1.43bn operating item in fiscal 2024)"
+ ],
+ "lessons": [
+  "measure one-off items before asking for more data: the answer may already be in the income statement"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Review of BOT 1's FD-70 discovery ideas",
+  "Research agenda and question queue",
+  "00 - Financial Brain 71.0 Autonomous Research Command Center",
+  "INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in",
+  "Financial Brain 71.0 Cognition hub"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0031",
+    "question": "BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in margins): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A07 (unexpected change in margins): 10 ideas: NEEDS DATA 7, REJECT 3. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.38
+   },
+   {
+    "id": "INV71-0042",
+    "question": "Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW)",
+    "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, REJECT 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW): D70-0028 SOLV: KEEP -> REJECT.",
+    "similarity": 0.38
+   },
+   {
+    "id": "INV71-0041",
+    "question": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW)",
+    "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, REJECT 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW): D70-0025 EW: KEEP -> REJECT.",
+    "similarity": 0.33
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": [
+  "INV71-0028"
+ ],
+ "lessons_consulted": [
+  {
+   "key": "fb70:amendment:2026-12-07T18:43:26+00:00",
+   "kind": "data artifact (BOT 1)",
+   "do_differently": "apply the same block when reading BOT 1's ideas or similar FB71 screens",
+   "enforced_by": "BOT 1's tools/fb70 artifacts; FB71 bot1ideas.artifacts",
+   "score": 3.77
+  },
+  {
+   "key": "fb71:mistake:INV71-0021:1102df17",
+   "kind": "investigation mistake",
+   "do_differently": "before declaring data unavailable, check the other bots' published state files and contracts",
+   "enforced_by": "not enforced: a retrieval reminder only",
+   "score": 3.73
+  },
+  {
+   "key": "fb71:falsified:H71-0001",
+   "kind": "falsified hypothesis",
+   "do_differently": "an idea with the same mechanism needs a new reason (different universe, signal or control) before it is re-tested",
+   "enforced_by": "memory.recall maps re-worded ideas to the falsified mechanism",
+   "score": 3.65
+  },
+  {
+   "key": "fb71:heldout:O2",
+   "kind": "software failure",
+   "do_differently": "none: left as a known weakness of the originality check (title and body word overlap)",
+   "enforced_by": "not enforced: known weakness",
+   "score": 3.57
+  },
+  {
+   "key": "wiki:A recovery after a bad year is mostly mean reversion unless ",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "Any rule that buys after a bad year will show a recovery. Only a control group with the same starting point separates a real effect from mean reversion; without it, the backtest rewards the idea for something it did not cause.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 3.56
+  }
+ ],
+ "lessons_applied": []
+}

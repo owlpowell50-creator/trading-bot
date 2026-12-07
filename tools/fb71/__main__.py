@@ -10,6 +10,12 @@ python -m tools.fb71 <command>
   handoffs              BOT 1 intake, BOT 3 test specifications, data requests
   demos | graph | notes | dashboard
   all                   handoffs, demos, graph, notes, dashboard (no loop run, no benchmark)
+  lessons               harvest new failures into lessons and show the registry's lessons by kind (FB71.1)
+  challenge | causal    run any registered challenge or causal chain not yet run (the loop does this too)
+  calibration           stated probabilities, out-of-time calibration, forward journal
+  lab TICKER            the ten-perspective research lab on one company
+  proposals             formal research proposals for BOT 3
+  sealed commit|freeze|run   the independent assessment harness (see tools/fb71/sealed.py)
   verify                registry chain, frozen benchmark, policy self-check
 """
 from __future__ import annotations
@@ -53,8 +59,44 @@ def main(argv):
         mod = __import__(f"tools.fb71.{cmd}", fromlist=["x"])
         print(getattr(mod, "write" if cmd == "dashboard" else "build")())
     elif cmd == "all":
-        from . import handoff, demos, graph, notes, dashboard
-        print(handoff.write_all()); print(demos.build()); print(graph.build()); print(notes.build()); print(dashboard.write())
+        from . import handoff, demos, graph, notes, dashboard, calibration, proposals, lessons
+        from .registry import Registry
+        print(lessons.harvest(Registry())); print(handoff.write_all()); print(calibration.build()); print(proposals.build())
+        print(demos.build()); print(graph.build()); print(notes.build()); print(dashboard.write())
+    elif cmd == "lessons":
+        from . import lessons
+        from .registry import Registry
+        r = Registry()
+        print(lessons.harvest(r)); print(json.dumps(lessons.summary(r), indent=1))
+    elif cmd in ("challenge", "causal"):
+        from . import loop
+        r = loop.run(None)
+        print(r["stopped"]); [print(d["id"], d["kind"], str(d["conclusion"])[:200]) for d in r["investigations"]]
+    elif cmd == "calibration":
+        from . import calibration
+        print(json.dumps(calibration.build(), indent=1))
+    elif cmd == "lab":
+        from . import perspectives
+        from .registry import Registry
+        o = perspectives.lab(argv[1].upper(), Registry())
+        print(o["label"]); print(o["reading"])
+        for k, v in o["perspectives"].items():
+            print(f"  {k}: {v['stance']}: {v['claim'][:160]}")
+    elif cmd == "proposals":
+        from . import proposals
+        print(proposals.build())
+    elif cmd == "sealed":
+        from . import sealed
+        sub = argv[1] if len(argv) > 1 else ""
+        if sub == "commit":
+            a = dict(zip(argv[2::2], argv[3::2]))
+            print(sealed.commit(a["--sha"], a.get("--key-sha", ""), a["--by"]))
+        elif sub == "freeze":
+            print(json.dumps(sealed.freeze(argv[2]), indent=1)[:1500])
+        elif sub == "run":
+            print(sealed.run(argv[2], argv[3]))
+        else:
+            print(sealed.__doc__)
     elif cmd == "verify":
         from . import bench, policy
         from .registry import Registry

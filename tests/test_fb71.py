@@ -209,6 +209,104 @@ class Bot1Ideas(unittest.TestCase):
         self.assertIsNone(B.recent_listing({"identity": {"operating_from": "2012-12-14"}, "cutoff": "2026-11-29"}))
 
 
+class FB711(unittest.TestCase):
+    def test_lessons_are_complete_and_harvesting_is_idempotent(self):
+        import shutil
+        from tools.fb71 import lessons as LS
+        from tools.fb71.registry import Registry
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(ROOT / "state" / "fb71" / "registry.jsonl", Path(d) / "r.jsonl")
+            r = Registry(Path(d) / "r.jsonl")
+            LS.harvest(r)
+            n = len(r.of_type("LESSON"))
+            self.assertEqual(LS.harvest(r)["new"], 0)
+            self.assertEqual(len(r.of_type("LESSON")), n)
+            for L in LS.all_lessons(r):
+                for f in ("what_happened", "why", "explanation_status", "do_differently", "enforced_by", "applies_to"):
+                    self.assertTrue(L.get(f), f"{L['key']}: {f}")
+
+    @unittest.skipUnless(HAVE_PANEL, "FB71 panel not built")
+    def test_a_restructuring_question_retrieves_the_falsified_restructuring_lesson(self):
+        from tools.fb71 import lessons as LS
+        from tools.fb71.registry import Registry
+        got = [x["key"] for x in LS.relevant({"kind": "mechanism", "question": "Do margins recover after a restructuring year?"}, Registry())]
+        self.assertIn("fb71:falsified:H71-0001", got)
+
+    def test_challenges_and_causal_links_were_registered_with_probabilities_before_results(self):
+        from tools.fb71.registry import Registry
+        r = Registry()
+        regd = {e["key"]: e for e in r.of_type("TEST_REGISTER")}
+        for e in r.of_type("TEST_RESULT"):
+            if e["data"].get("kind") == "challenge":
+                self.assertLess(regd[e["key"]]["seq"], e["seq"])
+                self.assertTrue(0 < e["data"]["p_survive"] < 1)
+            if e["data"].get("kind") == "causal chain":
+                self.assertLess(regd[e["key"]]["seq"], e["seq"])
+                for lid, x in e["data"]["result"].items():
+                    self.assertIn(x["level"], ("MEASURED RELATIONSHIP", "DOCUMENTED MECHANISM", "SPECULATIVE"), lid)
+
+    def test_brier_and_the_stated_set(self):
+        from tools.fb71 import calibration as C
+        self.assertAlmostEqual(C.brier([(1.0, 1), (0.0, 0)]), 0.0)
+        self.assertAlmostEqual(C.brier([(0.5, 1), (0.5, 0)]), 0.25)
+        p = ROOT / "state" / "fb71" / "calibration.json"
+        if p.exists():
+            d = json.loads(p.read_text())
+            self.assertEqual(d["stated_beforehand"]["n"], len(d["stated_beforehand"]["rows"]))
+            for f in d["forward_journal"]:
+                self.assertTrue(0 < f["p"] < 1 and f["due"] and f["rule"])
+
+    @unittest.skipUnless(HAVE_PANEL, "FB71 panel not built")
+    def test_intuition_needs_a_signal_and_positioning_never_guesses(self):
+        from tools.fb71 import frameworks as F
+        self.assertEqual(F.apply("positioning", "MSFT")["status"], "INSUFFICIENT EVIDENCE")
+        self.assertIsNone(F.translate({"framework": "fear_and_greed", "status": "NO SIGNAL", "findings": [], "missing": []}).get("competing_hypotheses"))
+        t = F.translate({"framework": "competitive_advantage", "status": "SIGNAL", "company": "X", "findings": ["f"], "missing": []})
+        self.assertTrue(t["competing_hypotheses"] and t["measurable_prediction"] and t["invalidated_if"])
+
+    @unittest.skipUnless(HAVE_PANEL, "FB71 panel not built")
+    def test_the_lab_has_ten_perspectives_and_says_it_is_not_independent(self):
+        from tools.fb71 import perspectives as P
+        self.assertEqual(len(P.PERSPECTIVES) + 1, 10)
+        self.assertIn("not independent", P.LABEL)
+        o = P.lab("MSFT")
+        self.assertTrue(all(v["stance"] in ("SUPPORTS", "OPPOSES", "UNCERTAIN") and v["method"] for v in o["perspectives"].values()))
+
+    @unittest.skipUnless(HAVE_PANEL, "FB71 panel not built")
+    def test_one_off_items_are_measured_against_the_usual_level(self):
+        from tools.fb71 import evidence as E
+        o = E.abnormal_oneoff(E.company("SOLV"), "2025-12-31")
+        self.assertGreater(o["largest_share_of_assets"], 0.05)
+
+    def test_the_sealed_harness_refuses_out_of_order_and_repeated_runs(self):
+        import hashlib
+        from tools.fb71 import sealed as S
+        old = S.SD
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                S.SD = Path(d)
+                q = Path(d) / "q.json"
+                q.write_text(json.dumps({"version": 1, "items": []}))
+                sha = hashlib.sha256(q.read_bytes()).hexdigest()
+                S.freeze("t")
+                import time
+                time.sleep(1.1)
+                S.commit(sha, "k", "test")
+                with self.assertRaises(SystemExit):  # committed after the freeze
+                    S.run("t", str(q), systems=("null",))
+                with self.assertRaises(SystemExit):  # a freeze is never overwritten
+                    S.freeze("t")
+        finally:
+            S.SD = old
+
+    def test_proposals_carry_every_required_field(self):
+        for p in (ROOT / "state" / "fb71" / "proposals").glob("*.json"):
+            d = json.loads(p.read_text())
+            for f in ("economic_mechanism", "relevant_market", "testable_prediction", "required_data", "investment_horizon", "alternative_explanations",
+                      "falsification", "expected_limitations", "transaction_costs", "risk_considerations", "not_claimed"):
+                self.assertTrue(d.get(f), f"{p.name}: {f}")
+
+
 class OfficialRecords(unittest.TestCase):
     def test_the_official_registry_is_intact_and_nothing_is_validated(self):
         from tools.fb71.registry import Registry

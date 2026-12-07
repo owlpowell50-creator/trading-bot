@@ -1,0 +1,172 @@
+{
+ "id": "INV71-0037",
+ "kind": "challenge",
+ "agenda_id": "Q71-0046",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T23:20:30+00:00",
+ "ended": "2026-12-07T23:20:31+00:00",
+ "question": "Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 5 registered challenges (mean reversion, time, placebo, confounders)?",
+ "original_hypothesis": [
+  "H71-0005"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 5 registered challenges (mean reversion, time, placebo, confounders)?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 22: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['D03 - From cash conversion to a test specification for BOT 3', 'H71-0005 Earnings far above operating cash flow tend to fade the next year', \"INV71-0016 Is there evidence for the mechanism 'Earnings far above operating\", 'Test T8 Follow-up to T3 (red team', 'INV71-0017 Red-team follow-up does the accrual effect survive inside']; memory: 0 prior hypotheses, 2 prior investigations, 0 recorded failures; lessons consulted: wiki:A recovery after a bad year is mostly mean reversion unless , fb71:falsified:H71-0004, fb71:interrupted:Q71-0033, wiki:A hit rate means little without its base rate"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "high accruals precede weaker next-year earnings changes (T3)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "X1 Time stability: does the accrual spread hold in both halves of the sample?: SURVIVES (stated beforehand: P(survive) = 0.75); {} | X2 Placebo: is the spread larger than shuffled accruals produce?: SURVIVES (stated beforehand: P(survive) = 0.90); {\"actual_difference\": -0.0293, \"n\": 4919, \"placebo_5th_percentile\": -0.003, \"placebo_median\": -0.0011, \"placebo_min\": -0.0038, \"share_of_placebos_below_actual\": 0.0} | X3 Confounder: is the accrual effect the asset-growth (investment) effect in disguise?: SURVIVES (stated beforehand: P(survive) = 0.65); {\"n\": 4845, \"corr_accruals_asset_growth\": 0.013, \"negative_terciles\": 3} | X4 Sector neutrality: does the spread hold when accruals are ranked within each sector?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"pooled_difference\": -0.0217, \"n\": 4919, \"sectors_negative\": 9, \"sectors_tested\": 9}"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0005"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0037.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "tools/fb71/challenge.py"
+ ],
+ "verified_facts": [],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "H71-0005's fundamental premise survived 5 of 5 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X1 Time stability: does the accrual spread hold in both halves of the sample?: SURVIVES (stated beforehand: P(survive) = 0.75); {} | X2 Placebo: is the spread larger than shuffled accruals produce?: SURVIVES (stated beforehand: P(survive) = 0.90); {\"actual_difference\": -0.0293, \"n\": 4919, \"placebo_5th_percentile\": -0.003, \"placebo_median\": -0.0011, \"placebo_min\": -0.0038, \"share_of_placebos_below_actual\": 0.0} | X3 Confounder: is the accrual effect the asset-growth (investment) effect in disguise?: SURVIVES (stated beforehand: P(survive) = 0.65); {\"n\": 4845, \"corr_accruals_asset_growth\": 0.013, \"negative_terciles\": 3} | X4 Sector neutrality: does the spread hold when accruals are ranked within each sector?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"pooled_difference\": -0.0217, \"n\": 4919, \"sectors_negative\": 9, \"sectors_tested\": 9} | X5 Alternative definition: accruals and the outcome scaled by average assets: SURVIVES (stated beforehand: P(survive) = 0.92); {\"difference\": -0.0262, \"n\": 4843}",
+ "test_outcomes": {
+  "X1": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.75
+  },
+  "X2": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.9
+  },
+  "X3": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.65
+  },
+  "X4": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.7
+  },
+  "X5": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.92
+  }
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "D03 - From cash conversion to a test specification for BOT 3",
+  "H71-0005 Earnings far above operating cash flow tend to fade the next year",
+  "INV71-0016 Is there evidence for the mechanism 'Earnings far above operating",
+  "Test T8 Follow-up to T3 (red team",
+  "INV71-0017 Red-team follow-up does the accrual effect survive inside"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0035",
+    "question": "Challenge cycle: does 'restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)' (H71-0001) survive 1 registered challenges (mean reversion, time, placebo, confounders)?",
+    "conclusion": "The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"treated\": 81, \"pairs\": 38, \"median_difference\": -0.0136, \"share_treated_better\": 0.3684}",
+    "similarity": 0.43
+   },
+   {
+    "id": "INV71-0036",
+    "question": "Challenge cycle: does 'the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)' (H71-0003) survive 2 registered challenges (mean reversion, time, placebo, confounders)?",
+    "conclusion": "H71-0003's fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {\"n\": 13, \"corr_capex_semis\": 0.8841, \"corr_capex_economy\": 0.2667, \"corr_semis_economy\": 0.5094, \"partial_corr\": 0.9022} | X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {\"lowest\": 0.7345}",
+    "similarity": 0.36
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null,
+ "lessons_consulted": [
+  {
+   "key": "wiki:A recovery after a bad year is mostly mean reversion unless ",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "Any rule that buys after a bad year will show a recovery. Only a control group with the same starting point separates a real effect from mean reversion; without it, the backtest rewards the idea for something it did not cause.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 3.62
+  },
+  {
+   "key": "fb71:falsified:H71-0004",
+   "kind": "falsified hypothesis",
+   "do_differently": "an idea with the same mechanism needs a new reason (different universe, signal or control) before it is re-tested",
+   "enforced_by": "memory.recall maps re-worded ideas to the falsified mechanism",
+   "score": 3.56
+  },
+  {
+   "key": "fb71:interrupted:Q71-0033",
+   "kind": "software failure",
+   "do_differently": "the loop records any error as the investigation's outcome, blocks the item, and resumes an interrupted item on the next run",
+   "enforced_by": "loop.investigate (error containment) and loop.run (resume)",
+   "score": 3.55
+  },
+  {
+   "key": "wiki:A hit rate means little without its base rate",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "A signal earns attention only by beating how often the outcome happens without it. Report the base rate beside every hit rate, and count overlapping windows as one episode.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 3.5
+  }
+ ],
+ "lessons_applied": [
+  "wiki:A recovery after a bad year is mostly mean reversion unless ",
+  "fb71:falsified:H71-0004",
+  "fb71:interrupted:Q71-0033",
+  "wiki:A hit rate means little without its base rate"
+ ]
+}

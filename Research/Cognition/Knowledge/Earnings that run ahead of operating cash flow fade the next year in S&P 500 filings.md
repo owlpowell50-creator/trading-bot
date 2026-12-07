@@ -33,6 +33,7 @@ Accruals (net income minus operating cash flow, scaled by assets) predicted weak
 ## Connections
 
 - **accruals (earnings above cash) → next-year earnings change** (MEASURED): accruals reverse (T3, T8). T3: top accrual quintile -0.18% vs bottom +2.75% (median next-year change in net income / assets, 4919 company-years); T8: negative in 3 of 3 return-on-assets bands
+- **one-off items → accruals (earnings above cash)** (MEASURED): gains and impairments move earnings away from cash without an accrual that reverses. X9: 620 of 4919 company-years carry one; the accrual effect without them -0.0247 (with -0.0293)
 
 Graph: [[Cross-domain reasoning graph]]
 

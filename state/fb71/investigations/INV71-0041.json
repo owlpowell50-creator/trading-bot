@@ -1,0 +1,180 @@
+{
+ "id": "INV71-0041",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0049",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T23:25:32+00:00",
+ "ended": "2026-12-07T23:25:33+00:00",
+ "question": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW)",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW)"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Free cash flow can fall while revenue rises', \"INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster\", \"Review of BOT 1's FD-70 discovery ideas\", 'D03 - From cash conversion to a test specification for BOT 3', 'Research agenda and question queue']; memory: 0 prior hypotheses, 2 prior investigations, 0 recorded failures; lessons consulted: fb71:mistake:INV71-0034:78ecc784, fb71:falsified:H71-0004"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically"
+  },
+  {
+   "step": "generate explanations",
+   "note": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0021 AGX: NEEDS DATA: capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism | D70-0023 TREX: NEEDS DATA: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically | D70-0024 ON: NEEDS DATA: capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism | D70-0025 EW: REJECT: one-off item in fiscal 2024: an item below continuing pre-tax income of $+2.78bn beyond its usual level (21% of assets): earnings and cash part for a non-recurring reason, not an accrual reversing"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a one-off working-capital release that reverses | capex cut that harms future growth | timing of tax or customer payments"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0041.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+  "state/fb70/registry.jsonl"
+ ],
+ "verified_facts": [
+  {
+   "claim": "EW ocf for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0025)",
+   "value": 1595200000.0,
+   "cik": 1099800,
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-12-31",
+   "accession": "0001099800-26-000009",
+   "filed": "2026-02-25",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EW ocf for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0025)",
+   "value": 542300000.0,
+   "cik": 1099800,
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2024-12-31",
+   "accession": "0001099800-25-000005",
+   "filed": "2025-02-28",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EW ocf for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0025)",
+   "value": 895800000.0,
+   "cik": 1099800,
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2023-12-31",
+   "accession": "0001099800-24-000004",
+   "filed": "2024-02-12",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+  "capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+  "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion",
+  "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically"
+ ],
+ "counterarguments": [
+  "a one-off working-capital release that reverses",
+  "capex cut that harms future growth",
+  "timing of tax or customer payments"
+ ],
+ "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, REJECT 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW): D70-0025 EW: KEEP -> REJECT.",
+ "test_outcomes": null,
+ "mistakes": [
+  "FB71 kept D70-0025 (EW) and D70-0028 (SOLV) without checking for one-off items: EW's fiscal-2024 net income held a $2.78bn item below continuing pre-tax income, SOLV's fiscal-2025 operating income a $1.55bn item outside its usual lines"
+ ],
+ "lessons": [
+  "before keeping an earnings-versus-cash idea, separate one-off items (operating residual, below-the-line items) from accruals"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Free cash flow can fall while revenue rises",
+  "INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster",
+  "Review of BOT 1's FD-70 discovery ideas",
+  "D03 - From cash conversion to a test specification for BOT 3",
+  "Research agenda and question queue"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0026",
+    "question": "BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving faster than earnings): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.48
+   },
+   {
+    "id": "INV71-0034",
+    "question": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC)",
+    "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA.",
+    "similarity": 0.46
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": [
+  "INV71-0034"
+ ],
+ "lessons_consulted": [
+  {
+   "key": "fb71:mistake:INV71-0034:78ecc784",
+   "kind": "investigation mistake",
+   "do_differently": "an artifact check must look only at the figures the claim actually compares",
+   "enforced_by": "not enforced: a retrieval reminder only",
+   "score": 3.8
+  },
+  {
+   "key": "fb71:falsified:H71-0004",
+   "kind": "falsified hypothesis",
+   "do_differently": "an idea with the same mechanism needs a new reason (different universe, signal or control) before it is re-tested",
+   "enforced_by": "memory.recall maps re-worded ideas to the falsified mechanism",
+   "score": 3.68
+  }
+ ],
+ "lessons_applied": []
+}

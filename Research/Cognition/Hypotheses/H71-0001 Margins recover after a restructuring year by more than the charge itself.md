@@ -48,6 +48,7 @@ Signal: restructuring charges of at least 1.5% of revenue in the latest 10-K, se
 |---|---|---|---|---|
 | 2026-12-07T18:20:24+00:00 | None | MODERATE | new evidence | registered test T1: SUPPORTED |
 | 2026-12-07T18:20:24+00:00 | MODERATE | LOW | new evidence | follow-up T7 FALSIFIED |
+| 2026-12-07T23:20:29+00:00 | LOW | LOW | new evidence | challenge X8: falsification holds |
 
 ## Debate
 
@@ -85,6 +86,7 @@ Director's decision: supported on fundamentals, but high-severity objections rem
 
 - [[INV71-0011 Is there evidence for the mechanism 'Margins recover after a]]: supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test
 - [[INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean]]: the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in 
+- [[INV71-0035 Challenge cycle does 'restructuring recoveries are no larger than]]: The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {"treated": 81, "pairs": 38, "median
 
 ## Connections
 

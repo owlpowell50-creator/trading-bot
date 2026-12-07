@@ -423,8 +423,8 @@ def prog_bot1_ideas(it, reg, ctx):
     vc = _C(v["verdict"] for v in r["reviews"])
     d = BI.load()
     for v in r["reviews"]:
-        reg.append("BOT1_VERDICT", v["idea_id"], {k: v[k] for k in ("idea_id", "detector", "company_or_market", "symbol", "observation", "verdict", "why", "fb71_basis",
-                                                                    "linked_hypothesis", "artifacts", "intake_problems", "earlier_fb71_work")}
+        reg.append("BOT1_VERDICT", v["idea_id"], {k: v.get(k) for k in ("idea_id", "detector", "company_or_market", "symbol", "observation", "verdict", "why", "fb71_basis",
+                                                                        "linked_hypothesis", "artifacts", "intake_problems", "earlier_fb71_work", "priority")}
                    | {"recheck": {k: len(x) if isinstance(x, list) else x for k, x in v["recheck"].items()}, "handoff_generated": r["handoff_generated"]})
         out["findings"].append(f"{v['idea_id']} {v['symbol']}: {v['verdict']}: {v['why'][:200]}")
         note = f"FD-70 {v['idea_id']} ({v['company_or_market']}): {v['observation']}: an instance of this mechanism; no new hypothesis created"
@@ -460,6 +460,66 @@ def prog_bot1_ideas(it, reg, ctx):
     return out
 
 
+def prog_challenge(it, reg, ctx):
+    """The challenge cycle: run the registered challenges of one conclusion and let the outcome move its confidence and status."""
+    from . import challenge as CH
+    hid = it["target"]
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": [hid], "findings": [], "explanations": [], "contradictory": []}
+    res = [CH.run(c, reg) for c in it["challenges"]]
+    for r in res:
+        nums = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r["result"].items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        out["findings"].append(f"{r['test']} {r['name']}: {r['verdict']} (stated beforehand: P(survive) = {r['p_survive']:.2f}); " + json.dumps(nums)[:300])
+    fails = [r for r in res if r["verdict"] == "FAILS"]
+    weak = [r for r in res if r["verdict"] in ("NOT SUPPORTED", "INSUFFICIENT DATA")]
+    h = reg.hypotheses()[hid]
+    out["explanations"] = [it["conclusion"]]
+    out["contradictory"] = [f"{r['test']}: {r['name']}" for r in fails + weak]
+    if h["status"] == "FALSIFIED":
+        out["conclusion"] = (f"The falsification of {hid} " + ("still holds under the re-match" if not fails else "did NOT hold under the re-match: the restructuring effect reappears; a new hypothesis version is needed")
+                             + ". " + " | ".join(out["findings"]))
+        if fails:
+            out["next"].append({"kind": "owner_question", "key": f"challenge:reopen:{hid}", "question": f"Open a new version of {hid}: the X8 re-match did not confirm its falsification", "needs": [], "source": "challenge"})
+        reg.confidence(hid, h.get("confidence") or "LOW", f"challenge {', '.join(it['challenges'])}: " + ("falsification holds" if not fails else "falsification not confirmed"), "new evidence")
+    elif fails:
+        if h["status"] == "READY FOR FORMAL TESTING":
+            reg.move(hid, "CHALLENGED", f"failed challenge(s) {', '.join(r['test'] for r in fails)}")
+        reg.confidence(hid, "LOW", f"failed challenge(s) {', '.join(r['test'] for r in fails)}", "new evidence")
+        out["conclusion"] = f"{hid} failed {len(fails)} of {len(res)} challenges and is downgraded. " + " | ".join(out["findings"])
+    else:
+        to = "HIGH" if not weak and h["status"] == "READY FOR FORMAL TESTING" else h.get("confidence") or "MODERATE"
+        reg.confidence(hid, to, f"survived {len(res) - len(weak)} of {len(res)} registered challenges" + (f"; weak: {', '.join(r['test'] for r in weak)}" if weak else ""), "new evidence")
+        out["conclusion"] = (f"{hid}'s fundamental premise survived {len(res) - len(weak)} of {len(res)} challenges" + (f" ({', '.join(r['test'] for r in weak)} weak)" if weak else "")
+                             + f"; evidence support now {to}. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. " + " | ".join(out["findings"]))
+    out["test"] = {r["test"]: {"verdict": r["verdict"], "p_survive": r["p_survive"]} for r in res}
+    out["lessons_applied"] = [x["key"] for x in ctx.get("lessons", [])]
+    out["confidence"] = "MODERATE"
+    return out
+
+
+def prog_causal(it, reg, ctx):
+    """Measure a registered causal chain link by link: evidence level, timing, reverse causality, a confounder, counterexamples."""
+    from . import causal as CA
+    r = CA.run(it["chain"], reg)
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "findings": [], "explanations": [r["name"]], "contradictory": []}
+    for l in r["links"]:
+        x = l["result"]
+        bits = [f"{k} {x[k]}" for k in ("same_year_corr", "corr", "corr_without_2020", "spearman", "partial_given_revenue_growth", "partial_given_other_revenue_growth",
+                                            "change_2021_2024_pp", "A_leads_B_corr", "B_leads_A_corr", "reverse_causality_flag") if k in x]
+        p = f"P(supported) stated beforehand {l['p_supported']:.2f}" if l["p_supported"] is not None else "not measurable"
+        out["findings"].append(f"{l['id']} {l['from']} -> {l['to']}: {l['verdict']} ({l['level']}; {p}); " + ", ".join(bits))
+        if x.get("counterexamples") or x.get("counterexamples_among_fastest"):
+            out["contradictory"].append(f"{l['id']} counterexamples: " + "; ".join((x.get("counterexamples") or x.get("counterexamples_among_fastest"))[:4]))
+        if l["verdict"] == "NOT MEASURABLE":
+            out["missing"].append(f"{l['id']}: {CA.CHAINS[it['chain']]['links'][[y['id'] for y in CA.CHAINS[it['chain']]['links']].index(l['id'])]['measure']}")
+    sup = [l["id"] for l in r["links"] if l["verdict"] == "SUPPORTED"]
+    out["conclusion"] = (f"{r['name']}: measured links supported {', '.join(sup) or 'none'}; weakest link {r['weakest_link']}. A chain is no stronger than its weakest link: "
+                         "the measured links are associations with the stated confounder controlled, the rest are documented mechanisms or unmeasurable here. " + " | ".join(out["findings"]))
+    out["test"] = {l["id"]: {"verdict": l["verdict"], "p_supported": l["p_supported"]} for l in r["links"]}
+    out["lessons_applied"] = [x["key"] for x in ctx.get("lessons", [])]
+    out["confidence"] = "MODERATE"
+    return out
+
+
 def queue_rereview(reg: Registry, det: str, trigger: str, mistake: str, lesson: str, supersedes: list) -> str:
     """Another bot's rebuttal reopens one FD-70 family: a new investigation that supersedes the earlier one."""
     from . import bot1ideas as BI
@@ -487,7 +547,7 @@ def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, super
     return aid
 
 
-PROGRAMS = {"contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
+PROGRAMS = {"challenge": prog_challenge, "causal": prog_causal, "contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
             "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner}
 
@@ -535,10 +595,30 @@ def _intake_bot1(reg=None):
     return out
 
 
+def _intake_challenges(reg):
+    """The challenge cycle: each registered challenge not yet run becomes part of one queue item per conclusion."""
+    from . import challenge as CH
+    done = {e["key"] for e in reg.of_type("TEST_RESULT")}
+    by = {}
+    for cid, sp in CH.CHALLENGES.items():
+        if cid not in done:
+            by.setdefault(sp["target"], []).append(cid)
+    return [{"kind": "challenge", "target": t, "challenges": cs, "conclusion": CH.CHALLENGES[cs[0]]["conclusion"], "key": f"challenge:{t}:{','.join(cs)}",
+             "question": f"Challenge cycle: does '{CH.CHALLENGES[cs[0]]['conclusion']}' ({t}) survive {len(cs)} registered challenges (mean reversion, time, placebo, confounders)?",
+             "source": "tools/fb71/challenge.py", "needs": ["read state/fb71/panel.json.gz"]} for t, cs in sorted(by.items())]
+
+
+def _intake_causal(reg):
+    from . import causal as CA
+    done = {e["key"] for e in reg.of_type("TEST_RESULT")}
+    return [{"kind": "causal", "chain": cid, "key": f"causal:{cid}:{CA.spec_hash(cid)}", "question": f"Causal chain {cid}: {ch['name']}: which links can be measured, and do they hold?",
+             "source": "tools/fb71/causal.py", "needs": ["read state/fb71/panel.json.gz", "read state/macro.json"]} for cid, ch in CA.CHAINS.items() if cid not in done]
+
+
 def refresh_agenda(reg: Registry) -> list:
     """Add newly found items to the registry (by key), then rank everything not yet done."""
     known = {a.get("key"): a for a in reg.agenda().values()}
-    items = _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
+    items = _intake_challenges(reg) + _intake_causal(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
     items = [i for i in items if not (i["kind"] == "earnings_quality" and not E.nonfinancial(E.company(i["cik"])))]
     for i in items:
         if i["key"] not in known:
@@ -556,6 +636,9 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
     reg.agenda_status(item["id"], "IN PROGRESS", f"selected by the loop as {inv_id}")
     retrieved = _atlas(item["question"])
     prior = MEM.recall(item["question"], None, reg, inv_dir)
+    from . import lessons as LS
+    consulted = LS.relevant(item, reg)  # lessons from earlier failures, read before the investigation starts
+    ctx["lessons"] = consulted
     try:
         res = PROGRAMS[item["kind"]](item, reg, ctx)
         stop = "question answered within budget" if res.get("conclusion") else "no conclusion"
@@ -567,7 +650,8 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
     ev = [x for x in res.get("evidence", []) if x]
     chain = [{"step": s, "note": n} for s, n in zip(STEPS, [
         item["question"], f"tier {item['tier']} score {item['score']}: " + json.dumps(item.get("criteria", {})),
-        f"FB68 retrieval: {retrieved}; memory: {len(prior['prior_hypotheses'])} prior hypotheses, {len(prior['prior_investigations'])} prior investigations, {len(prior['recorded_failures'])} recorded failures",
+        f"FB68 retrieval: {retrieved}; memory: {len(prior['prior_hypotheses'])} prior hypotheses, {len(prior['prior_investigations'])} prior investigations, {len(prior['recorded_failures'])} recorded failures; "
+        f"lessons consulted: {', '.join(x['key'] for x in consulted) or 'none matched'}",
         "; ".join(res.get("missing", [])) or "none beyond the stated biases",
         " | ".join(res.get("explanations", [])[:4]), " | ".join(res.get("findings", [])[:4]),
         " | ".join(res.get("contradictory", [])[:3]) or "none found in the allowed sources",
@@ -581,7 +665,8 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
            "conclusion": res.get("conclusion"), "test_outcomes": res.get("test"), "mistakes": res.get("mistakes", []),
            "lessons": [res["lesson"]] if res.get("lesson") else [], "future_questions": [n["question"] for n in res.get("next", [])],
            "retrieved_notes": retrieved, "memory_recall": prior, "confidence": res.get("confidence"), "stop_reason": stop,
-           "analogy": res.get("analogy"), "debate": res.get("debate"), "redteam": res.get("redteam"), "supersedes": res.get("supersedes")}
+           "analogy": res.get("analogy"), "debate": res.get("debate"), "redteam": res.get("redteam"), "supersedes": res.get("supersedes"),
+           "lessons_consulted": consulted, "lessons_applied": res.get("lessons_applied", [])}
     MEM.save(inv_id, rec, inv_dir)
     reg.append("INVESTIGATION", inv_id, {"agenda_id": item["id"], "kind": item["kind"], "conclusion": rec["conclusion"], "confidence": rec["confidence"],
                                          "hypotheses": res.get("hypotheses", []), "stop_reason": stop})
@@ -600,6 +685,8 @@ def run(n: int = None, reg: Registry = None, inv_dir=MEM.INV) -> dict:
     budget = policy.Budget(**({"max_investigations_per_run": n} if n else {}))
     ctx = {"budget": budget}
     done = []
+    from . import lessons as LS
+    LS.harvest(reg)  # new failures since the last run become lessons before anything is investigated
     done_ids = {e["data"].get("agenda_id") for e in reg.of_type("INVESTIGATION")}
     for a in reg.agenda().values():  # an item left IN PROGRESS by an interrupted run is resumed, with the interruption on record
         if a.get("status") == "IN PROGRESS" and a["id"] not in done_ids:
