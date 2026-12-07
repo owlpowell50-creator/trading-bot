@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-07T18:33:02Z",
+ "generated": "2026-12-07T18:40:12Z",
  "protocol": "FB70-PROTOCOL-1",
  "scan_month": "2026-11",
  "months": {
   "2018-06": {
    "counts": {
     "A01": 31,
-    "A02": 82,
+    "A02": 68,
     "A03": 10,
-    "A04": 19,
+    "A04": 15,
     "A05": 30,
-    "A06": 90,
-    "A07": 216,
+    "A06": 85,
+    "A07": 215,
     "A09": 28,
     "A17": 0,
-    "A18": 30,
+    "A18": 26,
     "A11": 0,
     "A12": 0,
     "A14": 0,
@@ -30,9 +30,11 @@
    "blocked": {
     "A02": {
      "financial company": 201,
+     "capex read from PaymentsToAcquireProductiveAssets": 170,
      "data missing": 5,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 3,
-     "data stale": 5
+     "data stale": 5,
+     "concept changed between the compared years (capex": 1
     },
     "A03": {
      "financial company": 201,
@@ -42,7 +44,9 @@
     },
     "A04": {
      "financial company": 201,
+     "capex read from PaymentsToAcquireProductiveAssets": 173,
      "data missing": 5,
+     "concept changed between the compared years (capex": 4,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 6,
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 3,
      "data stale": 5
@@ -50,12 +54,14 @@
     "A07": {
      "financial company": 201,
      "data missing": 5,
+     "concept changed between the compared years (cogs": 7,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 3,
      "data stale": 5
     },
     "A18": {
      "financial company": 201,
      "data missing": 5,
+     "concept changed between the compared years (cogs": 13,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 6,
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 3,
      "data stale": 5
@@ -73,8 +79,14 @@
     },
     "A06": {
      "data missing": 5,
+     "implausible share change (-100%)": 2,
+     "implausible share change (+274%)": 1,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 3,
-     "data stale": 5
+     "data stale": 5,
+     "implausible share change (+705%)": 1,
+     "implausible share change (+200%)": 1,
+     "implausible share change (+100852%)": 1,
+     "implausible share change (+1232%)": 1
     }
    },
    "median_ret12": 0.14181818181818184
@@ -82,15 +94,15 @@
   "2020-12": {
    "counts": {
     "A01": 15,
-    "A02": 99,
+    "A02": 85,
     "A03": 7,
-    "A04": 30,
+    "A04": 29,
     "A05": 16,
-    "A06": 78,
-    "A07": 202,
+    "A06": 73,
+    "A07": 199,
     "A09": 42,
     "A17": 1,
-    "A18": 32,
+    "A18": 20,
     "A11": 0,
     "A12": 0,
     "A14": 0,
@@ -105,10 +117,29 @@
    },
    "blocked": {
     "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 162,
+     "financial company": 190,
+     "data missing": 19,
+     "concept changed between the compared years (capex": 12,
+     "data stale": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 1
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 164,
+     "financial company": 190,
+     "data missing": 19,
+     "concept changed between the compared years (capex": 18,
+     "data stale": 1,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
+     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 1
+    },
+    "A18": {
+     "concept changed between the compared years (cogs": 247,
      "financial company": 190,
      "data missing": 19,
      "data stale": 1,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 1
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
+     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 1
     },
     "A03": {
      "financial company": 190,
@@ -116,25 +147,12 @@
      "data stale": 1,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 1
     },
-    "A04": {
-     "financial company": 190,
-     "data missing": 19,
-     "data stale": 1,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
-     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 1
-    },
     "A07": {
      "financial company": 190,
      "data missing": 19,
+     "concept changed between the compared years (cogs": 29,
      "data stale": 1,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 1
-    },
-    "A18": {
-     "financial company": 190,
-     "data missing": 19,
-     "data stale": 1,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
-     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 1
     },
     "A01": {
      "data missing": 19,
@@ -149,8 +167,14 @@
     },
     "A06": {
      "data missing": 19,
+     "implausible share change (+699%)": 1,
      "data stale": 1,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 1
+     "implausible share change (+98775215%)": 1,
+     "implausible share change (-100%)": 2,
+     "implausible share change (+100514%)": 1,
+     "implausible share change (+108114%)": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 1,
+     "implausible share change (+1471%)": 1
     }
    },
    "median_ret12": 0.1541656486684584
@@ -158,15 +182,15 @@
   "2021-06": {
    "counts": {
     "A01": 27,
-    "A02": 193,
+    "A02": 164,
     "A03": 9,
-    "A04": 26,
+    "A04": 23,
     "A05": 30,
-    "A06": 78,
-    "A07": 282,
+    "A06": 73,
+    "A07": 281,
     "A09": 81,
     "A17": 0,
-    "A18": 25,
+    "A18": 22,
     "A11": 0,
     "A12": 0,
     "A14": 0,
@@ -181,25 +205,31 @@
    },
    "blocked": {
     "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 150,
      "financial company": 185,
-     "data missing": 9
+     "data missing": 9,
+     "concept changed between the compared years (capex": 14
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 167,
+     "financial company": 185,
+     "data missing": 9,
+     "concept changed between the compared years (capex": 22,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 8
     },
     "A03": {
      "financial company": 185,
      "data missing": 9
     },
-    "A04": {
-     "financial company": 185,
-     "data missing": 9,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 8
-    },
     "A07": {
      "financial company": 185,
-     "data missing": 9
+     "data missing": 9,
+     "concept changed between the compared years (cogs": 8
     },
     "A18": {
      "financial company": 185,
      "data missing": 9,
+     "concept changed between the compared years (cogs": 58,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 8
     },
     "A01": {
@@ -210,7 +240,13 @@
      "data missing": 9
     },
     "A06": {
-     "data missing": 9
+     "data missing": 9,
+     "implausible share change (+214%)": 1,
+     "implausible share change (+303%)": 1,
+     "implausible share change (-100%)": 2,
+     "implausible share change (+446%)": 1,
+     "implausible share change (+397%)": 1,
+     "implausible share change (+378%)": 1
     }
    },
    "median_ret12": 0.5439305190870531
@@ -218,12 +254,12 @@
   "2021-12": {
    "counts": {
     "A01": 30,
-    "A02": 165,
+    "A02": 139,
     "A03": 13,
-    "A04": 26,
+    "A04": 22,
     "A05": 49,
-    "A06": 75,
-    "A07": 270,
+    "A06": 72,
+    "A07": 269,
     "A09": 72,
     "A17": 0,
     "A18": 21,
@@ -240,25 +276,29 @@
     "MISSING": 48
    },
    "blocked": {
+    "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 146,
+     "data missing": 48,
+     "financial company": 182,
+     "concept changed between the compared years (capex": 13,
+     "data stale": 1
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 162,
+     "data missing": 48,
+     "financial company": 182,
+     "concept changed between the compared years (capex": 22,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 5,
+     "data stale": 1
+    },
     "A01": {
      "data missing": 48,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 5,
      "data stale": 1
     },
-    "A02": {
-     "data missing": 48,
-     "financial company": 182,
-     "data stale": 1
-    },
     "A03": {
      "data missing": 48,
      "financial company": 182,
-     "data stale": 1
-    },
-    "A04": {
-     "data missing": 48,
-     "financial company": 182,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 5,
      "data stale": 1
     },
     "A05": {
@@ -267,16 +307,23 @@
     },
     "A06": {
      "data missing": 48,
-     "data stale": 1
+     "implausible share change (+214%)": 1,
+     "implausible share change (-100%)": 2,
+     "implausible share change (-85%)": 1,
+     "implausible share change (+397%)": 1,
+     "data stale": 1,
+     "implausible share change (+378%)": 1
     },
     "A07": {
      "data missing": 48,
      "financial company": 182,
+     "concept changed between the compared years (cogs": 9,
      "data stale": 1
     },
     "A18": {
      "data missing": 48,
      "financial company": 182,
+     "concept changed between the compared years (cogs": 35,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 5,
      "data stale": 1
     }
@@ -286,15 +333,15 @@
   "2022-06": {
    "counts": {
     "A01": 93,
-    "A02": 60,
+    "A02": 51,
     "A03": 31,
-    "A04": 20,
+    "A04": 17,
     "A05": 47,
-    "A06": 127,
-    "A07": 305,
+    "A06": 118,
+    "A07": 303,
     "A09": 61,
     "A17": 10,
-    "A18": 41,
+    "A18": 40,
     "A11": 0,
     "A12": 0,
     "A14": 0,
@@ -308,37 +355,43 @@
     "MISSING": 4
    },
    "blocked": {
-    "A02": {
-     "financial company": 184,
-     "data missing": 4,
-     "data stale": 1,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
-    },
-    "A03": {
-     "financial company": 184,
-     "data missing": 4,
-     "data stale": 1,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
-    },
-    "A04": {
-     "financial company": 184,
-     "data missing": 4,
-     "data stale": 1,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 1,
-     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
-    },
     "A07": {
+     "concept changed between the compared years (cogs": 6,
      "financial company": 184,
      "data missing": 4,
      "data stale": 1,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
     "A18": {
+     "concept changed between the compared years (cogs": 16,
      "financial company": 184,
      "data missing": 4,
      "data stale": 1,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 1,
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
+    },
+    "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 154,
+     "financial company": 184,
+     "data missing": 4,
+     "concept changed between the compared years (capex": 9,
+     "data stale": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 163,
+     "financial company": 184,
+     "data missing": 4,
+     "concept changed between the compared years (capex": 24,
+     "data stale": 1,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
+    },
+    "A03": {
+     "financial company": 184,
+     "data missing": 4,
+     "data stale": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
     "A01": {
      "data missing": 4,
@@ -353,8 +406,19 @@
     },
     "A06": {
      "data missing": 4,
+     "implausible share change (+307%)": 1,
+     "implausible share change (+441%)": 1,
+     "implausible share change (+440%)": 1,
+     "implausible share change (+2882%)": 1,
+     "implausible share change (+613%)": 1,
      "data stale": 1,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
+     "implausible share change (-100%)": 6,
+     "implausible share change (+4808%)": 1,
+     "implausible share change (+1901%)": 1,
+     "implausible share change (-92%)": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2,
+     "implausible share change (+792%)": 1,
+     "implausible share change (+1612%)": 1
     }
    },
    "median_ret12": -0.1367257299755532
@@ -362,15 +426,15 @@
   "2022-12": {
    "counts": {
     "A01": 93,
-    "A02": 57,
+    "A02": 49,
     "A03": 31,
-    "A04": 20,
+    "A04": 17,
     "A05": 51,
-    "A06": 118,
-    "A07": 294,
+    "A06": 110,
+    "A07": 291,
     "A09": 73,
     "A17": 8,
-    "A18": 40,
+    "A18": 39,
     "A11": 0,
     "A12": 0,
     "A14": 0,
@@ -385,36 +449,42 @@
    },
    "blocked": {
     "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 154,
      "financial company": 181,
      "data missing": 7,
-     "data stale": 2,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
-    },
-    "A03": {
-     "financial company": 181,
-     "data missing": 7,
+     "concept changed between the compared years (capex": 12,
      "data stale": 2,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
     "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 162,
      "financial company": 181,
      "data missing": 7,
+     "concept changed between the compared years (capex": 25,
      "data stale": 2,
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 2
     },
     "A07": {
+     "concept changed between the compared years (cogs": 6,
      "financial company": 181,
      "data missing": 7,
      "data stale": 2,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
     "A18": {
+     "concept changed between the compared years (cogs": 13,
      "financial company": 181,
      "data missing": 7,
      "data stale": 2,
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 2
+    },
+    "A03": {
+     "financial company": 181,
+     "data missing": 7,
+     "data stale": 2,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
     "A01": {
      "data missing": 7,
@@ -429,8 +499,18 @@
     },
     "A06": {
      "data missing": 7,
+     "implausible share change (+440%)": 1,
+     "implausible share change (+2882%)": 1,
      "data stale": 2,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
+     "implausible share change (+4808%)": 1,
+     "implausible share change (-100%)": 6,
+     "implausible share change (+441%)": 1,
+     "implausible share change (+1901%)": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2,
+     "implausible share change (-92%)": 1,
+     "implausible share change (+118304%)": 1,
+     "implausible share change (+792%)": 1,
+     "implausible share change (+332%)": 1
     }
    },
    "median_ret12": -0.1540962288686607
@@ -438,11 +518,11 @@
   "2023-06": {
    "counts": {
     "A01": 25,
-    "A02": 84,
+    "A02": 76,
     "A03": 20,
-    "A04": 21,
+    "A04": 17,
     "A05": 18,
-    "A06": 86,
+    "A06": 78,
     "A07": 218,
     "A09": 38,
     "A17": 0,
@@ -460,10 +540,29 @@
     "MISSING": 4
    },
    "blocked": {
-    "A02": {
+    "A18": {
+     "concept changed between the compared years (cogs": 10,
      "financial company": 177,
      "data missing": 4,
+     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 5,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 4,
+     "data stale": 1
+    },
+    "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 142,
+     "financial company": 177,
+     "data missing": 4,
+     "concept changed between the compared years (capex": 3,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 5,
+     "data stale": 1
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 148,
+     "financial company": 177,
+     "data missing": 4,
+     "concept changed between the compared years (capex": 11,
+     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 5,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 4,
      "data stale": 1
     },
     "A03": {
@@ -472,24 +571,11 @@
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 5,
      "data stale": 1
     },
-    "A04": {
-     "financial company": 177,
-     "data missing": 4,
-     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 5,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 4,
-     "data stale": 1
-    },
     "A07": {
      "financial company": 177,
      "data missing": 4,
+     "concept changed between the compared years (cogs": 3,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 5,
-     "data stale": 1
-    },
-    "A18": {
-     "financial company": 177,
-     "data missing": 4,
-     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 5,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 4,
      "data stale": 1
     },
     "A01": {
@@ -505,8 +591,17 @@
     },
     "A06": {
      "data missing": 4,
+     "implausible share change (+96136%)": 1,
+     "implausible share change (+348%)": 1,
+     "implausible share change (-100%)": 4,
+     "implausible share change (+99127%)": 1,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 5,
-     "data stale": 1
+     "implausible share change (+81080981%)": 1,
+     "implausible share change (+100328%)": 1,
+     "implausible share change (+108333233%)": 1,
+     "implausible share change (+107494%)": 1,
+     "data stale": 1,
+     "implausible share change (+118304%)": 1
     }
    },
    "median_ret12": 0.15990594300105276
@@ -514,12 +609,12 @@
   "2024-06": {
    "counts": {
     "A01": 14,
-    "A02": 159,
+    "A02": 127,
     "A03": 14,
-    "A04": 20,
+    "A04": 17,
     "A05": 22,
-    "A06": 77,
-    "A07": 222,
+    "A06": 73,
+    "A07": 220,
     "A09": 41,
     "A17": 0,
     "A18": 26,
@@ -537,8 +632,18 @@
    },
    "blocked": {
     "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 161,
      "financial company": 168,
+     "concept changed between the compared years (capex": 13,
      "data missing": 5,
+     "data stale": 1
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 163,
+     "financial company": 168,
+     "concept changed between the compared years (capex": 13,
+     "data missing": 5,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 9,
      "data stale": 1
     },
     "A03": {
@@ -546,22 +651,27 @@
      "data missing": 5,
      "data stale": 1
     },
-    "A04": {
-     "financial company": 168,
-     "data missing": 5,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 9,
-     "data stale": 1
-    },
     "A07": {
      "financial company": 168,
+     "concept changed between the compared years (cogs": 5,
      "data missing": 5,
      "data stale": 1
     },
     "A18": {
      "financial company": 168,
+     "concept changed between the compared years (cogs": 9,
      "data missing": 5,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 9,
      "data stale": 1
+    },
+    "A06": {
+     "implausible share change (-100%)": 1,
+     "data missing": 5,
+     "implausible share change (+103641%)": 1,
+     "data stale": 1,
+     "implausible share change (+99344848%)": 1,
+     "implausible share change (+106060506%)": 1,
+     "implausible share change (+98831%)": 1
     },
     "A01": {
      "data missing": 5,
@@ -571,10 +681,6 @@
     "A05": {
      "data missing": 5,
      "data stale": 1
-    },
-    "A06": {
-     "data missing": 5,
-     "data stale": 1
     }
    },
    "median_ret12": 0.1279520620373633
@@ -582,15 +688,15 @@
   "2026-11": {
    "counts": {
     "A01": 35,
-    "A02": 112,
+    "A02": 99,
     "A03": 9,
-    "A04": 20,
+    "A04": 16,
     "A05": 31,
-    "A06": 94,
-    "A07": 195,
+    "A06": 87,
+    "A07": 193,
     "A09": 47,
     "A17": 0,
-    "A18": 33,
+    "A18": 31,
     "A11": 0,
     "A12": 0,
     "A14": 0,
@@ -605,31 +711,48 @@
    },
    "blocked": {
     "A02": {
+     "capex read from PaymentsToAcquireProductiveAssets": 161,
      "financial company": 175,
+     "concept changed between the compared years (capex": 7,
      "data stale": 4,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
+    },
+    "A04": {
+     "capex read from PaymentsToAcquireProductiveAssets": 167,
+     "financial company": 175,
+     "concept changed between the compared years (capex": 12,
+     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
+     "data stale": 4,
+     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
     },
     "A03": {
      "financial company": 175,
      "data stale": 4,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
-    "A04": {
-     "financial company": 175,
-     "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
-     "data stale": 4,
-     "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
-    },
     "A07": {
      "financial company": 175,
+     "concept changed between the compared years (cogs": 4,
      "data stale": 4,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     },
     "A18": {
      "financial company": 175,
+     "concept changed between the compared years (cogs": 10,
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
      "data stale": 4,
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
+    },
+    "A06": {
+     "implausible share change (+1867%)": 1,
+     "implausible share change (+838%)": 1,
+     "data stale": 4,
+     "implausible share change (+200%)": 1,
+     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2,
+     "implausible share change (+99066%)": 1,
+     "implausible share change (+101538362%)": 1,
+     "implausible share change (+550%)": 1,
+     "implausible share change (+4579%)": 1
     },
     "A01": {
      "only 1 comparable fiscal year(s) before the cutoff; 2 needed": 3,
@@ -637,10 +760,6 @@
      "only 0 comparable fiscal year(s) before the cutoff; 2 needed": 2
     },
     "A05": {
-     "data stale": 4,
-     "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
-    },
-    "A06": {
      "data stale": 4,
      "only 0 comparable fiscal year(s) before the cutoff; 1 needed": 2
     }
@@ -4262,127 +4381,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2011-08-03"
-   }
-  },
-  {
-   "detector": "A04",
-   "detector_name": "unusual increase in capital expenditure",
-   "cik": "804328",
-   "symbol": "QCOM",
-   "name": "QUALCOMM INC/DE",
-   "sic": "3663",
-   "industry_sic2": "36",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "capex rose to 5.8% of revenue from an average of 2.7% in the two years before",
-   "magnitude": 2.1567,
-   "metrics": {
-    "rev_growth": [
-     -0.0263,
-     0.1366
-    ],
-    "gross_margin": [
-     0.531,
-     0.5543,
-     0.5621
-    ],
-    "net_margin": [
-     0.316,
-     0.1251
-    ],
-    "fcf": [
-     8651000000.0,
-     12820000000.0
-    ],
-    "accruals": [
-     0.0408,
-     -0.1689
-    ],
-    "leverage": [
-     0.5002,
-     0.5771
-    ],
-    "capex_to_revenue": [
-     0.0578,
-     0.0269,
-     0.0267
-    ],
-    "assets_growth": 0.2131,
-    "diluted_shares_growth": -0.029,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0746,
-    "market_value": 182681100000.0,
-    "ret12": 0.0369
-   },
-   "fiscal_years": [
-    "2026-09-27",
-    "2025-09-28",
-    "2024-09-29"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2026-09-27",
-     "source": "SEC EDGAR 10-K 0000804328-26-000128 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-11-04",
-     "value": 2494000000.0,
-     "end": "2026-09-27"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-09-28",
-     "source": "SEC EDGAR 10-K 0000804328-25-000085 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-11-05",
-     "value": 1192000000.0,
-     "end": "2025-09-28"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-09-29",
-     "source": "SEC EDGAR 10-K 0000804328-24-000075 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-11-06",
-     "value": 1041000000.0,
-     "end": "2024-09-29"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2026-09-27",
-     "source": "SEC EDGAR 10-K 0000804328-26-000128 (Revenues)",
-     "available_at": "2026-11-04",
-     "value": 43120000000.0,
-     "end": "2026-09-27"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-09-28",
-     "source": "SEC EDGAR 10-K 0000804328-25-000085 (Revenues)",
-     "available_at": "2025-11-05",
-     "value": 44284000000.0,
-     "end": "2025-09-28"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-09-29",
-     "source": "SEC EDGAR 10-K 0000804328-24-000075 (Revenues)",
-     "available_at": "2024-11-06",
-     "value": 38962000000.0,
-     "end": "2024-09-29"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of QCOM to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.0369,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-07-22"
    }
   },
   {
@@ -8231,181 +8229,6 @@
    }
   },
   {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1099590",
-   "symbol": "MELI",
-   "name": "MERCADOLIBRE INC",
-   "sic": "7389",
-   "industry_sic2": "73",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +8.7% of assets against net income's +0.2%",
-   "magnitude": 0.0851,
-   "metrics": {
-    "rev_growth": [
-     0.3906,
-     0.4356
-    ],
-    "gross_margin": [
-     0.445,
-     0.4609,
-     0.4979
-    ],
-    "net_margin": [
-     0.0691,
-     0.092
-    ],
-    "fcf": [
-     10773000000.0,
-     7058000000.0
-    ],
-    "accruals": [
-     -0.2372,
-     -0.2384
-    ],
-    "leverage": [
-     0.8418,
-     0.8273
-    ],
-    "capex_to_revenue": [
-     0.0465,
-     0.0414,
-     0.0352
-    ],
-    "assets_growth": 0.6934,
-    "diluted_shares_growth": -0.0,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0255,
-    "market_value": 78174468684.0,
-    "ret12": -0.2557
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-26-000006 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-25",
-     "value": 12116000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-25-000007 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-21",
-     "value": 7918000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-24-000008 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-23",
-     "value": 5140000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-26-000006 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-25",
-     "value": 1343000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-25-000007 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-21",
-     "value": 860000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-24-000008 (PaymentsToAcquirePropertyPlantAndEquipment)",
-     "available_at": "2024-02-23",
-     "value": 509000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-26-000006 (NetIncomeLoss)",
-     "available_at": "2026-02-25",
-     "value": 1997000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-25-000007 (NetIncomeLoss)",
-     "available_at": "2025-02-21",
-     "value": 1911000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-24-000008 (NetIncomeLoss)",
-     "available_at": "2024-02-23",
-     "value": 987000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-26-000006 (Assets)",
-     "available_at": "2026-02-25",
-     "value": 42667000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-25-000007 (Assets)",
-     "available_at": "2025-02-21",
-     "value": 25196000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001099590-24-000008 (Assets)",
-     "available_at": "2024-02-23",
-     "value": 17646000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of MELI to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.2557,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 69% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    }
-   ],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2010-08-06"
-   }
-  },
-  {
    "detector": "A07",
    "detector_name": "unexpected change in margins",
    "cik": "882095",
@@ -11794,114 +11617,6 @@
    "ret_percentile": 0.018
   },
   {
-   "detector": "A06",
-   "detector_name": "significant dilution",
-   "cik": "1829311",
-   "symbol": "BMNR",
-   "name": "BITMINE IMMERSION TECHNOLOGIES, INC.",
-   "sic": "6199",
-   "industry_sic2": "61",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +1867% in a year (split-adjusted)",
-   "magnitude": 18.6732,
-   "metrics": {
-    "rev_growth": [
-     19.4778,
-     0.8412
-    ],
-    "gross_margin": [
-     0.8534,
-     0.0509,
-     0.2299
-    ],
-    "net_margin": [
-     -50.6461,
-     57.1906
-    ],
-    "fcf": [
-     -305149000.0,
-     -5214000.0
-    ],
-    "accruals": [
-     -0.3899,
-     0.0401
-    ],
-    "leverage": [
-     0.0022,
-     0.0116
-    ],
-    "capex_to_revenue": [
-     null,
-     0.1747,
-     0.0229
-    ],
-    "assets_growth": 0.7542,
-    "diluted_shares_growth": 18.6732,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.7497,
-    "market_value": 8432030742.66,
-    "ret12": -0.5935
-   },
-   "fiscal_years": [
-    "2026-08-31",
-    "2025-08-31",
-    "2024-08-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2026-08-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-072846 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-11-10",
-     "value": 482292553.0,
-     "end": "2026-08-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-08-31",
-     "source": "SEC EDGAR 10-K 0001493152-25-024679 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2025-11-21",
-     "value": 24515226.0,
-     "end": "2025-08-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-08-31",
-     "source": "SEC EDGAR 10-K 0001683168-24-008555 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2024-12-09",
-     "value": 49878610.0,
-     "end": "2024-08-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of BMNR to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.5935,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 75% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    },
-    {
-     "kind": "small base",
-     "evidence": "prior-year revenue 6.1 million USD",
-     "test": "growth rates from a small base are noisy; check the absolute change"
-    }
-   ],
-   "identity": {
-    "kind": "combined",
-    "period_from": "2021-07-27T17:52:07Z",
-    "own_trading_from": "2021-07",
-    "operating_from": "2022-04-18"
-   }
-  },
-  {
    "detector": "A07",
    "detector_name": "unexpected change in margins",
    "cik": "14272",
@@ -14310,167 +14025,6 @@
    }
   },
   {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1067701",
-   "symbol": "URI",
-   "name": "UNITED RENTALS, INC.",
-   "sic": "7359",
-   "industry_sic2": "73",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +16.0% of assets against net income's -0.3%",
-   "magnitude": 0.1626,
-   "metrics": {
-    "rev_growth": [
-     0.0491,
-     0.0707
-    ],
-    "gross_margin": [
-     0.3816,
-     0.4008,
-     0.4056
-    ],
-    "net_margin": [
-     0.1549,
-     0.1678
-    ],
-    "fcf": [
-     5190000000.0,
-     416000000.0
-    ],
-    "accruals": [
-     -0.0903,
-     -0.07
-    ],
-    "leverage": [
-     0.6997,
-     0.6939
-    ],
-    "capex_to_revenue": [
-     null,
-     0.2691,
-     0.2696
-    ],
-    "assets_growth": 0.0605,
-    "diluted_shares_growth": -0.0295,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0373,
-    "market_value": 66855055058.88,
-    "ret12": 0.3349
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-26-000007 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-01-28",
-     "value": 5190000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-25-000008 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-01-29",
-     "value": 4546000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-24-000007 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-01-24",
-     "value": 4704000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-25-000008 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-01-29",
-     "value": 4130000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-24-000007 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-01-24",
-     "value": 3864000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-26-000007 (NetIncomeLoss)",
-     "available_at": "2026-01-28",
-     "value": 2494000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-25-000008 (NetIncomeLoss)",
-     "available_at": "2025-01-29",
-     "value": 2575000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-24-000007 (NetIncomeLoss)",
-     "available_at": "2024-01-24",
-     "value": 2424000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-26-000007 (Assets)",
-     "available_at": "2026-01-28",
-     "value": 29866000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-25-000008 (Assets)",
-     "available_at": "2025-01-29",
-     "value": 28163000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001067701-24-000007 (Assets)",
-     "available_at": "2024-01-24",
-     "value": 25589000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of URI to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.3349,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2011-07-19"
-   }
-  },
-  {
    "detector": "A01",
    "detector_name": "revenue acceleration with weak stock performance",
    "cik": "814547",
@@ -14895,175 +14449,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2011-08-09"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "37996",
-   "symbol": "F",
-   "name": "FORD MOTOR CO",
-   "sic": "3711",
-   "industry_sic2": "37",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +2.0% of assets against net income's -4.9%",
-   "magnitude": 0.0684,
-   "metrics": {
-    "rev_growth": [
-     0.0123,
-     0.05
-    ],
-    "gross_margin": [
-     0.0684,
-     0.1436,
-     0.1455
-    ],
-    "net_margin": [
-     -0.0436,
-     0.0318
-    ],
-    "fcf": [
-     12467000000.0,
-     6739000000.0
-    ],
-    "accruals": [
-     -0.1018,
-     -0.0335
-    ],
-    "leverage": [
-     0.8756,
-     0.8427
-    ],
-    "capex_to_revenue": [
-     0.0471,
-     0.0469,
-     0.0467
-    ],
-    "assets_growth": 0.0139,
-    "diluted_shares_growth": -0.0104,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.1629,
-    "market_value": 50114010000.0,
-    "ret12": -0.0292
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-26-000015 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-11",
-     "value": 21282000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-25-000013 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-06",
-     "value": 15423000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-24-000009 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-07",
-     "value": 14918000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-26-000015 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-11",
-     "value": 8815000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-25-000013 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-06",
-     "value": 8684000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-24-000009 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-07",
-     "value": 8236000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-26-000015 (ProfitLoss)",
-     "available_at": "2026-02-11",
-     "value": -8162000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-25-000013 (NetIncomeLoss)",
-     "available_at": "2025-02-06",
-     "value": 5879000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-24-000009 (NetIncomeLoss)",
-     "available_at": "2024-02-07",
-     "value": 4347000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-26-000015 (Assets)",
-     "available_at": "2026-02-11",
-     "value": 289160000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-25-000013 (Assets)",
-     "available_at": "2025-02-06",
-     "value": 285196000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000037996-24-000009 (Assets)",
-     "available_at": "2024-02-07",
-     "value": 273310000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of F to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.0292,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-08-05"
    }
   },
   {
@@ -16230,175 +15615,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2021-05-13"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "21665",
-   "symbol": "CL",
-   "name": "COLGATE PALMOLIVE CO",
-   "sic": "2844",
-   "industry_sic2": "28",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +0.5% of assets against net income's -4.6%",
-   "magnitude": 0.0517,
-   "metrics": {
-    "rev_growth": [
-     0.014,
-     0.0331
-    ],
-    "gross_margin": [
-     0.6011,
-     0.605,
-     0.5821
-    ],
-    "net_margin": [
-     0.1046,
-     0.1437
-    ],
-    "fcf": [
-     3634000000.0,
-     3546000000.0
-    ],
-    "accruals": [
-     -0.1265,
-     -0.0759
-    ],
-    "leverage": [
-     0.9776,
-     0.9661
-    ],
-    "capex_to_revenue": [
-     0.0277,
-     0.0279,
-     0.0362
-    ],
-    "assets_growth": 0.0177,
-    "diluted_shares_growth": -0.0147,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0272,
-    "market_value": 78458654633.1,
-    "ret12": 0.2572
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-26-000006 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-23",
-     "value": 4198000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-25-000008 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-13",
-     "value": 4107000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-24-000003 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-15",
-     "value": 3745000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-26-000006 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-23",
-     "value": 564000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-25-000008 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-13",
-     "value": 561000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-24-000003 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-15",
-     "value": 705000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-26-000006 (NetIncomeLoss)",
-     "available_at": "2026-02-23",
-     "value": 2132000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-25-000008 (NetIncomeLoss)",
-     "available_at": "2025-02-13",
-     "value": 2889000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-24-000003 (NetIncomeLoss)",
-     "available_at": "2024-02-15",
-     "value": 2300000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-26-000006 (Assets)",
-     "available_at": "2026-02-23",
-     "value": 16330000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-25-000008 (Assets)",
-     "available_at": "2025-02-13",
-     "value": 16046000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000021665-24-000003 (Assets)",
-     "available_at": "2024-02-15",
-     "value": 16393000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of CL to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.2572,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-07-30"
    }
   },
   {
@@ -17694,230 +16910,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2024-08-06"
-   }
-  },
-  {
-   "detector": "A06",
-   "detector_name": "significant dilution",
-   "cik": "1805284",
-   "symbol": "RKT",
-   "name": "Rocket Companies, Inc.",
-   "sic": "6162",
-   "industry_sic2": "61",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +838% in a year (split-adjusted)",
-   "magnitude": 8.376,
-   "metrics": {
-    "rev_growth": [
-     0.3125,
-     0.3426
-    ],
-    "gross_margin": [
-     null,
-     0.4535,
-     0.344
-    ],
-    "net_margin": [
-     -0.0102,
-     0.0058
-    ],
-    "fcf": [
-     -4018000000.0,
-     -2696748000.0
-    ],
-    "accruals": [
-     0.0636,
-     0.1085
-    ],
-    "leverage": [
-     0.6227,
-     0.631
-    ],
-    "capex_to_revenue": [
-     0.0136,
-     0.0132,
-     0.0159
-    ],
-    "assets_growth": 1.4759,
-    "diluted_shares_growth": 8.376,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.0016,
-    "market_value": 41562453489.0,
-    "ret12": -0.2688
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-013283 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-03-02",
-     "value": 1322362708.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001805284-25-000010 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2025-03-03",
-     "value": 141037083.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001805284-24-000009 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2024-02-27",
-     "value": 1980523690.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of RKT to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.2688,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 148% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    }
-   ],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2020-09-02"
-   }
-  },
-  {
-   "detector": "A04",
-   "detector_name": "unusual increase in capital expenditure",
-   "cik": "4904",
-   "symbol": "AEP",
-   "name": "AMERICAN ELECTRIC POWER CO INC",
-   "sic": "4911",
-   "industry_sic2": "49",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "capex rose to 15.8% of revenue from an average of 1.4% in the two years before",
-   "magnitude": 11.1168,
-   "metrics": {
-    "rev_growth": [
-     0.1093,
-     0.0389
-    ],
-    "gross_margin": [
-     null,
-     null,
-     null
-    ],
-    "net_margin": [
-     0.169,
-     0.1509
-    ],
-    "fcf": [
-     3491000000.0,
-     6405300000.0
-    ],
-    "accruals": [
-     -0.0284,
-     -0.0371
-    ],
-    "leverage": [
-     0.7182,
-     0.7378
-    ],
-    "capex_to_revenue": [
-     0.1578,
-     0.0202,
-     0.0082
-    ],
-    "assets_growth": 0.1104,
-    "diluted_shares_growth": 0.0115,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0535,
-    "market_value": 69112211384.1,
-    "ret12": 0.0578
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000004904-26-000013 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-12",
-     "value": 3453000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000004904-26-000013 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-12",
-     "value": 399000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000004904-26-000013 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-12",
-     "value": 155000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000004904-26-000013 (Revenues)",
-     "available_at": "2026-02-12",
-     "value": 21876000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000004904-25-000027 (Revenues)",
-     "available_at": "2025-02-13",
-     "value": 19721300000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000004904-24-000020 (Revenues)",
-     "available_at": "2024-02-26",
-     "value": 18982300000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of AEP to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.0578,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-08-04"
    }
   },
   {
@@ -19458,175 +18450,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2020-05-14"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "56873",
-   "symbol": "KR",
-   "name": "KROGER CO",
-   "sic": "5411",
-   "industry_sic2": "54",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +3.4% of assets against net income's -3.3%",
-   "magnitude": 0.0666,
-   "metrics": {
-    "rev_growth": [
-     0.0035,
-     -0.0194
-    ],
-    "gross_margin": [
-     null,
-     null,
-     null
-    ],
-    "net_margin": [
-     0.0069,
-     0.0181
-    ],
-    "fcf": [
-     3456000000.0,
-     1777000000.0
-    ],
-    "accruals": [
-     -0.126,
-     -0.0595
-    ],
-    "leverage": [
-     0.8812,
-     0.8426
-    ],
-    "capex_to_revenue": [
-     0.0261,
-     0.0273,
-     0.026
-    ],
-    "assets_growth": -0.0506,
-    "diluted_shares_growth": -0.0903,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0257,
-    "market_value": 39604878222.0,
-    "ret12": 0.0195
-   },
-   "fiscal_years": [
-    "2026-01-31",
-    "2025-02-01",
-    "2024-02-03"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2026-01-31",
-     "source": "SEC EDGAR 10-K 0001104659-26-037723 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-03-31",
-     "value": 7311000000.0,
-     "end": "2026-01-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-02-01",
-     "source": "SEC EDGAR 10-K 0001558370-25-004267 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-04-01",
-     "value": 5794000000.0,
-     "end": "2025-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-02-03",
-     "source": "SEC EDGAR 10-K 0001558370-24-004603 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-04-02",
-     "value": 6788000000.0,
-     "end": "2024-02-03"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2026-01-31",
-     "source": "SEC EDGAR 10-K 0001104659-26-037723 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-03-31",
-     "value": 3855000000.0,
-     "end": "2026-01-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-02-01",
-     "source": "SEC EDGAR 10-K 0001558370-25-004267 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-04-01",
-     "value": 4017000000.0,
-     "end": "2025-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-02-03",
-     "source": "SEC EDGAR 10-K 0001558370-24-004603 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-04-02",
-     "value": 3904000000.0,
-     "end": "2024-02-03"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2026-01-31",
-     "source": "SEC EDGAR 10-K 0001104659-26-037723 (NetIncomeLoss)",
-     "available_at": "2026-03-31",
-     "value": 1016000000.0,
-     "end": "2026-01-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-02-01",
-     "source": "SEC EDGAR 10-K 0001558370-25-004267 (NetIncomeLoss)",
-     "available_at": "2025-04-01",
-     "value": 2665000000.0,
-     "end": "2025-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-02-03",
-     "source": "SEC EDGAR 10-K 0001558370-24-004603 (NetIncomeLoss)",
-     "available_at": "2024-04-02",
-     "value": 2164000000.0,
-     "end": "2024-02-03"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2026-01-31",
-     "source": "SEC EDGAR 10-K 0001104659-26-037723 (Assets)",
-     "available_at": "2026-03-31",
-     "value": 49953000000.0,
-     "end": "2026-01-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-02-01",
-     "source": "SEC EDGAR 10-K 0001558370-25-004267 (Assets)",
-     "available_at": "2025-04-01",
-     "value": 52616000000.0,
-     "end": "2025-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-02-03",
-     "source": "SEC EDGAR 10-K 0001558370-24-004603 (Assets)",
-     "available_at": "2024-04-02",
-     "value": 50505000000.0,
-     "end": "2024-02-03"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of KR to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.0195,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-09-23"
    }
   },
   {
@@ -23754,119 +22577,6 @@
    }
   },
   {
-   "detector": "A18",
-   "detector_name": "business model transition",
-   "cik": "49826",
-   "symbol": "ITW",
-   "name": "ILLINOIS TOOL WORKS INC",
-   "sic": "3560",
-   "industry_sic2": "35",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "gross margin moved from 42.2% to 52.9% over two years while revenue grew +1% in the latest year",
-   "magnitude": 1.0743,
-   "metrics": {
-    "rev_growth": [
-     0.0092,
-     -0.013
-    ],
-    "gross_margin": [
-     0.529,
-     0.5217,
-     0.4216
-    ],
-    "net_margin": [
-     0.1911,
-     0.2194
-    ],
-    "fcf": [
-     2707000000.0,
-     2844000000.0
-    ],
-    "accruals": [
-     -0.0037,
-     0.0137
-    ],
-    "leverage": [
-     0.8002,
-     0.7799
-    ],
-    "capex_to_revenue": [
-     0.0261,
-     0.0275,
-     0.0282
-    ],
-    "assets_growth": 0.0717,
-    "diluted_shares_growth": -0.0185,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0379,
-    "market_value": 80982790000.0,
-    "ret12": 0.1723
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000049826-26-000008 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2026-02-13",
-     "value": 16044000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000049826-25-000007 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2025-02-14",
-     "value": 15898000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000049826-24-000008 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2024-02-09",
-     "value": 16107000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000049826-26-000008 (CostOfRevenue)",
-     "available_at": "2026-02-13",
-     "value": 7556000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000049826-25-000007 (CostOfRevenue)",
-     "available_at": "2025-02-14",
-     "value": 7604000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000049826-24-000008 (CostOfGoodsAndServicesSold)",
-     "available_at": "2024-02-09",
-     "value": 9316000000.0,
-     "end": "2023-12-31"
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-08-07"
-   }
-  },
-  {
    "detector": "A01",
    "detector_name": "revenue acceleration with weak stock performance",
    "cik": "1408710",
@@ -24228,175 +22938,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2011-11-09"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1783180",
-   "symbol": "CARR",
-   "name": "CARRIER GLOBAL Corp",
-   "sic": "3585",
-   "industry_sic2": "35",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +5.6% of assets against net income's -11.1%",
-   "magnitude": 0.1666,
-   "metrics": {
-    "rev_growth": [
-     -0.0329,
-     0.0176
-    ],
-    "gross_margin": [
-     null,
-     0.266,
-     0.376
-    ],
-    "net_margin": [
-     0.0682,
-     0.2492
-    ],
-    "fcf": [
-     2121000000.0,
-     44000000.0
-    ],
-    "accruals": [
-     -0.0277,
-     0.1348
-    ],
-    "leverage": [
-     0.6201,
-     0.6151
-    ],
-    "capex_to_revenue": [
-     0.018,
-     0.0231,
-     0.0212
-    ],
-    "assets_growth": -0.0057,
-    "diluted_shares_growth": -0.0541,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0333,
-    "market_value": 44589731227.0,
-    "ret12": 0.0087
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-26-000008 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-05",
-     "value": 2513000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-25-000008 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-11",
-     "value": 563000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-24-000009 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-06",
-     "value": 2607000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-26-000008 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-05",
-     "value": 392000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-25-000008 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-11",
-     "value": 519000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-24-000009 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-06",
-     "value": 469000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-26-000008 (NetIncomeLoss)",
-     "available_at": "2026-02-05",
-     "value": 1484000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-25-000008 (NetIncomeLoss)",
-     "available_at": "2025-02-11",
-     "value": 5604000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-24-000009 (ProfitLoss)",
-     "available_at": "2024-02-06",
-     "value": 1440000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-26-000008 (Assets)",
-     "available_at": "2026-02-05",
-     "value": 37190000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-25-000008 (Assets)",
-     "available_at": "2025-02-11",
-     "value": 37403000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001783180-24-000009 (Assets)",
-     "available_at": "2024-02-06",
-     "value": 32822000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of CARR to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.0087,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2020-05-11"
    }
   },
   {
@@ -25316,127 +23857,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2009-11-04"
-   }
-  },
-  {
-   "detector": "A04",
-   "detector_name": "unusual increase in capital expenditure",
-   "cik": "65984",
-   "symbol": "ETR",
-   "name": "ENTERGY CORP /DE/",
-   "sic": "4911",
-   "industry_sic2": "49",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "capex rose to 59.4% of revenue from an average of 20.5% in the two years before",
-   "magnitude": 2.8943,
-   "metrics": {
-    "rev_growth": [
-     0.0898,
-     -0.022
-    ],
-    "gross_margin": [
-     null,
-     null,
-     null
-    ],
-    "net_margin": [
-     0.137,
-     0.0893
-    ],
-    "fcf": [
-     -2534271000.0,
-     -349829000.0
-    ],
-    "accruals": [
-     -0.047,
-     -0.0529
-    ],
-    "leverage": [
-     0.7633,
-     0.7656
-    ],
-    "capex_to_revenue": [
-     0.5936,
-     0.4073,
-     0.0029
-    ],
-    "assets_growth": 0.1096,
-    "diluted_shares_growth": 0.043,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0359,
-    "market_value": 49400080353.0,
-    "ret12": 0.1334
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000065984-26-000174 (PaymentsToAcquirePropertyPlantAndEquipment)",
-     "available_at": "2026-02-19",
-     "value": 7684922000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000065984-25-000012 (PaymentsToAcquirePropertyPlantAndEquipment)",
-     "available_at": "2025-02-18",
-     "value": 4838339000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000065984-24-000012 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-23",
-     "value": 35094000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000065984-26-000174 (Revenues)",
-     "available_at": "2026-02-19",
-     "value": 12946686000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000065984-25-000012 (Revenues)",
-     "available_at": "2025-02-18",
-     "value": 11879653000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000065984-24-000012 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2024-02-23",
-     "value": 12147412000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of ETR to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.1334,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-09-04"
    }
   },
   {
@@ -30946,133 +29366,6 @@
    }
   },
   {
-   "detector": "A04",
-   "detector_name": "unusual increase in capital expenditure",
-   "cik": "1773751",
-   "symbol": "HIMS",
-   "name": "Hims & Hers Health, Inc.",
-   "sic": "8011",
-   "industry_sic2": "80",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "capex rose to 10.3% of revenue from an average of 3.3% in the two years before",
-   "magnitude": 3.1244,
-   "metrics": {
-    "rev_growth": [
-     0.59,
-     0.6932
-    ],
-    "gross_margin": [
-     0.7384,
-     0.7945,
-     0.8199
-    ],
-    "net_margin": [
-     0.0547,
-     0.0854
-    ],
-    "fcf": [
-     57406000.0,
-     198284000.0
-    ],
-    "accruals": [
-     -0.0797,
-     -0.1767
-    ],
-    "leverage": [
-     0.749,
-     0.3262
-    ],
-    "capex_to_revenue": [
-     0.1033,
-     0.0358,
-     0.0304
-    ],
-    "assets_growth": 2.0454,
-    "diluted_shares_growth": 0.0905,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.036,
-    "market_value": 3567084837.78,
-    "ret12": -0.6122
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001773751-26-000022 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-23",
-     "value": 242600000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001773751-25-000062 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-24",
-     "value": 52800000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001773751-25-000062 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-24",
-     "value": 26500000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001773751-26-000022 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2026-02-23",
-     "value": 2347637000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001773751-25-000062 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2025-02-24",
-     "value": 1476514000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001773751-24-000025 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2024-02-26",
-     "value": 872000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of HIMS to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.6122,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 205% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    }
-   ],
-   "identity": {
-    "kind": "combined",
-    "period_from": "2021-01-26T22:05:00Z",
-    "own_trading_from": "2021-02",
-    "operating_from": "2021-05-17"
-   }
-  },
-  {
    "detector": "A07",
    "detector_name": "unexpected change in margins",
    "cik": "1773751",
@@ -33230,175 +31523,6 @@
   {
    "detector": "A02",
    "detector_name": "free cash flow improving faster than earnings",
-   "cik": "746515",
-   "symbol": "EXPD",
-   "name": "EXPEDITORS INTERNATIONAL OF WASHINGTON INC",
-   "sic": "4731",
-   "industry_sic2": "47",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +5.5% of assets against net income's +0.0%",
-   "magnitude": 0.0552,
-   "metrics": {
-    "rev_growth": [
-     0.0442,
-     0.1398
-    ],
-    "gross_margin": [
-     null,
-     null,
-     null
-    ],
-    "net_margin": [
-     0.0732,
-     0.0764
-    ],
-    "fcf": [
-     953400000.0,
-     682895000.0
-    ],
-    "accruals": [
-     -0.0401,
-     0.0182
-    ],
-    "leverage": [
-     0.5181,
-     0.5319
-    ],
-    "capex_to_revenue": [
-     0.0048,
-     0.0038,
-     0.0042
-    ],
-    "assets_growth": 0.0293,
-    "diluted_shares_growth": -0.0386,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0315,
-    "market_value": 25712389731.35,
-    "ret12": 0.3698
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001193125-26-071569 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-25",
-     "value": 1006501000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-25-024750 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-21",
-     "value": 723361000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-24-019394 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-23",
-     "value": 1053191000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001193125-26-071569 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-25",
-     "value": 53101000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-25-024750 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-21",
-     "value": 40466000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-24-019394 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-23",
-     "value": 39314000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001193125-26-071569 (NetIncomeLoss)",
-     "available_at": "2026-02-25",
-     "value": 810332000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-25-024750 (NetIncomeLoss)",
-     "available_at": "2025-02-21",
-     "value": 810073000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-24-019394 (NetIncomeLoss)",
-     "available_at": "2024-02-23",
-     "value": 752883000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001193125-26-071569 (Assets)",
-     "available_at": "2026-02-25",
-     "value": 4893638000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-25-024750 (Assets)",
-     "available_at": "2025-02-21",
-     "value": 4754458000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-24-019394 (Assets)",
-     "available_at": "2024-02-23",
-     "value": 4523809000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of EXPD to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.3698,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-08-07"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
    "cik": "1286681",
    "symbol": "DPZ",
    "name": "DOMINOS PIZZA INC",
@@ -33829,419 +31953,6 @@
     "operating_from": "2011-08-04"
    },
    "ret_percentile": 0.071
-  },
-  {
-   "detector": "A06",
-   "detector_name": "significant dilution",
-   "cik": "1236275",
-   "symbol": "QXO",
-   "name": "QXO, Inc.",
-   "sic": "5030",
-   "industry_sic2": "50",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +200% in a year (split-adjusted)",
-   "magnitude": 2.0049,
-   "metrics": {
-    "rev_growth": [
-     119.3066,
-     0.0432
-    ],
-    "gross_margin": [
-     0.2299,
-     0.4062,
-     0.3965
-    ],
-    "net_margin": [
-     -0.0408,
-     0.4918
-    ],
-    "fcf": [
-     183200000.0,
-     84781000.0
-    ],
-    "accruals": [
-     -0.034,
-     -0.0112
-    ],
-    "leverage": [
-     0.389,
-     0.0089
-    ],
-    "capex_to_revenue": [
-     0.0114,
-     0.0018,
-     0.0022
-    ],
-    "assets_growth": 2.1162,
-    "diluted_shares_growth": 2.0049,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.0224,
-    "market_value": 12489903422.53,
-    "ret12": -0.3588
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-02-27",
-     "value": 613000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-25-009626 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2025-03-04",
-     "value": 203998000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2024-03-14",
-     "value": 5259595.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of QXO to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.3588,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 212% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    }
-   ],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2011-08-04"
-   }
-  },
-  {
-   "detector": "A07",
-   "detector_name": "unexpected change in margins",
-   "cik": "1236275",
-   "symbol": "QXO",
-   "name": "QXO, Inc.",
-   "sic": "5030",
-   "industry_sic2": "50",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "gross margin 40.6% -> 23.0%; net margin 49.2% -> -4.1%",
-   "magnitude": 5.3261,
-   "metrics": {
-    "rev_growth": [
-     119.3066,
-     0.0432
-    ],
-    "gross_margin": [
-     0.2299,
-     0.4062,
-     0.3965
-    ],
-    "net_margin": [
-     -0.0408,
-     0.4918
-    ],
-    "fcf": [
-     183200000.0,
-     84781000.0
-    ],
-    "accruals": [
-     -0.034,
-     -0.0112
-    ],
-    "leverage": [
-     0.389,
-     0.0089
-    ],
-    "capex_to_revenue": [
-     0.0114,
-     0.0018,
-     0.0022
-    ],
-    "assets_growth": 2.1162,
-    "diluted_shares_growth": 2.0049,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.0224,
-    "market_value": 12489903422.53,
-    "ret12": -0.3588
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2026-02-27",
-     "value": 6842200000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-25-009626 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2025-03-04",
-     "value": 56873000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (Revenues)",
-     "available_at": "2024-03-14",
-     "value": 54516941.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (GrossProfit)",
-     "available_at": "2026-02-27",
-     "value": 1572700000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (GrossProfit)",
-     "available_at": "2026-02-27",
-     "value": 23100000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (GrossProfit)",
-     "available_at": "2024-03-14",
-     "value": 21613809.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (CostOfGoodsAndServicesSold)",
-     "available_at": "2026-02-27",
-     "value": 5269500000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-25-009626 (CostOfRevenue)",
-     "available_at": "2025-03-04",
-     "value": 33941000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (CostOfRevenue)",
-     "available_at": "2024-03-14",
-     "value": 32903132.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (NetIncomeLoss)",
-     "available_at": "2026-02-27",
-     "value": -279400000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-25-009626 (NetIncomeLoss)",
-     "available_at": "2025-03-04",
-     "value": 27969000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (NetIncomeLoss)",
-     "available_at": "2024-03-14",
-     "value": -1070095.0,
-     "end": "2023-12-31"
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 212% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    }
-   ],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2011-08-04"
-   }
-  },
-  {
-   "detector": "A18",
-   "detector_name": "business model transition",
-   "cik": "1236275",
-   "symbol": "QXO",
-   "name": "QXO, Inc.",
-   "sic": "5030",
-   "industry_sic2": "50",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "gross margin moved from 39.6% to 23.0% over two years while revenue grew +11931% in the latest year",
-   "magnitude": 1.6661,
-   "metrics": {
-    "rev_growth": [
-     119.3066,
-     0.0432
-    ],
-    "gross_margin": [
-     0.2299,
-     0.4062,
-     0.3965
-    ],
-    "net_margin": [
-     -0.0408,
-     0.4918
-    ],
-    "fcf": [
-     183200000.0,
-     84781000.0
-    ],
-    "accruals": [
-     -0.034,
-     -0.0112
-    ],
-    "leverage": [
-     0.389,
-     0.0089
-    ],
-    "capex_to_revenue": [
-     0.0114,
-     0.0018,
-     0.0022
-    ],
-    "assets_growth": 2.1162,
-    "diluted_shares_growth": 2.0049,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.0224,
-    "market_value": 12489903422.53,
-    "ret12": -0.3588
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2026-02-27",
-     "value": 6842200000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-25-009626 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2025-03-04",
-     "value": 56873000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (Revenues)",
-     "available_at": "2024-03-14",
-     "value": 54516941.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (GrossProfit)",
-     "available_at": "2026-02-27",
-     "value": 1572700000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (GrossProfit)",
-     "available_at": "2026-02-27",
-     "value": 23100000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (GrossProfit)",
-     "available_at": "2024-03-14",
-     "value": 21613809.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-26-012601 (CostOfGoodsAndServicesSold)",
-     "available_at": "2026-02-27",
-     "value": 5269500000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001628280-25-009626 (CostOfRevenue)",
-     "available_at": "2025-03-04",
-     "value": 33941000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001185185-24-000237 (CostOfRevenue)",
-     "available_at": "2024-03-14",
-     "value": 32903132.0,
-     "end": "2023-12-31"
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "acquisition or merger",
-     "evidence": "total assets grew 212% in the year",
-     "test": "read the 10-K's business-combination note; compare organic growth"
-    }
-   ],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2011-08-04"
-   }
   },
   {
    "detector": "A02",
@@ -43179,103 +40890,6 @@
   {
    "detector": "A06",
    "detector_name": "significant dilution",
-   "cik": "11544",
-   "symbol": "WRB",
-   "name": "BERKLEY W R CORP",
-   "sic": "6331",
-   "industry_sic2": "63",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +99066% in a year (split-adjusted)",
-   "magnitude": 990.6597,
-   "metrics": {
-    "rev_growth": [
-     0.0784,
-     0.1232
-    ],
-    "gross_margin": [
-     null,
-     null,
-     null
-    ],
-    "net_margin": [
-     0.121,
-     0.1288
-    ],
-    "fcf": [
-     3582616000.0,
-     3678368000.0
-    ],
-    "accruals": [
-     -0.0409,
-     -0.0474
-    ],
-    "leverage": [
-     0.7796,
-     0.7928
-    ],
-    "capex_to_revenue": [
-     null,
-     null,
-     null
-    ],
-    "assets_growth": 0.0864,
-    "diluted_shares_growth": 990.6597,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0616,
-    "market_value": 28885351584.0,
-    "ret12": 0.0287
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000011544-26-000005 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-02-27",
-     "value": 399861000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000011544-25-000005 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2025-02-24",
-     "value": 403224.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000011544-24-000005 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2024-02-23",
-     "value": 273298.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of WRB to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.0287,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2010-08-06"
-   }
-  },
-  {
-   "detector": "A06",
-   "detector_name": "significant dilution",
    "cik": "1866581",
    "symbol": "BROS",
    "name": "Dutch Bros Inc.",
@@ -46919,175 +44533,6 @@
   {
    "detector": "A02",
    "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1766502",
-   "symbol": "CHWY",
-   "name": "Chewy, Inc.",
-   "sic": "5961",
-   "industry_sic2": "59",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +3.3% of assets against net income's -5.0%",
-   "magnitude": 0.0831,
-   "metrics": {
-    "rev_growth": [
-     0.0624,
-     0.064
-    ],
-    "gross_margin": [
-     0.2979,
-     0.2924,
-     0.2836
-    ],
-    "net_margin": [
-     0.0177,
-     0.0331
-    ],
-    "fcf": [
-     562400000.0,
-     452494000.0
-    ],
-    "accruals": [
-     -0.1393,
-     -0.0675
-    ],
-    "leverage": [
-     0.8521,
-     0.9133
-    ],
-    "capex_to_revenue": [
-     0.0103,
-     0.0121,
-     0.0129
-    ],
-    "assets_growth": 0.1167,
-    "diluted_shares_growth": -0.012,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.027,
-    "market_value": 8267124000.0,
-    "ret12": -0.4265
-   },
-   "fiscal_years": [
-    "2026-02-01",
-    "2025-02-02",
-    "2024-01-28"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2026-02-01",
-     "source": "SEC EDGAR 10-K 0001766502-26-000034 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-03-25",
-     "value": 691600000.0,
-     "end": "2026-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-02-02",
-     "source": "SEC EDGAR 10-K 0001766502-25-000014 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-03-26",
-     "value": 596325000.0,
-     "end": "2025-02-02"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-01-28",
-     "source": "SEC EDGAR 10-K 0001766502-24-000014 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-03-20",
-     "value": 486211000.0,
-     "end": "2024-01-28"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2026-02-01",
-     "source": "SEC EDGAR 10-K 0001766502-26-000034 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-03-25",
-     "value": 129200000.0,
-     "end": "2026-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-02-02",
-     "source": "SEC EDGAR 10-K 0001766502-25-000014 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-03-26",
-     "value": 143831000.0,
-     "end": "2025-02-02"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-01-28",
-     "source": "SEC EDGAR 10-K 0001766502-24-000014 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-03-20",
-     "value": 143282000.0,
-     "end": "2024-01-28"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2026-02-01",
-     "source": "SEC EDGAR 10-K 0001766502-26-000034 (NetIncomeLoss)",
-     "available_at": "2026-03-25",
-     "value": 222800000.0,
-     "end": "2026-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-02-02",
-     "source": "SEC EDGAR 10-K 0001766502-25-000014 (NetIncomeLoss)",
-     "available_at": "2025-03-26",
-     "value": 392738000.0,
-     "end": "2025-02-02"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-01-28",
-     "source": "SEC EDGAR 10-K 0001766502-24-000014 (NetIncomeLoss)",
-     "available_at": "2024-03-20",
-     "value": 39580000.0,
-     "end": "2024-01-28"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2026-02-01",
-     "source": "SEC EDGAR 10-K 0001766502-26-000034 (Assets)",
-     "available_at": "2026-03-25",
-     "value": 3366400000.0,
-     "end": "2026-02-01"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-02-02",
-     "source": "SEC EDGAR 10-K 0001766502-25-000014 (Assets)",
-     "available_at": "2025-03-26",
-     "value": 3014527000.0,
-     "end": "2025-02-02"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-01-28",
-     "source": "SEC EDGAR 10-K 0001766502-24-000014 (Assets)",
-     "available_at": "2024-03-20",
-     "value": 3186851000.0,
-     "end": "2024-01-28"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of CHWY to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.4265,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2019-07-19"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
    "cik": "790051",
    "symbol": "CSL",
    "name": "CARLISLE COMPANIES INC",
@@ -49863,175 +47308,6 @@
    }
   },
   {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "24545",
-   "symbol": "TAP",
-   "name": "MOLSON COORS BEVERAGE CO",
-   "sic": "2082",
-   "industry_sic2": "20",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by -0.7% of assets against net income's -14.3%",
-   "magnitude": 0.1361,
-   "metrics": {
-    "rev_growth": [
-     -0.0505,
-     -0.0108
-    ],
-    "gross_margin": [
-     0.3278,
-     0.3301,
-     0.3147
-    ],
-    "net_margin": [
-     -0.1641,
-     0.0817
-    ],
-    "fcf": [
-     1067800000.0,
-     1236200000.0
-    ],
-    "accruals": [
-     -0.1726,
-     -0.0302
-    ],
-    "leverage": [
-     0.5363,
-     0.4839
-    ],
-    "capex_to_revenue": [
-     0.055,
-     0.0491,
-     0.0484
-    ],
-    "assets_growth": -0.1276,
-    "diluted_shares_growth": -0.0515,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.2903,
-    "market_value": 7371480000.0,
-    "ret12": -0.119
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-26-000006 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-18",
-     "value": 1784400000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-25-000007 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-18",
-     "value": 1910300000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-24-000005 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-20",
-     "value": 2079000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-26-000006 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-18",
-     "value": 716600000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-25-000007 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-18",
-     "value": 674100000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-24-000005 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-20",
-     "value": 671500000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-26-000006 (NetIncomeLoss)",
-     "available_at": "2026-02-18",
-     "value": -2139600000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-25-000007 (NetIncomeLoss)",
-     "available_at": "2025-02-18",
-     "value": 1122400000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-24-000005 (NetIncomeLoss)",
-     "available_at": "2024-02-20",
-     "value": 948900000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-26-000006 (Assets)",
-     "available_at": "2026-02-18",
-     "value": 22738400000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-25-000007 (Assets)",
-     "available_at": "2025-02-18",
-     "value": 26064300000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000024545-24-000005 (Assets)",
-     "available_at": "2024-02-20",
-     "value": 26375100000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of TAP to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.119,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2009-08-04"
-   }
-  },
-  {
    "detector": "A07",
    "detector_name": "unexpected change in margins",
    "cik": "24545",
@@ -51424,175 +48700,6 @@
    }
   },
   {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1521332",
-   "symbol": "APTV",
-   "name": "Aptiv PLC",
-   "sic": "3714",
-   "industry_sic2": "37",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by -0.4% of assets against net income's -6.9%",
-   "magnitude": 0.0656,
-   "metrics": {
-    "rev_growth": [
-     0.0347,
-     -0.0169
-    ],
-    "gross_margin": [
-     0.1911,
-     0.1883,
-     0.1715
-    ],
-    "net_margin": [
-     0.0081,
-     0.0907
-    ],
-    "fcf": [
-     1529000000.0,
-     1616000000.0
-    ],
-    "accruals": [
-     -0.0863,
-     -0.0281
-    ],
-    "leverage": [
-     0.5943,
-     0.6127
-    ],
-    "capex_to_revenue": [
-     0.0322,
-     0.0421,
-     0.0452
-    ],
-    "assets_growth": -0.0019,
-    "diluted_shares_growth": -0.1399,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0216,
-    "market_value": 7633638090.54,
-    "ret12": -0.4259
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-26-000009 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-06",
-     "value": 2185000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-25-000010 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-07",
-     "value": 2446000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-24-000011 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-06",
-     "value": 1896000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-26-000009 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-06",
-     "value": 656000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-25-000010 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-07",
-     "value": 830000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-24-000011 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-06",
-     "value": 906000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-26-000009 (NetIncomeLoss)",
-     "available_at": "2026-02-06",
-     "value": 165000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-25-000010 (NetIncomeLoss)",
-     "available_at": "2025-02-07",
-     "value": 1787000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-24-000011 (NetIncomeLoss)",
-     "available_at": "2024-02-06",
-     "value": 2938000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-26-000009 (Assets)",
-     "available_at": "2026-02-06",
-     "value": 23413000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-25-000010 (Assets)",
-     "available_at": "2025-02-07",
-     "value": 23458000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001521332-24-000011 (Assets)",
-     "available_at": "2024-02-06",
-     "value": 24427000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of APTV to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": -0.4259,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2012-04-26"
-   }
-  },
-  {
    "detector": "A05",
    "detector_name": "balance-sheet deleveraging without valuation improvement",
    "cik": "1563190",
@@ -51808,103 +48915,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2021-05-13"
-   }
-  },
-  {
-   "detector": "A06",
-   "detector_name": "significant dilution",
-   "cik": "1109354",
-   "symbol": "BRKR",
-   "name": "BRUKER CORP",
-   "sic": "3826",
-   "industry_sic2": "38",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +101538362% in a year (split-adjusted)",
-   "magnitude": 1015383.6154,
-   "metrics": {
-    "rev_growth": [
-     0.0208,
-     0.1356
-    ],
-    "gross_margin": [
-     0.4591,
-     0.49,
-     0.5105
-    ],
-    "net_margin": [
-     -0.0025,
-     0.0336
-    ],
-    "fcf": [
-     43300000.0,
-     136000000.0
-    ],
-    "accruals": [
-     -0.0229,
-     -0.0238
-    ],
-    "leverage": [
-     0.5978,
-     0.6874
-    ],
-    "capex_to_revenue": [
-     0.0264,
-     0.0343,
-     0.0361
-    ],
-    "assets_growth": 0.0749,
-    "diluted_shares_growth": 1015383.6154,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.0009,
-    "market_value": 9242726059.4,
-    "ret12": 0.2453
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001193125-26-082523 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-02-27",
-     "value": 151800000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-25-030897 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2025-03-03",
-     "value": 149.5,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000950170-24-023038 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2024-02-29",
-     "value": 147.2,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of BRKR to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.2453,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2011-05-09"
    }
   },
   {
@@ -52840,175 +49850,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2019-08-06"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1370946",
-   "symbol": "OC",
-   "name": "Owens Corning",
-   "sic": "3290",
-   "industry_sic2": "32",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by -2.2% of assets against net income's -9.0%",
-   "magnitude": 0.0683,
-   "metrics": {
-    "rev_growth": [
-     -0.0795,
-     0.1341
-    ],
-    "gross_margin": [
-     0.2809,
-     0.2965,
-     0.2773
-    ],
-    "net_margin": [
-     -0.0517,
-     0.059
-    ],
-    "fcf": [
-     962000000.0,
-     1245000000.0
-    ],
-    "accruals": [
-     -0.1778,
-     -0.0885
-    ],
-    "leverage": [
-     0.7001,
-     0.6362
-    ],
-    "capex_to_revenue": [
-     0.0816,
-     0.059,
-     0.0544
-    ],
-    "assets_growth": -0.0778,
-    "diluted_shares_growth": -0.0433,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.056,
-    "market_value": 9319365848.62,
-    "ret12": 0.0959
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-26-000067 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-25",
-     "value": 1786000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-25-000077 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-24",
-     "value": 1892000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-24-000046 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-14",
-     "value": 1719000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-26-000067 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-25",
-     "value": 824000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-25-000077 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-24",
-     "value": 647000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-24-000046 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-14",
-     "value": 526000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-26-000067 (NetIncomeLoss)",
-     "available_at": "2026-02-25",
-     "value": -522000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-25-000077 (NetIncomeLoss)",
-     "available_at": "2025-02-24",
-     "value": 647000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-24-000046 (NetIncomeLoss)",
-     "available_at": "2024-02-14",
-     "value": 1196000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-26-000067 (Assets)",
-     "available_at": "2026-02-25",
-     "value": 12980000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-25-000077 (Assets)",
-     "available_at": "2025-02-24",
-     "value": 14075000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001370946-24-000046 (Assets)",
-     "available_at": "2024-02-14",
-     "value": 11237000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of OC to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.0959,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2010-08-04"
    }
   },
   {
@@ -59148,103 +55989,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2009-05-11"
-   }
-  },
-  {
-   "detector": "A06",
-   "detector_name": "significant dilution",
-   "cik": "2030781",
-   "symbol": "SAIL",
-   "name": "SailPoint, Inc.",
-   "sic": "7372",
-   "industry_sic2": "73",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +550% in a year (split-adjusted)",
-   "magnitude": 5.5001,
-   "metrics": {
-    "rev_growth": [
-     0.2435,
-     0.2316
-    ],
-    "gross_margin": [
-     0.6447,
-     0.6452,
-     0.6046
-    ],
-    "net_margin": [
-     -0.2521,
-     -0.3666
-    ],
-    "fcf": [
-     64600000.0,
-     -111753000.0
-    ],
-    "accruals": [
-     -0.0448,
-     -0.0283
-    ],
-    "leverage": [
-     0.0989,
-     0.2434
-    ],
-    "capex_to_revenue": [
-     0.0056,
-     0.0062,
-     0.0037
-    ],
-    "assets_growth": 0.025,
-    "diluted_shares_growth": 5.5001,
-    "split_factor_change": 1.0,
-    "earnings_yield": -0.0198,
-    "market_value": 13650497145.03,
-    "ret12": 0.298
-   },
-   "fiscal_years": [
-    "2026-01-31",
-    "2025-01-31",
-    "2024-01-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2026-01-31",
-     "source": "SEC EDGAR 10-K 0002030781-26-000003 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-03-19",
-     "value": 544159000.0,
-     "end": "2026-01-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-01-31",
-     "source": "SEC EDGAR 10-K 0002030781-26-000003 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-03-19",
-     "value": 83716000.0,
-     "end": "2025-01-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-01-31",
-     "source": "SEC EDGAR 10-K 0002030781-26-000003 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2026-03-19",
-     "value": 80746000.0,
-     "end": "2024-01-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of SAIL to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.298,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2025-06-12"
    }
   },
   {
@@ -67062,175 +63806,6 @@
    }
   },
   {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
-   "cik": "1520006",
-   "symbol": "MTDR",
-   "name": "Matador Resources Co",
-   "sic": "1311",
-   "industry_sic2": "13",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +16.5% of assets against net income's -1.1%",
-   "magnitude": 0.1755,
-   "metrics": {
-    "rev_growth": [
-     0.0546,
-     0.2488
-    ],
-    "gross_margin": [
-     0.9437,
-     0.9511,
-     0.9541
-    ],
-    "net_margin": [
-     0.2054,
-     0.2526
-    ],
-    "fcf": [
-     269586000.0,
-     -1659664000.0
-    ],
-    "accruals": [
-     -0.1422,
-     -0.1255
-    ],
-    "leverage": [
-     0.4879,
-     0.497
-    ],
-    "capex_to_revenue": [
-     0.5831,
-     1.1146,
-     1.1502
-    ],
-    "assets_growth": 0.0793,
-    "diluted_shares_growth": 0.0041,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.1248,
-    "market_value": 6085915525.32,
-    "ret12": 0.1963
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-26-000002 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-26",
-     "value": 2425015000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-25-000066 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-25",
-     "value": 2246885000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-24-000078 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-27",
-     "value": 1867828000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-26-000002 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-26",
-     "value": 2155429000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-25-000066 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-25",
-     "value": 3906549000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-24-000078 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-27",
-     "value": 3228259000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-26-000002 (NetIncomeLoss)",
-     "available_at": "2026-02-26",
-     "value": 759221000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-25-000066 (NetIncomeLoss)",
-     "available_at": "2025-02-25",
-     "value": 885322000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-24-000078 (NetIncomeLoss)",
-     "available_at": "2024-02-27",
-     "value": 846074000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-26-000002 (Assets)",
-     "available_at": "2026-02-26",
-     "value": 11710569000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-25-000066 (Assets)",
-     "available_at": "2025-02-25",
-     "value": 10850109000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001520006-24-000078 (Assets)",
-     "available_at": "2024-02-27",
-     "value": 7726996000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of MTDR to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.1963,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2012-05-15"
-   }
-  },
-  {
    "detector": "A03",
    "detector_name": "deteriorating earnings quality",
    "cik": "1819133",
@@ -68800,175 +65375,6 @@
   {
    "detector": "A02",
    "detector_name": "free cash flow improving faster than earnings",
-   "cik": "85961",
-   "symbol": "R",
-   "name": "RYDER SYSTEM INC",
-   "sic": "7510",
-   "industry_sic2": "75",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "free cash flow rose by +5.4% of assets against net income's +0.1%",
-   "magnitude": 0.0529,
-   "metrics": {
-    "rev_growth": [
-     0.0023,
-     0.0724
-    ],
-    "gross_margin": [
-     null,
-     null,
-     null
-    ],
-    "net_margin": [
-     0.0394,
-     0.0387
-    ],
-    "fcf": [
-     459000000.0,
-     -418000000.0
-    ],
-    "accruals": [
-     -0.1278,
-     -0.1065
-    ],
-    "leverage": [
-     0.8138,
-     0.813
-    ],
-    "capex_to_revenue": [
-     0.1686,
-     0.2123,
-     0.2745
-    ],
-    "assets_growth": -0.0171,
-    "diluted_shares_growth": -0.055,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0455,
-    "market_value": 10967242456.4,
-    "ret12": 0.6833
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-26-000007 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2026-02-11",
-     "value": 2594000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-25-000032 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2025-02-12",
-     "value": 2265000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "ocf for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-24-000030 (NetCashProvidedByUsedInOperatingActivities)",
-     "available_at": "2024-02-20",
-     "value": 2353000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-26-000007 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2026-02-11",
-     "value": 2135000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-25-000032 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2025-02-12",
-     "value": 2683000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "capex for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-24-000030 (PaymentsToAcquireProductiveAssets)",
-     "available_at": "2024-02-20",
-     "value": 3234000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-26-000007 (NetIncomeLoss)",
-     "available_at": "2026-02-11",
-     "value": 499000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-25-000032 (NetIncomeLoss)",
-     "available_at": "2025-02-12",
-     "value": 489000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-24-000030 (NetIncomeLoss)",
-     "available_at": "2024-02-20",
-     "value": 406000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-26-000007 (Assets)",
-     "available_at": "2026-02-11",
-     "value": 16387000000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-25-000032 (Assets)",
-     "available_at": "2025-02-12",
-     "value": 16672000000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "assets for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0000085961-24-000030 (Assets)",
-     "available_at": "2024-02-20",
-     "value": 15778000000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of R to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.6833,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2010-07-23"
-   }
-  },
-  {
-   "detector": "A02",
-   "detector_name": "free cash flow improving faster than earnings",
    "cik": "1516513",
    "symbol": "DOCS",
    "name": "Doximity, Inc.",
@@ -70122,109 +66528,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2018-08-09"
-   }
-  },
-  {
-   "detector": "A06",
-   "detector_name": "significant dilution",
-   "cik": "886128",
-   "symbol": "FCEL",
-   "name": "FUELCELL ENERGY INC",
-   "sic": "3620",
-   "industry_sic2": "36",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "diluted weighted-average shares rose +4579% in a year (split-adjusted)",
-   "magnitude": 45.791,
-   "metrics": {
-    "rev_growth": [
-     0.4105,
-     -0.0913
-    ],
-    "gross_margin": [
-     -0.167,
-     -0.3203,
-     -0.0854
-    ],
-    "net_margin": [
-     -1.188,
-     -1.1238
-    ],
-    "fcf": [
-     -143892000.0,
-     -200627000.0
-    ],
-    "accruals": [
-     -0.0672,
-     0.0285
-    ],
-    "leverage": [
-     0.2156,
-     0.2295
-    ],
-    "capex_to_revenue": [
-     0.1176,
-     0.4256,
-     0.3189
-    ],
-    "assets_growth": -0.0127,
-    "diluted_shares_growth": 45.791,
-    "split_factor_change": 0.0333,
-    "earnings_yield": -0.2811,
-    "market_value": 668417078.56,
-    "ret12": 0.2459
-   },
-   "fiscal_years": [
-    "2025-10-31",
-    "2024-10-31",
-    "2023-10-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2025-10-31",
-     "source": "SEC EDGAR 10-K 0001104659-25-122302 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2025-12-18",
-     "value": 25743252.0,
-     "end": "2025-10-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2024-10-31",
-     "source": "SEC EDGAR 10-K 0001558370-24-016497 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2024-12-27",
-     "value": 16505257.0,
-     "end": "2024-10-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "shares_wad for the fiscal year ended 2023-10-31",
-     "source": "SEC EDGAR 10-K 0001558370-23-019892 (WeightedAverageNumberOfDilutedSharesOutstanding)",
-     "available_at": "2023-12-19",
-     "value": 419747796.0,
-     "end": "2023-10-31"
-    },
-    {
-     "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "12-month total return of FCEL to 2026-11-30",
-     "source": "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)",
-     "available_at": "2026-11-30",
-     "value": 0.2459,
-     "same_day_ok": true
-    }
-   ],
-   "alternatives": [
-    {
-     "kind": "stock split between the two dates",
-     "evidence": "split factor changed 0.033x (already adjusted)",
-     "test": "check the split ratio against the company's 8-K"
-    }
-   ],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2011-09-09"
    }
   },
   {
@@ -72006,167 +68309,6 @@
     "period_from": "0000",
     "own_trading_from": null,
     "operating_from": "2011-12-12"
-   }
-  },
-  {
-   "detector": "A07",
-   "detector_name": "unexpected change in margins",
-   "cik": "1544522",
-   "symbol": "FRSH",
-   "name": "Freshworks Inc.",
-   "sic": "7372",
-   "industry_sic2": "73",
-   "month": "2026-11",
-   "cutoff": "2026-11-29",
-   "observation": "gross margin 84.3% -> 85.0%; net margin -13.2% -> 21.9%",
-   "magnitude": 3.5141,
-   "metrics": {
-    "rev_growth": [
-     0.1643,
-     0.2079
-    ],
-    "gross_margin": [
-     0.8496,
-     0.8427,
-     0.8267
-    ],
-    "net_margin": [
-     0.219,
-     -0.1324
-    ],
-    "fcf": [
-     236670000.0,
-     151469000.0
-    ],
-    "accruals": [
-     -0.0366,
-     -0.1588
-    ],
-    "leverage": [
-     0.3557,
-     0.294
-    ],
-    "capex_to_revenue": [
-     0.0068,
-     0.0127,
-     0.0035
-    ],
-    "assets_growth": -0.0057,
-    "diluted_shares_growth": -0.0235,
-    "split_factor_change": 1.0,
-    "earnings_yield": 0.0531,
-    "market_value": 3461381950.0,
-    "ret12": 0.0387
-   },
-   "fiscal_years": [
-    "2025-12-31",
-    "2024-12-31",
-    "2023-12-31"
-   ],
-   "evidence": [
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-26-000036 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2026-02-26",
-     "value": 838809000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-25-000010 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2025-02-20",
-     "value": 720420000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "revenue for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-24-000012 (RevenueFromContractWithCustomerExcludingAssessedTax)",
-     "available_at": "2024-02-16",
-     "value": 596432000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-26-000036 (GrossProfit)",
-     "available_at": "2026-02-26",
-     "value": 712664000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-25-000010 (GrossProfit)",
-     "available_at": "2025-02-20",
-     "value": 607090000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "gross_profit for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-24-000012 (GrossProfit)",
-     "available_at": "2024-02-16",
-     "value": 493063000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-26-000036 (CostOfGoodsAndServicesSold)",
-     "available_at": "2026-02-26",
-     "value": 126145000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-25-000010 (CostOfRevenue)",
-     "available_at": "2025-02-20",
-     "value": 113330000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "cogs for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-24-000012 (CostOfRevenue)",
-     "available_at": "2024-02-16",
-     "value": 103369000.0,
-     "end": "2023-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2025-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-26-000036 (NetIncomeLoss)",
-     "available_at": "2026-02-26",
-     "value": 183723000.0,
-     "end": "2025-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2024-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-25-000010 (NetIncomeLoss)",
-     "available_at": "2025-02-20",
-     "value": -95368000.0,
-     "end": "2024-12-31"
-    },
-    {
-     "class": "VERIFIED FINANCIAL FACT",
-     "claim": "net_income for the fiscal year ended 2023-12-31",
-     "source": "SEC EDGAR 10-K 0001544522-24-000012 (NetIncomeLoss)",
-     "available_at": "2024-02-16",
-     "value": -137436000.0,
-     "end": "2023-12-31"
-    }
-   ],
-   "alternatives": [],
-   "identity": {
-    "kind": "continuous",
-    "period_from": "0000",
-    "own_trading_from": null,
-    "operating_from": "2021-11-05"
    }
   },
   {
@@ -80011,64 +76153,64 @@
   "months": {
    "2018-06": {
     "identical": true,
-    "full": 536,
-    "truncated": 536,
+    "full": 508,
+    "truncated": 508,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2020-12": {
     "identical": true,
-    "full": 522,
-    "truncated": 522,
+    "full": 487,
+    "truncated": 487,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2021-06": {
     "identical": true,
-    "full": 751,
-    "truncated": 751,
+    "full": 710,
+    "truncated": 710,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2021-12": {
     "identical": true,
-    "full": 721,
-    "truncated": 721,
+    "full": 687,
+    "truncated": 687,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2022-06": {
     "identical": true,
-    "full": 795,
-    "truncated": 795,
+    "full": 771,
+    "truncated": 771,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2022-12": {
     "identical": true,
-    "full": 785,
-    "truncated": 785,
+    "full": 762,
+    "truncated": 762,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2023-06": {
     "identical": true,
-    "full": 552,
-    "truncated": 552,
+    "full": 532,
+    "truncated": 532,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
    },
    "2024-06": {
     "identical": true,
-    "full": 595,
-    "truncated": 595,
+    "full": 554,
+    "truncated": 554,
     "full_only": [],
     "truncated_only": [],
     "universe_identical": true
@@ -80076,5 +76218,5 @@
   },
   "all_identical": true
  },
- "seconds": 37
+ "seconds": 52
 }
