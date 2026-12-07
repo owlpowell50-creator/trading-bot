@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-07",
  "synthetic": false,
- "sessions": 2745,
+ "sessions": 2747,
  "from": "2016-01-04",
- "to": "2026-12-02",
+ "to": "2026-12-04",
  "symbols": [
   "SPY",
   "QQQ",
@@ -44,80 +44,80 @@
  "families": {
   "ORB": {
    "genotypes": 48,
-   "best_mean_bp_per_symbol_day": -1.159,
-   "median_mean_bp_per_symbol_day": -2.039
+   "best_mean_bp_per_symbol_day": -1.165,
+   "median_mean_bp_per_symbol_day": -2.028
   },
   "ORB_PAIR": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": 1.606,
-   "median_mean_bp_per_symbol_day": 0.654
+   "best_mean_bp_per_symbol_day": 1.637,
+   "median_mean_bp_per_symbol_day": 0.694
   },
   "SKILL_CORE": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": -0.701,
-   "median_mean_bp_per_symbol_day": -1.096
+   "best_mean_bp_per_symbol_day": -0.689,
+   "median_mean_bp_per_symbol_day": -1.085
   },
   "VWAP_REVERT": {
    "genotypes": 8,
-   "best_mean_bp_per_symbol_day": 0.111,
-   "median_mean_bp_per_symbol_day": -1.23
+   "best_mean_bp_per_symbol_day": 0.113,
+   "median_mean_bp_per_symbol_day": -1.227
   },
   "VWAP_TREND": {
    "genotypes": 8,
-   "best_mean_bp_per_symbol_day": -0.543,
-   "median_mean_bp_per_symbol_day": -1.718
+   "best_mean_bp_per_symbol_day": -0.529,
+   "median_mean_bp_per_symbol_day": -1.714
   },
   "RSI": {
    "genotypes": 27,
-   "best_mean_bp_per_symbol_day": 0.16,
-   "median_mean_bp_per_symbol_day": -4.915
+   "best_mean_bp_per_symbol_day": 0.157,
+   "median_mean_bp_per_symbol_day": -4.947
   },
   "STOCHASTIC": {
    "genotypes": 18,
-   "best_mean_bp_per_symbol_day": -8.018,
-   "median_mean_bp_per_symbol_day": -10.738
+   "best_mean_bp_per_symbol_day": -8.008,
+   "median_mean_bp_per_symbol_day": -10.741
   },
   "MACD": {
    "genotypes": 9,
-   "best_mean_bp_per_symbol_day": -1.986,
-   "median_mean_bp_per_symbol_day": -11.969
+   "best_mean_bp_per_symbol_day": -1.983,
+   "median_mean_bp_per_symbol_day": -11.863
   },
   "GAP": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": 0.164,
-   "median_mean_bp_per_symbol_day": -0.253
+   "best_mean_bp_per_symbol_day": 0.105,
+   "median_mean_bp_per_symbol_day": -0.294
   },
   "INTRADAY_MOMENTUM": {
    "genotypes": 4,
-   "best_mean_bp_per_symbol_day": -3.547,
-   "median_mean_bp_per_symbol_day": -3.659
+   "best_mean_bp_per_symbol_day": -3.555,
+   "median_mean_bp_per_symbol_day": -3.654
   },
   "RANDOM": {
    "genotypes": 20,
-   "best_mean_bp_per_symbol_day": -3.042,
-   "median_mean_bp_per_symbol_day": -3.735
+   "best_mean_bp_per_symbol_day": -3.089,
+   "median_mean_bp_per_symbol_day": -3.534
   }
  },
  "live_orb_pair": {
-  "days_traded": 1304,
-  "mean_bp_per_day": 2.574,
-  "mean_bp_per_trade_day": 5.419,
-  "sharpe": 0.765,
+  "days_traded": 1306,
+  "mean_bp_per_day": 2.591,
+  "mean_bp_per_trade_day": 5.449,
+  "sharpe": 0.77,
   "check": {
-   "trades": 2368,
-   "avg_r": 0.08321889255931182,
+   "trades": 2371,
+   "avg_r": 0.08358255464638568,
    "first_half_avg_r": 0.002036506098263798,
-   "second_half_avg_r": 0.14734254626437246
+   "second_half_avg_r": 0.14784772865301268
   },
   "research_says": {
    "all": {
-    "n": 2366,
-    "avg": 0.08384060105516652,
-    "win": 0.4809805579036348,
-    "pf": 1.1779265409479374,
-    "total": 198.36686209652393,
+    "n": 2371,
+    "avg": 0.08358255464638568,
+    "win": 0.48123154787009703,
+    "pf": 1.177546017568123,
+    "total": 198.17423706658036,
     "maxdd": -33.57469169665225,
-    "t": 3.439432086828536
+    "t": 3.4352440680677363
    },
    "first": {
     "n": 1045,
@@ -129,24 +129,24 @@
     "t": 0.05715747223422212
    },
    "second": {
-    "n": 1321,
-    "avg": 0.14855315156990032,
-    "win": 0.5064345193035579,
-    "pf": 1.3288346386164276,
-    "total": 196.23871322383818,
+    "n": 1326,
+    "avg": 0.14784772865301268,
+    "win": 0.5067873303167421,
+    "pf": 1.3277953071554314,
+    "total": 196.04608819389466,
     "maxdd": -14.994532558775607,
-    "t": 4.469795886027145
+    "t": 4.463391553651732
    }
   }
  },
  "live_skill_core": {
-  "days_traded": 2737,
-  "mean_bp_per_day": -6.929,
-  "mean_bp_per_trade_day": -6.949,
-  "sharpe": -0.938,
-  "trades": 8110,
-  "avg_r": -0.0543
+  "days_traded": 2739,
+  "mean_bp_per_day": -6.953,
+  "mean_bp_per_trade_day": -6.973,
+  "sharpe": -0.941,
+  "trades": 8116,
+  "avg_r": -0.0544
  },
  "npz_mb": 43.7,
- "seconds": 95
+ "seconds": 110
 }
