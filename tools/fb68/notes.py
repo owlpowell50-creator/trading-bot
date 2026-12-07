@@ -173,9 +173,10 @@ def build(entry: dict, peers: dict = None) -> dict:
     name = (sub or {}).get("name") or main["name"] or S.name
     ticker = main["symbol"] or ((sub or {}).get("tickers") or [None])[0]
     title = f"{safe(name)} ({ticker})" if ticker else safe(name)
+    fd = {k: v for k, v in (S.fd691 or {}).items() if k != "excluded_accessions"} or None
     return {"cik": entry["cik"], "title": title, "name": name, "ticker": ticker, "sic": main["sic"], "sector": sector, "profile": prof, "metrics": m,
             "history": hist, "years": ys[-5:], "defects": defects, "cases": _case_decisions(entry["cases"]), "submissions": sub, "source": main,
-            "as_of": main["cutoff"]}
+            "as_of": main["cutoff"], "fd691": fd}
 
 
 def observations(c: dict, peers: dict) -> list:
@@ -248,6 +249,11 @@ def note(c: dict, peers: dict) -> str:
     if fn:
         L += ["- names on file over time: " + "; ".join(f"{f['name']} ({(f.get('from') or '')[:10]} to {(f.get('to') or '')[:10]})" for f in fn[:5])
               + ". A name, like a ticker, identifies the company only on a date: [[A ticker is an identity only on a date]]"]
+    if c.get("fd691"):
+        f = c["fd691"]
+        L += [f"- former SPAC or shell ({f['kind']}): closing {f['closing']}, public {f['closing_public']} (BOT 1 contract FD-691, `state/fb691/registry.json`). "
+              f"{f['excluded']} reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only "
+              "from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]"]
     L += [f"- research profile: **{prof['profile']}** ({'; '.join(prof['reasons'])})"]
     if prof["methods"]:
         L += ["- methods: " + " · ".join(f"[[{x}]]" for x in prof["methods"])]

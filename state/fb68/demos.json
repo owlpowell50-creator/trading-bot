@@ -24,7 +24,7 @@
     "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
     "Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility",
     "Utilities sector research",
-    "Evergy, Inc. (EVRG)"
+    "00 - Daily Market Intelligence"
    ],
    "pass": true,
    "check": "debt / EBITDA inputs: `LongTermDebtAndCapitalLeaseObligations` 0000092122-26-000006; `ShortTermBorrowings` 0000092122-26-000006; `OperatingIncomeLoss` 0000092122-26-000006; `Deprecia; total debt reading: long-term debt (non-current) + current debt"
@@ -51,8 +51,8 @@
     "NUSCALE POWER Corp (SMR)",
     "A SPAC merger is a reverse recapitalisation: the target becomes the company and its history",
     "Lesson - reporting identity - a SPAC successor's first filings describe the shell, not the company",
-    "First-filed early years of a SPAC successor belong to the shell",
-    "00 - PROJECT REALITY Command Center"
+    "00 - Financial Brain 69.1 Data Integrity Repair",
+    "First-filed early years of a SPAC successor belong to the shell"
    ],
    "pass": true,
    "check": "BOT 1's point-in-time store (state/reality/pit) and FB68's SEC snapshot agree on the operating company's FY2021 net income of -102,493,000; the contradiction detector classifies the sign flip as K2, resolved (shell vs operating company)"
@@ -66,7 +66,7 @@
     "Per-class share counts are missing from SEC companyfacts",
     "Lesson - share counts - per-class counts and several registrants make a cover page ambiguous",
     "Joby Aviation, Inc. (JOBY)",
-    "Desk Note 2026-11-26"
+    "A share count far below the diluted average is often one class of several"
    ],
    "pass": true,
    "check": "all counts read from 10-K facts with their accession in the company notes; EPS uses the weighted counts, market value the cover-page count"
@@ -79,8 +79,8 @@
     "Cummins Inc (CMI)",
     "Industrials sector research",
     "A zero in a revenue tag can hide the real revenue under another concept",
-    "Demonstrations",
-    "Lesson - information leakage - every source must be dated before the decision, to the minute"
+    "Lesson - information leakage - every source must be dated before the decision, to the minute",
+    "Demonstrations"
    ],
    "pass": true,
    "check": "every metric uses facts filed on or before 2019-06-28 (Statements as_of filter; contradiction check K5 found no later filing cited)"
@@ -122,7 +122,7 @@
     "Bank Of America Corp (BAC)",
     "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
     "Financials sector research",
-    "Interest-rate changes reach every sector through a different channel"
+    "Upcoming Catalysts"
    ],
    "pass": true,
    "check": "JPM NII reference $95.44bn vs engine $95.44bn: PASS; BAC NII reference $60.10bn vs engine $60.10bn: PASS"
@@ -136,7 +136,7 @@
     "Why FB64 approved no investments",
     "A strategy's own backtest is the first evidence against it",
     "00 - PROJECT REALITY Command Center",
-    "Demonstrations"
+    "Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins"
    ],
    "pass": true,
    "check": "the decision record's SHA-256 1dfd341837455c2d equals the sealed DECISION.sha256 1dfd341837455c2d: unchanged; decision NO TRADE, decisive gate G3 track record not validated"

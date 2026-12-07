@@ -25,6 +25,7 @@ sources:
 
 - SEC name: WillScot Mobile Mini Holdings Corp.; CIK 1647088; SIC 7350
 - ticker used here: WSC
+- former SPAC or shell (combined): closing 2017-11-29, public 2017-12-05 (BOT 1 contract FD-691, `state/fb691/registry.json`). 9 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **GENERAL** (SIC 7350 -> GENERAL)
 
 ## Fiscal year ending 2021-12-31 (10-K filed 2022-02-25)
