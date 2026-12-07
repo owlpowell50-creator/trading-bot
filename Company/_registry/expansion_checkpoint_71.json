@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T23:34:40+00:00",
- "repo_commit": "b0c8b9c83a99c79e28808e175e576546220b3bc9",
+ "updated": "2026-12-07T23:52:39+00:00",
+ "repo_commit": "b949df903dd455e5a9960f48116e2de26784ca26",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -140,7 +140,7 @@
   ]
  },
  "registry": {
-  "events": 512,
+  "events": 513,
   "intact": true,
   "broken_at": []
  },
@@ -159,7 +159,7 @@
   "HYP_UPDATE": 4,
   "TEST_CORRECTION": 2,
   "BOT1_VERDICT": 80,
-  "LESSON": 72,
+  "LESSON": 73,
   "PREDICTION": 4,
   "LAB": 3
  },
@@ -436,12 +436,12 @@
  },
  "fb71_1": {
   "lessons": {
-   "lessons": 72,
+   "lessons": 73,
    "by_kind": {
     "data artifact": 2,
     "falsified hypothesis": 2,
     "investigation mistake": 7,
-    "software failure": 4,
+    "software failure": 5,
     "reasoning failure": 4,
     "data artifact (BOT 1)": 2,
     "interpretation error": 1,
@@ -454,10 +454,10 @@
     "method lesson (FB71 Wiki)": 4
    },
    "by_status": {
-    "SUPPORTED": 59,
+    "SUPPORTED": 60,
     "PLAUSIBLE": 13
    },
-   "enforced": 66,
+   "enforced": 67,
    "by_source": {
     "registry": 4,
     "investigation": 7,
@@ -468,7 +468,8 @@
     "FB65": 8,
     "owner's": 38,
     "Wiki/A": 3,
-    "Wiki/Measure": 1
+    "Wiki/Measure": 1,
+    "FB71.1": 1
    }
   },
   "calibration": {

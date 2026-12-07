@@ -167,7 +167,8 @@ def skeptical_scientist(views: dict) -> dict:
     return {"method": "audit of evidence, sample and base rates in every other perspective's claim", "audit": audit}
 
 
-def lab(ticker: str, registry=None) -> dict:
+def lab(ticker: str, registry=None, save: bool = True) -> dict:
+    """Run the ten perspectives on one company. save=False (tests) writes nothing to state/."""
     c = E.company(ticker)
     end = E.latest_end(c)
     views = {k: f(c, end) for k, f in PERSPECTIVES.items()}
@@ -183,7 +184,8 @@ def lab(ticker: str, registry=None) -> dict:
                        + ("the forensic and base-rate views say this year's change is not a guide" if "forensic accountant" in opp or "contrarian investor" in opp else "no perspective found a reason to distrust the change"))}
     if registry is not None:
         registry.append("LAB", ticker, {k: out[k] for k in ("question", "label", "stances", "disagreements", "unresolved", "reading")})
-    p = ROOT / "state" / "fb71" / "lab"
-    p.mkdir(parents=True, exist_ok=True)
-    (p / f"{ticker}.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
+    if save:
+        p = ROOT / "state" / "fb71" / "lab"
+        p.mkdir(parents=True, exist_ok=True)
+        (p / f"{ticker}.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     return out

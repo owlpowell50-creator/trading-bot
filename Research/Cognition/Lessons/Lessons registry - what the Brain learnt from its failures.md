@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-lessons: 72
+lessons: 73
 tags:
   - type/registry
   - domain/methods
@@ -11,11 +11,11 @@ tags:
 
 # Lessons registry - what the Brain learnt from its failures
 
-72 lessons, each a failure with what happened, why, whether the explanation is supported, what the Brain does differently and what enforces it. They are append-only registry events: a lesson is corrected by a new one, never rewritten. The research loop retrieves the relevant ones before every investigation and records which it consulted.
+73 lessons, each a failure with what happened, why, whether the explanation is supported, what the Brain does differently and what enforces it. They are append-only registry events: a lesson is corrected by a new one, never rewritten. The research loop retrieves the relevant ones before every investigation and records which it consulted.
 
-By kind: data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 4, reasoning failure 4, data artifact (BOT 1) 2, interpretation error 1, decision process (outcome only) 1, decision process (research) 1, decision process (data) 3, decision process (estimate) 1, decision process (risk) 2, failed strategy (owner's ledger) 38, method lesson (FB71 Wiki) 4.
+By kind: data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 5, reasoning failure 4, data artifact (BOT 1) 2, interpretation error 1, decision process (outcome only) 1, decision process (research) 1, decision process (data) 3, decision process (estimate) 1, decision process (risk) 2, failed strategy (owner's ledger) 38, method lesson (FB71 Wiki) 4.
 
-Explanation status: SUPPORTED 59, PLAUSIBLE 13. Lessons that name the code, test or check that carries them: 66; the rest are retrieval reminders only.
+Explanation status: SUPPORTED 60, PLAUSIBLE 13. Lessons that name the code, test or check that carries them: 67; the rest are retrieval reminders only.
 
 ## FB71's own failures and cross-bot lessons
 
@@ -55,6 +55,7 @@ Explanation status: SUPPORTED 59, PLAUSIBLE 13. Lessons that name the code, test
 | fb71:mistake:INV71-0042:d69a3cac | FB71 kept D70-0025 (EW) and D70-0028 (SOLV) without checking for one-off items: EW's fiscal-2024 net income held a $2.78bn item below continuing pre-tax income, SOLV's fiscal-2025 operating income a $1.55bn item outside  | before keeping an earnings-versus-cash idea, separate one-off items (operating residual, below-the-line items) from accruals | SUPPORTED | before keeping an earnings-versus-cash idea, separate one-off items (operating residual, below-the-line items) from accruals | not enforced: a retrieval reminder only |
 | fb71:mistake:INV71-0043:678199d6 | FB71 marked D70-0013 (EW) and D70-0015 (ILMN) NEEDS DATA although the one-off items behind their margin changes were measurable in the filings it already had (EW: $2.78bn below continuing pre-tax income in fiscal 2024; I | measure one-off items before asking for more data: the answer may already be in the income statement | SUPPORTED | measure one-off items before asking for more data: the answer may already be in the income statement | not enforced: a retrieval reminder only |
 | wiki:Measure one-off items before calling an earnings-cash gap an | Measure one-off items before calling an earnings-cash gap an accrual | A gain on a sale or a disposal leaves earnings and cash apart for one year without any accrual that will reverse. Separate the operating residual and below-the- | SUPPORTED | A gain on a sale or a disposal leaves earnings and cash apart for one year without any accrual that will reverse. Separate the operating residual and below-the-line items, against  | Wiki note (a reminder; registered tests hold the evidence) |
+| fb71:software:lab-test-wrote-state | a self-test ran the ten-perspective lab on MSFT and wrote state/fb71/lab/MSFT.json; the file was committed with FB71.1 and, on the next notes run, became a lab note for a company no investigation had chosen | perspectives.lab always saved its output, and the notes generator rendered every file in state/fb71/lab without checking the registry | SUPPORTED | tests call lab(..., save=False); notes render a lab only when the registry holds its LAB event; the stray file was removed | perspectives.lab(save=...), notes.fb711_notes (LAB filter), tests/test_fb71 FB711 lab test |
 
 ## The owner's dead strategies (38)
 

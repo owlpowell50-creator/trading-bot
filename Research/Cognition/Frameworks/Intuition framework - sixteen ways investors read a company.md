@@ -34,7 +34,7 @@ Intuition is a way to form hypotheses, not evidence. Each framework is a procedu
 
 ## Worked examples (computed now)
 
-**NVDA, narrative change**: SIGNAL. price -22.4% over 252 days vs revenue +65.5% and net income +64.7% in fiscal 2026 / the price moved at least 60 points away from revenue growth: the market is pricing a changed story, not last year's numbers
+**NVDA, narrative change**: SIGNAL. price -28.3% over 252 days vs revenue +65.5% and net income +64.7% in fiscal 2026 / the price moved at least 60 points away from revenue growth: the market is pricing a changed story, not last year's numbers
 - competing hypotheses: the new story is right and results will follow the price | the price over-reacted to a story results will not confirm
 - measurable prediction: revenue growth over the next four quarters against the price move
 - invalidated if: revenue growth stays near its old rate for four quarters
@@ -54,7 +54,7 @@ Intuition is a way to form hypotheses, not evidence. Each framework is a procedu
 - measurable prediction: return on assets against the sector median over the next three fiscal years
 - invalidated if: two years below the sector median
 
-**ON, fear and greed**: NO SIGNAL. price +16.2% over 252 days, -50.4% from its high (to 2026-12-04) / fiscal 2025: revenue -15.3%, operating cash flow -7.7% / financial conditions index -0.41 on 2026-11-27 (positive = tighter than average)
+**ON, fear and greed**: NO SIGNAL. price +16.7% over 252 days, -52.3% from its high (to 2026-12-07) / fiscal 2025: revenue -15.3%, operating cash flow -7.7% / financial conditions index -0.41 on 2026-11-27 (positive = tighter than average)
 
 Positioning (short interest, fund holdings, options) has no allowed source, so that framework always answers INSUFFICIENT EVIDENCE rather than guessing from prices.
 

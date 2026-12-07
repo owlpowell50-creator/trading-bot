@@ -27,7 +27,7 @@ the latest price-based statistics (TITAN: 252-day return, drawdown, earnings-yie
 
 Status: **NO SIGNAL**
 
-- price: +33.7% over 252 trading days to 2026-12-04, -58.5% from the 252-day high
+- price: +37.4% over 252 trading days to 2026-12-07, -60.5% from the 252-day high
 - fiscal 2025: revenue -0.5%, operating cash flow +17.0%
 
 | Figure | Value | XBRL concept | Period end | Accession | Filed |

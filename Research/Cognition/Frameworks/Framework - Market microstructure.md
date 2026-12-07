@@ -25,7 +25,7 @@ volatility, beta and drawdown (TITAN); volume and bid-ask spreads are not in an 
 
 Status: **NO SIGNAL**
 
-- 63-day volatility 18%, beta to SPY -0.188, drawdown -0.9% (as of 2026-12-04)
+- 63-day volatility 18%, beta to SPY -0.186, drawdown -1.2% (as of 2026-12-07)
 
 No filing-level figures in this record (its evidence is a registered test result, a market-data series or a source named above).
 

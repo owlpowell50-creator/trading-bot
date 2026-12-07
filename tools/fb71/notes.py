@@ -641,9 +641,18 @@ def fb711_notes(W, reg, names, hub, cc):
               f"Quintile probabilities {v['quintile_probabilities']}.", ""] + _tbl(["Bin", "n", "Mean p", "Observed"], [[b["bin"], b["n"], b["mean_p"], b["observed"]] for b in v["reliability"]]) + [""]
     L += ["The probabilities stayed calibrated on years they never saw, and they beat the base rate, but only by a few per cent: the mechanisms are real and weak for any "
           "single company. The mechanisms were chosen on the full sample, so this measures the probabilities, not the discovery.", "",
-          "## 3. Forward journal (resolves with filings not yet made)", ""] + _tbl(["Prediction", "p", "Claim", "Due", "Status", "Revises"],
-                                                                              [[p["id"], p["p"], p["claim"][:150], p["due"], p["status"], p.get("revises", "")] for p in cal["forward_journal"]])
-    L += ["", f"FB71 v1: {cal['fb71_v1']}.", "", "## Related", "", f"- [[{hub}]]", "- [[Challenge cycle - FB71's strongest conclusions under attack]]", "- [[A hit rate means little without its base rate]]"]
+          "## 3. Forward journal (resolves with filings not yet made)", ""]
+    now = {}
+    for e in reg.of_type("BOT1_VERDICT"):
+        now[e["data"]["idea_id"]] = e["data"]["verdict"]
+    def _now(claim):
+        m = re.search(r"D70-\d{4}", claim)
+        return f"{m.group(0)} {now[m.group(0)]}" if m and m.group(0) in now else ""
+    L += _tbl(["Prediction", "p", "Claim (as recorded)", "Due", "Status", "Revises", "FD-70 verdict now"],
+              [[p["id"], p["p"], p["claim"][:150], p["due"], p["status"], p.get("revises", ""), _now(p["claim"])] for p in cal["forward_journal"]])
+    L += ["", "Claims keep the words they were recorded with. Where FB71 later changed its verdict on the FD-70 idea behind a prediction, the last column shows the "
+          "verdict now; the prediction is still scored when its filing arrives, because a forecast is judged on what it said.",
+          "", f"FB71 v1: {cal['fb71_v1']}.", "", "## Related", "", f"- [[{hub}]]", "- [[Challenge cycle - FB71's strongest conclusions under attack]]", "- [[A hit rate means little without its base rate]]"]
     W.put("Calibration", t, L)
     titles.append(t)
 
@@ -685,7 +694,10 @@ def fb711_notes(W, reg, names, hub, cc):
     titles.append(t)
 
     # --- perspectives lab
+    recorded = {e["key"] for e in reg.of_type("LAB")}  # only labs the loop or a command recorded; a stray file never becomes a note
     for p_ in sorted((ROOT / "state" / "fb71" / "lab").glob("*.json")):
+        if p_.stem not in recorded:
+            continue
         o = json.loads(p_.read_text())
         t = f"Research lab - {o['company']} - ten perspectives"
         L = fm("Research", "lab", ["type/case-study", "domain/methods"], {"company": o["company"]})

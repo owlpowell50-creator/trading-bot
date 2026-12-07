@@ -269,7 +269,7 @@ class FB711(unittest.TestCase):
         from tools.fb71 import perspectives as P
         self.assertEqual(len(P.PERSPECTIVES) + 1, 10)
         self.assertIn("not independent", P.LABEL)
-        o = P.lab("MSFT")
+        o = P.lab("MSFT", save=False)
         self.assertTrue(all(v["stance"] in ("SUPPORTS", "OPPOSES", "UNCERTAIN") and v["method"] for v in o["perspectives"].values()))
 
     @unittest.skipUnless(HAVE_PANEL, "FB71 panel not built")

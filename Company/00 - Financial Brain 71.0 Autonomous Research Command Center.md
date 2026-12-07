@@ -10,7 +10,7 @@ updated: 2026-12-07
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `b0c8b9c83a99`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `b949df903dd4`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -18,13 +18,13 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Measure | Value |
 |---|---|
-| Research-loop runs | 13 (42 investigations; each run stopped by a written rule) |
+| Research-loop runs | 13 completed runs; 43 investigations recorded (one run was interrupted and resumed); each run stops by a written rule |
 | Questions in the agenda | 52: bot1_ideas 13, owner_question 9, mechanism 5, challenge 4, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, causal 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
 | Agenda status | DONE 44, DEFERRED 8 |
 | Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
 | Mechanism tests registered before running | 20 (C1 C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK, C2 C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED, T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED, X1 SURVIVES, X2 SURVIVES, X3 SURVIVES, X4 SURVIVES, X5 SURVIVES, X6 SURVIVES, X7 SURVIVES, X8 SURVIVES, X9 SURVIVES) |
 | Corrections on record | 2 test corrections, 6 investigations that supersede an earlier one |
-| Registry | 512 events, hash chain intact: True |
+| Registry | 513 events, hash chain intact: True |
 | Notes in Research/Cognition | 118 ((hub) 3, Assessment 1, Calibration 1, Causal 2, Challenges 1, Demonstrations 13, Frameworks 11, Graph 2, Hypotheses 7, Investigations 43, Knowledge 14, Lab 3, Lessons 1, Mechanism tests 9, Proposals 1, Questions 6) |
 | Reasoning graph | 46 concepts, 35 links: MEASURED 24, DOCUMENTED 5, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
 | Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
@@ -35,7 +35,7 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Part | Measured result |
 |---|---|
-| Failure learning | 72 lessons in the registry (data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 4, reasoning failure 4, data artifact (BOT 1) 2 ...); retrieved before every investigation and recorded in it |
+| Failure learning | 73 lessons in the registry (data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 5, reasoning failure 4, data artifact (BOT 1) 2 ...); retrieved before every investigation and recorded in it |
 | Challenge cycle | 9 of 9 registered challenges survived; H71-0005's fundamental evidence support raised to HIGH ([[Challenge cycle - FB71's strongest conclusions under attack]]) |
 | Causal chains | C1: C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK; C2: C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED ([[Causal chain C1 - from interest rates to consumer spending]], [[Causal chain C2 - from technology to profitability]]) |
 | Calibration | 16 probabilities stated before results: Brier 0.157 vs 0.25 for a constant 0.5, mean stated 0.632 vs hit rate 0.812 (under-confident, small set); out of time, accruals -> next-year earnings fall: skill +3.6% over the base rate; out of time, return on assets -> next-year return on assets lower: skill +7.2% over the base rate; 4 forward predictions pending |

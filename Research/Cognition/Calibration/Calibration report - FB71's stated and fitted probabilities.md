@@ -66,12 +66,14 @@ The probabilities stayed calibrated on years they never saw, and they beat the b
 
 ## 3. Forward journal (resolves with filings not yet made)
 
-| Prediction | p | Claim | Due | Status | Revises |
-|---|---|---|---|---|---|
-| P71-SOLV-2025 | 0.542 | SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5) | after the next 10-K (about 2027) | PENDING |  |
-| P71-EW-2025 | 0.377 | EW's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0025 (KEEP): cash ahead of earnings; accruals -0.038, quintile 3) | after the next 10-K (about 2027) | PENDING |  |
-| P71-T3-FY2025 | 0.941 | among S&P 500 non-financial companies, the top accrual quintile of fiscal 2025 has a lower median next-year change in net income / assets than the bot | after fiscal-2026 10-Ks (about April 2027) | PENDING |  |
-| P71-SOLV-2025-r1 | 0.9 | SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5) | after the next 10-K (about 2027) | PENDING | P71-SOLV-2025 |
+| Prediction | p | Claim (as recorded) | Due | Status | Revises | FD-70 verdict now |
+|---|---|---|---|---|---|---|
+| P71-SOLV-2025 | 0.542 | SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5) | after the next 10-K (about 2027) | PENDING |  | D70-0028 REJECT |
+| P71-EW-2025 | 0.377 | EW's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0025 (KEEP): cash ahead of earnings; accruals -0.038, quintile 3) | after the next 10-K (about 2027) | PENDING |  | D70-0025 REJECT |
+| P71-T3-FY2025 | 0.941 | among S&P 500 non-financial companies, the top accrual quintile of fiscal 2025 has a lower median next-year change in net income / assets than the bot | after fiscal-2026 10-Ks (about April 2027) | PENDING |  |  |
+| P71-SOLV-2025-r1 | 0.9 | SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5) | after the next 10-K (about 2027) | PENDING | P71-SOLV-2025 | D70-0028 REJECT |
+
+Claims keep the words they were recorded with. Where FB71 later changed its verdict on the FD-70 idea behind a prediction, the last column shows the verdict now; the prediction is still scored when its filing arrives, because a forecast is judged on what it said.
 
 FB71 v1: FB71 v1 recorded LOW / MODERATE / HIGH labels, never probabilities before results: not scorable.
 

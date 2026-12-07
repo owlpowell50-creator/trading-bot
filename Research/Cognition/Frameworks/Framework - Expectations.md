@@ -26,7 +26,7 @@ pre-event consensus estimates (BOT 1's FB57 interface: NVDA, COST and V only, on
 
 Status: **INSUFFICIENT EVIDENCE**
 
-- net income +28.1% in fiscal 2026; P/E 17.99; 252-day return -62.9%
+- net income +28.1% in fiscal 2026; P/E 17.99; 252-day return -63.1%
 - strong reported growth with a falling price is CONSISTENT with expectations having been higher, but it is not evidence of it
 
 | Figure | Value | XBRL concept | Period end | Accession | Filed |
