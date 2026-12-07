@@ -1,0 +1,449 @@
+{
+ "adaptation_rule": "the variant with the highest selection-period rank-correlation t (ranking) or gross excess t (events)",
+ "agents": {
+  "E01": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "8k_items",
+    "daily_bars"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "market expectations",
+   "id": "E01",
+   "invalidation": "no drift: the top-reaction stocks do not beat the universe and the score's rank correlation with next-month returns is <= 0",
+   "kind": "rank",
+   "lineage": "",
+   "mechanism": "the stock's own 3-day reaction to its latest earnings release (8-K item 2.02), net of SPY, measures the surprise against expectations; prices underreact and drift the same way",
+   "name": "Earnings-announcement return drift",
+   "origin": "BOT 3 (owner's question: reactions depend on expectations more than results)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "recency": 63
+    },
+    "r42": {
+     "recency": 42
+    },
+    "r84": {
+     "recency": 84
+    }
+   },
+   "why_edge_could_exist": "attention limits and slow updating by investors who anchor on old forecasts",
+   "why_not_arbitraged_away": "costly to trade in size after the jump; the drift is small per name"
+  },
+  "E02": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "quarterly_fundamentals"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "market expectations",
+   "id": "E02",
+   "invalidation": "no positive rank correlation with next-month returns",
+   "kind": "rank",
+   "lineage": "signal of H72-02; new construction (top 50, one month)",
+   "mechanism": "seasonal-random-walk surprise of quarterly net income; investors underreact to surprises",
+   "name": "Standardized earnings surprise (10-Q)",
+   "origin": "FB72 card H72-02 (specified in cycle 1, never tested)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "days": 61
+    },
+    "d45": {
+     "days": 45
+    },
+    "d92": {
+     "days": 92
+    }
+   },
+   "why_edge_could_exist": "same as E01 without analysts: a surprise against last year's quarter",
+   "why_not_arbitraged_away": "Q4 is missing; noisy without consensus"
+  },
+  "E03": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "annual_fundamentals"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "earnings quality",
+   "id": "E03",
+   "invalidation": "no return difference after costs; or high-accrual firms' profits do not fall more",
+   "kind": "rank",
+   "lineage": "neighbour of H72-01 (cash conversion), a different signal",
+   "mechanism": "earnings far above operating cash flow (high accruals) fade next year; low-accrual firms are underpriced against them",
+   "name": "Accrual reversal (BOT 2's H71-0005)",
+   "origin": "BOT 2 FB71 handoff H71-0005 (M-0098)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "all": {
+     "min_assets": 0,
+     "scale": "assets"
+    },
+    "base": {
+     "min_assets": 1000000000.0,
+     "scale": "assets"
+    },
+    "rev": {
+     "min_assets": 1000000000.0,
+     "scale": "revenue"
+    }
+   },
+   "why_edge_could_exist": "investors fixate on reported earnings (Sloan 1996)",
+   "why_not_arbitraged_away": "published long ago: may be priced"
+  },
+  "E04": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "monthly_prices",
+    "annual_fundamentals",
+    "8k_items"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "behavioral finance",
+   "id": "E04",
+   "invalidation": "crashed stocks keep trailing",
+   "kind": "event",
+   "lineage": "signal of H72-05; new construction",
+   "mechanism": "a 3-month fall of 30% or more without revenue decline, negative cash flow or a distress 8-K overshoots",
+   "name": "Crash with intact fundamentals",
+   "origin": "FB72 card H72-05 (specified in cycle 1, never tested)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "crash": -0.3
+    },
+    "m25": {
+     "crash": -0.25
+    },
+    "m40": {
+     "crash": -0.4
+    }
+   },
+   "why_edge_could_exist": "forced selling and loss aversion",
+   "why_not_arbitraged_away": "the market may know bad news before the filings"
+  },
+  "E05": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "annual_fundamentals"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "capital allocation",
+   "id": "E05",
+   "invalidation": "initiators do not beat the universe",
+   "kind": "event",
+   "lineage": "signal of H72-10; new construction",
+   "mechanism": "a first dividend is a costly signal of durable cash flow",
+   "name": "Dividend initiation",
+   "origin": "FB72 card H72-10 (specified in cycle 1, never tested)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "mode": "two_years"
+    },
+    "ocf": {
+     "mode": "two_years_ocf"
+    },
+    "one": {
+     "mode": "one_year"
+    }
+   },
+   "why_edge_could_exist": "slow re-rating",
+   "why_not_arbitraged_away": "few events"
+  },
+  "E06": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "annual_fundamentals",
+    "monthly_prices"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "growth",
+   "id": "E06",
+   "invalidation": "no positive rank correlation with next-month returns",
+   "kind": "rank",
+   "lineage": "",
+   "mechanism": "revenue growth speeding up while the stock lags: the market extrapolates the past slowdown",
+   "name": "Revenue acceleration with a weak price",
+   "origin": "inspired by BOT 1's FD-70 family F70-0001 (own definition)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "mom_q": 0.5
+    },
+    "none": {
+     "mom_q": 1.01
+    },
+    "q33": {
+     "mom_q": 0.3333333333333333
+    }
+   },
+   "why_edge_could_exist": "investors anchor on trailing growth",
+   "why_not_arbitraged_away": "acceleration may be acquisitions or one-offs"
+  },
+  "E07": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "annual_fundamentals"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "quality",
+   "id": "E07",
+   "invalidation": "no positive rank correlation",
+   "kind": "rank",
+   "lineage": "",
+   "mechanism": "a rising gross margin signals pricing power or cost advantage that the market prices slowly",
+   "name": "Gross-margin expansion",
+   "origin": "inspired by BOT 1's FD-70 family F70-0007 (own definition)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "min_delta": null,
+     "min_rev_g": null
+    },
+    "big": {
+     "min_delta": 0.02,
+     "min_rev_g": null
+    },
+    "grow": {
+     "min_delta": null,
+     "min_rev_g": 0.0
+    }
+   },
+   "why_edge_could_exist": "margin changes are buried in annual reports",
+   "why_not_arbitraged_away": "mix shifts and accounting reclassifications"
+  },
+  "E08": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "daily_bars"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "behavioral finance",
+   "id": "E08",
+   "invalidation": "no positive rank correlation",
+   "kind": "rank",
+   "lineage": "contamination: momentum proxy seen in cycle 1",
+   "mechanism": "investors anchor on the 52-week high and underreact to news that pushes a price near it (George and Hwang 2004)",
+   "name": "52-week-high proximity",
+   "origin": "BOT 3 (behavioral family)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "look": 252
+    },
+    "l126": {
+     "look": 126
+    },
+    "l189": {
+     "look": 189
+    }
+   },
+   "why_edge_could_exist": "anchoring is persistent",
+   "why_not_arbitraged_away": "overlaps momentum (whose 2017-2020 result was already seen: partial contamination)"
+  },
+  "E09": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "monthly_prices",
+    "daily_bars"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "mean reversion",
+   "id": "E09",
+   "invalidation": "no positive rank correlation of minus last month's return",
+   "kind": "rank",
+   "lineage": "relative of H72-11 (weekly, untested)",
+   "mechanism": "last month's losers rebound as liquidity providers are paid for absorbing flows",
+   "name": "Short-term reversal",
+   "origin": "BOT 3 (mean-reversion family)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "mode": "ret1"
+    },
+    "ind": {
+     "mode": "ind"
+    },
+    "ret10": {
+     "mode": "ret10"
+    }
+   },
+   "why_edge_could_exist": "market makers' inventory costs",
+   "why_not_arbitraged_away": "costs may eat it; FB72 H72-11 (weekly) was never tested"
+  },
+  "E10": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "monthly_prices",
+    "sic_sector"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "industry relationships",
+   "id": "E10",
+   "invalidation": "no positive rank correlation",
+   "kind": "rank",
+   "lineage": "",
+   "mechanism": "industries' news diffuses slowly across their members (Moskowitz and Grinblatt 1999)",
+   "name": "Industry momentum",
+   "origin": "BOT 3 (industry family)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "look": 6
+    },
+    "l12": {
+     "look": 12
+    },
+    "l3": {
+     "look": 3
+    }
+   },
+   "why_edge_could_exist": "slow diffusion",
+   "why_not_arbitraged_away": "few independent industries"
+  },
+  "E11": {
+   "benchmark": "equal-weight universe (gross)",
+   "construction": "top 50 by score, equal weight, monthly, one-month hold; fewer than 20 eligible -> universe",
+   "costs": "EXEC-2",
+   "data": [
+    "sec_forms",
+    "daily_bars"
+   ],
+   "development_window": "formations 2016-12..2020-11 (selection 2016-12..2018-11, survival 2018-12..2020-11)",
+   "family": "corporate restructuring",
+   "id": "E11",
+   "invalidation": "spin-offs do not beat the universe",
+   "kind": "event",
+   "lineage": "",
+   "mechanism": "spun-off companies are sold by index and parent holders who did not choose them, then recover",
+   "name": "Recent spin-offs",
+   "origin": "BOT 3 (owner's question: structural changes create information gaps)",
+   "risk_constraints": "long only, no leverage, equal weight 2% per name, the X1-X4 elimination limits",
+   "variants": {
+    "base": {
+     "hi": 27,
+     "lo": 3
+    },
+    "early": {
+     "hi": 15,
+     "lo": 3
+    },
+    "late": {
+     "hi": 27,
+     "lo": 15
+    }
+   },
+   "why_edge_could_exist": "forced selling and neglect",
+   "why_not_arbitraged_away": "few events in the 1,000 most traded"
+  }
+ },
+ "archived_before_testing": [
+  {
+   "id": "N01",
+   "idea": "capital expenditure creates delayed opportunities for suppliers",
+   "status": "NEEDS DATA",
+   "why": "no dated supplier-customer links in approved sources (cycle 1's H72-07; request to BOT 1 sent)"
+  },
+  {
+   "id": "N02",
+   "idea": "investors misunderstand accounting changes (ASC 606/842 adoption effects)",
+   "status": "NEEDS DATA",
+   "why": "the cumulative-effect concepts were trimmed from the cached SEC facts; a free re-download is possible next cycle"
+  },
+  {
+   "id": "N03",
+   "idea": "tax-loss selling: December losers rebound in January (institutional incentives)",
+   "status": "INSUFFICIENT HISTORY",
+   "why": "four Januaries in the development window, two in the survival period: no statistical power"
+  },
+  {
+   "id": "N04",
+   "idea": "avoid heavy dilution",
+   "status": "NOT REPEATED (failure library)",
+   "why": "the share-count family failed in cycle 1 (H72-03 buybacks, DEV FAILED)"
+  },
+  {
+   "id": "N05",
+   "idea": "value only in some market regimes",
+   "status": "CONTAMINATED",
+   "why": "value's 2017-2020 result (-1.04%/month) was already seen; a regime split on the same window would be fitted to it"
+  },
+  {
+   "id": "N06",
+   "idea": "signals behave differently across environments",
+   "status": "ANALYSIS, NOT AN AGENT",
+   "why": "every agent is reported by SPY regime; a regime-switching agent would be fitted to two regimes"
+  }
+ ],
+ "baselines": {
+  "INVESTMENT": "low asset growth",
+  "LOWVOL": "low 63-session volatility",
+  "MOMENTUM": "12-1 month return",
+  "QUALITY": "gross profit/assets",
+  "SIZE": "small market value",
+  "VALUE": "book/price"
+ },
+ "combination_rule": "average percentile rank of the ranking agents whose chosen variant had a positive mean rank correlation and positive gross excess in the selection period (at least two)",
+ "construction": {
+  "capital": 100000,
+  "hold": "one month",
+  "min_names": 20,
+  "top_n": 50
+ },
+ "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f",
+ "elimination": {
+  "X1_drawdown": "net maximum drawdown worse than 1.25 x the equal-weight universe's (survival period)",
+  "X2_underperformance": "mean net excess below zero in BOTH the selection and the survival period",
+  "X3_risk_exposure": "beta to the universe above 1.3, OR an average largest-sector share above 40%, OR the mean of the two worst monthly excess returns below -8%",
+  "X4_execution": "EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average",
+  "X5_statistical_weakness": "survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0",
+  "X6_overfitting": "survival-period mean net excess below zero although the selection-period t was at least 1.5, OR the survival-period gross excess below the median of 200 random reshuffles",
+  "X7_data": "an input unavailable at formation, or a signal already seen on this window (contaminated): not run as a candidate",
+  "X8_mechanism": "ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero"
+ },
+ "execution": "\nexecution2.py - EXEC-2, the execution assumptions of FB72-PROTOCOL-2 (the strategy ecosystem). Daily bars only.\n\nEverything here is an ASSUMPTION estimated from daily open/high/low/close/volume bars, never observed execution:\nno quotes, no order book, no intraday timing. The labels in each output say so.\n\n  spread      Abdi and Ranaldo (2017) close-high-low estimator over the 21 sessions to the formation session:\n              s^2 = 4 * mean[(c_t - eta_t)(c_t - eta_t+1)], c = log close, eta = mid of log high and log low; floored\n              at 0, clipped to 1-300 bp; half of it is paid per side\n  slippage    1 bp per side (BOT 1's level-2 default, bot/reality/execution.DEFAULT_COSTS)\n  impact      0.1 x daily volatility x sqrt(participation) (BOT 1's square-root form), participation = order value /\n              the 21-session average dollar volume, for a $100,000 account (and $10,000,000 as a stress)\n  commission  $0 (Alpaca charges no commission on US equities: an assumption about the broker, stated, not measured)\n  SEC fee     on sales, BOT 1's rate\n  floor       the cost per side is never below 10 bp (FB72-PROTOCOL-1's base), so EXEC-2 is never cheaper than cycle 1\n  timing      base fill at the next session's open; sensitivities: the next session's close, and the open one session later\n  halts       a stock with no bar when it should fill is not filled (its weight stays in cash)\n  delisting   a stock that stops trading is valued at its last close; when its filer's records show a delisting\n              notice (8-K item 3.01 or a Form 25 / 25-NSE) in the 120 days before its last bar and no merger (8-K item\n              2.01), a -30% delisting return is applied in a sensitivity (Shumway 1997's order of magnitude; an assumption)\n",
+ "h71_0005": "BOT 2's spec: non-financial, assets >= $1bn, accruals = (net income - operating cash flow) / assets from the latest 10-K available at formation, quintiles of newly available 10-Ks, 12-month hold, sector-relative, 10 bp per side; fundamental check on next-year change in net income / assets",
+ "id": "FB72-PROTOCOL-2",
+ "no_orders": "no agent can reach a broker: the module imports no broker client and writes only data/fb72/eco/",
+ "placebo_draws": 200,
+ "random_agents": 20,
+ "scale_rule": "economic survival rate - random survival rate >= 20 points, or >= 1 statistically supported agent",
+ "support": {
+  "dsr_min": 0.95,
+  "holm_alpha": 0.05,
+  "stat": "survival-period one-sided p: rank-correlation t (ranking agents) or gross excess t (event agents)"
+ },
+ "windows": {
+  "data_cutoff": "2021-01-08",
+  "selection": [
+   "2016-12",
+   "2018-11"
+  ],
+  "survival": [
+   "2018-12",
+   "2020-11"
+  ]
+ }
+}

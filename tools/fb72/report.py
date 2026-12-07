@@ -67,7 +67,6 @@ def _row_dev(sid, s, g):
 
 def note(S: dict) -> str:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    recs = RG.load()
     v = RG.verify()
     dg = S["diagnosis"] or {}
     sel = S["selection"] or {}

@@ -100,9 +100,12 @@ def world(n: int = 60, seed: int = 7):
         k8 = [(f"{y}-{m:02d}-15T16:05:00.000Z", "2.02,9.01") for y in range(2015, 2025) for m in (2, 5, 8, 11)]
         if i % 10 == 3:
             k8.append(("2019-06-10T17:00:00.000Z", "1.03"))
+        forms = [(a, "8-K", it) for a, it in k8]
+        if i % 15 == 4:                            # a few spin-offs (Form 10-12B) for the ecosystem tests
+            forms.append(("2018-03-01T12:00:00.000Z", "10-12B", ""))
         docs[1000 + i] = {"cf": cf, "sub": {"cik": 1000 + i, "sic": sics[i % len(sics)],
-                                           "filings": {"recent": {"acceptanceDateTime": [a for a, _ in k8], "form": ["8-K"] * len(k8),
-                                                                  "items": [it for _, it in k8]}}}}
+                                           "filings": {"recent": {"acceptanceDateTime": [a for a, _, _ in forms], "form": [f for _, f, _ in forms],
+                                                                  "items": [it for _, _, it in forms]}}}}
     shells = {1005: {"closing": "2019-06-15", "op": None}}
     U = lambda L_, t: [(j, 1.0) for j in range(n) if np.isfinite(L_["raw"][j, t])]  # noqa: E731
     return {"L": L, "SEC": FakeSec(docs), "B": B, "shells": shells, "universe": U}

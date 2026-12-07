@@ -245,3 +245,106 @@ class Risk(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Execution2(unittest.TestCase):
+    @unittest.skipUnless(HAVE_NUMPY, "numpy is not installed")
+    def test_spread_estimator_and_costs(self):
+        import numpy as np
+        from tools.fb72 import execution2 as EX
+        rng = np.random.default_rng(3)
+        mid = 50 * np.exp(np.cumsum(rng.normal(0, 0.01, 60)))
+        half = 0.005                                                     # a 1% full spread
+        side = rng.choice([-1, 1], 60)
+        c = mid * (1 + side * half)
+        h, lo = np.maximum(mid * (1 + half), c) * 1.002, np.minimum(mid * (1 - half), c) * 0.998
+        s = EX.spread_estimate(c, h, lo, c)
+        self.assertIsNotNone(s)
+        self.assertTrue(0.002 < s < 0.03, s)
+        self.assertIsNone(EX.spread_estimate(c[:5], h[:5], lo[:5], c[:5]))
+        self.assertEqual(EX.delisting_class([("2020-03-01", "8-K", {"3.01"})], "2020-04-15"), "PERFORMANCE")
+        self.assertEqual(EX.delisting_class([("2020-03-01", "8-K", {"3.01"}), ("2020-04-10", "8-K", {"2.01"})], "2020-04-15"), "MERGER")
+        self.assertEqual(EX.delisting_class([("2019-01-01", "25-NSE", set())], "2020-04-15"), "UNKNOWN")
+
+
+@unittest.skipUnless(HAVE_NUMPY, "numpy is not installed (the lab runs in GitHub with numpy)")
+class Ecosystem(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from tests import fb72_synth as W
+        from tools.fb72 import eco as E, lab as LB
+        cls.E = E
+        D = LB.Data(**W.world(), formation_months=LB.months("2016-12", "2020-12"))
+        E.restrict(D)
+        cls.W = E.World(D)
+        old = (E.N_RANDOM, E.N_PLACEBO)
+        E.N_RANDOM, E.N_PLACEBO = 3, 10
+        try:
+            cls.res = E.run(cls.W)
+        finally:
+            E.N_RANDOM, E.N_PLACEBO = old
+
+    def test_cutoff_keeps_the_evaluation_window_out(self):
+        import numpy as np
+        D = self.W.D
+        self.assertLessEqual(D.D[-1], self.E.ECO_CUTOFF)
+        k = D.B["dates"].index("2021-07-01")
+        self.assertTrue(np.isnan(D.B["o"][:, k]).all())
+        t = D.L["M"].index("2021-06")
+        self.assertTrue(np.isnan(D.L["tot"][:, t]).all())
+
+    def test_population_goes_through_one_procedure_and_nothing_advances(self):
+        r = self.res
+        self.assertEqual(r["population"]["economic_agents"], len(self.E.AGENTS))
+        self.assertEqual(r["population"]["random_agents"], 3)
+        self.assertEqual(r["population"]["trials_counted_on_this_window"],
+                         16 + sum(len(a["variants"]) for a in self.E.AGENTS.values()) + (1 if r["agents"]["COMBO"].get("survival") else 0) + 1)
+        for k, x in list(r["agents"].items()) + list(r["random"].items()):
+            self.assertIn("eliminated_by", x)
+            self.assertEqual(x["survived"], not x["eliminated_by"])
+            if x.get("survival") and k in self.E.AGENTS:
+                self.assertFalse(x["advancement"]["advanced"])
+                self.assertIn("variants", x)
+                self.assertIn(x["chosen"], self.E.AGENTS[k]["variants"])
+        self.assertIn("return_verdict", r["h71_0005"])
+        self.assertIn("PENDING", r["h71_0005"]["confirmatory_look"])
+
+    def test_adaptation_rule_and_elimination(self):
+        E = self.E
+        v = {"base": {"ic": {"t": 0.5}, "gross_excess": {"t": 3}}, "a": {"ic": {"t": 1.2}, "gross_excess": {"t": 0}}}
+        self.assertEqual(E.choose(v, "rank"), "a")
+        self.assertEqual(E.choose(v, "event"), "base")
+        sel = {"net_excess": {"mean": -0.001, "t": -0.5}}
+        sur = {"net_excess": {"mean": -0.002}, "gross_excess": {"mean": 0.001, "t": 0.3}, "ic": {"t": 0.2}, "max_drawdown_net": -0.5,
+               "max_drawdown_universe": -0.3, "beta_to_universe": 1.0, "avg_largest_sector_share": 0.2, "worst_two_months_excess": -0.02,
+               "exec": {"avg_cost_per_side": 0.001, "unfilled_share": 0.0, "avg_days_to_exit_1m_at_10pct_volume": 0.1},
+               "placebo_percentile": 0.6, "quintile_order": 0.5}
+        fired = E.eliminate(sel, sur, "rank")
+        self.assertEqual(fired, ["X1_drawdown", "X2_underperformance", "X5_statistical_weakness"])
+
+    def test_guard_refuses_without_a_frozen_protocol(self):
+        from tools.fb72 import registry as RG
+        with tempfile.TemporaryDirectory() as d:
+            old = RG.PATH
+            RG.PATH = Path(d) / "r.jsonl"
+            try:
+                with self.assertRaises(SystemExit):
+                    self.E.main(["run"])
+            finally:
+                RG.PATH = old
+
+
+class Postmortem(unittest.TestCase):
+    def test_reconciles_the_trial_records_without_editing_them(self):
+        if not (ROOT / "data/fb72/eval/results.json").exists():
+            self.skipTest("no FB72 evaluation results in this checkout")
+        from tools.fb72 import postmortem as PM
+        before = (ROOT / "data/fb72/eval_prereg.json").read_bytes()
+        pm = PM.run()
+        self.assertEqual((ROOT / "data/fb72/eval_prereg.json").read_bytes(), before)
+        mt = pm["multiple_testing"]
+        self.assertEqual((mt["registered_trials"], mt["trial_srs_recorded"]), (17, 16))
+        self.assertTrue(all(v < 0.95 for v in mt["dsr_sensitivity"].values()))
+        self.assertGreater(pm["power"]["evaluation_gate"]["mde_80pct"], 0.01)
+        self.assertEqual(sum(1 for c in pm["criteria"] if not c["passed"]), 5)
+        self.assertTrue(PM.escalations())

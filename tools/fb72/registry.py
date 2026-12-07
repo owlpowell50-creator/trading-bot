@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PATH = Path(os.environ.get("FB72_REGISTRY") or ROOT / "state" / "fb72" / "registry.jsonl")
 KINDS = {"hypothesis", "intake", "critique", "priority", "selection", "spec", "preregistration", "eligibility", "dev_result",
          "eval_result", "risk_review", "execution_review", "audit", "decision", "failure_analysis", "lesson", "lineage",
-         "challenger", "amendment", "cycle", "correction", "diagnosis", "memory", "protocol", "recovery"}
+         "challenger", "amendment", "cycle", "correction", "diagnosis", "memory", "protocol", "recovery",
+         "postmortem", "escalation", "agent", "elimination", "baseline", "package", "scorecard", "reply"}
 GENESIS = "0" * 64
 
 

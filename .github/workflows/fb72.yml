@@ -1,7 +1,8 @@
 # Financial Brain 72.0 PROJECT EVOLUTION: the historical lab's stages (research only, never trades). Runs when
 # data/fb72/STAGE changes on the claude-3/fb72 branch. eligibility: qualification counts only. develop: the selected
 # strategies on the development window (2017-2020). evaluate: the preregistered strategies on the evaluation window
-# (2021-07..2024-05), once. Each stage refuses unless its inputs are frozen in state/fb72/registry.jsonl. No bar after
+# (2021-07..2024-05), once. eco: the FB72-PROTOCOL-2 strategy-agent pilot on the development window only (bars
+# after 2021-01-08 masked). Each stage refuses unless its inputs are frozen in state/fb72/registry.jsonl. No bar after
 # 2024-06-28 is used (FB64 cohort C stays untouched). Prices stay in the caches, never committed.
 name: FB72 strategy evolution lab
 on:
@@ -78,7 +79,9 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python -m tools.fb72.lab "${{ steps.st.outputs.stage }}"
+        run: |
+          st="${{ steps.st.outputs.stage }}"
+          if [ "$st" = "eco" ]; then python -m tools.fb72.eco run; else python -m tools.fb72.lab "$st"; fi
       - name: Keep the FB40 SEC extract for the next stage
         if: always() && !startsWith(steps.fsec.outputs.cache-matched-key, 'fb72-') && hashFiles('data/factor/sec.json.gz') != ''
         uses: actions/cache/save@v5

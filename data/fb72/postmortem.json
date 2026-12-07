@@ -1,0 +1,318 @@
+{
+ "strategy": "H72-14 (persistent cash conversion with clean working capital)",
+ "window": "evaluation 2021-07..2024-05 (35 months), opened once",
+ "rule": "computed from recorded results only; SUPPORTED = a recorded number shows it; POSSIBLE = not tested",
+ "criteria": [
+  {
+   "check": "mean net excess has the predicted sign, Newey-West |t| >= 2.0",
+   "passed": false,
+   "value": {
+    "mean": 0.0014828192886393945,
+    "t": 0.3398861027493622
+   }
+  },
+  {
+   "check": "Holm-adjusted one-sided p < 0.05",
+   "passed": false,
+   "value": 0.36697115134177793
+  },
+  {
+   "check": "deflated Sharpe probability >= 0.95",
+   "passed": false,
+   "value": 0.02915012633239794
+  },
+  {
+   "check": "factor alpha with the predicted sign, |t| >= 1.5",
+   "passed": false,
+   "value": {
+    "b": 0.0016666388825314024,
+    "t": 0.32675120988085155
+   }
+  },
+  {
+   "check": "sign survives 25 bp per side",
+   "passed": true,
+   "value": 0.0009190874025564219
+  },
+  {
+   "check": "placebo: beats 95% (avoid list: below 5%)",
+   "passed": false,
+   "value": 0.7966666666666666
+  }
+ ],
+ "criteria_reading": {
+  "SUPPORTED": [
+   "five of six checks failed; the one that passed (sign survives 25 bp per side: +0.092%/month) only shows the mean was positive",
+   "the five failures are not five independent findings: t (0.34), the Holm p (one strategy evaluated, so Holm = the raw one-sided p 0.367), the deflated Sharpe ratio (0.029), the factor alpha (t 0.33) and the placebo percentile (80) all measure one fact: a mean of +0.15%/month is small next to a monthly tracking error of 2.17%"
+  ]
+ },
+ "power": {
+  "evaluation_gate": {
+   "se": 0.004362694669316476,
+   "gate_t": 2.0,
+   "mde_80pct": 0.012397033172329697,
+   "power_at": {
+    "0.1%/month": 0.03829832483265516,
+    "0.2%/month": 0.06158933561183311,
+    "0.3%/month": 0.09470076433728453,
+    "0.5%/month": 0.19657484232783823,
+    "1.0%/month": 0.6149183603648701
+   }
+  },
+  "development_gate_H72-01": {
+   "se": 0.0019473113813824035,
+   "gate_t": 1.5,
+   "mde_80pct": 0.004559824330645036,
+   "power_at": {
+    "0.1%/month": 0.1619509104911973,
+    "0.2%/month": 0.3181269622330254,
+    "0.3%/month": 0.5161868939058699,
+    "0.5%/month": 0.857159159730855,
+    "1.0%/month": 0.999861163551786
+   }
+  },
+  "months_needed_for_0.3pct": {
+   "gate t 2.0, 80% power": 420.8999699486781,
+   "gate t 1.5, 80% power": 285.8106616942459
+  },
+  "SUPPORTED": [
+   "with a standard error of 0.44%/month the evaluation could reliably (80%) detect only a true edge of 1.24%/month or more (about 15% a year)",
+   "at a true edge of 0.3%/month the chance of passing the t >= 2.0 check was 9%; at H72-01's development estimate (+0.10%/month) it was 4%",
+   "detecting 0.3%/month at this tracking error needs about 421 months; the free point-in-time daily data in the repo spans about 131 months (2016-01..2026-11), and everything after 2024-06-28 is reserved or not yet usable"
+  ],
+  "POSSIBLE": [
+   "published equity anomalies of this kind are often reported at 0.2-0.6%/month before costs, and after publication many shrink: a real edge of that size could not have been confirmed by this design"
+  ]
+ },
+ "factors": {
+  "coef": {
+   "CMA": {
+    "b": 0.0036687451335159146,
+    "t": 0.028627871150006368
+   },
+   "HML": {
+    "b": -0.006500297314698259,
+    "t": -0.034311676160442714
+   },
+   "MOM": {
+    "b": -0.25711494153473674,
+    "t": -2.730650115129555
+   },
+   "QMJ": {
+    "b": -0.02637686496960024,
+    "t": -0.14472022908016852
+   },
+   "SMB": {
+    "b": -0.2562584490009574,
+    "t": -1.7655581722735836
+   },
+   "alpha": {
+    "b": 0.0016666388825314024,
+    "t": 0.32675120988085155
+   }
+  },
+  "r2": 0.2103510213111568,
+  "beta_to_universe": 0.8675805146661499,
+  "SUPPORTED": [
+   "momentum proxy beta -0.26 (t -2.7): the weak-price filter bought losers; momentum earned +0.53%/month in the window, so the filter cost return",
+   "size proxy beta -0.26 (t -1.8): a tilt toward larger stocks",
+   "factor alpha +0.17%/month (t +0.33), R2 0.21"
+  ]
+ },
+ "regimes": {
+  "by_regime": {
+   "above": {
+    "mean": 0.005138216986431937,
+    "n": 25,
+    "sd": 0.021700422681600922,
+    "se": 0.005033450904034644,
+    "t": 1.020813967275079
+   },
+   "below": {
+    "mean": -0.007655674955841962,
+    "n": 10,
+    "note": "fewer than 12 months: no t-statistic",
+    "se": null,
+    "t": null
+   }
+  },
+  "by_year": {
+   "2021": {
+    "mean": -0.00010562987530174604,
+    "months": 6
+   },
+   "2022": {
+    "mean": 0.0004652895987993129,
+    "months": 12
+   },
+   "2023": {
+    "mean": 0.008397390234273702,
+    "months": 12
+   },
+   "2024": {
+    "mean": -0.01076394072853738,
+    "months": 5
+   }
+  },
+  "halves": {
+   "2021-07..2022-12": {
+    "mean": 0.0002749831074322932,
+    "n": 18,
+    "sd": 0.016407176098429687,
+    "se": 0.0032874424071282185,
+    "t": 0.08364651707237292
+   },
+   "2023-01..2024-05": {
+    "mean": 0.002761704656976325,
+    "n": 17,
+    "sd": 0.02659901152374707,
+    "se": 0.008191658890572384,
+    "t": 0.33713618863631095
+   }
+  },
+  "SUPPORTED": [
+   "SPY above its 10-month average: +0.51%/month over 25 months; below: -0.77%/month over 10 months (too few for a t-statistic)",
+   "2023 +0.84%/month, 2024 (5 months) -1.08%/month: the result rests on one good year"
+  ],
+  "POSSIBLE": [
+   "the 2022 rate shock and 2023 recovery may change how cash-flow signals are priced; two regimes in 35 months cannot show it"
+  ]
+ },
+ "costs": {
+  "gross": 0.0018630701757914603,
+  "net": 0.0014828192886393945,
+  "drag": 0.00038025088715206497,
+  "turnover": 0.17362491440860994,
+  "stress_25bp": 0.0009190874025564219,
+  "bot1_level2_bps": 2.084734365082953,
+  "SUPPORTED": [
+   "costs were not the reason: gross +0.19%/month (t 0.43) vs net +0.15%; turnover 17% a month; BOT 1's level-2 model gives 2.1 bp a side against the lab's 10 bp"
+  ]
+ },
+ "benchmark": {
+  "vs_equal_weight_universe_gross": 0.0014828192886393945,
+  "vs_spy": -0.00478952055132069,
+  "universe_mean": 0.0021868167149869952,
+  "spy_mean": 0.00845915655494708,
+  "sector_neutral": {
+   "mean": 0.003030686009265312,
+   "n": 35,
+   "sd": 0.015932003792756264,
+   "se": 0.003254077661486399,
+   "t": 0.9313502394656906
+  },
+  "SUPPORTED": [
+   "against SPY the strategy trailed by 0.48%/month, but the equal-weight universe itself trailed SPY by 0.63%/month (large companies led): SPY measures the universe, not the signal",
+   "sector-neutral gross excess +0.30%/month (t 0.93): sector bets did not hide an edge",
+   "the primary benchmark was the equal-weight universe GROSS of costs, a handicap of about the cost drag"
+  ]
+ },
+ "execution": {
+  "unfilled": {
+   "entries": 1338,
+   "share": 0.0,
+   "unfilled": 0
+  },
+  "simulator": {
+   "lab_base_bps_per_side": 10.0,
+   "level": 2,
+   "max_cost_bps": 2.2104032596481638,
+   "max_participation": 8.826812741763805e-05,
+   "mean_cost_bps_per_side": 2.084734365082953,
+   "note": "BOT 1's level-2 assumptions (labelled assumptions, not observed spreads); the lab's 10 bp base is the higher",
+   "orders": 37
+  },
+  "second_path": {
+   "corr_monthly_excess": 0.988827477869547,
+   "mean_main": 0.0018630701757914603,
+   "mean_second": 0.002265806504202437,
+   "same_sign": true
+  },
+  "SUPPORTED": [
+   "0 unfilled of 1338 entries; maximum participation 0.00009 of the fill day's volume for $100,000",
+   "a second code path (month-end closes) agreed: correlation 0.989"
+  ],
+  "LIMITS": [
+   "daily bars only: spreads and impact are assumptions; no quotes, no order book, no intraday timing",
+   "delisting payouts are missing from the bars"
+  ]
+ },
+ "multiple_testing": {
+  "registered_trials": 17,
+  "trial_srs_recorded": 16,
+  "dsr_sensitivity": {
+   "as recorded (N=17, variance of 16 raw-sign sample Sharpe ratios)": 0.02915012633239794,
+   "N=16 (only trials with a development Sharpe ratio)": 0.031537897730271935,
+   "variance of hypothesis-signed Sharpe ratios (avoid lists flipped)": 0.036080245296176094,
+   "null variance 1/T (no trial dispersion used)": 0.08036667918472107,
+   "a single test (N=1)": 0.657889932611769
+  },
+  "SUPPORTED": [
+   "the evaluation preregistration counts 17 trials but lists 16 Sharpe ratios: the 16 development definitions each have one; H72-14 was counted as the 17th trial and has no development Sharpe ratio because it was never run on the development window (by design: decide.eval_plan adds it to the count)",
+   "the two stages used different Sharpe ratio definitions: the development stage (lab.develop) divided by the population standard deviation, the preregistration (decide.eval_plan) by the sample standard deviation (n-1): about 1% apart",
+   "both lists keep the RAW sign: the three H72-13 avoid-list trials (+0.41 to +0.50) and the H72-18 control (+0.27) enter with their raw sign, while each strategy's own deflated Sharpe ratio flips an avoid list's series; their large positive values (a factor tilt, not noise) dominate the trial variance and push the hurdle Sharpe ratio to about 0.39",
+   "under every reading in dsr_sensitivity the deflated Sharpe probability of H72-14 stays far below 0.95, so the verdict does not depend on the discrepancy; the records are left as written and explained here"
+  ],
+  "change_for_next_cycle": "one Sharpe ratio definition (sample standard deviation), hypothesis-signed trial Sharpe ratios, and every counted trial listed by name with its Sharpe ratio or the reason it has none"
+ },
+ "portfolio": {
+  "avg_names": 54.22857142857143,
+  "empty_months": 0,
+  "largest_sector": 0.292137444340766,
+  "liquidity": {
+   "above_median_dollar_volume": {
+    "mean": 0.0007270528580091933,
+    "n": 35,
+    "sd": 0.02876921763161109,
+    "se": 0.00491235385071506,
+    "t": 0.14800498500395298
+   },
+   "below_median": {
+    "mean": 0.002244562692748018,
+    "n": 35,
+    "sd": 0.03169521007707606,
+    "se": 0.006021994351964627,
+    "t": 0.3727274656137377
+   }
+  },
+  "SUPPORTED": [
+   "about 54 names, equal weight, three overlapping monthly cohorts, no empty month, largest sector 29% on average, beta 0.87: a diversified long-only basket whose return is mostly the market's",
+   "long-only excess returns carry the whole universe's noise in the tracking error; a long-short or rank-correlation test of the same signal would have more power (diagnostic only: the bots cannot sell short)"
+  ]
+ },
+ "data": {
+  "SUPPORTED": [
+   "H72-14 needs three consecutive annual 10-K reports and uses values first filed 2-3 months after the fiscal year end; non-financial firms only"
+  ],
+  "POSSIBLE": [
+   "the market may price cash conversion from the earnings release and the 10-Q before the 10-K is filed, so a 10-K-dated signal may arrive after the information (no release dates were used)"
+  ]
+ },
+ "drawdown": {
+  "max_drawdown_net": -0.27129751534950564,
+  "max_drawdown_universe": -0.27110605206715765,
+  "kill_switch": 0.08,
+  "exposure_to_stay_within_8pct": 0.2948792210534551,
+  "SUPPORTED": [
+   "maximum drawdown -27.1%, the same as the equal-weight universe's (-27.1%): the strategy carries the market's drawdown; to stay within the 8% paper kill switch it would have had to hold about 29% of capital in stocks"
+  ],
+  "decision": "REJECTED FROM ADVANCEMENT UNDER CURRENT CONSTRAINTS; escalated for independent assessment; the 8% threshold is not changed"
+ },
+ "economics": {
+  "SUPPORTED": [
+   "the cash-conversion signal kept the predicted sign in both windows (development +0.10%/month, evaluation +0.15%/month) and in both evaluation halves, but at t 0.5 and 0.3: no evidence of an edge, no evidence against a small one"
+  ],
+  "POSSIBLE": [
+   "the accrual and cash-flow anomalies are published (since 1996) and may be largely priced",
+   "annual filings arrive late (see data)",
+   "the momentum drag of the weak-price filter may hide a small cash-conversion effect (C72-01 asks this; it needs fresh data)",
+   "a cash-conversion effect may exist only in smaller, less covered stocks, outside or at the edge of the 1,000 most traded"
+  ]
+ },
+ "lessons_for_design": [
+  "test the signal's information with more power (monthly rank correlation across all stocks, long-short spread) beside the long-only portfolio; decide on preregistered criteria for both",
+  "report the minimum detectable effect before a test runs; do not spend a held-out window on a test with under 20% power at a plausible effect size",
+  "count trials by name with hypothesis-signed Sharpe ratios",
+  "treat the 8% kill switch as an advancement constraint from the start: every long-only stock strategy so far carried the market's drawdown"
+ ]
+}
