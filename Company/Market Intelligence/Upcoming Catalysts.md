@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-05
+updated: 2026-12-07
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-05 15:15 UTC (10:15 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-07 14:07 UTC (09:07 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -30,14 +30,28 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-05 15
 
 ## News today on symbols the bots trade
 
-- MU: [[EV-20261204-MU-analyst-action-a4a791|New Street Research Adjusts Micron Technology Price Target]] (LOW)
-- V: [[EV-20261204-V-technology-or-product-d87f7f|Visa Economic Empowerment Institute Launches Financial Connectivity Indicator]] (LOW)
-- XOM: [[EV-20261204-XOM-technology-or-product-8ba450|ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades]] (LOW)
-- JPM: [[EV-20261204-JPM-regulation-or-legal-fb4b15|JPMorgan Chase Files Voting Rights Notification for LANXESS AG]] (LOW)
-- COST: [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (LOW)
-- UBER: [[EV-20261204-UBER-analyst-action-ee10ee|Evercore Initiates Coverage of Uber Technologies with Buy Rating]] (LOW)
-- LLY: [[EV-20261204-LLY-technology-or-product-9a287e|Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China]] (LOW)
-- BA: [[EV-20261204-BA-regulation-or-legal-9c5e3f|Securities Class Action Filed Against Boeing Over 737 Production Targets]] (LOW)
+- DIS: [[EV-20261205-h6fe925-regulatory-or-legal-update-ff905a|US State Department Expresses Concern Over UK Proposal for Streaming License Fees]] (pending)
+- UNH: [[EV-20261206-UNH-regulatory-or-legal-update-2708c6|Luigi Mangione Apologizes for Killing UnitedHealthcare CEO in Court Filing]] (pending)
+- QCOM: [[EV-20261206-QCOM-technology-or-product-02588e|Qualcomm Announces Firewheel AI Chip with Integrated HBM Memory]] (pending)
+- BAC: [[EV-20261206-BAC-financing-33c671|Bank of America Named as Coordinator for Moonshot AI IPO]] (pending)
+- CRM: [[EV-20261206-CRM-technology-or-product-52b42f|Salesforce Introduces New AI Agent Features: Agent Identity and Agent Memory]] (pending)
+- TSLA: [[EV-20261206-TSLA-regulatory-or-legal-update-ffa3ff|California Judge Issues Tentative Ruling in Tesla Race Discrimination Case]] (pending)
+- AMZN: [[EV-20261206-AMZN-analyst-action-534b43|Bank of America Reaffirms Buy Rating on Amazon]] (pending)
+- MU: [[EV-20261207-MU-analyst-action-5756c4|Bernstein Downgrades Micron Technology to Market-Perform]] (pending)
+- JPM: [[EV-20261207-JPM-holdings-disclosure-fde3e3|JPMorgan Chase Withdraws Major Holdings Notification for Bodycote Plc]] (pending)
+- AAPL: [[EV-20261207-AAPL-technology-or-product-d4b69d|Apple Explores Potential App Store for AI Agents]] (pending)
+- META: [[EV-20261207-META-technology-or-product-cbaa7b|Meta to Launch Anti-Grooming Measures on Facebook and Instagram in the UK]] (pending)
+- LLY: [[EV-20261207-LLY-analyst-action-592d43|William Blair Initiates Coverage of Eli Lilly and Company with Outperform Rating]] (pending)
+- TSLA: [[EV-20261207-TSLA-analyst-action-83524c|Jefferies Adjusts Price Target on Tesla to $435 From $375]] (pending)
+- TSLA: [[EV-20261207-TSLA-disclosure-b16836|Tesla, Inc.: 8-K Item 8.01 other events]] (pending)
+- INTC: [[EV-20261207-INTC-technology-or-product-f0567a|Reply S.p.A. and Intel Announce Strategic Collaboration for AWS Cloud Solutions]] (pending)
+- QCOM: [[EV-20261207-QCOM-analyst-action-f2e4ab|Fubon Securities Adjusts Price Target on QUALCOMM to $185 From $200]] (pending)
+- CRM: [[EV-20261207-CRM-analyst-action-711fda|Phillip Securities Upgrades Salesforce to Buy]] (pending)
+- BA: [[EV-20261207-BA-analyst-action-8b4acd|Deutsche Bank Adjusts Boeing Price Target to $153]] (pending)
+- AMZN: [[EV-20261207-AMZN-technology-or-product-7d9b04|Space42 and Amazon Leo Announce Partnership for Broadband Services in the UAE]] (pending)
+- AMZN: [[EV-20261207-AMZN-financing-b4d15d|Amazon Participates in Blue Origin's $10 Billion Series A Funding Round]] (pending)
+- CRM: [[EV-20261207-CRM-insider-transaction-863a00|Salesforce Insider David Kirk Purchases Shares]] (pending)
+- ADBE: [[EV-20261207-ADBE-analyst-action-b2643f|JPMorgan Adjusts Price Target on Adobe to $270 From $315]] (pending)
 
 ## Results dates announced by companies (1)
 

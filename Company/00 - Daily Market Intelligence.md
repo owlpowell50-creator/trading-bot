@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-05
+updated: 2026-12-07
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-05 · **Last successful refresh:** 2026-12-05 15:15 UTC (10:15 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-07 · **Last successful refresh:** 2026-12-07 14:07 UTC (09:07 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,25 +20,36 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1 | 2026-12-05 15:01 UTC (10:01 New York) |
+| alpaca_news | working | 957 | 2026-12-07 14:05 UTC (09:05 New York) |
 | fed_press | working | 1 | 2026-12-04 21:30 UTC (16:30 New York) |
-| sec_8k | working | 0 | — |
+| sec_8k | working | 68 | 2026-12-07 14:06 UTC (09:06 New York) |
 
-Last run: 2 items processed, 0 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 1026 items processed, 519 new events, 3 duplicate copies linked instead of re-reported, 9 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Investment Plan]] (results; INSUFFICIENT EVIDENCE; 2026-12-05 03:01 UTC)
-- **MEDIUM** [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-04 21:31 UTC)
-- **MEDIUM** [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
-- **MEDIUM** [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-04 23:02 UTC)
+- **HIGH** [[EV-20261207-SPCX-deal-break-20182b|Tesla and SpaceX Terminate Merger Talks]] (deal break; BEARISH SCENARIO; 2026-12-07 12:31 UTC)
+- **MEDIUM** [[EV-20261206-ARE-index-change-6d0ab6|Alexandria Real Estate Equities to be removed from S&P 500]] (index change; INSUFFICIENT EVIDENCE; 2026-12-06 14:02 UTC)
+- **MEDIUM** [[EV-20261206-RDDT-enforcement-or-litigation-08ddeb|Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-07 02:02 UTC)
+- **MEDIUM** [[EV-20261206-COIN-enforcement-or-litigation-6fa62a|Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-07 02:03 UTC)
+- **MEDIUM** [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]] (restructuring; BEARISH SCENARIO; 2026-12-07 09:32 UTC)
+- **MEDIUM** [[EV-20261207-UNP-merger-or-acquisition-c27dce|Department of Justice Delays Comment on Union Pacific-Norfolk Southern Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 11:31 UTC)
+- **MEDIUM** [[EV-20261207-NSC-merger-or-acquisition-7c6f61|U.S. Department of Justice Delays Review of Union Pacific-Norfolk Southern Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 11:32 UTC)
+- **MEDIUM** [[EV-20261207-NSC-enforcement-or-litigation-996ccb|Indiana Court of Appeals Affirms $4.9 Million Judgment Against Norfolk Southern]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-07 11:32 UTC)
+- **MEDIUM** [[EV-20261207-SM-merger-or-acquisition-5c74f6|SM Energy to Divest Remaining South Texas Assets for $2 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 12:31 UTC)
+- **MEDIUM** [[EV-20261207-OVV-merger-or-acquisition-1d97ad|Ovintiv to Acquire CSV Midstream Solutions for $1.2 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 12:32 UTC)
+- **MEDIUM** [[EV-20261207-BSX-merger-or-acquisition-bdb834|Merit Medical Systems to Acquire Boston Scientific's Peripheral Embolization Coil Portfolio]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 13:01 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Investment Plan]] (results; INSUFFICIENT EVIDENCE; 2026-12-05 03:01 UTC)
-- **MEDIUM** [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-04 21:31 UTC)
-- **MEDIUM** [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-04 23:01 UTC)
-- **MEDIUM** [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-04 23:02 UTC)
+- **HIGH** [[EV-20261207-SPCX-deal-break-20182b|Tesla and SpaceX Terminate Merger Talks]] (deal break; BEARISH SCENARIO; 2026-12-07 12:31 UTC)
+- **MEDIUM** [[EV-20261206-ARE-index-change-6d0ab6|Alexandria Real Estate Equities to be removed from S&P 500]] (index change; INSUFFICIENT EVIDENCE; 2026-12-06 14:02 UTC)
+- **MEDIUM** [[EV-20261206-RDDT-enforcement-or-litigation-08ddeb|Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-07 02:02 UTC)
+- **MEDIUM** [[EV-20261206-COIN-enforcement-or-litigation-6fa62a|Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-07 02:03 UTC)
+- **MEDIUM** [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]] (restructuring; BEARISH SCENARIO; 2026-12-07 09:32 UTC)
+- **MEDIUM** [[EV-20261207-UNP-merger-or-acquisition-c27dce|Department of Justice Delays Comment on Union Pacific-Norfolk Southern Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 11:31 UTC)
+- **MEDIUM** [[EV-20261207-NSC-merger-or-acquisition-7c6f61|U.S. Department of Justice Delays Review of Union Pacific-Norfolk Southern Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 11:32 UTC)
+- **MEDIUM** [[EV-20261207-NSC-enforcement-or-litigation-996ccb|Indiana Court of Appeals Affirms $4.9 Million Judgment Against Norfolk Southern]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-07 11:32 UTC)
 
 ## Fixed income
 
@@ -58,20 +69,31 @@ Last run: 2 items processed, 0 new events, 0 duplicate copies linked instead of 
 
 ## Commodities
 
-- nothing material in the window
+- **MEDIUM** [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]] (restructuring; BEARISH SCENARIO; 2026-12-07 09:32 UTC)
+- **MEDIUM** [[EV-20261207-SM-merger-or-acquisition-5c74f6|SM Energy to Divest Remaining South Texas Assets for $2 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 12:31 UTC)
+- **MEDIUM** [[EV-20261207-OVV-merger-or-acquisition-1d97ad|Ovintiv to Acquire CSV Midstream Solutions for $1.2 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 12:32 UTC)
 
 ## Sector implications
 
-- Consumer Discretionary: MUSA
-- Health Care: AMGN, BDX
-- Industrials: MOD
+- Energy: BP, OVV, SM
+- Financials: COIN
+- Health Care: BSX
+- Industrials: NSC, UNP
+- Information Technology: RDDT, SPCX
+- Real Estate: ARE
 
 ## Trading implications
 
-- [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Inv]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261204-AMGN-regulation-or-legal-873ab0|U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261204-MUSA-regulation-or-legal-3c0e55|Murphy USA Named in Antitrust Class Action Lawsuit Over Algorithmic Pricing]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261204-MOD-merger-or-acquisition-5b8699|Samsung Electronics in Advanced Talks to Acquire Modexus Solutions for $15 Billi]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261207-SPCX-deal-break-20182b|Tesla and SpaceX Terminate Merger Talks]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261206-ARE-index-change-6d0ab6|Alexandria Real Estate Equities to be removed from S&P 500]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261206-RDDT-enforcement-or-litigation-08ddeb|Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261206-COIN-enforcement-or-litigation-6fa62a|Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261207-UNP-merger-or-acquisition-c27dce|Department of Justice Delays Comment on Union Pacific-Norfolk Southern Merger]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261207-NSC-merger-or-acquisition-7c6f61|U.S. Department of Justice Delays Review of Union Pacific-Norfolk Southern Merge]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261207-NSC-enforcement-or-litigation-996ccb|Indiana Court of Appeals Affirms $4.9 Million Judgment Against Norfolk Southern]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261207-SM-merger-or-acquisition-5c74f6|SM Energy to Divest Remaining South Texas Assets for $2 Billion]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261207-OVV-merger-or-acquisition-1d97ad|Ovintiv to Acquire CSV Midstream Solutions for $1.2 Billion]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -124,4 +146,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-05]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-07]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
