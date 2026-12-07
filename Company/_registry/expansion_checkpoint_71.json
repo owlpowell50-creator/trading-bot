@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T18:36:50+00:00",
- "repo_commit": "ad2b83e405a05b3869b94a3ddd293eecfa44fdf2",
+ "updated": "2026-12-07T18:42:44+00:00",
+ "repo_commit": "56c451dfc86320d760c43ad7d9b04e1d5fae2e18",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -269,6 +269,12 @@
     "effect": "answers that cite these figures no longer misstate them"
    },
    {
+    "item": "none (generality)",
+    "failure": "the look-ahead rule caught 'next year's earnings will beat' but not 'will report strong earnings next quarter' (word order)",
+    "change": "the look-ahead rule looks for a future word and an outcome word anywhere in the idea",
+    "effect": "found by FB71's own unit test, not by the benchmark"
+   },
+   {
     "item": "O2",
     "failure": "the duplicate check missed the Wiki notes 'Recession lights are context, not trading rules' and 'Macro and crash filters have not beaten the plain momentum rule'",
     "change": "none: left as a known weakness of the originality check (title and body word overlap)",
@@ -309,6 +315,13 @@
    "at": "2026-12-07",
    "subject": "FB71 handoff H71-0005 (accrual reversal) for a formal test; CH-4 utility evidence",
    "ack_requested": true
+  },
+  {
+   "id": "M-0099",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 data request Q71-0030: identities of XOM, HONA, VYLR; partial utility capex concepts",
+   "ack_requested": false
   }
  ],
  "colour_groups": {

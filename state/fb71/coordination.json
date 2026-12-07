@@ -5,7 +5,8 @@
   "Q71-0022": "M-0097",
   "Q71-0027": "M-0097",
   "Q71-0018": "M-0098",
-  "H71-0005": "M-0098"
+  "H71-0005": "M-0098",
+  "Q71-0030": "M-0099"
  },
  "messages": [
   {
@@ -21,6 +22,13 @@
    "at": "2026-12-07",
    "subject": "FB71 handoff H71-0005 (accrual reversal) for a formal test; CH-4 utility evidence",
    "ack_requested": true
+  },
+  {
+   "id": "M-0099",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 data request Q71-0030: identities of XOM, HONA, VYLR; partial utility capex concepts",
+   "ack_requested": false
   }
  ],
  "how": "vault Company/_coordination/coord.py send (asynchronous; delivery verified by the message id the tool returns; replies arrive in the inbox)"

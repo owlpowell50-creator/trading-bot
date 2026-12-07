@@ -10,7 +10,7 @@ updated: 2026-12-07
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `ad2b83e405a0`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `56c451dfc863`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -134,7 +134,7 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 | BOT 1 | Q71-0020: Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes) | SENT (M-0097) |
 | BOT 1 | Q71-0022: Data request (BOT 1 or the owner): dated capex guidance (8-K exhibits; not in an allowed structured source) | SENT (M-0097) |
 | BOT 1 | Q71-0027: Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates) | SENT (M-0097) |
-| BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | NOT SENT YET |
+| BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | SENT (M-0099) |
 
 ## Validation results
 
@@ -170,6 +170,7 @@ Held-out items FB71 failed: C3 (0.00), C4 (0.00), O2 (0.00), F1 (0.00).
 | F1 | the idea was not mapped to its mechanism (word overlap diluted by long descriptions) | ideas.from_question matches the prompt's distinctive word stems against the whole mechanism description; memory.recall maps re-worded ideas to a mechanism | the re-worded idea now maps to H71-0001 (FALSIFIED); not measured on held-out data |
 | C2 (passed) | none in the score, but the answer listed 'discount rate and multiple compression' (a rising-rate mechanism) for a falling-rate question | library mechanisms can name words that exclude them ('falling rates') | the irrelevant mechanism is no longer offered for falling-rate questions |
 | none (answer quality) | two finders asserted their mechanism whatever the sign or plausibility of the figure: TRV's investment income ROSE 23% while yields fell, and AEP's capex 'rose 765%' because its standard XBRL concept holds only part of its construction spending | the insurer finder labels a rise as a counterexample; the utility capex finder drops companies whose capex is below half their depreciation and says why | answers that cite these figures no longer misstate them |
+| none (generality) | the look-ahead rule caught 'next year's earnings will beat' but not 'will report strong earnings next quarter' (word order) | the look-ahead rule looks for a future word and an outcome word anywhere in the idea | found by FB71's own unit test, not by the benchmark |
 | O2 | the duplicate check missed the Wiki notes 'Recession lights are context, not trading rules' and 'Macro and crash filters have not beaten the plain momentum rule' | none: left as a known weakness of the originality check (title and body word overlap) | still failing |
 
 ## Autonomy limits
