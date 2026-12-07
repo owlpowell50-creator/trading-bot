@@ -413,6 +413,45 @@ def prog_identity(it, reg, ctx):
     return out
 
 
+def prog_bot1_ideas(it, reg, ctx):
+    """Review one detector family of BOT 1's FD-70 ideas: intake, independent re-check, artifacts, what FB71 measured, a verdict per idea."""
+    import re as _re
+    from . import bot1ideas as BI
+    r = BI.review_family(it["detector"], reg)
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "findings": [], "explanations": [], "contradictory": []}
+    from collections import Counter as _C
+    vc = _C(v["verdict"] for v in r["reviews"])
+    d = BI.load()
+    for v in r["reviews"]:
+        reg.append("BOT1_VERDICT", v["idea_id"], {k: v[k] for k in ("idea_id", "detector", "company_or_market", "symbol", "observation", "verdict", "why", "fb71_basis",
+                                                                    "linked_hypothesis", "artifacts", "intake_problems", "earlier_fb71_work")}
+                   | {"recheck": {k: len(x) if isinstance(x, list) else x for k, x in v["recheck"].items()}, "handoff_generated": r["handoff_generated"]})
+        out["findings"].append(f"{v['idea_id']} {v['symbol']}: {v['verdict']}: {v['why'][:200]}")
+        if v["verdict"] == "KEEP" and v.get("linked_hypothesis") in reg.hypotheses():
+            reg.append("HYP_UPDATE", v["linked_hypothesis"], {"kind": "new case from BOT 1 (lineage)", "fields": {},
+                                                              "note": f"FD-70 {v['idea_id']} ({v['company_or_market']}): {v['observation']}: an instance of this mechanism; no new hypothesis created",
+                                                              "evidence": ["state/fb70/handoff.json", "state/fb70/registry.jsonl"]})
+            out["hypotheses"].append(v["linked_hypothesis"])
+        idea = d["ideas"][v["idea_id"]]
+        for e in idea["available_source_evidence"][:3]:
+            m = _re.match(r"SEC EDGAR 10-K (\d{10}-\d{2}-\d{6}) \((\w+)\)", e.get("source") or "")
+            if m and v["verdict"] != "NEEDS DATA":
+                out["evidence"].append({"claim": f"{v['symbol']} {e['claim']} (BOT 1, FD-70 {v['idea_id']})", "value": e["value"], "cik": int(idea["subject_id"]), "concept": m.group(2),
+                                        "period_end": e.get("end"), "accession": m.group(1), "filed": e.get("available_at"), "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)", "verifiable": False})
+        out["missing"] += [v["why"].split(";")[0]] if v["verdict"] == "NEEDS DATA" else []
+    out["missing"] = sorted(set(out["missing"]))[:6]
+    out["explanations"] = [r["reviews"][0]["fb71_basis"]] if r["reviews"] else []
+    out["contradictory"] = sorted({a for v in r["reviews"] for a in v["alternatives"]})[:6]
+    agree = sum(v["recheck"]["agree"].__len__() for v in r["reviews"])
+    dis = sum(v["recheck"]["disagree"].__len__() for v in r["reviews"])
+    out["conclusion"] = (f"BOT 1 detector {it['detector']} ({it['name']}): {len(r['reviews'])} ideas: " + ", ".join(f"{k} {n}" for k, n in vc.most_common())
+                         + f". Independent re-check: {agree} figures agree, {dis} disagree. No idea is a recommendation; verdicts go back to BOT 1.")
+    out["confidence"] = "MODERATE"
+    if not reg.agenda() or "fd70:reply" not in {a.get("key") for a in reg.agenda().values()}:
+        out["next"].append({"kind": "owner_question", "key": "fd70:reply", "question": "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)", "needs": [], "source": "FD-70 review"})
+    return out
+
+
 def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, supersedes: list, origin: str) -> str:
     key = "correction:" + ",".join(tests) + ":" + defect[:40]
     if key in {a.get("key") for a in reg.agenda().values()}:
@@ -425,7 +464,7 @@ def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, super
     return aid
 
 
-PROGRAMS = {"contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "accounting_check": prog_accounting, "restatement": prog_restatement,
+PROGRAMS = {"contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
             "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner}
 
@@ -460,6 +499,14 @@ def _intake_bot1():
         b = max(json.loads(p.read_text())["built"] for p in cs if p.name != "consensus_summary.json")
         out.append({"kind": "bot1_package", "contract": "FB57", "key": f"bot1:FB57:{b}", "question": f"BOT 1's consensus interface (built {b}): does it pass intake, and does it change the expectations hypothesis?",
                     "source": "state/reality/consensus_*.json", "needs": ["read state/reality/consensus_NVDA.json"]})
+    fd = ROOT / "state" / "fb70" / "handoff.json"
+    if fd.exists():
+        from . import bot1ideas as BI
+        f = BI.families()
+        for det, x in sorted(f.get("families", {}).items()):
+            out.append({"kind": "bot1_ideas", "detector": det, "name": x["name"], "key": f"fd70:{det}:{f['generated']}",
+                        "question": f"BOT 1 sent {x['ideas']} FD-70 ideas from detector {det} ({x['name']}): keep, reject or needs data?",
+                        "source": "state/fb70/handoff.json", "needs": ["read state/fb70/handoff.json"]})
     return out
 
 

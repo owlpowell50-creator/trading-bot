@@ -122,10 +122,31 @@ def intake_anomalies(now: datetime) -> dict:
     return {"contract": "proposed FD-ANOM-1 (not yet published by BOT 1)", "received": len(found), "accepted": acc, "rejected": rej, "schema": ANOMALY_SCHEMA}
 
 
+def intake_fd70(now: datetime) -> dict:
+    """BOT 1's FB70 discovery ideas (contract FD-70): the contract itself; each idea is reviewed by tools/fb71/bot1ideas.py."""
+    p = ROOT / "state" / "fb70" / "handoff.json"
+    policy.guard("read", str(p))
+    if not p.exists():
+        return {"contract": "FD-70", "status": "NOT FOUND"}
+    h = json.loads(p.read_text())
+    c = h.get("contract", {})
+    reasons = []
+    if c.get("id") != "FD-70" or not c.get("version"):
+        reasons.append("no contract id or version")
+    age = _age_days(h["generated"], now)
+    if age > MAX_AGE_DAYS:
+        reasons.append(f"stale: built {age:.0f} days ago")
+    if h.get("contract_violations"):
+        reasons.append(f"BOT 1 reports contract violations: {h['contract_violations']}")
+    return {"contract": "FD-70", "version": c.get("version"), "built": h["generated"], "age_days": round(age, 1), "status": "REJECTED" if reasons else "ACCEPTED",
+            "reasons": reasons, "ideas_to_bot2": len(h.get("to_bot2", [])), "ready_for_bot3": len(h.get("ready_for_bot3", [])),
+            "how_used": "each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT"}
+
+
 def bot1_intake(now: datetime = None) -> dict:
     now = now or datetime.now(timezone.utc)
     return {"checked_at": now.isoformat(timespec="seconds"), "max_age_days": MAX_AGE_DAYS,
-            "fd691": intake_fd691(now), "consensus": intake_consensus(now), "anomalies": intake_anomalies(now)}
+            "fd691": intake_fd691(now), "consensus": intake_consensus(now), "fd70": intake_fd70(now), "anomalies": intake_anomalies(now)}
 
 
 # ------------------------------------------------------------------------------------------------ requests to BOT 1 / owner
@@ -182,7 +203,12 @@ def write_all(reg: Registry = None, now: datetime = None) -> dict:
             specs.append(h["id"])
     intake = bot1_intake(now)
     (OUT / "bot1_intake.json").write_text(json.dumps(intake, indent=1, default=str) + "\n")
+    from . import bot1ideas as BI
+    fd = BI.summary(reg)
+    if fd["ideas_reviewed"]:
+        (OUT / "fd70_review.json").write_text(json.dumps({"built": now.isoformat(timespec="seconds"), "contract": "FD-70", "reviewer": "BOT 2 (claude-2), tools/fb71/bot1ideas.py",
+                                                          "coordination_message": sent_log()["sent"].get("fd70:reply"), **fd}, indent=1, default=str) + "\n")
     reqs = data_requests(reg)
     (OUT / "requests.json").write_text(json.dumps({"built": now.isoformat(timespec="seconds"), "requests": reqs}, indent=1) + "\n")
-    return {"bot3_handoffs": specs, "bot1_intake": {k: intake[k].get("status") for k in ("fd691", "consensus")}, "anomalies_received": intake["anomalies"]["received"],
+    return {"bot3_handoffs": specs, "bot1_intake": {k: intake[k].get("status") for k in ("fd691", "consensus", "fd70")}, "fd70_reviewed": fd["ideas_reviewed"], "anomalies_received": intake["anomalies"]["received"],
             "requests": len(reqs)}

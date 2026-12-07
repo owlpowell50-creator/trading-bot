@@ -26,7 +26,7 @@ from . import policy
 ROOT = Path(__file__).resolve().parents[2]
 CRITERIA = ["analytical_value", "evidence_quality", "missing_evidence_importance", "falsifiability", "novelty", "economic_plausibility",
             "data_accessibility", "financial_significance", "research_cost", "misleading_risk"]
-TIER = {"contradiction": 0, "accounting_check": 0, "restatement": 0, "followup_test": 1, "earnings_quality": 1, "expectations": 2, "mechanism": 2, "analogy": 2, "owner_question": 1, "bot1_package": 0, "correction": 0, "identity_gap": 0}
+TIER = {"contradiction": 0, "accounting_check": 0, "restatement": 0, "followup_test": 1, "earnings_quality": 1, "expectations": 2, "mechanism": 2, "analogy": 2, "owner_question": 1, "bot1_package": 0, "correction": 0, "identity_gap": 0, "bot1_ideas": 1}
 
 
 def _mcap_rank():
