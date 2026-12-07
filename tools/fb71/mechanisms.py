@@ -1,0 +1,338 @@
+"""
+Fundamental mechanism tests (Phases 4, 7, 12): the premise of a strategy idea is tested on company fundamentals before
+anyone tests a trading rule. A premise that fails here saves BOT 3 a backtest; one that holds goes to BOT 3 as a
+handoff, still unvalidated as a strategy.
+
+Each test is REGISTERED before it runs: its sample rule, measure and the result that would support or falsify it are
+fixed in TESTS below and written to the registry (TEST_REGISTER, with the hash of the spec) before the data is read.
+Values are the 10-K figures AS FIRST FILED (state/fb71/panel.json.gz). Every test inherits two stated biases: the
+universe is today's S&P 500 (survivorship) and SEC XBRL starts around 2009.
+
+    from tools.fb71 import mechanisms as MT; MT.run("T1")
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from statistics import mean, median
+
+from . import evidence as E
+
+TESTS = {
+    "T1": {"name": "Temporary expenses: do margins recover after a restructuring year, and is the recovery more than the charge going away?",
+           "premise": "investors who treat restructuring charges as permanent are too pessimistic, because margins recover once the charge stops",
+           "sample": "non-financial company-years from fiscal 2011 with revenue of at least $1bn and restructuring charges of at least 1.5% of revenue, with the next fiscal year reported",
+           "measure": "change in operating margin from year t to t+1, minus the median change of same-sector companies without a charge of 1.5% that year; and the same for the margin with the charge added back (underlying)",
+           "support": "median excess change in reported margin above 0 AND median excess change in underlying margin above 0",
+           "falsify": "median excess change in underlying margin at or below 0 (any recovery is only the charge disappearing)"},
+    "T2": {"name": "Financing structure: did companies with more short-term debt see faster interest-expense growth when rates rose (fiscal 2021 to 2023)?",
+           "premise": "companies differ in rate sensitivity because of how their debt is financed; short-term and maturing debt reprices first",
+           "sample": "non-financial companies with interest expense (or interest paid) and debt reported for fiscal years ending in 2021 and 2023, interest of at least $10m in 2021",
+           "measure": "Spearman rank correlation between the 2021 short-term debt share (current portion + short-term borrowings over total debt) and interest growth 2021 to 2023; median growth by tercile of share",
+           "support": "rank correlation above 0.10 AND top-tercile median growth above bottom-tercile median growth",
+           "falsify": "rank correlation at or below 0"},
+    "T3": {"name": "Cash conversion: do earnings built on accruals (net income well above operating cash flow) grow less the next year?",
+           "premise": "operating cash flow carries information that earnings growth misses; accrual-heavy earnings tend to reverse",
+           "sample": "non-financial company-years from fiscal 2011 with total assets of at least $1bn and the next fiscal year reported",
+           "measure": "accruals = (net income - operating cash flow) / total assets; next-year change in net income / total assets, by accrual quintile",
+           "support": "median next-year change in the highest-accrual quintile below that of the lowest-accrual quintile",
+           "falsify": "median next-year change in the highest-accrual quintile at or above the lowest quintile's",
+           "prior_art": "Sloan (1996), The Accounting Review, 'Do stock prices fully reflect information in accruals and cash flows about future earnings?': a replication on recent data, not an original idea"},
+    "T4": {"name": "Industry capital expenditure: does the big cloud spenders' capex growth line up with semiconductor revenue growth?",
+           "premise": "a customer industry's capex is a supplier industry's revenue; capex plans could identify suppliers with improving demand",
+           "sample": "calendar years 2012-2025; spenders = MSFT, AMZN, GOOGL, META, ORCL (capex summed by fiscal year end's calendar year); suppliers = S&P 500 members in the Semiconductors sub-industry (revenue summed)",
+           "measure": "Pearson correlation of yearly growth rates, same year and supplier one year later",
+           "support": "same-year or one-year-lagged correlation above 0.5",
+           "falsify": "both correlations at or below 0.2"},
+    "T5": {"name": "Capital allocation: do companies that spend more than half their operating cash flow on acquisitions see lower returns on assets two years later than their sector?",
+           "premise": "large acquisitions are often paid at prices that lower returns; a change in capital allocation signals a change in future returns",
+           "sample": "non-financial company-years from fiscal 2011 with operating cash flow above 0, total assets of at least $1bn and fiscal year t+2 reported",
+           "measure": "change in return on assets (net income / total assets) from t to t+2 minus the same-sector median change; acquirers (acquisitions > 50% of operating cash flow in t) vs the rest",
+           "support": "acquirers' median excess change below the rest's AND below 0",
+           "falsify": "acquirers' median excess change at or above the rest's"},
+    "T6": {"name": "Expectations: how many companies with strong reported growth saw their shares fall over the last year?",
+           "premise": "strong results can still disappoint when expectations were higher",
+           "sample": "S&P 500 members with net income and operating cash flow both up at least 15% in the latest fiscal year, and a 252-day return in state/titan/stock_stats.json",
+           "measure": "share with a negative 252-day return; median earnings-yield percentile in sector (TITAN valuation) of fallers vs risers",
+           "support": "descriptive only: cannot support or falsify the mechanism without pre-event expectations (consensus estimates), which no allowed source holds",
+           "falsify": "descriptive only"},
+}
+
+
+def spec_hash(tid: str) -> str:
+    return hashlib.sha256(json.dumps(TESTS[tid], sort_keys=True).encode()).hexdigest()[:16]
+
+
+def _rank(xs):
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    r = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return r
+
+
+def pearson(x, y):
+    n = len(x)
+    if n < 3:
+        return None
+    mx, my = mean(x), mean(y)
+    sx = sum((a - mx) ** 2 for a in x) ** 0.5
+    sy = sum((b - my) ** 2 for b in y) ** 0.5
+    return sum((a - mx) * (b - my) for a, b in zip(x, y)) / (sx * sy) if sx and sy else None
+
+
+def spearman(x, y):
+    return pearson(_rank(x), _rank(y))
+
+
+def _q(xs, k, n=5):
+    s = sorted(xs)
+    return s[int(len(s) * k / n): int(len(s) * (k + 1) / n)]
+
+
+def _examples(rows, key, n=3, reverse=True):
+    rows = sorted(rows, key=lambda r: r[key], reverse=reverse)
+    return rows[:n]
+
+
+# ------------------------------------------------------------------------------------------------------------------ tests
+def t1():
+    rows, base = [], {}
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        for e in E.ends(c):
+            if e < "2011-01-01":
+                continue
+            n = None
+            es = E.ends(c)
+            i = es.index(e)
+            if i + 1 < len(es):
+                n = es[i + 1]
+            if not n or E.prior_end(c, n) != e:
+                continue
+            rev0, rev1 = E.val(c, e, "revenue"), E.val(c, n, "revenue")
+            oi0, oi1 = E.val(c, e, "operating_income"), E.val(c, n, "operating_income")
+            if not rev0 or not rev1 or oi0 is None or oi1 is None or rev0 < 1e9:
+                continue
+            r0 = (E.val(c, e, "restructuring") or 0) / rev0
+            r1 = (E.val(c, n, "restructuring") or 0) / rev1
+            d = oi1 / rev1 - oi0 / rev0
+            du = (oi1 / rev1 + r1) - (oi0 / rev0 + r0)
+            rec = {"cik": c["cik"], "ticker": c["ticker"], "sector": c["sector"], "year": e[:4], "end": e, "next": n, "charge": r0, "d": d, "du": du}
+            (rows if r0 >= 0.015 else base.setdefault((c["sector"], e[:4]), [])).append(rec)
+    out = []
+    for r in rows:
+        peers = base.get((r["sector"], r["year"])) or []
+        if len(peers) < 5:
+            continue
+        r["xd"] = r["d"] - median(p["d"] for p in peers)
+        r["xdu"] = r["du"] - median(p["du"] for p in peers)
+        out.append(r)
+    xd, xdu = [r["xd"] for r in out], [r["xdu"] for r in out]
+    res = {"n": len(out), "median_excess_margin_change": median(xd) if xd else None, "median_excess_underlying_change": median(xdu) if xdu else None,
+           "share_reported_up": sum(1 for x in xd if x > 0) / len(xd) if xd else None, "share_underlying_up": sum(1 for x in xdu if x > 0) / len(xdu) if xdu else None,
+           "median_charge": median(r["charge"] for r in out) if out else None, "companies": len({r["cik"] for r in out})}
+    ok_rep = res["median_excess_margin_change"] is not None and res["median_excess_margin_change"] > 0
+    ok_und = res["median_excess_underlying_change"] is not None and res["median_excess_underlying_change"] > 0
+    verdict = "SUPPORTED" if ok_rep and ok_und else ("FALSIFIED" if not ok_und else "NOT SUPPORTED")
+    ex = []
+    for r in _examples(out, "charge", 3):
+        c = E.company(r["cik"])
+        ex += [E.item(c, r["end"], "restructuring", f"{r['ticker']} restructuring charges, fiscal {r['year']} ({r['charge']:.1%} of revenue)"),
+               E.item(c, r["end"], "operating_income"), E.item(c, r["next"], "operating_income")]
+    return res, verdict, [x for x in ex if x]
+
+
+def t2():
+    rows = []
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        e21 = next((e for e in E.ends(c) if e.startswith("2021")), None)
+        e23 = next((e for e in E.ends(c) if e.startswith("2023")), None)
+        if not e21 or not e23:
+            continue
+        i21, ev21, f21 = E.interest(c, e21)
+        i23, ev23, f23 = E.interest(c, e23)
+        sh, evd = E.short_debt_share(c, e21)
+        if not i21 or not i23 or sh is None or i21 < 1e7 or f21 != f23:
+            continue
+        rows.append({"cik": c["cik"], "ticker": c["ticker"], "sector": c["sector"], "share": sh, "growth": i23 / i21 - 1, "e21": e21, "e23": e23, "field": f21})
+    x, y = [r["share"] for r in rows], [r["growth"] for r in rows]
+    rho = spearman(x, y)
+    srt = sorted(rows, key=lambda r: r["share"])
+    t = len(srt) // 3
+    lo, hi = srt[:t], srt[-t:]
+    res = {"n": len(rows), "spearman": rho, "bottom_tercile_median_growth": median(r["growth"] for r in lo) if lo else None,
+           "top_tercile_median_growth": median(r["growth"] for r in hi) if hi else None,
+           "bottom_tercile_max_share": lo[-1]["share"] if lo else None, "top_tercile_min_share": hi[0]["share"] if hi else None}
+    ut = [r for r in rows if r["sector"] == "Utilities"]
+    if len(ut) >= 8:
+        res["utilities"] = {"n": len(ut), "spearman": spearman([r["share"] for r in ut], [r["growth"] for r in ut]),
+                            "median_growth": median(r["growth"] for r in ut)}
+    verdict = "SUPPORTED" if rho is not None and rho > 0.10 and res["top_tercile_median_growth"] > res["bottom_tercile_median_growth"] else \
+        ("FALSIFIED" if rho is not None and rho <= 0 else "NOT SUPPORTED")
+    ex = []
+    for r in _examples(rows, "share", 2) + _examples(rows, "share", 1, reverse=False):
+        c = E.company(r["cik"])
+        ex += [E.item(c, r["e21"], r["field"], f"{r['ticker']} interest, fiscal 2021"), E.item(c, r["e23"], r["field"], f"{r['ticker']} interest, fiscal 2023")]
+        ex += [E.item(c, r["e21"], f) for f in ("lt_debt_current", "short_borrowings") if E.val(c, r["e21"], f)]
+    return res, verdict, [x for x in ex if x]
+
+
+def t3():
+    rows = []
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        for i, e in enumerate(es[:-1]):
+            n = es[i + 1]
+            if e < "2011-01-01" or E.prior_end(c, n) != e:
+                continue
+            a, ni, ocf, ni1 = E.val(c, e, "assets"), E.val(c, e, "net_income"), E.val(c, e, "ocf"), E.val(c, n, "net_income")
+            if not a or a < 1e9 or ni is None or ocf is None or ni1 is None:
+                continue
+            rows.append({"cik": c["cik"], "ticker": c["ticker"], "end": e, "next": n, "acc": (ni - ocf) / a, "dni": (ni1 - ni) / a})
+    srt = sorted(rows, key=lambda r: r["acc"])
+    q = len(srt) // 5
+    low, high = srt[:q], srt[-q:]
+    res = {"n": len(rows), "companies": len({r["cik"] for r in rows}), "low_accrual_median_next_change": median(r["dni"] for r in low),
+           "high_accrual_median_next_change": median(r["dni"] for r in high), "low_quintile_max_accrual": low[-1]["acc"], "high_quintile_min_accrual": high[0]["acc"],
+           "quintile_medians": [median(r["dni"] for r in srt[k * q:(k + 1) * q]) for k in range(5)]}
+    verdict = "SUPPORTED" if res["high_accrual_median_next_change"] < res["low_accrual_median_next_change"] else "FALSIFIED"
+    ex = []
+    for r in _examples(high, "acc", 2):
+        c = E.company(r["cik"])
+        ex += [E.item(c, r["end"], "net_income"), E.item(c, r["end"], "ocf"), E.item(c, r["next"], "net_income")]
+    return res, verdict, [x for x in ex if x]
+
+
+SPENDERS = ["MSFT", "AMZN", "GOOGL", "META", "ORCL"]
+
+
+def t4():
+    cap, rev = {}, {}
+    ev = []
+    for t in SPENDERS:
+        c = E.company(t)
+        if not c:
+            continue
+        for e in E.ends(c):
+            v = E.val(c, e, "capex")
+            if v:
+                cap[int(e[:4])] = cap.get(int(e[:4]), 0) + v
+        le = E.latest_end(c)
+        ev += [E.item(c, le, "capex", f"{t} capital expenditure, fiscal year ended {le}")]
+    semis = [c for c in E.companies() if c.get("sub_industry") == "Semiconductors"]
+    for c in semis:
+        for e in E.ends(c):
+            v = E.val(c, e, "revenue")
+            if v:
+                rev.setdefault(int(e[:4]), {})[c["ticker"]] = v
+    years = list(range(2012, 2026))
+    common = [t for t in rev.get(2012, {}) if all(t in rev.get(y, {}) for y in years)]
+    rv = {y: sum(rev[y][t] for t in common) for y in years}
+    gc = {y: cap[y] / cap[y - 1] - 1 for y in years if y in cap and y - 1 in cap}
+    gr = {y: rv[y] / rv[y - 1] - 1 for y in years if y - 1 in rv}
+    same = [(gc[y], gr[y]) for y in gc if y in gr]
+    lag = [(gc[y], gr[y + 1]) for y in gc if y + 1 in gr]
+    res = {"years": len(same), "same_year_corr": pearson(*zip(*same)) if len(same) > 2 else None,
+           "lag1_corr": pearson(*zip(*lag)) if len(lag) > 2 else None, "suppliers_constant_set": common, "spenders": SPENDERS,
+           "capex_growth": {y: round(v, 3) for y, v in sorted(gc.items())}, "supplier_revenue_growth": {y: round(v, 3) for y, v in sorted(gr.items())}}
+    s, l = res["same_year_corr"] or -1, res["lag1_corr"] or -1
+    verdict = "SUPPORTED" if max(s, l) > 0.5 else ("FALSIFIED" if max(s, l) <= 0.2 else "NOT SUPPORTED")
+    for t in ("NVDA", "AMD"):
+        c = E.company(t)
+        if c:
+            le = E.latest_end(c)
+            ev += [E.item(c, le, "revenue")]
+    return res, verdict, [x for x in ev if x]
+
+
+def t5():
+    rows, base = [], {}
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        for i, e in enumerate(es[:-2]):
+            e2 = es[i + 2]
+            if e < "2011-01-01" or E.prior_end(c, es[i + 1]) != e or E.prior_end(c, e2) != es[i + 1]:
+                continue
+            a0, a2, n0, n2, ocf = E.val(c, e, "assets"), E.val(c, e2, "assets"), E.val(c, e, "net_income"), E.val(c, e2, "net_income"), E.val(c, e, "ocf")
+            if not a0 or not a2 or n0 is None or n2 is None or not ocf or ocf <= 0 or a0 < 1e9:
+                continue
+            acq = (E.val(c, e, "acquisitions") or 0) / ocf
+            r = {"cik": c["cik"], "ticker": c["ticker"], "sector": c["sector"], "year": e[:4], "end": e, "end2": e2, "acq": acq, "d": n2 / a2 - n0 / a0}
+            base.setdefault((c["sector"], e[:4]), []).append(r)
+            rows.append(r)
+    for r in rows:
+        r["x"] = r["d"] - median(p["d"] for p in base[(r["sector"], r["year"])])
+    acq = [r for r in rows if r["acq"] > 0.5]
+    rest = [r for r in rows if r["acq"] <= 0.5]
+    res = {"n_acquirers": len(acq), "n_rest": len(rest), "acquirers_median_excess_roa_change": median(r["x"] for r in acq) if acq else None,
+           "rest_median_excess_roa_change": median(r["x"] for r in rest) if rest else None,
+           "acquirers_share_below_sector": sum(1 for r in acq if r["x"] < 0) / len(acq) if acq else None}
+    a, b = res["acquirers_median_excess_roa_change"], res["rest_median_excess_roa_change"]
+    verdict = "SUPPORTED" if a is not None and a < b and a < 0 else ("FALSIFIED" if a is not None and a >= b else "NOT SUPPORTED")
+    ex = []
+    for r in _examples(acq, "acq", 3):
+        c = E.company(r["cik"])
+        ex += [E.item(c, r["end"], "acquisitions", f"{r['ticker']} acquisitions, fiscal {r['year']} ({r['acq']:.0%} of operating cash flow)"), E.item(c, r["end"], "ocf")]
+    return res, verdict, [x for x in ex if x]
+
+
+def t6():
+    st = E.stock_stats()["stats"]
+    va = E.valuation()["rows"]
+    rows = []
+    for c in E.companies():
+        e = E.latest_end(c)
+        if not e or e < "2025-01-01":
+            continue
+        gn, evn = E.growth(c, e, "net_income")
+        go, evo = E.growth(c, e, "ocf")
+        s = st.get(c["ticker"]) or {}
+        if gn is None or go is None or not s.get("available") or s.get("ret_252") is None:
+            continue
+        if gn >= 0.15 and go >= 0.15:
+            v = va.get(c["ticker"]) or {}
+            rows.append({"cik": c["cik"], "ticker": c["ticker"], "end": e, "ni_growth": gn, "ocf_growth": go, "ret_252": s["ret_252"],
+                         "ey_pct": v.get("earnings_yield_pct_in_sector"), "pe": v.get("pe"), "as_of": s.get("as_of")})
+    fall = [r for r in rows if r["ret_252"] < 0]
+    rise = [r for r in rows if r["ret_252"] >= 0]
+    res = {"n": len(rows), "fell": len(fall), "share_fell": len(fall) / len(rows) if rows else None,
+           "fallers_median_ey_pct_in_sector": E.med([r["ey_pct"] for r in fall]), "risers_median_ey_pct_in_sector": E.med([r["ey_pct"] for r in rise]),
+           "price_as_of": rows[0]["as_of"] if rows else None,
+           "examples": [{k: r[k] for k in ("ticker", "end", "ni_growth", "ocf_growth", "ret_252", "pe")} for r in sorted(fall, key=lambda r: r["ret_252"])[:5]]}
+    ex = []
+    for r in sorted(fall, key=lambda r: r["ret_252"])[:3]:
+        c = E.company(r["cik"])
+        p = E.prior_end(c, r["end"])
+        ex += [E.item(c, p, "net_income"), E.item(c, r["end"], "net_income"), E.item(c, p, "ocf"), E.item(c, r["end"], "ocf")]
+    return res, "DESCRIPTIVE ONLY", [x for x in ex if x]
+
+
+RUN = {"T1": t1, "T2": t2, "T3": t3, "T4": t4, "T5": t5, "T6": t6}
+
+
+def run(tid: str, registry=None) -> dict:
+    """Register the spec, run the test, record the result (both as registry events when a registry is given)."""
+    spec = TESTS[tid]
+    if registry is not None and not any(e["type"] == "TEST_REGISTER" and e["key"] == tid and e["data"]["spec_hash"] == spec_hash(tid) for e in registry.events):
+        registry.append("TEST_REGISTER", tid, {"spec_hash": spec_hash(tid), "spec": spec})
+    res, verdict, ev = RUN[tid]()
+    out = {"test": tid, "name": spec["name"], "verdict": verdict, "result": res, "evidence": ev, "spec_hash": spec_hash(tid),
+           "biases": ["survivorship: today's S&P 500 members only", "first-filed 10-K values; XBRL coverage starts around 2009",
+                      "observational: an association, not proof of cause"]}
+    if registry is not None:
+        registry.append("TEST_RESULT", tid, {"verdict": verdict, "result": res, "spec_hash": spec_hash(tid)})
+    return out
