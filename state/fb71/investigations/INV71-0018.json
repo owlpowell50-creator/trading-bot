@@ -1,0 +1,580 @@
+{
+ "id": "INV71-0018",
+ "kind": "analogy",
+ "agenda_id": "Q71-0021",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:26+00:00",
+ "ended": "2026-12-07T18:20:26+00:00",
+ "question": "Is the 2024-2025 data-centre capex boom like the 2021 surge that ended in the 2023 supplier downturn?",
+ "original_hypothesis": [
+  "H71-0006"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Is the 2024-2025 data-centre capex boom like the 2021 surge that ended in the 2023 supplier downturn?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 2 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['NUSCALE POWER Corp (SMR)', 'Rumble Inc. (RUM)', 'Verizon Communications Inc (VZ)', 'Dow Inc. (DOW)', 'Conocophillips (COP)']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "dated capex guidance (8-K exhibits, earnings calls)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "supplier revenue moved with spender capex in the same year (registered test T4, correlation 0.78 over 13 years) | when spender capex growth stalled (2023), supplier revenue fell"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "similar: supplier inventory days: 125.43 now vs 98.31 in 2021 | different: spender capex growth: 0.67 now vs 0.42 in 2021 | different: capex / operating cash flow: 0.70 now vs 0.52 in 2021 | different: capex / revenue: 0.23 now vs 0.13 in 2021"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "2021 was a broad shortage with double ordering across autos, phones and PCs; 2025 is concentrated in a few buyers | spenders now fund a larger share of operating cash flow with capex, so a stall could come from cash limits, not only demand"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0006"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0018.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz",
+  "test T4"
+ ],
+ "verified_facts": [
+  {
+   "claim": "MSFT capex for the year ended 2019-06-30",
+   "value": 13925000000,
+   "unit": "USD",
+   "cik": 789019,
+   "ticker": "MSFT",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2019-06-30",
+   "accession": "0001564590-19-027952",
+   "filed": "2019-08-01",
+   "source": "SEC 10-K as first filed (0001564590-19-027952), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMZN capex for the year ended 2019-12-31",
+   "value": 16861000000,
+   "unit": "USD",
+   "cik": 1018724,
+   "ticker": "AMZN",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "period_end": "2019-12-31",
+   "accession": "0001018724-20-000004",
+   "filed": "2020-01-31",
+   "source": "SEC 10-K as first filed (0001018724-20-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMD revenue for the year ended 2019-12-28",
+   "value": 6731000000,
+   "unit": "USD",
+   "cik": 2488,
+   "ticker": "AMD",
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2019-12-28",
+   "accession": "0000002488-20-000008",
+   "filed": "2020-02-04",
+   "source": "SEC 10-K as first filed (0000002488-20-000008), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "MSFT capex for the year ended 2020-06-30",
+   "value": 15441000000,
+   "unit": "USD",
+   "cik": 789019,
+   "ticker": "MSFT",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2020-06-30",
+   "accession": "0001564590-20-034944",
+   "filed": "2020-07-30",
+   "source": "SEC 10-K as first filed (0001564590-20-034944), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMZN capex for the year ended 2020-12-31",
+   "value": 40140000000,
+   "unit": "USD",
+   "cik": 1018724,
+   "ticker": "AMZN",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "period_end": "2020-12-31",
+   "accession": "0001018724-21-000004",
+   "filed": "2021-02-03",
+   "source": "SEC 10-K as first filed (0001018724-21-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMD revenue for the year ended 2020-12-26",
+   "value": 9763000000,
+   "unit": "USD",
+   "cik": 2488,
+   "ticker": "AMD",
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2020-12-26",
+   "accession": "0001628280-21-001185",
+   "filed": "2021-01-29",
+   "source": "SEC 10-K as first filed (0001628280-21-001185), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+   "value": 115948000000,
+   "unit": "USD",
+   "cik": 789019,
+   "ticker": "MSFT",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2026-06-30",
+   "accession": "0001193125-26-323660",
+   "filed": "2026-07-29",
+   "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+   "value": 131819000000,
+   "unit": "USD",
+   "cik": 1018724,
+   "ticker": "AMZN",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "period_end": "2025-12-31",
+   "accession": "0001018724-26-000004",
+   "filed": "2026-02-06",
+   "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "META capital expenditure, fiscal year ended 2025-12-31",
+   "value": 69691000000,
+   "unit": "USD",
+   "cik": 1326801,
+   "ticker": "META",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2025-12-31",
+   "accession": "0001628280-26-003942",
+   "filed": "2026-01-29",
+   "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "ORCL capital expenditure, fiscal year ended 2026-05-31",
+   "value": 55663000000,
+   "unit": "USD",
+   "cik": 1341439,
+   "ticker": "ORCL",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2026-05-31",
+   "accession": "0001193125-26-277521",
+   "filed": "2026-06-22",
+   "source": "SEC 10-K as first filed (0001193125-26-277521), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "dated capex guidance (8-K exhibits, earnings calls)"
+ ],
+ "counterarguments": [
+  "2021 was a broad shortage with double ordering across autos, phones and PCs; 2025 is concentrated in a few buyers",
+  "spenders now fund a larger share of operating cash flow with capex, so a stall could come from cash limits, not only demand"
+ ],
+ "conclusion": "Analogy, not a forecast: one earlier cycle is an anecdote, not a pattern; similarity is not a forecast. The idea it generated (H71-0006) was tested on every slowdown year (T9 SUPPORTED, 4 of 5 vs a 58% base rate): supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+ "test_outcomes": {
+  "test": "T9",
+  "name": "Follow-up to the capex-cycle analogy: when the cloud spenders' capex growth slows sharply, does semiconductor revenue fall in that year or the next?",
+  "verdict": "SUPPORTED",
+  "result": {
+   "n": 5,
+   "slowdown_years": 5,
+   "supplier_fell_after": 4,
+   "base_rate_any_two_year_window": 0.583,
+   "note": "reported beside the registered rule: how often supplier revenue fell in ANY year-or-next window, so the hit rate can be judged against it",
+   "share": 0.8,
+   "episodes": [
+    {
+     "year": 2013,
+     "capex_growth": 0.218,
+     "capex_growth_year_before": 0.527,
+     "supplier_growth_same_year": 0.05,
+     "supplier_growth_next_year": 0.12,
+     "supplier_fell": false
+    },
+    {
+     "year": 2015,
+     "capex_growth": 0.13,
+     "capex_growth_year_before": 0.317,
+     "supplier_growth_same_year": -0.004,
+     "supplier_growth_next_year": -0.005,
+     "supplier_fell": true
+    },
+    {
+     "year": 2019,
+     "capex_growth": 0.168,
+     "capex_growth_year_before": 0.412,
+     "supplier_growth_same_year": -0.013,
+     "supplier_growth_next_year": 0.026,
+     "supplier_fell": true
+    },
+    {
+     "year": 2022,
+     "capex_growth": 0.206,
+     "capex_growth_year_before": 0.417,
+     "supplier_growth_same_year": 0.114,
+     "supplier_growth_next_year": -0.138,
+     "supplier_fell": true
+    },
+    {
+     "year": 2023,
+     "capex_growth": -0.054,
+     "capex_growth_year_before": 0.206,
+     "supplier_growth_same_year": -0.138,
+     "supplier_growth_next_year": 0.201,
+     "supplier_fell": true
+    }
+   ],
+   "supplier_down_years_total": [
+    2015,
+    2016,
+    2019,
+    2023
+   ]
+  },
+  "spec_hash": "57f97cbc7fee339c"
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "NUSCALE POWER Corp (SMR)",
+  "Rumble Inc. (RUM)",
+  "Verizon Communications Inc (VZ)",
+  "Dow Inc. (DOW)",
+  "Conocophillips (COP)"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": {
+  "name": "Data-centre capex 2025 vs the 2021 surge",
+  "comparison": {
+   "spender capex growth": [
+    0.6741220760148721,
+    0.4167866039302519
+   ],
+   "capex / operating cash flow": [
+    0.6967695617479632,
+    0.520639554102229
+   ],
+   "capex / revenue": [
+    0.22853860699929118,
+    0.12856296102813197
+   ],
+   "supplier revenue growth": [
+    0.33590309130882234,
+    0.21158636629258565
+   ],
+   "supplier inventory days": [
+    125.43424359270816,
+    98.30997122658326
+   ]
+  },
+  "similar": [
+   "supplier inventory days: 125.43 now vs 98.31 in 2021"
+  ],
+  "different": [
+   "spender capex growth: 0.67 now vs 0.42 in 2021",
+   "capex / operating cash flow: 0.70 now vs 0.52 in 2021",
+   "capex / revenue: 0.23 now vs 0.13 in 2021",
+   "supplier revenue growth: 0.34 now vs 0.21 in 2021"
+  ],
+  "what_happened_after_then": {
+   "spender capex growth 2022": 0.2060619084364652,
+   "spender capex growth 2023": -0.054068500805844244,
+   "supplier revenue growth 2023": -0.10051250313999438
+  },
+  "mechanisms_that_may_transfer": [
+   "supplier revenue moved with spender capex in the same year (registered test T4, correlation 0.78 over 13 years)",
+   "when spender capex growth stalled (2023), supplier revenue fell"
+  ],
+  "assumptions_that_do_not_transfer": [
+   "2021 was a broad shortage with double ordering across autos, phones and PCs; 2025 is concentrated in a few buyers",
+   "spenders now fund a larger share of operating cash flow with capex, so a stall could come from cash limits, not only demand"
+  ],
+  "supported_by_comparable_evidence": "partly: both periods are in the same filings with the same definitions; only one earlier cycle in XBRL",
+  "testable_idea": "supplier revenue declines in the first fiscal year in which the five spenders' combined capex growth falls below 0 (one past case: 2023); test on dated capex guidance when it can be sourced",
+  "caveat": "one earlier cycle is an anecdote, not a pattern; similarity is not a forecast"
+ },
+ "debate": {
+  "label": "scripted role-based analysis (deterministic code, one author, no independent model calls)",
+  "requirements": {
+   "bull": "the strongest evidence FOR the mechanism: the registered test's supporting measures and concrete company examples with filings",
+   "bear": "the strongest evidence AGAINST: weak margins of support, counter-examples, measures near the no-effect line",
+   "economist": "the broader mechanism: the macro path in the test window (FRED series) and sector sensitivities (PROJECT TITAN)",
+   "accounting": "whether the numbers mean what they seem: concept switches inside the sample, restatements (first-filed vs latest), shell years removed (FD-691)",
+   "market_structure": "whether a signal could be traded: when it is known (10-K filing date), universe liquidity, costs, capacity",
+   "risk": "downside: concentration of the sample by sector, dependence on one regime, crowding, how a wrong signal would hurt",
+   "skeptic": "whether the evidence supports the conclusion at all: sample size, survivorship, look-ahead, correlation vs cause, multiple tests",
+   "director": "a synthesis that keeps the disagreements and decides the next research step"
+  },
+  "roles": {
+   "bull": {
+    "position": "for",
+    "claims": [
+     "registered test T9 verdict SUPPORTED",
+     "share = +0.800"
+    ],
+    "evidence": [
+     {
+      "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+      "value": 115948000000,
+      "unit": "USD",
+      "cik": 789019,
+      "ticker": "MSFT",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_end": "2026-06-30",
+      "accession": "0001193125-26-323660",
+      "filed": "2026-07-29",
+      "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+      "value": 131819000000,
+      "unit": "USD",
+      "cik": 1018724,
+      "ticker": "AMZN",
+      "concept": "PaymentsToAcquireProductiveAssets",
+      "period_end": "2025-12-31",
+      "accession": "0001018724-26-000004",
+      "filed": "2026-02-06",
+      "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "META capital expenditure, fiscal year ended 2025-12-31",
+      "value": 69691000000,
+      "unit": "USD",
+      "cik": 1326801,
+      "ticker": "META",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_end": "2025-12-31",
+      "accession": "0001628280-26-003942",
+      "filed": "2026-01-29",
+      "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+      "verifiable": true
+     },
+     {
+      "claim": "ORCL capital expenditure, fiscal year ended 2026-05-31",
+      "value": 55663000000,
+      "unit": "USD",
+      "cik": 1341439,
+      "ticker": "ORCL",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "period_end": "2026-05-31",
+      "accession": "0001193125-26-277521",
+      "filed": "2026-06-22",
+      "source": "SEC 10-K as first filed (0001193125-26-277521), via state/fb71/panel.json.gz",
+      "verifiable": false
+     }
+    ]
+   },
+   "bear": {
+    "position": "against",
+    "claims": [
+     "small sample (5)",
+     "alternative explanation: supplier revenue falls in many two-year windows anyway (base rate)",
+     "alternative explanation: both follow the economic cycle"
+    ],
+    "evidence": []
+   },
+   "economist": {
+    "position": "mechanism plausible; regime-dependent",
+    "claims": [
+     "the 10-year minus 3-month spread ranged -1.82 pp (2023-05-05) to +3.80 pp (2004-05-14) in the data: the test window spans one zero-rate era and one rate shock",
+     "PROJECT TITAN found 5 sector-factor sensitivities stable in both windows (of 50 tried): Energy ~ oil; Consumer Staples ~ 10-year yield; Materials ~ gold; Materials ~ US dollar; Materials ~ credit (high yield minus Treasuries)",
+     "mechanism: Buyers' capex growth sets suppliers' order growth; a sharp slowdown leaves suppliers and distributors with excess inventory and capacity, so supplier revenue falls even while buyers still spend."
+    ],
+    "evidence": []
+   },
+   "accounting": {
+    "position": "accounting noise small",
+    "claims": [
+     "0 of 0 values in the sample changed XBRL concept from the prior year (a definition change can masquerade as a trend)",
+     "0 of 0 values were later restated by more than 2% (the test uses first-filed values, so restatements do not leak)",
+     "4 fiscal years of former SPAC shells were removed under BOT 1's FD-691"
+    ],
+    "evidence": [],
+    "measures": {
+     "concept_switches": 0,
+     "restated": 0,
+     "values": 0,
+     "fd691_years_removed": 4
+    }
+   },
+   "market_structure": {
+    "position": "tradable in principle; timing must follow filing dates",
+    "claims": [
+     "the signal is known only when the 10-K is filed (EDGAR acceptance time), weeks after the fiscal year ends; a test must start then",
+     "universe: S&P 500 large caps (liquid); FB63.1's execution model charges 10 basis points per trade and fills gaps at the open",
+     "capacity is not a constraint at research scale; crowding is unknown (no positioning data)"
+    ],
+    "evidence": []
+   },
+   "risk": {
+    "position": "risks named",
+    "claims": [
+     "sample concentration: ",
+     "regime: most observations are from 2011-2021 low rates; a 2022-style shock is a small part",
+     "a wrong signal fails quietly: a fundamental premise can hold while prices already reflect it (no expectations data)"
+    ],
+    "evidence": []
+   },
+   "skeptic": {
+    "position": "2 high-severity objections still open after one round",
+    "claims": [
+     "What assumption is most important?: the mechanism assumes: Buyers' capex growth sets suppliers' order growth; a sharp slowdown leaves suppliers and distributors with excess inventory and capacity, so supplier revenue falls even while buyer",
+     "What relevant information is missing?: missing: dated capex guidance before the year (8-K exhibits; not in an allowed structured source)",
+     "Is there a simpler explanation?: simpler explanation: supplier revenue falls in many two-year windows anyway (base rate)",
+     "Am I confusing correlation with causation?: an observational association across companies, no experiment",
+     "Could this be a data artifact?: sample 5; zero tags, concept switches and restatements could create the pattern"
+    ],
+    "evidence": []
+   },
+   "director": {
+    "position": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "claims": [
+     "status: CHALLENGED"
+    ],
+    "disagreements_kept": [
+     "bull (for) vs bear (against)",
+     "economist (mechanism plausible; regime-dependent) vs skeptic (2 high-severity objections still open after one round)",
+     "market_structure (tradable in principle; timing must follow filing dates) vs risk (risks named)"
+    ],
+    "evidence": []
+   }
+  },
+  "decision": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+  "status": "CHALLENGED"
+ },
+ "redteam": {
+  "rounds": 1,
+  "stop_rule": "one round; open objections are recorded, not argued further; objections only a return test can answer are DEFERRED TO FORMAL TEST and become required controls in the BOT 3 handoff",
+  "objections": [
+   {
+    "question": "What assumption is most important?",
+    "objection": "the mechanism assumes: Buyers' capex growth sets suppliers' order growth; a sharp slowdown leaves suppliers and distributors with excess inventory and capacity, so supplier revenue falls even while buyer",
+    "response": "tested only on fundamentals (registered test T9: SUPPORTED); the market reaction is untested",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Which source is weakest?",
+    "objection": "XBRL concept choice: a company can file the same item under different concepts across years",
+    "response": "first-filed values with concept priority lists; the accounting role counts concept switches in the sample",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What relevant information is missing?",
+    "objection": "missing: dated capex guidance before the year (8-K exhibits; not in an allowed structured source)",
+    "response": "a data request goes to the owner of the data; nothing is estimated",
+    "status": "OPEN",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Is there a simpler explanation?",
+    "objection": "simpler explanation: supplier revenue falls in many two-year windows anyway (base rate)",
+    "response": "sector-relative measures remove sector-wide moves; mean reversion is NOT removed by the registered design",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Am I confusing correlation with causation?",
+    "objection": "an observational association across companies, no experiment",
+    "response": "stated as an association; a causal claim needs a design BOT 3 has not run",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Is the finding already priced in?",
+    "objection": "a fundamental pattern can be fully reflected in prices already",
+    "response": "only a return test after costs can answer it: written into the BOT 3 handoff as a required control; FB71 makes no return claim",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be a data artifact?",
+    "objection": "sample 5; zero tags, concept switches and restatements could create the pattern",
+    "response": "zero tags skipped, FD-691 shell years removed, first-filed values used",
+    "status": "OPEN",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be survivorship bias?",
+    "objection": "the universe is today's S&P 500: failed and shrunk companies are missing",
+    "response": "stated on every result; the formal test must use a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's): written into the handoff",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be hindsight bias?",
+    "objection": "thresholds could have been chosen after seeing the data",
+    "response": "the sample, measure and support/falsify rule were registered and committed before the run",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What observation would disprove the idea?",
+    "objection": "disproof: supplier revenue fell after one third of slowdown years or fewer (registered test T9); or no better hit rate than the base rate of any two-year window",
+    "response": "the criterion is numeric and written before the test",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   }
+  ],
+  "open": 5,
+  "open_high": 2,
+  "deferred": [
+   "Is the finding already priced in?",
+   "Could this be survivorship bias?"
+  ],
+  "accept": false
+ }
+}

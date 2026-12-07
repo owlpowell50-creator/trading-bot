@@ -1,0 +1,165 @@
+{
+ "id": "INV71-0001",
+ "kind": "accounting_check",
+ "agenda_id": "Q71-0004",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:21+00:00",
+ "ended": "2026-12-07T18:20:21+00:00",
+ "question": "CCI's gross margin rose 24.8 points in the fiscal year ended 2025-12-31 while its cost line changed XBRL concept: is the expansion real or a classification change?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "CCI's gross margin rose 24.8 points in the fiscal year ended 2025-12-31 while its cost line changed XBRL concept: is the expansion real or a classification change?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 28: {\"analytical_value\": 3, \"evidence_quality\": 3, \"missing_evidence_importance\": 3, \"falsifiability\": 3, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 3, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Costco Wholesale Corp (COST)', 'Financial data defect registry', 'A revenue concept the shared map does not know makes the latest year look years old', 'Desk Note 2026-11-25', 'Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)']; memory: 0 prior hypotheses, 0 prior investigations, 1 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "the prior year's cost line as re-presented in the latest 10-K (in the filing, not in the first-filed panel)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "a real improvement in pricing or costs | a change in which costs the company reports as cost of revenue (classification) | the prior year was re-presented after a divestiture (discontinued operations), so first-filed and current figures describe different businesses"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "revenue 2024-12-31: first filed $6.57bn, latest presentation $4.46bn (Revenues) | revenue 2025-12-31: $4.26bn (Revenues) | cost of revenue: 2024-12-31 CostOfRevenue $1.81bn; 2025-12-31 CostOfGoodsAndServicesSold $0.11bn"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "the prior year's re-presented revenue differs from the first filing: the obvious reading (better margins) is contradicted by the presentation change"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0001.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "CCI revenue for the year ended 2024-12-31",
+   "value": 6568000000,
+   "unit": "USD",
+   "cik": 1051470,
+   "ticker": "CCI",
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0001051470-25-000089",
+   "filed": "2025-03-14",
+   "source": "SEC 10-K as first filed (0001051470-25-000089), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "CCI revenue for the year ended 2025-12-31",
+   "value": 4264000000,
+   "unit": "USD",
+   "cik": 1051470,
+   "ticker": "CCI",
+   "concept": "Revenues",
+   "period_end": "2025-12-31",
+   "accession": "0001051470-26-000016",
+   "filed": "2026-02-23",
+   "source": "SEC 10-K as first filed (0001051470-26-000016), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "CCI cost_of_revenue for the year ended 2025-12-31",
+   "value": 113000000,
+   "unit": "USD",
+   "cik": 1051470,
+   "ticker": "CCI",
+   "concept": "CostOfGoodsAndServicesSold",
+   "period_end": "2025-12-31",
+   "accession": "0001051470-26-000016",
+   "filed": "2026-02-23",
+   "source": "SEC 10-K as first filed (0001051470-26-000016), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "CCI cost_of_revenue for the year ended 2024-12-31",
+   "value": 1806000000,
+   "unit": "USD",
+   "cik": 1051470,
+   "ticker": "CCI",
+   "concept": "CostOfRevenue",
+   "period_end": "2024-12-31",
+   "accession": "0001051470-25-000089",
+   "filed": "2025-03-14",
+   "source": "SEC 10-K as first filed (0001051470-25-000089), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "the prior year's cost line as re-presented in the latest 10-K (in the filing, not in the first-filed panel)"
+ ],
+ "counterarguments": [
+  "the prior year's re-presented revenue differs from the first filing: the obvious reading (better margins) is contradicted by the presentation change"
+ ],
+ "conclusion": "Not comparable as filed: CCI later re-presented 2024-12-31 revenue -32% and changed its cost concept. The margin jump mixes two presentations, most likely a divestiture shown as discontinued operations. Treat the expansion as UNVERIFIED until the re-presented prior year's cost line is compared.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [
+  "a margin change across a change of XBRL concept or a re-presentation is not evidence of a better business until both years are on one basis"
+ ],
+ "future_questions": [
+  "Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented"
+ ],
+ "retrieved_notes": [
+  "Costco Wholesale Corp (COST)",
+  "Financial data defect registry",
+  "A revenue concept the shared map does not know makes the latest year look years old",
+  "Desk Note 2026-11-25",
+  "Demo 3 - Stale financials from a changed reporting concept (HCA, Equity Residential)"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [
+   {
+    "title": "Macro and crash filters have not beaten the plain momentum rule",
+    "path": "Wiki/Macro and crash filters have not beaten the plain momentum rule.md",
+    "similarity": 0.04
+   }
+  ],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

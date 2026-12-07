@@ -1,0 +1,127 @@
+{
+ "id": "INV71-0028",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0035",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:47:42+00:00",
+ "ended": "2026-12-07T18:47:43+00:00",
+ "question": "BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in capital expenditure): keep, reject or needs data?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in capital expenditure): keep, reject or needs data?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Why FB64 approved no investments', \"A strategy's own backtest is the first evidence against it\", '00 - Financial Brain 70.0 Market Discovery Command Center', '00 - Financial Brain 71.0 Autonomous Research Command Center', 'PLAYBOOK']; memory: 0 prior hypotheses, 3 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0017 ROIV: NEEDS DATA: what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit | D70-0018 CRSP: NEEDS DATA: what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit | D70-0029 SUPN: NEEDS DATA: what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit | D70-0030 OUST: NEEDS DATA: what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a single large project | capex funded by a customer | maintenance catch-up, not growth"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0028.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb70/handoff.json"
+ ],
+ "verified_facts": [],
+ "assumptions": [
+  "what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source)"
+ ],
+ "counterarguments": [
+  "a single large project",
+  "capex funded by a customer",
+  "maintenance catch-up, not growth",
+  "small base: prior-year revenue 29.1 million USD (test: growth rates from a small base are noisy; check the absolute change)",
+  "small base: prior-year revenue 37.3 million USD (test: growth rates from a small base are noisy; check the absolute change)"
+ ],
+ "conclusion": "BOT 1 detector A04 (unusual increase in capital expenditure): 4 ideas: NEEDS DATA 4. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Why FB64 approved no investments",
+  "A strategy's own backtest is the first evidence against it",
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "00 - Financial Brain 71.0 Autonomous Research Command Center",
+  "PLAYBOOK"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0027",
+    "question": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.47
+   },
+   {
+    "id": "INV71-0025",
+    "question": "BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A01 (revenue acceleration with weak stock performance): 8 ideas: NEEDS DATA 4, REJECT 4. Independent re-check: 12 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.43
+   },
+   {
+    "id": "INV71-0026",
+    "question": "BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving faster than earnings): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.41
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null
+}

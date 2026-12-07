@@ -1,0 +1,415 @@
+{
+ "project": "Financial Brain 71.0 PROJECT COGNITION",
+ "written_by": "claude-2 (BOT 2)",
+ "updated": "2026-12-07T18:54:47+00:00",
+ "repo_commit": "f852f4d0ea19ac83f06276dc8ac33c55a32e72bd",
+ "baseline": {
+  "measured_at": "2026-12-07T18:00:37+00:00",
+  "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
+  "fb64_fb65": {
+   "frozen_records_unchanged": true,
+   "files": 2009,
+   "cohort_c_cases": [],
+   "registry_lines": 17,
+   "report": true,
+   "fb65_improve": true,
+   "status": "OPERATIONAL (complete; results frozen)"
+  },
+  "fb68": {
+   "research_notes": 203,
+   "retrieval_benchmark_frozen": true,
+   "heldout_hit_at_5": 1.0,
+   "heldout_mrr": 0.9696969696969696,
+   "reproducible": true,
+   "status": "OPERATIONAL (on main)"
+  },
+  "retrieval": {
+   "probe": "How should a regional bank be analysed as of 2022-12-31?",
+   "top": [
+    "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+    "Financials sector research",
+    "SVB Financial Group (SIVB)"
+   ],
+   "status": "OPERATIONAL (tools/fb68/retrieve.py atlas: router + entities + cutoff)"
+  },
+  "domain_organisation": {
+   "domain_tags_in_research_and_wiki": {
+    "domain/methods": 10,
+    "domain/corporate-finance": 3,
+    "domain/credit": 2,
+    "domain/valuation": 2,
+    "domain/trading": 3,
+    "domain/accounting": 6,
+    "domain/equities": 2,
+    "domain/fx": 1,
+    "domain/real-estate": 1,
+    "domain/banking-insurance": 2,
+    "domain/commodities": 1,
+    "domain/portfolio": 1,
+    "domain/macro": 1,
+    "domain/derivatives": 1,
+    "domain/quantitative": 1,
+    "domain/risk": 1,
+    "domain/private-markets": 1,
+    "domain/fixed-income": 1,
+    "domain/industry": 1,
+    "domain/financial-history": 1
+   },
+   "domains_with_notes": 20
+  },
+  "company_research": {
+   "notes": 141
+  },
+  "source_provenance": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
+  "research_memory": {
+   "hypothesis_ledger_entries": 46,
+   "ledger_check_works": true,
+   "ledger_check_sample": "(True, None)",
+   "fb68_lessons": 12,
+   "bot1_failure_memory": true,
+   "learning_journal_files": [
+    "challengers.jsonl",
+    "holdout.jsonl",
+    "journal.jsonl",
+    "lessons.jsonl",
+    "opportunities.jsonl",
+    "strategies.jsonl",
+    "technical_signals.jsonl"
+   ],
+   "gap": "no memory of research INVESTIGATIONS (question -> evidence -> conclusion) and no retrieval of prior failures by mechanism"
+  },
+  "contradiction_detection": {
+   "found": 24,
+   "resolved": 10,
+   "unresolved": 14,
+   "status": "OPERATIONAL (FB68 K1-K7 over notes and records)"
+  },
+  "agent_registry": {
+   "status": "NONE FOUND: no registry of financial agents in the repo; the closest are the FB41/43/45 agents' own state folders",
+   "agents_with_state": [
+    "opportunity",
+    "news",
+    "technical",
+    "titan",
+    "reality"
+   ]
+  },
+  "economic_network": {
+   "nodes": 650,
+   "edges": 1022,
+   "by_type": {
+    "COMPETES_WITH": 2,
+    "CREDIT_SENSITIVE": 1,
+    "CURRENCY_EXPOSURE": 1,
+    "CUSTOMER_OF": 2,
+    "EXPOSED_TO_COMMODITY": 2,
+    "INDUSTRY_MEMBER": 503,
+    "INTEREST_RATE_SENSITIVE": 1,
+    "SECTOR_MEMBER": 503,
+    "SUPPLIES_TO": 7
+   },
+   "status": "OPERATIONAL (PROJECT TITAN, BOT 2): observed return sensitivities and co-movement plus documented links"
+  },
+  "graph_colours": {
+   "groups": 136,
+   "sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
+   "measured": "2026-12-06T15:33Z on the owner's vault (FB68)"
+  },
+  "vault_mirror": {
+   "research_folder_mirrored": false,
+   "note": "vault-galaxy MIRROR_RX has no Research/ (checked 2026-12-07); the owner asked BOT 3 to change it"
+  },
+  "cross_bot": {
+   "channel": "Company/_coordination/coord.py in the vault",
+   "verified": "two-way, asynchronous: replies received from BOT 1 (M-0092, M-0094) and BOT 3 (M-0091) on 6 Dec",
+   "bot1_contract": "FD-691 (state/fb691/handoff.json): repaired fundamentals and SPAC identities; no anomaly-package contract found",
+   "bot3_contract": "FB64-PROTOCOL-1 / cio-631.1 decision engine; no hypothesis-handoff contract found"
+  },
+  "missing_before_fb71": [
+   "autonomous research loop",
+   "economic intuition frameworks as code",
+   "hypothesis incubator with lifecycle and lineage",
+   "research prioritisation",
+   "investigation memory",
+   "role-based debate workflow",
+   "red team",
+   "analogical reasoning",
+   "reasoning-quality benchmark",
+   "BOT 1 anomaly intake",
+   "BOT 3 hypothesis handoff"
+  ]
+ },
+ "registry": {
+  "events": 328,
+  "intact": true,
+  "broken_at": []
+ },
+ "events": {
+  "AGENDA_ADD": 42,
+  "AGENDA_STATUS": 111,
+  "INVESTIGATION": 33,
+  "TEST_REGISTER": 9,
+  "TEST_RESULT": 11,
+  "HYP_CREATE": 7,
+  "HYP_MOVE": 19,
+  "CONFIDENCE": 12,
+  "DEBATE": 7,
+  "REDTEAM": 7,
+  "RUN": 8,
+  "HYP_UPDATE": 4,
+  "TEST_CORRECTION": 2,
+  "BOT1_VERDICT": 56
+ },
+ "hypotheses": {
+  "H71-0001": {
+   "status": "FALSIFIED",
+   "confidence": "LOW"
+  },
+  "H71-0002": {
+   "status": "EVIDENCE INCOMPLETE",
+   "confidence": "LOW"
+  },
+  "H71-0003": {
+   "status": "CHALLENGED",
+   "confidence": "MODERATE"
+  },
+  "H71-0004": {
+   "status": "FALSIFIED",
+   "confidence": "LOW"
+  },
+  "H71-0005": {
+   "status": "READY FOR FORMAL TESTING",
+   "confidence": "MODERATE"
+  },
+  "H71-0006": {
+   "status": "CHALLENGED",
+   "confidence": "MODERATE"
+  },
+  "H71-0007": {
+   "status": "EVIDENCE INCOMPLETE",
+   "confidence": "LOW"
+  }
+ },
+ "agenda": {
+  "items": 42,
+  "by_kind": {
+   "contradiction": 3,
+   "accounting_check": 1,
+   "restatement": 3,
+   "earnings_quality": 3,
+   "mechanism": 5,
+   "expectations": 1,
+   "owner_question": 9,
+   "followup_test": 2,
+   "analogy": 1,
+   "bot1_package": 2,
+   "correction": 1,
+   "identity_gap": 2,
+   "bot1_ideas": 9
+  },
+  "by_status": {
+   "DONE": 34,
+   "DEFERRED": 8
+  }
+ },
+ "investigations": 33,
+ "tests": {
+  "T1": "SUPPORTED",
+  "T2": "NOT SUPPORTED",
+  "T3": "SUPPORTED",
+  "T4": "SUPPORTED",
+  "T5": "FALSIFIED",
+  "T6": "DESCRIPTIVE ONLY",
+  "T7": "FALSIFIED",
+  "T8": "SUPPORTED",
+  "T9": "SUPPORTED"
+ },
+ "benchmark": {
+  "heldout": {
+   "fb68": {
+    "mean": 0.303,
+    "fully_passed": 4,
+    "items": 25,
+    "at": "2026-12-07T18:24:36+00:00"
+   },
+   "fb71": {
+    "mean": 0.84,
+    "fully_passed": 21,
+    "items": 25,
+    "at": "2026-12-07T18:24:38+00:00"
+   }
+  },
+  "post_evaluation_changes": [
+   {
+    "item": "C3",
+    "failure": "crash: TypeError (Alphabet listed as GOOG in the panel, so E.company('GOOGL') returned None)",
+    "change": "evidence.by_ticker maps every member symbol, both share classes; T4/T9 stop instead of skipping a registered spender; T4 capex growth over spenders reporting in both years",
+    "effect": "T4 and T9 corrected and re-run (INV71-0022); verdicts unchanged, figures superseded"
+   },
+   {
+    "item": "C4",
+    "failure": "crash: IndexError (XOM is listed under a new CIK with no 10-K in the panel)",
+    "change": "the utility-vs-cyclical finder skips companies without history and says so; identity gaps became a queue item (INV71-0023/0024)",
+    "effect": "no crash; XOM named as a data gap"
+   },
+   {
+    "item": "F1",
+    "failure": "the idea was not mapped to its mechanism (word overlap diluted by long descriptions)",
+    "change": "ideas.from_question matches the prompt's distinctive word stems against the whole mechanism description; memory.recall maps re-worded ideas to a mechanism",
+    "effect": "the re-worded idea now maps to H71-0001 (FALSIFIED); not measured on held-out data"
+   },
+   {
+    "item": "C2 (passed)",
+    "failure": "none in the score, but the answer listed 'discount rate and multiple compression' (a rising-rate mechanism) for a falling-rate question",
+    "change": "library mechanisms can name words that exclude them ('falling rates')",
+    "effect": "the irrelevant mechanism is no longer offered for falling-rate questions"
+   },
+   {
+    "item": "none (answer quality)",
+    "failure": "two finders asserted their mechanism whatever the sign or plausibility of the figure: TRV's investment income ROSE 23% while yields fell, and AEP's capex 'rose 765%' because its standard XBRL concept holds only part of its construction spending",
+    "change": "the insurer finder labels a rise as a counterexample; the utility capex finder drops companies whose capex is below half their depreciation and says why",
+    "effect": "answers that cite these figures no longer misstate them"
+   },
+   {
+    "item": "none (generality)",
+    "failure": "the look-ahead rule caught 'next year's earnings will beat' but not 'will report strong earnings next quarter' (word order)",
+    "change": "the look-ahead rule looks for a future word and an outcome word anywhere in the idea",
+    "effect": "found by FB71's own unit test, not by the benchmark"
+   },
+   {
+    "item": "O2",
+    "failure": "the duplicate check missed the Wiki notes 'Recession lights are context, not trading rules' and 'Macro and crash filters have not beaten the plain momentum rule'",
+    "change": "none: left as a known weakness of the originality check (title and body word overlap)",
+    "effect": "still failing"
+   }
+  ]
+ },
+ "notes": {
+  "research_cognition": 94,
+  "wiki_lessons": 3
+ },
+ "graph": {
+  "MEASURED": 16,
+  "DOCUMENTED": 3,
+  "ANECDOTE": 3,
+  "HYPOTHESISED": 1,
+  "REJECTED": 2
+ },
+ "bot1": {
+  "fd691": "ACCEPTED",
+  "consensus": "ACCEPTED",
+  "fd70": "ACCEPTED"
+ },
+ "fd70_review": {
+  "coordination_message": "M-0100",
+  "ideas_reviewed": 43,
+  "by_verdict": {
+   "NEEDS DATA": 32,
+   "REJECT": 9,
+   "KEEP": 2
+  },
+  "by_detector": {
+   "A01": {
+    "NEEDS DATA": 4,
+    "REJECT": 4
+   },
+   "A02": {
+    "NEEDS DATA": 7,
+    "REJECT": 2,
+    "KEEP": 1
+   },
+   "A03": {
+    "NEEDS DATA": 2,
+    "KEEP": 1
+   },
+   "A04": {
+    "NEEDS DATA": 4
+   },
+   "A05": {
+    "NEEDS DATA": 2
+   },
+   "A06": {
+    "NEEDS DATA": 5,
+    "REJECT": 3
+   },
+   "A07": {
+    "NEEDS DATA": 3
+   },
+   "A09": {
+    "NEEDS DATA": 3
+   },
+   "A18": {
+    "NEEDS DATA": 2
+   }
+  }
+ },
+ "anomaly_packages_received": 0,
+ "bot3_handoffs": [
+  "H71-0005"
+ ],
+ "coordination": [
+  {
+   "id": "M-0097",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 consumes FD-691 and FB57 consensus; 4 data requests; anomaly-package proposal",
+   "ack_requested": true
+  },
+  {
+   "id": "M-0098",
+   "to": "claude-3",
+   "at": "2026-12-07",
+   "subject": "FB71 handoff H71-0005 (accrual reversal) for a formal test; CH-4 utility evidence",
+   "ack_requested": true
+  },
+  {
+   "id": "M-0099",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 data request Q71-0030: identities of XOM, HONA, VYLR; partial utility capex concepts",
+   "ack_requested": false
+  },
+  {
+   "id": "M-0100",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 verdicts on FD-70: 51 ideas reviewed (KEEP 2, NEEDS DATA 37, REJECT 12)",
+   "ack_requested": true
+  },
+  {
+   "id": "M-0103",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 FD-70 update: your amendment 2 matches 3 of FB71's rejections; 43 ideas, verdicts unchanged",
+   "ack_requested": false
+  },
+  {
+   "id": "M-0104",
+   "to": "claude-3",
+   "at": "2026-12-07",
+   "subject": "Re M-0102: FB72 results recorded against H71-0005; independent review queued (Q71-0042)",
+   "ack_of": "M-0102"
+  }
+ ],
+ "colour_groups": {
+  "count": 136,
+  "sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
+  "edited": false
+ },
+ "remaining_blockers": [
+  "Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX",
+  "no scheduler: the loop runs when started",
+  "return tests of H71-0005 belong to BOT 3",
+  "expectations data: 1 point-in-time estimate (BOT 1 FB57)",
+  "identity of XOM, HONA and VYLR (BOT 1)"
+ ],
+ "continuation_commands": [
+  "python -m tools.fb71 run",
+  "python -m tools.fb71 handoffs",
+  "python -m tools.fb71 demos",
+  "python -m tools.fb71 graph",
+  "python -m tools.fb71 notes",
+  "python -m tools.fb71 dashboard",
+  "python tools/check_done.py cognition"
+ ]
+}

@@ -25,6 +25,7 @@ sources:
 
 - SEC name: Permian Resources Corp; CIK 1658566; SIC 1311
 - ticker used here: PR
+- former SPAC or shell (combined): closing 2016-10-11, public 2016-10-11 (BOT 1 contract FD-691, `state/fb691/registry.json`). 4 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **ENERGY_PRODUCER** (SIC 1311 -> ENERGY_PRODUCER)
 - methods: [[An oil producer's cash flow follows the commodity price, so leverage is tested at low prices]]
 

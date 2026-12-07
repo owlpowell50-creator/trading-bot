@@ -12,6 +12,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py opportunity    the opportunity agent: never trades, setup record intact, no demo notes in Company/
     python tools/check_done.py news           the market intelligence agent: research only, sourced, nothing licensed kept
     python tools/check_done.py foundation     FB69.1: FB40's data repair registered, reproduced, point in time, verified
+    python tools/check_done.py cognition      FB71: research loop bounded, tests registered first, benchmark frozen, nothing validated
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -883,13 +884,63 @@ def check_discovery(r: Report):
     r.ok((ROOT / "Company" / "00 - Financial Brain 70.0 Market Discovery Command Center.md").exists(), "The FB70 command center exists", "python -m tools.fb70 note")
     cpp = ROOT / "Company" / "_registry" / "expansion_checkpoint_70.json"
     r.ok(cpp.exists() and json.loads(cpp.read_text()).get("updated"), "The FB70 checkpoint exists with its time stamp (CM-1)", "python -m tools.fb70 note")
+def check_cognition(r: Report):
+    """Financial Brain 71.0 PROJECT COGNITION (tools/fb71, Research/Cognition/): research only, every test registered before
+    its result, the benchmark frozen and its held-out set run once, nothing validated without BOT 3, notes and handoffs sound."""
+    r.head("cognition")
+    fp = ROOT / "tools" / "fb71"
+    if not fp.exists():
+        r.warn("tools/fb71 not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood", "strategy_config.py", "halt.json", "off_switch.json")
+              if w in code or w in code.lower()]
+    r.ok(not banned, "Research only: tools/fb71 places no order, changes no strategy and touches no switch" + (f" (found: {', '.join(banned)})" if banned else ""))
+    from tools.fb71 import bench as B71, policy as P71
+    from tools.fb71.registry import Registry
+    reg = Registry()
+    v = reg.verify()
+    r.ok(v["intact"] and v["events"] > 0, f"FB71 registry: {v['events']} events, hash chain intact", "never edit state/fb71/registry.jsonl; corrections are new events")
+    regd = {e["key"]: e["seq"] for e in reg.of_type("TEST_REGISTER")}
+    late = [e["key"] for e in reg.of_type("TEST_RESULT") if regd.get(e["key"], 10 ** 9) > e["seq"]]
+    r.ok(not late, f"Every mechanism test was registered before its result ({len(regd)} tests)" + (f" (late: {late})" if late else ""))
+    hs = reg.hypotheses()
+    val = [h["id"] for h in hs.values() if h["status"] == "VALIDATED FOR A SPECIFIC CONTEXT"]
+    r.ok(not val, f"No hypothesis is marked validated by FB71 ({len(hs)} hypotheses)" + (f" (validated: {val})" if val else ""), "only a BOT 3 validation record can")
+    r.ok(B71.check_frozen(), "The reasoning benchmark is frozen (items and references unchanged since the freeze)", "a change is a new benchmark version")
+    runs = [json.loads(l) for l in (ROOT / "state" / "fb71" / "bench_runs.jsonl").read_text().splitlines()] if (ROOT / "state" / "fb71" / "bench_runs.jsonl").exists() else []
+    held = [x["system"] for x in runs if x["split"] == "heldout"]
+    r.ok(len(held) == len(set(held)), f"The held-out set ran at most once per system ({', '.join(held) or 'not yet'})")
+    srcs = " ".join(json.dumps(json.loads(f.read_text()).get("sources", [])) for f in (ROOT / "state" / "fb71" / "investigations").glob("*.json"))
+    r.ok("FB64-C-" not in srcs and "/outcome/" not in srcs, "No investigation read reserved data (FB64 cohort C, cohort B outcomes)")
+    r.ok(P71.BUDGETS["orders"] == 0 and P71.BUDGETS["paid_services"] == 0 and "no unattended service is claimed" in P71.describe()["scheduler"],
+         "The autonomy policy allows no order and no paid service, and claims no scheduler")
+    need = ["original_intuition", "economic_mechanism", "financial_concepts", "supporting_evidence", "alternative_explanations", "works_when", "fails_when",
+            "confounders", "data_requirements", "testable_prediction", "falsification_criteria", "strategy_family", "originality"]
+    miss = [f"{h['id']}:{f}" for h in hs.values() for f in need if not h.get(f)]
+    r.ok(not miss, "Every hypothesis carries the thirteen required fields" + (f" (missing: {miss[:4]})" if miss else ""))
+    bad = []
+    for p in (ROOT / "state" / "fb71" / "handoffs").glob("*.json"):
+        d = json.loads(p.read_text())
+        if d.get("status") != "READY FOR FORMAL TESTING" or not any("point-in-time" in c for c in d.get("required_controls", [])):
+            bad.append(p.name)
+    r.ok(not bad, "BOT 3 handoffs are READY hypotheses with their required controls" + (f" (bad: {bad})" if bad else ""))
+    gp = ROOT / "state" / "fb71" / "graph.json"
+    if gp.exists():
+        ed = json.loads(gp.read_text())["edges"]
+        r.ok(all(e["evidence"] and e["level"] for e in ed), f"Every link in the reasoning graph has evidence and a level ({len(ed)} links)")
+    cog = list((ROOT / "Research" / "Cognition").rglob("*.md"))
+    r.ok(len(cog) >= 20, f"{len(cog)} FB71 notes in Research/Cognition (generated by python -m tools.fb71 notes)")
+    cc = ROOT / "Company" / "00 - Financial Brain 71.0 Autonomous Research Command Center.md"
+    cp = ROOT / "Company" / "_registry" / "expansion_checkpoint_71.json"
+    r.ok(cc.exists() and cp.exists() and json.loads(cp.read_text()).get("updated"), "The FB71 Command Center and checkpoint exist, with its time stamp (CM-1)",
+         "run: python -m tools.fb71 dashboard")
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
-          "foundation": check_foundation, "discovery": check_discovery, "tests": check_tests}
+          "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "tests": check_tests}
 
 
 def main(argv):

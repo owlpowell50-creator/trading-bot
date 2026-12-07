@@ -1,0 +1,453 @@
+{
+ "id": "INV71-0016",
+ "kind": "mechanism",
+ "agenda_id": "Q71-0013",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:25+00:00",
+ "ended": "2026-12-07T18:20:25+00:00",
+ "question": "Is there evidence for the mechanism 'Earnings far above operating cash flow tend to fade the next year', and could it become a testable strategy?",
+ "original_hypothesis": [
+  "H71-0005"
+ ],
+ "signature": "accrual_reversal",
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Is there evidence for the mechanism 'Earnings far above operating cash flow tend to fade the next year', and could it become a testable strategy?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 2 score 22: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 1, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Scan 2026-12-05 1357 sp500 long', '12 - Day-Trading Ecosystem', 'Post-Trade Reviews', 'EV-20261204-1868878-results-0b8995', 'EV-20261205-AVT-results-1c4998']; memory: 0 prior hypotheses, 3 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up. | mean reversion of unusually high or low profits"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "registered test T3: SUPPORTED | n: 4919 | companies: 390 | low_accrual_median_next_change: 0.027493475289474816"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "alternative explanation: mean reversion of unusually high or low profits"
+  },
+  {
+   "step": "investment implications",
+   "note": "no strategy implication until the open objections or missing data are dealt with"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0005"
+  },
+  {
+   "step": "next research task",
+   "note": "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0016.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz",
+  "tools/fb71/ideas.py MECHS + registered test T3"
+ ],
+ "verified_facts": [
+  {
+   "claim": "GEN net_income for the year ended 2020-04-03",
+   "value": 3887000000,
+   "unit": "USD",
+   "cik": 849399,
+   "ticker": "GEN",
+   "concept": "NetIncomeLoss",
+   "period_end": "2020-04-03",
+   "accession": "0000849399-20-000004",
+   "filed": "2020-05-28",
+   "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "GEN ocf for the year ended 2020-04-03",
+   "value": -861000000,
+   "unit": "USD",
+   "cik": 849399,
+   "ticker": "GEN",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2020-04-03",
+   "accession": "0000849399-20-000004",
+   "filed": "2020-05-28",
+   "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "GEN net_income for the year ended 2021-04-02",
+   "value": 554000000,
+   "unit": "USD",
+   "cik": 849399,
+   "ticker": "GEN",
+   "concept": "NetIncomeLoss",
+   "period_end": "2021-04-02",
+   "accession": "0000849399-21-000010",
+   "filed": "2021-05-21",
+   "source": "SEC 10-K as first filed (0000849399-21-000010), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EBAY net_income for the year ended 2021-12-31",
+   "value": 13608000000,
+   "unit": "USD",
+   "cik": 1065088,
+   "ticker": "EBAY",
+   "concept": "NetIncomeLoss",
+   "period_end": "2021-12-31",
+   "accession": "0001065088-22-000006",
+   "filed": "2022-02-24",
+   "source": "SEC 10-K as first filed (0001065088-22-000006), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EBAY ocf for the year ended 2021-12-31",
+   "value": 2657000000,
+   "unit": "USD",
+   "cik": 1065088,
+   "ticker": "EBAY",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2021-12-31",
+   "accession": "0001065088-22-000006",
+   "filed": "2022-02-24",
+   "source": "SEC 10-K as first filed (0001065088-22-000006), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EBAY net_income for the year ended 2022-12-31",
+   "value": -1269000000,
+   "unit": "USD",
+   "cik": 1065088,
+   "ticker": "EBAY",
+   "concept": "NetIncomeLoss",
+   "period_end": "2022-12-31",
+   "accession": "0001065088-23-000006",
+   "filed": "2023-02-23",
+   "source": "SEC 10-K as first filed (0001065088-23-000006), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [],
+ "counterarguments": [
+  "alternative explanation: mean reversion of unusually high or low profits"
+ ],
+ "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+ "test_outcomes": {
+  "test": "T3",
+  "name": "Cash conversion: do earnings built on accruals (net income well above operating cash flow) grow less the next year?",
+  "verdict": "SUPPORTED",
+  "result": {
+   "n": 4919,
+   "companies": 390,
+   "low_accrual_median_next_change": 0.027493475289474816,
+   "high_accrual_median_next_change": -0.0018046469659372885,
+   "low_quintile_max_accrual": -0.07596155146603988,
+   "high_quintile_min_accrual": -0.015974856073141808,
+   "quintile_medians": [
+    0.027493475289474816,
+    0.009862214756523975,
+    0.0038687823141379924,
+    0.0032048873189533924,
+    -0.0015567230978789648
+   ]
+  },
+  "spec_hash": "9a822f45443924ae"
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [
+  "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)"
+ ],
+ "retrieved_notes": [
+  "Scan 2026-12-05 1357 sp500 long",
+  "12 - Day-Trading Ecosystem",
+  "Post-Trade Reviews",
+  "EV-20261204-1868878-results-0b8995",
+  "EV-20261205-AVT-results-1c4998"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0015",
+    "question": "Is there evidence for the mechanism 'Companies that spend most of their cash flow on acquisitions earn lower returns afterwards', and could it become a testable strategy?",
+    "conclusion": "the premise failed its registered test: record the falsification and keep the idea from being re-proposed",
+    "similarity": 0.33
+   },
+   {
+    "id": "INV71-0011",
+    "question": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?",
+    "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "similarity": 0.3
+   },
+   {
+    "id": "INV71-0014",
+    "question": "Is there evidence for the mechanism 'The big cloud companies' capital spending is the chip makers' revenue in the same year', and could it become a testable strategy?",
+    "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "similarity": 0.27
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": {
+  "label": "scripted role-based analysis (deterministic code, one author, no independent model calls)",
+  "requirements": {
+   "bull": "the strongest evidence FOR the mechanism: the registered test's supporting measures and concrete company examples with filings",
+   "bear": "the strongest evidence AGAINST: weak margins of support, counter-examples, measures near the no-effect line",
+   "economist": "the broader mechanism: the macro path in the test window (FRED series) and sector sensitivities (PROJECT TITAN)",
+   "accounting": "whether the numbers mean what they seem: concept switches inside the sample, restatements (first-filed vs latest), shell years removed (FD-691)",
+   "market_structure": "whether a signal could be traded: when it is known (10-K filing date), universe liquidity, costs, capacity",
+   "risk": "downside: concentration of the sample by sector, dependence on one regime, crowding, how a wrong signal would hurt",
+   "skeptic": "whether the evidence supports the conclusion at all: sample size, survivorship, look-ahead, correlation vs cause, multiple tests",
+   "director": "a synthesis that keeps the disagreements and decides the next research step"
+  },
+  "roles": {
+   "bull": {
+    "position": "for",
+    "claims": [
+     "registered test T3 verdict SUPPORTED",
+     "low accrual median next change = +0.027",
+     "high accrual median next change = -0.002"
+    ],
+    "evidence": [
+     {
+      "claim": "GEN net_income for the year ended 2020-04-03",
+      "value": 3887000000,
+      "unit": "USD",
+      "cik": 849399,
+      "ticker": "GEN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2020-04-03",
+      "accession": "0000849399-20-000004",
+      "filed": "2020-05-28",
+      "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "GEN ocf for the year ended 2020-04-03",
+      "value": -861000000,
+      "unit": "USD",
+      "cik": 849399,
+      "ticker": "GEN",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2020-04-03",
+      "accession": "0000849399-20-000004",
+      "filed": "2020-05-28",
+      "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "GEN net_income for the year ended 2021-04-02",
+      "value": 554000000,
+      "unit": "USD",
+      "cik": 849399,
+      "ticker": "GEN",
+      "concept": "NetIncomeLoss",
+      "period_end": "2021-04-02",
+      "accession": "0000849399-21-000010",
+      "filed": "2021-05-21",
+      "source": "SEC 10-K as first filed (0000849399-21-000010), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "EBAY net_income for the year ended 2021-12-31",
+      "value": 13608000000,
+      "unit": "USD",
+      "cik": 1065088,
+      "ticker": "EBAY",
+      "concept": "NetIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0001065088-22-000006",
+      "filed": "2022-02-24",
+      "source": "SEC 10-K as first filed (0001065088-22-000006), via state/fb71/panel.json.gz",
+      "verifiable": false
+     }
+    ]
+   },
+   "bear": {
+    "position": "mild doubts",
+    "claims": [
+     "alternative explanation: mean reversion of unusually high or low profits"
+    ],
+    "evidence": []
+   },
+   "economist": {
+    "position": "mechanism plausible; regime-dependent",
+    "claims": [
+     "the 10-year minus 3-month spread ranged -1.82 pp (2023-05-05) to +3.80 pp (2004-05-14) in the data: the test window spans one zero-rate era and one rate shock",
+     "PROJECT TITAN found 5 sector-factor sensitivities stable in both windows (of 50 tried): Energy ~ oil; Consumer Staples ~ 10-year yield; Materials ~ gold; Materials ~ US dollar; Materials ~ credit (high yield minus Treasuries)",
+     "mechanism: Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up."
+    ],
+    "evidence": []
+   },
+   "accounting": {
+    "position": "accounting noise small",
+    "claims": [
+     "699 of 21483 values in the sample changed XBRL concept from the prior year (a definition change can masquerade as a trend)",
+     "1211 of 21483 values were later restated by more than 2% (the test uses first-filed values, so restatements do not leak)",
+     "4 fiscal years of former SPAC shells were removed under BOT 1's FD-691"
+    ],
+    "evidence": [],
+    "measures": {
+     "concept_switches": 699,
+     "restated": 1211,
+     "values": 21483,
+     "fd691_years_removed": 4
+    }
+   },
+   "market_structure": {
+    "position": "tradable in principle; timing must follow filing dates",
+    "claims": [
+     "the signal is known only when the 10-K is filed (EDGAR acceptance time), weeks after the fiscal year ends; a test must start then",
+     "universe: S&P 500 large caps (liquid); FB63.1's execution model charges 10 basis points per trade and fills gaps at the open",
+     "capacity is not a constraint at research scale; crowding is unknown (no positioning data)"
+    ],
+    "evidence": []
+   },
+   "risk": {
+    "position": "risks named",
+    "claims": [
+     "sample concentration: Industrials 21%, Information Technology 20%, Health Care 15%",
+     "regime: most observations are from 2011-2021 low rates; a 2022-style shock is a small part",
+     "a wrong signal fails quietly: a fundamental premise can hold while prices already reflect it (no expectations data)"
+    ],
+    "evidence": []
+   },
+   "skeptic": {
+    "position": "1 high-severity objections still open after one round",
+    "claims": [
+     "What assumption is most important?: the mechanism assumes: Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
+     "Is there a simpler explanation?: simpler explanation: mean reversion of unusually high or low profits",
+     "Am I confusing correlation with causation?: an observational association across companies, no experiment"
+    ],
+    "evidence": []
+   },
+   "director": {
+    "position": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "claims": [
+     "status: CHALLENGED"
+    ],
+    "disagreements_kept": [
+     "bull (for) vs bear (mild doubts)",
+     "economist (mechanism plausible; regime-dependent) vs skeptic (1 high-severity objections still open after one round)",
+     "market_structure (tradable in principle; timing must follow filing dates) vs risk (risks named)"
+    ],
+    "evidence": []
+   }
+  },
+  "decision": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+  "status": "CHALLENGED"
+ },
+ "redteam": {
+  "rounds": 1,
+  "stop_rule": "one round; open objections are recorded, not argued further; objections only a return test can answer are DEFERRED TO FORMAL TEST and become required controls in the BOT 3 handoff",
+  "objections": [
+   {
+    "question": "What assumption is most important?",
+    "objection": "the mechanism assumes: Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
+    "response": "tested only on fundamentals (registered test T3: SUPPORTED); the market reaction is untested",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Which source is weakest?",
+    "objection": "XBRL concept choice: a company can file the same item under different concepts across years",
+    "response": "first-filed values with concept priority lists; the accounting role counts concept switches in the sample",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What relevant information is missing?",
+    "objection": "missing: prices and expectations around each signal (held by BOT 3, not used here)",
+    "response": "a data request goes to the owner of the data; nothing is estimated",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "Is there a simpler explanation?",
+    "objection": "simpler explanation: mean reversion of unusually high or low profits",
+    "response": "sector-relative measures remove sector-wide moves; mean reversion is NOT removed by the registered design",
+    "status": "OPEN",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Am I confusing correlation with causation?",
+    "objection": "an observational association across companies, no experiment",
+    "response": "stated as an association; a causal claim needs a design BOT 3 has not run",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Is the finding already priced in?",
+    "objection": "a fundamental pattern can be fully reflected in prices already",
+    "response": "only a return test after costs can answer it: written into the BOT 3 handoff as a required control; FB71 makes no return claim",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be a data artifact?",
+    "objection": "sample 4919; zero tags, concept switches and restatements could create the pattern",
+    "response": "zero tags skipped, FD-691 shell years removed, first-filed values used",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "Could this be survivorship bias?",
+    "objection": "the universe is today's S&P 500: failed and shrunk companies are missing",
+    "response": "stated on every result; the formal test must use a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's): written into the handoff",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be hindsight bias?",
+    "objection": "thresholds could have been chosen after seeing the data",
+    "response": "the sample, measure and support/falsify rule were registered and committed before the run",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What observation would disprove the idea?",
+    "objection": "disproof: top-quintile earnings change at or above the bottom quintile's in registered test T3, or no return difference in BOT 3's test after costs",
+    "response": "the criterion is numeric and written before the test",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   }
+  ],
+  "open": 3,
+  "open_high": 1,
+  "deferred": [
+   "Is the finding already priced in?",
+   "Could this be survivorship bias?"
+  ],
+  "accept": false
+ }
+}
