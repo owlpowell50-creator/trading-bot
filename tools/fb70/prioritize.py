@@ -46,7 +46,8 @@ def apply_budget(cands: list) -> tuple:
     """(kept, parked) in priority order under PR.BUDGET."""
     B = PR.BUDGET
     kept, parked, per_det, per_co = [], [], {}, {}
-    for c in sorted(cands, key=lambda c: (-c["priority"]["score"], c["detector"], str(c.get("subject_id")))):
+    # ties: the larger move relative to its detector's threshold first (amendment 1), then detector and subject
+    for c in sorted(cands, key=lambda c: (-c["priority"]["score"], -(c.get("threshold_ratio") or 0), c["detector"], str(c.get("subject_id")))):
         d, s = c["detector"], str(c.get("subject_id"))
         if len(kept) >= B["candidates_per_run"]:
             parked.append((c, "run budget"))

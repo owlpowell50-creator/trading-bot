@@ -17,6 +17,12 @@ def months_between(a: str, b: str) -> int:
     return (db.year - da.year) * 12 + db.month - da.month
 
 
+# amendment 1 (7 Dec 2026): data artifacts found among the first run's registered candidates
+LABELS_OF = {"A02": ["capex"], "A04": ["capex"], "A06": ["shares_wad"], "A07": ["gross_profit", "cogs"], "A18": ["gross_profit", "cogs"]}
+FALLBACK_CAPEX = "PaymentsToAcquireProductiveAssets"     # second concept of FB40's capex list: not always plant and equipment
+SHARE_JUMP_MAX = 2.0                                       # +200% in a year: more often a unit or scale error than an issue
+
+
 def blocking(det: str, x: dict, years_needed: int) -> list:
     """Reasons the detector must not run on this company at all (data, not markets)."""
     out = []
@@ -26,6 +32,18 @@ def blocking(det: str, x: dict, years_needed: int) -> list:
         out.append(f"only {x.get('comparable_years', 0)} comparable fiscal year(s) before the cutoff; {years_needed} needed")
     if det in NOT_FOR_FINANCIALS and (x.get("industry") in FINANCIAL_SIC2):
         out.append("financial company: this measure is not defined the same way for banks, insurers and REITs")
+    inp = x.get("inputs") or {}
+    for lab in LABELS_OF.get(det, []):
+        concepts = {r.get("concept") for k, r in (inp.get(lab) or {}).items() if k <= years_needed and r.get("concept")}
+        if len(concepts) > 1:
+            out.append(f"concept changed between the compared years ({lab}: {', '.join(sorted(concepts))}): not like for like")
+        if lab == "capex" and FALLBACK_CAPEX in concepts:
+            out.append(f"capex read from {FALLBACK_CAPEX}: not necessarily property, plant and equipment")
+    if det == "A06":
+        g = (x.get("metrics") or {}).get("diluted_shares_growth")
+        if g is not None and (g > SHARE_JUMP_MAX or g < -0.75):
+            out.append(f"implausible share change ({g:+.0%}): a unit or scale mismatch between the two reports is likelier "
+                       "than an issuance (verify in the 10-K)")
     return out
 
 

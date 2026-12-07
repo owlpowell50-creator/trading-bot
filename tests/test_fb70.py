@@ -156,6 +156,28 @@ class TestDetectors(unittest.TestCase):
         res, _ = scan({"1": company_rec(annual(years_with(net_income_2025=300, ocf_2025=100)))}, prices({"A": ("1", path())}))
         self.assertTrue([a for a in res["anomalies"] if a["detector"] == "A03"])
 
+    def test_a_share_count_scale_mismatch_is_not_dilution(self):
+        # one 10-K tags the diluted average in millions (149.5), the next in shares (151,800,000): amendment 1
+        res, _ = scan({"1": company_rec(annual(years_with(shares_wad_2024=149.5, shares_wad_2025=151.8e6)))}, prices({"A": ("1", path())}))
+        self.assertFalse([a for a in res["anomalies"] if a["detector"] == "A06"])
+        self.assertIn("implausible share change", json.dumps(res["blocked"]))
+
+    def test_capex_from_the_fallback_concept_or_a_changed_concept_is_not_compared(self):
+        lists = annual(years_with(capex_2025=500))
+        P = prices({"A": ("1", path())})
+        rec = company_rec(lists)
+        rec["p21"] = {"capex": [(r[0], ["acc", "PaymentsToAcquireProductiveAssets", "10-K", r[2]]) for r in lists["capex"]]}
+        res, _ = scan({"1": rec}, P)
+        self.assertFalse([a for a in res["anomalies"] if a["detector"] == "A04"])
+        rec["p21"] = {"capex": [(r[0], ["acc", "PaymentsToAcquirePropertyPlantAndEquipment" if r[0] < "2025" else "CapitalExpenditure", "10-K", r[2]])
+                                for r in lists["capex"]]}
+        res, _ = scan({"1": rec}, P)
+        self.assertFalse([a for a in res["anomalies"] if a["detector"] == "A04"])
+        self.assertIn("concept changed", json.dumps(res["blocked"]))
+        rec["p21"] = {"capex": [(r[0], ["acc", "PaymentsToAcquirePropertyPlantAndEquipment", "10-K", r[2]]) for r in lists["capex"]]}
+        res, _ = scan({"1": rec}, P)
+        self.assertTrue([a for a in res["anomalies"] if a["detector"] == "A04"])
+
 
 class TestSpacContamination(unittest.TestCase):
     @classmethod
