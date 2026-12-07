@@ -1,0 +1,137 @@
+{
+ "id": "INV71-0032",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0039",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:47:43+00:00",
+ "ended": "2026-12-07T18:47:44+00:00",
+ "question": "BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a company and its industry): keep, reject or needs data?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a company and its industry): keep, reject or needs data?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Why FB64 approved no investments', \"A strategy's own backtest is the first evidence against it\", '00 - Financial Brain 70.0 Market Discovery Command Center', '00 - PROJECT TITAN Command Center', 'PLAYBOOK']; memory: 0 prior hypotheses, 5 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "the cause of the divergence: segments, a one-off, or a different business mix inside the industry"
+  },
+  {
+   "step": "generate explanations",
+   "note": "no FB71 measurement"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0047 MRNA: NEEDS DATA: the cause of the divergence: segments, a one-off, or a different business mix inside the industry; no FB71 measurement | D70-0054 AXTI: NEEDS DATA: the cause of the divergence: segments, a one-off, or a different business mix inside the industry; no FB71 measurement | D70-0058 IONS: NEEDS DATA: the cause of the divergence: segments, a one-off, or a different business mix inside the industry; no FB71 measurement"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a different business mix than the SIC code says | the growth was acquired | the market prices a known future problem (litigation, a lost customer)"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0032.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb70/handoff.json"
+ ],
+ "verified_facts": [],
+ "assumptions": [
+  "the cause of the divergence: segments, a one-off, or a different business mix inside the industry"
+ ],
+ "counterarguments": [
+  "a different business mix than the SIC code says",
+  "the growth was acquired",
+  "the market prices a known future problem (litigation, a lost customer)"
+ ],
+ "conclusion": "BOT 1 detector A09 (divergence between a company and its industry): 3 ideas: NEEDS DATA 3. Independent re-check: 4 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Why FB64 approved no investments",
+  "A strategy's own backtest is the first evidence against it",
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "00 - PROJECT TITAN Command Center",
+  "PLAYBOOK"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0030",
+    "question": "BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.5
+   },
+   {
+    "id": "INV71-0027",
+    "question": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.47
+   },
+   {
+    "id": "INV71-0031",
+    "question": "BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in margins): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A07 (unexpected change in margins): 10 ideas: NEEDS DATA 7, REJECT 3. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.47
+   },
+   {
+    "id": "INV71-0028",
+    "question": "BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in capital expenditure): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A04 (unusual increase in capital expenditure): 4 ideas: NEEDS DATA 4. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.45
+   },
+   {
+    "id": "INV71-0025",
+    "question": "BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A01 (revenue acceleration with weak stock performance): 8 ideas: NEEDS DATA 4, REJECT 4. Independent re-check: 12 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.43
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null
+}

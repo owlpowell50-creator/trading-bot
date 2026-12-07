@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T18:42:43+00:00",
+ "built": "2026-12-07T18:47:44+00:00",
  "requests": [
   {
    "id": "Q71-0017",
@@ -48,6 +48,14 @@
    "raised_by": "proposed by INV71-0023",
    "why": "identity gap",
    "status": "SENT (M-0099)"
+  },
+  {
+   "id": "Q71-0041",
+   "to": "BOT 1",
+   "request": "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)",
+   "raised_by": "proposed by INV71-0025",
+   "why": "FD-70 review",
+   "status": "NOT SENT YET"
   }
  ]
 }

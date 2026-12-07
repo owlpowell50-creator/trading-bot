@@ -427,10 +427,11 @@ def prog_bot1_ideas(it, reg, ctx):
                                                                     "linked_hypothesis", "artifacts", "intake_problems", "earlier_fb71_work")}
                    | {"recheck": {k: len(x) if isinstance(x, list) else x for k, x in v["recheck"].items()}, "handoff_generated": r["handoff_generated"]})
         out["findings"].append(f"{v['idea_id']} {v['symbol']}: {v['verdict']}: {v['why'][:200]}")
+        note = f"FD-70 {v['idea_id']} ({v['company_or_market']}): {v['observation']}: an instance of this mechanism; no new hypothesis created"
         if v["verdict"] == "KEEP" and v.get("linked_hypothesis") in reg.hypotheses():
-            reg.append("HYP_UPDATE", v["linked_hypothesis"], {"kind": "new case from BOT 1 (lineage)", "fields": {},
-                                                              "note": f"FD-70 {v['idea_id']} ({v['company_or_market']}): {v['observation']}: an instance of this mechanism; no new hypothesis created",
-                                                              "evidence": ["state/fb70/handoff.json", "state/fb70/registry.jsonl"]})
+            if note not in [u.get("note") for u in reg.hypotheses()[v["linked_hypothesis"]].get("updates", [])]:
+                reg.append("HYP_UPDATE", v["linked_hypothesis"], {"kind": "new case from BOT 1 (lineage)", "fields": {}, "note": note,
+                                                                  "evidence": ["state/fb70/handoff.json", "state/fb70/registry.jsonl"]})
             out["hypotheses"].append(v["linked_hypothesis"])
         idea = d["ideas"][v["idea_id"]]
         for e in idea["available_source_evidence"][:3]:
@@ -536,6 +537,9 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
         stop = "question answered within budget" if res.get("conclusion") else "no conclusion"
     except PermissionError as e:
         res, stop = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "conclusion": f"stopped: {e}", "confidence": "n/a"}, "permission"
+    except Exception as e:  # noqa: BLE001 - a failed investigation is recorded and its item blocked, never left half-done
+        res, stop = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "conclusion": f"stopped by an error: {type(e).__name__}: {e}", "confidence": "n/a",
+                     "mistakes": [f"{type(e).__name__}: {e}"]}, "error"
     ev = [x for x in res.get("evidence", []) if x]
     chain = [{"step": s, "note": n} for s, n in zip(STEPS, [
         item["question"], f"tier {item['tier']} score {item['score']}: " + json.dumps(item.get("criteria", {})),
@@ -557,7 +561,7 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
     MEM.save(inv_id, rec, inv_dir)
     reg.append("INVESTIGATION", inv_id, {"agenda_id": item["id"], "kind": item["kind"], "conclusion": rec["conclusion"], "confidence": rec["confidence"],
                                          "hypotheses": res.get("hypotheses", []), "stop_reason": stop})
-    reg.agenda_status(item["id"], "DONE", f"{inv_id}: {str(rec['conclusion'])[:160]}")
+    reg.agenda_status(item["id"], "BLOCKED" if stop == "error" else "DONE", f"{inv_id}: {str(rec['conclusion'])[:160]}")
     for n in res.get("next", []):
         if n["key"] not in {a.get("key") for a in reg.agenda().values()}:
             sc = AG.score(n)
@@ -572,6 +576,10 @@ def run(n: int = None, reg: Registry = None, inv_dir=MEM.INV) -> dict:
     budget = policy.Budget(**({"max_investigations_per_run": n} if n else {}))
     ctx = {"budget": budget}
     done = []
+    done_ids = {e["data"].get("agenda_id") for e in reg.of_type("INVESTIGATION")}
+    for a in reg.agenda().values():  # an item left IN PROGRESS by an interrupted run is resumed, with the interruption on record
+        if a.get("status") == "IN PROGRESS" and a["id"] not in done_ids:
+            reg.agenda_status(a["id"], "APPROVED", "the previous run stopped before recording this investigation; resumed (its partial events stay on record)")
     while True:
         queue = refresh_agenda(reg)
         approved = [a for a in queue if a.get("status") == "APPROVED"]

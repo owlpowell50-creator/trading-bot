@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T18:42:43+00:00",
+ "checked_at": "2026-12-07T18:47:44+00:00",
  "max_age_days": 30,
  "fd691": {
   "contract": "FD-691",
@@ -223,6 +223,17 @@
     "V"
    ]
   }
+ },
+ "fd70": {
+  "contract": "FD-70",
+  "version": "fb70-1",
+  "built": "2026-12-07T18:40:19Z",
+  "age_days": 0.0,
+  "status": "ACCEPTED",
+  "reasons": [],
+  "ideas_to_bot2": 51,
+  "ready_for_bot3": 9,
+  "how_used": "each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT"
  },
  "anomalies": {
   "contract": "proposed FD-ANOM-1 (not yet published by BOT 1)",

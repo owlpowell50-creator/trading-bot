@@ -256,7 +256,7 @@ def review(idea: dict, contract: dict, reg) -> dict:
         ni = series(idea, "net_income")
         cx = list(series(idea, "capex").values())
         if det_k == "A02" and ni and list(ni.values())[-1] < 0:
-            verdict, why = "NEEDS DATA", "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger, mostly profitable companies"
+            verdict, why = "NEEDS DATA", "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit"
         elif det_k == "A02" and len(cx) >= 2 and cx[-2] and cx[-1] / cx[-2] - 1 <= -0.30:
             verdict, why = "NEEDS DATA", f"capex fell {cx[-1] / cx[-2] - 1:+.0%}: free cash flow rose from a capex cut, which is not the accrual mechanism"
         elif not in_t3_universe(idea):

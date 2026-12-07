@@ -1,0 +1,156 @@
+{
+ "id": "INV71-0027",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0034",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:47:42+00:00",
+ "ended": "2026-12-07T18:47:42+00:00",
+ "question": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?",
+ "original_hypothesis": [
+  "H71-0005"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Why FB64 approved no investments', \"A strategy's own backtest is the first evidence against it\", '00 - Financial Brain 70.0 Market Discovery Command Center', '00 - Financial Brain 71.0 Autonomous Research Command Center', 'PLAYBOOK']; memory: 0 prior hypotheses, 2 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically"
+  },
+  {
+   "step": "generate explanations",
+   "note": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0026 FTAI: NEEDS DATA: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically | D70-0027 SUPN: NEEDS DATA: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically | D70-0028 SOLV: KEEP: MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a timing difference around the fiscal year end | acquisitions changing the balance sheet | growth that genuinely ties up working capital"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0005"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0027.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+  "state/fb70/handoff.json"
+ ],
+ "verified_facts": [
+  {
+   "claim": "SOLV net_income for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0028)",
+   "value": 1556000000.0,
+   "cik": 1964738,
+   "concept": "NetIncomeLoss",
+   "period_end": "2025-12-31",
+   "accession": "0001964738-26-000007",
+   "filed": "2026-02-27",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV net_income for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0028)",
+   "value": 479000000.0,
+   "cik": 1964738,
+   "concept": "NetIncomeLoss",
+   "period_end": "2024-12-31",
+   "accession": "0001964738-25-000019",
+   "filed": "2025-02-28",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV net_income for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0028)",
+   "value": 1346000000.0,
+   "cik": 1964738,
+   "concept": "NetIncomeLoss",
+   "period_end": "2023-12-31",
+   "accession": "0001964738-25-000019",
+   "filed": "2025-02-28",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically"
+ ],
+ "counterarguments": [
+  "a timing difference around the fiscal year end",
+  "acquisitions changing the balance sheet",
+  "growth that genuinely ties up working capital"
+ ],
+ "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Why FB64 approved no investments",
+  "A strategy's own backtest is the first evidence against it",
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "00 - Financial Brain 71.0 Autonomous Research Command Center",
+  "PLAYBOOK"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0026",
+    "question": "BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving faster than earnings): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.5
+   },
+   {
+    "id": "INV71-0025",
+    "question": "BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A01 (revenue acceleration with weak stock performance): 8 ideas: NEEDS DATA 4, REJECT 4. Independent re-check: 12 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.45
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null
+}
