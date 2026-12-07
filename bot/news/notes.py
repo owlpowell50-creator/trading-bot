@@ -287,7 +287,8 @@ def catalysts_note(cat: dict) -> None:
     if not cat.get("upcoming"):
         L.append("| — | none found in the next 14 days | — | — |")
     L += ["", "## News today on symbols the bots trade", ""]
-    L += [f"- {x['symbol']}: [[{x['event_id']}|{x['headline'][:90]}]] ({x['materiality']})" for x in cat.get("watch_news") or []] or ["- none"]
+    L += [f"- {x['symbol']}: {link(x['event_id'], x['headline'][:90].replace('|', '-').replace(']', ')').replace('[', '('))} ({x['materiality']})"
+          for x in cat.get("watch_news") or []] or ["- none"]     # a link only when the event has its own note
     cd = cat.get("company_dates") or []
     L += ["", f"## Results dates announced by companies ({len(cd)})", "",
           "Taken only from a company's own announcement on the news wire whose headline states the date (no time of day "
