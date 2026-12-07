@@ -1,0 +1,123 @@
+{
+ "counts": {
+  "H72-01": {
+   "dev_median_names": 71,
+   "dev_months": 48,
+   "dev_months_with_min_names": 47,
+   "dev_observations": 3247,
+   "eval_median_names": 63,
+   "eval_months": 35,
+   "eval_months_with_min_names": 35,
+   "eval_observations": 2265
+  },
+  "H72-02": {
+   "dev_median_names": 58,
+   "dev_months": 48,
+   "dev_months_with_min_names": 44,
+   "dev_observations": 2162,
+   "eval_median_names": 33,
+   "eval_months": 35,
+   "eval_months_with_min_names": 32,
+   "eval_observations": 1554
+  },
+  "H72-03": {
+   "dev_median_names": 82,
+   "dev_months": 48,
+   "dev_months_with_min_names": 48,
+   "dev_observations": 3924,
+   "eval_median_names": 64,
+   "eval_months": 35,
+   "eval_months_with_min_names": 35,
+   "eval_observations": 2487
+  },
+  "H72-04": {
+   "dev_median_names": 51,
+   "dev_months": 48,
+   "dev_months_with_min_names": 48,
+   "dev_observations": 2450,
+   "eval_median_names": 64,
+   "eval_months": 35,
+   "eval_months_with_min_names": 35,
+   "eval_observations": 2377
+  },
+  "H72-05": {
+   "dev_median_names": 4,
+   "dev_months": 48,
+   "dev_months_with_min_names": 15,
+   "dev_observations": 669,
+   "eval_median_names": 12,
+   "eval_months": 35,
+   "eval_months_with_min_names": 18,
+   "eval_observations": 645
+  },
+  "H72-06": {
+   "dev_median_names": 238,
+   "dev_months": 48,
+   "dev_months_with_min_names": 48,
+   "dev_observations": 12559,
+   "eval_median_names": 232,
+   "eval_months": 35,
+   "eval_months_with_min_names": 35,
+   "eval_observations": 9075
+  },
+  "H72-10": {
+   "dev_median_names": 14,
+   "dev_months": 48,
+   "dev_months_with_min_names": 43,
+   "dev_observations": 644,
+   "eval_median_names": 14,
+   "eval_months": 35,
+   "eval_months_with_min_names": 27,
+   "eval_observations": 447
+  },
+  "H72-11": {
+   "dev_observations": 7995,
+   "dev_weeks": 209,
+   "eval_observations": 5981,
+   "eval_weeks": 153,
+   "unit": "stock-weeks"
+  },
+  "H72-13": {
+   "dev_median_names": 85,
+   "dev_months": 48,
+   "dev_months_with_min_names": 48,
+   "dev_observations": 4138,
+   "eval_median_names": 92,
+   "eval_months": 35,
+   "eval_months_with_min_names": 35,
+   "eval_observations": 3185
+  },
+  "H72-14": {
+   "dev_median_names": 39,
+   "dev_months": 48,
+   "dev_months_with_min_names": 47,
+   "dev_observations": 1921,
+   "eval_median_names": 39,
+   "eval_months": 35,
+   "eval_months_with_min_names": 35,
+   "eval_observations": 1338
+  },
+  "H72-15": {
+   "dev_median_names": 1,
+   "dev_months": 48,
+   "dev_months_with_min_names": 0,
+   "dev_observations": 30,
+   "eval_median_names": 6,
+   "eval_months": 35,
+   "eval_months_with_min_names": 8,
+   "eval_observations": 213
+  }
+ },
+ "coverage": {
+  "fd691_excluded_stock_months": 170,
+  "filers": 1809,
+  "filers_without_sec_facts": 0,
+  "universe_median_dev": 1000,
+  "universe_median_eval": 999,
+  "with_feats_dev": 0.9576043208975455
+ },
+ "generated": "2026-12-07T18:37:46Z",
+ "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+ "note": "counts only: no return was computed in this stage",
+ "stage": "eligibility"
+}
