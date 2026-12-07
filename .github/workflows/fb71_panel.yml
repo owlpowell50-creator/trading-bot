@@ -1,0 +1,30 @@
+# Financial Brain 71.0 (BOT 2): annual fundamentals panel for the S&P 500 members (SEC EDGAR companyfacts, public domain).
+# Only the derived panel state/fb71/panel.json.gz is committed. Runs when data/fb71/PANEL_REQUEST.json changes on the
+# claude-2/fb71 branch. Research only: no orders, no broker, no other bot's files.
+name: FB71 fundamentals panel
+on:
+  push:
+    branches: [claude-2/fb71]
+    paths: [data/fb71/PANEL_REQUEST.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fb71-panel
+  cancel-in-progress: false
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Build the panel from SEC companyfacts
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m tools.fb71.panel fetch
+      - name: Save to this branch
+        if: always()
+        run: bash tools/save.sh "FB71 fundamentals panel $(date -u +%FT%TZ)" state/fb71/panel.json.gz state/fb71/panel_log.json
