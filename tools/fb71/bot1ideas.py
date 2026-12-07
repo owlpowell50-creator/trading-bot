@@ -136,7 +136,7 @@ def artifacts(idea: dict) -> list:
     nm = mt.get("net_margin") or []
     if det == "A07" and rev and max(rev) < 2e8 and nm and nm[-1] is not None and nm[-1] < -1:
         out.append(f"margins are not meaningful: revenue at most ${max(rev) / 1e6:,.0f}m and a net margin of {nm[-1]:.0%} the year before (a pre-revenue-style company is read by runway, burn and dilution)")
-    if det in ("A02", "A03"):
+    if det in ("A02", "A03", "A07", "A09"):
         # one-off items in either compared year (added after FB71's forensic check of SOLV and EW): a gain in the base year or the
         # latest year moves earnings against cash without any accrual reversing
         try:
@@ -151,7 +151,7 @@ def artifacts(idea: dict) -> list:
                 e, o = max(cands, key=lambda x: x[1]["largest_share_of_assets"])
                 k = "operating_residual" if abs(o.get("operating_residual") or 0) >= abs(o.get("below_the_line") or 0) else "below_the_line"
                 out.append(f"one-off item in fiscal {e[:4]}: {'an operating item outside gross profit, SG&A and R&D' if k == 'operating_residual' else 'an item below continuing pre-tax income'} "
-                           f"of ${o[k] / 1e9:+,.2f}bn beyond its usual level ({abs(o[k]) / o['assets']:.0%} of assets): earnings and cash part for a non-recurring reason, not an accrual reversing")
+                           f"of ${o[k] / 1e9:+,.2f}bn beyond its usual level ({abs(o[k]) / o['assets']:.0%} of assets): " + ("earnings and cash part for a non-recurring reason, not an accrual reversing" if det in ("A02", "A03") else "the margin or the divergence reflects a non-recurring item"))
     if det in ("A02", "A04"):
         # only the two fiscal years the detector compares matter (corrected after BOT 1's rebuttal on D70-0052: a fallback
         # concept in an older year that is not compared is no artifact)
@@ -296,13 +296,37 @@ def review(idea: dict, contract: dict, reg) -> dict:
             "evidence_classes": (idea.get("evidence_check") or {}).get("counts"), "notes": notes}
 
 
+def priority(v: dict, idea: dict) -> dict:
+    """Which surviving ideas deserve research first: novelty, economic plausibility, evidence quality and testability, 1-3 each.
+    A rejected idea gets no priority: an interesting idea is not kept alive for being interesting."""
+    if v["verdict"] == "REJECT":
+        return {"total": 0, "why": "rejected"}
+    from . import ideas as I
+    org = I.originality(idea["observation"] + " " + idea.get("economic_mechanism", ""))
+    nov = 1 if org["ledger_matches"] or org["fb71_matches"] else (2 if org["vault_matches"] else 3)
+    basis = v["fb71_basis"]
+    w = v["why"].lower()
+    off = any(x in w for x in ("outside the universe", "above a loss", "capex cut"))
+    pla = 3 if basis.startswith("MEASURED") and not off else (2 if basis.startswith(("prior art", "FB71", "MEASURED")) else 1)
+    rc = v["recheck"]
+    agree = len(rc["agree"]) if isinstance(rc["agree"], list) else rc["agree"]
+    evq = 3 if agree >= 3 and not rc.get("unconfirmed") else (2 if agree >= 1 else 1)
+    tst = 1 if any(x in w for x in ("not in", "segment", "expectations", "guidance", "8-k", "valuation history", "credit spread", "what the capex buys", "the cause of")) \
+        else (2 if "outside the universe" in w else 3)
+    return {"novelty": nov, "plausibility": pla, "evidence_quality": evq, "testability": tst, "total": nov + pla + evq + tst,
+            "why": f"originality: {org['verdict']}; basis: {basis[:60]}; {agree} figures re-checked"}
+
+
 def review_family(det: str, reg) -> dict:
     d = load()
     if not d:
         return {"detector": det, "reviews": []}
     ids = set(d["handoff"].get("to_bot2", []))
     ideas = [i for k, i in sorted(d["ideas"].items()) if k in ids and i["detector"] == det and i.get("status") == "TO BOT 2"]
-    return {"detector": det, "handoff_generated": d["handoff"]["generated"], "reviews": [review(i, d["handoff"]["contract"], reg) for i in ideas]}
+    reviews = [review(i, d["handoff"]["contract"], reg) for i in ideas]
+    for v, i in zip(reviews, ideas):
+        v["priority"] = priority(v, i)
+    return {"detector": det, "handoff_generated": d["handoff"]["generated"], "reviews": reviews}
 
 
 def families(reg=None) -> dict:
@@ -339,5 +363,7 @@ def summary(reg) -> dict:
     from collections import Counter
     return {"ideas_reviewed": len(latest), "by_verdict": dict(Counter(v["verdict"] for v in latest.values())),
             "by_detector": {d: dict(Counter(v["verdict"] for v in latest.values() if v["detector"] == d)) for d in sorted({v["detector"] for v in latest.values()})},
+            "priority_order": [f"{v['idea_id']} {v.get('symbol')} ({v['verdict']}, {v.get('priority', {}).get('total')})" for v in
+                               sorted(latest.values(), key=lambda v: -(v.get("priority") or {}).get("total", 0)) if (v.get("priority") or {}).get("total")][:12],
             "reviewed_on": date.today().isoformat(), "handoff_generated": (d.get("handoff") or {}).get("generated"),
             "withdrawn_by_bot1_since_review": list(withdrawn.values()), "verdicts": list(latest.values())}

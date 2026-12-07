@@ -1,10 +1,10 @@
 {
  "stated_beforehand": {
-  "n": 15,
-  "brier": 0.1633,
+  "n": 16,
+  "brier": 0.157,
   "brier_constant_half": 0.25,
-  "mean_p": 0.625,
-  "hit_rate": 0.8,
+  "mean_p": 0.632,
+  "hit_rate": 0.812,
   "reliability": [
    {
     "bin": "0.00-0.40",
@@ -20,9 +20,9 @@
    },
    {
     "bin": "0.60-0.80",
-    "n": 7,
-    "mean_p": 0.657,
-    "observed": 0.857
+    "n": 8,
+    "mean_p": 0.669,
+    "observed": 0.875
    },
    {
     "bin": "0.80-1.00",
@@ -121,6 +121,12 @@
     "p": 0.3,
     "outcome": 1,
     "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "X9",
+    "p": 0.75,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
    }
   ],
   "note": "a small set: with 15 outcomes, one surprise moves the score; it shows direction (over- or under-confidence), not a settled calibration"
@@ -230,6 +236,16 @@
    "due": "after fiscal-2026 10-Ks (about April 2027)",
    "basis": "the spread was negative in 15 of 15 fiscal years (Laplace-smoothed)",
    "status": "PENDING"
+  },
+  {
+   "id": "P71-SOLV-2025-r1",
+   "claim": "SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5)",
+   "p": 0.9,
+   "rule": "resolved from the first-filed 10-K for the next fiscal year: (NI_next - NI) / assets < 0",
+   "due": "after the next 10-K (about 2027)",
+   "basis": "forensic revision (INV71-0042): fiscal-2025 operating income holds a $1.55bn item outside gross profit, SG&A and R&D, about as large as the whole rise in net income ($479m to $1,556m); without it, operating income fell from $1.04bn to $0.63bn. If the item does not recur, net income / assets falls next year unless the underlying business recovers sharply",
+   "status": "PENDING",
+   "revises": "P71-SOLV-2025"
   }
  ],
  "fb71_v1": "FB71 v1 recorded LOW / MODERATE / HIGH labels, never probabilities before results: not scorable"

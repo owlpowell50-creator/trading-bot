@@ -423,8 +423,8 @@ def prog_bot1_ideas(it, reg, ctx):
     vc = _C(v["verdict"] for v in r["reviews"])
     d = BI.load()
     for v in r["reviews"]:
-        reg.append("BOT1_VERDICT", v["idea_id"], {k: v[k] for k in ("idea_id", "detector", "company_or_market", "symbol", "observation", "verdict", "why", "fb71_basis",
-                                                                    "linked_hypothesis", "artifacts", "intake_problems", "earlier_fb71_work")}
+        reg.append("BOT1_VERDICT", v["idea_id"], {k: v.get(k) for k in ("idea_id", "detector", "company_or_market", "symbol", "observation", "verdict", "why", "fb71_basis",
+                                                                        "linked_hypothesis", "artifacts", "intake_problems", "earlier_fb71_work", "priority")}
                    | {"recheck": {k: len(x) if isinstance(x, list) else x for k, x in v["recheck"].items()}, "handoff_generated": r["handoff_generated"]})
         out["findings"].append(f"{v['idea_id']} {v['symbol']}: {v['verdict']}: {v['why'][:200]}")
         note = f"FD-70 {v['idea_id']} ({v['company_or_market']}): {v['observation']}: an instance of this mechanism; no new hypothesis created"

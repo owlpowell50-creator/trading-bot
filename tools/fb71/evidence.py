@@ -250,5 +250,11 @@ def abnormal_oneoff(c: dict, end: str) -> dict:
         base = med(hist) if hist else 0.0
         out[k] = (cur[k] - base) if cur[k] is not None else None
     out["assets"] = cur["assets"]
-    out["largest_share_of_assets"] = max((abs(v) / cur["assets"] for v in (out["operating_residual"], out["below_the_line"]) if v is not None), default=None) if cur["assets"] else None
+    a = cur["assets"]
+    # a one-off must be large both in itself and against the company's usual level: a normal year after impairment years is not a one-off
+    vals = [min(abs(out[k]), abs(cur[k])) / a for k in ("operating_residual", "below_the_line") if out[k] is not None and cur[k] is not None] if a else []
+    out["largest_share_of_assets"] = max(vals, default=None)
+    for k in ("operating_residual", "below_the_line"):
+        if out[k] is not None and cur[k] is not None and abs(cur[k]) < abs(out[k]):
+            out[k] = cur[k] if (cur[k] > 0) == (out[k] > 0) else 0.0
     return out

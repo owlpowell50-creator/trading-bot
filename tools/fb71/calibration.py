@@ -143,6 +143,13 @@ def forward(reg) -> list:
     return [e["data"] for e in reg.of_type("PREDICTION")]
 
 
+def revise(reg, pid: str, new_id: str, p: float, why: str) -> None:
+    """A revised forecast is a NEW prediction that names the one it revises; the original keeps its probability and is scored too."""
+    old = next((e["data"] for e in reg.of_type("PREDICTION") if e["key"] == pid), None)
+    if old and new_id not in {e["key"] for e in reg.of_type("PREDICTION")}:
+        reg.append("PREDICTION", new_id, {**old, "id": new_id, "p": p, "basis": why, "revises": pid, "status": "PENDING"})
+
+
 def build(reg=None) -> dict:
     from .registry import Registry
     reg = reg or Registry()
