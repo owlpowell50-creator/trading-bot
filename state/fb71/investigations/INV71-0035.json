@@ -1,0 +1,143 @@
+{
+ "id": "INV71-0035",
+ "kind": "challenge",
+ "agenda_id": "Q71-0044",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T23:20:28+00:00",
+ "ended": "2026-12-07T23:20:29+00:00",
+ "question": "Challenge cycle: does 'restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)' (H71-0001) survive 1 registered challenges (mean reversion, time, placebo, confounders)?",
+ "original_hypothesis": [
+  "H71-0001"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Challenge cycle: does 'restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)' (H71-0001) survive 1 registered challenges (mean reversion, time, placebo, confounders)?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 22: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in', 'H71-0001 Margins recover after a restructuring year by more than the charge itself', 'INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean', 'D12 - An idea already falsified comes back in new words', 'A recovery after a restructuring year is no larger than ordinary mean reversion']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures; lessons consulted: wiki:A recovery after a bad year is mostly mean reversion unless , fb71:falsified:H71-0001, fb71:interrupted:Q71-0033, wiki:A hit rate means little without its base rate"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"treated\": 81, \"pairs\": 38, \"median_difference\": -0.0136, \"share_treated_better\": 0.3684}"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0001"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0035.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "tools/fb71/challenge.py"
+ ],
+ "verified_facts": [],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"treated\": 81, \"pairs\": 38, \"median_difference\": -0.0136, \"share_treated_better\": 0.3684}",
+ "test_outcomes": {
+  "X8": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.7
+  }
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in",
+  "H71-0001 Margins recover after a restructuring year by more than the charge itself",
+  "INV71-0012 Red-team follow-up is the post-restructuring recovery more than mean",
+  "D12 - An idea already falsified comes back in new words",
+  "A recovery after a restructuring year is no larger than ordinary mean reversion"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null,
+ "lessons_consulted": [
+  {
+   "key": "wiki:A recovery after a bad year is mostly mean reversion unless ",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "Any rule that buys after a bad year will show a recovery. Only a control group with the same starting point separates a real effect from mean reversion; without it, the backtest rewards the idea for something it did not cause.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 5.63
+  },
+  {
+   "key": "fb71:falsified:H71-0001",
+   "kind": "falsified hypothesis",
+   "do_differently": "an idea with the same mechanism needs a new reason (different universe, signal or control) before it is re-tested",
+   "enforced_by": "memory.recall maps re-worded ideas to the falsified mechanism",
+   "score": 3.73
+  },
+  {
+   "key": "fb71:interrupted:Q71-0033",
+   "kind": "software failure",
+   "do_differently": "the loop records any error as the investigation's outcome, blocks the item, and resumes an interrupted item on the next run",
+   "enforced_by": "loop.investigate (error containment) and loop.run (resume)",
+   "score": 3.5
+  },
+  {
+   "key": "wiki:A hit rate means little without its base rate",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "A signal earns attention only by beating how often the outcome happens without it. Report the base rate beside every hit rate, and count overlapping windows as one episode.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 3.5
+  }
+ ],
+ "lessons_applied": [
+  "wiki:A recovery after a bad year is mostly mean reversion unless ",
+  "fb71:falsified:H71-0001",
+  "fb71:interrupted:Q71-0033",
+  "wiki:A hit rate means little without its base rate"
+ ]
+}

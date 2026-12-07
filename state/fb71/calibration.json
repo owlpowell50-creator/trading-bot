@@ -1,0 +1,236 @@
+{
+ "stated_beforehand": {
+  "n": 15,
+  "brier": 0.1633,
+  "brier_constant_half": 0.25,
+  "mean_p": 0.625,
+  "hit_rate": 0.8,
+  "reliability": [
+   {
+    "bin": "0.00-0.40",
+    "n": 2,
+    "mean_p": 0.325,
+    "observed": 0.5
+   },
+   {
+    "bin": "0.40-0.60",
+    "n": 3,
+    "mean_p": 0.467,
+    "observed": 0.667
+   },
+   {
+    "bin": "0.60-0.80",
+    "n": 7,
+    "mean_p": 0.657,
+    "observed": 0.857
+   },
+   {
+    "bin": "0.80-1.00",
+    "n": 3,
+    "mean_p": 0.907,
+    "observed": 1.0
+   }
+  ],
+  "rows": [
+   {
+    "id": "X8",
+    "p": 0.7,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X6",
+    "p": 0.55,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X7",
+    "p": 0.6,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X1",
+    "p": 0.75,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X2",
+    "p": 0.9,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X3",
+    "p": 0.65,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X4",
+    "p": 0.7,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "X5",
+    "p": 0.92,
+    "outcome": 1,
+    "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "C1-L1",
+    "p": 0.9,
+    "outcome": 1,
+    "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "C1-L2",
+    "p": 0.35,
+    "outcome": 0,
+    "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "C1-L3",
+    "p": 0.6,
+    "outcome": 1,
+    "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "C1-L4",
+    "p": 0.4,
+    "outcome": 1,
+    "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "C1-L5",
+    "p": 0.45,
+    "outcome": 0,
+    "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "C2-L3",
+    "p": 0.6,
+    "outcome": 0,
+    "what": "link measured as SUPPORTED"
+   },
+   {
+    "id": "C2-L4",
+    "p": 0.3,
+    "outcome": 1,
+    "what": "link measured as SUPPORTED"
+   }
+  ],
+  "note": "a small set: with 15 outcomes, one surprise moves the score; it shows direction (over- or under-confidence), not a settled calibration"
+ },
+ "out_of_time": {
+  "accruals -> next-year earnings fall": {
+   "train_years": "2011-2016",
+   "test_years": "2018-2023",
+   "n_train": 1870,
+   "n_test": 2219,
+   "quintile_probabilities": {
+    "0": 0.313,
+    "1": 0.324,
+    "2": 0.377,
+    "3": 0.39,
+    "4": 0.489
+   },
+   "training_base_rate": 0.379,
+   "test_outcome_rate": 0.389,
+   "brier_model": 0.2292,
+   "brier_base_rate": 0.2379,
+   "skill_vs_base_rate": 0.0365,
+   "reliability": [
+    {
+     "bin": "0.00-0.45",
+     "n": 1607,
+     "mean_p": 0.351,
+     "observed": 0.337
+    },
+    {
+     "bin": "0.45-0.50",
+     "n": 612,
+     "mean_p": 0.489,
+     "observed": 0.528
+    }
+   ]
+  },
+  "return on assets -> next-year return on assets lower": {
+   "train_years": "2011-2016",
+   "test_years": "2018-2023",
+   "n_train": 1870,
+   "n_test": 2219,
+   "quintile_probabilities": {
+    "0": 0.289,
+    "1": 0.439,
+    "2": 0.481,
+    "3": 0.58,
+    "4": 0.61
+   },
+   "training_base_rate": 0.48,
+   "test_outcome_rate": 0.475,
+   "brier_model": 0.2314,
+   "brier_base_rate": 0.2494,
+   "skill_vs_base_rate": 0.0722,
+   "reliability": [
+    {
+     "bin": "0.00-0.45",
+     "n": 900,
+     "mean_p": 0.36,
+     "observed": 0.331
+    },
+    {
+     "bin": "0.45-0.50",
+     "n": 372,
+     "mean_p": 0.481,
+     "observed": 0.503
+    },
+    {
+     "bin": "0.55-0.60",
+     "n": 386,
+     "mean_p": 0.58,
+     "observed": 0.557
+    },
+    {
+     "bin": "0.60-1.00",
+     "n": 561,
+     "mean_p": 0.61,
+     "observed": 0.631
+    }
+   ]
+  }
+ },
+ "forward_journal": [
+  {
+   "id": "P71-SOLV-2025",
+   "claim": "SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5)",
+   "p": 0.542,
+   "rule": "resolved from the first-filed 10-K for the next fiscal year: (NI_next - NI) / assets < 0",
+   "due": "after the next 10-K (about 2027)",
+   "basis": "quintile frequency fitted on fiscal years 2011-2023",
+   "status": "PENDING"
+  },
+  {
+   "id": "P71-EW-2025",
+   "claim": "EW's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0025 (KEEP): cash ahead of earnings; accruals -0.038, quintile 3)",
+   "p": 0.377,
+   "rule": "resolved from the first-filed 10-K for the next fiscal year: (NI_next - NI) / assets < 0",
+   "due": "after the next 10-K (about 2027)",
+   "basis": "quintile frequency fitted on fiscal years 2011-2023",
+   "status": "PENDING"
+  },
+  {
+   "id": "P71-T3-FY2025",
+   "claim": "among S&P 500 non-financial companies, the top accrual quintile of fiscal 2025 has a lower median next-year change in net income / assets than the bottom quintile",
+   "p": 0.941,
+   "rule": "T3's computation on fiscal 2025 -> 2026 first-filed values",
+   "due": "after fiscal-2026 10-Ks (about April 2027)",
+   "basis": "the spread was negative in 15 of 15 fiscal years (Laplace-smoothed)",
+   "status": "PENDING"
+  }
+ ],
+ "fb71_v1": "FB71 v1 recorded LOW / MODERATE / HIGH labels, never probabilities before results: not scorable"
+}

@@ -1,0 +1,131 @@
+{
+ "id": "INV71-0039",
+ "kind": "causal",
+ "agenda_id": "Q71-0048",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T23:22:43+00:00",
+ "ended": "2026-12-07T23:22:43+00:00",
+ "question": "Causal chain C2: Technology -> lower production costs -> wider access -> more demand -> industry expansion -> profitability: which links can be measured, and do they hold?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Causal chain C2: Technology -> lower production costs -> wider access -> more demand -> industry expansion -> profitability: which links can be measured, and do they hold?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['00 - Financial Brain 70.0 Market Discovery Command Center', '00 - PROJECT TITAN Command Center', '00 - Financial Brain 71.0 Autonomous Research Command Center', 'PLAYBOOK', 'Briefing 2026-12-05']; memory: 0 prior hypotheses, 1 prior investigations, 0 recorded failures; lessons consulted: none matched"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "C2-L1: NOT MEASURABLE with the allowed sources (unit costs are not in 10-K XBRL); C2-L2: NOT MEASURABLE with the allowed sources (prices and volumes are not in 10-K XBRL)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "Technology -> lower production costs -> wider access -> more demand -> industry expansion -> profitability"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "C2-L1 technological innovation -> lower production costs: NOT MEASURABLE (DOCUMENTED MECHANISM; not measurable);  | C2-L2 lower production costs -> wider access and demand: NOT MEASURABLE (DOCUMENTED MECHANISM; not measurable);  | C2-L3 industry expansion -> profitability (same period): WEAK (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.60); spearman 0.0012 | C2-L4 industry expansion -> profitability (the next period): SUPPORTED (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.30); spearman -0.1126"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "C2-L3 counterexamples: Application Software: revenue +88%, operating margin -0.2 pp; Managed Health Care: revenue +77%, operating margin -1.0 pp; Biotechnology: revenue +62%, operating margin -20.5 pp"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0039.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "tools/fb71/causal.py"
+ ],
+ "verified_facts": [],
+ "assumptions": [
+  "C2-L1: NOT MEASURABLE with the allowed sources (unit costs are not in 10-K XBRL)",
+  "C2-L2: NOT MEASURABLE with the allowed sources (prices and volumes are not in 10-K XBRL)"
+ ],
+ "counterarguments": [
+  "C2-L3 counterexamples: Application Software: revenue +88%, operating margin -0.2 pp; Managed Health Care: revenue +77%, operating margin -1.0 pp; Biotechnology: revenue +62%, operating margin -20.5 pp"
+ ],
+ "conclusion": "Technology -> lower production costs -> wider access -> more demand -> industry expansion -> profitability: measured links supported C2-L4; weakest link C2-L1. A chain is no stronger than its weakest link: the measured links are associations with the stated confounder controlled, the rest are documented mechanisms or unmeasurable here. C2-L1 technological innovation -> lower production costs: NOT MEASURABLE (DOCUMENTED MECHANISM; not measurable);  | C2-L2 lower production costs -> wider access and demand: NOT MEASURABLE (DOCUMENTED MECHANISM; not measurable);  | C2-L3 industry expansion -> profitability (same period): WEAK (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.60); spearman 0.0012 | C2-L4 industry expansion -> profitability (the next period): SUPPORTED (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.30); spearman -0.1126",
+ "test_outcomes": {
+  "C2-L1": {
+   "verdict": "NOT MEASURABLE",
+   "p_supported": null
+  },
+  "C2-L2": {
+   "verdict": "NOT MEASURABLE",
+   "p_supported": null
+  },
+  "C2-L3": {
+   "verdict": "WEAK",
+   "p_supported": 0.6
+  },
+  "C2-L4": {
+   "verdict": "SUPPORTED",
+   "p_supported": 0.3
+  }
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "00 - PROJECT TITAN Command Center",
+  "00 - Financial Brain 71.0 Autonomous Research Command Center",
+  "PLAYBOOK",
+  "Briefing 2026-12-05"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0038",
+    "question": "Causal chain C1: Interest rates -> financing costs -> corporate investment -> supplier revenue -> employment -> consumer spending: which links can be measured, and do they hold?",
+    "conclusion": "Interest rates -> financing costs -> corporate investment -> supplier revenue -> employment -> consumer spending: measured links supported C1-L1, C1-L3, C1-L4; weakest link C1-L2. A chain is no stronger than its weakest link: the measured links are associations with the stated confounder controlled, the rest are documented mechanisms or unmeasurable here. C1-L1 interest rates -> financing costs: SUPPORTED (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.90); change_2021_2024_pp 0.7469 | C1-L2 financing costs -> corporate investment: WEAK (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.35); spearman -0.0655, partial_given_revenue_growth -0.0396 | C1-L3 corporate investment -> supplier revenue: SUPPORTED (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.60); same_year_corr 0.6398, partial_given_other_revenue_growth 0.2717, A_leads_B_corr -0.0306, B_leads_A_corr 0.1318, reverse_causality_flag False | C1-L4 supplier revenue -> employment: SUPPORTED (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.40); corr -0.5096, corr_without_2020 -0.5645, partial_given_other_revenue_growth -0.2407, A_leads_B_corr -0.0743, B_leads_A_corr 0.3782, reverse_causality_flag True | C1-L5 employment -> consumer spending: WEAK (MEASURED RELATIONSHIP; P(supported) stated beforehand 0.45); corr -0.4109, corr_without_2020 -0.8168, partial_given_other_revenue_growth -0.0409, A_leads_B_corr 0.5301, B_leads_A_corr -0.0738, reverse_causality_flag False",
+    "similarity": 0.26
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null,
+ "lessons_consulted": [],
+ "lessons_applied": []
+}

@@ -33,7 +33,7 @@ def reliability(pairs, bins=((0, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.01))):
     for lo, hi in bins:
         b = [(p, o) for p, o in pairs if lo <= p < hi]
         if b:
-            out.append({"bin": f"{lo:.1f}-{min(hi, 1):.1f}", "n": len(b), "mean_p": round(sum(p for p, _ in b) / len(b), 3), "observed": round(sum(o for _, o in b) / len(b), 3)})
+            out.append({"bin": f"{lo:.2f}-{min(hi, 1):.2f}", "n": len(b), "mean_p": round(sum(p for p, _ in b) / len(b), 3), "observed": round(sum(o for _, o in b) / len(b), 3)})
     return out
 
 
