@@ -66,6 +66,24 @@ def answer_fb71(item: dict) -> dict:
     return qa.answer(item["prompt"])
 
 
+POST_EVAL = [
+    {"item": "C3", "failure": "crash: TypeError (Alphabet listed as GOOG in the panel, so E.company('GOOGL') returned None)",
+     "change": "evidence.by_ticker maps every member symbol, both share classes; T4/T9 stop instead of skipping a registered spender; T4 capex growth over spenders reporting in both years",
+     "effect": "T4 and T9 corrected and re-run (INV71-0022); verdicts unchanged, figures superseded"},
+    {"item": "C4", "failure": "crash: IndexError (XOM is listed under a new CIK with no 10-K in the panel)",
+     "change": "the utility-vs-cyclical finder skips companies without history and says so; identity gaps became a queue item (INV71-0023/0024)", "effect": "no crash; XOM named as a data gap"},
+    {"item": "F1", "failure": "the idea was not mapped to its mechanism (word overlap diluted by long descriptions)",
+     "change": "ideas.from_question matches the prompt's distinctive word stems against the whole mechanism description; memory.recall maps re-worded ideas to a mechanism",
+     "effect": "the re-worded idea now maps to H71-0001 (FALSIFIED); not measured on held-out data"},
+    {"item": "C2 (passed)", "failure": "none in the score, but the answer listed 'discount rate and multiple compression' (a rising-rate mechanism) for a falling-rate question",
+     "change": "library mechanisms can name words that exclude them ('falling rates')", "effect": "the irrelevant mechanism is no longer offered for falling-rate questions"},
+    {"item": "O2", "failure": "the duplicate check missed the Wiki notes 'Recession lights are context, not trading rules' and 'Macro and crash filters have not beaten the plain momentum rule'",
+     "change": "none: left as a known weakness of the originality check (title and body word overlap)", "effect": "still failing"},
+]
+POST_EVAL_NOTE = ("These changes were made AFTER the single held-out run. The held-out score (FB71 0.84) is the score of the code before them; "
+                  "the held-out set is not re-run, so no improvement from these changes is claimed.")
+
+
 def fingerprint() -> dict:
     """The code that produced a run: git HEAD and a hash of every FB71 and FB68 module (bench.py has its own freeze check)."""
     import hashlib

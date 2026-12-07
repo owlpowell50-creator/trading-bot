@@ -247,7 +247,7 @@ LIB = [
      "explanation": "net income can rise on accruals while operating cash flow falls; investors who look at cash discount the earnings"},
     {"name": "dilution: total earnings vs per share", "kw": ["earnings rise", "stock fall"], "finder": f_dilution,
      "explanation": "net income can grow while earnings per share do not, if the share count grows faster"},
-    {"name": "discount rate and multiple compression", "kw": ["earnings rise", "stock fall", "interest rate", "rates"], "finder": f_rates_valuation,
+    {"name": "discount rate and multiple compression", "kw": ["earnings rise", "stock fall", "interest rate", "rates"], "not": ["falling interest", "falling rates", "rate cut", "lower rates"], "finder": f_rates_valuation,
      "explanation": "a higher interest rate lowers the valuation multiple, so the price can fall while earnings rise"},
     {"name": "one-off or non-operating items", "kw": ["earnings rise", "stock fall", "screener"], "finder": f_oneoff,
      "explanation": "one-time gains lift reported earnings without lifting the business; impairments do the reverse"},
@@ -293,7 +293,7 @@ LIB = [
 
 def causal(q: str) -> dict:
     ql = q.lower()
-    hits = [m for m in LIB if any(k in ql for k in m["kw"])]
+    hits = [m for m in LIB if any(k in ql for k in m["kw"]) and not any(k in ql for k in m.get("not", []))]
     hits.sort(key=lambda m: -sum(k in ql for k in m["kw"]))
     mechs, ev, missing = [], [], []
     for m in hits[:6]:

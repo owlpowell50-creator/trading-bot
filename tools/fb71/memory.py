@@ -68,6 +68,12 @@ def failure_notes() -> list:
 
 
 def recall(text: str, signature: str = None, registry=None, inv_dir: Path = INV, k: int = 5) -> dict:
+    mapped = None
+    if signature is None:  # re-worded ideas: map the text to a catalogue mechanism and recall by its signature too
+        from . import ideas as I
+        m = I.from_question(text)
+        if m:
+            signature, mapped = I.signature(m), m["key"]
     hyps, invs = [], []
     if registry is not None:
         for h in registry.hypotheses().values():
@@ -85,7 +91,7 @@ def recall(text: str, signature: str = None, registry=None, inv_dir: Path = INV,
     led = ledger_matches(text, k)
     order = {"FALSIFIED": 0, "MERGED": 1, "CHALLENGED": 2}
     hyps.sort(key=lambda h: (order.get(h["status"], 3), -h["similarity"]))
-    return {"prior_hypotheses": hyps[:k], "prior_investigations": sorted(invs, key=lambda x: -x["similarity"])[:k],
+    return {"mapped_mechanism": mapped, "prior_hypotheses": hyps[:k], "prior_investigations": sorted(invs, key=lambda x: -x["similarity"])[:k],
             "recorded_failures": fails, "owner_ledger_check": led}
 
 

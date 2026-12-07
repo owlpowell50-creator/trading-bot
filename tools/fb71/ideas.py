@@ -215,11 +215,29 @@ def generate(mech: dict, test_result: dict, registry=None) -> dict:
     }
 
 
+def _mech_text(m: dict) -> str:
+    from . import mechanisms as MT
+    t = MT.TESTS.get(m["test"], {})
+    return " ".join([m["title"], m["intuition"], m["mechanism"], m["signal"], m["prediction"], " ".join(m["frameworks"]).replace("_", " "),
+                     t.get("premise", ""), t.get("name", "")])
+
+
+def _stems6(text: str) -> set:
+    return {w[:6] for w in MEM.tokens(text)} - {w[:6] for w in GENERIC}
+
+
 def from_question(prompt: str) -> dict:
-    """Turn an owner's or a queue's idea prompt into the nearest catalogue mechanism (by wording), or None."""
-    best, score = None, 0
+    """The catalogue mechanism an idea or question describes, or None. Coverage of the prompt's distinctive word stems by the
+    mechanism's whole description (title, intuition, mechanism, signal, prediction, frameworks, its test's premise): long
+    descriptions are not penalised, and at least three distinctive stems and 40% of the prompt's must be shared.
+    (Changed after the held-out benchmark run, whose item F1 the earlier word-overlap rule missed: this rule is not measured on held-out data.)"""
+    q = _stems6(re.sub(r"^(idea|generate a testable hypothesis)\s*:\s*", "", prompt.strip(), flags=re.I))
+    if not q:
+        return None
+    best, score = None, 0.0
     for m in MECHS:
-        s = MEM.jaccard(prompt, m["title"] + " " + m["intuition"] + " " + m["mechanism"] + " " + m["signal"])
-        if s > score:
-            best, score = m, s
-    return best if score >= 0.06 else None
+        shared = q & _stems6(_mech_text(m))
+        cov = len(shared) / len(q)
+        if len(shared) >= 3 and cov > score:
+            best, score = m, cov
+    return best if score >= 0.4 else None
