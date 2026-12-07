@@ -68,7 +68,7 @@ def answers(g: dict) -> list:
          f"checks (period, staleness, identity, financial-company exclusions) - not that it is mispriced"),
         ("Number of research hypotheses generated", f"{sum(1 for v in ideas.values() if v.get('formation_month') == PR.SCAN_MONTH and v.get('subject_type') != 'family')} "
          f"company / industry / market candidates registered for {PR.SCAN_MONTH} over {g['runs']} runs "
-         f"({sum(1 for v in ideas.values() if v.get('formation_month') == PR.SCAN_MONTH and v.get('status') == 'REJECTED')} since rejected as data artifacts) "
+         f"({sum(1 for v in ideas.values() if v.get('formation_month') == PR.SCAN_MONTH and v.get('status') == 'REJECTED')} since rejected: data artifacts and BOT 2's verdicts) "
          f"(budget {PR.BUDGET['candidates_per_run']}; {len(C.get('parked') or [])} parked by the budget, {len(C.get('refused') or [])} refused by the "
          f"evidence rules, {len(C.get('duplicates') or [])} duplicates), {len(g['fam'].get('families') or [])} detector-family hypotheses, "
          f"{len((g['causal'].get('records') or []))} causal records; registry total {len(ideas)} ideas"),
@@ -101,7 +101,7 @@ LIMITS = [
     "Base rates: A07 (margins), A02 (cash flow) and A06 (dilution) fire for 9-20% of the universe each month - common events, "
     "weak as anomalies on their own; A01, A03, A04 and A09 are rarer (1-5%).",
     "Two runs of 2026-11 registered 30 candidates each before amendment 2 made the budget monthly; 11 of the 60 were then "
-    "rejected as data artifacts (amendments 1 and 2). The detector-family counts handed to BOT 3 are from the first run, "
+    "rejected as data artifacts (amendments 1 and 2), and BOT 2 rejected 8 more (M-0100). The detector-family counts handed to BOT 3 are from the first run, "
     "before those amendments; scan.json holds the current counts.",
     "FB40's monthly bars and the independent check's daily bars both come from Alpaca: the price re-check is independent code, "
     "not an independent vendor.",
