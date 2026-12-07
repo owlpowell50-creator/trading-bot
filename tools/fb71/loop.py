@@ -496,6 +496,30 @@ def prog_challenge(it, reg, ctx):
     return out
 
 
+def prog_causal(it, reg, ctx):
+    """Measure a registered causal chain link by link: evidence level, timing, reverse causality, a confounder, counterexamples."""
+    from . import causal as CA
+    r = CA.run(it["chain"], reg)
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "findings": [], "explanations": [r["name"]], "contradictory": []}
+    for l in r["links"]:
+        x = l["result"]
+        bits = [f"{k} {x[k]}" for k in ("same_year_corr", "corr", "corr_without_2020", "spearman", "partial_given_revenue_growth", "partial_given_other_revenue_growth",
+                                            "change_2021_2024_pp", "A_leads_B_corr", "B_leads_A_corr", "reverse_causality_flag") if k in x]
+        p = f"P(supported) stated beforehand {l['p_supported']:.2f}" if l["p_supported"] is not None else "not measurable"
+        out["findings"].append(f"{l['id']} {l['from']} -> {l['to']}: {l['verdict']} ({l['level']}; {p}); " + ", ".join(bits))
+        if x.get("counterexamples") or x.get("counterexamples_among_fastest"):
+            out["contradictory"].append(f"{l['id']} counterexamples: " + "; ".join((x.get("counterexamples") or x.get("counterexamples_among_fastest"))[:4]))
+        if l["verdict"] == "NOT MEASURABLE":
+            out["missing"].append(f"{l['id']}: {CA.CHAINS[it['chain']]['links'][[y['id'] for y in CA.CHAINS[it['chain']]['links']].index(l['id'])]['measure']}")
+    sup = [l["id"] for l in r["links"] if l["verdict"] == "SUPPORTED"]
+    out["conclusion"] = (f"{r['name']}: measured links supported {', '.join(sup) or 'none'}; weakest link {r['weakest_link']}. A chain is no stronger than its weakest link: "
+                         "the measured links are associations with the stated confounder controlled, the rest are documented mechanisms or unmeasurable here. " + " | ".join(out["findings"]))
+    out["test"] = {l["id"]: {"verdict": l["verdict"], "p_supported": l["p_supported"]} for l in r["links"]}
+    out["lessons_applied"] = [x["key"] for x in ctx.get("lessons", [])]
+    out["confidence"] = "MODERATE"
+    return out
+
+
 def queue_rereview(reg: Registry, det: str, trigger: str, mistake: str, lesson: str, supersedes: list) -> str:
     """Another bot's rebuttal reopens one FD-70 family: a new investigation that supersedes the earlier one."""
     from . import bot1ideas as BI
@@ -523,7 +547,7 @@ def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, super
     return aid
 
 
-PROGRAMS = {"challenge": prog_challenge, "contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
+PROGRAMS = {"challenge": prog_challenge, "causal": prog_causal, "contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
             "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner}
 
@@ -584,10 +608,17 @@ def _intake_challenges(reg):
              "source": "tools/fb71/challenge.py", "needs": ["read state/fb71/panel.json.gz"]} for t, cs in sorted(by.items())]
 
 
+def _intake_causal(reg):
+    from . import causal as CA
+    done = {e["key"] for e in reg.of_type("TEST_RESULT")}
+    return [{"kind": "causal", "chain": cid, "key": f"causal:{cid}:{CA.spec_hash(cid)}", "question": f"Causal chain {cid}: {ch['name']}: which links can be measured, and do they hold?",
+             "source": "tools/fb71/causal.py", "needs": ["read state/fb71/panel.json.gz", "read state/macro.json"]} for cid, ch in CA.CHAINS.items() if cid not in done]
+
+
 def refresh_agenda(reg: Registry) -> list:
     """Add newly found items to the registry (by key), then rank everything not yet done."""
     known = {a.get("key"): a for a in reg.agenda().values()}
-    items = _intake_challenges(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
+    items = _intake_challenges(reg) + _intake_causal(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
     items = [i for i in items if not (i["kind"] == "earnings_quality" and not E.nonfinancial(E.company(i["cik"])))]
     for i in items:
         if i["key"] not in known:
