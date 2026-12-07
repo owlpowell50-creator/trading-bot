@@ -26,7 +26,7 @@ from . import policy
 ROOT = Path(__file__).resolve().parents[2]
 CRITERIA = ["analytical_value", "evidence_quality", "missing_evidence_importance", "falsifiability", "novelty", "economic_plausibility",
             "data_accessibility", "financial_significance", "research_cost", "misleading_risk"]
-TIER = {"contradiction": 0, "accounting_check": 0, "restatement": 0, "followup_test": 1, "earnings_quality": 1, "expectations": 2, "mechanism": 2, "analogy": 2, "owner_question": 1}
+TIER = {"contradiction": 0, "accounting_check": 0, "restatement": 0, "followup_test": 1, "earnings_quality": 1, "expectations": 2, "mechanism": 2, "analogy": 2, "owner_question": 1, "bot1_package": 0}
 
 
 def _mcap_rank():
@@ -88,7 +88,7 @@ def intake(limit_per_kind: int = 6) -> list:
 
 def score(it: dict, done_keys: set = frozenset()) -> dict:
     k = it["kind"]
-    s = {"analytical_value": 3 if k in ("contradiction", "accounting_check", "followup_test") else 2,
+    s = {"analytical_value": 3 if k in ("contradiction", "accounting_check", "followup_test", "bot1_package") else 2,
          "evidence_quality": 3 if k in ("accounting_check", "restatement", "followup_test") else 2,
          "missing_evidence_importance": 3 if k in ("contradiction", "accounting_check", "restatement") else 2 if k == "followup_test" else 1,
          "falsifiability": 3 if k in ("mechanism", "followup_test", "accounting_check", "restatement") else 1 if k == "expectations" else 2,

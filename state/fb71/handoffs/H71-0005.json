@@ -1,0 +1,78 @@
+{
+ "id": "H71-0005",
+ "status": "READY FOR FORMAL TESTING",
+ "title": "Earnings far above operating cash flow tend to fade the next year",
+ "mechanism": "Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
+ "target_universe": "S&P 500 non-financial companies with assets of at least $1bn",
+ "horizon": "the next fiscal year (fundamentals); 12 months after filing (returns)",
+ "signal": "accruals = (net income - operating cash flow) / total assets in the latest 10-K; top quintile vs bottom quintile",
+ "expected_observations": "next-year change in net income / assets is at least 1 percentage point lower in the top accrual quintile than in the bottom quintile, and the top quintile's 12-month return trails the bottom's",
+ "risks": "growing companies whose accruals fund real growth; acquisitions distort the balance sheet",
+ "confounders": [
+  "company growth",
+  "acquisitions",
+  "industry differences in working capital"
+ ],
+ "falsification": "top-quintile earnings change at or above the bottom quintile's in registered test T3, or no return difference in BOT 3's test after costs",
+ "sources": [
+  "10-K net income, operating cash flow, total assets (SEC XBRL)"
+ ],
+ "fundamental_evidence": [
+  "registered test T3 (9a822f45443924ae): SUPPORTED",
+  "n: 4919",
+  "companies: 390",
+  "low accrual median next change: 0.0275",
+  "high accrual median next change: -0.0018",
+  "low quintile max accrual: -0.076",
+  "high quintile min accrual: -0.016"
+ ],
+ "originality": "NO CLOSE MATCH IN THE VAULT OR LEDGER; prior art: Sloan (1996), The Accounting Review: the accrual anomaly; this is a replication, not an original idea",
+ "coordination_message": null,
+ "required_controls": [
+  "a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's), not today's S&P 500 members",
+  "signal dated by the 10-K filing date (EDGAR acceptance time), never the fiscal year end",
+  "returns after realistic costs (bot/reality/execution.py), sector-relative",
+  "a pre-registered evaluation look on data FB71 never used; reserved cohorts stay untouched",
+  "red team (deferred): Is the finding already priced in?",
+  "red team (deferred): Could this be survivorship bias?"
+ ],
+ "open_objections": [
+  {
+   "question": "What assumption is most important?",
+   "objection": "the mechanism assumes: Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
+   "response": "tested only on fundamentals (registered test T3: SUPPORTED); the market reaction is untested",
+   "status": "OPEN",
+   "severity": "MEDIUM"
+  },
+  {
+   "question": "Is there a simpler explanation?",
+   "objection": "simpler explanation: mean reversion of unusually high or low profits",
+   "response": "sector-relative measures remove sector-wide moves; mean reversion is NOT removed by the registered design",
+   "status": "OPEN",
+   "severity": "HIGH"
+  },
+  {
+   "question": "Am I confusing correlation with causation?",
+   "objection": "an observational association across companies, no experiment",
+   "response": "stated as an association; a causal claim needs a design BOT 3 has not run",
+   "status": "OPEN",
+   "severity": "MEDIUM"
+  },
+  {
+   "question": "Is the finding already priced in?",
+   "objection": "a fundamental pattern can be fully reflected in prices already",
+   "response": "only a return test after costs can answer it: written into the BOT 3 handoff as a required control; FB71 makes no return claim",
+   "status": "DEFERRED TO FORMAL TEST",
+   "severity": "HIGH"
+  },
+  {
+   "question": "Could this be survivorship bias?",
+   "objection": "the universe is today's S&P 500: failed and shrunk companies are missing",
+   "response": "stated on every result; the formal test must use a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's): written into the handoff",
+   "status": "DEFERRED TO FORMAL TEST",
+   "severity": "HIGH"
+  }
+ ],
+ "owner": "BOT 3 (claude-3) validates; FB71 never approves, promotes or marks it validated",
+ "not_claimed": "no return, edge or tradability claim: only that the fundamental premise survived its registered tests"
+}

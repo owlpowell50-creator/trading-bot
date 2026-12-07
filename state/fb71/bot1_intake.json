@@ -1,0 +1,245 @@
+{
+ "checked_at": "2026-12-07T18:23:18+00:00",
+ "max_age_days": 30,
+ "fd691": {
+  "contract": "FD-691",
+  "version": "fb691-1",
+  "built": "2026-12-06T21:42:17+00:00",
+  "age_days": 0.9,
+  "status": "ACCEPTED",
+  "reasons": [],
+  "verification": {
+   "cases": 18,
+   "cases_pass": 18,
+   "checks": 1268,
+   "checks_pass": 1268,
+   "reality_store_checks_pass": true
+  },
+  "companies_in_registry": 404,
+  "panel_companies_affected": 1,
+  "fiscal_years_dropped": 4,
+  "how_used": "shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports"
+ },
+ "consensus": {
+  "contract": "FB57 consensus (bot/reality/consensus.py)",
+  "status": "ACCEPTED",
+  "accepted": [
+   {
+    "symbol": "COST",
+    "release": "2026-05-28T20:17:32Z",
+    "accession": "0000909832-26-000046",
+    "point_in_time": false,
+    "use": "surprise measurement only (estimate seen after the release)",
+    "metric": "revenue",
+    "surprise_pct": 1.027073485174044,
+    "direction": "beat",
+    "abnormal_return_vs_spy": -0.04155641481935701,
+    "reaction_matches_surprise": false,
+    "item_id": "122263671",
+    "provider": "Fiscal.ai (Alpaca news API)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2026-05-20T20:21:19Z",
+    "accession": "0001045810-26-000051",
+    "point_in_time": true,
+    "use": "decision-time expectations",
+    "metric": "revenue",
+    "surprise_pct": 2.9660375454178443,
+    "direction": "beat",
+    "abnormal_return_vs_spy": -0.01969310346537345,
+    "reaction_matches_surprise": false,
+    "item_id": "122248137",
+    "provider": "Fiscal.ai (Alpaca news API)"
+   },
+   {
+    "symbol": "V",
+    "release": "2026-04-28T20:05:56Z",
+    "accession": "0001403161-26-000077",
+    "point_in_time": false,
+    "use": "surprise measurement only (estimate seen after the release)",
+    "metric": "EPS",
+    "surprise_pct": 6.774193548387096,
+    "direction": "beat",
+    "abnormal_return_vs_spy": 0.08278411740259628,
+    "reaction_matches_surprise": true,
+    "item_id": "122199148",
+    "provider": "Fiscal.ai (Alpaca news API)"
+   },
+   {
+    "symbol": "V",
+    "release": "2026-07-28T20:05:26Z",
+    "accession": "0001403161-26-000103",
+    "point_in_time": false,
+    "use": "surprise measurement only (estimate seen after the release)",
+    "metric": "EPS",
+    "surprise_pct": 2.786377708978324,
+    "direction": "beat",
+    "abnormal_return_vs_spy": 0.02125788450462862,
+    "reaction_matches_surprise": true,
+    "item_id": "122342746",
+    "provider": "Fiscal.ai (Alpaca news API)"
+   },
+   {
+    "symbol": "V",
+    "release": "2026-10-27T20:05:22Z",
+    "accession": "0001403161-26-000126",
+    "point_in_time": false,
+    "use": "surprise measurement only (estimate seen after the release)",
+    "metric": "EPS",
+    "surprise_pct": 1.1627906976744196,
+    "direction": "beat",
+    "abnormal_return_vs_spy": -0.0065842833890950025,
+    "reaction_matches_surprise": false,
+    "item_id": "105389093",
+    "provider": "Fiscal.ai (Alpaca news API)"
+   }
+  ],
+  "rejected": [
+   {
+    "symbol": "COST",
+    "release": "2024-12-12T21:18:05Z",
+    "accession": "0000909832-24-000075",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "COST",
+    "release": "2025-03-06T21:21:08Z",
+    "accession": "0000909832-25-000012",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "COST",
+    "release": "2025-05-29T20:24:57Z",
+    "accession": "0000909832-25-000031",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "COST",
+    "release": "2025-09-25T20:16:57Z",
+    "accession": "0000909832-25-000093",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "COST",
+    "release": "2025-12-11T21:22:04Z",
+    "accession": "0000909832-25-000164",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "COST",
+    "release": "2026-03-05T21:19:07Z",
+    "accession": "0000909832-26-000025",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "COST",
+    "release": "2026-09-24T20:17:37Z",
+    "accession": "0000909832-26-000084",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2025-02-26T21:21:32Z",
+    "accession": "0001045810-25-000021",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2025-05-28T20:21:30Z",
+    "accession": "0001045810-25-000115",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2025-08-27T20:22:14Z",
+    "accession": "0001045810-25-000207",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2025-11-19T21:20:44Z",
+    "accession": "0001045810-25-000228",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2026-02-25T21:31:25Z",
+    "accession": "0001045810-26-000019",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2026-08-26T20:21:19Z",
+    "accession": "0001045810-26-000073",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "NVDA",
+    "release": "2026-11-17T21:20:51Z",
+    "accession": "0001045810-26-000088",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "V",
+    "release": "2025-01-30T21:05:52Z",
+    "accession": "0001403161-25-000016",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "V",
+    "release": "2025-04-29T20:05:41Z",
+    "accession": "0001403161-25-000035",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "V",
+    "release": "2025-07-29T20:06:16Z",
+    "accession": "0001403161-25-000051",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "V",
+    "release": "2025-10-28T20:06:03Z",
+    "accession": "0001403161-25-000077",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   },
+   {
+    "symbol": "V",
+    "release": "2026-01-29T21:05:49Z",
+    "accession": "0001403161-26-000044",
+    "why": "unsupported: BOT 1 found no estimate that passed its cross-checks (none is guessed)"
+   }
+  ],
+  "summary": {
+   "releases": 24,
+   "accepted": 5,
+   "point_in_time": 1,
+   "beats": 5,
+   "beats_followed_by_loss_vs_spy": 3,
+   "symbols": [
+    "COST",
+    "NVDA",
+    "V"
+   ]
+  }
+ },
+ "anomalies": {
+  "contract": "proposed FD-ANOM-1 (not yet published by BOT 1)",
+  "received": 0,
+  "accepted": [],
+  "rejected": [],
+  "schema": {
+   "id": "BOT 1's identifier (e.g. AN-0001)",
+   "contract": "contract id and version (e.g. FD-ANOM-1)",
+   "as_of": "UTC time the package was built",
+   "cik": "SEC CIK",
+   "anomaly": "what is unusual, in one sentence",
+   "kind": "data defect | accounting change | identity change | market anomaly",
+   "records": "list of {concept, period_end, value, accession, filed}: the source records, each with its accession",
+   "verification": "{method, passed: bool, by}: an independent re-derivation (FB69.1 style)",
+   "trust_label": "BOT 1's trust label for the records",
+   "usable_from": "the first time the anomaly was public (filing or 8-K time)"
+  }
+ }
+}

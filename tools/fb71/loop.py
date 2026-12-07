@@ -299,7 +299,54 @@ def prog_owner(it, reg, ctx):
             "confidence": "n/a", "handoff": True}
 
 
-PROGRAMS = {"contradiction": prog_contradiction, "accounting_check": prog_accounting, "restatement": prog_restatement,
+def prog_bot1(it, reg, ctx):
+    """A BOT 1 package arrived (or changed): validate it on intake and apply it where it changes FB71's evidence."""
+    from datetime import datetime as _dt, timezone as _tz
+    from . import handoff as HO
+    now = _dt.now(_tz.utc)
+    if it["contract"] == "FD-691":
+        r = HO.intake_fd691(now)
+        out = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "bot1": r,
+               "findings": [f"FD-691 {r.get('version')} {r['status']}: built {r.get('built')}, verification {r.get('verification', {}).get('checks_pass')}/{r.get('verification', {}).get('checks')} checks",
+                            f"{r['panel_companies_affected']} panel company affected, {r['fiscal_years_dropped']} shell fiscal years dropped before any test"],
+               "explanations": ["BOT 1's identities are applied, not re-derived"], "confidence": "HIGH"}
+        out["conclusion"] = ("accepted and applied: " if r["status"] == "ACCEPTED" else "rejected: " + "; ".join(r["reasons"]) + " | ") + r["how_used"]
+        return out
+    r = HO.intake_consensus(now)
+    sm = r["summary"]
+    out = {"evidence": [], "missing": ["point-in-time consensus for more than one release; coverage beyond NVDA, COST and V"], "next": [], "hypotheses": [], "bot1": sm}
+    out["findings"] = [f"BOT 1's FB57 consensus interface: {sm['releases']} releases ({', '.join(sm['symbols'])}); {sm['accepted']} carry an estimate that passed BOT 1's cross-checks, "
+                       f"{sm['point_in_time']} of them published before the release",
+                       f"{sm['beats_followed_by_loss_vs_spy']} of {sm['beats']} beats were followed by a loss against SPY"] + \
+                      [f"{a['symbol']} {a['release'][:10]}: {a['metric']} {a['direction']} {a['surprise_pct']:+.1f}%, return vs SPY {a['abnormal_return_vs_spy']:+.1%} ({a['use']})" for a in r["accepted"]]
+    out["explanations"] = ["the expectations gap: beats that were smaller than the whisper or the guidance investors held", "guidance, not the quarter, moves the price",
+                           "noise: five releases cannot separate any explanation"]
+    out["contradictory"] = [f"{len(r['rejected'])} releases rejected as unsupported or stale; with one point-in-time estimate there is no sample"]
+    hs = [h for h in reg.hypotheses().values() if h.get("mechanism_key") == "expectations_gap" and h["status"] not in ("MERGED",)]
+    if hs:
+        h = hs[0]
+        out["hypotheses"] = [h["id"]]
+        reg.append("HYP_UPDATE", h["id"], {"kind": "corrected fact about the data", "fields": {},
+                                          "note": "earlier records said no allowed source holds pre-event estimates; BOT 1's FB57 interface holds "
+                                                  f"{sm['point_in_time']} point-in-time estimate and {sm['accepted'] - sm['point_in_time']} post-release quotes for {', '.join(sm['symbols'])}",
+                                          "evidence": [f"state/reality/consensus_{s}.json" for s in sm["symbols"]]})
+        if h["status"] == "EVIDENCE INCOMPLETE":
+            reg.move(h["id"], "RESEARCHING", "new evidence from BOT 1's consensus interface")
+            reg.move(h["id"], "EVIDENCE INCOMPLETE", f"still too few point-in-time estimates ({sm['point_in_time']}) to test the mechanism")
+        reg.confidence(h["id"], "LOW", f"{sm['beats_followed_by_loss_vs_spy']} of {sm['beats']} beats followed by a loss vs SPY: consistent with the mechanism, far too few to count",
+                       "new evidence")
+    out["conclusion"] = (f"This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has {sm['point_in_time']} point-in-time estimate among "
+                         f"{sm['releases']} releases. {sm['beats_followed_by_loss_vs_spy']} of {sm['beats']} beats were followed by a loss against SPY, which illustrates the "
+                         "mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.")
+    out["mistakes"] = ["FB71's starting audit and its T6 investigation said no allowed source holds expectations; BOT 1's FB57 consensus interface does, for three companies"]
+    out["lesson"] = "before declaring data unavailable, check the other bots' published state files and contracts"
+    out["next"].append({"kind": "owner_question", "key": "datareq:fb57-coverage", "question": "Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates)",
+                        "needs": [], "source": "BOT 1 package intake"})
+    out["confidence"] = "LOW"
+    return out
+
+
+PROGRAMS = {"contradiction": prog_contradiction, "bot1_package": prog_bot1, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
             "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner}
 
@@ -321,10 +368,26 @@ def _intake_contradictions():
     return out
 
 
+def _intake_bot1():
+    """A new or rebuilt BOT 1 package is a queue item (keyed by its build time, so a rebuild is investigated again)."""
+    out = []
+    fh = ROOT / "state" / "fb691" / "handoff.json"
+    if fh.exists():
+        b = json.loads(fh.read_text())["generated"]
+        out.append({"kind": "bot1_package", "contract": "FD-691", "key": f"bot1:FD-691:{b}", "question": f"BOT 1 package FD-691 (built {b}): does it pass intake, and what does it change?",
+                    "source": "state/fb691/handoff.json", "needs": ["read state/fb691/handoff.json"]})
+    cs = sorted((ROOT / "state" / "reality").glob("consensus_*.json"))
+    if cs:
+        b = max(json.loads(p.read_text())["built"] for p in cs if p.name != "consensus_summary.json")
+        out.append({"kind": "bot1_package", "contract": "FB57", "key": f"bot1:FB57:{b}", "question": f"BOT 1's consensus interface (built {b}): does it pass intake, and does it change the expectations hypothesis?",
+                    "source": "state/reality/consensus_*.json", "needs": ["read state/reality/consensus_NVDA.json"]})
+    return out
+
+
 def refresh_agenda(reg: Registry) -> list:
     """Add newly found items to the registry (by key), then rank everything not yet done."""
     known = {a.get("key"): a for a in reg.agenda().values()}
-    items = _intake_contradictions() + [i for i in AG.intake() if i["kind"] != "contradiction"]
+    items = _intake_contradictions() + _intake_bot1() + [i for i in AG.intake() if i["kind"] != "contradiction"]
     items = [i for i in items if not (i["kind"] == "earnings_quality" and not E.nonfinancial(E.company(i["cik"])))]
     for i in items:
         if i["key"] not in known:

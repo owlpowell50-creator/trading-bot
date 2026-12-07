@@ -444,10 +444,22 @@ def sector(q: str) -> dict:
 def unavailable(q: str) -> dict:
     ql = q.lower()
     if "expect" in ql:
+        from . import handoff as HO
+        from datetime import datetime, timezone
         cik = _company_in(q)
         c = E.company(cik)
         fw = F.apply("expectations", c) if c else {"findings": []}
-        return {"status": "INSUFFICIENT EVIDENCE", "missing": ["pre-event consensus estimates: no credible, dated source of what investors expected is allowed or available"],
+        cons = HO.intake_consensus(datetime.now(timezone.utc))
+        mine = [a for a in cons["accepted"] if c and a["symbol"] == c.get("ticker")]
+        pit = [a for a in mine if a["point_in_time"]]
+        if pit:
+            a = pit[-1]
+            return {"status": "ANSWERED", "text": f"BOT 1's consensus interface holds a pre-release estimate for {a['symbol']} ({a['release'][:10]}): {a['metric']} {a['direction']} by {a['surprise_pct']:+.1f}%",
+                    "evidence": [], "missing": []}
+        cover = ", ".join(cons["summary"]["symbols"])
+        return {"status": "INSUFFICIENT EVIDENCE",
+                "missing": [f"pre-event consensus estimates: BOT 1's FB57 consensus interface covers only {cover} (from April-May 2026) and holds "
+                            f"{cons['summary']['point_in_time']} point-in-time estimate; nothing credible and dated exists for this company and period"],
                 "text": " ".join(fw["findings"]), "evidence": fw.get("evidence", [])}
     return {"status": "INSUFFICIENT EVIDENCE", "missing": ["floating vs fixed rate split of debt: not reported as an XBRL fact in SEC companyfacts (only in the 10-K debt footnote text), so it is not available"],
             "text": "the share cannot be computed from the allowed sources; nothing is estimated", "evidence": []}

@@ -36,6 +36,7 @@ SOURCES = {
     "state/titan/valuation.json": "P/E and earnings yield from FB41 fundamentals and the latest close (derived)",
     "state/titan/network.json": "PROJECT TITAN economic network (observed sensitivities, documented links)",
     "state/fb691/*": "BOT 1 contract FD-691 (repaired fundamentals, SPAC identities)",
+    "state/reality/consensus_*": "BOT 1's FB57 consensus interface (derived surprise numbers, source, time stamp, point-in-time flag)",
     "state/fb68/*": "FB68 research state (defects, contradictions, verdicts, lessons)",
     "state/fb71/*": "FB71's own registry, memory and results",
     "state/hypotheses.json": "the owner's hypothesis ledger (read only)",
