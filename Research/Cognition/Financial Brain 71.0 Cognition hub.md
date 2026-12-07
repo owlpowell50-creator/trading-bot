@@ -75,6 +75,7 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in]]
 - [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]]
 - [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]]
+- [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]
 
 ## Frameworks
 

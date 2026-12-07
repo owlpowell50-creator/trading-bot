@@ -24,6 +24,7 @@ tags:
 - [[INV71-0017 Red-team follow-up does the accrual effect survive inside]]: the effect survives the red team's simpler explanation (T8 SUPPORTED); [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] is ready for a formal strategy test by BOT 3
 - [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]]: BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
 - [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]]: BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
+- [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]: BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA.
 
 ## Evidence
 
@@ -70,9 +71,9 @@ tags:
 - acquisitions changing the balance sheet
 - red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits
 
-**Conclusion.** BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
+**Conclusion.** BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA.
 
-**Uncertainty.** MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism
+**Uncertainty.** MODERATE confidence. Assumptions and gaps: capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism
 
 ## Next research task
 
@@ -84,7 +85,7 @@ tags:
 
 ## Notes created
 
-- this note; [[INV71-0016 Is there evidence for the mechanism 'Earnings far above operating]], [[INV71-0017 Red-team follow-up does the accrual effect survive inside]], [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]], [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]], [[H71-0005 Earnings far above operating cash flow tend to fade the next year]]
+- this note; [[INV71-0016 Is there evidence for the mechanism 'Earnings far above operating]], [[INV71-0017 Red-team follow-up does the accrual effect survive inside]], [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]], [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]], [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]], [[H71-0005 Earnings far above operating cash flow tend to fade the next year]]
 
 ## Related
 

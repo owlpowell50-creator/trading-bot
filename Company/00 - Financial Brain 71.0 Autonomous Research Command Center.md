@@ -10,7 +10,7 @@ updated: 2026-12-07
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `f852f4d0ea19`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `c75c48a1b994`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -18,18 +18,18 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Measure | Value |
 |---|---|
-| Research-loop runs | 8 (32 investigations; each run stopped by a written rule) |
-| Questions in the agenda | 42: owner_question 9, bot1_ideas 9, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
-| Agenda status | DONE 34, DEFERRED 8 |
+| Research-loop runs | 9 (33 investigations; each run stopped by a written rule) |
+| Questions in the agenda | 43: bot1_ideas 10, owner_question 9, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
+| Agenda status | DONE 35, DEFERRED 8 |
 | Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
 | Mechanism tests registered before running | 9 (T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED) |
-| Corrections on record | 2 test corrections, 2 investigations that supersede an earlier one |
-| Registry | 328 events, hash chain intact: True |
-| Notes in Research/Cognition | 94 ((hub) 3, Demonstrations 13, Frameworks 10, Graph 2, Hypotheses 7, Investigations 33, Knowledge 11, Mechanism tests 9, Questions 6) |
+| Corrections on record | 2 test corrections, 3 investigations that supersede an earlier one |
+| Registry | 343 events, hash chain intact: True |
+| Notes in Research/Cognition | 95 ((hub) 3, Demonstrations 13, Frameworks 10, Graph 2, Hypotheses 7, Investigations 34, Knowledge 11, Mechanism tests 9, Questions 6) |
 | Reasoning graph | 34 concepts, 25 links: MEASURED 16, DOCUMENTED 3, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
 | Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
 | BOT 3 handoffs | 1 |
-| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; FD-70 ideas: ACCEPTED (43 reviewed) |
+| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; FD-70 ideas: ACCEPTED (35 reviewed) |
 
 ## Hypotheses
 
@@ -82,6 +82,7 @@ Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H7
 | [[INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in]] | bot1_ideas | BOT 1 detector A07 (unexpected change in margins): 10 ideas: NEEDS DATA 7, REJECT 3. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
 | [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]] | bot1_ideas | BOT 1 detector A09 (divergence between a company and its industry): 3 ideas: NEEDS DATA 3. Independent re-check: 4 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
 | [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]] | bot1_ideas | BOT 1 detector A18 (business model transition): 3 ideas: NEEDS DATA 3. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]] | bot1_ideas | BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal  |
 
 ## Evidence gaps
 
@@ -140,9 +141,9 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 |---|---|---|
 | FD-691 | ACCEPTED (built 2026-12-06T21:42:17+00:00) | shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports |
 | FB57 consensus (bot/reality/consensus.py) | ACCEPTED (built ?) | expectations: {"releases": 24, "accepted": 5, "point_in_time": 1, "beats": 5, "beats_followed_by_loss_vs_spy": 3, "symbols": ["COST", "NVDA", "V"]} |
-| FD-70 | ACCEPTED (built 2026-12-07T18:45:55Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
+| FD-70 | ACCEPTED (built 2026-12-07T18:56:05Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
 
-FD-70 review: 43 ideas, NEEDS DATA 32, REJECT 9, KEEP 2; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
+FD-70 review: 35 ideas, NEEDS DATA 33, KEEP 2; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
 
 ## Relationships
 

@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T18:54:47+00:00",
- "repo_commit": "f852f4d0ea19ac83f06276dc8ac33c55a32e72bd",
+ "updated": "2026-12-07T18:59:29+00:00",
+ "repo_commit": "c75c48a1b994e651d98019c3b289572e8b7095c3",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -140,14 +140,14 @@
   ]
  },
  "registry": {
-  "events": 328,
+  "events": 343,
   "intact": true,
   "broken_at": []
  },
  "events": {
-  "AGENDA_ADD": 42,
-  "AGENDA_STATUS": 111,
-  "INVESTIGATION": 33,
+  "AGENDA_ADD": 43,
+  "AGENDA_STATUS": 114,
+  "INVESTIGATION": 34,
   "TEST_REGISTER": 9,
   "TEST_RESULT": 11,
   "HYP_CREATE": 7,
@@ -155,10 +155,10 @@
   "CONFIDENCE": 12,
   "DEBATE": 7,
   "REDTEAM": 7,
-  "RUN": 8,
+  "RUN": 9,
   "HYP_UPDATE": 4,
   "TEST_CORRECTION": 2,
-  "BOT1_VERDICT": 56
+  "BOT1_VERDICT": 65
  },
  "hypotheses": {
   "H71-0001": {
@@ -191,7 +191,7 @@
   }
  },
  "agenda": {
-  "items": 42,
+  "items": 43,
   "by_kind": {
    "contradiction": 3,
    "accounting_check": 1,
@@ -205,14 +205,14 @@
    "bot1_package": 2,
    "correction": 1,
    "identity_gap": 2,
-   "bot1_ideas": 9
+   "bot1_ideas": 10
   },
   "by_status": {
-   "DONE": 34,
+   "DONE": 35,
    "DEFERRED": 8
   }
  },
- "investigations": 33,
+ "investigations": 34,
  "tests": {
   "T1": "SUPPORTED",
   "T2": "NOT SUPPORTED",
@@ -285,7 +285,7 @@
   ]
  },
  "notes": {
-  "research_cognition": 94,
+  "research_cognition": 95,
   "wiki_lessons": 3
  },
  "graph": {
@@ -302,20 +302,17 @@
  },
  "fd70_review": {
   "coordination_message": "M-0100",
-  "ideas_reviewed": 43,
+  "ideas_reviewed": 35,
   "by_verdict": {
-   "NEEDS DATA": 32,
-   "REJECT": 9,
+   "NEEDS DATA": 33,
    "KEEP": 2
   },
   "by_detector": {
    "A01": {
-    "NEEDS DATA": 4,
-    "REJECT": 4
+    "NEEDS DATA": 4
    },
    "A02": {
-    "NEEDS DATA": 7,
-    "REJECT": 2,
+    "NEEDS DATA": 8,
     "KEEP": 1
    },
    "A03": {
@@ -329,8 +326,7 @@
     "NEEDS DATA": 2
    },
    "A06": {
-    "NEEDS DATA": 5,
-    "REJECT": 3
+    "NEEDS DATA": 5
    },
    "A07": {
     "NEEDS DATA": 3
@@ -389,6 +385,12 @@
    "at": "2026-12-07",
    "subject": "Re M-0102: FB72 results recorded against H71-0005; independent review queued (Q71-0042)",
    "ack_of": "M-0102"
+  },
+  {
+   "id": "M-0110",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 accepts your PINS rebuttal: D70-0052 REJECT -> NEEDS DATA (INV71-0034)"
   }
  ],
  "colour_groups": {

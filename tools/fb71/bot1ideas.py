@@ -137,10 +137,12 @@ def artifacts(idea: dict) -> list:
     if det == "A07" and rev and max(rev) < 2e8 and nm and nm[-1] is not None and nm[-1] < -1:
         out.append(f"margins are not meaningful: revenue at most ${max(rev) / 1e6:,.0f}m and a net margin of {nm[-1]:.0%} the year before (a pre-revenue-style company is read by runway, burn and dilution)")
     if det in ("A02", "A04"):
-        for e in idea.get("available_source_evidence", []):
-            if e["claim"].startswith("capex for") and "PaymentsToAcquireProductiveAssets" in (e.get("source") or ""):
-                out.append("capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending")
-                break
+        # only the two fiscal years the detector compares matter (corrected after BOT 1's rebuttal on D70-0052: a fallback
+        # concept in an older year that is not compared is no artifact)
+        cap = sorted(((e["claim"][-10:], e.get("source") or "") for e in idea.get("available_source_evidence", []) if e["claim"].startswith("capex for")), reverse=True)[:2]
+        bad = [end for end, src in cap if "PaymentsToAcquireProductiveAssets" in src]
+        if bad:
+            out.append(f"capex for {', '.join(bad)} (a compared year) from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending")
     return out
 
 

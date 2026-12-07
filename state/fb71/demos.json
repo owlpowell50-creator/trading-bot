@@ -326,6 +326,11 @@
      "investigation": "INV71-0027",
      "question": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?",
      "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1."
+    },
+    {
+     "investigation": "INV71-0034",
+     "question": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC)",
+     "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA."
     }
    ],
    "evidence": [
@@ -479,8 +484,8 @@
     "acquisitions changing the balance sheet",
     "red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits"
    ],
-   "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+   "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA.",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
    "hypotheses": {
     "H71-0005": {
      "status": "READY FOR FORMAL TESTING",
@@ -494,8 +499,12 @@
      ]
     }
    },
-   "mistakes": [],
-   "lessons": [],
+   "mistakes": [
+    "FB71 rejected D70-0052 (PINS) for a fallback capex concept that appears only in FY2023, a year the detector does not compare; BOT 1 was right"
+   ],
+   "lessons": [
+    "an artifact check must look only at the figures the claim actually compares"
+   ],
    "next_task": [
     "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)"
    ],
@@ -504,6 +513,7 @@
     "INV71-0017",
     "INV71-0026",
     "INV71-0027",
+    "INV71-0034",
     "H71-0005"
    ]
   },
@@ -1080,7 +1090,7 @@
     "red team: What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source"
    ],
    "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
-   "uncertainty": "LOW confidence. Assumptions and gaps: pre-event consensus estimates: NOT available in any allowed source; point-in-time consensus for more than one release; coverage beyond NVDA, COST and V",
+   "uncertainty": "LOW confidence. Assumptions and gaps: point-in-time consensus for more than one release; coverage beyond NVDA, COST and V; pre-event consensus estimates: NOT available in any allowed source",
    "hypotheses": {
     "H71-0007": {
      "status": "EVIDENCE INCOMPLETE",
@@ -1570,7 +1580,7 @@
     "shares issued for an acquisition that adds more earnings"
    ],
    "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition",
    "hypotheses": {},
    "mistakes": [],
    "lessons": [],

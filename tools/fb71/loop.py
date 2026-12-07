@@ -447,10 +447,32 @@ def prog_bot1_ideas(it, reg, ctx):
     dis = sum(v["recheck"]["disagree"].__len__() for v in r["reviews"])
     out["conclusion"] = (f"BOT 1 detector {it['detector']} ({it['name']}): {len(r['reviews'])} ideas: " + ", ".join(f"{k} {n}" for k, n in vc.most_common())
                          + f". Independent re-check: {agree} figures agree, {dis} disagree. No idea is a recommendation; verdicts go back to BOT 1.")
+    if it.get("supersedes"):
+        prev = {e["key"]: e["data"]["verdict"] for e in reg.events if e["type"] == "BOT1_VERDICT" and e["seq"] < (reg.events[-1]["seq"] - len(r["reviews"]) + 1)}
+        changed = [f"{v['idea_id']} {v['symbol']}: {prev.get(v['idea_id'])} -> {v['verdict']}" for v in r["reviews"] if prev.get(v["idea_id"]) and prev[v["idea_id"]] != v["verdict"]]
+        out["supersedes"] = it["supersedes"]
+        out["mistakes"] = [it["mistake"]] if it.get("mistake") else []
+        out["lesson"] = it.get("lesson")
+        out["conclusion"] += " Re-review after " + it["trigger"] + ": " + ("; ".join(changed) if changed else "no verdict changed") + "."
     out["confidence"] = "MODERATE"
     if not reg.agenda() or "fd70:reply" not in {a.get("key") for a in reg.agenda().values()}:
         out["next"].append({"kind": "owner_question", "key": "fd70:reply", "question": "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)", "needs": [], "source": "FD-70 review"})
     return out
+
+
+def queue_rereview(reg: Registry, det: str, trigger: str, mistake: str, lesson: str, supersedes: list) -> str:
+    """Another bot's rebuttal reopens one FD-70 family: a new investigation that supersedes the earlier one."""
+    from . import bot1ideas as BI
+    f = BI.families(reg)["families"].get(det)
+    key = f"fd70:{det}:rereview:{trigger[:40]}"
+    if not f or key in {a.get("key") for a in reg.agenda().values()}:
+        return None
+    it = {"kind": "bot1_ideas", "detector": det, "name": f["name"], "key": key, "trigger": trigger, "mistake": mistake, "lesson": lesson, "supersedes": supersedes,
+          "question": f"Re-review BOT 1's FD-70 detector {det} ({f['name']}) after {trigger}", "source": "state/fb70/registry.jsonl", "needs": ["read state/fb70/handoff.json"]}
+    sc = AG.score(it)
+    aid = reg.agenda_add({**it, "tier": 0, "score": sc["score"], "criteria": sc["criteria"], "origin": trigger})
+    reg.agenda_status(aid, AG.approve(it), "policy check")
+    return aid
 
 
 def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, supersedes: list, origin: str) -> str:

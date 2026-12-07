@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-ideas: 43
+ideas: 35
 tags:
   - type/registry
   - domain/methods
@@ -11,20 +11,15 @@ tags:
 
 # Review of BOT 1's FD-70 discovery ideas
 
-BOT 1's FB70 sent 43 ideas for BOT 2's reasoning (contract FD-70). FB71's loop reviewed them by detector family: contract intake, an independent re-check of BOT 1's figures (FB71's S&P 500 panel; PROJECT TITAN's returns), artifacts FB71 knows, and what FB71 has measured about each mechanism. Verdicts: NEEDS DATA 32, REJECT 9, KEEP 2. Reply to BOT 1: coordination message M-0100. KEEP means worth further research or BOT 3's test; it is never a recommendation.
+BOT 1's FB70 sent 35 ideas for BOT 2's reasoning (contract FD-70). FB71's loop reviewed them by detector family: contract intake, an independent re-check of BOT 1's figures (FB71's S&P 500 panel; PROJECT TITAN's returns), artifacts FB71 knows, and what FB71 has measured about each mechanism. Verdicts: NEEDS DATA 33, KEEP 2. Reply to BOT 1: coordination message M-0100. KEEP means worth further research or BOT 3's test; it is never a recommendation.
 
 | Idea | Detector | Company | Observation | Verdict | Why |
 |---|---|---|---|---|---|
 | D70-0001 | A01 | INSMED Inc (INSM, CIK 1104506) | revenue growth accelerated from +19% to +67% while the stock returned -18% over 12 months (percentile 16% of the univers | NEEDS DATA | dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found stro |
 | D70-0002 | A01 | ALNYLAM PHARMACEUTICALS, INC. (ALNY, CIK 1178670) | revenue growth accelerated from +23% to +65% while the stock returned -64% over 12 months (percentile 1% of the universe | NEEDS DATA | dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found stro |
-| D70-0003 | A01 | SOLAREDGE TECHNOLOGIES, INC. (SEDG, CIK 1419612) | revenue growth accelerated from -70% to +31% while the stock returned -42% over 12 months (percentile 6% of the universe | REJECT | base effect: revenue growth went from -70% to +31%, a recovery from a collapse rather than an acceleration |
 | D70-0004 | A01 | Upstart Holdings, Inc. (UPST, CIK 1647639) | revenue growth accelerated from +24% to +64% while the stock returned -61% over 12 months (percentile 1% of the universe | NEEDS DATA | dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found stro |
-| D70-0005 | A01 | EQT Corp (EQT, CIK 33213) | revenue growth accelerated from -24% to +64% while the stock returned -14% over 12 months (percentile 19% of the univers | REJECT | acquired, not organic: total assets grew +58% in fiscal 2024 (FB71 panel) with diluted shares +25% in fiscal 2024 (FB71 panel): most likely an acquisition |
-| D70-0033 | A01 | EXPAND ENERGY Corp (EXE, CIK 895126) | revenue growth accelerated from -51% to +186% while the stock returned -27% over 12 months (percentile 11% of the univer | REJECT | base effect: revenue growth went from -51% to +186%, a recovery from a collapse rather than an acceleration |
 | D70-0040 | A01 | IONIS PHARMACEUTICALS INC (IONS, CIK 874015) | revenue growth accelerated from -10% to +34% while the stock returned -65% over 12 months (percentile 1% of the universe | NEEDS DATA | dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found stro |
-| D70-0043 | A01 | CAPITAL ONE FINANCIAL CORP (COF, CIK 927628) | revenue growth accelerated from +6% to +37% while the stock returned -15% over 12 months (percentile 18% of the universe | REJECT | acquired, not organic: total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025 (FB71 panel): most likely an acquisition |
 | D70-0021 | A02 | ARGAN INC (AGX, CIK 100591) | free cash flow rose by +21.1% of assets against net income's +4.4% | NEEDS DATA | capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism |
-| D70-0022 | A02 | UNITED RENTALS, INC. (URI, CIK 1067701) | free cash flow rose by +16.0% of assets against net income's -0.3% | REJECT | capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending |
 | D70-0023 | A02 | TREX CO INC (TREX, CIK 1069878) | free cash flow rose by +15.3% of assets against net income's -2.5% | NEEDS DATA | outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically |
 | D70-0024 | A02 | ON SEMICONDUCTOR CORP (ON, CIK 1097864) | free cash flow rose by +1.6% of assets against net income's -11.6% | NEEDS DATA | capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism |
 | D70-0025 | A02 | Edwards Lifesciences Corp (EW, CIK 1099800) | free cash flow rose by +7.6% of assets against net income's -22.6% | KEEP | MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes) |
@@ -32,7 +27,7 @@ BOT 1's FB70 sent 43 ideas for BOT 2's reasoning (contract FD-70). FB71's loop r
 | D70-0049 | A02 | Protagonist Therapeutics, Inc (PTGX, CIK 1377121) | free cash flow rose by -19.0% of assets against net income's -60.7% | NEEDS DATA | operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit |
 | D70-0050 | A02 | Ralliant Corp (RAL, CIK 2041385) | free cash flow rose by -1.6% of assets against net income's -41.3% | NEEDS DATA | operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit |
 | D70-0051 | A02 | Figma, Inc. (FIG, CIK 1579878) | free cash flow rose by +13.2% of assets against net income's -22.1% | NEEDS DATA | operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit |
-| D70-0052 | A02 | PINTEREST, INC. (PINS, CIK 1506293) | free cash flow rose by +5.7% of assets against net income's -26.3% | REJECT | capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending |
+| D70-0052 | A02 | PINTEREST, INC. (PINS, CIK 1506293) | free cash flow rose by +5.7% of assets against net income's -26.3% | NEEDS DATA | outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically |
 | D70-0026 | A03 | FTAI Aviation Ltd. (FTAI, CIK 1590364) | accruals rose from +4.9% to +18.6% of assets: net income up, operating cash flow down | NEEDS DATA | outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically |
 | D70-0027 | A03 | Supernus, Inc. (SUPN, CIK 1625297) | accruals rose from -2.6% to +19.7% of assets: net income up, operating cash flow down | NEEDS DATA | outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically |
 | D70-0028 | A03 | Solventum Corp (SOLV, CIK 1964738) | accruals rose from -4.9% to +8.3% of assets: net income up, operating cash flow down | KEEP | MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes) |
@@ -45,11 +40,8 @@ BOT 1's FB70 sent 43 ideas for BOT 2's reasoning (contract FD-70). FB71's loop r
 | D70-0009 | A06 | Diamondback Energy, Inc. (FANG, CIK 1539838) | diluted weighted-average shares rose +35% in a year (split-adjusted) | NEEDS DATA | total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; diluted shares +35% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share |
 | D70-0010 | A06 | CareTrust REIT, Inc. (CTRE, CIK 1590717) | diluted weighted-average shares rose +32% in a year (split-adjusted) | NEEDS DATA | total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in  |
 | D70-0011 | A06 | American Healthcare REIT, Inc. (AHR, CIK 1632970) | diluted weighted-average shares rose +28% in a year (split-adjusted) | NEEDS DATA | a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10) |
-| D70-0037 | A06 | ServiceTitan, Inc. (TTAN, CIK 1638826) | diluted weighted-average shares rose +119% in a year (split-adjusted) | REJECT | listed or formed on 2025-01-14: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision |
-| D70-0038 | A06 | Primo Brands Corp (PRMB, CIK 2042694) | diluted weighted-average shares rose +55% in a year (split-adjusted) | REJECT | listed or formed on 2024-12-17: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision |
 | D70-0039 | A06 | EXPAND ENERGY Corp (EXE, CIK 895126) | diluted weighted-average shares rose +53% in a year (split-adjusted) | NEEDS DATA | total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in the 8 |
 | D70-0041 | A06 | CAPITAL ONE FINANCIAL CORP (COF, CIK 927628) | diluted weighted-average shares rose +41% in a year (split-adjusted) | NEEDS DATA | total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in the 8 |
-| D70-0042 | A06 | Reddit, Inc. (RDDT, CIK 1713445) | diluted weighted-average shares rose +39% in a year (split-adjusted) | REJECT | listed or formed on 2024-05-08: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision |
 | D70-0012 | A07 | WESTERN DIGITAL CORP (WDC, CIK 106040) | gross margin 38.8% -> 48.9%; net margin 19.8% -> 72.9% | NEEDS DATA | segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mea |
 | D70-0013 | A07 | Edwards Lifesciences Corp (EW, CIK 1099800) | gross margin 79.5% -> 78.0%; net margin 76.7% -> 17.7% | NEEDS DATA | segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mea |
 | D70-0015 | A07 | ILLUMINA, INC. (ILMN, CIK 1110803) | gross margin 65.4% -> 66.1%; net margin -28.0% -> 19.6% | NEEDS DATA | segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mea |
@@ -61,10 +53,18 @@ BOT 1's FB70 sent 43 ideas for BOT 2's reasoning (contract FD-70). FB71's loop r
 
 ## Withdrawn by BOT 1 after FB71's review
 
-BOT 1 rejected these ideas in a later FB70 amendment (handoff built 2026-12-07T18:45:55Z); FB71 had already rejected 3 of them for the same reason.
+BOT 1 rejected these ideas in a later FB70 amendment (handoff built 2026-12-07T18:56:05Z); FB71 had already rejected 11 of them for the same reason.
 
 | Idea | FB71 verdict | BOT 1 status | BOT 1's reason |
 |---|---|---|---|
+| D70-0003 | REJECT | REJECTED | base effect: SolarEdge's growth is a recovery from a collapse (-70% -> +31%), not an acceleration (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd1 |
+| D70-0005 | REJECT | REJECTED | acquired growth: EQT's assets grew 25%+ with new shares in the same year (2024 acquisition) (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10)) |
+| D70-0033 | REJECT | REJECTED | base effect: Expand Energy's growth (-51% -> +186%) is a recovery and a merger (Chesapeake + Southwestern), not an acceleration (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_rev |
+| D70-0043 | REJECT | REJECTED | acquired growth: Capital One's 2025 revenue includes Discover (acquired with new shares) (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10)) |
+| D70-0022 | REJECT | REJECTED | amendment 1 applied to an idea registered before it: URI capex read from PaymentsToAcquireProductiveAssets (A02 compares a fallback concept); BOT 2 rejected it for the same reason (M-0100) |
+| D70-0037 | REJECT | REJECTED | weighted shares jumped with ServiceTitan's listing (preferred converted at the IPO), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/ |
+| D70-0038 | REJECT | REJECTED | weighted shares jumped with Primo Brands' formation as a new entity (Primo Water + BlueTriton), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json |
+| D70-0042 | REJECT | REJECTED | weighted shares jumped with Reddit's listing (preferred converted at the IPO), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 6 |
 | D70-0014 | NEEDS DATA | REJECTED | blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 76.4% -> 79.7%; net margin -251.2% -> -210.5%) |
 | D70-0016 | NEEDS DATA | REJECTED | blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -258.6% -> -30.1%) |
 | D70-0031 | REJECT | REJECTED | blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -1613.9% -> -277.5%) |
@@ -85,6 +85,7 @@ BOT 1 rejected these ideas in a later FB70 amendment (handoff built 2026-12-07T1
 - [[INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in]]
 - [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]]
 - [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]]
+- [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]
 
 ## Related
 

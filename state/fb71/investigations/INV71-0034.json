@@ -1,0 +1,167 @@
+{
+ "id": "INV71-0034",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0043",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:59:08+00:00",
+ "ended": "2026-12-07T18:59:09+00:00",
+ "question": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC)",
+ "original_hypothesis": [
+  "H71-0005"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC)"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Free cash flow can fall while revenue rises', 'INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving', \"Review of BOT 1's FD-70 discovery ideas\", '00 - Financial Brain 70.0 Market Discovery Command Center', 'Financial Brain 71.0 Cognition hub']; memory: 0 prior hypotheses, 1 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically"
+  },
+  {
+   "step": "generate explanations",
+   "note": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0021 AGX: NEEDS DATA: capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism | D70-0023 TREX: NEEDS DATA: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically | D70-0024 ON: NEEDS DATA: capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism | D70-0025 EW: KEEP: MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a one-off working-capital release that reverses | capex cut that harms future growth | timing of tax or customer payments"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0005"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0034.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+  "state/fb70/registry.jsonl"
+ ],
+ "verified_facts": [
+  {
+   "claim": "EW ocf for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0025)",
+   "value": 1595200000.0,
+   "cik": 1099800,
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-12-31",
+   "accession": "0001099800-26-000009",
+   "filed": "2026-02-25",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EW ocf for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0025)",
+   "value": 542300000.0,
+   "cik": 1099800,
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2024-12-31",
+   "accession": "0001099800-25-000005",
+   "filed": "2025-02-28",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EW ocf for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0025)",
+   "value": 895800000.0,
+   "cik": 1099800,
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2023-12-31",
+   "accession": "0001099800-24-000004",
+   "filed": "2024-02-12",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+  "capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+  "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion",
+  "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically"
+ ],
+ "counterarguments": [
+  "a one-off working-capital release that reverses",
+  "capex cut that harms future growth",
+  "timing of tax or customer payments"
+ ],
+ "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC): D70-0052 PINS: REJECT -> NEEDS DATA.",
+ "test_outcomes": null,
+ "mistakes": [
+  "FB71 rejected D70-0052 (PINS) for a fallback capex concept that appears only in FY2023, a year the detector does not compare; BOT 1 was right"
+ ],
+ "lessons": [
+  "an artifact check must look only at the figures the claim actually compares"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Free cash flow can fall while revenue rises",
+  "INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving",
+  "Review of BOT 1's FD-70 discovery ideas",
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "Financial Brain 71.0 Cognition hub"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0026",
+    "question": "BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving faster than earnings): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.42
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": [
+   {
+    "id": "H-040",
+    "idea": "Stock picking on quality, value and free cash flow (ROE, gross profit / assets, low accruals, earnings / price, book / price, free cash flow / price): top 20% of the 1,000 most traded US stocks, monthly",
+    "status": "dead",
+    "why": "Financial Brain 40.0 addendum (rules written before the data, FB40-PROTOCOL-A1), Jan 2017 - Nov 2026, delisted stocks included where matched to an SEC filer, SEC values only after their first filing, ",
+    "similarity": 0.12
+   }
+  ]
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": [
+  "INV71-0026"
+ ]
+}

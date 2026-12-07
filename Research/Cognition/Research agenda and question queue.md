@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-items: 42
+items: 43
 tags:
   - type/registry
   - domain/methods
@@ -57,6 +57,7 @@ Every question the loop found, proposed or received, with its ten-criterion scor
 | Q71-0040 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 3 FD-70 ideas from detector A18 (business model transition): keep, reject or needs data? |
 | Q71-0041 | owner_question | 1 | 21 | DEFERRED | proposed by [[INV71-0025 BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with]] | Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) |
 | Q71-0042 | owner_question | 1 | 21 | DEFERRED | coordination M-0102 (BOT 3) | BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev/eval/decisions.json); read them once claude-3/fb72 is on GitHub and record their bearing on H71-0005 |
+| Q71-0043 | bot1_ideas | 0 | 21 | DONE | BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC) | Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster than earnings) after BOT 1's rebuttal of D70-0052 (FB70 registry, 18:56 UTC) |
 
 The ten criteria: analytical value, evidence quality, importance of the missing evidence, falsifiability, novelty, economic plausibility, data accessibility, financial significance, research cost and the risk of a misleading conclusion (each 1-3).
 

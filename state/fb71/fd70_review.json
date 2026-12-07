@@ -1,22 +1,19 @@
 {
- "built": "2026-12-07T18:54:46+00:00",
+ "built": "2026-12-07T18:59:28+00:00",
  "contract": "FD-70",
  "reviewer": "BOT 2 (claude-2), tools/fb71/bot1ideas.py",
  "coordination_message": "M-0100",
- "ideas_reviewed": 43,
+ "ideas_reviewed": 35,
  "by_verdict": {
-  "NEEDS DATA": 32,
-  "REJECT": 9,
+  "NEEDS DATA": 33,
   "KEEP": 2
  },
  "by_detector": {
   "A01": {
-   "NEEDS DATA": 4,
-   "REJECT": 4
+   "NEEDS DATA": 4
   },
   "A02": {
-   "NEEDS DATA": 7,
-   "REJECT": 2,
+   "NEEDS DATA": 8,
    "KEEP": 1
   },
   "A03": {
@@ -30,8 +27,7 @@
    "NEEDS DATA": 2
   },
   "A06": {
-   "NEEDS DATA": 5,
-   "REJECT": 3
+   "NEEDS DATA": 5
   },
   "A07": {
    "NEEDS DATA": 3
@@ -44,8 +40,56 @@
   }
  },
  "reviewed_on": "2026-12-07",
- "handoff_generated": "2026-12-07T18:45:55Z",
+ "handoff_generated": "2026-12-07T18:56:05Z",
  "withdrawn_by_bot1_since_review": [
+  {
+   "idea_id": "D70-0003",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "base effect: SolarEdge's growth is a recovery from a collapse (-70% -> +31%), not an acceleration (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0005",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "acquired growth: EQT's assets grew 25%+ with new shares in the same year (2024 acquisition) (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0033",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "base effect: Expand Energy's growth (-51% -> +186%) is a recovery and a merger (Chesapeake + Southwestern), not an acceleration (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0043",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "acquired growth: Capital One's 2025 revenue includes Discover (acquired with new shares) (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0022",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "amendment 1 applied to an idea registered before it: URI capex read from PaymentsToAcquireProductiveAssets (A02 compares a fallback concept); BOT 2 rejected it for the same reason (M-0100)"
+  },
+  {
+   "idea_id": "D70-0037",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "weighted shares jumped with ServiceTitan's listing (preferred converted at the IPO), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0038",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "weighted shares jumped with Primo Brands' formation as a new entity (Primo Water + BlueTriton), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0042",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "weighted shares jumped with Reddit's listing (preferred converted at the IPO), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
   {
    "idea_id": "D70-0014",
    "fb71_verdict": "NEEDS DATA",
@@ -137,28 +181,6 @@
    "handoff_generated": "2026-12-07T18:40:19Z"
   },
   {
-   "idea_id": "D70-0003",
-   "detector": "A01",
-   "company_or_market": "SOLAREDGE TECHNOLOGIES, INC. (SEDG, CIK 1419612)",
-   "symbol": "SEDG",
-   "observation": "revenue growth accelerated from -70% to +31% while the stock returned -42% over 12 months (percentile 6% of the universe)",
-   "verdict": "REJECT",
-   "why": "base effect: revenue growth went from -70% to +31%, a recovery from a collapse rather than an acceleration",
-   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
-   "linked_hypothesis": "H71-0007",
-   "artifacts": [
-    "base effect: revenue growth went from -70% to +31%, a recovery from a collapse rather than an acceleration"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 4
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
    "idea_id": "D70-0004",
    "detector": "A01",
    "company_or_market": "Upstart Holdings, Inc. (UPST, CIK 1647639)",
@@ -175,50 +197,6 @@
     "agree": 0,
     "disagree": 0,
     "not_checked": 4
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0005",
-   "detector": "A01",
-   "company_or_market": "EQT Corp (EQT, CIK 33213)",
-   "symbol": "EQT",
-   "observation": "revenue growth accelerated from -24% to +64% while the stock returned -14% over 12 months (percentile 19% of the universe)",
-   "verdict": "REJECT",
-   "why": "acquired, not organic: total assets grew +58% in fiscal 2024 (FB71 panel) with diluted shares +25% in fiscal 2024 (FB71 panel): most likely an acquisition",
-   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
-   "linked_hypothesis": "H71-0007",
-   "artifacts": [
-    "acquired, not organic: total assets grew +58% in fiscal 2024 (FB71 panel) with diluted shares +25% in fiscal 2024 (FB71 panel): most likely an acquisition"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 4,
-    "disagree": 0,
-    "not_checked": 0
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0033",
-   "detector": "A01",
-   "company_or_market": "EXPAND ENERGY Corp (EXE, CIK 895126)",
-   "symbol": "EXE",
-   "observation": "revenue growth accelerated from -51% to +186% while the stock returned -27% over 12 months (percentile 11% of the universe)",
-   "verdict": "REJECT",
-   "why": "base effect: revenue growth went from -51% to +186%, a recovery from a collapse rather than an acceleration",
-   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
-   "linked_hypothesis": "H71-0007",
-   "artifacts": [
-    "base effect: revenue growth went from -51% to +186%, a recovery from a collapse rather than an acceleration"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 4,
-    "disagree": 0,
-    "not_checked": 0
    },
    "handoff_generated": "2026-12-07T18:40:19Z"
   },
@@ -243,28 +221,6 @@
    "handoff_generated": "2026-12-07T18:40:19Z"
   },
   {
-   "idea_id": "D70-0043",
-   "detector": "A01",
-   "company_or_market": "CAPITAL ONE FINANCIAL CORP (COF, CIK 927628)",
-   "symbol": "COF",
-   "observation": "revenue growth accelerated from +6% to +37% while the stock returned -15% over 12 months (percentile 18% of the universe)",
-   "verdict": "REJECT",
-   "why": "acquired, not organic: total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025 (FB71 panel): most likely an acquisition",
-   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
-   "linked_hypothesis": "H71-0007",
-   "artifacts": [
-    "acquired, not organic: total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025 (FB71 panel): most likely an acquisition"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 4,
-    "disagree": 0,
-    "not_checked": 0
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
    "idea_id": "D70-0021",
    "detector": "A02",
    "company_or_market": "ARGAN INC (AGX, CIK 100591)",
@@ -282,29 +238,7 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0022",
-   "detector": "A02",
-   "company_or_market": "UNITED RENTALS, INC. (URI, CIK 1067701)",
-   "symbol": "URI",
-   "observation": "free cash flow rose by +16.0% of assets against net income's -0.3%",
-   "verdict": "REJECT",
-   "why": "capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending",
-   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
-   "linked_hypothesis": "H71-0005",
-   "artifacts": [
-    "capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 12,
-    "disagree": 0,
-    "not_checked": 0
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0023",
@@ -324,7 +258,7 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0024",
@@ -345,7 +279,7 @@
     "not_checked": 0,
     "unconfirmed": 1
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0025",
@@ -365,7 +299,7 @@
     "disagree": 0,
     "not_checked": 0
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0048",
@@ -385,7 +319,7 @@
     "disagree": 0,
     "not_checked": 12
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0049",
@@ -405,7 +339,7 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0050",
@@ -425,7 +359,7 @@
     "disagree": 0,
     "not_checked": 12
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0051",
@@ -445,7 +379,7 @@
     "disagree": 0,
     "not_checked": 12
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0052",
@@ -453,13 +387,11 @@
    "company_or_market": "PINTEREST, INC. (PINS, CIK 1506293)",
    "symbol": "PINS",
    "observation": "free cash flow rose by +5.7% of assets against net income's -26.3%",
-   "verdict": "REJECT",
-   "why": "capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending",
+   "verdict": "NEEDS DATA",
+   "why": "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically",
    "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
    "linked_hypothesis": "H71-0005",
-   "artifacts": [
-    "capex from the fallback concept PaymentsToAcquireProductiveAssets, which can hold only part of construction spending"
-   ],
+   "artifacts": [],
    "intake_problems": [],
    "earlier_fb71_work": [],
    "recheck": {
@@ -467,7 +399,7 @@
     "disagree": 0,
     "not_checked": 13
    },
-   "handoff_generated": "2026-12-07T18:40:19Z"
+   "handoff_generated": "2026-12-07T18:56:05Z"
   },
   {
    "idea_id": "D70-0026",
@@ -712,50 +644,6 @@
    "handoff_generated": "2026-12-07T18:40:19Z"
   },
   {
-   "idea_id": "D70-0037",
-   "detector": "A06",
-   "company_or_market": "ServiceTitan, Inc. (TTAN, CIK 1638826)",
-   "symbol": "TTAN",
-   "observation": "diluted weighted-average shares rose +119% in a year (split-adjusted)",
-   "verdict": "REJECT",
-   "why": "listed or formed on 2025-01-14: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision",
-   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
-   "linked_hypothesis": "H71-0004",
-   "artifacts": [
-    "listed or formed on 2025-01-14: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 4
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0038",
-   "detector": "A06",
-   "company_or_market": "Primo Brands Corp (PRMB, CIK 2042694)",
-   "symbol": "PRMB",
-   "observation": "diluted weighted-average shares rose +55% in a year (split-adjusted)",
-   "verdict": "REJECT",
-   "why": "listed or formed on 2024-12-17: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision",
-   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
-   "linked_hypothesis": "H71-0004",
-   "artifacts": [
-    "listed or formed on 2024-12-17: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 4
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
    "idea_id": "D70-0039",
    "detector": "A06",
    "company_or_market": "EXPAND ENERGY Corp (EXE, CIK 895126)",
@@ -786,28 +674,6 @@
    "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
    "linked_hypothesis": "H71-0004",
    "artifacts": [],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 4,
-    "disagree": 0,
-    "not_checked": 0
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0042",
-   "detector": "A06",
-   "company_or_market": "Reddit, Inc. (RDDT, CIK 1713445)",
-   "symbol": "RDDT",
-   "observation": "diluted weighted-average shares rose +39% in a year (split-adjusted)",
-   "verdict": "REJECT",
-   "why": "listed or formed on 2024-05-08: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision",
-   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
-   "linked_hypothesis": "H71-0004",
-   "artifacts": [
-    "listed or formed on 2024-05-08: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision"
-   ],
    "intake_problems": [],
    "earlier_fb71_work": [],
    "recheck": {
