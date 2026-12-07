@@ -1,0 +1,216 @@
+{
+ "datasets": {
+  "FB40 v1 (frozen)": {
+   "files": [
+    "state/fb40_factors.json",
+    "data/factor/sec.json.gz",
+    "tools/factor_data.py extract"
+   ],
+   "status": "CONTAMINATED for SPAC-derived filers (FB69.1: 37 filers had shell values or shell trading read); frozen as FB64's decision data",
+   "version": "factor_data.py sha a08061fe (frozen)"
+  },
+  "FB69.1 v2 / v2.1": {
+   "files": [
+    "state/fb40_factors_v2.json",
+    "data/fb691/sec.json.gz",
+    "state/fb691/registry.json (FD-691)"
+   ],
+   "status": "REPAIRED (shell values removed, point-in-time operating status); independently verified 18/18 cases",
+   "version": "fb691-class-1, registry state/fb691/registry.jsonl"
+  },
+  "FB69.2 v2.2": {
+   "files": [
+    "state/fb692/v22.json",
+    "state/fb692/identity.json"
+   ],
+   "status": "NEW (this cycle): v2.1 + verified predecessors; own tests and a separate-code re-check; independent review requested, not given",
+   "version": "fb692-1"
+  },
+  "SEC warehouse (latest values)": {
+   "files": [
+    "sec-data branch data/sec_fundamentals.jsonl.gz",
+    "tools/sec_fundamentals.py"
+   ],
+   "status": "NOT POINT IN TIME (latest values; F-004): fine for today's research, wrong for any backtest",
+   "version": "rebuilt by its workflow; no version stamp"
+  },
+  "PROJECT REALITY point-in-time store": {
+   "files": [
+    "state/reality/pit/",
+    "bot/reality/pit.py"
+   ],
+   "status": "POINT IN TIME by acceptance time (availability); no shell classes",
+   "version": "frozen as FB64 decision code (bot/reality/pit.py)"
+  }
+ },
+ "consumers": [
+  {
+   "consumer": "FB40 stock-factor competition",
+   "owner": "BOT 1",
+   "file": "tools/fb40_factors.py",
+   "evidence": {
+    "present": true,
+    "line": 6,
+    "text": "data from tools/factor_data.py in GitHub (state/fb40_factors.json: derived monthly returns only, no prices):"
+   },
+   "dataset": "FB40 v1 (frozen)",
+   "rule": "first-filed, filed before the month",
+   "names_its_data_version": false,
+   "assessment": "frozen record; corrected look registered by FB69.1 (FB40-FACTORS-FB691@2026-11)"
+  },
+  {
+   "consumer": "FB63 quant decisions",
+   "owner": "BOT 3",
+   "file": "tools/fb63/quant.py",
+   "evidence": {
+    "present": true,
+    "line": 39,
+    "text": "with gzip.open(FD.SEC_FILE, \"rt\") as fh:"
+   },
+   "dataset": "FB40 v1 (frozen)",
+   "rule": "first-filed, filed before the month",
+   "names_its_data_version": false,
+   "assessment": "frozen decision code: CONTAMINATED for former shells; FB64 records keep it"
+  },
+  {
+   "consumer": "FB63.1 backtests / point-in-time fundamentals",
+   "owner": "BOT 3",
+   "file": "tools/fb631/backtest.py",
+   "evidence": {
+    "present": true,
+    "line": 313,
+    "text": "self.ex = FD.extract(cf)"
+   },
+   "dataset": "FB40 v1 (frozen)",
+   "rule": "first-filed; presenter by acceptance time (continuity.value_class)",
+   "names_its_data_version": false,
+   "assessment": "frozen (FB631-PROTOCOL-1, FB64-PROTOCOL-1): 3 of 655 annual values on 8 SPAC cases differ from FD-691's rule (BOT 3 agreed, M-0095)"
+  },
+  {
+   "consumer": "FB63.1 point-in-time fund data",
+   "owner": "BOT 3",
+   "file": "tools/fb631/pitfund.py",
+   "evidence": {
+    "present": true,
+    "line": 7,
+    "text": "(bot/reality/pit.py: one record per fact and filing; available one minute after EDGAR acceptance, after-hours"
+   },
+   "dataset": "PROJECT REALITY point-in-time store",
+   "rule": "availability by acceptance time",
+   "names_its_data_version": false,
+   "assessment": "frozen; availability rule correct"
+  },
+  {
+   "consumer": "FB66 contracts and research retrieval",
+   "owner": "BOT 2",
+   "file": "tools/fb66/research.py",
+   "evidence": {
+    "present": true,
+    "line": 10,
+    "text": "public        when the world could see it: an SEC value's EDGAR acceptance time (BOT 1's rule, bot/reality/pit.py), a"
+   },
+   "dataset": "PROJECT REALITY point-in-time store",
+   "rule": "availability by acceptance time",
+   "names_its_data_version": false,
+   "assessment": "no shell classes: FD-691 sent (M-0094); BOT 2's to adopt"
+  },
+  {
+   "consumer": "FB68 vault metrics and notes",
+   "owner": "BOT 2",
+   "file": "tools/fb68/metrics.py",
+   "evidence": {
+    "present": true,
+    "line": 121,
+    "text": "p = ROOT / \"state\" / \"fb691\" / \"registry.json\""
+   },
+   "dataset": "FB69.1 v2 / v2.1",
+   "rule": "reads FD-691's affected-company registry",
+   "names_its_data_version": true,
+   "assessment": "ADOPTED FD-691"
+  },
+  {
+   "consumer": "FB70 discovery scan",
+   "owner": "BOT 1",
+   "file": "tools/fb70/panel.py",
+   "evidence": {
+    "present": true,
+    "line": 81,
+    "text": "f = rec.get(\"v21\") if rec.get(\"v21\") is not None else rec.get(\"v2\")"
+   },
+   "dataset": "FB69.1 v2 / v2.1",
+   "rule": "first-filed, filed before the cutoff; presenter by period end (FD-691)",
+   "names_its_data_version": true,
+   "assessment": "ADOPTED v2.1; version stamp of the input file added by FB69.2 (FB70 amendment 3)"
+  },
+  {
+   "consumer": "FB71 autonomous research",
+   "owner": "BOT 2",
+   "file": "tools/fb71/bot1ideas.py",
+   "evidence": {
+    "present": true,
+    "line": 2,
+    "text": "BOT 1's FB70 ideas (contract FD-70, state/fb70/handoff.json): FB71's review and verdict per idea (Phase 15, and the"
+   },
+   "dataset": "FB69.1 v2 / v2.1",
+   "rule": "reads FD-70 (built on v2.1)",
+   "names_its_data_version": true,
+   "assessment": "ADOPTED via FD-70"
+  },
+  {
+   "consumer": "Opportunity agent fundamentals",
+   "owner": "BOT 1",
+   "file": "bot/opportunity/fundamentals.py",
+   "evidence": {
+    "present": true,
+    "line": 4,
+    "text": "Source: the `sec-data` branch file `sec_fundamentals.jsonl.gz`, built by tools/sec_fundamentals.py (workflow \"SEC data\")"
+   },
+   "dataset": "SEC warehouse (latest values)",
+   "rule": "latest values",
+   "names_its_data_version": false,
+   "assessment": "current-state research only; must not feed a backtest"
+  },
+  {
+   "consumer": "FB46 data quality / CIO",
+   "owner": "BOT 3",
+   "file": "tools/fb46/cio.py",
+   "evidence": {
+    "present": true,
+    "line": 39,
+    "text": "year the latest 10-K presentation public before that moment (EDGAR acceptance times, bot/reality/pit.py), from the"
+   },
+   "dataset": "PROJECT REALITY point-in-time store",
+   "rule": "availability by acceptance time",
+   "names_its_data_version": false,
+   "assessment": "availability rule correct"
+  }
+ ],
+ "presenter_rule": [
+  {
+   "interface": "FB69.1 classify (tools/fb691/classify.py)",
+   "presenter_rule": "report period end vs closing (FD-691)",
+   "status": "canonical"
+  },
+  {
+   "interface": "FB63.1 continuity.value_class (BOT 3, frozen)",
+   "presenter_rule": "acceptance time vs closing",
+   "status": "differs on 3 of 655 values (Enovix Q2 2021 10-Q); frozen, recorded as a known limitation by BOT 3"
+  },
+  {
+   "interface": "FB70 (via FB69.1 v2.1)",
+   "presenter_rule": "inherits FD-691",
+   "status": "consistent"
+  },
+  {
+   "interface": "FB72 lab (BOT 3, branch)",
+   "presenter_rule": "FD-691 registry, availability = filed before the month's last day minus one",
+   "status": "consistent (M-0101)"
+  },
+  {
+   "interface": "PROJECT REALITY / FB66",
+   "presenter_rule": "none (no shell classes); availability by acceptance",
+   "status": "availability consistent; presenter not modelled"
+  }
+ ],
+ "distinction": "availability (acceptance) and presenter (period end) are different questions; only using acceptance for the presenter is inconsistent"
+}

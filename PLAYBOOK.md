@@ -359,6 +359,18 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] The debate is labelled scripted role-based analysis; no independent agents are claimed
 - [ ] Notes in `Research/Cognition/` are generated (never edited by hand) and use the existing `domain/*`, `sector/*` and `type/*` tags; the colour registry is not edited
 
+## 26. Identity continuity and coverage (Financial Brain 69.2 PROJECT FOUNDATION II, BOT 1, 8 Dec 2026)
+
+`tools/fb692` ([[00 - Financial Brain 69.2 Identity Continuity and Coverage]]): every filer FB69.1's point-in-time test keeps out gets a class with its evidence (verified successor, different reporting entity, ticker reuse, foreign-filer years, revenue concept outside FB40's map, new issuer, unresolved). A predecessor is merged only when its first-filed figures EQUAL the successor's own comparatives (same reporting entity); FB40 v2.2 = v2.1 + those predecessors, built with FB69.1's own code (imported, never edited). Also: the downstream contamination and version-adoption matrix (`interfaces.py`, availability vs presenter rule), and the coverage extract (working capital, debt maturities, stock compensation, buybacks, acquisitions, restatements). Registry `state/fb692/registry.jsonl`. Runs in GitHub on demand (Actions -> FB69.2 identity continuity). Research only.
+
+- [ ] `auto: continuity` research only; FB692-PROTOCOL-1 registered before any result; the code that ran is the registered code; imported frozen code byte-identical
+- [ ] `auto: continuity` v2.1 rebuilt identically before merging; v2.2 identical when rebuilt from data as known at each test cutoff
+- [ ] `auto: continuity` every predecessor verdict reproduced by the separate-code re-check; nothing from data/fb692 committed
+- [ ] A name match alone never links two filers: equal reported figures do; a successor's later comparatives are identity evidence only, never a factor input before they were filed
+- [ ] No concept stands in for another: a missing value stays missing and is counted
+- [ ] Own tests are not called independent validation; review by BOT 2 / BOT 3 is requested through coordination
+- [ ] Consumers' data versions and rules are listed with the code line that shows them; frozen consumers are reported, not edited
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

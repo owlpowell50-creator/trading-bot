@@ -12,6 +12,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py opportunity    the opportunity agent: never trades, setup record intact, no demo notes in Company/
     python tools/check_done.py news           the market intelligence agent: research only, sourced, nothing licensed kept
     python tools/check_done.py foundation     FB69.1: FB40's data repair registered, reproduced, point in time, verified
+    python tools/check_done.py continuity     FB69.2: identity classes, predecessor links, v2.2 point in time, separate-code re-check
     python tools/check_done.py cognition      FB71: research loop bounded, tests registered first, benchmark frozen, nothing validated
     python tools/check_done.py tests          the self-tests pass
 
@@ -936,11 +937,42 @@ def check_cognition(r: Report):
          "run: python -m tools.fb71 dashboard")
 
 
+def check_continuity(r: Report):
+    """Financial Brain 69.2 (tools/fb692): identity continuity, FB40 v2.2, coverage; research only, registered before
+    results, imported frozen code unchanged, point in time, no self-approval."""
+    r.head("continuity")
+    fp = ROOT / "tools" / "fb692"
+    if not fp.exists():
+        r.warn("tools/fb692 not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "live_trading_confirmed", "strategy_config.set") if w in code]
+    r.ok(not banned, "FB69.2 places no order and changes no strategy (tools/fb692)" + (f" (found: {banned})" if banned else ""))
+    from tools.fb692 import registry as REG
+    c = REG.check()
+    r.ok(c["chain_ok"] and c["registered"] and c["protocol_before_results"], f"FB692-PROTOCOL-1 registered before any result ({c['entries']} entries, chain intact)")
+    r.ok(c["code_matches_last_registration"] and c["protocol_matches"], "The code and protocol producing FB69.2's results are the registered ones",
+         "python -m tools.fb692 amend \"what\" \"why\" yes|no")
+    r.ok(c["imported_code_unchanged"], "tools/factor_data.py and FB69.1's code are byte-identical to their registration (imported, never edited)")
+    tracked = subprocess.run(["git", "ls-files", "data/fb692"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    r.ok(not tracked, "No fetched EDGAR archives or licensed bars of FB69.2 are committed (data/fb692 stays in the Actions cache)")
+    st = ROOT / "state" / "fb692"
+    if not (st / "v22.json").exists():
+        r.warn("FB69.2 has not run yet (GitHub: Actions -> FB69.2 identity continuity)"); return
+    v = json.loads((st / "v22.json").read_text())
+    r.ok(v.get("v21_reproduced"), "FB69.2 rebuilds FB69.1's v2.1 universe identically before merging anything")
+    r.ok(v.get("truncation_all_identical"), "Point in time: v2.2 rebuilt from the data as known at each test cutoff is identical")
+    ind = json.loads((st / "independent.json").read_text()) if (st / "independent.json").exists() else {}
+    r.ok(ind.get("n") is not None and ind.get("agree") == ind.get("n"), f"Separate-code re-check agrees on every predecessor verdict ({ind.get('agree')}/{ind.get('n')})")
+    note = ROOT / "Company" / "00 - Financial Brain 69.2 Identity Continuity and Coverage.md"
+    r.ok(note.exists() and "NOT independent validation" in note.read_text(), "The FB69.2 report exists and does not call its own tests independent validation")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
-          "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "tests": check_tests}
+          "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
+          "tests": check_tests}
 
 
 def main(argv):
