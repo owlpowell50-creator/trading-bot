@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T18:40:12Z",
+ "generated": "2026-12-07T18:45:46Z",
  "families": [
   {
    "detector": "A01",
@@ -156,16 +156,16 @@
    "name": "unexpected change in margins",
    "definition": "gross margin moved at least 5 points, or net margin at least 10 points, in a year",
    "occurrences_by_month": {
-    "2018-06": 215,
-    "2020-12": 199,
-    "2021-06": 281,
-    "2021-12": 269,
-    "2022-06": 303,
-    "2022-12": 291,
-    "2023-06": 218,
-    "2024-06": 220
+    "2018-06": 188,
+    "2020-12": 163,
+    "2021-06": 232,
+    "2021-12": 227,
+    "2022-06": 262,
+    "2022-12": 253,
+    "2023-06": 187,
+    "2024-06": 193
    },
-   "occurrences": 1996,
+   "occurrences": 1705,
    "proposed_test": "persistence of the margin change in the next annual report",
    "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
    "constraints": [
@@ -231,16 +231,16 @@
    "name": "business model transition",
    "definition": "gross margin moved at least 10 points over two years while revenue grew, or the company's revenue moved to a concept outside FB40's map (FB69.1 verified equivalent)",
    "occurrences_by_month": {
-    "2018-06": 26,
-    "2020-12": 20,
-    "2021-06": 22,
-    "2021-12": 21,
-    "2022-06": 40,
-    "2022-12": 39,
-    "2023-06": 42,
-    "2024-06": 26
+    "2018-06": 22,
+    "2020-12": 12,
+    "2021-06": 18,
+    "2021-12": 18,
+    "2022-06": 36,
+    "2022-12": 36,
+    "2023-06": 38,
+    "2024-06": 17
    },
-   "occurrences": 236,
+   "occurrences": 197,
    "proposed_test": "persistence of the new margin level",
    "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
    "constraints": [
