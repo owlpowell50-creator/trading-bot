@@ -1,0 +1,215 @@
+{
+ "filers": 3819,
+ "concepts": {
+  "AssetsCurrent": {
+   "group": "working_capital",
+   "meaning": "current assets",
+   "filers_any": 3282,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2969,
+   "median_years": 13,
+   "revisions_recorded": 3732
+  },
+  "LiabilitiesCurrent": {
+   "group": "working_capital",
+   "meaning": "current liabilities",
+   "filers_any": 3283,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2967,
+   "median_years": 13,
+   "revisions_recorded": 3405
+  },
+  "AccountsReceivableNetCurrent": {
+   "group": "working_capital",
+   "meaning": "receivables",
+   "filers_any": 2698,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2241,
+   "median_years": 11,
+   "revisions_recorded": 2212
+  },
+  "InventoryNet": {
+   "group": "working_capital",
+   "meaning": "inventory",
+   "filers_any": 2232,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1860,
+   "median_years": 12,
+   "revisions_recorded": 1652
+  },
+  "AccountsPayableCurrent": {
+   "group": "working_capital",
+   "meaning": "payables",
+   "filers_any": 2885,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2473,
+   "median_years": 12,
+   "revisions_recorded": 2106
+  },
+  "LongTermDebt": {
+   "group": "debt",
+   "meaning": "long-term debt incl. current portion",
+   "filers_any": 2584,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1631,
+   "median_years": 6,
+   "revisions_recorded": 1180
+  },
+  "LongTermDebtNoncurrent": {
+   "group": "debt",
+   "meaning": "long-term debt, non-current",
+   "filers_any": 2108,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1413,
+   "median_years": 8,
+   "revisions_recorded": 1193
+  },
+  "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": {
+   "group": "debt",
+   "meaning": "principal due within 1 year",
+   "filers_any": 2186,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1483,
+   "median_years": 6,
+   "revisions_recorded": 63
+  },
+  "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo": {
+   "group": "debt",
+   "meaning": "principal due in year 2",
+   "filers_any": 2210,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1488,
+   "median_years": 7,
+   "revisions_recorded": 66
+  },
+  "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree": {
+   "group": "debt",
+   "meaning": "principal due in year 3",
+   "filers_any": 2169,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1452,
+   "median_years": 7,
+   "revisions_recorded": 60
+  },
+  "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour": {
+   "group": "debt",
+   "meaning": "principal due in year 4",
+   "filers_any": 2093,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1377,
+   "median_years": 6,
+   "revisions_recorded": 60
+  },
+  "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive": {
+   "group": "debt",
+   "meaning": "principal due in year 5",
+   "filers_any": 1965,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1272,
+   "median_years": 6,
+   "revisions_recorded": 54
+  },
+  "LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive": {
+   "group": "debt",
+   "meaning": "principal due after year 5",
+   "filers_any": 1610,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1023,
+   "median_years": 6,
+   "revisions_recorded": 40
+  },
+  "InterestExpense": {
+   "group": "debt",
+   "meaning": "interest expense",
+   "filers_any": 2857,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 768,
+   "median_years": 10,
+   "revisions_recorded": 3782
+  },
+  "InterestPaidNet": {
+   "group": "debt",
+   "meaning": "interest paid (cash)",
+   "filers_any": 3272,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2759,
+   "median_years": 9,
+   "revisions_recorded": 1747
+  },
+  "ShareBasedCompensation": {
+   "group": "capital_allocation",
+   "meaning": "stock-based compensation (cash-flow add-back)",
+   "filers_any": 3559,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 3093,
+   "median_years": 12,
+   "revisions_recorded": 3146
+  },
+  "PaymentsForRepurchaseOfCommonStock": {
+   "group": "capital_allocation",
+   "meaning": "share buybacks (cash)",
+   "filers_any": 2625,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1855,
+   "median_years": 9,
+   "revisions_recorded": 1286
+  },
+  "PaymentsOfDividends": {
+   "group": "capital_allocation",
+   "meaning": "dividends paid (cash)",
+   "filers_any": 1061,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 638,
+   "median_years": 8,
+   "revisions_recorded": 385
+  },
+  "PaymentsOfDividendsCommonStock": {
+   "group": "capital_allocation",
+   "meaning": "common dividends paid",
+   "filers_any": 1086,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 795,
+   "median_years": 13,
+   "revisions_recorded": 521
+  },
+  "PaymentsToAcquireBusinessesNetOfCashAcquired": {
+   "group": "capital_allocation",
+   "meaning": "acquisitions (cash, net of cash acquired)",
+   "filers_any": 2369,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1356,
+   "median_years": 7,
+   "revisions_recorded": 1429
+  },
+  "BusinessAcquisitionsProFormaRevenue": {
+   "group": "capital_allocation",
+   "meaning": "pro forma revenue as if acquisitions closed at the start",
+   "filers_any": 1190,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 193,
+   "median_years": 2,
+   "revisions_recorded": 1335
+  },
+  "IncreaseDecreaseInAccountsReceivable": {
+   "group": "quality",
+   "meaning": "change in receivables (cash flow)",
+   "filers_any": 2653,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2235,
+   "median_years": 11,
+   "revisions_recorded": 4652
+  },
+  "IncreaseDecreaseInInventories": {
+   "group": "quality",
+   "meaning": "change in inventories (cash flow)",
+   "filers_any": 2151,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1825,
+   "median_years": 13,
+   "revisions_recorded": 4209
+  },
+  "DepreciationDepletionAndAmortization": {
+   "group": "quality",
+   "meaning": "depreciation and amortisation",
+   "filers_any": 2713,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 2123,
+   "median_years": 11,
+   "revisions_recorded": 3691
+  },
+  "GoodwillImpairmentLoss": {
+   "group": "quality",
+   "meaning": "goodwill impairment",
+   "filers_any": 2289,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 1312,
+   "median_years": 6,
+   "revisions_recorded": 483
+  },
+  "RestructuringCharges": {
+   "group": "quality",
+   "meaning": "restructuring charges",
+   "filers_any": 1405,
+   "filers_with_fiscal_year_ending_after_2024-06-30": 735,
+   "median_years": 5,
+   "revisions_recorded": 1261
+  }
+ },
+ "rule": "annual 10-K values, first filed (later amendments kept beside as revisions); no concept substitutes for another; a missing concept stays missing",
+ "generated": "2026-12-07T23:52:54Z"
+}

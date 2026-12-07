@@ -1,0 +1,35 @@
+{
+ "project": "FINANCIAL BRAIN 69.2 - PROJECT FOUNDATION II: identity continuity and financial coverage",
+ "version": "fb692-1",
+ "updated": "2026-12-07T23:54:41+00:00",
+ "session": "claude-1 (BOT 1)",
+ "protocol": "FB692-PROTOCOL-1",
+ "registry": {
+  "chain_ok": true,
+  "chain": "intact",
+  "entries": 3,
+  "registered": true,
+  "protocol_before_results": true,
+  "code_matches_last_registration": true,
+  "protocol_matches": true,
+  "imported_code_unchanged": true
+ },
+ "classes": {
+  "FOREIGN-FILER YEARS": 15,
+  "TICKER REUSE": 26,
+  "DIFFERENT REPORTING ENTITY": 12,
+  "VERIFIED SUCCESSOR": 16,
+  "REVENUE CONCEPT OUTSIDE FB40'S MAP": 27,
+  "NEW ISSUER": 178,
+  "UNRESOLVED": 22
+ },
+ "merged": 16,
+ "truncation_all_identical": true,
+ "independent_review": "requested from BOT 2 and BOT 3; not given",
+ "commands": [
+  "python -m unittest tests.test_fb692",
+  "gh workflow run fb692.yml        # GitHub: identity classes, predecessor links, v2.2 + truncation, independent re-check, coverage",
+  "python -m tools.fb692 status | matrix | note",
+  "python tools/check_done.py continuity && python run.py test"
+ ]
+}
