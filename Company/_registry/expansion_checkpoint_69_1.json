@@ -1,7 +1,7 @@
 {
  "project": "FINANCIAL BRAIN 69.1 - PROJECT FOUNDATION: the financial data integrity and intelligence repair",
  "version": "fb691-1",
- "updated": "2026-12-06T21:48:41+00:00",
+ "updated": "2026-12-07T17:54:35+00:00",
  "owner_prompt": "6 Dec 2026 15:28 Rome (chat attachment)",
  "session": "claude-1 (BOT 1, owner of FB40 and of PROJECT REALITY)",
  "status_words": [
@@ -332,7 +332,7 @@
   {
    "n": 11,
    "question": "Does zero-revenue handling work correctly?",
-   "answer": "in FB40's formulas yes (growth needs prior revenue > 0, ratios need positive denominators); the data layer labels {'values': 45198, 'zero': 763, 'negative (invalid)': 34, 'years with net income but no mapped revenue (missing)': 3624, 'zero shadowed by a positive figure in the same filing (invalid; repaired in v2.1)': 52, 'filers with a zero shadow': 18}; BOT 3's engine guard (cio-631.1) is on claude-3/fb631, not merged"
+   "answer": "in FB40's formulas yes (growth needs prior revenue > 0, ratios need positive denominators); the data layer labels {'values': 45198, 'zero': 763, 'negative (invalid)': 34, 'years with net income but no mapped revenue (missing)': 3624, 'zero shadowed by a positive figure in the same filing (invalid; repaired in v2.1)': 52, 'filers with a zero shadow': 18}; BOT 3's engine guard (cio-631.1, tools/fb631/v2.py) is on main since 3cba67f"
   },
   {
    "n": 12,

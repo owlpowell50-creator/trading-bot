@@ -1,0 +1,3142 @@
+{
+ "rows": [
+  {
+   "test": "X1",
+   "question": "Do rising real yields hurt long-duration equities?",
+   "target": "IGV-SPY",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 131,
+   "source": "driver DFII10 (FRED); target IGV-SPY",
+   "through": "2026-12",
+   "slope": -0.000175,
+   "corr": -0.086,
+   "ci": [
+    -0.000411,
+    6.7e-05
+   ],
+   "p": 0.197,
+   "effect_per_sd_of_driver": -0.00379,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": -0.00042,
+      "ci": [
+       -0.000878,
+       -3.7e-05
+      ]
+     },
+     "2022-2026": {
+      "n": 60,
+      "slope": -3.9e-05,
+      "ci": [
+       -0.000227,
+       0.000478
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -1e-05,
+      "ci": [
+       -0.000601,
+       0.000341
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 96,
+    "sign_changes": 3,
+    "share_positive": 0.146,
+    "first_flips": [
+     "2025-09",
+     "2025-11",
+     "2026-01"
+    ],
+    "min": -0.000799,
+    "max": 0.000544
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X1",
+   "question": "Do rising real yields hurt long-duration equities?",
+   "target": "IGV-SPY",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DFII10 (FRED); target IGV-SPY",
+   "through": "2026-11",
+   "slope": -0.00015,
+   "corr": -0.073,
+   "ci": [
+    -0.000501,
+    0.000122
+   ],
+   "p": 0.306,
+   "effect_per_sd_of_driver": -0.00325,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": -0.000446,
+      "ci": [
+       -0.000954,
+       -1e-05
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.000396,
+      "ci": [
+       -0.00083,
+       0.00026
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 10,
+    "share_positive": 0.305,
+    "first_flips": [
+     "2019-11",
+     "2020-04",
+     "2023-10",
+     "2024-04",
+     "2024-06",
+     "2024-09"
+    ],
+    "min": -0.000782,
+    "max": 0.000325
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X1",
+   "question": "Do rising real yields hurt long-duration equities?",
+   "target": "QQQ-SPY",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 131,
+   "source": "driver DFII10 (FRED); target QQQ-SPY",
+   "through": "2026-12",
+   "slope": -0.000225,
+   "corr": -0.205,
+   "ci": [
+    -0.000423,
+    -0.000104
+   ],
+   "p": 0.014,
+   "effect_per_sd_of_driver": -0.00486,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": -0.000414,
+      "ci": [
+       -0.000732,
+       -0.000167
+      ]
+     },
+     "2022-2026": {
+      "n": 60,
+      "slope": -0.000144,
+      "ci": [
+       -0.000327,
+       0.000124
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.000186,
+      "ci": [
+       -0.000566,
+       8.6e-05
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 96,
+    "sign_changes": 3,
+    "share_positive": 0.104,
+    "first_flips": [
+     "2026-01",
+     "2026-07",
+     "2026-09"
+    ],
+    "min": -0.000652,
+    "max": 0.00035
+   },
+   "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
+   "p_holm": 0.308,
+   "class": "NOT DETECTED",
+   "note": "OBSERVED ASSOCIATION, REGIME-DEPENDENT before the adjustment; does not survive Holm across 25 tests"
+  },
+  {
+   "test": "X1",
+   "question": "Do rising real yields hurt long-duration equities?",
+   "target": "QQQ-SPY",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DFII10 (FRED); target QQQ-SPY",
+   "through": "2026-11",
+   "slope": -0.000168,
+   "corr": -0.154,
+   "ci": [
+    -0.000296,
+    1.7e-05
+   ],
+   "p": 0.122,
+   "effect_per_sd_of_driver": -0.00365,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": -0.00033,
+      "ci": [
+       -0.000577,
+       -9e-05
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.000165,
+      "ci": [
+       -0.000467,
+       4.3e-05
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 6,
+    "share_positive": 0.189,
+    "first_flips": [
+     "2019-10",
+     "2020-02",
+     "2025-04",
+     "2025-06",
+     "2025-09",
+     "2026-09"
+    ],
+    "min": -0.000574,
+    "max": 0.000233
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X2",
+   "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+   "target": "XLU-SPY",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver BAA (FRED); target XLU-SPY",
+   "through": "2026-11",
+   "slope": 0.000134,
+   "corr": 0.059,
+   "ci": [
+    -0.000248,
+    0.000502
+   ],
+   "p": 0.5,
+   "effect_per_sd_of_driver": 0.00272,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.000283,
+      "ci": [
+       -0.000267,
+       0.000758
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.000169,
+      "ci": [
+       -0.000278,
+       0.000603
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 9,
+    "share_positive": 0.842,
+    "first_flips": [
+     "2019-05",
+     "2019-06",
+     "2019-08",
+     "2019-11",
+     "2020-01",
+     "2020-03"
+    ],
+    "min": -0.000347,
+    "max": 0.000898
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X2",
+   "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+   "target": "XLU-SPY",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver BAA (FRED); target XLU-SPY",
+   "through": "2026-11",
+   "slope": 0.000114,
+   "corr": 0.05,
+   "ci": [
+    -0.000251,
+    0.000466
+   ],
+   "p": 0.614,
+   "effect_per_sd_of_driver": 0.00232,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 3e-05,
+      "ci": [
+       -0.00055,
+       0.000879
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.000186,
+      "ci": [
+       -0.000632,
+       0.000551
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 5,
+    "share_positive": 0.6,
+    "first_flips": [
+     "2020-03",
+     "2022-04",
+     "2022-11",
+     "2022-12",
+     "2025-12"
+    ],
+    "min": -0.000586,
+    "max": 0.001307
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X2",
+   "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+   "target": "XLRE-SPY",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver BAA (FRED); target XLRE-SPY",
+   "through": "2026-11",
+   "slope": -0.000405,
+   "corr": -0.242,
+   "ci": [
+    -0.000616,
+    -0.000175
+   ],
+   "p": 0.005,
+   "effect_per_sd_of_driver": -0.00822,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": -0.000182,
+      "ci": [
+       -0.00056,
+       0.000194
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.000257,
+      "ci": [
+       -0.00059,
+       9.8e-05
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 4,
+    "share_positive": 0.063,
+    "first_flips": [
+     "2021-01",
+     "2021-06",
+     "2022-08",
+     "2022-09"
+    ],
+    "min": -0.000757,
+    "max": 5.7e-05
+   },
+   "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
+   "p_holm": 0.12,
+   "class": "NOT DETECTED",
+   "note": "OBSERVED ASSOCIATION, REGIME-DEPENDENT before the adjustment; does not survive Holm across 25 tests"
+  },
+  {
+   "test": "X2",
+   "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+   "target": "XLRE-SPY",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver BAA (FRED); target XLRE-SPY",
+   "through": "2026-11",
+   "slope": 6.4e-05,
+   "corr": 0.038,
+   "ci": [
+    -0.000154,
+    0.000316
+   ],
+   "p": 0.632,
+   "effect_per_sd_of_driver": 0.00131,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.000171,
+      "ci": [
+       -0.000148,
+       0.000675
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.00012,
+      "ci": [
+       -0.000182,
+       0.000563
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 10,
+    "share_positive": 0.821,
+    "first_flips": [
+     "2021-10",
+     "2022-02",
+     "2022-12",
+     "2023-03",
+     "2023-07",
+     "2023-10"
+    ],
+    "min": -0.000123,
+    "max": 0.000759
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X3",
+   "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+   "target": "XLI-SPY",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 131,
+   "source": "driver DCOILWTICO (FRED); target XLI-SPY",
+   "through": "2026-12",
+   "slope": 0.013553,
+   "corr": 0.069,
+   "ci": [
+    -0.027127,
+    0.050194
+   ],
+   "p": 0.483,
+   "effect_per_sd_of_driver": 0.00184,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.040538,
+      "ci": [
+       0.007054,
+       0.070741
+      ]
+     },
+     "2022-2026": {
+      "n": 60,
+      "slope": -0.042985,
+      "ci": [
+       -0.096507,
+       0.040059
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.024619,
+      "ci": [
+       -0.002988,
+       0.06464
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 96,
+    "sign_changes": 7,
+    "share_positive": 0.812,
+    "first_flips": [
+     "2025-02",
+     "2025-05",
+     "2025-06",
+     "2025-08",
+     "2025-10",
+     "2026-01"
+    ],
+    "min": -0.072015,
+    "max": 0.071212
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X3",
+   "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+   "target": "XLI-SPY",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DCOILWTICO (FRED); target XLI-SPY",
+   "through": "2026-11",
+   "slope": -0.00728,
+   "corr": -0.037,
+   "ci": [
+    -0.047659,
+    0.023416
+   ],
+   "p": 0.759,
+   "effect_per_sd_of_driver": -0.00099,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.011543,
+      "ci": [
+       -0.037823,
+       0.039096
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.007197,
+      "ci": [
+       -0.033854,
+       0.039478
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 6,
+    "share_positive": 0.442,
+    "first_flips": [
+     "2020-01",
+     "2023-03",
+     "2024-11",
+     "2025-01",
+     "2026-01",
+     "2026-03"
+    ],
+    "min": -0.049384,
+    "max": 0.049948
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X3",
+   "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+   "target": "JETS-SPY",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 131,
+   "source": "driver DCOILWTICO (FRED); target JETS-SPY",
+   "through": "2026-12",
+   "slope": 0.028078,
+   "corr": 0.056,
+   "ci": [
+    -0.109248,
+    0.170249
+   ],
+   "p": 0.633,
+   "effect_per_sd_of_driver": 0.00382,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.115936,
+      "ci": [
+       -0.025112,
+       0.297574
+      ]
+     },
+     "2022-2026": {
+      "n": 60,
+      "slope": -0.155061,
+      "ci": [
+       -0.261319,
+       0.084701
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.072631,
+      "ci": [
+       -0.042722,
+       0.275149
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 96,
+    "sign_changes": 2,
+    "share_positive": 0.708,
+    "first_flips": [
+     "2020-02",
+     "2025-10"
+    ],
+    "min": -0.244153,
+    "max": 0.328145
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X3",
+   "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+   "target": "JETS-SPY",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DCOILWTICO (FRED); target JETS-SPY",
+   "through": "2026-11",
+   "slope": -0.017608,
+   "corr": -0.035,
+   "ci": [
+    -0.1896,
+    0.076532
+   ],
+   "p": 0.821,
+   "effect_per_sd_of_driver": -0.0024,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.05499,
+      "ci": [
+       -0.190335,
+       0.140782
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.033595,
+      "ci": [
+       -0.153713,
+       0.13032
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 2,
+    "share_positive": 0.411,
+    "first_flips": [
+     "2020-02",
+     "2023-05"
+    ],
+    "min": -0.462413,
+    "max": 0.130148
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X3",
+   "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+   "target": "XLE-SPY",
+   "lag": 0,
+   "expected_sign": 1,
+   "frequency": "monthly",
+   "n": 131,
+   "source": "driver DCOILWTICO (FRED); target XLE-SPY",
+   "through": "2026-12",
+   "slope": 0.270381,
+   "corr": 0.507,
+   "ci": [
+    0.159092,
+    0.466176
+   ],
+   "p": 0.0,
+   "effect_per_sd_of_driver": 0.0368,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.202303,
+      "ci": [
+       0.100119,
+       0.486088
+      ]
+     },
+     "2022-2026": {
+      "n": 60,
+      "slope": 0.431026,
+      "ci": [
+       0.331611,
+       0.567655
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.220892,
+      "ci": [
+       0.112523,
+       0.456958
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 96,
+    "sign_changes": 0,
+    "share_positive": 1.0,
+    "first_flips": [],
+    "min": 0.123511,
+    "max": 0.675995
+   },
+   "class_before_holm": "OBSERVED ASSOCIATION, STABLE",
+   "p_holm": 0.0,
+   "class": "OBSERVED ASSOCIATION, STABLE"
+  },
+  {
+   "test": "X3",
+   "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+   "target": "XLE-SPY",
+   "lag": 1,
+   "expected_sign": 1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DCOILWTICO (FRED); target XLE-SPY",
+   "through": "2026-11",
+   "slope": -0.055535,
+   "corr": -0.104,
+   "ci": [
+    -0.124147,
+    0.047576
+   ],
+   "p": 0.273,
+   "effect_per_sd_of_driver": -0.00759,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": -0.056731,
+      "ci": [
+       -0.142383,
+       0.008088
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.076753,
+      "ci": [
+       -0.115617,
+       0.047766
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 8,
+    "share_positive": 0.305,
+    "first_flips": [
+     "2019-02",
+     "2019-03",
+     "2020-02",
+     "2020-03",
+     "2023-10",
+     "2025-03"
+    ],
+    "min": -0.156358,
+    "max": 0.311474
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X4",
+   "question": "Does weak demand at 10- and 30-year Treasury auctions move rate-sensitive sectors that day?",
+   "target": "XLU-SPY",
+   "lag": 0,
+   "expected_sign": 1,
+   "frequency": "auction days",
+   "n": 172,
+   "source": "driver AUCTION_BTC (derived); target XLU-SPY",
+   "through": "2026-11-12",
+   "slope": -0.005799,
+   "corr": -0.051,
+   "ci": [
+    -0.023279,
+    0.011833
+   ],
+   "p": 0.534,
+   "effect_per_sd_of_driver": -0.00065,
+   "from": "2017-06-13",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 55,
+      "slope": -0.013855,
+      "ci": [
+       -0.031574,
+       0.010105
+      ]
+     },
+     "2022-2026": {
+      "n": 117,
+      "slope": 0.000243,
+      "ci": [
+       -0.024892,
+       0.02572
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 84,
+      "slope": 0.003379,
+      "ci": [
+       -0.012378,
+       0.024574
+      ]
+     },
+     "CPI <= 3%": {
+      "n": 86,
+      "slope": -0.012071,
+      "ci": [
+       -0.040179,
+       0.012438
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X4",
+   "question": "Does weak demand at 10- and 30-year Treasury auctions move rate-sensitive sectors that day?",
+   "target": "XLRE-SPY",
+   "lag": 0,
+   "expected_sign": 1,
+   "frequency": "auction days",
+   "n": 172,
+   "source": "driver AUCTION_BTC (derived); target XLRE-SPY",
+   "through": "2026-11-12",
+   "slope": 0.001184,
+   "corr": 0.012,
+   "ci": [
+    -0.016312,
+    0.017877
+   ],
+   "p": 0.904,
+   "effect_per_sd_of_driver": 0.00013,
+   "from": "2017-06-13",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 55,
+      "slope": -0.007983,
+      "ci": [
+       -0.021907,
+       0.011175
+      ]
+     },
+     "2022-2026": {
+      "n": 117,
+      "slope": 0.007739,
+      "ci": [
+       -0.019112,
+       0.032789
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 84,
+      "slope": 0.014904,
+      "ci": [
+       -0.002912,
+       0.039808
+      ]
+     },
+     "CPI <= 3%": {
+      "n": 86,
+      "slope": -0.008868,
+      "ci": [
+       -0.036161,
+       0.012651
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X4",
+   "question": "Does weak demand at 10- and 30-year Treasury auctions move rate-sensitive sectors that day?",
+   "target": "TLT",
+   "lag": 0,
+   "expected_sign": 1,
+   "frequency": "auction days",
+   "n": 172,
+   "source": "driver AUCTION_BTC (derived); target TLT",
+   "through": "2026-11-12",
+   "slope": 0.017726,
+   "corr": 0.198,
+   "ci": [
+    0.005798,
+    0.030228
+   ],
+   "p": 0.011,
+   "effect_per_sd_of_driver": 0.00199,
+   "from": "2017-06-13",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 55,
+      "slope": 0.016458,
+      "ci": [
+       0.00309,
+       0.034361
+      ]
+     },
+     "2022-2026": {
+      "n": 117,
+      "slope": 0.01899,
+      "ci": [
+       0.000516,
+       0.0368
+      ]
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 84,
+      "slope": 0.027655,
+      "ci": [
+       0.006808,
+       0.048593
+      ]
+     },
+     "CPI <= 3%": {
+      "n": 86,
+      "slope": 0.010491,
+      "ci": [
+       -0.004598,
+       0.026596
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
+   "p_holm": 0.253,
+   "class": "NOT DETECTED",
+   "note": "OBSERVED ASSOCIATION, REGIME-DEPENDENT before the adjustment; does not survive Holm across 25 tests"
+  },
+  {
+   "test": "X5",
+   "question": "Does a stronger dollar hurt large multinationals relative to domestic small caps?",
+   "target": "SPY-IWM",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DTWEXBGS (FRED); target SPY-IWM",
+   "through": "2026-11",
+   "slope": 0.271795,
+   "corr": 0.14,
+   "ci": [
+    -0.072486,
+    0.623159
+   ],
+   "p": 0.221,
+   "effect_per_sd_of_driver": 0.00433,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.248943,
+      "ci": [
+       -0.375612,
+       0.790299
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": 0.242516,
+      "ci": [
+       -0.310086,
+       0.685957
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 3,
+    "share_positive": 0.842,
+    "first_flips": [
+     "2020-01",
+     "2023-03",
+     "2023-06"
+    ],
+    "min": -0.492788,
+    "max": 1.037903
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X5",
+   "question": "Does a stronger dollar hurt large multinationals relative to domestic small caps?",
+   "target": "SPY-IWM",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 130,
+   "source": "driver DTWEXBGS (FRED); target SPY-IWM",
+   "through": "2026-11",
+   "slope": -0.012959,
+   "corr": -0.007,
+   "ci": [
+    -0.307647,
+    0.304786
+   ],
+   "p": 0.933,
+   "effect_per_sd_of_driver": -0.00021,
+   "from": "2016-02",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 71,
+      "slope": 0.19698,
+      "ci": [
+       -0.1884,
+       0.589671
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 83,
+      "slope": -0.050696,
+      "ci": [
+       -0.369905,
+       0.26307
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 95,
+    "sign_changes": 4,
+    "share_positive": 0.516,
+    "first_flips": [
+     "2020-02",
+     "2020-07",
+     "2020-10",
+     "2024-06"
+    ],
+    "min": -0.84064,
+    "max": 0.676459
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X6",
+   "question": "Does semiconductor capital spending lead revenue at equipment and industrial suppliers?",
+   "target": "SUPPLIER_REVENUE",
+   "lag": 0,
+   "expected_sign": 1,
+   "frequency": "annual",
+   "n": 16,
+   "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+   "through": "2026",
+   "slope": 0.210489,
+   "corr": 0.721,
+   "ci": [
+    0.13464,
+    0.33632
+   ],
+   "p": 0.017,
+   "effect_per_sd_of_driver": 0.06513,
+   "from": "2011",
+   "regimes": {},
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "OBSERVED ASSOCIATION, STABLE",
+   "p_holm": 0.34,
+   "class": "NOT DETECTED",
+   "note": "OBSERVED ASSOCIATION, STABLE before the adjustment; does not survive Holm across 25 tests"
+  },
+  {
+   "test": "X6",
+   "question": "Does semiconductor capital spending lead revenue at equipment and industrial suppliers?",
+   "target": "SUPPLIER_REVENUE",
+   "lag": 1,
+   "expected_sign": 1,
+   "frequency": "annual",
+   "n": 15,
+   "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+   "through": "2025",
+   "slope": -0.090779,
+   "corr": -0.274,
+   "ci": [
+    -0.284823,
+    0.057715
+   ],
+   "p": 0.292,
+   "effect_per_sd_of_driver": -0.02312,
+   "from": "2011",
+   "regimes": {},
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X7",
+   "question": "Do widening credit spreads hurt highly levered companies more?",
+   "target": "HIGHLEV-LOWLEV",
+   "lag": 0,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 119,
+   "source": "driver BAA10Y (FRED); target HIGHLEV-LOWLEV",
+   "through": "2026-11",
+   "slope": -0.000184,
+   "corr": -0.127,
+   "ci": [
+    -0.0004,
+    0.000492
+   ],
+   "p": 0.635,
+   "effect_per_sd_of_driver": -0.00375,
+   "from": "2017-01",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 60,
+      "slope": -0.000343,
+      "ci": [
+       -0.000475,
+       0.000428
+      ]
+     },
+     "2022-2026": {
+      "n": 59,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 46,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 72,
+      "slope": -0.000334,
+      "ci": [
+       -0.00047,
+       0.000306
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 84,
+    "sign_changes": 4,
+    "share_positive": 0.405,
+    "first_flips": [
+     "2020-02",
+     "2023-03",
+     "2025-01",
+     "2026-02"
+    ],
+    "min": -0.000517,
+    "max": 0.001406
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X7",
+   "question": "Do widening credit spreads hurt highly levered companies more?",
+   "target": "HIGHLEV-LOWLEV",
+   "lag": 1,
+   "expected_sign": -1,
+   "frequency": "monthly",
+   "n": 118,
+   "source": "driver BAA10Y (FRED); target HIGHLEV-LOWLEV",
+   "through": "2026-10",
+   "slope": 7.2e-05,
+   "corr": 0.05,
+   "ci": [
+    -0.000217,
+    0.000212
+   ],
+   "p": 0.486,
+   "effect_per_sd_of_driver": 0.00147,
+   "from": "2017-01",
+   "regimes": {
+    "period": {
+     "2016-2021": {
+      "n": 60,
+      "slope": 0.000109,
+      "ci": [
+       -0.000366,
+       0.000198
+      ]
+     },
+     "2022-2026": {
+      "n": 58,
+      "insufficient": true
+     }
+    },
+    "inflation": {
+     "CPI > 3%": {
+      "n": 45,
+      "insufficient": true
+     },
+     "CPI <= 3%": {
+      "n": 72,
+      "slope": 0.000104,
+      "ci": [
+       -0.000299,
+       0.000203
+      ]
+     }
+    }
+   },
+   "rolling_36": {
+    "windows": 83,
+    "sign_changes": 7,
+    "share_positive": 0.916,
+    "first_flips": [
+     "2020-02",
+     "2020-03",
+     "2023-04",
+     "2023-07",
+     "2026-07",
+     "2026-08"
+    ],
+    "min": -0.000274,
+    "max": 0.000614
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X8",
+   "question": "Does hyperscaler capital spending lead revenue at power and electrical equipment makers?",
+   "target": "POWER_EQUIPMENT_REVENUE",
+   "lag": 0,
+   "expected_sign": 1,
+   "frequency": "annual",
+   "n": 15,
+   "source": "driver HYPERSCALER_CAPEX (derived); target POWER_EQUIPMENT_REVENUE",
+   "through": "2025",
+   "slope": 0.003979,
+   "corr": 0.008,
+   "ci": [
+    -0.177273,
+    0.175267
+   ],
+   "p": 0.868,
+   "effect_per_sd_of_driver": 0.00083,
+   "from": "2011",
+   "regimes": {},
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "NOT DETECTED",
+   "p_holm": 1.0,
+   "class": "NOT DETECTED"
+  },
+  {
+   "test": "X8",
+   "question": "Does hyperscaler capital spending lead revenue at power and electrical equipment makers?",
+   "target": "POWER_EQUIPMENT_REVENUE",
+   "lag": 1,
+   "expected_sign": 1,
+   "frequency": "annual",
+   "n": 15,
+   "source": "driver HYPERSCALER_CAPEX (derived); target POWER_EQUIPMENT_REVENUE",
+   "through": "2025",
+   "slope": 0.142589,
+   "corr": 0.337,
+   "ci": [
+    0.05548,
+    0.320356
+   ],
+   "p": 0.016,
+   "effect_per_sd_of_driver": 0.02969,
+   "from": "2011",
+   "regimes": {},
+   "rolling_36": {
+    "windows": 0
+   },
+   "class_before_holm": "OBSERVED ASSOCIATION, STABLE",
+   "p_holm": 0.336,
+   "class": "NOT DETECTED",
+   "note": "OBSERVED ASSOCIATION, STABLE before the adjustment; does not survive Holm across 25 tests"
+  }
+ ],
+ "by_test": {
+  "X1": [
+   {
+    "test": "X1",
+    "question": "Do rising real yields hurt long-duration equities?",
+    "target": "IGV-SPY",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 131,
+    "source": "driver DFII10 (FRED); target IGV-SPY",
+    "through": "2026-12",
+    "slope": -0.000175,
+    "corr": -0.086,
+    "ci": [
+     -0.000411,
+     6.7e-05
+    ],
+    "p": 0.197,
+    "effect_per_sd_of_driver": -0.00379,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": -0.00042,
+       "ci": [
+        -0.000878,
+        -3.7e-05
+       ]
+      },
+      "2022-2026": {
+       "n": 60,
+       "slope": -3.9e-05,
+       "ci": [
+        -0.000227,
+        0.000478
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -1e-05,
+       "ci": [
+        -0.000601,
+        0.000341
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 96,
+     "sign_changes": 3,
+     "share_positive": 0.146,
+     "first_flips": [
+      "2025-09",
+      "2025-11",
+      "2026-01"
+     ],
+     "min": -0.000799,
+     "max": 0.000544
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X1",
+    "question": "Do rising real yields hurt long-duration equities?",
+    "target": "IGV-SPY",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DFII10 (FRED); target IGV-SPY",
+    "through": "2026-11",
+    "slope": -0.00015,
+    "corr": -0.073,
+    "ci": [
+     -0.000501,
+     0.000122
+    ],
+    "p": 0.306,
+    "effect_per_sd_of_driver": -0.00325,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": -0.000446,
+       "ci": [
+        -0.000954,
+        -1e-05
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.000396,
+       "ci": [
+        -0.00083,
+        0.00026
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 10,
+     "share_positive": 0.305,
+     "first_flips": [
+      "2019-11",
+      "2020-04",
+      "2023-10",
+      "2024-04",
+      "2024-06",
+      "2024-09"
+     ],
+     "min": -0.000782,
+     "max": 0.000325
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X1",
+    "question": "Do rising real yields hurt long-duration equities?",
+    "target": "QQQ-SPY",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 131,
+    "source": "driver DFII10 (FRED); target QQQ-SPY",
+    "through": "2026-12",
+    "slope": -0.000225,
+    "corr": -0.205,
+    "ci": [
+     -0.000423,
+     -0.000104
+    ],
+    "p": 0.014,
+    "effect_per_sd_of_driver": -0.00486,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": -0.000414,
+       "ci": [
+        -0.000732,
+        -0.000167
+       ]
+      },
+      "2022-2026": {
+       "n": 60,
+       "slope": -0.000144,
+       "ci": [
+        -0.000327,
+        0.000124
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.000186,
+       "ci": [
+        -0.000566,
+        8.6e-05
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 96,
+     "sign_changes": 3,
+     "share_positive": 0.104,
+     "first_flips": [
+      "2026-01",
+      "2026-07",
+      "2026-09"
+     ],
+     "min": -0.000652,
+     "max": 0.00035
+    },
+    "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
+    "p_holm": 0.308,
+    "class": "NOT DETECTED",
+    "note": "OBSERVED ASSOCIATION, REGIME-DEPENDENT before the adjustment; does not survive Holm across 25 tests"
+   },
+   {
+    "test": "X1",
+    "question": "Do rising real yields hurt long-duration equities?",
+    "target": "QQQ-SPY",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DFII10 (FRED); target QQQ-SPY",
+    "through": "2026-11",
+    "slope": -0.000168,
+    "corr": -0.154,
+    "ci": [
+     -0.000296,
+     1.7e-05
+    ],
+    "p": 0.122,
+    "effect_per_sd_of_driver": -0.00365,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": -0.00033,
+       "ci": [
+        -0.000577,
+        -9e-05
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.000165,
+       "ci": [
+        -0.000467,
+        4.3e-05
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 6,
+     "share_positive": 0.189,
+     "first_flips": [
+      "2019-10",
+      "2020-02",
+      "2025-04",
+      "2025-06",
+      "2025-09",
+      "2026-09"
+     ],
+     "min": -0.000574,
+     "max": 0.000233
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   }
+  ],
+  "X2": [
+   {
+    "test": "X2",
+    "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+    "target": "XLU-SPY",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver BAA (FRED); target XLU-SPY",
+    "through": "2026-11",
+    "slope": 0.000134,
+    "corr": 0.059,
+    "ci": [
+     -0.000248,
+     0.000502
+    ],
+    "p": 0.5,
+    "effect_per_sd_of_driver": 0.00272,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.000283,
+       "ci": [
+        -0.000267,
+        0.000758
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.000169,
+       "ci": [
+        -0.000278,
+        0.000603
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 9,
+     "share_positive": 0.842,
+     "first_flips": [
+      "2019-05",
+      "2019-06",
+      "2019-08",
+      "2019-11",
+      "2020-01",
+      "2020-03"
+     ],
+     "min": -0.000347,
+     "max": 0.000898
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X2",
+    "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+    "target": "XLU-SPY",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver BAA (FRED); target XLU-SPY",
+    "through": "2026-11",
+    "slope": 0.000114,
+    "corr": 0.05,
+    "ci": [
+     -0.000251,
+     0.000466
+    ],
+    "p": 0.614,
+    "effect_per_sd_of_driver": 0.00232,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 3e-05,
+       "ci": [
+        -0.00055,
+        0.000879
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.000186,
+       "ci": [
+        -0.000632,
+        0.000551
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 5,
+     "share_positive": 0.6,
+     "first_flips": [
+      "2020-03",
+      "2022-04",
+      "2022-11",
+      "2022-12",
+      "2025-12"
+     ],
+     "min": -0.000586,
+     "max": 0.001307
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X2",
+    "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+    "target": "XLRE-SPY",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver BAA (FRED); target XLRE-SPY",
+    "through": "2026-11",
+    "slope": -0.000405,
+    "corr": -0.242,
+    "ci": [
+     -0.000616,
+     -0.000175
+    ],
+    "p": 0.005,
+    "effect_per_sd_of_driver": -0.00822,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": -0.000182,
+       "ci": [
+        -0.00056,
+        0.000194
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.000257,
+       "ci": [
+        -0.00059,
+        9.8e-05
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 4,
+     "share_positive": 0.063,
+     "first_flips": [
+      "2021-01",
+      "2021-06",
+      "2022-08",
+      "2022-09"
+     ],
+     "min": -0.000757,
+     "max": 5.7e-05
+    },
+    "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
+    "p_holm": 0.12,
+    "class": "NOT DETECTED",
+    "note": "OBSERVED ASSOCIATION, REGIME-DEPENDENT before the adjustment; does not survive Holm across 25 tests"
+   },
+   {
+    "test": "X2",
+    "question": "Do rising corporate financing costs hurt capital-intensive sectors?",
+    "target": "XLRE-SPY",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver BAA (FRED); target XLRE-SPY",
+    "through": "2026-11",
+    "slope": 6.4e-05,
+    "corr": 0.038,
+    "ci": [
+     -0.000154,
+     0.000316
+    ],
+    "p": 0.632,
+    "effect_per_sd_of_driver": 0.00131,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.000171,
+       "ci": [
+        -0.000148,
+        0.000675
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.00012,
+       "ci": [
+        -0.000182,
+        0.000563
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 10,
+     "share_positive": 0.821,
+     "first_flips": [
+      "2021-10",
+      "2022-02",
+      "2022-12",
+      "2023-03",
+      "2023-07",
+      "2023-10"
+     ],
+     "min": -0.000123,
+     "max": 0.000759
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   }
+  ],
+  "X3": [
+   {
+    "test": "X3",
+    "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+    "target": "XLI-SPY",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 131,
+    "source": "driver DCOILWTICO (FRED); target XLI-SPY",
+    "through": "2026-12",
+    "slope": 0.013553,
+    "corr": 0.069,
+    "ci": [
+     -0.027127,
+     0.050194
+    ],
+    "p": 0.483,
+    "effect_per_sd_of_driver": 0.00184,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.040538,
+       "ci": [
+        0.007054,
+        0.070741
+       ]
+      },
+      "2022-2026": {
+       "n": 60,
+       "slope": -0.042985,
+       "ci": [
+        -0.096507,
+        0.040059
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.024619,
+       "ci": [
+        -0.002988,
+        0.06464
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 96,
+     "sign_changes": 7,
+     "share_positive": 0.812,
+     "first_flips": [
+      "2025-02",
+      "2025-05",
+      "2025-06",
+      "2025-08",
+      "2025-10",
+      "2026-01"
+     ],
+     "min": -0.072015,
+     "max": 0.071212
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X3",
+    "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+    "target": "XLI-SPY",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DCOILWTICO (FRED); target XLI-SPY",
+    "through": "2026-11",
+    "slope": -0.00728,
+    "corr": -0.037,
+    "ci": [
+     -0.047659,
+     0.023416
+    ],
+    "p": 0.759,
+    "effect_per_sd_of_driver": -0.00099,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.011543,
+       "ci": [
+        -0.037823,
+        0.039096
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.007197,
+       "ci": [
+        -0.033854,
+        0.039478
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 6,
+     "share_positive": 0.442,
+     "first_flips": [
+      "2020-01",
+      "2023-03",
+      "2024-11",
+      "2025-01",
+      "2026-01",
+      "2026-03"
+     ],
+     "min": -0.049384,
+     "max": 0.049948
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X3",
+    "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+    "target": "JETS-SPY",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 131,
+    "source": "driver DCOILWTICO (FRED); target JETS-SPY",
+    "through": "2026-12",
+    "slope": 0.028078,
+    "corr": 0.056,
+    "ci": [
+     -0.109248,
+     0.170249
+    ],
+    "p": 0.633,
+    "effect_per_sd_of_driver": 0.00382,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.115936,
+       "ci": [
+        -0.025112,
+        0.297574
+       ]
+      },
+      "2022-2026": {
+       "n": 60,
+       "slope": -0.155061,
+       "ci": [
+        -0.261319,
+        0.084701
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.072631,
+       "ci": [
+        -0.042722,
+        0.275149
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 96,
+     "sign_changes": 2,
+     "share_positive": 0.708,
+     "first_flips": [
+      "2020-02",
+      "2025-10"
+     ],
+     "min": -0.244153,
+     "max": 0.328145
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X3",
+    "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+    "target": "JETS-SPY",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DCOILWTICO (FRED); target JETS-SPY",
+    "through": "2026-11",
+    "slope": -0.017608,
+    "corr": -0.035,
+    "ci": [
+     -0.1896,
+     0.076532
+    ],
+    "p": 0.821,
+    "effect_per_sd_of_driver": -0.0024,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.05499,
+       "ci": [
+        -0.190335,
+        0.140782
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.033595,
+       "ci": [
+        -0.153713,
+        0.13032
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 2,
+     "share_positive": 0.411,
+     "first_flips": [
+      "2020-02",
+      "2023-05"
+     ],
+     "min": -0.462413,
+     "max": 0.130148
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X3",
+    "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+    "target": "XLE-SPY",
+    "lag": 0,
+    "expected_sign": 1,
+    "frequency": "monthly",
+    "n": 131,
+    "source": "driver DCOILWTICO (FRED); target XLE-SPY",
+    "through": "2026-12",
+    "slope": 0.270381,
+    "corr": 0.507,
+    "ci": [
+     0.159092,
+     0.466176
+    ],
+    "p": 0.0,
+    "effect_per_sd_of_driver": 0.0368,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.202303,
+       "ci": [
+        0.100119,
+        0.486088
+       ]
+      },
+      "2022-2026": {
+       "n": 60,
+       "slope": 0.431026,
+       "ci": [
+        0.331611,
+        0.567655
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.220892,
+       "ci": [
+        0.112523,
+        0.456958
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 96,
+     "sign_changes": 0,
+     "share_positive": 1.0,
+     "first_flips": [],
+     "min": 0.123511,
+     "max": 0.675995
+    },
+    "class_before_holm": "OBSERVED ASSOCIATION, STABLE",
+    "p_holm": 0.0,
+    "class": "OBSERVED ASSOCIATION, STABLE"
+   },
+   {
+    "test": "X3",
+    "question": "Do oil price rises hurt industrial and airline profitability as markets price it?",
+    "target": "XLE-SPY",
+    "lag": 1,
+    "expected_sign": 1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DCOILWTICO (FRED); target XLE-SPY",
+    "through": "2026-11",
+    "slope": -0.055535,
+    "corr": -0.104,
+    "ci": [
+     -0.124147,
+     0.047576
+    ],
+    "p": 0.273,
+    "effect_per_sd_of_driver": -0.00759,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": -0.056731,
+       "ci": [
+        -0.142383,
+        0.008088
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.076753,
+       "ci": [
+        -0.115617,
+        0.047766
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 8,
+     "share_positive": 0.305,
+     "first_flips": [
+      "2019-02",
+      "2019-03",
+      "2020-02",
+      "2020-03",
+      "2023-10",
+      "2025-03"
+     ],
+     "min": -0.156358,
+     "max": 0.311474
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   }
+  ],
+  "X4": [
+   {
+    "test": "X4",
+    "question": "Does weak demand at 10- and 30-year Treasury auctions move rate-sensitive sectors that day?",
+    "target": "XLU-SPY",
+    "lag": 0,
+    "expected_sign": 1,
+    "frequency": "auction days",
+    "n": 172,
+    "source": "driver AUCTION_BTC (derived); target XLU-SPY",
+    "through": "2026-11-12",
+    "slope": -0.005799,
+    "corr": -0.051,
+    "ci": [
+     -0.023279,
+     0.011833
+    ],
+    "p": 0.534,
+    "effect_per_sd_of_driver": -0.00065,
+    "from": "2017-06-13",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 55,
+       "slope": -0.013855,
+       "ci": [
+        -0.031574,
+        0.010105
+       ]
+      },
+      "2022-2026": {
+       "n": 117,
+       "slope": 0.000243,
+       "ci": [
+        -0.024892,
+        0.02572
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 84,
+       "slope": 0.003379,
+       "ci": [
+        -0.012378,
+        0.024574
+       ]
+      },
+      "CPI <= 3%": {
+       "n": 86,
+       "slope": -0.012071,
+       "ci": [
+        -0.040179,
+        0.012438
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X4",
+    "question": "Does weak demand at 10- and 30-year Treasury auctions move rate-sensitive sectors that day?",
+    "target": "XLRE-SPY",
+    "lag": 0,
+    "expected_sign": 1,
+    "frequency": "auction days",
+    "n": 172,
+    "source": "driver AUCTION_BTC (derived); target XLRE-SPY",
+    "through": "2026-11-12",
+    "slope": 0.001184,
+    "corr": 0.012,
+    "ci": [
+     -0.016312,
+     0.017877
+    ],
+    "p": 0.904,
+    "effect_per_sd_of_driver": 0.00013,
+    "from": "2017-06-13",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 55,
+       "slope": -0.007983,
+       "ci": [
+        -0.021907,
+        0.011175
+       ]
+      },
+      "2022-2026": {
+       "n": 117,
+       "slope": 0.007739,
+       "ci": [
+        -0.019112,
+        0.032789
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 84,
+       "slope": 0.014904,
+       "ci": [
+        -0.002912,
+        0.039808
+       ]
+      },
+      "CPI <= 3%": {
+       "n": 86,
+       "slope": -0.008868,
+       "ci": [
+        -0.036161,
+        0.012651
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X4",
+    "question": "Does weak demand at 10- and 30-year Treasury auctions move rate-sensitive sectors that day?",
+    "target": "TLT",
+    "lag": 0,
+    "expected_sign": 1,
+    "frequency": "auction days",
+    "n": 172,
+    "source": "driver AUCTION_BTC (derived); target TLT",
+    "through": "2026-11-12",
+    "slope": 0.017726,
+    "corr": 0.198,
+    "ci": [
+     0.005798,
+     0.030228
+    ],
+    "p": 0.011,
+    "effect_per_sd_of_driver": 0.00199,
+    "from": "2017-06-13",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 55,
+       "slope": 0.016458,
+       "ci": [
+        0.00309,
+        0.034361
+       ]
+      },
+      "2022-2026": {
+       "n": 117,
+       "slope": 0.01899,
+       "ci": [
+        0.000516,
+        0.0368
+       ]
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 84,
+       "slope": 0.027655,
+       "ci": [
+        0.006808,
+        0.048593
+       ]
+      },
+      "CPI <= 3%": {
+       "n": 86,
+       "slope": 0.010491,
+       "ci": [
+        -0.004598,
+        0.026596
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
+    "p_holm": 0.253,
+    "class": "NOT DETECTED",
+    "note": "OBSERVED ASSOCIATION, REGIME-DEPENDENT before the adjustment; does not survive Holm across 25 tests"
+   }
+  ],
+  "X5": [
+   {
+    "test": "X5",
+    "question": "Does a stronger dollar hurt large multinationals relative to domestic small caps?",
+    "target": "SPY-IWM",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DTWEXBGS (FRED); target SPY-IWM",
+    "through": "2026-11",
+    "slope": 0.271795,
+    "corr": 0.14,
+    "ci": [
+     -0.072486,
+     0.623159
+    ],
+    "p": 0.221,
+    "effect_per_sd_of_driver": 0.00433,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.248943,
+       "ci": [
+        -0.375612,
+        0.790299
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": 0.242516,
+       "ci": [
+        -0.310086,
+        0.685957
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 3,
+     "share_positive": 0.842,
+     "first_flips": [
+      "2020-01",
+      "2023-03",
+      "2023-06"
+     ],
+     "min": -0.492788,
+     "max": 1.037903
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X5",
+    "question": "Does a stronger dollar hurt large multinationals relative to domestic small caps?",
+    "target": "SPY-IWM",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 130,
+    "source": "driver DTWEXBGS (FRED); target SPY-IWM",
+    "through": "2026-11",
+    "slope": -0.012959,
+    "corr": -0.007,
+    "ci": [
+     -0.307647,
+     0.304786
+    ],
+    "p": 0.933,
+    "effect_per_sd_of_driver": -0.00021,
+    "from": "2016-02",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 71,
+       "slope": 0.19698,
+       "ci": [
+        -0.1884,
+        0.589671
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 83,
+       "slope": -0.050696,
+       "ci": [
+        -0.369905,
+        0.26307
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 95,
+     "sign_changes": 4,
+     "share_positive": 0.516,
+     "first_flips": [
+      "2020-02",
+      "2020-07",
+      "2020-10",
+      "2024-06"
+     ],
+     "min": -0.84064,
+     "max": 0.676459
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   }
+  ],
+  "X6": [
+   {
+    "test": "X6",
+    "question": "Does semiconductor capital spending lead revenue at equipment and industrial suppliers?",
+    "target": "SUPPLIER_REVENUE",
+    "lag": 0,
+    "expected_sign": 1,
+    "frequency": "annual",
+    "n": 16,
+    "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+    "through": "2026",
+    "slope": 0.210489,
+    "corr": 0.721,
+    "ci": [
+     0.13464,
+     0.33632
+    ],
+    "p": 0.017,
+    "effect_per_sd_of_driver": 0.06513,
+    "from": "2011",
+    "regimes": {},
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "OBSERVED ASSOCIATION, STABLE",
+    "p_holm": 0.34,
+    "class": "NOT DETECTED",
+    "note": "OBSERVED ASSOCIATION, STABLE before the adjustment; does not survive Holm across 25 tests"
+   },
+   {
+    "test": "X6",
+    "question": "Does semiconductor capital spending lead revenue at equipment and industrial suppliers?",
+    "target": "SUPPLIER_REVENUE",
+    "lag": 1,
+    "expected_sign": 1,
+    "frequency": "annual",
+    "n": 15,
+    "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+    "through": "2025",
+    "slope": -0.090779,
+    "corr": -0.274,
+    "ci": [
+     -0.284823,
+     0.057715
+    ],
+    "p": 0.292,
+    "effect_per_sd_of_driver": -0.02312,
+    "from": "2011",
+    "regimes": {},
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   }
+  ],
+  "X7": [
+   {
+    "test": "X7",
+    "question": "Do widening credit spreads hurt highly levered companies more?",
+    "target": "HIGHLEV-LOWLEV",
+    "lag": 0,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 119,
+    "source": "driver BAA10Y (FRED); target HIGHLEV-LOWLEV",
+    "through": "2026-11",
+    "slope": -0.000184,
+    "corr": -0.127,
+    "ci": [
+     -0.0004,
+     0.000492
+    ],
+    "p": 0.635,
+    "effect_per_sd_of_driver": -0.00375,
+    "from": "2017-01",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 60,
+       "slope": -0.000343,
+       "ci": [
+        -0.000475,
+        0.000428
+       ]
+      },
+      "2022-2026": {
+       "n": 59,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 46,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 72,
+       "slope": -0.000334,
+       "ci": [
+        -0.00047,
+        0.000306
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 84,
+     "sign_changes": 4,
+     "share_positive": 0.405,
+     "first_flips": [
+      "2020-02",
+      "2023-03",
+      "2025-01",
+      "2026-02"
+     ],
+     "min": -0.000517,
+     "max": 0.001406
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X7",
+    "question": "Do widening credit spreads hurt highly levered companies more?",
+    "target": "HIGHLEV-LOWLEV",
+    "lag": 1,
+    "expected_sign": -1,
+    "frequency": "monthly",
+    "n": 118,
+    "source": "driver BAA10Y (FRED); target HIGHLEV-LOWLEV",
+    "through": "2026-10",
+    "slope": 7.2e-05,
+    "corr": 0.05,
+    "ci": [
+     -0.000217,
+     0.000212
+    ],
+    "p": 0.486,
+    "effect_per_sd_of_driver": 0.00147,
+    "from": "2017-01",
+    "regimes": {
+     "period": {
+      "2016-2021": {
+       "n": 60,
+       "slope": 0.000109,
+       "ci": [
+        -0.000366,
+        0.000198
+       ]
+      },
+      "2022-2026": {
+       "n": 58,
+       "insufficient": true
+      }
+     },
+     "inflation": {
+      "CPI > 3%": {
+       "n": 45,
+       "insufficient": true
+      },
+      "CPI <= 3%": {
+       "n": 72,
+       "slope": 0.000104,
+       "ci": [
+        -0.000299,
+        0.000203
+       ]
+      }
+     }
+    },
+    "rolling_36": {
+     "windows": 83,
+     "sign_changes": 7,
+     "share_positive": 0.916,
+     "first_flips": [
+      "2020-02",
+      "2020-03",
+      "2023-04",
+      "2023-07",
+      "2026-07",
+      "2026-08"
+     ],
+     "min": -0.000274,
+     "max": 0.000614
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   }
+  ],
+  "X8": [
+   {
+    "test": "X8",
+    "question": "Does hyperscaler capital spending lead revenue at power and electrical equipment makers?",
+    "target": "POWER_EQUIPMENT_REVENUE",
+    "lag": 0,
+    "expected_sign": 1,
+    "frequency": "annual",
+    "n": 15,
+    "source": "driver HYPERSCALER_CAPEX (derived); target POWER_EQUIPMENT_REVENUE",
+    "through": "2025",
+    "slope": 0.003979,
+    "corr": 0.008,
+    "ci": [
+     -0.177273,
+     0.175267
+    ],
+    "p": 0.868,
+    "effect_per_sd_of_driver": 0.00083,
+    "from": "2011",
+    "regimes": {},
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "NOT DETECTED",
+    "p_holm": 1.0,
+    "class": "NOT DETECTED"
+   },
+   {
+    "test": "X8",
+    "question": "Does hyperscaler capital spending lead revenue at power and electrical equipment makers?",
+    "target": "POWER_EQUIPMENT_REVENUE",
+    "lag": 1,
+    "expected_sign": 1,
+    "frequency": "annual",
+    "n": 15,
+    "source": "driver HYPERSCALER_CAPEX (derived); target POWER_EQUIPMENT_REVENUE",
+    "through": "2025",
+    "slope": 0.142589,
+    "corr": 0.337,
+    "ci": [
+     0.05548,
+     0.320356
+    ],
+    "p": 0.016,
+    "effect_per_sd_of_driver": 0.02969,
+    "from": "2011",
+    "regimes": {},
+    "rolling_36": {
+     "windows": 0
+    },
+    "class_before_holm": "OBSERVED ASSOCIATION, STABLE",
+    "p_holm": 0.336,
+    "class": "NOT DETECTED",
+    "note": "OBSERVED ASSOCIATION, STABLE before the adjustment; does not survive Holm across 25 tests"
+   }
+  ]
+ },
+ "classes": {
+  "NOT DETECTED": 24,
+  "OBSERVED ASSOCIATION, STABLE": 1,
+  "OBSERVED ASSOCIATION, REGIME-DEPENDENT": 0,
+  "OBSERVED ASSOCIATION, OPPOSITE TO EXPECTED": 0,
+  "INSUFFICIENT DATA": 0
+ },
+ "tests": 25,
+ "generated": "2026-12-07T18:45:46Z",
+ "data_errors": [],
+ "data_generated": "2026-12-07T18:44:40Z",
+ "annual_inputs": {
+  "SEMI_CAPEX": {
+   "2011": 0.8309273426560491,
+   "2012": -0.07321275012375994,
+   "2013": -0.0757947799391826,
+   "2014": 0.0726344444530953,
+   "2015": -0.07239835665800753,
+   "2016": 0.24953049963533247,
+   "2017": 0.12960680577068207,
+   "2018": 0.3811995720044332,
+   "2019": 0.037168333751331994,
+   "2020": -0.12383901289812815,
+   "2021": 0.35611727807256943,
+   "2022": 0.2898486154395885,
+   "2023": 0.027583925002438114,
+   "2024": -0.045861433535930085,
+   "2025": -0.013543960769667684,
+   "2026": 0.8816869008960515
+  },
+  "SUPPLIER_REVENUE": {
+   "2011": 0.22590175178212646,
+   "2012": 0.028138983565354048,
+   "2013": 0.034762601985140584,
+   "2014": 0.09471750487687447,
+   "2015": 0.026534036520553528,
+   "2016": -0.030999333042672994,
+   "2017": 0.1478127720329292,
+   "2018": 0.12612554411481947,
+   "2019": -0.012363952186428606,
+   "2020": 0.07258764121203076,
+   "2021": 0.2519703761418892,
+   "2022": 0.09097781173628228,
+   "2023": -0.02180599866886679,
+   "2024": -0.022862330942854614,
+   "2025": 0.07480708731294805,
+   "2026": 0.20235501509999976
+  },
+  "HYPERSCALER_CAPEX": {
+   "2011": 0.5010060362173039,
+   "2012": 0.5268096514745308,
+   "2013": 0.21823654835068362,
+   "2014": 0.3911311581043875,
+   "2015": 0.025854808826006437,
+   "2016": 0.2713241934159758,
+   "2017": 0.35677386026088076,
+   "2018": 0.5670125172528675,
+   "2019": 0.0796823034518368,
+   "2020": 0.3297653876448745,
+   "2021": 0.3435123385621053,
+   "2022": 0.2199784280844297,
+   "2023": -0.03813936679616414,
+   "2024": 0.503763888143417,
+   "2025": 0.6897244047061344
+  },
+  "POWER_EQUIPMENT_REVENUE": {
+   "2011": 0.22702532402608822,
+   "2012": 0.15389877528113005,
+   "2013": 0.12897890311819604,
+   "2014": -0.0983097060583431,
+   "2015": -0.003955045975364224,
+   "2016": -0.0035595863492561275,
+   "2017": 0.03624575288820364,
+   "2018": -0.0227800039105317,
+   "2019": 0.08602107267257164,
+   "2020": 0.019677774380098212,
+   "2021": 0.2499378532663148,
+   "2022": 0.1745245708177645,
+   "2023": 0.04725788478275561,
+   "2024": 0.01853963486661292,
+   "2025": 0.030073730297199175,
+   "2026": 0.046969256784680447
+  }
+ }
+}

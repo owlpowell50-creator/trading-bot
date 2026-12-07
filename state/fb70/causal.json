@@ -1,0 +1,620 @@
+{
+ "generated": "2026-12-07T18:45:46Z",
+ "records": [
+  {
+   "id": "C1",
+   "cause": "increased data-center investment by the largest cloud operators",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "more demand for computing infrastructure (chips, servers, networking)",
+     "who": "SIC 3674, 3572, 3576"
+    },
+    {
+     "order": 1,
+     "effect": "more demand for power and electrical equipment (transformers, switchgear, generators, cooling)",
+     "who": "SIC 3612, 3613, 3621, 3629, 3511, 3585"
+    },
+    {
+     "order": 1,
+     "effect": "higher capital spending by the infrastructure providers themselves",
+     "who": "the hyperscalers (A04)"
+    },
+    {
+     "order": 2,
+     "effect": "demand for grid upgrades and new generation",
+     "who": "electric utilities (SIC 49) - their capex (A04)"
+    },
+    {
+     "order": 2,
+     "effect": "orders at industrial suppliers of the equipment makers",
+     "who": "SIC 3559, 3823, 3825, 3827"
+    },
+    {
+     "order": 2,
+     "effect": "financing needs: debt and leases to fund the build-out",
+     "who": "hyperscalers, data-center REITs, utilities (leverage, A06 dilution)"
+    },
+    {
+     "order": 3,
+     "question": "which links capture the economic value (margins rising at suppliers, A07) and which face rising costs (power buyers)?"
+    },
+    {
+     "order": 3,
+     "question": "is the expected demand already in prices (A09 divergence, A17 valuation)?"
+    },
+    {
+     "order": 3,
+     "question": "could the cycle create overcapacity (capex / revenue at peaks, A04 across an industry)?"
+    }
+   ],
+   "affected": [
+    "hyperscalers",
+    "semiconductors",
+    "power equipment",
+    "utilities",
+    "industrial suppliers"
+   ],
+   "expected_direction": "+ revenue at first- and second-order suppliers, with a lag",
+   "lag": "0-2 fiscal years",
+   "alternatives": [
+    "supplier revenue driven by other customers (EVs, grid replacement, reshoring)",
+    "price inflation rather than volume",
+    "a common driver (the economic cycle) moving both"
+   ],
+   "data_needed": [
+    "hyperscaler capex (SEC, first filed)",
+    "supplier revenue by SIC (SEC)",
+    "segment disclosures naming data-center revenue (not parsed)",
+    "order backlogs (not in the extract)"
+   ],
+   "limitations": "annual data: about 10 observations; SIC codes are coarse; customer concentration is not disclosed uniformly",
+   "tests": [
+    "X8",
+    "X6"
+   ],
+   "detectors": [
+    "A04",
+    "A01",
+    "A07",
+    "A09",
+    "A17"
+   ],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X8 POWER_EQUIPMENT_REVENUE lag 0: NOT DETECTED (slope 0.003979, 90% CI [-0.177273, 0.175267], Holm p 1.0, n 15)",
+     "source": "driver HYPERSCALER_CAPEX (derived); target POWER_EQUIPMENT_REVENUE",
+     "available_at": "2025"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X8 POWER_EQUIPMENT_REVENUE lag 1: NOT DETECTED (slope 0.142589, 90% CI [0.05548, 0.320356], Holm p 0.336, n 15)",
+     "source": "driver HYPERSCALER_CAPEX (derived); target POWER_EQUIPMENT_REVENUE",
+     "available_at": "2025"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X6 SUPPLIER_REVENUE lag 0: NOT DETECTED (slope 0.210489, 90% CI [0.13464, 0.33632], Holm p 0.34, n 16)",
+     "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+     "available_at": "2026"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X6 SUPPLIER_REVENUE lag 1: NOT DETECTED (slope -0.090779, 90% CI [-0.284823, 0.057715], Holm p 1.0, n 15)",
+     "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+     "available_at": "2025"
+    },
+    {
+     "class": "VERIFIED FINANCIAL FACT",
+     "claim": "TSM supplies NVDA: NVIDIA 10-K: a substantial portion of its wafers are supplied by TSMC; no alternative source for most products",
+     "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581011000015/fy2011form10k.htm",
+     "available_at": "2011-03-16",
+     "limits": "an old filing; a 2026 secondary source quotes the current 10-K naming TSMC and Samsung as wafer foundries"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "Samsung Electronics supplies NVDA: secondary report quoting NVIDIA's 10-K: TSMC and Samsung produce its wafers; Samsung also supplies memory",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "MU supplies NVDA: secondary report quoting NVIDIA's annual report: SK Hynix, Micron and Samsung supply memory",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source; share of Micron revenue not given"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "SK Hynix supplies NVDA: secondary report quoting NVIDIA's annual report: SK Hynix supplies memory",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "FN supplies NVDA: secondary report: Hon Hai, Wistron and Fabrinet assemble, test and package NVIDIA products",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "ASML supplies TSM: Reuters on ASML's annual report: customers include TSMC, Samsung, SK Hynix, SMIC and Intel",
+     "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
+     "available_at": "2025-02",
+     "limits": "news report; shares not given"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "ASML supplies INTC: Reuters: ASML customers include Intel",
+     "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
+     "available_at": "2025-02",
+     "limits": "news report"
+    }
+   ],
+   "status": "NOT DETECTED",
+   "problems": []
+  },
+  {
+   "id": "C2",
+   "cause": "rising real interest rates",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "a higher discount rate lowers the present value of distant cash flows",
+     "who": "long-duration equities (software, unprofitable growth)"
+    },
+    {
+     "order": 2,
+     "effect": "funding becomes dearer for companies that burn cash",
+     "who": "loss-making growth companies (A06 dilution)"
+    },
+    {
+     "order": 3,
+     "question": "does the effect depend on the reason rates rose (growth vs inflation)?"
+    }
+   ],
+   "affected": [
+    "software (IGV)",
+    "Nasdaq-100 (QQQ)"
+   ],
+   "expected_direction": "- relative return",
+   "lag": "same month",
+   "alternatives": [
+    "earnings revisions moving at the same time",
+    "risk appetite driving both yields and growth stocks"
+   ],
+   "data_needed": [
+    "10-year TIPS yield (FRED DFII10)",
+    "sector ETF returns (Alpaca)"
+   ],
+   "limitations": "ETF proxies for 'duration'; one decade of data with one large rate cycle",
+   "tests": [
+    "X1"
+   ],
+   "detectors": [
+    "A12"
+   ],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X1 IGV-SPY lag 0: NOT DETECTED (slope -0.000175, 90% CI [-0.000411, 6.7e-05], Holm p 1.0, n 131)",
+     "source": "driver DFII10 (FRED); target IGV-SPY",
+     "available_at": "2026-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X1 IGV-SPY lag 1: NOT DETECTED (slope -0.00015, 90% CI [-0.000501, 0.000122], Holm p 1.0, n 130)",
+     "source": "driver DFII10 (FRED); target IGV-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X1 QQQ-SPY lag 0: NOT DETECTED (slope -0.000225, 90% CI [-0.000423, -0.000104], Holm p 0.308, n 131)",
+     "source": "driver DFII10 (FRED); target QQQ-SPY",
+     "available_at": "2026-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X1 QQQ-SPY lag 1: NOT DETECTED (slope -0.000168, 90% CI [-0.000296, 1.7e-05], Holm p 1.0, n 130)",
+     "source": "driver DFII10 (FRED); target QQQ-SPY",
+     "available_at": "2026-11"
+    }
+   ],
+   "status": "NOT DETECTED",
+   "problems": []
+  },
+  {
+   "id": "C3",
+   "cause": "higher corporate financing costs / wider credit spreads",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "capital-intensive and highly levered companies pay more to refinance",
+     "who": "utilities, real estate, levered companies"
+    },
+    {
+     "order": 2,
+     "effect": "investment is postponed; dividends or buybacks cut",
+     "who": "same (A04 down, A06)"
+    },
+    {
+     "order": 3,
+     "question": "do markets price the refinancing wall before it arrives?"
+    }
+   ],
+   "affected": [
+    "XLU",
+    "XLRE",
+    "highest-leverage fifth of FB40's universe"
+   ],
+   "expected_direction": "- relative return",
+   "lag": "0-1 month",
+   "alternatives": [
+    "recession fears driving both spreads and equities",
+    "sector rotation unrelated to funding"
+   ],
+   "data_needed": [
+    "Moody's Baa yield and spread (FRED)",
+    "leverage from SEC (liabilities / assets)"
+   ],
+   "limitations": "total liabilities, not debt maturities; no interest-coverage concept in the extract",
+   "tests": [
+    "X2",
+    "X7"
+   ],
+   "detectors": [
+    "A11",
+    "A05"
+   ],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X2 XLU-SPY lag 0: NOT DETECTED (slope 0.000134, 90% CI [-0.000248, 0.000502], Holm p 1.0, n 130)",
+     "source": "driver BAA (FRED); target XLU-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X2 XLU-SPY lag 1: NOT DETECTED (slope 0.000114, 90% CI [-0.000251, 0.000466], Holm p 1.0, n 130)",
+     "source": "driver BAA (FRED); target XLU-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X2 XLRE-SPY lag 0: NOT DETECTED (slope -0.000405, 90% CI [-0.000616, -0.000175], Holm p 0.12, n 130)",
+     "source": "driver BAA (FRED); target XLRE-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X2 XLRE-SPY lag 1: NOT DETECTED (slope 6.4e-05, 90% CI [-0.000154, 0.000316], Holm p 1.0, n 130)",
+     "source": "driver BAA (FRED); target XLRE-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X7 HIGHLEV-LOWLEV lag 0: NOT DETECTED (slope -0.000184, 90% CI [-0.0004, 0.000492], Holm p 1.0, n 119)",
+     "source": "driver BAA10Y (FRED); target HIGHLEV-LOWLEV",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X7 HIGHLEV-LOWLEV lag 1: NOT DETECTED (slope 7.2e-05, 90% CI [-0.000217, 0.000212], Holm p 1.0, n 118)",
+     "source": "driver BAA10Y (FRED); target HIGHLEV-LOWLEV",
+     "available_at": "2026-10"
+    }
+   ],
+   "status": "NOT DETECTED",
+   "problems": []
+  },
+  {
+   "id": "C4",
+   "cause": "energy price changes",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "input costs move for energy-intensive industries and airlines",
+     "who": "XLI, JETS"
+    },
+    {
+     "order": 1,
+     "effect": "producers' revenue moves the other way",
+     "who": "XLE (control)"
+    },
+    {
+     "order": 2,
+     "effect": "margins compress until prices pass through",
+     "who": "industrials (A07)"
+    }
+   ],
+   "affected": [
+    "industrials",
+    "airlines",
+    "energy producers"
+   ],
+   "expected_direction": "- for users, + for producers",
+   "lag": "0-1 month",
+   "alternatives": [
+    "oil as a proxy for global growth (helps industrials)",
+    "hedging programs delay the effect"
+   ],
+   "data_needed": [
+    "WTI (FRED DCOILWTICO)",
+    "sector ETF returns"
+   ],
+   "limitations": "oil both costs and signals demand: the sign is ambiguous by construction",
+   "tests": [
+    "X3"
+   ],
+   "detectors": [
+    "A07"
+   ],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X3 XLI-SPY lag 0: NOT DETECTED (slope 0.013553, 90% CI [-0.027127, 0.050194], Holm p 1.0, n 131)",
+     "source": "driver DCOILWTICO (FRED); target XLI-SPY",
+     "available_at": "2026-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X3 XLI-SPY lag 1: NOT DETECTED (slope -0.00728, 90% CI [-0.047659, 0.023416], Holm p 1.0, n 130)",
+     "source": "driver DCOILWTICO (FRED); target XLI-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X3 JETS-SPY lag 0: NOT DETECTED (slope 0.028078, 90% CI [-0.109248, 0.170249], Holm p 1.0, n 131)",
+     "source": "driver DCOILWTICO (FRED); target JETS-SPY",
+     "available_at": "2026-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X3 JETS-SPY lag 1: NOT DETECTED (slope -0.017608, 90% CI [-0.1896, 0.076532], Holm p 1.0, n 130)",
+     "source": "driver DCOILWTICO (FRED); target JETS-SPY",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X3 XLE-SPY lag 0: OBSERVED ASSOCIATION, STABLE (slope 0.270381, 90% CI [0.159092, 0.466176], Holm p 0.0, n 131)",
+     "source": "driver DCOILWTICO (FRED); target XLE-SPY",
+     "available_at": "2026-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X3 XLE-SPY lag 1: NOT DETECTED (slope -0.055535, 90% CI [-0.124147, 0.047576], Holm p 1.0, n 130)",
+     "source": "driver DCOILWTICO (FRED); target XLE-SPY",
+     "available_at": "2026-11"
+    }
+   ],
+   "status": "OBSERVED ASSOCIATION",
+   "problems": []
+  },
+  {
+   "id": "C5",
+   "cause": "weak demand at long Treasury auctions",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "long yields rise on the auction day",
+     "who": "TLT"
+    },
+    {
+     "order": 2,
+     "effect": "rate-sensitive equities fall relative to the market",
+     "who": "XLU, XLRE"
+    }
+   ],
+   "affected": [
+    "TLT",
+    "XLU",
+    "XLRE"
+   ],
+   "expected_direction": "lower bid-to-cover -> lower returns",
+   "lag": "same day",
+   "alternatives": [
+    "auction size and calendar effects",
+    "macro data released the same day"
+   ],
+   "data_needed": [
+    "Treasury auction results (TreasuryDirect)",
+    "daily ETF returns"
+   ],
+   "limitations": "bid-to-cover is a crude demand measure (the tail vs when-issued is not available)",
+   "tests": [
+    "X4"
+   ],
+   "detectors": [],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X4 XLU-SPY lag 0: NOT DETECTED (slope -0.005799, 90% CI [-0.023279, 0.011833], Holm p 1.0, n 172)",
+     "source": "driver AUCTION_BTC (derived); target XLU-SPY",
+     "available_at": "2026-11-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X4 XLRE-SPY lag 0: NOT DETECTED (slope 0.001184, 90% CI [-0.016312, 0.017877], Holm p 1.0, n 172)",
+     "source": "driver AUCTION_BTC (derived); target XLRE-SPY",
+     "available_at": "2026-11-12"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X4 TLT lag 0: NOT DETECTED (slope 0.017726, 90% CI [0.005798, 0.030228], Holm p 0.253, n 172)",
+     "source": "driver AUCTION_BTC (derived); target TLT",
+     "available_at": "2026-11-12"
+    }
+   ],
+   "status": "NOT DETECTED",
+   "problems": []
+  },
+  {
+   "id": "C6",
+   "cause": "a stronger US dollar",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "foreign revenue translates into fewer dollars",
+     "who": "large multinationals (SPY vs IWM proxy)"
+    },
+    {
+     "order": 2,
+     "effect": "guidance cuts at multinationals",
+     "who": "(A15 reactions)"
+    }
+   ],
+   "affected": [
+    "S&P 500 vs Russell 2000"
+   ],
+   "expected_direction": "- relative return of large caps",
+   "lag": "0-1 month",
+   "alternatives": [
+    "size and style effects unrelated to currency",
+    "dollar strength as a risk-off signal"
+   ],
+   "data_needed": [
+    "broad dollar index (FRED DTWEXBGS)",
+    "foreign revenue shares (not in the extract)"
+   ],
+   "limitations": "SPY - IWM is a weak proxy for foreign exposure",
+   "tests": [
+    "X5"
+   ],
+   "detectors": [],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X5 SPY-IWM lag 0: NOT DETECTED (slope 0.271795, 90% CI [-0.072486, 0.623159], Holm p 1.0, n 130)",
+     "source": "driver DTWEXBGS (FRED); target SPY-IWM",
+     "available_at": "2026-11"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X5 SPY-IWM lag 1: NOT DETECTED (slope -0.012959, 90% CI [-0.307647, 0.304786], Holm p 1.0, n 130)",
+     "source": "driver DTWEXBGS (FRED); target SPY-IWM",
+     "available_at": "2026-11"
+    }
+   ],
+   "status": "NOT DETECTED",
+   "problems": []
+  },
+  {
+   "id": "C7",
+   "cause": "semiconductor capital spending",
+   "mechanism": [
+    {
+     "order": 1,
+     "effect": "orders for wafer-fab and test equipment",
+     "who": "SIC 3559, 3823, 3825, 3827"
+    },
+    {
+     "order": 2,
+     "effect": "orders for the equipment makers' own industrial suppliers",
+     "who": "(not separable by SIC)"
+    },
+    {
+     "order": 3,
+     "question": "does a capex peak at chipmakers precede a revenue peak at suppliers?"
+    }
+   ],
+   "affected": [
+    "semiconductor equipment and instruments"
+   ],
+   "expected_direction": "+ supplier revenue",
+   "lag": "0-1 fiscal year",
+   "alternatives": [
+    "supplier revenue from non-semiconductor customers",
+    "a common demand cycle"
+   ],
+   "data_needed": [
+    "capex of SIC 3674 filers (SEC)",
+    "revenue of supplier SIC codes (SEC)"
+   ],
+   "limitations": "annual sums over changing sets of filers; foreign chipmakers (TSMC, Samsung) are not SEC 10-K filers",
+   "tests": [
+    "X6"
+   ],
+   "detectors": [
+    "A04",
+    "A01"
+   ],
+   "evidence": [
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X6 SUPPLIER_REVENUE lag 0: NOT DETECTED (slope 0.210489, 90% CI [0.13464, 0.33632], Holm p 0.34, n 16)",
+     "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+     "available_at": "2026"
+    },
+    {
+     "class": "VERIFIED MARKET OBSERVATION",
+     "claim": "X6 SUPPLIER_REVENUE lag 1: NOT DETECTED (slope -0.090779, 90% CI [-0.284823, 0.057715], Holm p 1.0, n 15)",
+     "source": "driver SEMI_CAPEX (derived); target SUPPLIER_REVENUE",
+     "available_at": "2025"
+    },
+    {
+     "class": "VERIFIED FINANCIAL FACT",
+     "claim": "TSM supplies NVDA: NVIDIA 10-K: a substantial portion of its wafers are supplied by TSMC; no alternative source for most products",
+     "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581011000015/fy2011form10k.htm",
+     "available_at": "2011-03-16",
+     "limits": "an old filing; a 2026 secondary source quotes the current 10-K naming TSMC and Samsung as wafer foundries"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "Samsung Electronics supplies NVDA: secondary report quoting NVIDIA's 10-K: TSMC and Samsung produce its wafers; Samsung also supplies memory",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "MU supplies NVDA: secondary report quoting NVIDIA's annual report: SK Hynix, Micron and Samsung supply memory",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source; share of Micron revenue not given"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "SK Hynix supplies NVDA: secondary report quoting NVIDIA's annual report: SK Hynix supplies memory",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "FN supplies NVDA: secondary report: Hon Hai, Wistron and Fabrinet assemble, test and package NVIDIA products",
+     "source": "https://fourweekmba.com/ai-who-supplies-nvidia-7-named-suppliers-from-tsmc-to-fabrinet/",
+     "available_at": "2026-08",
+     "limits": "secondary source"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "ASML supplies TSM: Reuters on ASML's annual report: customers include TSMC, Samsung, SK Hynix, SMIC and Intel",
+     "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
+     "available_at": "2025-02",
+     "limits": "news report; shares not given"
+    },
+    {
+     "class": "PUBLISHED FORECAST",
+     "claim": "ASML supplies INTC: Reuters: ASML customers include Intel",
+     "source": "https://www.aol.com/asml-says-annual-report-export-070547882.html",
+     "available_at": "2025-02",
+     "limits": "news report"
+    }
+   ],
+   "status": "NOT DETECTED",
+   "problems": []
+  }
+ ],
+ "statuses": [
+  "HYPOTHESIS",
+  "OBSERVED ASSOCIATION",
+  "REGIME-DEPENDENT ASSOCIATION",
+  "NOT DETECTED",
+  "CONTRADICTED",
+  "DEMONSTRATED CAUSAL"
+ ]
+}

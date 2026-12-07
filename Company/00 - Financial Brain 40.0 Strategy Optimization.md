@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-05
+updated: 2026-12-07
 tags:
   - financial-brain-40
   - strategy
@@ -31,25 +31,25 @@ Paper money only. This page answers one question for each bot: is its strategy t
 | Candidate | Kind | Sharpe | Annual return (1x) | Worst fall (1x) | Deflated Sharpe | Sharpe at 2x costs | Positive years | Eligible |
 |---|---|---|---|---|---|---|---|---|
 | B2 live ORB pair rule (exact replay, in-sample) | current | +0.93 | +7.9% | -8.9% | 0.83 | 0.93 | 8/10 | no |
-| RSI (walk-forward) | family | +0.44 | +2.7% | -13.2% | 0.261 | -0.187 | 7/10 | no |
-| C5 breakout + trend confirmation | combination | +0.43 | +2.7% | -21.9% | 0.247 | 0.029 | 6/10 | no |
-| ORB_PAIR (walk-forward) | family | +0.37 | +2.4% | -22.1% | 0.185 | -0.043 | 6/10 | no |
-| ORB (walk-forward) | family | +0.34 | +4.8% | -29.1% | 0.161 | -0.072 | 6/10 | no |
-| C2 ORB pair + VWAP trend (equal risk) | combination | +0.17 | +1.4% | -34.4% | 0.063 | -0.63 | 5/10 | no |
-| GAP (walk-forward) | family | +0.16 | +0.9% | -22.6% | 0.058 | -0.226 | 7/10 | no |
-| VWAP_TREND (walk-forward) | family | +0.14 | +0.9% | -21.1% | 0.052 | -0.552 | 6/10 | no |
-| SKILL_CORE (walk-forward) | family | +0.06 | +0.1% | -25.0% | 0.03 | -0.438 | 5/10 | no |
-| C1 ORB pair + volatility regime | combination | +0.02 | -0.1% | -25.6% | 0.023 | -0.209 | 4/10 | no |
-| C6 ORB pair + trained regime filter (Type C) | model | -0.21 | -0.4% | -10.3% | 0.003 | -0.401 | 5/10 | no |
-| VWAP_REVERT (walk-forward) | family | -0.25 | -1.0% | -13.6% | 0.002 | -0.603 | 2/10 | no |
-| C4 VWAP mean reversion + cost filter | combination | -0.31 | -0.7% | -9.8% | 0.001 | -0.673 | 3/10 | no |
-| C3 intraday momentum + volatility regime + ETFs only | combination | -0.46 | -1.4% | -15.4% | 0.0 | -1.269 | 1/10 | no |
-| STOCHASTIC (walk-forward) | family | -0.56 | -10.0% | -74.0% | 0.0 | -2.139 | 3/10 | no |
-| B3 live skill pack core (exact replay) | current | -0.80 | -15.5% | -84.9% | 0.0 | -0.803 | 3/10 | no |
-| C7 all families, equal risk | combination | -1.13 | -8.6% | -60.6% | 0.0 | -3.423 | 0/10 | no |
-| MACD (walk-forward) | family | -1.29 | -11.1% | -71.2% | 0.0 | -2.615 | 1/10 | no |
-| INTRADAY_MOMENTUM (walk-forward) | family | -1.68 | -8.0% | -56.8% | 0.0 | -3.45 | 0/10 | no |
-| RANDOM (walk-forward) | family | -2.43 | -11.1% | -69.6% | 0.0 | -4.283 | 0/10 | no |
+| C5 breakout + trend confirmation | combination | +0.45 | +2.9% | -21.9% | 0.272 | 0.053 | 6/10 | no |
+| RSI (walk-forward) | family | +0.40 | +2.5% | -14.2% | 0.221 | -0.229 | 6/10 | no |
+| ORB_PAIR (walk-forward) | family | +0.37 | +2.5% | -22.1% | 0.19 | -0.037 | 6/10 | no |
+| ORB (walk-forward) | family | +0.33 | +4.7% | -29.2% | 0.158 | -0.08 | 6/10 | no |
+| GAP (walk-forward) | family | +0.20 | +1.3% | -24.9% | 0.078 | -0.167 | 6/10 | no |
+| C2 ORB pair + VWAP trend (equal risk) | combination | +0.17 | +1.4% | -34.2% | 0.062 | -0.63 | 5/10 | no |
+| VWAP_TREND (walk-forward) | family | +0.13 | +0.9% | -21.1% | 0.051 | -0.556 | 6/10 | no |
+| SKILL_CORE (walk-forward) | family | +0.06 | +0.1% | -24.9% | 0.031 | -0.435 | 5/10 | no |
+| C1 ORB pair + volatility regime | combination | +0.06 | +0.1% | -24.9% | 0.03 | -0.176 | 4/10 | no |
+| C6 ORB pair + trained regime filter (Type C) | model | -0.26 | -0.5% | -9.8% | 0.002 | -0.473 | 6/10 | no |
+| VWAP_REVERT (walk-forward) | family | -0.28 | -1.2% | -14.8% | 0.001 | -0.646 | 2/10 | no |
+| C4 VWAP mean reversion + cost filter | combination | -0.39 | -0.9% | -10.9% | 0.0 | -0.766 | 3/10 | no |
+| C3 intraday momentum + volatility regime + ETFs only | combination | -0.47 | -1.4% | -15.4% | 0.0 | -1.267 | 1/10 | no |
+| STOCHASTIC (walk-forward) | family | -0.55 | -9.8% | -73.9% | 0.0 | -2.123 | 3/10 | no |
+| B3 live skill pack core (exact replay) | current | -0.80 | -15.5% | -84.9% | 0.0 | -0.804 | 3/10 | no |
+| C7 all families, equal risk | combination | -1.04 | -8.0% | -57.5% | 0.0 | -3.328 | 1/10 | no |
+| MACD (walk-forward) | family | -1.26 | -10.9% | -70.7% | 0.0 | -2.614 | 1/10 | no |
+| RANDOM (walk-forward) | family | -1.67 | -8.9% | -61.0% | 0.0 | -3.496 | 1/10 | no |
+| INTRADAY_MOMENTUM (walk-forward) | family | -1.68 | -8.0% | -56.7% | 0.0 | -3.437 | 0/10 | no |
 | B0 no trade (cash) | baseline | 0.00 | 0.0% | 0.0% | — | — | — | baseline |
 
 Returns are on 1x notional per position (the live sizing differs); Sharpe ratios compare across rows. The live ORB pair rule's exact replay is in-sample (chosen on this history from 57 variants), so it cannot count as out-of-sample evidence. Still blocked: liquidity-aware sizing (every symbol is a large, liquid ETF or stock; no volume-capacity model in the kernels).
