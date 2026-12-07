@@ -873,7 +873,9 @@ def check_discovery(r: Report):
     if cp.exists():
         from tools.fb70 import protocol as PR
         n = len(json.loads(cp.read_text()).get("registered") or [])
-        r.ok(n <= PR.BUDGET["candidates_per_run"], f"The research budget held: {n} candidates registered (cap {PR.BUDGET['candidates_per_run']})")
+        month = sum(1 for v in ideas.values() if v.get("formation_month") == PR.SCAN_MONTH and v.get("subject_type") != "family")
+        r.ok(n <= PR.BUDGET["candidates_per_run"], f"The research budget held: {n} candidates registered by the last run (cap "
+             f"{PR.BUDGET['candidates_per_run']} per formation month since amendment 2; {month} registered for {PR.SCAN_MONTH} in all)")
     dp = st / "demos.json"
     if dp.exists():
         s = json.loads(dp.read_text()).get("summary") or {}

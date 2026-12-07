@@ -96,7 +96,15 @@ LIMITS = [
     "Cross-market tests have about 120 monthly observations and one large rate cycle; annual tests (X6, X8) about 10.",
     "Associations are not causes: no test here has an identification design.",
     "The scan runs when the workflow runs (on demand and weekly, if the schedule is active); no persistent autonomous operation is claimed.",
-    "SIC codes are coarse industry labels; a company's real exposure needs its segment disclosures (BOT 2).",
+    "SIC codes are coarse industry labels; a company's real exposure needs its segment disclosures (BOT 2). The power-equipment "
+    "screen (C1) finds only 5 companies in its SIC list (Vertiv, GE Vernova and Eaton file under other codes).",
+    "Base rates: A07 (margins), A02 (cash flow) and A06 (dilution) fire for 9-20% of the universe each month - common events, "
+    "weak as anomalies on their own; A01, A03, A04 and A09 are rarer (1-5%).",
+    "Two runs of 2026-11 registered 30 candidates each before amendment 2 made the budget monthly; 11 of the 60 were then "
+    "rejected as data artifacts (amendments 1 and 2). The detector-family counts handed to BOT 3 are from the first run, "
+    "before those amendments; scan.json holds the current counts.",
+    "FB40's monthly bars and the independent check's daily bars both come from Alpaca: the price re-check is independent code, "
+    "not an independent vendor.",
 ]
 
 
