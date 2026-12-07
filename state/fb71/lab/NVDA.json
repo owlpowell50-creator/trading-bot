@@ -1,0 +1,388 @@
+{
+ "company": "NVDA",
+ "fiscal_year_end": "2026-01-25",
+ "question": "Is the latest fiscal year's earnings change a guide to next year's?",
+ "label": "ten deterministic perspectives by one author over the same data: different methods, not independent validation",
+ "perspectives": {
+  "fundamental investor": {
+   "method": "own ten-year record: margins, return on assets, cash conversion (10-K)",
+   "stance": "SUPPORTS",
+   "claim": "net income +64.7% and operating cash flow +60.3% in fiscal 2026: they move together",
+   "evidence": [
+    {
+     "claim": "NVDA net_income for the year ended 2025-01-26",
+     "value": 72880000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetIncomeLoss",
+     "period_end": "2025-01-26",
+     "accession": "0001045810-25-000023",
+     "filed": "2025-02-26",
+     "source": "SEC 10-K as first filed (0001045810-25-000023), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA net_income for the year ended 2026-01-25",
+     "value": 120067000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetIncomeLoss",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA ocf for the year ended 2025-01-26",
+     "value": 64089000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-01-26",
+     "accession": "0001045810-25-000023",
+     "filed": "2025-02-26",
+     "source": "SEC 10-K as first filed (0001045810-25-000023), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA ocf for the year ended 2026-01-25",
+     "value": 102718000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA operating_income for the year ended 2017-01-29",
+     "value": 1934000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2017-01-29",
+     "accession": "0001045810-17-000027",
+     "filed": "2017-03-01",
+     "source": "SEC 10-K as first filed (0001045810-17-000027), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA operating_income for the year ended 2026-01-25",
+     "value": 130387000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "cannot_answer": "why customers pay (pricing, retention are not in XBRL)"
+  },
+  "behavioral economist": {
+   "method": "price against fundamentals (TITAN), BOT 1's consensus interface where it covers the company",
+   "stance": "OPPOSES",
+   "claim": "price -22.4% over 252 days, -41.9% from its high (to 2026-12-04) / fiscal 2026: revenue +65.5%, operating cash flow +60.3% / net income +64.7% in fiscal 2026; P/E 28.33; 252-day return -22.4%",
+   "evidence": [
+    {
+     "claim": "NVDA revenue for the year ended 2025-01-26",
+     "value": 130497000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Revenues",
+     "period_end": "2025-01-26",
+     "accession": "0001045810-25-000023",
+     "filed": "2025-02-26",
+     "source": "SEC 10-K as first filed (0001045810-25-000023), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA revenue for the year ended 2026-01-25",
+     "value": 215938000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Revenues",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA ocf for the year ended 2025-01-26",
+     "value": 64089000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-01-26",
+     "accession": "0001045810-25-000023",
+     "filed": "2025-02-26",
+     "source": "SEC 10-K as first filed (0001045810-25-000023), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "cannot_answer": "credible pre-event estimates: BOT 1's FB57 consensus interface covers only NVDA, COST and V (one point-in-time estimate); for other companies 'expected' cannot be measured"
+  },
+  "macroeconomic strategist": {
+   "method": "sector sensitivities to macro factors (TITAN monthly regressions)",
+   "stance": "SUPPORTS",
+   "claim": "Information Technology: no strong macro sensitivity in TITAN's regressions",
+   "evidence": [],
+   "cannot_answer": "next year's rates and economy (FB71 does not forecast them)"
+  },
+  "forensic accountant": {
+   "method": "accruals (net income - operating cash flow), one-off items, first-filed vs latest figures",
+   "stance": "OPPOSES",
+   "claim": "accruals +8.4% of assets (top-quintile territory; T3: such earnings fade)",
+   "evidence": [
+    {
+     "claim": "NVDA net_income for the year ended 2026-01-25",
+     "value": 120067000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetIncomeLoss",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA ocf for the year ended 2026-01-25",
+     "value": 102718000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA assets for the year ended 2026-01-25",
+     "value": 206803000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Assets",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "cannot_answer": "the note text behind each item (10-K footnotes)"
+  },
+  "industry specialist": {
+   "method": "sub-industry medians the same fiscal year (FB71 panel); FB68 sector notes",
+   "stance": "OPPOSES",
+   "claim": "revenue +65.5% vs sub-industry median +22.4% (14 peers, Semiconductors): an outlier, so company-specific causes dominate",
+   "evidence": [
+    {
+     "claim": "NVDA revenue for the year ended 2026-01-25",
+     "value": 215938000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Revenues",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "cannot_answer": "segment-level comparisons (segments are mostly not in XBRL)"
+  },
+  "contrarian investor": {
+   "method": "base rates from out-of-time company-years (calibration.json)",
+   "stance": "OPPOSES",
+   "claim": "return on assets 58.1%: companies at this level saw it fall the next year in about 61% of cases",
+   "evidence": [
+    {
+     "claim": "NVDA net_income for the year ended 2026-01-25",
+     "value": 120067000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "NetIncomeLoss",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA assets for the year ended 2026-01-25",
+     "value": 206803000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Assets",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "cannot_answer": "whether this company is the exception (that needs a specific reason)"
+  },
+  "technological futurist": {
+   "method": "five-year revenue share inside the sub-industry; R&D intensity (10-K)",
+   "stance": "SUPPORTS",
+   "claim": "share of S&P 500 Semiconductors revenue: 6.4% in fiscal 2021 -> 50.9% in fiscal 2026 (15 companies) / research spending 8.6% of revenue (sub-industry median 17.2%)",
+   "evidence": [
+    {
+     "claim": "NVDA revenue for the year ended 2026-01-25",
+     "value": 215938000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Revenues",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "NVDA rnd for the year ended 2026-01-25",
+     "value": 18497000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "ResearchAndDevelopmentExpense",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "cannot_answer": "the products' cost curves and adoption (not in XBRL)"
+  },
+  "historical researcher": {
+   "method": "the company's own history (first-filed 10-Ks) and the lessons registry",
+   "stance": "UNCERTAIN",
+   "claim": "worst net income change on record: -103.8% in fiscal 2009 (16 years); lessons: before keeping an earnings-versus-cash idea, separate one-off items (operating residual, b; before keeping an earnings-versus-cash idea, separate one-off items (operating residual, b; an idea with the same mechanism needs a new reason (different universe, signal or control)",
+   "evidence": [],
+   "cannot_answer": "how this cycle differs from the recorded ones"
+  },
+  "systems thinker": {
+   "method": "graph links touching the sector or sub-industry, with their evidence levels",
+   "stance": "UNCERTAIN",
+   "claim": "cloud spenders' capital spending -> semiconductors (MEASURED); capex slowdown -> semiconductors (ANECDOTE)",
+   "evidence": [],
+   "cannot_answer": "feedback loops the graph does not hold"
+  }
+ },
+ "skeptical_scientist": {
+  "method": "audit of evidence, sample and base rates in every other perspective's claim",
+  "audit": {
+   "fundamental investor": {
+    "filing_figures": 6,
+    "issues": [
+     "no base rate: how often does agreement between earnings and cash continue?"
+    ]
+   },
+   "behavioral economist": {
+    "filing_figures": 3,
+    "issues": [
+     "none found"
+    ]
+   },
+   "macroeconomic strategist": {
+    "filing_figures": 0,
+    "issues": [
+     "a stance with no figure that names its filing"
+    ]
+   },
+   "forensic accountant": {
+    "filing_figures": 3,
+    "issues": [
+     "none found"
+    ]
+   },
+   "industry specialist": {
+    "filing_figures": 1,
+    "issues": [
+     "a stance resting on one figure"
+    ]
+   },
+   "contrarian investor": {
+    "filing_figures": 2,
+    "issues": [
+     "none found"
+    ]
+   },
+   "technological futurist": {
+    "filing_figures": 2,
+    "issues": [
+     "none found"
+    ]
+   },
+   "historical researcher": {
+    "filing_figures": 0,
+    "issues": [
+     "none found"
+    ]
+   },
+   "systems thinker": {
+    "filing_figures": 0,
+    "issues": [
+     "none found"
+    ]
+   }
+  }
+ },
+ "stances": {
+  "fundamental investor": "SUPPORTS",
+  "behavioral economist": "OPPOSES",
+  "macroeconomic strategist": "SUPPORTS",
+  "forensic accountant": "OPPOSES",
+  "industry specialist": "OPPOSES",
+  "contrarian investor": "OPPOSES",
+  "technological futurist": "SUPPORTS",
+  "historical researcher": "UNCERTAIN",
+  "systems thinker": "UNCERTAIN"
+ },
+ "disagreements": [
+  "fundamental investor (net income +64.7% and operating cash flow +60.3% in fiscal 2026: they move together) vs behavioral economist (price -22.4% over 252 days, -41.9% from its high (to 2026-12-04) / fiscal 2026: revenue +6)",
+  "fundamental investor (net income +64.7% and operating cash flow +60.3% in fiscal 2026: they move together) vs forensic accountant (accruals +8.4% of assets (top-quintile territory; T3: such earnings fade))",
+  "fundamental investor (net income +64.7% and operating cash flow +60.3% in fiscal 2026: they move together) vs industry specialist (revenue +65.5% vs sub-industry median +22.4% (14 peers, Semiconductors): an outlier, so co)",
+  "fundamental investor (net income +64.7% and operating cash flow +60.3% in fiscal 2026: they move together) vs contrarian investor (return on assets 58.1%: companies at this level saw it fall the next year in about 61% of )",
+  "macroeconomic strategist (Information Technology: no strong macro sensitivity in TITAN's regressions) vs behavioral economist (price -22.4% over 252 days, -41.9% from its high (to 2026-12-04) / fiscal 2026: revenue +6)",
+  "macroeconomic strategist (Information Technology: no strong macro sensitivity in TITAN's regressions) vs forensic accountant (accruals +8.4% of assets (top-quintile territory; T3: such earnings fade))"
+ ],
+ "unresolved": [
+  "credible pre-event estimates: BOT 1's FB57 consensus interface covers only NVDA, COST and V (one point-in-time estimate); for other companies 'expected' cannot be measured",
+  "feedback loops the graph does not hold",
+  "how this cycle differs from the recorded ones",
+  "next year's rates and economy (FB71 does not forecast them)",
+  "segment-level comparisons (segments are mostly not in XBRL)",
+  "the note text behind each item (10-K footnotes)",
+  "the products' cost curves and adoption (not in XBRL)",
+  "whether this company is the exception (that needs a specific reason)",
+  "why customers pay (pricing, retention are not in XBRL)"
+ ],
+ "reading": "3 perspectives support, 4 oppose, 2 uncertain; the disagreement is kept: the forensic and base-rate views say this year's change is not a guide"
+}

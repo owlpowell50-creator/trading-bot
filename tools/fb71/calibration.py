@@ -99,7 +99,7 @@ def out_of_time() -> dict:
         pb = [(base, outcome(r)) for r in test]
         bm, bb = brier(pm), brier(pb)
         out[name] = {"train_years": "2011-2016", "test_years": "2018-2023", "n_train": len(train), "n_test": len(test),
-                     "quintile_probabilities": {k: round(v, 3) for k, v in freq.items()}, "training_base_rate": round(base, 3),
+                     "quintile_probabilities": {k: round(v, 3) for k, v in freq.items()}, "quintile_cuts": [round(x, 5) for x in cuts], "training_base_rate": round(base, 3),
                      "test_outcome_rate": round(sum(o for _, o in pm) / len(pm), 3), "brier_model": round(bm, 4), "brier_base_rate": round(bb, 4),
                      "skill_vs_base_rate": round(1 - bm / bb, 4), "reliability": reliability(pm, ((0, 0.45), (0.45, 0.5), (0.5, 0.55), (0.55, 0.6), (0.6, 1.01)))}
     return out

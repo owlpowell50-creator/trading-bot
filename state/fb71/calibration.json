@@ -144,6 +144,12 @@
     "3": 0.39,
     "4": 0.489
    },
+   "quintile_cuts": [
+    -0.0755,
+    -0.05206,
+    -0.03717,
+    -0.02018
+   ],
    "training_base_rate": 0.379,
    "test_outcome_rate": 0.389,
    "brier_model": 0.2292,
@@ -176,6 +182,12 @@
     "3": 0.58,
     "4": 0.61
    },
+   "quintile_cuts": [
+    0.02613,
+    0.0532,
+    0.07943,
+    0.1166
+   ],
    "training_base_rate": 0.48,
    "test_outcome_rate": 0.475,
    "brier_model": 0.2314,
