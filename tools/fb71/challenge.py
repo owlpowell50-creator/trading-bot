@@ -48,6 +48,14 @@ CHALLENGES = {
            "measure": "T7 repeated with each restructuring company-year matched to a control in the same sector and year, the same margin-shortfall quintile and the same asset-size tercile",
            "survives_if": "median treated-minus-control difference at most +0.5 percentage points (the falsification holds)", "fails_if": "above +0.5 points (the restructuring effect reappears)",
            "p_survive": 0.70},
+    "X9": {"target": "H71-0005", "conclusion": "high accruals precede weaker next-year earnings changes (T3)",
+           "name": "One-off items: does the accrual effect survive without company-years carrying a large one-off item?",
+           "why": "added after FB71's forensic check of BOT 1's two KEEP ideas: SOLV's fiscal-2025 operating income holds a $1.55bn item outside gross profit, SG&A and R&D, "
+                  "and EW's fiscal-2024 net income holds $2.78bn below continuing pre-tax income; such gains raise accruals and fall away the next year mechanically",
+           "measure": "T3's sample without company-years whose formation year has an operating residual (operating income minus gross profit plus SG&A and R&D) or a below-the-line item "
+                      "(net income minus pre-tax income plus tax) of at least 2% of assets; the top-minus-bottom accrual quintile difference",
+           "survives_if": "the difference stays negative and at least half the size of T3's (-0.0293 on the full sample)", "fails_if": "zero or positive; NOT SUPPORTED if negative but under half the size",
+           "p_survive": 0.75},
 }
 
 
