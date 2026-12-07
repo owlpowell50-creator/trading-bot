@@ -274,7 +274,19 @@ def prog_analogy(it, reg, ctx):
                       [f"after {a['then']}: " + ", ".join(f"{k} {v:+.0%}" for k, v in a["what_happened_after_then"].items() if v is not None)]
     out["explanations"] = a["mechanisms_that_may_transfer"]
     out["contradictory"] = a["assumptions_that_do_not_transfer"]
-    out["conclusion"] = f"Analogy, not a forecast: {a['caveat']}. Idea generated: {a['testable_idea']}."
+    mech = next(m for m in I.MECHS if m["key"] == "capex_cycle_reversal")
+    test = MT.run(mech["test"], reg)
+    hid, db, rt, prior = _hyp_cycle(mech, test, reg, ctx)
+    out["hypotheses"] = [hid] if hid else []
+    out["test"] = {k: test[k] for k in ("test", "name", "verdict", "result", "spec_hash")}
+    r = test["result"]
+    out["findings"].append(f"registered test T9: {test['verdict']}: supplier revenue fell after {r['supplier_fell_after']} of {r['slowdown_years']} sharp capex slowdowns; "
+                           f"base rate for any two-year window {r['base_rate_any_two_year_window']:.0%}")
+    out["evidence"] = a["evidence"] + test["evidence"][:4]
+    out["debate"], out["redteam"] = db, rt
+    out["conclusion"] = (f"Analogy, not a forecast: {a['caveat']}. The idea it generated ({hid}) was tested on every slowdown year (T9 {test['verdict']}, "
+                         f"{r['supplier_fell_after']} of {r['slowdown_years']} vs a {r['base_rate_any_two_year_window']:.0%} base rate): "
+                         + (db["decision"] if db else "already in the registry"))
     out["confidence"] = "LOW"
     out["analogy"] = {k: a[k] for k in ("name", "comparison", "similar", "different", "what_happened_after_then", "mechanisms_that_may_transfer",
                                         "assumptions_that_do_not_transfer", "supported_by_comparable_evidence", "testable_idea", "caveat")}

@@ -417,7 +417,32 @@ def t8():
     return res, verdict, []
 
 
-RUN = {"T1": t1, "T2": t2, "T3": t3, "T4": t4, "T5": t5, "T6": t6, "T7": t7, "T8": t8}
+def t9():
+    base, _, ev = t4()
+    gc = {int(y): v for y, v in base["capex_growth"].items()}
+    gr = {int(y): v for y, v in base["supplier_revenue_growth"].items()}
+    slow = [y for y in sorted(gc) if y - 1 in gc and gc[y] <= gc[y - 1] - 0.15]
+    rows = [{"year": y, "capex_growth": gc[y], "capex_growth_year_before": gc[y - 1], "supplier_growth_same_year": gr.get(y),
+             "supplier_growth_next_year": gr.get(y + 1), "supplier_fell": any(v is not None and v < 0 for v in (gr.get(y), gr.get(y + 1)))} for y in slow]
+    known = [r for r in rows if r["supplier_growth_same_year"] is not None]
+    fell = sum(r["supplier_fell"] for r in known)
+    wins = [y for y in sorted(gr) if y + 1 in gr]
+    base_rate = sum(1 for y in wins if gr[y] < 0 or gr[y + 1] < 0) / len(wins) if wins else None
+    res = {"n": len(known), "slowdown_years": len(known), "supplier_fell_after": fell, "base_rate_any_two_year_window": round(base_rate, 3) if base_rate is not None else None,
+           "note": "reported beside the registered rule: how often supplier revenue fell in ANY year-or-next window, so the hit rate can be judged against it", "share": round(fell / len(known), 3) if known else None, "episodes": rows,
+           "supplier_down_years_total": sorted(y for y, v in gr.items() if v < 0)}
+    if len(known) < 3:
+        verdict = "INSUFFICIENT DATA"
+    elif fell / len(known) >= 2 / 3:
+        verdict = "SUPPORTED"
+    elif fell / len(known) <= 1 / 3:
+        verdict = "FALSIFIED"
+    else:
+        verdict = "NOT SUPPORTED"
+    return res, verdict, ev
+
+
+RUN = {"T1": t1, "T2": t2, "T3": t3, "T4": t4, "T5": t5, "T6": t6, "T7": t7, "T8": t8, "T9": t9}
 
 
 def run(tid: str, registry=None) -> dict:

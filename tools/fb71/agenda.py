@@ -79,7 +79,7 @@ def intake(limit_per_kind: int = 6) -> list:
         items.append({"kind": "earnings_quality", "key": f"eq:{c['ticker']}:{e}", "company": c["ticker"], "cik": c["cik"], "end": e,
                       "question": f"{c['ticker']}'s net income rose while operating cash flow fell sharply in the year ended {e}: temporary working capital, one-off gains, or weaker earnings quality?",
                       "source": "state/fb71/panel.json.gz", "needs": ["read state/fb71/panel.json.gz"]})
-    for m in I.MECHS:
+    for m in [m for m in I.MECHS if not m.get("origin")]:  # mechanisms born in an investigation are reached through it
         items.append({"kind": "expectations" if m["test"] == "T6" else "mechanism", "key": f"mech:{m['key']}", "mechanism": m["key"], "test": m["test"],
                       "question": f"Is there evidence for the mechanism '{m['title']}', and could it become a testable strategy?",
                       "source": "tools/fb71/ideas.py MECHS + registered test " + m["test"], "needs": ["read state/fb71/panel.json.gz"] + (["read state/titan/stock_stats.json"] if m["test"] == "T6" else [])})
