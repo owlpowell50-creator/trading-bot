@@ -1,0 +1,122 @@
+{
+ "generated": "2026-12-07T18:33:09Z",
+ "contract": {
+  "id": "FD-70",
+  "version": "fb70-1",
+  "producer": "BOT 1 (claude-1), tools/fb70",
+  "consumers": {
+   "BOT 2 (claude-2)": "ideas with status TO BOT 2: reasoning, alternatives, debate; answer with a verdict per idea (keep / reject / needs data) through coordination",
+   "BOT 3 (claude-3)": "ideas with status READY FOR BOT 3 (detector families): formal test design and backtest under its own registration; BOT 1 supplies point-in-time occurrences"
+  },
+  "registry": "state/fb70/registry.jsonl (hash-chained; an idea's later version or status is a new entry)",
+  "files": {
+   "state/fb70/candidates.json": "this run's registered candidates with every field and evidence item",
+   "state/fb70/families.json": "detector families with point-in-time occurrence counts",
+   "state/fb70/causal.json": "causal relationship records (C1-C7) with test evidence and status",
+   "state/fb70/crossmarket.json": "cross-market test results (X1-X8), regimes, Holm-adjusted",
+   "state/fb70/scan.json": "the scan: anomalies, counts per month, truncation test, coverage gaps",
+   "state/fb70/demos.json": "five demonstrations with independent re-checks"
+  },
+  "required_fields": [
+   "idea_id",
+   "discovery_timestamp",
+   "company_or_market",
+   "observation",
+   "available_source_evidence",
+   "hypothesized_explanation",
+   "economic_mechanism",
+   "why_the_market_might_misprice_it",
+   "reasons_the_hypothesis_could_be_wrong",
+   "historical_data_required",
+   "expected_time_horizon",
+   "potential_strategy_family",
+   "source_freshness",
+   "point_in_time_eligibility",
+   "priority",
+   "owner",
+   "status"
+  ],
+  "family_required_fields": [
+   "idea_id",
+   "detector",
+   "definition",
+   "proposed_test",
+   "constraints",
+   "status",
+   "owner"
+  ],
+  "statuses": [
+   "PROPOSED",
+   "GATHER EVIDENCE",
+   "TO BOT 2",
+   "READY FOR BOT 3",
+   "REJECTED",
+   "SUPERSEDED"
+  ],
+  "evidence_classes": [
+   "VERIFIED FINANCIAL FACT",
+   "VERIFIED MARKET OBSERVATION",
+   "PUBLISHED FORECAST",
+   "MODEL ESTIMATE",
+   "CAUSAL HYPOTHESIS",
+   "SPECULATIVE INTERPRETATION",
+   "MISSING EVIDENCE"
+  ],
+  "rules": [
+   "no idea carries a buy or sell recommendation",
+   "every VERIFIED item has a source and an availability time before the idea's cutoff",
+   "a REJECTED idea returns only with a newer annual report",
+   "BOT 3 must not test on FB64 cohort C dates; FB70 never reads cohort C or cohort B outcomes",
+   "values come from FB69.1 v2.1 (shell-free, first filed); FD-691 applies"
+  ],
+  "depends_on": "FD-691 (state/fb691/handoff.json)"
+ },
+ "to_bot2": [
+  "D70-0001",
+  "D70-0002",
+  "D70-0003",
+  "D70-0004",
+  "D70-0005",
+  "D70-0006",
+  "D70-0007",
+  "D70-0008",
+  "D70-0009",
+  "D70-0010",
+  "D70-0011",
+  "D70-0012",
+  "D70-0013",
+  "D70-0014",
+  "D70-0015",
+  "D70-0016",
+  "D70-0017",
+  "D70-0018",
+  "D70-0021",
+  "D70-0022",
+  "D70-0023",
+  "D70-0024",
+  "D70-0025",
+  "D70-0026",
+  "D70-0027",
+  "D70-0028",
+  "D70-0029",
+  "D70-0030"
+ ],
+ "ready_for_bot3": [
+  "F70-0001",
+  "F70-0002",
+  "F70-0003",
+  "F70-0004",
+  "F70-0005",
+  "F70-0006",
+  "F70-0007",
+  "F70-0008",
+  "F70-0010"
+ ],
+ "gather_evidence": [
+  "D70-0019",
+  "D70-0020",
+  "F70-0009"
+ ],
+ "contract_violations": {},
+ "ideas": 40
+}

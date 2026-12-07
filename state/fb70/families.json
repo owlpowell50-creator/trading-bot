@@ -1,0 +1,255 @@
+{
+ "generated": "2026-12-07T18:33:02Z",
+ "families": [
+  {
+   "detector": "A01",
+   "name": "revenue acceleration with weak stock performance",
+   "definition": "revenue growth >= 15% and at least 10 points faster than the year before, while the 12-month total return is in the weakest fifth of the universe",
+   "occurrences_by_month": {
+    "2018-06": 31,
+    "2020-12": 15,
+    "2021-06": 27,
+    "2021-12": 30,
+    "2022-06": 93,
+    "2022-12": 93,
+    "2023-06": 25,
+    "2024-06": 14
+   },
+   "occurrences": 328,
+   "proposed_test": "relative return over 3, 6 and 12 months after formation vs the company's industry, by formation month",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A02",
+   "name": "free cash flow improving faster than earnings",
+   "definition": "free cash flow (operating cash flow - capex) rose by at least 5% of assets more than net income did, and free cash flow is positive",
+   "occurrences_by_month": {
+    "2018-06": 82,
+    "2020-12": 99,
+    "2021-06": 193,
+    "2021-12": 165,
+    "2022-06": 60,
+    "2022-12": 57,
+    "2023-06": 84,
+    "2024-06": 159
+   },
+   "occurrences": 899,
+   "proposed_test": "relative return and next-year free cash flow persistence",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A03",
+   "name": "deteriorating earnings quality",
+   "definition": "accruals ((net income - operating cash flow) / assets) rose by at least 5 points to at least +5% of assets, with net income up and operating cash flow down",
+   "occurrences_by_month": {
+    "2018-06": 10,
+    "2020-12": 7,
+    "2021-06": 9,
+    "2021-12": 13,
+    "2022-06": 31,
+    "2022-12": 31,
+    "2023-06": 20,
+    "2024-06": 14
+   },
+   "occurrences": 135,
+   "proposed_test": "relative return and next-year accrual reversal (the Sloan accrual anomaly on point-in-time data)",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A04",
+   "name": "unusual increase in capital expenditure",
+   "definition": "capex / revenue at least twice its average of the two years before and at least 5% of revenue",
+   "occurrences_by_month": {
+    "2018-06": 19,
+    "2020-12": 30,
+    "2021-06": 26,
+    "2021-12": 26,
+    "2022-06": 20,
+    "2022-12": 20,
+    "2023-06": 21,
+    "2024-06": 20
+   },
+   "occurrences": 182,
+   "proposed_test": "relative return of the spender and next-year revenue of its documented suppliers",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A05",
+   "name": "balance-sheet deleveraging without valuation improvement",
+   "definition": "total liabilities / assets down at least 10 points while the 12-month total return is below the universe median (the extract has total liabilities, not debt)",
+   "occurrences_by_month": {
+    "2018-06": 30,
+    "2020-12": 16,
+    "2021-06": 30,
+    "2021-12": 49,
+    "2022-06": 47,
+    "2022-12": 51,
+    "2023-06": 18,
+    "2024-06": 22
+   },
+   "occurrences": 263,
+   "proposed_test": "relative return and next-year change in credit spread where available",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A06",
+   "name": "significant dilution",
+   "definition": "diluted weighted-average shares up at least 10% in a year, after the split factor between the two dates (FB40's bars)",
+   "occurrences_by_month": {
+    "2018-06": 90,
+    "2020-12": 78,
+    "2021-06": 78,
+    "2021-12": 75,
+    "2022-06": 127,
+    "2022-12": 118,
+    "2023-06": 86,
+    "2024-06": 77
+   },
+   "occurrences": 729,
+   "proposed_test": "relative return after dilution (the net issuance anomaly)",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A07",
+   "name": "unexpected change in margins",
+   "definition": "gross margin moved at least 5 points, or net margin at least 10 points, in a year",
+   "occurrences_by_month": {
+    "2018-06": 216,
+    "2020-12": 202,
+    "2021-06": 282,
+    "2021-12": 270,
+    "2022-06": 305,
+    "2022-12": 294,
+    "2023-06": 218,
+    "2024-06": 222
+   },
+   "occurrences": 2009,
+   "proposed_test": "persistence of the margin change in the next annual report",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A09",
+   "name": "divergence between a company and its industry",
+   "definition": "revenue growth at least 15 points above the industry median (2-digit SIC, >= 8 peers in the universe) while the 12-month return is at least 30 points below the industry median, or the reverse (growth 15 points below, return 30 points above)",
+   "occurrences_by_month": {
+    "2018-06": 28,
+    "2020-12": 42,
+    "2021-06": 81,
+    "2021-12": 72,
+    "2022-06": 61,
+    "2022-12": 73,
+    "2023-06": 38,
+    "2024-06": 41
+   },
+   "occurrences": 436,
+   "proposed_test": "convergence of the return gap to the industry over 6-12 months",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  },
+  {
+   "detector": "A17",
+   "name": "industry-wide valuation compression",
+   "definition": "the industry's median earnings yield rose at least 2 points over 12 months while its median revenue growth did not fall (>= 8 profitable peers both times)",
+   "occurrences_by_month": {
+    "2018-06": 0,
+    "2020-12": 1,
+    "2021-06": 0,
+    "2021-12": 0,
+    "2022-06": 10,
+    "2022-12": 8,
+    "2023-06": 0,
+    "2024-06": 0
+   },
+   "occurrences": 19,
+   "proposed_test": "industry relative return after compression with stable growth",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "GATHER EVIDENCE",
+   "why": "only 19 occurrences in the scanned months"
+  },
+  {
+   "detector": "A18",
+   "name": "business model transition",
+   "definition": "gross margin moved at least 10 points over two years while revenue grew, or the company's revenue moved to a concept outside FB40's map (FB69.1 verified equivalent)",
+   "occurrences_by_month": {
+    "2018-06": 30,
+    "2020-12": 32,
+    "2021-06": 25,
+    "2021-12": 21,
+    "2022-06": 41,
+    "2022-12": 40,
+    "2023-06": 42,
+    "2024-06": 26
+   },
+   "occurrences": 257,
+   "proposed_test": "persistence of the new margin level",
+   "data_in_hand": "FB69.1 v2.1 values (shell-free, first filed), FB40 monthly bars and universe; the scan reproduces each month from the data as known then (truncation test)",
+   "constraints": [
+    "formation months 2017-2026 outside FB64's reserved cohort C dates (BOT 3 holds them)",
+    "register the test before computing returns",
+    "industry-relative returns; 20 bp costs as FB40"
+   ],
+   "status": "READY FOR BOT 3",
+   "why": "enough point-in-time occurrences to test"
+  }
+ ]
+}
