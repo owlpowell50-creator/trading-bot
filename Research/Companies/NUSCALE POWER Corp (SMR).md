@@ -26,6 +26,7 @@ sources:
 - SEC name: NUSCALE POWER Corp; CIK 1822966; SIC 3443 (Fabricated Plate Work (Boiler Shops)); fiscal year ends 12-31
 - ticker used here: SMR; tickers on file now: SMR
 - names on file over time: SPRING VALLEY ACQUISITION CORP. (2020-09-02 to 2022-04-29). A name, like a ticker, identifies the company only on a date: [[A ticker is an identity only on a date]]
+- former SPAC or shell (combined): closing 2022-04-29, public 2022-05-05 (BOT 1 contract FD-691, `state/fb691/registry.json`). 4 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **INDUSTRIAL** (SIC 3443 -> INDUSTRIAL)
 - methods: [[Order backlog and working capital show an industrial cycle before revenue does]]
 

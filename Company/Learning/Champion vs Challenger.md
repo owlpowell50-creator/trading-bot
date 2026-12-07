@@ -119,7 +119,7 @@ Rule: z-test of the mean R of shadow entries against -0.054; above +1.96 = the f
 
 ## Prospective test of core@v1 (criteria registered 2026-12-04, before the data)
 
-The shadow NAV starts at the first daily run after the push. Expectation: family walk-forward 1999-2026: Sharpe 0.61, 7.9% a year, worst fall -16.9% (state/fb40_longterm.json). Review points: 12, 24, 36 months.
+Shadow NAV +0.00% since 2026-12-07 (0 days, worst fall 0.0%; simulated from closing prices) Expectation: family walk-forward 1999-2026: Sharpe 0.61, 7.9% a year, worst fall -16.9% (state/fb40_longterm.json). Review points: 12, 24, 36 months.
 
 Rule: at each review point compare the shadow NAV's Sharpe and worst fall with the expectation and with the S&P 500 fund over the same months; a worst fall beyond 25% or a Sharpe below 0 over 36 months = inconsistent with the research (report to the owner).
 

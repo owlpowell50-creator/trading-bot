@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-12-06T13:12:25Z",
+ "fetched_at": "2026-12-07T23:14:31Z",
  "source": "TreasuryDirect securities web service (https://www.treasurydirect.gov/TA_WS/securities), public domain",
  "approval": "GRANT-0001",
  "days_back": 45,
  "announced": 15,
- "history_rows": 52,
+ "history_rows": 53,
  "truncated_at_250": [],
  "errors": [],
  "auctions": [
@@ -6136,8 +6136,18 @@
    "offeringAmount": "82000000000",
    "reopening": "Yes",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-03T11:03:27",
-   "pdfFilenameAnnouncement": "A_20261203_3.pdf"
+   "highDiscountRate": "4.390",
+   "highPrice": "97.780611",
+   "bidToCoverRatio": "2.83",
+   "competitiveAccepted": "80047106900",
+   "indirectBidderAccepted": "50577109900",
+   "directBidderAccepted": "7539642000",
+   "primaryDealerAccepted": "21930355000",
+   "totalAccepted": "88287524200",
+   "totalTendered": "238317398300",
+   "updatedTimestamp": "2026-12-07T11:34:24",
+   "pdfFilenameAnnouncement": "A_20261203_3.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261207_2.pdf"
   },
   {
    "cusip": "912797WK9",
@@ -6153,8 +6163,18 @@
    "offeringAmount": "95000000000",
    "reopening": "Yes",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-03T11:02:51",
-   "pdfFilenameAnnouncement": "A_20261203_2.pdf"
+   "highDiscountRate": "4.255",
+   "highPrice": "98.924431",
+   "bidToCoverRatio": "2.61",
+   "competitiveAccepted": "92140744000",
+   "indirectBidderAccepted": "57020014000",
+   "directBidderAccepted": "6698010000",
+   "primaryDealerAccepted": "28422720000",
+   "totalAccepted": "102283912900",
+   "totalTendered": "254905575900",
+   "updatedTimestamp": "2026-12-07T11:33:45",
+   "pdfFilenameAnnouncement": "A_20261203_2.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261207_1.pdf"
   },
   {
    "cusip": "91282CSB8",
@@ -6171,8 +6191,20 @@
    "reopening": "No",
    "floatingRate": "No",
    "tips": "No",
-   "updatedTimestamp": "2026-12-03T11:04:04",
-   "pdfFilenameAnnouncement": "A_20261203_4.pdf"
+   "highYield": "4.819",
+   "highPrice": "99.809393",
+   "interestRate": "4.750",
+   "bidToCoverRatio": "2.74",
+   "competitiveAccepted": "57389013400",
+   "indirectBidderAccepted": "40292039000",
+   "directBidderAccepted": "12563714400",
+   "primaryDealerAccepted": "4533260000",
+   "totalAccepted": "58000051400",
+   "totalTendered": "158985699000",
+   "allocationPercentage": "79.26",
+   "updatedTimestamp": "2026-12-07T13:04:36",
+   "pdfFilenameAnnouncement": "A_20261203_4.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261207_3.pdf"
   },
   {
    "cusip": "912797TM9",
@@ -6391,27 +6423,9 @@
  "reaction_bars_sha256": {},
  "summary": {
   "auctions": 213,
-  "with_results": 207,
-  "upcoming_confirmed": 6,
+  "with_results": 210,
+  "upcoming_confirmed": 3,
   "next": [
-   {
-    "id": "UST-2026-12-07-912797VF1",
-    "at": "2026-12-07T16:30:00+00:00",
-    "term": "26-Week",
-    "kind": "Bill"
-   },
-   {
-    "id": "UST-2026-12-07-912797WK9",
-    "at": "2026-12-07T16:30:00+00:00",
-    "term": "13-Week",
-    "kind": "Bill"
-   },
-   {
-    "id": "UST-2026-12-07-91282CSB8",
-    "at": "2026-12-07T18:00:00+00:00",
-    "term": "3-Year",
-    "kind": "Note"
-   },
    {
     "id": "UST-2026-12-08-912797TM9",
     "at": "2026-12-08T16:30:00+00:00",

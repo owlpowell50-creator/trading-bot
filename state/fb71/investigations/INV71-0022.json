@@ -1,0 +1,200 @@
+{
+ "id": "INV71-0022",
+ "kind": "correction",
+ "agenda_id": "Q71-0028",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:26:11+00:00",
+ "ended": "2026-12-07T18:26:11+00:00",
+ "question": "Correct registered tests T4, T9: the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)",
+ "original_hypothesis": [
+  "H71-0003",
+  "H71-0006"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Correct registered tests T4, T9: the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 22: {\"analytical_value\": 3, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Southern Co (SO)', 'Five Below, Inc (FIVE)', 'Alphabet Inc. (GOOGL)', 'A backtest must use the numbers as first filed', 'PLAYBOOK']; memory: 0 prior hypotheses, 0 prior investigations, 2 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0003, H71-0006"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0022.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "held-out benchmark failure diagnosis: item C3 crashed on GOOGL (state/fb71/bench_runs.jsonl)",
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+   "value": 115948000000,
+   "unit": "USD",
+   "cik": 789019,
+   "ticker": "MSFT",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2026-06-30",
+   "accession": "0001193125-26-323660",
+   "filed": "2026-07-29",
+   "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+   "value": 131819000000,
+   "unit": "USD",
+   "cik": 1018724,
+   "ticker": "AMZN",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "period_end": "2025-12-31",
+   "accession": "0001018724-26-000004",
+   "filed": "2026-02-06",
+   "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "GOOGL capital expenditure, fiscal year ended 2025-12-31",
+   "value": 91447000000,
+   "unit": "USD",
+   "cik": 1652044,
+   "ticker": "GOOG",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2025-12-31",
+   "accession": "0001652044-26-000018",
+   "filed": "2026-02-05",
+   "source": "SEC 10-K as first filed (0001652044-26-000018), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+   "value": 115948000000,
+   "unit": "USD",
+   "cik": 789019,
+   "ticker": "MSFT",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2026-06-30",
+   "accession": "0001193125-26-323660",
+   "filed": "2026-07-29",
+   "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+   "value": 131819000000,
+   "unit": "USD",
+   "cik": 1018724,
+   "ticker": "AMZN",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "period_end": "2025-12-31",
+   "accession": "0001018724-26-000004",
+   "filed": "2026-02-06",
+   "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "GOOGL capital expenditure, fiscal year ended 2025-12-31",
+   "value": 91447000000,
+   "unit": "USD",
+   "cik": 1652044,
+   "ticker": "GOOG",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "period_end": "2025-12-31",
+   "accession": "0001652044-26-000018",
+   "filed": "2026-02-05",
+   "source": "SEC 10-K as first filed (0001652044-26-000018), via state/fb71/panel.json.gz",
+   "verifiable": true
+  }
+ ],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75",
+ "test_outcomes": null,
+ "mistakes": [
+  "the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)"
+ ],
+ "lessons": [
+  "a registered sample that silently loses a member is a broken test: a missing company now stops the test instead of being skipped"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Southern Co (SO)",
+  "Five Below, Inc (FIVE)",
+  "Alphabet Inc. (GOOGL)",
+  "A backtest must use the numbers as first filed",
+  "PLAYBOOK"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [
+   {
+    "title": "A strategy's own backtest is the first evidence against it",
+    "path": "Research/Methods/A strategy's own backtest is the first evidence against it.md",
+    "similarity": 0.05
+   },
+   {
+    "title": "Macro and crash filters have not beaten the plain momentum rule",
+    "path": "Wiki/Macro and crash filters have not beaten the plain momentum rule.md",
+    "similarity": 0.04
+   }
+  ],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": [
+  "INV71-0014",
+  "INV71-0018"
+ ]
+}

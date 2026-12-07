@@ -1,0 +1,71 @@
+name: FB69.2 identity continuity
+# Financial Brain 69.2 (BOT 1): why filers sit out of the repaired FB40, verified predecessor links, FB40 v2.2 beside
+# v2.1 with FB69.1's own build, the truncation test, a separate-code re-check, and the coverage extract.
+# Research only. On demand (no schedule).
+on:
+  workflow_dispatch:
+    inputs:
+      coverage:
+        description: "also download companyfacts.zip and extract the coverage concepts (yes / no)"
+        required: false
+        default: "yes"
+permissions:
+  contents: write
+concurrency:
+  group: fb692
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Self-tests (synthetic data)
+        run: python -m unittest tests.test_fb692 -q
+      - name: The registered protocol is the code that runs; imported code unchanged
+        run: |
+          python - <<'PY'
+          import json
+          from tools.fb692 import registry as R
+          c = R.check(); print(json.dumps(c, indent=1))
+          assert all(c[k] for k in ("chain_ok", "registered", "protocol_before_results", "code_matches_last_registration", "protocol_matches", "imported_code_unchanged")), c
+          PY
+      - name: Restore the FB40 monthly bars (read only, licensed)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-fb692-none
+          restore-keys: factor-prices-
+      - name: Restore FB69.1's per-filer data (read only; fb691.yml's exact path list)
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/fb691/sec.json.gz
+            data/fb691/rawlite.jsonl.gz
+          key: fb691-sec-fb692-none
+          restore-keys: fb691-sec-
+      - run: test -f data/factor/prices.npz && test -f data/fb691/sec.json.gz
+      - name: EDGAR companyfacts.zip (www.sec.gov, free) for the coverage extract
+        if: inputs.coverage != 'no'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -c "from tools import factor_data as FD; from pathlib import Path; p=Path('data/fb692/companyfacts.zip'); p.parent.mkdir(parents=True, exist_ok=True); FD._download(FD.SEC_ZIP, p); print(p.stat().st_size/1e9, 'GB')"
+      - name: Identity classes, predecessor links, v2.2, truncation, independent re-check, coverage
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m tools.fb692 run data/fb692/companyfacts.zip
+      - name: Save the coverage extract for FB70 (cache; derived public data)
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            data/fb692/coverage.json.gz
+            data/fb692/predecessors.json.gz
+          key: fb692-data-${{ github.run_id }}
+      - name: Matrix, tests record, note
+        run: python -m tools.fb692 matrix && python -m tools.fb692 tests && python -m tools.fb692 note
+      - name: Save the records and notes
+        run: bash tools/save.sh "FB69.2 identity continuity $(date -u +%FT%TZ)" state/fb692 "Company/00 - Financial Brain 69.2 Identity Continuity and Coverage.md" Company/_registry/expansion_checkpoint_69_2.json

@@ -343,7 +343,23 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] The demonstrations are re-checked by `independent.py` (data.sec.gov, Alpaca daily bars, numpy) and failures stay on record
 - [ ] BOT 2's and BOT 3's files are never edited: ideas go out through FD-70 and the coordination channel
 
-## 24. Strategy evolution (Financial Brain 72.0 PROJECT EVOLUTION, BOT 3, 7 Dec 2026)
+## 24. Autonomous research (Financial Brain 71.0 PROJECT COGNITION, BOT 2, 7 Dec 2026)
+
+`tools/fb71` ([[00 - Financial Brain 71.0 Autonomous Research Command Center]], [[Financial Brain 71.0 Cognition hub]]): a bounded research loop that picks questions from its own approved queue (contradictions, data defects, corrections and BOT 1 packages first), runs fourteen steps per investigation, writes each investigation once to `state/fb71/investigations/`, and keeps hypotheses, tests, debates, red teams and confidence changes in the hash-chained `state/fb71/registry.jsonl`. Ideas start from mechanisms (ten economic-intuition frameworks), carry thirteen required fields, are de-duplicated against the vault, the owner's ledger and earlier hypotheses, and are tested on fundamentals with tests registered before they run. Hypotheses READY FOR FORMAL TESTING go to BOT 3 as a specification; BOT 1's contracts (FD-691, FB57 consensus) are validated on intake. `python -m tools.fb71 run` runs the loop once; `python -m tools.fb71 all` rebuilds handoffs, demonstrations, the graph, notes and the Command Center. Research only; no scheduler: the loop runs when started.
+
+- [ ] `auto: cognition` tools/fb71 places no order, changes no strategy and touches no switch; the policy allows no paid service and claims no scheduler
+- [ ] `auto: cognition` The registry is an intact chain; every mechanism test is registered (and committed) before its result; a defect is corrected by a new investigation that names the one it supersedes, never by editing a record
+- [ ] `auto: cognition` No hypothesis is marked VALIDATED FOR A SPECIFIC CONTEXT without BOT 3's validation record; no record calls an idea profitable or an approved strategy
+- [ ] `auto: cognition` The reasoning benchmark is frozen; its held-out set runs once per system; every change made after that run is listed in the Command Center and claims no held-out improvement
+- [ ] `auto: cognition` No investigation reads FB64 cohort C or cohort B outcomes
+- [ ] `auto: cognition` Every hypothesis has the thirteen fields; BOT 3 handoffs carry their required controls (point-in-time universe, filing-date signal, returns after costs)
+- [ ] `auto: cognition` Every link in the reasoning graph has evidence and an evidence level
+- [ ] A registered test stops when a named company is missing from its sample; identity gaps are research questions for BOT 1, never rows dropped silently
+- [ ] Missing data is a data request (state/fb71/requests.json, sent through coordination), never an estimate; the other bots' published contracts are checked before data is called unavailable
+- [ ] The debate is labelled scripted role-based analysis; no independent agents are claimed
+- [ ] Notes in `Research/Cognition/` are generated (never edited by hand) and use the existing `domain/*`, `sector/*` and `type/*` tags; the colour registry is not edited
+
+## 25. Strategy evolution (Financial Brain 72.0 PROJECT EVOLUTION, BOT 3, 7 Dec 2026)
 
 `tools/fb72` ([[00 - Financial Brain 72.0 Strategy Evolution Command Center]]): new strategy ideas from economic mechanisms, each a card answering ten questions (`ideas.py`), reviewed by one model in labelled roles (`critique.py`), scored by a rubric frozen before any count (`priority.py`), specified with frozen parameters (`specs.py`) and tested in GitHub (Actions -> FB72 strategy evolution lab: write `eligibility`, `develop` or `evaluate` to `data/fb72/STAGE` on `claude-3/fb72`). Windows: development 2017-2020, six-month embargo, evaluation 2021-07..2024-05; no bar after 2024-06-28 (FB64 cohort C stays untouched). Everything goes into the hash-chained `state/fb72/registry.jsonl` before the stage that uses it. Research only.
 
@@ -359,6 +375,18 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Random agents go through the identical procedure; survival is never reported as evidence; only the support tier (Holm + deflated Sharpe over every trial on the window) can be, and even then advancement needs unseen data, a drawdown inside the 8% kill switch, independent review and the owner
 - [ ] A change after results is an amendment record labelled post hoc (amendment 1: the flat-cost sensitivity); the preregistered outcome is never replaced
 - [ ] `python -c "from tools.fb72 import library as L; print(L.verify_package('PKG-FB72-C1'), L.verify_package('PKG-FB72-C2'))"`: package hashes, the registry chain and the recomputed statistics agree
+
+## 26. Identity continuity and coverage (Financial Brain 69.2 PROJECT FOUNDATION II, BOT 1, 8 Dec 2026)
+
+`tools/fb692` ([[00 - Financial Brain 69.2 Identity Continuity and Coverage]]): every filer FB69.1's point-in-time test keeps out gets a class with its evidence (verified successor, different reporting entity, ticker reuse, foreign-filer years, revenue concept outside FB40's map, new issuer, unresolved). A predecessor is merged only when its first-filed figures EQUAL the successor's own comparatives (same reporting entity); FB40 v2.2 = v2.1 + those predecessors, built with FB69.1's own code (imported, never edited). Also: the downstream contamination and version-adoption matrix (`interfaces.py`, availability vs presenter rule), and the coverage extract (working capital, debt maturities, stock compensation, buybacks, acquisitions, restatements). Registry `state/fb692/registry.jsonl`. Runs in GitHub on demand (Actions -> FB69.2 identity continuity). Research only.
+
+- [ ] `auto: continuity` research only; FB692-PROTOCOL-1 registered before any result; the code that ran is the registered code; imported frozen code byte-identical
+- [ ] `auto: continuity` v2.1 rebuilt identically before merging; v2.2 identical when rebuilt from data as known at each test cutoff
+- [ ] `auto: continuity` every predecessor verdict reproduced by the separate-code re-check; nothing from data/fb692 committed
+- [ ] A name match alone never links two filers: equal reported figures do; a successor's later comparatives are identity evidence only, never a factor input before they were filed
+- [ ] No concept stands in for another: a missing value stays missing and is counted
+- [ ] Own tests are not called independent validation; review by BOT 2 / BOT 3 is requested through coordination
+- [ ] Consumers' data versions and rules are listed with the code line that shows them; frozen consumers are reported, not edited
 
 ---
 

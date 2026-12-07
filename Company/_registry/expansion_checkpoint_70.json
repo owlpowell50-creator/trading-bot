@@ -1,13 +1,13 @@
 {
  "project": "FINANCIAL BRAIN 70.0 - PROJECT DISCOVERY: autonomous market intelligence, causal patterns and opportunity research",
  "version": "fb70-1",
- "updated": "2026-12-07T18:46:04+00:00",
+ "updated": "2026-12-07T18:56:12+00:00",
  "session": "claude-1 (BOT 1)",
  "protocol": "FB70-PROTOCOL-1",
  "registry": {
   "chain_ok": true,
   "chain": "intact",
-  "entries": 96,
+  "entries": 107,
   "registered": true,
   "protocol_before_results": true,
   "code_matches_last_registration": true,
@@ -24,14 +24,14 @@
   "Existing financial data defects and repair status": "SPAC / shell values and trading in FB40: REPAIRED (FB69.1 v2, v2.1; frozen v1 unchanged); Presenter dated by acceptance time in BOT 3's continuity rule: KNOWN LIMITATION (frozen code; BOT 3 agreed, M-0095); Stale revenue concepts: PARTLY REPAIRED (100 verified equivalents in v2.1; 96 unverified listed); Multi-class share counts: PARTLY REPAIRED (inconsistent counts dropped, none estimated); No debt, working-capital or segment concepts in the extract: OPEN (A08 not measurable; A05 uses total liabilities); New holding-company CIKs without predecessor mapping: OPEN (they sit out until their first report)",
   "Anomaly scanner capabilities": "14 detectors (A01 revenue acceleration with weak stock performance, A02 free cash flow improving faster than earnings, A03 deteriorating earnings quality, A04 unusual increase in capital expenditure, A05 balance-sheet deleveraging without valuation improvement, A06 significant dilution, A07 unexpected change in margins, A09 divergence between a company and its industry, A17 industry-wide valuation compression, A18 business model transition, A11 change in credit conditions, A12 unusual bond-market movement, A14 potential supply-chain demand shift, A15 unexpected reaction to an earnings announcement); 4 categories not measurable from authorized data and reported as such (A08 changes in working capital, A10 divergence between results and market expectations, A13 changes in institutional positioning, A16 market dislocations around corporate actions)",
   "Number of genuine anomalies found": "509 in 2026-11 across 996 companies with usable data ({'A01': 35, 'A02': 99, 'A03': 9, 'A04': 16, 'A05': 31, 'A06': 87, 'A07': 159, 'A09': 47, 'A17': 0, 'A18': 26, 'A11': 0, 'A12': 0, 'A14': 0, 'A15': 0}); history months: {'2018-06': 477, '2020-12': 443, '2021-06': 657, '2021-12': 642, '2022-06': 726, '2022-12': 721, '2023-06': 497, '2024-06': 518, '2026-11': 509}; plus 0 supply-chain links, 1 earnings reactions and 0 market-level moves. 'Genuine' here means it passed the data checks (period, staleness, identity, financial-company exclusions) - not that it is mispriced",
-  "Number of research hypotheses generated": "60 company / industry / market candidates registered for 2026-11 over 3 runs (11 since rejected as data artifacts) (budget 30; 510 parked by the budget, 0 refused by the evidence rules, 0 duplicates), 10 detector-family hypotheses, 7 causal records; registry total 70 ideas",
+  "Number of research hypotheses generated": "60 company / industry / market candidates registered for 2026-11 over 3 runs (19 since rejected: data artifacts and BOT 2's verdicts) (budget 30; 510 parked by the budget, 0 refused by the evidence rules, 0 duplicates), 10 detector-family hypotheses, 7 causal records; registry total 70 ideas",
   "Evidence quality": "evidence items in the registered candidates by class: {'VERIFIED FINANCIAL FACT': 392, 'VERIFIED MARKET OBSERVATION': 47, 'CAUSAL HYPOTHESIS': 120}; every verified item has a source and an availability time before the cutoff (refusals: 0)",
   "Historical cutoff integrity": "truncation test: all identical ({'2018-06': True, '2020-12': True, '2021-06': True, '2021-12': True, '2022-06': True, '2022-12': True, '2023-06': True, '2024-06': True}); FB69.1's own truncation test underlies the data",
   "Cross-market relationships investigated": "25 (test, target, lag) pairs in 8 relationships: {'NOT DETECTED': 24, 'OBSERVED ASSOCIATION, STABLE': 1, 'OBSERVED ASSOCIATION, REGIME-DEPENDENT': 0, 'OBSERVED ASSOCIATION, OPPOSITE TO EXPECTED': 0, 'INSUFFICIENT DATA': 0}",
-  "Hypotheses rejected": "24 cross-market pairs not detected or opposite after Holm; 11 ideas REJECTED in the registry; 0 candidates refused by the evidence rules",
-  "Hypotheses passed to Bot 2": "43: D70-0001, D70-0002, D70-0003, D70-0004, D70-0005, D70-0009, D70-0010, D70-0011, D70-0012, D70-0013, D70-0015, D70-0017, D70-0018, D70-0021, D70-0022, D70-0023, D70-0024, D70-0025, D70-0026, D70-0027, D70-0028, D70-0029, D70-0030, D70-0033, D70-0037, D70-0038, D70-0039, D70-0040, D70-0041, D70-0042, D70-0043, D70-0047, D70-0048, D70-0049, D70-0050, D70-0051, D70-0052, D70-0054, D70-0055, D70-0057, D70-0058, D70-0059, D70-0060",
+  "Hypotheses rejected": "24 cross-market pairs not detected or opposite after Holm; 19 ideas REJECTED in the registry; 0 candidates refused by the evidence rules",
+  "Hypotheses passed to Bot 2": "35: D70-0001, D70-0002, D70-0004, D70-0009, D70-0010, D70-0011, D70-0012, D70-0013, D70-0015, D70-0017, D70-0018, D70-0021, D70-0023, D70-0024, D70-0025, D70-0026, D70-0027, D70-0028, D70-0029, D70-0030, D70-0039, D70-0040, D70-0041, D70-0047, D70-0048, D70-0049, D70-0050, D70-0051, D70-0052, D70-0054, D70-0055, D70-0057, D70-0058, D70-0059, D70-0060",
   "Hypotheses ready for Bot 3's testing": "9 detector families: F70-0001, F70-0002, F70-0003, F70-0004, F70-0005, F70-0006, F70-0007, F70-0008, F70-0010",
-  "Test results": "tests.test_fb70: 30 of 30 pass (0 skipped)",
+  "Test results": "tests.test_fb70: 30 of 30 pass (0 skipped); python run.py test: 722 tests OK; bare Python 3.11 (python3.11 -S run.py test): OK (94 skipped, numpy-only); python tools/check_done.py all: PASSED (0 failed, 0 warnings)",
   "Open limitations": "see Limitations",
   "Exact reproduction commands": "see Commands"
  },
@@ -43,7 +43,10 @@
   "Cross-market tests have about 120 monthly observations and one large rate cycle; annual tests (X6, X8) about 10.",
   "Associations are not causes: no test here has an identification design.",
   "The scan runs when the workflow runs (on demand and weekly, if the schedule is active); no persistent autonomous operation is claimed.",
-  "SIC codes are coarse industry labels; a company's real exposure needs its segment disclosures (BOT 2)."
+  "SIC codes are coarse industry labels; a company's real exposure needs its segment disclosures (BOT 2). The power-equipment screen (C1) finds only 5 companies in its SIC list (Vertiv, GE Vernova and Eaton file under other codes).",
+  "Base rates: A07 (margins), A02 (cash flow) and A06 (dilution) fire for 9-20% of the universe each month - common events, weak as anomalies on their own; A01, A03, A04 and A09 are rarer (1-5%).",
+  "Two runs of 2026-11 registered 30 candidates each before amendment 2 made the budget monthly; 11 of the 60 were then rejected as data artifacts (amendments 1 and 2), and BOT 2 rejected 8 more (M-0100). The detector-family counts handed to BOT 3 are from the first run, before those amendments; scan.json holds the current counts.",
+  "FB40's monthly bars and the independent check's daily bars both come from Alpaca: the price re-check is independent code, not an independent vendor."
  ],
  "commands": [
   "python -m unittest tests.test_fb70             # detectors, evidence rules, registry memory, budget, PIT, contracts",

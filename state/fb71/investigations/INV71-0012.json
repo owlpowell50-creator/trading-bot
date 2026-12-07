@@ -1,0 +1,208 @@
+{
+ "id": "INV71-0012",
+ "kind": "followup_test",
+ "agenda_id": "Q71-0019",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:24+00:00",
+ "ended": "2026-12-07T18:20:24+00:00",
+ "question": "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)",
+ "original_hypothesis": [
+  "H71-0001"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 26: {\"analytical_value\": 3, \"evidence_quality\": 3, \"missing_evidence_importance\": 2, \"falsifiability\": 3, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Post Holdings, Inc. (POST)', 'Mean reversion traders', 'BOT-01794', 'BOT-01652', 'Champion vs Challenger']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "the original effect is real beyond the simpler explanation | the simpler explanation (mean reversion) accounts for it"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "registered test T7: FALSIFIED | pairs: 78 | treated: 81 | median_difference: -0.01050504578651723"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0001"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0012.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "red team (simpler explanation)",
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "HAL operating_income for the year ended 2019-12-31",
+   "value": -448000000,
+   "unit": "USD",
+   "cik": 45012,
+   "ticker": "HAL",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2019-12-31",
+   "accession": "0000045012-20-000031",
+   "filed": "2020-02-11",
+   "source": "SEC 10-K as first filed (0000045012-20-000031), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "HAL restructuring for the year ended 2019-12-31",
+   "value": 2506000000,
+   "unit": "USD",
+   "cik": 45012,
+   "ticker": "HAL",
+   "concept": "RestructuringCharges",
+   "period_end": "2019-12-31",
+   "accession": "0000045012-20-000031",
+   "filed": "2020-02-11",
+   "source": "SEC 10-K as first filed (0000045012-20-000031), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EXE operating_income for the year ended 2019-12-31",
+   "value": -31000000,
+   "unit": "USD",
+   "cik": 895126,
+   "ticker": "EXE",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2019-12-31",
+   "accession": "0000895126-20-000061",
+   "filed": "2020-02-27",
+   "source": "SEC 10-K as first filed (0000895126-20-000061), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EXE restructuring for the year ended 2019-12-31",
+   "value": 12000000,
+   "unit": "USD",
+   "cik": 895126,
+   "ticker": "EXE",
+   "concept": "RestructuringCharges",
+   "period_end": "2019-12-31",
+   "accession": "0000895126-20-000061",
+   "filed": "2020-02-27",
+   "source": "SEC 10-K as first filed (0000895126-20-000061), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "TTWO operating_income for the year ended 2024-03-31",
+   "value": -3590600000,
+   "unit": "USD",
+   "cik": 946581,
+   "ticker": "TTWO",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2024-03-31",
+   "accession": "0001628280-24-024623",
+   "filed": "2024-05-22",
+   "source": "SEC 10-K as first filed (0001628280-24-024623), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "TTWO restructuring for the year ended 2024-03-31",
+   "value": 104600000,
+   "unit": "USD",
+   "cik": 946581,
+   "ticker": "TTWO",
+   "concept": "RestructuringCharges",
+   "period_end": "2024-03-31",
+   "accession": "0001628280-24-024623",
+   "filed": "2024-05-22",
+   "source": "SEC 10-K as first filed (0001628280-24-024623), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "ECHO operating_income for the year ended 2024-12-31",
+   "value": -304070000,
+   "unit": "USD",
+   "cik": 1415404,
+   "ticker": "ECHO",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2024-12-31",
+   "accession": "0001558370-25-001663",
+   "filed": "2025-02-27",
+   "source": "SEC 10-K as first filed (0001558370-25-001663), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not re-proposed",
+ "test_outcomes": {
+  "test": "T7",
+  "name": "Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge?",
+  "verdict": "FALSIFIED",
+  "result": {
+   "pairs": 78,
+   "treated": 81,
+   "median_difference": -0.01050504578651723,
+   "share_treated_better": 0.47435897435897434,
+   "median_treated_gap": -0.08936267977716494,
+   "median_control_gap": -0.07356236959810224
+  },
+  "spec_hash": "7b5dcb13673c9831"
+ },
+ "mistakes": [],
+ "lessons": [
+  "a recovery after a bad year is mostly mean reversion unless a matched control says otherwise"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Post Holdings, Inc. (POST)",
+  "Mean reversion traders",
+  "BOT-01794",
+  "BOT-01652",
+  "Champion vs Challenger"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

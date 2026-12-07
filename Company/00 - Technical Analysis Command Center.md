@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/technical
-updated: 2026-12-05
+updated: 2026-12-07
 tags:
   - technical-analysis
 ---
@@ -19,9 +19,9 @@ tags:
 
 | Item | Value |
 |---|---|
-| Signal memory | 112 analyses, 112 with observations · hash chain intact |
-| Latest analysis | 2026-12-05T14:54:53Z (Alpaca Market Data v2, LIVE) |
-| Market-data freshness | last bar 2026-12-04 |
+| Signal memory | 114 analyses, 112 with observations · hash chain intact |
+| Latest analysis | 2026-12-07T22:05:59Z (Alpaca Market Data v2, LIVE) |
+| Market-data freshness | last bar 2026-12-07 |
 | Ticker search | use Obsidian search for `ticker: NVDA` (every report has a `ticker` property) or the table below |
 
 ## Latest assessment per ticker
@@ -104,7 +104,7 @@ tags:
 | TEL | 2026-12-04 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -3 | - | 229.36-234.60 | - |
 | TLT | 2026-12-04 | bearish | bullish | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 79.36-79.60 | 80.94-81.25 | - |
 | TRMB | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -2 | 52.30-52.83 | 56.01-56.62 | - |
-| TSLA | 2026-12-04 | neutral | bullish | NO TRADE / INSUFFICIENT EVIDENCE | 0 | 380.15-393.63 | 445.60-453.40 | - |
+| TSLA | 2026-12-07 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -1 | 294.31-300.45 | 380.15-393.63 | - |
 | TWLO | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 178.10-181.46 | 200.82-204.18 | - |
 | TXN | 2026-12-04 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -4 | 263.45-273.04 | 283.53-288.21 | - |
 | TYL | 2026-12-04 | bullish | bullish | NO TRADE / INSUFFICIENT EVIDENCE | 2 | 393.53-398.81 | 427.97-432.03 | - |
@@ -119,7 +119,7 @@ tags:
 | XLC | 2026-12-04 | bearish | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -2 | 107.10-107.84 | 109.26-110.37 | - |
 | XLE | 2026-12-04 | bullish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | 0 | 62.43-62.83 | 64.32-64.97 | - |
 | XLF | 2026-12-04 | bullish | bullish | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 55.09-55.37 | 56.58-56.86 | - |
-| XLI | 2026-12-04 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -2 | 161.74-162.97 | 174.23-177.89 | - |
+| XLI | 2026-12-07 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 153.75-156.67 | 174.23-177.89 | - |
 | XLK | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -6 | 134.51-149.36 | 161.22-163.06 | - |
 | XLP | 2026-12-04 | neutral | bullish | NO TRADE / INSUFFICIENT EVIDENCE | 0 | 88.20-89.99 | 92.87-93.48 | - |
 | XLRE | 2026-12-04 | neutral | bullish | NO TRADE / INSUFFICIENT EVIDENCE | 2 | 44.09-44.28 | 44.88-45.34 | - |
@@ -130,7 +130,7 @@ tags:
 
 ## Signal history
 
-- NO TRADE / INSUFFICIENT EVIDENCE: 109; HOLD / MAINTAIN EXISTING POSITION: 3
+- NO TRADE / INSUFFICIENT EVIDENCE: 111; HOLD / MAINTAIN EXISTING POSITION: 3
 
 ## Forecast evaluation (observations after each signal)
 

@@ -25,6 +25,7 @@ sources:
 
 - SEC name: Rumble Inc.; CIK 1830081; SIC 7370
 - ticker used here: RUM
+- former SPAC or shell (combined): closing 2022-09-16, public 2022-09-22 (BOT 1 contract FD-691, `state/fb691/registry.json`). 7 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **SOFTWARE_INTERNET** (SIC 7370 -> SOFTWARE_INTERNET)
 - methods: [[Share classes change who controls a company but not how its earnings are divided]]
 

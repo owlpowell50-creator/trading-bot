@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** WHY_REJECTED
 
-**Notes the retriever returned:** [[AbbVie Inc. (ABBV)]] · [[Why FB64 approved no investments]] · [[A strategy's own backtest is the first evidence against it]] · [[00 - PROJECT REALITY Command Center]] · [[Demonstrations]]
+**Notes the retriever returned:** [[AbbVie Inc. (ABBV)]] · [[Why FB64 approved no investments]] · [[A strategy's own backtest is the first evidence against it]] · [[00 - PROJECT REALITY Command Center]] · [[Lesson - pre-revenue analysis - a company without revenue needs runway, burn and dilution, not margins]]
 
 ## Result
 

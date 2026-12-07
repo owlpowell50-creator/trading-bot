@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T13:12:28Z",
+ "built": "2026-12-07T23:14:33Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -35249,9 +35249,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797VF1",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-07T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35260,7 +35260,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261207_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.39,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.83,
+    "indirect_share": 0.6318418223807162,
+    "direct_share": 0.09419006247682388,
+    "dealer_share": 0.27396811514245994,
+    "allocation_pct": null,
+    "offering_amount": 82000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.04166666666666652,
+    "indirect_share_vs_baseline": 0.005238164150909053,
+    "demand": "weaker than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-07-912797WK9",
@@ -35269,9 +35286,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797WK9",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-07T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35280,7 +35297,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261207_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.255,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.61,
+    "indirect_share": 0.6188360493377393,
+    "direct_share": 0.07269324849384763,
+    "dealer_share": 0.30847070216841316,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.17000000000000037,
+    "indirect_share_vs_baseline": 0.018566922853820778,
+    "demand": "weaker than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-07-91282CSB8",
@@ -35289,9 +35323,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "91282CSB8",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-07T18:15:00+00:00",
    "links": {
     "instruments": [],
@@ -35300,7 +35334,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261207_3.pdf",
+   "result": {
+    "high_yield_pct": 4.819,
+    "high_discount_rate_pct": null,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.74,
+    "indirect_share": 0.7020862812044788,
+    "direct_share": 0.21892194438735552,
+    "dealer_share": 0.07899177440816572,
+    "allocation_pct": 79.26,
+    "offering_amount": 58000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.1033333333333335,
+    "indirect_share_vs_baseline": 0.08429169892239086,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "MACRO-2026-12-08T13:30-da6e39",
@@ -35735,6 +35786,21 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-projected-3-Year-2027-01-04",
+   "at": "2027-01-04T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 3-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "tentative",
+   "basis": "last 3-Year auction 2026-12-07 + median gap of the last 6 (28 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [],
+    "bots": []
+   }
   },
   {
    "id": "CO-CAG-2027-01-06",
@@ -36820,9 +36886,9 @@
   }
  ],
  "counts": {
-  "historical": 1767,
-  "confirmed": 78,
-  "tentative": 8,
+  "historical": 1770,
+  "confirmed": 75,
+  "tentative": 9,
   "scheduled": 0
  },
  "sources": [

@@ -39,7 +39,7 @@ Teva Receives U.S. FDA Approvals for Biosimilars to Simponi, Simponi Aria and Ey
 
 ## AFFECTED MARKETS
 
-- TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA): CIK 818686, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA)|TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA)]]: CIK 818686, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: TEVA, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Teva Receives U.S. FDA Approvals for Biosimilars to Simponi, Simponi Aria and Ey
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA)]] · [[00 - Trading Opportunity Agent]]

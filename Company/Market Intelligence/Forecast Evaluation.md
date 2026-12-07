@@ -2,7 +2,7 @@
 type: forecast-evaluation
 categories:
   - "[[Research]]"
-assessments: 177
+assessments: 195
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,11 +10,12 @@ tags:
 
 # Forecast Evaluation
 
-177 assessments recorded in `state/news/assessments.jsonl` (hash-chained; the original scenario is never rewritten). An outcome is added once each horizon has passed.
+195 assessments recorded in `state/news/assessments.jsonl` (hash-chained; the original scenario is never rewritten). An outcome is added once each horizon has passed.
 
 | Instrument kind / horizon | Outcomes | Inside the volatility band | Inside bear-bull | Direction as hinted | Median error vs base |
 |---|---|---|---|---|---|
-| — | no horizon has passed yet | — | — | — | — |
+| company / next session | 83 | 63/83 | 6/8 | 12/25 | 2.0% |
+| fund / next session | 94 | 75/94 | 0/0 | 14/23 | — |
 
 A one-standard-deviation band should contain roughly two outcomes in three if it is honest; far more means it is too wide, far fewer means too narrow. With few outcomes, none of these rates means much yet.
 

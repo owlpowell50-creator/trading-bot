@@ -39,7 +39,7 @@ Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme. Classified **
 
 ## AFFECTED MARKETS
 
-- Coinbase Global, Inc. (COIN): CIK 1679788, Nasdaq, sector Financials (SIC 6199 Finance Services, approximate mapping)
+- [[Coinbase Global, Inc. (COIN)|Coinbase Global, Inc. (COIN)]]: CIK 1679788, Nasdaq, sector Financials (SIC 6199 Finance Services, approximate mapping)
 - Instruments: COIN, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme. Classified **
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Coinbase Global, Inc. (COIN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Coinbase Global, Inc. (COIN)]] · [[00 - Trading Opportunity Agent]]

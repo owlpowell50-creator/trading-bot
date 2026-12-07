@@ -83,9 +83,9 @@ Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 comb
 | Why | Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) and 0.855 for the live rule's family against the 0.95 bar; the S&P 500 fund fell 51% (outside the 25% limit). The bot holds its T-bill cash fund; the momentum rotation continues as an experimental shadow portfolio (simulated from closing prices, no orders). |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
 | Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none; 5 Dec addendum: 3 stock-factor tracks on 2017-01 to 2026-11, N = 40, eligible: none |
-| Paper record | **-2.30% counting the fund payouts the paper account never credited**; broker equity -8.05% on 2026-12-04 (since 12 Nov 2026; S&P 500 price index -3.89% to 2026-12-04) |
-| Experimental shadow NAV | starts at the next daily run |
-| Investment theses | judged at each month-end from the account's own fills (1 judged so far) |
+| Paper record | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.21% on 2026-12-07 (since 12 Nov 2026; S&P 500 price index -4.96% to 2026-12-07) |
+| Experimental shadow NAV | core@v1: +0.00% since 2026-12-07 (0 days; simulated from closing prices) |
+| Investment theses | judged at each month-end from the account's own fills (2 judged so far) |
 
 ### Benchmark comparison (out of sample, 1999-2026, monthly)
 
@@ -147,7 +147,7 @@ Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "
 
 | Component | Status | Detail |
 |---|---|---|
-| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-04; orders only to the paper endpoint (tested) |
+| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-07; orders only to the paper endpoint (tested) |
 | Paper broker, long-term | OPERATIONAL | Alpaca paper account; last snapshot — |
 | Scheduler | OPERATIONAL | GitHub Actions: daily run, day-trader morning and close jobs, research jobs (a few runs arrive late) |
 | Intraday market data | OPERATIONAL in GitHub only | Alpaca IEX 5-minute bars and SIP daily bars need the data key, which exists only as a GitHub secret; this workspace cannot fetch them |

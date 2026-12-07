@@ -39,7 +39,7 @@ Alexandria Real Estate Equities to be removed from S&P 500. Classified **INSUFFI
 
 ## AFFECTED MARKETS
 
-- ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE): CIK 1035443, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
+- [[ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE)|ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE)]]: CIK 1035443, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
 - Instruments: ARE, XLRE
 - Countries: —
 
@@ -126,4 +126,4 @@ Alexandria Real Estate Equities to be removed from S&P 500. Classified **INSUFFI
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE)]] · [[00 - Trading Opportunity Agent]]

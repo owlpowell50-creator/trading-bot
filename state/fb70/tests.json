@@ -1,5 +1,6 @@
 {
- "recorded_at": "2026-12-07T18:46:04+00:00",
+ "recorded_at": "2026-12-07T18:54:40+00:00",
  "fb70": "tests.test_fb70: 30 of 30 pass (0 skipped)",
- "summary": "tests.test_fb70: 30 of 30 pass (0 skipped)"
+ "summary": "tests.test_fb70: 30 of 30 pass (0 skipped); python run.py test: 722 tests OK; bare Python 3.11 (python3.11 -S run.py test): OK (94 skipped, numpy-only); python tools/check_done.py all: PASSED (0 failed, 0 warnings)",
+ "suite": "python run.py test: 722 tests OK; bare Python 3.11 (python3.11 -S run.py test): OK (94 skipped, numpy-only); python tools/check_done.py all: PASSED (0 failed, 0 warnings)"
 }

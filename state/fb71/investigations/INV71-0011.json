@@ -1,0 +1,473 @@
+{
+ "id": "INV71-0011",
+ "kind": "mechanism",
+ "agenda_id": "Q71-0011",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:24+00:00",
+ "ended": "2026-12-07T18:20:24+00:00",
+ "question": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?",
+ "original_hypothesis": [
+  "H71-0001"
+ ],
+ "signature": "temporary_expense_reversal",
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 2 score 24: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 3, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['EV-20261205-market-restructuring-b06407', 'EV-20261204-ACHR-merger-or-acquisition-177080', 'EV-20261204-market-restructuring-d5bc6d', 'EV-20261205-FCN-restructuring-ef63ca', 'EV-20261207-BP-restructuring-bf8e2a']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "Restructuring costs are recognised up front while the savings arrive later; once the charge stops and savings land, operating margin rises above what a trailing multiple assumes. | low margins simply revert to the mean | companies that restructure were already cheap, so returns reflect value, not the charge"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "registered test T1: SUPPORTED | n: 223 | median_excess_margin_change: 0.022291026571137254 | median_excess_underlying_change: 0.011567908552961845"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "share underlying up only 59%: close to a coin flip | alternative explanation: low margins simply revert to the mean | alternative explanation: companies that restructure were already cheap, so returns reflect value, not the charge"
+  },
+  {
+   "step": "investment implications",
+   "note": "no strategy implication until the open objections or missing data are dealt with"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0001"
+  },
+  {
+   "step": "next research task",
+   "note": "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0011.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz",
+  "tools/fb71/ideas.py MECHS + registered test T1"
+ ],
+ "verified_facts": [
+  {
+   "claim": "DAL restructuring charges, fiscal 2020 (48.1% of revenue)",
+   "value": 8219000000,
+   "unit": "USD",
+   "cik": 27904,
+   "ticker": "DAL",
+   "concept": "RestructuringCharges",
+   "period_end": "2020-12-31",
+   "accession": "0000027904-21-000003",
+   "filed": "2021-02-12",
+   "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "DAL operating_income for the year ended 2020-12-31",
+   "value": -12469000000,
+   "unit": "USD",
+   "cik": 27904,
+   "ticker": "DAL",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2020-12-31",
+   "accession": "0000027904-21-000003",
+   "filed": "2021-02-12",
+   "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "DAL operating_income for the year ended 2021-12-31",
+   "value": 1886000000,
+   "unit": "USD",
+   "cik": 27904,
+   "ticker": "DAL",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2021-12-31",
+   "accession": "0000027904-22-000003",
+   "filed": "2022-02-11",
+   "source": "SEC 10-K as first filed (0000027904-22-000003), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "FSLR restructuring charges, fiscal 2016 (28.2% of revenue)",
+   "value": 818792000,
+   "unit": "USD",
+   "cik": 1274494,
+   "ticker": "FSLR",
+   "concept": "RestructuringCharges",
+   "period_end": "2016-12-31",
+   "accession": "0001274494-17-000006",
+   "filed": "2017-02-22",
+   "source": "SEC 10-K as first filed (0001274494-17-000006), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "FSLR operating_income for the year ended 2016-12-31",
+   "value": -502590000,
+   "unit": "USD",
+   "cik": 1274494,
+   "ticker": "FSLR",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2016-12-31",
+   "accession": "0001274494-17-000006",
+   "filed": "2017-02-22",
+   "source": "SEC 10-K as first filed (0001274494-17-000006), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "FSLR operating_income for the year ended 2017-12-31",
+   "value": 177851000,
+   "unit": "USD",
+   "cik": 1274494,
+   "ticker": "FSLR",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2017-12-31",
+   "accession": "0001274494-18-000011",
+   "filed": "2018-02-23",
+   "source": "SEC 10-K as first filed (0001274494-18-000011), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "HAL restructuring charges, fiscal 2020 (26.3% of revenue)",
+   "value": 3799000000,
+   "unit": "USD",
+   "cik": 45012,
+   "ticker": "HAL",
+   "concept": "RestructuringCharges",
+   "period_end": "2020-12-31",
+   "accession": "0000045012-21-000009",
+   "filed": "2021-02-05",
+   "source": "SEC 10-K as first filed (0000045012-21-000009), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "HAL operating_income for the year ended 2020-12-31",
+   "value": -2436000000,
+   "unit": "USD",
+   "cik": 45012,
+   "ticker": "HAL",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2020-12-31",
+   "accession": "0000045012-21-000009",
+   "filed": "2021-02-05",
+   "source": "SEC 10-K as first filed (0000045012-21-000009), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "HAL operating_income for the year ended 2021-12-31",
+   "value": 1800000000,
+   "unit": "USD",
+   "cik": 45012,
+   "ticker": "HAL",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2021-12-31",
+   "accession": "0000045012-22-000013",
+   "filed": "2022-02-04",
+   "source": "SEC 10-K as first filed (0000045012-22-000013), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [],
+ "counterarguments": [
+  "share underlying up only 59%: close to a coin flip",
+  "alternative explanation: low margins simply revert to the mean",
+  "alternative explanation: companies that restructure were already cheap, so returns reflect value, not the charge"
+ ],
+ "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+ "test_outcomes": {
+  "test": "T1",
+  "name": "Temporary expenses: do margins recover after a restructuring year, and is the recovery more than the charge going away?",
+  "verdict": "SUPPORTED",
+  "result": {
+   "n": 223,
+   "median_excess_margin_change": 0.022291026571137254,
+   "median_excess_underlying_change": 0.011567908552961845,
+   "share_reported_up": 0.672645739910314,
+   "share_underlying_up": 0.5919282511210763,
+   "median_charge": 0.022843321687718354,
+   "companies": 100
+  },
+  "spec_hash": "b9664dce0ab2b4a5"
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [
+  "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)"
+ ],
+ "retrieved_notes": [
+  "EV-20261205-market-restructuring-b06407",
+  "EV-20261204-ACHR-merger-or-acquisition-177080",
+  "EV-20261204-market-restructuring-d5bc6d",
+  "EV-20261205-FCN-restructuring-ef63ca",
+  "EV-20261207-BP-restructuring-bf8e2a"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": {
+  "label": "scripted role-based analysis (deterministic code, one author, no independent model calls)",
+  "requirements": {
+   "bull": "the strongest evidence FOR the mechanism: the registered test's supporting measures and concrete company examples with filings",
+   "bear": "the strongest evidence AGAINST: weak margins of support, counter-examples, measures near the no-effect line",
+   "economist": "the broader mechanism: the macro path in the test window (FRED series) and sector sensitivities (PROJECT TITAN)",
+   "accounting": "whether the numbers mean what they seem: concept switches inside the sample, restatements (first-filed vs latest), shell years removed (FD-691)",
+   "market_structure": "whether a signal could be traded: when it is known (10-K filing date), universe liquidity, costs, capacity",
+   "risk": "downside: concentration of the sample by sector, dependence on one regime, crowding, how a wrong signal would hurt",
+   "skeptic": "whether the evidence supports the conclusion at all: sample size, survivorship, look-ahead, correlation vs cause, multiple tests",
+   "director": "a synthesis that keeps the disagreements and decides the next research step"
+  },
+  "roles": {
+   "bull": {
+    "position": "for",
+    "claims": [
+     "registered test T1 verdict SUPPORTED",
+     "median excess margin change = +0.022",
+     "median excess underlying change = +0.012",
+     "share reported up = +0.673",
+     "share underlying up = +0.592"
+    ],
+    "evidence": [
+     {
+      "claim": "DAL restructuring charges, fiscal 2020 (48.1% of revenue)",
+      "value": 8219000000,
+      "unit": "USD",
+      "cik": 27904,
+      "ticker": "DAL",
+      "concept": "RestructuringCharges",
+      "period_end": "2020-12-31",
+      "accession": "0000027904-21-000003",
+      "filed": "2021-02-12",
+      "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "DAL operating_income for the year ended 2020-12-31",
+      "value": -12469000000,
+      "unit": "USD",
+      "cik": 27904,
+      "ticker": "DAL",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2020-12-31",
+      "accession": "0000027904-21-000003",
+      "filed": "2021-02-12",
+      "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "DAL operating_income for the year ended 2021-12-31",
+      "value": 1886000000,
+      "unit": "USD",
+      "cik": 27904,
+      "ticker": "DAL",
+      "concept": "OperatingIncomeLoss",
+      "period_end": "2021-12-31",
+      "accession": "0000027904-22-000003",
+      "filed": "2022-02-11",
+      "source": "SEC 10-K as first filed (0000027904-22-000003), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "FSLR restructuring charges, fiscal 2016 (28.2% of revenue)",
+      "value": 818792000,
+      "unit": "USD",
+      "cik": 1274494,
+      "ticker": "FSLR",
+      "concept": "RestructuringCharges",
+      "period_end": "2016-12-31",
+      "accession": "0001274494-17-000006",
+      "filed": "2017-02-22",
+      "source": "SEC 10-K as first filed (0001274494-17-000006), via state/fb71/panel.json.gz",
+      "verifiable": false
+     }
+    ]
+   },
+   "bear": {
+    "position": "against",
+    "claims": [
+     "share underlying up only 59%: close to a coin flip",
+     "alternative explanation: low margins simply revert to the mean",
+     "alternative explanation: companies that restructure were already cheap, so returns reflect value, not the charge"
+    ],
+    "evidence": []
+   },
+   "economist": {
+    "position": "mechanism plausible; regime-dependent",
+    "claims": [
+     "the 10-year minus 3-month spread ranged -1.82 pp (2023-05-05) to +3.80 pp (2004-05-14) in the data: the test window spans one zero-rate era and one rate shock",
+     "PROJECT TITAN found 5 sector-factor sensitivities stable in both windows (of 50 tried): Energy ~ oil; Consumer Staples ~ 10-year yield; Materials ~ gold; Materials ~ US dollar; Materials ~ credit (high yield minus Treasuries)",
+     "mechanism: Restructuring costs are recognised up front while the savings arrive later; once the charge stops and savings land, operating margin rises above what a trailing multiple assumes."
+    ],
+    "evidence": []
+   },
+   "accounting": {
+    "position": "accounting noise small",
+    "claims": [
+     "699 of 21483 values in the sample changed XBRL concept from the prior year (a definition change can masquerade as a trend)",
+     "1211 of 21483 values were later restated by more than 2% (the test uses first-filed values, so restatements do not leak)",
+     "4 fiscal years of former SPAC shells were removed under BOT 1's FD-691"
+    ],
+    "evidence": [],
+    "measures": {
+     "concept_switches": 699,
+     "restated": 1211,
+     "values": 21483,
+     "fd691_years_removed": 4
+    }
+   },
+   "market_structure": {
+    "position": "tradable in principle; timing must follow filing dates",
+    "claims": [
+     "the signal is known only when the 10-K is filed (EDGAR acceptance time), weeks after the fiscal year ends; a test must start then",
+     "universe: S&P 500 large caps (liquid); FB63.1's execution model charges 10 basis points per trade and fills gaps at the open",
+     "capacity is not a constraint at research scale; crowding is unknown (no positioning data)"
+    ],
+    "evidence": []
+   },
+   "risk": {
+    "position": "risks named",
+    "claims": [
+     "sample concentration: Industrials 21%, Information Technology 20%, Health Care 15%",
+     "regime: most observations are from 2011-2021 low rates; a 2022-style shock is a small part",
+     "a wrong signal fails quietly: a fundamental premise can hold while prices already reflect it (no expectations data)"
+    ],
+    "evidence": []
+   },
+   "skeptic": {
+    "position": "1 high-severity objections still open after one round",
+    "claims": [
+     "What assumption is most important?: the mechanism assumes: Restructuring costs are recognised up front while the savings arrive later; once the charge stops and savings land, operating margin rises above what a trailing multiple assumes.",
+     "Is there a simpler explanation?: simpler explanation: low margins simply revert to the mean",
+     "Am I confusing correlation with causation?: an observational association across companies, no experiment"
+    ],
+    "evidence": []
+   },
+   "director": {
+    "position": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "claims": [
+     "status: CHALLENGED"
+    ],
+    "disagreements_kept": [
+     "bull (for) vs bear (against)",
+     "economist (mechanism plausible; regime-dependent) vs skeptic (1 high-severity objections still open after one round)",
+     "market_structure (tradable in principle; timing must follow filing dates) vs risk (risks named)"
+    ],
+    "evidence": []
+   }
+  },
+  "decision": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+  "status": "CHALLENGED"
+ },
+ "redteam": {
+  "rounds": 1,
+  "stop_rule": "one round; open objections are recorded, not argued further; objections only a return test can answer are DEFERRED TO FORMAL TEST and become required controls in the BOT 3 handoff",
+  "objections": [
+   {
+    "question": "What assumption is most important?",
+    "objection": "the mechanism assumes: Restructuring costs are recognised up front while the savings arrive later; once the charge stops and savings land, operating margin rises above what a trailing multiple assumes.",
+    "response": "tested only on fundamentals (registered test T1: SUPPORTED); the market reaction is untested",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Which source is weakest?",
+    "objection": "XBRL concept choice: a company can file the same item under different concepts across years",
+    "response": "first-filed values with concept priority lists; the accounting role counts concept switches in the sample",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What relevant information is missing?",
+    "objection": "missing: prices and expectations around each signal (held by BOT 3, not used here)",
+    "response": "a data request goes to the owner of the data; nothing is estimated",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "Is there a simpler explanation?",
+    "objection": "simpler explanation: low margins simply revert to the mean",
+    "response": "sector-relative measures remove sector-wide moves; mean reversion is NOT removed by the registered design",
+    "status": "OPEN",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Am I confusing correlation with causation?",
+    "objection": "an observational association across companies, no experiment",
+    "response": "stated as an association; a causal claim needs a design BOT 3 has not run",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Is the finding already priced in?",
+    "objection": "a fundamental pattern can be fully reflected in prices already",
+    "response": "only a return test after costs can answer it: written into the BOT 3 handoff as a required control; FB71 makes no return claim",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be a data artifact?",
+    "objection": "sample 223; zero tags, concept switches and restatements could create the pattern",
+    "response": "zero tags skipped, FD-691 shell years removed, first-filed values used",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "Could this be survivorship bias?",
+    "objection": "the universe is today's S&P 500: failed and shrunk companies are missing",
+    "response": "stated on every result; the formal test must use a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's): written into the handoff",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be hindsight bias?",
+    "objection": "thresholds could have been chosen after seeing the data",
+    "response": "the sample, measure and support/falsify rule were registered and committed before the run",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What observation would disprove the idea?",
+    "objection": "disproof: a sector-relative 12-month return at or below 0 on average for the signal group in BOT 3's test, or underlying margin recovery in 50% or fewer of cases",
+    "response": "the criterion is numeric and written before the test",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   }
+  ],
+  "open": 3,
+  "open_high": 1,
+  "deferred": [
+   "Is the finding already priced in?",
+   "Could this be survivorship bias?"
+  ],
+  "accept": false
+ }
+}

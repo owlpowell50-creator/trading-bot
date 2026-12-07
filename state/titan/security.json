@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T12:17:14Z",
+ "generated": "2026-12-07T23:41:12Z",
  "roles": {
   "RESEARCH READER": {
    "read": [
@@ -166,7 +166,7 @@
   "state/learn/*.jsonl"
  ],
  "write_scan": {
-  "checked": "2026-12-06T12:17:11Z",
+  "checked": "2026-12-07T23:41:09Z",
   "packages": {
    "tools/titan": [
     "Company/_registry/expansion_checkpoint_titan.json",
@@ -347,7 +347,8 @@
     "contents_write": true,
     "commands": [
      "tools.factor_data",
-     "tools.fb631"
+     "tools.fb631",
+     "tools.fb631.diagnose"
     ]
    },
    {
@@ -361,6 +362,74 @@
     "commands": [
      "tools.factor_data",
      "tools.fb63"
+    ]
+   },
+   {
+    "workflow": "fb64.yml",
+    "secrets": [
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY",
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.factor_data",
+     "tools.fb64"
+    ]
+   },
+   {
+    "workflow": "fb68_sec.yml",
+    "secrets": [
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.fb68.secfetch"
+    ]
+   },
+   {
+    "workflow": "fb691.yml",
+    "secrets": [
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.fb691",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "fb692.yml",
+    "secrets": [
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.fb692",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "fb70.yml",
+    "secrets": [
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY",
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.fb70",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "fb71_panel.yml",
+    "secrets": [
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.fb71.panel"
     ]
    },
    {
@@ -533,6 +602,7 @@
    "www.bls.gov",
    "www.federalreserve.gov",
    "www.sec.gov",
+   "www.treasurydirect.gov",
    "www.w3.org"
   ],
   "live_endpoint_references": [
@@ -548,7 +618,7 @@
   "real_money_disabled": true
  },
  "secret_scan": {
-  "files": 478,
+  "files": 730,
   "hits": [],
   "ok": true
  },
@@ -672,7 +742,7 @@
  },
  "audit_log": {
   "file": "state/titan/security_audit.jsonl",
-  "entries": 156
+  "entries": 168
  },
  "not_enforceable_here": [
   "the Claude chats' own tool permissions (set in the Claude apps by the owner)",

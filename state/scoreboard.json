@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-07",
  "deflation": {
-  "variants_tested": 57,
-  "backtest_avg_r": 0.0838,
-  "trade_sd_r": 1.186,
-  "backtest_trades": 2366,
-  "luck_from_choosing_r": 0.0568,
-  "deflated_avg_r": 0.0271,
-  "prob_edge_real": 0.866
+  "variants_tested": 54,
+  "backtest_avg_r": 0.0836,
+  "trade_sd_r": 1.185,
+  "backtest_trades": 2371,
+  "luck_from_choosing_r": 0.0562,
+  "deflated_avg_r": 0.0274,
+  "prob_edge_real": 0.87
  },
  "day_trader": {
   "since": "2026-11-30",
@@ -16,26 +16,26 @@
   "total_r": -0.02,
   "wins": 4,
   "pnl": 58.21,
-  "expected_r": 0.0271,
-  "band_r": 0.8786,
+  "expected_r": 0.0274,
+  "band_r": 0.8779,
   "trades_for_firm_verdict": 250,
-  "trades_to_prove_edge": 7358,
+  "trades_to_prove_edge": 7186,
   "verdict": "too early: 7 trades under the current rules; a verdict needs 30+, a firm one about 250",
   "tone": "wait"
  },
  "long_term": {
   "since": "2026-11-12",
-  "as_of": "2026-12-04",
-  "return": -0.0805,
+  "as_of": "2026-12-07",
+  "return": -0.0821,
   "worst_fall": -0.0827,
   "benchmarks": {
-   "S&P 500": -0.0389,
-   "Nasdaq": -0.0465,
-   "Dow": -0.0294
+   "S&P 500": -0.0496,
+   "Nasdaq": -0.0617,
+   "Dow": -0.0366
   },
-  "vs_sp500": -0.0416,
+  "vs_sp500": -0.0325,
   "payouts_owed": 5746.87,
-  "return_with_payouts": -0.023,
+  "return_with_payouts": -0.0246,
   "worst_fall_with_payouts": -0.0703
  },
  "costs": {
@@ -49,9 +49,9 @@
   "verdict": "costs 3.17 bp a round trip: above the 2 bp assumed but within the double-cost test"
  },
  "combined": {
-  "combined_equity": 190239.96000000002,
+  "combined_equity": 190074.52000000002,
   "combined_peak": 197394.92308600002,
-  "drawdown": -0.03624694583904149,
+  "drawdown": -0.03708506263259207,
   "limit": -0.1,
   "lt_us_stock_share": 0.0,
   "same_direction_halving": false
@@ -66,7 +66,7 @@
    {
     "condition": "A full quarter of paper trading",
     "status": "pending",
-    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 3 trading days so far"
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 4 trading days so far"
    },
    {
     "condition": "Both bots ran every trading day (2 missed days at most)",
@@ -101,7 +101,7 @@
    {
     "condition": "Both bots together never 10% below their combined peak",
     "status": "pending",
-    "detail": "now -3.6% from the combined peak"
+    "detail": "now -3.7% from the combined peak"
    }
   ],
   "verdict": "On track so far; the decision waits for the full quarter",

@@ -16,7 +16,7 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 493 · hash chain intact |
+| Agent | operational · records 977 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
 | Last completed scan | 2026-12-07T15:09:54Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
@@ -32,9 +32,9 @@ NO QUALIFYING SETUPS in the latest scan: staying in cash.
 
 ## Pending setups
 
-- `OPP-20261205-1357-STLD-quality_trend-1a0247` STLD entry 234.00: not evaluated yet
-- `OPP-20261205-1357-STT-quality_trend-494f85` STT entry 169.00: not evaluated yet · amended: REJECTED (correction) (State Street is a bank (SEC SIC 6022): the industrial quality checks (free cash ...)
-- `OPP-20261205-1400-STLD-quality_trend-1a0247` STLD entry 234.00: not evaluated yet
+- `OPP-20261205-1357-STLD-quality_trend-1a0247` STLD entry 234.00: PENDING
+- `OPP-20261205-1357-STT-quality_trend-494f85` STT entry 169.00: PENDING · amended: REJECTED (correction) (State Street is a bank (SEC SIC 6022): the industrial quality checks (free cash ...)
+- `OPP-20261205-1400-STLD-quality_trend-1a0247` STLD entry 234.00: PENDING
 
 ## Completed setup outcomes (simulated from bars, not broker fills)
 

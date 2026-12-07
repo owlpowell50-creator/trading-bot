@@ -1,0 +1,568 @@
+{
+ "nodes": [
+  {
+   "id": "10-year Treasury yield",
+   "domain": "macro"
+  },
+  {
+   "id": "accruals (earnings above cash)",
+   "domain": "accounting"
+  },
+  {
+   "id": "acquisition spending",
+   "domain": "capital allocation"
+  },
+  {
+   "id": "bank net interest income",
+   "domain": "banking"
+  },
+  {
+   "id": "banks",
+   "domain": "sector"
+  },
+  {
+   "id": "capex slowdown",
+   "domain": "supply chains"
+  },
+  {
+   "id": "cloud spenders' capital spending",
+   "domain": "supply chains"
+  },
+  {
+   "id": "credit spreads",
+   "domain": "credit"
+  },
+  {
+   "id": "data-centre power demand",
+   "domain": "industry structure"
+  },
+  {
+   "id": "debt financing cost",
+   "domain": "credit"
+  },
+  {
+   "id": "duration of regulated cash flows",
+   "domain": "valuation"
+  },
+  {
+   "id": "energy capex",
+   "domain": "capital allocation"
+  },
+  {
+   "id": "funding stress",
+   "domain": "crises"
+  },
+  {
+   "id": "insurer investment income",
+   "domain": "insurance"
+  },
+  {
+   "id": "interest rates",
+   "domain": "macro"
+  },
+  {
+   "id": "margin recovery",
+   "domain": "restructuring"
+  },
+  {
+   "id": "mean reversion",
+   "domain": "statistical inference"
+  },
+  {
+   "id": "multiple compression",
+   "domain": "valuation"
+  },
+  {
+   "id": "next-year earnings change",
+   "domain": "accounting"
+  },
+  {
+   "id": "oil price falls",
+   "domain": "economic history"
+  },
+  {
+   "id": "price reaction",
+   "domain": "market psychology"
+  },
+  {
+   "id": "rate recovery (rate cases)",
+   "domain": "industry structure"
+  },
+  {
+   "id": "real estate (REITs)",
+   "domain": "sector"
+  },
+  {
+   "id": "regulated returns (allowed return on rate base)",
+   "domain": "industry structure"
+  },
+  {
+   "id": "reported beat",
+   "domain": "behavioural finance"
+  },
+  {
+   "id": "restructuring charges",
+   "domain": "restructuring"
+  },
+  {
+   "id": "return on assets",
+   "domain": "business economics"
+  },
+  {
+   "id": "semiconductors",
+   "domain": "sector"
+  },
+  {
+   "id": "strong reported growth",
+   "domain": "expectations"
+  },
+  {
+   "id": "ticker and CIK identity",
+   "domain": "data"
+  },
+  {
+   "id": "utilities",
+   "domain": "sector"
+  },
+  {
+   "id": "utility capital spending",
+   "domain": "capital allocation"
+  },
+  {
+   "id": "utility leverage",
+   "domain": "credit"
+  },
+  {
+   "id": "yield-curve regime",
+   "domain": "macro"
+  }
+ ],
+ "edges": [
+  {
+   "source": "10-year Treasury yield",
+   "target": "utilities",
+   "relation": "monthly sector-fund return sensitivity",
+   "sign": "-",
+   "level": "MEASURED",
+   "evidence": [
+    "2000-01..2012-12: beta -0.014 (t -1.4, 156 months)",
+    "2013-01..2026-11: beta -0.052 (t -4.4, 167 months)",
+    "stable in both windows: False"
+   ],
+   "refs": [
+    "state/titan/network.json (PROJECT TITAN, sector proxy FSUTX)"
+   ],
+   "notes": "a sensitivity of fund returns, not of company fundamentals; it changed between the two windows"
+  },
+  {
+   "source": "10-year Treasury yield",
+   "target": "real estate (REITs)",
+   "relation": "monthly sector-fund return sensitivity",
+   "sign": "-",
+   "level": "MEASURED",
+   "evidence": [
+    "2000-01..2012-12: beta -0.022 (t -1.4, 156 months)",
+    "2013-01..2026-11: beta -0.079 (t -7.8, 167 months)",
+    "stable in both windows: False"
+   ],
+   "refs": [
+    "state/titan/network.json (PROJECT TITAN, sector proxy VGSIX)"
+   ],
+   "notes": "a sensitivity of fund returns, not of company fundamentals; it changed between the two windows"
+  },
+  {
+   "source": "10-year Treasury yield",
+   "target": "banks",
+   "relation": "monthly sector-fund return sensitivity",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "2000-01..2012-12: beta +0.002 (t +0.1, 156 months)",
+    "2013-01..2026-11: beta +0.069 (t +4.4, 167 months)",
+    "stable in both windows: False"
+   ],
+   "refs": [
+    "state/titan/network.json (PROJECT TITAN, sector proxy FSRBX)"
+   ],
+   "notes": "a sensitivity of fund returns, not of company fundamentals; it changed between the two windows"
+  },
+  {
+   "source": "10-year Treasury yield",
+   "target": "duration of regulated cash flows",
+   "relation": "discounts long-dated, bond-like cash flows",
+   "sign": "-",
+   "level": "DOCUMENTED",
+   "evidence": [
+    "the utilities beta is negative and larger since 2013 (row above): consistent with bond-like valuation"
+   ],
+   "refs": [
+    "[[A bond portfolio's loss from a rise in yields is about its duration times the change in yield]]",
+    "[[Interest-rate changes reach every sector through a different channel]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "interest rates",
+   "target": "debt financing cost",
+   "relation": "short-term and maturing debt reprices first (T2)",
+   "sign": "+",
+   "level": "REJECTED",
+   "evidence": [
+    "registered test T2: NOT SUPPORTED; Spearman +0.042 over 300 companies (fiscal 2021-2023)",
+    "utilities only: Spearman +0.053, n 28, median interest growth +42%"
+   ],
+   "refs": [
+    "registry T2",
+    "[[H71-0002 Short-term and maturing debt decides who pays for a rate rise first]]"
+   ],
+   "notes": "the debt-maturity proxy did not rank who paid more; utility interest cost rose a median 42% anyway (new borrowing for capex)"
+  },
+  {
+   "source": "regulated returns (allowed return on rate base)",
+   "target": "utility leverage",
+   "relation": "stable regulated cash flows carry more debt",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "latest fiscal year, debt / EBITDA: utilities median 5.5x (27 companies), industrials median 2.3x (68)",
+    "share above 4x: utilities 81%, industrials 9%"
+   ],
+   "refs": [
+    "INV71-0003",
+    "[[Utility leverage is judged against the rate base and cash flow, not against industrial companies]]",
+    "[[Utilities sector research]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "utility capital spending",
+   "target": "regulated returns (allowed return on rate base)",
+   "relation": "capex grows the rate base on which the allowed return is earned",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "SO capex +42% in fiscal 2025 (2.1x depreciation)",
+    "DUK capex +14% in fiscal 2025 (1.8x depreciation)",
+    "ETR capex +59% in fiscal 2025 (3.3x depreciation)",
+    "left out: NEE, AEP, D: capex or depreciation missing, or standard-concept capex below half of depreciation (only part of construction spending is in us-gaap XBRL)"
+   ],
+   "refs": [
+    "state/fb71/panel.json.gz (10-K capex and depreciation)",
+    "[[Utilities sector research]]"
+   ],
+   "notes": "the capex growth is measured; the rate base and allowed ROE are in rate-case filings, NOT IN XBRL"
+  },
+  {
+   "source": "utility capital spending",
+   "target": "debt financing cost",
+   "relation": "capex funded with new debt raises interest cost regardless of repricing",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "utilities' median interest-expense growth fiscal 2021-2023: +42% (n 28)"
+   ],
+   "refs": [
+    "registry T2 (utilities subset)"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "rate recovery (rate cases)",
+   "target": "debt financing cost",
+   "relation": "regulators let higher costs into rates, with a lag",
+   "sign": "-",
+   "level": "DOCUMENTED",
+   "evidence": [
+    "no FB71 figure: rate-case outcomes are not in an allowed structured source"
+   ],
+   "refs": [
+    "[[Utilities sector research]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "utility leverage",
+   "target": "credit spreads",
+   "relation": "high leverage is priced against regulated stability",
+   "sign": "+",
+   "level": "DOCUMENTED",
+   "evidence": [
+    "FB68 contradiction K6: an industrial threshold flags most utilities by construction"
+   ],
+   "refs": [
+    "INV71-0003",
+    "[[Utility leverage is judged against the rate base and cash flow, not against industrial companies]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "yield-curve regime",
+   "target": "interest rates",
+   "relation": "sets the regime in which the other links are measured",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "10-year minus 3-month spread from -1.82 pp (2023-05-05) to +3.80 pp (2004-05-14) in the stored series"
+   ],
+   "refs": [
+    "state/macro.json (FRED T10Y3M)",
+    "[[The yield curve inverted before each recession since 2000, and the date of a recession is known only months later]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "data-centre power demand",
+   "target": "utility capital spending",
+   "relation": "data centres need electricity; utilities build for it",
+   "sign": "+",
+   "level": "HYPOTHESISED",
+   "evidence": [
+    "SO capex +42% in fiscal 2025 (2.1x depreciation)",
+    "DUK capex +14% in fiscal 2025 (1.8x depreciation)",
+    "the link to data centres is not measured: utilities' 10-Ks do not tag capex by customer"
+   ],
+   "refs": [
+    "HQ3"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "interest rates",
+   "target": "bank net interest income",
+   "relation": "asset-sensitive banks earn less when rates fall",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "JPM net interest income -4.7% in 2020 when rates were cut to zero, -4.1% in 2021",
+    "BAC net interest income -11.3% in 2020 when rates were cut to zero, -1.0% in 2021"
+   ],
+   "refs": [
+    "data/fb68/sec (JPM, BAC 10-Ks)",
+    "[[Banks are analysed through net interest income, credit losses and capital, not revenue and margins]]"
+   ],
+   "notes": "two banks, one rate-cut episode (2020)"
+  },
+  {
+   "source": "interest rates",
+   "target": "insurer investment income",
+   "relation": "reinvestment at lower yields",
+   "sign": "+",
+   "level": "ANECDOTE",
+   "evidence": [
+    "PGR net investment income -17.9% from 2019 to 2021 while reinvestment yields fell",
+    "TRV net investment income +22.9% from 2019 to 2021 while reinvestment yields fell: a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)",
+    "CB net investment income +0.9% from 2019 to 2021 while reinvestment yields fell: a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)"
+   ],
+   "refs": [
+    "data/fb68/sec (PGR, TRV, CB 10-Ks)",
+    "[[Insurers are analysed through underwriting results and reserves, not margins on revenue]]"
+   ],
+   "notes": "1 of 3 insurers fit the mechanism from 2019 to 2021: portfolio growth can outweigh lower yields"
+  },
+  {
+   "source": "cloud spenders' capital spending",
+   "target": "semiconductors",
+   "relation": "one industry's capex is another's revenue (T4)",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "registered test T4 (SUPPORTED): same-year correlation 0.88, one-year lag 0.13, 13 years"
+   ],
+   "refs": [
+    "registry T4",
+    "INV71-0014",
+    "INV71-0022 (correction)",
+    "[[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]]"
+   ],
+   "notes": "same-year only: no lead a strategy could use without dated capex plans"
+  },
+  {
+   "source": "capex slowdown",
+   "target": "semiconductors",
+   "relation": "supplier revenue falls in that year or the next (T9)",
+   "sign": "-",
+   "level": "ANECDOTE",
+   "evidence": [
+    "registered test T9 (SUPPORTED): fell after 3 of 4 slowdowns; base rate 58%"
+   ],
+   "refs": [
+    "registry T9",
+    "INV71-0018",
+    "[[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]]"
+   ],
+   "notes": "four slowdowns: the rule is met, the sample is tiny and the base rate is high"
+  },
+  {
+   "source": "accruals (earnings above cash)",
+   "target": "next-year earnings change",
+   "relation": "accruals reverse (T3, T8)",
+   "sign": "-",
+   "level": "MEASURED",
+   "evidence": [
+    "T3: top accrual quintile -0.18% vs bottom +2.75% (median next-year change in net income / assets, 4919 company-years)",
+    "T8: negative in 3 of 3 return-on-assets bands"
+   ],
+   "refs": [
+    "registry T3, T8",
+    "[[H71-0005 Earnings far above operating cash flow tend to fade the next year]]",
+    "[[Free cash flow can fall while revenue rises]]"
+   ],
+   "notes": "prior art: Sloan (1996)"
+  },
+  {
+   "source": "restructuring charges",
+   "target": "margin recovery",
+   "relation": "margins recover after the charge (T1)",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "T1: median sector-relative change in underlying margin +1.2% (223 cases)"
+   ],
+   "refs": [
+    "registry T1"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "mean reversion",
+   "target": "margin recovery",
+   "relation": "a matched control with an equally low margin recovers as much (T7)",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "T7: treated minus matched control -1.05% over 78 pairs; treated better in 47%"
+   ],
+   "refs": [
+    "registry T7",
+    "[[H71-0001 Margins recover after a restructuring year by more than the charge itself]]",
+    "[[A recovery after a bad year is mostly mean reversion unless a matched control says otherwise]]"
+   ],
+   "notes": "the restructuring link is no larger than mean reversion"
+  },
+  {
+   "source": "acquisition spending",
+   "target": "return on assets",
+   "relation": "heavy acquirers earn lower returns later (T5)",
+   "sign": "-",
+   "level": "REJECTED",
+   "evidence": [
+    "T5 FALSIFIED: acquirers' median sector-relative change +0.10% vs +0.00% (542 acquirer-years)"
+   ],
+   "refs": [
+    "registry T5",
+    "[[H71-0004 Companies that spend most of their cash flow on acquisitions earn lower returns afterwards]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "strong reported growth",
+   "target": "multiple compression",
+   "relation": "a price can fall when the multiple falls faster than earnings rise",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "T6: 22 of 85 companies with net income and cash flow up 15%+ fell over the year; fallers' median earnings-yield rank in sector 0.683 vs risers' 0.346"
+   ],
+   "refs": [
+    "registry T6",
+    "[[H71-0007 Strong results can still disappoint when expectations were higher]]"
+   ],
+   "notes": "descriptive: no expectations data for these companies"
+  },
+  {
+   "source": "reported beat",
+   "target": "price reaction",
+   "relation": "a beat is not a rise",
+   "sign": null,
+   "level": "ANECDOTE",
+   "evidence": [
+    "3 of 5 beats followed by a loss against SPY (COST, NVDA, V; 1 point-in-time estimate)"
+   ],
+   "refs": [
+    "state/reality/consensus_*.json (BOT 1, FB57)",
+    "INV71-0021",
+    "[[An estimate quoted after the release is not what the market knew before it]]"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "oil price falls",
+   "target": "energy capex",
+   "relation": "producers cut capex after a price fall",
+   "sign": "-",
+   "level": "MEASURED",
+   "evidence": [
+    "2014->2016: capex -54%, operating cash flow -54%, capex / operating cash flow after 0.83",
+    "2019->2021: capex -43%, operating cash flow +12%, capex / operating cash flow after 0.25"
+   ],
+   "refs": [
+    "state/fb71/panel.json.gz",
+    "[[An oil producer's cash flow follows the commodity price, so leverage is tested at low prices]]"
+   ],
+   "notes": "two episodes, today's survivors only (bankrupt shale producers are missing)"
+  },
+  {
+   "source": "credit spreads",
+   "target": "funding stress",
+   "relation": "spread widening marks system-wide funding stress",
+   "sign": "+",
+   "level": "MEASURED",
+   "evidence": [
+    "Baa corporate spreads (FRED, PROJECT TITAN labels) were labelled stressed in 3 episodes: 2002-09 to 2002-11; 2008-09 to 2009-07; 2016-02 to 2016-02",
+    "the Chicago Fed financial conditions index peaked at +3.09 on 2008-11-28 in the stored series (positive = tighter than average)"
+   ],
+   "refs": [
+    "state/titan/credit_history.json",
+    "state/macro.json (NFCI)"
+   ],
+   "notes": ""
+  },
+  {
+   "source": "ticker and CIK identity",
+   "target": "return on assets",
+   "relation": "a member with no filings under its CIK is silently missing from every test",
+   "sign": null,
+   "level": "MEASURED",
+   "evidence": [
+    "XOM is listed under CIK 2115436, which has no 10-K in the panel; the FB68 archive holds CIK 34088 (EXXON MOBIL CORP), no longer listed: possibly a predecessor after a holding-company reorganisation; FB71 does not merge the two",
+    "HONA is listed under CIK 2089271 with no 10-K yet; CIK 773840 (HONEYWELL INTERNATIONAL INC) is still a member as HON: HONA is most likely a spin-off of it, not its successor; no history is carried over",
+    "VYLR (Vylor) is listed under CIK 2128626 with no 10-K yet: most likely a new company or spin-off; no history is invented"
+   ],
+   "refs": [
+    "INV71-0024",
+    "[[A ticker is an identity only on a date]]"
+   ],
+   "notes": "a data link, not an economic one: it decides what every other edge can see"
+  }
+ ],
+ "levels": {
+  "MEASURED": 16,
+  "DOCUMENTED": 3,
+  "ANECDOTE": 3,
+  "HYPOTHESISED": 1,
+  "REJECTED": 2
+ },
+ "domains": [
+  "accounting",
+  "banking",
+  "behavioural finance",
+  "business economics",
+  "capital allocation",
+  "credit",
+  "crises",
+  "data",
+  "economic history",
+  "expectations",
+  "industry structure",
+  "insurance",
+  "macro",
+  "market psychology",
+  "restructuring",
+  "sector",
+  "statistical inference",
+  "supply chains",
+  "valuation"
+ ],
+ "unknown_nodes": [],
+ "rule": "no edge without evidence; every edge names its level and its sources"
+}

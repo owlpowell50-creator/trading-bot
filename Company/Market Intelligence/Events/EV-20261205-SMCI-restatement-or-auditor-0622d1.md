@@ -40,7 +40,7 @@ Super Micro Computer, Inc. Delays 10-Q Filing Due to Internal Control Weaknesses
 
 ## AFFECTED MARKETS
 
-- Super Micro Computer, Inc. (SMCI): CIK 1375365, Nasdaq, sector Information Technology (SIC 3571 Electronic Computers, approximate mapping)
+- [[Super Micro Computer, Inc. (SMCI)|Super Micro Computer, Inc. (SMCI)]]: CIK 1375365, Nasdaq, sector Information Technology (SIC 3571 Electronic Computers, approximate mapping)
 - Instruments: HYG, LQD, SMCI, XLK
 - Countries: —
 
@@ -147,4 +147,4 @@ Super Micro Computer, Inc. Delays 10-Q Filing Due to Internal Control Weaknesses
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> HIGH (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Super Micro Computer, Inc. (SMCI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Super Micro Computer, Inc. (SMCI)]] · [[00 - Trading Opportunity Agent]]

@@ -1,208 +1,201 @@
 {
- "date": "2026-12-04",
- "data_through": "2026-12-04",
- "generated": "2026-12-04T21:37Z",
+ "date": "2026-12-07",
+ "data_through": "2026-12-07",
+ "generated": "2026-12-07T20:57Z",
  "thoughts": [
   "the bot holds its T-bill fund under the owner's cash paper policy (Financial Brain 40.0); the experimental rotation, run as a shadow portfolio without orders, would hold real estate 36%, cash 33%, commodities 31% if the month ended today",
-  "foreign stocks would get in after a 0.9% rise (others unchanged)",
-  "US stocks would get in after a 1.7% rise (others unchanged)",
-  "7-10y Treasuries would get in after a 2.7% rise (others unchanged)",
-  "portfolio volatility 6.0% against a cap of 22.3%",
-  "S&P 500 is -0.6% vs its 200-day average and -6.5% from its 1-year high",
-  "live account -8.0% from its high (-2.3% counting the fund payouts the paper broker never credited)",
-  "worst stress scenario for today's holdings: credit crisis -16.1%",
-  "since 2026-11-12 the live account is -2.3% with US stocks -3.8%; in the 40-year backtest, 15-day stretches with a similar market move left the bot between -3.8% and +2.0% (middle -0.8%) - today's result is worse than most",
+  "foreign stocks would get in after a 1.0% rise (others unchanged)",
+  "7-10y Treasuries would get in after a 2.6% rise (others unchanged)",
+  "US stocks would get in after a 2.8% rise (others unchanged)",
+  "portfolio volatility 0.0% against a cap of 22.3%",
+  "S&P 500 is -1.7% vs its 200-day average and -7.5% from its 1-year high",
+  "live account -8.2% from its high (-2.4% counting the fund payouts the paper broker never credited)",
+  "worst stress scenario for today's holdings: equity crash +0.0%",
+  "since 2026-11-12 the live account is -2.4% with US stocks -4.8%; in the 40-year backtest, 16-day stretches with a similar market move left the bot between -4.3% and +2.2% (middle -1.0%) - today's result is worse than most",
   "tracking check paused: the bot holds cash by the owner's policy, so it is meant to differ from the rotation's mix",
-  "tail risk of today's holdings (history since 1987): a 1-in-20 bad day loses -1.0%, a 1-in-20 bad month -3.8%; the average of the worst 1% of months is -14.7%",
-  "after the next rebalance the 1-in-20 bad month would be -4.1% (worst 1% of months -16.3%)",
-  "where the risk comes from: real estate 72%, commodities 28% of the portfolio's swings (last year of data)",
-  "unrealised P&L -5,837 USD: commodities -6,500, cash +15, real estate +648",
-  "day trader last 10 sessions: 21 closed trades, 11 winners, avg R -0.12",
+  "tail risk of today's holdings (history since 1987): a 1-in-20 bad day loses -0.0%, a 1-in-20 bad month -0.0%; the average of the worst 1% of months is -0.0%",
+  "after the next rebalance the 1-in-20 bad month would be -4.0% (worst 1% of months -16.3%)",
+  "unrealised P&L +23 USD: cash +23",
+  "day trader last 10 sessions: 21 closed trades, 11 winners, avg R -0.03",
   "skill pack looked at 108 breakouts; most common decision: time machine (95)",
   "day trader under the current rules: 5 trades, average -0.16R vs +0.027R expected (deflated for 57 variants tested) - far too few trades to judge yet"
  ],
  "alerts": [
   {
    "level": "amber",
-   "text": "foreign stocks is within 0.9% of entering the portfolio"
-  },
-  {
-   "level": "amber",
-   "text": "US stocks is within 1.7% of entering the portfolio"
+   "text": "foreign stocks is within 1.0% of entering the portfolio"
   }
  ],
  "risk": {
   "var_1d": {
-   "n": 5240,
+   "n": 10060,
    "horizon": 1,
-   "var95": 0.010361710737371882,
-   "es95": 0.01909593530374333,
-   "var99": 0.02523006325035793,
-   "es99": 0.03629380155702512,
-   "worst": 0.08067797470974575
+   "var95": 1.5616438355792184e-06,
+   "es95": 2.8450121190691068e-06,
+   "var99": 4.520547945197073e-06,
+   "es99": 5.3739726027612896e-06,
+   "worst": 7.342465753401584e-06
   },
   "var_21d": {
-   "n": 1044,
+   "n": 2012,
    "horizon": 21,
-   "var95": 0.03827156512193683,
-   "es95": 0.07348418846074788,
-   "var99": 0.10234181313489316,
-   "es99": 0.14682178926584474,
-   "worst": 0.1892913341209617
+   "var95": 4.241012010552936e-05,
+   "es95": 4.82282256140254e-05,
+   "var99": 5.060154203739842e-05,
+   "es99": 5.2589120019536086e-05,
+   "worst": 5.766968431974995e-05
   },
   "var_21d_target": {
    "n": 1044,
    "horizon": 21,
-   "var95": 0.0405702579458316,
-   "es95": 0.08138914973714698,
-   "var99": 0.11465127937622856,
-   "es99": 0.16347338519771062,
-   "worst": 0.21312462681385763
+   "var95": 0.04049475182481376,
+   "es95": 0.08130738864282633,
+   "var99": 0.11452398691429815,
+   "es99": 0.16326836027244934,
+   "worst": 0.21291481674277224
   },
-  "risk_contrib": {
-   "COMMOD": 0.2815949119259443,
-   "REIT": 0.7184050880740557
-  },
+  "risk_contrib": {},
   "attribution": {
-   "COMMOD": -6499.849904,
-   "CASH": 15.455025,
-   "REIT": 647.83121
+   "CASH": 23.182582
   }
  },
  "preview": {
   "target": {
-   "COMMOD": 0.3064018150168937,
-   "REIT": 0.360264851649773,
-   "CASH": 0.33333333333333326
+   "COMMOD": 0.3085114678480342,
+   "REIT": 0.3581551988186324,
+   "CASH": 0.3333333333333335
   },
   "held": {
-   "COMMOD": 0.18433904889462407,
-   "CASH": 0.43152316313610545,
-   "REIT": 0.3841377879692705
+   "CASH": 1.0
   },
   "changes": [
    [
+    "REIT",
+    0,
+    0.3581551988186324
+   ],
+   [
     "CASH",
-    0.43152316313610545,
-    0.33333333333333326
+    1.0,
+    0.3333333333333335
    ],
    [
     "COMMOD",
-    0.18433904889462407,
-    0.3064018150168937
+    0,
+    0.3085114678480342
    ]
   ]
  },
  "scores": {
-  "US": 0.002706727796398948,
-  "INTL": 0.009853660702996314,
-  "BONDS": -0.006925692095257101,
-  "LONGBONDS": -0.015405040353887678,
-  "REIT": 0.07074725641246797,
-  "GOLD": -0.09067487872332636,
-  "COMMOD": 0.12267309020705452,
-  "CASH": 0.019429486410626435
+  "US": -0.007815027231021935,
+  "INTL": 0.009406206836005682,
+  "BONDS": -0.005778324073178835,
+  "LONGBONDS": -0.013815208721121889,
+  "REIT": 0.06592756418834315,
+  "GOLD": -0.09256215233123395,
+  "COMMOD": 0.11003547309618815,
+  "CASH": 0.01977704204155491
  },
  "flips": [
   {
    "asset": "COMMOD",
    "status": "held",
-   "score": 0.12267309020705452,
-   "move": -0.09196230380598769,
+   "score": 0.11003547309618815,
+   "move": -0.08131130332517944,
    "to": "drop out"
   },
   {
    "asset": "REIT",
    "status": "held",
-   "score": 0.07074725641246797,
-   "move": -0.04792706186685136,
+   "score": 0.06592756418834315,
+   "move": -0.04329611476172868,
    "to": "drop out"
   },
   {
    "asset": "INTL",
    "status": "out",
-   "score": 0.009853660702996314,
-   "move": 0.009482389459244844,
-   "to": "get in"
-  },
-  {
-   "asset": "US",
-   "status": "out",
-   "score": 0.002706727796398948,
-   "move": 0.016677616845135024,
+   "score": 0.009406206836005682,
+   "move": 0.010274194011602678,
    "to": "get in"
   },
   {
    "asset": "BONDS",
    "status": "out",
-   "score": -0.006925692095257101,
-   "move": 0.026538979305072763,
+   "score": -0.005778324073178835,
+   "move": 0.025703891529935463,
+   "to": "get in"
+  },
+  {
+   "asset": "US",
+   "status": "out",
+   "score": -0.007815027231021935,
+   "move": 0.02780940049472136,
    "to": "get in"
   },
   {
    "asset": "LONGBONDS",
    "status": "out",
-   "score": -0.015405040353887678,
-   "move": 0.03537955016246919,
+   "score": -0.013815208721121889,
+   "move": 0.0340628359509727,
    "to": "get in"
   },
   {
    "asset": "GOLD",
    "status": "out",
-   "score": -0.09067487872332636,
-   "move": 0.12108360646560445,
+   "score": -0.09256215233123395,
+   "move": 0.12379822448599809,
    "to": "get in"
   }
  ],
  "vol": {
   "US": {
-   "1m": 0.31053213093475246,
-   "3m": 0.20012072088881827,
-   "1y": 0.15062315203084978
+   "1m": 0.2730887589950802,
+   "3m": 0.20084857716203142,
+   "1y": 0.15101136343049695
   },
   "INTL": {
-   "1m": 0.23232933040983303,
-   "3m": 0.17064436729875793,
-   "1y": 0.16930029892822637
+   "1m": 0.2109604477949599,
+   "3m": 0.17040424464581017,
+   "1y": 0.16928692671111722
   },
   "BONDS": {
-   "1m": 0.07722587384588657,
-   "3m": 0.06832325981983967,
-   "1y": 0.05332767094046345
+   "1m": 0.07623227546629197,
+   "3m": 0.0683476741848429,
+   "1y": 0.05325802098032008
   },
   "LONGBONDS": {
-   "1m": 0.132099080581375,
-   "3m": 0.1191820189006801,
-   "1y": 0.10017912766978662
+   "1m": 0.1319856731508678,
+   "3m": 0.11923566578214505,
+   "1y": 0.10006033114484167
   },
   "REIT": {
-   "1m": 0.15696593344249463,
-   "3m": 0.1584515827257208,
-   "1y": 0.14341172295491084
+   "1m": 0.14405329214606738,
+   "3m": 0.1587237003758667,
+   "1y": 0.1434685446016913
   },
   "GOLD": {
-   "1m": 0.308328399943995,
-   "3m": 0.2567435350156553,
-   "1y": 0.29674746949965664
+   "1m": 0.3056542742212499,
+   "3m": 0.25494261722961603,
+   "1y": 0.2967516342686397
   },
   "COMMOD": {
-   "1m": 0.16084619568676686,
-   "3m": 0.18630612857566178,
-   "1y": 0.2145021290444227
+   "1m": 0.16086169701558642,
+   "3m": 0.18426452300745422,
+   "1y": 0.2148601464367306
   }
  },
  "stress": {
-  "Equity crash": -0.12368530432651123,
-  "Credit crisis": -0.16132609861443717,
-  "Inflation shock": -0.02766262966685005,
-  "Rate shock": -0.03073102303754164,
-  "Everything falls": -0.09526146248331652
+  "Equity crash": 0.0,
+  "Credit crisis": 0.0,
+  "Inflation shock": 0.0,
+  "Rate shock": 0.0,
+  "Everything falls": 0.0
  },
- "drawdown": -0.022914986276010962,
- "drawdown_broker": -0.08038992230657027,
+ "drawdown": -0.024493857583547718,
+ "drawdown_broker": -0.08196879361410703,
  "portfolio_vol": {
-  "now": 0.05951772913626839,
-  "target": 0.06652359711593266,
+  "now": 0.0,
+  "target": 0.06656092605434989,
   "cap": 0.22339434319461013
  }
 }
