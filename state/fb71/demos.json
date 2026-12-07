@@ -316,6 +316,16 @@
      "investigation": "INV71-0017",
      "question": "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)",
      "conclusion": "the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3"
+    },
+    {
+     "investigation": "INV71-0026",
+     "question": "BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving faster than earnings): keep, reject or needs data?",
+     "conclusion": "BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1."
+    },
+    {
+     "investigation": "INV71-0027",
+     "question": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?",
+     "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1."
     }
    ],
    "evidence": [
@@ -396,13 +406,59 @@
      "filed": "2023-02-23",
      "source": "SEC 10-K as first filed (0001065088-23-000006), via state/fb71/panel.json.gz",
      "verifiable": false
+    },
+    {
+     "claim": "URI ocf for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0022)",
+     "value": 5190000000.0,
+     "cik": 1067701,
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-12-31",
+     "accession": "0001067701-26-000007",
+     "filed": "2026-01-28",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "URI ocf for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0022)",
+     "value": 4546000000.0,
+     "cik": 1067701,
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2024-12-31",
+     "accession": "0001067701-25-000008",
+     "filed": "2025-01-29",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "URI ocf for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0022)",
+     "value": 4704000000.0,
+     "cik": 1067701,
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2023-12-31",
+     "accession": "0001067701-24-000007",
+     "filed": "2024-01-24",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "EW ocf for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0025)",
+     "value": 1595200000.0,
+     "cik": 1099800,
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-12-31",
+     "accession": "0001099800-26-000009",
+     "filed": "2026-02-25",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
     }
    ],
    "explanations": [
     "Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
     "mean reversion of unusually high or low profits",
     "the original effect is real beyond the simpler explanation",
-    "the simpler explanation (mean reversion) accounts for it"
+    "the simpler explanation (mean reversion) accounts for it",
+    "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+    "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)"
    ],
    "findings": [
     "registered test T3: SUPPORTED",
@@ -411,14 +467,20 @@
     "low_accrual_median_next_change: 0.027493475289474816",
     "registered test T8: SUPPORTED",
     "n: 4919",
-    "bands_negative: 3"
+    "bands_negative: 3",
+    "D70-0021 AGX: NEEDS DATA: capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism"
    ],
    "counterarguments": [
     "alternative explanation: mean reversion of unusually high or low profits",
+    "a one-off working-capital release that reverses",
+    "capex cut that harms future growth",
+    "timing of tax or customer payments",
+    "a timing difference around the fiscal year end",
+    "acquisitions changing the balance sheet",
     "red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits"
    ],
-   "conclusion": "the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: the stated biases",
+   "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
    "hypotheses": {
     "H71-0005": {
      "status": "READY FOR FORMAL TESTING",
@@ -440,6 +502,8 @@
    "records": [
     "INV71-0016",
     "INV71-0017",
+    "INV71-0026",
+    "INV71-0027",
     "H71-0005"
    ]
   },
@@ -1373,6 +1437,148 @@
    ],
    "records": [
     "INV71-0003"
+   ]
+  },
+  {
+   "id": "D13",
+   "type": "cross-bot evidence (BOT 1's anomalies)",
+   "title": "Eight dilution alerts from BOT 1, and why none was a plain dilution",
+   "started_from": "the Brain's own queue",
+   "trigger": "BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution): keep, reject or needs data?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 1 score 21 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}",
+   "steps": [
+    {
+     "investigation": "INV71-0030",
+     "question": "BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution): keep, reject or needs data?",
+     "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "TTAN shares_wad for the fiscal year ended 2026-01-31 (BOT 1, FD-70 D70-0037)",
+     "value": 92378699.0,
+     "cik": 1638826,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2026-01-31",
+     "accession": "0001638826-26-000028",
+     "filed": "2026-03-25",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "TTAN shares_wad for the fiscal year ended 2025-01-31 (BOT 1, FD-70 D70-0037)",
+     "value": 42148552.0,
+     "cik": 1638826,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2025-01-31",
+     "accession": "0000950170-25-048834",
+     "filed": "2025-04-02",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "TTAN shares_wad for the fiscal year ended 2024-01-31 (BOT 1, FD-70 D70-0037)",
+     "value": 33267131.0,
+     "cik": 1638826,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2024-01-31",
+     "accession": "0000950170-25-048834",
+     "filed": "2025-04-02",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "PRMB shares_wad for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0038)",
+     "value": 374869000.0,
+     "cik": 2042694,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-012779",
+     "filed": "2026-02-27",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "PRMB shares_wad for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0038)",
+     "value": 242315000.0,
+     "cik": 2042694,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2024-12-31",
+     "accession": "0002042694-25-000003",
+     "filed": "2025-02-27",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "PRMB shares_wad for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0038)",
+     "value": 218338000.0,
+     "cik": 2042694,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2023-12-31",
+     "accession": "0002042694-25-000003",
+     "filed": "2025-02-27",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "RDDT shares_wad for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0042)",
+     "value": 202107978.0,
+     "cik": 1713445,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2025-12-31",
+     "accession": "0001713445-26-000022",
+     "filed": "2026-02-06",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "RDDT shares_wad for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0042)",
+     "value": 145472389.0,
+     "cik": 1713445,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2024-12-31",
+     "accession": "0001713445-25-000018",
+     "filed": "2025-02-13",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    },
+    {
+     "claim": "RDDT shares_wad for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0042)",
+     "value": 59138086.0,
+     "cik": 1713445,
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2023-12-31",
+     "accession": "0001713445-25-000018",
+     "filed": "2025-02-13",
+     "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers"
+   ],
+   "findings": [
+    "D70-0009 FANG: NEEDS DATA: total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; diluted shares +35% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value ",
+    "D70-0010 CTRE: NEEDS DATA: total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, ",
+    "D70-0011 AHR: NEEDS DATA: a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10)",
+    "D70-0037 TTAN: REJECT: listed or formed on 2025-01-14: weighted-average shares jump with the listing (IPO conversion or a new entity), not a dilution decision"
+   ],
+   "counterarguments": [
+    "a convertible conversion that removed debt",
+    "a split the factor did not capture",
+    "shares issued for an acquisition that adds more earnings"
+   ],
+   "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition",
+   "hypotheses": {},
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "none: the question is closed"
+   ],
+   "records": [
+    "INV71-0030"
    ]
   },
   {
@@ -3015,6 +3221,7 @@
   "accounting skepticism",
   "business model analysis",
   "contrarian reasoning",
+  "cross-bot evidence (BOT 1's anomalies)",
   "expectations",
   "falsification of a promising idea",
   "historical analogy",
@@ -3025,5 +3232,5 @@
   "sector method and contradiction",
   "strategy hypothesis generation"
  ],
- "from_queue": 8
+ "from_queue": 9
 }

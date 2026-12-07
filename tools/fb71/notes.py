@@ -188,7 +188,7 @@ def build() -> dict:
             L += [f"> [!warning] Supersedes {', '.join('[[' + names.get(s, s) + ']]' for s in r['supersedes'])}: the earlier record stays as it was written.", ""]
         L += ["## Reasoning chain (14 steps)", "", "| Step | Note |", "|---|---|"]
         for s in r["reasoning_chain"]:
-            L.append(f"| {s['step']} | {link_for(str(s['note']), names).replace('|', '/')[:900]} |")
+            L.append(f"| {s['step']} | {link_for(str(s['note'])[:900].replace('|', '/'), names)} |")
         L += ["", "## Verified facts", ""] + ev_table(r["verified_facts"]) + [""]
         if r.get("counterarguments"):
             L += ["## Counterarguments", ""] + [f"- {c}" for c in r["counterarguments"][:8]] + [""]
@@ -249,7 +249,7 @@ def build() -> dict:
         L = fm("Research", "demonstration", ["type/case-study", "domain/methods"], {"id": d["id"], "kind": d["type"]})
         L += [f"# {names[d['id']]}", "", f"> [!info] {d['type']}. Started from {d['started_from']}; selected by {d['selected_by']}.", "",
               f"**Trigger.** {d['trigger']}", "", f"**Why selected.** {d['why_selected']}", "", "## Steps", ""]
-        L += [f"- {('[[' + names[s['investigation']] + ']]: ') if s.get('investigation') in names else ''}{link_for(str(s['conclusion']), names)[:400]}" for s in d["steps"]]
+        L += [f"- {('[[' + names[s['investigation']] + ']]: ') if s.get('investigation') in names else ''}{link_for(str(s['conclusion'])[:400], names)}" for s in d["steps"]]
         L += ["", "## Evidence", ""] + ev_table(d["evidence"], 10) + ["", "## Explanations considered", ""] + [f"- {e}" for e in d["explanations"]]
         L += ["", "## Findings", ""] + [f"- {link_for(str(f), names)}" for f in d["findings"]] + ["", "## Counterarguments", ""] + [f"- {c}" for c in d["counterarguments"][:8]]
         L += ["", f"**Conclusion.** {link_for(str(d['conclusion']), names)}", "", f"**Uncertainty.** {d['uncertainty']}", "", "## Next research task", ""] + [f"- {q}" for q in d["next_task"]]
@@ -290,6 +290,23 @@ def build() -> dict:
     L += ["", "Data: `state/fb71/graph.json`.", "", "## Related", "", f"- [[{hub}]]", "- [[How interest rates reach a utility]]"]
     W.put("Graph", "Cross-domain reasoning graph", L)
     W.put("Graph", "How interest rates reach a utility", utilities_walk(g, names, hub))
+
+    # ------------------------------------------------------------------ BOT 1's FD-70 ideas
+    fdp = ROOT / "state" / "fb71" / "fd70_review.json"
+    if fdp.exists():
+        fd = json.loads(fdp.read_text())
+        L = fm("Research", "registry", ["type/registry", "domain/methods"], {"ideas": fd["ideas_reviewed"]})
+        L += ["# Review of BOT 1's FD-70 discovery ideas", "", f"BOT 1's FB70 sent {fd['ideas_reviewed']} ideas for BOT 2's reasoning (contract FD-70). FB71's loop reviewed them by detector "
+              "family: contract intake, an independent re-check of BOT 1's figures (FB71's S&P 500 panel; PROJECT TITAN's returns), artifacts FB71 knows, and what FB71 has measured "
+              f"about each mechanism. Verdicts: " + ", ".join(f"{k} {v}" for k, v in fd["by_verdict"].items()) + f". Reply to BOT 1: coordination message {fd.get('coordination_message')}. "
+              "KEEP means worth further research or BOT 3's test; it is never a recommendation.", "",
+              "| Idea | Detector | Company | Observation | Verdict | Why |", "|---|---|---|---|---|---|"]
+        for v in sorted(fd["verdicts"], key=lambda v: (v["detector"], v["idea_id"])):
+            L.append(f"| {v['idea_id']} | {v['detector']} | {v['company_or_market'][:50]} | {v['observation'][:120]} | {v['verdict']} | {v['why'][:220].replace('|', '/')} |")
+        invs_fd = [r for r in invs.values() if r["kind"] == "bot1_ideas"]
+        L += ["", "## Investigations", ""] + [f"- [[{names[r['id']]}]]" for r in invs_fd] + ["", "## Related", "", f"- [[{hub}]]", f"- [[{cc}]]",
+              "- [[00 - Financial Brain 70.0 Market Discovery Command Center]]"]
+        W.put("", "Review of BOT 1's FD-70 discovery ideas", L)
 
     # ------------------------------------------------------------------ agenda and hub
     W.put("", "Research agenda and question queue", agenda_note(reg, names, hub))
@@ -429,7 +446,8 @@ def hub_note(reg, hs, invs, demos, know, g, names, cc) -> list:
     L += ["", "## Demonstrations", ""] + [f"- [[{names[d['id']]}]] ({d['type']})" for d in demos["demos"]]
     L += ["", "## Hard questions", ""] + [f"- [[{names[q['id']]}]]" for q in demos["hard_questions"]]
     L += ["", "## Knowledge added", ""] + [f"- [[{k['title']}]] ({k['level']}, {k['domain']})" for k in know]
-    L += ["", "## Graph", "", "- [[Cross-domain reasoning graph]]", "- [[How interest rates reach a utility]]", "- [[Research agenda and question queue]]", "",
+    L += ["", "## Graph", "", "- [[Cross-domain reasoning graph]]", "- [[How interest rates reach a utility]]", "- [[Research agenda and question queue]]",
+          "- [[Review of BOT 1's FD-70 discovery ideas]]", "",
           "## Related", "", "- [[A small sample cannot tell skill from luck]]", "- [[Every trading idea is logged before it is tested]]"]
     return L
 

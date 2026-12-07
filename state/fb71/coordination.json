@@ -6,7 +6,9 @@
   "Q71-0027": "M-0097",
   "Q71-0018": "M-0098",
   "H71-0005": "M-0098",
-  "Q71-0030": "M-0099"
+  "Q71-0030": "M-0099",
+  "Q71-0041": "M-0100",
+  "fd70:reply": "M-0100"
  },
  "messages": [
   {
@@ -29,6 +31,13 @@
    "at": "2026-12-07",
    "subject": "FB71 data request Q71-0030: identities of XOM, HONA, VYLR; partial utility capex concepts",
    "ack_requested": false
+  },
+  {
+   "id": "M-0100",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 verdicts on FD-70: 51 ideas reviewed (KEEP 2, NEEDS DATA 37, REJECT 12)",
+   "ack_requested": true
   }
  ],
  "how": "vault Company/_coordination/coord.py send (asynchronous; delivery verified by the message id the tool returns; replies arrive in the inbox)"

@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T18:42:44+00:00",
- "repo_commit": "56c451dfc86320d760c43ad7d9b04e1d5fae2e18",
+ "updated": "2026-12-07T18:48:58+00:00",
+ "repo_commit": "660bd109be84535e73a89c610a8e535f1ee0986c",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -140,14 +140,14 @@
   ]
  },
  "registry": {
-  "events": 217,
+  "events": 325,
   "intact": true,
   "broken_at": []
  },
  "events": {
-  "AGENDA_ADD": 31,
-  "AGENDA_STATUS": 80,
-  "INVESTIGATION": 24,
+  "AGENDA_ADD": 41,
+  "AGENDA_STATUS": 110,
+  "INVESTIGATION": 33,
   "TEST_REGISTER": 9,
   "TEST_RESULT": 11,
   "HYP_CREATE": 7,
@@ -155,9 +155,10 @@
   "CONFIDENCE": 12,
   "DEBATE": 7,
   "REDTEAM": 7,
-  "RUN": 7,
-  "HYP_UPDATE": 1,
-  "TEST_CORRECTION": 2
+  "RUN": 8,
+  "HYP_UPDATE": 3,
+  "TEST_CORRECTION": 2,
+  "BOT1_VERDICT": 56
  },
  "hypotheses": {
   "H71-0001": {
@@ -190,7 +191,7 @@
   }
  },
  "agenda": {
-  "items": 31,
+  "items": 41,
   "by_kind": {
    "contradiction": 3,
    "accounting_check": 1,
@@ -198,19 +199,20 @@
    "earnings_quality": 3,
    "mechanism": 5,
    "expectations": 1,
-   "owner_question": 7,
+   "owner_question": 8,
    "followup_test": 2,
    "analogy": 1,
    "bot1_package": 2,
    "correction": 1,
-   "identity_gap": 2
+   "identity_gap": 2,
+   "bot1_ideas": 9
   },
   "by_status": {
-   "DONE": 25,
-   "DEFERRED": 6
+   "DONE": 34,
+   "DEFERRED": 7
   }
  },
- "investigations": 24,
+ "investigations": 33,
  "tests": {
   "T1": "SUPPORTED",
   "T2": "NOT SUPPORTED",
@@ -283,7 +285,7 @@
   ]
  },
  "notes": {
-  "research_cognition": 83,
+  "research_cognition": 94,
   "wiki_lessons": 3
  },
  "graph": {
@@ -295,7 +297,52 @@
  },
  "bot1": {
   "fd691": "ACCEPTED",
-  "consensus": "ACCEPTED"
+  "consensus": "ACCEPTED",
+  "fd70": "ACCEPTED"
+ },
+ "fd70_review": {
+  "coordination_message": "M-0100",
+  "ideas_reviewed": 51,
+  "by_verdict": {
+   "NEEDS DATA": 37,
+   "REJECT": 12,
+   "KEEP": 2
+  },
+  "by_detector": {
+   "A01": {
+    "NEEDS DATA": 4,
+    "REJECT": 4
+   },
+   "A02": {
+    "NEEDS DATA": 7,
+    "REJECT": 2,
+    "KEEP": 1
+   },
+   "A03": {
+    "NEEDS DATA": 2,
+    "KEEP": 1
+   },
+   "A04": {
+    "NEEDS DATA": 4
+   },
+   "A05": {
+    "NEEDS DATA": 2
+   },
+   "A06": {
+    "NEEDS DATA": 5,
+    "REJECT": 3
+   },
+   "A07": {
+    "NEEDS DATA": 7,
+    "REJECT": 3
+   },
+   "A09": {
+    "NEEDS DATA": 3
+   },
+   "A18": {
+    "NEEDS DATA": 3
+   }
+  }
  },
  "anomaly_packages_received": 0,
  "bot3_handoffs": [
@@ -322,6 +369,13 @@
    "at": "2026-12-07",
    "subject": "FB71 data request Q71-0030: identities of XOM, HONA, VYLR; partial utility capex concepts",
    "ack_requested": false
+  },
+  {
+   "id": "M-0100",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 verdicts on FD-70: 51 ideas reviewed (KEEP 2, NEEDS DATA 37, REJECT 12)",
+   "ack_requested": true
   }
  ],
  "colour_groups": {

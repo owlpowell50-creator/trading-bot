@@ -10,7 +10,7 @@ updated: 2026-12-07
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `56c451dfc863`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `660bd109be84`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -18,18 +18,18 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Measure | Value |
 |---|---|
-| Research-loop runs | 7 (24 investigations; each run stopped by a written rule) |
-| Questions in the agenda | 31: owner_question 7, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
-| Agenda status | DONE 25, DEFERRED 6 |
+| Research-loop runs | 8 (32 investigations; each run stopped by a written rule) |
+| Questions in the agenda | 41: bot1_ideas 9, owner_question 8, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
+| Agenda status | DONE 34, DEFERRED 7 |
 | Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
 | Mechanism tests registered before running | 9 (T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED) |
 | Corrections on record | 2 test corrections, 2 investigations that supersede an earlier one |
-| Registry | 217 events, hash chain intact: True |
-| Notes in Research/Cognition | 83 ((hub) 2, Demonstrations 12, Frameworks 10, Graph 2, Hypotheses 7, Investigations 24, Knowledge 11, Mechanism tests 9, Questions 6) |
+| Registry | 325 events, hash chain intact: True |
+| Notes in Research/Cognition | 94 ((hub) 3, Demonstrations 13, Frameworks 10, Graph 2, Hypotheses 7, Investigations 33, Knowledge 11, Mechanism tests 9, Questions 6) |
 | Reasoning graph | 34 concepts, 25 links: MEASURED 16, DOCUMENTED 3, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
 | Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
 | BOT 3 handoffs | 1 |
-| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; anomaly packages received: 0 |
+| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; FD-70 ideas: ACCEPTED (51 reviewed) |
 
 ## Hypotheses
 
@@ -73,18 +73,32 @@ Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H7
 | [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]] | correction | corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0 |
 | [[INV71-0023 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]] | identity_gap | 3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed |
 | [[INV71-0024 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]] | identity_gap | 3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed |
+| [[INV71-0025 BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with]] | bot1_ideas | BOT 1 detector A01 (revenue acceleration with weak stock performance): 8 ideas: NEEDS DATA 4, REJECT 4. Independent re-check: 12 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]] | bot1_ideas | BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]] | bot1_ideas | BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0028 BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in]] | bot1_ideas | BOT 1 detector A04 (unusual increase in capital expenditure): 4 ideas: NEEDS DATA 4. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0029 BOT 1 sent 2 FD-70 ideas from detector A05 (balance-sheet]] | bot1_ideas | BOT 1 detector A05 (balance-sheet deleveraging without valuation improvement): 2 ideas: NEEDS DATA 2. Independent re-check: 4 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0030 BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution)]] | bot1_ideas | BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in]] | bot1_ideas | BOT 1 detector A07 (unexpected change in margins): 10 ideas: NEEDS DATA 7, REJECT 3. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]] | bot1_ideas | BOT 1 detector A09 (divergence between a company and its industry): 3 ideas: NEEDS DATA 3. Independent re-check: 4 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
+| [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]] | bot1_ideas | BOT 1 detector A18 (business model transition): 3 ideas: NEEDS DATA 3. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
 
 ## Evidence gaps
 
+- a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10)
+- capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism
+- capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism
 - dated capex guidance (8-K exhibits, earnings calls)
 - dated capex guidance (8-K exhibits; not in an allowed structured source)
+- dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments)
 - floating-rate share (NOT in XBRL; 10-K debt footnotes)
+- operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion
+- outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically
 - point-in-time GICS history (licensed, not in an allowed source)
 - point-in-time consensus for more than one release; coverage beyond NVDA, COST and V
 - pre-event consensus estimates: NOT available in any allowed source
-- the 8-K (item 2.01 or 4.02) or the 10-K note that explains the change; FB71 cannot read filing text
-- the income-statement detail of other income and gains (partly in XBRL, not in the panel)
-- the prior year's cost line as re-presented in the latest 10-K (in the filing, not in the first-filed panel)
+- segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?)
+- segment revenue and margins (mostly NOT IN XBRL companyfacts)
 
 ## Debates and red teams
 
@@ -120,6 +134,16 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 | BOT 1 FD-691 | identities of former shells | verified 1268/1268 checks |
 | BOT 1 FB57 consensus | expectations | 5 usable of 24 releases, 1 point-in-time |
 
+## BOT 1 evidence
+
+| Contract | Intake | How FB71 used it |
+|---|---|---|
+| FD-691 | ACCEPTED (built 2026-12-06T21:42:17+00:00) | shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports |
+| FB57 consensus (bot/reality/consensus.py) | ACCEPTED (built ?) | expectations: {"releases": 24, "accepted": 5, "point_in_time": 1, "beats": 5, "beats_followed_by_loss_vs_spy": 3, "symbols": ["COST", "NVDA", "V"]} |
+| FD-70 | ACCEPTED (built 2026-12-07T18:40:19Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
+
+FD-70 review: 51 ideas, NEEDS DATA 37, REJECT 12, KEEP 2; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
+
 ## Relationships
 
 [[Cross-domain reasoning graph]] · [[How interest rates reach a utility]]
@@ -135,6 +159,7 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 | BOT 1 | Q71-0022: Data request (BOT 1 or the owner): dated capex guidance (8-K exhibits; not in an allowed structured source) | SENT (M-0097) |
 | BOT 1 | Q71-0027: Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates) | SENT (M-0097) |
 | BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | SENT (M-0099) |
+| BOT 1 | Q71-0041: Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) | SENT (M-0100) |
 
 ## Validation results
 

@@ -39,6 +39,7 @@ QUEUE_DEMOS = [
     ("D06", "expectations", "Strong results that still disappoint, and the data that is missing", {"hyp": "H71-0007"}, []),
     ("D07", "risk reasoning", "Who pays for a rate rise first?", {"hyp": "H71-0002"}, []),
     ("D08", "sector method and contradiction", "Why an industrial leverage threshold misreads utilities", {"key_contains": "K6"}, []),
+    ("D13", "cross-bot evidence (BOT 1's anomalies)", "Eight dilution alerts from BOT 1, and why none was a plain dilution", {"key_contains": "detector A06"}, []),
 ]
 
 

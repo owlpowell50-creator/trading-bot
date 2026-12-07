@@ -50,6 +50,10 @@ Signal: accruals = (net income - operating cash flow) / total assets in the late
 | 2026-12-07T18:20:25+00:00 | None | MODERATE | new evidence | registered test T3: SUPPORTED |
 | 2026-12-07T18:20:26+00:00 | MODERATE | MODERATE | new evidence | follow-up T8 SUPPORTED |
 
+> [!note] new case from BOT 1 (lineage) (2026-12-07T18:47:21+00:00): FD-70 D70-0025 (Edwards Lifesciences Corp (EW, CIK 1099800)): free cash flow rose by +7.6% of assets against net income's -22.6%: an instance of this mechanism; no new hypothesis created
+
+> [!note] new case from BOT 1 (lineage) (2026-12-07T18:47:42+00:00): FD-70 D70-0028 (Solventum Corp (SOLV, CIK 1964738)): accruals rose from -4.9% to +8.3% of assets: net income up, operating cash flow down: an instance of this mechanism; no new hypothesis created
+
 ## Debate
 
 > [!warning] scripted role-based analysis (deterministic code, one author, no independent model calls). Each role argues from its own evidence requirement; disagreements are kept, not averaged.
@@ -86,6 +90,8 @@ Director's decision: supported on fundamentals, but high-severity objections rem
 
 - [[INV71-0016 Is there evidence for the mechanism 'Earnings far above operating]]: supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test
 - [[INV71-0017 Red-team follow-up does the accrual effect survive inside]]: the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3
+- [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]]: BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
+- [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]]: BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
 
 ## Handoff to BOT 3
 

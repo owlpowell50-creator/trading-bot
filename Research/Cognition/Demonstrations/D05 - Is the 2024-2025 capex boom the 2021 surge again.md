@@ -20,7 +20,7 @@ tags:
 
 ## Steps
 
-- [[INV71-0018 Is the 2024-2025 data-centre capex boom like the 2021 surge that]]: Analogy, not a forecast: one earlier cycle is an anecdote, not a pattern; similarity is not a forecast. The idea it generated ([[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]]) was tested on every slowdown year (T9 SUPPORTED, 4 of 5 vs a 58% base rate): supported on fundamentals, but high-severity objections remain open; investigate them be
+- [[INV71-0018 Is the 2024-2025 data-centre capex boom like the 2021 surge that]]: Analogy, not a forecast: one earlier cycle is an anecdote, not a pattern; similarity is not a forecast. The idea it generated ([[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]]) was tested on every slowdown year (T9 SUPPORTED, 4 of 5 vs a 58% base rate): supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test
 
 ## Evidence
 

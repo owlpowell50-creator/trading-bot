@@ -187,6 +187,28 @@ class Handoffs(unittest.TestCase):
             self.assertTrue(any("after realistic costs" in c for c in d["required_controls"]))
 
 
+class Bot1Ideas(unittest.TestCase):
+    def test_every_fd70_verdict_has_a_reason_and_no_kept_idea_failed_its_recheck(self):
+        p = ROOT / "state" / "fb71" / "fd70_review.json"
+        if not p.exists():
+            self.skipTest("no FD-70 review")
+        d = json.loads(p.read_text())
+        self.assertEqual(sum(d["by_verdict"].values()), d["ideas_reviewed"])
+        for v in d["verdicts"]:
+            self.assertIn(v["verdict"], ("KEEP", "NEEDS DATA", "REJECT"))
+            self.assertTrue(v["why"])
+            if v["verdict"] == "KEEP":
+                self.assertEqual(v["recheck"]["disagree"], 0)
+                self.assertFalse(v["artifacts"])
+
+    def test_a_listing_and_a_collapse_are_not_signals(self):
+        from tools.fb71 import bot1ideas as B
+        base = {"detector": "A01", "metrics": {"rev_growth": [0.31, -0.70]}, "available_source_evidence": [], "cutoff": "2026-11-29"}
+        self.assertTrue(any("base effect" in a for a in B.artifacts(base)))
+        self.assertTrue(B.recent_listing({"identity": {"operating_from": "2025-01-14"}, "cutoff": "2026-11-29"}))
+        self.assertIsNone(B.recent_listing({"identity": {"operating_from": "2012-12-14"}, "cutoff": "2026-11-29"}))
+
+
 class OfficialRecords(unittest.TestCase):
     def test_the_official_registry_is_intact_and_nothing_is_validated(self):
         from tools.fb71.registry import Registry

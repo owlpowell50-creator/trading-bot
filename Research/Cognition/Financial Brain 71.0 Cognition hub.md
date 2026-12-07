@@ -66,6 +66,15 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[INV71-0022 Correct registered tests T4, T9 the panel lists Alphabet under GOOG,]]
 - [[INV71-0023 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]]
 - [[INV71-0024 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]]
+- [[INV71-0025 BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with]]
+- [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]]
+- [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]]
+- [[INV71-0028 BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in]]
+- [[INV71-0029 BOT 1 sent 2 FD-70 ideas from detector A05 (balance-sheet]]
+- [[INV71-0030 BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution)]]
+- [[INV71-0031 BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in]]
+- [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]]
+- [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]]
 
 ## Frameworks
 
@@ -90,6 +99,7 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[D06 - Strong results that still disappoint, and the data that is missing]] (expectations)
 - [[D07 - Who pays for a rate rise first]] (risk reasoning)
 - [[D08 - Why an industrial leverage threshold misreads utilities]] (sector method and contradiction)
+- [[D13 - Eight dilution alerts from BOT 1, and why none was a plain dilution]] (cross-bot evidence (BOT 1's anomalies))
 - [[D09 - What a screener misses, and a common belief the data rejected]] (contrarian reasoning)
 - [[D10 - How Realty Income makes money, and why per-share figures matter]] (business model analysis)
 - [[D11 - AI infrastructure who wins, who carries the cost, who is exposed to the cycle]] (industry relationships)
@@ -123,6 +133,7 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[Cross-domain reasoning graph]]
 - [[How interest rates reach a utility]]
 - [[Research agenda and question queue]]
+- [[Review of BOT 1's FD-70 discovery ideas]]
 
 ## Related
 

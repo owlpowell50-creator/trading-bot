@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-items: 31
+items: 41
 tags:
   - type/registry
   - domain/methods
@@ -46,6 +46,16 @@ Every question the loop found, proposed or received, with its ten-criterion scor
 | Q71-0029 | identity_gap | 0 | 22 | DONE | self-generated (intake scan) | 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM, HONA, VYLR): identity change, new spin-off, or a wrong map? |
 | Q71-0030 | owner_question | 1 | 21 | DEFERRED | proposed by [[INV71-0023 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM,]] | Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) |
 | Q71-0031 | identity_gap | 0 | 22 | DONE | self-generated (intake scan) | 3 S&P 500 members have no 10-K under the CIK the universe lists (XOM, HONA, VYLR): identity change, new spin-off, or a wrong map? |
+| Q71-0032 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data? |
+| Q71-0033 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving faster than earnings): keep, reject or needs data? |
+| Q71-0034 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data? |
+| Q71-0035 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in capital expenditure): keep, reject or needs data? |
+| Q71-0036 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 2 FD-70 ideas from detector A05 (balance-sheet deleveraging without valuation improvement): keep, reject or needs data? |
+| Q71-0037 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution): keep, reject or needs data? |
+| Q71-0038 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in margins): keep, reject or needs data? |
+| Q71-0039 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a company and its industry): keep, reject or needs data? |
+| Q71-0040 | bot1_ideas | 1 | 21 | DONE | self-generated (intake scan) | BOT 1 sent 3 FD-70 ideas from detector A18 (business model transition): keep, reject or needs data? |
+| Q71-0041 | owner_question | 1 | 21 | DEFERRED | proposed by [[INV71-0025 BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with]] | Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) |
 
 The ten criteria: analytical value, evidence quality, importance of the missing evidence, falsifiability, novelty, economic plausibility, data accessibility, financial significance, research cost and the risk of a misleading conclusion (each 1-3).
 

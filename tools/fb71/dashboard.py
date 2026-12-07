@@ -100,7 +100,7 @@ def write() -> dict:
          f"| Notes in Research/Cognition | {m['cog_notes']} (" + ", ".join(f"{k} {v}" for k, v in sorted(m['cog_by_folder'].items())) + ") |",
          f"| Reasoning graph | {len(m['graph'].get('nodes', []))} concepts, {len(m['graph'].get('edges', []))} links: " + ", ".join(f"{k} {v}" for k, v in m['graph'].get('levels', {}).items()) + " |",
          f"| Held-out benchmark (run once) | FB71 {f71.get('mean_score')} vs FB68 {f68.get('mean_score')} ({f71.get('items_fully_passed')} vs {f68.get('items_fully_passed')} of {f71.get('items')} items fully passed) |",
-         f"| BOT 3 handoffs | {len(list((ST / 'handoffs').glob('*.json')))} |", f"| BOT 1 packages accepted | FD-691: {m['intake'].get('fd691', {}).get('status')}; FB57 consensus: {m['intake'].get('consensus', {}).get('status')}; anomaly packages received: {m['intake'].get('anomalies', {}).get('received')} |",
+         f"| BOT 3 handoffs | {len(list((ST / 'handoffs').glob('*.json')))} |", f"| BOT 1 packages accepted | FD-691: {m['intake'].get('fd691', {}).get('status')}; FB57 consensus: {m['intake'].get('consensus', {}).get('status')}; FD-70 ideas: {m['intake'].get('fd70', {}).get('status')} ({(_j('fd70_review.json') or {}).get('ideas_reviewed', 0)} reviewed) |",
          "", "## Hypotheses", "", "| Hypothesis | Status | Support | Path | Fundamental test |", "|---|---|---|---|---|"]
     for h in hs.values():
         L.append(f"| [[{names[h['id']]}]] | {h['status']} | {h.get('confidence')} | {' → '.join(x['to'] for x in h['history'])} | {h['fundamental_test']['id']} {h['fundamental_test']['verdict']} |")
@@ -128,7 +128,17 @@ def write() -> dict:
           "| PROJECT TITAN sensitivities | market links | derived from fund returns; unstable across windows for rates |",
           "| BOT 1 FD-691 | identities of former shells | verified 1268/1268 checks |",
           "| BOT 1 FB57 consensus | expectations | 5 usable of 24 releases, 1 point-in-time |", ""]
-    L += ["## Relationships", "", "[[Cross-domain reasoning graph]] · [[How interest rates reach a utility]]", ""]
+    L += ["## BOT 1 evidence", "", "| Contract | Intake | How FB71 used it |", "|---|---|---|"]
+    for k in ("fd691", "consensus", "fd70"):
+        x = m["intake"].get(k) or {}
+        L.append(f"| {x.get('contract')} | {x.get('status')} (built {x.get('built', '?')}) | {x.get('how_used', '') if k != 'consensus' else 'expectations: ' + json.dumps(x.get('summary', {}))} |")
+    fdp = ST / "fd70_review.json"
+    if fdp.exists():
+        fd = json.loads(fdp.read_text())
+        L += ["", f"FD-70 review: {fd['ideas_reviewed']} ideas, " + ", ".join(f"{k} {v}" for k, v in fd["by_verdict"].items()) + f"; reply {fd.get('coordination_message')}. "
+              "See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: "
+              f"{m['intake'].get('anomalies', {}).get('received')}."]
+    L += ["", "## Relationships", "", "[[Cross-domain reasoning graph]] · [[How interest rates reach a utility]]", ""]
     L += ["## Handoffs", "", "| To | Item | Status |", "|---|---|---|"]
     for p in sorted((ST / "handoffs").glob("*.json")):
         d = json.loads(p.read_text())
@@ -164,7 +174,8 @@ def write() -> dict:
           "tests": {k: v["verdict"] for k, v in sorted(tests.items())}, "benchmark": {"heldout": {s: {"mean": r["mean_score"], "fully_passed": r["items_fully_passed"], "items": r["items"], "at": r["at"]} for s, r in held.items()},
                                                                                   "post_evaluation_changes": m["post_eval"]},
           "notes": {"research_cognition": m["cog_notes"], "wiki_lessons": 3}, "graph": m["graph"].get("levels"),
-          "bot1": {k: (v.get("status") if isinstance(v, dict) else v) for k, v in m["intake"].items() if k in ("fd691", "consensus")},
+          "bot1": {k: (v.get("status") if isinstance(v, dict) else v) for k, v in m["intake"].items() if k in ("fd691", "consensus", "fd70")},
+          "fd70_review": {k: v for k, v in (_j("fd70_review.json") or {}).items() if k in ("ideas_reviewed", "by_verdict", "by_detector", "coordination_message")},
           "anomaly_packages_received": m["intake"].get("anomalies", {}).get("received"), "bot3_handoffs": [p.stem for p in sorted((ST / "handoffs").glob("*.json"))],
           "coordination": m["coord"].get("messages", []), "colour_groups": {"count": 136, "sha256": COLOUR_SHA, "edited": False},
           "remaining_blockers": ["Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX",
