@@ -1,59 +1,33 @@
 {
- "taken_at": "2026-12-04T16:06:22+00:00",
+ "taken_at": "2026-12-07T19:58:40+00:00",
  "environment": "ALPACA-PAPER",
  "account": {
   "account_number": "\u2022\u2022\u2022PJMU",
   "status": "ACTIVE",
   "currency": "USD",
-  "equity": "91954.69",
-  "last_equity": "91843.52381162052",
-  "cash": "865.28",
-  "buying_power": "258511.46",
-  "portfolio_value": "91954.69",
-  "long_market_value": "91089.41",
+  "equity": "91793.16",
+  "last_equity": "92102.18780463439",
+  "cash": "1116.77",
+  "buying_power": "258360.98",
+  "portfolio_value": "91793.16",
+  "long_market_value": "90676.39",
   "created_at": "2026-11-12T15:57:43.300894Z",
   "pattern_day_trader": null,
   "daytrade_count": null
  },
  "positions": [
   {
-   "symbol": "PDBC",
-   "qty": "1280.758601856",
-   "avg_entry_price": "18.31",
-   "current_price": "13.235",
-   "market_value": "16950.840096",
-   "cost_basis": "23450.69",
-   "unrealized_pl": "-6499.849904",
-   "unrealized_plpc": "-0.27717",
-   "unrealized_intraday_pl": "-185.709997",
-   "change_today": "-0.01084",
-   "lastday_price": "13.38"
-  },
-  {
    "symbol": "SGOV",
-   "qty": "386.375622385",
-   "avg_entry_price": "100.42",
-   "current_price": "100.46",
-   "market_value": "38815.295025",
-   "cost_basis": "38799.84",
-   "unrealized_pl": "15.455025",
-   "unrealized_plpc": "0.0004",
-   "unrealized_intraday_pl": "7.727513",
-   "change_today": "0.0002",
-   "lastday_price": "100.44"
-  },
-  {
-   "symbol": "VNQ",
-   "qty": "366.006333122",
-   "avg_entry_price": "94.74",
-   "current_price": "96.51",
-   "market_value": "35323.27121",
-   "cost_basis": "34675.44",
-   "unrealized_pl": "647.83121",
-   "unrealized_plpc": "0.01868",
-   "unrealized_intraday_pl": "289.145004",
-   "change_today": "0.00825",
-   "lastday_price": "95.72"
+   "qty": "902.432250569",
+   "avg_entry_price": "100.454311",
+   "current_price": "100.48",
+   "market_value": "90676.392537",
+   "cost_basis": "90653.209955",
+   "unrealized_pl": "23.182582",
+   "unrealized_plpc": "0.00026",
+   "unrealized_intraday_pl": "9.024322",
+   "change_today": "0.0001",
+   "lastday_price": "100.47"
   }
  ],
  "orders": [
@@ -140,12 +114,46 @@
    "submitted_at": "2026-12-01T16:58:46.035186Z",
    "notional": "34675.45",
    "type": "market"
+  },
+  {
+   "id": "e1f591c7-e602-4ba6-867f-56e5e0ba3f53",
+   "symbol": "PDBC",
+   "side": "sell",
+   "status": "filled",
+   "filled_qty": "1280.758601856",
+   "filled_avg_price": "13.14",
+   "filled_at": "2026-12-07T19:58:29.961488Z",
+   "submitted_at": "2026-12-07T19:58:28.913093Z",
+   "notional": null,
+   "type": "market"
+  },
+  {
+   "id": "17e61e98-4d07-4627-b5bf-0cca2c63d3c8",
+   "symbol": "VNQ",
+   "side": "sell",
+   "status": "filled",
+   "filled_qty": "366.006333122",
+   "filled_avg_price": "96.38",
+   "filled_at": "2026-12-07T19:58:34.927326Z",
+   "submitted_at": "2026-12-07T19:58:32.689054Z",
+   "notional": null,
+   "type": "market"
+  },
+  {
+   "id": "44af24e8-f4b7-4ad4-875b-419ee4e4f3fc",
+   "symbol": "SGOV",
+   "side": "buy",
+   "status": "filled",
+   "filled_qty": "516.056628184",
+   "filled_avg_price": "100.48",
+   "filled_at": "2026-12-07T19:58:37.044824557Z",
+   "submitted_at": "2026-12-07T19:58:36.435936183Z",
+   "notional": "51853.38",
+   "type": "market"
   }
  ],
  "history": {
   "timestamp": [
-   1764896400,
-   1764982800,
    1765242000,
    1765328400,
    1765414800,
@@ -394,11 +402,10 @@
    1796086800,
    1796173200,
    1796259600,
-   1796346000
+   1796346000,
+   1796432400
   ],
   "equity": [
-   0.0,
-   0.0,
    0.0,
    0.0,
    0.0,
@@ -647,7 +654,8 @@
    96122.8,
    97256.6,
    97579.06,
-   91843.52
+   91843.52,
+   92102.19
   ]
  }
 }

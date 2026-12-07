@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 539 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 544 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (cash paper policy; CORE as shadow) | 2026-11-12 | **-2.30% counting the fund payouts the paper account never credited**; broker equity -8.05% on 2026-12-04 | -7.0% counting payouts; -8.3% broker (to 2026-12-04) | S&P 500 -3.89% to 2026-12-04 (price index) |
+| Long-term (cash paper policy; CORE as shadow) | 2026-11-12 | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.21% on 2026-12-07 | -7.0% counting payouts; -8.3% broker (to 2026-12-04) | S&P 500 -3.89% to 2026-12-04 (price index) |
 | Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.65 to +0.60) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers
@@ -57,7 +57,7 @@ Challengers evaluated: 4 (4 rejected, 0 recommended to the owner). See [[Champio
 
 ## Open positions
 
-- Long-term: PDBC 1,280.76, SGOV 386.38, VNQ 366.01 (from the last snapshot; theses are judged at the next month-end, not daily)
+- Long-term: SGOV 902.43 (from the last snapshot; theses are judged at the next month-end, not daily)
 - Day trader: flat every night by rule (open trades during the session are closed at 15:55)
 
 ## Mistakes identified (from real records)

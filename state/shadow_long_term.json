@@ -1,0 +1,29 @@
+{
+ "strategy": "core@v1",
+ "label": "simulated from daily closes of the proxy series; no orders, no fills",
+ "nav": [
+  [
+   "2026-12-07",
+   0.9995
+  ]
+ ],
+ "weights": {
+  "COMMOD": 0.308129,
+  "REIT": 0.358537,
+  "CASH": 0.333333
+ },
+ "signal": "2026-11-30",
+ "rebalances": [
+  {
+   "signal": "2026-11-30",
+   "applied_after": "2026-12-07",
+   "weights": {
+    "COMMOD": 0.308129,
+    "REIT": 0.358537,
+    "CASH": 0.333333
+   },
+   "turnover": 1.0
+  }
+ ],
+ "start": "2026-12-07"
+}
