@@ -1,0 +1,2126 @@
+{
+ "buys": 0,
+ "cases": [
+  {
+   "case": "FB631-2022-03-31-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "JNJ"
+  },
+  {
+   "case": "FB631-2022-03-31-S2",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "LII"
+  },
+  {
+   "case": "FB631-2022-03-31-S3",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "SFM"
+  },
+  {
+   "case": "FB631-2022-03-31-S4",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "WSC"
+  },
+  {
+   "case": "FB631-2022-09-30-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "YUM"
+  },
+  {
+   "case": "FB631-2022-09-30-S2",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "TRMB"
+  },
+  {
+   "case": "FB631-2022-09-30-S3",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AGCO"
+  },
+  {
+   "case": "FB631-2022-09-30-S4",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AHCO"
+  },
+  {
+   "case": "FB631-2023-03-31-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "RUN"
+  },
+  {
+   "case": "FB631-2023-03-31-S2",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "GAP"
+  },
+  {
+   "case": "FB631-2023-03-31-S3",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "TMDX"
+  },
+  {
+   "case": "FB631-2023-03-31-S4",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "PR"
+  },
+  {
+   "case": "FB631-2023-09-29-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "EMR"
+  },
+  {
+   "case": "FB631-2023-09-29-S2",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "CHD"
+  },
+  {
+   "case": "FB631-2023-09-29-S3",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "DK"
+  },
+  {
+   "case": "FB631-2023-09-29-S4",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "flags": [
+    {
+     "class": "INSUFFICIENT FINANCIAL DATA",
+     "detail": "fundamental"
+    }
+   ],
+   "note": "",
+   "primary": "INSUFFICIENT FINANCIAL DATA",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "INSUFFICIENT",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "ENVX"
+  },
+  {
+   "case": "FB631-2024-03-28-S1",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "TDG"
+  },
+  {
+   "case": "FB631-2024-03-28-S2",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "LII"
+  },
+  {
+   "case": "FB631-2024-03-28-S3",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "POST"
+  },
+  {
+   "case": "FB631-2024-03-28-S4",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "RUM"
+  },
+  {
+   "case": "FB631-2024-09-30-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "ABBV"
+  },
+  {
+   "case": "FB631-2024-09-30-S2",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "NTAP"
+  },
+  {
+   "case": "FB631-2024-09-30-S3",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HE"
+  },
+  {
+   "case": "FB631-2024-09-30-S4",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "SYM"
+  },
+  {
+   "case": "FB631-2025-03-31-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "COST"
+  },
+  {
+   "case": "FB631-2025-03-31-S2",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "BLDR"
+  },
+  {
+   "case": "FB631-2025-03-31-S3",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "FRSH"
+  },
+  {
+   "case": "FB631-2025-03-31-S4",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "MGY"
+  },
+  {
+   "case": "FB631-2025-09-30-S1",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "TWLO"
+  },
+  {
+   "case": "FB631-2025-09-30-S2",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    },
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "EVRG"
+  },
+  {
+   "case": "FB631-2025-09-30-S3",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "TTMI"
+  },
+  {
+   "case": "FB631-2025-09-30-S4",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "flags": [
+    {
+     "class": "INSUFFICIENT FINANCIAL DATA",
+     "detail": "fundamental"
+    }
+   ],
+   "note": "",
+   "primary": "INSUFFICIENT FINANCIAL DATA",
+   "project": "FB63.1",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "INSUFFICIENT",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "JOBY"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "LYB"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLE",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "MTDR"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLI",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "DAN"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "XYZ"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLP",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "TSN"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "AEP"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLV",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "HCA"
+  },
+  {
+   "case": "FB64-A-2017-03-31-XLY",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "CAKE"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "NUE"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLE",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HAL"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLI",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "DCI"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AOS"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEGATIVE",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HAIN"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "D"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLV",
+   "decision": "ERROR",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "engine error: ZeroDivisionError: float division by zero"
+    }
+   ],
+   "note": "",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": null,
+   "stances": {},
+   "symbol": "INSM"
+  },
+  {
+   "case": "FB64-A-2017-09-29-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "WSM"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "EL"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLC",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "TDS"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLE",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "HP"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLI",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "GM"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "GDDY"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLP",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "KDP"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "OKE"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLV",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HAE"
+  },
+  {
+   "case": "FB64-B-2018-12-31-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "CZR"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "NEM"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLC",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "NWSA"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLE",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "RRC"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLI",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "CMI"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "RNG"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "SAM"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "WTRG"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLV",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "BMY"
+  },
+  {
+   "case": "FB64-B-2019-06-28-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "GAP"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "HUN"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLC",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "OPTU"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLE",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "SM"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLI",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "KEX"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "SABR"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "PEP"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLU",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "NEE"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLV",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "TNDM"
+  },
+  {
+   "case": "FB64-B-2019-12-31-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "SHW"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLB",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "RISK LIMIT EXCEEDED",
+     "detail": "Market data valid; No unresolved data issues"
+    }
+   ],
+   "note": "",
+   "primary": "RISK LIMIT EXCEEDED",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HWM"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLC",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "CCOI"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLE",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "flags": [
+    {
+     "class": "INSUFFICIENT FINANCIAL DATA",
+     "detail": "technical"
+    }
+   ],
+   "note": "",
+   "primary": "INSUFFICIENT FINANCIAL DATA",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "INSUFFICIENT"
+   },
+   "symbol": "OVV"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLI",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "flags": [
+    {
+     "class": "INSUFFICIENT FINANCIAL DATA",
+     "detail": "fundamental"
+    }
+   ],
+   "note": "",
+   "primary": "INSUFFICIENT FINANCIAL DATA",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "INSUFFICIENT",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "FLS"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AYI"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "KDP"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AEP"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLV",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "GILD"
+  },
+  {
+   "case": "FB64-B-2020-06-30-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AN"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "NUE"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLC",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "FOXA"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLE",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HP"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLI",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "stop rounded to the cent pushed risk over $500 (fixed in cio-631.1)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "AAL"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "FFIV"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "HSY"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLU",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "VST"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLV",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "ABBV"
+  },
+  {
+   "case": "FB64-B-2020-12-31-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "HLF"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "LIN"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLC",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "CHTR"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLE",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "VLO"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLI",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "ALK"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLK",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+     "detail": "fundamental and technical supportive; no validated edge for the approach"
+    }
+   ],
+   "note": "",
+   "primary": "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "SUPPORTIVE"
+   },
+   "symbol": "EPAM"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "MKC"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "PNW"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLV",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "XRAY"
+  },
+  {
+   "case": "FB64-B-2021-06-30-XLY",
+   "decision": "INSUFFICIENT EVIDENCE",
+   "flags": [
+    {
+     "class": "RISK LIMIT EXCEEDED",
+     "detail": "Market data valid; No unresolved data issues"
+    },
+    {
+     "class": "INSUFFICIENT FINANCIAL DATA",
+     "detail": "technical"
+    }
+   ],
+   "note": "",
+   "primary": "INSUFFICIENT FINANCIAL DATA",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEGATIVE",
+    "quant": "NEGATIVE",
+    "technical": "INSUFFICIENT"
+   },
+   "symbol": "GME"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLB",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "MOS"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLC",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "NWSA"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLE",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEGATIVE",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "MUR"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLI",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEUTRAL",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "IR"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLK",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEGATIVE"
+   },
+   "symbol": "ADSK"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLP",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "SUPPORTIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "MO"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLU",
+   "decision": "NO TRADE",
+   "flags": [
+    {
+     "class": "IMPLEMENTATION ERROR",
+     "detail": "industrial leverage threshold on a utility (Leverage)"
+    }
+   ],
+   "note": "not decisive: the quant gate (no validated edge) would have stopped a buy anyway",
+   "primary": "IMPLEMENTATION ERROR",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "SO"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLV",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "PODD"
+  },
+  {
+   "case": "FB64-B-2021-12-31-XLY",
+   "decision": "NO TRADE",
+   "flags": [],
+   "note": "",
+   "primary": "VALID NO-TRADE DECISION",
+   "project": "FB64",
+   "quant_validated_edge": false,
+   "stances": {
+    "exposure": "NEUTRAL",
+    "fundamental": "NEGATIVE",
+    "news": "NEUTRAL",
+    "quant": "NEGATIVE",
+    "technical": "NEUTRAL"
+   },
+   "symbol": "FIVE"
+  }
+ ],
+ "decisions": 111,
+ "flag_counts": {
+  "IMPLEMENTATION ERROR": 17,
+  "INSUFFICIENT FINANCIAL DATA": 5,
+  "POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE": 10,
+  "RISK LIMIT EXCEEDED": 2
+ },
+ "primary_by_project": {
+  "FB63.1 | IMPLEMENTATION ERROR": 4,
+  "FB63.1 | INSUFFICIENT FINANCIAL DATA": 2,
+  "FB63.1 | POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE": 3,
+  "FB63.1 | VALID NO-TRADE DECISION": 23,
+  "FB64 | IMPLEMENTATION ERROR": 13,
+  "FB64 | INSUFFICIENT FINANCIAL DATA": 3,
+  "FB64 | POTENTIAL EDGE BUT INSUFFICIENT EVIDENCE": 6,
+  "FB64 | RISK LIMIT EXCEEDED": 1,
+  "FB64 | VALID NO-TRADE DECISION": 56
+ },
+ "quant_edge_validated_in_any_case": false,
+ "reading": [
+  "The CIO rule is not broken: it refuses to back an approach without a validated track record, and the approach (growth fundamentals + chart trend + 15% stop + 12 months) has none. Removing that requirement to trade more often is not done (owner rule).",
+  "Implementation defects exist (stop rounding, zero/stale revenue, utility leverage threshold) but none was decisive: the quant gate stopped every case first.",
+  "The economic rationale of the current approach is weak: it buys what already looks good on both business growth and price trend, a crowded signal with no stated reason for mispricing. FB72 looks for reasons."
+ ],
+ "stance_counts": {
+  "exposure=NEUTRAL": 110,
+  "fundamental=INSUFFICIENT": 3,
+  "fundamental=NEGATIVE": 43,
+  "fundamental=NEUTRAL": 25,
+  "fundamental=SUPPORTIVE": 39,
+  "news=NEGATIVE": 3,
+  "news=NEUTRAL": 107,
+  "quant=NEGATIVE": 110,
+  "technical=INSUFFICIENT": 2,
+  "technical=NEGATIVE": 13,
+  "technical=NEUTRAL": 74,
+  "technical=SUPPORTIVE": 21
+ },
+ "strategy_level": {
+  "class": "NO ECONOMIC EDGE IDENTIFIED",
+  "evidence": {
+   "63.1 strategy (cio-630, cio-631)": {
+    "cio-630": {
+     "mean_excess_vs_spy": -0.015375562615262796,
+     "t_by_month": -2.5275924196729673,
+     "trades": 5188,
+     "validated_edge": false
+    },
+    "cio-631": {
+     "mean_excess_vs_spy": -0.011030377843707145,
+     "t_by_month": -2.1581300939822285,
+     "trades": 5439,
+     "validated_edge": false
+    }
+   },
+   "63.1 strategy_v2 (cio-631, cio-631.1)": {
+    "cio-631": {
+     "mean_excess_vs_spy": -0.00863836430085348,
+     "t_by_month": -1.9129437816605062,
+     "trades": 5618,
+     "validated_edge": false
+    },
+    "cio-631.1": {
+     "mean_excess_vs_spy": -0.008619964124729866,
+     "t_by_month": -1.919539127709887,
+     "trades": 5678,
+     "validated_edge": false
+    }
+   }
+  },
+  "why": "the exact strategy trailed SPY in both backtests and never passed the validated-edge bar, so its quant line is negative at every decision date: no case can be approved, whatever its research lines say"
+ }
+}

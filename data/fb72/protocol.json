@@ -1,0 +1,259 @@
+{
+ "controls": {
+  "H72-01": "H72-18",
+  "H72-05": "H72-05-control"
+ },
+ "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+ "params": {
+  "H72-01": {
+   "H": 3,
+   "top": 0.3
+  },
+  "H72-02": {
+   "H": 1,
+   "top": 0.1
+  },
+  "H72-03": {
+   "H": 3,
+   "down": 0.02
+  },
+  "H72-04": {
+   "H": 3,
+   "pts": 0.05
+  },
+  "H72-05": {
+   "H": 3,
+   "crash": -0.3
+  },
+  "H72-05-control": {
+   "H": 3,
+   "crash": -0.3
+  },
+  "H72-06": {
+   "H": 6,
+   "bottom": 0.3333333333333333
+  },
+  "H72-10": {
+   "H": 3
+  },
+  "H72-11": {
+   "H": "1w",
+   "bottom": 0.1
+  },
+  "H72-13": {
+   "H": 3,
+   "top": 0.1
+  },
+  "H72-14": {
+   "H": 3
+  },
+  "H72-15": {
+   "H": 1,
+   "hi": 23,
+   "lo": 3
+  },
+  "H72-18": {
+   "H": 3,
+   "top": 0.3333333333333333
+  }
+ },
+ "protocol": {
+  "availability": [
+   "an SEC value is used at formation month m only if first filed before the month's last day minus one (FB40 and FD-691)",
+   "a former shell's values for periods ending before its closing are never used (FD-691: shell class; the accounting predecessor's restated years are dropped too, a conservative simplification)",
+   "the latest fiscal year must end within 456 days of the formation date (stale data is no data)",
+   "prices: FB40 monthly total-return index up to the formation month's close; daily bars up to the formation session",
+   "8-K items: accepted before the formation session's close",
+   "SIC codes: EDGAR's current code (not dated): a known limitation"
+  ],
+  "benchmarks": [
+   "equal-weight FB72 universe, gross of costs (the primary benchmark: the strategy is measured net, the benchmark gross, a deliberate handicap)",
+   "SPY total return",
+   "factor proxies built in the same universe: size, value (book/price), momentum (12-1), quality (gross profit/assets), investment (asset growth)"
+  ],
+  "contamination": [
+   "claude-3 has already seen FB40's yearly factor results (2017-2026: quality/value/FCF, growth/profitability, low volatility) and the CIO strategy backtests (2017-2025). Ideas overlapping them are flagged in the critique; the evaluation window is held out from these strategies' development, not from the researcher's general knowledge of market history",
+   "FB64 cohort B and FB63.1 decision outcomes are NOT used as evidence for any FB72 strategy"
+  ],
+  "development_gate": {
+   "else": "DEV FAILED (or DEV INCONCLUSIVE when the sign is right but |t| < 1.5 and nothing else fails): neither goes to the evaluation window",
+   "pass_all": [
+    "mean monthly net excess over the equal-weight universe has the hypothesis's sign with Newey-West |t| >= 1.5",
+    "the same sign in both development halves",
+    "factor-regression alpha has the same sign",
+    "placebo: the strategy's gross mean excess beats 90% of random portfolios of the same sizes (for an avoid list: below 10%)",
+    "H72-05 only: its excess beats crashed stocks without the fundamental filter"
+   ]
+  },
+  "evaluation_gate": {
+   "else": "EVAL FAILED or EVAL INCONCLUSIVE",
+   "pass_all": [
+    "mean monthly net excess has the hypothesis's sign with Newey-West |t| >= 2.0",
+    "Holm-adjusted one-sided p < 0.05 across every strategy evaluated",
+    "deflated Sharpe probability >= 0.95, with every development trial counted",
+    "factor alpha with the same sign and |t| >= 1.5",
+    "the sign survives the 25 bp cost stress",
+    "placebo: beats 95% of random portfolios (avoid list: below 5%)"
+   ],
+   "pass_means": "EVIDENCE IN ONE HELD-OUT WINDOW: approved for ADDITIONAL RESEARCH only. Never approved for trading here: that needs the owner, forward evidence and the risk officer"
+  },
+  "execution": {
+   "account": "$100,000 paper account for participation checks; long only; no leverage; no shorting",
+   "costs_base": "10 bp per side per unit of weight traded, plus the SEC fee on sales (bot/reality/execution.DEFAULT_COSTS sec_fee_rate); 20 bp a round trip, FB40's cost",
+   "costs_level2": "BOT 1's level-2 assumptions (bot/reality/execution.DEFAULT_COSTS: 1 bp half spread, 1 bp slippage, square root impact, 10% participation cap) for a $100,000 paper account: a LOWER-cost sensitivity",
+   "costs_stress": "25 bp per side",
+   "fill": "the open of the first session after the formation session (never the signal bar); the exit is the open after the next formation; a stock without an open within three sessions is NOT filled (its weight stays in cash); a stock that stops trading during the holding is valued at its last close and then held in cash (Alpaca bars carry no delisting payout: a known limitation that favours strategies holding failing stocks)",
+   "level": "level 2 at the portfolio level on daily bars (no quotes); the order-level Simulator is run on a sample of fills as a cross-check",
+   "returns": "open to open, dividends credited through Alpaca's 'all' adjustment ratio"
+  },
+  "forbidden": [
+   "loading bars after 2024-06-28",
+   "re-running a strategy on the evaluation window after a change",
+   "choosing variants after results",
+   "using FB64 cohort B or cohort C",
+   "placing or simulating live orders"
+  ],
+  "id": "FB72-PROTOCOL-1",
+  "min_names": 10,
+  "multiple_testing": "every signal definition run in the development window (base, variants, control arms) is a trial; Holm across evaluated strategies; deflated Sharpe with the trial count",
+  "portfolio": "equal weight within each monthly cohort; a cohort is held for the strategy's horizon and overlapping cohorts share the capital equally (calendar-time portfolio). A cohort with fewer than 10 stocks is held in the equal-weight universe instead (an empty month, counted and reported)",
+  "risk_veto": {
+   "max_avg_sector_share": 0.4,
+   "max_beta_to_universe": 1.3,
+   "max_drawdown_vs_universe": 1.25,
+   "min_avg_names": 20,
+   "note": "the risk review runs on every tested strategy after its results and cannot be overridden by the inventor; for an avoid list it reviews the exclusion's effect, not a position",
+   "worst_month_excess": -0.15
+  },
+  "universe": "FB40's universe (tools/fb63/quant.universe_at: the 1,000 most traded US stocks by 3-month dollar volume, price >= $5, one symbol per filer, delisted stocks included where Alpaca maps them) minus FD-691 exclusions: a former shell (BOT 1's registry, kind 'combined') is excluded before the third month after its closing month, and before it was an operating company",
+  "version": "fb72-1",
+  "windows": {
+   "development": {
+    "formations": [
+     "2016-12",
+     "2020-11"
+    ],
+    "halves": [
+     [
+      "2017-01",
+      "2018-12"
+     ],
+     [
+      "2019-01",
+      "2020-12"
+     ]
+    ],
+    "holding_months": [
+     "2017-01",
+     "2020-12"
+    ]
+   },
+   "embargo": {
+    "formations": [
+     "2020-12",
+     "2021-05"
+    ],
+    "why": "six months between the windows: 3- and 6-month holdings and annual signals formed in the last development months cannot reach the evaluation window"
+   },
+   "evaluation": {
+    "formations": [
+     "2021-06",
+     "2024-04"
+    ],
+    "holding_months": [
+     "2021-07",
+     "2024-05"
+    ],
+    "rule": "opened once per strategy, after its development decision is recorded; only for strategies that passed the development gate, a preregistered child, or a confirmatory test without free parameters"
+   },
+   "hard_data_cutoff": "2024-06-28",
+   "why_cutoff": "FB64's reserved cohort C has decision dates 2024-06-28 and 2024-12-31: no bar after 2024-06-28 is loaded, so its outcomes stay untouched (the last exit is the open of 2024-06-03)"
+  }
+ },
+ "variants": {
+  "H72-01": {
+   "top20": {
+    "top": 0.2
+   },
+   "top40": {
+    "top": 0.4
+   }
+  },
+  "H72-02": {
+   "top20": {
+    "top": 0.2
+   },
+   "top5": {
+    "top": 0.05
+   }
+  },
+  "H72-03": {
+   "down1": {
+    "down": 0.01
+   },
+   "down4": {
+    "down": 0.04
+   }
+  },
+  "H72-04": {
+   "pts3": {
+    "pts": 0.03
+   },
+   "pts8": {
+    "pts": 0.08
+   }
+  },
+  "H72-05": {
+   "m25": {
+    "crash": -0.25
+   },
+   "m40": {
+    "crash": -0.4
+   }
+  },
+  "H72-06": {
+   "bottom25": {
+    "bottom": 0.25
+   },
+   "bottom50": {
+    "bottom": 0.5
+   }
+  },
+  "H72-10": {
+   "h1": {
+    "H": 1
+   },
+   "h6": {
+    "H": 6
+   }
+  },
+  "H72-11": {
+   "q20": {
+    "bottom": 0.2
+   },
+   "q5": {
+    "bottom": 0.05
+   }
+  },
+  "H72-13": {
+   "top20": {
+    "top": 0.2
+   },
+   "top5": {
+    "top": 0.05
+   }
+  },
+  "H72-14": {},
+  "H72-15": {
+   "m13_24": {
+    "hi": 23,
+    "lo": 12
+   },
+   "m4_12": {
+    "hi": 11,
+    "lo": 3
+   }
+  }
+ },
+ "version": "fb72-1"
+}

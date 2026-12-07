@@ -1,0 +1,108 @@
+# Financial Brain 72.0 PROJECT EVOLUTION: the historical lab's stages (research only, never trades). Runs when
+# data/fb72/STAGE changes on the claude-3/fb72 branch. eligibility: qualification counts only. develop: the selected
+# strategies on the development window (2017-2020). evaluate: the preregistered strategies on the evaluation window
+# (2021-07..2024-05), once. Each stage refuses unless its inputs are frozen in state/fb72/registry.jsonl. No bar after
+# 2024-06-28 is used (FB64 cohort C stays untouched). Prices stay in the caches, never committed.
+name: FB72 strategy evolution lab
+on:
+  push:
+    branches: [claude-3/fb72]
+    paths: [data/fb72/STAGE]
+permissions:
+  contents: write
+concurrency:
+  group: fb72
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Which stage
+        id: st
+        run: echo "stage=$(head -1 data/fb72/STAGE)" >> "$GITHUB_OUTPUT"
+      - name: Restore the FB40 SEC extract
+        id: fsec
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: fb72-factor-sec-${{ github.run_id }}
+          restore-keys: |
+            fb72-factor-sec-
+            factor-sec-
+      - name: Restore the FB40 monthly bars
+        id: fpx
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: fb72-factor-prices-${{ github.run_id }}
+          restore-keys: |
+            fb72-factor-prices-
+            factor-prices-
+      - name: Rebuild the FB40 data if no cache was found
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: |
+          [ -f data/factor/sec.json.gz ] || python -m tools.factor_data sec
+          [ -f data/factor/prices.npz ] || python -m tools.factor_data prices
+          ls -la data/factor
+      - name: Restore the SEC documents of the universe's filers
+        id: sec
+        uses: actions/cache/restore@v5
+        with:
+          path: data/fb631/cache/sec
+          key: fb72-sec-${{ github.run_id }}
+          restore-keys: |
+            fb72-sec-
+            fb631-sec-
+      - name: Restore the daily bars
+        id: daily
+        uses: actions/cache/restore@v5
+        with:
+          path: data/fb631/cache/daily.npz
+          key: fb72-daily-${{ github.run_id }}
+          restore-keys: |
+            fb72-daily-
+            fb631-daily-
+      - name: Run the stage (research only, no orders)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.fb72.lab "${{ steps.st.outputs.stage }}"
+      - name: Keep the FB40 SEC extract for the next stage
+        if: always() && !startsWith(steps.fsec.outputs.cache-matched-key, 'fb72-') && hashFiles('data/factor/sec.json.gz') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: data/factor/sec.json.gz
+          key: fb72-factor-sec-${{ github.run_id }}
+      - name: Keep the FB40 monthly bars for the next stage
+        if: always() && !startsWith(steps.fpx.outputs.cache-matched-key, 'fb72-') && hashFiles('data/factor/prices.npz') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: data/factor/prices.npz
+          key: fb72-factor-prices-${{ github.run_id }}
+      - name: Keep the SEC documents for the next stage
+        if: always() && !startsWith(steps.sec.outputs.cache-matched-key, 'fb72-') && hashFiles('data/fb631/cache/sec/DONE') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: data/fb631/cache/sec
+          key: fb72-sec-${{ github.run_id }}
+      - name: Keep the daily bars for the next stage
+        if: always() && !startsWith(steps.daily.outputs.cache-matched-key, 'fb72-') && hashFiles('data/fb631/cache/daily.npz') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: data/fb631/cache/daily.npz
+          key: fb72-daily-${{ github.run_id }}
+      - name: Save to this branch
+        if: always()
+        run: bash tools/save.sh "FB72 ${{ steps.st.outputs.stage }} results $(date -u +%FT%TZ)" data/fb72
