@@ -7,6 +7,11 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+try:
+    import numpy  # noqa: F401
+    HAVE_NUMPY = True
+except ImportError:                                   # the daily run's bare Python 3.11 has no numpy
+    HAVE_NUMPY = False
 
 
 class Registry(unittest.TestCase):
@@ -102,8 +107,17 @@ class Stats(unittest.TestCase):
         self.assertGreater(d1, 0.99)
         self.assertLess(d100, d1)
         self.assertAlmostEqual(ST.max_drawdown([0.1, -0.5, 0.2]), -0.5)
+
+    @unittest.skipUnless(HAVE_NUMPY, "numpy is not installed (the lab runs in GitHub with numpy)")
+    def test_regression_and_bootstrap(self):
+        from tools.fb72 import stats as ST
+        rng = random.Random(2)
+        x = [rng.gauss(0, 0.02) for _ in range(120)]
         o = ST.ols([2 * a + 0.01 for a in x], {"f": x})
         self.assertAlmostEqual(o["coef"]["f"]["b"], 2.0, places=6)
+        b = ST.block_bootstrap([0.01 + v for v in x])
+        self.assertLess(b["lo"], 0.01)
+        self.assertGreater(b["hi"], 0.01)
 
     def test_sec_fee_matches_bot1(self):
         from bot.reality.execution import DEFAULT_COSTS
@@ -111,6 +125,7 @@ class Stats(unittest.TestCase):
         self.assertEqual(LB.SEC_FEE, DEFAULT_COSTS["sec_fee_rate"])
 
 
+@unittest.skipUnless(HAVE_NUMPY, "numpy is not installed (the lab runs in GitHub with numpy)")
 class Lab(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
