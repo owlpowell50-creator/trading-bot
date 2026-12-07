@@ -1,0 +1,475 @@
+{
+ "id": "INV71-0013",
+ "kind": "mechanism",
+ "agenda_id": "Q71-0012",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:24+00:00",
+ "ended": "2026-12-07T18:20:25+00:00",
+ "question": "Is there evidence for the mechanism 'Short-term and maturing debt decides who pays for a rate rise first', and could it become a testable strategy?",
+ "original_hypothesis": [
+  "H71-0002"
+ ],
+ "signature": "financing_structure_rates",
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Is there evidence for the mechanism 'Short-term and maturing debt decides who pays for a rate rise first', and could it become a testable strategy?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 2 score 24: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 3, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Utility leverage is judged against the rate base and cash flow, not against industrial companies', 'Interest-rate changes reach every sector through a different channel', 'Demo 8 - Cross-sector effects of the 2022 rate increases', 'EV-20261205-market-restructuring-b06407', 'Financials sector research']; memory: 0 prior hypotheses, 1 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "floating-rate share (NOT in XBRL; 10-K debt footnotes)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "Floating and short-dated debt reprices at the new rate within a year; long fixed-rate debt keeps the old coupon until maturity, so interest expense diverges after a rate shock. | interest growth driven by new borrowing, not repricing"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "registered test T2: NOT SUPPORTED | n: 300 | spearman: 0.042378667874314546 | bottom_tercile_median_growth: 0.1635699773529219"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "spearman +0.04: weak | bottom tercile max share only 1%: close to a coin flip | top tercile min share only 9%: close to a coin flip"
+  },
+  {
+   "step": "investment implications",
+   "note": "no strategy implication until the open objections or missing data are dealt with"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0002"
+  },
+  {
+   "step": "next research task",
+   "note": "Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes)"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0013.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz",
+  "tools/fb71/ideas.py MECHS + registered test T2"
+ ],
+ "verified_facts": [
+  {
+   "claim": "ADI interest, fiscal 2021",
+   "value": 184825000,
+   "unit": "USD",
+   "cik": 6281,
+   "ticker": "ADI",
+   "concept": "InterestExpense",
+   "period_end": "2021-10-30",
+   "accession": "0000006281-21-000294",
+   "filed": "2021-12-03",
+   "source": "SEC 10-K as first filed (0000006281-21-000294), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "ADI interest, fiscal 2023",
+   "value": 264641000,
+   "unit": "USD",
+   "cik": 6281,
+   "ticker": "ADI",
+   "concept": "InterestExpense",
+   "period_end": "2023-10-28",
+   "accession": "0000006281-23-000203",
+   "filed": "2023-11-21",
+   "source": "SEC 10-K as first filed (0000006281-23-000203), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "ADI short_borrowings for the year ended 2021-10-30",
+   "value": 516663000,
+   "unit": "USD",
+   "cik": 6281,
+   "ticker": "ADI",
+   "concept": "DebtCurrent",
+   "period_end": "2021-10-30",
+   "accession": "0000006281-22-000250",
+   "filed": "2022-11-22",
+   "source": "SEC 10-K as first filed (0000006281-22-000250), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BIIB interest, fiscal 2021",
+   "value": 253600000,
+   "unit": "USD",
+   "cik": 875045,
+   "ticker": "BIIB",
+   "concept": "InterestExpense",
+   "period_end": "2021-12-31",
+   "accession": "0000875045-22-000007",
+   "filed": "2022-02-03",
+   "source": "SEC 10-K as first filed (0000875045-22-000007), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BIIB interest, fiscal 2023",
+   "value": 246900000,
+   "unit": "USD",
+   "cik": 875045,
+   "ticker": "BIIB",
+   "concept": "InterestExpense",
+   "period_end": "2023-12-31",
+   "accession": "0000875045-24-000009",
+   "filed": "2024-02-14",
+   "source": "SEC 10-K as first filed (0000875045-24-000009), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BIIB short_borrowings for the year ended 2021-12-31",
+   "value": 999100000,
+   "unit": "USD",
+   "cik": 875045,
+   "ticker": "BIIB",
+   "concept": "DebtCurrent",
+   "period_end": "2021-12-31",
+   "accession": "0000875045-22-000007",
+   "filed": "2022-02-03",
+   "source": "SEC 10-K as first filed (0000875045-22-000007), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "ADBE interest, fiscal 2021",
+   "value": 113000000,
+   "unit": "USD",
+   "cik": 796343,
+   "ticker": "ADBE",
+   "concept": "InterestExpense",
+   "period_end": "2021-12-03",
+   "accession": "0000796343-22-000032",
+   "filed": "2022-01-21",
+   "source": "SEC 10-K as first filed (0000796343-22-000032), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "ADBE interest, fiscal 2023",
+   "value": 113000000,
+   "unit": "USD",
+   "cik": 796343,
+   "ticker": "ADBE",
+   "concept": "InterestExpense",
+   "period_end": "2023-12-01",
+   "accession": "0000796343-24-000006",
+   "filed": "2024-01-17",
+   "source": "SEC 10-K as first filed (0000796343-24-000006), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "floating-rate share (NOT in XBRL; 10-K debt footnotes)"
+ ],
+ "counterarguments": [
+  "spearman +0.04: weak",
+  "bottom tercile max share only 1%: close to a coin flip",
+  "top tercile min share only 9%: close to a coin flip",
+  "alternative explanation: interest growth driven by new borrowing, not repricing"
+ ],
+ "conclusion": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+ "test_outcomes": {
+  "test": "T2",
+  "name": "Financing structure: did companies with more short-term debt see faster interest-expense growth when rates rose (fiscal 2021 to 2023)?",
+  "verdict": "NOT SUPPORTED",
+  "result": {
+   "n": 300,
+   "spearman": 0.042378667874314546,
+   "bottom_tercile_median_growth": 0.1635699773529219,
+   "top_tercile_median_growth": 0.31340708501673287,
+   "bottom_tercile_max_share": 0.014974119705474957,
+   "top_tercile_min_share": 0.09415337889141989,
+   "utilities": {
+    "n": 28,
+    "spearman": 0.053092501368363444,
+    "median_growth": 0.4157773678802096
+   }
+  },
+  "spec_hash": "c8b34ac11bd792da"
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [
+  "Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes)"
+ ],
+ "retrieved_notes": [
+  "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
+  "Interest-rate changes reach every sector through a different channel",
+  "Demo 8 - Cross-sector effects of the 2022 rate increases",
+  "EV-20261205-market-restructuring-b06407",
+  "Financials sector research"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0011",
+    "question": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?",
+    "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "similarity": 0.27
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": {
+  "label": "scripted role-based analysis (deterministic code, one author, no independent model calls)",
+  "requirements": {
+   "bull": "the strongest evidence FOR the mechanism: the registered test's supporting measures and concrete company examples with filings",
+   "bear": "the strongest evidence AGAINST: weak margins of support, counter-examples, measures near the no-effect line",
+   "economist": "the broader mechanism: the macro path in the test window (FRED series) and sector sensitivities (PROJECT TITAN)",
+   "accounting": "whether the numbers mean what they seem: concept switches inside the sample, restatements (first-filed vs latest), shell years removed (FD-691)",
+   "market_structure": "whether a signal could be traded: when it is known (10-K filing date), universe liquidity, costs, capacity",
+   "risk": "downside: concentration of the sample by sector, dependence on one regime, crowding, how a wrong signal would hurt",
+   "skeptic": "whether the evidence supports the conclusion at all: sample size, survivorship, look-ahead, correlation vs cause, multiple tests",
+   "director": "a synthesis that keeps the disagreements and decides the next research step"
+  },
+  "roles": {
+   "bull": {
+    "position": "weakly for",
+    "claims": [
+     "registered test T2 verdict NOT SUPPORTED",
+     "spearman = +0.042",
+     "bottom tercile median growth = +0.164",
+     "top tercile median growth = +0.313",
+     "bottom tercile max share = +0.015"
+    ],
+    "evidence": [
+     {
+      "claim": "ADI interest, fiscal 2021",
+      "value": 184825000,
+      "unit": "USD",
+      "cik": 6281,
+      "ticker": "ADI",
+      "concept": "InterestExpense",
+      "period_end": "2021-10-30",
+      "accession": "0000006281-21-000294",
+      "filed": "2021-12-03",
+      "source": "SEC 10-K as first filed (0000006281-21-000294), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "ADI interest, fiscal 2023",
+      "value": 264641000,
+      "unit": "USD",
+      "cik": 6281,
+      "ticker": "ADI",
+      "concept": "InterestExpense",
+      "period_end": "2023-10-28",
+      "accession": "0000006281-23-000203",
+      "filed": "2023-11-21",
+      "source": "SEC 10-K as first filed (0000006281-23-000203), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "ADI short_borrowings for the year ended 2021-10-30",
+      "value": 516663000,
+      "unit": "USD",
+      "cik": 6281,
+      "ticker": "ADI",
+      "concept": "DebtCurrent",
+      "period_end": "2021-10-30",
+      "accession": "0000006281-22-000250",
+      "filed": "2022-11-22",
+      "source": "SEC 10-K as first filed (0000006281-22-000250), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "BIIB interest, fiscal 2021",
+      "value": 253600000,
+      "unit": "USD",
+      "cik": 875045,
+      "ticker": "BIIB",
+      "concept": "InterestExpense",
+      "period_end": "2021-12-31",
+      "accession": "0000875045-22-000007",
+      "filed": "2022-02-03",
+      "source": "SEC 10-K as first filed (0000875045-22-000007), via state/fb71/panel.json.gz",
+      "verifiable": false
+     }
+    ]
+   },
+   "bear": {
+    "position": "against",
+    "claims": [
+     "spearman +0.04: weak",
+     "bottom tercile max share only 1%: close to a coin flip",
+     "top tercile min share only 9%: close to a coin flip",
+     "alternative explanation: interest growth driven by new borrowing, not repricing"
+    ],
+    "evidence": []
+   },
+   "economist": {
+    "position": "mechanism plausible; regime-dependent",
+    "claims": [
+     "the 10-year minus 3-month spread ranged -1.82 pp (2023-05-05) to +3.80 pp (2004-05-14) in the data: the test window spans one zero-rate era and one rate shock",
+     "PROJECT TITAN found 5 sector-factor sensitivities stable in both windows (of 50 tried): Energy ~ oil; Consumer Staples ~ 10-year yield; Materials ~ gold; Materials ~ US dollar; Materials ~ credit (high yield minus Treasuries)",
+     "mechanism: Floating and short-dated debt reprices at the new rate within a year; long fixed-rate debt keeps the old coupon until maturity, so interest expense diverges after a rate shock."
+    ],
+    "evidence": []
+   },
+   "accounting": {
+    "position": "accounting noise small",
+    "claims": [
+     "46 of 3017 values in the sample changed XBRL concept from the prior year (a definition change can masquerade as a trend)",
+     "92 of 3017 values were later restated by more than 2% (the test uses first-filed values, so restatements do not leak)",
+     "4 fiscal years of former SPAC shells were removed under BOT 1's FD-691"
+    ],
+    "evidence": [],
+    "measures": {
+     "concept_switches": 46,
+     "restated": 92,
+     "values": 3017,
+     "fd691_years_removed": 4
+    }
+   },
+   "market_structure": {
+    "position": "tradable in principle; timing must follow filing dates",
+    "claims": [
+     "the signal is known only when the 10-K is filed (EDGAR acceptance time), weeks after the fiscal year ends; a test must start then",
+     "universe: S&P 500 large caps (liquid); FB63.1's execution model charges 10 basis points per trade and fills gaps at the open",
+     "capacity is not a constraint at research scale; crowding is unknown (no positioning data)"
+    ],
+    "evidence": []
+   },
+   "risk": {
+    "position": "risks named",
+    "claims": [
+     "sample concentration: Industrials 21%, Information Technology 20%, Health Care 16%",
+     "regime: most observations are from 2011-2021 low rates; a 2022-style shock is a small part",
+     "a wrong signal fails quietly: a fundamental premise can hold while prices already reflect it (no expectations data)"
+    ],
+    "evidence": []
+   },
+   "skeptic": {
+    "position": "1 high-severity objections still open after one round",
+    "claims": [
+     "What relevant information is missing?: missing: floating-rate share (NOT in XBRL; 10-K debt footnotes)",
+     "Is there a simpler explanation?: simpler explanation: interest growth driven by new borrowing, not repricing",
+     "Am I confusing correlation with causation?: an observational association across companies, no experiment"
+    ],
+    "evidence": []
+   },
+   "director": {
+    "position": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+    "claims": [
+     "status: EVIDENCE INCOMPLETE"
+    ],
+    "disagreements_kept": [
+     "bull (weakly for) vs bear (against)",
+     "economist (mechanism plausible; regime-dependent) vs skeptic (1 high-severity objections still open after one round)",
+     "market_structure (tradable in principle; timing must follow filing dates) vs risk (risks named)"
+    ],
+    "evidence": []
+   }
+  },
+  "decision": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+  "status": "EVIDENCE INCOMPLETE"
+ },
+ "redteam": {
+  "rounds": 1,
+  "stop_rule": "one round; open objections are recorded, not argued further; objections only a return test can answer are DEFERRED TO FORMAL TEST and become required controls in the BOT 3 handoff",
+  "objections": [
+   {
+    "question": "What assumption is most important?",
+    "objection": "the mechanism assumes: Floating and short-dated debt reprices at the new rate within a year; long fixed-rate debt keeps the old coupon until maturity, so interest expense diverges after a rate shock.",
+    "response": "tested only on fundamentals (registered test T2: NOT SUPPORTED); the market reaction is untested",
+    "status": "ANSWERED",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Which source is weakest?",
+    "objection": "XBRL concept choice: a company can file the same item under different concepts across years",
+    "response": "first-filed values with concept priority lists; the accounting role counts concept switches in the sample",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What relevant information is missing?",
+    "objection": "missing: floating-rate share (NOT in XBRL; 10-K debt footnotes)",
+    "response": "a data request goes to the owner of the data; nothing is estimated",
+    "status": "OPEN",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Is there a simpler explanation?",
+    "objection": "simpler explanation: interest growth driven by new borrowing, not repricing",
+    "response": "sector-relative measures remove sector-wide moves; mean reversion is NOT removed by the registered design",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Am I confusing correlation with causation?",
+    "objection": "an observational association across companies, no experiment",
+    "response": "stated as an association; a causal claim needs a design BOT 3 has not run",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Is the finding already priced in?",
+    "objection": "a fundamental pattern can be fully reflected in prices already",
+    "response": "only a return test after costs can answer it: written into the BOT 3 handoff as a required control; FB71 makes no return claim",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Could this be a data artifact?",
+    "objection": "sample 300; zero tags, concept switches and restatements could create the pattern",
+    "response": "zero tags skipped, FD-691 shell years removed, first-filed values used",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "Could this be survivorship bias?",
+    "objection": "the universe is today's S&P 500: failed and shrunk companies are missing",
+    "response": "stated on every result; the formal test must use a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's): written into the handoff",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be hindsight bias?",
+    "objection": "thresholds could have been chosen after seeing the data",
+    "response": "the sample, measure and support/falsify rule were registered and committed before the run",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What observation would disprove the idea?",
+    "objection": "disproof: rank correlation at or below 0 in the fiscal 2021-2023 rise (registered test T2)",
+    "response": "the criterion is numeric and written before the test",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   }
+  ],
+  "open": 3,
+  "open_high": 1,
+  "deferred": [
+   "Is the finding already priced in?",
+   "Could this be survivorship bias?"
+  ],
+  "accept": false
+ }
+}

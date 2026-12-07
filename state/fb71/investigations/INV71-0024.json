@@ -1,0 +1,114 @@
+{
+ "id": "INV71-0024",
+ "kind": "identity_gap",
+ "agenda_id": "Q71-0031",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:27:12+00:00",
+ "ended": "2026-12-07T18:27:13+00:00",
+ "question": "3 S&P 500 members have no 10-K under the CIK the universe lists (XOM, HONA, VYLR): identity change, new spin-off, or a wrong map?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "3 S&P 500 members have no 10-K under the CIK the universe lists (XOM, HONA, VYLR): identity change, new spin-off, or a wrong map?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 22: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Exxon Mobil Corp (XOM)', 'Scan 2026-12-05 1356 sp500 swing', 'Scan 2026-12-05 1359 sp500 swing', 'Scan 2026-12-05 1400 sp500 long', 'Scan 2026-12-05 1357 sp500 long']; memory: 0 prior hypotheses, 1 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "holding-company reorganisation (new CIK, same business) | spin-off with no annual report yet | a wrong ticker-to-CIK map"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "XOM is listed under CIK 2115436, which has no 10-K in the panel; the FB68 archive holds CIK 34088 (EXXON MOBIL CORP), no longer listed: possibly a predecessor after a holding-company reorganisation; FB71 does not merge the two | HONA is listed under CIK 2089271 with no 10-K yet; CIK 773840 (HONEYWELL INTERNATIONAL INC) is still a member as HON: HONA is most likely a spin-off of it, not its successor; no history is carried over | VYLR (Vylor) is listed under CIK 2128626 with no 10-K yet: most likely a new company or spin-off; no history is invented"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "HIGH"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records)"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0024.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed",
+ "test_outcomes": null,
+ "mistakes": [
+  "INV71-0023 called a spin-off's parent its predecessor (it did not check whether the parent is still listed): interpretation corrected"
+ ],
+ "lessons": [
+  "a ticker's CIK can change under a holding-company reorganisation, and a spin-off gets a new CIK while its parent stays listed: check which before reading a gap"
+ ],
+ "future_questions": [
+  "Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records)"
+ ],
+ "retrieved_notes": [
+  "Exxon Mobil Corp (XOM)",
+  "Scan 2026-12-05 1356 sp500 swing",
+  "Scan 2026-12-05 1359 sp500 swing",
+  "Scan 2026-12-05 1400 sp500 long",
+  "Scan 2026-12-05 1357 sp500 long"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0023",
+    "question": "3 S&P 500 members have no 10-K under the CIK the universe lists (XOM, HONA, VYLR): identity change, new spin-off, or a wrong map?",
+    "conclusion": "3 members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed",
+    "similarity": 0.94
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "HIGH",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": [
+  "INV71-0023"
+ ]
+}

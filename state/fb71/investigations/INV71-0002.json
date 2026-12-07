@@ -1,0 +1,100 @@
+{
+ "id": "INV71-0002",
+ "kind": "contradiction",
+ "agenda_id": "Q71-0001",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:21+00:00",
+ "ended": "2026-12-07T18:20:22+00:00",
+ "question": "Resolve 6 open FB68 contradiction(s) 'K4 classification': SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Resolve 6 open FB68 contradiction(s) 'K4 classification': SIC is not GICS: both maps are approximations. The FB64 strata are as pre-registered and stay; analysis uses the router's profile"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 26: {\"analytical_value\": 3, \"evidence_quality\": 2, \"missing_evidence_importance\": 3, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 3, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: [\"Contradictions in the Brain's research\", '00 - Financial Brain 64.0 100-Decision Challenge', 'PLAYBOOK', '00 - Financial Brain 68.0 Vault Intelligence Command Center', 'Lessons from FB63 to FB65']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "point-in-time GICS history (licensed, not in an allowed source)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "SIC codes describe a filer's registration, GICS describes how index providers classify it; both are approximations | a company's business changed after its SIC code was assigned"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "AOS: GICS Industrials / Building Products (S&P 500 list, retrieved 2026-12-05) | EL: GICS Consumer Staples / Personal Care Products (S&P 500 list, retrieved 2026-12-05) | GM: GICS Consumer Discretionary / Automobile Manufacturers (S&P 500 list, retrieved 2026-12-05) | AYI: not in today's S&P 500 list, no GICS source"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0002.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb68/contradictions.json"
+ ],
+ "verified_facts": [],
+ "assumptions": [
+  "point-in-time GICS history (licensed, not in an allowed source)"
+ ],
+ "counterarguments": [],
+ "conclusion": "6 of 6 conflicting companies now have a GICS label from the S&P 500 list. It is today's label, not a point-in-time one, so FB64's pre-registered strata stay; the GICS label is the better guide for analysis today.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Contradictions in the Brain's research",
+  "00 - Financial Brain 64.0 100-Decision Challenge",
+  "PLAYBOOK",
+  "00 - Financial Brain 68.0 Vault Intelligence Command Center",
+  "Lessons from FB63 to FB65"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

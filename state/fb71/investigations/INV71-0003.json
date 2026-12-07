@@ -1,0 +1,232 @@
+{
+ "id": "INV71-0003",
+ "kind": "contradiction",
+ "agenda_id": "Q71-0002",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:22+00:00",
+ "ended": "2026-12-07T18:20:22+00:00",
+ "question": "Resolve 7 open FB68 contradiction(s) 'K6 method': industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Resolve 7 open FB68 contradiction(s) 'K6 method': industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 26: {\"analytical_value\": 3, \"evidence_quality\": 2, \"missing_evidence_importance\": 3, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 3, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Utility leverage is judged against the rate base and cash flow, not against industrial companies', \"Contradictions in the Brain's research\", 'Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility', 'Lessons from FB63 to FB65', 'Utilities sector research']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "one leverage threshold for all sectors flags utilities by construction | utilities' regulated cash flows support more debt"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "latest fiscal year, debt / EBITDA: utilities median 5.5x (27 companies), industrials median 2.3x (68) | share above 4x: utilities 81%, industrials 9%"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "HIGH"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0003.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb68/contradictions.json",
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "EVRG lt_debt_noncurrent for the year ended 2025-12-31",
+   "value": 13039200000,
+   "unit": "USD",
+   "cik": 1711269,
+   "ticker": "EVRG",
+   "concept": "LongTermDebtNoncurrent",
+   "period_end": "2025-12-31",
+   "accession": "0001711269-26-000017",
+   "filed": "2026-02-19",
+   "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EVRG lt_debt_current for the year ended 2025-12-31",
+   "value": 367000000,
+   "unit": "USD",
+   "cik": 1711269,
+   "ticker": "EVRG",
+   "concept": "LongTermDebtCurrent",
+   "period_end": "2025-12-31",
+   "accession": "0001711269-26-000017",
+   "filed": "2026-02-19",
+   "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EVRG short_borrowings for the year ended 2025-12-31",
+   "value": 1394000000,
+   "unit": "USD",
+   "cik": 1711269,
+   "ticker": "EVRG",
+   "concept": "CommercialPaper",
+   "period_end": "2025-12-31",
+   "accession": "0001711269-26-000017",
+   "filed": "2026-02-19",
+   "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EVRG operating_income for the year ended 2025-12-31",
+   "value": 1532900000,
+   "unit": "USD",
+   "cik": 1711269,
+   "ticker": "EVRG",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2025-12-31",
+   "accession": "0001711269-26-000017",
+   "filed": "2026-02-19",
+   "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "EVRG da for the year ended 2025-12-31",
+   "value": 1162900000,
+   "unit": "USD",
+   "cik": 1711269,
+   "ticker": "EVRG",
+   "concept": "DepreciationAndAmortization",
+   "period_end": "2025-12-31",
+   "accession": "0001711269-26-000017",
+   "filed": "2026-02-19",
+   "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "DUK lt_debt_noncurrent for the year ended 2025-12-31",
+   "value": 80108000000,
+   "unit": "USD",
+   "cik": 1326160,
+   "ticker": "DUK",
+   "concept": "LongTermDebtNoncurrent",
+   "period_end": "2025-12-31",
+   "accession": "0001326160-26-000014",
+   "filed": "2026-02-26",
+   "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "DUK lt_debt_current for the year ended 2025-12-31",
+   "value": 7104000000,
+   "unit": "USD",
+   "cik": 1326160,
+   "ticker": "DUK",
+   "concept": "LongTermDebtCurrent",
+   "period_end": "2025-12-31",
+   "accession": "0001326160-26-000014",
+   "filed": "2026-02-26",
+   "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "DUK short_borrowings for the year ended 2025-12-31",
+   "value": 2624000000,
+   "unit": "USD",
+   "cik": 1326160,
+   "ticker": "DUK",
+   "concept": "ShortTermBorrowings",
+   "period_end": "2025-12-31",
+   "accession": "0001326160-26-000014",
+   "filed": "2026-02-26",
+   "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "DUK operating_income for the year ended 2025-12-31",
+   "value": 8626000000,
+   "unit": "USD",
+   "cik": 1326160,
+   "ticker": "DUK",
+   "concept": "OperatingIncomeLoss",
+   "period_end": "2025-12-31",
+   "accession": "0001326160-26-000014",
+   "filed": "2026-02-26",
+   "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+   "verifiable": true
+  },
+  {
+   "claim": "DUK da for the year ended 2025-12-31",
+   "value": 7704000000,
+   "unit": "USD",
+   "cik": 1326160,
+   "ticker": "DUK",
+   "concept": "DepreciationDepletionAndAmortization",
+   "period_end": "2025-12-31",
+   "accession": "0001326160-26-000014",
+   "filed": "2026-02-26",
+   "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+   "verifiable": true
+  }
+ ],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "Confirmed with today's data: an industrial-style leverage threshold flags most utilities by construction. Whether a utility-specific threshold would have changed any FB64 decision is a decision-rule change for BOT 3 (FB65 CH-4), not a research conclusion.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [
+  "Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data"
+ ],
+ "retrieved_notes": [
+  "Utility leverage is judged against the rate base and cash flow, not against industrial companies",
+  "Contradictions in the Brain's research",
+  "Lesson - sector methods - an industrial leverage threshold misjudges a regulated utility",
+  "Lessons from FB63 to FB65",
+  "Utilities sector research"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "HIGH",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

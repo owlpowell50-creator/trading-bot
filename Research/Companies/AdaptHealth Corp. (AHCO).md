@@ -25,6 +25,7 @@ sources:
 
 - SEC name: AdaptHealth Corp.; CIK 1725255; SIC 8082
 - ticker used here: AHCO
+- former SPAC or shell (combined): closing 2019-11-07, public 2019-11-14 (BOT 1 contract FD-691, `state/fb691/registry.json`). 7 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **HEALTH_CARE** (SIC 8082 -> HEALTH_CARE)
 
 ## Fiscal year ending 2021-12-31 (10-K filed 2022-03-01)

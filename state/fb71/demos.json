@@ -1,0 +1,3029 @@
+{
+ "demos": [
+  {
+   "id": "D01",
+   "type": "accounting skepticism",
+   "title": "Is a 25-point margin jump real?",
+   "started_from": "the Brain's own queue",
+   "trigger": "CCI's gross margin rose 24.8 points in the fiscal year ended 2025-12-31 while its cost line changed XBRL concept: is the expansion real or a classification change?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 0 score 28 on ten criteria: {\"analytical_value\": 3, \"evidence_quality\": 3, \"missing_evidence_importance\": 3, \"falsifiability\": 3, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 3, \"misleading_risk\": 3}",
+   "steps": [
+    {
+     "investigation": "INV71-0001",
+     "question": "CCI's gross margin rose 24.8 points in the fiscal year ended 2025-12-31 while its cost line changed XBRL concept: is the expansion real or a classification change?",
+     "conclusion": "Not comparable as filed: CCI later re-presented 2024-12-31 revenue -32% and changed its cost concept. The margin jump mixes two presentations, most likely a divestiture shown as discontinued operations. Treat the expansion as UNVERIFIED until the re-presented prior year's cost line is compared."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "CCI revenue for the year ended 2024-12-31",
+     "value": 6568000000,
+     "unit": "USD",
+     "cik": 1051470,
+     "ticker": "CCI",
+     "concept": "Revenues",
+     "period_end": "2024-12-31",
+     "accession": "0001051470-25-000089",
+     "filed": "2025-03-14",
+     "source": "SEC 10-K as first filed (0001051470-25-000089), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "CCI revenue for the year ended 2025-12-31",
+     "value": 4264000000,
+     "unit": "USD",
+     "cik": 1051470,
+     "ticker": "CCI",
+     "concept": "Revenues",
+     "period_end": "2025-12-31",
+     "accession": "0001051470-26-000016",
+     "filed": "2026-02-23",
+     "source": "SEC 10-K as first filed (0001051470-26-000016), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "CCI cost_of_revenue for the year ended 2025-12-31",
+     "value": 113000000,
+     "unit": "USD",
+     "cik": 1051470,
+     "ticker": "CCI",
+     "concept": "CostOfGoodsAndServicesSold",
+     "period_end": "2025-12-31",
+     "accession": "0001051470-26-000016",
+     "filed": "2026-02-23",
+     "source": "SEC 10-K as first filed (0001051470-26-000016), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "CCI cost_of_revenue for the year ended 2024-12-31",
+     "value": 1806000000,
+     "unit": "USD",
+     "cik": 1051470,
+     "ticker": "CCI",
+     "concept": "CostOfRevenue",
+     "period_end": "2024-12-31",
+     "accession": "0001051470-25-000089",
+     "filed": "2025-03-14",
+     "source": "SEC 10-K as first filed (0001051470-25-000089), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "a real improvement in pricing or costs",
+    "a change in which costs the company reports as cost of revenue (classification)",
+    "the prior year was re-presented after a divestiture (discontinued operations), so first-filed and current figures describe different businesses"
+   ],
+   "findings": [
+    "revenue 2024-12-31: first filed $6.57bn, latest presentation $4.46bn (Revenues)",
+    "revenue 2025-12-31: $4.26bn (Revenues)",
+    "cost of revenue: 2024-12-31 CostOfRevenue $1.81bn; 2025-12-31 CostOfGoodsAndServicesSold $0.11bn"
+   ],
+   "counterarguments": [
+    "the prior year's re-presented revenue differs from the first filing: the obvious reading (better margins) is contradicted by the presentation change"
+   ],
+   "conclusion": "Not comparable as filed: CCI later re-presented 2024-12-31 revenue -32% and changed its cost concept. The margin jump mixes two presentations, most likely a divestiture shown as discontinued operations. Treat the expansion as UNVERIFIED until the re-presented prior year's cost line is compared.",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: the prior year's cost line as re-presented in the latest 10-K (in the filing, not in the first-filed panel)",
+   "hypotheses": {},
+   "mistakes": [],
+   "lessons": [
+    "a margin change across a change of XBRL concept or a re-presentation is not evidence of a better business until both years are on one basis"
+   ],
+   "next_task": [
+    "Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented"
+   ],
+   "records": [
+    "INV71-0001"
+   ]
+  },
+  {
+   "id": "D02",
+   "type": "falsification of a promising idea",
+   "title": "A restructuring-recovery idea passes its first test and fails the red team's",
+   "started_from": "the Brain's own queue",
+   "trigger": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 2 score 24 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 3, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}",
+   "steps": [
+    {
+     "investigation": "INV71-0011",
+     "question": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?",
+     "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test"
+    },
+    {
+     "investigation": "INV71-0012",
+     "question": "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)",
+     "conclusion": "the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not re-proposed"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "DAL restructuring charges, fiscal 2020 (48.1% of revenue)",
+     "value": 8219000000,
+     "unit": "USD",
+     "cik": 27904,
+     "ticker": "DAL",
+     "concept": "RestructuringCharges",
+     "period_end": "2020-12-31",
+     "accession": "0000027904-21-000003",
+     "filed": "2021-02-12",
+     "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "DAL operating_income for the year ended 2020-12-31",
+     "value": -12469000000,
+     "unit": "USD",
+     "cik": 27904,
+     "ticker": "DAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2020-12-31",
+     "accession": "0000027904-21-000003",
+     "filed": "2021-02-12",
+     "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "DAL operating_income for the year ended 2021-12-31",
+     "value": 1886000000,
+     "unit": "USD",
+     "cik": 27904,
+     "ticker": "DAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2021-12-31",
+     "accession": "0000027904-22-000003",
+     "filed": "2022-02-11",
+     "source": "SEC 10-K as first filed (0000027904-22-000003), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "FSLR restructuring charges, fiscal 2016 (28.2% of revenue)",
+     "value": 818792000,
+     "unit": "USD",
+     "cik": 1274494,
+     "ticker": "FSLR",
+     "concept": "RestructuringCharges",
+     "period_end": "2016-12-31",
+     "accession": "0001274494-17-000006",
+     "filed": "2017-02-22",
+     "source": "SEC 10-K as first filed (0001274494-17-000006), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "FSLR operating_income for the year ended 2016-12-31",
+     "value": -502590000,
+     "unit": "USD",
+     "cik": 1274494,
+     "ticker": "FSLR",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2016-12-31",
+     "accession": "0001274494-17-000006",
+     "filed": "2017-02-22",
+     "source": "SEC 10-K as first filed (0001274494-17-000006), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "FSLR operating_income for the year ended 2017-12-31",
+     "value": 177851000,
+     "unit": "USD",
+     "cik": 1274494,
+     "ticker": "FSLR",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2017-12-31",
+     "accession": "0001274494-18-000011",
+     "filed": "2018-02-23",
+     "source": "SEC 10-K as first filed (0001274494-18-000011), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "HAL restructuring charges, fiscal 2020 (26.3% of revenue)",
+     "value": 3799000000,
+     "unit": "USD",
+     "cik": 45012,
+     "ticker": "HAL",
+     "concept": "RestructuringCharges",
+     "period_end": "2020-12-31",
+     "accession": "0000045012-21-000009",
+     "filed": "2021-02-05",
+     "source": "SEC 10-K as first filed (0000045012-21-000009), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "HAL operating_income for the year ended 2020-12-31",
+     "value": -2436000000,
+     "unit": "USD",
+     "cik": 45012,
+     "ticker": "HAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2020-12-31",
+     "accession": "0000045012-21-000009",
+     "filed": "2021-02-05",
+     "source": "SEC 10-K as first filed (0000045012-21-000009), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "HAL operating_income for the year ended 2021-12-31",
+     "value": 1800000000,
+     "unit": "USD",
+     "cik": 45012,
+     "ticker": "HAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2021-12-31",
+     "accession": "0000045012-22-000013",
+     "filed": "2022-02-04",
+     "source": "SEC 10-K as first filed (0000045012-22-000013), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "HAL operating_income for the year ended 2019-12-31",
+     "value": -448000000,
+     "unit": "USD",
+     "cik": 45012,
+     "ticker": "HAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2019-12-31",
+     "accession": "0000045012-20-000031",
+     "filed": "2020-02-11",
+     "source": "SEC 10-K as first filed (0000045012-20-000031), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "Restructuring costs are recognised up front while the savings arrive later; once the charge stops and savings land, operating margin rises above what a trailing multiple assumes.",
+    "low margins simply revert to the mean",
+    "companies that restructure were already cheap, so returns reflect value, not the charge",
+    "the original effect is real beyond the simpler explanation",
+    "the simpler explanation (mean reversion) accounts for it"
+   ],
+   "findings": [
+    "registered test T1: SUPPORTED",
+    "n: 223",
+    "median_excess_margin_change: 0.022291026571137254",
+    "median_excess_underlying_change: 0.011567908552961845",
+    "registered test T7: FALSIFIED",
+    "pairs: 78",
+    "treated: 81",
+    "median_difference: -0.01050504578651723"
+   ],
+   "counterarguments": [
+    "share underlying up only 59%: close to a coin flip",
+    "alternative explanation: low margins simply revert to the mean",
+    "alternative explanation: companies that restructure were already cheap, so returns reflect value, not the charge",
+    "red team: Is there a simpler explanation? simpler explanation: low margins simply revert to the mean"
+   ],
+   "conclusion": "the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not re-proposed",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: the stated biases",
+   "hypotheses": {
+    "H71-0001": {
+     "status": "FALSIFIED",
+     "confidence": "LOW",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "CHALLENGED",
+      "FALSIFIED"
+     ]
+    }
+   },
+   "mistakes": [],
+   "lessons": [
+    "a recovery after a bad year is mostly mean reversion unless a matched control says otherwise"
+   ],
+   "next_task": [
+    "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)"
+   ],
+   "records": [
+    "INV71-0011",
+    "INV71-0012",
+    "H71-0001"
+   ]
+  },
+  {
+   "id": "D03",
+   "type": "strategy hypothesis generation",
+   "title": "From cash conversion to a test specification for BOT 3",
+   "started_from": "the Brain's own queue",
+   "trigger": "Is there evidence for the mechanism 'Earnings far above operating cash flow tend to fade the next year', and could it become a testable strategy?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 2 score 22 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 1, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}",
+   "steps": [
+    {
+     "investigation": "INV71-0016",
+     "question": "Is there evidence for the mechanism 'Earnings far above operating cash flow tend to fade the next year', and could it become a testable strategy?",
+     "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test"
+    },
+    {
+     "investigation": "INV71-0017",
+     "question": "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)",
+     "conclusion": "the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "GEN net_income for the year ended 2020-04-03",
+     "value": 3887000000,
+     "unit": "USD",
+     "cik": 849399,
+     "ticker": "GEN",
+     "concept": "NetIncomeLoss",
+     "period_end": "2020-04-03",
+     "accession": "0000849399-20-000004",
+     "filed": "2020-05-28",
+     "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "GEN ocf for the year ended 2020-04-03",
+     "value": -861000000,
+     "unit": "USD",
+     "cik": 849399,
+     "ticker": "GEN",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2020-04-03",
+     "accession": "0000849399-20-000004",
+     "filed": "2020-05-28",
+     "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "GEN net_income for the year ended 2021-04-02",
+     "value": 554000000,
+     "unit": "USD",
+     "cik": 849399,
+     "ticker": "GEN",
+     "concept": "NetIncomeLoss",
+     "period_end": "2021-04-02",
+     "accession": "0000849399-21-000010",
+     "filed": "2021-05-21",
+     "source": "SEC 10-K as first filed (0000849399-21-000010), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EBAY net_income for the year ended 2021-12-31",
+     "value": 13608000000,
+     "unit": "USD",
+     "cik": 1065088,
+     "ticker": "EBAY",
+     "concept": "NetIncomeLoss",
+     "period_end": "2021-12-31",
+     "accession": "0001065088-22-000006",
+     "filed": "2022-02-24",
+     "source": "SEC 10-K as first filed (0001065088-22-000006), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EBAY ocf for the year ended 2021-12-31",
+     "value": 2657000000,
+     "unit": "USD",
+     "cik": 1065088,
+     "ticker": "EBAY",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2021-12-31",
+     "accession": "0001065088-22-000006",
+     "filed": "2022-02-24",
+     "source": "SEC 10-K as first filed (0001065088-22-000006), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EBAY net_income for the year ended 2022-12-31",
+     "value": -1269000000,
+     "unit": "USD",
+     "cik": 1065088,
+     "ticker": "EBAY",
+     "concept": "NetIncomeLoss",
+     "period_end": "2022-12-31",
+     "accession": "0001065088-23-000006",
+     "filed": "2023-02-23",
+     "source": "SEC 10-K as first filed (0001065088-23-000006), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
+    "mean reversion of unusually high or low profits",
+    "the original effect is real beyond the simpler explanation",
+    "the simpler explanation (mean reversion) accounts for it"
+   ],
+   "findings": [
+    "registered test T3: SUPPORTED",
+    "n: 4919",
+    "companies: 390",
+    "low_accrual_median_next_change: 0.027493475289474816",
+    "registered test T8: SUPPORTED",
+    "n: 4919",
+    "bands_negative: 3"
+   ],
+   "counterarguments": [
+    "alternative explanation: mean reversion of unusually high or low profits",
+    "red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits"
+   ],
+   "conclusion": "the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: the stated biases",
+   "hypotheses": {
+    "H71-0005": {
+     "status": "READY FOR FORMAL TESTING",
+     "confidence": "MODERATE",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "CHALLENGED",
+      "PLAUSIBLE BUT UNTESTED",
+      "READY FOR FORMAL TESTING"
+     ]
+    }
+   },
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)"
+   ],
+   "records": [
+    "INV71-0016",
+    "INV71-0017",
+    "H71-0005"
+   ]
+  },
+  {
+   "id": "D04",
+   "type": "second-order thinking and industry relationships",
+   "title": "The cloud spenders' capex is the chip makers' revenue, and a silent data defect",
+   "started_from": "the Brain's own queue",
+   "trigger": "Is there evidence for the mechanism 'The big cloud companies' capital spending is the chip makers' revenue in the same year', and could it become a testable strategy?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 2 score 24 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 3, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}",
+   "steps": [
+    {
+     "investigation": "INV71-0014",
+     "question": "Is there evidence for the mechanism 'The big cloud companies' capital spending is the chip makers' revenue in the same year', and could it become a testable strategy?",
+     "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test"
+    },
+    {
+     "investigation": "INV71-0022",
+     "question": "Correct registered tests T4, T9: the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)",
+     "conclusion": "corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+     "value": 115948000000,
+     "unit": "USD",
+     "cik": 789019,
+     "ticker": "MSFT",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2026-06-30",
+     "accession": "0001193125-26-323660",
+     "filed": "2026-07-29",
+     "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+     "value": 131819000000,
+     "unit": "USD",
+     "cik": 1018724,
+     "ticker": "AMZN",
+     "concept": "PaymentsToAcquireProductiveAssets",
+     "period_end": "2025-12-31",
+     "accession": "0001018724-26-000004",
+     "filed": "2026-02-06",
+     "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "META capital expenditure, fiscal year ended 2025-12-31",
+     "value": 69691000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-003942",
+     "filed": "2026-01-29",
+     "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "ORCL capital expenditure, fiscal year ended 2026-05-31",
+     "value": 55663000000,
+     "unit": "USD",
+     "cik": 1341439,
+     "ticker": "ORCL",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2026-05-31",
+     "accession": "0001193125-26-277521",
+     "filed": "2026-06-22",
+     "source": "SEC 10-K as first filed (0001193125-26-277521), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "NVDA revenue for the year ended 2026-01-25",
+     "value": 215938000000,
+     "unit": "USD",
+     "cik": 1045810,
+     "ticker": "NVDA",
+     "concept": "Revenues",
+     "period_end": "2026-01-25",
+     "accession": "0001045810-26-000021",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0001045810-26-000021), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "AMD revenue for the year ended 2025-12-27",
+     "value": 34639000000,
+     "unit": "USD",
+     "cik": 2488,
+     "ticker": "AMD",
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "period_end": "2025-12-27",
+     "accession": "0000002488-26-000018",
+     "filed": "2026-02-04",
+     "source": "SEC 10-K as first filed (0000002488-26-000018), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+     "value": 115948000000,
+     "unit": "USD",
+     "cik": 789019,
+     "ticker": "MSFT",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2026-06-30",
+     "accession": "0001193125-26-323660",
+     "filed": "2026-07-29",
+     "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+     "value": 131819000000,
+     "unit": "USD",
+     "cik": 1018724,
+     "ticker": "AMZN",
+     "concept": "PaymentsToAcquireProductiveAssets",
+     "period_end": "2025-12-31",
+     "accession": "0001018724-26-000004",
+     "filed": "2026-02-06",
+     "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "GOOGL capital expenditure, fiscal year ended 2025-12-31",
+     "value": 91447000000,
+     "unit": "USD",
+     "cik": 1652044,
+     "ticker": "GOOG",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0001652044-26-000018",
+     "filed": "2026-02-05",
+     "source": "SEC 10-K as first filed (0001652044-26-000018), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+     "value": 115948000000,
+     "unit": "USD",
+     "cik": 789019,
+     "ticker": "MSFT",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2026-06-30",
+     "accession": "0001193125-26-323660",
+     "filed": "2026-07-29",
+     "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "Data-centre capex buys chips and equipment; supplier revenue follows the buyers' spending with a short delay.",
+    "both follow the general economic cycle",
+    "the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)"
+   ],
+   "findings": [
+    "registered test T4: SUPPORTED",
+    "years: 13",
+    "same_year_corr: 0.7805478120407277",
+    "lag1_corr: 0.2696966778398662",
+    "T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134",
+    "T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75"
+   ],
+   "counterarguments": [
+    "lag1 corr +0.27: weak",
+    "small sample (13)",
+    "alternative explanation: both follow the general economic cycle",
+    "red team: What relevant information is missing? missing: dated capex guidance (8-K exhibits; not in an allowed structured source)",
+    "red team: Could this be a data artifact? sample 13; zero tags, concept switches and restatements could create the pattern"
+   ],
+   "conclusion": "corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: T4: SUPPORTED -> SUPPORTED; years 13 -> 13, same_year_corr 0.7805478120407277 -> 0.885, lag1_corr 0.2696966778398662 -> 0.134 | T9: SUPPORTED -> SUPPORTED; n 5 -> 4, slowdown_years 5 -> 4, supplier_fell_after 4 -> 3, base_rate_any_two_year_window 0.583 -> 0.583, share 0.8 -> 0.75",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: dated capex guidance (8-K exhibits; not in an allowed structured source)",
+   "hypotheses": {
+    "H71-0003": {
+     "status": "CHALLENGED",
+     "confidence": "MODERATE",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "CHALLENGED"
+     ]
+    },
+    "H71-0006": {
+     "status": "CHALLENGED",
+     "confidence": "MODERATE",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "CHALLENGED"
+     ]
+    }
+   },
+   "mistakes": [
+    "the panel lists Alphabet under GOOG, so the first T4 and T9 runs silently skipped GOOGL (one of the five registered spenders); including it also showed that spender capex growth must be computed over companies reporting in both years (Alphabet's own filings start in 2013)"
+   ],
+   "lessons": [
+    "a registered sample that silently loses a member is a broken test: a missing company now stops the test instead of being skipped"
+   ],
+   "next_task": [
+    "Is the 2024-2025 data-centre capex boom like the 2021 surge that ended in the 2023 supplier downturn?",
+    "Data request (BOT 1 or the owner): dated capex guidance (8-K exhibits; not in an allowed structured source)"
+   ],
+   "records": [
+    "INV71-0014",
+    "INV71-0022",
+    "H71-0003",
+    "H71-0006"
+   ]
+  },
+  {
+   "id": "D05",
+   "type": "historical analogy",
+   "title": "Is the 2024-2025 capex boom the 2021 surge again?",
+   "started_from": "the Brain's own queue",
+   "trigger": "Is the 2024-2025 data-centre capex boom like the 2021 surge that ended in the 2023 supplier downturn?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "proposed by INV71-0014; tier 2 score 21 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}",
+   "steps": [
+    {
+     "investigation": "INV71-0018",
+     "question": "Is the 2024-2025 data-centre capex boom like the 2021 surge that ended in the 2023 supplier downturn?",
+     "conclusion": "Analogy, not a forecast: one earlier cycle is an anecdote, not a pattern; similarity is not a forecast. The idea it generated (H71-0006) was tested on every slowdown year (T9 SUPPORTED, 4 of 5 vs a 58% base rate): supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "MSFT capex for the year ended 2019-06-30",
+     "value": 13925000000,
+     "unit": "USD",
+     "cik": 789019,
+     "ticker": "MSFT",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2019-06-30",
+     "accession": "0001564590-19-027952",
+     "filed": "2019-08-01",
+     "source": "SEC 10-K as first filed (0001564590-19-027952), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMZN capex for the year ended 2019-12-31",
+     "value": 16861000000,
+     "unit": "USD",
+     "cik": 1018724,
+     "ticker": "AMZN",
+     "concept": "PaymentsToAcquireProductiveAssets",
+     "period_end": "2019-12-31",
+     "accession": "0001018724-20-000004",
+     "filed": "2020-01-31",
+     "source": "SEC 10-K as first filed (0001018724-20-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMD revenue for the year ended 2019-12-28",
+     "value": 6731000000,
+     "unit": "USD",
+     "cik": 2488,
+     "ticker": "AMD",
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "period_end": "2019-12-28",
+     "accession": "0000002488-20-000008",
+     "filed": "2020-02-04",
+     "source": "SEC 10-K as first filed (0000002488-20-000008), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "MSFT capex for the year ended 2020-06-30",
+     "value": 15441000000,
+     "unit": "USD",
+     "cik": 789019,
+     "ticker": "MSFT",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2020-06-30",
+     "accession": "0001564590-20-034944",
+     "filed": "2020-07-30",
+     "source": "SEC 10-K as first filed (0001564590-20-034944), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMZN capex for the year ended 2020-12-31",
+     "value": 40140000000,
+     "unit": "USD",
+     "cik": 1018724,
+     "ticker": "AMZN",
+     "concept": "PaymentsToAcquireProductiveAssets",
+     "period_end": "2020-12-31",
+     "accession": "0001018724-21-000004",
+     "filed": "2021-02-03",
+     "source": "SEC 10-K as first filed (0001018724-21-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMD revenue for the year ended 2020-12-26",
+     "value": 9763000000,
+     "unit": "USD",
+     "cik": 2488,
+     "ticker": "AMD",
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "period_end": "2020-12-26",
+     "accession": "0001628280-21-001185",
+     "filed": "2021-01-29",
+     "source": "SEC 10-K as first filed (0001628280-21-001185), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "MSFT capital expenditure, fiscal year ended 2026-06-30",
+     "value": 115948000000,
+     "unit": "USD",
+     "cik": 789019,
+     "ticker": "MSFT",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2026-06-30",
+     "accession": "0001193125-26-323660",
+     "filed": "2026-07-29",
+     "source": "SEC 10-K as first filed (0001193125-26-323660), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "AMZN capital expenditure, fiscal year ended 2025-12-31",
+     "value": 131819000000,
+     "unit": "USD",
+     "cik": 1018724,
+     "ticker": "AMZN",
+     "concept": "PaymentsToAcquireProductiveAssets",
+     "period_end": "2025-12-31",
+     "accession": "0001018724-26-000004",
+     "filed": "2026-02-06",
+     "source": "SEC 10-K as first filed (0001018724-26-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "META capital expenditure, fiscal year ended 2025-12-31",
+     "value": 69691000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-003942",
+     "filed": "2026-01-29",
+     "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "ORCL capital expenditure, fiscal year ended 2026-05-31",
+     "value": 55663000000,
+     "unit": "USD",
+     "cik": 1341439,
+     "ticker": "ORCL",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2026-05-31",
+     "accession": "0001193125-26-277521",
+     "filed": "2026-06-22",
+     "source": "SEC 10-K as first filed (0001193125-26-277521), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "supplier revenue moved with spender capex in the same year (registered test T4, correlation 0.78 over 13 years)",
+    "when spender capex growth stalled (2023), supplier revenue fell"
+   ],
+   "findings": [
+    "similar: supplier inventory days: 125.43 now vs 98.31 in 2021",
+    "different: spender capex growth: 0.67 now vs 0.42 in 2021",
+    "different: capex / operating cash flow: 0.70 now vs 0.52 in 2021",
+    "different: capex / revenue: 0.23 now vs 0.13 in 2021"
+   ],
+   "counterarguments": [
+    "2021 was a broad shortage with double ordering across autos, phones and PCs; 2025 is concentrated in a few buyers",
+    "spenders now fund a larger share of operating cash flow with capex, so a stall could come from cash limits, not only demand",
+    "red team: What relevant information is missing? missing: dated capex guidance before the year (8-K exhibits; not in an allowed structured source)",
+    "red team: Could this be a data artifact? sample 5; zero tags, concept switches and restatements could create the pattern"
+   ],
+   "conclusion": "Analogy, not a forecast: one earlier cycle is an anecdote, not a pattern; similarity is not a forecast. The idea it generated (H71-0006) was tested on every slowdown year (T9 SUPPORTED, 4 of 5 vs a 58% base rate): supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+   "uncertainty": "LOW confidence. Assumptions and gaps: dated capex guidance (8-K exhibits, earnings calls)",
+   "hypotheses": {
+    "H71-0006": {
+     "status": "CHALLENGED",
+     "confidence": "MODERATE",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "CHALLENGED"
+     ]
+    }
+   },
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "none: the question is closed"
+   ],
+   "records": [
+    "INV71-0018",
+    "H71-0006"
+   ]
+  },
+  {
+   "id": "D06",
+   "type": "expectations",
+   "title": "Strong results that still disappoint, and the data that is missing",
+   "started_from": "the Brain's own queue",
+   "trigger": "Is there evidence for the mechanism 'Strong results can still disappoint when expectations were higher', and could it become a testable strategy?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 2 score 17 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 1, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 1, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 1}",
+   "steps": [
+    {
+     "investigation": "INV71-0019",
+     "question": "Is there evidence for the mechanism 'Strong results can still disappoint when expectations were higher', and could it become a testable strategy?",
+     "conclusion": "This hypothesis is not ready because we lack credible pre-event estimates. Reported growth and price moves are measured (registered test T6), but what investors expected is not in any allowed source; a data request is filed."
+    },
+    {
+     "investigation": "INV71-0021",
+     "question": "BOT 1's consensus interface (built 2026-12-06T13:01:23Z): does it pass intake, and does it change the expectations hypothesis?",
+     "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "FICO net_income for the year ended 2025-09-30",
+     "value": 651946000,
+     "unit": "USD",
+     "cik": 814547,
+     "ticker": "FICO",
+     "concept": "NetIncomeLoss",
+     "period_end": "2025-09-30",
+     "accession": "0000814547-25-000030",
+     "filed": "2025-11-07",
+     "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "FICO net_income for the year ended 2026-09-30",
+     "value": 834967000,
+     "unit": "USD",
+     "cik": 814547,
+     "ticker": "FICO",
+     "concept": "NetIncomeLoss",
+     "period_end": "2026-09-30",
+     "accession": "0000814547-26-000042",
+     "filed": "2026-11-06",
+     "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "FICO ocf for the year ended 2025-09-30",
+     "value": 778807000,
+     "unit": "USD",
+     "cik": 814547,
+     "ticker": "FICO",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-09-30",
+     "accession": "0000814547-25-000030",
+     "filed": "2025-11-07",
+     "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "FICO ocf for the year ended 2026-09-30",
+     "value": 1072065000,
+     "unit": "USD",
+     "cik": 814547,
+     "ticker": "FICO",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2026-09-30",
+     "accession": "0000814547-26-000042",
+     "filed": "2026-11-06",
+     "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "INTU net_income for the year ended 2025-07-31",
+     "value": 3869000000,
+     "unit": "USD",
+     "cik": 896878,
+     "ticker": "INTU",
+     "concept": "NetIncomeLoss",
+     "period_end": "2025-07-31",
+     "accession": "0000896878-25-000035",
+     "filed": "2025-09-03",
+     "source": "SEC 10-K as first filed (0000896878-25-000035), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "INTU net_income for the year ended 2026-07-31",
+     "value": 4566000000,
+     "unit": "USD",
+     "cik": 896878,
+     "ticker": "INTU",
+     "concept": "NetIncomeLoss",
+     "period_end": "2026-07-31",
+     "accession": "0000896878-26-000037",
+     "filed": "2026-09-09",
+     "source": "SEC 10-K as first filed (0000896878-26-000037), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "INTU ocf for the year ended 2025-07-31",
+     "value": 6207000000,
+     "unit": "USD",
+     "cik": 896878,
+     "ticker": "INTU",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-07-31",
+     "accession": "0000896878-25-000035",
+     "filed": "2025-09-03",
+     "source": "SEC 10-K as first filed (0000896878-25-000035), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "INTU ocf for the year ended 2026-07-31",
+     "value": 8838000000,
+     "unit": "USD",
+     "cik": 896878,
+     "ticker": "INTU",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2026-07-31",
+     "accession": "0000896878-26-000037",
+     "filed": "2026-09-09",
+     "source": "SEC 10-K as first filed (0000896878-26-000037), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "BSX net_income for the year ended 2024-12-31",
+     "value": 1846000000,
+     "unit": "USD",
+     "cik": 885725,
+     "ticker": "BSX",
+     "concept": "ProfitLoss",
+     "period_end": "2024-12-31",
+     "accession": "0000885725-25-000011",
+     "filed": "2025-02-18",
+     "source": "SEC 10-K as first filed (0000885725-25-000011), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "BSX net_income for the year ended 2025-12-31",
+     "value": 2892000000,
+     "unit": "USD",
+     "cik": 885725,
+     "ticker": "BSX",
+     "concept": "ProfitLoss",
+     "period_end": "2025-12-31",
+     "accession": "0000885725-26-000010",
+     "filed": "2026-02-17",
+     "source": "SEC 10-K as first filed (0000885725-26-000010), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "A stock priced for very high growth falls when growth is merely high; the gap between expected and actual drives the move.",
+    "valuation multiples fell for all growth stocks (rates), not for missed expectations",
+    "the expectations gap: beats that were smaller than the whisper or the guidance investors held",
+    "guidance, not the quarter, moves the price",
+    "noise: five releases cannot separate any explanation"
+   ],
+   "findings": [
+    "registered test T6: DESCRIPTIVE ONLY",
+    "n: 85",
+    "fell: 22",
+    "share_fell: 0.25882352941176473",
+    "BOT 1's FB57 consensus interface: 24 releases (COST, NVDA, V); 5 carry an estimate that passed BOT 1's cross-checks, 1 of them published before the release",
+    "3 of 5 beats were followed by a loss against SPY",
+    "COST 2026-05-28: revenue beat +1.0%, return vs SPY -4.2% (surprise measurement only (estimate seen after the release))",
+    "NVDA 2026-05-20: revenue beat +3.0%, return vs SPY -2.0% (decision-time expectations)"
+   ],
+   "counterarguments": [
+    "share fell only 26%: close to a coin flip",
+    "alternative explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations",
+    "19 releases rejected as unsupported or stale; with one point-in-time estimate there is no sample",
+    "red team: What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source"
+   ],
+   "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
+   "uncertainty": "LOW confidence. Assumptions and gaps: point-in-time consensus for more than one release; coverage beyond NVDA, COST and V; pre-event consensus estimates: NOT available in any allowed source",
+   "hypotheses": {
+    "H71-0007": {
+     "status": "EVIDENCE INCOMPLETE",
+     "confidence": "LOW",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "EVIDENCE INCOMPLETE",
+      "RESEARCHING",
+      "EVIDENCE INCOMPLETE"
+     ]
+    }
+   },
+   "mistakes": [
+    "FB71's starting audit and its T6 investigation said no allowed source holds expectations; BOT 1's FB57 consensus interface does, for three companies"
+   ],
+   "lessons": [
+    "before declaring data unavailable, check the other bots' published state files and contracts"
+   ],
+   "next_task": [
+    "Data request (BOT 1 or the owner): pre-event consensus estimates: NOT available in any allowed source",
+    "Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates)"
+   ],
+   "records": [
+    "INV71-0019",
+    "INV71-0021",
+    "H71-0007"
+   ]
+  },
+  {
+   "id": "D07",
+   "type": "risk reasoning",
+   "title": "Who pays for a rate rise first?",
+   "started_from": "the Brain's own queue",
+   "trigger": "Is there evidence for the mechanism 'Short-term and maturing debt decides who pays for a rate rise first', and could it become a testable strategy?",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 2 score 24 on ten criteria: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 3, \"novelty\": 3, \"economic_plausibility\": 3, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}",
+   "steps": [
+    {
+     "investigation": "INV71-0013",
+     "question": "Is there evidence for the mechanism 'Short-term and maturing debt decides who pays for a rate rise first', and could it become a testable strategy?",
+     "conclusion": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "ADI interest, fiscal 2021",
+     "value": 184825000,
+     "unit": "USD",
+     "cik": 6281,
+     "ticker": "ADI",
+     "concept": "InterestExpense",
+     "period_end": "2021-10-30",
+     "accession": "0000006281-21-000294",
+     "filed": "2021-12-03",
+     "source": "SEC 10-K as first filed (0000006281-21-000294), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "ADI interest, fiscal 2023",
+     "value": 264641000,
+     "unit": "USD",
+     "cik": 6281,
+     "ticker": "ADI",
+     "concept": "InterestExpense",
+     "period_end": "2023-10-28",
+     "accession": "0000006281-23-000203",
+     "filed": "2023-11-21",
+     "source": "SEC 10-K as first filed (0000006281-23-000203), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "ADI short_borrowings for the year ended 2021-10-30",
+     "value": 516663000,
+     "unit": "USD",
+     "cik": 6281,
+     "ticker": "ADI",
+     "concept": "DebtCurrent",
+     "period_end": "2021-10-30",
+     "accession": "0000006281-22-000250",
+     "filed": "2022-11-22",
+     "source": "SEC 10-K as first filed (0000006281-22-000250), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "BIIB interest, fiscal 2021",
+     "value": 253600000,
+     "unit": "USD",
+     "cik": 875045,
+     "ticker": "BIIB",
+     "concept": "InterestExpense",
+     "period_end": "2021-12-31",
+     "accession": "0000875045-22-000007",
+     "filed": "2022-02-03",
+     "source": "SEC 10-K as first filed (0000875045-22-000007), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "BIIB interest, fiscal 2023",
+     "value": 246900000,
+     "unit": "USD",
+     "cik": 875045,
+     "ticker": "BIIB",
+     "concept": "InterestExpense",
+     "period_end": "2023-12-31",
+     "accession": "0000875045-24-000009",
+     "filed": "2024-02-14",
+     "source": "SEC 10-K as first filed (0000875045-24-000009), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "BIIB short_borrowings for the year ended 2021-12-31",
+     "value": 999100000,
+     "unit": "USD",
+     "cik": 875045,
+     "ticker": "BIIB",
+     "concept": "DebtCurrent",
+     "period_end": "2021-12-31",
+     "accession": "0000875045-22-000007",
+     "filed": "2022-02-03",
+     "source": "SEC 10-K as first filed (0000875045-22-000007), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "ADBE interest, fiscal 2021",
+     "value": 113000000,
+     "unit": "USD",
+     "cik": 796343,
+     "ticker": "ADBE",
+     "concept": "InterestExpense",
+     "period_end": "2021-12-03",
+     "accession": "0000796343-22-000032",
+     "filed": "2022-01-21",
+     "source": "SEC 10-K as first filed (0000796343-22-000032), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "ADBE interest, fiscal 2023",
+     "value": 113000000,
+     "unit": "USD",
+     "cik": 796343,
+     "ticker": "ADBE",
+     "concept": "InterestExpense",
+     "period_end": "2023-12-01",
+     "accession": "0000796343-24-000006",
+     "filed": "2024-01-17",
+     "source": "SEC 10-K as first filed (0000796343-24-000006), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "Floating and short-dated debt reprices at the new rate within a year; long fixed-rate debt keeps the old coupon until maturity, so interest expense diverges after a rate shock.",
+    "interest growth driven by new borrowing, not repricing"
+   ],
+   "findings": [
+    "registered test T2: NOT SUPPORTED",
+    "n: 300",
+    "spearman: 0.042378667874314546",
+    "bottom_tercile_median_growth: 0.1635699773529219"
+   ],
+   "counterarguments": [
+    "spearman +0.04: weak",
+    "bottom tercile max share only 1%: close to a coin flip",
+    "top tercile min share only 9%: close to a coin flip",
+    "alternative explanation: interest growth driven by new borrowing, not repricing",
+    "red team: What relevant information is missing? missing: floating-rate share (NOT in XBRL; 10-K debt footnotes)"
+   ],
+   "conclusion": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+   "uncertainty": "LOW confidence. Assumptions and gaps: floating-rate share (NOT in XBRL; 10-K debt footnotes)",
+   "hypotheses": {
+    "H71-0002": {
+     "status": "EVIDENCE INCOMPLETE",
+     "confidence": "LOW",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "EVIDENCE INCOMPLETE"
+     ]
+    }
+   },
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes)"
+   ],
+   "records": [
+    "INV71-0013",
+    "H71-0002"
+   ]
+  },
+  {
+   "id": "D08",
+   "type": "sector method and contradiction",
+   "title": "Why an industrial leverage threshold misreads utilities",
+   "started_from": "the Brain's own queue",
+   "trigger": "Resolve 7 open FB68 contradiction(s) 'K6 method': industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+   "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+   "why_selected": "self-generated (intake scan); tier 0 score 26 on ten criteria: {\"analytical_value\": 3, \"evidence_quality\": 2, \"missing_evidence_importance\": 3, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 3, \"misleading_risk\": 3}",
+   "steps": [
+    {
+     "investigation": "INV71-0003",
+     "question": "Resolve 7 open FB68 contradiction(s) 'K6 method': industrial leverage threshold applied to a regulated utility; recorded as FB65 CH-4, deferred",
+     "conclusion": "Confirmed with today's data: an industrial-style leverage threshold flags most utilities by construction. Whether a utility-specific threshold would have changed any FB64 decision is a decision-rule change for BOT 3 (FB65 CH-4), not a research conclusion."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "EVRG lt_debt_noncurrent for the year ended 2025-12-31",
+     "value": 13039200000,
+     "unit": "USD",
+     "cik": 1711269,
+     "ticker": "EVRG",
+     "concept": "LongTermDebtNoncurrent",
+     "period_end": "2025-12-31",
+     "accession": "0001711269-26-000017",
+     "filed": "2026-02-19",
+     "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EVRG lt_debt_current for the year ended 2025-12-31",
+     "value": 367000000,
+     "unit": "USD",
+     "cik": 1711269,
+     "ticker": "EVRG",
+     "concept": "LongTermDebtCurrent",
+     "period_end": "2025-12-31",
+     "accession": "0001711269-26-000017",
+     "filed": "2026-02-19",
+     "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EVRG short_borrowings for the year ended 2025-12-31",
+     "value": 1394000000,
+     "unit": "USD",
+     "cik": 1711269,
+     "ticker": "EVRG",
+     "concept": "CommercialPaper",
+     "period_end": "2025-12-31",
+     "accession": "0001711269-26-000017",
+     "filed": "2026-02-19",
+     "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EVRG operating_income for the year ended 2025-12-31",
+     "value": 1532900000,
+     "unit": "USD",
+     "cik": 1711269,
+     "ticker": "EVRG",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2025-12-31",
+     "accession": "0001711269-26-000017",
+     "filed": "2026-02-19",
+     "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "EVRG da for the year ended 2025-12-31",
+     "value": 1162900000,
+     "unit": "USD",
+     "cik": 1711269,
+     "ticker": "EVRG",
+     "concept": "DepreciationAndAmortization",
+     "period_end": "2025-12-31",
+     "accession": "0001711269-26-000017",
+     "filed": "2026-02-19",
+     "source": "SEC 10-K as first filed (0001711269-26-000017), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "DUK lt_debt_noncurrent for the year ended 2025-12-31",
+     "value": 80108000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "LongTermDebtNoncurrent",
+     "period_end": "2025-12-31",
+     "accession": "0001326160-26-000014",
+     "filed": "2026-02-26",
+     "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK lt_debt_current for the year ended 2025-12-31",
+     "value": 7104000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "LongTermDebtCurrent",
+     "period_end": "2025-12-31",
+     "accession": "0001326160-26-000014",
+     "filed": "2026-02-26",
+     "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK short_borrowings for the year ended 2025-12-31",
+     "value": 2624000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "ShortTermBorrowings",
+     "period_end": "2025-12-31",
+     "accession": "0001326160-26-000014",
+     "filed": "2026-02-26",
+     "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK operating_income for the year ended 2025-12-31",
+     "value": 8626000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2025-12-31",
+     "accession": "0001326160-26-000014",
+     "filed": "2026-02-26",
+     "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK da for the year ended 2025-12-31",
+     "value": 7704000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "DepreciationDepletionAndAmortization",
+     "period_end": "2025-12-31",
+     "accession": "0001326160-26-000014",
+     "filed": "2026-02-26",
+     "source": "SEC 10-K as first filed (0001326160-26-000014), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "explanations": [
+    "one leverage threshold for all sectors flags utilities by construction",
+    "utilities' regulated cash flows support more debt"
+   ],
+   "findings": [
+    "latest fiscal year, debt / EBITDA: utilities median 5.5x (27 companies), industrials median 2.3x (68)",
+    "share above 4x: utilities 81%, industrials 9%"
+   ],
+   "counterarguments": [],
+   "conclusion": "Confirmed with today's data: an industrial-style leverage threshold flags most utilities by construction. Whether a utility-specific threshold would have changed any FB64 decision is a decision-rule change for BOT 3 (FB65 CH-4), not a research conclusion.",
+   "uncertainty": "HIGH confidence. Assumptions and gaps: the stated biases",
+   "hypotheses": {},
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data"
+   ],
+   "records": [
+    "INV71-0003"
+   ]
+  },
+  {
+   "id": "D09",
+   "type": "contrarian reasoning",
+   "title": "What a screener misses, and a common belief the data rejected",
+   "started_from": "an owner-style question (Phase 13)",
+   "trigger": "What would an experienced contrarian investor investigate that a conventional stock screener might miss?",
+   "selected_by": "the owner's question list; answered by tools/fb71/qa.py from computed evidence",
+   "why_selected": "one of the six hard questions the FB71 brief names",
+   "steps": [
+    {
+     "question": "What would an experienced contrarian investor investigate that a conventional stock screener might miss?",
+     "conclusion": "6 mechanisms with 19 figures that name their filing"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "DUK net_income for the year ended 2020-12-31",
+     "value": 1377000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "NetIncomeLoss",
+     "period_end": "2020-12-31",
+     "accession": "0001326160-21-000063",
+     "filed": "2021-02-25",
+     "source": "SEC 10-K as first filed (0001326160-21-000063), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK net_income for the year ended 2021-12-31",
+     "value": 3908000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "NetIncomeLoss",
+     "period_end": "2021-12-31",
+     "accession": "0001326160-22-000072",
+     "filed": "2022-02-24",
+     "source": "SEC 10-K as first filed (0001326160-22-000072), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK ocf for the year ended 2020-12-31",
+     "value": 8856000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2020-12-31",
+     "accession": "0001326160-21-000063",
+     "filed": "2021-02-25",
+     "source": "SEC 10-K as first filed (0001326160-21-000063), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DUK ocf for the year ended 2021-12-31",
+     "value": 8290000000,
+     "unit": "USD",
+     "cik": 1326160,
+     "ticker": "DUK",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2021-12-31",
+     "accession": "0001326160-22-000072",
+     "filed": "2022-02-24",
+     "source": "SEC 10-K as first filed (0001326160-22-000072), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "DAL restructuring charges, fiscal 2020 (48.1% of revenue)",
+     "value": 8219000000,
+     "unit": "USD",
+     "cik": 27904,
+     "ticker": "DAL",
+     "concept": "RestructuringCharges",
+     "period_end": "2020-12-31",
+     "accession": "0000027904-21-000003",
+     "filed": "2021-02-12",
+     "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "DAL operating_income for the year ended 2020-12-31",
+     "value": -12469000000,
+     "unit": "USD",
+     "cik": 27904,
+     "ticker": "DAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2020-12-31",
+     "accession": "0000027904-21-000003",
+     "filed": "2021-02-12",
+     "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "DAL operating_income for the year ended 2021-12-31",
+     "value": 1886000000,
+     "unit": "USD",
+     "cik": 27904,
+     "ticker": "DAL",
+     "concept": "OperatingIncomeLoss",
+     "period_end": "2021-12-31",
+     "accession": "0000027904-22-000003",
+     "filed": "2022-02-11",
+     "source": "SEC 10-K as first filed (0000027904-22-000003), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "GEN net_income for the year ended 2020-04-03",
+     "value": 3887000000,
+     "unit": "USD",
+     "cik": 849399,
+     "ticker": "GEN",
+     "concept": "NetIncomeLoss",
+     "period_end": "2020-04-03",
+     "accession": "0000849399-20-000004",
+     "filed": "2020-05-28",
+     "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "GEN ocf for the year ended 2020-04-03",
+     "value": -861000000,
+     "unit": "USD",
+     "cik": 849399,
+     "ticker": "GEN",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2020-04-03",
+     "accession": "0000849399-20-000004",
+     "filed": "2020-05-28",
+     "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+     "verifiable": false
+    },
+    {
+     "claim": "GEN net_income for the year ended 2021-04-02",
+     "value": 554000000,
+     "unit": "USD",
+     "cik": 849399,
+     "ticker": "GEN",
+     "concept": "NetIncomeLoss",
+     "period_end": "2021-04-02",
+     "accession": "0000849399-21-000010",
+     "filed": "2021-05-21",
+     "source": "SEC 10-K as first filed (0000849399-21-000010), via state/fb71/panel.json.gz",
+     "verifiable": false
+    }
+   ],
+   "explanations": [
+    "earnings quality and cash conversion: net income can rise on accruals while operating cash flow falls; investors who look at cash discount the earnings",
+    "temporary versus structural: a screener sees a bad year; the question is whether the cause (a restructuring charge) is temporary",
+    "accounting quality and restatements: re-presentations and classification changes make screened growth and margins wrong",
+    "cash conversion (accruals): earnings ahead of cash tend to fade; a screener on earnings misses it",
+    "capital allocation: how management spends cash (acquisitions, buybacks, dividends) decides future returns; FB71 found one common belief about it falsified",
+    "hidden balance-sheet risk: held-to-maturity losses, pensions and off-balance-sheet items do not show in earnings screens"
+   ],
+   "findings": [
+    "DUK fiscal 2021: net income up, operating cash flow down",
+    "DOW fiscal 2024: net income up, operating cash flow down",
+    "after restructuring years, underlying operating margin beat the sector median change by +1.2% (median, 223 cases, registered test T1); a matched mean-reversion control (T7) decides whether that is more than a bad year reverting",
+    "6 S&P 500 companies re-presented last year's revenue by more than 20% in their latest 10-K (divestitures, mergers, definition changes): a screen on first-filed growth mixes two businesses",
+    "companies in the top accrual quintile had a median next-year change in net income / assets of -0.18% vs +2.75% for the bottom quintile (4919 company-years, registered test T3)",
+    "companies spending over half their operating cash flow on acquisitions did NOT see worse sector-relative returns on assets two years later (median +0.10% vs +0.00%; registered test T5 falsified the idea)",
+    "SVB Financial end-2022: held-to-maturity unrealised loss -95% of equity, invisible in earnings",
+    "registered test T5 FALSIFIED the belief that heavy acquirers earn lower returns later: acquirers' median sector-relative change in return on assets +0.10% vs +0.00% (H71-0004)"
+   ],
+   "counterarguments": [
+    "temporary versus structural: a screener sees a bad year; the question is whether the cause (a restructuring charge) is temporary",
+    "accounting quality and restatements: re-presentations and classification changes make screened growth and margins wrong",
+    "cash conversion (accruals): earnings ahead of cash tend to fade; a screener on earnings misses it"
+   ],
+   "conclusion": "a contrarian looks where a screener cannot: cash behind earnings, re-presented figures, balance-sheet losses outside earnings, and whether a bad year is temporary; FB71 also tested one popular contrarian belief (acquirers destroy returns) and the data rejected it",
+   "uncertainty": "the answer shows mechanisms at work, not their size across the market; missing: prices and expectations around each case (held by BOT 3; FB71 does not use them)",
+   "hypotheses": {},
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "register a fundamental test for 'earnings quality and cash conversion' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "records": [
+    "H71-0004",
+    "INV71-0015"
+   ]
+  },
+  {
+   "id": "D10",
+   "type": "business model analysis",
+   "title": "How Realty Income makes money, and why per-share figures matter",
+   "started_from": "an owner-style question (Phase 13)",
+   "trigger": "How does Realty Income make money, and how should its earnings be judged?",
+   "selected_by": "the owner's question list; answered by tools/fb71/qa.py from computed evidence",
+   "why_selected": "one of the six hard questions the FB71 brief names",
+   "steps": [
+    {
+     "question": "How does Realty Income make money, and how should its earnings be judged?",
+     "conclusion": "0 mechanisms with 0 figures that name their filing"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "O stock_comp for the year ended 2025-12-31",
+     "value": 30770000,
+     "unit": "USD",
+     "cik": 726728,
+     "ticker": "O",
+     "concept": "ShareBasedCompensation",
+     "period_end": "2025-12-31",
+     "accession": "0000726728-26-000011",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0000726728-26-000011), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "O revenue for the year ended 2025-12-31",
+     "value": 5749377000,
+     "unit": "USD",
+     "cik": 726728,
+     "ticker": "O",
+     "concept": "Revenues",
+     "period_end": "2025-12-31",
+     "accession": "0000726728-26-000011",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0000726728-26-000011), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "O shares_diluted for the year ended 2022-12-31",
+     "value": 612180519,
+     "unit": "shares",
+     "cik": 726728,
+     "ticker": "O",
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2022-12-31",
+     "accession": "0000726728-23-000044",
+     "filed": "2023-02-22",
+     "source": "SEC 10-K as first filed (0000726728-23-000044), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "O shares_diluted for the year ended 2025-12-31",
+     "value": 908334000,
+     "unit": "shares",
+     "cik": 726728,
+     "ticker": "O",
+     "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "period_end": "2025-12-31",
+     "accession": "0000726728-26-000011",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0000726728-26-000011), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "O ocf for the year ended 2024-12-31",
+     "value": 3573276000,
+     "unit": "USD",
+     "cik": 726728,
+     "ticker": "O",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2024-12-31",
+     "accession": "0000726728-25-000055",
+     "filed": "2025-02-25",
+     "source": "SEC 10-K as first filed (0000726728-25-000055), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "O ocf for the year ended 2025-12-31",
+     "value": 3994754000,
+     "unit": "USD",
+     "cik": 726728,
+     "ticker": "O",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-12-31",
+     "accession": "0000726728-26-000011",
+     "filed": "2026-02-25",
+     "source": "SEC 10-K as first filed (0000726728-26-000011), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "explanations": [
+    "a net-lease REIT collects long-term rents and grows by buying properties funded with new shares and debt",
+    "its earnings are read as funds from operations (net income plus real-estate depreciation), because depreciation of buildings is not a cash cost"
+   ],
+   "findings": [
+    "REIT profile: earnings are judged by funds from operations (FFO = net income plus real-estate depreciation, minus gains on property sales), not net income; ffo 4.05e+09; ffo_per_share 4.46; dividends_to_ffo 0.72",
+    "business quality: return on assets, latest: 1.5%",
+    "capital allocation: five fiscal years to 2025: operating cash flow $14.4bn; capex 0%, acquisitions 3%, buybacks 0%, dividends 74% of it",
+    "incentives: stock-based pay was 0.5% of revenue in fiscal 2025",
+    "incentives: diluted shares changed +48.4% over three years"
+   ],
+   "counterarguments": [
+    "growth funded by issuing shares adds rent but also adds shares: total growth is not per-share growth",
+    "rising rates raise the cost of the debt and equity that fund acquisitions"
+   ],
+   "conclusion": "judge Realty Income on funds from operations per share and on the spread between property yields and its cost of capital, not on net income or total growth",
+   "uncertainty": "the answer shows mechanisms at work, not their size across the market; missing: executive pay targets and award terms (proxy statement DEF 14A, not in XBRL); customer and supplier contract terms; the price paid per acquisition and its expected return (8-K and proxy text); pricing, market share and customer retention (not in XBRL)",
+   "hypotheses": {},
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "compute FFO per share over ten years from the archived 10-Ks",
+    "compare acquisition yields (8-K, not in XBRL) with the cost of new debt"
+   ],
+   "records": []
+  },
+  {
+   "id": "D11",
+   "type": "industry relationships",
+   "title": "AI infrastructure: who wins, who carries the cost, who is exposed to the cycle",
+   "started_from": "an owner-style question (Phase 13)",
+   "trigger": "How could an increase in artificial intelligence infrastructure spending create both winners and losers?",
+   "selected_by": "the owner's question list; answered by tools/fb71/qa.py from computed evidence",
+   "why_selected": "one of the six hard questions the FB71 brief names",
+   "steps": [
+    {
+     "question": "How could an increase in artificial intelligence infrastructure spending create both winners and losers?",
+     "conclusion": "4 mechanisms with 25 figures that name their filing"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "META capex for the year ended 2024-12-31",
+     "value": 37256000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2024-12-31",
+     "accession": "0001326801-25-000017",
+     "filed": "2025-01-30",
+     "source": "SEC 10-K as first filed (0001326801-25-000017), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "META capex for the year ended 2025-12-31",
+     "value": 69691000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-003942",
+     "filed": "2026-01-29",
+     "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "GOOG capex for the year ended 2024-12-31",
+     "value": 52535000000,
+     "unit": "USD",
+     "cik": 1652044,
+     "ticker": "GOOG",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2024-12-31",
+     "accession": "0001652044-25-000014",
+     "filed": "2025-02-05",
+     "source": "SEC 10-K as first filed (0001652044-25-000014), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "GOOG capex for the year ended 2025-12-31",
+     "value": 91447000000,
+     "unit": "USD",
+     "cik": 1652044,
+     "ticker": "GOOG",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0001652044-26-000018",
+     "filed": "2026-02-05",
+     "source": "SEC 10-K as first filed (0001652044-26-000018), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "META capex for the year ended 2025-12-31",
+     "value": 69691000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-003942",
+     "filed": "2026-01-29",
+     "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "META ocf for the year ended 2025-12-31",
+     "value": 115800000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-003942",
+     "filed": "2026-01-29",
+     "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "META da for the year ended 2024-12-31",
+     "value": 15498000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "DepreciationDepletionAndAmortization",
+     "period_end": "2024-12-31",
+     "accession": "0001326801-25-000017",
+     "filed": "2025-01-30",
+     "source": "SEC 10-K as first filed (0001326801-25-000017), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "META da for the year ended 2025-12-31",
+     "value": 18616000000,
+     "unit": "USD",
+     "cik": 1326801,
+     "ticker": "META",
+     "concept": "DepreciationDepletionAndAmortization",
+     "period_end": "2025-12-31",
+     "accession": "0001628280-26-003942",
+     "filed": "2026-01-29",
+     "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "SO capex for the year ended 2024-12-31",
+     "value": 8955000000,
+     "unit": "USD",
+     "cik": 92122,
+     "ticker": "SO",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2024-12-31",
+     "accession": "0000092122-25-000018",
+     "filed": "2025-02-20",
+     "source": "SEC 10-K as first filed (0000092122-25-000018), via state/fb71/panel.json.gz",
+     "verifiable": true
+    },
+    {
+     "claim": "SO capex for the year ended 2025-12-31",
+     "value": 12737000000,
+     "unit": "USD",
+     "cik": 92122,
+     "ticker": "SO",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "period_end": "2025-12-31",
+     "accession": "0000092122-26-000006",
+     "filed": "2026-02-19",
+     "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+     "verifiable": true
+    }
+   ],
+   "explanations": [
+    "suppliers gain revenue from the spending: one industry's capital spending is its suppliers' revenue: chip makers and equipment suppliers",
+    "spenders carry capex and depreciation: the spenders' free cash flow falls and depreciation rises for years; returns depend on future revenue",
+    "power demand and utility investment: data centres need electricity: utilities invest more (rate base growth) but must finance it",
+    "overbuild and the capex cycle: booms end in overcapacity and inventory corrections that hit suppliers; displaced incumbents and input-cost payers lose"
+   ],
+   "findings": [
+    "the five largest cloud spenders' capex growth and S&P 500 semiconductor revenue growth correlated 0.88 in the same year over 13 years (registered test T4)",
+    "META fiscal 2025: capex 60% of operating cash flow; depreciation +20%",
+    "GOOGL fiscal 2025: capex 56% of operating cash flow; depreciation +38%",
+    "SO capex +42% in fiscal 2025 (2.1x depreciation)",
+    "DUK capex +14% in fiscal 2025 (1.8x depreciation)",
+    "ETR capex +59% in fiscal 2025 (3.3x depreciation)",
+    "left out: NEE, AEP, D: capex or depreciation missing, or standard-concept capex below half of depreciation (only part of construction spending is in us-gaap XBRL)",
+    "after the 2021 surge, spender capex growth fell to -4% in 2023 and supplier revenue -10%: booms can end in an inventory and capacity correction"
+   ],
+   "counterarguments": [
+    "spenders carry capex and depreciation: the spenders' free cash flow falls and depreciation rises for years; returns depend on future revenue",
+    "power demand and utility investment: data centres need electricity: utilities invest more (rate base growth) but must finance it",
+    "overbuild and the capex cycle: booms end in overcapacity and inventory corrections that hit suppliers; displaced incumbents and input-cost payers lose"
+   ],
+   "conclusion": "the spending is revenue for chip makers and power utilities and a cost for the spenders; the 2021-2023 cycle shows how a slowdown reaches suppliers (H71-0003 and H71-0006, both CHALLENGED, not ready)",
+   "uncertainty": "the answer shows mechanisms at work, not their size across the market; missing: prices and expectations around each case (held by BOT 3; FB71 does not use them)",
+   "hypotheses": {},
+   "mistakes": [],
+   "lessons": [],
+   "next_task": [
+    "register a fundamental test for 'suppliers gain revenue from the spending' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "records": [
+    "H71-0003",
+    "H71-0006"
+   ]
+  },
+  {
+   "id": "D12",
+   "type": "memory: recalling a prior failure",
+   "title": "An idea already falsified comes back in new words",
+   "started_from": "an owner-style question",
+   "trigger": "Generate a testable hypothesis: are investors too pessimistic about companies whose temporary expenses are about to decline?",
+   "selected_by": "the owner's question; the memory is consulted before any new idea is pursued",
+   "why_selected": "the same mechanism was tested and falsified earlier in FB71 (H71-0001); the system should say so before testing again",
+   "steps": [
+    {
+     "question": "memory.recall",
+     "conclusion": "1 prior hypotheses, 0 prior investigations, 0 recorded failures"
+    }
+   ],
+   "evidence": [],
+   "explanations": [
+    "H71-0001 (FALSIFIED): Margins recover after a restructuring year by more than the charge itself"
+   ],
+   "findings": [
+    "H71-0001 FALSIFIED, same mechanism: True"
+   ],
+   "counterarguments": [
+    "a re-worded idea can differ in a way that matters (a different universe or signal); memory flags it, it does not forbid it"
+   ],
+   "conclusion": "the idea is the falsified H71-0001 in other words: T7 showed the recovery after restructuring charges is no larger than ordinary mean reversion; re-testing it needs a new reason, not new wording",
+   "uncertainty": "word overlap and the mechanism signature find re-worded ideas; a wholly different description of the same idea could still slip through",
+   "hypotheses": {
+    "H71-0001": {
+     "status": "FALSIFIED",
+     "confidence": "LOW",
+     "path": [
+      "DISCOVERED",
+      "RESEARCHING",
+      "CHALLENGED",
+      "FALSIFIED"
+     ]
+    }
+   },
+   "mistakes": [],
+   "lessons": [
+    "a recovery after a bad year is mostly mean reversion unless a matched control says otherwise"
+   ],
+   "next_task": [
+    "none unless a new mechanism is proposed"
+   ],
+   "records": [
+    "H71-0001",
+    "INV71-0011",
+    "INV71-0012"
+   ]
+  }
+ ],
+ "hard_questions": [
+  {
+   "id": "HQ1",
+   "question": "Why could a company's stock fall even when earnings rise?",
+   "status": "ANSWERED",
+   "mechanisms": [
+    {
+     "name": "earnings quality and cash conversion",
+     "explanation": "net income can rise on accruals while operating cash flow falls; investors who look at cash discount the earnings",
+     "facts": [
+      "DUK fiscal 2021: net income up, operating cash flow down",
+      "DOW fiscal 2024: net income up, operating cash flow down"
+     ],
+     "evidence": [
+      {
+       "claim": "DUK net_income for the year ended 2020-12-31",
+       "value": 1377000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetIncomeLoss",
+       "period_end": "2020-12-31",
+       "accession": "0001326160-21-000063",
+       "filed": "2021-02-25",
+       "source": "SEC 10-K as first filed (0001326160-21-000063), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK net_income for the year ended 2021-12-31",
+       "value": 3908000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetIncomeLoss",
+       "period_end": "2021-12-31",
+       "accession": "0001326160-22-000072",
+       "filed": "2022-02-24",
+       "source": "SEC 10-K as first filed (0001326160-22-000072), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK ocf for the year ended 2020-12-31",
+       "value": 8856000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2020-12-31",
+       "accession": "0001326160-21-000063",
+       "filed": "2021-02-25",
+       "source": "SEC 10-K as first filed (0001326160-21-000063), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK ocf for the year ended 2021-12-31",
+       "value": 8290000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2021-12-31",
+       "accession": "0001326160-22-000072",
+       "filed": "2022-02-24",
+       "source": "SEC 10-K as first filed (0001326160-22-000072), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "dilution: total earnings vs per share",
+     "explanation": "net income can grow while earnings per share do not, if the share count grows faster",
+     "facts": [
+      "COP fiscal 2022: diluted shares up while net income rose (per-share growth lower than total)"
+     ],
+     "evidence": [
+      {
+       "claim": "COP shares_diluted for the year ended 2021-12-31",
+       "value": 1328151,
+       "unit": "shares",
+       "cik": 1163165,
+       "ticker": "COP",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "period_end": "2021-12-31",
+       "accession": "0001562762-22-000031",
+       "filed": "2022-02-17",
+       "source": "SEC 10-K as first filed (0001562762-22-000031), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "COP shares_diluted for the year ended 2022-12-31",
+       "value": 1278163000,
+       "unit": "shares",
+       "cik": 1163165,
+       "ticker": "COP",
+       "concept": "WeightedAverageNumberOfDilutedSharesOutstanding",
+       "period_end": "2022-12-31",
+       "accession": "0001163165-23-000006",
+       "filed": "2023-02-16",
+       "source": "SEC 10-K as first filed (0001163165-23-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "COP net_income for the year ended 2021-12-31",
+       "value": 8079000000,
+       "unit": "USD",
+       "cik": 1163165,
+       "ticker": "COP",
+       "concept": "NetIncomeLoss",
+       "period_end": "2021-12-31",
+       "accession": "0001562762-22-000031",
+       "filed": "2022-02-17",
+       "source": "SEC 10-K as first filed (0001562762-22-000031), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "COP net_income for the year ended 2022-12-31",
+       "value": 18680000000,
+       "unit": "USD",
+       "cik": 1163165,
+       "ticker": "COP",
+       "concept": "NetIncomeLoss",
+       "period_end": "2022-12-31",
+       "accession": "0001163165-23-000006",
+       "filed": "2023-02-16",
+       "source": "SEC 10-K as first filed (0001163165-23-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "discount rate and multiple compression",
+     "explanation": "a higher interest rate lowers the valuation multiple, so the price can fall while earnings rise",
+     "facts": [
+      "Energy fund return vs the 10-year yield: beta +0.049 (t +3.3, 2013-01..2026-11): a higher discount rate lowers the value of long-dated cash flows",
+      "Health Care fund return vs the 10-year yield: beta -0.028 (t -2.9, 2013-01..2026-11): a higher discount rate lowers the value of long-dated cash flows",
+      "Financials fund return vs the 10-year yield: beta +0.069 (t +4.4, 2013-01..2026-11): a higher discount rate lowers the value of long-dated cash flows"
+     ],
+     "evidence": []
+    },
+    {
+     "name": "one-off or non-operating items",
+     "explanation": "one-time gains lift reported earnings without lifting the business; impairments do the reverse",
+     "facts": [
+      "VZ fiscal 2023: goodwill impairment of $5.8bn in net income"
+     ],
+     "evidence": [
+      {
+       "claim": "VZ goodwill_impairment for the year ended 2023-12-31",
+       "value": 5841000000,
+       "unit": "USD",
+       "cik": 732712,
+       "ticker": "VZ",
+       "concept": "GoodwillImpairmentLoss",
+       "period_end": "2023-12-31",
+       "accession": "0000732712-24-000010",
+       "filed": "2024-02-09",
+       "source": "SEC 10-K as first filed (0000732712-24-000010), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "VZ net_income for the year ended 2023-12-31",
+       "value": 11614000000,
+       "unit": "USD",
+       "cik": 732712,
+       "ticker": "VZ",
+       "concept": "NetIncomeLoss",
+       "period_end": "2023-12-31",
+       "accession": "0000732712-24-000010",
+       "filed": "2024-02-09",
+       "source": "SEC 10-K as first filed (0000732712-24-000010), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "expectations already priced in",
+     "explanation": "the price reflected higher expected growth; results that are good but below expectations lower the price (consensus estimates are needed to measure it)",
+     "facts": [
+      "22 of 85 S&P 500 companies with net income and cash flow both up 15%+ in their latest year had a lower share price over the 252 days to 2026-12-04; fallers' median earnings-yield rank in sector 0.683, risers' 0.346 (multiples compressed)"
+     ],
+     "evidence": [
+      {
+       "claim": "FICO net_income for the year ended 2025-09-30",
+       "value": 651946000,
+       "unit": "USD",
+       "cik": 814547,
+       "ticker": "FICO",
+       "concept": "NetIncomeLoss",
+       "period_end": "2025-09-30",
+       "accession": "0000814547-25-000030",
+       "filed": "2025-11-07",
+       "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "FICO net_income for the year ended 2026-09-30",
+       "value": 834967000,
+       "unit": "USD",
+       "cik": 814547,
+       "ticker": "FICO",
+       "concept": "NetIncomeLoss",
+       "period_end": "2026-09-30",
+       "accession": "0000814547-26-000042",
+       "filed": "2026-11-06",
+       "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "FICO ocf for the year ended 2025-09-30",
+       "value": 778807000,
+       "unit": "USD",
+       "cik": 814547,
+       "ticker": "FICO",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2025-09-30",
+       "accession": "0000814547-25-000030",
+       "filed": "2025-11-07",
+       "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "FICO ocf for the year ended 2026-09-30",
+       "value": 1072065000,
+       "unit": "USD",
+       "cik": 814547,
+       "ticker": "FICO",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2026-09-30",
+       "accession": "0000814547-26-000042",
+       "filed": "2026-11-06",
+       "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+       "verifiable": false
+      }
+     ]
+    }
+   ],
+   "competing_explanations": [
+    "dilution: total earnings vs per share: net income can grow while earnings per share do not, if the share count grows faster",
+    "discount rate and multiple compression: a higher interest rate lowers the valuation multiple, so the price can fall while earnings rise",
+    "one-off or non-operating items: one-time gains lift reported earnings without lifting the business; impairments do the reverse"
+   ],
+   "missing": [
+    "pre-event consensus estimates (not in an allowed source)"
+   ],
+   "follow_up": [
+    "register a fundamental test for 'earnings quality and cash conversion' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "verified_figures": 18
+  },
+  {
+   "id": "HQ2",
+   "question": "What economic mechanism might make falling interest rates harmful to a particular company?",
+   "status": "ANSWERED",
+   "mechanisms": [
+    {
+     "name": "bank net interest income falls with rates",
+     "explanation": "asset-sensitive banks earn less net interest income when rates fall, because loan and securities yields reprice faster than deposit costs",
+     "facts": [
+      "JPM net interest income -4.7% in 2020 when rates were cut to zero, -4.1% in 2021",
+      "BAC net interest income -11.3% in 2020 when rates were cut to zero, -1.0% in 2021"
+     ],
+     "evidence": [
+      {
+       "claim": "CIK 19617 nii for 2019-12-31",
+       "value": 57245000000,
+       "unit": "USD",
+       "cik": 19617,
+       "concept": "InterestIncomeExpenseNet",
+       "period_end": "2019-12-31",
+       "accession": "0000019617-22-000272",
+       "filed": "2022-02-22",
+       "source": "SEC 10-K (0000019617-22-000272) via data/fb68/sec/CIK0000019617.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 19617 nii for 2020-12-31",
+       "value": 54563000000,
+       "unit": "USD",
+       "cik": 19617,
+       "concept": "InterestIncomeExpenseNet",
+       "period_end": "2020-12-31",
+       "accession": "0000019617-23-000231",
+       "filed": "2023-02-21",
+       "source": "SEC 10-K (0000019617-23-000231) via data/fb68/sec/CIK0000019617.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 19617 nii for 2021-12-31",
+       "value": 52311000000,
+       "unit": "USD",
+       "cik": 19617,
+       "concept": "InterestIncomeExpenseNet",
+       "period_end": "2021-12-31",
+       "accession": "0000019617-24-000225",
+       "filed": "2024-02-16",
+       "source": "SEC 10-K (0000019617-24-000225) via data/fb68/sec/CIK0000019617.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 70858 nii for 2019-12-31",
+       "value": 48891000000,
+       "unit": "USD",
+       "cik": 70858,
+       "concept": "InterestIncomeExpenseNet",
+       "period_end": "2019-12-31",
+       "accession": "0000070858-22-000062",
+       "filed": "2022-02-22",
+       "source": "SEC 10-K (0000070858-22-000062) via data/fb68/sec/CIK0000070858.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "insurer reinvestment yield falls",
+     "explanation": "insurers reinvest premiums and maturing bonds at lower yields, so investment income falls",
+     "facts": [
+      "PGR net investment income -17.9% from 2019 to 2021 while reinvestment yields fell",
+      "TRV net investment income +22.9% from 2019 to 2021 while reinvestment yields fell: a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)",
+      "CB net investment income +0.9% from 2019 to 2021 while reinvestment yields fell: a counterexample (a larger portfolio or alternative-investment gains outweighed lower yields)"
+     ],
+     "evidence": [
+      {
+       "claim": "CIK 80661 investment_income for 2019-12-31",
+       "value": 1017400000,
+       "unit": "USD",
+       "cik": 80661,
+       "concept": "NetInvestmentIncome",
+       "period_end": "2019-12-31",
+       "accession": "0000080661-22-000046",
+       "filed": "2022-02-28",
+       "source": "SEC 10-K (0000080661-22-000046) via data/fb68/sec/CIK0000080661.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 80661 investment_income for 2021-12-31",
+       "value": 835400000,
+       "unit": "USD",
+       "cik": 80661,
+       "concept": "NetInvestmentIncome",
+       "period_end": "2021-12-31",
+       "accession": "0000080661-24-000007",
+       "filed": "2024-02-26",
+       "source": "SEC 10-K (0000080661-24-000007) via data/fb68/sec/CIK0000080661.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 86312 investment_income for 2019-12-31",
+       "value": 2468000000,
+       "unit": "USD",
+       "cik": 86312,
+       "concept": "NetInvestmentIncome",
+       "period_end": "2019-12-31",
+       "accession": "0000086312-22-000013",
+       "filed": "2022-02-17",
+       "source": "SEC 10-K (0000086312-22-000013) via data/fb68/sec/CIK0000086312.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 86312 investment_income for 2021-12-31",
+       "value": 3033000000,
+       "unit": "USD",
+       "cik": 86312,
+       "concept": "NetInvestmentIncome",
+       "period_end": "2021-12-31",
+       "accession": "0000086312-24-000012",
+       "filed": "2024-02-15",
+       "source": "SEC 10-K (0000086312-24-000012) via data/fb68/sec/CIK0000086312.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "interest earned on cash balances and pensions",
+     "explanation": "companies with large cash balances or customer float earn less interest income; lower discount rates raise pension liabilities",
+     "facts": [],
+     "evidence": []
+    },
+    {
+     "name": "falling rates signal weaker demand",
+     "explanation": "rate cuts often come with a slowdown or recession, which hurts cyclical revenue more than lower financing costs help",
+     "facts": [],
+     "evidence": []
+    }
+   ],
+   "competing_explanations": [
+    "insurer reinvestment yield falls: insurers reinvest premiums and maturing bonds at lower yields, so investment income falls",
+    "interest earned on cash balances and pensions: companies with large cash balances or customer float earn less interest income; lower discount rates raise pension liabilities",
+    "falling rates signal weaker demand: rate cuts often come with a slowdown or recession, which hurts cyclical revenue more than lower financing costs help"
+   ],
+   "missing": [
+    "interest income on cash and pension discount-rate sensitivity are not in the panel"
+   ],
+   "follow_up": [
+    "register a fundamental test for 'bank net interest income falls with rates' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "verified_figures": 12
+  },
+  {
+   "id": "HQ3",
+   "question": "How could an increase in artificial intelligence infrastructure spending create both winners and losers?",
+   "status": "ANSWERED",
+   "mechanisms": [
+    {
+     "name": "suppliers gain revenue from the spending",
+     "explanation": "one industry's capital spending is its suppliers' revenue: chip makers and equipment suppliers",
+     "facts": [
+      "the five largest cloud spenders' capex growth and S&P 500 semiconductor revenue growth correlated 0.88 in the same year over 13 years (registered test T4)"
+     ],
+     "evidence": [
+      {
+       "claim": "META capex for the year ended 2024-12-31",
+       "value": 37256000000,
+       "unit": "USD",
+       "cik": 1326801,
+       "ticker": "META",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2024-12-31",
+       "accession": "0001326801-25-000017",
+       "filed": "2025-01-30",
+       "source": "SEC 10-K as first filed (0001326801-25-000017), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "META capex for the year ended 2025-12-31",
+       "value": 69691000000,
+       "unit": "USD",
+       "cik": 1326801,
+       "ticker": "META",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2025-12-31",
+       "accession": "0001628280-26-003942",
+       "filed": "2026-01-29",
+       "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "GOOG capex for the year ended 2024-12-31",
+       "value": 52535000000,
+       "unit": "USD",
+       "cik": 1652044,
+       "ticker": "GOOG",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2024-12-31",
+       "accession": "0001652044-25-000014",
+       "filed": "2025-02-05",
+       "source": "SEC 10-K as first filed (0001652044-25-000014), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "GOOG capex for the year ended 2025-12-31",
+       "value": 91447000000,
+       "unit": "USD",
+       "cik": 1652044,
+       "ticker": "GOOG",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2025-12-31",
+       "accession": "0001652044-26-000018",
+       "filed": "2026-02-05",
+       "source": "SEC 10-K as first filed (0001652044-26-000018), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "spenders carry capex and depreciation",
+     "explanation": "the spenders' free cash flow falls and depreciation rises for years; returns depend on future revenue",
+     "facts": [
+      "META fiscal 2025: capex 60% of operating cash flow; depreciation +20%",
+      "GOOGL fiscal 2025: capex 56% of operating cash flow; depreciation +38%"
+     ],
+     "evidence": [
+      {
+       "claim": "META capex for the year ended 2025-12-31",
+       "value": 69691000000,
+       "unit": "USD",
+       "cik": 1326801,
+       "ticker": "META",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2025-12-31",
+       "accession": "0001628280-26-003942",
+       "filed": "2026-01-29",
+       "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "META ocf for the year ended 2025-12-31",
+       "value": 115800000000,
+       "unit": "USD",
+       "cik": 1326801,
+       "ticker": "META",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2025-12-31",
+       "accession": "0001628280-26-003942",
+       "filed": "2026-01-29",
+       "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "META da for the year ended 2024-12-31",
+       "value": 15498000000,
+       "unit": "USD",
+       "cik": 1326801,
+       "ticker": "META",
+       "concept": "DepreciationDepletionAndAmortization",
+       "period_end": "2024-12-31",
+       "accession": "0001326801-25-000017",
+       "filed": "2025-01-30",
+       "source": "SEC 10-K as first filed (0001326801-25-000017), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "META da for the year ended 2025-12-31",
+       "value": 18616000000,
+       "unit": "USD",
+       "cik": 1326801,
+       "ticker": "META",
+       "concept": "DepreciationDepletionAndAmortization",
+       "period_end": "2025-12-31",
+       "accession": "0001628280-26-003942",
+       "filed": "2026-01-29",
+       "source": "SEC 10-K as first filed (0001628280-26-003942), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "power demand and utility investment",
+     "explanation": "data centres need electricity: utilities invest more (rate base growth) but must finance it",
+     "facts": [
+      "SO capex +42% in fiscal 2025 (2.1x depreciation)",
+      "DUK capex +14% in fiscal 2025 (1.8x depreciation)",
+      "ETR capex +59% in fiscal 2025 (3.3x depreciation)",
+      "left out: NEE, AEP, D: capex or depreciation missing, or standard-concept capex below half of depreciation (only part of construction spending is in us-gaap XBRL)"
+     ],
+     "evidence": [
+      {
+       "claim": "SO capex for the year ended 2024-12-31",
+       "value": 8955000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2024-12-31",
+       "accession": "0000092122-25-000018",
+       "filed": "2025-02-20",
+       "source": "SEC 10-K as first filed (0000092122-25-000018), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "SO capex for the year ended 2025-12-31",
+       "value": 12737000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2025-12-31",
+       "accession": "0000092122-26-000006",
+       "filed": "2026-02-19",
+       "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "SO da for the year ended 2025-12-31",
+       "value": 6030000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "DepreciationAmortizationAndAccretionNet",
+       "period_end": "2025-12-31",
+       "accession": "0000092122-26-000006",
+       "filed": "2026-02-19",
+       "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK capex for the year ended 2024-12-31",
+       "value": 12280000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2024-12-31",
+       "accession": "0001326160-25-000072",
+       "filed": "2025-02-27",
+       "source": "SEC 10-K as first filed (0001326160-25-000072), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "overbuild and the capex cycle",
+     "explanation": "booms end in overcapacity and inventory corrections that hit suppliers; displaced incumbents and input-cost payers lose",
+     "facts": [
+      "after the 2021 surge, spender capex growth fell to -4% in 2023 and supplier revenue -10%: booms can end in an inventory and capacity correction"
+     ],
+     "evidence": [
+      {
+       "claim": "MSFT capex for the year ended 2019-06-30",
+       "value": 13925000000,
+       "unit": "USD",
+       "cik": 789019,
+       "ticker": "MSFT",
+       "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+       "period_end": "2019-06-30",
+       "accession": "0001564590-19-027952",
+       "filed": "2019-08-01",
+       "source": "SEC 10-K as first filed (0001564590-19-027952), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "AMZN capex for the year ended 2019-12-31",
+       "value": 16861000000,
+       "unit": "USD",
+       "cik": 1018724,
+       "ticker": "AMZN",
+       "concept": "PaymentsToAcquireProductiveAssets",
+       "period_end": "2019-12-31",
+       "accession": "0001018724-20-000004",
+       "filed": "2020-01-31",
+       "source": "SEC 10-K as first filed (0001018724-20-000004), via state/fb71/panel.json.gz",
+       "verifiable": false
+      }
+     ]
+    }
+   ],
+   "competing_explanations": [
+    "spenders carry capex and depreciation: the spenders' free cash flow falls and depreciation rises for years; returns depend on future revenue",
+    "power demand and utility investment: data centres need electricity: utilities invest more (rate base growth) but must finance it",
+    "overbuild and the capex cycle: booms end in overcapacity and inventory corrections that hit suppliers; displaced incumbents and input-cost payers lose"
+   ],
+   "missing": [
+    "prices and expectations around each case (held by BOT 3; FB71 does not use them)"
+   ],
+   "follow_up": [
+    "register a fundamental test for 'suppliers gain revenue from the spending' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "verified_figures": 25
+  },
+  {
+   "id": "HQ4",
+   "question": "Why might a high-debt utility be financially healthier than a lower-debt cyclical company?",
+   "status": "ANSWERED",
+   "mechanisms": [
+    {
+     "name": "regulated returns and stable revenue support debt",
+     "explanation": "a regulated utility recovers costs and earns an allowed return on its rate base, so stable cash flows carry more debt than a commodity or demand-cyclical company's",
+     "facts": [
+      "SO: revenue growth volatility 12% over 10 years; debt/EBITDA 5.5x; operating income / interest 2.7x",
+      "DUK: revenue growth volatility 5% over 10 years; debt/EBITDA 5.5x; operating income / interest 2.4x",
+      "COP: incomplete",
+      "CAT: revenue growth volatility 15% over 10 years; debt/EBITDA 2.7x; operating income / interest 6.1x",
+      "DOW: incomplete",
+      "no 10-K history under the listed CIK for XOM (identity change or new spin-off): left out, not reconstructed"
+     ],
+     "evidence": [
+      {
+       "claim": "SO revenue for the year ended 2025-12-31",
+       "value": 29553000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "Revenues",
+       "period_end": "2025-12-31",
+       "accession": "0000092122-26-000006",
+       "filed": "2026-02-19",
+       "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "SO revenue for the year ended 2016-12-31",
+       "value": 19896000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "Revenues",
+       "period_end": "2016-12-31",
+       "accession": "0000092122-17-000007",
+       "filed": "2017-02-22",
+       "source": "SEC 10-K as first filed (0000092122-17-000007), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "SO lt_debt_noncurrent for the year ended 2025-12-31",
+       "value": 65649000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "LongTermDebtAndCapitalLeaseObligations",
+       "period_end": "2025-12-31",
+       "accession": "0000092122-26-000006",
+       "filed": "2026-02-19",
+       "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "SO interest_paid for the year ended 2025-12-31",
+       "value": 2692000000,
+       "unit": "USD",
+       "cik": 92122,
+       "ticker": "SO",
+       "concept": "InterestPaidNet",
+       "period_end": "2025-12-31",
+       "accession": "0000092122-26-000006",
+       "filed": "2026-02-19",
+       "source": "SEC 10-K as first filed (0000092122-26-000006), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    }
+   ],
+   "competing_explanations": [
+    "no competing explanation found in the library"
+   ],
+   "missing": [
+    "prices and expectations around each case (held by BOT 3; FB71 does not use them)"
+   ],
+   "follow_up": [
+    "register a fundamental test for 'regulated returns and stable revenue support debt' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "verified_figures": 20
+  },
+  {
+   "id": "HQ5",
+   "question": "Which financial conditions could create a temporary liquidity-driven mispricing?",
+   "status": "ANSWERED",
+   "mechanisms": [
+    {
+     "name": "forced selling and funding stress",
+     "explanation": "redemptions, margin calls and index deletions force sales unrelated to value; credit spreads and funding conditions show when it is system-wide",
+     "facts": [
+      "Baa corporate spreads (FRED, PROJECT TITAN labels) were labelled stressed in 3 episodes: 2002-09 to 2002-11; 2008-09 to 2009-07; 2016-02 to 2016-02",
+      "the Chicago Fed financial conditions index peaked at +3.09 on 2008-11-28 in the stored series (positive = tighter than average)",
+      "SVB Financial deposits -9% in 2022 before its March 2023 run"
+     ],
+     "evidence": [
+      {
+       "claim": "CIK 719739 deposits for 2021-12-31",
+       "value": 189203000000,
+       "unit": "USD",
+       "cik": 719739,
+       "concept": "Deposits",
+       "period_end": "2021-12-31",
+       "accession": "0000719739-23-000021",
+       "filed": "2023-02-24",
+       "source": "SEC 10-K (0000719739-23-000021) via data/fb68/sec/CIK0000719739.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 719739 deposits for 2022-12-31",
+       "value": 173109000000,
+       "unit": "USD",
+       "cik": 719739,
+       "concept": "Deposits",
+       "period_end": "2022-12-31",
+       "accession": "0000719739-23-000021",
+       "filed": "2023-02-24",
+       "source": "SEC 10-K (0000719739-23-000021) via data/fb68/sec/CIK0000719739.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "deposit runs and thin trading",
+     "explanation": "a run on funding (deposits) or thin trading (wide bid-ask spreads, small float) moves prices beyond fundamentals for a while",
+     "facts": [],
+     "evidence": []
+    },
+    {
+     "name": "temporary versus structural",
+     "explanation": "a screener sees a bad year; the question is whether the cause (a restructuring charge) is temporary",
+     "facts": [
+      "after restructuring years, underlying operating margin beat the sector median change by +1.2% (median, 223 cases, registered test T1); a matched mean-reversion control (T7) decides whether that is more than a bad year reverting"
+     ],
+     "evidence": [
+      {
+       "claim": "DAL restructuring charges, fiscal 2020 (48.1% of revenue)",
+       "value": 8219000000,
+       "unit": "USD",
+       "cik": 27904,
+       "ticker": "DAL",
+       "concept": "RestructuringCharges",
+       "period_end": "2020-12-31",
+       "accession": "0000027904-21-000003",
+       "filed": "2021-02-12",
+       "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "DAL operating_income for the year ended 2020-12-31",
+       "value": -12469000000,
+       "unit": "USD",
+       "cik": 27904,
+       "ticker": "DAL",
+       "concept": "OperatingIncomeLoss",
+       "period_end": "2020-12-31",
+       "accession": "0000027904-21-000003",
+       "filed": "2021-02-12",
+       "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "DAL operating_income for the year ended 2021-12-31",
+       "value": 1886000000,
+       "unit": "USD",
+       "cik": 27904,
+       "ticker": "DAL",
+       "concept": "OperatingIncomeLoss",
+       "period_end": "2021-12-31",
+       "accession": "0000027904-22-000003",
+       "filed": "2022-02-11",
+       "source": "SEC 10-K as first filed (0000027904-22-000003), via state/fb71/panel.json.gz",
+       "verifiable": false
+      }
+     ]
+    }
+   ],
+   "competing_explanations": [
+    "deposit runs and thin trading: a run on funding (deposits) or thin trading (wide bid-ask spreads, small float) moves prices beyond fundamentals for a while",
+    "temporary versus structural: a screener sees a bad year; the question is whether the cause (a restructuring charge) is temporary"
+   ],
+   "missing": [
+    "daily volume, bid-ask spreads and fund flows are not in an allowed source"
+   ],
+   "follow_up": [
+    "register a fundamental test for 'forced selling and funding stress' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "verified_figures": 5
+  },
+  {
+   "id": "HQ6",
+   "question": "What would an experienced contrarian investor investigate that a conventional stock screener might miss?",
+   "status": "ANSWERED",
+   "mechanisms": [
+    {
+     "name": "earnings quality and cash conversion",
+     "explanation": "net income can rise on accruals while operating cash flow falls; investors who look at cash discount the earnings",
+     "facts": [
+      "DUK fiscal 2021: net income up, operating cash flow down",
+      "DOW fiscal 2024: net income up, operating cash flow down"
+     ],
+     "evidence": [
+      {
+       "claim": "DUK net_income for the year ended 2020-12-31",
+       "value": 1377000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetIncomeLoss",
+       "period_end": "2020-12-31",
+       "accession": "0001326160-21-000063",
+       "filed": "2021-02-25",
+       "source": "SEC 10-K as first filed (0001326160-21-000063), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK net_income for the year ended 2021-12-31",
+       "value": 3908000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetIncomeLoss",
+       "period_end": "2021-12-31",
+       "accession": "0001326160-22-000072",
+       "filed": "2022-02-24",
+       "source": "SEC 10-K as first filed (0001326160-22-000072), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK ocf for the year ended 2020-12-31",
+       "value": 8856000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2020-12-31",
+       "accession": "0001326160-21-000063",
+       "filed": "2021-02-25",
+       "source": "SEC 10-K as first filed (0001326160-21-000063), via state/fb71/panel.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "DUK ocf for the year ended 2021-12-31",
+       "value": 8290000000,
+       "unit": "USD",
+       "cik": 1326160,
+       "ticker": "DUK",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2021-12-31",
+       "accession": "0001326160-22-000072",
+       "filed": "2022-02-24",
+       "source": "SEC 10-K as first filed (0001326160-22-000072), via state/fb71/panel.json.gz",
+       "verifiable": true
+      }
+     ]
+    },
+    {
+     "name": "temporary versus structural",
+     "explanation": "a screener sees a bad year; the question is whether the cause (a restructuring charge) is temporary",
+     "facts": [
+      "after restructuring years, underlying operating margin beat the sector median change by +1.2% (median, 223 cases, registered test T1); a matched mean-reversion control (T7) decides whether that is more than a bad year reverting"
+     ],
+     "evidence": [
+      {
+       "claim": "DAL restructuring charges, fiscal 2020 (48.1% of revenue)",
+       "value": 8219000000,
+       "unit": "USD",
+       "cik": 27904,
+       "ticker": "DAL",
+       "concept": "RestructuringCharges",
+       "period_end": "2020-12-31",
+       "accession": "0000027904-21-000003",
+       "filed": "2021-02-12",
+       "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "DAL operating_income for the year ended 2020-12-31",
+       "value": -12469000000,
+       "unit": "USD",
+       "cik": 27904,
+       "ticker": "DAL",
+       "concept": "OperatingIncomeLoss",
+       "period_end": "2020-12-31",
+       "accession": "0000027904-21-000003",
+       "filed": "2021-02-12",
+       "source": "SEC 10-K as first filed (0000027904-21-000003), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "DAL operating_income for the year ended 2021-12-31",
+       "value": 1886000000,
+       "unit": "USD",
+       "cik": 27904,
+       "ticker": "DAL",
+       "concept": "OperatingIncomeLoss",
+       "period_end": "2021-12-31",
+       "accession": "0000027904-22-000003",
+       "filed": "2022-02-11",
+       "source": "SEC 10-K as first filed (0000027904-22-000003), via state/fb71/panel.json.gz",
+       "verifiable": false
+      }
+     ]
+    },
+    {
+     "name": "accounting quality and restatements",
+     "explanation": "re-presentations and classification changes make screened growth and margins wrong",
+     "facts": [
+      "6 S&P 500 companies re-presented last year's revenue by more than 20% in their latest 10-K (divestitures, mergers, definition changes): a screen on first-filed growth mixes two businesses"
+     ],
+     "evidence": []
+    },
+    {
+     "name": "cash conversion (accruals)",
+     "explanation": "earnings ahead of cash tend to fade; a screener on earnings misses it",
+     "facts": [
+      "companies in the top accrual quintile had a median next-year change in net income / assets of -0.18% vs +2.75% for the bottom quintile (4919 company-years, registered test T3)"
+     ],
+     "evidence": [
+      {
+       "claim": "GEN net_income for the year ended 2020-04-03",
+       "value": 3887000000,
+       "unit": "USD",
+       "cik": 849399,
+       "ticker": "GEN",
+       "concept": "NetIncomeLoss",
+       "period_end": "2020-04-03",
+       "accession": "0000849399-20-000004",
+       "filed": "2020-05-28",
+       "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "GEN ocf for the year ended 2020-04-03",
+       "value": -861000000,
+       "unit": "USD",
+       "cik": 849399,
+       "ticker": "GEN",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2020-04-03",
+       "accession": "0000849399-20-000004",
+       "filed": "2020-05-28",
+       "source": "SEC 10-K as first filed (0000849399-20-000004), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "GEN net_income for the year ended 2021-04-02",
+       "value": 554000000,
+       "unit": "USD",
+       "cik": 849399,
+       "ticker": "GEN",
+       "concept": "NetIncomeLoss",
+       "period_end": "2021-04-02",
+       "accession": "0000849399-21-000010",
+       "filed": "2021-05-21",
+       "source": "SEC 10-K as first filed (0000849399-21-000010), via state/fb71/panel.json.gz",
+       "verifiable": false
+      }
+     ]
+    },
+    {
+     "name": "capital allocation",
+     "explanation": "how management spends cash (acquisitions, buybacks, dividends) decides future returns; FB71 found one common belief about it falsified",
+     "facts": [
+      "companies spending over half their operating cash flow on acquisitions did NOT see worse sector-relative returns on assets two years later (median +0.10% vs +0.00%; registered test T5 falsified the idea)"
+     ],
+     "evidence": [
+      {
+       "claim": "TTWO acquisitions, fiscal 2023 (300991% of operating cash flow)",
+       "value": 3310900000,
+       "unit": "USD",
+       "cik": 946581,
+       "ticker": "TTWO",
+       "concept": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+       "period_end": "2023-03-31",
+       "accession": "0001628280-25-026694",
+       "filed": "2025-05-20",
+       "source": "SEC 10-K as first filed (0001628280-25-026694), via state/fb71/panel.json.gz",
+       "verifiable": false
+      },
+      {
+       "claim": "TTWO ocf for the year ended 2023-03-31",
+       "value": 1100000,
+       "unit": "USD",
+       "cik": 946581,
+       "ticker": "TTWO",
+       "concept": "NetCashProvidedByUsedInOperatingActivities",
+       "period_end": "2023-03-31",
+       "accession": "0001628280-23-019851",
+       "filed": "2023-05-26",
+       "source": "SEC 10-K as first filed (0001628280-23-019851), via state/fb71/panel.json.gz",
+       "verifiable": false
+      }
+     ]
+    },
+    {
+     "name": "hidden balance-sheet risk",
+     "explanation": "held-to-maturity losses, pensions and off-balance-sheet items do not show in earnings screens",
+     "facts": [
+      "SVB Financial end-2022: held-to-maturity unrealised loss -95% of equity, invisible in earnings"
+     ],
+     "evidence": [
+      {
+       "claim": "CIK 719739 htm_amortized for 2022-12-31",
+       "value": 91327000000,
+       "unit": "USD",
+       "cik": 719739,
+       "concept": "HeldToMaturitySecurities",
+       "period_end": "2022-12-31",
+       "accession": "0000719739-23-000021",
+       "filed": "2023-02-24",
+       "source": "SEC 10-K (0000719739-23-000021) via data/fb68/sec/CIK0000719739.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 719739 htm_fair for 2022-12-31",
+       "value": 76169000000,
+       "unit": "USD",
+       "cik": 719739,
+       "concept": "HeldToMaturitySecuritiesFairValue",
+       "period_end": "2022-12-31",
+       "accession": "0000719739-23-000021",
+       "filed": "2023-02-24",
+       "source": "SEC 10-K (0000719739-23-000021) via data/fb68/sec/CIK0000719739.json.gz",
+       "verifiable": true
+      },
+      {
+       "claim": "CIK 719739 equity for 2022-12-31",
+       "value": 16004000000,
+       "unit": "USD",
+       "cik": 719739,
+       "concept": "StockholdersEquity",
+       "period_end": "2022-12-31",
+       "accession": "0000719739-23-000021",
+       "filed": "2023-02-24",
+       "source": "SEC 10-K (0000719739-23-000021) via data/fb68/sec/CIK0000719739.json.gz",
+       "verifiable": true
+      }
+     ]
+    }
+   ],
+   "competing_explanations": [
+    "temporary versus structural: a screener sees a bad year; the question is whether the cause (a restructuring charge) is temporary",
+    "accounting quality and restatements: re-presentations and classification changes make screened growth and margins wrong",
+    "cash conversion (accruals): earnings ahead of cash tend to fade; a screener on earnings misses it"
+   ],
+   "missing": [
+    "prices and expectations around each case (held by BOT 3; FB71 does not use them)"
+   ],
+   "follow_up": [
+    "register a fundamental test for 'earnings quality and cash conversion' across the panel",
+    "ask BOT 1 for the missing data named above"
+   ],
+   "verified_figures": 19
+  }
+ ],
+ "coverage": [
+  "accounting skepticism",
+  "business model analysis",
+  "contrarian reasoning",
+  "expectations",
+  "falsification of a promising idea",
+  "historical analogy",
+  "industry relationships",
+  "memory: recalling a prior failure",
+  "risk reasoning",
+  "second-order thinking and industry relationships",
+  "sector method and contradiction",
+  "strategy hypothesis generation"
+ ],
+ "from_queue": 8
+}

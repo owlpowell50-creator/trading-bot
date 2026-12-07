@@ -1,0 +1,98 @@
+{
+ "id": "INV71-0004",
+ "kind": "contradiction",
+ "agenda_id": "Q71-0003",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:22+00:00",
+ "ended": "2026-12-07T18:20:22+00:00",
+ "question": "Resolve 1 open FB68 contradiction(s) 'K7 internal': the estimate is later than the filing deadline stated in the same record; a cap at the deadline fixes it",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Resolve 1 open FB68 contradiction(s) 'K7 internal': the estimate is later than the filing deadline stated in the same record; a cap at the deadline fixes it"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 26: {\"analytical_value\": 3, \"evidence_quality\": 2, \"missing_evidence_importance\": 3, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 3, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['SEC filing deadlines bound every earnings-date estimate', \"Contradictions in the Brain's research\", 'Lesson - event dates - historical results dates are estimates, bounded by SEC deadlines', 'Lessons from FB63 to FB65', '00 - Financial Brain 69.1 Data Integrity Repair']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": ""
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "1 records: FB64-B-2018-12-31-XLP"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "HIGH"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0004.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb68/contradictions.json"
+ ],
+ "verified_facts": [],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "the fix (cap report-date estimates at the SEC filing deadline) belongs to BOT 3's tools/fb631/events.py; nothing new in the allowed sources changes the reading",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "SEC filing deadlines bound every earnings-date estimate",
+  "Contradictions in the Brain's research",
+  "Lesson - event dates - historical results dates are estimates, bounded by SEC deadlines",
+  "Lessons from FB63 to FB65",
+  "00 - Financial Brain 69.1 Data Integrity Repair"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "HIGH",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

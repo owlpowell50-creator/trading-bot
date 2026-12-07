@@ -1,0 +1,198 @@
+{
+ "id": "INV71-0010",
+ "kind": "earnings_quality",
+ "agenda_id": "Q71-0010",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:23+00:00",
+ "ended": "2026-12-07T18:20:24+00:00",
+ "question": "SOLV's net income rose while operating cash flow fell sharply in the year ended 2025-12-31: temporary working capital, one-off gains, or weaker earnings quality?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "SOLV's net income rose while operating cash flow fell sharply in the year ended 2025-12-31: temporary working capital, one-off gains, or weaker earnings quality?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 20: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 2, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['NUSCALE POWER Corp (SMR)', 'Free cash flow can fall while revenue rises', 'Flowserve Corp (FLS)', 'Enovix Corp (ENVX)', 'Vivmark Residential (EQR)']; memory: 0 prior hypotheses, 2 prior investigations, 1 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "the income-statement detail of other income and gains (partly in XBRL, not in the panel)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "working capital build (receivables or inventory growing faster than revenue) | a non-cash or one-off gain in net income | timing of tax or other payments"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "revenue +1% | working capital: receivables: -1%, inventory: +10%, payables: +11%"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0010.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "SOLV net_income for the year ended 2024-12-31",
+   "value": 479000000,
+   "unit": "USD",
+   "cik": 1964738,
+   "ticker": "SOLV",
+   "concept": "NetIncomeLoss",
+   "period_end": "2024-12-31",
+   "accession": "0001964738-25-000019",
+   "filed": "2025-02-28",
+   "source": "SEC 10-K as first filed (0001964738-25-000019), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV net_income for the year ended 2025-12-31",
+   "value": 1556000000,
+   "unit": "USD",
+   "cik": 1964738,
+   "ticker": "SOLV",
+   "concept": "NetIncomeLoss",
+   "period_end": "2025-12-31",
+   "accession": "0001964738-26-000007",
+   "filed": "2026-02-27",
+   "source": "SEC 10-K as first filed (0001964738-26-000007), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV ocf for the year ended 2024-12-31",
+   "value": 1185000000,
+   "unit": "USD",
+   "cik": 1964738,
+   "ticker": "SOLV",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2024-12-31",
+   "accession": "0001964738-25-000019",
+   "filed": "2025-02-28",
+   "source": "SEC 10-K as first filed (0001964738-25-000019), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV ocf for the year ended 2025-12-31",
+   "value": 369000000,
+   "unit": "USD",
+   "cik": 1964738,
+   "ticker": "SOLV",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-12-31",
+   "accession": "0001964738-26-000007",
+   "filed": "2026-02-27",
+   "source": "SEC 10-K as first filed (0001964738-26-000007), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV revenue for the year ended 2024-12-31",
+   "value": 8254000000,
+   "unit": "USD",
+   "cik": 1964738,
+   "ticker": "SOLV",
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0001964738-25-000019",
+   "filed": "2025-02-28",
+   "source": "SEC 10-K as first filed (0001964738-25-000019), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "SOLV revenue for the year ended 2025-12-31",
+   "value": 8325000000,
+   "unit": "USD",
+   "cik": 1964738,
+   "ticker": "SOLV",
+   "concept": "Revenues",
+   "period_end": "2025-12-31",
+   "accession": "0001964738-26-000007",
+   "filed": "2026-02-27",
+   "source": "SEC 10-K as first filed (0001964738-26-000007), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "the income-statement detail of other income and gains (partly in XBRL, not in the panel)"
+ ],
+ "counterarguments": [],
+ "conclusion": "working capital does not explain the gap; look for a non-cash gain or one-off item in the income statement",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "NUSCALE POWER Corp (SMR)",
+  "Free cash flow can fall while revenue rises",
+  "Flowserve Corp (FLS)",
+  "Enovix Corp (ENVX)",
+  "Vivmark Residential (EQR)"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0008",
+    "question": "COHR's net income rose while operating cash flow fell sharply in the year ended 2026-06-30: temporary working capital, one-off gains, or weaker earnings quality?",
+    "conclusion": "working capital grew faster than revenue: cash is lagging profit; this is the pattern registered test T3 links to weaker next-year earnings",
+    "similarity": 0.86
+   },
+   {
+    "id": "INV71-0009",
+    "question": "SMCI's net income rose while operating cash flow fell sharply in the year ended 2026-06-30: temporary working capital, one-off gains, or weaker earnings quality?",
+    "conclusion": "working capital grew faster than revenue: cash is lagging profit; this is the pattern registered test T3 links to weaker next-year earnings",
+    "similarity": 0.86
+   }
+  ],
+  "recorded_failures": [
+   {
+    "title": "A revenue concept the shared map does not know makes the latest year look years old",
+    "path": "Wiki/A revenue concept the shared map does not know makes the latest year look years old.md",
+    "similarity": 0.04
+   }
+  ],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}
