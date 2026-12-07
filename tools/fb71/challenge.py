@@ -53,3 +53,238 @@ CHALLENGES = {
 
 def spec_hash(cid: str) -> str:
     return hashlib.sha256(json.dumps(CHALLENGES[cid], sort_keys=True).encode()).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------------------------------------ implementations
+import random
+from statistics import median
+
+from . import evidence as E
+from . import mechanisms as MT
+
+
+def _accrual_rows():
+    """T3's sample (unchanged rules), with asset growth, average-asset scaling and the sector added."""
+    rows = []
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        for i, e in enumerate(es[:-1]):
+            n = es[i + 1]
+            if e < "2011-01-01" or E.prior_end(c, n) != e:
+                continue
+            a, ni, ocf, ni1 = E.val(c, e, "assets"), E.val(c, e, "net_income"), E.val(c, e, "ocf"), E.val(c, n, "net_income")
+            if not a or a < 1e9 or ni is None or ocf is None or ni1 is None:
+                continue
+            p = E.prior_end(c, e)
+            a0 = E.val(c, p, "assets") if p else None
+            a1 = E.val(c, n, "assets")
+            rows.append({"cik": c["cik"], "sector": c.get("sector"), "end": e, "year": int(e[:4]), "acc": (ni - ocf) / a, "dni": (ni1 - ni) / a,
+                         "ag": (a / a0 - 1) if a0 else None,
+                         "acc_avg": (ni - ocf) / ((a + a0) / 2) if a0 else None, "dni_avg": (ni1 - ni) / ((a + a1) / 2) if a1 else None})
+    return rows
+
+
+def _spread(rows, key="acc", out="dni"):
+    rs = sorted((r for r in rows if r.get(key) is not None and r.get(out) is not None), key=lambda r: r[key])
+    q = len(rs) // 5
+    if q < 10:
+        return None, len(rs)
+    return median(r[out] for r in rs[-q:]) - median(r[out] for r in rs[:q]), len(rs)
+
+
+def x1():
+    rows = _accrual_rows()
+    a, na = _spread([r for r in rows if r["year"] <= 2016])
+    b, nb = _spread([r for r in rows if r["year"] >= 2017])
+    res = {"2011_2016": {"difference": a, "n": na}, "2017_2024": {"difference": b, "n": nb}}
+    return res, "SURVIVES" if a < 0 and b < 0 else "FAILS"
+
+
+def x2():
+    rows = _accrual_rows()
+    actual, n = _spread(rows)
+    rng = random.Random(71)
+    by = {}
+    for r in rows:
+        by.setdefault(r["year"], []).append(r)
+    sims = []
+    for _ in range(200):
+        sh = []
+        for yr, rs in by.items():
+            accs = [r["acc"] for r in rs]
+            rng.shuffle(accs)
+            sh += [{"acc": a, "dni": r["dni"]} for a, r in zip(accs, rs)]
+        sims.append(_spread(sh)[0])
+    sims.sort()
+    p5 = sims[int(0.05 * len(sims))]
+    res = {"actual_difference": actual, "n": n, "placebo_5th_percentile": p5, "placebo_median": median(sims), "placebo_min": sims[0],
+           "share_of_placebos_below_actual": sum(1 for s in sims if s <= actual) / len(sims)}
+    return res, "SURVIVES" if actual < p5 else "FAILS"
+
+
+def _corr(x, y):
+    return MT.pearson(x, y)
+
+
+def x3():
+    rows = [r for r in _accrual_rows() if r["ag"] is not None]
+    rs = sorted(rows, key=lambda r: r["ag"])
+    t = len(rs) // 3
+    terc = [rs[:t], rs[t:2 * t], rs[2 * t:]]
+    diffs = [_spread(x)[0] for x in terc]
+    res = {"n": len(rows), "corr_accruals_asset_growth": _corr([r["acc"] for r in rows], [r["ag"] for r in rows]),
+           "terciles": [{"asset_growth_range": [round(x[0]["ag"], 3), round(x[-1]["ag"], 3)], "n": len(x), "difference": d} for x, d in zip(terc, diffs)],
+           "negative_terciles": sum(1 for d in diffs if d is not None and d < 0)}
+    neg = res["negative_terciles"]
+    return res, "SURVIVES" if neg == 3 else ("FAILS" if neg <= 1 else "NOT SUPPORTED")
+
+
+def x4():
+    rows = _accrual_rows()
+    groups = {}
+    for r in rows:
+        groups.setdefault((r["sector"], r["year"]), []).append(r)
+    ranked = []
+    for g, rs in groups.items():
+        rs = sorted(rs, key=lambda r: r["acc"])
+        n = len(rs)
+        for i, r in enumerate(rs):
+            ranked.append({**r, "q": min(4, int(5 * i / n))})
+    top, bot = [r for r in ranked if r["q"] == 4], [r for r in ranked if r["q"] == 0]
+    pooled = median(r["dni"] for r in top) - median(r["dni"] for r in bot)
+    secs = {}
+    for s in {r["sector"] for r in ranked}:
+        rs = [r for r in ranked if r["sector"] == s]
+        if len(rs) >= 100:
+            t_, b_ = [r["dni"] for r in rs if r["q"] == 4], [r["dni"] for r in rs if r["q"] == 0]
+            if t_ and b_:
+                secs[s] = {"n": len(rs), "difference": median(t_) - median(b_)}
+    neg = sum(1 for v in secs.values() if v["difference"] < 0)
+    res = {"pooled_difference": pooled, "n": len(ranked), "sectors": secs, "sectors_negative": neg, "sectors_tested": len(secs)}
+    return res, "SURVIVES" if pooled < 0 and neg >= (2 / 3) * len(secs) else ("FAILS" if pooled >= 0 else "NOT SUPPORTED")
+
+
+def x5():
+    d, n = _spread(_accrual_rows(), "acc_avg", "dni_avg")
+    return {"difference": d, "n": n}, "SURVIVES" if d is not None and d < 0 else "FAILS"
+
+
+def _t4_series(drop=None):
+    cap = {}
+    for t in MT.SPENDERS:
+        if t == drop:
+            continue
+        c = E.company(t)
+        if not c:
+            raise ValueError(f"{t} missing")
+        for e in E.ends(c):
+            v = E.val(c, e, "capex")
+            if v:
+                cap.setdefault(int(e[:4]), {})[t] = v
+    gc = {}
+    for y in sorted(cap):
+        both = [t for t in cap[y] if t in cap.get(y - 1, {})]
+        if both:
+            gc[y] = sum(cap[y][t] for t in both) / sum(cap[y - 1][t] for t in both) - 1
+    base, _, _ = MT.t4()
+    gr = {int(y): v for y, v in base["supplier_revenue_growth"].items()}
+    ys = [y for y in sorted(gc) if y in gr]
+    return ys, [gc[y] for y in ys], [gr[y] for y in ys]
+
+
+def _rest_revenue_growth(exclude: set):
+    rev = {}
+    for c in E.companies():
+        if not E.nonfinancial(c) or c["ticker"] in exclude or c.get("sub_industry") == "Semiconductors":
+            continue
+        for e in E.ends(c):
+            v = E.val(c, e, "revenue")
+            if v:
+                rev.setdefault(int(e[:4]), {})[c["cik"]] = v
+    g = {}
+    for y in sorted(rev):
+        both = [k for k in rev[y] if k in rev.get(y - 1, {})]
+        if len(both) > 50:
+            g[y] = sum(rev[y][k] for k in both) / sum(rev[y - 1][k] for k in both) - 1
+    return g
+
+
+def x6():
+    ys, x, y = _t4_series()
+    z0 = _rest_revenue_growth(set(MT.SPENDERS) | {"GOOG"})
+    keep = [i for i, yr in enumerate(ys) if yr in z0]
+    x, y, z = [x[i] for i in keep], [y[i] for i in keep], [z0[ys[i]] for i in keep]
+    rxy, rxz, ryz = _corr(x, y), _corr(x, z), _corr(y, z)
+    partial = (rxy - rxz * ryz) / (((1 - rxz ** 2) * (1 - ryz ** 2)) ** 0.5)
+    res = {"years": [ys[i] for i in keep], "n": len(keep), "corr_capex_semis": rxy, "corr_capex_economy": rxz, "corr_semis_economy": ryz, "partial_corr": partial}
+    return res, "SURVIVES" if partial >= 0.5 else ("FAILS" if partial < 0.3 else "NOT SUPPORTED")
+
+
+def x7():
+    out = {}
+    for t in MT.SPENDERS:
+        ys, x, y = _t4_series(drop=t)
+        out[t] = _corr(x, y)
+    lo = min(out.values())
+    return {"without": out, "lowest": lo}, "SURVIVES" if lo >= 0.5 else ("FAILS" if lo < 0.3 else "NOT SUPPORTED")
+
+
+def x8():
+    cands = []
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        om = {e: E.val(c, e, "operating_income") / E.val(c, e, "revenue") for e in es if E.val(c, e, "operating_income") is not None and E.val(c, e, "revenue")}
+        for i, e in enumerate(es):
+            if e < "2011-01-01" or i < 5 or i + 1 >= len(es) or e not in om:
+                continue
+            n = es[i + 1]
+            if E.prior_end(c, n) != e or n not in om or (E.val(c, e, "revenue") or 0) < 1e9:
+                continue
+            hist = [om[x] for x in es[i - 5:i] if x in om]
+            if len(hist) < 3:
+                continue
+            gap = om[e] - median(hist)
+            if gap > -0.02:
+                continue
+            r0 = (E.val(c, e, "restructuring") or 0) / E.val(c, e, "revenue")
+            r1 = (E.val(c, n, "restructuring") or 0) / E.val(c, n, "revenue")
+            cands.append({"ticker": c["ticker"], "sector": c["sector"], "year": e[:4], "gap": gap, "du": (om[n] + r1) - (om[e] + r0), "charge": r0,
+                          "assets": E.val(c, e, "assets") or 0})
+    gs = sorted(x["gap"] for x in cands)
+    sz = sorted(x["assets"] for x in cands)
+    qcut = [gs[int(len(gs) * k / 5)] for k in range(1, 5)]
+    tcut = [sz[int(len(sz) * k / 3)] for k in range(1, 3)]
+    for x in cands:
+        x["gq"] = sum(1 for q in qcut if x["gap"] >= q)
+        x["st"] = sum(1 for q in tcut if x["assets"] >= q)
+    treated = [x for x in cands if x["charge"] >= 0.015]
+    pool = {}
+    for x in cands:
+        if x["charge"] < 0.005:
+            pool.setdefault((x["sector"], x["year"], x["gq"], x["st"]), []).append(x)
+    d = []
+    for t in treated:
+        p = pool.get((t["sector"], t["year"], t["gq"], t["st"]))
+        if p:
+            m = min(p, key=lambda x: abs(x["gap"] - t["gap"]))
+            d.append(t["du"] - m["du"])
+    res = {"treated": len(treated), "pairs": len(d), "median_difference": median(d) if d else None, "share_treated_better": sum(1 for x in d if x > 0) / len(d) if d else None}
+    return res, ("SURVIVES" if d and res["median_difference"] <= 0.005 else "FAILS") if len(d) >= 30 else "INSUFFICIENT DATA"
+
+
+RUN = {"X1": x1, "X2": x2, "X3": x3, "X4": x4, "X5": x5, "X6": x6, "X7": x7, "X8": x8}
+
+
+def run(cid: str, registry=None) -> dict:
+    spec = CHALLENGES[cid]
+    if registry is not None and not any(e["type"] == "TEST_REGISTER" and e["key"] == cid and e["data"]["spec_hash"] == spec_hash(cid) for e in registry.events):
+        registry.append("TEST_REGISTER", cid, {"spec_hash": spec_hash(cid), "spec": spec, "kind": "challenge"})
+    res, verdict = RUN[cid]()
+    out = {"test": cid, "target": spec["target"], "name": spec["name"], "verdict": verdict, "p_survive": spec["p_survive"], "result": res, "spec_hash": spec_hash(cid)}
+    if registry is not None:
+        registry.append("TEST_RESULT", cid, {"verdict": verdict, "result": res, "spec_hash": spec_hash(cid), "kind": "challenge", "p_survive": spec["p_survive"]})
+    return out
