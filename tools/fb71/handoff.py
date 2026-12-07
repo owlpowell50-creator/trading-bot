@@ -161,7 +161,7 @@ def data_requests(reg: Registry) -> list:
     for a in reg.agenda().values():
         if a.get("kind") == "owner_question" and a.get("status") == "DEFERRED":
             q = a["question"]
-            to = "BOT 3" if q.startswith("Hand BOT 3") else "BOT 1"
+            to = "BOT 3" if "BOT 3" in q[:40] else "BOT 1"
             m = sent.get(a["id"])
             out.append({"id": a["id"], "to": to, "request": q, "raised_by": a.get("origin"), "why": a.get("source"),
                         "status": f"SENT ({m})" if m else "NOT SENT YET"})

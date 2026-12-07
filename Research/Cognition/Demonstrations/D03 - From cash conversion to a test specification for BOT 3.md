@@ -72,7 +72,7 @@ tags:
 
 **Conclusion.** BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
 
-**Uncertainty.** MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism
+**Uncertainty.** MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism
 
 ## Next research task
 

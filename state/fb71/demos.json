@@ -480,7 +480,7 @@
     "red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits"
    ],
    "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
    "hypotheses": {
     "H71-0005": {
      "status": "READY FOR FORMAL TESTING",
@@ -1080,7 +1080,7 @@
     "red team: What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source"
    ],
    "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
-   "uncertainty": "LOW confidence. Assumptions and gaps: point-in-time consensus for more than one release; coverage beyond NVDA, COST and V; pre-event consensus estimates: NOT available in any allowed source",
+   "uncertainty": "LOW confidence. Assumptions and gaps: pre-event consensus estimates: NOT available in any allowed source; point-in-time consensus for more than one release; coverage beyond NVDA, COST and V",
    "hypotheses": {
     "H71-0007": {
      "status": "EVIDENCE INCOMPLETE",
@@ -1570,7 +1570,7 @@
     "shares issued for an acquisition that adds more earnings"
    ],
    "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition",
    "hypotheses": {},
    "mistakes": [],
    "lessons": [],

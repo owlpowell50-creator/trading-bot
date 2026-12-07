@@ -303,6 +303,12 @@ def build() -> dict:
               "| Idea | Detector | Company | Observation | Verdict | Why |", "|---|---|---|---|---|---|"]
         for v in sorted(fd["verdicts"], key=lambda v: (v["detector"], v["idea_id"])):
             L.append(f"| {v['idea_id']} | {v['detector']} | {v['company_or_market'][:50]} | {v['observation'][:120]} | {v['verdict']} | {v['why'][:220].replace('|', '/')} |")
+        wd = fd.get("withdrawn_by_bot1_since_review") or []
+        if wd:
+            L += ["", "## Withdrawn by BOT 1 after FB71's review", "", f"BOT 1 rejected these ideas in a later FB70 amendment (handoff built {fd.get('handoff_generated')}); "
+                  f"FB71 had already rejected {sum(1 for w in wd if w['fb71_verdict'] == 'REJECT')} of them for the same reason.", "",
+                  "| Idea | FB71 verdict | BOT 1 status | BOT 1's reason |", "|---|---|---|---|"]
+            L += [f"| {w['idea_id']} | {w['fb71_verdict']} | {w['bot1_status']} | {str(w['bot1_why'])[:200].replace('|', '/')} |" for w in wd]
         invs_fd = [r for r in invs.values() if r["kind"] == "bot1_ideas"]
         L += ["", "## Investigations", ""] + [f"- [[{names[r['id']]}]]" for r in invs_fd] + ["", "## Related", "", f"- [[{hub}]]", f"- [[{cc}]]",
               "- [[00 - Financial Brain 70.0 Market Discovery Command Center]]"]

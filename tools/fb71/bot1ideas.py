@@ -60,12 +60,12 @@ def load() -> dict:
     for r in rows:
         b = r["body"]
         if "observation" in b:
-            ideas[b["idea_id"]] = b
+            ideas[b["idea_id"]] = {**b, "_recorded_at": r.get("recorded_at")}
         elif b.get("kind") == "status":
-            status[b["idea_id"]] = b
+            status[b["idea_id"]] = {**b, "_recorded_at": r.get("recorded_at")}
     for k, s in status.items():
         if k in ideas:
-            ideas[k] = {**ideas[k], "status": s["status"], "status_why": s.get("why")}
+            ideas[k] = {**ideas[k], "status": s["status"], "status_why": s.get("why"), "_recorded_at": max(ideas[k]["_recorded_at"] or "", s["_recorded_at"] or "")}
     return {"handoff": h, "ideas": ideas}
 
 
@@ -287,16 +287,24 @@ def review_family(det: str, reg) -> dict:
     return {"detector": det, "handoff_generated": d["handoff"]["generated"], "reviews": [review(i, d["handoff"]["contract"], reg) for i in ideas]}
 
 
-def families() -> dict:
+def families(reg=None) -> dict:
+    """Detector families with ideas TO BOT 2. With a registry, 'pending' counts ideas without an FB71 verdict or changed by
+    BOT 1 since FB71's last verdict on them: a family with nothing pending is not reviewed again."""
     d = load()
     if not d:
         return {}
+    last = {}
+    if reg is not None:
+        for e in reg.of_type("BOT1_VERDICT"):
+            last[e["key"]] = e["at"]
     ids = set(d["handoff"].get("to_bot2", []))
     out = {}
     for k, i in d["ideas"].items():
         if k in ids and i.get("status") == "TO BOT 2":
-            out.setdefault(i["detector"], {"name": i["detector_name"], "ideas": 0})
-            out[i["detector"]]["ideas"] += 1
+            f = out.setdefault(i["detector"], {"name": i["detector_name"], "ideas": 0, "pending": 0})
+            f["ideas"] += 1
+            if k not in last or (i.get("_recorded_at") or "") > last[k]:
+                f["pending"] += 1
     return {"generated": d["handoff"]["generated"], "families": out}
 
 
@@ -305,7 +313,13 @@ def summary(reg) -> dict:
     latest = {}
     for v in vs:
         latest[v["idea_id"]] = v
+    d = load()
+    current = set((d.get("handoff") or {}).get("to_bot2", []))
+    withdrawn = {k: {"idea_id": k, "fb71_verdict": v["verdict"], "bot1_status": d["ideas"].get(k, {}).get("status"), "bot1_why": d["ideas"].get(k, {}).get("status_why")}
+                 for k, v in latest.items() if current and k not in current}
+    latest = {k: v for k, v in latest.items() if not current or k in current}
     from collections import Counter
     return {"ideas_reviewed": len(latest), "by_verdict": dict(Counter(v["verdict"] for v in latest.values())),
             "by_detector": {d: dict(Counter(v["verdict"] for v in latest.values() if v["detector"] == d)) for d in sorted({v["detector"] for v in latest.values()})},
-            "reviewed_on": date.today().isoformat(), "verdicts": list(latest.values())}
+            "reviewed_on": date.today().isoformat(), "handoff_generated": (d.get("handoff") or {}).get("generated"),
+            "withdrawn_by_bot1_since_review": list(withdrawn.values()), "verdicts": list(latest.values())}

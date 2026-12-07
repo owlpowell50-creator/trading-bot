@@ -487,7 +487,7 @@ def _intake_contradictions():
     return out
 
 
-def _intake_bot1():
+def _intake_bot1(reg=None):
     """A new or rebuilt BOT 1 package is a queue item (keyed by its build time, so a rebuild is investigated again)."""
     out = []
     fh = ROOT / "state" / "fb691" / "handoff.json"
@@ -503,8 +503,10 @@ def _intake_bot1():
     fd = ROOT / "state" / "fb70" / "handoff.json"
     if fd.exists():
         from . import bot1ideas as BI
-        f = BI.families()
+        f = BI.families(reg)
         for det, x in sorted(f.get("families", {}).items()):
+            if not x["pending"]:
+                continue  # every idea in the family already has a verdict and is unchanged since
             out.append({"kind": "bot1_ideas", "detector": det, "name": x["name"], "key": f"fd70:{det}:{f['generated']}",
                         "question": f"BOT 1 sent {x['ideas']} FD-70 ideas from detector {det} ({x['name']}): keep, reject or needs data?",
                         "source": "state/fb70/handoff.json", "needs": ["read state/fb70/handoff.json"]})
@@ -514,7 +516,7 @@ def _intake_bot1():
 def refresh_agenda(reg: Registry) -> list:
     """Add newly found items to the registry (by key), then rank everything not yet done."""
     known = {a.get("key"): a for a in reg.agenda().values()}
-    items = _intake_contradictions() + _intake_bot1() + [i for i in AG.intake() if i["kind"] != "contradiction"]
+    items = _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
     items = [i for i in items if not (i["kind"] == "earnings_quality" and not E.nonfinancial(E.company(i["cik"])))]
     for i in items:
         if i["key"] not in known:

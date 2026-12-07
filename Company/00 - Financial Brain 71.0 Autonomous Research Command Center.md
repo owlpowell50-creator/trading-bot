@@ -10,7 +10,7 @@ updated: 2026-12-07
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `660bd109be84`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `f852f4d0ea19`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -19,17 +19,17 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 | Measure | Value |
 |---|---|
 | Research-loop runs | 8 (32 investigations; each run stopped by a written rule) |
-| Questions in the agenda | 41: bot1_ideas 9, owner_question 8, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
-| Agenda status | DONE 34, DEFERRED 7 |
+| Questions in the agenda | 42: owner_question 9, bot1_ideas 9, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
+| Agenda status | DONE 34, DEFERRED 8 |
 | Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
 | Mechanism tests registered before running | 9 (T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED) |
 | Corrections on record | 2 test corrections, 2 investigations that supersede an earlier one |
-| Registry | 325 events, hash chain intact: True |
+| Registry | 328 events, hash chain intact: True |
 | Notes in Research/Cognition | 94 ((hub) 3, Demonstrations 13, Frameworks 10, Graph 2, Hypotheses 7, Investigations 33, Knowledge 11, Mechanism tests 9, Questions 6) |
 | Reasoning graph | 34 concepts, 25 links: MEASURED 16, DOCUMENTED 3, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
 | Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
 | BOT 3 handoffs | 1 |
-| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; FD-70 ideas: ACCEPTED (51 reviewed) |
+| BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; FD-70 ideas: ACCEPTED (43 reviewed) |
 
 ## Hypotheses
 
@@ -140,9 +140,9 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 |---|---|---|
 | FD-691 | ACCEPTED (built 2026-12-06T21:42:17+00:00) | shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports |
 | FB57 consensus (bot/reality/consensus.py) | ACCEPTED (built ?) | expectations: {"releases": 24, "accepted": 5, "point_in_time": 1, "beats": 5, "beats_followed_by_loss_vs_spy": 3, "symbols": ["COST", "NVDA", "V"]} |
-| FD-70 | ACCEPTED (built 2026-12-07T18:40:19Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
+| FD-70 | ACCEPTED (built 2026-12-07T18:45:55Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
 
-FD-70 review: 51 ideas, NEEDS DATA 37, REJECT 12, KEEP 2; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
+FD-70 review: 43 ideas, NEEDS DATA 32, REJECT 9, KEEP 2; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
 
 ## Relationships
 
@@ -160,6 +160,7 @@ FD-70 review: 51 ideas, NEEDS DATA 37, REJECT 12, KEEP 2; reply M-0100. See [[Re
 | BOT 1 | Q71-0027: Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates) | SENT (M-0097) |
 | BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | SENT (M-0099) |
 | BOT 1 | Q71-0041: Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) | SENT (M-0100) |
+| BOT 3 | Q71-0042: BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev|eval/decisions.json); read them once claude-3/fb72 is on GitHub and record | SENT (M-0104 (ack of M-0102; review deferred)) |
 
 ## Validation results
 

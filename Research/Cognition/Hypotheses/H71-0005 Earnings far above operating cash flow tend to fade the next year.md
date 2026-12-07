@@ -54,6 +54,8 @@ Signal: accruals = (net income - operating cash flow) / total assets in the late
 
 > [!note] new case from BOT 1 (lineage) (2026-12-07T18:47:42+00:00): FD-70 D70-0028 (Solventum Corp (SOLV, CIK 1964738)): accruals rose from -4.9% to +8.3% of assets: net income up, operating cash flow down: an instance of this mechanism; no new hypothesis created
 
+> [!note] related result reported by BOT 3 (not verified: files not on GitHub yet) (2026-12-07T18:54:33+00:00): BOT 3's FB72 (coordination M-0102, branch claude-3/fb72 commit 29034c7, not yet reachable): H72-01 'cash conversion with a weak price' was DEV INCONCLUSIVE (2017-2020, +0.10%/month net of costs, t 0.5) and its revision H72-14 EVAL INCONCLUSIVE (2021-07..2024-05, +0.15%/month, t 0.3). A neighbouring signal (cash conversion combined with a weak price), not H71-0005's accrual quintile spread; BOT 3's formal test of H71-0005 is still pending. Status and confidence unchanged.
+
 ## Debate
 
 > [!warning] scripted role-based analysis (deterministic code, one author, no independent model calls). Each role argues from its own evidence requirement; disagreements are kept, not averaged.

@@ -1,12 +1,12 @@
 {
- "built": "2026-12-07T18:48:42+00:00",
+ "built": "2026-12-07T18:54:46+00:00",
  "contract": "FD-70",
  "reviewer": "BOT 2 (claude-2), tools/fb71/bot1ideas.py",
  "coordination_message": "M-0100",
- "ideas_reviewed": 51,
+ "ideas_reviewed": 43,
  "by_verdict": {
-  "NEEDS DATA": 37,
-  "REJECT": 12,
+  "NEEDS DATA": 32,
+  "REJECT": 9,
   "KEEP": 2
  },
  "by_detector": {
@@ -34,17 +34,67 @@
    "REJECT": 3
   },
   "A07": {
-   "NEEDS DATA": 7,
-   "REJECT": 3
+   "NEEDS DATA": 3
   },
   "A09": {
    "NEEDS DATA": 3
   },
   "A18": {
-   "NEEDS DATA": 3
+   "NEEDS DATA": 2
   }
  },
  "reviewed_on": "2026-12-07",
+ "handoff_generated": "2026-12-07T18:45:55Z",
+ "withdrawn_by_bot1_since_review": [
+  {
+   "idea_id": "D70-0014",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 76.4% -> 79.7%; net margin -251.2% -> -210.5%)"
+  },
+  {
+   "idea_id": "D70-0016",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -258.6% -> -30.1%)"
+  },
+  {
+   "idea_id": "D70-0031",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -1613.9% -> -277.5%)"
+  },
+  {
+   "idea_id": "D70-0032",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin 63.3% -> -282.8%)"
+  },
+  {
+   "idea_id": "D70-0034",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 36.6% -> 45.4%; net margin -131.1% -> -368.6%)"
+  },
+  {
+   "idea_id": "D70-0035",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -0.2% -> -160.6%)"
+  },
+  {
+   "idea_id": "D70-0036",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 34.0% -> 31.0%; net margin -101.6% -> -254.7%)"
+  },
+  {
+   "idea_id": "D70-0046",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin moved from -804.5% to 34.3% over two years while revenue grew +61% in the latest year)"
+  }
+ ],
  "verdicts": [
   {
    "idea_id": "D70-0001",
@@ -808,26 +858,6 @@
    "handoff_generated": "2026-12-07T18:40:19Z"
   },
   {
-   "idea_id": "D70-0014",
-   "detector": "A07",
-   "company_or_market": "INSMED Inc (INSM, CIK 1104506)",
-   "symbol": "INSM",
-   "observation": "gross margin 76.4% -> 79.7%; net margin -251.2% -> -210.5%",
-   "verdict": "NEEDS DATA",
-   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 9
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
    "idea_id": "D70-0015",
    "detector": "A07",
    "company_or_market": "ILLUMINA, INC. (ILMN, CIK 1110803)",
@@ -844,132 +874,6 @@
     "agree": 12,
     "disagree": 0,
     "not_checked": 0
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0016",
-   "detector": "A07",
-   "company_or_market": "MADRIGAL PHARMACEUTICALS, INC. (MDGL, CIK 1157601)",
-   "symbol": "MDGL",
-   "observation": "net margin -258.6% -> -30.1%",
-   "verdict": "NEEDS DATA",
-   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 8
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0031",
-   "detector": "A07",
-   "company_or_market": "GRAIL, Inc. (GRAL, CIK 1699031)",
-   "symbol": "GRAL",
-   "observation": "net margin -1613.9% -> -277.5%",
-   "verdict": "REJECT",
-   "why": "margins are not meaningful: revenue at most $147m and a net margin of -1614% the year before (a pre-revenue-style company is read by runway, burn and dilution)",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [
-    "margins are not meaningful: revenue at most $147m and a net margin of -1614% the year before (a pre-revenue-style company is read by runway, burn and dilution)"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 6
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0032",
-   "detector": "A07",
-   "company_or_market": "Protagonist Therapeutics, Inc (PTGX, CIK 1377121)",
-   "symbol": "PTGX",
-   "observation": "net margin 63.3% -> -282.8%",
-   "verdict": "NEEDS DATA",
-   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 6
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0034",
-   "detector": "A07",
-   "company_or_market": "URANIUM ENERGY CORP (UEC, CIK 1334933)",
-   "symbol": "UEC",
-   "observation": "gross margin 36.6% -> 45.4%; net margin -131.1% -> -368.6%",
-   "verdict": "REJECT",
-   "why": "margins are not meaningful: revenue at most $67m and a net margin of -131% the year before (a pre-revenue-style company is read by runway, burn and dilution)",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [
-    "margins are not meaningful: revenue at most $67m and a net margin of -131% the year before (a pre-revenue-style company is read by runway, burn and dilution)"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 12
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0035",
-   "detector": "A07",
-   "company_or_market": "ARROWHEAD PHARMACEUTICALS, INC. (ARWR, CIK 879407)",
-   "symbol": "ARWR",
-   "observation": "net margin -0.2% -> -160.6%",
-   "verdict": "NEEDS DATA",
-   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 6
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0036",
-   "detector": "A07",
-   "company_or_market": "Navitas Semiconductor Corp (NVTS, CIK 1821769)",
-   "symbol": "NVTS",
-   "observation": "gross margin 34.0% -> 31.0%; net margin -101.6% -> -254.7%",
-   "verdict": "REJECT",
-   "why": "margins are not meaningful: revenue at most $83m and a net margin of -102% the year before (a pre-revenue-style company is read by runway, burn and dilution)",
-   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
-   "linked_hypothesis": "H71-0001",
-   "artifacts": [
-    "margins are not meaningful: revenue at most $83m and a net margin of -102% the year before (a pre-revenue-style company is read by runway, burn and dilution)"
-   ],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 9
    },
    "handoff_generated": "2026-12-07T18:40:19Z"
   },
@@ -1030,26 +934,6 @@
     "agree": 0,
     "disagree": 0,
     "not_checked": 4
-   },
-   "handoff_generated": "2026-12-07T18:40:19Z"
-  },
-  {
-   "idea_id": "D70-0046",
-   "detector": "A18",
-   "company_or_market": "IOVANCE BIOTHERAPEUTICS, INC. (IOVA, CIK 1425205)",
-   "symbol": "IOVA",
-   "observation": "gross margin moved from -804.5% to 34.3% over two years while revenue grew +61% in the latest year",
-   "verdict": "NEEDS DATA",
-   "why": "segment revenue and margins (mostly NOT IN XBRL companyfacts); no FB71 measurement",
-   "fb71_basis": "no FB71 measurement",
-   "linked_hypothesis": null,
-   "artifacts": [],
-   "intake_problems": [],
-   "earlier_fb71_work": [],
-   "recheck": {
-    "agree": 0,
-    "disagree": 0,
-    "not_checked": 6
    },
    "handoff_generated": "2026-12-07T18:40:19Z"
   },

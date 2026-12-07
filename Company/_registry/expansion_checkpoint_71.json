@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T18:48:58+00:00",
- "repo_commit": "660bd109be84535e73a89c610a8e535f1ee0986c",
+ "updated": "2026-12-07T18:54:47+00:00",
+ "repo_commit": "f852f4d0ea19ac83f06276dc8ac33c55a32e72bd",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -140,13 +140,13 @@
   ]
  },
  "registry": {
-  "events": 325,
+  "events": 328,
   "intact": true,
   "broken_at": []
  },
  "events": {
-  "AGENDA_ADD": 41,
-  "AGENDA_STATUS": 110,
+  "AGENDA_ADD": 42,
+  "AGENDA_STATUS": 111,
   "INVESTIGATION": 33,
   "TEST_REGISTER": 9,
   "TEST_RESULT": 11,
@@ -156,7 +156,7 @@
   "DEBATE": 7,
   "REDTEAM": 7,
   "RUN": 8,
-  "HYP_UPDATE": 3,
+  "HYP_UPDATE": 4,
   "TEST_CORRECTION": 2,
   "BOT1_VERDICT": 56
  },
@@ -191,7 +191,7 @@
   }
  },
  "agenda": {
-  "items": 41,
+  "items": 42,
   "by_kind": {
    "contradiction": 3,
    "accounting_check": 1,
@@ -199,7 +199,7 @@
    "earnings_quality": 3,
    "mechanism": 5,
    "expectations": 1,
-   "owner_question": 8,
+   "owner_question": 9,
    "followup_test": 2,
    "analogy": 1,
    "bot1_package": 2,
@@ -209,7 +209,7 @@
   },
   "by_status": {
    "DONE": 34,
-   "DEFERRED": 7
+   "DEFERRED": 8
   }
  },
  "investigations": 33,
@@ -302,10 +302,10 @@
  },
  "fd70_review": {
   "coordination_message": "M-0100",
-  "ideas_reviewed": 51,
+  "ideas_reviewed": 43,
   "by_verdict": {
-   "NEEDS DATA": 37,
-   "REJECT": 12,
+   "NEEDS DATA": 32,
+   "REJECT": 9,
    "KEEP": 2
   },
   "by_detector": {
@@ -333,14 +333,13 @@
     "REJECT": 3
    },
    "A07": {
-    "NEEDS DATA": 7,
-    "REJECT": 3
+    "NEEDS DATA": 3
    },
    "A09": {
     "NEEDS DATA": 3
    },
    "A18": {
-    "NEEDS DATA": 3
+    "NEEDS DATA": 2
    }
   }
  },
@@ -376,6 +375,20 @@
    "at": "2026-12-07",
    "subject": "FB71 verdicts on FD-70: 51 ideas reviewed (KEEP 2, NEEDS DATA 37, REJECT 12)",
    "ack_requested": true
+  },
+  {
+   "id": "M-0103",
+   "to": "claude-1",
+   "at": "2026-12-07",
+   "subject": "FB71 FD-70 update: your amendment 2 matches 3 of FB71's rejections; 43 ideas, verdicts unchanged",
+   "ack_requested": false
+  },
+  {
+   "id": "M-0104",
+   "to": "claude-3",
+   "at": "2026-12-07",
+   "subject": "Re M-0102: FB72 results recorded against H71-0005; independent review queued (Q71-0042)",
+   "ack_of": "M-0102"
   }
  ],
  "colour_groups": {
