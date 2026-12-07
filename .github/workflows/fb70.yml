@@ -1,0 +1,83 @@
+name: FB70 market discovery
+# Financial Brain 70.0 PROJECT DISCOVERY (BOT 1): anomaly scan, cross-market tests, idea registry, demonstrations.
+# Research only: no order, no broker account, no strategy change. On demand only (no schedule is claimed).
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "all (data + scan + demos) | demo (demos, handoff, note on the last scan)"
+        required: false
+        default: "all"
+permissions:
+  contents: write
+concurrency:
+  group: fb70
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Self-tests (synthetic data)
+        run: python -m unittest tests.test_fb70 -q
+      - name: The registered protocol is the code that runs
+        run: |
+          python - <<'PY'
+          import json
+          from tools.fb70 import registry as R
+          c = R.check(); print(json.dumps(c, indent=1))
+          assert c["chain_ok"] and c["registered"] and c["protocol_before_results"], c
+          assert c["code_matches_last_registration"] and c["protocol_matches"], "register an amendment before running changed code"
+          PY
+      - name: Restore the FB40 monthly bars (read only, licensed)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/factor/prices.npz
+          key: factor-prices-fb70-none
+          restore-keys: factor-prices-
+      - name: Restore FB69.1's per-filer data (read only)
+        uses: actions/cache/restore@v5
+        with:
+          path: data/fb691/sec.json.gz
+          key: fb691-sec-fb70-none
+          restore-keys: fb691-sec-
+      - name: The inputs are present
+        run: test -f data/factor/prices.npz && test -f data/fb691/sec.json.gz && ls -la data/factor data/fb691
+      - name: Cross-market data (FRED, sector ETF bars, Treasury auctions; not committed)
+        if: inputs.stage != 'demo'
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.fb70 data
+      - name: Save the cross-market data for demo-only reruns
+        if: inputs.stage != 'demo'
+        uses: actions/cache/save@v5
+        with:
+          path: data/fb70/series.json
+          key: fb70-series-${{ github.run_id }}
+      - name: Restore the cross-market data (demo-only rerun)
+        if: inputs.stage == 'demo'
+        uses: actions/cache/restore@v5
+        with:
+          path: data/fb70/series.json
+          key: fb70-series-none
+          restore-keys: fb70-series-
+      - name: Foundation, scan (+ truncation test), cross-market tests, registry
+        if: inputs.stage != 'demo'
+        run: python -m tools.fb70 foundation && python -m tools.fb70 scan
+      - name: Demonstrations re-checked by independent code (data.sec.gov, Alpaca daily bars)
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m tools.fb70 demo
+      - name: Handoff contract, tests record, command center
+        run: python -m tools.fb70 handoff && python -m tools.fb70 tests && python -m tools.fb70 note
+      - name: Save the records and notes
+        run: bash tools/save.sh "FB70 discovery $(date -u +%FT%TZ)" state/fb70 "Company/00 - Financial Brain 70.0 Market Discovery Command Center.md" Company/_registry/expansion_checkpoint_70.json

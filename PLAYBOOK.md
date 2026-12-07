@@ -329,6 +329,20 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Corrected tracks are evaluated once, as a registered holdout look (`python -m tools.fb691 evaluate`); no variant is chosen by its returns; nothing is recommended on that window
 - [ ] Another bot's files are changed only by its owner: findings go out as coordination messages and handoffs (`state/fb691/handoff.json`)
 
+## 23. Market discovery (Financial Brain 70.0 PROJECT DISCOVERY, BOT 1, 7 Dec 2026)
+
+`tools/fb70` ([[00 - Financial Brain 70.0 Market Discovery Command Center]]): research QUESTIONS from BOT 1's point-in-time data. An anomaly scanner over FB69.1's shell-free v2.1 values and FB40's universe (`detectors.py`, detectors A01-A18 of FB70-PROTOCOL-1; categories that authorized data cannot measure are reported, never faked), artifact checks that explain anomalies away first (`artifacts.py`), causal records C1-C7 that are hypotheses until a registered test says otherwise and are never called causal without an identification design (`causal.py`), pre-registered cross-market tests X1-X8 with regime splits and a Holm adjustment (`crossmarket.py`), evidence classes with availability times (`evidence.py`), priority from recorded facts with a research budget (`prioritize.py`), and the hash-chained idea registry `state/fb70/registry.jsonl` (market memory: no duplicates, no rediscovery of a rejected idea without a newer annual report). Handoffs to BOT 2 and BOT 3 under contract FD-70 (`state/fb70/handoff.json`). Runs in GitHub on demand (Actions -> FB70 market discovery). Research only.
+
+- [ ] `auto: discovery` tools/fb70 places no order, reads no broker and changes no strategy, and never reads FB64's cohort data
+- [ ] `auto: discovery` FB70-PROTOCOL-1 is registered before any result; the code and protocol that ran are the registered ones or an amendment's (`python -m tools.fb70 amend "what" "why" yes|no` BEFORE the run)
+- [ ] `auto: discovery` Point in time: the scan recomputed from the data as known at each history cutoff gives the same anomalies
+- [ ] `auto: discovery` Every registered idea meets contract FD-70 (all Phase 5 fields, point-in-time eligible) and carries no trade recommendation; the research budget held
+- [ ] `auto: discovery` No licensed bars or fetched series are committed (data/fb70 stays in the Actions cache)
+- [ ] An anomaly is a question: no candidate is marked as a buy or sell, and no association is called a cause
+- [ ] A missing input stays missing (MISSING EVIDENCE), a stale or non-comparable year blocks the detector, and the gap is reported
+- [ ] The demonstrations are re-checked by `independent.py` (data.sec.gov, Alpaca daily bars, numpy) and failures stay on record
+- [ ] BOT 2's and BOT 3's files are never edited: ideas go out through FD-70 and the coordination channel
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

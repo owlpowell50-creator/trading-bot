@@ -131,7 +131,7 @@ def answers(c) -> list:
         ("Did unaffected company controls remain correct?", f"{sum(1 for x in ctrl if x.get('pass'))} of {len(ctrl)} sampled controls pass every independent check" if ctrl else "verification pending"),
         ("Was the NuScale history independently verified?", ("yes: " if nus and nus.get("pass") else "not yet: ") + (f"{sum(x['pass'] for x in nus['checks'])}/{len(nus['checks'])} checks against data.sec.gov; REALITY store {ver.get('nuscale_vs_reality_store', {}).get('checks') and all(x['pass'] for x in ver['nuscale_vs_reality_store']['checks'])}" if nus else "")),
         ("Were stale SEC concept issues repaired?", f"{(q.get('A_stale_concepts') or {}).get('counts')}: verified equivalents fill missing years in v2.1 from the day the evidence was public; unverified and rejected ones are listed, not used"),
-        ("Does zero-revenue handling work correctly?", f"in FB40's formulas yes (growth needs prior revenue > 0, ratios need positive denominators); the data layer labels {(q.get('B_revenue_states') or {}).get('counts')}; BOT 3's engine guard (cio-631.1) is on claude-3/fb631, not merged"),
+        ("Does zero-revenue handling work correctly?", f"in FB40's formulas yes (growth needs prior revenue > 0, ratios need positive denominators); the data layer labels {(q.get('B_revenue_states') or {}).get('counts')}; BOT 3's engine guard (cio-631.1, tools/fb631/v2.py) is on main since 3cba67f"),
         ("Did share-count coverage improve?", f"accuracy, not coverage: {(q.get('C_share_counts') or {}).get('counts')}: inconsistent counts are dropped in v2.1, none invented; no new share source was added"),
         ("Which data quality limitations remain?", "see Material weaknesses"),
         ("Are Treasury auction and consensus integrations intact?", "yes: unchanged code; their tests pass; wording corrected (post-release estimates are surprise measurements only)"),
@@ -198,8 +198,8 @@ def write_note(c=None) -> str:
     st = (c["ck"].get("starting_state") or {})
     L += ["## Baseline (Phase 1)", "",
           f"Inspected {st.get('recorded_at', '?')}: main `{(st.get('git_head') or '')[:7]}`; commit 5553ede (BOT 1's last REALITY checkpoint) is on main; "
-          "BOT 3's FB63.1 rule (97c2d71) and its affected list (c0bb23b) are on main; its follow-up cio-631.1 (zero-revenue guard; 39dc7cc, ef2f18a) is "
-          "only on `claude-3/fb631`. M-0066 / M-0069 sent BOT 1 the list `data/fb631/strategy/bot1_affected.json`: 311 shell values of 117 "
+          "BOT 3's FB63.1 rule (97c2d71) and its affected list (c0bb23b) are on main; its follow-up cio-631.1 (zero-revenue guard; 39dc7cc, ef2f18a) was "
+          "then only on `claude-3/fb631`; it reached main in 3cba67f (6 Dec), confirmed by BOT 3 in M-0095. M-0066 / M-0069 sent BOT 1 the list `data/fb631/strategy/bot1_affected.json`: 311 shell values of 117 "
           "SPAC-derived filers that FB40's first-filed rule keeps - an exposure list (months the filer was in the universe after a filing), not "
           "what FB40 read.", "",
           "> [!warning] `tools/factor_data.py` is decision code frozen by FB64-PROTOCOL-1 (SHA-256 a08061fe...). It is not edited: the repair "
@@ -313,7 +313,7 @@ def write_note(c=None) -> str:
         L += ["## Other data defects (Phase 7)", "",
               f"- **A. Stale concepts** ({A.get('counts')}): {A.get('rule')}. See [[{WIKI['stale']}]].",
               f"- **B. Revenue states** {B.get('counts')}: zero, missing, invalid and not-applicable are kept apart; FB40's formulas never divide by "
-              "zero revenue or a non-positive base. BOT 3's engine guard (cio-631.1) is on its branch, not on main.",
+              "zero revenue or a non-positive base. BOT 3's engine guard (cio-631.1, tools/fb631/v2.py) is on main since 3cba67f.",
               f"- **C. Share counts** {C.get('counts')}: {C.get('rule')}. See [[{WIKI['shares']}]].",
               f"- **D. Sectors** {D.get('filers_by_sector')}; with gross profit or cost of revenue: {D.get('with_gross_profit_or_cost_of_revenue')}. {D.get('meaning')}.",
               f"- Trust labels of every value FB40 read in the audited stock-months: {q.get('trust_labels_of_values_fb40_read')}", ""]

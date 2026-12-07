@@ -837,11 +837,57 @@ def check_foundation(r: Report):
     r.ok(cp.exists() and json.loads(cp.read_text()).get("updated"), "The FB69.1 checkpoint exists with its time stamp (CM-1)", "run: python -m tools.fb691 note")
 
 
+def check_discovery(r: Report):
+    """Financial Brain 70.0 (tools/fb70): research only, the protocol registered before any result, point in time, an
+    append-only idea registry, ideas that meet contract FD-70 and carry no trade recommendation, independent re-checks."""
+    r.head("discovery")
+    fp = ROOT / "tools" / "fb70"
+    if not fp.exists():
+        r.warn("tools/fb70 not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ('"POST"', "'POST'", "submit_order", "place_order", "/v2/orders", "robinhood", "strategy_config.set",
+                          "paper-api.alpaca", "live_trading_confirmed") if w in code]
+    r.ok(not banned, "FB70 places no order, reads no broker and changes no strategy (tools/fb70)" + (f" (found: {', '.join(banned)})" if banned else ""))
+    reads = [w for w in ("data/fb64", "cohort_c", "cohort_b") if w in "\n".join(f.read_text() for f in fp.glob("*.py") if f.name != "protocol.py")]
+    r.ok(not reads, "FB70 reads neither FB64's cohort data nor the reserved cohort C" + (f" (found: {reads})" if reads else ""))
+    from tools.fb70 import registry as REG
+    c = REG.check()
+    r.ok(c["chain_ok"] and c["registered"] and c["protocol_before_results"],
+         f"The FB70 registry is an intact hash chain with FB70-PROTOCOL-1 registered before any result ({c['entries']} entries)")
+    r.ok(c["code_matches_last_registration"] and c["protocol_matches"], "The code and protocol producing FB70's results are the registered ones",
+         "python -m tools.fb70 amend \"what\" \"why\" yes|no")
+    tracked = subprocess.run(["git", "ls-files", "data/fb70"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    r.ok(not tracked, "No licensed bars or fetched series of FB70 are committed (data/fb70 stays in the Actions cache)")
+    st = ROOT / "state" / "fb70"
+    if not (st / "scan.json").exists():
+        r.warn("FB70 has not run yet (GitHub: Actions -> FB70 market discovery)"); return
+    sc = json.loads((st / "scan.json").read_text())
+    tr = sc.get("truncation") or {}
+    r.ok(tr.get("all_identical"), "Point in time: the scan recomputed from the data as known at each history cutoff gives the same anomalies")
+    from tools.fb70 import handoff as HO
+    ideas = REG.ideas()
+    bad = {k: HO.validate(v) for k, v in ideas.items()}
+    bad = {k: v for k, v in bad.items() if v}
+    r.ok(not bad, f"Every registered idea meets contract FD-70 and carries no trade recommendation ({len(ideas)} ideas)" + (f" (violations: {list(bad.items())[:2]})" if bad else ""))
+    cp = st / "candidates.json"
+    if cp.exists():
+        from tools.fb70 import protocol as PR
+        n = len(json.loads(cp.read_text()).get("registered") or [])
+        r.ok(n <= PR.BUDGET["candidates_per_run"], f"The research budget held: {n} candidates registered (cap {PR.BUDGET['candidates_per_run']})")
+    dp = st / "demos.json"
+    if dp.exists():
+        s = json.loads(dp.read_text()).get("summary") or {}
+        r.ok(all(v is not False for v in s.values()), f"Demonstrations re-checked by independent code: {s}")
+    r.ok((ROOT / "Company" / "00 - Financial Brain 70.0 Market Discovery Command Center.md").exists(), "The FB70 command center exists", "python -m tools.fb70 note")
+    cpp = ROOT / "Company" / "_registry" / "expansion_checkpoint_70.json"
+    r.ok(cpp.exists() and json.loads(cpp.read_text()).get("updated"), "The FB70 checkpoint exists with its time stamp (CM-1)", "python -m tools.fb70 note")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
-          "foundation": check_foundation, "tests": check_tests}
+          "foundation": check_foundation, "discovery": check_discovery, "tests": check_tests}
 
 
 def main(argv):
