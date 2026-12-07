@@ -39,7 +39,7 @@ Stryker Revises Full-Year 2026 Organic Sales Growth Outlook. Classified **INSUFF
 
 ## AFFECTED MARKETS
 
-- STRYKER CORP (SYK): CIK 310764, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
+- [[STRYKER CORP (SYK)|STRYKER CORP (SYK)]]: CIK 310764, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
 - Instruments: SYK, XLV
 - Countries: —
 
@@ -130,4 +130,4 @@ Stryker Revises Full-Year 2026 Organic Sales Growth Outlook. Classified **INSUFF
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · STRYKER CORP (SYK) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[STRYKER CORP (SYK)]] · [[00 - Trading Opportunity Agent]]

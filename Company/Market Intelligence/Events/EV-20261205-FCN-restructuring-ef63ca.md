@@ -39,7 +39,7 @@ FTI Consulting Overseeing Store Closures for David Jones. Classified **BEARISH S
 
 ## AFFECTED MARKETS
 
-- FTI CONSULTING, INC (FCN): CIK 887936, NYSE, sector unmapped (SIC 8742) (SIC 8742 Services-Management Consulting Services, approximate mapping)
+- [[FTI CONSULTING, INC (FCN)|FTI CONSULTING, INC (FCN)]]: CIK 887936, NYSE, sector unmapped (SIC 8742) (SIC 8742 Services-Management Consulting Services, approximate mapping)
 - Instruments: FCN
 - Countries: —
 
@@ -116,4 +116,4 @@ FTI Consulting Overseeing Store Closures for David Jones. Classified **BEARISH S
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · FTI CONSULTING, INC (FCN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[FTI CONSULTING, INC (FCN)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ Farmer Files Emergency Motion to Pause $99 Million John Deere Right-to-Repair Se
 
 ## AFFECTED MARKETS
 
-- DEERE & CO (DE): CIK 315189, NYSE, sector Industrials (SIC 3523 Farm Machinery & Equipment, approximate mapping)
+- [[DEERE & CO (DE)|DEERE & CO (DE)]]: CIK 315189, NYSE, sector Industrials (SIC 3523 Farm Machinery & Equipment, approximate mapping)
 - Instruments: DE, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ Farmer Files Emergency Motion to Pause $99 Million John Deere Right-to-Repair Se
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DEERE & CO (DE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DEERE & CO (DE)]] · [[00 - Trading Opportunity Agent]]

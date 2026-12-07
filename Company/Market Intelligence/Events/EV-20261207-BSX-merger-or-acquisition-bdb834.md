@@ -39,7 +39,7 @@ Merit Medical Systems to Acquire Boston Scientific's Peripheral Embolization Coi
 
 ## AFFECTED MARKETS
 
-- BOSTON SCIENTIFIC CORP (BSX): CIK 885725, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
+- [[BOSTON SCIENTIFIC CORP (BSX)|BOSTON SCIENTIFIC CORP (BSX)]]: CIK 885725, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
 - Instruments: BSX, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Merit Medical Systems to Acquire Boston Scientific's Peripheral Embolization Coi
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · BOSTON SCIENTIFIC CORP (BSX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BOSTON SCIENTIFIC CORP (BSX)]] · [[00 - Trading Opportunity Agent]]

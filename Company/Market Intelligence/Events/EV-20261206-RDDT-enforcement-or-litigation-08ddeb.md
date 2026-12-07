@@ -39,7 +39,7 @@ Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine. Classified **BEAR
 
 ## AFFECTED MARKETS
 
-- Reddit, Inc. (RDDT): CIK 1713445, NYSE, sector Information Technology (SIC 7374 Services-Computer Processing & Data Preparation, approximate mapping)
+- [[Reddit, Inc. (RDDT)|Reddit, Inc. (RDDT)]]: CIK 1713445, NYSE, sector Information Technology (SIC 7374 Services-Computer Processing & Data Preparation, approximate mapping)
 - Instruments: RDDT, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine. Classified **BEAR
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Reddit, Inc. (RDDT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Reddit, Inc. (RDDT)]] · [[00 - Trading Opportunity Agent]]

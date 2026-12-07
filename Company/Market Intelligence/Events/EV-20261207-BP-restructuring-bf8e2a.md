@@ -39,7 +39,7 @@ BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms. Classified
 
 ## AFFECTED MARKETS
 
-- BP PLC (BP): CIK 313807, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
+- [[BP PLC (BP)|BP PLC (BP)]]: CIK 313807, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
 - Instruments: BP, XLE
 - Countries: Mexico
 
@@ -126,4 +126,4 @@ BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms. Classified
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · BP PLC (BP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BP PLC (BP)]] · [[00 - Trading Opportunity Agent]]

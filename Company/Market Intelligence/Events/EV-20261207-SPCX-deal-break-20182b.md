@@ -39,7 +39,7 @@ Tesla and SpaceX Terminate Merger Talks. Classified **BEARISH SCENARIO**: the te
 
 ## AFFECTED MARKETS
 
-- SPACE EXPLORATION TECHNOLOGIES CORP (SPCX): CIK 1181412, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[SPACE EXPLORATION TECHNOLOGIES CORP (SPCX)|SPACE EXPLORATION TECHNOLOGIES CORP (SPCX)]]: CIK 1181412, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: SPCX, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Tesla and SpaceX Terminate Merger Talks. Classified **BEARISH SCENARIO**: the te
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> HIGH (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SPACE EXPLORATION TECHNOLOGIES CORP (SPCX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SPACE EXPLORATION TECHNOLOGIES CORP (SPCX)]] · [[00 - Trading Opportunity Agent]]

@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-07 14:07 UTC (09:07 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-07 22:25 UTC (17:25 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -30,28 +30,34 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-07 14
 
 ## News today on symbols the bots trade
 
-- DIS: US State Department Expresses Concern Over UK Proposal for Streaming License Fees (pending)
-- UNH: Luigi Mangione Apologizes for Killing UnitedHealthcare CEO in Court Filing (pending)
-- QCOM: Qualcomm Announces Firewheel AI Chip with Integrated HBM Memory (pending)
-- BAC: Bank of America Named as Coordinator for Moonshot AI IPO (pending)
-- CRM: Salesforce Introduces New AI Agent Features: Agent Identity and Agent Memory (pending)
-- TSLA: California Judge Issues Tentative Ruling in Tesla Race Discrimination Case (pending)
-- AMZN: Bank of America Reaffirms Buy Rating on Amazon (pending)
-- MU: Bernstein Downgrades Micron Technology to Market-Perform (pending)
-- JPM: JPMorgan Chase Withdraws Major Holdings Notification for Bodycote Plc (pending)
-- AAPL: Apple Explores Potential App Store for AI Agents (pending)
-- META: Meta to Launch Anti-Grooming Measures on Facebook and Instagram in the UK (pending)
-- LLY: William Blair Initiates Coverage of Eli Lilly and Company with Outperform Rating (pending)
-- TSLA: Jefferies Adjusts Price Target on Tesla to $435 From $375 (pending)
-- TSLA: Tesla, Inc.: 8-K Item 8.01 other events (pending)
-- INTC: Reply S.p.A. and Intel Announce Strategic Collaboration for AWS Cloud Solutions (pending)
-- QCOM: Fubon Securities Adjusts Price Target on QUALCOMM to $185 From $200 (pending)
-- CRM: Phillip Securities Upgrades Salesforce to Buy (pending)
-- BA: Deutsche Bank Adjusts Boeing Price Target to $153 (pending)
-- AMZN: Space42 and Amazon Leo Announce Partnership for Broadband Services in the UAE (pending)
-- AMZN: Amazon Participates in Blue Origin's $10 Billion Series A Funding Round (pending)
-- CRM: Salesforce Insider David Kirk Purchases Shares (pending)
-- ADBE: JPMorgan Adjusts Price Target on Adobe to $270 From $315 (pending)
+- AMZN: Bank of America Reaffirms Buy Rating on Amazon (LOW)
+- MU: Bernstein Downgrades Micron Technology to Market-Perform (LOW)
+- JPM: JPMorgan Chase Withdraws Major Holdings Notification for Bodycote Plc (LOW)
+- AAPL: Apple Explores Potential App Store for AI Agents (LOW)
+- META: [[EV-20261207-META-technology-or-product-cbaa7b|Meta to Launch Anti-Grooming Measures on Facebook and Instagram in the UK]] (LOW)
+- LLY: William Blair Initiates Coverage of Eli Lilly and Company with Outperform Rating (LOW)
+- TSLA: Jefferies Adjusts Price Target on Tesla to $435 From $375 (LOW)
+- TSLA: Tesla, Inc.: 8-K Item 8.01 other events (LOW)
+- INTC: Reply S.p.A. and Intel Announce Strategic Collaboration for AWS Cloud Solutions (LOW)
+- QCOM: Fubon Securities Adjusts Price Target on QUALCOMM to $185 From $200 (LOW)
+- CRM: Phillip Securities Upgrades Salesforce to Buy (LOW)
+- BA: Deutsche Bank Adjusts Boeing Price Target to $153 (LOW)
+- AMZN: Space42 and Amazon Leo Announce Partnership for Broadband Services in the UAE (LOW)
+- AMZN: Amazon Participates in Blue Origin's $10 Billion Series A Funding Round (LOW)
+- CRM: Salesforce Insider David Kirk Purchases Shares (LOW)
+- ADBE: JPMorgan Adjusts Price Target on Adobe to $270 From $315 (LOW)
+- ORCL: Oracle Announces Date for Second Quarter Fiscal Year 2027 Earnings Release (pending)
+- JPM: JPMorgan Chase Faces Regulatory Scrutiny Over AI Agent Liability Clauses (pending)
+- MA: TD Cowen Adjusts Price Target on Mastercard (pending)
+- DIS: MoffettNathanson Raises Price Target on The Walt Disney Company (pending)
+- UBER: Uber and Leap Form Partnership for On-Demand Retail Delivery (pending)
+- PLTR: NinjaTrader Launches Single Stock Perpetual Futures Including Palantir (pending)
+- AVGO: StoneX Lowers Broadcom Price Target to $425 (pending)
+- JPM: JPMORGAN CHASE & CO: 8-K Item 5.02 director or officer change (pending)
+- LLY: Eli Lilly Increases Quarterly Dividend and Expands Stock Buyback Authorization (pending)
+- NVDA: [[EV-20261207-NVDA-restatement-or-auditor-d7e730|NVIDIA Files Form NT 10-Q Disclosing Material Weaknesses in Financial Reporting]] (pending)
+- UNH: [[EV-20261207-UNH-enforcement-or-litigation-0dfc83|Washington Supreme Court Allows Lawsuit Against Optum Care to Proceed]] (pending)
+- AAPL: Morgan Stanley Adjusts Apple Price Target to $373 (pending)
 
 ## Results dates announced by companies (1)
 

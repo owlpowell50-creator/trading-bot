@@ -39,7 +39,7 @@ Roivant Sciences to Join S&P 500 Index. Classified **INSUFFICIENT EVIDENCE**: no
 
 ## AFFECTED MARKETS
 
-- Roivant Sciences Ltd. (ROIV): CIK 1635088, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Roivant Sciences Ltd. (ROIV)|Roivant Sciences Ltd. (ROIV)]]: CIK 1635088, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: ROIV, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Roivant Sciences to Join S&P 500 Index. Classified **INSUFFICIENT EVIDENCE**: no
 
 - 2026-12-07T14:07:12+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T14:07:12+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Roivant Sciences Ltd. (ROIV) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Roivant Sciences Ltd. (ROIV)]] · [[00 - Trading Opportunity Agent]]
