@@ -28,7 +28,7 @@ import sys
 import time
 import urllib.parse
 import zlib
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -57,10 +57,18 @@ def bar_index(hm: str) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ data
+def _end_param(end: str, now=None) -> str:
+    """02:00 UTC after the end day, but never later than 20 minutes ago: Alpaca's basic plan refuses
+    SIP bars from the last 15 minutes (the scheduled run at 00:22 UTC asked for 02:00 and got HTTP 403)."""
+    want = datetime.fromisoformat(f"{(date.fromisoformat(end) + timedelta(days=1)).isoformat()}T02:00:00+00:00")
+    cap = (now or datetime.now(timezone.utc)) - timedelta(minutes=20)
+    return min(want, cap).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def fetch_symbol(call, sym: str, start: str, end: str):
     """{date: (78, 5) array o,h,l,c,v} of regular-session 5-minute bars, split-adjusted SIP."""
     q = {"symbols": sym, "timeframe": "5Min", "feed": "sip", "adjustment": "split", "limit": "10000", "sort": "asc",
-         "start": f"{start}T12:00:00Z", "end": f"{(date.fromisoformat(end) + timedelta(days=1)).isoformat()}T02:00:00Z"}
+         "start": f"{start}T12:00:00Z", "end": _end_param(end)}
     out, token, pages = {}, None, 0
     while True:
         if token:
