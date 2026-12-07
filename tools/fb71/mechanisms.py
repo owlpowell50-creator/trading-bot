@@ -244,11 +244,11 @@ def t4():
     for t in SPENDERS:
         c = E.company(t)
         if not c:
-            continue
+            raise ValueError(f"T4: spender {t} is not in the panel; the registered sample names it, so the test does not run without it")
         for e in E.ends(c):
             v = E.val(c, e, "capex")
             if v:
-                cap[int(e[:4])] = cap.get(int(e[:4]), 0) + v
+                cap.setdefault(int(e[:4]), {})[t] = v
         le = E.latest_end(c)
         ev += [E.item(c, le, "capex", f"{t} capital expenditure, fiscal year ended {le}")]
     semis = [c for c in E.companies() if c.get("sub_industry") == "Semiconductors"]
@@ -260,7 +260,11 @@ def t4():
     years = list(range(2012, 2026))
     common = [t for t in rev.get(2012, {}) if all(t in rev.get(y, {}) for y in years)]
     rv = {y: sum(rev[y][t] for t in common) for y in years}
-    gc = {y: cap[y] / cap[y - 1] - 1 for y in years if y in cap and y - 1 in cap}
+    gc = {}
+    for y in years:  # growth over the spenders reporting in both years (Alphabet's filings start in 2013): no composition drift
+        both = [t for t in cap.get(y, {}) if t in cap.get(y - 1, {})]
+        if both:
+            gc[y] = sum(cap[y][t] for t in both) / sum(cap[y - 1][t] for t in both) - 1
     gr = {y: rv[y] / rv[y - 1] - 1 for y in years if y - 1 in rv}
     same = [(gc[y], gr[y]) for y in gc if y in gr]
     lag = [(gc[y], gr[y + 1]) for y in gc if y + 1 in gr]

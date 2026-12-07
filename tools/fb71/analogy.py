@@ -56,7 +56,7 @@ def capex_cycles() -> dict:
         for t in names:
             c = E.company(t)
             if not c:
-                continue
+                raise ValueError(f"analogy: {t} is not in the panel")
             e0 = next((x for x in E.ends(c) if x.startswith(str(y - 1))), None)
             e1 = next((x for x in E.ends(c) if x.startswith(str(y))), None)
             v0, v1 = (E.val(c, e0, field) if e0 else None), (E.val(c, e1, field) if e1 else None)

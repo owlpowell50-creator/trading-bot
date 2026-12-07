@@ -60,7 +60,15 @@ def raw_ciks() -> frozenset:
 
 @lru_cache(maxsize=1)
 def by_ticker() -> dict:
-    return {c["ticker"]: int(k) for k, c in panel()["companies"].items()}
+    """Every S&P 500 member symbol (both share classes: GOOG and GOOGL, FOX and FOXA, NWS and NWSA) -> CIK; the panel keeps one ticker per CIK."""
+    out = {c["ticker"]: int(k) for k, c in panel()["companies"].items()}
+    u = ROOT / "state" / "opportunity" / "universes" / "sp500.json"
+    if u.exists():
+        for m in json.loads(u.read_text())["members"]:
+            if str(int(m["cik"])) in panel()["companies"]:
+                out.setdefault(m["symbol"].upper(), int(m["cik"]))
+                out.setdefault(m["symbol"].upper().replace(".", "-"), int(m["cik"]))
+    return out
 
 
 def company(x) -> dict:

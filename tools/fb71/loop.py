@@ -346,7 +346,86 @@ def prog_bot1(it, reg, ctx):
     return out
 
 
-PROGRAMS = {"contradiction": prog_contradiction, "bot1_package": prog_bot1, "accounting_check": prog_accounting, "restatement": prog_restatement,
+def prog_correction(it, reg, ctx):
+    """Re-run registered tests whose implementation was found defective; the earlier results stay on record."""
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "findings": [], "explanations": [it["defect"]], "contradictory": []}
+    hs = reg.hypotheses()
+    for tid in it["tests"]:
+        before = [e["data"] for e in reg.of_type("TEST_RESULT") if e["key"] == tid][-1]
+        t = MT.run(tid, reg)
+        reg.append("TEST_CORRECTION", tid, {"defect": it["defect"], "superseded_result_verdict": before["verdict"], "corrected_verdict": t["verdict"],
+                                           "supersedes_investigations": it["supersedes"], "change_kind": "corrected historical fact"})
+        keys = [k for k in t["result"] if isinstance(t["result"][k], (int, float)) and not isinstance(t["result"][k], bool)]
+        out["findings"].append(f"{tid}: {before['verdict']} -> {t['verdict']}; " + ", ".join(f"{k} {before['result'].get(k)} -> {round(t['result'][k], 3)}" for k in keys[:5]))
+        out["evidence"] += t["evidence"][:3]
+        for h in hs.values():
+            if h.get("fundamental_test", {}).get("id") == tid:
+                out["hypotheses"].append(h["id"])
+                same = before["verdict"] == t["verdict"]
+                reg.confidence(h["id"], h.get("confidence") or "LOW", f"{tid} corrected ({it['defect'][:80]}): verdict {'unchanged' if same else 'changed'} ({t['verdict']})",
+                               "corrected historical fact")
+                if not same and t["verdict"] == "FALSIFIED" and "FALSIFIED" in RO_moves(h["status"]):
+                    reg.move(h["id"], "FALSIFIED", f"corrected {tid}: FALSIFIED")
+    changed = [f for f in out["findings"] if f.split(";")[0].split(": ")[1].split(" -> ")[0] != f.split(";")[0].split(" -> ")[1]]
+    out["conclusion"] = (("corrected and re-run; a verdict changed: " if changed else
+                          "corrected and re-run; every verdict is unchanged, so no status changes, but the figures quoted earlier are superseded: ") + " | ".join(out["findings"]))
+    out["mistakes"] = [it["defect"]]
+    out["lesson"] = it["lesson"]
+    out["confidence"] = "MODERATE"
+    out["supersedes"] = it["supersedes"]
+    return out
+
+
+def prog_identity(it, reg, ctx):
+    """A member with no filings under its listed CIK: find what the archives say, never merge identities (BOT 1 owns identity)."""
+    import gzip as _gz
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": [], "findings": [], "explanations": [], "contradictory": []}
+    raw = {}
+    for p in sorted((ROOT / "data" / "fb68" / "sec").glob("CIK*.submissions.json.gz")):
+        try:
+            d = json.load(_gz.open(p, "rt"))
+            raw[int(p.name[3:13])] = {"name": d.get("name"), "tickers": d.get("tickers") or [], "formerNames": [f.get("name") for f in d.get("formerNames") or []]}
+        except Exception:  # noqa: BLE001
+            pass
+    for tk, cik, name in it["companies"]:
+        words = {w for w in (name or "").lower().replace("mobil", " mobil").split() if len(w) > 3}
+        cand = [(k, v["name"]) for k, v in raw.items() if k != cik and words and words & set((v["name"] or "").lower().split())]
+        listed = {c["cik"]: c["ticker"] for c in E.companies()}
+        if cand and cand[0][0] in listed:
+            out["findings"].append(f"{tk} is listed under CIK {cik} with no 10-K yet; CIK {cand[0][0]} ({cand[0][1]}) is still a member as {listed[cand[0][0]]}: "
+                                   f"{tk} is most likely a spin-off of it, not its successor; no history is carried over")
+        elif cand:
+            out["findings"].append(f"{tk} is listed under CIK {cik}, which has no 10-K in the panel; the FB68 archive holds CIK {cand[0][0]} ({cand[0][1]}), no longer listed: "
+                                   "possibly a predecessor after a holding-company reorganisation; FB71 does not merge the two")
+        else:
+            out["findings"].append(f"{tk} ({name}) is listed under CIK {cik} with no 10-K yet: most likely a new company or spin-off; no history is invented")
+    out["explanations"] = ["holding-company reorganisation (new CIK, same business)", "spin-off with no annual report yet", "a wrong ticker-to-CIK map"]
+    out["conclusion"] = (f"{len(it['companies'])} members are missing from every FB71 test (stated as a bias); identity is BOT 1's to resolve: data request filed")
+    out["next"].append({"kind": "owner_question", "key": "datareq:identity:" + ",".join(c[0] for c in it["companies"]),
+                        "question": "Data request to BOT 1: predecessor identity for " + ", ".join(f"{c[0]} (CIK {c[1]})" for c in it["companies"]) + " (FD-691-style identity records)",
+                        "needs": [], "source": "identity gap"})
+    prev = [e for e in reg.of_type("INVESTIGATION") if e["data"].get("kind") == "identity_gap"]
+    if prev:
+        out["supersedes"] = [e["key"] for e in prev]
+        out["mistakes"] = [f"{e['key']} called a spin-off's parent its predecessor (it did not check whether the parent is still listed): interpretation corrected" for e in prev]
+    out["lesson"] = "a ticker's CIK can change under a holding-company reorganisation, and a spin-off gets a new CIK while its parent stays listed: check which before reading a gap"
+    out["confidence"] = "HIGH"
+    return out
+
+
+def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, supersedes: list, origin: str) -> str:
+    key = "correction:" + ",".join(tests) + ":" + defect[:40]
+    if key in {a.get("key") for a in reg.agenda().values()}:
+        return None
+    it = {"kind": "correction", "key": key, "tests": tests, "defect": defect, "lesson": lesson, "supersedes": supersedes,
+          "question": f"Correct registered tests {', '.join(tests)}: {defect}", "source": origin, "needs": ["read state/fb71/panel.json.gz"]}
+    sc = AG.score(it)
+    aid = reg.agenda_add({**it, "tier": sc["tier"], "score": sc["score"], "criteria": sc["criteria"], "origin": origin})
+    reg.agenda_status(aid, AG.approve(it), "policy check")
+    return aid
+
+
+PROGRAMS = {"contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
             "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner}
 
@@ -427,7 +506,7 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
            "conclusion": res.get("conclusion"), "test_outcomes": res.get("test"), "mistakes": res.get("mistakes", []),
            "lessons": [res["lesson"]] if res.get("lesson") else [], "future_questions": [n["question"] for n in res.get("next", [])],
            "retrieved_notes": retrieved, "memory_recall": prior, "confidence": res.get("confidence"), "stop_reason": stop,
-           "analogy": res.get("analogy"), "debate": res.get("debate"), "redteam": res.get("redteam")}
+           "analogy": res.get("analogy"), "debate": res.get("debate"), "redteam": res.get("redteam"), "supersedes": res.get("supersedes")}
     MEM.save(inv_id, rec, inv_dir)
     reg.append("INVESTIGATION", inv_id, {"agenda_id": item["id"], "kind": item["kind"], "conclusion": rec["conclusion"], "confidence": rec["confidence"],
                                          "hypotheses": res.get("hypotheses", []), "stop_reason": stop})

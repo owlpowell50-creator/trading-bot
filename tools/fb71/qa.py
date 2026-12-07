@@ -161,9 +161,13 @@ def f_overbuild():
 def f_utility_vs_cyclical():
     from statistics import pstdev
     ev, out = [], []
-    for tk in ("SO", "DUK", "XOM", "CAT"):
+    gaps = []
+    for tk in ("SO", "DUK", "XOM", "COP", "CAT", "DOW"):
         c = E.company(tk)
-        es = E.ends(c)[-10:]
+        es = E.ends(c)[-10:] if c else []
+        if len(es) < 3:
+            gaps.append(tk)
+            continue
         gs = [E.growth(c, e, "revenue")[0] for e in es]
         gs = [g for g in gs if g is not None]
         e = es[-1]
@@ -173,6 +177,8 @@ def f_utility_vs_cyclical():
         oi = E.val(c, e, "operating_income")
         out.append(f"{tk}: revenue growth volatility {pstdev(gs):.0%} over {len(gs)} years; debt/EBITDA {d / eb:.1f}x; operating income / interest {oi / it:.1f}x" if d and eb and it and oi else f"{tk}: incomplete")
         ev += [E.item(c, e, "revenue"), E.item(c, es[0], "revenue")] + evd[:1] + evi
+    if gaps:
+        out.append(f"no 10-K history under the listed CIK for {', '.join(gaps)} (identity change or new spin-off): left out, not reconstructed")
     return out, [x for x in ev if x]
 
 

@@ -26,7 +26,7 @@ from . import policy
 ROOT = Path(__file__).resolve().parents[2]
 CRITERIA = ["analytical_value", "evidence_quality", "missing_evidence_importance", "falsifiability", "novelty", "economic_plausibility",
             "data_accessibility", "financial_significance", "research_cost", "misleading_risk"]
-TIER = {"contradiction": 0, "accounting_check": 0, "restatement": 0, "followup_test": 1, "earnings_quality": 1, "expectations": 2, "mechanism": 2, "analogy": 2, "owner_question": 1, "bot1_package": 0}
+TIER = {"contradiction": 0, "accounting_check": 0, "restatement": 0, "followup_test": 1, "earnings_quality": 1, "expectations": 2, "mechanism": 2, "analogy": 2, "owner_question": 1, "bot1_package": 0, "correction": 0, "identity_gap": 0}
 
 
 def _mcap_rank():
@@ -79,6 +79,11 @@ def intake(limit_per_kind: int = 6) -> list:
         items.append({"kind": "earnings_quality", "key": f"eq:{c['ticker']}:{e}", "company": c["ticker"], "cik": c["cik"], "end": e,
                       "question": f"{c['ticker']}'s net income rose while operating cash flow fell sharply in the year ended {e}: temporary working capital, one-off gains, or weaker earnings quality?",
                       "source": "state/fb71/panel.json.gz", "needs": ["read state/fb71/panel.json.gz"]})
+    nodata = [c for c in E.companies() if not E.ends(c)]
+    if nodata:
+        items.append({"kind": "identity_gap", "key": "identity-v2:" + ",".join(sorted(c["ticker"] for c in nodata)), "companies": [[c["ticker"], c["cik"], c.get("name")] for c in nodata],
+                      "question": f"{len(nodata)} S&P 500 members have no 10-K under the CIK the universe lists ({', '.join(c['ticker'] for c in nodata)}): identity change, new spin-off, or a wrong map?",
+                      "source": "state/fb71/panel.json.gz", "needs": ["read state/fb71/panel.json.gz"]})
     for m in [m for m in I.MECHS if not m.get("origin")]:  # mechanisms born in an investigation are reached through it
         items.append({"kind": "expectations" if m["test"] == "T6" else "mechanism", "key": f"mech:{m['key']}", "mechanism": m["key"], "test": m["test"],
                       "question": f"Is there evidence for the mechanism '{m['title']}', and could it become a testable strategy?",
@@ -88,7 +93,7 @@ def intake(limit_per_kind: int = 6) -> list:
 
 def score(it: dict, done_keys: set = frozenset()) -> dict:
     k = it["kind"]
-    s = {"analytical_value": 3 if k in ("contradiction", "accounting_check", "followup_test", "bot1_package") else 2,
+    s = {"analytical_value": 3 if k in ("contradiction", "accounting_check", "followup_test", "bot1_package", "correction") else 2,
          "evidence_quality": 3 if k in ("accounting_check", "restatement", "followup_test") else 2,
          "missing_evidence_importance": 3 if k in ("contradiction", "accounting_check", "restatement") else 2 if k == "followup_test" else 1,
          "falsifiability": 3 if k in ("mechanism", "followup_test", "accounting_check", "restatement") else 1 if k == "expectations" else 2,
@@ -97,7 +102,7 @@ def score(it: dict, done_keys: set = frozenset()) -> dict:
          "data_accessibility": 3 if k != "expectations" else 1,
          "financial_significance": 2 if k in ("earnings_quality", "restatement") else 3,
          "research_cost": 3 if k in ("accounting_check", "restatement", "contradiction") else 2,
-         "misleading_risk": 3 if k in ("accounting_check", "restatement", "contradiction", "followup_test") else 1 if k == "expectations" else 2}
+         "misleading_risk": 3 if k in ("accounting_check", "restatement", "contradiction", "followup_test", "identity_gap", "correction") else 1 if k == "expectations" else 2}
     why = {"tier": f"{TIER[k]} ({'critical: contradictions and data defects come first' if TIER[k] == 0 else 'follow-up' if TIER[k] == 1 else 'speculative idea'})"}
     return {"tier": TIER[k], "score": sum(s.values()), "criteria": s, "why": why}
 
