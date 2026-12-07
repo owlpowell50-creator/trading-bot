@@ -66,6 +66,31 @@ def answer_fb71(item: dict) -> dict:
     return qa.answer(item["prompt"])
 
 
+def fingerprint() -> dict:
+    """The code that produced a run: git HEAD and a hash of every FB71 and FB68 module (bench.py has its own freeze check)."""
+    import hashlib
+    import subprocess
+    h = hashlib.sha256()
+    for p in sorted(list((ROOT / "tools" / "fb71").glob("*.py")) + list((ROOT / "tools" / "fb68").glob("*.py"))):
+        if p.name != "bench.py":
+            h.update(p.name.encode() + p.read_bytes())
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "tools/fb71", "tools/fb68"], cwd=ROOT, capture_output=True, text=True).stdout.strip())
+    return {"git_head": head, "uncommitted_code_changes": dirty, "code_sha256": h.hexdigest()[:16]}
+
+
 def run(split: str, systems=("fb68", "fb71")) -> dict:
+    import json
+    from datetime import datetime, timezone
+    if split == "heldout":
+        prior = [json.loads(l) for l in B.RUNS.read_text().splitlines()] if B.RUNS.exists() else []
+        done = {r["system"] for r in prior if r["split"] == "heldout"}
+        if done & set(systems):
+            raise SystemExit(f"the held-out set was already run for {sorted(done & set(systems))}: it runs once; see state/fb71/bench_runs.jsonl")
+    fp = fingerprint()
     fns = {"fb68": answer_fb68, "fb71": answer_fb71}
-    return {s: B.run(s, fns[s], split) for s in systems}
+    out = {s: B.run(s, fns[s], split) for s in systems}
+    with (ROOT / "state" / "fb71" / "bench_code.jsonl").open("a") as fh:
+        for s, r in out.items():
+            fh.write(json.dumps({"at": r["at"], "system": s, "split": split, **fp}) + "\n")
+    return out
