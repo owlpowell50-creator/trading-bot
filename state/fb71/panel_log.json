@@ -1,0 +1,23 @@
+{
+ "version": "fb71-panel-1",
+ "built_at": "2026-12-07T17:57:19+00:00",
+ "universe": {
+  "file": "state/opportunity/universes/sp500.json",
+  "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+  "retrieved": "2026-12-05T13:56:56Z",
+  "members": 503
+ },
+ "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json (SEC EDGAR, public domain)",
+ "rules": [
+  "annual 10-K presentations only (flows 330-400 days; stocks at the fiscal year end)",
+  "v/f/a = value, filing date and accession of the FIRST presentation; lv/lf = the latest presentation",
+  "concept lists in priority order; a zero is skipped when another listed concept holds a figure",
+  "fiscal years keyed by period end date"
+ ],
+ "known_biases": [
+  "survivorship: today's S&P 500 members only",
+  "fields missing from XBRL (segment data, backlog by product, variable-rate debt share) are absent, never estimated"
+ ],
+ "companies": 500,
+ "failed": []
+}

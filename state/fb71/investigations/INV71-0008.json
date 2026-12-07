@@ -1,0 +1,185 @@
+{
+ "id": "INV71-0008",
+ "kind": "earnings_quality",
+ "agenda_id": "Q71-0008",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:23+00:00",
+ "ended": "2026-12-07T18:20:23+00:00",
+ "question": "COHR's net income rose while operating cash flow fell sharply in the year ended 2026-06-30: temporary working capital, one-off gains, or weaker earnings quality?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "COHR's net income rose while operating cash flow fell sharply in the year ended 2026-06-30: temporary working capital, one-off gains, or weaker earnings quality?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 20: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 2, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Free cash flow can fall while revenue rises', 'PROCTER & GAMBLE Co (PG)', 'Flowserve Corp (FLS)', 'NUSCALE POWER Corp (SMR)', 'Enovix Corp (ENVX)']; memory: 0 prior hypotheses, 0 prior investigations, 1 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "the income-statement detail of other income and gains (partly in XBRL, not in the panel)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "working capital build (receivables or inventory growing faster than revenue) | a non-cash or one-off gain in net income | timing of tax or other payments"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "revenue +23% | working capital: receivables: +39%, inventory: +80%, payables: +125%"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0008.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "COHR net_income for the year ended 2025-06-30",
+   "value": 49364000,
+   "unit": "USD",
+   "cik": 820318,
+   "ticker": "COHR",
+   "concept": "NetIncomeLoss",
+   "period_end": "2025-06-30",
+   "accession": "0000820318-25-000014",
+   "filed": "2025-08-15",
+   "source": "SEC 10-K as first filed (0000820318-25-000014), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "COHR net_income for the year ended 2026-06-30",
+   "value": 804998000,
+   "unit": "USD",
+   "cik": 820318,
+   "ticker": "COHR",
+   "concept": "NetIncomeLoss",
+   "period_end": "2026-06-30",
+   "accession": "0000820318-26-000020",
+   "filed": "2026-08-14",
+   "source": "SEC 10-K as first filed (0000820318-26-000020), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "COHR ocf for the year ended 2025-06-30",
+   "value": 633600000,
+   "unit": "USD",
+   "cik": 820318,
+   "ticker": "COHR",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-06-30",
+   "accession": "0000820318-25-000014",
+   "filed": "2025-08-15",
+   "source": "SEC 10-K as first filed (0000820318-25-000014), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "COHR ocf for the year ended 2026-06-30",
+   "value": 79514000,
+   "unit": "USD",
+   "cik": 820318,
+   "ticker": "COHR",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2026-06-30",
+   "accession": "0000820318-26-000020",
+   "filed": "2026-08-14",
+   "source": "SEC 10-K as first filed (0000820318-26-000020), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "COHR revenue for the year ended 2025-06-30",
+   "value": 5810115000,
+   "unit": "USD",
+   "cik": 820318,
+   "ticker": "COHR",
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2025-06-30",
+   "accession": "0000820318-25-000014",
+   "filed": "2025-08-15",
+   "source": "SEC 10-K as first filed (0000820318-25-000014), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "COHR revenue for the year ended 2026-06-30",
+   "value": 7118181000,
+   "unit": "USD",
+   "cik": 820318,
+   "ticker": "COHR",
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2026-06-30",
+   "accession": "0000820318-26-000020",
+   "filed": "2026-08-14",
+   "source": "SEC 10-K as first filed (0000820318-26-000020), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "the income-statement detail of other income and gains (partly in XBRL, not in the panel)"
+ ],
+ "counterarguments": [],
+ "conclusion": "working capital grew faster than revenue: cash is lagging profit; this is the pattern registered test T3 links to weaker next-year earnings",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Free cash flow can fall while revenue rises",
+  "PROCTER & GAMBLE Co (PG)",
+  "Flowserve Corp (FLS)",
+  "NUSCALE POWER Corp (SMR)",
+  "Enovix Corp (ENVX)"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [
+   {
+    "title": "A revenue concept the shared map does not know makes the latest year look years old",
+    "path": "Wiki/A revenue concept the shared map does not know makes the latest year look years old.md",
+    "similarity": 0.04
+   }
+  ],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

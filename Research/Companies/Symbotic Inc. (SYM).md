@@ -25,6 +25,7 @@ sources:
 
 - SEC name: Symbotic Inc.; CIK 1837240; SIC 3569
 - ticker used here: SYM
+- former SPAC or shell (combined): closing 2022-06-07, public 2022-06-11 (BOT 1 contract FD-691, `state/fb691/registry.json`). 9 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **INDUSTRIAL** (SIC 3569 -> INDUSTRIAL)
 - methods: [[Order backlog and working capital show an industrial cycle before revenue does]]
 
@@ -63,13 +64,13 @@ Not reported as a number, with the reason:
 
 ## Five fiscal years
 
-| Item | 2020-09-26 | 2021-09-25 | 2021 | 2022-09-24 | 2023-09-30 |
-|---|---|---|---|---|---|
-| Revenue | $92.1m | $251.9m | n/a | $593.3m | $1.18bn |
-| Net income | -$109.5m | -$122.3m | -$6.5m | -$6.9m | -$23.9m |
-| Operating cash flow | -$124.3m | $109.6m | -$3.4m | -$148.2m | $230.8m |
-| Capex | $5.1m | $12.2m | n/a | $17.9m | $15.7m |
-| Long-term debt | n/a | n/a | n/a | n/a | n/a |
+| Item | 2020-09-26 | 2021-09-25 | 2022-09-24 | 2023-09-30 |
+|---|---|---|---|---|
+| Revenue | $92.1m | $251.9m | $593.3m | $1.18bn |
+| Net income | -$109.5m | -$122.3m | -$6.9m | -$23.9m |
+| Operating cash flow | -$124.3m | $109.6m | -$148.2m | $230.8m |
+| Capex | $5.1m | $12.2m | $17.9m | $15.7m |
+| Long-term debt | n/a | n/a | n/a | n/a |
 
 ## What the numbers show
 

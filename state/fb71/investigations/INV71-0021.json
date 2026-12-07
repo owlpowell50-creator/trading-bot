@@ -1,0 +1,117 @@
+{
+ "id": "INV71-0021",
+ "kind": "bot1_package",
+ "agenda_id": "Q71-0026",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:22:47+00:00",
+ "ended": "2026-12-07T18:22:48+00:00",
+ "question": "BOT 1's consensus interface (built 2026-12-06T13:01:23Z): does it pass intake, and does it change the expectations hypothesis?",
+ "original_hypothesis": [
+  "H71-0007"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "BOT 1's consensus interface (built 2026-12-06T13:01:23Z): does it pass intake, and does it change the expectations hypothesis?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 22: {\"analytical_value\": 3, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['00 - Financial Brain Validation Command Center', '00 - PROJECT REALITY Command Center', '00 - Financial Brain 69.1 Data Integrity Repair', '00 - Financial Brain 64.0 100-Decision Challenge', '00 - Financial Brain Investment Control Center']; memory: 0 prior hypotheses, 1 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "point-in-time consensus for more than one release; coverage beyond NVDA, COST and V"
+  },
+  {
+   "step": "generate explanations",
+   "note": "the expectations gap: beats that were smaller than the whisper or the guidance investors held | guidance, not the quarter, moves the price | noise: five releases cannot separate any explanation"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "BOT 1's FB57 consensus interface: 24 releases (COST, NVDA, V); 5 carry an estimate that passed BOT 1's cross-checks, 1 of them published before the release | 3 of 5 beats were followed by a loss against SPY | COST 2026-05-28: revenue beat +1.0%, return vs SPY -4.2% (surprise measurement only (estimate seen after the release)) | NVDA 2026-05-20: revenue beat +3.0%, return vs SPY -2.0% (decision-time expectations)"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "19 releases rejected as unsupported or stale; with one point-in-time estimate there is no sample"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0007"
+  },
+  {
+   "step": "next research task",
+   "note": "Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates)"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0021.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/reality/consensus_*.json"
+ ],
+ "verified_facts": [],
+ "assumptions": [
+  "point-in-time consensus for more than one release; coverage beyond NVDA, COST and V"
+ ],
+ "counterarguments": [
+  "19 releases rejected as unsupported or stale; with one point-in-time estimate there is no sample"
+ ],
+ "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
+ "test_outcomes": null,
+ "mistakes": [
+  "FB71's starting audit and its T6 investigation said no allowed source holds expectations; BOT 1's FB57 consensus interface does, for three companies"
+ ],
+ "lessons": [
+  "before declaring data unavailable, check the other bots' published state files and contracts"
+ ],
+ "future_questions": [
+  "Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates)"
+ ],
+ "retrieved_notes": [
+  "00 - Financial Brain Validation Command Center",
+  "00 - PROJECT REALITY Command Center",
+  "00 - Financial Brain 69.1 Data Integrity Repair",
+  "00 - Financial Brain 64.0 100-Decision Challenge",
+  "00 - Financial Brain Investment Control Center"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0020",
+    "question": "BOT 1 package FD-691 (built 2026-12-06T21:42:17+00:00): does it pass intake, and what does it change?",
+    "conclusion": "accepted and applied: shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports",
+    "similarity": 0.36
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

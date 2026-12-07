@@ -5,21 +5,21 @@ tags:
   - type/dashboard
   - domain/methods
 generated: tools/fb68/dashboard.py (fb68-dashboard-1)
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Financial Brain 68.0 — Vault Intelligence Command Center
 
 Every number below is read from a file an FB68 step wrote, or measured when this note was generated (repository
-main at `9a913c2506e9`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
+claude-2/fb71 at `21332c6155b3`). Regenerate with `python -m tools.fb68 dashboard`. FB68 improves research; it changes no
 trading rule, strategy, decision or order, and it claims nothing about returns.
 
 ## Financial knowledge
 
 | Measure | Before FB68 | Now |
 |---|---|---|
-| Notes in the repository | 630 | 837 (207 added, 5 existing notes changed since `e6926ffc`) |
-| Substantive notes (150+ words with numbers or sources) | 367 | 573 |
+| Notes in the repository | 630 | 876 (246 added, 17 existing notes changed since `e6926ffc`) |
+| Substantive notes (150+ words with numbers or sources) | 367 | 598 |
 | Research notes (new folder `Research/`) | 0 | 203 (Companies 141, Demonstrations 10, Investigations 6, Lessons 12, Methods 23, Sectors 11) |
 | Notes tagged with a financial domain | 0 | 43 |
 | Financial domains with at least one note | 0 of 20 | 20 of 20 |
@@ -94,7 +94,7 @@ Thinnest domains now: fixed-income (1), derivatives (1), quantitative (1), portf
 | FB68 tables vs BOT 3's tables | — | 108 agree, 2 differ with the reason found, 0 unexplained, of 111 |
 | Research demonstrations passing their independent checks | — | 10/10 |
 | Contradictions found / resolved by evidence / open with an owner | — | 24 / 10 / 14 (LOW 7, HIGH 3, MEDIUM 14) |
-| Wikilinks inside `Research/` resolving to a note | — | 1628 of 1628 (230 distinct targets) |
+| Wikilinks inside `Research/` resolving to a note | — | 1637 of 1637 (233 distinct targets) |
 
 Supported analytical methods: the router's 17 profiles (bank, insurer, REIT, utility, midstream, pre-revenue
 biotech, biopharma, health care, semiconductor, software and internet, energy producer, industrial, materials, consumer
@@ -154,7 +154,7 @@ See [[Why FB64 approved no investments]] and [[Research verdicts for the FB64 de
 | Vault (Mac), measured: FB68 on main and mirrored (Research/ not yet mirrored) (2026-12-06T15:33Z) | 627 | 3254 | 29 | 196 | 136 (sha 22d98d179f40) | 13 groups, 288 notes |
 | Vault (Mac), simulated: Research/ mirrored too (needs BOT 3, M-0086) (2026-12-06T15:33Z) | 830 | 4882 | 29 | 171 | 136 (sha 22d98d179f40) | 43 groups, 491 notes |
 | Repository, before FB68 | 630 | 3231 | 40 | 197 | — | — |
-| Repository, now (main 9a913c25) | 837 | 4893 | 40 | 198 | — | — |
+| Repository, now (claude-2/fb71 21332c61) | 876 | 5140 | 40 | 219 | — | — |
 
 The vault already mirrors FB68's Command Center and Wiki notes (vault-galaxy synced main at 15:32 UTC); their 26 links to Research/ notes stay unresolved until BOT 3 adds Research/ to MIRROR_RX (M-0086, M-0087). With Research/ mirrored the vault has 171 broken links, none in an FB68 note (170 before FB68; the extra one is outside FB68), and the same 29 orphans, none of them an FB68 note.
 

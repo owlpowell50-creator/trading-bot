@@ -1,0 +1,61 @@
+{
+ "built": "2026-12-07T18:48:42+00:00",
+ "requests": [
+  {
+   "id": "Q71-0017",
+   "to": "BOT 1",
+   "request": "Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented",
+   "raised_by": "proposed by INV71-0001",
+   "why": "loop",
+   "status": "SENT (M-0097)"
+  },
+  {
+   "id": "Q71-0018",
+   "to": "BOT 3",
+   "request": "Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data",
+   "raised_by": "proposed by INV71-0003",
+   "why": "loop",
+   "status": "SENT (M-0098)"
+  },
+  {
+   "id": "Q71-0020",
+   "to": "BOT 1",
+   "request": "Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes)",
+   "raised_by": "proposed by INV71-0013",
+   "why": "missing evidence",
+   "status": "SENT (M-0097)"
+  },
+  {
+   "id": "Q71-0022",
+   "to": "BOT 1",
+   "request": "Data request (BOT 1 or the owner): dated capex guidance (8-K exhibits; not in an allowed structured source)",
+   "raised_by": "proposed by INV71-0014",
+   "why": "missing evidence",
+   "status": "SENT (M-0097)"
+  },
+  {
+   "id": "Q71-0027",
+   "to": "BOT 1",
+   "request": "Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates)",
+   "raised_by": "proposed by INV71-0021",
+   "why": "BOT 1 package intake",
+   "status": "SENT (M-0097)"
+  },
+  {
+   "id": "Q71-0030",
+   "to": "BOT 1",
+   "request": "Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records)",
+   "raised_by": "proposed by INV71-0023",
+   "why": "identity gap",
+   "status": "SENT (M-0099)"
+  },
+  {
+   "id": "Q71-0041",
+   "to": "BOT 1",
+   "request": "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)",
+   "raised_by": "proposed by INV71-0025",
+   "why": "FD-70 review",
+   "status": "SENT (M-0100)"
+  }
+ ]
+}

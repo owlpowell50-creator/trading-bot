@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** INDUSTRIAL
 
-**Notes the retriever returned:** [[Cummins Inc (CMI)]] · [[Industrials sector research]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Demonstrations]] · [[Lesson - information leakage - every source must be dated before the decision, to the minute]]
+**Notes the retriever returned:** [[Cummins Inc (CMI)]] · [[Industrials sector research]] · [[A zero in a revenue tag can hide the real revenue under another concept]] · [[Lesson - information leakage - every source must be dated before the decision, to the minute]] · [[Demonstrations]]
 
 ## Result
 

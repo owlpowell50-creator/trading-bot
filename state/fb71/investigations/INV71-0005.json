@@ -1,0 +1,116 @@
+{
+ "id": "INV71-0005",
+ "kind": "restatement",
+ "agenda_id": "Q71-0005",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:22+00:00",
+ "ended": "2026-12-07T18:20:22+00:00",
+ "question": "TKO's revenue for the year ended 2024-12-31 was later presented 74% differently from its first filing: restatement, discontinued operations or a definition change?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "TKO's revenue for the year ended 2024-12-31 was later presented 74% differently from its first filing: restatement, discontinued operations or a definition change?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 26: {\"analytical_value\": 2, \"evidence_quality\": 3, \"missing_evidence_importance\": 3, \"falsifiability\": 3, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 2, \"research_cost\": 3, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['A backtest must use the numbers as first filed', \"A REIT's earnings are measured as funds from operations, not net income\", 'Joby Aviation, Inc. (JOBY)', 'Magnolia Oil & Gas Corp (MGY)', 'Real Estate sector research']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "the 8-K (item 2.01 or 4.02) or the 10-K note that explains the change; FB71 cannot read filing text"
+  },
+  {
+   "step": "generate explanations",
+   "note": "discontinued operations after a divestiture or spin-off (prior years re-presented without the business sold) | a merger under common control or a change of reporting entity (prior years re-presented with the business acquired) | an error correction (restatement) | a change in revenue definition (gross vs net, excise taxes)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "revenue for 2024-12-31: first filed $2.80bn on 2025-02-26 (0000950170-25-027778); latest presentation $4.88bn filed 2026-02-25 (+74%)"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0005.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz"
+ ],
+ "verified_facts": [
+  {
+   "claim": "TKO revenue for the year ended 2024-12-31",
+   "value": 2804341000,
+   "unit": "USD",
+   "cik": 1973266,
+   "ticker": "TKO",
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0000950170-25-027778",
+   "filed": "2025-02-26",
+   "source": "SEC 10-K as first filed (0000950170-25-027778), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "the 8-K (item 2.01 or 4.02) or the 10-K note that explains the change; FB71 cannot read filing text"
+ ],
+ "counterarguments": [],
+ "conclusion": "a large INCREASE on re-presentation points to an entity change (common-control merger or change of reporting entity), not organic growth",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [
+  "growth rates must be computed on one presentation: first-filed for what investors saw, latest for the business as it is now"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "A backtest must use the numbers as first filed",
+  "A REIT's earnings are measured as funds from operations, not net income",
+  "Joby Aviation, Inc. (JOBY)",
+  "Magnolia Oil & Gas Corp (MGY)",
+  "Real Estate sector research"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

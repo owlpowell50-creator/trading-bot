@@ -13,7 +13,7 @@ tags:
 
 **Method chosen by the router:** SHARE_STRUCTURE
 
-**Notes the retriever returned:** [[Share classes change who controls a company but not how its earnings are divided]] · [[Per-class share counts are missing from SEC companyfacts]] · [[Lesson - share counts - per-class counts and several registrants make a cover page ambiguous]] · [[Joby Aviation, Inc. (JOBY)]] · [[Desk Note 2026-11-26]]
+**Notes the retriever returned:** [[Share classes change who controls a company but not how its earnings are divided]] · [[Per-class share counts are missing from SEC companyfacts]] · [[Lesson - share counts - per-class counts and several registrants make a cover page ambiguous]] · [[Joby Aviation, Inc. (JOBY)]] · [[A share count far below the diluted average is often one class of several]]
 
 ## Result
 

@@ -1,0 +1,242 @@
+{
+ "id": "INV71-0025",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0032",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:47:20+00:00",
+ "ended": "2026-12-07T18:47:20+00:00",
+ "question": "BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Why FB64 approved no investments', \"A strategy's own backtest is the first evidence against it\", '00 - Financial Brain 70.0 Market Discovery Command Center', '00 - PROJECT TITAN Command Center', 'PLAYBOOK']; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0001 INSM: NEEDS DATA: dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registere | D70-0002 ALNY: NEEDS DATA: dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registere | D70-0003 SEDG: REJECT: base effect: revenue growth went from -70% to +31%, a recovery from a collapse rather than an acceleration | D70-0004 UPST: NEEDS DATA: dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registere"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "margins fell: growth is not profitable | the acceleration came from an acquisition, a price increase or a one-off contract | the market already knows next year's growth will slow (guidance)"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0025.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+  "state/fb70/handoff.json"
+ ],
+ "verified_facts": [
+  {
+   "claim": "SEDG revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0003)",
+   "value": 1184444000.0,
+   "cik": 1419612,
+   "concept": "Revenues",
+   "period_end": "2025-12-31",
+   "accession": "0001178913-26-000632",
+   "filed": "2026-02-25",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "SEDG revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0003)",
+   "value": 901456000.0,
+   "cik": 1419612,
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0001178913-25-000605",
+   "filed": "2025-02-25",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "SEDG revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0003)",
+   "value": 2976528000.0,
+   "cik": 1419612,
+   "concept": "Revenues",
+   "period_end": "2023-12-31",
+   "accession": "0001178913-24-000717",
+   "filed": "2024-02-26",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EQT revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0005)",
+   "value": 8644211000.0,
+   "cik": 33213,
+   "concept": "Revenues",
+   "period_end": "2025-12-31",
+   "accession": "0000033213-26-000018",
+   "filed": "2026-02-18",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EQT revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0005)",
+   "value": 5273309000.0,
+   "cik": 33213,
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0000033213-25-000011",
+   "filed": "2025-02-19",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EQT revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0005)",
+   "value": 6908923000.0,
+   "cik": 33213,
+   "concept": "Revenues",
+   "period_end": "2023-12-31",
+   "accession": "0000033213-24-000008",
+   "filed": "2024-02-14",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EXE revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0033)",
+   "value": 12124000000.0,
+   "cik": 895126,
+   "concept": "Revenues",
+   "period_end": "2025-12-31",
+   "accession": "0000895126-26-000011",
+   "filed": "2026-02-18",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EXE revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0033)",
+   "value": 4235000000.0,
+   "cik": 895126,
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0000895126-25-000021",
+   "filed": "2025-02-26",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "EXE revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0033)",
+   "value": 8721000000.0,
+   "cik": 895126,
+   "concept": "Revenues",
+   "period_end": "2023-12-31",
+   "accession": "0000895126-24-000013",
+   "filed": "2024-02-21",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "COF revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0043)",
+   "value": 53434000000.0,
+   "cik": 927628,
+   "concept": "Revenues",
+   "period_end": "2025-12-31",
+   "accession": "0000927628-26-000024",
+   "filed": "2026-02-19",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "COF revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0043)",
+   "value": 39112000000.0,
+   "cik": 927628,
+   "concept": "Revenues",
+   "period_end": "2024-12-31",
+   "accession": "0000927628-25-000092",
+   "filed": "2025-02-20",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "COF revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0043)",
+   "value": 36787000000.0,
+   "cik": 927628,
+   "concept": "Revenues",
+   "period_end": "2023-12-31",
+   "accession": "0000927628-24-000094",
+   "filed": "2024-02-23",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments)"
+ ],
+ "counterarguments": [
+  "margins fell: growth is not profitable",
+  "the acceleration came from an acquisition, a price increase or a one-off contract",
+  "the market already knows next year's growth will slow (guidance)"
+ ],
+ "conclusion": "BOT 1 detector A01 (revenue acceleration with weak stock performance): 8 ideas: NEEDS DATA 4, REJECT 4. Independent re-check: 12 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [
+  "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)"
+ ],
+ "retrieved_notes": [
+  "Why FB64 approved no investments",
+  "A strategy's own backtest is the first evidence against it",
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "00 - PROJECT TITAN Command Center",
+  "PLAYBOOK"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null
+}

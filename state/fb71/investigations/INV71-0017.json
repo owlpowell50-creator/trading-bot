@@ -1,0 +1,145 @@
+{
+ "id": "INV71-0017",
+ "kind": "followup_test",
+ "agenda_id": "Q71-0023",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:25+00:00",
+ "ended": "2026-12-07T18:20:26+00:00",
+ "question": "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)",
+ "original_hypothesis": [
+  "H71-0005"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 26: {\"analytical_value\": 3, \"evidence_quality\": 3, \"missing_evidence_importance\": 2, \"falsifiability\": 3, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['00 - Financial Brain 69.1 Data Integrity Repair', 'Licensed market data stays inside the run and only derived figures are committed', 'Champion vs Challenger', '00 - Financial Brain 39.0 Self-Improving Trading Intelligence', 'A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately']; memory: 0 prior hypotheses, 1 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "the original effect is real beyond the simpler explanation | the simpler explanation (mean reversion) accounts for it"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "registered test T8: SUPPORTED | n: 4919 | bands_negative: 3"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0005"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0017.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "red team (simpler explanation)"
+ ],
+ "verified_facts": [],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "the effect survives the red team's simpler explanation (T8 SUPPORTED); H71-0005 is ready for a formal strategy test by BOT 3",
+ "test_outcomes": {
+  "test": "T8",
+  "name": "Follow-up to T3 (red team: mean reversion of profit levels): does the accrual effect survive inside profitability bands?",
+  "verdict": "SUPPORTED",
+  "result": {
+   "n": 4919,
+   "bands": [
+    {
+     "roa_band": "low",
+     "n": 1639,
+     "roa_range": [
+      -0.8461,
+      0.0429
+     ],
+     "top_minus_bottom_accrual_quintile": -0.05455167327482252
+    },
+    {
+     "roa_band": "middle",
+     "n": 1639,
+     "roa_range": [
+      0.0429,
+      0.0927
+     ],
+     "top_minus_bottom_accrual_quintile": -0.014254024497060732
+    },
+    {
+     "roa_band": "high",
+     "n": 1641,
+     "roa_range": [
+      0.0927,
+      0.653
+     ],
+     "top_minus_bottom_accrual_quintile": -0.03715554864845681
+    }
+   ],
+   "bands_negative": 3
+  },
+  "spec_hash": "811f5c5833ccf1ed"
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "00 - Financial Brain 69.1 Data Integrity Repair",
+  "Licensed market data stays inside the run and only derived figures are committed",
+  "Champion vs Challenger",
+  "00 - Financial Brain 39.0 Self-Improving Trading Intelligence",
+  "A stronger dollar reaches a multinational through cash, revenue and transaction gains, each reported separately"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0012",
+    "question": "Red-team follow-up: is the post-restructuring recovery more than mean reversion? (registered test T7)",
+    "conclusion": "the red team was right: Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge? -> FALSIFIED; H71-0001 is falsified and stays in memory so it is not re-proposed",
+    "similarity": 0.27
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null
+}

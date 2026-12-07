@@ -25,6 +25,7 @@ sources:
 
 - SEC name: Joby Aviation, Inc.; CIK 1819848; SIC 3721
 - ticker used here: JOBY
+- former SPAC or shell (combined): closing 2021-08-10, public 2021-08-16 (BOT 1 contract FD-691, `state/fb691/registry.json`). 4 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **INDUSTRIAL** (SIC 3721 -> INDUSTRIAL; revenue is zero or under 1% of operating expenses: routed to cash runway and burn; margins and growth replaced by runway)
 - methods: [[Order backlog and working capital show an industrial cycle before revenue does]]
 - not computed on purpose: margins (revenue is zero or negligible)
