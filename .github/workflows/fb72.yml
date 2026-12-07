@@ -81,7 +81,11 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: |
           st="${{ steps.st.outputs.stage }}"
-          if [ "$st" = "eco" ]; then python -m tools.fb72.eco run; else python -m tools.fb72.lab "$st"; fi
+          case "$st" in
+            eco) python -m tools.fb72.eco run ;;
+            eco-sens) python -m tools.fb72.eco sens ;;
+            *) python -m tools.fb72.lab "$st" ;;
+          esac
       - name: Keep the FB40 SEC extract for the next stage
         if: always() && !startsWith(steps.fsec.outputs.cache-matched-key, 'fb72-') && hashFiles('data/factor/sec.json.gz') != ''
         uses: actions/cache/save@v5

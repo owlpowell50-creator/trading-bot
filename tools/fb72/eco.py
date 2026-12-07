@@ -438,6 +438,15 @@ def params_of(aid: str, v: str) -> dict:
     return {}
 
 
+def side_cost(W, m: str, j: int, w: float) -> float:
+    """Cost per side for one trade: EXEC-2 (the preregistered model) or, in amendment 1's post-hoc sensitivity, EXEC-1
+    (cycle 1's flat 10 bp)."""
+    if getattr(W, "cost_mode", "exec2") == "flat10":
+        return EX.FLOOR
+    cc = W.cost(m, j, w)
+    return cc["base"]["per_side"] if cc else 2 * EX.FLOOR
+
+
 def picks(S: dict) -> list:
     return [j for j, _ in sorted(S.items(), key=lambda kv: (-kv[1], kv[0]))[:TOP_N]]
 
@@ -497,8 +506,7 @@ def run_agent(W: World, P_of, sid: str, p: dict, fms: list, R: dict, kind: str) 
         for j in set(w) | set(prev):
             dw = abs(w.get(j, 0.0) - prev.get(j, 0.0))
             if dw > 0:
-                cc = W.cost(m, j, max(w.get(j, 0.0), prev.get(j, 0.0)))
-                cost += dw * (cc["base"]["per_side"] if cc else 2 * EX.FLOOR)
+                cost += dw * side_cost(W, m, j, max(w.get(j, 0.0), prev.get(j, 0.0)))
             cost += max(0.0, prev.get(j, 0.0) - w.get(j, 0.0)) * LB.SEC_FEE
         bench = sum(Rm.get(j, 0.0) for j in U) / len(U) if U else 0.0
         rows.append({"form": m, "month": LB.month_after(m), "gross": gross, "cost": cost, "net": gross - cost, "bench": bench,
@@ -603,7 +611,7 @@ def summary(W: World, sid: str, kind: str, rows: list, R: dict, factors: dict | 
         for j, wj in r["w"].items():
             cc = W.cost(r["form"], j, wj)
             if cc:
-                costs.append(cc["base"]["per_side"])
+                costs.append(side_cost(W, r["form"], j, wj))
                 if cc.get("adv"):
                     liq.append(1_000_000 * wj / (0.1 * cc["adv"]))
                     parts.append(cc["base"]["participation"] or 0)
@@ -869,8 +877,7 @@ def run(W: World) -> dict:
                 for j in set(w) | set(prevw):
                     dw = abs(w.get(j, 0.0) - prevw.get(j, 0.0))
                     if dw > 0:
-                        cc = W.cost(m, j, max(w.get(j, 0.0), prevw.get(j, 0.0)))
-                        cost += dw * (cc["base"]["per_side"] if cc else 2 * EX.FLOOR)
+                        cost += dw * side_cost(W, m, j, max(w.get(j, 0.0), prevw.get(j, 0.0)))
                     cost += max(0.0, prevw.get(j, 0.0) - w.get(j, 0.0)) * LB.SEC_FEE
                 bench = sum(Rm.get(j, 0.0) for j in D.U[m]) / len(D.U[m])
                 crow.append({"form": m, "month": LB.month_after(m), "gross": gross, "cost": cost, "net": gross - cost, "bench": bench,
@@ -930,6 +937,39 @@ def run(W: World) -> dict:
     return res
 
 
+def spread_diagnostics(W: World, fms: list) -> dict:
+    """Amendment 1: is the 21-session Abdi-Ranaldo estimate a spread or noise? Median estimated half spread by
+    dollar-volume decile, and its rank correlation with volatility and with dollar volume (all universe names, the
+    survival-period formations). No quotes exist here: this is a plausibility check, not a calibration."""
+    import numpy as np
+    rows = []
+    for m in fms:
+        k = W.D.fs[m]
+        for j in W.D.U[m]:
+            jd = W.D.drow.get(j)
+            if jd is None:
+                continue
+            c = EX.name_costs(W.D.B, jd, k, 0.02)
+            if c["spread"] is None or not c["adv"] or c["vol_daily"] is None:
+                continue
+            rows.append((c["adv"], c["spread"] / 2, c["vol_daily"]))
+    if not rows:
+        return {}
+    adv = np.array([r[0] for r in rows])
+    hs = np.array([r[1] for r in rows])
+    vol = np.array([r[2] for r in rows])
+    order = np.argsort(adv)
+    dec = {}
+    for d in range(10):
+        part = order[d * len(order) // 10:(d + 1) * len(order) // 10]
+        dec[f"D{d + 1}{' (least traded)' if d == 0 else ' (most traded)' if d == 9 else ''}"] = {
+            "median_half_spread_bp": float(np.median(hs[part]) * 1e4), "median_adv_musd": float(np.median(adv[part]) / 1e6),
+            "median_daily_vol": float(np.median(vol[part]))}
+    return {"name_months": len(rows), "by_dollar_volume_decile": dec,
+            "rank_corr_with_volatility": spearman(list(hs), list(vol)), "rank_corr_with_dollar_volume": spearman(list(hs), list(adv)),
+            "label": EX.LABEL + "; plausibility only"}
+
+
 def eco_hash() -> str:
     h = hashlib.sha256()
     for f in ("eco.py", "execution2.py", "lab.py", "stats.py"):
@@ -952,10 +992,36 @@ def protocol_body() -> dict:
             "no_orders": "no agent can reach a broker: the module imports no broker client and writes only data/fb72/eco/"}
 
 
+def sensitivity() -> int:
+    """Amendment 1 (post hoc): the same pilot with cycle 1's flat 10 bp per side, plus the spread diagnostics."""
+    from . import registry as RG
+    h = eco_hash()
+    if not any(r["kind"] == "protocol" and r["body"].get("id") == PROTOCOL_ID + "-A1" and r["body"].get("eco_hash") == h for r in RG.load()):
+        raise SystemExit("refused: amendment 1 with this code hash is not frozen in the registry")
+    if (OUT / "sensitivity_flat10.json").exists():
+        raise SystemExit("refused: the sensitivity already ran")
+    t0 = time.time()
+    W = World(load())
+    W.cost_mode = "flat10"
+    res = run(W)
+    res["spread_diagnostics"] = spread_diagnostics(W, months(*SURV))
+    for b in ("agents", "random"):
+        for x in res[b].values():
+            x.pop("holdings", None)
+            x["label"] = "POST-HOC SENSITIVITY: cannot survive, be supported or advance"
+    res.update({"protocol": PROTOCOL_ID + "-A1", "eco_hash": h, "cost_model": "EXEC-1: flat 10 bp per side + SEC fee",
+                "label": "POST-HOC SENSITIVITY (amendment 1, recorded after the pilot's results)",
+                "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t0)})
+    (OUT / "sensitivity_flat10.json").write_text(json.dumps(res, indent=1, sort_keys=True, default=float))
+    return 0
+
+
 def main(argv=None) -> int:
     argv = argv if argv is not None else sys.argv[1:]
+    if argv and argv[0] == "sens":
+        return sensitivity()
     if not argv or argv[0] != "run":
-        print("usage: python -m tools.fb72.eco run")
+        print("usage: python -m tools.fb72.eco run | sens")
         return 2
     from . import registry as RG
     h = eco_hash()
