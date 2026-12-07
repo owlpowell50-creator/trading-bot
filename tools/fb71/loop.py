@@ -556,6 +556,9 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
     reg.agenda_status(item["id"], "IN PROGRESS", f"selected by the loop as {inv_id}")
     retrieved = _atlas(item["question"])
     prior = MEM.recall(item["question"], None, reg, inv_dir)
+    from . import lessons as LS
+    consulted = LS.relevant(item, reg)  # lessons from earlier failures, read before the investigation starts
+    ctx["lessons"] = consulted
     try:
         res = PROGRAMS[item["kind"]](item, reg, ctx)
         stop = "question answered within budget" if res.get("conclusion") else "no conclusion"
@@ -567,7 +570,8 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
     ev = [x for x in res.get("evidence", []) if x]
     chain = [{"step": s, "note": n} for s, n in zip(STEPS, [
         item["question"], f"tier {item['tier']} score {item['score']}: " + json.dumps(item.get("criteria", {})),
-        f"FB68 retrieval: {retrieved}; memory: {len(prior['prior_hypotheses'])} prior hypotheses, {len(prior['prior_investigations'])} prior investigations, {len(prior['recorded_failures'])} recorded failures",
+        f"FB68 retrieval: {retrieved}; memory: {len(prior['prior_hypotheses'])} prior hypotheses, {len(prior['prior_investigations'])} prior investigations, {len(prior['recorded_failures'])} recorded failures; "
+        f"lessons consulted: {', '.join(x['key'] for x in consulted) or 'none matched'}",
         "; ".join(res.get("missing", [])) or "none beyond the stated biases",
         " | ".join(res.get("explanations", [])[:4]), " | ".join(res.get("findings", [])[:4]),
         " | ".join(res.get("contradictory", [])[:3]) or "none found in the allowed sources",
@@ -581,7 +585,8 @@ def investigate(item: dict, reg: Registry, ctx: dict, inv_dir=MEM.INV) -> dict:
            "conclusion": res.get("conclusion"), "test_outcomes": res.get("test"), "mistakes": res.get("mistakes", []),
            "lessons": [res["lesson"]] if res.get("lesson") else [], "future_questions": [n["question"] for n in res.get("next", [])],
            "retrieved_notes": retrieved, "memory_recall": prior, "confidence": res.get("confidence"), "stop_reason": stop,
-           "analogy": res.get("analogy"), "debate": res.get("debate"), "redteam": res.get("redteam"), "supersedes": res.get("supersedes")}
+           "analogy": res.get("analogy"), "debate": res.get("debate"), "redteam": res.get("redteam"), "supersedes": res.get("supersedes"),
+           "lessons_consulted": consulted, "lessons_applied": res.get("lessons_applied", [])}
     MEM.save(inv_id, rec, inv_dir)
     reg.append("INVESTIGATION", inv_id, {"agenda_id": item["id"], "kind": item["kind"], "conclusion": rec["conclusion"], "confidence": rec["confidence"],
                                          "hypotheses": res.get("hypotheses", []), "stop_reason": stop})
@@ -600,6 +605,8 @@ def run(n: int = None, reg: Registry = None, inv_dir=MEM.INV) -> dict:
     budget = policy.Budget(**({"max_investigations_per_run": n} if n else {}))
     ctx = {"budget": budget}
     done = []
+    from . import lessons as LS
+    LS.harvest(reg)  # new failures since the last run become lessons before anything is investigated
     done_ids = {e["data"].get("agenda_id") for e in reg.of_type("INVESTIGATION")}
     for a in reg.agenda().values():  # an item left IN PROGRESS by an interrupted run is resumed, with the interruption on record
         if a.get("status") == "IN PROGRESS" and a["id"] not in done_ids:

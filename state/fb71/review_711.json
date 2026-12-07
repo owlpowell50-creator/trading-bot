@@ -1,0 +1,104 @@
+{
+ "reviewed": "2026-12-07T23:16:37+00:00",
+ "by": "claude-2 (BOT 2), FB71.1 start",
+ "unresolved_hypotheses": {
+  "H71-0002": {
+   "status": "EVIDENCE INCOMPLETE",
+   "confidence": "LOW",
+   "test": "T2",
+   "open_objections": [
+    "What relevant information is missing? missing: floating-rate share (NOT in XBRL; 10-K debt footnotes)",
+    "Is there a simpler explanation? simpler explanation: interest growth driven by new borrowing, not repricing",
+    "Am I confusing correlation with causation? an observational association across companies, no experiment"
+   ]
+  },
+  "H71-0003": {
+   "status": "CHALLENGED",
+   "confidence": "MODERATE",
+   "test": "T4",
+   "open_objections": [
+    "What assumption is most important? the mechanism assumes: Data-centre capex buys chips and equipment; supplier revenue follows the buyers' spending with a short delay.",
+    "What relevant information is missing? missing: dated capex guidance (8-K exhibits; not in an allowed structured source)",
+    "Is there a simpler explanation? simpler explanation: both follow the general economic cycle",
+    "Am I confusing correlation with causation? an observational association across companies, no experiment",
+    "Could this be a data artifact? sample 13; zero tags, concept switches and restatements could create the pattern"
+   ]
+  },
+  "H71-0005": {
+   "status": "READY FOR FORMAL TESTING",
+   "confidence": "MODERATE",
+   "test": "T3",
+   "open_objections": [
+    "What assumption is most important? the mechanism assumes: Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
+    "Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits",
+    "Am I confusing correlation with causation? an observational association across companies, no experiment"
+   ]
+  },
+  "H71-0006": {
+   "status": "CHALLENGED",
+   "confidence": "MODERATE",
+   "test": "T9",
+   "open_objections": [
+    "What assumption is most important? the mechanism assumes: Buyers' capex growth sets suppliers' order growth; a sharp slowdown leaves suppliers and distributors with excess inventory and capacity, so supplier revenue falls even while buyer",
+    "What relevant information is missing? missing: dated capex guidance before the year (8-K exhibits; not in an allowed structured source)",
+    "Is there a simpler explanation? simpler explanation: supplier revenue falls in many two-year windows anyway (base rate)",
+    "Am I confusing correlation with causation? an observational association across companies, no experiment",
+    "Could this be a data artifact? sample 5; zero tags, concept switches and restatements could create the pattern"
+   ]
+  },
+  "H71-0007": {
+   "status": "EVIDENCE INCOMPLETE",
+   "confidence": "LOW",
+   "test": "T6",
+   "open_objections": [
+    "What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source",
+    "Is there a simpler explanation? simpler explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations",
+    "Am I confusing correlation with causation? an observational association across companies, no experiment"
+   ]
+  }
+ },
+ "falsified": [
+  "H71-0001",
+  "H71-0004"
+ ],
+ "deferred_queue": {
+  "Q71-0017": "Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented",
+  "Q71-0018": "Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data",
+  "Q71-0020": "Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes)",
+  "Q71-0022": "Data request (BOT 1 or the owner): dated capex guidance (8-K exhibits; not in an allowed structured source)",
+  "Q71-0027": "Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates)",
+  "Q71-0030": "Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records)",
+  "Q71-0041": "Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json)",
+  "Q71-0042": "BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev|eval/decisions.json); read them once claude-3/fb72 is on GitHub and record their bearing on H71-0005"
+ },
+ "handoffs": {
+  "BOT 3": {
+   "H71-0005": "sent M-0098, no acknowledgment yet",
+   "CH-4 utility evidence": "sent M-0098"
+  },
+  "BOT 1": {
+   "data requests": "M-0097, M-0099 (no acknowledgment yet)",
+   "FD-70 verdicts": "acknowledged M-0107; PINS rebuttal accepted (INV71-0034)"
+  }
+ },
+ "bot3_fb72": "branch claude-3/fb72 is not on GitHub (checked 2026-12-07 23:1x UTC): independent review not possible yet",
+ "known_weaknesses": [
+  "the FB71 benchmark is a self-test: one author wrote items, references and system; held-out failures C3, C4, O2, F1 (post-evaluation changes listed)",
+  "confidence labels (LOW/MODERATE/HIGH) were never stated as probabilities before results, so calibration cannot be measured on FB71 v1's tests",
+  "mistakes and lessons are free text inside investigations; nothing retrieves them by kind before a similar investigation",
+  "the strongest conclusion handed to BOT 3 (H71-0005, accruals) has open objections: mean reversion of profits, and (from BOT 3's FB72) exposure to the investment (asset-growth) factor",
+  "the graph's links are mostly single-link correlations; no chain was evaluated for timing, reverse causality or confounders",
+  "the debate roles are six scripted functions with overlapping evidence; not independent and not differentiated by method",
+  "originality check misses near-duplicates (held-out O2)",
+  "data: survivorship (today's S&P 500), no expectations data beyond 1 point-in-time estimate, no positioning data, three identity gaps, partial utility capex concepts",
+  "no scheduler: the loop runs only when started"
+ ],
+ "selected_questions": [
+  "Is H71-0005's accrual effect stable over time, independent of asset growth (the investment factor) and absent in a placebo? (challenge of the only READY hypothesis)",
+  "How far can the chain rates -> financing costs -> corporate investment -> supplier revenue -> employment -> consumer spending be measured, and which links are only documented?",
+  "Does industry expansion raise profitability, or does competition take it away? (the last links of the technology chain)",
+  "How persistent are high returns on assets, and does persistence differ by sector? (competitive advantage, and the mean-reversion lesson behind H71-0001)",
+  "Is SOLV's earnings-above-cash gap (FD-70 KEEP) a divestiture gain rather than an accrual?",
+  "Are FB71's probabilities calibrated when its rules predict later years they were not fitted on?"
+ ]
+}
