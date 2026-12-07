@@ -20,7 +20,7 @@ A structured method, not a slogan: the questions below are answered from the com
 
 ## Evidence it needs
 
-pre-event consensus estimates (NOT in any allowed source), the valuation and the price reaction
+pre-event consensus estimates (BOT 1's FB57 interface: NVDA, COST and V only, one point-in-time estimate), the valuation and the price reaction
 
 ## Applied: FICO (fiscal year ended 2026-09-30)
 
@@ -36,7 +36,7 @@ Status: **INSUFFICIENT EVIDENCE**
 
 ## Missing
 
-- credible pre-event estimates (analyst consensus or company guidance in a dated, licensed source): none is allowed or available, so 'expected' cannot be measured
+- credible pre-event estimates: BOT 1's FB57 consensus interface covers only NVDA, COST and V (one point-in-time estimate); for other companies 'expected' cannot be measured
 
 ## What would change the reading
 

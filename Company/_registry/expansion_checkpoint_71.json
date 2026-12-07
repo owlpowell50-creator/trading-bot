@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T18:59:29+00:00",
- "repo_commit": "c75c48a1b994e651d98019c3b289572e8b7095c3",
+ "updated": "2026-12-07T23:34:40+00:00",
+ "repo_commit": "b0c8b9c83a99c79e28808e175e576546220b3bc9",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -140,25 +140,28 @@
   ]
  },
  "registry": {
-  "events": 343,
+  "events": 512,
   "intact": true,
   "broken_at": []
  },
  "events": {
-  "AGENDA_ADD": 43,
-  "AGENDA_STATUS": 114,
-  "INVESTIGATION": 34,
-  "TEST_REGISTER": 9,
-  "TEST_RESULT": 11,
+  "AGENDA_ADD": 52,
+  "AGENDA_STATUS": 141,
+  "INVESTIGATION": 43,
+  "TEST_REGISTER": 20,
+  "TEST_RESULT": 22,
   "HYP_CREATE": 7,
   "HYP_MOVE": 19,
-  "CONFIDENCE": 12,
+  "CONFIDENCE": 16,
   "DEBATE": 7,
   "REDTEAM": 7,
-  "RUN": 9,
+  "RUN": 13,
   "HYP_UPDATE": 4,
   "TEST_CORRECTION": 2,
-  "BOT1_VERDICT": 65
+  "BOT1_VERDICT": 80,
+  "LESSON": 72,
+  "PREDICTION": 4,
+  "LAB": 3
  },
  "hypotheses": {
   "H71-0001": {
@@ -179,7 +182,7 @@
   },
   "H71-0005": {
    "status": "READY FOR FORMAL TESTING",
-   "confidence": "MODERATE"
+   "confidence": "HIGH"
   },
   "H71-0006": {
    "status": "CHALLENGED",
@@ -191,7 +194,7 @@
   }
  },
  "agenda": {
-  "items": 43,
+  "items": 52,
   "by_kind": {
    "contradiction": 3,
    "accounting_check": 1,
@@ -205,15 +208,19 @@
    "bot1_package": 2,
    "correction": 1,
    "identity_gap": 2,
-   "bot1_ideas": 10
+   "bot1_ideas": 13,
+   "challenge": 4,
+   "causal": 2
   },
   "by_status": {
-   "DONE": 35,
+   "DONE": 44,
    "DEFERRED": 8
   }
  },
- "investigations": 34,
+ "investigations": 43,
  "tests": {
+  "C1": "C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK",
+  "C2": "C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED",
   "T1": "SUPPORTED",
   "T2": "NOT SUPPORTED",
   "T3": "SUPPORTED",
@@ -222,7 +229,16 @@
   "T6": "DESCRIPTIVE ONLY",
   "T7": "FALSIFIED",
   "T8": "SUPPORTED",
-  "T9": "SUPPORTED"
+  "T9": "SUPPORTED",
+  "X1": "SURVIVES",
+  "X2": "SURVIVES",
+  "X3": "SURVIVES",
+  "X4": "SURVIVES",
+  "X5": "SURVIVES",
+  "X6": "SURVIVES",
+  "X7": "SURVIVES",
+  "X8": "SURVIVES",
+  "X9": "SURVIVES"
  },
  "benchmark": {
   "heldout": {
@@ -285,12 +301,12 @@
   ]
  },
  "notes": {
-  "research_cognition": 95,
+  "research_cognition": 118,
   "wiki_lessons": 3
  },
  "graph": {
-  "MEASURED": 16,
-  "DOCUMENTED": 3,
+  "MEASURED": 24,
+  "DOCUMENTED": 5,
   "ANECDOTE": 3,
   "HYPOTHESISED": 1,
   "REJECTED": 2
@@ -304,8 +320,8 @@
   "coordination_message": "M-0100",
   "ideas_reviewed": 35,
   "by_verdict": {
-   "NEEDS DATA": 33,
-   "KEEP": 2
+   "NEEDS DATA": 31,
+   "REJECT": 4
   },
   "by_detector": {
    "A01": {
@@ -313,11 +329,11 @@
    },
    "A02": {
     "NEEDS DATA": 8,
-    "KEEP": 1
+    "REJECT": 1
    },
    "A03": {
     "NEEDS DATA": 2,
-    "KEEP": 1
+    "REJECT": 1
    },
    "A04": {
     "NEEDS DATA": 4
@@ -329,7 +345,8 @@
     "NEEDS DATA": 5
    },
    "A07": {
-    "NEEDS DATA": 3
+    "NEEDS DATA": 1,
+    "REJECT": 2
    },
    "A09": {
     "NEEDS DATA": 3
@@ -391,12 +408,95 @@
    "to": "claude-1",
    "at": "2026-12-07",
    "subject": "FB71 accepts your PINS rebuttal: D70-0052 REJECT -> NEEDS DATA (INV71-0034)"
+  },
+  {
+   "id": "M-0112",
+   "to": "claude-1",
+   "at": "2026-12-08",
+   "subject": "FB71.1: FD-70 KEEPs withdrawn after a one-off-items check; 4 REJECT, 31 NEEDS DATA; priorities"
+  },
+  {
+   "id": "M-0113",
+   "to": "claude-3",
+   "at": "2026-12-08",
+   "subject": "FB71.1 research proposals P71-01 (accruals, 9 challenges survived) and P71-02 (one-off items)",
+   "ack_requested": true
+  },
+  {
+   "id": "M-0114",
+   "to": "claude-3",
+   "at": "2026-12-08",
+   "subject": "Correction to M-0113: commit id (ffad2d6 -> ad1c162)"
   }
  ],
  "colour_groups": {
   "count": 136,
   "sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
   "edited": false
+ },
+ "fb71_1": {
+  "lessons": {
+   "lessons": 72,
+   "by_kind": {
+    "data artifact": 2,
+    "falsified hypothesis": 2,
+    "investigation mistake": 7,
+    "software failure": 4,
+    "reasoning failure": 4,
+    "data artifact (BOT 1)": 2,
+    "interpretation error": 1,
+    "decision process (outcome only)": 1,
+    "decision process (research)": 1,
+    "decision process (data)": 3,
+    "decision process (estimate)": 1,
+    "decision process (risk)": 2,
+    "failed strategy (owner's ledger)": 38,
+    "method lesson (FB71 Wiki)": 4
+   },
+   "by_status": {
+    "SUPPORTED": 59,
+    "PLAUSIBLE": 13
+   },
+   "enforced": 66,
+   "by_source": {
+    "registry": 4,
+    "investigation": 7,
+    "agenda": 1,
+    "tools/fb71/benchrun.py": 7,
+    "FB70": 2,
+    "BOT": 1,
+    "FB65": 8,
+    "owner's": 38,
+    "Wiki/A": 3,
+    "Wiki/Measure": 1
+   }
+  },
+  "calibration": {
+   "n": 16,
+   "brier": 0.157,
+   "mean_p": 0.632,
+   "hit_rate": 0.812
+  },
+  "challenges": {
+   "X8": "SURVIVES",
+   "X6": "SURVIVES",
+   "X7": "SURVIVES",
+   "X1": "SURVIVES",
+   "X2": "SURVIVES",
+   "X3": "SURVIVES",
+   "X4": "SURVIVES",
+   "X5": "SURVIVES",
+   "X9": "SURVIVES"
+  },
+  "causal": {
+   "C1": "C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK",
+   "C2": "C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED"
+  },
+  "proposals": [
+   "P71-01",
+   "P71-02"
+  ],
+  "independent_assessment": "protocol ready; no reviewer, no freeze, no run"
  },
  "remaining_blockers": [
   "Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX",

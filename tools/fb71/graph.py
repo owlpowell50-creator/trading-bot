@@ -36,6 +36,10 @@ NODES = {
     "return on assets": "business economics", "short-term debt share": "credit", "interest expense growth": "credit",
     "reported beat": "behavioural finance", "price reaction": "market psychology", "strong reported growth": "expectations", "multiple compression": "valuation",
     "oil price falls": "economic history", "energy capex": "capital allocation", "funding stress": "crises", "ticker and CIK identity": "data",
+    "financing costs": "credit", "corporate investment": "capital allocation", "supplier revenue": "supply chains", "employment": "macro",
+    "consumer spending": "macro", "technological innovation": "industry structure", "lower production costs": "industry structure",
+    "wider access and demand": "business economics", "industry expansion": "industry structure", "profitability (same period)": "business economics",
+    "profitability (the next period)": "business economics", "one-off items": "accounting",
 }
 
 
@@ -152,6 +156,28 @@ def build() -> dict:
     ed.append(_edge("ticker and CIK identity", "return on assets", "a member with no filings under its CIK is silently missing from every test", "MEASURED",
                     idn["reasoning_chain"][5]["note"].split(" | "), ["INV71-0024", "[[A ticker is an identity only on a date]]"], None,
                     "a data link, not an economic one: it decides what every other edge can see"))
+    # --- FB71.1: the registered causal chains, link by link, with their own evidence levels
+    LV = {"SUPPORTED": "MEASURED", "WEAK": "MEASURED", "CONTRADICTED": "REJECTED", "NOT MEASURABLE": "DOCUMENTED"}
+    from . import causal as CA
+    for cid, ch in CA.CHAINS.items():
+        r = _res(reg, cid)
+        if not r:
+            continue
+        for L in ch["links"]:
+            x = r["result"].get(L["id"], {})
+            v = x.get("verdict", "NOT RUN")
+            nums = "; ".join(f"{k} {x[k]}" for k in ("same_year_corr", "corr", "corr_without_2020", "spearman", "partial_given_revenue_growth", "partial_given_other_revenue_growth",
+                                                    "change_2021_2024_pp", "B_leads_A_corr", "reverse_causality_flag") if k in x)
+            ed.append(_edge(L["from"], L["to"], f"{L['id']}: {L['documented']}", LV.get(v, "DOCUMENTED"),
+                            [f"registered chain {cid}, link {L['id']}: {v}" + (f" ({nums})" if nums else "") + (f"; P(supported) stated beforehand {L['p_supported']}" if L["p_supported"] is not None else "")],
+                            [f"registry {cid}", "INV71-0038" if cid == "C1" else "INV71-0039"], None,
+                            ("a measured association; " if v in ("SUPPORTED", "WEAK") else "") + ("WEAK: below the registered threshold" if v == "WEAK" else "")
+                            + (" timing: the effect leads the cause (reverse causality or a common cause)" if x.get("reverse_causality_flag") else "")))
+    x9 = _res(reg, "X9")
+    if x9:
+        ed.append(_edge("one-off items", "accruals (earnings above cash)", "gains and impairments move earnings away from cash without an accrual that reverses", "MEASURED",
+                        [f"X9: {x9['result']['flagged_company_years']} of {x9['result']['n_full']} company-years carry one; the accrual effect without them {x9['result']['difference_without_one_offs']:+.4f} (with {x9['result']['full_difference']:+.4f})"],
+                        ["registry X9", "INV71-0040", "INV71-0042"], "+"))
     nodes = sorted({e["source"] for e in ed} | {e["target"] for e in ed})
     missing = [n for n in nodes if n not in NODES]
     out = {"nodes": [{"id": n, "domain": NODES.get(n, "?")} for n in nodes], "edges": ed,

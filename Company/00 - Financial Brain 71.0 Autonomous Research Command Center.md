@@ -10,7 +10,7 @@ updated: 2026-12-07
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `c75c48a1b994`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `b0c8b9c83a99`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -18,18 +18,34 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Measure | Value |
 |---|---|
-| Research-loop runs | 9 (33 investigations; each run stopped by a written rule) |
-| Questions in the agenda | 43: bot1_ideas 10, owner_question 9, mechanism 5, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
-| Agenda status | DONE 35, DEFERRED 8 |
+| Research-loop runs | 13 (42 investigations; each run stopped by a written rule) |
+| Questions in the agenda | 52: bot1_ideas 13, owner_question 9, mechanism 5, challenge 4, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, causal 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
+| Agenda status | DONE 44, DEFERRED 8 |
 | Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
-| Mechanism tests registered before running | 9 (T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED) |
-| Corrections on record | 2 test corrections, 3 investigations that supersede an earlier one |
-| Registry | 343 events, hash chain intact: True |
-| Notes in Research/Cognition | 95 ((hub) 3, Demonstrations 13, Frameworks 10, Graph 2, Hypotheses 7, Investigations 34, Knowledge 11, Mechanism tests 9, Questions 6) |
-| Reasoning graph | 34 concepts, 25 links: MEASURED 16, DOCUMENTED 3, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
+| Mechanism tests registered before running | 20 (C1 C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK, C2 C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED, T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED, X1 SURVIVES, X2 SURVIVES, X3 SURVIVES, X4 SURVIVES, X5 SURVIVES, X6 SURVIVES, X7 SURVIVES, X8 SURVIVES, X9 SURVIVES) |
+| Corrections on record | 2 test corrections, 6 investigations that supersede an earlier one |
+| Registry | 512 events, hash chain intact: True |
+| Notes in Research/Cognition | 118 ((hub) 3, Assessment 1, Calibration 1, Causal 2, Challenges 1, Demonstrations 13, Frameworks 11, Graph 2, Hypotheses 7, Investigations 43, Knowledge 14, Lab 3, Lessons 1, Mechanism tests 9, Proposals 1, Questions 6) |
+| Reasoning graph | 46 concepts, 35 links: MEASURED 24, DOCUMENTED 5, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
 | Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
 | BOT 3 handoffs | 1 |
 | BOT 1 packages accepted | FD-691: ACCEPTED; FB57 consensus: ACCEPTED; FD-70 ideas: ACCEPTED (35 reviewed) |
+
+## FB71.1 — autonomous financial intelligence (8 Dec 2026)
+
+| Part | Measured result |
+|---|---|
+| Failure learning | 72 lessons in the registry (data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 4, reasoning failure 4, data artifact (BOT 1) 2 ...); retrieved before every investigation and recorded in it |
+| Challenge cycle | 9 of 9 registered challenges survived; H71-0005's fundamental evidence support raised to HIGH ([[Challenge cycle - FB71's strongest conclusions under attack]]) |
+| Causal chains | C1: C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK; C2: C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED ([[Causal chain C1 - from interest rates to consumer spending]], [[Causal chain C2 - from technology to profitability]]) |
+| Calibration | 16 probabilities stated before results: Brier 0.157 vs 0.25 for a constant 0.5, mean stated 0.632 vs hit rate 0.812 (under-confident, small set); out of time, accruals -> next-year earnings fall: skill +3.6% over the base rate; out of time, return on assets -> next-year return on assets lower: skill +7.2% over the base rate; 4 forward predictions pending |
+| Intuition | 16 frameworks (6 new), each SIGNAL translated into competing hypotheses, a prediction and an invalidation condition ([[Intuition framework - sixteen ways investors read a company]]) |
+| Research lab | ten perspectives with different methods, run on 3 companies; disagreements kept; labelled: not independent validation |
+| BOT 1 (FD-70) | 35 current ideas: NEEDS DATA 31, REJECT 4; both earlier KEEPs withdrawn after a one-off-items check (FB71's own mistake, recorded); priorities by novelty, plausibility, evidence quality, testability |
+| BOT 3 | proposals P71-01 (accruals, with costs and risks) and P71-02 (one-off items) sent (M-0113); FB72 review not possible: its branch is not on GitHub |
+| Independent assessment | protocol and harness ready ([[Independent assessment protocol - questions FB71 never sees]]); no reviewer chosen yet, so no freeze and no run |
+
+> [!warning] FB71.1's improvements are measured on FB71's own tests and data. The independent assessment has not run: until it does, no claim of general improvement is made.
 
 ## Hypotheses
 
@@ -39,7 +55,7 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 | [[H71-0002 Short-term and maturing debt decides who pays for a rate rise first]] | EVIDENCE INCOMPLETE | LOW | DISCOVERED → RESEARCHING → EVIDENCE INCOMPLETE | T2 NOT SUPPORTED |
 | [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]] | CHALLENGED | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED | T4 SUPPORTED |
 | [[H71-0004 Companies that spend most of their cash flow on acquisitions earn lower returns afterwards]] | FALSIFIED | LOW | DISCOVERED → RESEARCHING → FALSIFIED | T5 FALSIFIED |
-| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED → PLAUSIBLE BUT UNTESTED → READY FOR FORMAL TESTING | T3 SUPPORTED |
+| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | HIGH | DISCOVERED → RESEARCHING → CHALLENGED → PLAUSIBLE BUT UNTESTED → READY FOR FORMAL TESTING | T3 SUPPORTED |
 | [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]] | CHALLENGED | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED | T9 SUPPORTED |
 | [[H71-0007 Strong results can still disappoint when expectations were higher]] | EVIDENCE INCOMPLETE | LOW | DISCOVERED → RESEARCHING → EVIDENCE INCOMPLETE → RESEARCHING → EVIDENCE INCOMPLETE | T6 DESCRIPTIVE ONLY |
 
@@ -83,9 +99,20 @@ Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H7
 | [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]] | bot1_ideas | BOT 1 detector A09 (divergence between a company and its industry): 3 ideas: NEEDS DATA 3. Independent re-check: 4 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
 | [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]] | bot1_ideas | BOT 1 detector A18 (business model transition): 3 ideas: NEEDS DATA 3. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. |
 | [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]] | bot1_ideas | BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after BOT 1's rebuttal  |
+| [[INV71-0035 Challenge cycle does 'restructuring recoveries are no larger than]] | challenge | The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {"treated": 81, "pairs": 38, "median_difference": -0.013 |
+| [[INV71-0036 Challenge cycle does 'the cloud spenders' capex growth moves with]] | challenge | H71-0003's fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVE |
+| [[INV71-0037 Challenge cycle does 'high accruals precede weaker next-year earnings]] | challenge | H71-0005's fundamental premise survived 5 of 5 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X1 Time stability: does the accrual spread hold in both halves of the |
+| [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]] | causal | Interest rates -> financing costs -> corporate investment -> supplier revenue -> employment -> consumer spending: measured links supported C1-L1, C1-L3, C1-L4; weakest link C1-L2. A chain is no stronger than its weakest link: the measured l |
+| [[INV71-0039 Causal chain C2 Technology - lower production costs - wider access -]] | causal | Technology -> lower production costs -> wider access -> more demand -> industry expansion -> profitability: measured links supported C2-L4; weakest link C2-L1. A chain is no stronger than its weakest link: the measured links are association |
+| [[INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings]] | challenge | H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive without company-yea |
+| [[INV71-0041 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]] | bot1_ideas | BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, REJECT 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic |
+| [[INV71-0042 Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality)]] | bot1_ideas | BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, REJECT 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic check of its K |
+| [[INV71-0043 Re-review BOT 1's FD-70 detector A07 (unexpected change in margins)]] | bot1_ideas | BOT 1 detector A07 (unexpected change in margins): 3 ideas: REJECT 2, NEEDS DATA 1. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's one-off check extended to |
 
 ## Evidence gaps
 
+- C2-L1: NOT MEASURABLE with the allowed sources (unit costs are not in 10-K XBRL)
+- C2-L2: NOT MEASURABLE with the allowed sources (prices and volumes are not in 10-K XBRL)
 - a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10)
 - capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism
 - capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism
@@ -98,8 +125,6 @@ Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H7
 - point-in-time GICS history (licensed, not in an allowed source)
 - point-in-time consensus for more than one release; coverage beyond NVDA, COST and V
 - pre-event consensus estimates: NOT available in any allowed source
-- segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?)
-- segment revenue and margins (mostly NOT IN XBRL companyfacts)
 
 ## Debates and red teams
 
@@ -143,7 +168,7 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 | FB57 consensus (bot/reality/consensus.py) | ACCEPTED (built ?) | expectations: {"releases": 24, "accepted": 5, "point_in_time": 1, "beats": 5, "beats_followed_by_loss_vs_spy": 3, "symbols": ["COST", "NVDA", "V"]} |
 | FD-70 | ACCEPTED (built 2026-12-07T18:56:05Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
 
-FD-70 review: 35 ideas, NEEDS DATA 33, KEEP 2; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
+FD-70 review: 35 ideas, NEEDS DATA 31, REJECT 4; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
 
 ## Relationships
 

@@ -5,7 +5,7 @@ type: hypothesis
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
 id: "H71-0005"
 status: "READY FOR FORMAL TESTING"
-confidence: "MODERATE"
+confidence: "HIGH"
 tags:
   - type/strategy
   - domain/methods
@@ -13,7 +13,7 @@ tags:
 
 # H71-0005 Earnings far above operating cash flow tend to fade the next year
 
-> [!info] Status **READY FOR FORMAL TESTING**, evidence support **MODERATE**. A research hypothesis, not a strategy: FB71 never calls an idea profitable or approved; only BOT 3's formal test can validate it, and only the owner adopts anything.
+> [!info] Status **READY FOR FORMAL TESTING**, evidence support **HIGH**. A research hypothesis, not a strategy: FB71 never calls an idea profitable or approved; only BOT 3's formal test can validate it, and only the owner adopts anything.
 
 ## The thirteen fields
 
@@ -49,6 +49,8 @@ Signal: accruals = (net income - operating cash flow) / total assets in the late
 |---|---|---|---|---|
 | 2026-12-07T18:20:25+00:00 | None | MODERATE | new evidence | registered test T3: SUPPORTED |
 | 2026-12-07T18:20:26+00:00 | MODERATE | MODERATE | new evidence | follow-up T8 SUPPORTED |
+| 2026-12-07T23:20:31+00:00 | MODERATE | HIGH | new evidence | survived 5 of 5 registered challenges |
+| 2026-12-07T23:25:32+00:00 | HIGH | HIGH | new evidence | survived 1 of 1 registered challenges |
 
 > [!note] new case from BOT 1 (lineage) (2026-12-07T18:47:21+00:00): FD-70 D70-0025 (Edwards Lifesciences Corp (EW, CIK 1099800)): free cash flow rose by +7.6% of assets against net income's -22.6%: an instance of this mechanism; no new hypothesis created
 
@@ -95,6 +97,8 @@ Director's decision: supported on fundamentals, but high-severity objections rem
 - [[INV71-0026 BOT 1 sent 10 FD-70 ideas from detector A02 (free cash flow improving]]: BOT 1 detector A02 (free cash flow improving faster than earnings): 10 ideas: NEEDS DATA 7, REJECT 2, KEEP 1. Independent re-check: 37 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
 - [[INV71-0027 BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings]]: BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.
 - [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]: BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review aft
+- [[INV71-0037 Challenge cycle does 'high accruals precede weaker next-year earnings]]: H71-0005's fundamental premise survived 5 of 5 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X1 Time stability: does the accrual spread hold i
+- [[INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings]]: H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive
 
 ## Handoff to BOT 3
 

@@ -66,6 +66,32 @@ def measure() -> dict:
     }
 
 
+def fb711_section(m, names) -> list:
+    """FB71.1 (8 Dec 2026): what changed, with its measurements."""
+    from . import lessons as LS
+    reg = m["reg"]
+    cal = _j("calibration.json")
+    st = cal.get("stated_beforehand", {})
+    ch = [(e["key"], e["data"]) for e in reg.of_type("TEST_RESULT") if e["data"].get("kind") == "challenge"]
+    cs = [(e["key"], e["data"]) for e in reg.of_type("TEST_RESULT") if e["data"].get("kind") == "causal chain"]
+    ls = LS.summary(reg)
+    oot = cal.get("out_of_time", {})
+    L = ["## FB71.1 — autonomous financial intelligence (8 Dec 2026)", "",
+         "| Part | Measured result |", "|---|---|",
+         f"| Failure learning | {ls['lessons']} lessons in the registry ({', '.join(f'{k} {v}' for k, v in list(ls['by_kind'].items())[:6])} ...); retrieved before every investigation and recorded in it |",
+         f"| Challenge cycle | {sum(1 for _, d in ch if d['verdict'] == 'SURVIVES')} of {len(ch)} registered challenges survived; H71-0005's fundamental evidence support raised to HIGH ([[Challenge cycle - FB71's strongest conclusions under attack]]) |",
+         "| Causal chains | " + "; ".join(f"{k}: " + d["verdict"] for k, d in cs) + " ([[Causal chain C1 - from interest rates to consumer spending]], [[Causal chain C2 - from technology to profitability]]) |",
+         f"| Calibration | {st.get('n')} probabilities stated before results: Brier {st.get('brier')} vs 0.25 for a constant 0.5, mean stated {st.get('mean_p')} vs hit rate {st.get('hit_rate')} (under-confident, small set); "
+         + "; ".join(f"out of time, {k}: skill {v['skill_vs_base_rate']:+.1%} over the base rate" for k, v in oot.items()) + f"; {sum(1 for p in cal.get('forward_journal', []) if p['status'] == 'PENDING')} forward predictions pending |",
+         "| Intuition | 16 frameworks (6 new), each SIGNAL translated into competing hypotheses, a prediction and an invalidation condition ([[Intuition framework - sixteen ways investors read a company]]) |",
+         f"| Research lab | ten perspectives with different methods, run on {len(list((ST / 'lab').glob('*.json')))} companies; disagreements kept; labelled: not independent validation |",
+         f"| BOT 1 (FD-70) | 35 current ideas: " + ", ".join(f"{k} {v}" for k, v in (_j('fd70_review.json').get('by_verdict') or {}).items()) + "; both earlier KEEPs withdrawn after a one-off-items check (FB71's own mistake, recorded); priorities by novelty, plausibility, evidence quality, testability |",
+         f"| BOT 3 | proposals P71-01 (accruals, with costs and risks) and P71-02 (one-off items) sent (M-0113); FB72 review not possible: its branch is not on GitHub |",
+         "| Independent assessment | protocol and harness ready ([[Independent assessment protocol - questions FB71 never sees]]); no reviewer chosen yet, so no freeze and no run |",
+         "", "> [!warning] FB71.1's improvements are measured on FB71's own tests and data. The independent assessment has not run: until it does, no claim of general improvement is made.", ""]
+    return L
+
+
 def write() -> dict:
     m = measure()
     hs, ag, invs, held = m["hs"], m["ag"], m["invs"], m["held"]
@@ -90,7 +116,7 @@ def write() -> dict:
          "> [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, "
          "so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).", "",
          "## At a glance", "", "| Measure | Value |", "|---|---|",
-         f"| Research-loop runs | {len(runs_)} ({sum(len(r['data']['investigations']) for r in runs_)} investigations; each run stopped by a written rule) |",
+         f"| Research-loop runs | {len(runs_)} completed runs; {len(invs)} investigations recorded (one run was interrupted and resumed); each run stops by a written rule |",
          f"| Questions in the agenda | {len(ag)}: " + ", ".join(f"{k} {v}" for k, v in kinds.most_common()) + " |",
          f"| Agenda status | " + ", ".join(f"{k} {v}" for k, v in agst.most_common()) + " |",
          f"| Hypotheses | {len(hs)}: " + ", ".join(f"{k} {v}" for k, v in st.most_common()) + " |",
@@ -101,7 +127,7 @@ def write() -> dict:
          f"| Reasoning graph | {len(m['graph'].get('nodes', []))} concepts, {len(m['graph'].get('edges', []))} links: " + ", ".join(f"{k} {v}" for k, v in m['graph'].get('levels', {}).items()) + " |",
          f"| Held-out benchmark (run once) | FB71 {f71.get('mean_score')} vs FB68 {f68.get('mean_score')} ({f71.get('items_fully_passed')} vs {f68.get('items_fully_passed')} of {f71.get('items')} items fully passed) |",
          f"| BOT 3 handoffs | {len(list((ST / 'handoffs').glob('*.json')))} |", f"| BOT 1 packages accepted | FD-691: {m['intake'].get('fd691', {}).get('status')}; FB57 consensus: {m['intake'].get('consensus', {}).get('status')}; FD-70 ideas: {m['intake'].get('fd70', {}).get('status')} ({(_j('fd70_review.json') or {}).get('ideas_reviewed', 0)} reviewed) |",
-         "", "## Hypotheses", "", "| Hypothesis | Status | Support | Path | Fundamental test |", "|---|---|---|---|---|"]
+         ""] + fb711_section(m, names) + ["## Hypotheses", "", "| Hypothesis | Status | Support | Path | Fundamental test |", "|---|---|---|---|---|"]
     for h in hs.values():
         L.append(f"| [[{names[h['id']]}]] | {h['status']} | {h.get('confidence')} | {' → '.join(x['to'] for x in h['history'])} | {h['fundamental_test']['id']} {h['fundamental_test']['verdict']} |")
     L += ["", "Active: " + (", ".join(h["id"] for h in hs.values() if h["status"] in ("READY FOR FORMAL TESTING", "CHALLENGED", "EVIDENCE INCOMPLETE", "PLAUSIBLE BUT UNTESTED", "RESEARCHING")) or "none")
@@ -178,6 +204,10 @@ def write() -> dict:
           "fd70_review": {k: v for k, v in (_j("fd70_review.json") or {}).items() if k in ("ideas_reviewed", "by_verdict", "by_detector", "coordination_message")},
           "anomaly_packages_received": m["intake"].get("anomalies", {}).get("received"), "bot3_handoffs": [p.stem for p in sorted((ST / "handoffs").glob("*.json"))],
           "coordination": m["coord"].get("messages", []), "colour_groups": {"count": 136, "sha256": COLOUR_SHA, "edited": False},
+          "fb71_1": {"lessons": __import__("tools.fb71.lessons", fromlist=["x"]).summary(reg), "calibration": {k: v for k, v in (_j("calibration.json").get("stated_beforehand") or {}).items() if k in ("n", "brier", "mean_p", "hit_rate")},
+                     "challenges": {e["key"]: e["data"]["verdict"] for e in reg.of_type("TEST_RESULT") if e["data"].get("kind") == "challenge"},
+                     "causal": {e["key"]: e["data"]["verdict"] for e in reg.of_type("TEST_RESULT") if e["data"].get("kind") == "causal chain"},
+                     "proposals": sorted(p.stem for p in (ST / "proposals").glob("*.json")), "independent_assessment": "protocol ready; no reviewer, no freeze, no run"},
           "remaining_blockers": ["Research/ is not mirrored into the vault until BOT 3 adds it to vault-galaxy MIRROR_RX",
                                  "no scheduler: the loop runs when started", "return tests of H71-0005 belong to BOT 3",
                                  "expectations data: 1 point-in-time estimate (BOT 1 FB57)", "identity of XOM, HONA and VYLR (BOT 1)"],

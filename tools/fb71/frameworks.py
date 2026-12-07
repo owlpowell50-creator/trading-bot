@@ -35,7 +35,7 @@ NEEDS = {
     "reflexivity": "share issuance or buybacks against the valuation; financing flows; price history",
     "optionality": "research spending, cash and debt, remaining performance obligations (backlog)",
     "microstructure": "volatility, beta and drawdown (TITAN); volume and bid-ask spreads are not in an allowed source",
-    "expectations": "pre-event consensus estimates (NOT in any allowed source), the valuation and the price reaction",
+    "expectations": "pre-event consensus estimates (BOT 1's FB57 interface: NVDA, COST and V only, one point-in-time estimate), the valuation and the price reaction",
 }
 
 
@@ -211,7 +211,7 @@ def expectations(c, end):
     s = (E.stock_stats()["stats"].get(c["ticker"]) or {})
     gn, evn = E.growth(c, end, "net_income")
     f, ev = [], evn
-    miss = ["credible pre-event estimates (analyst consensus or company guidance in a dated, licensed source): none is allowed or available, so 'expected' cannot be measured"]
+    miss = ["credible pre-event estimates: BOT 1's FB57 consensus interface covers only NVDA, COST and V (one point-in-time estimate); for other companies 'expected' cannot be measured"]
     if gn is not None:
         f.append(f"net income {_pct(gn)} in fiscal {end[:4]}; P/E {v.get('pe')}; 252-day return {_pct(s.get('ret_252'))}")
     if gn is not None and gn > 0.15 and (s.get("ret_252") or 0) < 0:
@@ -219,9 +219,162 @@ def expectations(c, end):
     return f, ev, miss, "INSUFFICIENT EVIDENCE", ["a dated record of what investors expected before the report"]
 
 
+# ---------------------------------------------------------------------------------- FB71.1: six more ways investors read a company
+QUESTIONS.update({
+    "fear_and_greed": ["Is the price moving more than the business?", "Is the whole market fearful or complacent (credit spreads, financial conditions)?"],
+    "management_behavior": ["Does management buy back stock with cash it earned or with debt?", "Does share-based pay grow faster than the business?", "Are dividends covered by free cash flow?"],
+    "competitive_advantage": ["Has return on assets stayed above the sector's for years, against the base rate of mean reversion?", "Is the margin steadier than its peers'?"],
+    "narrative_change": ["Did the price move far more, or in a different direction, than revenue and earnings?", "Was there a material company event in the record?"],
+    "technological_disruption": ["Is the company gaining or losing share inside its sub-industry?", "Is it spending more on research than its peers?"],
+    "positioning": ["How crowded is the trade: short interest, fund ownership, options?"],
+})
+NEEDS.update({
+    "fear_and_greed": "the stock's drawdown and return (TITAN), its revenue and cash-flow change (10-K), credit-spread labels (TITAN) and the Chicago Fed financial conditions index (FRED)",
+    "management_behavior": "buybacks, dividends, stock-based pay, operating cash flow, capex, debt raised and repaid (10-K cash flow statement)",
+    "competitive_advantage": "ten years of return on assets and operating margin for the company and its sector; FB71's out-of-time base rate for return-on-assets declines",
+    "narrative_change": "the 252-day return (TITAN), revenue and earnings growth (10-K), FB43 market-intelligence events for the company",
+    "technological_disruption": "revenue of every S&P 500 company in the sub-industry over five years; research and development spending",
+    "positioning": "short interest, 13F holdings and options open interest: none is in an allowed source",
+})
+
+
+def fear_and_greed(c, end):
+    s = (E.stock_stats()["stats"].get(c["ticker"]) or {})
+    f, ev, miss = [], [], ["sentiment surveys and fund flows (not in an allowed source)"]
+    gr, evr = E.growth(c, end, "revenue")
+    go, evo = E.growth(c, end, "ocf")
+    dd, r = s.get("drawdown_252"), s.get("ret_252")
+    if dd is not None:
+        f.append(f"price {_pct(r)} over 252 days, {_pct(dd)} from its high (to {s.get('as_of')})")
+    if gr is not None and go is not None:
+        f.append(f"fiscal {end[:4]}: revenue {_pct(gr)}, operating cash flow {_pct(go)}")
+        ev += evr + evo
+    nf = [(d, v) for d, v in E.series("NFCI") if v is not None]
+    if nf:
+        f.append(f"financial conditions index {nf[-1][1]:+.2f} on {nf[-1][0]} (positive = tighter than average)")
+    fear = dd is not None and dd <= -0.30 and r is not None and r <= -0.20 and gr is not None and go is not None and gr > -0.05 and go > -0.10
+    greed = r is not None and r >= 0.80 and gr is not None and gr < 0.10
+    if fear:
+        f.append("the price fell far more than revenue and cash flow did: fear may exceed the change in the business, or the market sees a future the filings do not show yet")
+    if greed:
+        f.append("the price rose far more than revenue: enthusiasm may run ahead of the business")
+    return f, ev, miss, "SIGNAL" if fear or greed else ("NO SIGNAL" if f else "INSUFFICIENT EVIDENCE"), ["the next 10-Q confirming the price's direction", "credit spreads widening market-wide (fear is systemic, not specific)"]
+
+
+def management_behavior(c, end):
+    g = lambda f_: E.val(c, end, f_)  # noqa: E731
+    bb, dv, sbc, ocf, cx, rev = g("buybacks"), g("dividends"), g("stock_comp"), g("ocf"), g("capex"), g("revenue")
+    f, ev, miss = [], [], ["insider purchases and sales (Form 4, not in an allowed source)", "guidance history (not in XBRL)"]
+    fcf = (ocf - (cx or 0)) if ocf is not None else None
+    if fcf is not None and (bb or dv):
+        payout = ((bb or 0) + (dv or 0)) / fcf if fcf > 0 else None
+        f.append(f"buybacks plus dividends were {payout:.0%} of free cash flow in fiscal {end[:4]}" if payout is not None else "buybacks and dividends paid while free cash flow was negative")
+        ev += [E.item(c, end, "ocf"), E.item(c, end, "capex")] + ([E.item(c, end, "buybacks")] if bb else []) + ([E.item(c, end, "dividends")] if dv else [])
+    gs, evs = E.growth(c, end, "stock_comp")
+    gr, evr = E.growth(c, end, "revenue")
+    if gs is not None and gr is not None:
+        f.append(f"stock-based pay {_pct(gs)} vs revenue {_pct(gr)}")
+        ev += evs + evr
+    flag = (fcf is not None and fcf > 0 and ((bb or 0) + (dv or 0)) > 1.2 * fcf) or (gs is not None and gr is not None and gs > gr + 0.25 and sbc and rev and sbc / rev > 0.05)
+    if flag:
+        f.append("payouts beyond free cash flow, or share-based pay racing ahead of revenue: management is spending more than the business produces, or paying itself faster than it grows")
+    return f, ev, miss, "SIGNAL" if flag else ("NO SIGNAL" if f else "INSUFFICIENT EVIDENCE"), ["debt raised to fund buybacks", "pay growth slowing to the revenue rate"]
+
+
+def _sector_roa(c, years):
+    peers = [p for p in E.companies() if p.get("sector") == c.get("sector")]
+    out = {}
+    for y in years:
+        v = [E.val(p, e, "net_income") / E.val(p, e, "assets") for p in peers for e in E.ends(p) if e[:4] == y[:4] and E.val(p, e, "net_income") is not None and E.val(p, e, "assets")]
+        if len(v) >= 5:
+            out[y] = E.med(v)
+    return out
+
+
+def competitive_advantage(c, end):
+    ys = _yrs(c, 10, end)
+    roa = {y: E.val(c, y, "net_income") / E.val(c, y, "assets") for y in ys if E.val(c, y, "net_income") is not None and E.val(c, y, "assets")}
+    sec = _sector_roa(c, list(roa))
+    f, ev, miss = [], [], ["market share, pricing power and customer switching costs (not in XBRL)"]
+    above = [y for y in roa if y in sec and roa[y] > sec[y]]
+    if len(roa) >= 5 and sec:
+        f.append(f"return on assets above the sector median in {len(above)} of {len([y for y in roa if y in sec])} years (latest {roa[ys[-1]]:.1%} vs sector {sec.get(ys[-1], float('nan')):.1%})")
+        ev += [E.item(c, ys[-1], "net_income"), E.item(c, ys[-1], "assets"), E.item(c, ys[0], "net_income")]
+    try:
+        import json as _j
+        cal = _j.loads((E.ROOT / "state" / "fb71" / "calibration.json").read_text())["out_of_time"]["return on assets -> next-year return on assets lower"]
+        f.append(f"base rate: a top-quintile return on assets fell the next year in {cal['quintile_probabilities']['4']:.0%} of company-years (fitted 2011-2016); persistence is the exception")
+    except Exception:  # noqa: BLE001
+        pass
+    moat = len(above) >= 8 and len(roa) >= 9
+    if moat:
+        f.append("above the sector in nearly every year for a decade: persistence well beyond the base rate, so something protects the returns")
+    return f, ev, miss, "SIGNAL" if moat else ("NO SIGNAL" if f else "INSUFFICIENT EVIDENCE"), ["two consecutive years below the sector median", "margin falling while revenue grows (price competition)"]
+
+
+def narrative_change(c, end):
+    s = (E.stock_stats()["stats"].get(c["ticker"]) or {})
+    r = s.get("ret_252")
+    gr, evr = E.growth(c, end, "revenue")
+    gn, evn = E.growth(c, end, "net_income")
+    f, ev, miss = [], evr + evn, ["the story investors tell (news text and analyst notes are not stored; FB43 keeps typed events only)"]
+    if r is not None and gr is not None:
+        f.append(f"price {_pct(r)} over 252 days vs revenue {_pct(gr)} and net income {_pct(gn)} in fiscal {end[:4]}")
+    try:
+        import json as _j
+        evs = _j.loads((E.ROOT / "state" / "news" / "events.json").read_text())
+        rows = evs.get("events", evs) if isinstance(evs, dict) else evs
+        mine = [x for x in rows if isinstance(x, dict) and c["ticker"] in (x.get("tickers") or [x.get("ticker")])]
+        if mine:
+            f.append(f"FB43 recorded {len(mine)} typed events for {c['ticker']}, latest: {str(mine[-1].get('type') or mine[-1].get('kind'))} on {str(mine[-1].get('date') or mine[-1].get('time'))[:10]}")
+    except Exception:  # noqa: BLE001
+        miss.append("FB43 events could not be read")
+    gap = r is not None and gr is not None and abs(r - gr) >= 0.6
+    if gap:
+        f.append("the price moved at least 60 points away from revenue growth: the market is pricing a changed story, not last year's numbers")
+    return f, ev, miss, "SIGNAL" if gap else ("NO SIGNAL" if f else "INSUFFICIENT EVIDENCE"), ["the next two quarters' revenue moving the way the price did", "the story's catalyst failing to appear"]
+
+
+def technological_disruption(c, end):
+    sub = [p for p in E.companies() if p.get("sub_industry") == c.get("sub_industry")]
+    y1 = int(end[:4])
+    def share(y):
+        tot = 0
+        mine = None
+        for p in sub:
+            e = next((x for x in E.ends(p) if int(x[:4]) == y), None)
+            v = E.val(p, e, "revenue") if e else None
+            if v:
+                tot += v
+                if p["cik"] == c["cik"]:
+                    mine = v
+        return mine / tot if mine and tot else None
+    s0, s1 = share(y1 - 5), share(y1)
+    rd, rev = E.val(c, end, "rnd"), E.val(c, end, "revenue")
+    f, ev, miss = [], [], ["product cost curves, adoption rates and patents (not in XBRL)"]
+    if s0 and s1:
+        f.append(f"share of S&P 500 {c.get('sub_industry')} revenue: {s0:.1%} in fiscal {y1 - 5} -> {s1:.1%} in fiscal {y1} ({len(sub)} companies)")
+        ev.append(E.item(c, end, "revenue"))
+    if rd and rev:
+        peers = [E.val(p, E.latest_end(p), "rnd") / E.val(p, E.latest_end(p), "revenue") for p in sub if E.latest_end(p) and E.val(p, E.latest_end(p), "rnd") and E.val(p, E.latest_end(p), "revenue")]
+        f.append(f"research spending {rd / rev:.1%} of revenue (sub-industry median {E.med(peers):.1%})" if peers else f"research spending {rd / rev:.1%} of revenue")
+        ev.append(E.item(c, end, "rnd"))
+    shift = s0 and s1 and abs(s1 - s0) >= 0.05
+    if shift:
+        f.append(("gaining" if s1 > s0 else "losing") + " at least 5 points of sub-industry revenue share in five years: a shift inside the industry, from technology, acquisitions or both")
+    return f, ev, miss, "SIGNAL" if shift else ("NO SIGNAL" if f else "INSUFFICIENT EVIDENCE"), ["share moving back", "the shift coming from an acquisition, not from products"]
+
+
+def positioning(c, end):
+    return [], [], ["short interest (exchange data), 13F fund holdings and options open interest: none is in an allowed source"], "INSUFFICIENT EVIDENCE", \
+        ["any positioning data at all; FB71 does not guess it from price moves"]
+
+
 RUN = {"incentives": incentives, "second_order": second_order, "contrarian": contrarian, "business_quality": business_quality,
        "capital_allocation": capital_allocation, "temporary_vs_structural": temporary_vs_structural, "reflexivity": reflexivity,
-       "optionality": optionality, "microstructure": microstructure, "expectations": expectations}
+       "optionality": optionality, "microstructure": microstructure, "expectations": expectations,
+       "fear_and_greed": fear_and_greed, "management_behavior": management_behavior, "competitive_advantage": competitive_advantage,
+       "narrative_change": narrative_change, "technological_disruption": technological_disruption, "positioning": positioning}
 
 
 def apply(name: str, who, end: str = None) -> dict:
@@ -236,3 +389,34 @@ def apply(name: str, who, end: str = None) -> dict:
 
 def profile(who, end: str = None) -> dict:
     return {n: apply(n, who, end) for n in RUN}
+
+
+# ---------------------------------------------------------------------------------- intuition -> testable explanation
+TRANSLATE = {
+    "fear_and_greed": (["fear: the price fell more than the business and will recover as results come in", "the market sees a deterioration the filings do not yet show"],
+                       "the next two 10-Qs: revenue and operating cash flow hold up (first) or fall (second)", "revenue or cash flow falls by more than 10% within two quarters"),
+    "management_behavior": (["payouts and pay are sustainable from future cash flow", "management is borrowing or diluting to keep payouts up"],
+                            "net debt and diluted shares over the next fiscal year", "net debt rises while buybacks continue, or shares grow faster than revenue"),
+    "competitive_advantage": (["a durable advantage keeps returns above the sector", "returns are high because of a cycle or an accounting choice and will revert"],
+                              "return on assets against the sector median over the next three fiscal years", "two years below the sector median"),
+    "narrative_change": (["the new story is right and results will follow the price", "the price over-reacted to a story results will not confirm"],
+                         "revenue growth over the next four quarters against the price move", "revenue growth stays near its old rate for four quarters"),
+    "technological_disruption": (["products are taking share", "share moved through acquisitions or a one-off contract"],
+                                 "organic revenue share in the sub-industry (excluding acquired revenue) over the next two years", "share falls back or the gain is explained by acquisitions"),
+    "contrarian": (["the market is wrong about this company", "the market sees something the filings do not yet show"],
+                   "the next 10-Q cash flows against the price direction", "cash flow turns the way the price did"),
+    "temporary_vs_structural": (["the problem is temporary", "the deterioration is lasting"], "margins against the company's own history for two years", "no recovery in two years"),
+}
+
+
+def translate(result: dict) -> dict:
+    """Intuition is a way to form hypotheses, not evidence: every SIGNAL becomes competing hypotheses, a measurable prediction and a condition that would invalidate it."""
+    t = TRANSLATE.get(result["framework"])
+    if not t or result["status"] != "SIGNAL":
+        return {"framework": result["framework"], "status": result["status"], "testable": None, "why": "no signal to translate" if t else "no translation template"}
+    hyps, measure, invalid = t
+    if result["framework"] == "technological_disruption" and any("losing" in f for f in result["findings"]):
+        hyps = ["competitors' products are taking share from it", "it shed businesses (divestitures) or lost one-off contracts"]
+        invalid = "share recovers, or the loss is explained by divestitures"
+    return {"framework": result["framework"], "company": result.get("company"), "status": "SIGNAL", "competing_hypotheses": hyps, "measurable_prediction": measure,
+            "invalidated_if": invalid, "evidence_so_far": result["findings"], "missing": result["missing"]}

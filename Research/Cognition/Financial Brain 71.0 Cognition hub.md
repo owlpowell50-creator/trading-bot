@@ -22,7 +22,7 @@ Command center: [[00 - Financial Brain 71.0 Autonomous Research Command Center]]
 | [[H71-0002 Short-term and maturing debt decides who pays for a rate rise first]] | EVIDENCE INCOMPLETE | LOW |
 | [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]] | CHALLENGED | MODERATE |
 | [[H71-0004 Companies that spend most of their cash flow on acquisitions earn lower returns afterwards]] | FALSIFIED | LOW |
-| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | MODERATE |
+| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | HIGH |
 | [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]] | CHALLENGED | MODERATE |
 | [[H71-0007 Strong results can still disappoint when expectations were higher]] | EVIDENCE INCOMPLETE | LOW |
 
@@ -76,6 +76,15 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[INV71-0032 BOT 1 sent 3 FD-70 ideas from detector A09 (divergence between a]]
 - [[INV71-0033 BOT 1 sent 3 FD-70 ideas from detector A18 (business model]]
 - [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]
+- [[INV71-0035 Challenge cycle does 'restructuring recoveries are no larger than]]
+- [[INV71-0036 Challenge cycle does 'the cloud spenders' capex growth moves with]]
+- [[INV71-0037 Challenge cycle does 'high accruals precede weaker next-year earnings]]
+- [[INV71-0038 Causal chain C1 Interest rates - financing costs - corporate]]
+- [[INV71-0039 Causal chain C2 Technology - lower production costs - wider access -]]
+- [[INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings]]
+- [[INV71-0041 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]
+- [[INV71-0042 Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality)]]
+- [[INV71-0043 Re-review BOT 1's FD-70 detector A07 (unexpected change in margins)]]
 
 ## Frameworks
 
@@ -127,6 +136,9 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[Oil producers cut capex by about half after each oil-price fall, but kept the cash differently]] (MEASURED, economic history)
 - [[A test can lose a company silently when one company has two tickers or a new CIK]] (MEASURED, model uncertainty)
 - [[Falling rates hurt banks' interest income and only some insurers' investment income]] (ANECDOTE, macro)
+- [[Large companies' borrowing costs rose slowly and far less than market rates in 2022-2024]] (MEASURED, credit)
+- [[Higher borrowing costs did not visibly cut large companies' capex in 2021-2024; revenue growth did the work]] (MEASURED, capital allocation)
+- [[One-off items split earnings from cash without any accrual that reverses]] (MEASURED, accounting)
 - [[Utility stocks have moved more against the 10-year yield since 2013 than before]] (MEASURED, macro)
 
 ## Graph
@@ -140,3 +152,17 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 
 - [[A small sample cannot tell skill from luck]]
 - [[Every trading idea is logged before it is tested]]
+
+## FB71.1
+
+- [[Causal chain C1 - from interest rates to consumer spending]]
+- [[Causal chain C2 - from technology to profitability]]
+- [[Challenge cycle - FB71's strongest conclusions under attack]]
+- [[Calibration report - FB71's stated and fitted probabilities]]
+- [[Lessons registry - what the Brain learnt from its failures]]
+- [[Intuition framework - sixteen ways investors read a company]]
+- [[Research lab - NVDA - ten perspectives]]
+- [[Research lab - ON - ten perspectives]]
+- [[Research lab - SOLV - ten perspectives]]
+- [[Research proposals for BOT 3 - P71-01 and P71-02]]
+- [[Independent assessment protocol - questions FB71 never sees]]

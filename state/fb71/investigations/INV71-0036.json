@@ -1,0 +1,168 @@
+{
+ "id": "INV71-0036",
+ "kind": "challenge",
+ "agenda_id": "Q71-0045",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T23:20:29+00:00",
+ "ended": "2026-12-07T23:20:30+00:00",
+ "question": "Challenge cycle: does 'the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)' (H71-0003) survive 2 registered challenges (mean reversion, time, placebo, confounders)?",
+ "original_hypothesis": [
+  "H71-0003"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Challenge cycle: does 'the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)' (H71-0003) survive 2 registered challenges (mean reversion, time, placebo, confounders)?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 22: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 3}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Semiconductor results swing with the inventory cycle, so margins are read over a cycle', \"H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year\", \"H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year\", \"The cloud spenders' capex moves with chip makers' revenue in the same year, not the next\", 'Financial Brain 71.0 Cognition hub']; memory: 0 prior hypotheses, 1 prior investigations, 1 recorded failures; lessons consulted: fb71:heldout:C3, fb71:mistake:INV71-0022:2ce129af, wiki:A hit rate means little without its base rate, wiki:A recovery after a bad year is mostly mean reversion unless , fb71:correction:T4"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": "the cloud spenders' capex growth moves with semiconductor revenue growth in the same year (T4)"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {\"n\": 13, \"corr_capex_semis\": 0.8841, \"corr_capex_economy\": 0.2667, \"corr_semis_economy\": 0.5094, \"partial_corr\": 0.9022} | X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {\"lowest\": 0.7345}"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0003"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0036.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "tools/fb71/challenge.py"
+ ],
+ "verified_facts": [],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "H71-0003's fundamental premise survived 2 of 2 challenges; evidence support now MODERATE. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X6 Confounder: does the link survive the business cycle?: SURVIVES (stated beforehand: P(survive) = 0.55); {\"n\": 13, \"corr_capex_semis\": 0.8841, \"corr_capex_economy\": 0.2667, \"corr_semis_economy\": 0.5094, \"partial_corr\": 0.9022} | X7 Leave one spender out: does any single spender carry the link?: SURVIVES (stated beforehand: P(survive) = 0.60); {\"lowest\": 0.7345}",
+ "test_outcomes": {
+  "X6": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.55
+  },
+  "X7": {
+   "verdict": "SURVIVES",
+   "p_survive": 0.6
+  }
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Semiconductor results swing with the inventory cycle, so margins are read over a cycle",
+  "H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year",
+  "H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year",
+  "The cloud spenders' capex moves with chip makers' revenue in the same year, not the next",
+  "Financial Brain 71.0 Cognition hub"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0035",
+    "question": "Challenge cycle: does 'restructuring recoveries are no larger than mean reversion (T7 falsified H71-0001)' (H71-0001) survive 1 registered challenges (mean reversion, time, placebo, confounders)?",
+    "conclusion": "The falsification of H71-0001 still holds under the re-match. X8 Re-match: does the falsification hold when controls also match size?: SURVIVES (stated beforehand: P(survive) = 0.70); {\"treated\": 81, \"pairs\": 38, \"median_difference\": -0.0136, \"share_treated_better\": 0.3684}",
+    "similarity": 0.4
+   }
+  ],
+  "recorded_failures": [
+   {
+    "title": "A revenue concept the shared map does not know makes the latest year look years old",
+    "path": "Wiki/A revenue concept the shared map does not know makes the latest year look years old.md",
+    "similarity": 0.04
+   }
+  ],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null,
+ "lessons_consulted": [
+  {
+   "key": "fb71:heldout:C3",
+   "kind": "software failure",
+   "do_differently": "evidence.by_ticker maps every member symbol, both share classes; T4/T9 stop instead of skipping a registered spender; T4 capex growth over spenders reporting in both years",
+   "enforced_by": "the change itself (after the held-out run; not measured on held-out data)",
+   "score": 6.24
+  },
+  {
+   "key": "fb71:mistake:INV71-0022:2ce129af",
+   "kind": "investigation mistake",
+   "do_differently": "a registered sample that silently loses a member is a broken test: a missing company now stops the test instead of being skipped",
+   "enforced_by": "loop programs (identity gap, correction)",
+   "score": 6.21
+  },
+  {
+   "key": "wiki:A hit rate means little without its base rate",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "A signal earns attention only by beating how often the outcome happens without it. Report the base rate beside every hit rate, and count overlapping windows as one episode.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 5.5
+  },
+  {
+   "key": "wiki:A recovery after a bad year is mostly mean reversion unless ",
+   "kind": "method lesson (FB71 Wiki)",
+   "do_differently": "Any rule that buys after a bad year will show a recovery. Only a control group with the same starting point separates a real effect from mean reversion; without it, the backtest rewards the idea for something it did not cause.",
+   "enforced_by": "Wiki note (a reminder; tests T7, T4 and T9 hold the evidence)",
+   "score": 3.75
+  },
+  {
+   "key": "fb71:correction:T4",
+   "kind": "data artifact",
+   "do_differently": "a named company missing from a sample stops the test; compute growth over companies reporting in both years",
+   "enforced_by": "mechanisms.t4 raises; tests/test_fb71.py Evidence.test_a_registered_spender_cannot_go_missing_silently",
+   "score": 3.72
+  }
+ ],
+ "lessons_applied": [
+  "fb71:heldout:C3",
+  "fb71:mistake:INV71-0022:2ce129af",
+  "wiki:A hit rate means little without its base rate",
+  "wiki:A recovery after a bad year is mostly mean reversion unless ",
+  "fb71:correction:T4"
+ ]
+}
