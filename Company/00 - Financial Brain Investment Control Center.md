@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-06
+updated: 2026-12-07
 tags:
   - project-reality
   - control-center
@@ -11,23 +11,22 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-06 15:16 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-07 23:14 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
-> **Pending approvals: 2.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
+> **Pending approvals: 3.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
 >
 > - `REQ-0002` Starting a new forward paper-trading experiment: {"experiment": "the owner's separate 30-day paper-trading experiment"} - readiness item 12 (PROJECT REALITY 62.0): only the owner starts it; this upgrade must not
 > - `REQ-0003` Connecting a new external service: {"host": "api.gdeltproject.org"} - GDELT DOC 2.0 (free, no key, read-only GET): independent news coverage for the Financial Brain 63.1 historical cases before May 2026, when the licensed newswire archive has nothing. Requested by claude-3; needs the owner's written approval.
+> - `REQ-0004` Starting a new forward paper-trading experiment: {"experiment": "FB67 research shadow forecasts"} - BOT 2 (claude-2) asked for this request in coordination message M-0079 (6 Dec 2026): FB67 research shadow forecasts (tools/fb67) may start only with the owner's explicit authorization; a request is not a grant and starts nothing
 
 ## Paper strategies and holdings
 
 - **day-trader**: mode `no-trade`, active none, shadow ['orb-pair@v1', 'skill-pack@v1'] (since 2026-12-04T21:31)
 - **long-term**: mode `cash`, active none, shadow ['core@v1'] (since 2026-12-04T21:31)
-- **long-term account**: NAV 92,102.18 at the broker, 97,849.05 counting the distribution Alpaca paper never credits; reconciled (2026-12-06T13:12 UTC)
-  - PDBC: 1,280.76 shares, average cost 18.31, 17% of NAV
-  - SGOV: 386.38 shares, average cost 100.42, 40% of NAV
-  - VNQ: 366.01 shares, average cost 94.74, 36% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-06T13:12 UTC)
+- **long-term account**: NAV 91,793.16 at the broker, 97,540.03 counting the distribution Alpaca paper never credits; reconciled (2026-12-07T23:14 UTC)
+  - SGOV: 902.43 shares, average cost 100.45, 93% of NAV
+- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-07T23:14 UTC)
 
 ## Readiness for a genuine forward test
 
@@ -37,7 +36,7 @@ tags:
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ✅ Accurate portfolio ledger: reconciled with fresh broker data
-- ❌ Persistent scheduler: 30 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-05T00:05 schedule failure)']; not run on main yet: 9
+- ❌ Persistent scheduler: 33 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-05T00:05 schedule failure)']; not run on main yet: 11
 - ✅ Immutable trade records: 16/16 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ✅ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
@@ -50,7 +49,7 @@ tags:
 
 | Strategy | A backtest | B out-of-sample | C shadow forecasts | D paper trading | E real money |
 |---|---|---|---|---|---|
-| orb-pair@v1 | yes | yes (failed the bar) | no | yes | not authorized |
+| orb-pair@v1 | yes | yes (failed the bar) | yes | yes | not authorized |
 | skill-pack@v1 | yes | no | yes | yes | not authorized |
 | core@v1 | yes | yes (failed the bar) | yes | yes | not authorized |
 
@@ -70,8 +69,8 @@ tags:
 - **Prediction calibration**: Brier 0.539 vs climatology 0.553 (better than always forecasting the base rates)
 - **Benchmark comparison**: long-term paper account 2026-11-12 to 2026-12-04 (time-weighted, from its own ledger): -7.76% broker view, -2.01% economic (with the uncredited PDBC distribution); SPY -3.84% over the same sessions; worst drawdown -8.02% / -7.35% vs SPY -8.89%. Three weeks: no conclusion about skill
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-06T13:12:24Z
-- **System uptime**: 20/30 workflows healthy at 2026-12-05T22:53:22+00:00
+- **Data freshness**: FB46 data quality {'OK': 30, 'WARN': 26, 'FAIL': 1}, stale: ['^DJI', '^GSPC', '^IXIC']; broker data 2026-12-07T23:14:31Z
+- **System uptime**: 20/33 workflows healthy at 2026-12-06T22:55:06+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
 _no claim that the Brain is improving: two to three weeks of paper evidence and no strategy above the out-of-sample bar_
@@ -82,7 +81,7 @@ _no claim that the Brain is improving: two to three weeks of paper evidence and 
 - 2026-12-09T19:00 UTC FOMC statement and projections (confirmed; day trader, long-term)
 - 2026-12-10T13:30 UTC Consumer Price Index (confirmed; day trader, long-term)
 - 2026-12-10T18:00 UTC Treasury 29-Year 11-Month Bond auction (reopening) (confirmed; day trader (SPY/QQQ), long-term (core@v1 shadow))
-- FB46 health 2026-12-05T22:53: {'HEALTHY': 12, 'DEGRADED': 3, 'UNKNOWN': 2}
+- FB46 health 2026-12-06T22:55: {'HEALTHY': 11, 'DEGRADED': 4, 'UNKNOWN': 2}
 
 ## System failures and blocked parts
 
