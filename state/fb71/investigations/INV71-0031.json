@@ -1,0 +1,238 @@
+{
+ "id": "INV71-0031",
+ "kind": "bot1_ideas",
+ "agenda_id": "Q71-0038",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:47:43+00:00",
+ "ended": "2026-12-07T18:47:43+00:00",
+ "question": "BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in margins): keep, reject or needs data?",
+ "original_hypothesis": null,
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "BOT 1 sent 10 FD-70 ideas from detector A07 (unexpected change in margins): keep, reject or needs data?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 1 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Why FB64 approved no investments', \"A strategy's own backtest is the first evidence against it\", 'SEC filing deadlines bound every earnings-date estimate', '00 - Financial Brain 70.0 Market Discovery Command Center', 'Demo 10 - Why the CIO refused AbbVie (2020-12-31), without re-deciding']; memory: 0 prior hypotheses, 5 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?)"
+  },
+  {
+   "step": "generate explanations",
+   "note": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "D70-0012 WDC: NEEDS DATA: segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year wer | D70-0013 EW: NEEDS DATA: segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year wer | D70-0014 INSM: NEEDS DATA: segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year wer | D70-0015 ILMN: NEEDS DATA: segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year wer"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "a change in cost classification | commodity input swings (C4) | one-off charges or gains"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "none"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0031.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+  "state/fb70/handoff.json"
+ ],
+ "verified_facts": [
+  {
+   "claim": "GRAL revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0031)",
+   "value": 147172000.0,
+   "cik": 1699031,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2025-12-31",
+   "accession": "0001628280-26-017319",
+   "filed": "2026-03-12",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "GRAL revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0031)",
+   "value": 125595000.0,
+   "cik": 1699031,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2024-12-31",
+   "accession": "0001699031-25-000041",
+   "filed": "2025-03-05",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "GRAL revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0031)",
+   "value": 93105000.0,
+   "cik": 1699031,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2023-12-31",
+   "accession": "0001699031-25-000041",
+   "filed": "2025-03-05",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "UEC revenue for the fiscal year ended 2026-07-31 (BOT 1, FD-70 D70-0034)",
+   "value": 37250000.0,
+   "cik": 1334933,
+   "concept": "Revenues",
+   "period_end": "2026-07-31",
+   "accession": "0001437749-26-031414",
+   "filed": "2026-09-29",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "UEC revenue for the fiscal year ended 2025-07-31 (BOT 1, FD-70 D70-0034)",
+   "value": 66837000.0,
+   "cik": 1334933,
+   "concept": "Revenues",
+   "period_end": "2025-07-31",
+   "accession": "0001437749-25-029761",
+   "filed": "2025-09-24",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "UEC revenue for the fiscal year ended 2024-07-31 (BOT 1, FD-70 D70-0034)",
+   "value": 224000.0,
+   "cik": 1334933,
+   "concept": "Revenues",
+   "period_end": "2024-07-31",
+   "accession": "0001437749-24-030107",
+   "filed": "2024-09-27",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "NVTS revenue for the fiscal year ended 2025-12-31 (BOT 1, FD-70 D70-0036)",
+   "value": 45916000.0,
+   "cik": 1821769,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2025-12-31",
+   "accession": "0001821769-26-000007",
+   "filed": "2026-02-27",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "NVTS revenue for the fiscal year ended 2024-12-31 (BOT 1, FD-70 D70-0036)",
+   "value": 83302000.0,
+   "cik": 1821769,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2024-12-31",
+   "accession": "0001821769-25-000021",
+   "filed": "2025-03-19",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  },
+  {
+   "claim": "NVTS revenue for the fiscal year ended 2023-12-31 (BOT 1, FD-70 D70-0036)",
+   "value": 79456000.0,
+   "cik": 1821769,
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "period_end": "2023-12-31",
+   "accession": "0001821769-24-000024",
+   "filed": "2024-03-06",
+   "source": "BOT 1 FD-70 (state/fb70/registry.jsonl)",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?)"
+ ],
+ "counterarguments": [
+  "a change in cost classification",
+  "commodity input swings (C4)",
+  "one-off charges or gains"
+ ],
+ "conclusion": "BOT 1 detector A07 (unexpected change in margins): 10 ideas: NEEDS DATA 7, REJECT 3. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [],
+ "retrieved_notes": [
+  "Why FB64 approved no investments",
+  "A strategy's own backtest is the first evidence against it",
+  "SEC filing deadlines bound every earnings-date estimate",
+  "00 - Financial Brain 70.0 Market Discovery Command Center",
+  "Demo 10 - Why the CIO refused AbbVie (2020-12-31), without re-deciding"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0030",
+    "question": "BOT 1 sent 8 FD-70 ideas from detector A06 (significant dilution): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.53
+   },
+   {
+    "id": "INV71-0027",
+    "question": "BOT 1 sent 3 FD-70 ideas from detector A03 (deteriorating earnings quality): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, KEEP 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.5
+   },
+   {
+    "id": "INV71-0028",
+    "question": "BOT 1 sent 4 FD-70 ideas from detector A04 (unusual increase in capital expenditure): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A04 (unusual increase in capital expenditure): 4 ideas: NEEDS DATA 4. Independent re-check: 0 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.47
+   },
+   {
+    "id": "INV71-0025",
+    "question": "BOT 1 sent 8 FD-70 ideas from detector A01 (revenue acceleration with weak stock performance): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A01 (revenue acceleration with weak stock performance): 8 ideas: NEEDS DATA 4, REJECT 4. Independent re-check: 12 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.45
+   },
+   {
+    "id": "INV71-0029",
+    "question": "BOT 1 sent 2 FD-70 ideas from detector A05 (balance-sheet deleveraging without valuation improvement): keep, reject or needs data?",
+    "conclusion": "BOT 1 detector A05 (balance-sheet deleveraging without valuation improvement): 2 ideas: NEEDS DATA 2. Independent re-check: 4 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
+    "similarity": 0.45
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null
+}

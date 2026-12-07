@@ -1,0 +1,584 @@
+{
+ "id": "INV71-0019",
+ "kind": "expectations",
+ "agenda_id": "Q71-0016",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-07T18:20:26+00:00",
+ "ended": "2026-12-07T18:20:26+00:00",
+ "question": "Is there evidence for the mechanism 'Strong results can still disappoint when expectations were higher', and could it become a testable strategy?",
+ "original_hypothesis": [
+  "H71-0007"
+ ],
+ "signature": "expectations_gap",
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "Is there evidence for the mechanism 'Strong results can still disappoint when expectations were higher', and could it become a testable strategy?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 2 score 17: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 1, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 1, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 1}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['Demo 6 - Evidence for a historical thesis, as known on the day (Cummins, 2019-06-28)', '00 - PROJECT REALITY Command Center', 'Lesson - stop gaps - a stop limits the planned loss, not the realised one', 'EV-20261205-AVT-results-1c4998', 'EV-20261204-1868878-results-0b8995']; memory: 0 prior hypotheses, 5 prior investigations, 0 recorded failures"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "pre-event consensus estimates: NOT available in any allowed source"
+  },
+  {
+   "step": "generate explanations",
+   "note": "A stock priced for very high growth falls when growth is merely high; the gap between expected and actual drives the move. | valuation multiples fell for all growth stocks (rates), not for missed expectations"
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "registered test T6: DESCRIPTIVE ONLY | n: 85 | fell: 22 | share_fell: 0.25882352941176473"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "share fell only 26%: close to a coin flip | alternative explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations"
+  },
+  {
+   "step": "investment implications",
+   "note": "no strategy implication until the open objections or missing data are dealt with"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "LOW"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0007"
+  },
+  {
+   "step": "next research task",
+   "note": "Data request (BOT 1 or the owner): pre-event consensus estimates: NOT available in any allowed source"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0019.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "state/fb71/panel.json.gz",
+  "tools/fb71/ideas.py MECHS + registered test T6"
+ ],
+ "verified_facts": [
+  {
+   "claim": "FICO net_income for the year ended 2025-09-30",
+   "value": 651946000,
+   "unit": "USD",
+   "cik": 814547,
+   "ticker": "FICO",
+   "concept": "NetIncomeLoss",
+   "period_end": "2025-09-30",
+   "accession": "0000814547-25-000030",
+   "filed": "2025-11-07",
+   "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "FICO net_income for the year ended 2026-09-30",
+   "value": 834967000,
+   "unit": "USD",
+   "cik": 814547,
+   "ticker": "FICO",
+   "concept": "NetIncomeLoss",
+   "period_end": "2026-09-30",
+   "accession": "0000814547-26-000042",
+   "filed": "2026-11-06",
+   "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "FICO ocf for the year ended 2025-09-30",
+   "value": 778807000,
+   "unit": "USD",
+   "cik": 814547,
+   "ticker": "FICO",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-09-30",
+   "accession": "0000814547-25-000030",
+   "filed": "2025-11-07",
+   "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "FICO ocf for the year ended 2026-09-30",
+   "value": 1072065000,
+   "unit": "USD",
+   "cik": 814547,
+   "ticker": "FICO",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2026-09-30",
+   "accession": "0000814547-26-000042",
+   "filed": "2026-11-06",
+   "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "INTU net_income for the year ended 2025-07-31",
+   "value": 3869000000,
+   "unit": "USD",
+   "cik": 896878,
+   "ticker": "INTU",
+   "concept": "NetIncomeLoss",
+   "period_end": "2025-07-31",
+   "accession": "0000896878-25-000035",
+   "filed": "2025-09-03",
+   "source": "SEC 10-K as first filed (0000896878-25-000035), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "INTU net_income for the year ended 2026-07-31",
+   "value": 4566000000,
+   "unit": "USD",
+   "cik": 896878,
+   "ticker": "INTU",
+   "concept": "NetIncomeLoss",
+   "period_end": "2026-07-31",
+   "accession": "0000896878-26-000037",
+   "filed": "2026-09-09",
+   "source": "SEC 10-K as first filed (0000896878-26-000037), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "INTU ocf for the year ended 2025-07-31",
+   "value": 6207000000,
+   "unit": "USD",
+   "cik": 896878,
+   "ticker": "INTU",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-07-31",
+   "accession": "0000896878-25-000035",
+   "filed": "2025-09-03",
+   "source": "SEC 10-K as first filed (0000896878-25-000035), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "INTU ocf for the year ended 2026-07-31",
+   "value": 8838000000,
+   "unit": "USD",
+   "cik": 896878,
+   "ticker": "INTU",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2026-07-31",
+   "accession": "0000896878-26-000037",
+   "filed": "2026-09-09",
+   "source": "SEC 10-K as first filed (0000896878-26-000037), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BSX net_income for the year ended 2024-12-31",
+   "value": 1846000000,
+   "unit": "USD",
+   "cik": 885725,
+   "ticker": "BSX",
+   "concept": "ProfitLoss",
+   "period_end": "2024-12-31",
+   "accession": "0000885725-25-000011",
+   "filed": "2025-02-18",
+   "source": "SEC 10-K as first filed (0000885725-25-000011), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BSX net_income for the year ended 2025-12-31",
+   "value": 2892000000,
+   "unit": "USD",
+   "cik": 885725,
+   "ticker": "BSX",
+   "concept": "ProfitLoss",
+   "period_end": "2025-12-31",
+   "accession": "0000885725-26-000010",
+   "filed": "2026-02-17",
+   "source": "SEC 10-K as first filed (0000885725-26-000010), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BSX ocf for the year ended 2024-12-31",
+   "value": 3435000000,
+   "unit": "USD",
+   "cik": 885725,
+   "ticker": "BSX",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2024-12-31",
+   "accession": "0000885725-25-000011",
+   "filed": "2025-02-18",
+   "source": "SEC 10-K as first filed (0000885725-25-000011), via state/fb71/panel.json.gz",
+   "verifiable": false
+  },
+  {
+   "claim": "BSX ocf for the year ended 2025-12-31",
+   "value": 4534000000,
+   "unit": "USD",
+   "cik": 885725,
+   "ticker": "BSX",
+   "concept": "NetCashProvidedByUsedInOperatingActivities",
+   "period_end": "2025-12-31",
+   "accession": "0000885725-26-000010",
+   "filed": "2026-02-17",
+   "source": "SEC 10-K as first filed (0000885725-26-000010), via state/fb71/panel.json.gz",
+   "verifiable": false
+  }
+ ],
+ "assumptions": [
+  "pre-event consensus estimates: NOT available in any allowed source"
+ ],
+ "counterarguments": [
+  "share fell only 26%: close to a coin flip",
+  "alternative explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations"
+ ],
+ "conclusion": "This hypothesis is not ready because we lack credible pre-event estimates. Reported growth and price moves are measured (registered test T6), but what investors expected is not in any allowed source; a data request is filed.",
+ "test_outcomes": {
+  "test": "T6",
+  "name": "Expectations: how many companies with strong reported growth saw their shares fall over the last year?",
+  "verdict": "DESCRIPTIVE ONLY",
+  "result": {
+   "n": 85,
+   "fell": 22,
+   "share_fell": 0.25882352941176473,
+   "fallers_median_ey_pct_in_sector": 0.683,
+   "risers_median_ey_pct_in_sector": 0.346,
+   "price_as_of": "2026-12-04",
+   "examples": [
+    {
+     "ticker": "FICO",
+     "end": "2026-09-30",
+     "ni_growth": 0.28073030588422965,
+     "ocf_growth": 0.376547719781666,
+     "ret_252": -0.6292,
+     "pe": 17.99
+    },
+    {
+     "ticker": "INTU",
+     "end": "2026-07-31",
+     "ni_growth": 0.18014990953734822,
+     "ocf_growth": 0.4238762687288544,
+     "ret_252": -0.5668,
+     "pe": 16.81
+    },
+    {
+     "ticker": "BSX",
+     "end": "2025-12-31",
+     "ni_growth": 0.5666305525460456,
+     "ocf_growth": 0.31994177583697225,
+     "ret_252": -0.5438,
+     "pe": 23.18
+    },
+    {
+     "ticker": "ORCL",
+     "end": "2026-05-31",
+     "ni_growth": 0.3732218918267298,
+     "ocf_growth": 0.5358051966764323,
+     "ret_252": -0.5242,
+     "pe": 16.73
+    },
+    {
+     "ticker": "NOW",
+     "end": "2025-12-31",
+     "ni_growth": 0.22666666666666657,
+     "ocf_growth": 0.2758378251699085,
+     "ret_252": -0.493,
+     "pe": 50.57
+    }
+   ]
+  },
+  "spec_hash": "344b8af1cd9e5d36"
+ },
+ "mistakes": [],
+ "lessons": [],
+ "future_questions": [
+  "Data request (BOT 1 or the owner): pre-event consensus estimates: NOT available in any allowed source"
+ ],
+ "retrieved_notes": [
+  "Demo 6 - Evidence for a historical thesis, as known on the day (Cummins, 2019-06-28)",
+  "00 - PROJECT REALITY Command Center",
+  "Lesson - stop gaps - a stop limits the planned loss, not the realised one",
+  "EV-20261205-AVT-results-1c4998",
+  "EV-20261204-1868878-results-0b8995"
+ ],
+ "memory_recall": {
+  "prior_hypotheses": [],
+  "prior_investigations": [
+   {
+    "id": "INV71-0011",
+    "question": "Is there evidence for the mechanism 'Margins recover after a restructuring year by more than the charge itself', and could it become a testable strategy?",
+    "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "similarity": 0.3
+   },
+   {
+    "id": "INV71-0013",
+    "question": "Is there evidence for the mechanism 'Short-term and maturing debt decides who pays for a rate rise first', and could it become a testable strategy?",
+    "conclusion": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+    "similarity": 0.29
+   },
+   {
+    "id": "INV71-0015",
+    "question": "Is there evidence for the mechanism 'Companies that spend most of their cash flow on acquisitions earn lower returns afterwards', and could it become a testable strategy?",
+    "conclusion": "the premise failed its registered test: record the falsification and keep the idea from being re-proposed",
+    "similarity": 0.27
+   },
+   {
+    "id": "INV71-0014",
+    "question": "Is there evidence for the mechanism 'The big cloud companies' capital spending is the chip makers' revenue in the same year', and could it become a testable strategy?",
+    "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "similarity": 0.26
+   },
+   {
+    "id": "INV71-0016",
+    "question": "Is there evidence for the mechanism 'Earnings far above operating cash flow tend to fade the next year', and could it become a testable strategy?",
+    "conclusion": "supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test",
+    "similarity": 0.26
+   }
+  ],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "LOW",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": {
+  "label": "scripted role-based analysis (deterministic code, one author, no independent model calls)",
+  "requirements": {
+   "bull": "the strongest evidence FOR the mechanism: the registered test's supporting measures and concrete company examples with filings",
+   "bear": "the strongest evidence AGAINST: weak margins of support, counter-examples, measures near the no-effect line",
+   "economist": "the broader mechanism: the macro path in the test window (FRED series) and sector sensitivities (PROJECT TITAN)",
+   "accounting": "whether the numbers mean what they seem: concept switches inside the sample, restatements (first-filed vs latest), shell years removed (FD-691)",
+   "market_structure": "whether a signal could be traded: when it is known (10-K filing date), universe liquidity, costs, capacity",
+   "risk": "downside: concentration of the sample by sector, dependence on one regime, crowding, how a wrong signal would hurt",
+   "skeptic": "whether the evidence supports the conclusion at all: sample size, survivorship, look-ahead, correlation vs cause, multiple tests",
+   "director": "a synthesis that keeps the disagreements and decides the next research step"
+  },
+  "roles": {
+   "bull": {
+    "position": "cannot argue for",
+    "claims": [
+     "registered test T6 verdict DESCRIPTIVE ONLY",
+     "share fell = +0.259",
+     "fallers median ey pct in sector = +0.683",
+     "risers median ey pct in sector = +0.346"
+    ],
+    "evidence": [
+     {
+      "claim": "FICO net_income for the year ended 2025-09-30",
+      "value": 651946000,
+      "unit": "USD",
+      "cik": 814547,
+      "ticker": "FICO",
+      "concept": "NetIncomeLoss",
+      "period_end": "2025-09-30",
+      "accession": "0000814547-25-000030",
+      "filed": "2025-11-07",
+      "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "FICO net_income for the year ended 2026-09-30",
+      "value": 834967000,
+      "unit": "USD",
+      "cik": 814547,
+      "ticker": "FICO",
+      "concept": "NetIncomeLoss",
+      "period_end": "2026-09-30",
+      "accession": "0000814547-26-000042",
+      "filed": "2026-11-06",
+      "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "FICO ocf for the year ended 2025-09-30",
+      "value": 778807000,
+      "unit": "USD",
+      "cik": 814547,
+      "ticker": "FICO",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2025-09-30",
+      "accession": "0000814547-25-000030",
+      "filed": "2025-11-07",
+      "source": "SEC 10-K as first filed (0000814547-25-000030), via state/fb71/panel.json.gz",
+      "verifiable": false
+     },
+     {
+      "claim": "FICO ocf for the year ended 2026-09-30",
+      "value": 1072065000,
+      "unit": "USD",
+      "cik": 814547,
+      "ticker": "FICO",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "period_end": "2026-09-30",
+      "accession": "0000814547-26-000042",
+      "filed": "2026-11-06",
+      "source": "SEC 10-K as first filed (0000814547-26-000042), via state/fb71/panel.json.gz",
+      "verifiable": false
+     }
+    ]
+   },
+   "bear": {
+    "position": "mild doubts",
+    "claims": [
+     "share fell only 26%: close to a coin flip",
+     "alternative explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations"
+    ],
+    "evidence": []
+   },
+   "economist": {
+    "position": "mechanism plausible; regime-dependent",
+    "claims": [
+     "the 10-year minus 3-month spread ranged -1.82 pp (2023-05-05) to +3.80 pp (2004-05-14) in the data: the test window spans one zero-rate era and one rate shock",
+     "PROJECT TITAN found 5 sector-factor sensitivities stable in both windows (of 50 tried): Energy ~ oil; Consumer Staples ~ 10-year yield; Materials ~ gold; Materials ~ US dollar; Materials ~ credit (high yield minus Treasuries)",
+     "mechanism: A stock priced for very high growth falls when growth is merely high; the gap between expected and actual drives the move."
+    ],
+    "evidence": []
+   },
+   "accounting": {
+    "position": "accounting noise small",
+    "claims": [
+     "0 of 0 values in the sample changed XBRL concept from the prior year (a definition change can masquerade as a trend)",
+     "0 of 0 values were later restated by more than 2% (the test uses first-filed values, so restatements do not leak)",
+     "4 fiscal years of former SPAC shells were removed under BOT 1's FD-691"
+    ],
+    "evidence": [],
+    "measures": {
+     "concept_switches": 0,
+     "restated": 0,
+     "values": 0,
+     "fd691_years_removed": 4
+    }
+   },
+   "market_structure": {
+    "position": "tradable in principle; timing must follow filing dates",
+    "claims": [
+     "the signal is known only when the 10-K is filed (EDGAR acceptance time), weeks after the fiscal year ends; a test must start then",
+     "universe: S&P 500 large caps (liquid); FB63.1's execution model charges 10 basis points per trade and fills gaps at the open",
+     "capacity is not a constraint at research scale; crowding is unknown (no positioning data)",
+     "event-window reactions need intraday or daily prices around the report, which only BOT 3's licensed pipeline holds"
+    ],
+    "evidence": []
+   },
+   "risk": {
+    "position": "risks named",
+    "claims": [
+     "sample concentration: ",
+     "regime: most observations are from 2011-2021 low rates; a 2022-style shock is a small part",
+     "a wrong signal fails quietly: a fundamental premise can hold while prices already reflect it (no expectations data)"
+    ],
+    "evidence": []
+   },
+   "skeptic": {
+    "position": "1 high-severity objections still open after one round",
+    "claims": [
+     "What relevant information is missing?: missing: pre-event consensus estimates: NOT available in any allowed source",
+     "Is there a simpler explanation?: simpler explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations",
+     "Am I confusing correlation with causation?: an observational association across companies, no experiment"
+    ],
+    "evidence": []
+   },
+   "director": {
+    "position": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+    "claims": [
+     "status: EVIDENCE INCOMPLETE"
+    ],
+    "disagreements_kept": [
+     "bull (cannot argue for) vs bear (mild doubts)",
+     "economist (mechanism plausible; regime-dependent) vs skeptic (1 high-severity objections still open after one round)",
+     "market_structure (tradable in principle; timing must follow filing dates) vs risk (risks named)"
+    ],
+    "evidence": []
+   }
+  },
+  "decision": "not ready: the evidence the mechanism needs is not in an allowed source; file a data request",
+  "status": "EVIDENCE INCOMPLETE"
+ },
+ "redteam": {
+  "rounds": 1,
+  "stop_rule": "one round; open objections are recorded, not argued further; objections only a return test can answer are DEFERRED TO FORMAL TEST and become required controls in the BOT 3 handoff",
+  "objections": [
+   {
+    "question": "What assumption is most important?",
+    "objection": "the mechanism assumes: A stock priced for very high growth falls when growth is merely high; the gap between expected and actual drives the move.",
+    "response": "tested only on fundamentals (registered test T6: DESCRIPTIVE ONLY); the market reaction is untested",
+    "status": "ANSWERED",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Which source is weakest?",
+    "objection": "XBRL concept choice: a company can file the same item under different concepts across years",
+    "response": "first-filed values with concept priority lists; the accounting role counts concept switches in the sample",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What relevant information is missing?",
+    "objection": "missing: pre-event consensus estimates: NOT available in any allowed source",
+    "response": "a data request goes to the owner of the data; nothing is estimated",
+    "status": "OPEN",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Is there a simpler explanation?",
+    "objection": "simpler explanation: valuation multiples fell for all growth stocks (rates), not for missed expectations",
+    "response": "sector-relative measures remove sector-wide moves; mean reversion is NOT removed by the registered design",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Am I confusing correlation with causation?",
+    "objection": "an observational association across companies, no experiment",
+    "response": "stated as an association; a causal claim needs a design BOT 3 has not run",
+    "status": "OPEN",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Is the finding already priced in?",
+    "objection": "a fundamental pattern can be fully reflected in prices already",
+    "response": "only a return test after costs can answer it: written into the BOT 3 handoff as a required control; FB71 makes no return claim",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "MEDIUM"
+   },
+   {
+    "question": "Could this be a data artifact?",
+    "objection": "sample 85; zero tags, concept switches and restatements could create the pattern",
+    "response": "zero tags skipped, FD-691 shell years removed, first-filed values used",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "Could this be survivorship bias?",
+    "objection": "the universe is today's S&P 500: failed and shrunk companies are missing",
+    "response": "stated on every result; the formal test must use a point-in-time universe (BOT 1's FB69.1 universe or BOT 3's): written into the handoff",
+    "status": "DEFERRED TO FORMAL TEST",
+    "severity": "HIGH"
+   },
+   {
+    "question": "Could this be hindsight bias?",
+    "objection": "thresholds could have been chosen after seeing the data",
+    "response": "the sample, measure and support/falsify rule were registered and committed before the run",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   },
+   {
+    "question": "What observation would disprove the idea?",
+    "objection": "disproof: no relation between the expectation gap and returns after the report",
+    "response": "the criterion is numeric and written before the test",
+    "status": "ANSWERED",
+    "severity": "LOW"
+   }
+  ],
+  "open": 3,
+  "open_high": 1,
+  "deferred": [
+   "Is the finding already priced in?",
+   "Could this be survivorship bias?"
+  ],
+  "accept": false
+ }
+}

@@ -110,6 +110,46 @@ NOT_IN_XBRL = {"cet1_ratio": "regulatory capital ratios are reported to bank sup
                "combined_ratio_reported": "insurers report the combined ratio in text; here it is approximated from the income statement"}
 
 
+_FD691 = None
+
+
+def _fd691() -> dict:
+    """CIK -> (closing date, the moment the closing was public) from BOT 1's FD-691 registry; empty when absent."""
+    global _FD691
+    if _FD691 is None:
+        _FD691 = {}
+        p = ROOT / "state" / "fb691" / "registry.json"
+        if p.exists():
+            for e in json.loads(p.read_text()).get("entries", []):
+                if e.get("merger_date"):
+                    _FD691[int(e["cik"])] = (e["merger_date"], (e.get("merger_public") or e["merger_date"])[:10], e.get("kind"))
+    return _FD691
+
+
+def shell_accessions(cf: dict, as_of: Optional[str]) -> Optional[dict]:
+    """FD-691 (BOT 1): a value in a report whose period ended before the closing is a shell value, never used for the
+    operating company. Applied only once the closing was public (8-K item 5.06 acceptance) before the as-of day; the report's
+    period end is the latest period end among the facts it carries."""
+    cik = int(cf.get("cik") or 0)
+    reg = _fd691().get(cik)
+    if not reg:
+        return None
+    closing, public, kind = reg
+    if as_of and as_of < public:
+        return None
+    ends: Dict[str, str] = {}
+    for tax in (cf.get("facts") or {}).values():
+        for body in tax.values():
+            for rows in (body.get("units") or {}).values():
+                for r in rows:
+                    a = r.get("accn")
+                    if a and r.get("end", "") > ends.get(a, ""):
+                        ends[a] = r["end"]
+    ex = sorted(a for a, e in ends.items() if e < closing)
+    return {"contract": "FD-691", "closing": closing, "closing_public": public, "kind": kind, "excluded_accessions": set(ex),
+            "excluded": len(ex)} if ex else None
+
+
 class Statements:
     """One company's annual facts as known on `as_of` (filing date on or before as_of)."""
 
@@ -122,12 +162,16 @@ class Statements:
         self.g = g
         self.dur: Dict[str, Dict[str, dict]] = {}
         self.inst: Dict[str, Dict[str, dict]] = {}
+        shell = shell_accessions(cf, as_of)                      # BOT 1's FD-691 class rule (state/fb691/registry.json)
+        self.fd691 = shell
         for concept, body in g.items():
             for unit, rows in (body.get("units") or {}).items():
                 if unit not in ("USD", "shares", "USD/shares"):
                     continue
                 for r in rows:
                     if r.get("form") not in ANNUAL_FORMS or (as_of and (r.get("filed") or "9999") > as_of):
+                        continue
+                    if shell and r.get("accn") in shell["excluded_accessions"]:
                         continue
                     if r.get("start"):
                         d = (date.fromisoformat(r["end"]) - date.fromisoformat(r["start"])).days

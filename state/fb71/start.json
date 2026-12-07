@@ -1,0 +1,136 @@
+{
+ "measured_at": "2026-12-07T18:00:37+00:00",
+ "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
+ "fb64_fb65": {
+  "frozen_records_unchanged": true,
+  "files": 2009,
+  "cohort_c_cases": [],
+  "registry_lines": 17,
+  "report": true,
+  "fb65_improve": true,
+  "status": "OPERATIONAL (complete; results frozen)"
+ },
+ "fb68": {
+  "research_notes": 203,
+  "retrieval_benchmark_frozen": true,
+  "heldout_hit_at_5": 1.0,
+  "heldout_mrr": 0.9696969696969696,
+  "reproducible": true,
+  "status": "OPERATIONAL (on main)"
+ },
+ "retrieval": {
+  "probe": "How should a regional bank be analysed as of 2022-12-31?",
+  "top": [
+   "Banks are analysed through net interest income, credit losses and capital, not revenue and margins",
+   "Financials sector research",
+   "SVB Financial Group (SIVB)"
+  ],
+  "status": "OPERATIONAL (tools/fb68/retrieve.py atlas: router + entities + cutoff)"
+ },
+ "domain_organisation": {
+  "domain_tags_in_research_and_wiki": {
+   "domain/methods": 10,
+   "domain/corporate-finance": 3,
+   "domain/credit": 2,
+   "domain/valuation": 2,
+   "domain/trading": 3,
+   "domain/accounting": 6,
+   "domain/equities": 2,
+   "domain/fx": 1,
+   "domain/real-estate": 1,
+   "domain/banking-insurance": 2,
+   "domain/commodities": 1,
+   "domain/portfolio": 1,
+   "domain/macro": 1,
+   "domain/derivatives": 1,
+   "domain/quantitative": 1,
+   "domain/risk": 1,
+   "domain/private-markets": 1,
+   "domain/fixed-income": 1,
+   "domain/industry": 1,
+   "domain/financial-history": 1
+  },
+  "domains_with_notes": 20
+ },
+ "company_research": {
+  "notes": 141
+ },
+ "source_provenance": "2898/2898 metric rows in company notes name their filing (the rest are dei cover-page or derived rows that name their inputs)",
+ "research_memory": {
+  "hypothesis_ledger_entries": 46,
+  "ledger_check_works": true,
+  "ledger_check_sample": "(True, None)",
+  "fb68_lessons": 12,
+  "bot1_failure_memory": true,
+  "learning_journal_files": [
+   "challengers.jsonl",
+   "holdout.jsonl",
+   "journal.jsonl",
+   "lessons.jsonl",
+   "opportunities.jsonl",
+   "strategies.jsonl",
+   "technical_signals.jsonl"
+  ],
+  "gap": "no memory of research INVESTIGATIONS (question -> evidence -> conclusion) and no retrieval of prior failures by mechanism"
+ },
+ "contradiction_detection": {
+  "found": 24,
+  "resolved": 10,
+  "unresolved": 14,
+  "status": "OPERATIONAL (FB68 K1-K7 over notes and records)"
+ },
+ "agent_registry": {
+  "status": "NONE FOUND: no registry of financial agents in the repo; the closest are the FB41/43/45 agents' own state folders",
+  "agents_with_state": [
+   "opportunity",
+   "news",
+   "technical",
+   "titan",
+   "reality"
+  ]
+ },
+ "economic_network": {
+  "nodes": 650,
+  "edges": 1022,
+  "by_type": {
+   "COMPETES_WITH": 2,
+   "CREDIT_SENSITIVE": 1,
+   "CURRENCY_EXPOSURE": 1,
+   "CUSTOMER_OF": 2,
+   "EXPOSED_TO_COMMODITY": 2,
+   "INDUSTRY_MEMBER": 503,
+   "INTEREST_RATE_SENSITIVE": 1,
+   "SECTOR_MEMBER": 503,
+   "SUPPLIES_TO": 7
+  },
+  "status": "OPERATIONAL (PROJECT TITAN, BOT 2): observed return sensitivities and co-movement plus documented links"
+ },
+ "graph_colours": {
+  "groups": 136,
+  "sha256": "22d98d179f40183197326b8d3dce7d039764246fcfbfb28741c882eadcc16b66",
+  "measured": "2026-12-06T15:33Z on the owner's vault (FB68)"
+ },
+ "vault_mirror": {
+  "research_folder_mirrored": false,
+  "note": "vault-galaxy MIRROR_RX has no Research/ (checked 2026-12-07); the owner asked BOT 3 to change it"
+ },
+ "cross_bot": {
+  "channel": "Company/_coordination/coord.py in the vault",
+  "verified": "two-way, asynchronous: replies received from BOT 1 (M-0092, M-0094) and BOT 3 (M-0091) on 6 Dec",
+  "bot1_contract": "FD-691 (state/fb691/handoff.json): repaired fundamentals and SPAC identities; no anomaly-package contract found",
+  "bot3_contract": "FB64-PROTOCOL-1 / cio-631.1 decision engine; no hypothesis-handoff contract found"
+ },
+ "missing_before_fb71": [
+  "autonomous research loop",
+  "economic intuition frameworks as code",
+  "hypothesis incubator with lifecycle and lineage",
+  "research prioritisation",
+  "investigation memory",
+  "role-based debate workflow",
+  "red team",
+  "analogical reasoning",
+  "reasoning-quality benchmark",
+  "BOT 1 anomaly intake",
+  "BOT 3 hypothesis handoff"
+ ]
+}

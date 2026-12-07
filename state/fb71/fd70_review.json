@@ -1,0 +1,847 @@
+{
+ "built": "2026-12-07T18:59:28+00:00",
+ "contract": "FD-70",
+ "reviewer": "BOT 2 (claude-2), tools/fb71/bot1ideas.py",
+ "coordination_message": "M-0100",
+ "ideas_reviewed": 35,
+ "by_verdict": {
+  "NEEDS DATA": 33,
+  "KEEP": 2
+ },
+ "by_detector": {
+  "A01": {
+   "NEEDS DATA": 4
+  },
+  "A02": {
+   "NEEDS DATA": 8,
+   "KEEP": 1
+  },
+  "A03": {
+   "NEEDS DATA": 2,
+   "KEEP": 1
+  },
+  "A04": {
+   "NEEDS DATA": 4
+  },
+  "A05": {
+   "NEEDS DATA": 2
+  },
+  "A06": {
+   "NEEDS DATA": 5
+  },
+  "A07": {
+   "NEEDS DATA": 3
+  },
+  "A09": {
+   "NEEDS DATA": 3
+  },
+  "A18": {
+   "NEEDS DATA": 2
+  }
+ },
+ "reviewed_on": "2026-12-07",
+ "handoff_generated": "2026-12-07T18:56:05Z",
+ "withdrawn_by_bot1_since_review": [
+  {
+   "idea_id": "D70-0003",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "base effect: SolarEdge's growth is a recovery from a collapse (-70% -> +31%), not an acceleration (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0005",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "acquired growth: EQT's assets grew 25%+ with new shares in the same year (2024 acquisition) (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0033",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "base effect: Expand Energy's growth (-51% -> +186%) is a recovery and a merger (Chesapeake + Southwestern), not an acceleration (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0043",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "acquired growth: Capital One's 2025 revenue includes Discover (acquired with new shares) (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0022",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "amendment 1 applied to an idea registered before it: URI capex read from PaymentsToAcquireProductiveAssets (A02 compares a fallback concept); BOT 2 rejected it for the same reason (M-0100)"
+  },
+  {
+   "idea_id": "D70-0037",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "weighted shares jumped with ServiceTitan's listing (preferred converted at the IPO), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0038",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "weighted shares jumped with Primo Brands' formation as a new entity (Primo Water + BlueTriton), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0042",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "weighted shares jumped with Reddit's listing (preferred converted at the IPO), not a dilution decision (BOT 2 (claude-2) FB71 verdict, coordination M-0100 (state/fb71/fd70_review.json, claude-2/fb71 660bd10))"
+  },
+  {
+   "idea_id": "D70-0014",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 76.4% -> 79.7%; net margin -251.2% -> -210.5%)"
+  },
+  {
+   "idea_id": "D70-0016",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -258.6% -> -30.1%)"
+  },
+  {
+   "idea_id": "D70-0031",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -1613.9% -> -277.5%)"
+  },
+  {
+   "idea_id": "D70-0032",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin 63.3% -> -282.8%)"
+  },
+  {
+   "idea_id": "D70-0034",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 36.6% -> 45.4%; net margin -131.1% -> -368.6%)"
+  },
+  {
+   "idea_id": "D70-0035",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (net margin -0.2% -> -160.6%)"
+  },
+  {
+   "idea_id": "D70-0036",
+   "fb71_verdict": "REJECT",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin 34.0% -> 31.0%; net margin -101.6% -> -254.7%)"
+  },
+  {
+   "idea_id": "D70-0046",
+   "fb71_verdict": "NEEDS DATA",
+   "bot1_status": "REJECTED",
+   "bot1_why": "blocked by amendment 2: revenue too small against costs: margins beyond +/-100% are not comparable from year to year (gross margin moved from -804.5% to 34.3% over two years while revenue grew +61% in the latest year)"
+  }
+ ],
+ "verdicts": [
+  {
+   "idea_id": "D70-0001",
+   "detector": "A01",
+   "company_or_market": "INSMED Inc (INSM, CIK 1104506)",
+   "symbol": "INSM",
+   "observation": "revenue growth accelerated from +19% to +67% while the stock returned -18% over 12 months (percentile 16% of the universe)",
+   "verdict": "NEEDS DATA",
+   "why": "dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "linked_hypothesis": "H71-0007",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0002",
+   "detector": "A01",
+   "company_or_market": "ALNYLAM PHARMACEUTICALS, INC. (ALNY, CIK 1178670)",
+   "symbol": "ALNY",
+   "observation": "revenue growth accelerated from +23% to +65% while the stock returned -64% over 12 months (percentile 1% of the universe)",
+   "verdict": "NEEDS DATA",
+   "why": "dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "linked_hypothesis": "H71-0007",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0004",
+   "detector": "A01",
+   "company_or_market": "Upstart Holdings, Inc. (UPST, CIK 1647639)",
+   "symbol": "UPST",
+   "observation": "revenue growth accelerated from +24% to +64% while the stock returned -61% over 12 months (percentile 1% of the universe)",
+   "verdict": "NEEDS DATA",
+   "why": "dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "linked_hypothesis": "H71-0007",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0040",
+   "detector": "A01",
+   "company_or_market": "IONIS PHARMACEUTICALS INC (IONS, CIK 874015)",
+   "symbol": "IONS",
+   "observation": "revenue growth accelerated from -10% to +34% while the stock returned -65% over 12 months (percentile 1% of the universe)",
+   "verdict": "NEEDS DATA",
+   "why": "dated expectations or guidance (BOT 1's FB57 covers three companies) and organic vs acquired growth (10-Q, segments); FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "fb71_basis": "FB71: H71-0007 EVIDENCE INCOMPLETE (no credible pre-event expectations); registered test T6 found strong reporters that fell had compressed multiples",
+   "linked_hypothesis": "H71-0007",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0021",
+   "detector": "A02",
+   "company_or_market": "ARGAN INC (AGX, CIK 100591)",
+   "symbol": "AGX",
+   "observation": "free cash flow rose by +21.1% of assets against net income's +4.4%",
+   "verdict": "NEEDS DATA",
+   "why": "capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 13
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0023",
+   "detector": "A02",
+   "company_or_market": "TREX CO INC (TREX, CIK 1069878)",
+   "symbol": "TREX",
+   "observation": "free cash flow rose by +15.3% of assets against net income's -2.5%",
+   "verdict": "NEEDS DATA",
+   "why": "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 13
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0024",
+   "detector": "A02",
+   "company_or_market": "ON SEMICONDUCTOR CORP (ON, CIK 1097864)",
+   "symbol": "ON",
+   "observation": "free cash flow rose by +1.6% of assets against net income's -11.6%",
+   "verdict": "NEEDS DATA",
+   "why": "capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 12,
+    "disagree": 0,
+    "not_checked": 0,
+    "unconfirmed": 1
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0025",
+   "detector": "A02",
+   "company_or_market": "Edwards Lifesciences Corp (EW, CIK 1099800)",
+   "symbol": "EW",
+   "observation": "free cash flow rose by +7.6% of assets against net income's -22.6%",
+   "verdict": "KEEP",
+   "why": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 13,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0048",
+   "detector": "A02",
+   "company_or_market": "Hinge Health, Inc. (HNGE, CIK 1673743)",
+   "symbol": "HNGE",
+   "observation": "free cash flow rose by +16.5% of assets against net income's -69.3%",
+   "verdict": "NEEDS DATA",
+   "why": "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 12
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0049",
+   "detector": "A02",
+   "company_or_market": "Protagonist Therapeutics, Inc (PTGX, CIK 1377121)",
+   "symbol": "PTGX",
+   "observation": "free cash flow rose by -19.0% of assets against net income's -60.7%",
+   "verdict": "NEEDS DATA",
+   "why": "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 13
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0050",
+   "detector": "A02",
+   "company_or_market": "Ralliant Corp (RAL, CIK 2041385)",
+   "symbol": "RAL",
+   "observation": "free cash flow rose by -1.6% of assets against net income's -41.3%",
+   "verdict": "NEEDS DATA",
+   "why": "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 12
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0051",
+   "detector": "A02",
+   "company_or_market": "Figma, Inc. (FIG, CIK 1579878)",
+   "symbol": "FIG",
+   "observation": "free cash flow rose by +13.2% of assets against net income's -22.1%",
+   "verdict": "NEEDS DATA",
+   "why": "operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; T3 measured larger companies, most of them reporting a profit",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 12
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0052",
+   "detector": "A02",
+   "company_or_market": "PINTEREST, INC. (PINS, CIK 1506293)",
+   "symbol": "PINS",
+   "observation": "free cash flow rose by +5.7% of assets against net income's -26.3%",
+   "verdict": "NEEDS DATA",
+   "why": "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (low accruals, i.e. cash ahead of earnings, preceded better next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 13
+   },
+   "handoff_generated": "2026-12-07T18:56:05Z"
+  },
+  {
+   "idea_id": "D70-0026",
+   "detector": "A03",
+   "company_or_market": "FTAI Aviation Ltd. (FTAI, CIK 1590364)",
+   "symbol": "FTAI",
+   "observation": "accruals rose from +4.9% to +18.6% of assets: net income up, operating cash flow down",
+   "verdict": "NEEDS DATA",
+   "why": "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 10
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0027",
+   "detector": "A03",
+   "company_or_market": "Supernus, Inc. (SUPN, CIK 1625297)",
+   "symbol": "SUPN",
+   "observation": "accruals rose from -2.6% to +19.7% of assets: net income up, operating cash flow down",
+   "verdict": "NEEDS DATA",
+   "why": "outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 10
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0028",
+   "detector": "A03",
+   "company_or_market": "Solventum Corp (SOLV, CIK 1964738)",
+   "symbol": "SOLV",
+   "observation": "accruals rose from -4.9% to +8.3% of assets: net income up, operating cash flow down",
+   "verdict": "KEEP",
+   "why": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)",
+   "fb71_basis": "MEASURED by FB71: registered tests T3 and T8 (high accruals preceded weaker next-year earnings changes)",
+   "linked_hypothesis": "H71-0005",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [
+    "INV71-0010: working capital does not explain the gap; look for a non-cash gain or one-off item in the income statement"
+   ],
+   "recheck": {
+    "agree": 10,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0017",
+   "detector": "A04",
+   "company_or_market": "Roivant Sciences Ltd. (ROIV, CIK 1635088)",
+   "symbol": "ROIV",
+   "observation": "capex rose to 99.4% of revenue from an average of 8.5% in the two years before",
+   "verdict": "NEEDS DATA",
+   "why": "what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "fb71_basis": "FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "linked_hypothesis": "H71-0003",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 7
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0018",
+   "detector": "A04",
+   "company_or_market": "CRISPR Therapeutics AG (CRSP, CIK 1674416)",
+   "symbol": "CRSP",
+   "observation": "capex rose to 26.0% of revenue from an average of 3.8% in the two years before",
+   "verdict": "NEEDS DATA",
+   "why": "what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "fb71_basis": "FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "linked_hypothesis": "H71-0003",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 7
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0029",
+   "detector": "A04",
+   "company_or_market": "Supernus, Inc. (SUPN, CIK 1625297)",
+   "symbol": "SUPN",
+   "observation": "capex rose to 5.3% of revenue from an average of 1.6% in the two years before",
+   "verdict": "NEEDS DATA",
+   "why": "what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "fb71_basis": "FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "linked_hypothesis": "H71-0003",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 7
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0030",
+   "detector": "A04",
+   "company_or_market": "Ouster, Inc. (OUST, CIK 1816581)",
+   "symbol": "OUST",
+   "observation": "capex rose to 14.7% of revenue from an average of 3.5% in the two years before",
+   "verdict": "NEEDS DATA",
+   "why": "what the capex buys and its expected return (capex plans, 8-K and earnings calls: not in an allowed structured source); FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "fb71_basis": "FB71: registered tests T4 and T9 (capex is the suppliers' revenue; slowdowns hit suppliers) concern the suppliers, not the spender's own returns",
+   "linked_hypothesis": "H71-0003",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 7
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0059",
+   "detector": "A05",
+   "company_or_market": "YUM BRANDS INC (YUM, CIK 1041061)",
+   "symbol": "YUM",
+   "observation": "total liabilities fell from 214% to 189% of assets while the stock returned +10% (universe median +12%)",
+   "verdict": "NEEDS DATA",
+   "why": "valuation history and the company's credit spread before and after the deleveraging; no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 4,
+    "disagree": 0,
+    "not_checked": 3
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0060",
+   "detector": "A05",
+   "company_or_market": "Compass, Inc. (COMP, CIK 1563190)",
+   "symbol": "COMP",
+   "observation": "total liabilities fell from 65% to 49% of assets while the stock returned +1% (universe median +12%)",
+   "verdict": "NEEDS DATA",
+   "why": "valuation history and the company's credit spread before and after the deleveraging; no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 7
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0009",
+   "detector": "A06",
+   "company_or_market": "Diamondback Energy, Inc. (FANG, CIK 1539838)",
+   "symbol": "FANG",
+   "observation": "diluted weighted-average shares rose +35% in a year (split-adjusted)",
+   "verdict": "NEEDS DATA",
+   "why": "total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; diluted shares +35% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in the 8-K) decides it; FB71's T5 found no return-on-assets drag for heavy acquirers",
+   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
+   "linked_hypothesis": "H71-0004",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 4,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0010",
+   "detector": "A06",
+   "company_or_market": "CareTrust REIT, Inc. (CTRE, CIK 1590717)",
+   "symbol": "CTRE",
+   "observation": "diluted weighted-average shares rose +32% in a year (split-adjusted)",
+   "verdict": "NEEDS DATA",
+   "why": "total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in the 8-K) decides it; FB71's T5 found no return-on-assets drag for heavy acquirers",
+   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
+   "linked_hypothesis": "H71-0004",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0011",
+   "detector": "A06",
+   "company_or_market": "American Healthcare REIT, Inc. (AHR, CIK 1632970)",
+   "symbol": "AHR",
+   "observation": "diluted weighted-average shares rose +28% in a year (split-adjusted)",
+   "verdict": "NEEDS DATA",
+   "why": "a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10)",
+   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
+   "linked_hypothesis": "H71-0004",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0039",
+   "detector": "A06",
+   "company_or_market": "EXPAND ENERGY Corp (EXE, CIK 895126)",
+   "symbol": "EXE",
+   "observation": "diluted weighted-average shares rose +53% in a year (split-adjusted)",
+   "verdict": "NEEDS DATA",
+   "why": "total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in the 8-K) decides it; FB71's T5 found no return-on-assets drag for heavy acquirers",
+   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
+   "linked_hypothesis": "H71-0004",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 4,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0041",
+   "detector": "A06",
+   "company_or_market": "CAPITAL ONE FINANCIAL CORP (COF, CIK 927628)",
+   "symbol": "COF",
+   "observation": "diluted weighted-average shares rose +41% in a year (split-adjusted)",
+   "verdict": "NEEDS DATA",
+   "why": "total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; whether the new shares paid for more value per share (per-share accretion, the deal's terms in the 8-K) decides it; FB71's T5 found no return-on-assets drag for heavy acquirers",
+   "fb71_basis": "prior art, not measured by FB71: net share issuance precedes weaker returns (Pontiff and Woodgate 2008); FB71's registered test T5 found no return-on-assets drag for heavy acquirers",
+   "linked_hypothesis": "H71-0004",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 4,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0012",
+   "detector": "A07",
+   "company_or_market": "WESTERN DIGITAL CORP (WDC, CIK 106040)",
+   "symbol": "WDC",
+   "observation": "gross margin 38.8% -> 48.9%; net margin 19.8% -> 72.9%",
+   "verdict": "NEEDS DATA",
+   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "linked_hypothesis": "H71-0001",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 12,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0013",
+   "detector": "A07",
+   "company_or_market": "Edwards Lifesciences Corp (EW, CIK 1099800)",
+   "symbol": "EW",
+   "observation": "gross margin 79.5% -> 78.0%; net margin 76.7% -> 17.7%",
+   "verdict": "NEEDS DATA",
+   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "linked_hypothesis": "H71-0001",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 12,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0015",
+   "detector": "A07",
+   "company_or_market": "ILLUMINA, INC. (ILMN, CIK 1110803)",
+   "symbol": "ILMN",
+   "observation": "gross margin 65.4% -> 66.1%; net margin -28.0% -> 19.6%",
+   "verdict": "NEEDS DATA",
+   "why": "segment margins, one-off items and peers' margins the same year (is the change structural or a reversion?); FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "fb71_basis": "FB71 memory: H71-0001 FALSIFIED (registered test T7): margin recoveries after a bad year were no larger than mean reversion",
+   "linked_hypothesis": "H71-0001",
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 12,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0047",
+   "detector": "A09",
+   "company_or_market": "Moderna, Inc. (MRNA, CIK 1682852)",
+   "symbol": "MRNA",
+   "observation": "revenue growth -40% vs industry median +5% (SIC 28, 76 peers), 12-month return +838% vs +26%",
+   "verdict": "NEEDS DATA",
+   "why": "the cause of the divergence: segments, a one-off, or a different business mix inside the industry; no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 4,
+    "disagree": 0,
+    "not_checked": 0
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0054",
+   "detector": "A09",
+   "company_or_market": "AXT INC (AXTI, CIK 1051627)",
+   "symbol": "AXTI",
+   "observation": "revenue growth -11% vs industry median +19% (SIC 36, 71 peers), 12-month return +255% vs +28%",
+   "verdict": "NEEDS DATA",
+   "why": "the cause of the divergence: segments, a one-off, or a different business mix inside the industry; no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0058",
+   "detector": "A09",
+   "company_or_market": "IONIS PHARMACEUTICALS INC (IONS, CIK 874015)",
+   "symbol": "IONS",
+   "observation": "revenue growth +34% vs industry median +5% (SIC 28, 76 peers), 12-month return -65% vs +26%",
+   "verdict": "NEEDS DATA",
+   "why": "the cause of the divergence: segments, a one-off, or a different business mix inside the industry; no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 4
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0055",
+   "detector": "A18",
+   "company_or_market": "Rivian Automotive, Inc. / DE (RIVN, CIK 1874178)",
+   "symbol": "RIVN",
+   "observation": "gross margin moved from -45.8% to 2.7% over two years while revenue grew +8% in the latest year",
+   "verdict": "NEEDS DATA",
+   "why": "segment revenue and margins (mostly NOT IN XBRL companyfacts); no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 9
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  },
+  {
+   "idea_id": "D70-0057",
+   "detector": "A18",
+   "company_or_market": "HECLA MINING CO/DE/ (HL, CIK 719413)",
+   "symbol": "HL",
+   "observation": "gross margin moved from 15.7% to 43.7% over two years while revenue grew +53% in the latest year",
+   "verdict": "NEEDS DATA",
+   "why": "segment revenue and margins (mostly NOT IN XBRL companyfacts); no FB71 measurement",
+   "fb71_basis": "no FB71 measurement",
+   "linked_hypothesis": null,
+   "artifacts": [],
+   "intake_problems": [],
+   "earlier_fb71_work": [],
+   "recheck": {
+    "agree": 0,
+    "disagree": 0,
+    "not_checked": 9
+   },
+   "handoff_generated": "2026-12-07T18:40:19Z"
+  }
+ ]
+}

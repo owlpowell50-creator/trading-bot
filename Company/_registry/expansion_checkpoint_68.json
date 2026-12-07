@@ -1,7 +1,7 @@
 {
  "project": "Financial Brain 68.0 PROJECT ATLAS",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-06T15:38:03+00:00",
+ "updated": "2026-12-07T17:55:38+00:00",
  "baseline": {
   "recorded_at": "2026-12-06T14:22:59+00:00",
   "repo_commit": "e6926ffc0b1e097ffa85f0252ff3afdaf27b02e1",
@@ -137,8 +137,8 @@
   }
  },
  "head": {
-  "branch": "main",
-  "commit": "9a913c2506e92542a4087c939e16e46a4d9ca657"
+  "branch": "claude-2/fb71",
+  "commit": "21332c6155b33673c621aa0ef493b32459373970"
  },
  "existing_operational_tools": [
   "tools/fb64 (challenge, report, improve)",
@@ -184,14 +184,19 @@
    "Demonstrations": 10,
    "Methods": 23
   },
-  "added_since_baseline": 207,
+  "added_since_baseline": 246,
   "wiki_lessons_added": [
    "Wiki/A landlord's revenue moved to a lease-income tag in 2019.md",
+   "Wiki/A report describes the company on its period end, not on its filing date.md",
+   "Wiki/A share count far below the diluted average is often one class of several.md",
+   "Wiki/A shell's trading under its successor's ticker is not the successor's history.md",
    "Wiki/A zero in a revenue tag can hide the real revenue under another concept.md",
+   "Wiki/An estimate quoted after the release is not what the market knew before it.md",
+   "Wiki/Asking whether a company ever reported revenue looks into the future.md",
    "Wiki/Per-class share counts are missing from SEC companyfacts.md"
   ],
-  "notes_now": 837,
-  "substantive_now": 573
+  "notes_now": 876,
+  "substantive_now": 598
  },
  "domain_coverage": {
   "domain/accounting": 6,
@@ -357,16 +362,16 @@
  },
  "graph_health": {
   "repo_now": {
-   "notes": 837,
-   "wikilinks": 4893,
-   "broken_links": 198,
+   "notes": 876,
+   "wikilinks": 5140,
+   "broken_links": 219,
    "orphan_count": 40
   },
   "research_links": {
-   "links": 1628,
-   "resolved": 1628,
+   "links": 1637,
+   "resolved": 1637,
    "broken": 0,
-   "distinct_targets": 230
+   "distinct_targets": 233
   },
   "vault_after": {
    "measured_at": "2026-12-06T15:33Z",

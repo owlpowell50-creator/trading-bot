@@ -25,6 +25,7 @@ sources:
 
 - SEC name: Enovix Corp; CIK 1828318; SIC 3690
 - ticker used here: ENVX
+- former SPAC or shell (combined): closing 2021-07-13, public 2021-07-19 (BOT 1 contract FD-691, `state/fb691/registry.json`). 1 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **INDUSTRIAL** (SIC 3690 -> INDUSTRIAL)
 - methods: [[Order backlog and working capital show an industrial cycle before revenue does]]
 

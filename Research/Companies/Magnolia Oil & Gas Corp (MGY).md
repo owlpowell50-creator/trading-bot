@@ -25,6 +25,7 @@ sources:
 
 - SEC name: Magnolia Oil & Gas Corp; CIK 1698990; SIC 1311
 - ticker used here: MGY
+- former SPAC or shell (combined): closing 2018-07-31, public 2018-08-06 (BOT 1 contract FD-691, `state/fb691/registry.json`). 5 reports whose period ended before the closing are shell reports and are not used for this company; earlier years come only from the company's own later reports (accounting predecessor) or stay blank. [[First-filed early years of a SPAC successor belong to the shell]]
 - research profile: **ENERGY_PRODUCER** (SIC 1311 -> ENERGY_PRODUCER)
 - methods: [[An oil producer's cash flow follows the commodity price, so leverage is tested at low prices]]
 
