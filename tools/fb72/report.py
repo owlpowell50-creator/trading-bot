@@ -31,7 +31,9 @@ def num(x, d=2):
 def state() -> dict:
     return {"eligibility": _j(OUT / "eligibility.json"), "selection": _j(OUT / "selection.json"), "dev": _j(OUT / "dev" / "results.json"),
             "dev_dec": _j(OUT / "dev" / "decisions.json"), "prereg": _j(OUT / "eval_prereg.json"), "eval": _j(OUT / "eval" / "results.json"),
-            "eval_dec": _j(OUT / "eval" / "decisions.json"), "diagnosis": _j(OUT / "diagnosis.json"), "extra": _j(OUT / "report_extra.json") or {}}
+            "eval_dec": _j(OUT / "eval" / "decisions.json"), "diagnosis": _j(OUT / "diagnosis.json"), "extra": _j(OUT / "report_extra.json") or {},
+            "pm": _j(OUT / "postmortem.json"), "eco": _j(OUT / "eco" / "results.json"), "sens": _j(OUT / "eco" / "sensitivity_flat10.json"),
+            "library": _j(OUT / "failure_library.json"), "scorecard": _j(OUT / "scorecard.json"), "next": _j(OUT / "next_cycle.json")}
 
 
 def status_of(cid: str, S: dict) -> str:
@@ -96,6 +98,7 @@ def note(S: dict) -> str:
                 L.append(f"| {name} | {ver} | {x['trades']} | {pct(x['mean_excess_vs_spy'])} | {num(x['t_by_month'])} | {x['validated_edge']} |")
         L.append("")
     # ---------------------------------------------------------------- ideas
+    L += postmortem_lines(S)
     L += ["## STRATEGY IDEAS", "", "Every card answers the owner's ten questions and was written before any of its returns was computed "
           "(`tools/fb72/ideas.py`). Committee verdicts come from the labelled role-based review (`tools/fb72/critique.py`); objections "
           "are kept even when an idea went on.", "",
@@ -204,6 +207,7 @@ def note(S: dict) -> str:
     L += ["## CROSS-BOT INTEGRATION", "", "Inputs used: BOT 1's FD-691 registry and contract (`state/fb691/`), BOT 1's execution simulator "
           "(`bot/reality/execution.py`, level 2, as a cross-check), BOT 2's Titan questions (`state/titan/questions.json`) and FB68 method "
           "notes and lessons (`Research/Methods`, `state/fb68/lessons.json`).", ""] + [f"- {x}" for x in ex.get("crossbot", [])] + [""]
+    L += cycle2_lines(S)
     L += ["## Reproduce", "", "```bash", "python -m tools.fb72 verify            # registry chain + frozen decisions unchanged",
           "python -m tools.fb72 diagnose          # the zero-trade diagnosis", "python -m tools.fb72 status",
           "python -m unittest tests.test_fb72     # synthetic end-to-end test of every lab stage",
@@ -218,6 +222,172 @@ def note(S: dict) -> str:
           "these strategies' development, not from the researcher's knowledge of market history.",
           "- Statistics on 36-48 months have little power: a failed test is not proof that an effect is absent.", ""]
     return "\n".join(L)
+
+
+def _t(x):
+    return "n/a" if x is None else f"{x:+.2f}"
+
+
+def postmortem_lines(S: dict) -> list:
+    pm = S.get("pm")
+    if not pm:
+        return []
+    L = ["## FB72 POSTMORTEM (cycle 1, H72-14)", "",
+         "Computed from the recorded results only: no window was reopened and the 2021-2024 evaluation window is not reused as evidence. "
+         "**Supported** = a recorded number shows it; **possible** = not tested.", "",
+         "| Evaluation check | Passed | Value |", "|---|---|---|"]
+    for c in pm["criteria"]:
+        v = c["value"]
+        v = json.dumps(v, default=lambda o: round(o, 4) if isinstance(o, float) else str(o)) if isinstance(v, (dict, list)) else (f"{v:.4f}" if isinstance(v, float) else v)
+        L.append(f"| {c['check']} | {'yes' if c['passed'] else 'no'} | {v} |")
+    L.append("")
+    for key, title in (("criteria_reading", "Why five of six failed"), ("power", "Sample size and statistical power"), ("factors", "Factor exposures"),
+                       ("regimes", "Market regimes"), ("costs", "Transaction costs"), ("benchmark", "Benchmark selection"), ("execution", "Execution assumptions"),
+                       ("multiple_testing", "Multiple testing: the trial records reconciled"), ("portfolio", "Portfolio construction"),
+                       ("data", "Data availability"), ("drawdown", "Drawdown and the 8% paper kill switch"), ("economics", "Economic explanations")):
+        x = pm.get(key) or {}
+        L += [f"**{title}**", ""] + [f"- supported: {t}" for t in x.get("SUPPORTED", [])] + [f"- possible (not tested): {t}" for t in x.get("POSSIBLE", [])] + \
+             [f"- limit: {t}" for t in x.get("LIMITS", [])]
+        if key == "multiple_testing":
+            L += ["", "| Reading of the trial records | Deflated Sharpe probability of H72-14 |", "|---|---:|"] + \
+                 [f"| {k} | {v:.3f} |" for k, v in x["dsr_sensitivity"].items()] + ["", f"- change for the next cycle: {x['change_for_next_cycle']}"]
+        if key == "drawdown":
+            L.append(f"- decision: {x['decision']}")
+        L.append("")
+    esc = RG.of("escalation")
+    if esc:
+        L += ["| Escalated strategy | Stage | Max drawdown | Universe drawdown | Exposure that fits 8% | Decision |", "|---|---|---:|---:|---:|---|"]
+        for r in esc:
+            b = r["body"]
+            L.append(f"| {b['strategy']} | {b['stage']} | {b['max_drawdown'] * 100:.1f}% | {b['universe_drawdown'] * 100:.1f}% | "
+                     f"{b['exposure_needed'] * 100:.0f}% | {b['decision']} |")
+        L += ["", "Escalated to BOT 2 (independent review) and the owner. The 8% threshold is not changed.", ""]
+    L += ["**Lessons for the design**", ""] + [f"- {t}" for t in pm.get("lessons_for_design", [])] + [""]
+    return L
+
+
+def cycle2_lines(S: dict) -> list:
+    e = S.get("eco")
+    if not e:
+        return []
+    from . import eco as E
+    pop = e["population"]
+    L = ["## STRATEGY ECOSYSTEM (cycle 2, FB72-PROTOCOL-2)", "",
+         "> [!info] Offline historical simulation, development window only",
+         f"> Bars after {E.ECO_CUTOFF} were masked before anything was computed. claude-3 has already seen cycle 1's results on this window, "
+         "so every number here is a development measurement, never independent evidence. No agent can reach a broker.", "",
+         f"Design (frozen in the registry before the run): {pop['economic_agents']} economic agents with three preregistered variants each, "
+         f"one combination agent, {pop['random_agents']} random agents run through the identical procedure, six baselines (factor portfolios "
+         "already seen: comparison only), and BOT 2's H71-0005 formal test. Each agent: the 50 top-scored stocks, equal weight, monthly, "
+         "$100,000 of virtual capital, EXEC-2 costs. Adaptation: one variant chosen on 2017-2018 by a fixed rule. Survival: 2019-2020, "
+         "eight fixed elimination criteria. Support: Holm across agents and the deflated Sharpe ratio with "
+         f"{pop['trials_counted_on_this_window']} trials counted on this window (cycle 1's 16 included).", "",
+         f"**Preregistered outcome:** {pop['economic_survivors']} of {pop['economic_agents']} economic agents and {pop['random_survivors']} of "
+         f"{pop['random_agents']} random agents survived; statistically supported: {', '.join(pop['supported']) or 'none'}; advanced: none; "
+         f"larger generation justified: {'yes' if pop['scale_next_generation'] else 'no'} (rule: {pop['scale_rule']}).", "",
+         "| Agent | Family | Chosen variant | Selection t (IC / gross) | Survival gross excess / month (t) | Mean IC (t) | Quintile order | Placebo pct | Max DD | Eliminated by |",
+         "|---|---|---|---|---|---|---:|---:|---:|---|"]
+    for k, x in e["agents"].items():
+        a = E.AGENTS.get(k) or {"name": "combination: " + ", ".join(x.get("members") or []), "family": "combination"}
+        s = x.get("survival") or {}
+        sel = ((x.get("variants") or {}).get(x.get("chosen")) or {}).get("selection") or {}
+        ge, ic = s.get("gross_excess") or {}, s.get("ic") or {}
+        dd = s.get("max_drawdown_net")
+        if s.get("empty_months") and s.get("empty_months") == s.get("months"):
+            ge = {"mean": None, "t": None}
+        L.append(f"| {k} {a['name']} | {a['family']} | {x.get('chosen', '-')} | {_t((sel.get('ic') or {}).get('t'))} / {_t((sel.get('gross_excess') or {}).get('t'))} | "
+                 f"{pct(ge.get('mean'))} ({_t(ge.get('t'))}) | {num(ic.get('mean'), 3)} ({_t(ic.get('t'))}) | {num(s.get('quintile_order'))} | "
+                 f"{'n/a' if s.get('placebo_percentile') is None else round(s['placebo_percentile'] * 100)} | "
+                 f"{'n/a' if dd is None else f'{dd * 100:.0f}%'} | "
+                 f"{', '.join(x.get('eliminated_by') or []) or 'survived'} |")
+    rnd = [x for k, x in e["random"].items() if k != "RCOMBO"]
+    from collections import Counter
+    cnt = Counter(c for x in rnd for c in x["eliminated_by"])
+    L += ["", f"**Random controls:** {sum(x['survived'] for x in rnd)} of {len(rnd)} survived. Criteria that fired on them: " +
+          ", ".join(f"{k} {v}" for k, v in sorted(cnt.items())) + ". Random portfolios also had mean rank correlations with t up to "
+          f"{max(((x.get('survival') or {}).get('ic') or {}).get('t') or -9 for x in rnd):.2f}: a single agent's t above 2 is not rare by chance.", "",
+          "**Elimination criteria (fixed before the run)**", ""] + [f"- **{k}**: {v}" for k, v in E.ELIM.items()] + [""]
+    L += ["### Baselines (already-seen factor portfolios, same construction)", "",
+          "| Baseline | Survival gross excess / month (t) | Mean IC (t) | Full 2017-2020 gross excess / month (t) | EXEC-2 cost per side |", "|---|---|---|---|---:|"]
+    for k, x in e["baselines"].items():
+        s, fu = x["survival"], x["full"]
+        L.append(f"| {k} ({E.BASELINES[k]}) | {pct(s['gross_excess']['mean'])} ({_t(s['gross_excess']['t'])}) | {num(s['ic']['mean'], 3)} ({_t(s['ic']['t'])}) | "
+                 f"{pct(fu['gross_excess']['mean'])} ({_t(fu['gross_excess']['t'])}) | {s['exec']['avg_cost_per_side'] * 1e4:.0f} bp |")
+    h = e.get("h71_0005")
+    if h:
+        L += ["", "### BOT 2's H71-0005 (accrual reversal): formal development test", "",
+              "- Fundamental mechanism (next-year change in net income / assets, median by accrual quintile): " +
+              ", ".join(f"{k} {v * 100:+.2f} pts" for k, v in h["mechanism_next_year_change_in_roa_median_by_quintile"].items()) +
+              f" → **{'replicated' if h['fundamental_mechanism_replicated'] else 'not replicated'}** (rule: {h['rules']['fundamental']}).",
+              f"- Returns, sector-relative, net of 10 bp a side, 12-month cohorts: long-short (low minus high accruals) "
+              f"{pct(h['long_short_sector_relative_net']['mean'])}/month (t {_t(h['long_short_sector_relative_net']['t'])}); long-only low accruals "
+              f"{pct(h['long_only_low_accrual_sector_relative_net']['mean'])}/month (t {_t(h['long_only_low_accrual_sector_relative_net']['t'])}) → "
+              f"**{h['return_verdict']}**.",
+              f"- Confirmatory look: {h['confirmatory_look']}. Contamination: {h['contamination']}.", ""]
+    sens = S.get("sens")
+    am = [r["body"] for r in RG.of("amendment") if "PROTOCOL-2 amendment 1" in str(r["body"].get("id"))]
+    if am:
+        L += ["### Amendment 1 (post hoc): the cost model failed", "", f"- finding: {am[0]['finding']}", f"- consequence: {am[0]['consequence']}",
+              f"- sensitivity: {am[0]['sensitivity']}", ""]
+    if sens:
+        L += ["| Agent (POST-HOC, flat 10 bp) | Survival net excess / month (t) | Would-be eliminations | Note |", "|---|---|---|---|"]
+        for k, x in sens["agents"].items():
+            s = x.get("survival") or {}
+            ne = s.get("net_excess") or {}
+            note_ = f"{s.get('empty_months')} of 24 months empty" if s.get("empty_months") else ""
+            tt = "no t: no month held stocks" if s.get("empty_months") and s.get("empty_months") == s.get("months") else _t(ne.get("t"))
+            L.append(f"| {k} | {pct(ne.get('mean'))} ({tt}) | {', '.join(x.get('eliminated_by') or []) or 'none'} | {note_} |")
+        rs = [x for k, x in sens["random"].items() if k != "RCOMBO"]
+        L += ["", f"Under flat costs {sum(x['survived'] for x in rs)} of {len(rs)} random agents would pass every criterion; economic agents: "
+              f"{sum(x['survived'] for k, x in sens['agents'].items() if k in E.AGENTS)} of {len(E.AGENTS)}. Nothing here survives, is supported "
+              "or advances: it was recorded after the results.", ""]
+        sd = sens.get("spread_diagnostics") or {}
+        if sd:
+            L += ["**EXEC-2 spread estimator by dollar-volume decile (survival-period formations)**", "",
+                  "| Decile | Median ADV ($m) | Median daily volatility | Median estimated half spread |", "|---|---:|---:|---:|"]
+            for k, v in sorted(sd["by_dollar_volume_decile"].items(), key=lambda kv: int(kv[0][1:].split(" ")[0])):
+                L.append(f"| {k} | {v['median_adv_musd']:.0f} | {v['median_daily_vol'] * 100:.2f}% | {v['median_half_spread_bp']:.0f} bp |")
+            L += ["", f"Rank correlation of the estimate with volatility {num(sd.get('rank_corr_with_volatility'))}, with dollar volume "
+                  f"{num(sd.get('rank_corr_with_dollar_volume'))} ({sd['name_months']} name-months). {sd['label']}.", ""]
+    lib = S.get("library")
+    if lib:
+        L += ["## STRATEGY FAILURE LIBRARY", "", f"`data/fb72/failure_library.json`: {lib['count']} entries, each with the hypothesis, code and data "
+              "versions, registered parameters, results, the reason, supported lessons, untested explanations and whether more work is justified. "
+              f"{lib['rule']}. `library.check(idea)` lists the entries a new idea resembles before it is registered.", "",
+              "| ID | Cycle | Idea | Verdict | More work justified? | How |", "|---|---:|---|---|---|---|"]
+        for x in lib["entries"]:
+            fi = x.get("further_investigation") or {}
+            L.append(f"| {x['id']} | {x['cycle']} | {x['hypothesis']} | {x.get('verdict')} | {'yes' if fi.get('justified') else 'no'} | {fi.get('how', '')} |")
+        L.append("")
+    pk = sorted((OUT / "packages").glob("*/manifest.json")) if (OUT / "packages").exists() else []
+    if pk:
+        L += ["## INDEPENDENT VALIDATION PACKAGES", "", "No inventor approves its own research. Each package lists what an independent "
+              "reviewer should check, the file hashes, the registry state, the GitHub runs and the commands; `library.verify_package(id)` "
+              "recomputes the hashes, the chain and key statistics. Addressed to BOT 2, the independent Vault Auditor (no session or note holds "
+              "this role yet) and the CEO.", ""]
+        for f in pk:
+            m = json.loads(f.read_text())
+            L += [f"**{m['id']}** (`{f.parent.relative_to(ROOT)}`), commit {str(m['commit'])[:7]}:", ""] + [f"- {c}" for c in m["what_to_check"]] + [""]
+    sc = S.get("scorecard")
+    if sc:
+        L += ["## RESEARCH SCORECARD", "", "| Measure | Count |", "|---|---|"]
+        for grp in ("hypotheses", "rejected_before_testing"):
+            for k, v in sc[grp].items():
+                L.append(f"| {grp.replace('_', ' ')}: {k.replace('_', ' ')} | {v} |")
+        for cyc, v in sc["financial_experiments"].items():
+            L.append(f"| financial experiments, {cyc.replace('_', ' ')} | " + "; ".join(f"{k.replace('_', ' ')} {x}" for k, x in v.items()) + " |")
+        for cyc, v in sc["outcomes"].items():
+            L.append(f"| outcomes, {cyc.replace('_', ' ')} | " + "; ".join(f"{k.replace('_', ' ')} {x}" for k, x in v.items()) + " |")
+        L += [f"| engineering tests | {sc['engineering_tests']['unit_tests_in_tests/test_fb72.py']} unit tests: {sc['engineering_tests']['what_they_are']} |",
+              f"| approved for trading | {sc['approved_for_trading']} |", f"| approved for additional research | {sc['approved_for_additional_research']} |", ""]
+        L += [f"- {k}: {v}" for k, v in sc["definitions"].items()] + [""]
+    nx = S.get("next")
+    if nx:
+        L += ["## NEXT RESEARCH CYCLE (prioritised)", "", "| # | Item | Why | Needs |", "|---:|---|---|---|"]
+        for x in nx:
+            L.append(f"| {x['priority']} | {x['item']} | {x['why']} | {x['needs']} |")
+        L.append("")
+    return L
 
 
 def checkpoint(S: dict) -> dict:

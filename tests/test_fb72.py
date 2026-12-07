@@ -348,3 +348,24 @@ class Postmortem(unittest.TestCase):
         self.assertGreater(pm["power"]["evaluation_gate"]["mde_80pct"], 0.01)
         self.assertEqual(sum(1 for c in pm["criteria"] if not c["passed"]), 5)
         self.assertTrue(PM.escalations())
+
+
+class Library(unittest.TestCase):
+    def test_library_scorecard_and_packages(self):
+        if not (ROOT / "data/fb72/eco/results.json").exists():
+            self.skipTest("no ecosystem results in this checkout")
+        from tools.fb72 import library as L
+        lib = L.failure_library()
+        ids = {e["id"] for e in lib["entries"]}
+        self.assertTrue({"H72-03", "H72-14", "E07", "N03", "H71-0005"} <= ids)
+        for e in lib["entries"]:
+            self.assertIn(e["kind"], ("REVISION", "NEW EXPERIMENT"))
+            self.assertIn("justified", e["further_investigation"])
+        sc = L.scorecard()
+        self.assertEqual(sc["approved_for_trading"], 0)
+        self.assertEqual(sc["outcomes"]["cycle_2"]["advanced"], 0)
+        self.assertTrue(L.check("buy companies whose gross margin expands"))
+        for pid in L.PACKAGE_FILES:
+            if (ROOT / "data/fb72/packages" / pid / "manifest.json").exists():
+                v = L.verify_package(pid)
+                self.assertTrue(v["registry"]["chain_intact"])

@@ -1,0 +1,1601 @@
+{
+ "entries": [
+  {
+   "id": "H72-01",
+   "cycle": 1,
+   "hypothesis": "Cash conversion inflection with weak price",
+   "mechanism": "Cash flow is harder to manage than accrual earnings; a rise in cash conversion is real economic improvement. If investors anchor on reported EPS and on the stock's recent weakness, the improvement is priced slowly.",
+   "family": "FUNDAMENTAL IMPROVEMENT",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-01.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "development",
+   "verdict": "DEV INCONCLUSIVE",
+   "parameters": {
+    "H": 3,
+    "top": 0.3
+   },
+   "results": {
+    "net_excess_per_month": 0.0009738195253696668,
+    "t": 0.5000841337857065,
+    "months": 48,
+    "factor_alpha": {
+     "b": 0.0018168236181562176,
+     "t": 1.8337758829696968
+    },
+    "max_drawdown": -0.3645718451351113
+   },
+   "reason": "Newey-West |t| >= 1.5 in that direction",
+   "supported_lessons": [
+    "factor exposure: MOM beta -0.37 (t -6.2), SMB beta +0.21 (t +3.0); alpha +0.0018 (t +1.83)",
+    "year by year: worst 2019 (-0.0007/month), best 2020 (+0.0032/month)",
+    "market regime (SPY vs its 10-month average): above -0.0007 (n 41), below +0.0108 (n 7)",
+    "liquidity: above_median_dollar_volume 0.0003, below_median -0.0038",
+    "1 of 48 months had no cohort with 10 names (held the universe instead)",
+    "sector-neutral gross excess +0.0015/month (t 0.96)"
+   ],
+   "untested_explanations": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "48 months may be too few to see an effect of plausible size - a power limit, not evidence of absence",
+    "annual SEC values arrive late (filed 2-3 months after the year end); the market may react to the earnings release before the 10-K - NOT TESTED (no release dates in the data)"
+   ],
+   "further_investigation": {
+    "justified": true,
+    "how": "REVISION only on unseen data (both FB72 windows are spent for this family)",
+    "why": "right sign in every window, too little power to decide"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-02",
+   "cycle": 1,
+   "hypothesis": "Earnings surprise drift without analyst forecasts",
+   "mechanism": "Investors underreact to earnings news; a seasonal-random-walk surprise is a free proxy for 'better than expected'.",
+   "family": "EARNINGS EXPECTATIONS",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-02.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NOT SELECTED",
+   "reason": "priority score 13 below the five selected",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": {
+    "H": 1,
+    "top": 0.1
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "tested in cycle 2 if specified there; otherwise a later cycle",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-03",
+   "cycle": 1,
+   "hypothesis": "Buybacks funded by free cash flow",
+   "mechanism": "Managers know their business best; repurchases funded internally signal confidence and discipline, while debt-funded or SBC-offsetting buybacks do not.",
+   "family": "CAPITAL ALLOCATION",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-03.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "development",
+   "verdict": "DEV FAILED",
+   "parameters": {
+    "H": 3,
+    "down": 0.02
+   },
+   "results": {
+    "net_excess_per_month": -0.0015626160965108115,
+    "t": -0.706559500948054,
+    "months": 48,
+    "factor_alpha": {
+     "b": 0.002692024054164286,
+     "t": 1.4203082943747127
+    },
+    "max_drawdown": -0.36328410065753447
+   },
+   "reason": "mean net excess has the predicted sign (+); Newey-West |t| >= 1.5 in that direction; same sign in both development halves; placebo: beats 90% of random portfolios (avoid list: below 10%)",
+   "supported_lessons": [
+    "factor exposure: MOM beta -0.10 (t -2.0); alpha +0.0027 (t +1.42)",
+    "year by year: worst 2020 (-0.0059/month), best 2017 (+0.0026/month)",
+    "market regime (SPY vs its 10-month average): above -0.0007 (n 41), below -0.0065 (n 7)",
+    "liquidity: above_median_dollar_volume -0.0008, below_median -0.0035",
+    "sector-neutral gross excess -0.0015/month (t -1.07)"
+   ],
+   "untested_explanations": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "48 months may be too few to see an effect of plausible size - a power limit, not evidence of absence",
+    "annual SEC values arrive late (filed 2-3 months after the year end); the market may react to the earnings release before the 10-K - NOT TESTED (no release dates in the data)"
+   ],
+   "further_investigation": {
+    "justified": false,
+    "how": "a NEW EXPERIMENT only if a different mechanism is stated; a rule change is a revision and would need unseen data",
+    "why": "failed its preregistered gate"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-04",
+   "cycle": 1,
+   "hypothesis": "Deleveraging with intact cash flow",
+   "mechanism": "Lower leverage reduces distress risk; equity holders keep the gain, which the market may price late when investors still label the firm 'levered'.",
+   "family": "CAPITAL ALLOCATION",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-04.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "development",
+   "verdict": "DEV FAILED",
+   "parameters": {
+    "H": 3,
+    "pts": 0.05
+   },
+   "results": {
+    "net_excess_per_month": 0.0035130383909953307,
+    "t": 1.3806885170905372,
+    "months": 48,
+    "factor_alpha": {
+     "b": 0.0008564114849372752,
+     "t": 0.42981880956477875
+    },
+    "max_drawdown": -0.3105730057409063
+   },
+   "reason": "Newey-West |t| >= 1.5 in that direction; same sign in both development halves",
+   "supported_lessons": [
+    "factor exposure: HML beta -0.43 (t -2.8), QMJ beta -0.18 (t -2.0), SMB beta +0.19 (t +2.1); alpha +0.0009 (t +0.43)",
+    "year by year: worst 2018 (-0.0034/month), best 2020 (+0.0134/month)",
+    "market regime (SPY vs its 10-month average): above +0.0016 (n 41), below +0.0145 (n 7)",
+    "liquidity: above_median_dollar_volume 0.0011, below_median 0.0048",
+    "sector-neutral gross excess +0.0009/month (t 0.45)"
+   ],
+   "untested_explanations": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "48 months may be too few to see an effect of plausible size - a power limit, not evidence of absence",
+    "annual SEC values arrive late (filed 2-3 months after the year end); the market may react to the earnings release before the 10-K - NOT TESTED (no release dates in the data)"
+   ],
+   "further_investigation": {
+    "justified": false,
+    "how": "a NEW EXPERIMENT only if a different mechanism is stated; a rule change is a revision and would need unseen data",
+    "why": "failed its preregistered gate"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-05",
+   "cycle": 1,
+   "hypothesis": "Price crash without fundamental damage",
+   "mechanism": "Forced or flow-driven selling (index changes, fund redemptions, sector panics) pushes prices below value; the reports say the business has not broken.",
+   "family": "TEMPORARY DISLOCATIONS",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-05.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NOT SELECTED",
+   "reason": "priority score 15 below the five selected",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": {
+    "H": 3,
+    "crash": -0.3
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "tested in cycle 2 if specified there; otherwise a later cycle",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-06",
+   "cycle": 1,
+   "hypothesis": "Industry capital discipline",
+   "mechanism": "Capital cycle: when an industry stops adding capacity, supply tightens and returns on capital recover; investors look at demand, not at the supply response.",
+   "family": "INDUSTRY CAPITAL CYCLES",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-06.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "development",
+   "verdict": "DEV FAILED",
+   "parameters": {
+    "H": 6,
+    "bottom": 0.3333333333333333
+   },
+   "results": {
+    "net_excess_per_month": -0.0010741353608236944,
+    "t": -0.7716587929054289,
+    "months": 48,
+    "factor_alpha": {
+     "b": -0.0011133097871155113,
+     "t": -0.7003503684070942
+    },
+    "max_drawdown": -0.3411080217959873
+   },
+   "reason": "mean net excess has the predicted sign (+); Newey-West |t| >= 1.5 in that direction; same sign in both development halves; factor alpha has the predicted sign; placebo: beats 90% of random portfolios (avoid list: below 10%)",
+   "supported_lessons": [
+    "factor exposure: HML beta -0.21 (t -2.1), MOM beta -0.17 (t -2.8), SMB beta +0.18 (t +2.3); alpha -0.0011 (t -0.70)",
+    "year by year: worst 2017 (-0.0031/month), best 2019 (+0.0003/month)",
+    "market regime (SPY vs its 10-month average): above -0.0022 (n 41), below +0.0058 (n 7)",
+    "liquidity: above_median_dollar_volume 0.0009, below_median -0.0008",
+    "sector-neutral gross excess -0.0000/month (t -0.01)"
+   ],
+   "untested_explanations": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "48 months may be too few to see an effect of plausible size - a power limit, not evidence of absence"
+   ],
+   "further_investigation": {
+    "justified": false,
+    "how": "a NEW EXPERIMENT only if a different mechanism is stated; a rule change is a revision and would need unseen data",
+    "why": "failed its preregistered gate"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-07",
+   "cycle": 1,
+   "hypothesis": "Customer-supplier spillover",
+   "mechanism": "Limited attention to economic links.",
+   "family": "INDUSTRY CAPITAL CYCLES",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-07.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NEEDS DATA",
+   "reason": "Customer links from 10-K disclosures, dated, would be needed (request to BOT 1).",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": true,
+    "how": "after the data exist (request sent to BOT 1)",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-08",
+   "cycle": 1,
+   "hypothesis": "Industry-relative cheap quality",
+   "mechanism": "Investors extrapolate industry gloom to every member; strong balance sheets survive and re-rate.",
+   "family": "QUALITY AND VALUATION",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-08.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "REJECT",
+   "reason": "Duplicate of a dead, already-seen factor family; testing it again invites data mining.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": false,
+    "how": "-",
+    "why": "REJECT"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-09",
+   "cycle": 1,
+   "hypothesis": "Low leverage after rate shocks",
+   "mechanism": "Refinancing costs hit levered firms first.",
+   "family": "MARKET REGIMES",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-09.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "REJECT",
+   "reason": "Not falsifiable with the available history; revisit with prospective data.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": false,
+    "how": "-",
+    "why": "REJECT"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-10",
+   "cycle": 1,
+   "hypothesis": "Dividend initiation or resumption",
+   "mechanism": "A dividend commits cash every year; boards start one only when they expect durable cash flow (signalling).",
+   "family": "EVENT-DRIVEN RESEARCH",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-10.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NOT SELECTED",
+   "reason": "priority score 14 below the five selected",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": {
+    "H": 3
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "tested in cycle 2 if specified there; otherwise a later cycle",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-11",
+   "cycle": 1,
+   "hypothesis": "Weekly reversal in liquid stocks without news",
+   "mechanism": "Liquidity providers demand a premium to absorb non-information selling; prices bounce back.",
+   "family": "MARKET MICROSTRUCTURE",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-11.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NOT SELECTED",
+   "reason": "priority score 13 below the five selected",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": {
+    "H": "1w",
+    "bottom": 0.1
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "tested in cycle 2 if specified there; otherwise a later cycle",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-12",
+   "cycle": 1,
+   "hypothesis": "Deep pessimism with turning margins",
+   "mechanism": "Investors extrapolate bad news; the latest 10-K shows the turn before sentiment does.",
+   "family": "CONTRARIAN RESEARCH",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-12.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "MERGE",
+   "reason": "Merged into H72-05 as a recorded variant idea; not tested separately in this challenge.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": false,
+    "how": "-",
+    "why": "MERGE"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-13",
+   "cycle": 1,
+   "hypothesis": "Stock compensation blind spot",
+   "mechanism": "Adjusted earnings exclude SBC; investors who use them understate costs and dilution.",
+   "family": "CAPITAL ALLOCATION",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-13.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "development",
+   "verdict": "DEV FAILED",
+   "parameters": {
+    "H": 3,
+    "top": 0.1
+   },
+   "results": {
+    "net_excess_per_month": 0.014713751393379286,
+    "t": 3.169040876760698,
+    "months": 48,
+    "factor_alpha": {
+     "b": 0.0012552743775322657,
+     "t": 0.5646122457284375
+    },
+    "max_drawdown": -0.2528783622874202
+   },
+   "reason": "mean net excess has the predicted sign (-); Newey-West |t| >= 1.5 in that direction; same sign in both development halves; factor alpha has the predicted sign; placebo: beats 90% of random portfolios (avoid list: below 10%)",
+   "supported_lessons": [
+    "factor exposure: CMA beta -0.77 (t -5.3), HML beta -0.57 (t -3.2), SMB beta +0.58 (t +4.5); alpha +0.0013 (t +0.56)",
+    "year by year: worst 2020 (+0.0335/month), best 2019 (+0.0062/month)",
+    "market regime (SPY vs its 10-month average): above +0.0112 (n 41), below +0.0354 (n 7)",
+    "liquidity: above_median_dollar_volume 0.0223, below_median 0.0099",
+    "sector-neutral gross excess +0.0085/month (t 2.89)"
+   ],
+   "untested_explanations": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "48 months may be too few to see an effect of plausible size - a power limit, not evidence of absence"
+   ],
+   "further_investigation": {
+    "justified": false,
+    "how": "a NEW EXPERIMENT only if a different mechanism is stated; a rule change is a revision and would need unseen data",
+    "why": "failed its preregistered gate"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-14",
+   "cycle": 1,
+   "hypothesis": "Persistent cash conversion with clean working capital",
+   "mechanism": "Removes the working-capital objection to H72-01: the improvement is in the business, not in the timing of collections.",
+   "family": "FUNDAMENTAL IMPROVEMENT",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-14.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "evaluation",
+   "verdict": "EVAL INCONCLUSIVE",
+   "results": {
+    "net_excess_per_month": 0.0014828192886393945,
+    "t": 0.3398861027493622,
+    "months": 35,
+    "deflated_sharpe": 0.02915012633239794,
+    "max_drawdown": -0.27129751534950564
+   },
+   "reason": "mean net excess has the predicted sign, Newey-West |t| >= 2.0; Holm-adjusted one-sided p < 0.05; deflated Sharpe probability >= 0.95; factor alpha with the predicted sign, |t| >= 1.5; placebo: beats 95% (avoid list: below 5%)",
+   "supported_lessons": [
+    "factor exposure: MOM beta -0.26 (t -2.7); alpha +0.0017 (t +0.33)",
+    "year by year: worst 2024 (-0.0108/month), best 2023 (+0.0084/month)",
+    "market regime (SPY vs its 10-month average): above +0.0051 (n 25), below -0.0077 (n 10)",
+    "liquidity: above_median_dollar_volume 0.0007, below_median 0.0022",
+    "sector-neutral gross excess +0.0030/month (t 0.93)"
+   ],
+   "untested_explanations": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "35 months may be too few to see an effect of plausible size - a power limit, not evidence of absence",
+    "annual SEC values arrive late (filed 2-3 months after the year end); the market may react to the earnings release before the 10-K - NOT TESTED (no release dates in the data)"
+   ],
+   "parameters": {
+    "H": 3
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "REVISION only on unseen data (both FB72 windows are spent for this family)",
+    "why": "right sign in every window, too little power to decide"
+   },
+   "kind": "REVISION"
+  },
+  {
+   "id": "H72-15",
+   "cycle": 1,
+   "hypothesis": "Post-shell-merger structural drag (SPACs and reverse mergers)",
+   "mechanism": "Sponsor promote, warrants and earnouts dilute holders; projections in SPAC deals are not bound by IPO liability rules, so valuations are set on optimistic forecasts.",
+   "family": "EVENT-DRIVEN RESEARCH",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-15.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NOT TESTABLE",
+   "reason": "development sample 30 < 300",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": {
+    "H": 1,
+    "hi": 23,
+    "lo": 3
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "tested in cycle 2 if specified there; otherwise a later cycle",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-16",
+   "cycle": 1,
+   "hypothesis": "Insider buying clusters",
+   "mechanism": "Insiders know more.",
+   "family": "CAPITAL ALLOCATION",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-16.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NEEDS DATA",
+   "reason": "Request to BOT 1: parsed Form 4 open-market purchases with acceptance times.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": true,
+    "how": "after the data exist (request sent to BOT 1)",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-17",
+   "cycle": 1,
+   "hypothesis": "Index deletion rebound",
+   "mechanism": "Index funds must sell regardless of value.",
+   "family": "TEMPORARY DISLOCATIONS",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-17.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NEEDS DATA",
+   "reason": "No approved source.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": true,
+    "how": "after the data exist (request sent to BOT 1)",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-18",
+   "cycle": 1,
+   "hypothesis": "Revenue growth without cash",
+   "mechanism": "Growth bought with working capital or capex does not produce owner cash.",
+   "family": "FUNDAMENTAL IMPROVEMENT",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-18.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "MERGE",
+   "reason": "Measured as H72-01's control arm (the low-cash-conversion side), not as its own strategy.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": {
+    "H": 3,
+    "top": 0.3333333333333333
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "-",
+    "why": "MERGE"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H72-19",
+   "cycle": 1,
+   "hypothesis": "Expectation gap versus analyst consensus",
+   "mechanism": "Analysts revise slowly.",
+   "family": "EARNINGS EXPECTATIONS",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-1",
+    "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+    "spec": "H72-19.spec-1"
+   },
+   "data_version": "FB40 universe + FB63.1 SEC and daily caches (GitHub runs eligibility 47890242164, develop 47893138404, evaluate 47893598243)",
+   "stage": "before testing",
+   "verdict": "NEEDS DATA",
+   "reason": "Not available.",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "parameters": null,
+   "further_investigation": {
+    "justified": true,
+    "how": "after the data exist (request sent to BOT 1)",
+    "why": "never tested"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "COMBO",
+   "cycle": 2,
+   "hypothesis": "combination of E01, E02, E07, E09, E10",
+   "mechanism": "rank average",
+   "family": "combination",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "base",
+    "params": null
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.0035977754199669368,
+     "n": 24,
+     "sd": 0.027247435462013476,
+     "se": 0.0057166284091767095,
+     "t": 0.6293526817645783
+    },
+    "survival_ic": {
+     "mean": 0.01872978728089995,
+     "n": 24,
+     "sd": 0.09170638896143284,
+     "se": 0.020953193497354066,
+     "t": 0.8938870002448608
+    },
+    "max_drawdown": -0.3559965950432562,
+    "placebo_percentile": 0.84,
+    "deflated_sharpe": 0.0011395904822200653
+   },
+   "supported_lessons": [
+    "survival-period gross excess +0.36%/month (t 0.63)",
+    "mean rank correlation +0.019 (t 0.89)",
+    "factor exposures: HML -0.65 (t -2.3), QMJ -0.50 (t -2.0), SMB +0.41 (t +2.9)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X5_statistical_weakness"
+    ],
+    "net_excess": {
+     "mean": 0.002009332086633599,
+     "n": 24,
+     "sd": 0.02729450661190785,
+     "se": 0.005726592390770241,
+     "t": 0.35087744150816697
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E01",
+   "cycle": 2,
+   "hypothesis": "Earnings-announcement return drift",
+   "mechanism": "the stock's own 3-day reaction to its latest earnings release (8-K item 2.02), net of SPY, measures the surprise against expectations; prices underreact and drift the same way",
+   "family": "market expectations",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "r84",
+    "params": {
+     "recency": 84
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.009021773896305976,
+     "n": 24,
+     "sd": 0.030939307370229648,
+     "se": 0.007747215859448734,
+     "t": 1.1645182036980102
+    },
+    "survival_ic": {
+     "mean": -0.011505150523001417,
+     "n": 24,
+     "sd": 0.06102982550845877,
+     "se": 0.010486764935545664,
+     "t": -1.0971115109106584
+    },
+    "max_drawdown": -0.30664330661677053,
+    "placebo_percentile": 1.0,
+    "deflated_sharpe": 0.0357906767311732
+   },
+   "supported_lessons": [
+    "survival-period gross excess +0.90%/month (t 1.16)",
+    "mean rank correlation -0.012 (t -1.1)",
+    "factor exposures: HML -1.25 (t -3.8), QMJ -0.67 (t -2.5), SMB +0.78 (t +3.4)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": 0.008219103062972641,
+     "n": 24,
+     "sd": 0.03102286775040914,
+     "se": 0.007748821864083975,
+     "t": 1.06069067106426
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E02",
+   "cycle": 2,
+   "hypothesis": "Standardized earnings surprise (10-Q)",
+   "mechanism": "seasonal-random-walk surprise of quarterly net income; investors underreact to surprises",
+   "family": "market expectations",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "base",
+    "params": {
+     "days": 61
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X2_underperformance: mean net excess below zero in BOTH the selection and the survival period; X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0; X6_overfitting: survival-period mean net excess below zero although the selection-period t was at least 1.5, OR the survival-period gross excess below the median of 200 random reshuffles; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": -0.0033642406616774534,
+     "n": 24,
+     "sd": 0.020147215613801714,
+     "se": 0.00468596141501946,
+     "t": -0.7179403250940942
+    },
+    "survival_ic": {
+     "mean": -0.011780507667285023,
+     "n": 24,
+     "sd": 0.13142800200375243,
+     "se": 0.0231986645980552,
+     "t": -0.5078097326461029
+    },
+    "max_drawdown": -0.3030275230900942,
+    "placebo_percentile": 0.03,
+    "deflated_sharpe": 1.6242744121930386e-07
+   },
+   "supported_lessons": [
+    "survival-period gross excess -0.34%/month (t -0.72)",
+    "mean rank correlation -0.012 (t -0.51)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": -0.0046282359950107895,
+     "n": 24,
+     "sd": 0.020065149888835686,
+     "se": 0.004678461743231799,
+     "t": -0.9892644738853171
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E03",
+   "cycle": 2,
+   "hypothesis": "Accrual reversal (BOT 2's H71-0005)",
+   "mechanism": "earnings far above operating cash flow (high accruals) fade next year; low-accrual firms are underpriced against them",
+   "family": "earnings quality",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "rev",
+    "params": {
+     "min_assets": 1000000000.0,
+     "scale": "revenue"
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X1_drawdown: net maximum drawdown worse than 1.25 x the equal-weight universe's (survival period); X3_risk_exposure: beta to the universe above 1.3, OR an average largest-sector share above 40%, OR the mean of the two worst monthly excess returns below -8%; X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.0024768649113948477,
+     "n": 24,
+     "sd": 0.04532057507688762,
+     "se": 0.007976159508117657,
+     "t": 0.3105335229158899
+    },
+    "survival_ic": {
+     "mean": -0.016344883046099375,
+     "n": 24,
+     "sd": 0.08871367712128313,
+     "se": 0.018649232194963058,
+     "t": -0.8764373179134924
+    },
+    "max_drawdown": -0.4161310671394175,
+    "placebo_percentile": 0.87,
+    "deflated_sharpe": 0.007111389191248818
+   },
+   "supported_lessons": [
+    "survival-period gross excess +0.25%/month (t 0.31)",
+    "mean rank correlation -0.016 (t -0.88)",
+    "factor exposures: SMB +0.78 (t +2.7)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X1_drawdown",
+     "X3_risk_exposure",
+     "X5_statistical_weakness",
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": 0.002297742578061512,
+     "n": 24,
+     "sd": 0.04529140135295406,
+     "se": 0.00796725930057123,
+     "t": 0.28839811676479143
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E04",
+   "cycle": 2,
+   "hypothesis": "Crash with intact fundamentals",
+   "mechanism": "a 3-month fall of 30% or more without revenue decline, negative cash flow or a distress 8-K overshoots",
+   "family": "behavioral finance",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "m40",
+    "params": {
+     "crash": -0.4
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.012076364330387225,
+     "n": 24,
+     "sd": 0.039420228142060414,
+     "se": 0.007709797576241731,
+     "t": 1.5663659403460044
+    },
+    "survival_ic": null,
+    "max_drawdown": -0.31576607934832257,
+    "placebo_percentile": 1.0,
+    "deflated_sharpe": 0.010957707888175183
+   },
+   "supported_lessons": [
+    "survival-period gross excess +1.21%/month (t 1.57)",
+    "21 of 24 months had fewer than 20 eligible stocks"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [],
+    "net_excess": {
+     "mean": 0.011669760197821823,
+     "n": 24,
+     "sd": 0.03896287433798355,
+     "se": 0.007561458463280214,
+     "t": 1.5433213386666411
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E05",
+   "cycle": 2,
+   "hypothesis": "Dividend initiation",
+   "mechanism": "a first dividend is a costly signal of durable cash flow",
+   "family": "capital allocation",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "ocf",
+    "params": {
+     "mode": "two_years_ocf"
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X2_underperformance: mean net excess below zero in BOTH the selection and the survival period; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0; X6_overfitting: survival-period mean net excess below zero although the selection-period t was at least 1.5, OR the survival-period gross excess below the median of 200 random reshuffles; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": -1.2920075888785594e-18,
+     "n": 24,
+     "sd": 1.4441080981298276e-16,
+     "se": 2.0412414523193151e-10,
+     "t": -6.329518673112113e-09
+    },
+    "survival_ic": null,
+    "max_drawdown": -0.3157660793483227,
+    "placebo_percentile": 0.0,
+    "deflated_sharpe": 5.1281279478399e-07
+   },
+   "supported_lessons": [
+    "survival-period gross excess -0.00%/month (t -0.0)",
+    "24 of 24 months had fewer than 20 eligible stocks",
+    "factor exposures: SMB -0.00 (t -2.2)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X2_underperformance",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": -5.841397423208446e-05,
+     "n": 24,
+     "sd": 8.652619896144217e-06,
+     "se": 2.627554929589007e-06,
+     "t": -22.231304691019865
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E06",
+   "cycle": 2,
+   "hypothesis": "Revenue acceleration with a weak price",
+   "mechanism": "revenue growth speeding up while the stock lags: the market extrapolates the past slowdown",
+   "family": "growth",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "q33",
+    "params": {
+     "mom_q": 0.3333333333333333
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X1_drawdown: net maximum drawdown worse than 1.25 x the equal-weight universe's (survival period); X2_underperformance: mean net excess below zero in BOTH the selection and the survival period; X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0; X6_overfitting: survival-period mean net excess below zero although the selection-period t was at least 1.5, OR the survival-period gross excess below the median of 200 random reshuffles; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": -0.0009800509626519552,
+     "n": 24,
+     "sd": 0.037202480672960156,
+     "se": 0.00641415576548533,
+     "t": -0.15279500506140253
+    },
+    "survival_ic": {
+     "mean": -0.04002658571376754,
+     "n": 24,
+     "sd": 0.10647575429499934,
+     "se": 0.02070278234155739,
+     "t": -1.9333916114946943
+    },
+    "max_drawdown": -0.4002609101534794,
+    "placebo_percentile": 0.04,
+    "deflated_sharpe": 0.0013372893637420558
+   },
+   "supported_lessons": [
+    "survival-period gross excess -0.10%/month (t -0.15)",
+    "mean rank correlation -0.040 (t -1.93)",
+    "factor exposures: MOM -0.71 (t -5.2)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X2_underperformance",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": -0.001583321462651956,
+     "n": 24,
+     "sd": 0.03724422772593696,
+     "se": 0.006429045069284473,
+     "t": -0.24627630473714712
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E07",
+   "cycle": 2,
+   "hypothesis": "Gross-margin expansion",
+   "mechanism": "a rising gross margin signals pricing power or cost advantage that the market prices slowly",
+   "family": "quality",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "big",
+    "params": {
+     "min_rev_g": null,
+     "min_delta": 0.02
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.020727939309807587,
+     "n": 24,
+     "sd": 0.02746395211047688,
+     "se": 0.00601943975750586,
+     "t": 3.4434997516107972
+    },
+    "survival_ic": {
+     "mean": 0.045096177420428346,
+     "n": 24,
+     "sd": 0.15767363538960386,
+     "se": 0.02328553926993732,
+     "t": 1.9366602120591445
+    },
+    "max_drawdown": -0.285097981436211,
+    "placebo_percentile": 1.0,
+    "deflated_sharpe": 0.8217104251595732
+   },
+   "supported_lessons": [
+    "survival-period gross excess +2.07%/month (t 3.44)",
+    "mean rank correlation +0.045 (t 1.94)",
+    "factor exposures: HML -0.83 (t -4.0), MOM -0.34 (t -3.0), SMB +0.60 (t +4.4)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [],
+    "net_excess": {
+     "mean": 0.020501501643140914,
+     "n": 24,
+     "sd": 0.02748410914279577,
+     "se": 0.006021295741993271,
+     "t": 3.4048322025043336
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": true,
+    "how": "a preregistered test on UNSEEN data only (it was eliminated by the defective cost model; the flat-cost pass is post hoc)",
+    "why": "post-hoc candidate"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E08",
+   "cycle": 2,
+   "hypothesis": "52-week-high proximity",
+   "mechanism": "investors anchor on the 52-week high and underreact to news that pushes a price near it (George and Hwang 2004)",
+   "family": "behavioral finance",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "base",
+    "params": {
+     "look": 252
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X2_underperformance: mean net excess below zero in BOTH the selection and the survival period; X3_risk_exposure: beta to the universe above 1.3, OR an average largest-sector share above 40%, OR the mean of the two worst monthly excess returns below -8%; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0; X6_overfitting: survival-period mean net excess below zero although the selection-period t was at least 1.5, OR the survival-period gross excess below the median of 200 random reshuffles; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": -0.0022092219396970605,
+     "n": 24,
+     "sd": 0.05375956596087118,
+     "se": 0.00688187634403914,
+     "t": -0.32102028999847076
+    },
+    "survival_ic": {
+     "mean": -0.021562641126254847,
+     "n": 24,
+     "sd": 0.27210579492256987,
+     "se": 0.039863329797077185,
+     "t": -0.5409141994915798
+    },
+    "max_drawdown": -0.17615985803944645,
+    "placebo_percentile": 0.22,
+    "deflated_sharpe": 0.0007691900165692767
+   },
+   "supported_lessons": [
+    "survival-period gross excess -0.22%/month (t -0.32)",
+    "mean rank correlation -0.022 (t -0.54)",
+    "factor exposures: HML +0.80 (t +3.7), MOM +0.78 (t +5.5), QMJ +1.54 (t +6.6), SMB -0.68 (t -3.6)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X2_underperformance",
+     "X3_risk_exposure",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": -0.003875397606363729,
+     "n": 24,
+     "sd": 0.053688412246048846,
+     "se": 0.006880895884693807,
+     "t": -0.563211196812954
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E09",
+   "cycle": 2,
+   "hypothesis": "Short-term reversal",
+   "mechanism": "last month's losers rebound as liquidity providers are paid for absorbing flows",
+   "family": "mean reversion",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "ind",
+    "params": {
+     "mode": "ind"
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X3_risk_exposure: beta to the universe above 1.3, OR an average largest-sector share above 40%, OR the mean of the two worst monthly excess returns below -8%; X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.013301034346715259,
+     "n": 24,
+     "sd": 0.046077938086837716,
+     "se": 0.006333680511687257,
+     "t": 2.1000481982271535
+    },
+    "survival_ic": {
+     "mean": 0.03255447232524425,
+     "n": 24,
+     "sd": 0.13578430759896953,
+     "se": 0.016573308339375033,
+     "t": 1.9642712039515373
+    },
+    "max_drawdown": -0.34450432529305774,
+    "placebo_percentile": 1.0,
+    "deflated_sharpe": 0.020011337344640667
+   },
+   "supported_lessons": [
+    "survival-period gross excess +1.33%/month (t 2.1)",
+    "mean rank correlation +0.033 (t 1.96)",
+    "factor exposures: MOM -0.48 (t -2.4), QMJ -0.86 (t -3.0)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X3_risk_exposure"
+    ],
+    "net_excess": {
+     "mean": 0.011467565180048588,
+     "n": 24,
+     "sd": 0.0460971876748354,
+     "se": 0.006331290699330362,
+     "t": 1.8112523535306113
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E10",
+   "cycle": 2,
+   "hypothesis": "Industry momentum",
+   "mechanism": "industries' news diffuses slowly across their members (Moskowitz and Grinblatt 1999)",
+   "family": "industry relationships",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "base",
+    "params": {
+     "look": 6
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X3_risk_exposure: beta to the universe above 1.3, OR an average largest-sector share above 40%, OR the mean of the two worst monthly excess returns below -8%; X4_execution: EXEC-2 cost above 30 bp per side on average, OR more than 2% of entries unfilled, OR a $1,000,000 book needing more than one day at 10% of volume to exit on average",
+   "results": {
+    "survival_gross_excess": {
+     "mean": 0.011684621688390155,
+     "n": 24,
+     "sd": 0.03630026164825034,
+     "se": 0.007277774015766868,
+     "t": 1.6055213672581907
+    },
+    "survival_ic": {
+     "mean": 0.0174349254610585,
+     "n": 24,
+     "sd": 0.14483532917832512,
+     "se": 0.029690436037240052,
+     "t": 0.5872236244422366
+    },
+    "max_drawdown": -0.23684043690016832,
+    "placebo_percentile": 1.0,
+    "deflated_sharpe": 0.04387502262933202
+   },
+   "supported_lessons": [
+    "survival-period gross excess +1.17%/month (t 1.61)",
+    "mean rank correlation +0.017 (t 0.59)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X3_risk_exposure"
+    ],
+    "net_excess": {
+     "mean": 0.010434145021723483,
+     "n": 24,
+     "sd": 0.036243212225779545,
+     "se": 0.00719983909111948,
+     "t": 1.4492191963836112
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "E11",
+   "cycle": 2,
+   "hypothesis": "Recent spin-offs",
+   "mechanism": "spun-off companies are sold by index and parent holders who did not choose them, then recover",
+   "family": "corporate restructuring",
+   "code_version": {
+    "protocol": "FB72-PROTOCOL-2",
+    "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f"
+   },
+   "data_version": "development window, bars after 2021-01-08 masked",
+   "parameters": {
+    "chosen": "base",
+    "params": {
+     "lo": 3,
+     "hi": 27
+    }
+   },
+   "stage": "ecosystem pilot",
+   "verdict": "ELIMINATED",
+   "reason": "X2_underperformance: mean net excess below zero in BOTH the selection and the survival period; X5_statistical_weakness: survival-period gross excess t below 1.0 AND (for ranking agents) mean rank correlation t below 1.0; X6_overfitting: survival-period mean net excess below zero although the selection-period t was at least 1.5, OR the survival-period gross excess below the median of 200 random reshuffles; X8_mechanism: ranking agents: survival-period quintile returns ordered against the score (rank correlation of quintile and mean return <= 0); event agents: survival-period gross excess below zero",
+   "results": {
+    "survival_gross_excess": {
+     "mean": -1.2920075888785594e-18,
+     "n": 24,
+     "sd": 1.4441080981298276e-16,
+     "se": 2.0412414523193151e-10,
+     "t": -6.329518673112113e-09
+    },
+    "survival_ic": null,
+    "max_drawdown": -0.3157660793483227,
+    "placebo_percentile": 0.0,
+    "deflated_sharpe": 5.1281279478399e-07
+   },
+   "supported_lessons": [
+    "survival-period gross excess -0.00%/month (t -0.0)",
+    "24 of 24 months had fewer than 20 eligible stocks",
+    "factor exposures: SMB -0.00 (t -2.2)"
+   ],
+   "untested_explanations": [
+    "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
+    "the mechanism may be priced or crowded, NOT TESTED"
+   ],
+   "post_hoc_flat_cost": {
+    "would_be_eliminated_by": [
+     "X2_underperformance",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ],
+    "net_excess": {
+     "mean": -5.841397423208446e-05,
+     "n": 24,
+     "sd": 8.652619896144217e-06,
+     "se": 2.627554929589007e-06,
+     "t": -22.231304691019865
+    },
+    "label": "POST-HOC (amendment 1): not a survival"
+   },
+   "further_investigation": {
+    "justified": false,
+    "how": "a new experiment needs a new mechanism; a tuned rule would be a revision needing unseen data",
+    "why": "eliminated"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "N01",
+   "cycle": 2,
+   "hypothesis": "capital expenditure creates delayed opportunities for suppliers",
+   "stage": "before testing",
+   "verdict": "NEEDS DATA",
+   "reason": "no dated supplier-customer links in approved sources (cycle 1's H72-07; request to BOT 1 sent)",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "further_investigation": {
+    "justified": true,
+    "how": "no dated supplier-customer links in approved sources (cycle 1's H72-07; request to BOT 1 sent)",
+    "why": "NEEDS DATA"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "N02",
+   "cycle": 2,
+   "hypothesis": "investors misunderstand accounting changes (ASC 606/842 adoption effects)",
+   "stage": "before testing",
+   "verdict": "NEEDS DATA",
+   "reason": "the cumulative-effect concepts were trimmed from the cached SEC facts; a free re-download is possible next cycle",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "further_investigation": {
+    "justified": true,
+    "how": "the cumulative-effect concepts were trimmed from the cached SEC facts; a free re-download is possible next cycle",
+    "why": "NEEDS DATA"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "N03",
+   "cycle": 2,
+   "hypothesis": "tax-loss selling: December losers rebound in January (institutional incentives)",
+   "stage": "before testing",
+   "verdict": "INSUFFICIENT HISTORY",
+   "reason": "four Januaries in the development window, two in the survival period: no statistical power",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "further_investigation": {
+    "justified": true,
+    "how": "four Januaries in the development window, two in the survival period: no statistical power",
+    "why": "INSUFFICIENT HISTORY"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "N04",
+   "cycle": 2,
+   "hypothesis": "avoid heavy dilution",
+   "stage": "before testing",
+   "verdict": "NOT REPEATED (failure library)",
+   "reason": "the share-count family failed in cycle 1 (H72-03 buybacks, DEV FAILED)",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "further_investigation": {
+    "justified": false,
+    "how": "the share-count family failed in cycle 1 (H72-03 buybacks, DEV FAILED)",
+    "why": "NOT REPEATED (failure library)"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "N05",
+   "cycle": 2,
+   "hypothesis": "value only in some market regimes",
+   "stage": "before testing",
+   "verdict": "CONTAMINATED",
+   "reason": "value's 2017-2020 result (-1.04%/month) was already seen; a regime split on the same window would be fitted to it",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "further_investigation": {
+    "justified": false,
+    "how": "value's 2017-2020 result (-1.04%/month) was already seen; a regime split on the same window would be fitted to it",
+    "why": "CONTAMINATED"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "N06",
+   "cycle": 2,
+   "hypothesis": "signals behave differently across environments",
+   "stage": "before testing",
+   "verdict": "ANALYSIS, NOT AN AGENT",
+   "reason": "every agent is reported by SPY regime; a regime-switching agent would be fitted to two regimes",
+   "results": null,
+   "supported_lessons": [],
+   "untested_explanations": [],
+   "further_investigation": {
+    "justified": false,
+    "how": "every agent is reported by SPY regime; a regime-switching agent would be fitted to two regimes",
+    "why": "ANALYSIS, NOT AN AGENT"
+   },
+   "kind": "NEW EXPERIMENT"
+  },
+  {
+   "id": "H71-0005",
+   "cycle": 2,
+   "hypothesis": "accrual reversal (BOT 2, FB71)",
+   "stage": "formal development test",
+   "verdict": "NO RETURN EFFECT IN DEVELOPMENT; fundamental mechanism replicated",
+   "results": {
+    "long_short": {
+     "mean": 9.691578562796251e-05,
+     "n": 48,
+     "sd": 0.02048246780666478,
+     "se": 0.003415699609764088,
+     "t": 0.028373626694490322
+    },
+    "long_only": {
+     "mean": -0.000817139696164245,
+     "n": 48,
+     "sd": 0.017349133229099187,
+     "se": 0.0017676726461092265,
+     "t": -0.46226867738369304
+    },
+    "mechanism": {
+     "Q1 (low)": 0.030707091052130306,
+     "Q2": 0.004252652713736669,
+     "Q3": 0.0005640680985657606,
+     "Q4": -0.004732185127387392,
+     "Q5 (high)": -0.012353286337839553
+    }
+   },
+   "reason": {
+    "fundamental": "low-quintile median change - high-quintile median change >= 1 point (BOT 2's expected observation)",
+    "return": "long-short sector-relative net t >= 2.0 and long-only low-accrual sector-relative net mean > 0"
+   },
+   "supported_lessons": [],
+   "untested_explanations": [
+    "claude-3 has seen cycle 1's H72-01 (cash conversion) and H72-18 results on this window"
+   ],
+   "further_investigation": {
+    "justified": true,
+    "how": "PENDING: needs data FB71 and claude-3 have not used, authorized by the owner",
+    "why": "BOT 2's request"
+   },
+   "kind": "NEW EXPERIMENT"
+  }
+ ],
+ "rule": "a REVISION changes the rule of an existing hypothesis and cannot use the data it was developed on as evidence; a NEW EXPERIMENT states a different mechanism",
+ "count": 38
+}

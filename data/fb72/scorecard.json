@@ -1,0 +1,66 @@
+{
+ "hypotheses": {
+  "cycle_1_cards": 19,
+  "cycle_1_challengers_proposed": 3,
+  "cycle_2_economic_agents": 11,
+  "cycle_2_combination_agents": 1,
+  "cycle_2_archived_before_testing": 6,
+  "external_formal_tests": 1,
+  "received_not_tested": "FD-70: 9 families (2 used as inspiration for E06, E07; 4 overlap cycle 1; 3 queued)"
+ },
+ "rejected_before_testing": {
+  "cycle_1": 13,
+  "cycle_2": 6
+ },
+ "financial_experiments": {
+  "cycle_1": {
+   "hypotheses_tested": 7,
+   "signal_definitions_development": 16,
+   "evaluation_tests": 1
+  },
+  "cycle_2": {
+   "economic_agents": 11,
+   "variant_trials": 33,
+   "combination": 1,
+   "random_control_agents": 20,
+   "baselines": 6,
+   "formal_test_h71_0005": 1,
+   "trials_counted_on_the_development_window": 51
+  }
+ },
+ "outcomes": {
+  "cycle_1": {
+   "dev_failed": 4,
+   "dev_inconclusive": 1,
+   "eval_inconclusive": 1,
+   "supported": 0
+  },
+  "cycle_2": {
+   "economic_survivors": 0,
+   "random_survivors": 0,
+   "economic_survival_rate": 0.0,
+   "random_survival_rate": 0.0,
+   "statistically_supported": [],
+   "advanced": 0,
+   "h71_0005": "NO RETURN EFFECT IN DEVELOPMENT"
+  }
+ },
+ "engineering_tests": {
+  "unit_tests_in_tests/test_fb72.py": 22,
+  "what_they_are": "synthetic-world tests of code paths (invented prices and filings): they show the machinery works, never that a strategy works"
+ },
+ "post_hoc_sensitivity_flat_cost": {
+  "economic_survival_rate": 0.18181818181818182,
+  "economic_survivors": 2,
+  "random_survival_rate": 0.1,
+  "random_survivors": 2,
+  "supported": []
+ },
+ "approved_for_trading": 0,
+ "approved_for_additional_research": 0,
+ "definitions": {
+  "tested": "a return was computed on market data under a frozen protocol",
+  "supported": "passed the preregistered statistical criteria (Holm and deflated Sharpe across all trials)",
+  "engineering test": "a test of code on synthetic data"
+ }
+}

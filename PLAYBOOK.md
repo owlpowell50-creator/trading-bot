@@ -355,6 +355,10 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Costs: 10 bp a side plus the SEC fee against the equal-weight universe gross; 25 bp stress; fills at the next session's open; BOT 1's simulator as a cross-check
 - [ ] Reviews written by one model in several roles say so; risk reviews use the fixed thresholds in `specs.PROTOCOL['risk_veto']`; a failure analysis separates supported causes from untested hypotheses
 - [ ] Approval for additional research and approval for trading stay separate: FB72 approves nothing for trading or paper trading, never writes the hypothesis ledger (verdicts go to its writer as a handoff) and never runs as a service
+- [ ] Cycle 2 (FB72-PROTOCOL-2, `tools/fb72/eco.py`): agents, variants, elimination criteria X1-X8, support rules and the scale rule are recorded before the `eco` stage; bars after 2021-01-08 are masked, so no ecosystem number touches the spent evaluation window or anything reserved
+- [ ] Random agents go through the identical procedure; survival is never reported as evidence; only the support tier (Holm + deflated Sharpe over every trial on the window) can be, and even then advancement needs unseen data, a drawdown inside the 8% kill switch, independent review and the owner
+- [ ] A change after results is an amendment record labelled post hoc (amendment 1: the flat-cost sensitivity); the preregistered outcome is never replaced
+- [ ] `python -c "from tools.fb72 import library as L; print(L.verify_package('PKG-FB72-C1'), L.verify_package('PKG-FB72-C2'))"`: package hashes, the registry chain and the recomputed statistics agree
 
 ---
 

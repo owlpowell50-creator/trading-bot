@@ -1,0 +1,81 @@
+{
+ "id": "PKG-FB72-C2",
+ "commit": "ab6fed74027607d2f3a55045e4d18e5d86a804da",
+ "branch": "claude-3/fb72",
+ "files": {
+  "state/fb72/registry.jsonl": "439d46a198d2039e140025c23381ea2f63522844670737e1036131d65bb14270",
+  "data/fb72/eco/protocol.json": "3529c4cd03343fc907bcfaf034e69284990210ab971eef30c898fb221a11d935",
+  "data/fb72/eco/results.json": "72c5bc53f85b4cf56f3b0153d47853d81642a3146a80126727e9b0825448bfad",
+  "data/fb72/eco/holdings.json.gz": "02f0a861f823d709a9a5462dbb17cb32fa83164c9834a1cf5629a78779389b36",
+  "data/fb72/failure_library.json": "37e10d60c8a3fe343e1368489a00b89cf1f05fe354a1e5b8237f1f2be488e157",
+  "tools/fb72/eco.py": "c60f7448dc34d58bf02082c8de45e1f1dbf03209a3df9ae845b3e317f23ff69b",
+  "tools/fb72/execution2.py": "21769c3852631bd83cf1a81799199963b2bdd01488d3d7df45f6d01c02e484fb",
+  "tools/fb72/lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+  "tools/fb72/stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37"
+ },
+ "registry": {
+  "records": 219,
+  "head_hash": "1ef54023a92203c8006082565321599b6af249889948e90e7c2e3e6606835d23"
+ },
+ "protocols": {
+  "FB72-PROTOCOL-1": {
+   "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+   "eco_hash": null,
+   "seq": 65,
+   "files": {
+    "lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+    "specs.py": "6b869cd51799c0caaed987301be0ea349a3f7ba48f51839f5d8363bbab918265",
+    "stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37",
+    "decide.py": "cf018d91f07368451a7418d4a1876375fb6b6b59c8a36f46b967e1d76cb5fd7f",
+    "risk.py": "2120db441241ebc53edd9c24a9c8624d243abb8be486194412e3199e8900e35d",
+    "priority.py": "d5c075468a26cc160ea3b7ff68f0c999e4211fd842a64d993fbd16258ffd08ec"
+   }
+  },
+  "FB72-PROTOCOL-2": {
+   "lab_hash": null,
+   "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f",
+   "seq": 172,
+   "files": {
+    "eco.py": "542e789a0929d3e4c2a1e546745598a08218b5b5fbd5ff8b1f33c1187253ebfc",
+    "execution2.py": "21769c3852631bd83cf1a81799199963b2bdd01488d3d7df45f6d01c02e484fb",
+    "lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+    "stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37",
+    "postmortem.py": "6d1a5235d48f7114c1f3a81f50c8aefd9b63e4e4a065ce5277d0e1fe49c2c17b"
+   }
+  },
+  "FB72-PROTOCOL-2-A1": {
+   "lab_hash": null,
+   "eco_hash": "5e4951deab62773b87f7ccde1c2b2347b48c0865c828adf329f893f62bc18d03",
+   "seq": 211,
+   "files": {
+    "eco.py": "c60f7448dc34d58bf02082c8de45e1f1dbf03209a3df9ae845b3e317f23ff69b",
+    "execution2.py": "21769c3852631bd83cf1a81799199963b2bdd01488d3d7df45f6d01c02e484fb",
+    "lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+    "stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37"
+   }
+  }
+ },
+ "github_runs": {
+  "eco": "see data/fb72/eco/results.json 'generated'"
+ },
+ "what_to_check": [
+  "PROTOCOL-2 (eco_hash) was recorded before data/fb72/eco/results.json was produced",
+  "no bar after 2021-01-08 entered the pilot (eco.restrict)",
+  "random agents went through the same adaptation and elimination as economic agents",
+  "survival and support follow eco.ELIM and eco.SUPPORT exactly; nothing was advanced",
+  "BOT 2's H71-0005 formal test follows its handoff's controls"
+ ],
+ "reproduce": [
+  "git fetch origin claude-3/fb72 && git checkout claude-3/fb72",
+  "python -m tools.fb72 verify",
+  "python -m unittest tests.test_fb72",
+  "python -c \"from tools.fb72 import library as L; print(L.verify_package('PKG-FB72-C2'))\"",
+  "full lab stages run in GitHub (Actions -> FB72 strategy evolution lab); a re-run needs an amendment record"
+ ],
+ "addressed_to": [
+  "BOT 2 (claude-2): independent statistical review",
+  "the independent Vault Auditor: no session or note holds this role yet; the package is ready for whoever is assigned",
+  "the CEO (the owner): final authorization"
+ ],
+ "authority": "research evidence only; nothing in it approves a trade, paper trading or a strategy change"
+}

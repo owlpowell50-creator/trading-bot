@@ -118,6 +118,7 @@ def cycle2_entries() -> list:
     res = _j("eco/results.json")
     if not res:
         return []
+    sens = _j("eco/sensitivity_flat10.json") or {"agents": {}}
     ph = protocol_hashes().get("FB72-PROTOCOL-2") or {}
     from . import eco as E
     out = []
@@ -139,9 +140,17 @@ def cycle2_entries() -> list:
              "supported_lessons": supported_from(s, x), "untested_explanations": [
                  "the effect may be smaller than the pilot can see in 24 months (power), NOT TESTED",
                  "the mechanism may be priced or crowded, NOT TESTED"]}
-        e["further_investigation"] = ({"justified": True, "how": "independent review, then unseen data", "why": "survived every criterion"}
-                                      if x.get("survived") else {"justified": False, "how": "a new experiment needs a new mechanism; a "
-                                                                 "tuned rule would be a revision needing unseen data", "why": "eliminated"})
+        ps = (sens["agents"].get(aid) or {})
+        e["post_hoc_flat_cost"] = {"would_be_eliminated_by": ps.get("eliminated_by"), "net_excess": ((ps.get("survival") or {}).get("net_excess")),
+                                   "label": "POST-HOC (amendment 1): not a survival"} if ps else None
+        if x.get("survived"):
+            e["further_investigation"] = {"justified": True, "how": "independent review, then unseen data", "why": "survived every criterion"}
+        elif ps and not ps.get("eliminated_by") and (ps.get("survival") or {}).get("empty_months", 0) <= 6:
+            e["further_investigation"] = {"justified": True, "how": "a preregistered test on UNSEEN data only (it was eliminated by the "
+                                          "defective cost model; the flat-cost pass is post hoc)", "why": "post-hoc candidate"}
+        else:
+            e["further_investigation"] = {"justified": False, "how": "a new experiment needs a new mechanism; a tuned rule would be a "
+                                          "revision needing unseen data", "why": "eliminated"}
         out.append(e)
     for n in E.ARCHIVED_BEFORE_TESTING:
         out.append({"id": n["id"], "cycle": 2, "hypothesis": n["idea"], "stage": "before testing", "verdict": n["status"], "reason": n["why"],
@@ -296,6 +305,8 @@ def scorecard() -> dict:
         "engineering_tests": {"unit_tests_in_tests/test_fb72.py": n_unit,
                               "what_they_are": "synthetic-world tests of code paths (invented prices and filings): they show the "
                                                "machinery works, never that a strategy works"},
+        "post_hoc_sensitivity_flat_cost": {k: v for k, v in ((_j("eco/sensitivity_flat10.json") or {}).get("population") or {}).items()
+                                           if k in ("economic_survivors", "random_survivors", "economic_survival_rate", "random_survival_rate", "supported")},
         "approved_for_trading": 0, "approved_for_additional_research": 0,
         "definitions": {"tested": "a return was computed on market data under a frozen protocol",
                         "supported": "passed the preregistered statistical criteria (Holm and deflated Sharpe across all trials)",
@@ -320,6 +331,15 @@ def next_cycle() -> list:
         {"priority": 5, "item": "Data for archived ideas", "why": "N01 (supplier links), N02 (accounting-change concepts: a free "
          "re-download), cycle 1's H72-16 (Form 4)", "needs": "BOT 1 (requests sent) and a cache rebuild"},
     ]
+    sens = _j("eco/sensitivity_flat10.json") or {}
+    cand = [k for k, x in (sens.get("agents") or {}).items() if x.get("survived") and ((x.get("survival") or {}).get("empty_months") or 0) <= 6]
+    if cand:
+        items.insert(1, {"priority": 2, "item": "Preregister " + ", ".join(cand) + " for a test on unseen data",
+                         "why": "would have passed every elimination criterion under cycle 1's flat costs (post hoc, amendment 1); "
+                         "eliminated in the preregistered pilot by the defective cost model; not statistically supported",
+                         "needs": "the evaluation window of item 1"})
+        for i, x in enumerate(items):
+            x["priority"] = i + 1
     if surv:
         items.insert(0, {"priority": 0, "item": "Independent review of the pilot survivors " + ", ".join(surv),
                          "why": "they passed every elimination criterion on development data only", "needs": "BOT 2 / auditor, then unseen data"})

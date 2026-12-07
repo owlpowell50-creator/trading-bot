@@ -1,0 +1,95 @@
+{
+ "id": "PKG-FB72-C1",
+ "commit": "ab6fed74027607d2f3a55045e4d18e5d86a804da",
+ "branch": "claude-3/fb72",
+ "files": {
+  "state/fb72/registry.jsonl": "439d46a198d2039e140025c23381ea2f63522844670737e1036131d65bb14270",
+  "data/fb72/protocol.json": "b3e95644d1c0a024e83f69545431d9c33b2fbe72ca94594e47bd4e68bbb13a07",
+  "data/fb72/eligibility.json": "3b4ebfe6793ef1193fb3bb2840a7ccd8bfe962e4847fba3521f235fcefa47d18",
+  "data/fb72/selection.json": "3c50382b557571a8df5bab2c411d3625bb58249951a5d3978fe8abe2318177c6",
+  "data/fb72/dev/results.json": "db1dca3b37deeeaaac7d30e92faa1e0b27302523a91e259209315737088848af",
+  "data/fb72/dev/decisions.json": "c974bec08f073ca0973527639db6080e2b03c2f8f0685b559315b14a6babf6b2",
+  "data/fb72/dev/results_holdings.json.gz": "b4ef8f984c0b4f699d2557a3515e9f7b3d6487fa172fe04041cf42c41955b13e",
+  "data/fb72/eval_prereg.json": "b8c11dc29f62336a5d61b57cad51e7fcf3c2e39df3fce0614c85b01c16d00d4b",
+  "data/fb72/eval/results.json": "48d76e72bbd8008a3b51a228a823af4e903e92bf4c400cc6e2b4184c266270cd",
+  "data/fb72/eval/decisions.json": "e9826df219c0cdb644af9396fe8f270bbec3d226ad791c2279b8221057f7a530",
+  "data/fb72/eval/results_holdings.json.gz": "d0547a39b7f282119a86d77fbec81cae37dee430b5d6687a4f08c397c36eaca1",
+  "data/fb72/postmortem.json": "9c9a5457286d3e9be697deece137bff6e268081912ed57b2c96f1bb345f01e26",
+  "data/fb72/diagnosis.json": "4f6842f85018f2870a45425256fcdc59b95ccb8e5af284b6fc99987ff8c92abb",
+  "data/fb72/frozen_manifest.json": "32a36b65aa26e7e2a92c32061f0540716fdeebfe46df8a11b4799d6e4662648a",
+  "tools/fb72/lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+  "tools/fb72/specs.py": "6b869cd51799c0caaed987301be0ea349a3f7ba48f51839f5d8363bbab918265",
+  "tools/fb72/stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37",
+  "tools/fb72/decide.py": "cf018d91f07368451a7418d4a1876375fb6b6b59c8a36f46b967e1d76cb5fd7f",
+  "tools/fb72/risk.py": "2120db441241ebc53edd9c24a9c8624d243abb8be486194412e3199e8900e35d",
+  "tools/fb72/postmortem.py": "6d1a5235d48f7114c1f3a81f50c8aefd9b63e4e4a065ce5277d0e1fe49c2c17b"
+ },
+ "registry": {
+  "records": 219,
+  "head_hash": "1ef54023a92203c8006082565321599b6af249889948e90e7c2e3e6606835d23"
+ },
+ "protocols": {
+  "FB72-PROTOCOL-1": {
+   "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+   "eco_hash": null,
+   "seq": 65,
+   "files": {
+    "lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+    "specs.py": "6b869cd51799c0caaed987301be0ea349a3f7ba48f51839f5d8363bbab918265",
+    "stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37",
+    "decide.py": "cf018d91f07368451a7418d4a1876375fb6b6b59c8a36f46b967e1d76cb5fd7f",
+    "risk.py": "2120db441241ebc53edd9c24a9c8624d243abb8be486194412e3199e8900e35d",
+    "priority.py": "d5c075468a26cc160ea3b7ff68f0c999e4211fd842a64d993fbd16258ffd08ec"
+   }
+  },
+  "FB72-PROTOCOL-2": {
+   "lab_hash": null,
+   "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f",
+   "seq": 172,
+   "files": {
+    "eco.py": "542e789a0929d3e4c2a1e546745598a08218b5b5fbd5ff8b1f33c1187253ebfc",
+    "execution2.py": "21769c3852631bd83cf1a81799199963b2bdd01488d3d7df45f6d01c02e484fb",
+    "lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+    "stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37",
+    "postmortem.py": "6d1a5235d48f7114c1f3a81f50c8aefd9b63e4e4a065ce5277d0e1fe49c2c17b"
+   }
+  },
+  "FB72-PROTOCOL-2-A1": {
+   "lab_hash": null,
+   "eco_hash": "5e4951deab62773b87f7ccde1c2b2347b48c0865c828adf329f893f62bc18d03",
+   "seq": 211,
+   "files": {
+    "eco.py": "c60f7448dc34d58bf02082c8de45e1f1dbf03209a3df9ae845b3e317f23ff69b",
+    "execution2.py": "21769c3852631bd83cf1a81799199963b2bdd01488d3d7df45f6d01c02e484fb",
+    "lab.py": "84bebfd8d5e176c29992d77ab739282a9f6e2611265e6e252d875bf49eedf501",
+    "stats.py": "7163d565043a84d6b35cb08e9a3bbf1c91a496c0090e2da457d41af6bedf3e37"
+   }
+  }
+ },
+ "github_runs": {
+  "eligibility": 47890242164,
+  "develop": 47893138404,
+  "evaluate": 47893598243
+ },
+ "what_to_check": [
+  "the registry chain is intact and each stage's input hash appears in a record dated before the stage's output",
+  "no bar after 2024-06-28 was used (lab.HARD; Data masks it) and FB64 cohort B/C outcomes are not evidence",
+  "recompute H72-14's t-statistic from data/fb72/eval/results.json series (verify_package does)",
+  "the trial reconciliation in data/fb72/postmortem.json (17 counted, 16 Sharpe ratios) and its effect on the verdict",
+  "every development decision follows the gate in specs.PROTOCOL (decide.dev_gate)",
+  "the 8% kill-switch escalations: drawdowns of 27-37%"
+ ],
+ "reproduce": [
+  "git fetch origin claude-3/fb72 && git checkout claude-3/fb72",
+  "python -m tools.fb72 verify",
+  "python -m unittest tests.test_fb72",
+  "python -c \"from tools.fb72 import library as L; print(L.verify_package('PKG-FB72-C1'))\"",
+  "full lab stages run in GitHub (Actions -> FB72 strategy evolution lab); a re-run needs an amendment record"
+ ],
+ "addressed_to": [
+  "BOT 2 (claude-2): independent statistical review",
+  "the independent Vault Auditor: no session or note holds this role yet; the package is ready for whoever is assigned",
+  "the CEO (the owner): final authorization"
+ ],
+ "authority": "research evidence only; nothing in it approves a trade, paper trading or a strategy change"
+}
