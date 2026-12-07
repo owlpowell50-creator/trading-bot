@@ -1,0 +1,174 @@
+{
+ "execution": {
+  "H72-14": {
+   "items": [
+    {
+     "check": "unfilled entries <= 2%",
+     "note": "no open within three sessions: weight kept in cash",
+     "ok": true,
+     "value": 0.0
+    },
+    {
+     "check": "max participation of a $100,000 account <= 1% of the fill day's volume",
+     "note": "",
+     "ok": true,
+     "value": 8.826812741763805e-05
+    },
+    {
+     "check": "BOT 1's level-2 cost per fill <= the lab's 10 bp base",
+     "note": "if not, the base cost was too low",
+     "ok": true,
+     "value": 2.084734365082953
+    },
+    {
+     "check": "the predicted sign survives 25 bp per side",
+     "note": "",
+     "ok": true,
+     "value": 0.0009190874025564219
+    },
+    {
+     "check": "cost drag per month",
+     "note": "informational",
+     "ok": true,
+     "value": 0.00038025088715206497
+    },
+    {
+     "check": "second code path agrees (correlation >= 0.8, same sign)",
+     "note": "month-end closes from FB40's index vs next-open fills: a different timing, so not identical",
+     "ok": true,
+     "value": 0.988827477869547
+    }
+   ],
+   "label": "EXECUTION REVIEW (daily bars, level 2 at portfolio level; no quotes)",
+   "limits": [
+    "no historical quotes at universe scale: spreads are assumptions",
+    "delisting payouts missing from bars",
+    "daily bars cannot show intraday liquidity at the open"
+   ],
+   "mean_net_excess": 0.0014828192886393945,
+   "strategy": "H72-14",
+   "verdict": "NO CONCERNS"
+  }
+ },
+ "failures": {
+  "H72-14": {
+   "failed_checks": [
+    "mean net excess has the predicted sign, Newey-West |t| >= 2.0",
+    "Holm-adjusted one-sided p < 0.05",
+    "deflated Sharpe probability >= 0.95",
+    "factor alpha with the predicted sign, |t| >= 1.5",
+    "placebo: beats 95% (avoid list: below 5%)"
+   ],
+   "hypotheses_not_tested": [
+    "the mechanism may be priced already (published anomaly, crowded) - NOT TESTED",
+    "35 months may be too few to see an effect of plausible size - a power limit, not evidence of absence",
+    "annual SEC values arrive late (filed 2-3 months after the year end); the market may react to the earnings release before the 10-K - NOT TESTED (no release dates in the data)"
+   ],
+   "rule": "supported = shown by a number in the results; hypotheses = possible reasons the results do not test",
+   "strategy": "H72-14",
+   "supported_causes": [
+    "factor exposure: MOM beta -0.26 (t -2.7); alpha +0.0017 (t +0.33)",
+    "year by year: worst 2024 (-0.0108/month), best 2023 (+0.0084/month)",
+    "market regime (SPY vs its 10-month average): above +0.0051 (n 25), below -0.0077 (n 10)",
+    "liquidity: above_median_dollar_volume 0.0007, below_median 0.0022",
+    "sector-neutral gross excess +0.0030/month (t 0.93)"
+   ],
+   "window": "evaluation"
+  }
+ },
+ "gates": {
+  "H72-14": {
+   "checks": [
+    {
+     "check": "mean net excess has the predicted sign, Newey-West |t| >= 2.0",
+     "ok": false,
+     "value": {
+      "mean": 0.0014828192886393945,
+      "t": 0.3398861027493622
+     }
+    },
+    {
+     "check": "Holm-adjusted one-sided p < 0.05",
+     "ok": false,
+     "value": 0.36697115134177793
+    },
+    {
+     "check": "deflated Sharpe probability >= 0.95",
+     "ok": false,
+     "value": 0.02915012633239794
+    },
+    {
+     "check": "factor alpha with the predicted sign, |t| >= 1.5",
+     "ok": false,
+     "value": {
+      "b": 0.0016666388825314024,
+      "t": 0.32675120988085155
+     }
+    },
+    {
+     "check": "sign survives 25 bp per side",
+     "ok": true,
+     "value": 0.0009190874025564219
+    },
+    {
+     "check": "placebo: beats 95% (avoid list: below 5%)",
+     "ok": false,
+     "value": 0.7966666666666666
+    }
+   ],
+   "strategy": "H72-14",
+   "trading_approval": "NOT APPROVED FOR TRADING",
+   "verdict": "EVAL INCONCLUSIVE"
+  }
+ },
+ "holm": {
+  "H72-14": {
+   "adjusted": 0.36697115134177793,
+   "p": 0.36697115134177793,
+   "reject": false
+  }
+ },
+ "risk": {
+  "H72-14": {
+   "checks": [
+    {
+     "check": "max drawdown no worse than 1.25x the universe's",
+     "limit": -0.3388825650839471,
+     "ok": true,
+     "value": -0.27129751534950564
+    },
+    {
+     "check": "average holdings >= 20 names",
+     "limit": 20,
+     "ok": true,
+     "value": 54.22857142857143
+    },
+    {
+     "check": "average largest sector share <= 40%",
+     "limit": 0.4,
+     "ok": true,
+     "value": 0.292137444340766
+    },
+    {
+     "check": "beta to the universe <= 1.3",
+     "limit": 1.3,
+     "ok": true,
+     "value": 0.8675805146661499
+    },
+    {
+     "check": "worst month excess >= -15%",
+     "limit": -0.15,
+     "ok": true,
+     "value": -0.04068816458772595
+    }
+   ],
+   "flags": [
+    "its drawdown (-27.1%) would have tripped the paper kill switch's 8% drawdown limit: a long-only stock strategy cannot run under the current limits without a separate, owner-approved risk design (not proposed here)"
+   ],
+   "label": "RISK REVIEW (fixed thresholds; role separation inside one model, claude-3)",
+   "override": "not possible: the inventor's code has no input to this function besides the result numbers",
+   "strategy": "H72-14",
+   "verdict": "NO VETO"
+  }
+ }
+}

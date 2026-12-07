@@ -46,7 +46,11 @@ def status_of(cid: str, S: dict) -> str:
     if cid == "H72-14":
         return "CHILD: preregistered for the evaluation window" if "H72-01" in sel.get("development", []) else "CHILD: parent not selected"
     if sel and cid not in sel.get("development", []) + sel.get("confirmatory", []):
-        return "NOT SELECTED (priority)"
+        rows = [r for r in RG.of("priority") if r["body"].get("stage") == "scores"]
+        row = next((x for x in (rows[-1]["body"]["rows"] if rows else []) if x["hypothesis"] == cid), None)
+        if row and row.get("gates_failed"):
+            return "NOT TESTABLE: " + "; ".join(row["gates_failed"])
+        return "NOT SELECTED (lower priority score)"
     if sel:
         return "SELECTED"
     return "CRITIQUED (awaiting eligibility)"
@@ -123,7 +127,7 @@ def note(S: dict) -> str:
     if sel:
         L += [f"**Selected for development (at most five):** {', '.join(sel.get('development', [])) or 'none'}. "
               f"Confirmatory: {', '.join(sel.get('confirmatory', [])) or 'none'}. Children: {', '.join(sel.get('children', [])) or 'none'}. "
-              f"Not selected: {', '.join(sel.get('not_selected', []))}.", ""]
+              f"Not selected: {', '.join(x for x in sel.get('not_selected', []) if x not in sel.get('children', []))}.", ""]
     if S["dev"] and S["dev_dec"]:
         d = S["dev"]
         L += [f"### Development results ({d['n_trials']} signal definitions counted as trials)", "",
@@ -181,14 +185,17 @@ def note(S: dict) -> str:
         L += ["### Failure analyses", "", "Supported causes are shown by a number in the results; hypotheses are possible reasons the "
               "results do not test.", ""]
         for f in fails:
-            L += [f"**{f['hypothesis']} - {f.get('title', '')} ({f['window']})**: failed {', '.join(f['failed_checks']) or '-'}.", ""]
+            L += [f"**{f['hypothesis']} - {f.get('title', '')} ({f['window']})**: failed checks: " + "; ".join(f["failed_checks"]) + ". "
+                  "(Year by year, 'worst' and 'best' are judged against the predicted sign.)", ""]
             L += [f"- supported: {x}" for x in f["supported_causes"]] + [f"- hypothesis (not tested): {x}" for x in f["hypotheses_not_tested"]] + [""]
     ch = [r["body"] for r in RG.of("challenger")]
     if ch:
         L += ["### Challengers proposed (untested)", ""] + [f"- **{c['id']}** ({c['parent']}): {c['idea']} - {c['status']}" for c in ch] + [""]
-    les = [r["body"] for r in RG.of("lesson")]
+    corr = {r["body"]["corrects_seq"]: r["body"]["replace"] for r in RG.of("correction") if r["body"].get("corrects_seq")}
+    les = [{**r["body"], **corr.get(r["seq"], {}), "corrected": r["seq"] in corr} for r in RG.of("lesson")]
     if les:
-        L += ["### Lessons", ""] + [f"- **{x['title']}** ({x['evidence_level']}): {x['lesson']}" for x in les] + [""]
+        L += ["### Lessons", ""] + [f"- **{x['title']}** ({x['evidence_level']}): {x['lesson']}" + (" *(corrected by a later registry record)*" if x["corrected"] else "")
+                                   for x in les] + [""]
     L += ["Champion / challenger: the current approach (cio-631.1) remains the champion by default; it has no validated edge. No "
           "challenger replaces it automatically: a replacement needs evidence on untouched data, the risk officer and the owner.", ""]
     # ---------------------------------------------------------------- intelligence + cross-bot

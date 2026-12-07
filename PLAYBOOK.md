@@ -329,6 +329,19 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Corrected tracks are evaluated once, as a registered holdout look (`python -m tools.fb691 evaluate`); no variant is chosen by its returns; nothing is recommended on that window
 - [ ] Another bot's files are changed only by its owner: findings go out as coordination messages and handoffs (`state/fb691/handoff.json`)
 
+## 23. Strategy evolution (Financial Brain 72.0 PROJECT EVOLUTION, BOT 3, 7 Dec 2026)
+
+`tools/fb72` ([[00 - Financial Brain 72.0 Strategy Evolution Command Center]]): new strategy ideas from economic mechanisms, each a card answering ten questions (`ideas.py`), reviewed by one model in labelled roles (`critique.py`), scored by a rubric frozen before any count (`priority.py`), specified with frozen parameters (`specs.py`) and tested in GitHub (Actions -> FB72 strategy evolution lab: write `eligibility`, `develop` or `evaluate` to `data/fb72/STAGE` on `claude-3/fb72`). Windows: development 2017-2020, six-month embargo, evaluation 2021-07..2024-05; no bar after 2024-06-28 (FB64 cohort C stays untouched). Everything goes into the hash-chained `state/fb72/registry.jsonl` before the stage that uses it. Research only.
+
+- [ ] `auto: tests` `python -m unittest tests.test_fb72` passes (synthetic end-to-end run of every lab stage)
+- [ ] `python -m tools.fb72 verify`: the registry chain is intact and every frozen FB63.1 / FB64 decision file is byte-identical to the recovery record
+- [ ] A card is written, critiqued and recorded before any of its returns is computed; selection uses counts (the eligibility stage), never returns; at most five ideas go to development
+- [ ] A lab stage runs only on inputs recorded in the registry (protocol with the lab hash, selection, evaluation preregistration); a change to `lab.py`, `specs.py` or `stats.py` after a freeze is a new version with an amendment record, never a silent edit
+- [ ] The evaluation window opens once per strategy, only for one that passed the development gate, a preregistered child or a confirmatory test without free parameters; FB64 cohort B and FB63.1 outcomes are never evidence for an FB72 strategy
+- [ ] Costs: 10 bp a side plus the SEC fee against the equal-weight universe gross; 25 bp stress; fills at the next session's open; BOT 1's simulator as a cross-check
+- [ ] Reviews written by one model in several roles say so; risk reviews use the fixed thresholds in `specs.PROTOCOL['risk_veto']`; a failure analysis separates supported causes from untested hypotheses
+- [ ] Approval for additional research and approval for trading stay separate: FB72 approves nothing for trading or paper trading, never writes the hypothesis ledger (verdicts go to its writer as a handoff) and never runs as a service
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
