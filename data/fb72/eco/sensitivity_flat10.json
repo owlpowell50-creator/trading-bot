@@ -1,0 +1,7244 @@
+{
+ "agents": {
+  "COMBO": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "base",
+   "deflated_sharpe": 0.01656663627693722,
+   "eliminated_by": [
+    "X5_statistical_weakness"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.1856911769337446,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "members": [
+    "E01",
+    "E02",
+    "E07",
+    "E09",
+    "E10"
+   ],
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.3225,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0690898561292173,
+    "cost_per_month": 0.001588443333333337,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.08410908028561752,
+     "gross_excess_fill_close": 0.0025602407463476075,
+     "gross_excess_fill_open+1": 0.0016400252167411867,
+     "gross_excess_with_delisting_returns": 0.0035977754199669368,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.9418913138561018,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.004166666666666667
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.10897201754099772,
+       "t": -0.4355442297037557
+      },
+      "HML": {
+       "b": -0.6941375831400871,
+       "t": -2.270694594170476
+      },
+      "MOM": {
+       "b": -0.1480383933594124,
+       "t": -0.7361379308862508
+      },
+      "QMJ": {
+       "b": -0.5319150943693464,
+       "t": -2.163560303011959
+      },
+      "SMB": {
+       "b": 0.45693296073497075,
+       "t": 3.0713422635226797
+      },
+      "alpha": {
+       "b": -0.008612602553666516,
+       "t": -1.3957328201704051
+      }
+     },
+     "n": 24,
+     "r2": 0.2540834247332674
+    },
+    "gross_excess": {
+     "mean": 0.0035977754199669368,
+     "n": 24,
+     "sd": 0.027247435462013476,
+     "se": 0.0057166284091767095,
+     "t": 0.6293526817645783
+    },
+    "ic": {
+     "mean": 0.01872978728089995,
+     "n": 24,
+     "sd": 0.09170638896143284,
+     "se": 0.020953193497354066,
+     "t": 0.8938870002448608
+    },
+    "kill_switch_exposure": 0.23499721010039248,
+    "max_drawdown_net": -0.3404295734652485,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.002009332086633599,
+     "n": 24,
+     "sd": 0.02729450661190785,
+     "se": 0.005726592390770241,
+     "t": 0.35087744150816697
+    },
+    "placebo_percentile": 0.84,
+    "quintile_order": 0.9999999999999999,
+    "regime": {
+     "above": {
+      "mean": -0.004952009134478192,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.022893355749968976,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.09504534057484854,
+    "worst_two_months_excess": -0.05216289841528447
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001569276000000004,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.005603272106495325,
+       "n": 24,
+       "sd": 0.027682416944306558,
+       "se": 0.004612911612265747,
+       "t": 1.214693143392604
+      },
+      "ic": {
+       "mean": 0.027915073416717517,
+       "n": 24,
+       "sd": 0.09512877488199893,
+       "se": 0.015782534543111768,
+       "t": 1.7687319701702129
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.004033996106495323,
+       "n": 24,
+       "sd": 0.027656851840525538,
+       "se": 0.004598499873685036,
+       "t": 0.8772417565084449
+      }
+     }
+    }
+   }
+  },
+  "E01": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "r84",
+   "deflated_sharpe": 0.09398209897137111,
+   "eliminated_by": [
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.863703675543027,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.2891666666666666,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.145905564312912,
+    "cost_per_month": 0.0008026708333333343,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0869764742363651,
+     "gross_excess_fill_close": 0.009090040020449016,
+     "gross_excess_fill_open+1": 0.009951484883420446,
+     "gross_excess_with_delisting_returns": 0.009021773896305976,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.9418913138561018,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.1156877151351629,
+       "t": 0.46428268849138904
+      },
+      "HML": {
+       "b": -1.257888507772431,
+       "t": -3.6667482682423516
+      },
+      "MOM": {
+       "b": -0.38448761884992577,
+       "t": -1.6598714024606946
+      },
+      "QMJ": {
+       "b": -0.6528885734898408,
+       "t": -2.4804302239383347
+      },
+      "SMB": {
+       "b": 0.7757074823179464,
+       "t": 3.4049919119630876
+      },
+      "alpha": {
+       "b": -0.006520111143100065,
+       "t": -1.9452897216406375
+      }
+     },
+     "n": 24,
+     "r2": 0.45411987697419987
+    },
+    "gross_excess": {
+     "mean": 0.009021773896305976,
+     "n": 24,
+     "sd": 0.030939307370229648,
+     "se": 0.007747215859448734,
+     "t": 1.1645182036980102
+    },
+    "ic": {
+     "mean": -0.011505150523001417,
+     "n": 24,
+     "sd": 0.06102982550845877,
+     "se": 0.010486764935545664,
+     "t": -1.0971115109106584
+    },
+    "kill_switch_exposure": 0.26465956598960894,
+    "max_drawdown_net": -0.30227511218370606,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.008219103062972641,
+     "n": 24,
+     "sd": 0.03102286775040914,
+     "se": 0.007748821864083975,
+     "t": 1.06069067106426
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": -0.29696969696969694,
+    "regime": {
+     "above": {
+      "mean": -0.001978563385927429,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.03881210240967286,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.10180851472719808,
+    "worst_two_months_excess": -0.04661319064466817
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0007987120000000012,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.005425891040459517,
+       "n": 24,
+       "sd": 0.023933487766680462,
+       "se": 0.004994266631899831,
+       "t": 1.0864239818120194
+      },
+      "ic": {
+       "mean": 0.01766068416039273,
+       "n": 24,
+       "sd": 0.05470695094349502,
+       "se": 0.007985428453225262,
+       "t": 2.21161384938083
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0046271790404595154,
+       "n": 24,
+       "sd": 0.023872754450163108,
+       "se": 0.004992683455570023,
+       "t": 0.9267919910478728
+      }
+     }
+    },
+    "r42": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0012482076666666694,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.006287112868091499,
+       "n": 24,
+       "sd": 0.018700164721917927,
+       "se": 0.003335304764657744,
+       "t": 1.8850190047735136
+      },
+      "ic": {
+       "mean": 0.01769357823974547,
+       "n": 24,
+       "sd": 0.06401041874802532,
+       "se": 0.010151968324653135,
+       "t": 1.742871694819833
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.005038905201424835,
+       "n": 24,
+       "sd": 0.018512272607933554,
+       "se": 0.003328874778482038,
+       "t": 1.5136962297279828
+      }
+     }
+    },
+    "r84": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0007446373333333343,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.006195088008299186,
+       "n": 24,
+       "sd": 0.02538169530251993,
+       "se": 0.005330885425816763,
+       "t": 1.1621123909917863
+      },
+      "ic": {
+       "mean": 0.017950240444216226,
+       "n": 24,
+       "sd": 0.05584109186605812,
+       "se": 0.007878196892587204,
+       "t": 2.2784706562876162
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.00545045067496585,
+       "n": 24,
+       "sd": 0.025328593123366973,
+       "se": 0.005319763647937696,
+       "t": 1.0245663220543297
+      }
+     }
+    }
+   }
+  },
+  "E02": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "base",
+   "deflated_sharpe": 1.8782858266508384e-05,
+   "eliminated_by": [
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.6942066081773213,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.26,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.8808607625297878,
+    "cost_per_month": 0.0012639953333333362,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.009659785032198404,
+     "gross_excess_fill_close": -0.0034708271060119437,
+     "gross_excess_fill_open+1": -0.0038324283351107075,
+     "gross_excess_with_delisting_returns": -0.0033642406616774534,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.04183850421051749,
+     "performance_delistings": 0,
+     "stopped_holdings": 3,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.18029610156419718,
+       "t": -0.8497670464961856
+      },
+      "HML": {
+       "b": 0.11866536736148006,
+       "t": 0.3268377840472142
+      },
+      "MOM": {
+       "b": 0.11887317827603824,
+       "t": 0.7327743496388698
+      },
+      "QMJ": {
+       "b": 0.04278231147735018,
+       "t": 0.20520939360731635
+      },
+      "SMB": {
+       "b": -0.2155334618022334,
+       "t": -1.3669790643477033
+      },
+      "alpha": {
+       "b": -0.005076809225380988,
+       "t": -1.2403394782604171
+      }
+     },
+     "n": 24,
+     "r2": 0.4338967516131853
+    },
+    "gross_excess": {
+     "mean": -0.0033642406616774534,
+     "n": 24,
+     "sd": 0.020147215613801714,
+     "se": 0.00468596141501946,
+     "t": -0.7179403250940942
+    },
+    "ic": {
+     "mean": -0.011780507667285023,
+     "n": 24,
+     "sd": 0.13142800200375243,
+     "se": 0.0231986645980552,
+     "t": -0.5078097326461029
+    },
+    "kill_switch_exposure": 0.2665780379599741,
+    "max_drawdown_net": -0.3000997404445289,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.0046282359950107895,
+     "n": 24,
+     "sd": 0.020065149888835686,
+     "se": 0.004678461743231799,
+     "t": -0.9892644738853171
+    },
+    "placebo_percentile": 0.03,
+    "quintile_order": -0.7696969696969697,
+    "regime": {
+     "above": {
+      "mean": -0.0032592653290259475,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.008735147992965316,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.07716044464381928,
+    "worst_two_months_excess": -0.051482663300615294
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0012938331666666695,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0026373373618539097,
+       "n": 24,
+       "sd": 0.011746549272828663,
+       "se": 0.0023900290926179507,
+       "t": 1.103475003714313
+      },
+      "ic": {
+       "mean": 0.019517211476698604,
+       "n": 24,
+       "sd": 0.07270982438191434,
+       "se": 0.008247104366216798,
+       "t": 2.366553230082591
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0013435041951872409,
+       "n": 24,
+       "sd": 0.011767226015202517,
+       "se": 0.002388143797347417,
+       "t": 0.5625725706632537
+      }
+     }
+    },
+    "d45": {
+     "selection": {
+      "avg_names": 49.166666666666664,
+      "cost_per_month": 0.0017298101666666703,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0004669042165774431,
+       "n": 24,
+       "sd": 0.01173507790812096,
+       "se": 0.0027232000380752364,
+       "t": -0.17145424869612294
+      },
+      "ic": {
+       "mean": 0.0112751172345466,
+       "n": 24,
+       "sd": 0.08321377560403548,
+       "se": 0.01756873135268657,
+       "t": 0.6417718506932736
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.002196714383244113,
+       "n": 24,
+       "sd": 0.011667674583743154,
+       "se": 0.002721854224408378,
+       "t": -0.8070654054669627
+      }
+     }
+    },
+    "d92": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0007801238333333344,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0007726605818665633,
+       "n": 24,
+       "sd": 0.013613219359392482,
+       "se": 0.002954576483612596,
+       "t": -0.26151314279798976
+      },
+      "ic": {
+       "mean": 0.013524941076117987,
+       "n": 24,
+       "sd": 0.05784798314079738,
+       "se": 0.008266433393846407,
+       "t": 1.6361277508370238
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0015527844151998974,
+       "n": 24,
+       "sd": 0.01354854934788844,
+       "se": 0.0029642735934554488,
+       "t": -0.5238330289849593
+      }
+     }
+    }
+   }
+  },
+  "E03": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "rev",
+   "deflated_sharpe": 0.010313131529181951,
+   "eliminated_by": [
+    "X1_drawdown",
+    "X3_risk_exposure",
+    "X5_statistical_weakness",
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.8096038307488929,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.3383333333333333,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.3903184228997707,
+    "cost_per_month": 0.00017912233333333339,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0026356215955175653,
+     "gross_excess_fill_close": 0.001507030458779029,
+     "gross_excess_fill_open+1": 0.0014684329212906512,
+     "gross_excess_with_delisting_returns": 0.0024768649113948477,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0011784198355916176,
+     "performance_delistings": 0,
+     "stopped_holdings": 3,
+     "unfilled_share": 0.004166666666666667
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.172688089600268,
+       "t": -0.4942802015124181
+      },
+      "HML": {
+       "b": -0.12990731503143677,
+       "t": -0.2186079710140089
+      },
+      "MOM": {
+       "b": -0.09188171044898108,
+       "t": -0.35190589257988125
+      },
+      "QMJ": {
+       "b": -0.1538529753359663,
+       "t": -0.600222498881139
+      },
+      "SMB": {
+       "b": 0.7848054254704211,
+       "t": 2.7341941542219295
+      },
+      "alpha": {
+       "b": -0.004883325743283439,
+       "t": -0.7712072835278329
+      }
+     },
+     "n": 24,
+     "r2": 0.6890885062824574
+    },
+    "gross_excess": {
+     "mean": 0.0024768649113948477,
+     "n": 24,
+     "sd": 0.04532057507688762,
+     "se": 0.007976159508117657,
+     "t": 0.3105335229158899
+    },
+    "ic": {
+     "mean": -0.016344883046099375,
+     "n": 24,
+     "sd": 0.08871367712128313,
+     "se": 0.018649232194963058,
+     "t": -0.8764373179134924
+    },
+    "kill_switch_exposure": 0.19294946716824965,
+    "max_drawdown_net": -0.414616330244856,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.002297742578061512,
+     "n": 24,
+     "sd": 0.04529140135295406,
+     "se": 0.00796725930057123,
+     "t": 0.28839811676479143
+    },
+    "placebo_percentile": 0.87,
+    "quintile_order": -0.006060606060606061,
+    "regime": {
+     "above": {
+      "mean": -0.001532498590653958,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.01378846608420793,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.12239946481687981,
+    "worst_two_months_excess": -0.06974817289312522
+   },
+   "survived": false,
+   "variants": {
+    "all": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00024275683333333352,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0027908044266488513,
+       "n": 24,
+       "sd": 0.026513461328827374,
+       "se": 0.004896270925500772,
+       "t": 0.5699857032244224
+      },
+      "ic": {
+       "mean": 0.0025763238931360097,
+       "n": 24,
+       "sd": 0.07345745219307696,
+       "se": 0.020218550519313528,
+       "t": 0.12742376812200298
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0025480475933155177,
+       "n": 24,
+       "sd": 0.02646535401506923,
+       "se": 0.004903345347267863,
+       "t": 0.5196549320629203
+      }
+     }
+    },
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00021065000000000008,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.00032568327780486695,
+       "n": 24,
+       "sd": 0.02311826967767839,
+       "se": 0.005525871357315068,
+       "t": 0.05893790440375203
+      },
+      "ic": {
+       "mean": -0.00033220754144858996,
+       "n": 24,
+       "sd": 0.0704859463989759,
+       "se": 0.018631722533358673,
+       "t": -0.017830210859666774
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.00011503327780486728,
+       "n": 24,
+       "sd": 0.023103199828571903,
+       "se": 0.005538761692052297,
+       "t": 0.020768771830340944
+      }
+     }
+    },
+    "rev": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00017516350000000013,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.008794970950846106,
+       "n": 24,
+       "sd": 0.027789239414183476,
+       "se": 0.005376991502485328,
+       "t": -1.63566763064084
+      },
+      "ic": {
+       "mean": 0.0035173780476426414,
+       "n": 24,
+       "sd": 0.07755581312572798,
+       "se": 0.01601676875743669,
+       "t": 0.21960597052445424
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.008970134450846105,
+       "n": 24,
+       "sd": 0.02774074705089494,
+       "se": 0.005383961537373114,
+       "t": -1.666084422888117
+      }
+     }
+    }
+   }
+  },
+  "E04": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "m40",
+   "deflated_sharpe": 0.018083862358950764,
+   "eliminated_by": [],
+   "holm": {
+    "adjusted": 0.5863148592379397,
+    "p": 0.05863148592379397,
+    "reject": false
+   },
+   "kind": "event",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.3008602150537634,
+    "avg_names": 879.7916666666666,
+    "beta_to_universe": 1.226089751947204,
+    "cost_per_month": 0.0004066041325654082,
+    "empty_months": 21,
+    "exec": {
+     "avg_cost_per_side": 0.0010000000000000007,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0036007785482735605,
+     "gross_excess_fill_close": 0.013621771809337954,
+     "gross_excess_fill_open+1": 0.013599185103919052,
+     "gross_excess_with_delisting_returns": 0.012076364330387225,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0005194400623274943,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.16500863473714772,
+       "t": -0.5709846847614362
+      },
+      "HML": {
+       "b": -0.69548582948489,
+       "t": -1.2079962979305483
+      },
+      "MOM": {
+       "b": -0.35667106196366327,
+       "t": -1.1948064760788766
+      },
+      "QMJ": {
+       "b": -0.6283534362590042,
+       "t": -1.7936448585821037
+      },
+      "SMB": {
+       "b": 0.5248339259176229,
+       "t": 1.589387414201366
+      },
+      "alpha": {
+       "b": 0.0010566797305515358,
+       "t": 0.4799398443779628
+      }
+     },
+     "n": 24,
+     "r2": 0.2898292769161077
+    },
+    "gross_excess": {
+     "mean": 0.012076364330387225,
+     "n": 24,
+     "sd": 0.039420228142060414,
+     "se": 0.007709797576241731,
+     "t": 1.5663659403460044
+    },
+    "kill_switch_exposure": 0.2535601489145741,
+    "max_drawdown_net": -0.31550699249254843,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.011669760197821823,
+     "n": 24,
+     "sd": 0.03896287433798355,
+     "se": 0.007561458463280214,
+     "t": 1.5433213386666411
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": null,
+    "regime": {
+     "above": {
+      "mean": -0.0001628275878649536,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.047167523554882136,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.10986236899600488,
+    "worst_two_months_excess": -0.0019477019000000168
+   },
+   "survived": true,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 917.5,
+      "cost_per_month": 0.00022723242868292437,
+      "empty_months": 22,
+      "gross_excess": {
+       "mean": -0.0026158135225225715,
+       "n": 24,
+       "sd": 0.014174752321610484,
+       "se": 0.0026279483922910353,
+       "t": -0.9953823789675394
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0028430459512054952,
+       "n": 24,
+       "sd": 0.014404889232017147,
+       "se": 0.0027355364686622095,
+       "t": -1.0393010598743222
+      }
+     }
+    },
+    "m25": {
+     "selection": {
+      "avg_names": 878.625,
+      "cost_per_month": 0.000379936125725931,
+      "empty_months": 21,
+      "gross_excess": {
+       "mean": -0.0011163064770762074,
+       "n": 24,
+       "sd": 0.012855302371770566,
+       "se": 0.0022148406623452997,
+       "t": -0.5040120926325002
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.001496242602802138,
+       "n": 24,
+       "sd": 0.01288723692568821,
+       "se": 0.002259428853679229,
+       "t": -0.6622216054139847
+      }
+     }
+    },
+    "m40": {
+     "selection": {
+      "avg_names": 998.7083333333334,
+      "cost_per_month": 8.835538405926986e-05,
+      "empty_months": 24,
+      "gross_excess": {
+       "mean": 5.2583805365546965e-18,
+       "n": 24,
+       "sd": 3.5590634881034135e-17,
+       "se": 2.0412414523193151e-10,
+       "t": 2.5760698375882866e-08
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -8.835538405926401e-05,
+       "n": 24,
+       "sd": 0.0001944139205740353,
+       "se": 3.8270696789331174e-05,
+       "t": -2.308695463415108
+      }
+     }
+    }
+   }
+  },
+  "E05": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "ocf",
+   "deflated_sharpe": 0.0,
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.5000000025251126,
+    "reject": false
+   },
+   "kind": "event",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": null,
+    "avg_names": 999.3333333333334,
+    "beta_to_universe": 0.9999991993813209,
+    "cost_per_month": 5.8413974232082e-05,
+    "empty_months": 24,
+    "exec": {
+     "avg_cost_per_side": null,
+     "avg_days_to_exit_1m_at_10pct_volume": null,
+     "gross_excess_fill_close": 0.0,
+     "gross_excess_fill_open+1": 0.0,
+     "gross_excess_with_delisting_returns": -1.2920075888785594e-18,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": null,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": null
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.00011965408752428585,
+       "t": 1.3356800308075858
+      },
+      "HML": {
+       "b": -0.0001936786099539262,
+       "t": -1.4717893258608405
+      },
+      "MOM": {
+       "b": -0.00016932895686530403,
+       "t": -2.3291526034836543
+      },
+      "QMJ": {
+       "b": -0.00029772608654125095,
+       "t": -3.812344955668762
+      },
+      "SMB": {
+       "b": -7.027295120897597e-05,
+       "t": -1.5517132239993696
+      },
+      "alpha": {
+       "b": -5.762943002869508e-05,
+       "t": -39.35584853206357
+      }
+     },
+     "n": 24,
+     "r2": 0.4431556693458947
+    },
+    "gross_excess": {
+     "mean": -1.2920075888785594e-18,
+     "n": 24,
+     "sd": 1.4441080981298276e-16,
+     "se": 2.0412414523193151e-10,
+     "t": -6.329518673112113e-09
+    },
+    "kill_switch_exposure": 0.2535601489145741,
+    "max_drawdown_net": -0.31550699249254843,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -5.841397423208446e-05,
+     "n": 24,
+     "sd": 8.652619896144217e-06,
+     "se": 2.627554929589007e-06,
+     "t": -22.231304691019865
+    },
+    "placebo_percentile": 0.0,
+    "quintile_order": null,
+    "regime": {
+     "above": {
+      "mean": -5.918447675384476e-05,
+      "n": 18
+     },
+     "below": {
+      "mean": -5.610246666680358e-05,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08549628230752492,
+    "worst_two_months_excess": -7.412453069218644e-05
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 917.0833333333334,
+      "cost_per_month": 0.0004107755840592643,
+      "empty_months": 22,
+      "gross_excess": {
+       "mean": -0.0005169521128775687,
+       "n": 24,
+       "sd": 0.003450239098835228,
+       "se": 0.0005744538182904464,
+       "t": -0.8999019528079721
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0009277276969368325,
+       "n": 24,
+       "sd": 0.003764071182063018,
+       "se": 0.0007638347988714142,
+       "t": -1.214565896064927
+      }
+     }
+    },
+    "ocf": {
+     "selection": {
+      "avg_names": 998.7083333333334,
+      "cost_per_month": 8.835538405926986e-05,
+      "empty_months": 24,
+      "gross_excess": {
+       "mean": 5.2583805365546965e-18,
+       "n": 24,
+       "sd": 3.5590634881034135e-17,
+       "se": 2.0412414523193151e-10,
+       "t": 2.5760698375882866e-08
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -8.835538405926401e-05,
+       "n": 24,
+       "sd": 0.0001944139205740353,
+       "se": 3.8270696789331174e-05,
+       "t": -2.308695463415108
+      }
+     }
+    },
+    "one": {
+     "selection": {
+      "avg_names": 713.25,
+      "cost_per_month": 0.0002738803823464872,
+      "empty_months": 17,
+      "gross_excess": {
+       "mean": -0.0031564422126319712,
+       "n": 24,
+       "sd": 0.009086860747296106,
+       "se": 0.0021326283044323913,
+       "t": -1.4800714245758229
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003430322594978459,
+       "n": 24,
+       "sd": 0.009035313230622883,
+       "se": 0.0021568055489275513,
+       "t": -1.5904644703293491
+      }
+     }
+    }
+   }
+  },
+  "E06": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "q33",
+   "deflated_sharpe": 0.0032355455141777623,
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.9734060130775489,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.2275,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.2917795878064753,
+    "cost_per_month": 0.0006032705000000005,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.008967816896263754,
+     "gross_excess_fill_close": -0.001030719460520189,
+     "gross_excess_fill_open+1": -0.0006347536853734456,
+     "gross_excess_with_delisting_returns": -0.0009800509626519552,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.01690461223186186,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.2976863731566057,
+       "t": -1.7198623958235568
+      },
+      "HML": {
+       "b": -0.08371515908248794,
+       "t": -0.31406986299370965
+      },
+      "MOM": {
+       "b": -0.7175168557772658,
+       "t": -5.259288218613265
+      },
+      "QMJ": {
+       "b": 0.08042616380985046,
+       "t": 0.3950635965827572
+      },
+      "SMB": {
+       "b": 0.009114963408041188,
+       "t": 0.06801764757362372
+      },
+      "alpha": {
+       "b": -0.0032021266617236867,
+       "t": -1.1290270491275323
+      }
+     },
+     "n": 24,
+     "r2": 0.8395286866876196
+    },
+    "gross_excess": {
+     "mean": -0.0009800509626519552,
+     "n": 24,
+     "sd": 0.037202480672960156,
+     "se": 0.00641415576548533,
+     "t": -0.15279500506140253
+    },
+    "ic": {
+     "mean": -0.04002658571376754,
+     "n": 24,
+     "sd": 0.10647575429499934,
+     "se": 0.02070278234155739,
+     "t": -1.9333916114946943
+    },
+    "kill_switch_exposure": 0.20395194732063632,
+    "max_drawdown_net": -0.39224925797953103,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.001583321462651956,
+     "n": 24,
+     "sd": 0.03724422772593696,
+     "se": 0.006429045069284473,
+     "t": -0.24627630473714712
+    },
+    "placebo_percentile": 0.04,
+    "quintile_order": -0.18787878787878787,
+    "regime": {
+     "above": {
+      "mean": -0.0059343888303021106,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.01146988064029851,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.11359824166382382,
+    "worst_two_months_excess": -0.06667081851310022
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 89.5,
+      "cost_per_month": 0.0005933887839011347,
+      "empty_months": 1,
+      "gross_excess": {
+       "mean": -0.008527655808846464,
+       "n": 24,
+       "sd": 0.020764097645067987,
+       "se": 0.004349562790024854,
+       "t": -1.9605776995341953
+      },
+      "ic": {
+       "mean": -0.03157700979100901,
+       "n": 23,
+       "sd": 0.11445272594172032,
+       "se": 0.027667519107879977,
+       "t": -1.1413025384706637
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.009121044592747598,
+       "n": 24,
+       "sd": 0.020598524302541707,
+       "se": 0.004279993731014341,
+       "t": -2.1310883066611286
+      }
+     }
+    },
+    "none": {
+     "selection": {
+      "avg_names": 89.5,
+      "cost_per_month": 0.0003500527839011347,
+      "empty_months": 1,
+      "gross_excess": {
+       "mean": -0.008739336532009933,
+       "n": 24,
+       "sd": 0.028278702793774382,
+       "se": 0.007094399531648764,
+       "t": -1.2318641617268602
+      },
+      "ic": {
+       "mean": -0.02817098065857421,
+       "n": 23,
+       "sd": 0.10859124423926686,
+       "se": 0.025372394320500816,
+       "t": -1.1103004431793868
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.009089389315911066,
+       "n": 24,
+       "sd": 0.028139107823800934,
+       "se": 0.00703845499284178,
+       "t": -1.2913898469415688
+      }
+     }
+    },
+    "q33": {
+     "selection": {
+      "avg_names": 89.5,
+      "cost_per_month": 0.0006863296172344687,
+      "empty_months": 1,
+      "gross_excess": {
+       "mean": -0.005653592210014327,
+       "n": 24,
+       "sd": 0.021083835267935426,
+       "se": 0.003849998364111967,
+       "t": -1.4684661330546755
+      },
+      "ic": {
+       "mean": -0.01807450203324587,
+       "n": 23,
+       "sd": 0.14921635598280714,
+       "se": 0.030723517816167455,
+       "t": -0.5882953293758123
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.006339921827248795,
+       "n": 24,
+       "sd": 0.020992009808674852,
+       "se": 0.0038095724714284954,
+       "t": -1.6642082214730727
+      }
+     }
+    }
+   }
+  },
+  "E07": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "big",
+   "deflated_sharpe": 0.8625588714084016,
+   "eliminated_by": [],
+   "holm": {
+    "adjusted": 0.29699189551701455,
+    "p": 0.02639344621432793,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.39333333333333337,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.1602317591903053,
+    "cost_per_month": 0.00022643766666666668,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.010396858417645637,
+     "gross_excess_fill_close": 0.01983888543720185,
+     "gross_excess_fill_open+1": 0.019857125452979393,
+     "gross_excess_with_delisting_returns": 0.020727939309807587,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.01964223860442082,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.1258000860912596,
+       "t": -0.5850763651980312
+      },
+      "HML": {
+       "b": -0.8504096598140398,
+       "t": -4.012468906867754
+      },
+      "MOM": {
+       "b": -0.3492946862513666,
+       "t": -3.0116371892685034
+      },
+      "QMJ": {
+       "b": -0.1394083565340556,
+       "t": -0.5595214810753414
+      },
+      "SMB": {
+       "b": 0.6146216345571738,
+       "t": 4.4767870327181045
+      },
+      "alpha": {
+       "b": 0.0074787118190551985,
+       "t": 2.5087673426667356
+      }
+     },
+     "n": 24,
+     "r2": 0.6224252066098577
+    },
+    "gross_excess": {
+     "mean": 0.020727939309807587,
+     "n": 24,
+     "sd": 0.02746395211047688,
+     "se": 0.00601943975750586,
+     "t": 3.4434997516107972
+    },
+    "ic": {
+     "mean": 0.045096177420428346,
+     "n": 24,
+     "sd": 0.15767363538960386,
+     "se": 0.02328553926993732,
+     "t": 1.9366602120591445
+    },
+    "kill_switch_exposure": 0.28197759058141547,
+    "max_drawdown_net": -0.28371048860672343,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.020501501643140914,
+     "n": 24,
+     "sd": 0.02748410914279577,
+     "se": 0.006021295741993271,
+     "t": 3.4048322025043336
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": 0.9030303030303028,
+    "regime": {
+     "above": {
+      "mean": 0.015894898761921867,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.03432131028679806,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.10186263596904406,
+    "worst_two_months_excess": -0.02332056525607809
+   },
+   "survived": true,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00026641450000000014,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0013203322019538818,
+       "n": 24,
+       "sd": 0.01990261660865597,
+       "se": 0.003244792187075412,
+       "t": 0.4069080932865289
+      },
+      "ic": {
+       "mean": -0.011360632986631864,
+       "n": 24,
+       "sd": 0.06269755816207682,
+       "se": 0.013738070865370135,
+       "t": -0.8269452893323521
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0010539177019538819,
+       "n": 24,
+       "sd": 0.019843778984780507,
+       "se": 0.0032209165604196845,
+       "t": 0.327210494958167
+      }
+     }
+    },
+    "big": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00026641450000000014,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0013203322019538818,
+       "n": 24,
+       "sd": 0.01990261660865597,
+       "se": 0.003244792187075412,
+       "t": 0.4069080932865289
+      },
+      "ic": {
+       "mean": 0.009261804742956336,
+       "n": 24,
+       "sd": 0.14859028188939308,
+       "se": 0.021858995414401138,
+       "t": 0.42370678832086106
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0010539177019538819,
+       "n": 24,
+       "sd": 0.019843778984780507,
+       "se": 0.0032209165604196845,
+       "t": 0.327210494958167
+      }
+     }
+    },
+    "grow": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00024106700000000008,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.004980724481378915,
+       "n": 24,
+       "sd": 0.023030258713799545,
+       "se": 0.003191617139323934,
+       "t": 1.5605645238620194
+      },
+      "ic": {
+       "mean": -0.008275469328045992,
+       "n": 24,
+       "sd": 0.06557180924038707,
+       "se": 0.013193049820962624,
+       "t": -0.6272597648268546
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.004739657481378916,
+       "n": 24,
+       "sd": 0.02300829807969227,
+       "se": 0.003178106339588145,
+       "t": 1.491346410388878
+      }
+     }
+    }
+   }
+  },
+  "E08": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "base",
+   "deflated_sharpe": 0.0023305126222031847,
+   "eliminated_by": [
+    "X2_underperformance",
+    "X3_risk_exposure",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.705716638384773,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.27,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.4927931230731448,
+    "cost_per_month": 0.0016661756666666706,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.005620865948958026,
+     "gross_excess_fill_close": -0.0003340364917342288,
+     "gross_excess_fill_open+1": -0.0003490445559070892,
+     "gross_excess_with_delisting_returns": -0.0022092219396970605,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.02269206907647363,
+     "performance_delistings": 0,
+     "stopped_holdings": 11,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.14617936794623923,
+       "t": -0.7894880603839252
+      },
+      "HML": {
+       "b": 0.7685066426963223,
+       "t": 3.505443260982844
+      },
+      "MOM": {
+       "b": 0.7738140244130782,
+       "t": 5.281888215540823
+      },
+      "QMJ": {
+       "b": 1.5383780888621508,
+       "t": 6.566247032046894
+      },
+      "SMB": {
+       "b": -0.6288561100861877,
+       "t": -3.5575395758603734
+      },
+      "alpha": {
+       "b": 0.0010188861758511848,
+       "t": 0.33246561241439104
+      }
+     },
+     "n": 24,
+     "r2": 0.9065070314948444
+    },
+    "gross_excess": {
+     "mean": -0.0022092219396970605,
+     "n": 24,
+     "sd": 0.05375956596087118,
+     "se": 0.00688187634403914,
+     "t": -0.32102028999847076
+    },
+    "ic": {
+     "mean": -0.021562641126254847,
+     "n": 24,
+     "sd": 0.27210579492256987,
+     "se": 0.039863329797077185,
+     "t": -0.5409141994915798
+    },
+    "kill_switch_exposure": 0.4674385359491633,
+    "max_drawdown_net": -0.17114549581915617,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.003875397606363729,
+     "n": 24,
+     "sd": 0.053688412246048846,
+     "se": 0.006880895884693807,
+     "t": -0.563211196812954
+    },
+    "placebo_percentile": 0.22,
+    "quintile_order": -0.8666666666666665,
+    "regime": {
+     "above": {
+      "mean": 0.0003987620447027161,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.016697876559563066,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.051545946109429995,
+    "worst_two_months_excess": -0.10872026451645089
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0016892541666666712,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.00010051932988259724,
+       "n": 24,
+       "sd": 0.021597101876236882,
+       "se": 0.003960727494188727,
+       "t": -0.025379006768347877
+      },
+      "ic": {
+       "mean": 0.03901952910633332,
+       "n": 24,
+       "sd": 0.15257367058142576,
+       "se": 0.02407307487336146,
+       "t": 1.6208784840158146
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0017897734965492667,
+       "n": 24,
+       "sd": 0.02161366804437798,
+       "se": 0.003965787779681647,
+       "t": -0.45130339694902705
+      }
+     }
+    },
+    "l126": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0017112220000000044,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.00017672139624746544,
+       "n": 24,
+       "sd": 0.01959435795067934,
+       "se": 0.0034449473372544235,
+       "t": -0.051298722141950075
+      },
+      "ic": {
+       "mean": 0.03690518338376596,
+       "n": 24,
+       "sd": 0.1483601292332713,
+       "se": 0.023165979940099033,
+       "t": 1.5930767219514474
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.001887943396247469,
+       "n": 24,
+       "sd": 0.019597227334329757,
+       "se": 0.0034443547037355574,
+       "t": -0.5481268796735451
+      }
+     }
+    },
+    "l189": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0017010830000000043,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0007589175894886068,
+       "n": 24,
+       "sd": 0.02094916277134835,
+       "se": 0.003757553928492306,
+       "t": -0.2019711769760594
+      },
+      "ic": {
+       "mean": 0.03698465502170531,
+       "n": 24,
+       "sd": 0.15100150856174163,
+       "se": 0.023522313196896485,
+       "t": 1.5723221909393263
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0024600005894886098,
+       "n": 24,
+       "sd": 0.02095710532897314,
+       "se": 0.0037633921681697107,
+       "t": -0.6536657567327104
+      }
+     }
+    }
+   }
+  },
+  "E09": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "ind",
+   "deflated_sharpe": 0.07534780441182498,
+   "eliminated_by": [
+    "X3_risk_exposure"
+   ],
+   "holm": {
+    "adjusted": 0.29699189551701455,
+    "p": 0.02474932462641788,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.2841666666666666,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.3695623613228056,
+    "cost_per_month": 0.0018334691666666715,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.08724460221893914,
+     "gross_excess_fill_close": 0.013507204894945729,
+     "gross_excess_fill_open+1": 0.012017159414021728,
+     "gross_excess_with_delisting_returns": 0.013301034346715259,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.9418913138561018,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0033333333333333335
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.43776767732550137,
+       "t": -1.1878126175769383
+      },
+      "HML": {
+       "b": -0.4031206281732044,
+       "t": -0.977382727574322
+      },
+      "MOM": {
+       "b": -0.484532294937141,
+       "t": -2.353053809265664
+      },
+      "QMJ": {
+       "b": -0.8534939832702858,
+       "t": -2.8572226641768603
+      },
+      "SMB": {
+       "b": 0.5268016663719349,
+       "t": 2.0284032484088987
+      },
+      "alpha": {
+       "b": 0.0016323847662746316,
+       "t": 0.3917504982110834
+      }
+     },
+     "n": 24,
+     "r2": 0.6494003371929775
+    },
+    "gross_excess": {
+     "mean": 0.013301034346715259,
+     "n": 24,
+     "sd": 0.046077938086837716,
+     "se": 0.006333680511687257,
+     "t": 2.1000481982271535
+    },
+    "ic": {
+     "mean": 0.03255447232524425,
+     "n": 24,
+     "sd": 0.13578430759896953,
+     "se": 0.016573308339375033,
+     "t": 1.9642712039515373
+    },
+    "kill_switch_exposure": 0.2356997123545396,
+    "max_drawdown_net": -0.3394149241882144,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.011467565180048588,
+     "n": 24,
+     "sd": 0.0460971876748354,
+     "se": 0.006331290699330362,
+     "t": 1.8112523535306113
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": 0.29696969696969694,
+    "regime": {
+     "above": {
+      "mean": 0.004490581949768712,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.03239851487088822,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.12144448217698013,
+    "worst_two_months_excess": -0.06901714591526129
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018143018333333378,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0012246979361201493,
+       "n": 24,
+       "sd": 0.02253567336575388,
+       "se": 0.0045099871289952876,
+       "t": 0.27155242378551564
+      },
+      "ic": {
+       "mean": 0.00936184778856096,
+       "n": 24,
+       "sd": 0.11706074662518234,
+       "se": 0.019900904722034606,
+       "t": 0.4704232254423775
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0005896038972131875,
+       "n": 24,
+       "sd": 0.022498260493655754,
+       "se": 0.004486196452187413,
+       "t": -0.13142623233222522
+      }
+     }
+    },
+    "ind": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0017838848333333376,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.000770001008726481,
+       "n": 24,
+       "sd": 0.01867759939845838,
+       "se": 0.003324137272940291,
+       "t": 0.23163935346309988
+      },
+      "ic": {
+       "mean": 0.008821614653064021,
+       "n": 24,
+       "sd": 0.07488097137263651,
+       "se": 0.012545227410017568,
+       "t": 0.7031849136524874
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0010138838246068567,
+       "n": 24,
+       "sd": 0.01870298430380151,
+       "se": 0.003329345109156011,
+       "t": -0.3045295069647725
+      }
+     }
+    },
+    "ret10": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018126120000000049,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0032562539128734025,
+       "n": 24,
+       "sd": 0.021111389392778197,
+       "se": 0.004306874552695747,
+       "t": -0.7560596142358632
+      },
+      "ic": {
+       "mean": -0.0048252855755053945,
+       "n": 24,
+       "sd": 0.11155351715033837,
+       "se": 0.020502526691224026,
+       "t": -0.23535077642751354
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.005068865912873408,
+       "n": 24,
+       "sd": 0.021138488571433644,
+       "se": 0.004305900462239902,
+       "t": -1.1771906845790427
+      }
+     }
+    }
+   }
+  },
+  "E10": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "base",
+   "deflated_sharpe": 0.12422570550553641,
+   "eliminated_by": [
+    "X3_risk_exposure"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.27852676396013665,
+    "reject": false
+   },
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": 0.6425000000000004,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.7921107424263141,
+    "cost_per_month": 0.0012504766666666693,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.003884176039953704,
+     "gross_excess_fill_close": 0.008951812520773676,
+     "gross_excess_fill_open+1": 0.007683768046899082,
+     "gross_excess_with_delisting_returns": 0.011684621688390155,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.010538320812118732,
+     "performance_delistings": 0,
+     "stopped_holdings": 5,
+     "unfilled_share": 0.005
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.15857792939059215,
+       "t": -0.48004468045273607
+      },
+      "HML": {
+       "b": -0.06721060054555228,
+       "t": -0.13970223198903925
+      },
+      "MOM": {
+       "b": 0.2336653782821083,
+       "t": 0.7644415717216123
+      },
+      "QMJ": {
+       "b": -0.06646946581181873,
+       "t": -0.12257601772672186
+      },
+      "SMB": {
+       "b": -0.04441087722983966,
+       "t": -0.2039924447028475
+      },
+      "alpha": {
+       "b": 0.006784310438399523,
+       "t": 0.9595904436182763
+      }
+     },
+     "n": 24,
+     "r2": 0.2705905511562612
+    },
+    "gross_excess": {
+     "mean": 0.011684621688390155,
+     "n": 24,
+     "sd": 0.03630026164825034,
+     "se": 0.007277774015766868,
+     "t": 1.6055213672581907
+    },
+    "ic": {
+     "mean": 0.0174349254610585,
+     "n": 24,
+     "sd": 0.14483532917832512,
+     "se": 0.029690436037240052,
+     "t": 0.5872236244422366
+    },
+    "kill_switch_exposure": 0.345146690589924,
+    "max_drawdown_net": -0.23178550506529316,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.010434145021723483,
+     "n": 24,
+     "sd": 0.036243212225779545,
+     "se": 0.00719983909111948,
+     "t": 1.4492191963836112
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": 0.5151515151515151,
+    "regime": {
+     "above": {
+      "mean": 0.007942283595640821,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.01790972929997147,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.07435912076159033,
+    "worst_two_months_excess": -0.04460181205604745
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0009102410000000014,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.006434963256775621,
+       "n": 24,
+       "sd": 0.022449075052130285,
+       "se": 0.004382341603924559,
+       "t": 1.4683846761313308
+      },
+      "ic": {
+       "mean": 0.024859894337264432,
+       "n": 24,
+       "sd": 0.12361730654029786,
+       "se": 0.01950271909144313,
+       "t": 1.274688632938972
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.00552472225677562,
+       "n": 24,
+       "sd": 0.022296177473205683,
+       "se": 0.004334396906662785,
+       "t": 1.274623061926581
+      }
+     }
+    },
+    "l12": {
+     "selection": {
+      "avg_names": 129.0,
+      "cost_per_month": 0.0008194911930527719,
+      "empty_months": 2,
+      "gross_excess": {
+       "mean": -0.003291306372094389,
+       "n": 24,
+       "sd": 0.02471399546328383,
+       "se": 0.003764596047734831,
+       "t": -0.8742787620134644
+      },
+      "ic": {
+       "mean": 0.006403291266457126,
+       "n": 22,
+       "sd": 0.13101009475999315,
+       "se": 0.01738783741446815,
+       "t": 0.36826266049215794
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.00411079756514716,
+       "n": 24,
+       "sd": 0.0247821110800954,
+       "se": 0.0037601436952093424,
+       "t": -1.0932554440365065
+      }
+     }
+    },
+    "l3": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0013158010000000027,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0007109945759832618,
+       "n": 24,
+       "sd": 0.022110614971328567,
+       "se": 0.004223039349766892,
+       "t": -0.1683608692925175
+      },
+      "ic": {
+       "mean": 0.02039781169302903,
+       "n": 24,
+       "sd": 0.11285894914060503,
+       "se": 0.01875432880382817,
+       "t": 1.0876321891543987
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0020267955759832646,
+       "n": 24,
+       "sd": 0.022163493975315383,
+       "se": 0.004210305797095051,
+       "t": -0.481389161181992
+      }
+     }
+    }
+   }
+  },
+  "E11": {
+   "advancement": {
+    "advanced": false,
+    "blocked_by": [
+     "not statistically supported",
+     "drawdown outside the 8% paper kill switch",
+     "no fresh evaluation data authorized (the 2021-2024 window is spent; after 2024-06-28 is reserved)",
+     "needs independent statistical validation (BOT 2 / auditor), independent risk review and the owner"
+    ]
+   },
+   "chosen": "base",
+   "deflated_sharpe": 0.0,
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "holm": {
+    "adjusted": 1.0,
+    "p": 0.5000000025251126,
+    "reject": false
+   },
+   "kind": "event",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "supported": false,
+   "survival": {
+    "avg_largest_sector_share": null,
+    "avg_names": 999.3333333333334,
+    "beta_to_universe": 0.9999991993813209,
+    "cost_per_month": 5.8413974232082e-05,
+    "empty_months": 24,
+    "exec": {
+     "avg_cost_per_side": null,
+     "avg_days_to_exit_1m_at_10pct_volume": null,
+     "gross_excess_fill_close": 0.0,
+     "gross_excess_fill_open+1": 0.0,
+     "gross_excess_with_delisting_returns": -1.2920075888785594e-18,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": null,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": null
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.00011965408752428585,
+       "t": 1.3356800308075858
+      },
+      "HML": {
+       "b": -0.0001936786099539262,
+       "t": -1.4717893258608405
+      },
+      "MOM": {
+       "b": -0.00016932895686530403,
+       "t": -2.3291526034836543
+      },
+      "QMJ": {
+       "b": -0.00029772608654125095,
+       "t": -3.812344955668762
+      },
+      "SMB": {
+       "b": -7.027295120897597e-05,
+       "t": -1.5517132239993696
+      },
+      "alpha": {
+       "b": -5.762943002869508e-05,
+       "t": -39.35584853206357
+      }
+     },
+     "n": 24,
+     "r2": 0.4431556693458947
+    },
+    "gross_excess": {
+     "mean": -1.2920075888785594e-18,
+     "n": 24,
+     "sd": 1.4441080981298276e-16,
+     "se": 2.0412414523193151e-10,
+     "t": -6.329518673112113e-09
+    },
+    "kill_switch_exposure": 0.2535601489145741,
+    "max_drawdown_net": -0.31550699249254843,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -5.841397423208446e-05,
+     "n": 24,
+     "sd": 8.652619896144217e-06,
+     "se": 2.627554929589007e-06,
+     "t": -22.231304691019865
+    },
+    "placebo_percentile": 0.0,
+    "quintile_order": null,
+    "regime": {
+     "above": {
+      "mean": -5.918447675384476e-05,
+      "n": 18
+     },
+     "below": {
+      "mean": -5.610246666680358e-05,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08549628230752492,
+    "worst_two_months_excess": -7.412453069218644e-05
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 998.7083333333334,
+      "cost_per_month": 8.835538405926986e-05,
+      "empty_months": 24,
+      "gross_excess": {
+       "mean": 5.2583805365546965e-18,
+       "n": 24,
+       "sd": 3.5590634881034135e-17,
+       "se": 2.0412414523193151e-10,
+       "t": 2.5760698375882866e-08
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -8.835538405926401e-05,
+       "n": 24,
+       "sd": 0.0001944139205740353,
+       "se": 3.8270696789331174e-05,
+       "t": -2.308695463415108
+      }
+     }
+    },
+    "early": {
+     "selection": {
+      "avg_names": 998.7083333333334,
+      "cost_per_month": 8.835538405926986e-05,
+      "empty_months": 24,
+      "gross_excess": {
+       "mean": 5.2583805365546965e-18,
+       "n": 24,
+       "sd": 3.5590634881034135e-17,
+       "se": 2.0412414523193151e-10,
+       "t": 2.5760698375882866e-08
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -8.835538405926401e-05,
+       "n": 24,
+       "sd": 0.0001944139205740353,
+       "se": 3.8270696789331174e-05,
+       "t": -2.308695463415108
+      }
+     }
+    },
+    "late": {
+     "selection": {
+      "avg_names": 998.7083333333334,
+      "cost_per_month": 8.835538405926986e-05,
+      "empty_months": 24,
+      "gross_excess": {
+       "mean": 5.2583805365546965e-18,
+       "n": 24,
+       "sd": 3.5590634881034135e-17,
+       "se": 2.0412414523193151e-10,
+       "t": 2.5760698375882866e-08
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -8.835538405926401e-05,
+       "n": 24,
+       "sd": 0.0001944139205740353,
+       "se": 3.8270696789331174e-05,
+       "t": -2.308695463415108
+      }
+     }
+    }
+   }
+  }
+ },
+ "baselines": {
+  "INVESTMENT": {
+   "full": {
+    "avg_names": 50.0,
+    "cost_per_month": 0.0002700837500000003,
+    "empty_months": 0,
+    "gross_excess": {
+     "mean": 0.00019838636235241968,
+     "n": 48,
+     "sd": 0.027267879350554705,
+     "se": 0.003355481016264957,
+     "t": 0.059123076957010155
+    },
+    "ic": {
+     "mean": -0.03683395743717741,
+     "n": 48,
+     "sd": 0.07898007965083466,
+     "se": 0.012656819842511257,
+     "t": -2.910206346894572
+    },
+    "months": 48,
+    "net_excess": {
+     "mean": -7.169738764758176e-05,
+     "n": 48,
+     "sd": 0.027292031912486487,
+     "se": 0.003366117336729464,
+     "t": -0.021299729176179966
+    }
+   },
+   "kind": "rank",
+   "survival": {
+    "avg_largest_sector_share": 0.20249999999999993,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.2011115979354365,
+    "cost_per_month": 0.0002568546666666668,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 1.0969548733216479,
+     "gross_excess_fill_close": 0.0048810879526384075,
+     "gross_excess_fill_open+1": 0.004754890685540904,
+     "gross_excess_with_delisting_returns": 0.005728420895464049,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 12.072330505916879,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.9866697844753671,
+       "t": 2.1198278680291294
+      },
+      "HML": {
+       "b": -0.8150122936408053,
+       "t": -1.1817108920802466
+      },
+      "MOM": {
+       "b": -0.07008803249822837,
+       "t": -0.22032403154984173
+      },
+      "QMJ": {
+       "b": -0.1018005378960776,
+       "t": -0.1619800853944143
+      },
+      "SMB": {
+       "b": 0.8520174180794571,
+       "t": 2.0326367182945813
+      },
+      "alpha": {
+       "b": 0.00474753077606805,
+       "t": 0.8671607957072316
+      }
+     },
+     "n": 24,
+     "r2": 0.44611358058186523
+    },
+    "gross_excess": {
+     "mean": 0.005728420895464049,
+     "n": 24,
+     "sd": 0.03510134721074768,
+     "se": 0.005475781961748628,
+     "t": 1.0461375079358974
+    },
+    "ic": {
+     "mean": -0.045295836802323124,
+     "n": 24,
+     "sd": 0.08423507720880437,
+     "se": 0.021138647808176463,
+     "t": -2.1427972694072994
+    },
+    "kill_switch_exposure": 0.21811433306924888,
+    "max_drawdown_net": -0.3667801142376136,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.005471566228797384,
+     "n": 24,
+     "sd": 0.03513834328083704,
+     "se": 0.005496171435867754,
+     "t": 0.9955232096819618
+    },
+    "placebo_percentile": 0.955,
+    "quintile_order": -0.6727272727272726,
+    "regime": {
+     "above": {
+      "mean": 0.0045762093284106315,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.00815763692995764,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.1069251337286064,
+    "worst_two_months_excess": -0.03678050522374136
+   },
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0002833128333333336,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.00533164817075921,
+       "n": 24,
+       "sd": 0.01494910743268049,
+       "se": 0.0029350592198540176,
+       "t": -1.8165385334284303
+      },
+      "ic": {
+       "mean": -0.02837207807203172,
+       "n": 24,
+       "sd": 0.07417503314819825,
+       "se": 0.01281535141139625,
+       "t": -2.213913388812843
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0056149610040925465,
+       "n": 24,
+       "sd": 0.014942032003190426,
+       "se": 0.0029417667517029843,
+       "t": -1.9087036730026452
+      }
+     }
+    }
+   }
+  },
+  "LOWVOL": {
+   "full": {
+    "avg_names": 50.0,
+    "cost_per_month": 0.0007119751666666674,
+    "empty_months": 0,
+    "gross_excess": {
+     "mean": -0.0033994892034489893,
+     "n": 48,
+     "sd": 0.04298940561212239,
+     "se": 0.005529935748770286,
+     "t": -0.6147429839858352
+    },
+    "ic": {
+     "mean": 7.491569334742061e-05,
+     "n": 48,
+     "sd": 0.20399010427029698,
+     "se": 0.024244453069572784,
+     "t": 0.0030900137500499496
+    },
+    "months": 48,
+    "net_excess": {
+     "mean": -0.004111464370115656,
+     "n": 48,
+     "sd": 0.04297614838014883,
+     "se": 0.005522159102854998,
+     "t": -0.7445392813818054
+    }
+   },
+   "kind": "rank",
+   "survival": {
+    "avg_largest_sector_share": 0.3341666666666667,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.4364405880256769,
+    "cost_per_month": 0.0006810028333333339,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0019880420598727025,
+     "gross_excess_fill_close": -0.010663171721122409,
+     "gross_excess_fill_open+1": -0.010825547222801676,
+     "gross_excess_with_delisting_returns": -0.011453848245826704,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.00014765286213737732,
+     "performance_delistings": 0,
+     "stopped_holdings": 12,
+     "unfilled_share": 0.010833333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.15990616529581497,
+       "t": 0.9373720052846323
+      },
+      "HML": {
+       "b": 0.5886202915418215,
+       "t": 3.6038690439752656
+      },
+      "MOM": {
+       "b": 0.49173079306766915,
+       "t": 4.575058229816663
+      },
+      "QMJ": {
+       "b": 0.3448548253058211,
+       "t": 2.4432092024033545
+      },
+      "SMB": {
+       "b": -1.047733801843977,
+       "t": -10.465327008018411
+      },
+      "alpha": {
+       "b": -0.00046641254335097644,
+       "t": -0.230433718449774
+      }
+     },
+     "n": 24,
+     "r2": 0.9486436474783663
+    },
+    "gross_excess": {
+     "mean": -0.011453848245826704,
+     "n": 24,
+     "sd": 0.054451063857318585,
+     "se": 0.009996275922539858,
+     "t": -1.1458115336732828
+    },
+    "ic": {
+     "mean": -0.043869338267989035,
+     "n": 24,
+     "sd": 0.23791186395161704,
+     "se": 0.04085373440342336,
+     "t": -1.0738146440858287
+    },
+    "kill_switch_exposure": 0.4141329953042867,
+    "max_drawdown_net": -0.1931746586412887,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.012134851079160036,
+     "n": 24,
+     "sd": 0.05443803035338515,
+     "se": 0.00998980385654435,
+     "t": -1.2147236575831728
+    },
+    "placebo_percentile": 0.0,
+    "quintile_order": -0.9636363636363635,
+    "regime": {
+     "above": {
+      "mean": -0.006919982009947961,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.027779458286796264,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.04371302971612017,
+    "worst_two_months_excess": -0.11029222783875278
+   },
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0007429475000000008,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.004654869838928727,
+       "n": 24,
+       "sd": 0.026004323227579288,
+       "se": 0.005287223829739258,
+       "t": 0.8803996178006113
+      },
+      "ic": {
+       "mean": 0.044019169654683866,
+       "n": 24,
+       "sd": 0.15620809712712455,
+       "se": 0.03137011664808924,
+       "t": 1.4032198269611817
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.003911922338928725,
+       "n": 24,
+       "sd": 0.02600681417719385,
+       "se": 0.005269193093877532,
+       "t": 0.7424139273761159
+      }
+     }
+    }
+   }
+  },
+  "MOMENTUM": {
+   "full": {
+    "avg_names": 69.75,
+    "cost_per_month": 0.000645687305778223,
+    "empty_months": 1,
+    "gross_excess": {
+     "mean": 0.009383926838571586,
+     "n": 48,
+     "sd": 0.04478784580256324,
+     "se": 0.005450246476525367,
+     "t": 1.7217435723299643
+    },
+    "ic": {
+     "mean": 0.01547802527437578,
+     "n": 47,
+     "sd": 0.1837716203015539,
+     "se": 0.02042972312417862,
+     "t": 0.7576228605887226
+    },
+    "months": 48,
+    "net_excess": {
+     "mean": 0.008738239532793362,
+     "n": 48,
+     "sd": 0.04480835824256128,
+     "se": 0.005452488008898796,
+     "t": 1.6026150848075258
+    }
+   },
+   "kind": "rank",
+   "survival": {
+    "avg_largest_sector_share": 0.3658333333333333,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.074797380120357,
+    "cost_per_month": 0.0006100298333333337,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.030069901532591394,
+     "gross_excess_fill_close": 0.019078300114997056,
+     "gross_excess_fill_open+1": 0.018401576564037746,
+     "gross_excess_with_delisting_returns": 0.018988624642368293,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.06039458413292347,
+     "performance_delistings": 0,
+     "stopped_holdings": 10,
+     "unfilled_share": 0.01
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.038379675680445924,
+       "t": -0.07438953988857887
+      },
+      "HML": {
+       "b": -1.5846959763608721,
+       "t": -3.187847881982372
+      },
+      "MOM": {
+       "b": 0.12412356669133601,
+       "t": 0.455533882223088
+      },
+      "QMJ": {
+       "b": -1.7957391993795073,
+       "t": -2.3814727438199927
+      },
+      "SMB": {
+       "b": 1.2826570220443483,
+       "t": 4.022057317494902
+      },
+      "alpha": {
+       "b": -0.005838097147670784,
+       "t": -0.6968315673127798
+      }
+     },
+     "n": 24,
+     "r2": 0.510021519260756
+    },
+    "gross_excess": {
+     "mean": 0.018988624642368293,
+     "n": 24,
+     "sd": 0.05224965498558118,
+     "se": 0.007672293138716897,
+     "t": 2.4749607840901557
+    },
+    "ic": {
+     "mean": 0.006629483848743528,
+     "n": 24,
+     "sd": 0.22218034082344854,
+     "se": 0.03693426154150205,
+     "t": 0.17949414911935233
+    },
+    "kill_switch_exposure": 0.3312192592477093,
+    "max_drawdown_net": -0.24153184866635524,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.01837859480903496,
+     "n": 24,
+     "sd": 0.052263092135293,
+     "se": 0.007670740601208233,
+     "t": 2.3959348600759762
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": 0.29696969696969694,
+    "regime": {
+     "above": {
+      "mean": 0.01712923838478146,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.02212666408179544,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.10497965917794465,
+    "worst_two_months_excess": -0.10194013244216918
+   },
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 89.5,
+      "cost_per_month": 0.0006813447782231121,
+      "empty_months": 1,
+      "gross_excess": {
+       "mean": -0.0002207709652251175,
+       "n": 24,
+       "sd": 0.034301149917925496,
+       "se": 0.006937462427751316,
+       "t": -0.031823014181956065
+      },
+      "ic": {
+       "mean": 0.024711285892426837,
+       "n": 23,
+       "sd": 0.13722875020128347,
+       "se": 0.01503557093759687,
+       "t": 1.6435216191648279
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0009021157434482303,
+       "n": 24,
+       "sd": 0.0343145447246194,
+       "se": 0.006934722259423687,
+       "t": -0.13008678786267655
+      }
+     }
+    }
+   }
+  },
+  "QUALITY": {
+   "full": {
+    "avg_names": 50.0,
+    "cost_per_month": 0.00013405216666666672,
+    "empty_months": 0,
+    "gross_excess": {
+     "mean": 0.006087792174852288,
+     "n": 48,
+     "sd": 0.023098890002318212,
+     "se": 0.004228349397603534,
+     "t": 1.4397561796342127
+    },
+    "ic": {
+     "mean": 0.024765781537489803,
+     "n": 48,
+     "sd": 0.09219224975852454,
+     "se": 0.01653756020474004,
+     "t": 1.49754747561804
+    },
+    "months": 48,
+    "net_excess": {
+     "mean": 0.0059537400081856205,
+     "n": 48,
+     "sd": 0.02308172514636242,
+     "se": 0.004225124100301009,
+     "t": 1.4091278426026492
+    }
+   },
+   "kind": "rank",
+   "survival": {
+    "avg_largest_sector_share": 0.45500000000000007,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0943850030329172,
+    "cost_per_month": 0.00013349683333333334,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.003245836811818053,
+     "gross_excess_fill_close": 0.005242486155170336,
+     "gross_excess_fill_open+1": 0.005255343590052402,
+     "gross_excess_with_delisting_returns": 0.005457644131438782,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0016834037481080644,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.36883604811563236,
+       "t": 2.6036025430333893
+      },
+      "HML": {
+       "b": -0.3495054317932672,
+       "t": -1.9670515459704174
+      },
+      "MOM": {
+       "b": -0.012281764509655638,
+       "t": -0.07970739621857104
+      },
+      "QMJ": {
+       "b": 0.9436121990841297,
+       "t": 7.35202399500663
+      },
+      "SMB": {
+       "b": 0.4602095604818385,
+       "t": 2.6270639798296904
+      },
+      "alpha": {
+       "b": 0.0025418195460234928,
+       "t": 1.1109676664176609
+      }
+     },
+     "n": 24,
+     "r2": 0.7078272158176324
+    },
+    "gross_excess": {
+     "mean": 0.005457644131438782,
+     "n": 24,
+     "sd": 0.02556277564603367,
+     "se": 0.006707785771829026,
+     "t": 0.8136282697577318
+    },
+    "ic": {
+     "mean": 0.005019684950481644,
+     "n": 24,
+     "sd": 0.06982811198434444,
+     "se": 0.016261230393245455,
+     "t": 0.3086903530108464
+    },
+    "kill_switch_exposure": 0.23722436443188594,
+    "max_drawdown_net": -0.33723348860723934,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.0053241472981054505,
+     "n": 24,
+     "sd": 0.025513290731163676,
+     "se": 0.0066920799611141,
+     "t": 0.7955893128956404
+    },
+    "placebo_percentile": 0.47,
+    "quintile_order": 0.41818181818181815,
+    "regime": {
+     "above": {
+      "mean": 0.001240321145525448,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.017575625755845457,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.09650528511092481,
+    "worst_two_months_excess": -0.041323739904143716
+   },
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00013460750000000006,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.006717940218265792,
+       "n": 24,
+       "sd": 0.02088136592176318,
+       "se": 0.005068698809024504,
+       "t": 1.3253776701635767
+      },
+      "ic": {
+       "mean": 0.044511878124497965,
+       "n": 24,
+       "sd": 0.10806791605163829,
+       "se": 0.026262390780415295,
+       "t": 1.6948905564870316
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0065833327182657905,
+       "n": 24,
+       "sd": 0.020903123350860735,
+       "se": 0.005079139483608508,
+       "t": 1.2961511963811276
+      }
+     }
+    }
+   }
+  },
+  "SIZE": {
+   "full": {
+    "avg_names": 50.0,
+    "cost_per_month": 0.0004576552500000002,
+    "empty_months": 0,
+    "gross_excess": {
+     "mean": 0.003197754705118958,
+     "n": 48,
+     "sd": 0.04873130600175065,
+     "se": 0.00642045419643168,
+     "t": 0.4980573970757686
+    },
+    "ic": {
+     "mean": -0.01659338595254809,
+     "n": 48,
+     "sd": 0.14123551987326952,
+     "se": 0.019290222242375313,
+     "t": -0.8601967226741942
+    },
+    "months": 48,
+    "net_excess": {
+     "mean": 0.002740099455118958,
+     "n": 48,
+     "sd": 0.04869795778654892,
+     "se": 0.006413403291389168,
+     "t": 0.4272457742986317
+    }
+   },
+   "kind": "rank",
+   "survival": {
+    "avg_largest_sector_share": 0.2916666666666666,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.648543997454588,
+    "cost_per_month": 0.0004731533333333334,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.010960788126178851,
+     "gross_excess_fill_close": 0.011437287074681328,
+     "gross_excess_fill_open+1": 0.010684068431060312,
+     "gross_excess_with_delisting_returns": 0.011150072638576458,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.01964223860442082,
+     "performance_delistings": 0,
+     "stopped_holdings": 3,
+     "unfilled_share": 0.0025
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.06006945694542676,
+       "t": 0.22523997110193483
+      },
+      "HML": {
+       "b": -0.46317327351374654,
+       "t": -0.9251061687723084
+      },
+      "MOM": {
+       "b": -0.18014910501485942,
+       "t": -0.6605325027642905
+      },
+      "QMJ": {
+       "b": -0.28522357335103743,
+       "t": -0.6805606363492324
+      },
+      "SMB": {
+       "b": 1.37731302753431,
+       "t": 7.004390127990339
+      },
+      "alpha": {
+       "b": 0.00012057997506185591,
+       "t": 0.035780125524040085
+      }
+     },
+     "n": 24,
+     "r2": 0.8692405247379605
+    },
+    "gross_excess": {
+     "mean": 0.011150072638576458,
+     "n": 24,
+     "sd": 0.06395431047762071,
+     "se": 0.011622241362625779,
+     "t": 0.9593736948565105
+    },
+    "ic": {
+     "mean": 0.006083845565944741,
+     "n": 24,
+     "sd": 0.16115701164269688,
+     "se": 0.03137291276009505,
+     "t": 0.1939203290579739
+    },
+    "kill_switch_exposure": 0.17199161749161918,
+    "max_drawdown_net": -0.4651389478553991,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.010676919305243128,
+     "n": 24,
+     "sd": 0.06391146330013908,
+     "se": 0.011610351853169719,
+     "t": 0.9196034228995604
+    },
+    "placebo_percentile": 1.0,
+    "quintile_order": 0.8787878787878788,
+    "regime": {
+     "above": {
+      "mean": 0.005936469851969613,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.02489826766506367,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.143893482459302,
+    "worst_two_months_excess": -0.09390239153635346
+   },
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00044215716666666684,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.004754563228338545,
+       "n": 24,
+       "sd": 0.025111716747222075,
+       "se": 0.004799474537677846,
+       "t": -0.9906424528379663
+      },
+      "ic": {
+       "mean": -0.039270617471040936,
+       "n": 24,
+       "sd": 0.11712135371831364,
+       "se": 0.02458098420978852,
+       "t": -1.5976015091943625
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.005196720395005211,
+       "n": 24,
+       "sd": 0.02509883407692944,
+       "se": 0.00479984804131971,
+       "t": -1.0826843579773793
+      }
+     }
+    }
+   }
+  },
+  "VALUE": {
+   "full": {
+    "avg_names": 50.0,
+    "cost_per_month": 0.0002590998333333334,
+    "empty_months": 0,
+    "gross_excess": {
+     "mean": -0.005981337214586169,
+     "n": 48,
+     "sd": 0.054384642162706234,
+     "se": 0.005822545347649371,
+     "t": -1.0272718987067921
+    },
+    "ic": {
+     "mean": -0.04993495436397769,
+     "n": 48,
+     "sd": 0.14447834107829036,
+     "se": 0.018217083495637672,
+     "t": -2.74110586230421
+    },
+    "months": 48,
+    "net_excess": {
+     "mean": -0.006240437047919504,
+     "n": 48,
+     "sd": 0.054368203436139295,
+     "se": 0.0058205371788983065,
+     "t": -1.0721410852839317
+    }
+   },
+   "kind": "rank",
+   "survival": {
+    "avg_largest_sector_share": 0.3966666666666667,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.661426851051504,
+    "cost_per_month": 0.0002500953333333334,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.00318275197591807,
+     "gross_excess_fill_close": -0.005655295924564371,
+     "gross_excess_fill_open+1": -0.006128988806575857,
+     "gross_excess_with_delisting_returns": -0.005058037297838576,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0009715387532552498,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.1363007336618225,
+       "t": 0.3655071841018787
+      },
+      "HML": {
+       "b": 0.5373773971766412,
+       "t": 0.9147277344657202
+      },
+      "MOM": {
+       "b": -0.12368661831492783,
+       "t": -0.36803476368271765
+      },
+      "QMJ": {
+       "b": -0.24500883251413375,
+       "t": -0.8833649337866136
+      },
+      "SMB": {
+       "b": 0.7651885361346029,
+       "t": 3.94866007960625
+      },
+      "alpha": {
+       "b": -0.00022194599484998915,
+       "t": -0.047153253535079716
+      }
+     },
+     "n": 24,
+     "r2": 0.8711473114630316
+    },
+    "gross_excess": {
+     "mean": -0.005058037297838576,
+     "n": 24,
+     "sd": 0.07375925005927561,
+     "se": 0.010940196083685077,
+     "t": -0.46233515918252494
+    },
+    "ic": {
+     "mean": -0.042002265348105604,
+     "n": 24,
+     "sd": 0.1731703342898932,
+     "se": 0.032327310026817734,
+     "t": -1.2992811747485895
+    },
+    "kill_switch_exposure": 0.148193007886928,
+    "max_drawdown_net": -0.5398365357496516,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.00530813263117191,
+     "n": 24,
+     "sd": 0.07373189730586069,
+     "se": 0.010939793002218657,
+     "t": -0.48521326044244056
+    },
+    "placebo_percentile": 0.135,
+    "quintile_order": -0.8666666666666665,
+    "regime": {
+     "above": {
+      "mean": -0.004715145541374574,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.007087093900563912,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.14895995418390318,
+    "worst_two_months_excess": -0.12362365374683132
+   },
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.00026810433333333334,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.006904637131333762,
+       "n": 24,
+       "sd": 0.024530954521022937,
+       "se": 0.0042259643541530814,
+       "t": -1.633860712655611
+      },
+      "ic": {
+       "mean": -0.057867643379849794,
+       "n": 24,
+       "sd": 0.11196541948254786,
+       "se": 0.016665640982401805,
+       "t": -3.4722722900940637
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.007172741464667096,
+       "n": 24,
+       "sd": 0.024538009352326667,
+       "se": 0.0042192642006041135,
+       "t": -1.6999981806401467
+      }
+     }
+    }
+   }
+  }
+ },
+ "cost_model": "EXEC-1: flat 10 bp per side + SEC fee",
+ "eco_hash": "5e4951deab62773b87f7ccde1c2b2347b48c0865c828adf329f893f62bc18d03",
+ "factors_survival": {
+  "CMA": {
+   "mean": -0.012997071180696013,
+   "n": 24,
+   "sd": 0.02229336112462946,
+   "se": 0.005984991432177818,
+   "t": -2.171610657756053
+  },
+  "HML": {
+   "mean": -0.011824498503610356,
+   "n": 24,
+   "sd": 0.04587439772795462,
+   "se": 0.008295570435205856,
+   "t": -1.4253990844834443
+  },
+  "MOM": {
+   "mean": 0.004716703910327562,
+   "n": 24,
+   "sd": 0.05460110390375083,
+   "se": 0.008617819223922832,
+   "t": 0.5473198947169975
+  },
+  "QMJ": {
+   "mean": 0.0012121034400328272,
+   "n": 24,
+   "sd": 0.01919050386473432,
+   "se": 0.004140335018637574,
+   "t": 0.2927549182799425
+  },
+  "SMB": {
+   "mean": 0.005122804315185195,
+   "n": 24,
+   "sd": 0.04890562043378014,
+   "se": 0.009168545034249988,
+   "t": 0.5587368874830698
+  }
+ },
+ "generated": "2026-12-07T23:34:09Z",
+ "h71_0005": {
+  "confirmatory_look": "PENDING: needs data FB71 and claude-3 have not used, authorized by the owner",
+  "contamination": "claude-3 has seen cycle 1's H72-01 (cash conversion) and H72-18 results on this window",
+  "fundamental_mechanism_replicated": true,
+  "id": "H71-0005 formal test",
+  "long_only_low_accrual_sector_relative_net": {
+   "mean": -0.000817139696164245,
+   "n": 48,
+   "sd": 0.017349133229099187,
+   "se": 0.0017676726461092265,
+   "t": -0.46226867738369304
+  },
+  "long_short_sector_relative_net": {
+   "mean": 9.691578562796251e-05,
+   "n": 48,
+   "sd": 0.02048246780666478,
+   "se": 0.003415699609764088,
+   "t": 0.028373626694490322
+  },
+  "mechanism_counts": {
+   "Q1": 446,
+   "Q2": 444,
+   "Q3": 452,
+   "Q4": 452,
+   "Q5": 466
+  },
+  "mechanism_next_year_change_in_roa_median_by_quintile": {
+   "Q1 (low)": 0.030707091052130306,
+   "Q2": 0.004252652713736669,
+   "Q3": 0.0005640680985657606,
+   "Q4": -0.004732185127387392,
+   "Q5 (high)": -0.012353286337839553
+  },
+  "return_verdict": "NO RETURN EFFECT IN DEVELOPMENT",
+  "rules": {
+   "fundamental": "low-quintile median change - high-quintile median change >= 1 point (BOT 2's expected observation)",
+   "return": "long-short sector-relative net t >= 2.0 and long-only low-accrual sector-relative net mean > 0"
+  }
+ },
+ "label": "POST-HOC SENSITIVITY (amendment 1, recorded after the pilot's results)",
+ "population": {
+  "economic_agents": 11,
+  "economic_survival_rate": 0.18181818181818182,
+  "economic_survivors": 2,
+  "random_agents": 20,
+  "random_survival_rate": 0.1,
+  "random_survivors": 2,
+  "scale_next_generation": false,
+  "scale_rule": "economic survival rate - random survival rate >= 20 points, or >= 1 statistically supported agent",
+  "supported": [],
+  "trials_counted_on_this_window": 51
+ },
+ "protocol": "FB72-PROTOCOL-2-A1",
+ "random": {
+  "R01": {
+   "chosen": "s2",
+   "eliminated_by": [
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.1941666666666667,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9512534558887997,
+    "cost_per_month": 0.0019382388333333389,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.005127620242562928,
+     "gross_excess_fill_close": -0.003748784489772673,
+     "gross_excess_fill_open+1": -0.0036762961156590035,
+     "gross_excess_with_delisting_returns": -0.004011176346104609,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.02269206907647363,
+     "performance_delistings": 0,
+     "stopped_holdings": 5,
+     "unfilled_share": 0.0025
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.5466337376513842,
+       "t": 2.076307441935458
+      },
+      "HML": {
+       "b": -0.3424589064425418,
+       "t": -1.1658373941180502
+      },
+      "MOM": {
+       "b": -0.059576058061112575,
+       "t": -0.35741383359077955
+      },
+      "QMJ": {
+       "b": 0.17346499685826677,
+       "t": 0.6722961121021065
+      },
+      "SMB": {
+       "b": 0.0852703324434739,
+       "t": 0.6462597822391716
+      },
+      "alpha": {
+       "b": -0.00326026052858798,
+       "t": -1.3268885736354226
+      }
+     },
+     "n": 24,
+     "r2": 0.24613148885519076
+    },
+    "gross_excess": {
+     "mean": -0.004011176346104609,
+     "n": 24,
+     "sd": 0.018684509316663756,
+     "se": 0.002405270035014368,
+     "t": -1.6676615464012334
+    },
+    "ic": {
+     "mean": -0.0005992963124060187,
+     "n": 24,
+     "sd": 0.03650311966833568,
+     "se": 0.005967294305738187,
+     "t": -0.1004301584102751
+    },
+    "kill_switch_exposure": 0.25967759203011515,
+    "max_drawdown_net": -0.30807432930417156,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.005949415179437948,
+     "n": 24,
+     "sd": 0.01867015794095999,
+     "se": 0.0024017197823550536,
+     "t": -2.477147926726128
+    },
+    "placebo_percentile": 0.115,
+    "quintile_order": -0.28484848484848485,
+    "regime": {
+     "above": {
+      "mean": -0.007021862083448423,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.002732074467406522,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.083252860395001,
+    "worst_two_months_excess": -0.04256465399327512
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018768256666666719,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.002137002001272195,
+       "n": 24,
+       "sd": 0.012933262575287402,
+       "se": 0.0024445612966390333,
+       "t": -0.8741863025526527
+      },
+      "ic": {
+       "mean": -0.007016133194525972,
+       "n": 24,
+       "sd": 0.02794620646414922,
+       "se": 0.004027936221468684,
+       "t": -1.7418679961043966
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.004013827667938866,
+       "n": 24,
+       "sd": 0.012956341755210194,
+       "se": 0.0024446558858251207,
+       "t": -1.6418783891885536
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018987935000000051,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.001353049464212313,
+       "n": 24,
+       "sd": 0.014922506335458685,
+       "se": 0.0020243130328101134,
+       "t": -0.6683993247497079
+      },
+      "ic": {
+       "mean": -0.006132513125741629,
+       "n": 24,
+       "sd": 0.03705865874760348,
+       "se": 0.008266408355781994,
+       "t": -0.7418594463038113
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0032518429642123176,
+       "n": 24,
+       "sd": 0.014950868201586212,
+       "se": 0.002032267017279737,
+       "t": -1.6001061556197607
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019021731666666718,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0024652299741074473,
+       "n": 24,
+       "sd": 0.009615588215720708,
+       "se": 0.0021151765972248983,
+       "t": 1.1654960523588513
+      },
+      "ic": {
+       "mean": 0.007292685510759393,
+       "n": 24,
+       "sd": 0.03477096215412393,
+       "se": 0.008058650262111361,
+       "t": 0.9049512354502793
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0005630568074407755,
+       "n": 24,
+       "sd": 0.009602599798162722,
+       "se": 0.0021020207178324194,
+       "t": 0.26786453752054046
+      }
+     }
+    }
+   }
+  },
+  "R02": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.20249999999999999,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9348205289358403,
+    "cost_per_month": 0.0019213405000000055,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0034234111260896868,
+     "gross_excess_fill_close": 0.0007697667200119449,
+     "gross_excess_fill_open+1": 0.0008872398634594972,
+     "gross_excess_with_delisting_returns": 0.000665767814957721,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0017018796789795743,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0025
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.40205744982188707,
+       "t": 2.1971859444236377
+      },
+      "HML": {
+       "b": -0.47425550511710357,
+       "t": -2.4836379791709184
+      },
+      "MOM": {
+       "b": -0.32983447802925764,
+       "t": -3.007649348916511
+      },
+      "QMJ": {
+       "b": -0.15217747832696557,
+       "t": -1.4288239120555903
+      },
+      "SMB": {
+       "b": -0.14825528391065013,
+       "t": -1.1017372181463376
+      },
+      "alpha": {
+       "b": 0.0008618323238593476,
+       "t": 0.6152799232214835
+      }
+     },
+     "n": 24,
+     "r2": 0.5458954882291525
+    },
+    "gross_excess": {
+     "mean": 0.000665767814957721,
+     "n": 24,
+     "sd": 0.015147256547973007,
+     "se": 0.003465447738965346,
+     "t": 0.19211595877550144
+    },
+    "ic": {
+     "mean": 0.0059494080398770416,
+     "n": 24,
+     "sd": 0.02441206865941212,
+     "se": 0.004573431199223174,
+     "t": 1.3008631333270273
+    },
+    "kill_switch_exposure": 0.25947573300038157,
+    "max_drawdown_net": -0.30831399559003214,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.001255572685042283,
+     "n": 24,
+     "sd": 0.015155394507968429,
+     "se": 0.003463209909571414,
+     "t": -0.3625459379670305
+    },
+    "placebo_percentile": 0.625,
+    "quintile_order": 0.01818181818181818,
+    "regime": {
+     "above": {
+      "mean": -0.002840129768446008,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.003498098565168891,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.081097882537647,
+    "worst_two_months_excess": -0.024192791007972926
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018802053333333384,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0002086047381279294,
+       "n": 24,
+       "sd": 0.010224122027078201,
+       "se": 0.0020457734781995245,
+       "t": 0.10196863941726404
+      },
+      "ic": {
+       "mean": -0.0008508746845942776,
+       "n": 24,
+       "sd": 0.030181032553358317,
+       "se": 0.0049280803842502744,
+       "t": -0.17265844268969327
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0016716005952054091,
+       "n": 24,
+       "sd": 0.010186590330846578,
+       "se": 0.0020398588362404596,
+       "t": -0.8194687620081765
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018903443333333381,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0007463254342312948,
+       "n": 24,
+       "sd": 0.009979868440896938,
+       "se": 0.0019124838288139456,
+       "t": -0.39023882083967176
+      },
+      "ic": {
+       "mean": -0.009255837116605152,
+       "n": 24,
+       "sd": 0.031329565660139544,
+       "se": 0.006244818434848549,
+       "t": -1.4821627262938395
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0026366697675646324,
+       "n": 24,
+       "sd": 0.009940474149031422,
+       "se": 0.0019131583011425062,
+       "t": -1.3781764770798408
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001885274833333339,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0006592877183533122,
+       "n": 24,
+       "sd": 0.010375971201292765,
+       "se": 0.001890231071502405,
+       "t": 0.34878683791251675
+      },
+      "ic": {
+       "mean": -0.009103198780959202,
+       "n": 24,
+       "sd": 0.031557446262244396,
+       "se": 0.009236825045716771,
+       "t": -0.9855333121395935
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.001225987114980026,
+       "n": 24,
+       "sd": 0.010460149543003292,
+       "se": 0.0019161637004063525,
+       "t": -0.6398133493083269
+      }
+     }
+    }
+   }
+  },
+  "R03": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.18500000000000005,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9691378751386841,
+    "cost_per_month": 0.0019095116666666722,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.00957915432856466,
+     "gross_excess_fill_close": -0.00027931744182884837,
+     "gross_excess_fill_open+1": 0.00018193302487904688,
+     "gross_excess_with_delisting_returns": -0.00028324609542885234,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.06207411797481712,
+     "performance_delistings": 0,
+     "stopped_holdings": 4,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.47793264758358983,
+       "t": 6.680697235285614
+      },
+      "HML": {
+       "b": 0.06666879747022969,
+       "t": 0.4611974450140728
+      },
+      "MOM": {
+       "b": 0.3886422660380739,
+       "t": 4.499514868733015
+      },
+      "QMJ": {
+       "b": 0.5115877101513361,
+       "t": 4.1863794590907535
+      },
+      "SMB": {
+       "b": 0.22143906626630236,
+       "t": 2.846131336875824
+      },
+      "alpha": {
+       "b": 0.0012196952505382822,
+       "t": 1.1287841632688294
+      }
+     },
+     "n": 24,
+     "r2": 0.7200803528345774
+    },
+    "gross_excess": {
+     "mean": -0.00028324609542885234,
+     "n": 24,
+     "sd": 0.015917131093936086,
+     "se": 0.002974787345215983,
+     "t": -0.09521557763931102
+    },
+    "ic": {
+     "mean": -0.0015523047067425532,
+     "n": 24,
+     "sd": 0.0327275881328399,
+     "se": 0.00809127577105498,
+     "t": -0.1918491904942397
+    },
+    "kill_switch_exposure": 0.2312640294941842,
+    "max_drawdown_net": -0.3459249593418151,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.0021927577620955234,
+     "n": 24,
+     "sd": 0.01591446483892106,
+     "se": 0.002971368417545214,
+     "t": -0.7379622631605753
+    },
+    "placebo_percentile": 0.43,
+    "quintile_order": -0.07878787878787878,
+    "regime": {
+     "above": {
+      "mean": -0.00019394524981350067,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.008189195298941592,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08426839272142377,
+    "worst_two_months_excess": -0.03232832514169541
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018717561666666714,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0016697106933575108,
+       "n": 24,
+       "sd": 0.010815556623223343,
+       "se": 0.0020732841604027314,
+       "t": -0.8053458012398902
+      },
+      "ic": {
+       "mean": 0.006362828083112265,
+       "n": 24,
+       "sd": 0.03235719706366911,
+       "se": 0.005533098945812629,
+       "t": 1.1499574009836864
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003541466860024182,
+       "n": 24,
+       "sd": 0.010856180163291086,
+       "se": 0.002091475990665644,
+       "t": -1.6932859262214417
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019072426666666721,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0020300759618005274,
+       "n": 24,
+       "sd": 0.010445730628000244,
+       "se": 0.002358025115329563,
+       "t": 0.8609221117294161
+      },
+      "ic": {
+       "mean": -0.004607044407852222,
+       "n": 24,
+       "sd": 0.03960968690590637,
+       "se": 0.009038599962137675,
+       "t": -0.5097077453533669
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.00012283329513385573,
+       "n": 24,
+       "sd": 0.010436961734418321,
+       "se": 0.0023552935595327557,
+       "t": 0.05215201079148005
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018886545000000048,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0026229123881785755,
+       "n": 24,
+       "sd": 0.010576173388584114,
+       "se": 0.0014291363872427048,
+       "t": 1.835312858585229
+      },
+      "ic": {
+       "mean": -0.0057642462712544995,
+       "n": 24,
+       "sd": 0.027228262155339716,
+       "se": 0.004576477456623088,
+       "t": -1.2595377833474237
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0007342578881785709,
+       "n": 24,
+       "sd": 0.010607682557743333,
+       "se": 0.0014339033671328285,
+       "t": 0.5120692963060415
+      }
+     }
+    }
+   }
+  },
+  "R04": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X4_execution",
+    "X5_statistical_weakness",
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19000000000000006,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9625149453603932,
+    "cost_per_month": 0.0019112015000000051,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 1.0138405311650684,
+     "gross_excess_fill_close": -0.003572351384787647,
+     "gross_excess_fill_open+1": -0.004046179418126787,
+     "gross_excess_with_delisting_returns": -0.003307399909502759,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 12.072330505916879,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0033333333333333335
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.11244609232589706,
+       "t": 0.8347077058531093
+      },
+      "HML": {
+       "b": -0.05525882224087113,
+       "t": -0.23133962439280936
+      },
+      "MOM": {
+       "b": -0.016452921805531803,
+       "t": -0.1560111382391937
+      },
+      "QMJ": {
+       "b": -0.10175392429921477,
+       "t": -0.4416796058509882
+      },
+      "SMB": {
+       "b": -0.05400803605668182,
+       "t": -0.4883425404907426
+      },
+      "alpha": {
+       "b": -0.003932926961988167,
+       "t": -1.3797721328132835
+      }
+     },
+     "n": 24,
+     "r2": 0.08158274511124608
+    },
+    "gross_excess": {
+     "mean": -0.003307399909502759,
+     "n": 24,
+     "sd": 0.01414781271561417,
+     "se": 0.0024099277422807946,
+     "t": -1.3724062557878114
+    },
+    "ic": {
+     "mean": -0.005662112055905996,
+     "n": 24,
+     "sd": 0.03646554561160968,
+     "se": 0.006040831242804296,
+     "t": -0.9373067758929003
+    },
+    "kill_switch_exposure": 0.2507348696708331,
+    "max_drawdown_net": -0.3190621236887582,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.005218601409502764,
+     "n": 24,
+     "sd": 0.014160785596729779,
+     "se": 0.0024137291481739613,
+     "t": -2.162049297640023
+    },
+    "placebo_percentile": 0.185,
+    "quintile_order": 0.11515151515151514,
+    "regime": {
+     "above": {
+      "mean": -0.003467656630531485,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.010471435746416602,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08338941772609389,
+    "worst_two_months_excess": -0.0360155100064582
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018717561666666714,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0031020941621361744,
+       "n": 24,
+       "sd": 0.010711308688998162,
+       "se": 0.002138934293613947,
+       "t": -1.450298950929844
+      },
+      "ic": {
+       "mean": -0.0015709528613227829,
+       "n": 24,
+       "sd": 0.03721916587578717,
+       "se": 0.007439365725345578,
+       "t": -0.21116758058696034
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.004973850328802847,
+       "n": 24,
+       "sd": 0.010679761787308404,
+       "se": 0.0021329947622348937,
+       "t": -2.331862420323706
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018954138333333384,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0054204549632148056,
+       "n": 24,
+       "sd": 0.011759486233371839,
+       "se": 0.0027137782496491902,
+       "t": -1.9973831553537977
+      },
+      "ic": {
+       "mean": -0.015173689781742784,
+       "n": 24,
+       "sd": 0.025800554893426975,
+       "se": 0.0062752685282732885,
+       "t": -2.418014418566722
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.007315868796548144,
+       "n": 24,
+       "sd": 0.011769275574455201,
+       "se": 0.0027206399408078526,
+       "t": -2.689024992544882
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018954138333333384,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0006168826915274778,
+       "n": 24,
+       "sd": 0.011519004986389726,
+       "se": 0.001746937943182964,
+       "t": 0.35312226970323984
+      },
+      "ic": {
+       "mean": -0.0022034001826055014,
+       "n": 24,
+       "sd": 0.03045780756802158,
+       "se": 0.00591529476073097,
+       "t": -0.37249203492493765
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.001278531141805861,
+       "n": 24,
+       "sd": 0.011599235799231306,
+       "se": 0.0017803187013347324,
+       "t": -0.7181473411739856
+      }
+     }
+    }
+   }
+  },
+  "R05": {
+   "chosen": "s1",
+   "eliminated_by": [],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.1991666666666667,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0584403741342965,
+    "cost_per_month": 0.0019466880000000054,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.003467711367830449,
+     "gross_excess_fill_close": 0.0030394113338960056,
+     "gross_excess_fill_open+1": 0.0036111952145633313,
+     "gross_excess_with_delisting_returns": 0.0031820032610970113,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.001984688410549348,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.12898931104159714,
+       "t": 0.7055054151377089
+      },
+      "HML": {
+       "b": -0.2923883355079338,
+       "t": -1.1035777861915137
+      },
+      "MOM": {
+       "b": -0.11829441573758345,
+       "t": -1.1526569829028468
+      },
+      "QMJ": {
+       "b": -0.1913846452748508,
+       "t": -1.5210648859232478
+      },
+      "SMB": {
+       "b": 0.19912527625943727,
+       "t": 1.8685206529774063
+      },
+      "alpha": {
+       "b": -0.000775689021730949,
+       "t": -0.2225093001925807
+      }
+     },
+     "n": 24,
+     "r2": 0.294052786916259
+    },
+    "gross_excess": {
+     "mean": 0.0031820032610970113,
+     "n": 24,
+     "sd": 0.011566792715504266,
+     "se": 0.0022745921349721157,
+     "t": 1.398933554800153
+    },
+    "ic": {
+     "mean": 0.00223954262465739,
+     "n": 24,
+     "sd": 0.02968521815493622,
+     "se": 0.005270492067128647,
+     "t": 0.4249209743858865
+    },
+    "kill_switch_exposure": 0.24099341516634015,
+    "max_drawdown_net": -0.3319592775793556,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.001235315261097006,
+     "n": 24,
+     "sd": 0.01157499888320871,
+     "se": 0.002272946680649399,
+     "t": 0.543486246999893
+    },
+    "placebo_percentile": 0.85,
+    "quintile_order": 0.29696969696969694,
+    "regime": {
+     "above": {
+      "mean": -0.0012189073349417783,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.008597983049213359,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.09106249800280004,
+    "worst_two_months_excess": -0.014672206704035526
+   },
+   "survived": true,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018903443333333388,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0021301883898485452,
+       "n": 24,
+       "sd": 0.012376971731776657,
+       "se": 0.0019223530871584353,
+       "t": -1.1081150513287472
+      },
+      "ic": {
+       "mean": -0.0061032766378177165,
+       "n": 24,
+       "sd": 0.03622124043437483,
+       "se": 0.006286011176410326,
+       "t": -0.9709299691864434
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.004020532723181883,
+       "n": 24,
+       "sd": 0.012368740779609269,
+       "se": 0.0019182110187558885,
+       "t": -2.0959804129315844
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019173816666666716,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0008036826966138386,
+       "n": 24,
+       "sd": 0.012370835874565651,
+       "se": 0.0019904026528944543,
+       "t": 0.4037789516835294
+      },
+      "ic": {
+       "mean": 0.005526693623273207,
+       "n": 24,
+       "sd": 0.025602847909276107,
+       "se": 0.00398326076754446,
+       "t": 1.3874797423017373
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0011136989700528332,
+       "n": 24,
+       "sd": 0.012433390774425715,
+       "se": 0.001997649250874515,
+       "t": -0.5575047619422113
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018987935000000053,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.003101887759616834,
+       "n": 24,
+       "sd": 0.009209174158171515,
+       "se": 0.0011451747146979283,
+       "t": -2.7086589668852783
+      },
+      "ic": {
+       "mean": -0.003764119953037511,
+       "n": 24,
+       "sd": 0.03087023221048609,
+       "se": 0.005175531883658182,
+       "t": -0.7272914238868425
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.005000681259616839,
+       "n": 24,
+       "sd": 0.009154925138460227,
+       "se": 0.001141372877329356,
+       "t": -4.3812862202558165
+      }
+     }
+    }
+   }
+  },
+  "R06": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X5_statistical_weakness",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19916666666666671,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0116524128604518,
+    "cost_per_month": 0.0019365490000000053,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0033592568250318117,
+     "gross_excess_fill_close": 0.002922965144716176,
+     "gross_excess_fill_open+1": 0.003609239707557233,
+     "gross_excess_with_delisting_returns": 0.0027248290860676107,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0022857580752412322,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.3968229280420431,
+       "t": 3.3546073006827317
+      },
+      "HML": {
+       "b": -0.5817478299139345,
+       "t": -2.5719071029482894
+      },
+      "MOM": {
+       "b": -0.026830940435187578,
+       "t": -0.1933520846076738
+      },
+      "QMJ": {
+       "b": -0.16590269070432384,
+       "t": -0.7860073762385984
+      },
+      "SMB": {
+       "b": 0.33891256549452886,
+       "t": 3.767940442178978
+      },
+      "alpha": {
+       "b": -0.00234159834553764,
+       "t": -0.8614496558424017
+      }
+     },
+     "n": 24,
+     "r2": 0.265246019564229
+    },
+    "gross_excess": {
+     "mean": 0.0027248290860676107,
+     "n": 24,
+     "sd": 0.015983994805322636,
+     "se": 0.0031702142388408557,
+     "t": 0.8595094466120076
+    },
+    "ic": {
+     "mean": -0.005556866119106684,
+     "n": 24,
+     "sd": 0.03190190947992187,
+     "se": 0.006897756592348467,
+     "t": -0.8056048433588968
+    },
+    "kill_switch_exposure": 0.25300040740688656,
+    "max_drawdown_net": -0.3162050244106541,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.0007882800860676064,
+     "n": 24,
+     "sd": 0.015984052882718494,
+     "se": 0.003164336600378549,
+     "t": 0.2491138540613235
+    },
+    "placebo_percentile": 0.785,
+    "quintile_order": -0.5878787878787878,
+    "regime": {
+     "above": {
+      "mean": -0.0013298284604835843,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.0071426057257211765,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08789095523089832,
+    "worst_two_months_excess": -0.025957111384218225
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001908932500000006,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0054080129568233925,
+       "n": 24,
+       "sd": 0.012710386819702862,
+       "se": 0.002411150808503517,
+       "t": 2.2429177543564274
+      },
+      "ic": {
+       "mean": -0.0072891036135863405,
+       "n": 24,
+       "sd": 0.023561451100343495,
+       "se": 0.004160760529387362,
+       "t": -1.7518680928891623
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0034990804568233885,
+       "n": 24,
+       "sd": 0.012802909586252324,
+       "se": 0.0024327022144577494,
+       "t": 1.4383513263678824
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001885274833333339,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0004897280464085899,
+       "n": 24,
+       "sd": 0.009805214139578565,
+       "se": 0.0019144173663745542,
+       "t": -0.25581049096729463
+      },
+      "ic": {
+       "mean": 0.005617844084443872,
+       "n": 24,
+       "sd": 0.03621881105697765,
+       "se": 0.003770621172113111,
+       "t": 1.489898833113365
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0023750028797419292,
+       "n": 24,
+       "sd": 0.009730335097620767,
+       "se": 0.0018994085633031116,
+       "t": -1.2503907403743348
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018987935000000051,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0006170448889041231,
+       "n": 24,
+       "sd": 0.012934869727439987,
+       "se": 0.0022351656727229614,
+       "t": 0.27606226081327395
+      },
+      "ic": {
+       "mean": 0.003984377029980261,
+       "n": 24,
+       "sd": 0.033465500478144734,
+       "se": 0.006622878556501631,
+       "t": 0.6016080464088879
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0012817486110958812,
+       "n": 24,
+       "sd": 0.013028567167975904,
+       "se": 0.002254627112363701,
+       "t": -0.568496938614441
+      }
+     }
+    }
+   }
+  },
+  "R07": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19583333333333333,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9368249757698331,
+    "cost_per_month": 0.001936549000000006,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.005586507893052184,
+     "gross_excess_fill_close": 0.000359151004171225,
+     "gross_excess_fill_open+1": 0.0006971991021346783,
+     "gross_excess_with_delisting_returns": 0.0002557249275355543,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.02733117018834651,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.1099178038294325,
+       "t": 0.6695559472201833
+      },
+      "HML": {
+       "b": 0.11493952951508629,
+       "t": 0.4162020767528213
+      },
+      "MOM": {
+       "b": 0.2072965761697838,
+       "t": 1.4157833158061763
+      },
+      "QMJ": {
+       "b": 0.41419569587018884,
+       "t": 1.7703499294100005
+      },
+      "SMB": {
+       "b": 0.01811523473282567,
+       "t": 0.18934178754942257
+      },
+      "alpha": {
+       "b": -0.00046571765919915754,
+       "t": -0.20843340270897287
+      }
+     },
+     "n": 24,
+     "r2": 0.3370124934154629
+    },
+    "gross_excess": {
+     "mean": 0.0002557249275355543,
+     "n": 24,
+     "sd": 0.01584498786660258,
+     "se": 0.003155364372434215,
+     "t": 0.08104449989028512
+    },
+    "ic": {
+     "mean": -0.008623251631066527,
+     "n": 24,
+     "sd": 0.030528891846862204,
+     "se": 0.005342139949077282,
+     "t": -1.614194257968845
+    },
+    "kill_switch_exposure": 0.24729247143116523,
+    "max_drawdown_net": -0.323503580747982,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.00168082407246445,
+     "n": 24,
+     "sd": 0.01585215955366532,
+     "se": 0.0031561406467064852,
+     "t": -0.5325567712638009
+    },
+    "placebo_percentile": 0.56,
+    "quintile_order": -0.9636363636363635,
+    "regime": {
+     "above": {
+      "mean": 0.00024705461488421106,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.007464460134510433,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08140561920095285,
+    "worst_two_months_excess": -0.03548532427238971
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018835850000000045,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0018808173989019721,
+       "n": 24,
+       "sd": 0.01242097001534975,
+       "se": 0.0020887631902594757,
+       "t": 0.9004454921806279
+      },
+      "ic": {
+       "mean": 0.009292554167492027,
+       "n": 24,
+       "sd": 0.021912517853812635,
+       "se": 0.004357667328541261,
+       "t": 2.132460664592019
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -2.7676010980330567e-06,
+       "n": 24,
+       "sd": 0.012397380635756797,
+       "se": 0.002084766523491967,
+       "t": -0.0013275352740206839
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018937240000000048,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.001341874295290118,
+       "n": 24,
+       "sd": 0.01054175648556896,
+       "se": 0.0013330393033641184,
+       "t": -1.0066277055025332
+      },
+      "ic": {
+       "mean": -0.00947783349300862,
+       "n": 24,
+       "sd": 0.03047522411305926,
+       "se": 0.005014189341739329,
+       "t": -1.8902025526066264
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003235598295290123,
+       "n": 24,
+       "sd": 0.010606885030730775,
+       "se": 0.001342249899364262,
+       "t": -2.410578161952271
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018971036666666715,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.003761130928382673,
+       "n": 24,
+       "sd": 0.010637130782253881,
+       "se": 0.0021520365815395734,
+       "t": -1.7477077112192714
+      },
+      "ic": {
+       "mean": 0.0024787474760413065,
+       "n": 24,
+       "sd": 0.02747361507516614,
+       "se": 0.0038977723404482138,
+       "t": 0.6359395212282382
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.005658234595049346,
+       "n": 24,
+       "sd": 0.010622590909459821,
+       "se": 0.002144968753700284,
+       "t": -2.6379100326232394
+      }
+     }
+    }
+   }
+  },
+  "R08": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.18666666666666668,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9750121437364081,
+    "cost_per_month": 0.001938238833333339,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.006004828271351786,
+     "gross_excess_fill_close": -0.0047474533128807755,
+     "gross_excess_fill_open+1": -0.004856967707758789,
+     "gross_excess_with_delisting_returns": -0.0035236479589326707,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.024827509253848162,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0033333333333333335
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.035374483850697386,
+       "t": -0.22239412375614262
+      },
+      "HML": {
+       "b": 0.2731882123184651,
+       "t": 1.5714880693383333
+      },
+      "MOM": {
+       "b": 0.10186251781877181,
+       "t": 1.3843938721213378
+      },
+      "QMJ": {
+       "b": 0.12222543375917459,
+       "t": 0.8186821604989933
+      },
+      "SMB": {
+       "b": -0.16092113693304866,
+       "t": -1.7308599101727264
+      },
+      "alpha": {
+       "b": -0.0024955755792356953,
+       "t": -1.0543220862984886
+      }
+     },
+     "n": 24,
+     "r2": 0.13228641328469093
+    },
+    "gross_excess": {
+     "mean": -0.0035236479589326707,
+     "n": 24,
+     "sd": 0.012679338124816466,
+     "se": 0.002424970133044943,
+     "t": -1.453068601099907
+    },
+    "ic": {
+     "mean": 0.009442449421530047,
+     "n": 24,
+     "sd": 0.02764823327794724,
+     "se": 0.006800247428397698,
+     "t": 1.3885449788339417
+    },
+    "kill_switch_exposure": 0.22962474593730925,
+    "max_drawdown_net": -0.3483945063213749,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.00546188679226601,
+     "n": 24,
+     "sd": 0.012669941684899448,
+     "se": 0.002422831249278054,
+     "t": -2.2543405752643824
+    },
+    "placebo_percentile": 0.175,
+    "quintile_order": 0.8787878787878788,
+    "regime": {
+     "above": {
+      "mean": -0.004564845772432033,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.008153009851767945,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.0842505841943799,
+    "worst_two_months_excess": -0.029765054148037012
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001900483333333339,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0011257924797865102,
+       "n": 24,
+       "sd": 0.01234692974152499,
+       "se": 0.001652422321045407,
+       "t": -0.6812982767469978
+      },
+      "ic": {
+       "mean": -0.004971344981746623,
+       "n": 24,
+       "sd": 0.02926334256557091,
+       "se": 0.005115959019148384,
+       "t": -0.9717327607862986
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003026275813119849,
+       "n": 24,
+       "sd": 0.012354736624269988,
+       "se": 0.0016454590347521954,
+       "t": -1.8391681282880452
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001892034166666672,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0028424351612866866,
+       "n": 24,
+       "sd": 0.010338276790906181,
+       "se": 0.0017497137584226413,
+       "t": 1.6245143799115624
+      },
+      "ic": {
+       "mean": 0.007115623178830134,
+       "n": 24,
+       "sd": 0.03030086248892667,
+       "se": 0.005858529583302679,
+       "t": 1.2145749334628746
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.000950400994620015,
+       "n": 24,
+       "sd": 0.01035500324398995,
+       "se": 0.0017476821140603946,
+       "t": 0.5438065578252934
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019123121666666722,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0007624848767120407,
+       "n": 24,
+       "sd": 0.010031090628772513,
+       "se": 0.001856569292491895,
+       "t": -0.41069562003184396
+      },
+      "ic": {
+       "mean": 0.0026092755658303005,
+       "n": 24,
+       "sd": 0.02756049606582072,
+       "se": 0.0043700298595778534,
+       "t": 0.5970841503774891
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.002674797043378715,
+       "n": 24,
+       "sd": 0.0100247026725222,
+       "se": 0.001863909261687381,
+       "t": -1.4350468117515789
+      }
+     }
+    }
+   }
+  },
+  "R09": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19499999999999998,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9867639161563146,
+    "cost_per_month": 0.0019213405000000057,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.00409681874260119,
+     "gross_excess_fill_close": -0.00020940593828103551,
+     "gross_excess_fill_open+1": -0.0003336925195292966,
+     "gross_excess_with_delisting_returns": 1.4891294826482188e-05,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.007677501419899047,
+     "performance_delistings": 0,
+     "stopped_holdings": 3,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.32240392574319293,
+       "t": -2.163425410091166
+      },
+      "HML": {
+       "b": 0.5624714526695245,
+       "t": 2.0868104485418826
+      },
+      "MOM": {
+       "b": 0.04731671867072572,
+       "t": 0.3564940423532779
+      },
+      "QMJ": {
+       "b": 0.36460150525016727,
+       "t": 1.8971688920375458
+      },
+      "SMB": {
+       "b": -0.3469556449885069,
+       "t": -2.997031207824401
+      },
+      "alpha": {
+       "b": 0.0016664590580127256,
+       "t": 0.4952820661232549
+      }
+     },
+     "n": 24,
+     "r2": 0.2584070610857875
+    },
+    "gross_excess": {
+     "mean": 1.4891294826482188e-05,
+     "n": 24,
+     "sd": 0.014976708013862505,
+     "se": 0.003019782016934919,
+     "t": 0.0049312482632759246
+    },
+    "ic": {
+     "mean": -0.0023791517682898835,
+     "n": 24,
+     "sd": 0.03427467750960553,
+     "se": 0.005630909945237692,
+     "t": -0.42251639458415363
+    },
+    "kill_switch_exposure": 0.24536254994939977,
+    "max_drawdown_net": -0.3260481276237882,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.0019064492051735222,
+     "n": 24,
+     "sd": 0.014951671704551922,
+     "se": 0.003010046041719625,
+     "t": -0.6333621408941562
+    },
+    "placebo_percentile": 0.53,
+    "quintile_order": 0.11515151515151514,
+    "regime": {
+     "above": {
+      "mean": -0.0002870986463988379,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.006764500881497575,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.0856175337054428,
+    "worst_two_months_excess": -0.02372684933563473
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018869646666666723,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0019326059553008885,
+       "n": 24,
+       "sd": 0.011875714131964473,
+       "se": 0.0024579659649402973,
+       "t": 0.7862622928335912
+      },
+      "ic": {
+       "mean": 0.003569019862154256,
+       "n": 24,
+       "sd": 0.03551685516169296,
+       "se": 0.007477605797901751,
+       "t": 0.4772944654498555
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 4.56412886342167e-05,
+       "n": 24,
+       "sd": 0.011906975260879226,
+       "se": 0.0024783427688113255,
+       "t": 0.01841605172964327
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018903443333333388,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.000450751722309177,
+       "n": 24,
+       "sd": 0.010733507199944831,
+       "se": 0.0021965750678549917,
+       "t": -0.205206609555733
+      },
+      "ic": {
+       "mean": 0.004662580740149661,
+       "n": 24,
+       "sd": 0.02590902709315397,
+       "se": 0.0034759705857681025,
+       "t": 1.34137520013546
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0023410960556425153,
+       "n": 24,
+       "sd": 0.010715800127706732,
+       "se": 0.0021798016636156194,
+       "t": -1.073994985286578
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018937240000000055,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0034357689161573766,
+       "n": 24,
+       "sd": 0.01254343580751582,
+       "se": 0.0021490763239981636,
+       "t": -1.5987188904326288
+      },
+      "ic": {
+       "mean": 0.006762058262028976,
+       "n": 24,
+       "sd": 0.02633252470055802,
+       "se": 0.005494673606541669,
+       "t": 1.230656950028556
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.005329492916157382,
+       "n": 24,
+       "sd": 0.012564057007414926,
+       "se": 0.002147711870125749,
+       "t": -2.481474815262505
+      }
+     }
+    }
+   }
+  },
+  "R10": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19000000000000003,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0172246771185982,
+    "cost_per_month": 0.0019416185000000051,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0034926331424384267,
+     "gross_excess_fill_close": -0.0019489735067294315,
+     "gross_excess_fill_open+1": -0.0016323123774705474,
+     "gross_excess_with_delisting_returns": -0.002346084071478754,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.004292454617699066,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.02519984896703921,
+       "t": -0.13624669207964035
+      },
+      "HML": {
+       "b": 0.09158254404832528,
+       "t": 0.3365100563098886
+      },
+      "MOM": {
+       "b": -0.0903331763070137,
+       "t": -0.5124262521222367
+      },
+      "QMJ": {
+       "b": 0.2072385512223174,
+       "t": 0.834416833266656
+      },
+      "SMB": {
+       "b": -0.1297937501476898,
+       "t": -1.033282212626659
+      },
+      "alpha": {
+       "b": -0.002692520878773653,
+       "t": -1.4554068449797284
+      }
+     },
+     "n": 24,
+     "r2": 0.10854279969073266
+    },
+    "gross_excess": {
+     "mean": -0.002346084071478754,
+     "n": 24,
+     "sd": 0.014466789831814401,
+     "se": 0.0027517409541559065,
+     "t": -0.8525817330063369
+    },
+    "ic": {
+     "mean": -0.004711029957554721,
+     "n": 24,
+     "sd": 0.036223612108516864,
+     "se": 0.00696615786732673,
+     "t": -0.6762737863939026
+    },
+    "kill_switch_exposure": 0.24149694998573587,
+    "max_drawdown_net": -0.331267123683033,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.004287702571478762,
+     "n": 24,
+     "sd": 0.014452540482921002,
+     "se": 0.0027443564791311387,
+     "t": -1.5623708523596196
+    },
+    "placebo_percentile": 0.24,
+    "quintile_order": -0.8666666666666665,
+    "regime": {
+     "above": {
+      "mean": -0.0029383087470927663,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.008335884044636746,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08810000327249348,
+    "worst_two_months_excess": -0.03554501908820021
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001886964666666672,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.002136621551790348,
+       "n": 24,
+       "sd": 0.011962432256827828,
+       "se": 0.00290004836361315,
+       "t": 0.7367537654193966
+      },
+      "ic": {
+       "mean": 0.006544871252531091,
+       "n": 24,
+       "sd": 0.031029025036550893,
+       "se": 0.005119817308302846,
+       "t": 1.2783407802300337
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.00024965688512367635,
+       "n": 24,
+       "sd": 0.011965359347647763,
+       "se": 0.002893742300581529,
+       "t": 0.08627474708909119
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018903443333333381,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.00035773122805159006,
+       "n": 24,
+       "sd": 0.009951160859119988,
+       "se": 0.0022566579281846823,
+       "t": -0.15852257605536116
+      },
+      "ic": {
+       "mean": 0.007291310883949287,
+       "n": 24,
+       "sd": 0.03157431826727616,
+       "se": 0.006646961386830863,
+       "t": 1.0969389559558786
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.002248075561384929,
+       "n": 24,
+       "sd": 0.00996089281503882,
+       "se": 0.002266593390450204,
+       "t": -0.9918301054157768
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018768256666666719,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.004888993544214453,
+       "n": 24,
+       "sd": 0.010776920273914239,
+       "se": 0.0025742025750264672,
+       "t": -1.8992264212789027
+      },
+      "ic": {
+       "mean": -0.011834615169306964,
+       "n": 24,
+       "sd": 0.030721855859051687,
+       "se": 0.006782797529075055,
+       "t": -1.7447985316643835
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.006765819210881125,
+       "n": 24,
+       "sd": 0.010811338376237416,
+       "se": 0.0025816127477061674,
+       "t": -2.6207723125370905
+      }
+     }
+    }
+   }
+  },
+  "R11": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X4_execution",
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19833333333333333,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0217372779456275,
+    "cost_per_month": 0.0019348591666666724,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 1.0098710751691384,
+     "gross_excess_fill_close": -0.00026313481616412727,
+     "gross_excess_fill_open+1": 3.9359020713167096e-05,
+     "gross_excess_with_delisting_returns": -0.0005742516783061093,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 12.072330505916879,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.009124100438867772,
+       "t": -0.04737368913842028
+      },
+      "HML": {
+       "b": 0.016483522924463923,
+       "t": 0.0571355789669702
+      },
+      "MOM": {
+       "b": -0.00031585028067591947,
+       "t": -0.002069828444598424
+      },
+      "QMJ": {
+       "b": 0.15179914177976947,
+       "t": 0.5124620668149815
+      },
+      "SMB": {
+       "b": 0.0696145027435502,
+       "t": 0.40655163440800224
+      },
+      "alpha": {
+       "b": -0.002971916000427513,
+       "t": -1.1826855146259425
+      }
+     },
+     "n": 24,
+     "r2": 0.07582227239408201
+    },
+    "gross_excess": {
+     "mean": -0.0005742516783061093,
+     "n": 24,
+     "sd": 0.01562786044222336,
+     "se": 0.0034128072085929527,
+     "t": -0.1682637322319957
+    },
+    "ic": {
+     "mean": 0.008362943533958824,
+     "n": 24,
+     "sd": 0.023760639611203987,
+     "se": 0.0040001755819451595,
+     "t": 2.0906441136496783
+    },
+    "kill_switch_exposure": 0.24634866447142886,
+    "max_drawdown_net": -0.3247429823565302,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.00250911084497278,
+     "n": 24,
+     "sd": 0.01564294162716591,
+     "se": 0.003419569968668981,
+     "t": -0.7337504036945954
+    },
+    "placebo_percentile": 0.455,
+    "quintile_order": 0.9030303030303028,
+    "regime": {
+     "above": {
+      "mean": -0.0011824868075264727,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.006488982957311702,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.0886674369966788,
+    "worst_two_months_excess": -0.020546035642118238
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019004833333333387,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0015135385390842488,
+       "n": 24,
+       "sd": 0.011630946908406029,
+       "se": 0.0023875080953407756,
+       "t": -0.6339406940809628
+      },
+      "ic": {
+       "mean": 0.0020645549513741038,
+       "n": 24,
+       "sd": 0.03454931301103393,
+       "se": 0.005518152926643836,
+       "t": 0.3741387704943101
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003414021872417587,
+       "n": 24,
+       "sd": 0.011615798163981231,
+       "se": 0.002376163201604096,
+       "t": -1.43677920359715
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018852748333333385,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.00037009945204285083,
+       "n": 24,
+       "sd": 0.008503116481923884,
+       "se": 0.0014619087571799089,
+       "t": 0.25316179975335135
+      },
+      "ic": {
+       "mean": 0.004416868370073164,
+       "n": 24,
+       "sd": 0.025199566634444115,
+       "se": 0.0032926112476209554,
+       "t": 1.3414484850783797
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0015151753812904882,
+       "n": 24,
+       "sd": 0.00851609802948925,
+       "se": 0.0014691414459880013,
+       "t": -1.0313339028234474
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018869646666666718,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0030839955153405293,
+       "n": 24,
+       "sd": 0.009160258356960658,
+       "se": 0.0016468942147962544,
+       "t": 1.872612999446395
+      },
+      "ic": {
+       "mean": -0.005285709903478943,
+       "n": 24,
+       "sd": 0.025828808855516187,
+       "se": 0.004742406052319961,
+       "t": -1.114562912826328
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0011970308486738569,
+       "n": 24,
+       "sd": 0.00918536453991337,
+       "se": 0.001649706579450679,
+       "t": 0.7256022759346971
+      }
+     }
+    }
+   }
+  },
+  "R12": {
+   "chosen": "s2",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19833333333333336,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9797283682139283,
+    "cost_per_month": 0.0019213405000000048,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.003114683733592383,
+     "gross_excess_fill_close": -0.0020263103419356095,
+     "gross_excess_fill_open+1": -0.0024128179253413706,
+     "gross_excess_with_delisting_returns": -0.0016724963977771715,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0009299869748415699,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.26900817857247183,
+       "t": -1.8062190931621647
+      },
+      "HML": {
+       "b": 0.058927630077766247,
+       "t": 0.30681076487749204
+      },
+      "MOM": {
+       "b": -0.10781258245726819,
+       "t": -0.8715930362730775
+      },
+      "QMJ": {
+       "b": -0.19541859276714685,
+       "t": -0.8874990759541019
+      },
+      "SMB": {
+       "b": -0.17327024788373113,
+       "t": -2.594933073192665
+      },
+      "alpha": {
+       "b": -0.004760348517846991,
+       "t": -1.789847743910162
+      }
+     },
+     "n": 24,
+     "r2": 0.1718647498134136
+    },
+    "gross_excess": {
+     "mean": -0.0016724963977771715,
+     "n": 24,
+     "sd": 0.01381783404060738,
+     "se": 0.003280652884241639,
+     "t": -0.5098059614325179
+    },
+    "ic": {
+     "mean": -0.006092355291008408,
+     "n": 24,
+     "sd": 0.031999639161947147,
+     "se": 0.0070401322463758765,
+     "t": -0.8653751204950212
+    },
+    "kill_switch_exposure": 0.2439090746676633,
+    "max_drawdown_net": -0.32799107662969684,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.0035938368977771772,
+     "n": 24,
+     "sd": 0.013817842734811472,
+     "se": 0.003278768246210909,
+     "t": -1.0960936022027101
+    },
+    "placebo_percentile": 0.3,
+    "quintile_order": -0.7696969696969697,
+    "regime": {
+     "above": {
+      "mean": -0.006597093281074131,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.005415932252113686,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.0848306965443902,
+    "worst_two_months_excess": -0.023699422092636126
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018802053333333384,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0010642511868252846,
+       "n": 24,
+       "sd": 0.011858900934409332,
+       "se": 0.0028147175064498395,
+       "t": -0.3781023084507008
+      },
+      "ic": {
+       "mean": -0.003077275177967235,
+       "n": 24,
+       "sd": 0.03439182340007361,
+       "se": 0.004600742748904983,
+       "t": -0.6688648650698094
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.002944456520158622,
+       "n": 24,
+       "sd": 0.011825270369810261,
+       "se": 0.002799340090753299,
+       "t": -1.051839513849949
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018903443333333381,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0019146387859305034,
+       "n": 24,
+       "sd": 0.008961263562105632,
+       "se": 0.001876789260744126,
+       "t": -1.0201671684605498
+      },
+      "ic": {
+       "mean": -0.003991982143799411,
+       "n": 24,
+       "sd": 0.03040442556975618,
+       "se": 0.005719123528058989,
+       "t": -0.6980059311910417
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0038049831192638432,
+       "n": 24,
+       "sd": 0.008917255490319227,
+       "se": 0.0018590379147992032,
+       "t": -2.0467485299646637
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018869646666666712,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0008773014348108303,
+       "n": 24,
+       "sd": 0.010172254945786299,
+       "se": 0.00174703504957869,
+       "t": -0.5021659038966607
+      },
+      "ic": {
+       "mean": 0.004562594553958211,
+       "n": 24,
+       "sd": 0.02685229757845668,
+       "se": 0.005786721435712191,
+       "t": 0.7884593382706484
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.002764266101477503,
+       "n": 24,
+       "sd": 0.010161565818237246,
+       "se": 0.0017327651280675542,
+       "t": -1.5952918584876636
+      }
+     }
+    }
+   }
+  },
+  "R13": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.1875,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0083926227841182,
+    "cost_per_month": 0.0019365490000000055,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.003230745696117023,
+     "gross_excess_fill_close": -0.0048068192664547415,
+     "gross_excess_fill_open+1": -0.00424217523115126,
+     "gross_excess_with_delisting_returns": -0.004834034292364884,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.001309636539867009,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.24649204278626063,
+       "t": -0.8735348282815824
+      },
+      "HML": {
+       "b": 0.16567890657166268,
+       "t": 0.4317258203373659
+      },
+      "MOM": {
+       "b": 0.09841412121716667,
+       "t": 0.5683115920525227
+      },
+      "QMJ": {
+       "b": -0.2825132426679128,
+       "t": -0.989623654747839
+      },
+      "SMB": {
+       "b": -0.0019375053083443006,
+       "t": -0.009280046699145419
+      },
+      "alpha": {
+       "b": -0.008127017471626256,
+       "t": -4.926767904294478
+      }
+     },
+     "n": 24,
+     "r2": 0.1676952201455819
+    },
+    "gross_excess": {
+     "mean": -0.004834034292364884,
+     "n": 24,
+     "sd": 0.01688183765721396,
+     "se": 0.002268571995217496,
+     "t": -2.1308710072044366
+    },
+    "ic": {
+     "mean": 0.0009717096767798262,
+     "n": 24,
+     "sd": 0.03655250824920272,
+     "se": 0.004997156713832432,
+     "t": 0.1944525121835933
+    },
+    "kill_switch_exposure": 0.23054564715709344,
+    "max_drawdown_net": -0.3470028646669183,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.00677058329236489,
+     "n": 24,
+     "sd": 0.016881020973599586,
+     "se": 0.0022722893446698264,
+     "t": -2.979630788766774
+    },
+    "placebo_percentile": 0.025,
+    "quintile_order": 0.32121212121212117,
+    "regime": {
+     "above": {
+      "mean": -0.006213305224762029,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.008442417495173474,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08778049301202945,
+    "worst_two_months_excess": -0.0452765629928758
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001890344333333338,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0006241093556641117,
+       "n": 24,
+       "sd": 0.012864126287575868,
+       "se": 0.002190089578449647,
+       "t": 0.2849697847089504
+      },
+      "ic": {
+       "mean": -0.0020753901696433682,
+       "n": 24,
+       "sd": 0.03503827171482191,
+       "se": 0.004977501885962984,
+       "t": -0.41695417042355337
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0012662349776692266,
+       "n": 24,
+       "sd": 0.012797398107386159,
+       "se": 0.0021642447033037855,
+       "t": -0.5850701520656515
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001876825666666672,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.002300835910688807,
+       "n": 24,
+       "sd": 0.011163191322949911,
+       "se": 0.002087921091130703,
+       "t": -1.1019745528040052
+      },
+      "ic": {
+       "mean": -0.0007070877776634015,
+       "n": 24,
+       "sd": 0.033477092886130044,
+       "se": 0.0038220275421872694,
+       "t": -0.18500331822798674
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.004177661577355479,
+       "n": 24,
+       "sd": 0.011102356681480565,
+       "se": 0.002070241597293135,
+       "t": -2.017958475386554
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001898793500000005,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0006503456243627925,
+       "n": 24,
+       "sd": 0.00822973763107159,
+       "se": 0.0012971959023906836,
+       "t": 0.5013472700339476
+      },
+      "ic": {
+       "mean": -0.007964569806738058,
+       "n": 24,
+       "sd": 0.02766278288758099,
+       "se": 0.003098119922217179,
+       "t": -2.5707751819491187
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0012484478756372111,
+       "n": 24,
+       "sd": 0.008203595471307074,
+       "se": 0.0012961609038373563,
+       "t": -0.9631889620656756
+      }
+     }
+    }
+   }
+  },
+  "R14": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.2041666666666666,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0795414334069435,
+    "cost_per_month": 0.0019247201666666722,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0030290418451698565,
+     "gross_excess_fill_close": 0.0009533114379772664,
+     "gross_excess_fill_open+1": 0.0016181490692276888,
+     "gross_excess_with_delisting_returns": -5.457329386872005e-05,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0016834037481080644,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.32433609728707957,
+       "t": -2.0607181412905824
+      },
+      "HML": {
+       "b": 0.10875198094312745,
+       "t": 0.5018659366152223
+      },
+      "MOM": {
+       "b": 0.0014189226265462485,
+       "t": 0.008850763252852667
+      },
+      "QMJ": {
+       "b": 0.10833089108750925,
+       "t": 0.4192697669181578
+      },
+      "SMB": {
+       "b": 0.0694511450044761,
+       "t": 0.6605268647440176
+      },
+      "alpha": {
+       "b": -0.0054025606764916325,
+       "t": -1.7379183967043257
+      }
+     },
+     "n": 24,
+     "r2": 0.2550568518112475
+    },
+    "gross_excess": {
+     "mean": -5.457329386872005e-05,
+     "n": 24,
+     "sd": 0.015995127968326087,
+     "se": 0.0037652361516880687,
+     "t": -0.014493989664965156
+    },
+    "ic": {
+     "mean": -0.011881248071763025,
+     "n": 24,
+     "sd": 0.03222698039114388,
+     "se": 0.007128614595405224,
+     "t": -1.666698053703328
+    },
+    "kill_switch_exposure": 0.22540897196648782,
+    "max_drawdown_net": -0.35491045144331623,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.0019792934605353915,
+     "n": 24,
+     "sd": 0.015992789131866816,
+     "se": 0.0037611971501556726,
+     "t": -0.5262402850787735
+    },
+    "placebo_percentile": 0.485,
+    "quintile_order": -0.6848484848484848,
+    "regime": {
+     "above": {
+      "mean": -0.0016112953088389238,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.003083287915624794,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.09336795177064973,
+    "worst_two_months_excess": -0.02836674207135729
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019055528333333392,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.00015245550481273674,
+       "n": 24,
+       "sd": 0.010140589285613419,
+       "se": 0.002004965965466153,
+       "t": -0.0760389490089379
+      },
+      "ic": {
+       "mean": -0.0012115863999191357,
+       "n": 24,
+       "sd": 0.03050019058626955,
+       "se": 0.004342360837544297,
+       "t": -0.2790155966412766
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0020580083381460767,
+       "n": 24,
+       "sd": 0.01012522574048734,
+       "se": 0.002005550466316159,
+       "t": -1.0261563459563665
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018987935000000051,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0026964760513246365,
+       "n": 24,
+       "sd": 0.008474694574141116,
+       "se": 0.0016061591299151422,
+       "t": -1.6788349305508095
+      },
+      "ic": {
+       "mean": -0.005117608483820546,
+       "n": 24,
+       "sd": 0.036434697748554366,
+       "se": 0.004844179251146267,
+       "t": -1.0564449039761645
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.004595269551324641,
+       "n": 24,
+       "sd": 0.008439941675970841,
+       "se": 0.001596490248146991,
+       "t": -2.8783574197576614
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018802053333333386,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.003128379572454746,
+       "n": 24,
+       "sd": 0.0090864494734248,
+       "se": 0.001841015803975958,
+       "t": -1.6992681788491588
+      },
+      "ic": {
+       "mean": -0.009243336260987587,
+       "n": 24,
+       "sd": 0.031274578802952355,
+       "se": 0.005728292060089656,
+       "t": -1.6136286634873356
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.005008584905788084,
+       "n": 24,
+       "sd": 0.009071419997106315,
+       "se": 0.001843624703249543,
+       "t": -2.716705247526806
+      }
+     }
+    }
+   }
+  },
+  "R15": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19333333333333336,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9197337944818169,
+    "cost_per_month": 0.0019416185000000051,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.00805594033643729,
+     "gross_excess_fill_close": 0.0015244223872441778,
+     "gross_excess_fill_open+1": 0.0014972216351277297,
+     "gross_excess_with_delisting_returns": 0.0023330583584122463,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.06207411797481712,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.004166666666666667
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.2674066251586367,
+       "t": -1.8669634580567143
+      },
+      "HML": {
+       "b": 0.23801071734220453,
+       "t": 1.8581794349636653
+      },
+      "MOM": {
+       "b": 0.066009507383397,
+       "t": 1.1904956923453245
+      },
+      "QMJ": {
+       "b": 0.04735384950380338,
+       "t": 0.4851156497632626
+      },
+      "SMB": {
+       "b": -0.2302067595448516,
+       "t": -3.1608796292137513
+      },
+      "alpha": {
+       "b": 0.0005408534037966621,
+       "t": 0.26014734031082665
+      }
+     },
+     "n": 24,
+     "r2": 0.43139368217073815
+    },
+    "gross_excess": {
+     "mean": 0.0023330583584122463,
+     "n": 24,
+     "sd": 0.011654869966752909,
+     "se": 0.002311131241249874,
+     "t": 1.0094876122874417
+    },
+    "ic": {
+     "mean": -0.0018886369146414942,
+     "n": 24,
+     "sd": 0.03027842446174246,
+     "se": 0.0032659661795839657,
+     "t": -0.5782781605172892
+    },
+    "kill_switch_exposure": 0.2855856321351245,
+    "max_drawdown_net": -0.2801261373056334,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.00039143985841224097,
+     "n": 24,
+     "sd": 0.011655432295784939,
+     "se": 0.002315047892905348,
+     "t": 0.16908499371086022
+    },
+    "placebo_percentile": 0.79,
+    "quintile_order": -0.18787878787878787,
+    "regime": {
+     "above": {
+      "mean": 0.0014161249053740938,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.002682615282473316,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.0791604874351358,
+    "worst_two_months_excess": -0.021098268407904006
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018954138333333386,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.00048252006355966335,
+       "n": 24,
+       "sd": 0.011516488335945995,
+       "se": 0.002441508133863497,
+       "t": 0.19763197052967127
+      },
+      "ic": {
+       "mean": -0.0008983635217122758,
+       "n": 24,
+       "sd": 0.027410278943584394,
+       "se": 0.0052570538914220475,
+       "t": -0.1708872574386461
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0014128937697736755,
+       "n": 24,
+       "sd": 0.011517571510005875,
+       "se": 0.002444102607098251,
+       "t": -0.5780828373040879
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018818951666666717,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0003181639177486718,
+       "n": 24,
+       "sd": 0.01288513906433723,
+       "se": 0.002640248558644936,
+       "t": -0.12050528981709366
+      },
+      "ic": {
+       "mean": 0.008958838996523678,
+       "n": 24,
+       "sd": 0.025873396253925044,
+       "se": 0.005577921002409027,
+       "t": 1.606125112323118
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0022000590844153435,
+       "n": 24,
+       "sd": 0.01296602834215985,
+       "se": 0.002658624479462148,
+       "t": -0.8275178015589572
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019072426666666724,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.005347750731709749,
+       "n": 24,
+       "sd": 0.008762453326688454,
+       "se": 0.0008149552175776494,
+       "t": 6.562017907689771
+      },
+      "ic": {
+       "mean": 0.004911343555820504,
+       "n": 24,
+       "sd": 0.03423974227320867,
+       "se": 0.0076266727268269816,
+       "t": 0.6439693601306307
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0034405080650430774,
+       "n": 24,
+       "sd": 0.008783085822447547,
+       "se": 0.0008024481504621291,
+       "t": 4.287514480607491
+      }
+     }
+    }
+   }
+  },
+  "R16": {
+   "chosen": "s0",
+   "eliminated_by": [],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19999999999999996,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0088996057769257,
+    "cost_per_month": 0.0019264100000000058,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.004635317610839096,
+     "gross_excess_fill_close": 0.004705746869992779,
+     "gross_excess_fill_open+1": 0.004565784222153878,
+     "gross_excess_with_delisting_returns": 0.004784731602954604,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.01964223860442082,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.3231277177643767,
+       "t": -1.9531331189293661
+      },
+      "HML": {
+       "b": 0.21315810334705326,
+       "t": 1.9253596942220859
+      },
+      "MOM": {
+       "b": 0.15473227893003383,
+       "t": 1.9589672671124023
+      },
+      "QMJ": {
+       "b": 0.27349432043970556,
+       "t": 2.324071607576528
+      },
+      "SMB": {
+       "b": 0.04969454134873377,
+       "t": 0.5045324735646208
+      },
+      "alpha": {
+       "b": -0.00013680983380522836,
+       "t": -0.05985084776416629
+      }
+     },
+     "n": 24,
+     "r2": 0.3192516178244016
+    },
+    "gross_excess": {
+     "mean": 0.004784731602954604,
+     "n": 24,
+     "sd": 0.014005953397528751,
+     "se": 0.0027357078240574082,
+     "t": 1.748992184354771
+    },
+    "ic": {
+     "mean": 0.013555881924524777,
+     "n": 24,
+     "sd": 0.025981298291818195,
+     "se": 0.005060189812558063,
+     "t": 2.6789275554214655
+    },
+    "kill_switch_exposure": 0.2617997433389355,
+    "max_drawdown_net": -0.30557707574384085,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": 0.0028583216029545986,
+     "n": 24,
+     "sd": 0.014022470415360892,
+     "se": 0.0027358445553196465,
+     "t": 1.0447675462397177
+    },
+    "placebo_percentile": 0.95,
+    "quintile_order": 0.6969696969696969,
+    "regime": {
+     "above": {
+      "mean": 0.0030351235011534913,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.002327915908357922,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08733938557498067,
+    "worst_two_months_excess": -0.014536830895701966
+   },
+   "survived": true,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018869646666666714,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0014418869232165996,
+       "n": 24,
+       "sd": 0.009660127141109386,
+       "se": 0.0017051609058248778,
+       "t": -0.8456016779947706
+      },
+      "ic": {
+       "mean": 2.2450211098753936e-05,
+       "n": 24,
+       "sd": 0.03657213827568605,
+       "se": 0.007526996029593577,
+       "t": 0.002982625606614827
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003328851589883272,
+       "n": 24,
+       "sd": 0.00958749027757917,
+       "se": 0.0016875613997372743,
+       "t": -1.9725810215862485
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018734460000000052,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0018560463698030483,
+       "n": 24,
+       "sd": 0.01029603027201408,
+       "se": 0.002043753543024657,
+       "t": -0.9081556707939397
+      },
+      "ic": {
+       "mean": -0.0069512841675932165,
+       "n": 24,
+       "sd": 0.033328432162971926,
+       "se": 0.005305031573377679,
+       "t": -1.310319094513396
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.003729492369803054,
+       "n": 24,
+       "sd": 0.010294038713151423,
+       "se": 0.0020345831744741625,
+       "t": -1.8330498436206426
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018937240000000057,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.002387551183878961,
+       "n": 24,
+       "sd": 0.011791430302913157,
+       "se": 0.0027175214211667287,
+       "t": 0.8785767667854851
+      },
+      "ic": {
+       "mean": -0.00844236187200059,
+       "n": 24,
+       "sd": 0.03325459100099098,
+       "se": 0.00570063651543095,
+       "t": -1.480950741052883
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.0004938271838789564,
+       "n": 24,
+       "sd": 0.011837886959284118,
+       "se": 0.002729568220756283,
+       "t": 0.18091769244812334
+      }
+     }
+    }
+   }
+  },
+  "R17": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting",
+    "X8_mechanism"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19500000000000003,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0350478172621334,
+    "cost_per_month": 0.001943308333333339,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.003285545402165999,
+     "gross_excess_fill_close": -0.002114674971302438,
+     "gross_excess_fill_open+1": -0.0020428380927804096,
+     "gross_excess_with_delisting_returns": -0.0021314464800691432,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.004559866006904287,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.25401131757102835,
+       "t": 2.2149421561039104
+      },
+      "HML": {
+       "b": -0.04067935238007955,
+       "t": -0.25344334199490626
+      },
+      "MOM": {
+       "b": 0.17246107604938982,
+       "t": 1.515848732908087
+      },
+      "QMJ": {
+       "b": 0.05360788135371272,
+       "t": 0.3381294036611139
+      },
+      "SMB": {
+       "b": 0.21293674080393174,
+       "t": 1.2639402475210766
+      },
+      "alpha": {
+       "b": -0.0032236239634105576,
+       "t": -1.2113094892696625
+      }
+     },
+     "n": 24,
+     "r2": 0.13513066325781742
+    },
+    "gross_excess": {
+     "mean": -0.0021314464800691432,
+     "n": 24,
+     "sd": 0.016603491913430534,
+     "se": 0.003333133023485863,
+     "t": -0.6394723718047203
+    },
+    "ic": {
+     "mean": 1.688732893902027e-05,
+     "n": 24,
+     "sd": 0.029661562449663254,
+     "se": 0.004071676663678151,
+     "t": 0.004147512274161057
+    },
+    "kill_switch_exposure": 0.23433436468099017,
+    "max_drawdown_net": -0.3413925230680851,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.004074754813402482,
+     "n": 24,
+     "sd": 0.016623546308526783,
+     "se": 0.003340437822210492,
+     "t": -1.2198265707296014
+    },
+    "placebo_percentile": 0.225,
+    "quintile_order": -0.38181818181818183,
+    "regime": {
+     "above": {
+      "mean": -0.004262788955175696,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.0035106523880828375,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08992678587546155,
+    "worst_two_months_excess": -0.029273922160694774
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018937240000000053,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 4.558864221410913e-05,
+       "n": 24,
+       "sd": 0.008589400902684808,
+       "se": 0.0014721602930529711,
+       "t": 0.03096717282026894
+      },
+      "ic": {
+       "mean": 0.005339315727831295,
+       "n": 24,
+       "sd": 0.033524471867115296,
+       "se": 0.005651201477592658,
+       "t": 0.9448107183936004
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.001848135357785896,
+       "n": 24,
+       "sd": 0.008646134216807568,
+       "se": 0.0014962242449384103,
+       "t": -1.2351994455630357
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001900483333333339,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0009090379933314677,
+       "n": 24,
+       "sd": 0.012673547569390835,
+       "se": 0.0028643476678907177,
+       "t": -0.31736300852084615
+      },
+      "ic": {
+       "mean": 0.0009350620734270577,
+       "n": 24,
+       "sd": 0.03235187759450277,
+       "se": 0.007667012304880865,
+       "t": 0.12195911996016906
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0028095213266648065,
+       "n": 24,
+       "sd": 0.012657610869940968,
+       "se": 0.0028558829703005375,
+       "t": -0.9837662662938698
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018802053333333388,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.002044666135823369,
+       "n": 24,
+       "sd": 0.00912144447918726,
+       "se": 0.0014745526286334364,
+       "t": 1.3866348993716786
+      },
+      "ic": {
+       "mean": -0.0037711382061592484,
+       "n": 24,
+       "sd": 0.02714959398182605,
+       "se": 0.004491115841008897,
+       "t": -0.8396884737918694
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": 0.00016446080249003068,
+       "n": 24,
+       "sd": 0.009039358396033835,
+       "se": 0.001461951886103576,
+       "t": 0.11249399111783014
+      }
+     }
+    }
+   }
+  },
+  "R18": {
+   "chosen": "s0",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.19333333333333336,
+    "avg_names": 50.0,
+    "beta_to_universe": 1.0633059141670846,
+    "cost_per_month": 0.0019264100000000053,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.007382337789993517,
+     "gross_excess_fill_close": -0.003481311941320736,
+     "gross_excess_fill_open+1": -0.0034852796614158158,
+     "gross_excess_with_delisting_returns": -0.0032461290942878,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.02733117018834651,
+     "performance_delistings": 0,
+     "stopped_holdings": 2,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.3672252113277262,
+       "t": -2.19309152761769
+      },
+      "HML": {
+       "b": -0.00825691480869542,
+       "t": -0.041250282316807524
+      },
+      "MOM": {
+       "b": -0.21422997155167128,
+       "t": -2.816347057259993
+      },
+      "QMJ": {
+       "b": 0.008751160270339335,
+       "t": 0.05049207342489855
+      },
+      "SMB": {
+       "b": -0.036272260607133434,
+       "t": -0.26926268456461544
+      },
+      "alpha": {
+       "b": -0.008857357455841385,
+       "t": -3.3050874803113506
+      }
+     },
+     "n": 24,
+     "r2": 0.373120234440524
+    },
+    "gross_excess": {
+     "mean": -0.0032461290942878,
+     "n": 24,
+     "sd": 0.016423895838984955,
+     "se": 0.0027497838294696427,
+     "t": -1.180503376119529
+    },
+    "ic": {
+     "mean": 0.0033662677303059794,
+     "n": 24,
+     "sd": 0.03086849089183834,
+     "se": 0.005190944590282052,
+     "t": 0.6484884729087567
+    },
+    "kill_switch_exposure": 0.2356530255500634,
+    "max_drawdown_net": -0.3394821679597081,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.005172539094287805,
+     "n": 24,
+     "sd": 0.016411658252532532,
+     "se": 0.0027465693850187043,
+     "t": -1.8832726828244974
+    },
+    "placebo_percentile": 0.15,
+    "quintile_order": 0.41818181818181815,
+    "regime": {
+     "above": {
+      "mean": -0.007351953145422569,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.0013657030591164923,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.09215872690493725,
+    "worst_two_months_excess": -0.026600608436197982
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019004833333333387,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0009502822619292249,
+       "n": 24,
+       "sd": 0.009847261843326415,
+       "se": 0.0017837863357320267,
+       "t": -0.532733233175738
+      },
+      "ic": {
+       "mean": 0.0031877842365729183,
+       "n": 24,
+       "sd": 0.028299162267637797,
+       "se": 0.006796169742326774,
+       "t": 0.46905600616760507
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0028507655952625627,
+       "n": 24,
+       "sd": 0.009891542050301178,
+       "se": 0.001789630148038213,
+       "t": -1.5929356120802742
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018869646666666718,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.002156676417443122,
+       "n": 24,
+       "sd": 0.011193457554816126,
+       "se": 0.0017160604967520123,
+       "t": -1.2567601325973434
+      },
+      "ic": {
+       "mean": -0.004367383625855696,
+       "n": 24,
+       "sd": 0.03003396579155314,
+       "se": 0.004906396377688797,
+       "t": -0.8901408059315811
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0040436410841097935,
+       "n": 24,
+       "sd": 0.011203628147024695,
+       "se": 0.0017174770832224795,
+       "t": -2.354407592165808
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019106223333333384,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0011191953462634685,
+       "n": 24,
+       "sd": 0.012275480573466363,
+       "se": 0.0022476744947221715,
+       "t": 0.4979347983400101
+      },
+      "ic": {
+       "mean": 0.0010236479371865878,
+       "n": 24,
+       "sd": 0.03261886030591276,
+       "se": 0.00423441688851211,
+       "t": 0.24174472285988766
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0007914269870698695,
+       "n": 24,
+       "sd": 0.012290802962926894,
+       "se": 0.0022447382621404127,
+       "t": -0.3525698298184772
+      }
+     }
+    }
+   }
+  },
+  "R19": {
+   "chosen": "s1",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.18999999999999997,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9723792735603742,
+    "cost_per_month": 0.0019280998333333387,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.004729729669385625,
+     "gross_excess_fill_close": -0.003492437415528978,
+     "gross_excess_fill_open+1": -0.0021192410971514965,
+     "gross_excess_with_delisting_returns": -0.0027927262359512743,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.017609048730006897,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0008333333333333334
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.12487272357206161,
+       "t": 0.8343562337722219
+      },
+      "HML": {
+       "b": -0.05049530709384456,
+       "t": -0.3168664365206712
+      },
+      "MOM": {
+       "b": 0.044794412345493584,
+       "t": 0.3330332841082757
+      },
+      "QMJ": {
+       "b": -0.2562972554179721,
+       "t": -1.101669118572047
+      },
+      "SMB": {
+       "b": -0.0012389244508343167,
+       "t": -0.011144498332266802
+      },
+      "alpha": {
+       "b": -0.003589204503046445,
+       "t": -1.0865806234385915
+      }
+     },
+     "n": 24,
+     "r2": 0.15156168171930673
+    },
+    "gross_excess": {
+     "mean": -0.0027927262359512743,
+     "n": 24,
+     "sd": 0.015385579300914866,
+     "se": 0.00297057032864954,
+     "t": -0.9401313306798174
+    },
+    "ic": {
+     "mean": 0.009315848658095174,
+     "n": 24,
+     "sd": 0.02982556625917736,
+     "se": 0.005087692441407719,
+     "t": 1.8310557812566126
+    },
+    "kill_switch_exposure": 0.2489182534387032,
+    "max_drawdown_net": -0.3213906529345797,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.004720826069284613,
+     "n": 24,
+     "sd": 0.015366648597391563,
+     "se": 0.002966835414591896,
+     "t": -1.5911991767612048
+    },
+    "placebo_percentile": 0.18,
+    "quintile_order": 0.9999999999999999,
+    "regime": {
+     "above": {
+      "mean": -0.0033245850217618073,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.008909549211853033,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08445191852343716,
+    "worst_two_months_excess": -0.03245219956972532
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018785155000000055,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0017312646598756055,
+       "n": 24,
+       "sd": 0.013860176226533464,
+       "se": 0.0023080728408845577,
+       "t": -0.7500909976533092
+      },
+      "ic": {
+       "mean": -0.008565474868351202,
+       "n": 24,
+       "sd": 0.025938721220163823,
+       "se": 0.004231307822959863,
+       "t": -2.024309085213168
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0036097801598756096,
+       "n": 24,
+       "sd": 0.013858731693193904,
+       "se": 0.002316022134866658,
+       "t": -1.558612115804946
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.001903863000000005,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0004657374819753109,
+       "n": 24,
+       "sd": 0.008133811450767772,
+       "se": 0.0018697873034097757,
+       "t": -0.249085808383651
+      },
+      "ic": {
+       "mean": -0.004045249006787144,
+       "n": 24,
+       "sd": 0.031172796345513447,
+       "se": 0.004615913366750892,
+       "t": -0.8763702187146041
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0023696004819753163,
+       "n": 24,
+       "sd": 0.008115293215500122,
+       "se": 0.0018718221469625855,
+       "t": -1.2659324956810016
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018852748333333382,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.0013311686400648644,
+       "n": 24,
+       "sd": 0.01058325030849211,
+       "se": 0.002314925366217978,
+       "t": 0.5750373897538081
+      },
+      "ic": {
+       "mean": -0.009295314094813203,
+       "n": 24,
+       "sd": 0.0324335557607184,
+       "se": 0.005393355229330394,
+       "t": -1.7234752208167183
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0005541061932684736,
+       "n": 24,
+       "sd": 0.01056840333726335,
+       "se": 0.0023170494101539558,
+       "t": -0.2391430199288051
+      }
+     }
+    }
+   }
+  },
+  "R20": {
+   "chosen": "s2",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "survival": {
+    "avg_largest_sector_share": 0.20166666666666666,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9961946401771373,
+    "cost_per_month": 0.0019365490000000053,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.0032029377557123997,
+     "gross_excess_fill_close": 0.0013925705268896793,
+     "gross_excess_fill_open+1": 0.0017176726424378878,
+     "gross_excess_with_delisting_returns": 0.0010686211533170857,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0016248465486698484,
+     "performance_delistings": 0,
+     "stopped_holdings": 1,
+     "unfilled_share": 0.0025
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": 0.3815387759166655,
+       "t": 2.5943055439936837
+      },
+      "HML": {
+       "b": -0.002423771899737276,
+       "t": -0.014410831254077645
+      },
+      "MOM": {
+       "b": 0.12291326588255051,
+       "t": 2.0285181361665043
+      },
+      "QMJ": {
+       "b": -0.26713499842829624,
+       "t": -1.7333664093408785
+      },
+      "SMB": {
+       "b": 0.07038708576829575,
+       "t": 0.624849693912943
+      },
+      "alpha": {
+       "b": 0.0034457693969216665,
+       "t": 1.1230167555994253
+      }
+     },
+     "n": 24,
+     "r2": 0.4262302564681778
+    },
+    "gross_excess": {
+     "mean": 0.0010686211533170857,
+     "n": 24,
+     "sd": 0.016385120704720195,
+     "se": 0.004351112845883423,
+     "t": 0.24559720493760703
+    },
+    "ic": {
+     "mean": 0.0047179556379917335,
+     "n": 24,
+     "sd": 0.028697384120797934,
+     "se": 0.008176190216253224,
+     "t": 0.5770359437838224
+    },
+    "kill_switch_exposure": 0.24908496333041233,
+    "max_drawdown_net": -0.32117554962111317,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.0008679278466829204,
+     "n": 24,
+     "sd": 0.016394241158324867,
+     "se": 0.0043520128695724745,
+     "t": -0.19943136031401082
+    },
+    "placebo_percentile": 0.59,
+    "quintile_order": 0.5030303030303029,
+    "regime": {
+     "above": {
+      "mean": 0.0020849638458745683,
+      "n": 18
+     },
+     "below": {
+      "mean": -0.009726602924355386,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.08666929533018515,
+    "worst_two_months_excess": -0.026402183392055897
+   },
+   "survived": false,
+   "variants": {
+    "s0": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019123121666666718,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0004172614990612292,
+       "n": 24,
+       "sd": 0.012492629282405328,
+       "se": 0.002327760969075939,
+       "t": -0.1792544443370709
+      },
+      "ic": {
+       "mean": -0.005620688456425371,
+       "n": 24,
+       "sd": 0.025729605631133946,
+       "se": 0.005916549139497487,
+       "t": -0.9499943842100423
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.002329573665727901,
+       "n": 24,
+       "sd": 0.01246867132394948,
+       "se": 0.0023258573396853282,
+       "t": -1.0015978306060145
+      }
+     }
+    },
+    "s1": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0019106223333333384,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": -0.0029168203535038834,
+       "n": 24,
+       "sd": 0.008953904335178514,
+       "se": 0.0015995080433944,
+       "t": -1.8235734203086256
+      },
+      "ic": {
+       "mean": -0.00866016946141939,
+       "n": 24,
+       "sd": 0.04082653712938335,
+       "se": 0.011786228910400744,
+       "t": -0.734770173501147
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.004827442686837223,
+       "n": 24,
+       "sd": 0.009025482677236938,
+       "se": 0.0016082342548585436,
+       "t": -3.0017036835605975
+      }
+     }
+    },
+    "s2": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018903443333333385,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.00013099422694302213,
+       "n": 24,
+       "sd": 0.010529993865581233,
+       "se": 0.0014207420422096752,
+       "t": 0.09220127444056435
+      },
+      "ic": {
+       "mean": 0.001185687676216099,
+       "n": 24,
+       "sd": 0.02698865993607563,
+       "se": 0.00608320877502944,
+       "t": 0.19491155409348265
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.0017593501063903158,
+       "n": 24,
+       "sd": 0.010468454226178953,
+       "se": 0.0014015401013283712,
+       "t": -1.2552977290644873
+      }
+     }
+    }
+   }
+  },
+  "RCOMBO": {
+   "chosen": "base",
+   "eliminated_by": [
+    "X2_underperformance",
+    "X5_statistical_weakness",
+    "X6_overfitting"
+   ],
+   "kind": "rank",
+   "label": "POST-HOC SENSITIVITY: cannot survive, be supported or advance",
+   "members": [
+    "R01",
+    "R05",
+    "R07",
+    "R08",
+    "R10",
+    "R11",
+    "R17",
+    "R20"
+   ],
+   "survival": {
+    "avg_largest_sector_share": 0.19166666666666668,
+    "avg_names": 50.0,
+    "beta_to_universe": 0.9983786179581873,
+    "cost_per_month": 0.0019213405000000048,
+    "empty_months": 0,
+    "exec": {
+     "avg_cost_per_side": 0.0009999999999999822,
+     "avg_days_to_exit_1m_at_10pct_volume": 0.002929215977786949,
+     "gross_excess_fill_close": -0.001765011890593731,
+     "gross_excess_fill_open+1": -0.0026017103601295734,
+     "gross_excess_with_delisting_returns": -0.0014229860020460554,
+     "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation)",
+     "max_participation_100k": 0.0005418867217573051,
+     "performance_delistings": 0,
+     "stopped_holdings": 0,
+     "unfilled_share": 0.0016666666666666668
+    },
+    "factor_regression": {
+     "coef": {
+      "CMA": {
+       "b": -0.008437607952600235,
+       "t": -0.05327334463105953
+      },
+      "HML": {
+       "b": -0.20248958297470177,
+       "t": -0.8787311685445639
+      },
+      "MOM": {
+       "b": -0.13579000243071798,
+       "t": -0.7979056817186718
+      },
+      "QMJ": {
+       "b": -0.13033539643981568,
+       "t": -0.40004973227347257
+      },
+      "SMB": {
+       "b": 0.01677004453262007,
+       "t": 0.13026373324010418
+      },
+      "alpha": {
+       "b": -0.005135776902748308,
+       "t": -1.9503103162772881
+      }
+     },
+     "n": 24,
+     "r2": 0.04027356773780422
+    },
+    "gross_excess": {
+     "mean": -0.0014229860020460554,
+     "n": 24,
+     "sd": 0.015979437586926007,
+     "se": 0.0029890817930461116,
+     "t": -0.4760612457499598
+    },
+    "ic": {
+     "mean": 0.0044763460448986395,
+     "n": 24,
+     "sd": 0.029048366229831018,
+     "se": 0.005640260949488853,
+     "t": 0.7936416568287159
+    },
+    "kill_switch_exposure": 0.2616358242977513,
+    "max_drawdown_net": -0.3057685246839784,
+    "max_drawdown_universe": -0.3153580148312687,
+    "months": 24,
+    "net_excess": {
+     "mean": -0.003344326502046059,
+     "n": 24,
+     "sd": 0.015951031852286385,
+     "se": 0.0029878940627044875,
+     "t": -1.1192921943888958
+    },
+    "placebo_percentile": 0.295,
+    "quintile_order": 0.18787878787878787,
+    "regime": {
+     "above": {
+      "mean": -0.0059391128166903446,
+      "n": 18
+     },
+     "below": {
+      "mean": 0.004440032441886797,
+      "n": 6
+     }
+    },
+    "vol_monthly": 0.0867741693716628,
+    "worst_two_months_excess": -0.03335684289563755
+   },
+   "survived": false,
+   "variants": {
+    "base": {
+     "selection": {
+      "avg_names": 50.0,
+      "cost_per_month": 0.0018717561666666722,
+      "empty_months": 0,
+      "gross_excess": {
+       "mean": 0.001280139760170405,
+       "n": 24,
+       "sd": 0.011488016422977084,
+       "se": 0.002357361731320315,
+       "t": 0.5430391709351378
+      },
+      "ic": {
+       "mean": 0.01458438768658374,
+       "n": 24,
+       "sd": 0.023667041813033224,
+       "se": 0.005903489346315163,
+       "t": 2.470469044834817
+      },
+      "months": 24,
+      "net_excess": {
+       "mean": -0.000591616406496266,
+       "n": 24,
+       "sd": 0.011471750989442689,
+       "se": 0.0023570668013132537,
+       "t": -0.2509968772062987
+      }
+     }
+    }
+   }
+  }
+ },
+ "seconds": 57,
+ "spread_diagnostics": {
+  "by_dollar_volume_decile": {
+   "D1 (least traded)": {
+    "median_adv_musd": 26.485212887142854,
+    "median_daily_vol": 0.01976626007605437,
+    "median_half_spread_bp": 13.766902249311398
+   },
+   "D10 (most traded)": {
+    "median_adv_musd": 1031.6527332740477,
+    "median_daily_vol": 0.01932179616326816,
+    "median_half_spread_bp": 10.306648787779446
+   },
+   "D2": {
+    "median_adv_musd": 36.67810234952381,
+    "median_daily_vol": 0.02057010135547699,
+    "median_half_spread_bp": 2.2952052407104886
+   },
+   "D3": {
+    "median_adv_musd": 47.65036792,
+    "median_daily_vol": 0.02009778727935274,
+    "median_half_spread_bp": 2.186833821718973
+   },
+   "D4": {
+    "median_adv_musd": 63.129095811428584,
+    "median_daily_vol": 0.02063721413742076,
+    "median_half_spread_bp": 0.5
+   },
+   "D5": {
+    "median_adv_musd": 84.34740924369046,
+    "median_daily_vol": 0.02015400054331963,
+    "median_half_spread_bp": 0.5
+   },
+   "D6": {
+    "median_adv_musd": 112.40816874809525,
+    "median_daily_vol": 0.019107910811915305,
+    "median_half_spread_bp": 0.5
+   },
+   "D7": {
+    "median_adv_musd": 155.00383369714285,
+    "median_daily_vol": 0.018137675766038655,
+    "median_half_spread_bp": 0.5
+   },
+   "D8": {
+    "median_adv_musd": 226.15072662952377,
+    "median_daily_vol": 0.017871804812552284,
+    "median_half_spread_bp": 0.5
+   },
+   "D9": {
+    "median_adv_musd": 372.24955259809525,
+    "median_daily_vol": 0.018342770343382518,
+    "median_half_spread_bp": 0.5
+   }
+  },
+  "label": "ASSUMPTIONS FROM DAILY BARS (not quotes, not order-book or intraday validation); plausibility only",
+  "name_months": 23972,
+  "rank_corr_with_dollar_volume": -0.024139065419259483,
+  "rank_corr_with_volatility": 0.1900721853726291
+ }
+}
