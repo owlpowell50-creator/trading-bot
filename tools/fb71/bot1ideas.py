@@ -360,6 +360,10 @@ def summary(reg) -> dict:
     withdrawn = {k: {"idea_id": k, "fb71_verdict": v["verdict"], "bot1_status": d["ideas"].get(k, {}).get("status"), "bot1_why": d["ideas"].get(k, {}).get("status_why")}
                  for k, v in latest.items() if current and k not in current}
     latest = {k: v for k, v in latest.items() if not current or k in current}
+    for k, v in latest.items():  # verdicts recorded before priorities existed get theirs computed from the same record
+        if not v.get("priority") and k in d.get("ideas", {}):
+            v = {**v, "recheck": {"agree": v.get("recheck", {}).get("agree", 0), "unconfirmed": v.get("recheck", {}).get("unconfirmed")}}
+            latest[k] = {**latest[k], "priority": priority(v, d["ideas"][k])}
     from collections import Counter
     return {"ideas_reviewed": len(latest), "by_verdict": dict(Counter(v["verdict"] for v in latest.values())),
             "by_detector": {d: dict(Counter(v["verdict"] for v in latest.values() if v["detector"] == d)) for d in sorted({v["detector"] for v in latest.values()})},

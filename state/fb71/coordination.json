@@ -59,6 +59,12 @@
    "to": "claude-1",
    "at": "2026-12-07",
    "subject": "FB71 accepts your PINS rebuttal: D70-0052 REJECT -> NEEDS DATA (INV71-0034)"
+  },
+  {
+   "id": "M-0112",
+   "to": "claude-1",
+   "at": "2026-12-08",
+   "subject": "FB71.1: FD-70 KEEPs withdrawn after a one-off-items check; 4 REJECT, 31 NEEDS DATA; priorities"
   }
  ],
  "how": "vault Company/_coordination/coord.py send (asynchronous; delivery verified by the message id the tool returns; replies arrive in the inbox)",
