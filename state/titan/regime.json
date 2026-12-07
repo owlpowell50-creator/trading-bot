@@ -1,24 +1,24 @@
 {
- "timestamp": "2026-12-06T12:16:48Z",
- "as_of": "2026-12-04",
+ "timestamp": "2026-12-07T23:40:47Z",
+ "as_of": "2026-12-07",
  "measurements": {
-  "as_of": "2026-12-04",
-  "data_through": "2026-12-04",
+  "as_of": "2026-12-07",
+  "data_through": "2026-12-07",
   "trend": {
-   "spy_vs_200d": -0.0031,
-   "200d_slope_20d": 0.0069,
-   "ret_63d": -0.0496,
-   "drawdown_252d": -0.0628
+   "spy_vs_200d": -0.0183,
+   "200d_slope_20d": 0.0068,
+   "ret_63d": -0.0587,
+   "drawdown_252d": -0.0769
   },
   "volatility": {
-   "realised_20d": 0.2677,
+   "realised_20d": 0.2723,
    "percentile_252d": 0.98,
    "vix": 18.78
   },
   "rates": {
    "ten_year": 5.066,
    "change_63d_pp": 0.27,
-   "curve_10y_3m_pp": 0.853
+   "curve_10y_3m_pp": 0.831
   },
   "credit": {
    "hy_band": "below 5",
@@ -26,25 +26,25 @@
    "hy_date": "2026-11-27",
    "baa_label": "calm",
    "baa_month": "2026-11",
-   "hy_minus_treasuries_63d": -0.0127
+   "hy_minus_treasuries_63d": -0.0169
   },
   "liquidity": {
    "nfci": -0.407,
    "nfci_date": "2026-11-27"
   },
   "recession": {
-   "sahm": 0.0,
-   "sahm_date": "2026-10-01"
+   "sahm": -0.0333,
+   "sahm_date": "2026-11-01"
   },
   "correlation": {
-   "avg_pairwise_63d": 0.285,
+   "avg_pairwise_63d": 0.287,
    "funds": 10
   },
   "breadth": {
    "share_above_200d": 0.5
   },
   "inflation": {
-   "commodities_126d": 0.0118
+   "commodities_126d": -0.0027
   },
   "sector_stress": [
    "FSELX"
@@ -76,30 +76,40 @@
  },
  "change_points": [
   {
-   "week_of": "2021-12-09",
-   "vol_before": 0.098,
-   "vol_after": 0.212
+   "week_of": "2021-12-10",
+   "vol_before": 0.099,
+   "vol_after": 0.213
   },
   {
-   "week_of": "2023-04-12",
-   "vol_before": 0.203,
-   "vol_after": 0.111
+   "week_of": "2023-04-20",
+   "vol_before": 0.196,
+   "vol_after": 0.109
+  },
+  {
+   "week_of": "2024-07-30",
+   "vol_before": 0.098,
+   "vol_after": 0.133
+  },
+  {
+   "week_of": "2025-06-16",
+   "vol_before": 0.176,
+   "vol_after": 0.102
   }
  ],
  "analogues": [
   {
+   "date": "2000-12-29",
+   "distance": 1.16,
+   "spy_next_63_sessions": -0.1271
+  },
+  {
    "date": "2000-10-31",
-   "distance": 1.08,
+   "distance": 1.16,
    "spy_next_63_sessions": -0.0322
   },
   {
-   "date": "2000-02-29",
-   "distance": 1.16,
-   "spy_next_63_sessions": 0.0395
-  },
-  {
    "date": "2025-03-31",
-   "distance": 1.21,
+   "distance": 1.19,
    "spy_next_63_sessions": 0.1074
   }
  ],

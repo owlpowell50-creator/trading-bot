@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-06T12:16:30Z",
+ "generated": "2026-12-07T23:40:28Z",
  "strategies": [
   {
    "strategy": "long-term bot",
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-12",
-    "2026-12-04"
+    "2026-12-07"
    ],
-   "observations": 16,
+   "observations": 17,
    "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
@@ -152,10 +152,70 @@
      "source": "broker order vs broker_fills.json"
     },
     {
+     "item": "fill PDBC sell 2026-12-07: quantity",
+     "claimed": 1280.758602,
+     "reproduced": 1280.758602,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill PDBC sell 2026-12-07: price",
+     "claimed": 13.14,
+     "reproduced": 13.14,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VNQ sell 2026-12-07: quantity",
+     "claimed": 366.006333,
+     "reproduced": 366.006333,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill VNQ sell 2026-12-07: price",
+     "claimed": 96.38,
+     "reproduced": 96.38,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill SGOV buy 2026-12-07: quantity",
+     "claimed": 516.056628,
+     "reproduced": 516.056628,
+     "difference": 0.0,
+     "tolerance": 1e-06,
+     "unit": "shares",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
+     "item": "fill SGOV buy 2026-12-07: price",
+     "claimed": 100.48,
+     "reproduced": 100.48,
+     "difference": 0.0,
+     "tolerance": 0.0001,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "broker order vs broker_fills.json"
+    },
+    {
      "item": "cash after all fills",
-     "claimed": 865.28,
-     "reproduced": 866.826588,
-     "difference": 1.546588,
+     "claimed": 1116.77,
+     "reproduced": 1118.315002,
+     "difference": 1.545002,
      "tolerance": 1.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -163,19 +223,9 @@
      "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
-     "item": "position PDBC",
-     "claimed": 1280.758602,
-     "reproduced": 1280.758602,
-     "difference": 0.0,
-     "tolerance": 1e-06,
-     "unit": "shares",
-     "result": "MATCH",
-     "source": "net of broker orders vs broker positions"
-    },
-    {
      "item": "position SGOV",
-     "claimed": 386.375622,
-     "reproduced": 386.375622,
+     "claimed": 902.432251,
+     "reproduced": 902.432251,
      "difference": 0.0,
      "tolerance": 1e-06,
      "unit": "shares",
@@ -183,20 +233,10 @@
      "source": "net of broker orders vs broker positions"
     },
     {
-     "item": "position VNQ",
-     "claimed": 366.006333,
-     "reproduced": 366.006333,
-     "difference": 0.0,
-     "tolerance": 1e-06,
-     "unit": "shares",
-     "result": "MATCH",
-     "source": "net of broker orders vs broker positions"
-    },
-    {
-     "item": "equity at the snapshot (2026-12-04T16:06)",
-     "claimed": 91954.69,
-     "reproduced": 91956.232918,
-     "difference": 1.542918,
+     "item": "equity at the snapshot (2026-12-07T19:58)",
+     "claimed": 91793.16,
+     "reproduced": 91794.70754,
+     "difference": 1.54754,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "MATCH",
@@ -227,8 +267,8 @@
     {
      "item": "equity 2026-12-04",
      "claimed": 91951.03,
-     "reproduced": 92061.644673,
-     "difference": 110.614673,
+     "reproduced": 92103.735401,
+     "difference": 152.705401,
      "tolerance": 45.975515,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -237,9 +277,9 @@
     },
     {
      "item": "return since start",
-     "claimed": -0.0805,
-     "reproduced": -0.08049,
-     "difference": 1e-05,
+     "claimed": -0.0821,
+     "reproduced": -0.082068,
+     "difference": 3.2e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
      "result": "MATCH",
@@ -257,9 +297,9 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0389,
-     "reproduced": -0.035609,
-     "difference": 0.003291,
+     "claimed": -0.0496,
+     "reproduced": -0.050098,
+     "difference": -0.000498,
      "tolerance": 0.005,
      "unit": "fraction",
      "result": "MATCH",
@@ -276,14 +316,14 @@
      "source": "PDBC drop beyond DBC's move on the ex-date x shares held (an estimate: the fund's notice is not in the repo)"
     }
    ],
-   "matches": 22,
+   "matches": 26,
    "discrepancies": [],
    "immaterial": [
     {
      "item": "cash after all fills",
-     "claimed": 865.28,
-     "reproduced": 866.826588,
-     "difference": 1.546588,
+     "claimed": 1116.77,
+     "reproduced": 1118.315002,
+     "difference": 1.545002,
      "tolerance": 1.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -315,8 +355,8 @@
     {
      "item": "equity 2026-12-04",
      "claimed": 91951.03,
-     "reproduced": 92061.644673,
-     "difference": 110.614673,
+     "reproduced": 92103.735401,
+     "difference": 152.705401,
      "tolerance": 45.975515,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -326,22 +366,20 @@
    ],
    "not_reproducible": 0,
    "limitations": [
-    "equity not reproducible on 13 of 16 days: no repo price file for IEFA, PDBC, VOO"
+    "equity not reproducible on 14 of 17 days: no repo price file for IEFA, PDBC, SGOV, VOO"
    ],
    "reproduced": {
-    "cash": 866.83,
+    "cash": 1118.32,
     "positions": {
-     "PDBC": 1280.758602,
-     "SGOV": 386.375622,
-     "VNQ": 366.006333
+     "SGOV": 902.432251
     },
-    "realized_pnl": -2207.2,
-    "unrealized_pnl_broker": -5836.56,
-    "return": -0.0805,
+    "realized_pnl": -8228.47,
+    "unrealized_pnl_broker": 23.18,
+    "return": -0.0821,
     "worst_fall": -0.0827,
-    "spy_total_return": -0.0356,
-    "turnover_x_avg_equity": 2.578,
-    "annualized_vol_daily": 0.2974,
+    "spy_total_return": -0.0501,
+    "turnover_x_avg_equity": 3.673,
+    "annualized_vol_daily": 0.2876,
     "distribution": {
      "ex_date": "2026-12-03",
      "pdbc_move": -0.2546,
@@ -351,7 +389,7 @@
      "implied_total": 5753.74
     }
    },
-   "statistical_uncertainty": "15 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "statistical_uncertainty": "16 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
    "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
   },
   {
@@ -359,7 +397,7 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-04"
+    "2026-12-07"
    ],
    "observations": 21,
    "status": "VERIFIED WITH LIMITATIONS",
@@ -1071,7 +1109,7 @@
      -0.6504,
      0.5952
     ],
-    "unexplained_equity_change_usd": -13.86,
+    "unexplained_equity_change_usd": -17.77,
     "daily": [
      {
       "date": "2026-11-17",
@@ -1127,6 +1165,11 @@
       "date": "2026-12-04",
       "equity_change": -261.19,
       "trades_pnl_closed_that_day": -257.69
+     },
+     {
+      "date": "2026-12-07",
+      "equity_change": -3.91,
+      "trades_pnl_closed_that_day": 0.0
      }
     ]
    },
@@ -1136,13 +1179,13 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-05T16:44:16Z",
+  "checked_at": "2026-12-07T23:14:31Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
-    "claimed": 866.826588,
-    "reproduced": 866.83,
-    "difference": 0.003412,
+    "claimed": 1118.315002,
+    "reproduced": 1118.32,
+    "difference": 0.004998,
     "tolerance": 0.01,
     "unit": "USD",
     "result": "MATCH",
@@ -1204,7 +1247,7 @@
  "self_improvement": {
   "status": "INSUFFICIENT EVIDENCE",
   "strategy_records": 19,
-  "challenger_records": 25,
+  "challenger_records": 27,
   "detail": "no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them)"
  },
  "demonstration": {
