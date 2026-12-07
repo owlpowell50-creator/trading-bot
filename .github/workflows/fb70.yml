@@ -41,10 +41,12 @@ jobs:
           path: data/factor/prices.npz
           key: factor-prices-fb70-none
           restore-keys: factor-prices-
-      - name: Restore FB69.1's per-filer data (read only)
+      - name: Restore FB69.1's per-filer data (read only; the same path list as fb691.yml, which the cache version depends on)
         uses: actions/cache/restore@v5
         with:
-          path: data/fb691/sec.json.gz
+          path: |
+            data/fb691/sec.json.gz
+            data/fb691/rawlite.jsonl.gz
           key: fb691-sec-fb70-none
           restore-keys: fb691-sec-
       - name: The inputs are present
