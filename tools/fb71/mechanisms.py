@@ -50,6 +50,18 @@ TESTS = {
            "measure": "change in return on assets (net income / total assets) from t to t+2 minus the same-sector median change; acquirers (acquisitions > 50% of operating cash flow in t) vs the rest",
            "support": "acquirers' median excess change below the rest's AND below 0",
            "falsify": "acquirers' median excess change at or above the rest's"},
+    "T7": {"name": "Follow-up to T1 (red team: mean reversion): do restructuring companies recover more than companies with an equally depressed margin and no charge?",
+           "premise": "the T1 recovery is more than ordinary mean reversion of a low margin",
+           "sample": "non-financial company-years from fiscal 2011, revenue of at least $1bn, next year reported, operating margin at least 2 points below the company's own median of the prior five years; split by restructuring charges of at least 1.5% of revenue (treated) or under 0.5% (controls), matched within sector and fiscal year by the size of the shortfall (nearest control)",
+           "measure": "next-year change in UNDERLYING operating margin (charge added back), treated minus matched control",
+           "support": "median treated-minus-control difference above 0 with at least 50 matched pairs",
+           "falsify": "median difference at or below 0 (the recovery is mean reversion, not the end of the charge)"},
+    "T8": {"name": "Follow-up to T3 (red team: mean reversion of profit levels): does the accrual effect survive inside profitability bands?",
+           "premise": "high accruals predict weaker earnings changes even among companies with the same return on assets",
+           "sample": "the T3 sample split into return-on-assets terciles",
+           "measure": "within each tercile, median next-year change in net income / assets for the top accrual quintile minus the bottom quintile",
+           "support": "the difference is below 0 in all three terciles",
+           "falsify": "the difference is at or above 0 in two or more terciles"},
     "T6": {"name": "Expectations: how many companies with strong reported growth saw their shares fall over the last year?",
            "premise": "strong results can still disappoint when expectations were higher",
            "sample": "S&P 500 members with net income and operating cash flow both up at least 15% in the latest fiscal year, and a 252-day return in state/titan/stock_stats.json",
@@ -321,7 +333,83 @@ def t6():
     return res, "DESCRIPTIVE ONLY", [x for x in ex if x]
 
 
-RUN = {"T1": t1, "T2": t2, "T3": t3, "T4": t4, "T5": t5, "T6": t6}
+def t7():
+    treated, controls = [], {}
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        om = {e: E.val(c, e, "operating_income") / E.val(c, e, "revenue") for e in es if E.val(c, e, "operating_income") is not None and E.val(c, e, "revenue")}
+        for i, e in enumerate(es):
+            if e < "2011-01-01" or i < 5 or i + 1 >= len(es) or e not in om:
+                continue
+            n = es[i + 1]
+            if E.prior_end(c, n) != e or n not in om or (E.val(c, e, "revenue") or 0) < 1e9:
+                continue
+            hist = [om[x] for x in es[i - 5:i] if x in om]
+            if len(hist) < 3:
+                continue
+            gap = om[e] - median(hist)
+            if gap > -0.02:
+                continue
+            r0 = (E.val(c, e, "restructuring") or 0) / E.val(c, e, "revenue")
+            r1 = (E.val(c, n, "restructuring") or 0) / E.val(c, n, "revenue")
+            du = (om[n] + r1) - (om[e] + r0)
+            rec = {"cik": c["cik"], "ticker": c["ticker"], "sector": c["sector"], "year": e[:4], "end": e, "gap": gap, "du": du, "charge": r0}
+            if r0 >= 0.015:
+                treated.append(rec)
+            elif r0 < 0.005:
+                controls.setdefault((c["sector"], e[:4]), []).append(rec)
+    pairs = []
+    for t in treated:
+        pool = controls.get((t["sector"], t["year"])) or []
+        if pool:
+            m = min(pool, key=lambda x: abs(x["gap"] - t["gap"]))
+            pairs.append({"treated": t["ticker"], "control": m["ticker"], "year": t["year"], "diff": t["du"] - m["du"], "t_gap": t["gap"], "c_gap": m["gap"]})
+    d = [p["diff"] for p in pairs]
+    res = {"pairs": len(pairs), "treated": len(treated), "median_difference": median(d) if d else None,
+           "share_treated_better": sum(1 for x in d if x > 0) / len(d) if d else None,
+           "median_treated_gap": median(p["t_gap"] for p in pairs) if pairs else None, "median_control_gap": median(p["c_gap"] for p in pairs) if pairs else None}
+    verdict = "SUPPORTED" if d and len(d) >= 50 and res["median_difference"] > 0 else ("FALSIFIED" if d and res["median_difference"] <= 0 else "NOT SUPPORTED")
+    ex = []
+    for p in sorted(pairs, key=lambda p: -abs(p["diff"]))[:2]:
+        for tk in (p["treated"], p["control"]):
+            c = E.company(tk)
+            e = next(x for x in E.ends(c) if x.startswith(p["year"]))
+            ex += [E.item(c, e, "operating_income"), E.item(c, e, "restructuring")]
+    return res, verdict, [x for x in ex if x]
+
+
+def t8():
+    rows = []
+    for c in E.companies():
+        if not E.nonfinancial(c):
+            continue
+        es = E.ends(c)
+        for i, e in enumerate(es[:-1]):
+            n = es[i + 1]
+            if e < "2011-01-01" or E.prior_end(c, n) != e:
+                continue
+            a, ni, ocf, ni1 = E.val(c, e, "assets"), E.val(c, e, "net_income"), E.val(c, e, "ocf"), E.val(c, n, "net_income")
+            if not a or a < 1e9 or ni is None or ocf is None or ni1 is None:
+                continue
+            rows.append({"roa": ni / a, "acc": (ni - ocf) / a, "dni": (ni1 - ni) / a})
+    rows.sort(key=lambda r: r["roa"])
+    t = len(rows) // 3
+    bands, diffs = [], []
+    for k, band in enumerate((rows[:t], rows[t:2 * t], rows[2 * t:])):
+        b = sorted(band, key=lambda r: r["acc"])
+        q = len(b) // 5
+        d = median(r["dni"] for r in b[-q:]) - median(r["dni"] for r in b[:q])
+        diffs.append(d)
+        bands.append({"roa_band": ["low", "middle", "high"][k], "n": len(b), "roa_range": [round(b and min(r["roa"] for r in b), 4), round(max(r["roa"] for r in b), 4)],
+                      "top_minus_bottom_accrual_quintile": d})
+    res = {"n": len(rows), "bands": bands, "bands_negative": sum(1 for d in diffs if d < 0)}
+    verdict = "SUPPORTED" if res["bands_negative"] == 3 else ("FALSIFIED" if res["bands_negative"] <= 1 else "NOT SUPPORTED")
+    return res, verdict, []
+
+
+RUN = {"T1": t1, "T2": t2, "T3": t3, "T4": t4, "T5": t5, "T6": t6, "T7": t7, "T8": t8}
 
 
 def run(tid: str, registry=None) -> dict:
