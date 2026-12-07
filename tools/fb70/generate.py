@@ -123,7 +123,7 @@ def candidate(a: dict, idea_id: str, discovered_at: str) -> dict:
             "metrics": a.get("metrics"), "owner": "BOT 1 (claude-1) until handed to BOT 2", "recommendation": "none: a research question, not a signal"}
 
 
-def candidates(anoms: list, discovered_at: str, known: dict, overlap_symbols: set) -> dict:
+def candidates(anoms: list, discovered_at: str, known: dict, overlap_symbols: set, cap: int = None) -> dict:
     causal_ids = {c["id"] for c in CA.CHAINS}
     out, refused = [], []
     for k, a in enumerate(anoms):
@@ -138,7 +138,7 @@ def candidates(anoms: list, discovered_at: str, known: dict, overlap_symbols: se
         c["priority"] = {"components": comp, "score": PZ.score(comp), "rule": PR.PRIORITY_RULE, "weights": PR.PRIORITY_WEIGHTS}
         c["status"], c["status_why"] = st, why
         out.append(c)
-    kept, parked = PZ.apply_budget(out)
+    kept, parked = PZ.apply_budget(out, cap)
     return {"kept": kept, "parked": parked, "refused": refused}
 
 

@@ -8,8 +8,10 @@ from tools.fb70 import protocol as PR
 
 def components(cand: dict, known: dict, overlap_symbols: set, causal_ids: set) -> dict:
     det = cand["detector"]
-    thr = cand.get("threshold_ratio") or 1.0
-    sig = 1 if thr < 1.5 else 2 if thr < 2.5 else 3
+    # amendment 2: economic significance is the company's size (market value at the formation month), not the size of
+    # the move - an extreme ratio is more often a tiny denominator than an important company
+    mv = (cand.get("metrics") or {}).get("market_value")
+    sig = 3 if mv and mv >= 10e9 else 2 if mv and mv >= 2e9 else 1
     prior = [x for x in known.values() if str(x.get("subject_id")) == str(cand.get("subject_id"))]
     novelty = 3 if not prior else 2 if all(x.get("detector") != det for x in prior) else 1
     mech = 2 if cand.get("causal_links") else 1
@@ -42,14 +44,17 @@ def route(cand: dict, comp: dict) -> tuple:
     return "TO BOT 2", "verified data, alternatives listed: ready for BOT 2's reasoning and debate"
 
 
-def apply_budget(cands: list) -> tuple:
-    """(kept, parked) in priority order under PR.BUDGET."""
+def apply_budget(cands: list, cap: int = None) -> tuple:
+    """(kept, parked) in priority order under PR.BUDGET; `cap` = what is left of the formation month's budget after
+    earlier runs of the same month (amendment 2: the budget is per formation month, not per run)."""
     B = PR.BUDGET
+    cap = B["candidates_per_run"] if cap is None else max(0, min(cap, B["candidates_per_run"]))
     kept, parked, per_det, per_co = [], [], {}, {}
-    # ties: the larger move relative to its detector's threshold first (amendment 1), then detector and subject
-    for c in sorted(cands, key=lambda c: (-c["priority"]["score"], -(c.get("threshold_ratio") or 0), c["detector"], str(c.get("subject_id")))):
+    # ties: the larger company first (amendment 2), then detector and subject
+    for c in sorted(cands, key=lambda c: (-c["priority"]["score"], -((c.get("metrics") or {}).get("market_value") or 0),
+                                          c["detector"], str(c.get("subject_id")))):
         d, s = c["detector"], str(c.get("subject_id"))
-        if len(kept) >= B["candidates_per_run"]:
+        if len(kept) >= cap:
             parked.append((c, "run budget"))
         elif per_det.get(d, 0) >= B["per_detector"]:
             parked.append((c, "detector budget"))

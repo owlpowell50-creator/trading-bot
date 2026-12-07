@@ -20,6 +20,7 @@ def months_between(a: str, b: str) -> int:
 # amendment 1 (7 Dec 2026): data artifacts found among the first run's registered candidates
 LABELS_OF = {"A02": ["capex"], "A04": ["capex"], "A06": ["shares_wad"], "A07": ["gross_profit", "cogs"], "A18": ["gross_profit", "cogs"]}
 FALLBACK_CAPEX = "PaymentsToAcquireProductiveAssets"     # second concept of FB40's capex list: not always plant and equipment
+MARGIN_MAX = 1.0                                           # amendment 2: |net margin| above 100% (revenue tiny against costs)
 SHARE_JUMP_MAX = 2.0                                       # +200% in a year: more often a unit or scale error than an issue
 
 
@@ -39,6 +40,12 @@ def blocking(det: str, x: dict, years_needed: int) -> list:
             out.append(f"concept changed between the compared years ({lab}: {', '.join(sorted(concepts))}): not like for like")
         if lab == "capex" and FALLBACK_CAPEX in concepts:
             out.append(f"capex read from {FALLBACK_CAPEX}: not necessarily property, plant and equipment")
+    if det in ("A07", "A18"):                              # amendment 2
+        m = x.get("metrics") or {}
+        nm = [v for v in (m.get("net_margin") or []) if v is not None]
+        gm = [v for v in (m.get("gross_margin") or [])[:3 if det == "A18" else 2] if v is not None]
+        if any(abs(v) > MARGIN_MAX for v in nm) or any(v < -MARGIN_MAX for v in gm):
+            out.append("revenue too small against costs: margins beyond +/-100% are not comparable from year to year")
     if det == "A06":
         g = (x.get("metrics") or {}).get("diluted_shares_growth")
         if g is not None and (g > SHARE_JUMP_MAX or g < -0.75):

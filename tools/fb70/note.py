@@ -34,7 +34,8 @@ def _pct(x):
 def gather() -> dict:
     return {"scan": _j("scan.json"), "cand": _j("candidates.json"), "xm": _j("crossmarket.json"), "causal": _j("causal.json"),
             "fam": _j("families.json"), "demos": _j("demos.json"), "hand": _j("handoff.json"), "found": _j("foundation.json"),
-            "tests": _j("tests.json"), "ideas": R.ideas(), "check": R.check()}
+            "tests": _j("tests.json"), "ideas": R.ideas(), "check": R.check(),
+            "runs": sum(1 for e in R.entries() if e["body"].get("kind") == "run" and e["body"].get("scan_month") == PR.SCAN_MONTH)}
 
 
 DETS = ", ".join(k + " " + v["name"] for k, v in PR.DETECTORS.items())
@@ -50,7 +51,7 @@ def answers(g: dict) -> list:
     rej_x = [r for r in X.get("rows") or [] if r.get("class") in ("NOT DETECTED", "OBSERVED ASSOCIATION, OPPOSITE TO EXPECTED")]
     surv = [r for r in X.get("rows") or [] if (r.get("class") or "").startswith("OBSERVED")]
     ev = {}
-    for c in C.get("registered") or []:
+    for c in [v for v in ideas.values() if v.get("formation_month") == PR.SCAN_MONTH and v.get("available_source_evidence")]:
         for x in c["available_source_evidence"]:
             ev[x["class"]] = ev.get(x["class"], 0) + 1
     demos = (g["demos"].get("summary") or {})
@@ -65,7 +66,9 @@ def answers(g: dict) -> list:
          f"{sum(1 for e in (S.get('earnings_reactions') or {}).get('events') or [] if e.get('anomaly'))} earnings reactions and "
          f"{sum(1 for m in S.get('market') or [] if m.get('fires'))} market-level moves. 'Genuine' here means it passed the data "
          f"checks (period, staleness, identity, financial-company exclusions) - not that it is mispriced"),
-        ("Number of research hypotheses generated", f"{len(C.get('registered') or [])} company / industry / market candidates registered this run "
+        ("Number of research hypotheses generated", f"{sum(1 for v in ideas.values() if v.get('formation_month') == PR.SCAN_MONTH and v.get('subject_type') != 'family')} "
+         f"company / industry / market candidates registered for {PR.SCAN_MONTH} over {g['runs']} runs "
+         f"({sum(1 for v in ideas.values() if v.get('formation_month') == PR.SCAN_MONTH and v.get('status') == 'REJECTED')} since rejected as data artifacts) "
          f"(budget {PR.BUDGET['candidates_per_run']}; {len(C.get('parked') or [])} parked by the budget, {len(C.get('refused') or [])} refused by the "
          f"evidence rules, {len(C.get('duplicates') or [])} duplicates), {len(g['fam'].get('families') or [])} detector-family hypotheses, "
          f"{len((g['causal'].get('records') or []))} causal records; registry total {len(ideas)} ideas"),
@@ -129,12 +132,17 @@ def write_note(g: dict) -> None:
         if d in ("A11", "A12", "A14", "A15"):
             continue
         L.append(f"| {d} {v['name']} | " + " | ".join(str((x.get("counts") or {}).get(d, 0)) for x in (S.get("months") or {}).values()) + " |")
-    L += ["", "## Hypotheses proposed (this run, in priority order)", "",
+    month = [v for k, v in sorted(g["ideas"].items()) if v.get("formation_month") == PR.SCAN_MONTH and v.get("subject_type") != "family"]
+    L += ["", f"## Hypotheses proposed for {PR.SCAN_MONTH} (registry, current status)", "",
           "| Idea | Company / market | Detector | Observation | Score | Status |", "|---|---|---|---|---|---|"]
-    for c in C.get("registered") or []:
-        L.append(f"| {c['idea_id']} | {c['company_or_market']} | {c['detector']} | {c['observation'][:140]} | {c['priority']['score']} | {c['status']} |")
-    L += ["", f"Parked by the budget: {len(C.get('parked') or [])}. Refused by the evidence rules: {len(C.get('refused') or [])}. "
-          f"Duplicates of earlier ideas: {len(C.get('duplicates') or [])}.", ""]
+    for c in month:
+        why = ""
+        if c.get("status") == "REJECTED":
+            why = " - " + ((c.get("history") or [{}])[-1].get("why") or "")[:120]
+        L.append(f"| {c['idea_id']} | {c['company_or_market']} | {c['detector']} | {c['observation'][:140].replace('|', '/')} | "
+                 f"{(c.get('priority') or {}).get('score')} | {c.get('status')}{why} |")
+    L += ["", f"Last run: parked by the budget {len(C.get('parked') or [])}, refused by the evidence rules {len(C.get('refused') or [])}, "
+          f"duplicates of earlier ideas {len(C.get('duplicates') or [])}.", ""]
     ideas = g["ideas"]
     by = {}
     for v in ideas.values():

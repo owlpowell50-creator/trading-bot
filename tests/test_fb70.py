@@ -270,6 +270,17 @@ class TestRegistryAndBudget(unittest.TestCase):
         self.assertLessEqual(max(per_co.values()), PR.BUDGET["per_company"])
         self.assertEqual(len(kept) + len(parked), 200)
 
+    def test_the_budget_is_per_formation_month_across_runs(self):
+        cands = [{"detector": "A01", "subject_id": str(i), "priority": {"score": 10}} for i in range(10)]
+        kept, parked = PZ.apply_budget(cands, cap=PR.BUDGET["candidates_per_run"] - 30)
+        self.assertEqual(kept, [])
+        self.assertEqual(len(parked), 10)
+
+    def test_margins_of_a_company_with_tiny_revenue_are_not_compared(self):
+        res, _ = scan({"1": company_rec(annual(years_with(net_income_2024=-3000, net_income_2025=-500)))}, prices({"A": ("1", path())}))
+        self.assertFalse([a for a in res["anomalies"] if a["detector"] == "A07"])
+        self.assertIn("revenue too small", json.dumps(res["blocked"]))
+
 
 class TestCandidatesAndContract(unittest.TestCase):
     def _anomaly(self, src="SEC EDGAR 10-K 0000000001-26-000001 (Revenues)"):
@@ -356,7 +367,7 @@ class TestHygiene(unittest.TestCase):
             N.NOTE, N.CHECKPOINT = Path(d) / "n.md", Path(d) / "c.json"
             try:
                 g = {"scan": {}, "cand": {}, "xm": {}, "causal": {}, "fam": {}, "demos": {}, "hand": {}, "found": {}, "tests": {},
-                     "ideas": {}, "check": {}}
+                     "ideas": {}, "check": {}, "runs": 0}
                 N.write_note(g)
                 N.write_checkpoint(g)
                 text = N.NOTE.read_text()

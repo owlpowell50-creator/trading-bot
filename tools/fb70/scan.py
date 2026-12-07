@@ -270,7 +270,8 @@ def run(log=print) -> dict:
         if m.get("fires"):
             anoms.append(_market(m))
     disc = now()
-    gen = GN.candidates(anoms, disc, known, overlap)
+    used = sum(1 for v in known.values() if v.get("formation_month") == PR.SCAN_MONTH and v.get("subject_type") != "family")
+    gen = GN.candidates(anoms, disc, known, overlap, cap=PR.BUDGET["candidates_per_run"] - used)
     registered, dupes = [], []
     for c in gen["kept"]:
         c["idea_id"] = R.next_id(known)

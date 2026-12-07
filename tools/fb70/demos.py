@@ -56,7 +56,12 @@ def check_company(c: dict, labels: list, closes: dict = None) -> dict:
 
 
 def run(log=print) -> dict:
-    C = _j("candidates.json").get("registered") or []
+    from tools.fb70 import protocol as PRm
+    from tools.fb70 import registry as Rm
+    # every active idea of the scan month (registry, latest status), not only this run's: a later run of the same month
+    # registers nothing once the month's budget is used
+    C = [v for v in Rm.ideas().values() if v.get("formation_month") == PRm.SCAN_MONTH and v.get("subject_type") == "company"
+         and v.get("status") not in ("REJECTED", "SUPERSEDED") and v.get("priority")]
     S, X = _j("scan.json"), _j("crossmarket.json")
     from tools.fb70 import data as DA
     series = DA.load()

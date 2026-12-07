@@ -79,7 +79,8 @@ RECENT_COMBINATION_MONTHS = 24
 # --------------------------------------------------------------------------------------------- research budget
 BUDGET = {"candidates_per_run": 30, "per_detector": 5, "per_company": 2,
           "rule": "candidates are registered in priority order until a cap is reached; the rest are counted, not "
-                  "registered (no unlimited low-quality investigations)"}
+                  "registered (no unlimited low-quality investigations); amendment 2: the cap of 30 is per formation "
+                  "month across runs, not per run"}
 
 # --------------------------------------------------------------------------------------------- prioritization
 PRIORITY_WEIGHTS = {"evidence": 3, "economic_significance": 2, "novelty": 2, "mechanism": 2, "completeness": 2,
