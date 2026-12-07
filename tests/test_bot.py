@@ -682,8 +682,11 @@ class NextSteps(unittest.TestCase):
     def test_deflated_expectation_is_below_the_backtest(self):
         import json
         from tools import scoreboard as SB
-        d = SB.deflate(json.loads(open("state/orb_research.json").read()))
-        self.assertEqual(d["variants_tested"], 57)
+        orb = json.loads(open("state/orb_research.json").read())
+        d = SB.deflate(orb)
+        # every scored variant counts (57 on 2 Dec, 54 after the 6 Dec rerun dropped 3 combination rows)
+        self.assertEqual(d["variants_tested"], sum(1 for r in orb["rows"] if r.get("all", {}).get("n")))
+        self.assertGreaterEqual(d["variants_tested"], 50)
         self.assertLess(d["deflated_avg_r"], d["backtest_avg_r"]); self.assertGreater(d["luck_from_choosing_r"], 0)
         v = SB.day_trader({"trades": [{"date": "2026-12-02", "r": 1.0}] * 5}, d)
         self.assertEqual(v["tone"], "wait")                                          # 5 trades: too early to judge
