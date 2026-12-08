@@ -26,12 +26,19 @@ STATE = ROOT / "state" / "daytrade_live.json"
 
 
 def halted(path: Path = HALT_FILE):
-    """The halt record if trading is halted, else None."""
+    """The halt record if trading is halted, else None. No file means not halted. A file that exists but cannot be
+    read as a record counts as halted (fail closed; owner's decision 8 Dec 2026): damage must never lift a halt."""
+    if not path.exists():
+        return None
     try:
         h = json.loads(path.read_text())
-        return h if h.get("halted") else None
     except Exception:  # noqa: BLE001
-        return None
+        h = None
+    if not isinstance(h, dict):
+        return {"halted": True, "unreadable": True, "at": "unknown",
+                "reason": f"state/{path.name} exists but cannot be read - treated as halted",
+                "how_to_resume": "a person repairs or deletes state/halt.json after reviewing the account"}
+    return h if h.get("halted") else None
 
 
 def halt(reason: str, path: Path = HALT_FILE, **detail):
