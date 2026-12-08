@@ -42,6 +42,13 @@
    "why": "Independent of opening-range breakouts",
    "kill_if": "see 20 - New Edges Research",
    "status": "running in tools/new_edges.py on GitHub"
+  },
+  {
+   "idea": "Relative momentum only: CORE without the must-beat-T-bills hurdle",
+   "data": "daily",
+   "why": "With T-bills near 4.8% the hurdle keeps CORE partly in cash; check it earns its keep (added by the research desk 2026-12-08)",
+   "kill_if": "duplicate (<15% of month-ends changed), or below CORE's Sharpe in either half, the last 30% or at 2x costs, or >2 pts worse in 2 of 2008/2020/2022",
+   "status": "H-047"
   }
  ]
 }
