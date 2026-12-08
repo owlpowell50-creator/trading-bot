@@ -43,7 +43,18 @@ def build(g: dict = None) -> str:
           "| Filer | Months out | Class | Evidence |", "|---|---|---|---|"]
     for x in sorted(I.get("gaps") or [], key=lambda x: -(x.get("months_kept_out") or 0))[:40]:
         L.append(f"| {x.get('company')} (CIK {x['cik']}) | {x.get('months_kept_out')} | {x.get('class')} | {(x.get('why') or '')[:160].replace('|', '/')} |")
-    L += ["", f"Verified predecessor links merged into v2.2: {len(I.get('chains') or {})}.", ""]
+    L += ["", f"Verified predecessor links merged into v2.2: {len(I.get('chains') or {})}.", "",
+          "Known limits of the predecessor search (not repaired this cycle):", "",
+          "- A predecessor whose name shares no word with the successor is not found (HF Sinclair, 67 months out, still has no "
+          "verified predecessor: the one name-matched candidate's figures differ). EDGAR's succession forms (8-K12B) name the "
+          "predecessor in the document text, which is not parsed.",
+          "- A filer that reported on 20-F / 40-F first (Brookfield Asset Management, Atlassian, CRH) has no 10-K history to map: "
+          "FB40 counts annual 10-K forms only.",
+          "- 'EARLIER TRADING, NO PREDECESSOR' does not say why: a reused ticker and a merger whose accounting acquirer is not a "
+          "10-K filer look the same from this evidence.",
+          "- Former shells are left to FB69.1's identity periods (23 UNRESOLVED here are mostly those).",
+          "- Spin-offs, acquisitions that do not change the registrant, and multiple share classes are not mapped by this method; "
+          "acquired growth is flagged in FB70 from acquisition cash paid (amendment 3), not measured.", ""]
     L += ["## 2. FB40 v2.2 against v2.1", "",
           f"v2.1 rebuilt identically: **{V.get('v21_reproduced')}**. Truncation test (each month rebuilt from data as known then): "
           f"**{'all identical' if V.get('truncation_all_identical') else 'NOT all identical'}** ({ {m: v.get('identical') for m, v in (V.get('truncation') or {}).items()} }).", ""]
@@ -92,7 +103,8 @@ def build(g: dict = None) -> str:
           "filing dates and the rule), `state/fb692/independent.json` (the separate-code re-check), `state/fb692/v22.json` "
           "(truncation, tracks, changes), and the commands below. Code and data versions are in the registry's result entries.", "",
           "## Commands", "", "```bash"] + COMMANDS + ["```", "",
-          "## Related", "", "- [[00 - Financial Brain 69.1 Data Integrity Repair]] · [[00 - Financial Brain 70.0 Market Discovery Command Center]]", ""]
+          "## Related", "", "- [[00 - Financial Brain 69.1 Data Integrity Repair]] · [[00 - Financial Brain 70.0 Market Discovery Command Center]] · "
+          "[[A new registrant is its predecessor only if its comparative figures equal the predecessor's]]", ""]
     return "\n".join(L)
 
 

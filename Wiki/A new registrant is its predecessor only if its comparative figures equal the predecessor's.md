@@ -13,7 +13,7 @@ tags:
 
 When a company reorganises under a new holding company, redomiciles or merges into a new parent, the SEC gives the new registrant a new CIK. A dataset keyed by CIK then has no history for it, and any rule that waits for the filer's own reports keeps it out for years. BlackRock's new parent (CIK 2012383, October 2024) sat out of FB69.1's repaired FB40 for 97 months; Bunge Global for 88, Apollo for 63.
 
-The test that settles it is the new registrant's own first annual report. If its comparative figures for the years before the change equal what the old registrant first filed for those years, it is the same reporting entity under a new name. FB69.2 merges a predecessor only on that evidence. A name match is not enough: Smurfit Westrock's comparatives are Smurfit Kappa's, not WestRock's, so WestRock is not its predecessor.
+The test that settles it is the new registrant's own first annual report. If its comparative figures for the years before the change equal what the old registrant first filed for those years, it is the same reporting entity under a new name. FB69.2 merges a predecessor only on that evidence. A name match is not enough: of 25 name-matched earlier registrants whose figures were compared and differed, none was merged (People Inc. and Match Group share a former name and are different entities).
 
 ## Why it matters
 
