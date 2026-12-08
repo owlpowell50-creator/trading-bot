@@ -25,7 +25,7 @@ tags:
 
 # 24 - What Works and What We Have Disproven
 
-What 212 recorded research entries in 12 registries say, as of 8 Dec 2026. Every figure and every reason below is copied from a registry record by `tools/what_works.py`; nothing on this page is a new result or a new verdict.
+What 213 recorded research entries in 12 registries say, as of 8 Dec 2026. Every figure and every reason below is copied from a registry record by `tools/what_works.py`; nothing on this page is a new result or a new verdict.
 
 > [!failure] Nothing has passed the evidence bar
 > No registry records a strategy as passing. 5 competitions were run and 5 of them list no eligible track.
@@ -84,6 +84,7 @@ Still marked as under test in their registry, with their own recorded numbers:
 - [[H-026]] Growth-fund momentum: hold the top 1-3 growth funds (Nasdaq-100, tech, semis, growth index) by ~9-month return while it is positive. **testing:** Survival-ecosystem pick (3 Dec 2026): third on the two-seed average (near-tie with momentum); not yet a proven edge (deflated Sharpe 84%). **Evidence:** 1999-2026 out of sample: Sharpe 0.60 (seed 11: 0.58), +9.2% a year, worst fall -29.4%; after tax 0.33, +5.7%; see 21 - Best Strategies. *(state/hypotheses.json H-026; Hypotheses/H-026.md)*
 - [[H-043]] Trend-pullback swing setup on S&P 500 stocks (FB41 trend_pullback@1). **testing:** not supported: average +0.03R with a 95% range from -0.15R to +0.22R; negative in 2023-2026 and at double costs. **Evidence:** 983 trades: mean +0.032R (95% -0.146..+0.217), 2016-2022 +0.093R, 2023-2026 -0.023R, double costs -0.029R. FB41 opportunity agent (claude-2), pre-registered replay OPP-HISTORY-PROTOCOL-1, state/opportunity/base_rates.json, 5 Dec 2026; S&P 500 stocks 2016-2026, current members only (survivorship-bia… *(state/hypotheses.json H-043; Hypotheses/H-043.md)*
 - [[H-045]] Oversold-in-an-uptrend swing setup on S&P 500 stocks (FB41 oversold_uptrend@1). **testing:** not supported: average +0.10R with a 95% range from -0.08R to +0.29R, all of it from 2023-2026 (+0.00R in 2016-2022); +0.04R at double costs. **Evidence:** 598 trades: mean +0.103R (95% -0.075..+0.289), 2016-2022 +0.002R, 2023-2026 +0.200R, double costs +0.044R. FB41 opportunity agent (claude-2), pre-registered replay OPP-HISTORY-PROTOCOL-1, state/opportunity/base_rates.json, 5 Dec 2026; S&P 500 stocks 2016-2026, current members only (survivorship-bia… *(state/hypotheses.json H-045; Hypotheses/H-045.md)*
+- [[H-047]] Relative momentum only: CORE without the must-beat-T-bills hurdle (always hold the top 3 risky assets, same inverse-vol weights, vol cap and band). **testing:** Survived all five pre-registered kill tests (K1 duplicate, K2 both halves, K3 last 30%, K4 double costs, K5 worst years), but only by small margins: Sharpe +0.01 to +0.05, bootstrap p(beat CORE)=0.88 with a 5th-percentile CAGR gap of -0.19 pt/yr. Costs: worse 2022 (-10.8% vs -6.9%) and a slightly deeper worst fall (-18.1% vs -17.6%). Not an adoption case; owner decides. Research desk 2026-12-08. **Evidence:** data/history.csv 1987-01-30..2026-12-08, live settings (vol cap 22.3%, max 60%, band 10%, 10 bp). Sharpe CORE vs REL: full 0.69 vs 0.71 (CAGR 9.46 vs 9.90, DD -17.6 vs -18.1); first half to 2006-12-22 0.81 vs 0.82; second half 0.64 vs 0.66; last 30% from 2014-12-16 0.56 vs 0.61; 2x costs 0.65 vs 0.… *(state/hypotheses.json H-047; Hypotheses/H-047.md)*
 - `H71-0002` Short-term and maturing debt decides who pays for a rate rise first. **EVIDENCE INCOMPLETE:** not ready: the evidence the mechanism needs is not in an allowed source; file a data request. *(state/fb71/registry.jsonl record 93)*
 - `H71-0003` The big cloud companies' capital spending is the chip makers' revenue in the same year. **CHALLENGED:** supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test. *(state/fb71/registry.jsonl record 106)*
 - `H71-0006` When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year. **CHALLENGED:** supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test. *(state/fb71/registry.jsonl record 153)*
@@ -91,7 +92,7 @@ Still marked as under test in their registry, with their own recorded numbers:
 
 ## What is disproven (85 entries)
 
-Rejected by the registry that holds the entry. The reason and the evidence are that record's own words, shortened where long; the place in brackets is where the full record is.
+Rejected by the registry that holds the entry: the idea failed the test its registry set. Some were shown to lose or to be a data error; others only did not clear a bar, which is weaker than being shown false. Neither is traded, and neither is retested without a new reason. The reason and the evidence are that record's own words, shortened where long; the place in brackets is where the full record is.
 
 ### Long-term (29)
 
@@ -318,11 +319,11 @@ Places where the registries disagree with themselves or with each other. They ar
 
 ## How much has been tried
 
-The registries hold at least 243,883 trials, of which 238,187 simulated bots in the evolution runs and 5,696 other configurations, tracks and statistical tests. A trial held by two registries is counted once. A deflated Sharpe ratio can use the family's count or the global one.
+The registries hold at least 243,884 trials, of which 238,187 simulated bots in the evolution runs and 5,697 other configurations, tracks and statistical tests. A trial held by two registries is counted once. A deflated Sharpe ratio can use the family's count or the global one.
 
 | Family | Entries | Trials |
 |---|---|---|
-| Long-term | 40 | 144,867 |
+| Long-term | 41 | 144,868 |
 | Day-trading | 31 | 98,963 |
 | Company research | 89 | 0 |
 | Mechanism | 37 | 53 |
@@ -330,7 +331,7 @@ The registries hold at least 243,883 trials, of which 238,187 simulated bots in 
 
 | Registry | File | Entries | Trials | How a trial is counted |
 |---|---|---|---|---|
-| hypothesis ledger | `state/hypotheses.json` | 46 | 231 | the entry's `variants` field; without it the versions its own text names (LEDGER_TEXT_VARIANTS) or 1; 0 when no test gave a result (LEDGER_NOT_RUN) and 0 when another source holds the same trials (LEDGER_COUNTED_IN) |
+| hypothesis ledger | `state/hypotheses.json` | 47 | 232 | the entry's `variants` field; without it the versions its own text names (LEDGER_TEXT_VARIANTS) or 1; 0 when no test gave a result (LEDGER_NOT_RUN) and 0 when another source holds the same trials (LEDGER_COUNTED_IN) |
 | FB39 challengers and FB40 competitions | `state/learn/challengers.jsonl` | 16 | 5,306 | competition_result: each distinct scored track once (not current, baseline or reference rows; a name already scored for that bot adds 0), never the running n_trials; search_regression: `searched`; evaluation: 1, or 0 for the search's own pick; walk_forward, stability, risk_review and prospective_criteria: 0 |
 | FB46 strategy lab | `state/fb46/lab_registry.jsonl` | 1 | 4 | the pre-registration's own `trials`, once per experiment that has a result, however often the result was appended |
 | Titan experiment lab | `state/titan/experiments.jsonl` | 2 | 4 | one per primary test that has a result (the keys of `results`); a protocol without a result adds 0 |

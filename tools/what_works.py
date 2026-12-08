@@ -180,7 +180,9 @@ def render(index: dict, root: Path = ROOT) -> str:
 
     # ---------------------------------------------------------------------------------------- disproven
     L += [f"## What is disproven ({len(rejected)} entries)", "",
-          "Rejected by the registry that holds the entry. The reason and the evidence are that record's own words, shortened where long; "
+          "Rejected by the registry that holds the entry: the idea failed the test its registry set. Some were shown to lose or to be "
+          "a data error; others only did not clear a bar, which is weaker than being shown false. Neither is traded, and neither is "
+          "retested without a new reason. The reason and the evidence are that record's own words, shortened where long; "
           "the place in brackets is where the full record is.", ""]
     for fam in RI.FAMILIES:
         got = [e for e in rejected if e["family"] == fam]

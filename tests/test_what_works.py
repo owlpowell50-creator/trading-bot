@@ -108,6 +108,12 @@ class Sections(Page):
         self.assertNotIn("**Why:** DOES NOT HOLD", line)          # the verdict is not a reason
         self.assertIn("**Verdict:** DOES NOT HOLD", line)
 
+    def test_disproven_says_what_a_rejection_does_and_does_not_show(self):
+        s = self.section("What is disproven")
+        self.assertIn("failed the test its registry set", s)
+        self.assertIn("did not clear a bar", s)                      # failing a bar is weaker than being shown false
+        self.assertIn("Neither is traded", s)
+
     def test_disproven_is_grouped_by_family_with_the_sources_reasons(self):
         s = self.section("What is disproven")
         self.assertIn("Long-term", s); self.assertIn("Day-trading", s); self.assertIn("Company research", s); self.assertIn("Mechanism", s)
