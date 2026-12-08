@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "deflation": {
   "variants_tested": 54,
   "backtest_avg_r": 0.0836,
@@ -25,15 +25,15 @@
  },
  "long_term": {
   "since": "2026-11-12",
-  "as_of": "2026-12-07",
-  "return": -0.0821,
+  "as_of": "2026-12-08",
+  "return": -0.082,
   "worst_fall": -0.0827,
   "benchmarks": {
-   "S&P 500": -0.0496,
-   "Nasdaq": -0.0617,
-   "Dow": -0.0366
+   "S&P 500": -0.0432,
+   "Nasdaq": -0.0518,
+   "Dow": -0.0292
   },
-  "vs_sp500": -0.0325,
+  "vs_sp500": -0.0388,
   "payouts_owed": 5746.87,
   "return_with_payouts": -0.0246,
   "worst_fall_with_payouts": -0.0703
@@ -49,9 +49,9 @@
   "verdict": "costs 3.17 bp a round trip: above the 2 bp assumed but within the double-cost test"
  },
  "combined": {
-  "combined_equity": 190074.52000000002,
+  "combined_equity": 190078.76,
   "combined_peak": 197394.92308600002,
-  "drawdown": -0.03708506263259207,
+  "drawdown": -0.03706358285016553,
   "limit": -0.1,
   "lt_us_stock_share": 0.0,
   "same_direction_halving": false
@@ -66,7 +66,7 @@
    {
     "condition": "A full quarter of paper trading",
     "status": "pending",
-    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 4 trading days so far"
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 5 trading days so far"
    },
    {
     "condition": "Both bots ran every trading day (2 missed days at most)",

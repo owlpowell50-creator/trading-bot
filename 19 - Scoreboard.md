@@ -2,7 +2,7 @@
 type: scoreboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-07
+updated: 2026-12-08
 generated: tools/scoreboard.py
 tags:
   - trading-bot
@@ -23,7 +23,7 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Long-term bot
 
-- Since 2026-11-12: -8.2% (to 2026-12-07), worst fall -8.3%; S&P 500 -5.0%, Nasdaq -6.2%, Dow -3.7%
+- Since 2026-11-12: -8.2% (to 2026-12-08), worst fall -8.3%; S&P 500 -4.3%, Nasdaq -5.2%, Dow -2.9%
 - With the fund payouts the paper broker never credits ($5,747 owed, `state/distributions.json`): -2.5%, worst fall -7.0%. Alpaca's paper accounts do not pay dividends; a real account would. Risk limits and the gate below use the broker's own figure.
 
 ## Real trading costs
@@ -32,13 +32,13 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Both bots together
 
-- Combined equity $190,075, -3.7% from the combined peak (limit -10%). Long-term bot in US stocks: 0%.
+- Combined equity $190,079, -3.7% from the combined peak (limit -10%). Long-term bot in US stocks: 0%.
 
 ## Go-live gate (quarter 2026-12-01 to 2027-02-26, review 2027-03-01)
 
 **On track so far; the decision waits for the full quarter.**
 
-- ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 4 trading days so far
+- ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 5 trading days so far
 - ⏳ Both bots ran every trading day (2 missed days at most): day trader missed 1 (2026-12-01); long-term bot missed 1 (2026-12-02)
 - ⏳ Kill switch never tripped: never tripped
 - ⏳ Day trader not worse than its backtest: too early: 7 trades under the current rules; a verdict needs 30+, a firm one about 250

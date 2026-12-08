@@ -1,5 +1,5 @@
 {
- "journal_records": 570,
+ "journal_records": 593,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -56,8 +56,8 @@
    "challengers_rejected": 4,
    "challengers_recommended": 0,
    "forecasts_registered": 118,
-   "forecasts_scored": 97,
-   "skipped_candidates_replayed": 106
+   "forecasts_scored": 107,
+   "skipped_candidates_replayed": 117
   },
   "performance": {
    "day_trades": 21,
@@ -107,54 +107,54 @@
   },
   "forecasts": {
    "registered": 118,
-   "scored": 97,
+   "scored": 107,
    "min_to_judge": 30,
-   "brier": 0.5387,
-   "brier_reference": 0.5527,
-   "log_loss": 0.9097,
-   "skill_score": 0.025,
+   "brier": 0.5404,
+   "brier_reference": 0.5428,
+   "log_loss": 0.9128,
+   "skill_score": 0.004,
    "base_rates": {
-    "target": 0.134,
-    "stop": 0.598,
-    "neither": 0.268
+    "target": 0.121,
+    "stop": 0.607,
+    "neither": 0.271
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 77,
-     "mean_forecast": 0.114,
-     "observed_target_first": 0.091
+     "n": 83,
+     "mean_forecast": 0.113,
+     "observed_target_first": 0.084
     },
     {
      "p_target": "0.25-0.30",
-     "n": 12,
-     "mean_forecast": 0.274,
-     "observed_target_first": 0.417
+     "n": 14,
+     "mean_forecast": 0.275,
+     "observed_target_first": 0.357
     },
     {
      "p_target": "0.30-0.35",
-     "n": 7,
-     "mean_forecast": 0.33,
+     "n": 8,
+     "mean_forecast": 0.331,
      "observed_target_first": 0.0
     },
     {
      "p_target": "0.35-0.40",
-     "n": 1,
-     "mean_forecast": 0.393,
-     "observed_target_first": 1.0
+     "n": 2,
+     "mean_forecast": 0.377,
+     "observed_target_first": 0.5
     }
    ],
-   "p_not_better": 0.348,
-   "verdict": "not distinguishable from the base rates (Brier 0.539 vs 0.553, bootstrap p 0.35)"
+   "p_not_better": 0.469,
+   "verdict": "not distinguishable from the base rates (Brier 0.540 vs 0.543, bootstrap p 0.47)"
   },
   "opportunities": {
-   "skipped_replayed": 106,
-   "skipped_with_outcome": 106,
+   "skipped_replayed": 117,
+   "skipped_with_outcome": 117,
    "unknown": 0,
-   "skipped_avg_r": -0.147,
+   "skipped_avg_r": -0.201,
    "skipped_ci95": [
-    -0.37,
-    0.076
+    -0.407,
+    0.005
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -164,12 +164,12 @@
    ],
    "by_reason": {
     "news": {
-     "n": 11,
-     "avg_r": 0.56
+     "n": 12,
+     "avg_r": 0.43
     },
     "time machine": {
-     "n": 95,
-     "avg_r": -0.228
+     "n": 105,
+     "avg_r": -0.273
     }
    },
    "min_to_judge": 30,

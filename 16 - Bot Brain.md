@@ -19,14 +19,14 @@ tags:
 ## Thoughts
 
 - the bot holds its T-bill fund under the owner's cash paper policy (Financial Brain 40.0); the experimental rotation, run as a shadow portfolio without orders, would hold real estate 36%, cash 33%, commodities 31% if the month ended today
-- foreign stocks would get in after a 1.6% rise (others unchanged)
-- 7-10y Treasuries would get in after a 2.4% rise (others unchanged)
-- US stocks would get in after a 2.8% rise (others unchanged)
+- foreign stocks would get in after a 1.0% rise (others unchanged)
+- US stocks would get in after a 2.1% rise (others unchanged)
+- 7-10y Treasuries would get in after a 2.7% rise (others unchanged)
 - portfolio volatility 0.0% against a cap of 22.3%
-- S&P 500 is -1.7% vs its 200-day average and -7.5% from its 1-year high
+- S&P 500 is -1.0% vs its 200-day average and -6.9% from its 1-year high
 - live account -8.2% from its high (-2.4% counting the fund payouts the paper broker never credited)
 - worst stress scenario for today's holdings: equity crash +0.0%
-- since 2026-11-12 the live account is -2.4% with US stocks -4.9%; in the 40-year backtest, 17-day stretches with a similar market move left the bot between -4.3% and +2.2% (middle -1.0%) - today's result is normal
+- since 2026-11-12 the live account is -2.4% with US stocks -4.2%; in the 40-year backtest, 17-day stretches with a similar market move left the bot between -4.0% and +2.0% (middle -0.9%) - today's result is worse than most
 - tracking check paused: the bot holds cash by the owner's policy, so it is meant to differ from the rotation's mix
 - tail risk of today's holdings (history since 1987): a 1-in-20 bad day loses -0.0%, a 1-in-20 bad month -0.0%; the average of the worst 1% of months is -0.0%
 - after the next rebalance the 1-in-20 bad month would be -4.0% (worst 1% of months -16.3%)
@@ -37,19 +37,19 @@ tags:
 
 ## Alerts
 
-- 🟠 foreign stocks is within 1.6% of entering the portfolio
+- 🟠 foreign stocks is within 1.0% of entering the portfolio
 
 ## If the month ended today
 
 | Asset | Score (avg 3/6/12-month return) | Held now | Would hold | Move that flips it |
 |---|---|---|---|---|
-| commodities | +10.9% (beats T-bills) | 0% | 31% | 8.1% fall → drop out |
+| commodities | +11.4% (beats T-bills) | 0% | 31% | 8.5% fall → drop out |
 | real estate | +6.3% (beats T-bills) | 0% | 36% | 4.0% fall → drop out |
-| foreign stocks | +0.4% | 0% | 0% | 1.6% rise → get in |
-| 7-10y Treasuries | -0.4% | 0% | 0% | 2.4% rise → get in |
-| US stocks | -0.8% | 0% | 0% | 2.8% rise → get in |
-| 20y+ Treasuries | -1.0% | 0% | 0% | 3.0% rise → get in |
-| gold | -9.4% | 0% | 0% | 12.6% rise → get in |
+| foreign stocks | +1.0% | 0% | 0% | 1.0% rise → get in |
+| US stocks | -0.1% | 0% | 0% | 2.1% rise → get in |
+| 7-10y Treasuries | -0.7% | 0% | 0% | 2.7% rise → get in |
+| 20y+ Treasuries | -1.7% | 0% | 0% | 3.7% rise → get in |
+| gold | -9.6% | 0% | 0% | 12.8% rise → get in |
 | cash (T-bills) | +2.0% | 100% | 33% | — |
 
 *Flip moves assume the other assets stand still; the score is the average of the 3-, 6- and 12-month returns, and the bot holds up to three assets that beat T-bills.*
@@ -66,7 +66,7 @@ tags:
 | gold | 31% | 25% | 30% |
 | commodities | 16% | 18% | 21% |
 
-Portfolio volatility now **0.0%**, planned **6.7%**, cap 22.3%.
+Portfolio volatility now **0.0%**, planned **6.6%**, cap 22.3%.
 
 ## Stress test on today's holdings
 

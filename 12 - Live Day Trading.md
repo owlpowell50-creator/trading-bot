@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-07
+updated: 2026-12-08
 tags:
   - type/live-day-trading
   - department/trading
@@ -36,7 +36,7 @@ tags:
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 21 of 30) |
+| Trial | 2026-11-17 → 2026-12-17 (day 22 of 30) |
 | Result so far | -1.72% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
@@ -79,6 +79,18 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-08 | AAPL | 10:25 AM @ 352.91 | 350.52 / 357.69 | target 10% / stop 53%, avg R -0.15 | skipped: time machine: strongly toward the stop |
+| 2026-12-08 | WMT | 10:10 AM @ 126.25 | 125.53 / 127.69 | — | skipped: news: earnings (Walmart Updates AI Shopping Strategy and Membership Bundling) |
+| 2026-12-08 | DIS | 9:55 AM @ 133.54 | 133.07 / 134.48 | target 33% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
+| 2026-12-08 | UBER | 9:55 AM @ 62.95 | 62.56 / 63.73 | target 29% / stop 66%, avg R -0.06 | skipped: time machine: close to break-even |
+| 2026-12-08 | MA | 9:55 AM @ 675.94 | 673.76 / 680.3 | target 33% / stop 65%, avg R +0.01 | skipped: time machine: close to break-even |
+| 2026-12-08 | V | 9:55 AM @ 435.27 | 433.42 / 438.97 | target 31% / stop 57%, avg R +0.11 | skipped: time machine: close to break-even |
+| 2026-12-08 | PLTR | 9:50 AM @ 185.6 | 180.83 / 195.14 | target 2% / stop 29%, avg R -0.06 | skipped: time machine: strongly toward the stop |
+| 2026-12-08 | ADBE | 9:50 AM @ 220.08 | 216.99 / 226.26 | target 7% / stop 45%, avg R -0.14 | skipped: time machine: strongly toward the stop |
+| 2026-12-08 | CRM | 9:50 AM @ 185.21 | 183.0 / 189.63 | target 15% / stop 58%, avg R -0.15 | skipped: time machine: leans toward the stop |
+| 2026-12-08 | NFLX | 9:50 AM @ 60.25 | 59.58 / 61.59 | target 6% / stop 50%, avg R -0.22 | skipped: time machine: strongly toward the stop |
+| 2026-12-08 | AMZN | 9:50 AM @ 261.11 | 257.99 / 267.35 | target 9% / stop 47%, avg R -0.11 | skipped: time machine: strongly toward the stop |
+| 2026-12-08 | MSFT | 9:50 AM @ 474.02 | 466.98 / 488.1 | target 1% / stop 34%, avg R -0.21 | skipped: time machine: strongly toward the stop |
 | 2026-12-07 | ORCL | 10:25 AM @ 94.91 | 93.39 / 97.95 | — | skipped: news: earnings (Oracle Announces Date for Second Quarter Fiscal Year 2027 Earnings Release) |
 | 2026-12-07 | AVGO | 10:25 AM @ 309.2 | 304.72 / 318.16 | target 13% / stop 47%, avg R -0.04 | skipped: time machine: leans toward the stop |
 | 2026-12-07 | NVDA | 10:20 AM @ 130.42 | 128.43 / 134.4 | target 9% / stop 55%, avg R -0.25 | skipped: time machine: strongly toward the stop |
@@ -107,21 +119,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-12-03 | BAC | 9:55 AM @ 47.64 | 47.32 / 48.28 | target 15% / stop 60%, avg R -0.20 | skipped: time machine: leans toward the stop |
 | 2026-12-03 | TSLA | 9:55 AM @ 424.98 | 420.45 / 434.04 | target 25% / stop 49%, avg R +0.12 | skipped: time machine: close to break-even |
 | 2026-12-03 | V | 9:50 AM @ 427.05 | 425.44 / 430.27 | target 39% / stop 55%, avg R +0.26 | **bought 228** (risk $367) |
-| 2026-12-03 | COST | 9:50 AM @ 1102.54 | 1093.23 / 1121.16 | — | skipped: news: earnings (Analysts Adjust Price Targets for Costco Wholesale Corporation) |
-| 2026-11-30 | MSFT | 10:40 AM @ 495.5 | 492.88 / 500.74 | — | skipped: news: risk (Microsoft Threat Intelligence Reports on AI-Powered Hacking Framework) |
-| 2026-11-30 | GOOGL | 10:15 AM @ 284.24 | 281.1 / 290.52 | target 4% / stop 52%, avg R -0.34 | skipped: time machine: strongly toward the stop |
-| 2026-11-30 | NFLX | 10:05 AM @ 60.78 | 60.24 / 61.86 | target 8% / stop 60%, avg R -0.30 | skipped: time machine: strongly toward the stop |
-| 2026-11-30 | CAT | 9:50 AM @ 580.05 | 574.75 / 590.65 | target 22% / stop 67%, avg R -0.19 | skipped: time machine: leans toward the stop |
-| 2026-11-30 | ORCL | 9:50 AM @ 111.04 | 109.56 / 114.0 | target 24% / stop 64%, avg R -0.11 | skipped: time machine: leans toward the stop |
-| 2026-11-30 | AMZN | 9:50 AM @ 258.01 | 256.92 / 260.19 | target 34% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
-| 2026-11-25 | ADBE | 10:05 AM @ 233.75 | 230.66 / 239.93 | target 5% / stop 43%, avg R -0.15 | skipped: time machine: strongly toward the stop |
-| 2026-11-25 | CAT | 10:00 AM @ 524.07 | 516.77 / 538.67 | target 8% / stop 48%, avg R -0.16 | skipped: time machine: strongly toward the stop |
-| 2026-11-25 | BA | 10:00 AM @ 162.13 | 160.53 / 165.33 | — | skipped: news: deal (Philippines Expresses Intent to Acquire Six Boeing CH-47 Chinook Helicopters) |
-| 2026-11-25 | PLTR | 10:00 AM @ 155.94 | 153.57 / 160.68 | target 10% / stop 55%, avg R -0.20 | skipped: time machine: strongly toward the stop |
-| 2026-11-25 | QCOM | 10:00 AM @ 160.62 | 159.0 / 163.86 | target 27% / stop 68%, avg R -0.11 | skipped: time machine: close to break-even |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]
