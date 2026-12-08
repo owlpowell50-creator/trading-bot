@@ -69,6 +69,15 @@ mechanism (tests of an economic relationship, not of a trading rule), system (au
 HONESTY: `passed` only mirrors a source registry (a competition with an eligible track, a lab PROMOTE, an evaluation
 RECOMMEND). `adopted` is the ledger's `alive`, which only the owner sets. `supported` is a mechanism or audit verdict,
 not the evidence bar. Nothing here changes a registry.
+
+DUPLICATE GUARD, measured 8 Dec 2026 (`python -m tools.research_index measure`, on KNOWN_REPEATS: 27 pairs the
+registries themselves document as the same subject): 18 of 27 caught, 9 missed. Missed: H-030, H-031 -> FB40-LT and
+H-020, H-022 -> FB40-DT (a competition's long title dilutes the two or three shared words; "ripvanwinkle" and
+"taxloss" are written as one word there); H-006 -> RR-orb-pair@v1 (no shared word); H-008 -> PC-core@v1,
+D70-0025 and D70-0028 -> H71-0005 (pushed out of the five printed by nearer look-alikes); LAB-46-001 -> H-010 (one
+shared word). It also over-warns: it fires for 197 of the 212 indexed titles with the entry itself excluded, and for
+1 of 6 unrelated phrases tried by hand ("Weather in New York and next-day stock returns"). It compares words, not
+meaning: a twin is a reason to read the earlier record, never a verdict.
 """
 from __future__ import annotations
 

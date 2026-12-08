@@ -53,11 +53,14 @@ def tamper(path: Path, line: int, old: str, new: str):
     path.write_text("\n".join(lines) + "\n")
 
 
-S40 = {"E2_luck_adjusted": "deflated Sharpe ratio (probability the true Sharpe beats the best of N pure-luck tracks) >= 0.95 against cash"}
+S40 = {"E2_luck_adjusted": "deflated Sharpe ratio (probability the true Sharpe beats the best of N pure-luck tracks) >= 0.95 against cash",
+       "E4_risk_limits": "worst out-of-sample fall inside the bot's existing limit"}
 DECISION_RULE = ["a challenger that meets E1-E7 becomes ACTIVE", "else the bot's ACTIVE paper policy is CASH / NO-TRADE"]
 
 
 class Repo(unittest.TestCase):
+    ELIGIBLE = ["F9 quality + value"]          # what the fixture's factor competition lists as eligible
+
     def setUp(self):
         self._d = tempfile.TemporaryDirectory()
         self.addCleanup(self._d.cleanup)
@@ -110,7 +113,7 @@ class Repo(unittest.TestCase):
                  {"name": "S1 ETF pairs (walk-forward)", "sharpe": -0.68, "maxdd": -0.07, "deflated_sharpe": 0.0, "eligible": False},
                  {"name": "S2 stock pairs (walk-forward)", "sharpe": -0.53, "maxdd": -0.12, "deflated_sharpe": 0.0, "eligible": False}]}),
             ("competition_result", "FB40-FACTORS@2026-11", "2026-12-05T10:00:00Z", {"bot": "long-term", "family": "single-stock factors",
-             "n_trials": 4, "eligible": ["F9 quality + value"], "table": [
+             "n_trials": 4, "eligible": self.ELIGIBLE, "table": [
                  {"name": "F9 quality + value", "kind": "factor", "sharpe": 1.4, "maxdd": -0.12, "deflated_sharpe": 0.97},
                  {"name": "P1 S&P 500 fund (buy and hold)", "kind": "reference", "sharpe": 0.79, "maxdd": -0.24, "deflated_sharpe": 0.61}]}),
             ("competition_result", "FB40-FACTORS-FB691@2026-11", "2026-12-06T10:00:00Z", {"bot": "long-term",
