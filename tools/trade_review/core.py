@@ -30,13 +30,13 @@ RULE_HISTORY = [
 ]
 
 
-_SHORT_FRACTION = re.compile(r"(T\d\d:\d\d:\d\d\.)(\d{1,5})(?!\d)")
+_FRACTION = re.compile(r"([T ]\d\d:\d\d:\d\d\.)(\d+)")
 
 
 def _utc(s: str) -> datetime:
-    # Python 3.9's fromisoformat takes only 3 or 6 fraction digits; the broker writes e.g. '.98856'.
-    # Right-padding with zeros keeps the value identical to what Python 3.11+ parses.
-    s = _SHORT_FRACTION.sub(lambda m: m.group(1) + m.group(2).ljust(6, "0"), s.replace("Z", "+00:00"))
+    # Python 3.9's fromisoformat takes only 3 or 6 fraction digits; the broker writes e.g. '.98856', and market data
+    # can carry nanoseconds. Six digits (zero-padded, or cut) is the value Python 3.11+ parses from the same text.
+    s = _FRACTION.sub(lambda m: m.group(1) + m.group(2)[:6].ljust(6, "0"), s.replace("Z", "+00:00"))
     return datetime.fromisoformat(s)
 
 

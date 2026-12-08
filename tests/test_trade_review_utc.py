@@ -39,6 +39,18 @@ class UtcParser(unittest.TestCase):
     def test_naive_timestamp_without_offset(self):
         self.assertEqual(C._utc("2026-11-19T15:15:19.12"), datetime(2026, 11, 19, 15, 15, 19, 120000))
 
+    def test_more_than_six_fraction_digits_are_cut_to_microseconds_as_python_3_11_does(self):
+        self.assertEqual(C._utc("2026-11-19T15:15:19.123456789Z"),
+                         datetime(2026, 11, 19, 15, 15, 19, 123456, tzinfo=timezone.utc))
+        self.assertEqual(C._utc("2026-11-19T15:15:19.9999999+00:00").microsecond, 999999)   # cut, not rounded up
+
+    def test_a_space_between_date_and_time(self):
+        self.assertEqual(C._utc("2026-11-19 15:15:19.98856"), datetime(2026, 11, 19, 15, 15, 19, 988560))
+
+    def test_digits_elsewhere_are_left_alone(self):
+        self.assertEqual(C._utc("2026-11-19"), datetime(2026, 11, 19))
+        self.assertEqual(C._utc("2026-11-19T15:15:19+05:30").utcoffset().total_seconds(), 5.5 * 3600)
+
     def test_garbage_still_raises(self):
         with self.assertRaises(ValueError):
             C._utc("yesterday")
