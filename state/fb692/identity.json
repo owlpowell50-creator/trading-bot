@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T23:52:54Z",
+ "generated": "2026-12-08T00:14:37Z",
  "protocol": "FB692-PROTOCOL-1",
  "data_version": {
   "data/factor/prices.npz": {
@@ -13,21 +13,23 @@
  },
  "classes": {
   "FOREIGN-FILER YEARS": 15,
-  "TICKER REUSE": 26,
-  "DIFFERENT REPORTING ENTITY": 12,
-  "VERIFIED SUCCESSOR": 16,
-  "REVENUE CONCEPT OUTSIDE FB40'S MAP": 27,
-  "NEW ISSUER": 178,
-  "UNRESOLVED": 22
+  "DIFFERENT REPORTING ENTITY": 34,
+  "VERIFIED SUCCESSOR": 25,
+  "EARLIER TRADING, NO PREDECESSOR": 16,
+  "REVENUE CONCEPT OUTSIDE FB40'S MAP": 22,
+  "UNRESOLVED": 23,
+  "PRE-REVENUE COMPANY": 15,
+  "NEW ISSUER": 146
  },
  "stock_months": {
   "FOREIGN-FILER YEARS": 326,
-  "TICKER REUSE": 772,
-  "DIFFERENT REPORTING ENTITY": 165,
-  "VERIFIED SUCCESSOR": 477,
-  "REVENUE CONCEPT OUTSIDE FB40'S MAP": 434,
-  "NEW ISSUER": 426,
-  "UNRESOLVED": 87
+  "DIFFERENT REPORTING ENTITY": 350,
+  "VERIFIED SUCCESSOR": 752,
+  "EARLIER TRADING, NO PREDECESSOR": 348,
+  "REVENUE CONCEPT OUTSIDE FB40'S MAP": 388,
+  "UNRESOLVED": 115,
+  "PRE-REVENUE COMPANY": 113,
+  "NEW ISSUER": 295
  },
  "gaps": [
   {
@@ -68,9 +70,113 @@
    "first_revenue_fact": "2024-11-08",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2024-06-07), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "1732845",
+     "name": "WestRock Co",
+     "similarity": 0.5,
+     "first_periodic": "2018-11-16",
+     "last_periodic": "2024-05-03",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1806347",
+     "name": "Westrock Coffee Co",
+     "similarity": 0.333,
+     "first_periodic": "2022-08-29",
+     "last_periodic": "2026-11-05",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 13509000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": 867872000.0,
+       "predecessor_filed": "2023-03-21",
+       "rel_diff": 14.565659,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2023-12-31",
+       "successor": 12093000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": 864714000.0,
+       "predecessor_filed": "2024-03-15",
+       "rel_diff": 12.984971,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 1034000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": -55185000.0,
+       "predecessor_filed": "2023-03-21",
+       "rel_diff": 19.736976,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2023-12-31",
+       "successor": 825000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": -34582000.0,
+       "predecessor_filed": "2024-03-15",
+       "rel_diff": 24.856341,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2023-12-31",
+       "successor": 14051000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": 971514000.0,
+       "predecessor_filed": "2024-03-15",
+       "rel_diff": 13.462993,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 4929000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": -175998000.0,
+       "predecessor_filed": "2023-03-21",
+       "rel_diff": 29.006,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 5343000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": 11729000.0,
+       "predecessor_filed": "2023-03-21",
+       "rel_diff": 454.537556,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": 6174000000.0,
+       "successor_filed": "2025-03-07",
+       "predecessor": 113740000.0,
+       "predecessor_filed": "2024-03-15",
+       "rel_diff": 53.281695,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Westrock Coffee Co (CIK 1806347) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "2012383",
@@ -97,7 +203,7 @@
      "similarity": 1.0,
      "first_periodic": "2006-11-14",
      "last_periodic": "2024-08-06",
-     "verdict": "DIFFERENT REPORTING ENTITY",
+     "verdict": "VERIFIED SUCCESSOR",
      "labels_equal": 4,
      "contradictions": 1,
      "rows": [
@@ -184,8 +290,9 @@
      ]
     }
    ],
-   "class": "DIFFERENT REPORTING ENTITY",
-   "why": "BlackRock Finance, Inc. (CIK 1364742) matches by name and timing, but its figures differ from the successor's comparatives"
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "1364742",
+   "why": "BlackRock Finance, Inc. (CIK 1364742): 4 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1996862",
@@ -364,9 +471,194 @@
     }
    ],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2022-05-09), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "1750106",
+     "name": "Alset Inc.",
+     "similarity": 0.5,
+     "first_periodic": "2020-12-29",
+     "last_periodic": "2026-11-13",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2020-12-31",
+       "successor": 11183643000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 16238200.0,
+       "predecessor_filed": "2021-04-14",
+       "rel_diff": 687.724304,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 18389142000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 19798822.0,
+       "predecessor_filed": "2022-03-31",
+       "rel_diff": 927.799804,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": -601448000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": -4398435.0,
+       "predecessor_filed": "2021-04-14",
+       "rel_diff": 135.741364,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 558324000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": -119017591.0,
+       "predecessor_filed": "2022-03-31",
+       "rel_diff": 5.691105,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2021-12-31",
+       "successor": 12916613000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 184210143.0,
+       "predecessor_filed": "2022-03-31",
+       "rel_diff": 69.118902,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": 6509426000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 22223331.0,
+       "predecessor_filed": "2021-04-14",
+       "rel_diff": 291.909555,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 5722203000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 94723854.0,
+       "predecessor_filed": "2021-04-14",
+       "rel_diff": 59.409314,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 6294465000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 170289786.0,
+       "predecessor_filed": "2022-03-31",
+       "rel_diff": 35.963256,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "912752",
+     "name": "Sinclair Broadcast Group, LLC",
+     "similarity": 0.333,
+     "first_periodic": "1996-05-15",
+     "last_periodic": "2026-05-06",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 7,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2020-12-31",
+       "successor": 11183643000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 5943000000.0,
+       "predecessor_filed": "2021-03-01",
+       "rel_diff": 0.881818,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 18389142000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 6134000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 1.997904,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": -601448000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": -2429000000.0,
+       "predecessor_filed": "2021-03-01",
+       "rel_diff": 0.752389,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 558324000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": -414000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 2.348609,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2021-12-31",
+       "successor": 12916613000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 12541000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 0.029951,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": 6509426000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": 1694000000.0,
+       "predecessor_filed": "2020-03-02",
+       "rel_diff": 2.842636,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 5722203000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": -1185000000.0,
+       "predecessor_filed": "2021-03-01",
+       "rel_diff": 5.828863,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 6294465000.0,
+       "successor_filed": "2023-02-28",
+       "predecessor": -1706000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 4.689604,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Alset Inc. (CIK 1750106) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1858681",
@@ -496,8 +788,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-11-07), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-11-07), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1995807",
@@ -518,8 +810,8 @@
    ],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2024-08-08), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2024-08-08), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1835632",
@@ -649,8 +941,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2017-11, more than 2 years before the filer's first report (2025-03-27), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2017-11, more than 2 years before the filer's first report (2025-03-27), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1971213",
@@ -663,9 +955,103 @@
    "first_revenue_fact": "2023-08-09",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-08-09), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "912752",
+     "name": "Sinclair Broadcast Group, LLC",
+     "similarity": 0.5,
+     "first_periodic": "1996-05-15",
+     "last_periodic": "2026-05-06",
+     "verdict": "VERIFIED SUCCESSOR",
+     "labels_equal": 4,
+     "contradictions": 0,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 6134000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": 6134000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 3928000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": 3928000000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": -414000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": -414000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 2652000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": 2652000000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2022-12-31",
+       "successor": 6704000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": 6704000000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": -1185000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": -1185000000.0,
+       "predecessor_filed": "2021-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": -1706000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": -1706000000.0,
+       "predecessor_filed": "2022-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 681000000.0,
+       "successor_filed": "2024-02-29",
+       "predecessor": 681000000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      }
+     ]
+    }
+   ],
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "912752",
+   "why": "Sinclair Broadcast Group, LLC (CIK 912752): 4 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "2007855",
@@ -679,8 +1065,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2025-03-06), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2025-03-06), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1800227",
@@ -693,9 +1079,102 @@
    "first_revenue_fact": "2020-06-03",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2020-06-03), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "891103",
+     "name": "Match Group, Inc.",
+     "similarity": 1.0,
+     "first_periodic": "1996-05-15",
+     "last_periodic": "2026-11-03",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 2533048000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 4262892000.0,
+       "predecessor_filed": "2019-03-01",
+       "rel_diff": 0.405791,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 2705801000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 4757055000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 0.431202,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": 292371000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 757747000.0,
+       "predecessor_filed": "2019-03-01",
+       "rel_diff": 0.614157,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": 32183000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 543820000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 0.94082,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2019-12-31",
+       "successor": 4097408000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 8332825000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 0.508281,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": 2256320000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 2946823000.0,
+       "predecessor_filed": "2018-03-01",
+       "rel_diff": 0.234321,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": 2684400000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 3551801000.0,
+       "predecessor_filed": "2019-03-01",
+       "rel_diff": 0.244214,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": 3005146000.0,
+       "successor_filed": "2021-02-17",
+       "predecessor": 3898318000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 0.229117,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Match Group, Inc. (CIK 891103) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1958086",
@@ -817,6 +1296,17 @@
        "equal": true
       }
      ]
+    },
+    {
+     "cik": "1856525",
+     "name": "Core & Main, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2021-09-14",
+     "last_periodic": "2026-09-09",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
     }
    ],
    "class": "VERIFIED SUCCESSOR",
@@ -834,9 +1324,103 @@
    "first_revenue_fact": "2023-05-10",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-03-31), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "25445",
+     "name": "Crane NXT, Co.",
+     "similarity": 1.0,
+     "first_periodic": "1994-03-30",
+     "last_periodic": "2026-11-04",
+     "verdict": "VERIFIED SUCCESSOR",
+     "labels_equal": 3,
+     "contradictions": 2,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 2062900000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 3180000000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.351289,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 2035000000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 3374900000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.397019,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 435400000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 435400000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 401100000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 401100000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2022-12-31",
+       "successor": 4391600000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 4390200000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.000319,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 1531100000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 1531100000.0,
+       "predecessor_filed": "2021-02-23",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 1835100000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 1835100000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 1904000000.0,
+       "successor_filed": "2024-02-26",
+       "predecessor": 1904000000.0,
+       "predecessor_filed": "2023-03-01",
+       "rel_diff": 0.0,
+       "equal": true
+      }
+     ]
+    }
+   ],
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "25445",
+   "why": "Crane NXT, Co. (CIK 25445): 3 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1770450",
@@ -856,9 +1440,103 @@
     }
    ],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2019-08-06), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "108772",
+     "name": "XEROX CORP",
+     "similarity": 1.0,
+     "first_periodic": "1995-03-30",
+     "last_periodic": "2026-11-05",
+     "verdict": "VERIFIED SUCCESSOR",
+     "labels_equal": 3,
+     "contradictions": 0,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2017-12-31",
+       "successor": 9991000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 10265000000.0,
+       "predecessor_filed": "2018-02-23",
+       "rel_diff": 0.026693,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 9662000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 9830000000.0,
+       "predecessor_filed": "2019-02-25",
+       "rel_diff": 0.017091,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": 195000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 195000000.0,
+       "predecessor_filed": "2018-02-23",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": 361000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 361000000.0,
+       "predecessor_filed": "2019-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2018-12-31",
+       "successor": 14874000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 14874000000.0,
+       "predecessor_filed": "2019-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 4747000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 4841000000.0,
+       "predecessor_filed": "2017-02-27",
+       "rel_diff": 0.019417,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": 5293000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 5293000000.0,
+       "predecessor_filed": "2018-02-23",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": 5039000000.0,
+       "successor_filed": "2020-02-28",
+       "predecessor": 5039000000.0,
+       "predecessor_filed": "2019-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      }
+     ]
+    }
+   ],
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "108772",
+   "why": "XEROX CORP (CIK 108772): 3 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1981792",
@@ -878,9 +1556,103 @@
     }
    ],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-11-06), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "1498828",
+     "name": "Howard Hughes Corp",
+     "similarity": 1.0,
+     "first_periodic": "2010-11-23",
+     "last_periodic": "2026-11-12",
+     "verdict": "VERIFIED SUCCESSOR",
+     "labels_equal": 4,
+     "contradictions": 0,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 1427901000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 1427901000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 1608488000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 1608488000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 48924000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 48924000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 184636000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 184636000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2022-12-31",
+       "successor": 9603463000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 9603463000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 3715023000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 3715023000.0,
+       "predecessor_filed": "2021-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 3710670000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 3710670000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 3606112000.0,
+       "successor_filed": "2024-02-27",
+       "predecessor": 3606112000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.0,
+       "equal": true
+      }
+     ]
+    }
+   ],
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "1498828",
+   "why": "Howard Hughes Corp (CIK 1498828): 4 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "2020795",
@@ -1029,8 +1801,8 @@
    ],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2020-02-21), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2020-02-21), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1757898",
@@ -1304,9 +2076,102 @@
     }
    ],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2022-08-05), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "1429260",
+     "name": "Fortress Biotech, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2011-11-14",
+     "last_periodic": "2026-11-13",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-01-03",
+       "successor": 1661700000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": 45599000.0,
+       "predecessor_filed": "2021-03-31",
+       "rel_diff": 35.441589,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2022-01-02",
+       "successor": 1698600000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": 68791000.0,
+       "predecessor_filed": "2022-03-28",
+       "rel_diff": 23.692184,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-01-03",
+       "successor": 810300000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": -46526000.0,
+       "predecessor_filed": "2021-03-31",
+       "rel_diff": 18.416068,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-01-02",
+       "successor": 704200000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": -64703000.0,
+       "predecessor_filed": "2022-03-28",
+       "rel_diff": 11.883576,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2022-01-02",
+       "successor": 2430400000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": 396503000.0,
+       "predecessor_filed": "2022-03-28",
+       "rel_diff": 5.129588,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-29",
+       "successor": 559900000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": 72532000.0,
+       "predecessor_filed": "2020-03-16",
+       "rel_diff": 6.719351,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-01-03",
+       "successor": 1332700000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": 196999000.0,
+       "predecessor_filed": "2021-03-31",
+       "rel_diff": 5.765009,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-01-02",
+       "successor": 400000.0,
+       "successor_filed": "2023-02-23",
+       "predecessor": 225877000.0,
+       "predecessor_filed": "2022-03-28",
+       "rel_diff": 0.998229,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Fortress Biotech, Inc. (CIK 1429260) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "2011641",
@@ -1461,16 +2326,16 @@
     },
     {
      "filed": "2011-12-22",
-     "concept": "EquityMethodInvestmentSummarizedFinancialInformationCostOfSalesOrRevenue",
+     "concept": "HomeBuildingRevenue",
      "end": "2009-10-31",
-     "value": 90609000,
+     "value": 1755310000,
      "accession": "0000950123-11-103874"
     },
     {
      "filed": "2011-12-22",
-     "concept": "EquityMethodInvestmentSummarizedFinancialInformationCostOfSalesOrRevenue",
+     "concept": "HomeBuildingRevenue",
      "end": "2010-10-31",
-     "value": 133109000,
+     "value": 1494771000,
      "accession": "0000950123-11-103874"
     }
    ]
@@ -1487,8 +2352,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2019-03-18), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2019-03-18), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1040593",
@@ -1701,16 +2566,16 @@
     },
     {
      "filed": "2012-02-29",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2010-12-31",
-     "value": 1620475000,
+     "concept": "HealthCareOrganizationPatientServiceRevenue",
+     "end": "2009-12-31",
+     "value": 1288264000,
      "accession": "0001193125-12-089192"
     },
     {
      "filed": "2012-02-29",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2011-12-31",
-     "value": 1673979000,
+     "concept": "HealthCareOrganizationPatientServiceRevenue",
+     "end": "2010-12-31",
+     "value": 1401559000,
      "accession": "0001193125-12-089192"
     }
    ]
@@ -1740,7 +2605,7 @@
      "similarity": 1.0,
      "first_periodic": "2019-08-12",
      "last_periodic": "2022-02-18",
-     "verdict": "DIFFERENT REPORTING ENTITY",
+     "verdict": "VERIFIED SUCCESSOR",
      "labels_equal": 4,
      "contradictions": 2,
      "rows": [
@@ -1827,8 +2692,9 @@
      ]
     }
    ],
-   "class": "DIFFERENT REPORTING ENTITY",
-   "why": "DraftKings Holdings Inc. (CIK 1772757) matches by name and timing, but its figures differ from the successor's comparatives"
+   "class": "UNRESOLVED",
+   "predecessor": "1772757",
+   "why": "DraftKings Holdings Inc. (CIK 1772757): 4 labels equal to the successor's own comparatives, no contradiction; but the predecessor is itself a former shell (not merged)"
   },
   {
    "cik": "1004434",
@@ -1841,45 +2707,10 @@
    "first_revenue_fact": "2018-11-01",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual EquityMethodInvestmentSummarizedFinancialInformationRevenue 361,600,000 for 2009-12-31 filed 2012-02-23 (0001047469-12-001372), before the first mapped revenue fact 2018-11-01",
-   "evidence": [
-    {
-     "filed": "2012-02-23",
-     "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
-     "end": "2009-12-31",
-     "value": 361600000,
-     "accession": "0001047469-12-001372"
-    },
-    {
-     "filed": "2012-02-23",
-     "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
-     "end": "2010-12-31",
-     "value": 619500000,
-     "accession": "0001047469-12-001372"
-    },
-    {
-     "filed": "2012-02-23",
-     "concept": "EquityMethodInvestmentSummarizedFinancialInformationRevenue",
-     "end": "2011-12-31",
-     "value": 581000000,
-     "accession": "0001047469-12-001372"
-    },
-    {
-     "filed": "2013-02-22",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2011-12-31",
-     "value": 1810900000,
-     "accession": "0001047469-13-001515"
-    },
-    {
-     "filed": "2013-02-22",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2012-12-31",
-     "value": 1881000000,
-     "accession": "0001047469-13-001515"
-    }
-   ]
+   "pre_revenue_candidate": true,
+   "candidates": [],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 1998-05-15, first revenue fact 2018-11-01, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1058090",
@@ -1944,22 +2775,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual BusinessAcquisitionsProFormaRevenue 306,354,000 for 2010-12-31 filed 2012-02-21 (0001193125-12-070591), before the first mapped revenue fact 2018-11-01",
+   "why": "annual FoodAndBeverageRevenue 21,984,000 for 2010-12-31 filed 2012-02-21 (0001193125-12-070591), before the first mapped revenue fact 2018-11-01",
    "evidence": [
-    {
-     "filed": "2012-02-21",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2010-12-31",
-     "value": 306354000,
-     "accession": "0001193125-12-070591"
-    },
-    {
-     "filed": "2012-02-21",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2011-12-31",
-     "value": 330215000,
-     "accession": "0001193125-12-070591"
-    },
     {
      "filed": "2012-02-21",
      "concept": "FoodAndBeverageRevenue",
@@ -1979,6 +2796,20 @@
      "concept": "OccupancyRevenue",
      "end": "2010-12-31",
      "value": 32804000,
+     "accession": "0001193125-12-070591"
+    },
+    {
+     "filed": "2012-02-21",
+     "concept": "OccupancyRevenue",
+     "end": "2011-12-31",
+     "value": 177479000,
+     "accession": "0001193125-12-070591"
+    },
+    {
+     "filed": "2012-02-21",
+     "concept": "OtherHotelOperatingRevenue",
+     "end": "2010-12-31",
+     "value": 2973000,
      "accession": "0001193125-12-070591"
     }
    ]
@@ -2026,6 +2857,38 @@
      "rows": []
     },
     {
+     "cik": "1435812",
+     "name": "Arem Pacific Corp",
+     "similarity": 0.5,
+     "first_periodic": "2016-06-01",
+     "last_periodic": "2024-05-16",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 2,
+     "rows": [
+      {
+       "label": "assets",
+       "end": "2021-09-30",
+       "successor": 2116756000.0,
+       "successor_filed": "2022-08-25",
+       "predecessor": 481417.0,
+       "predecessor_filed": "2022-11-21",
+       "rel_diff": 4395.928235,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-09-30",
+       "successor": 1771346000.0,
+       "successor_filed": "2022-08-25",
+       "predecessor": -22855.0,
+       "predecessor_filed": "2022-11-21",
+       "rel_diff": 77504.653468,
+       "equal": false
+      }
+     ]
+    },
+    {
      "cik": "1487198",
      "name": "ASPEN GROUP, INC.",
      "similarity": 0.5,
@@ -2037,8 +2900,8 @@
      "rows": []
     }
    ],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2022-05-16), and no predecessor matches"
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Arem Pacific Corp (CIK 1435812) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "2074176",
@@ -2193,16 +3056,16 @@
     },
     {
      "filed": "2012-02-23",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
      "end": "2009-12-31",
-     "value": 1817100000,
+     "value": 144000000,
      "accession": "0000785161-12-000009"
     },
     {
      "filed": "2012-02-23",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
      "end": "2010-12-31",
-     "value": 1896100000,
+     "value": 123700000,
      "accession": "0000785161-12-000009"
     }
    ]
@@ -2295,16 +3158,16 @@
     },
     {
      "filed": "2011-02-25",
-     "concept": "BusinessAcquisitionProFormaRevenue",
-     "end": "2009-12-31",
-     "value": 6288217000,
+     "concept": "HealthCareOrganizationPatientServiceRevenue",
+     "end": "2008-12-31",
+     "value": 5660173000,
      "accession": "0001193125-11-046882"
     },
     {
      "filed": "2011-02-25",
-     "concept": "BusinessAcquisitionProFormaRevenue",
-     "end": "2010-12-31",
-     "value": 6516044000,
+     "concept": "HealthCareOrganizationPatientServiceRevenue",
+     "end": "2009-12-31",
+     "value": 6108800000,
      "accession": "0001193125-11-046882"
     }
    ]
@@ -2397,16 +3260,16 @@
     },
     {
      "filed": "2013-03-01",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2011-12-31",
-     "value": 508793000,
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
+     "end": "2010-12-31",
+     "value": 1855000,
      "accession": "0001193125-13-087740"
     },
     {
      "filed": "2013-03-01",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2012-12-31",
-     "value": 561997000,
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
+     "end": "2011-12-31",
+     "value": 5362000,
      "accession": "0001193125-13-087740"
     }
    ]
@@ -2423,29 +3286,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual BusinessAcquisitionsProFormaRevenue 791,063,000 for 2009-12-31 filed 2012-02-28 (0001104659-12-013838), before the first mapped revenue fact 2018-08-01",
+   "why": "annual DisposalGroupIncludingDiscontinuedOperationRevenue 151,322,000 for 2009-12-31 filed 2012-02-28 (0001104659-12-013838), before the first mapped revenue fact 2018-08-01",
    "evidence": [
-    {
-     "filed": "2012-02-28",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2009-12-31",
-     "value": 791063000,
-     "accession": "0001104659-12-013838"
-    },
-    {
-     "filed": "2012-02-28",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2010-12-31",
-     "value": 821354000,
-     "accession": "0001104659-12-013838"
-    },
-    {
-     "filed": "2012-02-28",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2011-12-31",
-     "value": 873505000,
-     "accession": "0001104659-12-013838"
-    },
     {
      "filed": "2012-02-28",
      "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
@@ -2458,6 +3300,27 @@
      "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
      "end": "2010-12-31",
      "value": 89652000,
+     "accession": "0001104659-12-013838"
+    },
+    {
+     "filed": "2012-02-28",
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
+     "end": "2011-12-31",
+     "value": 18059000,
+     "accession": "0001104659-12-013838"
+    },
+    {
+     "filed": "2012-02-28",
+     "concept": "FoodAndBeverageRevenue",
+     "end": "2009-12-31",
+     "value": 157219000,
+     "accession": "0001104659-12-013838"
+    },
+    {
+     "filed": "2012-02-28",
+     "concept": "FoodAndBeverageRevenue",
+     "end": "2010-12-31",
+     "value": 159365000,
      "accession": "0001104659-12-013838"
     }
    ]
@@ -2500,9 +3363,10 @@
    "first_revenue_fact": "2022-08-09",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2016-03-24, first revenue fact 2022-08-09, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1298946",
@@ -2768,15 +3632,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual IncreaseDecreaseInDeferredRevenue 1,169,000 for 2013-12-31 filed 2014-03-03 (0001564590-14-000472), before the first mapped revenue fact 2018-05-10",
+   "why": "annual LicenseAndServicesRevenue 78,029,000 for 2011-12-31 filed 2014-03-03 (0001564590-14-000472), before the first mapped revenue fact 2018-05-10",
    "evidence": [
-    {
-     "filed": "2014-03-03",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2013-12-31",
-     "value": 1169000,
-     "accession": "0001564590-14-000472"
-    },
     {
      "filed": "2014-03-03",
      "concept": "LicenseAndServicesRevenue",
@@ -2800,9 +3657,16 @@
     },
     {
      "filed": "2015-03-02",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
+     "concept": "LicenseAndServicesRevenue",
+     "end": "2012-12-31",
+     "value": 72042000,
+     "accession": "0001564590-15-001190"
+    },
+    {
+     "filed": "2015-03-02",
+     "concept": "LicenseAndServicesRevenue",
      "end": "2013-12-31",
-     "value": 1169000,
+     "value": 10531000,
      "accession": "0001564590-15-001190"
     }
    ]
@@ -2856,18 +3720,18 @@
      "accession": "0000950123-11-018470"
     },
     {
-     "filed": "2011-02-25",
-     "concept": "AdvertisingRevenueCost",
-     "end": "2008-12-31",
-     "value": 437660000,
-     "accession": "0000950123-11-018470"
+     "filed": "2012-02-27",
+     "concept": "AdvertisingRevenue",
+     "end": "2009-12-31",
+     "value": 1056065000,
+     "accession": "0001193125-12-081940"
     },
     {
-     "filed": "2011-02-25",
-     "concept": "AdvertisingRevenueCost",
-     "end": "2009-12-31",
-     "value": 397725000,
-     "accession": "0000950123-11-018470"
+     "filed": "2012-02-27",
+     "concept": "AdvertisingRevenue",
+     "end": "2010-12-31",
+     "value": 1092291000,
+     "accession": "0001193125-12-081940"
     }
    ]
   },
@@ -3073,8 +3937,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-02-26), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-02-26), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "921638",
@@ -3171,9 +4035,10 @@
    "first_revenue_fact": "2026-08-12",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2024-06-20, first revenue fact 2026-08-12, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1910139",
@@ -3187,8 +4052,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2022-12-07), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2022-12-07), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1666700",
@@ -3208,9 +4073,112 @@
     }
    ],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "30554",
+     "name": "EIDP, Inc.",
+     "similarity": 0.5,
+     "first_periodic": "1994-03-21",
+     "last_periodic": "2026-11-12",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 9,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 48778000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 25130000000.0,
+       "predecessor_filed": "2016-02-04",
+       "rel_diff": 0.941027,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 48158000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 24594000000.0,
+       "predecessor_filed": "2017-02-02",
+       "rel_diff": 0.95812,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 7685000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 1953000000.0,
+       "predecessor_filed": "2016-02-04",
+       "rel_diff": 2.934972,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 4318000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 2513000000.0,
+       "predecessor_filed": "2017-02-02",
+       "rel_diff": 0.718265,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 67938000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 41166000000.0,
+       "predecessor_filed": "2016-02-04",
+       "rel_diff": 0.650343,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 79511000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 39964000000.0,
+       "predecessor_filed": "2017-02-02",
+       "rel_diff": 0.989566,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 23354000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 13378000000.0,
+       "predecessor_filed": "2015-02-05",
+       "rel_diff": 0.745702,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 26183000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 10200000000.0,
+       "predecessor_filed": "2016-02-04",
+       "rel_diff": 1.566961,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 27229000000.0,
+       "successor_filed": "2018-02-15",
+       "predecessor": 10196000000.0,
+       "predecessor_filed": "2017-02-02",
+       "rel_diff": 1.670557,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "EIDP, Inc. (CIK 30554) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1389170",
@@ -3282,8 +4250,8 @@
    ],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-03-09), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-03-09), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1650664",
@@ -3314,24 +4282,24 @@
      "accession": "0001558370-17-001340"
     },
     {
-     "filed": "2017-03-03",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2015-12-31",
-     "value": 25321000,
-     "accession": "0001558370-17-001340"
-    },
-    {
-     "filed": "2017-03-03",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2016-12-31",
-     "value": 935000,
-     "accession": "0001558370-17-001340"
-    },
-    {
      "filed": "2018-03-08",
      "concept": "ContractsRevenue",
      "end": "2015-12-31",
      "value": 1629000,
+     "accession": "0001558370-18-001721"
+    },
+    {
+     "filed": "2018-03-08",
+     "concept": "ContractsRevenue",
+     "end": "2016-12-31",
+     "value": 6053000,
+     "accession": "0001558370-18-001721"
+    },
+    {
+     "filed": "2018-03-08",
+     "concept": "ContractsRevenue",
+     "end": "2017-12-31",
+     "value": 13728000,
      "accession": "0001558370-18-001721"
     }
    ]
@@ -3388,16 +4356,16 @@
     },
     {
      "filed": "2012-02-23",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2010-12-31",
-     "value": 13364916000,
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
+     "end": "2009-12-31",
+     "value": 407272000,
      "accession": "0001193125-12-074190"
     },
     {
      "filed": "2012-02-23",
-     "concept": "BusinessAcquisitionsProFormaRevenue",
-     "end": "2011-12-31",
-     "value": 13904851000,
+     "concept": "DisposalGroupIncludingDiscontinuedOperationRevenue",
+     "end": "2010-12-31",
+     "value": 363226000,
      "accession": "0001193125-12-074190"
     }
    ]
@@ -3474,7 +4442,7 @@
      "similarity": 1.0,
      "first_periodic": "2006-05-24",
      "last_periodic": "2017-05-09",
-     "verdict": "DIFFERENT REPORTING ENTITY",
+     "verdict": "VERIFIED SUCCESSOR",
      "labels_equal": 3,
      "contradictions": 2,
      "rows": [
@@ -3559,10 +4527,73 @@
        "equal": true
       }
      ]
+    },
+    {
+     "cik": "1552797",
+     "name": "Delek Logistics Partners, LP",
+     "similarity": 0.333,
+     "first_periodic": "2012-12-14",
+     "last_periodic": "2026-11-06",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 5,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 4270500000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 589669000.0,
+       "predecessor_filed": "2016-02-29",
+       "rel_diff": 6.242199,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 3905800000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 448059000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 7.717156,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 19400000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 66211000.0,
+       "predecessor_filed": "2016-02-29",
+       "rel_diff": 0.706997,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": -153700000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 62804000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 3.447296,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 2979800000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 415547000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 6.170789,
+       "equal": false
+      }
+     ]
     }
    ],
-   "class": "DIFFERENT REPORTING ENTITY",
-   "why": "Delek US Energy, Inc. (CIK 1351541) matches by name and timing, but its figures differ from the successor's comparatives"
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "1351541",
+   "why": "Delek US Energy, Inc. (CIK 1351541): 3 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1680247",
@@ -3575,31 +4606,10 @@
    "first_revenue_fact": "2018-08-09",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual RevenueOilAndGasServices 569,618,000 for 2015-12-31 filed 2018-03-27 (0001680247-18-000021), before the first mapped revenue fact 2018-08-09",
-   "evidence": [
-    {
-     "filed": "2018-03-27",
-     "concept": "RevenueOilAndGasServices",
-     "end": "2015-12-31",
-     "value": 569618000,
-     "accession": "0001680247-18-000021"
-    },
-    {
-     "filed": "2018-03-27",
-     "concept": "RevenueOilAndGasServices",
-     "end": "2016-12-31",
-     "value": 436920000,
-     "accession": "0001680247-18-000021"
-    },
-    {
-     "filed": "2018-03-27",
-     "concept": "RevenueOilAndGasServices",
-     "end": "2017-12-31",
-     "value": 981865000,
-     "accession": "0001680247-18-000021"
-    }
-   ]
+   "pre_revenue_candidate": true,
+   "candidates": [],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2017-05-12, first revenue fact 2018-08-09, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1046102",
@@ -3660,9 +4670,176 @@
    "first_revenue_fact": "2021-08-16",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1706946",
+     "name": "Virgin Galactic Holdings, Inc",
+     "similarity": 0.75,
+     "first_periodic": "2017-11-14",
+     "last_periodic": "2026-11-12",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 5,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 4520000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": 3781000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 0.195451,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": -239697000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -210935000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 0.136355,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -68422000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": 5000001.0,
+       "predecessor_filed": "2019-03-18",
+       "rel_diff": 14.684397,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -339062000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": 467560000.0,
+       "predecessor_filed": "2020-02-28",
+       "rel_diff": 1.725173,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-07-09",
+       "successor": 0.0,
+       "successor_filed": "2021-03-17",
+       "predecessor": 264158000.0,
+       "predecessor_filed": "2021-05-10",
+       "rel_diff": 1.0,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1801169",
+     "name": "Opendoor Technologies Inc.",
+     "similarity": 0.6,
+     "first_periodic": "2020-06-04",
+     "last_periodic": "2026-11-05",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 4,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 4520000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": 4740583000.0,
+       "predecessor_filed": "2021-03-04",
+       "rel_diff": 0.999047,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": -239697000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -341017000.0,
+       "predecessor_filed": "2021-03-04",
+       "rel_diff": 0.297111,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -68422000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -413366000.0,
+       "predecessor_filed": "2021-03-04",
+       "rel_diff": 0.834476,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -339062000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -733103000.0,
+       "predecessor_filed": "2021-03-04",
+       "rel_diff": 0.537497,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1801170",
+     "name": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
+     "similarity": 0.6,
+     "first_periodic": "2020-06-04",
+     "last_periodic": "2026-11-06",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 4,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 4520000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": 462266000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.990222,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": -239697000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -363737000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.341016,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -68422000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -502574000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.863857,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -339062000.0,
+       "successor_filed": "2022-03-01",
+       "predecessor": -17631.0,
+       "predecessor_filed": "2021-03-31",
+       "rel_diff": 19230.013556,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Virgin Galactic Holdings, Inc (CIK 1706946) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1964789",
@@ -3676,8 +4853,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2021-06, more than 2 years before the filer's first report (2023-12-19), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2021-06, more than 2 years before the filer's first report (2023-12-19), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "2042694",
@@ -3860,9 +5037,22 @@
    "first_revenue_fact": "2012-02-29",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "pre_revenue_candidate": true,
+   "candidates": [
+    {
+     "cik": "99249",
+     "name": "REGENCY AFFILIATES INC",
+     "similarity": 0.333,
+     "first_periodic": "1996-04-01",
+     "last_periodic": "2010-07-26",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 1996-05-08, first revenue fact 2012-02-29, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1692115",
@@ -3889,6 +5079,210 @@
    ],
    "foreign_forms_before": [],
    "candidates": [
+    {
+     "cik": "92416",
+     "name": "SOUTHWEST GAS CORP",
+     "similarity": 1.0,
+     "first_periodic": "1994-03-30",
+     "last_periodic": "2026-11-04",
+     "verdict": "VERIFIED SUCCESSOR",
+     "labels_equal": 3,
+     "contradictions": 0,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 2359509000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 2463625000.0,
+       "predecessor_filed": "2016-02-25",
+       "rel_diff": 0.042261,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 2362369000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 2460490000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 0.039879,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 138317000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 138317000.0,
+       "predecessor_filed": "2016-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 152041000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 152041000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 5358685000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 5358685000.0,
+       "predecessor_filed": "2016-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 5581126000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 5581126000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 1486266000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 1486266000.0,
+       "predecessor_filed": "2015-02-26",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 1592325000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 1592325000.0,
+       "predecessor_filed": "2016-02-25",
+       "rel_diff": 0.0,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 1661273000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 1661273000.0,
+       "predecessor_filed": "2017-02-28",
+       "rel_diff": 0.0,
+       "equal": true
+      }
+     ]
+    },
+    {
+     "cik": "92380",
+     "name": "SOUTHWEST AIRLINES CO",
+     "similarity": 0.333,
+     "first_periodic": "1995-05-11",
+     "last_periodic": "2026-10-22",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 9,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 2359509000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 19820000000.0,
+       "predecessor_filed": "2016-02-03",
+       "rel_diff": 0.880953,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 2362369000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 20425000000.0,
+       "predecessor_filed": "2017-02-07",
+       "rel_diff": 0.884339,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 138317000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 2181000000.0,
+       "predecessor_filed": "2016-02-03",
+       "rel_diff": 0.936581,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 152041000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 2244000000.0,
+       "predecessor_filed": "2017-02-07",
+       "rel_diff": 0.932246,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 5358685000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 21312000000.0,
+       "predecessor_filed": "2016-02-03",
+       "rel_diff": 0.74856,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 5581126000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 23286000000.0,
+       "predecessor_filed": "2017-02-07",
+       "rel_diff": 0.760323,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 1486266000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 6775000000.0,
+       "predecessor_filed": "2015-02-06",
+       "rel_diff": 0.780625,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 1592325000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 7358000000.0,
+       "predecessor_filed": "2016-02-03",
+       "rel_diff": 0.783593,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 1661273000.0,
+       "successor_filed": "2018-02-28",
+       "predecessor": 8441000000.0,
+       "predecessor_filed": "2017-02-07",
+       "rel_diff": 0.80319,
+       "equal": false
+      }
+     ]
+    },
     {
      "cik": "914374",
      "name": "SOUTHWEST BANCORP INC",
@@ -3972,8 +5366,9 @@
      ]
     }
    ],
-   "class": "DIFFERENT REPORTING ENTITY",
-   "why": "SOUTHWEST BANCORP INC (CIK 914374) matches by name and timing, but its figures differ from the successor's comparatives"
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "92416",
+   "why": "SOUTHWEST GAS CORP (CIK 92416): 3 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1658566",
@@ -4022,9 +5417,21 @@
    "first_revenue_fact": "2018-05-09",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-03-15), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "833444",
+     "name": "Johnson Controls International plc",
+     "similarity": 1.0,
+     "first_periodic": "1996-05-10",
+     "last_periodic": "2026-11-12",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-03-15), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1652130",
@@ -4038,22 +5445,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual IncreaseDecreaseInDeferredRevenue 9,312,000 for 2015-12-31 filed 2017-03-14 (0001193125-17-082186), before the first mapped revenue fact 2018-08-01",
+   "why": "annual LicenseAndServicesRevenue 6,044,000 for 2015-12-31 filed 2017-03-14 (0001193125-17-082186), before the first mapped revenue fact 2018-08-01",
    "evidence": [
-    {
-     "filed": "2017-03-14",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2015-12-31",
-     "value": 9312000,
-     "accession": "0001193125-17-082186"
-    },
-    {
-     "filed": "2017-03-14",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2016-12-31",
-     "value": 67975000,
-     "accession": "0001193125-17-082186"
-    },
     {
      "filed": "2017-03-14",
      "concept": "LicenseAndServicesRevenue",
@@ -4070,9 +5463,23 @@
     },
     {
      "filed": "2018-03-14",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
+     "concept": "LicenseAndServicesRevenue",
      "end": "2015-12-31",
-     "value": 9312000,
+     "value": 6044000,
+     "accession": "0001564590-18-005544"
+    },
+    {
+     "filed": "2018-03-14",
+     "concept": "LicenseAndServicesRevenue",
+     "end": "2016-12-31",
+     "value": 16479000,
+     "accession": "0001564590-18-005544"
+    },
+    {
+     "filed": "2018-03-14",
+     "concept": "LicenseAndServicesRevenue",
+     "end": "2017-12-31",
+     "value": 26117000,
      "accession": "0001564590-18-005544"
     }
    ]
@@ -4179,9 +5586,83 @@
    "first_revenue_fact": "2020-11-12",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "pre_revenue_candidate": true,
+   "candidates": [
+    {
+     "cik": "1290677",
+     "name": "Turning Point Brands, Inc.",
+     "similarity": 0.5,
+     "first_periodic": "2004-05-18",
+     "last_periodic": "2026-11-09",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 6,
+     "rows": [
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": -16593000.0,
+       "successor_filed": "2020-03-18",
+       "predecessor": 20209000.0,
+       "predecessor_filed": "2018-03-08",
+       "rel_diff": 1.82107,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": -24785000.0,
+       "successor_filed": "2020-03-18",
+       "predecessor": 25289000.0,
+       "predecessor_filed": "2019-03-07",
+       "rel_diff": 1.98007,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2018-12-31",
+       "successor": 103280000.0,
+       "successor_filed": "2020-03-18",
+       "predecessor": 339377000.0,
+       "predecessor_filed": "2019-03-07",
+       "rel_diff": 0.695678,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": -8658000.0,
+       "successor_filed": "2020-03-18",
+       "predecessor": 34058000.0,
+       "predecessor_filed": "2017-03-13",
+       "rel_diff": 1.254213,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": -24844000.0,
+       "successor_filed": "2020-03-18",
+       "predecessor": 53324000.0,
+       "predecessor_filed": "2018-03-08",
+       "rel_diff": 1.465907,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -48406000.0,
+       "successor_filed": "2020-03-18",
+       "predecessor": 82623000.0,
+       "predecessor_filed": "2019-03-07",
+       "rel_diff": 1.585866,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Turning Point Brands, Inc. (CIK 1290677) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1711279",
@@ -4194,9 +5675,22 @@
    "first_revenue_fact": "2023-11-06",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "pre_revenue_candidate": true,
+   "candidates": [
+    {
+     "cik": "1126162",
+     "name": "Purthanol Resources Ltd",
+     "similarity": 0.5,
+     "first_periodic": "2001-10-15",
+     "last_periodic": "2023-01-18",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2017-11-13, first revenue fact 2023-11-06, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "907654",
@@ -4223,45 +5717,10 @@
    "first_revenue_fact": "2023-05-08",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual IncreaseDecreaseInDeferredRevenue 61,250,000 for 2020-12-31 filed 2021-03-01 (0001564590-21-009854), before the first mapped revenue fact 2023-05-08",
-   "evidence": [
-    {
-     "filed": "2021-03-01",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2020-12-31",
-     "value": 61250000,
-     "accession": "0001564590-21-009854"
-    },
-    {
-     "filed": "2022-02-28",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2020-12-31",
-     "value": 61250000,
-     "accession": "0001564590-22-007633"
-    },
-    {
-     "filed": "2022-02-28",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2021-12-31",
-     "value": 35218000,
-     "accession": "0001564590-22-007633"
-    },
-    {
-     "filed": "2023-02-08",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2020-12-31",
-     "value": 61250000,
-     "accession": "0000950170-23-002185"
-    },
-    {
-     "filed": "2023-02-08",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2021-12-31",
-     "value": 35218000,
-     "accession": "0000950170-23-002185"
-    }
-   ]
+   "pre_revenue_candidate": true,
+   "candidates": [],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2014-11-12, first revenue fact 2023-05-08, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1707925",
@@ -4287,6 +5746,7 @@
     }
    ],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [
     {
      "cik": "884905",
@@ -4431,9 +5891,77 @@
    "first_revenue_fact": "2012-01-13",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "pre_revenue_candidate": true,
+   "candidates": [
+    {
+     "cik": "1328598",
+     "name": "Invesco CurrencyShares Euro Trust",
+     "similarity": 0.4,
+     "first_periodic": "2006-03-22",
+     "last_periodic": "2026-11-06",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1353614",
+     "name": "Invesco CurrencyShares Australian Dollar Trust",
+     "similarity": 0.333,
+     "first_periodic": "2006-09-14",
+     "last_periodic": "2026-11-06",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1353612",
+     "name": "Invesco CurrencyShares Canadian Dollar Trust",
+     "similarity": 0.333,
+     "first_periodic": "2006-09-14",
+     "last_periodic": "2026-11-06",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1353616",
+     "name": "Invesco CurrencyShares Swedish Krona Trust",
+     "similarity": 0.333,
+     "first_periodic": "2006-09-14",
+     "last_periodic": "2019-11-12",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1353615",
+     "name": "Invesco CurrencyShares Swiss Franc Trust",
+     "similarity": 0.333,
+     "first_periodic": "2006-09-14",
+     "last_periodic": "2026-11-06",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1353611",
+     "name": "Invesco CurrencyShares British Pound Sterling Trust",
+     "similarity": 0.286,
+     "first_periodic": "2006-09-14",
+     "last_periodic": "2026-11-06",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2007-06-14, first revenue fact 2012-01-13, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "873303",
@@ -4519,9 +6047,102 @@
    "first_revenue_fact": "2017-05-04",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1585689",
+     "name": "Hilton Worldwide Holdings Inc.",
+     "similarity": 1.0,
+     "first_periodic": "2014-02-27",
+     "last_periodic": "2026-10-27",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 2688000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 11272000000.0,
+       "predecessor_filed": "2016-02-26",
+       "rel_diff": 0.761533,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 2727000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 11663000000.0,
+       "predecessor_filed": "2017-02-15",
+       "rel_diff": 0.766184,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 292000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 1404000000.0,
+       "predecessor_filed": "2016-02-26",
+       "rel_diff": 0.792023,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 133000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 348000000.0,
+       "predecessor_filed": "2017-02-15",
+       "rel_diff": 0.617816,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 9834000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 26211000000.0,
+       "predecessor_filed": "2017-02-15",
+       "rel_diff": 0.624814,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 2593000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 4714000000.0,
+       "predecessor_filed": "2015-02-18",
+       "rel_diff": 0.449936,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 2797000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 5951000000.0,
+       "predecessor_filed": "2016-02-26",
+       "rel_diff": 0.529995,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 3823000000.0,
+       "successor_filed": "2018-03-01",
+       "predecessor": 5849000000.0,
+       "predecessor_filed": "2017-02-15",
+       "rel_diff": 0.346384,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Hilton Worldwide Holdings Inc. (CIK 1585689) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1691303",
@@ -4549,9 +6170,10 @@
    "first_revenue_fact": "2021-05-05",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2018-11-21, first revenue fact 2021-05-05, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1831651",
@@ -4579,9 +6201,10 @@
    "first_revenue_fact": "2024-08-14",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2021-09-20, first revenue fact 2024-08-14, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1658551",
@@ -4752,8 +6375,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-11-13), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2023-11-13), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1587732",
@@ -4766,45 +6389,10 @@
    "first_revenue_fact": "2019-02-20",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual RegulatedOperatingRevenueGas 1,376,649,000 for 2012-12-31 filed 2015-02-19 (0001587732-15-000013), before the first mapped revenue fact 2019-02-20",
-   "evidence": [
-    {
-     "filed": "2015-02-19",
-     "concept": "RegulatedOperatingRevenueGas",
-     "end": "2012-12-31",
-     "value": 1376649000,
-     "accession": "0001587732-15-000013"
-    },
-    {
-     "filed": "2015-02-19",
-     "concept": "RegulatedOperatingRevenueGas",
-     "end": "2013-12-31",
-     "value": 1689952000,
-     "accession": "0001587732-15-000013"
-    },
-    {
-     "filed": "2015-02-19",
-     "concept": "RegulatedOperatingRevenueGas",
-     "end": "2014-12-31",
-     "value": 1818906000,
-     "accession": "0001587732-15-000013"
-    },
-    {
-     "filed": "2015-02-27",
-     "concept": "RegulatedOperatingRevenueGas",
-     "end": "2012-12-31",
-     "value": 1376649000,
-     "accession": "0001587732-15-000016"
-    },
-    {
-     "filed": "2015-02-27",
-     "concept": "RegulatedOperatingRevenueGas",
-     "end": "2013-12-31",
-     "value": 1689952000,
-     "accession": "0001587732-15-000016"
-    }
-   ]
+   "pre_revenue_candidate": true,
+   "candidates": [],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2014-02-25, first revenue fact 2019-02-20, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1674910",
@@ -4855,22 +6443,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual IncreaseDecreaseInDeferredRevenue 1,980,952 for 2012-12-31 filed 2013-03-21 (0001144204-13-016691), before the first mapped revenue fact 2018-08-09",
+   "why": "annual LicensesRevenue 19,048 for 2012-12-31 filed 2013-03-21 (0001144204-13-016691), before the first mapped revenue fact 2018-08-09",
    "evidence": [
-    {
-     "filed": "2013-03-21",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2012-12-31",
-     "value": 1980952,
-     "accession": "0001144204-13-016691"
-    },
-    {
-     "filed": "2013-03-21",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2012-12-31",
-     "value": 1980952,
-     "accession": "0001144204-13-016691"
-    },
     {
      "filed": "2013-03-21",
      "concept": "LicensesRevenue",
@@ -4887,10 +6461,24 @@
     },
     {
      "filed": "2014-03-07",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
+     "concept": "LicensesRevenue",
      "end": "2012-12-31",
-     "value": 1980952,
+     "value": 19048,
      "accession": "0001144204-14-014207"
+    },
+    {
+     "filed": "2014-03-07",
+     "concept": "LicensesRevenue",
+     "end": "2013-12-31",
+     "value": 152381,
+     "accession": "0001144204-14-014207"
+    },
+    {
+     "filed": "2015-03-16",
+     "concept": "LicensesRevenue",
+     "end": "2013-12-31",
+     "value": 152381,
+     "accession": "0001144204-15-016369"
     }
    ]
   },
@@ -5013,38 +6601,10 @@
    "first_revenue_fact": "2018-08-08",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual IncreaseDecreaseInDeferredRevenue 28,398,000 for 2014-12-31 filed 2016-03-18 (0001564590-16-015044), before the first mapped revenue fact 2018-08-08",
-   "evidence": [
-    {
-     "filed": "2016-03-18",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2014-12-31",
-     "value": 28398000,
-     "accession": "0001564590-16-015044"
-    },
-    {
-     "filed": "2017-03-13",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2014-12-31",
-     "value": 28398000,
-     "accession": "0001564590-17-004088"
-    },
-    {
-     "filed": "2017-03-13",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2016-12-31",
-     "value": 30801000,
-     "accession": "0001564590-17-004088"
-    },
-    {
-     "filed": "2018-03-08",
-     "concept": "IncreaseDecreaseInDeferredRevenue",
-     "end": "2016-12-31",
-     "value": 30801000,
-     "accession": "0001564590-18-004940"
-    }
-   ]
+   "pre_revenue_candidate": true,
+   "candidates": [],
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2015-11-18, first revenue fact 2018-08-08, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1713683",
@@ -5102,7 +6662,19 @@
    "first_revenue_fact": "2019-08-06",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "812011",
+     "name": "VAIL RESORTS INC",
+     "similarity": 0.333,
+     "first_periodic": "1996-05-15",
+     "last_periodic": "2026-09-28",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -5133,8 +6705,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2017-12, more than 2 years before the filer's first report (2023-02-27), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2017-12, more than 2 years before the filer's first report (2023-02-27), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1490978",
@@ -5207,7 +6779,30 @@
    "first_revenue_fact": "2021-03-02",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "320121",
+     "name": "TELOS CORP",
+     "similarity": 1.0,
+     "first_periodic": "1995-05-03",
+     "last_periodic": "2026-11-09",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1015155",
+     "name": "CHARLES & COLVARD LTD",
+     "similarity": 1.0,
+     "first_periodic": "1998-05-13",
+     "last_periodic": "2025-08-04",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -5252,7 +6847,19 @@
    "first_revenue_fact": "2021-09-10",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "889353",
+     "name": "Sentinel Holdings Ltd.",
+     "similarity": 0.5,
+     "first_periodic": "1996-11-12",
+     "last_periodic": "2026-11-20",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -5268,8 +6875,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2026-03-17), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2026-03-17), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1812477",
@@ -5315,9 +6922,83 @@
    "first_revenue_fact": "2022-05-12",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1362705",
+     "name": "Evolve Transition Infrastructure LP",
+     "similarity": 1.0,
+     "first_periodic": "2007-03-12",
+     "last_periodic": "2023-11-13",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 5,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2020-12-31",
+       "successor": 17603000000.0,
+       "successor_filed": "2023-02-16",
+       "predecessor": 56993000.0,
+       "predecessor_filed": "2021-03-16",
+       "rel_diff": 307.862492,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 19649000000.0,
+       "successor_filed": "2023-02-16",
+       "predecessor": 51482000.0,
+       "predecessor_filed": "2022-03-30",
+       "rel_diff": 380.667379,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": 589000000.0,
+       "successor_filed": "2023-02-16",
+       "predecessor": -118761000.0,
+       "predecessor_filed": "2021-03-16",
+       "rel_diff": 5.959541,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": -205000000.0,
+       "successor_filed": "2023-02-16",
+       "predecessor": -154539000.0,
+       "predecessor_filed": "2022-03-30",
+       "rel_diff": 0.326526,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2021-12-31",
+       "successor": 48086000000.0,
+       "successor_filed": "2023-02-16",
+       "predecessor": 260699000.0,
+       "predecessor_filed": "2022-03-30",
+       "rel_diff": 183.450266,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1168165",
+     "name": "CONSTELLATION ENERGY GENERATION LLC",
+     "similarity": 0.667,
+     "first_periodic": "2002-05-10",
+     "last_periodic": "2026-11-09",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Evolve Transition Infrastructure LP (CIK 1362705) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1992243",
@@ -5337,6 +7018,7 @@
     }
    ],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [
     {
      "cik": "1844224",
@@ -5474,9 +7156,102 @@
    "first_revenue_fact": "2024-08-21",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2024-08-21), and no predecessor matches"
+   "candidates": [
+    {
+     "cik": "876343",
+     "name": "Lineage Cell Therapeutics, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "1996-11-14",
+     "last_periodic": "2026-11-12",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 4928000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": 14703000.0,
+       "predecessor_filed": "2023-03-09",
+       "rel_diff": 334.169693,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2023-12-31",
+       "successor": 5342000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": 8945000.0,
+       "predecessor_filed": "2024-03-07",
+       "rel_diff": 596.205143,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": -63000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": -26273000.0,
+       "predecessor_filed": "2023-03-09",
+       "rel_diff": 1.397899,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2023-12-31",
+       "successor": -77000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": -21486000.0,
+       "predecessor_filed": "2024-03-07",
+       "rel_diff": 2.583729,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2023-12-31",
+       "successor": 18871000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": 101019000.0,
+       "predecessor_filed": "2024-03-07",
+       "rel_diff": 185.806442,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 4934000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": 90898000.0,
+       "predecessor_filed": "2022-03-10",
+       "rel_diff": 53.280622,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 5809000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": 71936000.0,
+       "predecessor_filed": "2023-03-09",
+       "rel_diff": 79.752335,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": 5673000000.0,
+       "successor_filed": "2025-02-26",
+       "predecessor": 62023000.0,
+       "predecessor_filed": "2024-03-07",
+       "rel_diff": 90.466069,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Lineage Cell Therapeutics, Inc. (CIK 876343) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "2011286",
@@ -5489,7 +7264,19 @@
    "first_revenue_fact": "2024-12-17",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "1018724",
+     "name": "AMAZON COM INC",
+     "similarity": 0.333,
+     "first_periodic": "1997-08-14",
+     "last_periodic": "2026-10-30",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -5534,9 +7321,194 @@
    "first_revenue_fact": "2016-12-01",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "4281",
+     "name": "Howmet Aerospace Inc.",
+     "similarity": 1.0,
+     "first_periodic": "1994-03-11",
+     "last_periodic": "2026-10-29",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2014-12-31",
+       "successor": 13147000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 23906000000.0,
+       "predecessor_filed": "2015-02-19",
+       "rel_diff": 0.450054,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 11199000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 22534000000.0,
+       "predecessor_filed": "2016-02-19",
+       "rel_diff": 0.503018,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2014-12-31",
+       "successor": -256000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 268000000.0,
+       "predecessor_filed": "2015-02-19",
+       "rel_diff": 1.955224,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": -863000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": -322000000.0,
+       "predecessor_filed": "2016-02-19",
+       "rel_diff": 1.680124,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 16413000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 36528000000.0,
+       "predecessor_filed": "2016-02-19",
+       "rel_diff": 0.550673,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2013-12-31",
+       "successor": 14789000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 13522000000.0,
+       "predecessor_filed": "2014-02-13",
+       "rel_diff": 0.093699,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 13073000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 14794000000.0,
+       "predecessor_filed": "2015-02-19",
+       "rel_diff": 0.116331,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 11513000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 14131000000.0,
+       "predecessor_filed": "2016-02-19",
+       "rel_diff": 0.185266,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1174891",
+     "name": "TerraVolt Holdings, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2008-12-22",
+     "last_periodic": "2026-11-16",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2014-12-31",
+       "successor": 13147000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 104628.0,
+       "predecessor_filed": "2015-03-31",
+       "rel_diff": 125653.700463,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 11199000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 93114.0,
+       "predecessor_filed": "2016-03-30",
+       "rel_diff": 120270.924737,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2014-12-31",
+       "successor": -256000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": -51361.0,
+       "predecessor_filed": "2015-03-31",
+       "rel_diff": 4983.326629,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": -863000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": -175748.0,
+       "predecessor_filed": "2016-03-30",
+       "rel_diff": 4909.439948,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 16413000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": 2582804.0,
+       "predecessor_filed": "2016-03-30",
+       "rel_diff": 6353.721458,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2013-12-31",
+       "successor": 14789000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": -67503.0,
+       "predecessor_filed": "2014-03-27",
+       "rel_diff": 219087.559116,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 13073000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": -118864.0,
+       "predecessor_filed": "2015-03-31",
+       "rel_diff": 109983.837529,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 11513000000.0,
+       "successor_filed": "2017-03-15",
+       "predecessor": -294612.0,
+       "predecessor_filed": "2016-03-30",
+       "rel_diff": 39079.516829,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Howmet Aerospace Inc. (CIK 4281) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1618732",
@@ -5565,29 +7537,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "class": "REVENUE CONCEPT OUTSIDE FB40'S MAP",
-   "why": "annual ContractRevenueCost 4,763,919,000 for 2009-12-31 filed 2012-03-02 (0001140361-12-012479), before the first mapped revenue fact 2018-05-09",
+   "why": "annual ContractsRevenue 5,151,966,000 for 2009-12-31 filed 2012-03-02 (0001140361-12-012479), before the first mapped revenue fact 2018-05-09",
    "evidence": [
-    {
-     "filed": "2012-03-02",
-     "concept": "ContractRevenueCost",
-     "end": "2009-12-31",
-     "value": 4763919000,
-     "accession": "0001140361-12-012479"
-    },
-    {
-     "filed": "2012-03-02",
-     "concept": "ContractRevenueCost",
-     "end": "2010-12-31",
-     "value": 2861362000,
-     "accession": "0001140361-12-012479"
-    },
-    {
-     "filed": "2012-03-02",
-     "concept": "ContractRevenueCost",
-     "end": "2011-12-31",
-     "value": 3320976000,
-     "accession": "0001140361-12-012479"
-    },
     {
      "filed": "2012-03-02",
      "concept": "ContractsRevenue",
@@ -5601,6 +7552,27 @@
      "end": "2010-12-31",
      "value": 3199210000,
      "accession": "0001140361-12-012479"
+    },
+    {
+     "filed": "2012-03-02",
+     "concept": "ContractsRevenue",
+     "end": "2011-12-31",
+     "value": 3716317000,
+     "accession": "0001140361-12-012479"
+    },
+    {
+     "filed": "2013-02-25",
+     "concept": "ContractsRevenue",
+     "end": "2010-12-31",
+     "value": 3199210000,
+     "accession": "0001140361-13-009018"
+    },
+    {
+     "filed": "2013-02-25",
+     "concept": "ContractsRevenue",
+     "end": "2011-12-31",
+     "value": 3716317000,
+     "accession": "0001140361-13-009018"
     }
    ]
   },
@@ -5615,9 +7587,82 @@
    "first_revenue_fact": "2016-08-08",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1452168",
+     "name": "CNL Growth Properties, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2009-11-12",
+     "last_periodic": "2017-08-04",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 6,
+     "rows": [
+      {
+       "label": "net_income",
+       "end": "2014-12-31",
+       "successor": 0.0,
+       "successor_filed": "2017-03-06",
+       "predecessor": -2189004.0,
+       "predecessor_filed": "2015-03-18",
+       "rel_diff": 1.0,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 0.0,
+       "successor_filed": "2017-03-06",
+       "predecessor": 30902630.0,
+       "predecessor_filed": "2016-03-18",
+       "rel_diff": 1.0,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 7793639000.0,
+       "successor_filed": "2017-03-06",
+       "predecessor": 442666567.0,
+       "predecessor_filed": "2016-03-18",
+       "rel_diff": 16.606116,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2013-12-31",
+       "successor": 6296856000.0,
+       "successor_filed": "2017-03-06",
+       "predecessor": 134378111.0,
+       "predecessor_filed": "2014-03-24",
+       "rel_diff": 45.859239,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 6127347000.0,
+       "successor_filed": "2017-03-06",
+       "predecessor": 193910933.0,
+       "predecessor_filed": "2015-03-18",
+       "rel_diff": 30.59877,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 6058959000.0,
+       "successor_filed": "2017-03-06",
+       "predecessor": 147888528.0,
+       "predecessor_filed": "2016-03-18",
+       "rel_diff": 39.96977,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "CNL Growth Properties, Inc. (CIK 1452168) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1640428",
@@ -5631,8 +7676,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-08-10), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2018-08-10), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1679273",
@@ -5806,9 +7851,92 @@
    "first_revenue_fact": "2017-05-11",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1355839",
+     "name": "INTELLIGENT PROTECTION MANAGEMENT CORP.",
+     "similarity": 0.5,
+     "first_periodic": "2008-05-16",
+     "last_periodic": "2026-11-10",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 7,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 58663000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": 12021030.0,
+       "predecessor_filed": "2016-03-14",
+       "rel_diff": 3.880031,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 404482000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": 20988429.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 18.271666,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": -372893000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": -1297852.0,
+       "predecessor_filed": "2016-03-14",
+       "rel_diff": 286.315503,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": -514643000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": -1452776.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 353.248005,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 1722792000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": 27524151.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 61.592012,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 764145000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": -1663024.0,
+       "predecessor_filed": "2016-03-14",
+       "rel_diff": 460.491264,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 1518914000.0,
+       "successor_filed": "2018-02-22",
+       "predecessor": 20843462.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 71.872443,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "INTELLIGENT PROTECTION MANAGEMENT CORP. (CIK 1355839) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1535379",
@@ -5836,9 +7964,102 @@
    "first_revenue_fact": "2017-08-04",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1466258",
+     "name": "Trane Technologies plc",
+     "similarity": 1.0,
+     "first_periodic": "2009-08-06",
+     "last_periodic": "2026-10-29",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 2126900000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 13300700000.0,
+       "predecessor_filed": "2016-02-12",
+       "rel_diff": 0.840091,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 1939400000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 13508900000.0,
+       "predecessor_filed": "2017-02-13",
+       "rel_diff": 0.856435,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": -351200000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 664600000.0,
+       "predecessor_filed": "2016-02-12",
+       "rel_diff": 1.528438,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": -36600000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 1476200000.0,
+       "predecessor_filed": "2017-02-13",
+       "rel_diff": 1.024793,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2015-12-31",
+       "successor": 4462000000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 16738800000.0,
+       "predecessor_filed": "2016-02-12",
+       "rel_diff": 0.733434,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 4316000000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 17397400000.0,
+       "predecessor_filed": "2017-02-13",
+       "rel_diff": 0.751917,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 405500000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 5879200000.0,
+       "predecessor_filed": "2016-02-12",
+       "rel_diff": 0.931028,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 271800000.0,
+       "successor_filed": "2018-02-16",
+       "predecessor": 6718300000.0,
+       "predecessor_filed": "2017-02-13",
+       "rel_diff": 0.959543,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Trane Technologies plc (CIK 1466258) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1702780",
@@ -5909,9 +8130,114 @@
     }
    ],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "54476",
+     "name": "EVERGY METRO, INC.",
+     "similarity": 0.5,
+     "first_periodic": "1994-03-25",
+     "last_periodic": "2026-11-05",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "54507",
+     "name": "EVERGY KANSAS CENTRAL, INC.",
+     "similarity": 0.333,
+     "first_periodic": "1994-03-22",
+     "last_periodic": "2026-11-05",
+     "verdict": "VERIFIED SUCCESSOR",
+     "labels_equal": 4,
+     "contradictions": 0,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 2562100000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 2562087000.0,
+       "predecessor_filed": "2017-02-22",
+       "rel_diff": 5e-06,
+       "equal": true
+      },
+      {
+       "label": "revenue",
+       "end": "2017-12-31",
+       "successor": 2571000000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 2571003000.0,
+       "predecessor_filed": "2018-02-21",
+       "rel_diff": 1e-06,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 346600000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 346577000.0,
+       "predecessor_filed": "2017-02-22",
+       "rel_diff": 6.6e-05,
+       "equal": true
+      },
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": 323900000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 323920000.0,
+       "predecessor_filed": "2018-02-21",
+       "rel_diff": 6.2e-05,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2017-12-31",
+       "successor": 11624400000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 11624368000.0,
+       "predecessor_filed": "2018-02-21",
+       "rel_diff": 3e-06,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 3671900000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 3671963000.0,
+       "predecessor_filed": "2016-02-24",
+       "rel_diff": 1.7e-05,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 3833200000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 3833190000.0,
+       "predecessor_filed": "2017-02-22",
+       "rel_diff": 3e-06,
+       "equal": true
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": 3860400000.0,
+       "successor_filed": "2019-02-22",
+       "predecessor": 3860437000.0,
+       "predecessor_filed": "2018-02-21",
+       "rel_diff": 1e-05,
+       "equal": true
+      }
+     ]
+    }
+   ],
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "54507",
+   "why": "EVERGY KANSAS CENTRAL, INC. (CIK 54507): 4 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1724670",
@@ -5924,7 +8250,30 @@
    "first_revenue_fact": "2018-08-14",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "1415605",
+     "name": "Qornerstone Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2008-12-15",
+     "last_periodic": "2022-09-28",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1275014",
+     "name": "Ultra Clean Holdings, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2004-05-10",
+     "last_periodic": "2026-10-28",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -5984,9 +8333,10 @@
    "first_revenue_fact": "2019-08-12",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2018-03-29, first revenue fact 2019-08-12, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1759509",
@@ -6044,7 +8394,19 @@
    "first_revenue_fact": "2019-06-07",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "1467761",
+     "name": "FiEE, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2009-11-13",
+     "last_periodic": "2026-11-13",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -6119,7 +8481,19 @@
    "first_revenue_fact": "2019-11-06",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "879407",
+     "name": "ARROWHEAD PHARMACEUTICALS, INC.",
+     "similarity": 0.5,
+     "first_periodic": "1998-08-07",
+     "last_periodic": "2026-11-12",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -6200,9 +8574,10 @@
    "first_revenue_fact": "2020-08-14",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2015-08-12, first revenue fact 2020-08-14, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1802768",
@@ -6281,9 +8656,102 @@
    "first_revenue_fact": "2020-08-12",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1123360",
+     "name": "GLOBAL PAYMENTS INC",
+     "similarity": 0.5,
+     "first_periodic": "2001-01-03",
+     "last_periodic": "2026-11-05",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 560600000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 3366366000.0,
+       "predecessor_filed": "2019-02-21",
+       "rel_diff": 0.83347,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 731400000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 4911892000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 0.851096,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": -55400000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 452053000.0,
+       "predecessor_filed": "2019-02-21",
+       "rel_diff": 1.122552,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": -56600000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 430613000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 1.131441,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2019-12-31",
+       "successor": 784000000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 44480162000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 0.982374,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": 96200000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 3965231000.0,
+       "predecessor_filed": "2018-02-23",
+       "rel_diff": 0.975739,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": 35900000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 4186343000.0,
+       "predecessor_filed": "2019-02-21",
+       "rel_diff": 0.991424,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -32900000.0,
+       "successor_filed": "2021-03-08",
+       "predecessor": 28054989000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 1.001173,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "GLOBAL PAYMENTS INC (CIK 1123360) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1743759",
@@ -6311,9 +8779,194 @@
    "first_revenue_fact": "2020-11-13",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1568162",
+     "name": "Necessity Retail REIT, Inc.",
+     "similarity": 0.5,
+     "first_periodic": "2013-05-14",
+     "last_periodic": "2023-08-03",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 113955000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 291207000.0,
+       "predecessor_filed": "2019-03-07",
+       "rel_diff": 0.60868,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 148857000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 299744000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 0.503386,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": -52674000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": -37409000.0,
+       "predecessor_filed": "2019-03-07",
+       "rel_diff": 0.408057,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": -87190000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 4163000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 21.944031,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2019-12-31",
+       "successor": 499881000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 3490188000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 0.856775,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": -161753000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 1741056000.0,
+       "predecessor_filed": "2018-03-19",
+       "rel_diff": 1.092905,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -204410000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 1609735000.0,
+       "predecessor_filed": "2019-03-07",
+       "rel_diff": 1.126984,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -280864000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 1702230000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 1.164998,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "5272",
+     "name": "AMERICAN INTERNATIONAL GROUP, INC.",
+     "similarity": 0.5,
+     "first_periodic": "1994-03-30",
+     "last_periodic": "2026-11-04",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 113955000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 47389000000.0,
+       "predecessor_filed": "2019-02-15",
+       "rel_diff": 0.997595,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 148857000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 49746000000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 0.997008,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": -52674000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": -6000000.0,
+       "predecessor_filed": "2019-02-15",
+       "rel_diff": 7.779,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": -87190000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 3348000000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 1.026042,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2019-12-31",
+       "successor": 499881000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 525064000000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 0.999048,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": -161753000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 65708000000.0,
+       "predecessor_filed": "2018-02-16",
+       "rel_diff": 1.002462,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -204410000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 57309000000.0,
+       "predecessor_filed": "2019-02-15",
+       "rel_diff": 1.003567,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -280864000.0,
+       "successor_filed": "2021-03-26",
+       "predecessor": 67427000000.0,
+       "predecessor_filed": "2020-02-21",
+       "rel_diff": 1.004165,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Necessity Retail REIT, Inc. (CIK 1568162) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1321655",
@@ -6505,9 +9158,62 @@
    "first_revenue_fact": "2021-11-09",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1788028",
+     "name": "Jasper Therapeutics, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2020-03-26",
+     "last_periodic": "2026-11-16",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 4,
+     "rows": [
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": -24567000.0,
+       "successor_filed": "2022-02-17",
+       "predecessor": -590701.0,
+       "predecessor_filed": "2021-03-30",
+       "rel_diff": 40.589569,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2020-12-31",
+       "successor": 175082000.0,
+       "successor_filed": "2022-02-17",
+       "predecessor": 101261021.0,
+       "predecessor_filed": "2021-03-30",
+       "rel_diff": 0.729017,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -62879000.0,
+       "successor_filed": "2022-02-17",
+       "predecessor": 101693635.0,
+       "predecessor_filed": "2020-03-26",
+       "rel_diff": 1.618318,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": -67120000.0,
+       "successor_filed": "2022-02-17",
+       "predecessor": 5000010.0,
+       "predecessor_filed": "2021-03-30",
+       "rel_diff": 14.423973,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Jasper Therapeutics, Inc. (CIK 1788028) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1544522",
@@ -6535,9 +9241,82 @@
    "first_revenue_fact": "2021-11-12",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1411168",
+     "name": "Dutch Oven Gold Group Inc.",
+     "similarity": 0.25,
+     "first_periodic": "2008-10-01",
+     "last_periodic": "2025-02-13",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 6,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 238368000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 0.0,
+       "predecessor_filed": "2020-01-27",
+       "rel_diff": 238368000.0,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2020-12-31",
+       "successor": 327413000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 0.0,
+       "predecessor_filed": "2021-02-04",
+       "rel_diff": 327413000.0,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": 0.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -64161.0,
+       "predecessor_filed": "2020-01-27",
+       "rel_diff": 1.0,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": 0.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -64161.0,
+       "predecessor_filed": "2021-02-04",
+       "rel_diff": 1.0,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2020-12-31",
+       "successor": 259659000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 0.0,
+       "predecessor_filed": "2021-02-04",
+       "rel_diff": 259659000.0,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 75990000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 0.0,
+       "predecessor_filed": "2021-02-04",
+       "rel_diff": 75990000.0,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Dutch Oven Gold Group Inc. (CIK 1411168) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1650164",
@@ -6658,9 +9437,276 @@
    "first_revenue_fact": "2023-08-14",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1556593",
+     "name": "Rithm Capital Corp.",
+     "similarity": 0.5,
+     "first_periodic": "2013-06-12",
+     "last_periodic": "2026-11-02",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 3057500000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 3622006000.0,
+       "predecessor_filed": "2022-02-17",
+       "rel_diff": 0.155855,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 3096100000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 4726927000.0,
+       "predecessor_filed": "2023-02-17",
+       "rel_diff": 0.345008,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 98000000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 805582000.0,
+       "predecessor_filed": "2022-02-17",
+       "rel_diff": 0.878349,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 192900000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 983285000.0,
+       "predecessor_filed": "2023-02-17",
+       "rel_diff": 0.803821,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2022-12-31",
+       "successor": 4287900000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 32479336000.0,
+       "predecessor_filed": "2023-02-17",
+       "rel_diff": 0.867981,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 3291600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 5429684000.0,
+       "predecessor_filed": "2021-02-16",
+       "rel_diff": 0.393777,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 3260600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 6669380000.0,
+       "predecessor_filed": "2022-02-17",
+       "rel_diff": 0.511109,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 3342600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 7010068000.0,
+       "predecessor_filed": "2023-02-17",
+       "rel_diff": 0.523172,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1498828",
+     "name": "Howard Hughes Corp",
+     "similarity": 0.5,
+     "first_periodic": "2010-11-23",
+     "last_periodic": "2026-11-12",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 7,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 3057500000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 1427901000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 1.141255,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 3096100000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 1608488000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.924851,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 98000000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 48924000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 1.003107,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 192900000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 184636000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.044758,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2022-12-31",
+       "successor": 4287900000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 9603463000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.553505,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 3291600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 3715023000.0,
+       "predecessor_filed": "2021-02-25",
+       "rel_diff": 0.113976,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 3260600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 3710670000.0,
+       "predecessor_filed": "2022-02-28",
+       "rel_diff": 0.121291,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 3342600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 3606112000.0,
+       "predecessor_filed": "2023-02-27",
+       "rel_diff": 0.073074,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1416090",
+     "name": "BLUSKY AI INC.",
+     "similarity": 0.333,
+     "first_periodic": "2008-06-02",
+     "last_periodic": "2026-11-16",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 7,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2021-12-31",
+       "successor": 3057500000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 4725778.0,
+       "predecessor_filed": "2022-04-15",
+       "rel_diff": 645.983417,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2021-12-31",
+       "successor": 98000000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": -2839645.0,
+       "predecessor_filed": "2022-04-15",
+       "rel_diff": 35.511356,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 192900000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": -4147141.0,
+       "predecessor_filed": "2023-04-17",
+       "rel_diff": 47.513972,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2022-12-31",
+       "successor": 4287900000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": 1153403.0,
+       "predecessor_filed": "2023-04-17",
+       "rel_diff": 3716.607809,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": 3291600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": -29467242.0,
+       "predecessor_filed": "2021-04-15",
+       "rel_diff": 112.703701,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 3260600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": -30275558.0,
+       "predecessor_filed": "2022-04-15",
+       "rel_diff": 108.697437,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 3342600000.0,
+       "successor_filed": "2024-03-13",
+       "predecessor": -34131043.0,
+       "predecessor_filed": "2023-04-17",
+       "rel_diff": 98.934306,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Rithm Capital Corp. (CIK 1556593) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1713445",
@@ -6718,6 +9764,7 @@
    "first_revenue_fact": "2025-08-13",
    "succession_forms": [],
    "foreign_forms_before": [],
+   "pre_revenue_candidate": true,
    "candidates": [
     {
      "cik": "898770",
@@ -6731,8 +9778,8 @@
      "rows": []
     }
    ],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "class": "PRE-REVENUE COMPANY",
+   "why": "periodic reports from 2022-05-25, first revenue fact 2025-08-13, and no revenue concept of any kind earlier: kept out by FB69.1's operating test by design"
   },
   {
    "cik": "1769628",
@@ -6745,9 +9792,194 @@
    "first_revenue_fact": "2025-05-15",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1688126",
+     "name": "Crypto Co",
+     "similarity": 0.5,
+     "first_periodic": "2017-03-10",
+     "last_periodic": "2026-11-16",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2023-12-31",
+       "successor": 229000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 405397.0,
+       "predecessor_filed": "2024-04-16",
+       "rel_diff": 563.878378,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2024-12-31",
+       "successor": 1915000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 44814.0,
+       "predecessor_filed": "2025-06-13",
+       "rel_diff": 42731.181907,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2023-12-31",
+       "successor": -594000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -4915167.0,
+       "predecessor_filed": "2024-04-16",
+       "rel_diff": 119.850421,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2024-12-31",
+       "successor": -863000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -6643709.0,
+       "predecessor_filed": "2025-06-13",
+       "rel_diff": 128.897321,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2024-12-31",
+       "successor": 17833000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 1763.0,
+       "predecessor_filed": "2025-06-13",
+       "rel_diff": 10115143.639818,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": -11000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -3059440.0,
+       "predecessor_filed": "2023-04-17",
+       "rel_diff": 2.595429,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": -597000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -3949065.0,
+       "predecessor_filed": "2024-04-16",
+       "rel_diff": 150.175025,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2024-12-31",
+       "successor": -414000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -6698392.0,
+       "predecessor_filed": "2025-06-13",
+       "rel_diff": 60.805878,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1605888",
+     "name": "CIRCLE8 GROUP INC",
+     "similarity": 0.5,
+     "first_periodic": "2021-11-16",
+     "last_periodic": "2026-11-23",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2023-12-31",
+       "successor": 229000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 401374701.0,
+       "predecessor_filed": "2025-03-28",
+       "rel_diff": 0.429461,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2024-12-31",
+       "successor": 1915000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 442609814.0,
+       "predecessor_filed": "2025-03-28",
+       "rel_diff": 3.32661,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2023-12-31",
+       "successor": -594000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -5627591.0,
+       "predecessor_filed": "2024-04-10",
+       "rel_diff": 104.551381,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2024-12-31",
+       "successor": -863000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -135479890.0,
+       "predecessor_filed": "2025-03-28",
+       "rel_diff": 5.369949,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2024-12-31",
+       "successor": 17833000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 122751676.0,
+       "predecessor_filed": "2025-03-28",
+       "rel_diff": 144.277039,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": -11000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 4366886.0,
+       "predecessor_filed": "2023-03-16",
+       "rel_diff": 3.518957,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": -597000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": 607743.0,
+       "predecessor_filed": "2024-04-10",
+       "rel_diff": 983.32312,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2024-12-31",
+       "successor": -414000000.0,
+       "successor_filed": "2026-03-02",
+       "predecessor": -12016656.0,
+       "predecessor_filed": "2025-03-28",
+       "rel_diff": 33.45218,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Crypto Co (CIK 1688126) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1795586",
@@ -6790,9 +10022,102 @@
    "first_revenue_fact": "2025-08-12",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1001601",
+     "name": "MGT CAPITAL INVESTMENTS, INC.",
+     "similarity": 0.5,
+     "first_periodic": "1996-08-07",
+     "last_periodic": "2026-11-04",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2023-12-31",
+       "successor": 1450466000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": 399000.0,
+       "predecessor_filed": "2024-04-16",
+       "rel_diff": 3634.253133,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2024-12-31",
+       "successor": 1676253000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": 322000.0,
+       "predecessor_filed": "2025-11-10",
+       "rel_diff": 5204.754658,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2023-12-31",
+       "successor": 267562000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": -6133000.0,
+       "predecessor_filed": "2024-04-16",
+       "rel_diff": 44.62661,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2024-12-31",
+       "successor": 155667000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": 5521000.0,
+       "predecessor_filed": "2025-11-10",
+       "rel_diff": 27.195436,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2024-12-31",
+       "successor": 45834409000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": 764000.0,
+       "predecessor_filed": "2025-11-10",
+       "rel_diff": 59991.681937,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": -252101000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": -3734000.0,
+       "predecessor_filed": "2023-03-31",
+       "rel_diff": 66.514997,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": 339471000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": -8858000.0,
+       "predecessor_filed": "2024-04-16",
+       "rel_diff": 39.323662,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2024-12-31",
+       "successor": 570529000.0,
+       "successor_filed": "2026-03-09",
+       "predecessor": -2488000.0,
+       "predecessor_filed": "2025-11-10",
+       "rel_diff": 230.312299,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "MGT CAPITAL INVESTMENTS, INC. (CIK 1001601) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "2035989",
@@ -6997,6 +10322,28 @@
        "equal": false
       }
      ]
+    },
+    {
+     "cik": "1425205",
+     "name": "IOVANCE BIOTHERAPEUTICS, INC.",
+     "similarity": 0.333,
+     "first_periodic": "2008-05-08",
+     "last_periodic": "2026-11-05",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    },
+    {
+     "cik": "1687542",
+     "name": "Freight Technologies, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2025-04-14",
+     "last_periodic": "2025-08-21",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
     }
    ],
    "class": "DIFFERENT REPORTING ENTITY",
@@ -7177,9 +10524,102 @@
    "first_revenue_fact": "2017-08-15",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "733076",
+     "name": "BRIGHTHOUSE LIFE INSURANCE Co",
+     "similarity": 0.25,
+     "first_periodic": "1995-05-15",
+     "last_periodic": "2026-11-09",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 1,
+     "contradictions": 7,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2015-12-31",
+       "successor": 8891000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 7104000000.0,
+       "predecessor_filed": "2016-03-25",
+       "rel_diff": 0.251548,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 3018000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 1180000000.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 1.557627,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2015-12-31",
+       "successor": 1119000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 839000000.0,
+       "predecessor_filed": "2016-03-25",
+       "rel_diff": 0.333731,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": -2939000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": -2937000000.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 0.000681,
+       "equal": true
+      },
+      {
+       "label": "assets",
+       "end": "2016-12-31",
+       "successor": 221930000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 199273000000.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 0.113698,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2014-12-31",
+       "successor": 17525000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 12006000000.0,
+       "predecessor_filed": "2015-03-30",
+       "rel_diff": 0.459687,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 16839000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 11563000000.0,
+       "predecessor_filed": "2016-03-25",
+       "rel_diff": 0.456283,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 14862000000.0,
+       "successor_filed": "2018-03-16",
+       "predecessor": 9717000000.0,
+       "predecessor_filed": "2017-03-28",
+       "rel_diff": 0.529484,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "BRIGHTHOUSE LIFE INSURANCE Co (CIK 733076) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1689796",
@@ -7192,7 +10632,19 @@
    "first_revenue_fact": "2017-08-14",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "1092796",
+     "name": "SMITH & WESSON BRANDS, INC.",
+     "similarity": 0.25,
+     "first_periodic": "2004-01-09",
+     "last_periodic": "2026-12-03",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -7237,7 +10689,19 @@
    "first_revenue_fact": "2018-06-20",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "1635626",
+     "name": "Equitable Financial Corp.",
+     "similarity": 0.5,
+     "first_periodic": "2015-06-29",
+     "last_periodic": "2018-05-14",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -7282,9 +10746,174 @@
    "first_revenue_fact": "2018-11-13",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1556593",
+     "name": "Rithm Capital Corp.",
+     "similarity": 0.5,
+     "first_periodic": "2013-06-12",
+     "last_periodic": "2026-11-02",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 6,
+     "rows": [
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 177000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 582716000.0,
+       "predecessor_filed": "2017-02-22",
+       "rel_diff": 0.69625,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": -394000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 1014652000.0,
+       "predecessor_filed": "2018-02-15",
+       "rel_diff": 1.38831,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2017-12-31",
+       "successor": 4473000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 22213562000.0,
+       "predecessor_filed": "2018-02-15",
+       "rel_diff": 0.798637,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 2719000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 2986580000.0,
+       "predecessor_filed": "2016-02-26",
+       "rel_diff": 0.089594,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 2874000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 3468177000.0,
+       "predecessor_filed": "2017-02-22",
+       "rel_diff": 0.171323,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": 2603000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 4796162000.0,
+       "predecessor_filed": "2018-02-15",
+       "rel_diff": 0.457274,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1498828",
+     "name": "Howard Hughes Corp",
+     "similarity": 0.5,
+     "first_periodic": "2010-11-23",
+     "last_periodic": "2026-11-12",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2016-12-31",
+       "successor": 4455000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 1035005000.0,
+       "predecessor_filed": "2017-02-23",
+       "rel_diff": 3.304327,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2017-12-31",
+       "successor": 4519000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 1100120000.0,
+       "predecessor_filed": "2018-02-26",
+       "rel_diff": 3.107734,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2016-12-31",
+       "successor": 177000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 202326000.0,
+       "predecessor_filed": "2017-02-23",
+       "rel_diff": 0.125174,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": -394000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 166623000.0,
+       "predecessor_filed": "2018-02-26",
+       "rel_diff": 3.36462,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2017-12-31",
+       "successor": 4473000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 6729064000.0,
+       "predecessor_filed": "2018-02-26",
+       "rel_diff": 0.335272,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2015-12-31",
+       "successor": 2719000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 2363889000.0,
+       "predecessor_filed": "2016-02-29",
+       "rel_diff": 0.150223,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": 2874000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 2571510000.0,
+       "predecessor_filed": "2017-02-23",
+       "rel_diff": 0.117631,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": 2603000000.0,
+       "successor_filed": "2019-03-18",
+       "predecessor": 3188551000.0,
+       "predecessor_filed": "2018-02-26",
+       "rel_diff": 0.183642,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Rithm Capital Corp. (CIK 1556593) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1576280",
@@ -7312,102 +10941,9 @@
    "first_revenue_fact": "2019-05-17",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [
-    {
-     "cik": "1425289",
-     "name": "BRIGHTLANE CORP.",
-     "similarity": 0.25,
-     "first_periodic": "2008-11-13",
-     "last_periodic": "2019-11-15",
-     "verdict": "DIFFERENT REPORTING ENTITY",
-     "labels_equal": 0,
-     "contradictions": 8,
-     "rows": [
-      {
-       "label": "revenue",
-       "end": "2017-12-31",
-       "successor": 472852000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": 133328.0,
-       "predecessor_filed": "2018-04-02",
-       "rel_diff": 3545.531861,
-       "equal": false
-      },
-      {
-       "label": "revenue",
-       "end": "2018-12-31",
-       "successor": 755932000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": 206881.0,
-       "predecessor_filed": "2019-04-16",
-       "rel_diff": 3652.945988,
-       "equal": false
-      },
-      {
-       "label": "net_income",
-       "end": "2017-12-31",
-       "successor": -130044000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": -1235556.0,
-       "predecessor_filed": "2018-04-02",
-       "rel_diff": 104.251401,
-       "equal": false
-      },
-      {
-       "label": "net_income",
-       "end": "2018-12-31",
-       "successor": -62974000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": -405854.0,
-       "predecessor_filed": "2019-04-16",
-       "rel_diff": 154.164172,
-       "equal": false
-      },
-      {
-       "label": "assets",
-       "end": "2018-12-31",
-       "successor": 1152731000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": 745149.0,
-       "predecessor_filed": "2019-04-16",
-       "rel_diff": 1545.980537,
-       "equal": false
-      },
-      {
-       "label": "equity_total",
-       "end": "2016-12-31",
-       "successor": -448286000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": 2546733.0,
-       "predecessor_filed": "2017-04-17",
-       "rel_diff": 177.023949,
-       "equal": false
-      },
-      {
-       "label": "equity_total",
-       "end": "2017-12-31",
-       "successor": -546464000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": -732692.0,
-       "predecessor_filed": "2018-04-02",
-       "rel_diff": 744.830444,
-       "equal": false
-      },
-      {
-       "label": "equity_total",
-       "end": "2018-12-31",
-       "successor": -594563000.0,
-       "successor_filed": "2020-02-07",
-       "predecessor": -839608.0,
-       "predecessor_filed": "2019-04-16",
-       "rel_diff": 707.143562,
-       "equal": false
-      }
-     ]
-    }
-   ],
-   "class": "DIFFERENT REPORTING ENTITY",
-   "why": "BRIGHTLANE CORP. (CIK 1425289) matches by name and timing, but its figures differ from the successor's comparatives"
+   "candidates": [],
+   "class": "NEW ISSUER",
+   "why": "no earlier registrant matches by name, timing and figures"
   },
   {
    "cik": "1548187",
@@ -7450,9 +10986,144 @@
    "first_revenue_fact": "2019-06-12",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1130713",
+     "name": "NEIGHBORHOOD INTELLIGENCE, INC.",
+     "similarity": 0.5,
+     "first_periodic": "2002-08-14",
+     "last_periodic": "2026-11-05",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2017-12-31",
+       "successor": 32581000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": 1744756000.0,
+       "predecessor_filed": "2018-03-15",
+       "rel_diff": 0.981326,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 87934000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": 1821592000.0,
+       "predecessor_filed": "2019-03-18",
+       "rel_diff": 0.951727,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": -30384000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": -109878000.0,
+       "predecessor_filed": "2018-03-15",
+       "rel_diff": 0.723475,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": -29886000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": -206070000.0,
+       "predecessor_filed": "2019-03-18",
+       "rel_diff": 0.854972,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2018-12-31",
+       "successor": 133749000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": 461219000.0,
+       "predecessor_filed": "2019-03-18",
+       "rel_diff": 0.71001,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": -66573000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": 172960000.0,
+       "predecessor_filed": "2017-03-03",
+       "rel_diff": 1.384904,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": -95913000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": 172123000.0,
+       "predecessor_filed": "2018-03-15",
+       "rel_diff": 1.557235,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2018-12-31",
+       "successor": -121750000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": 210706000.0,
+       "predecessor_filed": "2019-03-18",
+       "rel_diff": 1.577819,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1641631",
+     "name": "Beyond Air, Inc.",
+     "similarity": 0.333,
+     "first_periodic": "2016-02-23",
+     "last_periodic": "2026-11-12",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 3,
+     "rows": [
+      {
+       "label": "net_income",
+       "end": "2017-12-31",
+       "successor": -30384000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": -18044000.0,
+       "predecessor_filed": "2018-03-30",
+       "rel_diff": 0.683884,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2016-12-31",
+       "successor": -66573000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": -73546.0,
+       "predecessor_filed": "2017-03-31",
+       "rel_diff": 904.188589,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2017-12-31",
+       "successor": -95913000.0,
+       "successor_filed": "2020-03-19",
+       "predecessor": -8379000.0,
+       "predecessor_filed": "2018-03-30",
+       "rel_diff": 10.446831,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "NEIGHBORHOOD INTELLIGENCE, INC. (CIK 1130713) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1760965",
@@ -7630,7 +11301,19 @@
    "first_revenue_fact": "2020-05-11",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
+   "candidates": [
+    {
+     "cik": "1766352",
+     "name": "Carrier EQ, LLC",
+     "similarity": 0.5,
+     "first_periodic": "2019-08-21",
+     "last_periodic": "2022-01-24",
+     "verdict": "NO OVERLAP",
+     "labels_equal": 0,
+     "contradictions": 0,
+     "rows": []
+    }
+   ],
    "class": "NEW ISSUER",
    "why": "no earlier registrant matches by name, timing and figures"
   },
@@ -7707,6 +11390,78 @@
    "foreign_forms_before": [],
    "candidates": [
     {
+     "cik": "1018963",
+     "name": "ATI INC",
+     "similarity": 0.5,
+     "first_periodic": "1996-11-14",
+     "last_periodic": "2026-10-29",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 6,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2018-12-31",
+       "successor": 290783000.0,
+       "successor_filed": "2021-03-10",
+       "predecessor": 4046600000.0,
+       "predecessor_filed": "2019-02-28",
+       "rel_diff": 0.928141,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2019-12-31",
+       "successor": 647899000.0,
+       "successor_filed": "2021-03-10",
+       "predecessor": 4122500000.0,
+       "predecessor_filed": "2020-02-25",
+       "rel_diff": 0.842838,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2018-12-31",
+       "successor": -60764000.0,
+       "successor_filed": "2021-03-10",
+       "predecessor": 222400000.0,
+       "predecessor_filed": "2019-02-28",
+       "rel_diff": 1.273219,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2019-12-31",
+       "successor": 39745000.0,
+       "successor_filed": "2021-03-10",
+       "predecessor": 257600000.0,
+       "predecessor_filed": "2020-02-25",
+       "rel_diff": 0.84571,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2019-12-31",
+       "successor": 923581000.0,
+       "successor_filed": "2021-03-10",
+       "predecessor": 5634600000.0,
+       "predecessor_filed": "2020-02-25",
+       "rel_diff": 0.836088,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": 305151000.0,
+       "successor_filed": "2022-04-06",
+       "predecessor": 2193200000.0,
+       "predecessor_filed": "2020-02-25",
+       "rel_diff": 0.860865,
+       "equal": false
+      }
+     ]
+    },
+    {
      "cik": "1591387",
      "name": "ATI Nationwide Holding Corp.",
      "similarity": 0.333,
@@ -7740,7 +11495,7 @@
     }
    ],
    "class": "DIFFERENT REPORTING ENTITY",
-   "why": "ATI Nationwide Holding Corp. (CIK 1591387) matches by name and timing, but its figures differ from the successor's comparatives"
+   "why": "ATI INC (CIK 1018963) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1793229",
@@ -7810,7 +11565,7 @@
      "similarity": 1.0,
      "first_periodic": "1995-05-08",
      "last_periodic": "2020-11-05",
-     "verdict": "DIFFERENT REPORTING ENTITY",
+     "verdict": "VERIFIED SUCCESSOR",
      "labels_equal": 4,
      "contradictions": 1,
      "rows": [
@@ -7897,8 +11652,9 @@
      ]
     }
    ],
-   "class": "DIFFERENT REPORTING ENTITY",
-   "why": "TEXAS PACIFIC LAND TRUST (CIK 97517) matches by name and timing, but its figures differ from the successor's comparatives"
+   "class": "VERIFIED SUCCESSOR",
+   "predecessor": "97517",
+   "why": "TEXAS PACIFIC LAND TRUST (CIK 97517): 4 labels equal to the successor's own comparatives, no contradiction"
   },
   {
    "cik": "1820953",
@@ -8139,11 +11895,11 @@
    "foreign_forms_before": [],
    "candidates": [
     {
-     "cik": "1169245",
-     "name": "PhaseBio Pharmaceuticals Inc",
-     "similarity": 0.333,
-     "first_periodic": "2018-11-29",
-     "last_periodic": "2022-08-12",
+     "cik": "1747009",
+     "name": "Midstream Co LLC",
+     "similarity": 0.5,
+     "first_periodic": "2018-12-03",
+     "last_periodic": "2024-07-19",
      "verdict": "DIFFERENT REPORTING ENTITY",
      "labels_equal": 0,
      "contradictions": 8,
@@ -8153,9 +11909,9 @@
        "end": "2019-12-31",
        "successor": 504000000.0,
        "successor_filed": "2022-02-25",
-       "predecessor": 2361000.0,
-       "predecessor_filed": "2020-03-30",
-       "rel_diff": 212.468869,
+       "predecessor": 1630242000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 0.690843,
        "equal": false
       },
       {
@@ -8163,9 +11919,9 @@
        "end": "2020-12-31",
        "successor": 754000000.0,
        "successor_filed": "2022-02-25",
-       "predecessor": 320000.0,
-       "predecessor_filed": "2021-03-15",
-       "rel_diff": 2355.25,
+       "predecessor": 1510825000.0,
+       "predecessor_filed": "2021-02-23",
+       "rel_diff": 0.500935,
        "equal": false
       },
       {
@@ -8173,9 +11929,9 @@
        "end": "2019-12-31",
        "successor": 204000000.0,
        "successor_filed": "2022-02-25",
-       "predecessor": -39247000.0,
-       "predecessor_filed": "2020-03-30",
-       "rel_diff": 6.19785,
+       "predecessor": -203743000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 2.001261,
        "equal": false
       },
       {
@@ -8183,9 +11939,9 @@
        "end": "2020-12-31",
        "successor": 312000000.0,
        "successor_filed": "2022-02-25",
-       "predecessor": -98565000.0,
-       "predecessor_filed": "2021-03-15",
-       "rel_diff": 4.165424,
+       "predecessor": 423132000.0,
+       "predecessor_filed": "2021-02-23",
+       "rel_diff": 0.262641,
        "equal": false
       },
       {
@@ -8193,9 +11949,9 @@
        "end": "2019-12-31",
        "successor": 7787000000.0,
        "successor_filed": "2022-02-25",
-       "predecessor": 82494000.0,
-       "predecessor_filed": "2020-03-30",
-       "rel_diff": 93.394744,
+       "predecessor": 12041709000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 0.353331,
        "equal": false
       },
       {
@@ -8203,9 +11959,9 @@
        "end": "2020-12-31",
        "successor": 8342000000.0,
        "successor_filed": "2022-02-25",
-       "predecessor": 50357000.0,
-       "predecessor_filed": "2021-03-15",
-       "rel_diff": 164.657208,
+       "predecessor": 12725852000.0,
+       "predecessor_filed": "2021-02-23",
+       "rel_diff": 0.344484,
        "equal": false
       },
       {
@@ -8213,9 +11969,9 @@
        "end": "2019-12-31",
        "successor": 3724000000.0,
        "successor_filed": "2023-02-16",
-       "predecessor": 59978000.0,
-       "predecessor_filed": "2020-03-30",
-       "rel_diff": 61.089433,
+       "predecessor": 5282080000.0,
+       "predecessor_filed": "2020-02-27",
+       "rel_diff": 0.294975,
        "equal": false
       },
       {
@@ -8223,16 +11979,16 @@
        "end": "2020-12-31",
        "successor": 4228000000.0,
        "successor_filed": "2023-02-16",
-       "predecessor": -25202000.0,
-       "predecessor_filed": "2021-03-15",
-       "rel_diff": 168.764463,
+       "predecessor": 3681272000.0,
+       "predecessor_filed": "2021-02-23",
+       "rel_diff": 0.148516,
        "equal": false
       }
      ]
     }
    ],
    "class": "DIFFERENT REPORTING ENTITY",
-   "why": "PhaseBio Pharmaceuticals Inc (CIK 1169245) matches by name and timing, but its figures differ from the successor's comparatives"
+   "why": "Midstream Co LLC (CIK 1747009) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1829864",
@@ -8348,9 +12104,124 @@
    "first_revenue_fact": "2022-03-11",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1819848",
+     "name": "Joby Aviation, Inc.",
+     "similarity": 0.667,
+     "first_periodic": "2020-11-10",
+     "last_periodic": "2026-11-05",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 4,
+     "rows": [
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": -214449000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -114164000.0,
+       "predecessor_filed": "2022-03-28",
+       "rel_diff": 0.878429,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2020-12-31",
+       "successor": 618885000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 692373510.0,
+       "predecessor_filed": "2021-03-03",
+       "rel_diff": 0.10614,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -82225000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -177193000.0,
+       "predecessor_filed": "2022-03-28",
+       "rel_diff": 0.535958,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": -276579000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 5000007.0,
+       "predecessor_filed": "2021-03-03",
+       "rel_diff": 56.315723,
+       "equal": false
+      }
+     ]
+    },
+    {
+     "cik": "1828105",
+     "name": "Hippo Holdings Inc.",
+     "similarity": 0.5,
+     "first_periodic": "2021-03-08",
+     "last_periodic": "2026-10-29",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 5,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2020-12-31",
+       "successor": 0.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 51600000.0,
+       "predecessor_filed": "2022-03-14",
+       "rel_diff": 1.0,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2020-12-31",
+       "successor": -214449000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -141500000.0,
+       "predecessor_filed": "2022-03-14",
+       "rel_diff": 0.515541,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2020-12-31",
+       "successor": 618885000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": 979400000.0,
+       "predecessor_filed": "2022-03-14",
+       "rel_diff": 0.368098,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2019-12-31",
+       "successor": -82225000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -78300000.0,
+       "predecessor_filed": "2022-03-14",
+       "rel_diff": 0.050128,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2020-12-31",
+       "successor": -276579000.0,
+       "successor_filed": "2022-03-11",
+       "predecessor": -199500000.0,
+       "predecessor_filed": "2022-03-14",
+       "rel_diff": 0.386361,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "Joby Aviation, Inc. (CIK 1819848) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1868941",
@@ -8566,9 +12437,102 @@
    "first_revenue_fact": "2024-05-10",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "66740",
+     "name": "3M CO",
+     "similarity": 0.333,
+     "first_periodic": "1993-08-13",
+     "last_periodic": "2026-10-20",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 8,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2022-12-31",
+       "successor": 8130000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 34229000000.0,
+       "predecessor_filed": "2023-02-08",
+       "rel_diff": 0.762482,
+       "equal": false
+      },
+      {
+       "label": "revenue",
+       "end": "2023-12-31",
+       "successor": 8197000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 32681000000.0,
+       "predecessor_filed": "2024-02-07",
+       "rel_diff": 0.749181,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2022-12-31",
+       "successor": 1343000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 5777000000.0,
+       "predecessor_filed": "2023-02-08",
+       "rel_diff": 0.767526,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2023-12-31",
+       "successor": 1346000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": -6995000000.0,
+       "predecessor_filed": "2024-02-07",
+       "rel_diff": 1.192423,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2023-12-31",
+       "successor": 13943000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 50580000000.0,
+       "predecessor_filed": "2024-02-07",
+       "rel_diff": 0.724338,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2021-12-31",
+       "successor": 12059000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 15117000000.0,
+       "predecessor_filed": "2022-02-09",
+       "rel_diff": 0.202289,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2022-12-31",
+       "successor": 11742000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 14770000000.0,
+       "predecessor_filed": "2023-02-08",
+       "rel_diff": 0.20501,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": 11666000000.0,
+       "successor_filed": "2025-02-28",
+       "predecessor": 4868000000.0,
+       "predecessor_filed": "2024-02-07",
+       "rel_diff": 1.396467,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "3M CO (CIK 66740) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "1943896",
@@ -8671,8 +12635,8 @@
    "succession_forms": [],
    "foreign_forms_before": [],
    "candidates": [],
-   "class": "TICKER REUSE",
-   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2025-09-22), and no predecessor matches"
+   "class": "EARLIER TRADING, NO PREDECESSOR",
+   "why": "the symbol traded from 2016-01, more than 2 years before the filer's first report (2025-09-22), and no earlier registrant's figures match (a reused ticker, or an accounting acquirer that is not a 10-K filer)"
   },
   {
    "cik": "1337634",
@@ -8685,9 +12649,72 @@
    "first_revenue_fact": "2025-11-14",
    "succession_forms": [],
    "foreign_forms_before": [],
-   "candidates": [],
-   "class": "NEW ISSUER",
-   "why": "no earlier registrant matches by name, timing and figures"
+   "candidates": [
+    {
+     "cik": "1611046",
+     "name": "ModuLink Inc.",
+     "similarity": 0.5,
+     "first_periodic": "2015-11-17",
+     "last_periodic": "2026-11-16",
+     "verdict": "DIFFERENT REPORTING ENTITY",
+     "labels_equal": 0,
+     "contradictions": 5,
+     "rows": [
+      {
+       "label": "revenue",
+       "end": "2024-12-31",
+       "successor": 1770645000.0,
+       "successor_filed": "2026-03-05",
+       "predecessor": 409342.0,
+       "predecessor_filed": "2026-03-31",
+       "rel_diff": 4324.588383,
+       "equal": false
+      },
+      {
+       "label": "net_income",
+       "end": "2024-12-31",
+       "successor": -2800000.0,
+       "successor_filed": "2026-03-05",
+       "predecessor": -283378.0,
+       "predecessor_filed": "2026-03-31",
+       "rel_diff": 8.880795,
+       "equal": false
+      },
+      {
+       "label": "assets",
+       "end": "2024-12-31",
+       "successor": 5093585000.0,
+       "successor_filed": "2026-03-05",
+       "predecessor": 1055559.0,
+       "predecessor_filed": "2026-03-31",
+       "rel_diff": 4824.485833,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2023-12-31",
+       "successor": 890221000.0,
+       "successor_filed": "2026-03-05",
+       "predecessor": -151981.0,
+       "predecessor_filed": "2026-03-31",
+       "rel_diff": 5858.449286,
+       "equal": false
+      },
+      {
+       "label": "equity_total",
+       "end": "2024-12-31",
+       "successor": 880564000.0,
+       "successor_filed": "2026-03-05",
+       "predecessor": 150949.0,
+       "predecessor_filed": "2026-03-31",
+       "rel_diff": 5832.519931,
+       "equal": false
+      }
+     ]
+    }
+   ],
+   "class": "DIFFERENT REPORTING ENTITY",
+   "why": "ModuLink Inc. (CIK 1611046) matches by name and timing, but its figures differ from the successor's comparatives"
   },
   {
    "cik": "2064953",
@@ -8717,11 +12744,11 @@
    "foreign_forms_before": [],
    "candidates": [
     {
-     "cik": "884144",
-     "name": "ASURE SOFTWARE INC",
-     "similarity": 0.25,
-     "first_periodic": "1996-05-15",
-     "last_periodic": "2026-10-29",
+     "cik": "1137091",
+     "name": "POWER SOLUTIONS INTERNATIONAL, INC.",
+     "similarity": 0.667,
+     "first_periodic": "2008-05-09",
+     "last_periodic": "2026-11-05",
      "verdict": "NO OVERLAP",
      "labels_equal": 0,
      "contradictions": 0,
@@ -8733,10 +12760,15 @@
   }
  ],
  "chains": {
+  "2012383": "1364742",
   "1996862": "1144519",
   "1858681": "1411494",
   "1835632": "1058057",
+  "1971213": "912752",
   "1958086": "1000229",
+  "1944013": "25445",
+  "1770450": "108772",
+  "1981792": "1498828",
   "2020795": "1620280",
   "1757898": "1624899",
   "1744489": "1001039",
@@ -8745,12 +12777,21 @@
   "2074176": "1602065",
   "1730168": "1649345",
   "1902733": "1566895",
+  "1694426": "1351541",
+  "1692115": "92416",
   "1707925": "884905",
   "1895262": "1458891",
   "1803696": "1690666",
-  "1674862": "1305014"
+  "1711269": "54507",
+  "1674862": "1305014",
+  "1811074": "97517"
  },
  "predecessor_summary": {
+  "1364742": {
+   "entity": "BLACKROCK FINANCE, INC.",
+   "kind": "continuous",
+   "first_revenue_fact": "2018-08-08"
+  },
   "1144519": {
    "entity": "BUNGELTD",
    "kind": "continuous",
@@ -8766,10 +12807,30 @@
    "kind": "continuous",
    "first_revenue_fact": "2009-09-10"
   },
+  "912752": {
+   "entity": "SINCLAIR BROADCAST GROUP, LLC",
+   "kind": "continuous",
+   "first_revenue_fact": "2011-08-05"
+  },
   "1000229": {
    "entity": "CORE LABORATORIES N.V.",
    "kind": "continuous",
    "first_revenue_fact": "2010-07-26"
+  },
+  "25445": {
+   "entity": "CRANE NXT, CO.",
+   "kind": "continuous",
+   "first_revenue_fact": "2010-08-05"
+  },
+  "108772": {
+   "entity": "XEROX CORPORATION",
+   "kind": "continuous",
+   "first_revenue_fact": "2009-08-03"
+  },
+  "1498828": {
+   "entity": "THE HOWARD HUGHES CORPORATION",
+   "kind": "continuous",
+   "first_revenue_fact": "2011-08-09"
   },
   "1620280": {
    "entity": "Uniti Group Inc.",
@@ -8811,6 +12872,16 @@
    "kind": "continuous",
    "first_revenue_fact": "2020-09-10"
   },
+  "1351541": {
+   "entity": "Delek US Holdings, Inc.",
+   "kind": "continuous",
+   "first_revenue_fact": "2011-05-06"
+  },
+  "92416": {
+   "entity": "SOUTHWEST GAS CORP",
+   "kind": "continuous",
+   "first_revenue_fact": "2010-08-09"
+  },
   "884905": {
    "entity": "PRAXAIR INC",
    "kind": "continuous",
@@ -8826,10 +12897,20 @@
    "kind": "continuous",
    "first_revenue_fact": "2017-02-27"
   },
+  "54507": {
+   "entity": "EVERGY, INC.",
+   "kind": "continuous",
+   "first_revenue_fact": "2010-08-05"
+  },
   "1305014": {
    "entity": "ASHLAND INC.",
    "kind": "continuous",
    "first_revenue_fact": "2010-08-06"
+  },
+  "97517": {
+   "entity": "TEXAS PACIFIC LAND TRUST",
+   "kind": "continuous",
+   "first_revenue_fact": "2011-08-05"
   }
  }
 }

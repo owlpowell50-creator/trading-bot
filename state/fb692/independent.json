@@ -1,12 +1,94 @@
 {
  "cases": [
   {
+   "cik": "2005951",
+   "company": "Smurfit Westrock plc",
+   "predecessor": "1806347",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 13509000000.0,
+     "predecessor": 867872000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2023-12-31",
+     "successor": 12093000000.0,
+     "predecessor": 864714000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": 1034000000.0,
+     "predecessor": -55185000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2023-12-31",
+     "successor": 825000000.0,
+     "predecessor": -34582000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2023-12-31",
+     "successor": 14051000000.0,
+     "predecessor": 971514000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 4929000000.0,
+     "predecessor": -175998000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 5343000000.0,
+     "predecessor": 11729000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2023-12-31",
+     "successor": 6174000000.0,
+     "predecessor": 113740000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
    "cik": "2012383",
    "company": "BlackRock, Inc.",
    "predecessor": "1364742",
-   "ours": "DIFFERENT REPORTING ENTITY",
+   "ours": "VERIFIED SUCCESSOR",
    "independent": "VERIFIED SUCCESSOR",
-   "agree": false,
+   "agree": true,
    "rows": [
     {
      "label": "revenue",
@@ -169,6 +251,88 @@
      "predecessor": 9956000000.0,
      "equal": true,
      "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1915657",
+   "company": "HF SINCLAIR CORPORATION",
+   "predecessor": "1750106",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2020-12-31",
+     "successor": 11183643000.0,
+     "predecessor": 16238200.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2021-12-31",
+     "successor": 18389142000.0,
+     "predecessor": 19798822.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2020-12-31",
+     "successor": -601448000.0,
+     "predecessor": -4398435.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-12-31",
+     "successor": 558324000.0,
+     "predecessor": -119017591.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2021-12-31",
+     "successor": 12916613000.0,
+     "predecessor": 184210143.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": 6509426000.0,
+     "predecessor": 22223331.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": 5722203000.0,
+     "predecessor": 94723854.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 6294465000.0,
+     "predecessor": 170289786.0,
+     "equal": false,
+     "ours_equal": false,
      "agrees": true
     }
    ]
@@ -338,6 +502,170 @@
    ]
   },
   {
+   "cik": "1971213",
+   "company": "Sinclair,\u00a0Inc.",
+   "predecessor": "912752",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2021-12-31",
+     "successor": 6134000000.0,
+     "predecessor": 6134000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 3928000000.0,
+     "predecessor": 3928000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-12-31",
+     "successor": -414000000.0,
+     "predecessor": -414000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": 2652000000.0,
+     "predecessor": 2652000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2022-12-31",
+     "successor": 6704000000.0,
+     "predecessor": 6704000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": -1185000000.0,
+     "predecessor": -1185000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": -1706000000.0,
+     "predecessor": -1706000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 681000000.0,
+     "predecessor": 681000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1800227",
+   "company": "People Incorporated",
+   "predecessor": "891103",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2018-12-31",
+     "successor": 2533048000.0,
+     "predecessor": 4262892000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2019-12-31",
+     "successor": 2705801000.0,
+     "predecessor": 4757055000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2018-12-31",
+     "successor": 292371000.0,
+     "predecessor": 757747000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2019-12-31",
+     "successor": 22895000.0,
+     "predecessor": 543820000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2019-12-31",
+     "successor": 4097408000.0,
+     "predecessor": 8332825000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": 2256320000.0,
+     "predecessor": 2946823000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2018-12-31",
+     "successor": 2684400000.0,
+     "predecessor": 3551801000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": 3005146000.0,
+     "predecessor": 3898318000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
    "cik": "1958086",
    "company": "CORE LABORATORIES INC.",
    "predecessor": "1000229",
@@ -422,6 +750,252 @@
      "end": "2022-12-31",
      "successor": 188954000.0,
      "predecessor": 188954000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1944013",
+   "company": "CRANE COMPANY",
+   "predecessor": "25445",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2021-12-31",
+     "successor": 2062900000.0,
+     "predecessor": 3180000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 1776700000.0,
+     "predecessor": 3374900000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-12-31",
+     "successor": 435400000.0,
+     "predecessor": 435400000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": 401100000.0,
+     "predecessor": 401100000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2022-12-31",
+     "successor": 4391600000.0,
+     "predecessor": 4390200000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": 1531100000.0,
+     "predecessor": 1531100000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 1835100000.0,
+     "predecessor": 1835100000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 1904000000.0,
+     "predecessor": 1904000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1770450",
+   "company": "Xerox Holdings Corp",
+   "predecessor": "108772",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2017-12-31",
+     "successor": 9991000000.0,
+     "predecessor": 10265000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2018-12-31",
+     "successor": 117000000.0,
+     "predecessor": 9830000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2017-12-31",
+     "successor": 195000000.0,
+     "predecessor": 195000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2018-12-31",
+     "successor": 361000000.0,
+     "predecessor": 361000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2018-12-31",
+     "successor": 14874000000.0,
+     "predecessor": 14874000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 4747000000.0,
+     "predecessor": 4841000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": 5293000000.0,
+     "predecessor": 5293000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2018-12-31",
+     "successor": 5039000000.0,
+     "predecessor": 5039000000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1981792",
+   "company": "HOWARD HUGHES HOLDINGS INC.",
+   "predecessor": "1498828",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2021-12-31",
+     "successor": 1427901000.0,
+     "predecessor": 1427901000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 1608488000.0,
+     "predecessor": 1608488000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-12-31",
+     "successor": 48924000.0,
+     "predecessor": 48924000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": 184533000.0,
+     "predecessor": 184636000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2022-12-31",
+     "successor": 9603463000.0,
+     "predecessor": 9603463000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": 3715023000.0,
+     "predecessor": 3715023000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 3710670000.0,
+     "predecessor": 3710670000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 3606112000.0,
+     "predecessor": 3606112000.0,
      "equal": true,
      "ours_equal": true,
      "agrees": true
@@ -666,6 +1240,88 @@
    ]
   },
   {
+   "cik": "1906324",
+   "company": "QUIDELORTHO CORP",
+   "predecessor": "1429260",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2021-01-03",
+     "successor": 1661700000.0,
+     "predecessor": 45599000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2022-01-02",
+     "successor": 1698600000.0,
+     "predecessor": 68791000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-01-03",
+     "successor": 810300000.0,
+     "predecessor": -46526000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-01-02",
+     "successor": 704200000.0,
+     "predecessor": -64703000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2022-01-02",
+     "successor": 2430400000.0,
+     "predecessor": 396503000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-29",
+     "successor": 559900000.0,
+     "predecessor": 72532000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-01-03",
+     "successor": 1332700000.0,
+     "predecessor": 196999000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-01-02",
+     "successor": 400000.0,
+     "predecessor": 225877000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
    "cik": "2011641",
    "company": "Ferguson Enterprises Inc.",
    "predecessor": "1832433",
@@ -830,83 +1486,29 @@
    ]
   },
   {
-   "cik": "1883685",
-   "company": "DRAFTKINGS INC.",
-   "predecessor": "1772757",
+   "cik": "1897982",
+   "company": "ASPEN TECHNOLOGY,\u00a0INC.",
+   "predecessor": "1435812",
    "ours": "DIFFERENT REPORTING ENTITY",
    "independent": "DIFFERENT REPORTING ENTITY",
    "agree": true,
    "rows": [
     {
-     "label": "revenue",
-     "end": "2020-12-31",
-     "successor": 614532000.0,
-     "predecessor": 614532000.0,
-     "equal": true,
-     "ours_equal": true,
-     "agrees": true
-    },
-    {
-     "label": "revenue",
-     "end": "2021-12-31",
-     "successor": 1296025000.0,
-     "predecessor": 1296025000.0,
-     "equal": true,
-     "ours_equal": true,
-     "agrees": true
-    },
-    {
-     "label": "net_income",
-     "end": "2020-12-31",
-     "successor": -1231835000.0,
-     "predecessor": -844270000.0,
-     "equal": false,
-     "ours_equal": false,
-     "agrees": true
-    },
-    {
-     "label": "net_income",
-     "end": "2021-12-31",
-     "successor": -1523195000.0,
-     "predecessor": -1523195000.0,
-     "equal": true,
-     "ours_equal": true,
-     "agrees": true
-    },
-    {
      "label": "assets",
-     "end": "2021-12-31",
-     "successor": 4069054000.0,
-     "predecessor": 4069054000.0,
-     "equal": true,
-     "ours_equal": true,
-     "agrees": true
-    },
-    {
-     "label": "equity_total",
-     "end": "2019-12-31",
-     "successor": -49580000.0,
-     "predecessor": 5000010.0,
+     "end": "2021-09-30",
+     "successor": 2116756000.0,
+     "predecessor": 481417.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
     },
     {
      "label": "equity_total",
-     "end": "2020-12-31",
-     "successor": 2631345000.0,
-     "predecessor": 2696789000.0,
+     "end": "2021-09-30",
+     "successor": 1771346000.0,
+     "predecessor": -22855.0,
      "equal": false,
      "ours_equal": false,
-     "agrees": true
-    },
-    {
-     "label": "equity_total",
-     "end": "2021-12-31",
-     "successor": 1678528000.0,
-     "predecessor": 1678528000.0,
-     "equal": true,
-     "ours_equal": true,
      "agrees": true
     }
    ]
@@ -1122,11 +1724,102 @@
    ]
   },
   {
+   "cik": "1666700",
+   "company": "DUPONT DE NEMOURS, INC.",
+   "predecessor": "30554",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2015-12-31",
+     "successor": 48778000000.0,
+     "predecessor": 25130000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2016-12-31",
+     "successor": 48158000000.0,
+     "predecessor": 24594000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2015-12-31",
+     "successor": 7685000000.0,
+     "predecessor": 1953000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2016-12-31",
+     "successor": 4318000000.0,
+     "predecessor": 2513000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2015-12-31",
+     "successor": 67938000000.0,
+     "predecessor": 41166000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2016-12-31",
+     "successor": 79511000000.0,
+     "predecessor": 39964000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2014-12-31",
+     "successor": 23354000000.0,
+     "predecessor": 13378000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 26183000000.0,
+     "predecessor": 10200000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 27229000000.0,
+     "predecessor": 10196000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
    "cik": "1694426",
    "company": "DELEK US HOLDINGS, INC.",
    "predecessor": "1351541",
-   "ours": "DIFFERENT REPORTING ENTITY",
-   "independent": "DIFFERENT REPORTING ENTITY",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
    "agree": true,
    "rows": [
     {
@@ -1199,6 +1892,61 @@
      "predecessor": 1182500000.0,
      "equal": true,
      "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1818874",
+   "company": "SoFi Technologies, Inc.",
+   "predecessor": "1706946",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2019-12-31",
+     "successor": 4520000.0,
+     "predecessor": 3781000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2019-12-31",
+     "successor": -239697000.0,
+     "predecessor": -210935000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2018-12-31",
+     "successor": -68422000.0,
+     "predecessor": 5000001.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": -339062000.0,
+     "predecessor": 467560000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-07-09",
+     "successor": 0.0,
+     "predecessor": 264158000.0,
+     "equal": false,
+     "ours_equal": false,
      "agrees": true
     }
    ]
@@ -1288,72 +2036,90 @@
   {
    "cik": "1692115",
    "company": "Southwest Gas Holdings, Inc.",
-   "predecessor": "914374",
-   "ours": "DIFFERENT REPORTING ENTITY",
-   "independent": "DIFFERENT REPORTING ENTITY",
+   "predecessor": "92416",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
    "agree": true,
    "rows": [
+    {
+     "label": "revenue",
+     "end": "2015-12-31",
+     "successor": 2359509000.0,
+     "predecessor": 2463625000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2016-12-31",
+     "successor": 2362369000.0,
+     "predecessor": 2460490000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
     {
      "label": "net_income",
      "end": "2015-12-31",
      "successor": 138317000.0,
-     "predecessor": 17407000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 138317000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     },
     {
      "label": "net_income",
      "end": "2016-12-31",
      "successor": 152041000.0,
-     "predecessor": 17704000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 152041000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     },
     {
      "label": "assets",
      "end": "2015-12-31",
      "successor": 5358685000.0,
-     "predecessor": 2357022000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 5358685000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     },
     {
      "label": "assets",
      "end": "2016-12-31",
      "successor": 5581126000.0,
-     "predecessor": 2475392000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 5581126000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     },
     {
      "label": "equity_total",
      "end": "2014-12-31",
      "successor": 1486266000.0,
-     "predecessor": 270786000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 1486266000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     },
     {
      "label": "equity_total",
      "end": "2015-12-31",
      "successor": 1592325000.0,
-     "predecessor": 296098000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 1592325000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     },
     {
      "label": "equity_total",
      "end": "2016-12-31",
      "successor": 1661273000.0,
-     "predecessor": 286629000.0,
-     "equal": false,
-     "ours_equal": false,
+     "predecessor": 1661273000.0,
+     "equal": true,
+     "ours_equal": true,
      "agrees": true
     }
    ]
@@ -1414,6 +2180,70 @@
    ]
   },
   {
+   "cik": "1595893",
+   "company": "Turning Point Therapeutics, Inc.",
+   "predecessor": "1290677",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "net_income",
+     "end": "2017-12-31",
+     "successor": -16593000.0,
+     "predecessor": 20209000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2018-12-31",
+     "successor": -24785000.0,
+     "predecessor": 25289000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2018-12-31",
+     "successor": 103280000.0,
+     "predecessor": 339377000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": -8658000.0,
+     "predecessor": 34058000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": -24844000.0,
+     "predecessor": 53324000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2018-12-31",
+     "successor": -48406000.0,
+     "predecessor": 82623000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
    "cik": "1707925",
    "company": "Linde plc",
    "predecessor": "884905",
@@ -1455,6 +2285,88 @@
      "predecessor": 5441000000.0,
      "equal": true,
      "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1617406",
+   "company": "Park Hotels & Resorts Inc.",
+   "predecessor": "1585689",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2015-12-31",
+     "successor": 2688000000.0,
+     "predecessor": 11272000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2016-12-31",
+     "successor": 2727000000.0,
+     "predecessor": 11663000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2015-12-31",
+     "successor": 292000000.0,
+     "predecessor": 1404000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2016-12-31",
+     "successor": 133000000.0,
+     "predecessor": 348000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2016-12-31",
+     "successor": 9834000000.0,
+     "predecessor": 26211000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2014-12-31",
+     "successor": 2593000000.0,
+     "predecessor": 4714000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 2797000000.0,
+     "predecessor": 5951000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 3823000000.0,
+     "predecessor": 5849000000.0,
+     "equal": false,
+     "ours_equal": false,
      "agrees": true
     }
    ]
@@ -1624,6 +2536,289 @@
    ]
   },
   {
+   "cik": "1868275",
+   "company": "CONSTELLATION ENERGY CORPORATION",
+   "predecessor": "1362705",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2020-12-31",
+     "successor": 17603000000.0,
+     "predecessor": 56993000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2021-12-31",
+     "successor": 19649000000.0,
+     "predecessor": 51482000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2020-12-31",
+     "successor": 589000000.0,
+     "predecessor": -118761000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-12-31",
+     "successor": -205000000.0,
+     "predecessor": -154539000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2021-12-31",
+     "successor": 48086000000.0,
+     "predecessor": 260699000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1868159",
+   "company": "Lineage, Inc.",
+   "predecessor": "876343",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 4928000000.0,
+     "predecessor": 14703000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2023-12-31",
+     "successor": 5342000000.0,
+     "predecessor": 8945000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": -63000000.0,
+     "predecessor": -26273000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2023-12-31",
+     "successor": -77000000.0,
+     "predecessor": -21486000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2023-12-31",
+     "successor": 18871000000.0,
+     "predecessor": 101019000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 4934000000.0,
+     "predecessor": 90898000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 5809000000.0,
+     "predecessor": 71936000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2023-12-31",
+     "successor": 5673000000.0,
+     "predecessor": 62023000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1675149",
+   "company": "ALCOA CORP",
+   "predecessor": "4281",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2014-12-31",
+     "successor": 13147000000.0,
+     "predecessor": 23906000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2015-12-31",
+     "successor": 11199000000.0,
+     "predecessor": 22534000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2014-12-31",
+     "successor": -256000000.0,
+     "predecessor": 268000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2015-12-31",
+     "successor": -863000000.0,
+     "predecessor": -322000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2015-12-31",
+     "successor": 16413000000.0,
+     "predecessor": 36528000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2013-12-31",
+     "successor": 14789000000.0,
+     "predecessor": 13522000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2014-12-31",
+     "successor": 13073000000.0,
+     "predecessor": 14794000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 11513000000.0,
+     "predecessor": 14131000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1656936",
+   "company": "MGM Growth Properties LLC",
+   "predecessor": "1452168",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "net_income",
+     "end": "2014-12-31",
+     "successor": 0.0,
+     "predecessor": -2189004.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2015-12-31",
+     "successor": 0.0,
+     "predecessor": 30902630.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2015-12-31",
+     "successor": 7793639000.0,
+     "predecessor": 442666567.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2013-12-31",
+     "successor": 6296856000.0,
+     "predecessor": 134378111.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2014-12-31",
+     "successor": 6127347000.0,
+     "predecessor": 193910933.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 6058959000.0,
+     "predecessor": 147888528.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
    "cik": "1803696",
    "company": "ADEIA INC.",
    "predecessor": "1690666",
@@ -1701,6 +2896,763 @@
      "predecessor": 545100000.0,
      "equal": true,
      "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1564408",
+   "company": "SNAP INC",
+   "predecessor": "1355839",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2015-12-31",
+     "successor": 58663000.0,
+     "predecessor": 12021030.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2016-12-31",
+     "successor": 404482000.0,
+     "predecessor": 20988429.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2015-12-31",
+     "successor": -372893000.0,
+     "predecessor": -1297852.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2016-12-31",
+     "successor": -514643000.0,
+     "predecessor": -1452776.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2016-12-31",
+     "successor": 1722792000.0,
+     "predecessor": 27524151.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 764145000.0,
+     "predecessor": -1663024.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 1518914000.0,
+     "predecessor": 20843462.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1699150",
+   "company": "Ingersoll Rand Inc.",
+   "predecessor": "1466258",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2015-12-31",
+     "successor": 2126900000.0,
+     "predecessor": 13300700000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2016-12-31",
+     "successor": 1939400000.0,
+     "predecessor": 13508900000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2015-12-31",
+     "successor": -351200000.0,
+     "predecessor": 664600000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2016-12-31",
+     "successor": -36600000.0,
+     "predecessor": 1476200000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2015-12-31",
+     "successor": 4462000000.0,
+     "predecessor": 16738800000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2016-12-31",
+     "successor": 4316000000.0,
+     "predecessor": 17397400000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 405500000.0,
+     "predecessor": 5879200000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 271800000.0,
+     "predecessor": 6718300000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1711269",
+   "company": "Evergy, Inc.",
+   "predecessor": "54507",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2016-12-31",
+     "successor": 2562100000.0,
+     "predecessor": 2562087000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2017-12-31",
+     "successor": 2571000000.0,
+     "predecessor": 2571003000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2016-12-31",
+     "successor": 346600000.0,
+     "predecessor": 346577000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2017-12-31",
+     "successor": 323900000.0,
+     "predecessor": 323920000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2017-12-31",
+     "successor": 11624400000.0,
+     "predecessor": 11624368000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 3671900000.0,
+     "predecessor": 3671963000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 3833200000.0,
+     "predecessor": 3833190000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": 3860400000.0,
+     "predecessor": 3860437000.0,
+     "equal": true,
+     "ours_equal": true,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1794669",
+   "company": "SHIFT4 PAYMENTS, INC.",
+   "predecessor": "1123360",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2018-12-31",
+     "successor": 560600000.0,
+     "predecessor": 3366366000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2019-12-31",
+     "successor": 731400000.0,
+     "predecessor": 4911892000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2018-12-31",
+     "successor": -55400000.0,
+     "predecessor": 452053000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2019-12-31",
+     "successor": -56600000.0,
+     "predecessor": 430613000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2019-12-31",
+     "successor": 784000000.0,
+     "predecessor": 44480162000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": 96200000.0,
+     "predecessor": 3965231000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2018-12-31",
+     "successor": 35900000.0,
+     "predecessor": 4186343000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": -32900000.0,
+     "predecessor": 28054989000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1393584",
+   "company": "AMERICAN WELL CORPORATION",
+   "predecessor": "1568162",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2018-12-31",
+     "successor": 113955000.0,
+     "predecessor": 291207000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2019-12-31",
+     "successor": 148857000.0,
+     "predecessor": 299744000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2018-12-31",
+     "successor": -52674000.0,
+     "predecessor": -37409000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2019-12-31",
+     "successor": -87190000.0,
+     "predecessor": 4163000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2019-12-31",
+     "successor": 499881000.0,
+     "predecessor": 3490188000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": -161753000.0,
+     "predecessor": 1741056000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2018-12-31",
+     "successor": -204410000.0,
+     "predecessor": 1609735000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": -280864000.0,
+     "predecessor": 1702230000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1866692",
+   "company": "AMPLITUDE, INC.",
+   "predecessor": "1788028",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "net_income",
+     "end": "2020-12-31",
+     "successor": -24567000.0,
+     "predecessor": -590701.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2020-12-31",
+     "successor": 175082000.0,
+     "predecessor": 101261021.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": -62879000.0,
+     "predecessor": 101693635.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": -67120000.0,
+     "predecessor": 5000010.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1866581",
+   "company": "DUTCH BROS INC.",
+   "predecessor": "1411168",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2019-12-31",
+     "successor": 238368000.0,
+     "predecessor": 0.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2020-12-31",
+     "successor": 327413000.0,
+     "predecessor": 0.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2019-12-31",
+     "successor": 0.0,
+     "predecessor": -64161.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2020-12-31",
+     "successor": 0.0,
+     "predecessor": -64161.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2020-12-31",
+     "successor": 259659000.0,
+     "predecessor": 0.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": 75990000.0,
+     "predecessor": 0.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1965040",
+   "company": "Fortrea Holdings Inc.",
+   "predecessor": "1556593",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2021-12-31",
+     "successor": 3057500000.0,
+     "predecessor": 3622006000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 3096100000.0,
+     "predecessor": 4726927000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2021-12-31",
+     "successor": 98000000.0,
+     "predecessor": 805582000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": 192900000.0,
+     "predecessor": 983285000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2022-12-31",
+     "successor": 4287900000.0,
+     "predecessor": 32479336000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": 3291600000.0,
+     "predecessor": 5429684000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 3260600000.0,
+     "predecessor": 6669380000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 3342600000.0,
+     "predecessor": 7010068000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1769628",
+   "company": "CoreWeave, Inc.",
+   "predecessor": "1688126",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2023-12-31",
+     "successor": 229000000.0,
+     "predecessor": 207938.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2024-12-31",
+     "successor": 1915000000.0,
+     "predecessor": 44814.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2023-12-31",
+     "successor": -594000000.0,
+     "predecessor": -4915167.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2024-12-31",
+     "successor": -863000000.0,
+     "predecessor": -6643709.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2024-12-31",
+     "successor": 17833000000.0,
+     "predecessor": 1763.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": -11000000.0,
+     "predecessor": -3059440.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2023-12-31",
+     "successor": -597000000.0,
+     "predecessor": -3949065.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2024-12-31",
+     "successor": -414000000.0,
+     "predecessor": -6698392.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1876042",
+   "company": "CIRCLE INTERNET GROUP, INC.",
+   "predecessor": "1001601",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2023-12-31",
+     "successor": 1450466000.0,
+     "predecessor": 399000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2024-12-31",
+     "successor": 1676253000.0,
+     "predecessor": 322000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2023-12-31",
+     "successor": 267562000.0,
+     "predecessor": -6133000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2024-12-31",
+     "successor": 155667000.0,
+     "predecessor": 5521000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2024-12-31",
+     "successor": 45834409000.0,
+     "predecessor": 764000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": -252101000.0,
+     "predecessor": -3734000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2023-12-31",
+     "successor": 339471000.0,
+     "predecessor": -8858000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2024-12-31",
+     "successor": 570529000.0,
+     "predecessor": -2488000.0,
+     "equal": false,
+     "ours_equal": false,
      "agrees": true
     }
    ]
@@ -1915,54 +3867,72 @@
    ]
   },
   {
-   "cik": "1506293",
-   "company": "Pinterest, Inc.",
-   "predecessor": "1425289",
+   "cik": "1685040",
+   "company": "Brighthouse Financial, Inc.",
+   "predecessor": "733076",
    "ours": "DIFFERENT REPORTING ENTITY",
    "independent": "DIFFERENT REPORTING ENTITY",
    "agree": true,
    "rows": [
     {
      "label": "revenue",
-     "end": "2017-12-31",
-     "successor": 472852000.0,
-     "predecessor": 133328.0,
+     "end": "2015-12-31",
+     "successor": 8891000000.0,
+     "predecessor": 7104000000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
     },
     {
      "label": "revenue",
-     "end": "2018-12-31",
-     "successor": 755932000.0,
-     "predecessor": 206881.0,
+     "end": "2016-12-31",
+     "successor": 3018000000.0,
+     "predecessor": 1180000000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
     },
     {
      "label": "net_income",
-     "end": "2017-12-31",
-     "successor": -130044000.0,
-     "predecessor": -1235556.0,
+     "end": "2015-12-31",
+     "successor": 1119000000.0,
+     "predecessor": 839000000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
     },
     {
      "label": "net_income",
-     "end": "2018-12-31",
-     "successor": -62974000.0,
-     "predecessor": -405854.0,
+     "end": "2016-12-31",
+     "successor": -2939000000.0,
+     "predecessor": -2775000000.0,
      "equal": false,
-     "ours_equal": false,
-     "agrees": true
+     "ours_equal": true,
+     "agrees": false
     },
     {
      "label": "assets",
-     "end": "2018-12-31",
-     "successor": 1152731000.0,
-     "predecessor": 745149.0,
+     "end": "2016-12-31",
+     "successor": 221930000000.0,
+     "predecessor": 199273000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2014-12-31",
+     "successor": 17525000000.0,
+     "predecessor": 19094000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 16839000000.0,
+     "predecessor": 18636000000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -1970,8 +3940,63 @@
     {
      "label": "equity_total",
      "end": "2016-12-31",
-     "successor": -448286000.0,
-     "predecessor": 2546733.0,
+     "successor": 14862000000.0,
+     "predecessor": 16865000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1740332",
+   "company": "Resideo Technologies, Inc.",
+   "predecessor": "1556593",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "net_income",
+     "end": "2016-12-31",
+     "successor": 177000000.0,
+     "predecessor": 582716000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2017-12-31",
+     "successor": -394000000.0,
+     "predecessor": 1014652000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2017-12-31",
+     "successor": 4473000000.0,
+     "predecessor": 22213562000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2015-12-31",
+     "successor": 2719000000.0,
+     "predecessor": 2986580000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": 2874000000.0,
+     "predecessor": 3468177000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -1979,8 +4004,81 @@
     {
      "label": "equity_total",
      "end": "2017-12-31",
-     "successor": -546464000.0,
-     "predecessor": -732692.0,
+     "successor": 2603000000.0,
+     "predecessor": 4796162000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1655210",
+   "company": "BEYOND MEAT, INC.",
+   "predecessor": "1130713",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2017-12-31",
+     "successor": 32581000.0,
+     "predecessor": 1744756000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2018-12-31",
+     "successor": 87934000.0,
+     "predecessor": 1821592000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2017-12-31",
+     "successor": -30384000.0,
+     "predecessor": -109878000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2018-12-31",
+     "successor": -29886000.0,
+     "predecessor": -206070000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2018-12-31",
+     "successor": 133749000.0,
+     "predecessor": 461219000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2016-12-31",
+     "successor": -66573000.0,
+     "predecessor": 172960000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2017-12-31",
+     "successor": -95913000.0,
+     "predecessor": 172123000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -1988,8 +4086,8 @@
     {
      "label": "equity_total",
      "end": "2018-12-31",
-     "successor": -594563000.0,
-     "predecessor": -839608.0,
+     "successor": -121750000.0,
+     "predecessor": 210706000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -1999,7 +4097,7 @@
   {
    "cik": "1820721",
    "company": "ARRAY TECHNOLOGIES, INC.",
-   "predecessor": "1591387",
+   "predecessor": "1018963",
    "ours": "DIFFERENT REPORTING ENTITY",
    "independent": "DIFFERENT REPORTING ENTITY",
    "agree": true,
@@ -2008,7 +4106,16 @@
      "label": "revenue",
      "end": "2018-12-31",
      "successor": 290783000.0,
-     "predecessor": 0.0,
+     "predecessor": 4046600000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2019-12-31",
+     "successor": 647899000.0,
+     "predecessor": 4122500000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2017,7 +4124,34 @@
      "label": "net_income",
      "end": "2018-12-31",
      "successor": -60764000.0,
-     "predecessor": -61654.0,
+     "predecessor": 222400000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2019-12-31",
+     "successor": 39745000.0,
+     "predecessor": 257600000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2019-12-31",
+     "successor": 923581000.0,
+     "predecessor": 5634600000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": 305151000.0,
+     "predecessor": 2193200000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2028,8 +4162,8 @@
    "cik": "1811074",
    "company": "Texas Pacific Land Corporation",
    "predecessor": "97517",
-   "ours": "DIFFERENT REPORTING ENTITY",
-   "independent": "DIFFERENT REPORTING ENTITY",
+   "ours": "VERIFIED SUCCESSOR",
+   "independent": "VERIFIED SUCCESSOR",
    "agree": true,
    "rows": [
     {
@@ -2109,7 +4243,7 @@
   {
    "cik": "1842022",
    "company": "DT Midstream, Inc.",
-   "predecessor": "1169245",
+   "predecessor": "1747009",
    "ours": "DIFFERENT REPORTING ENTITY",
    "independent": "DIFFERENT REPORTING ENTITY",
    "agree": true,
@@ -2118,7 +4252,7 @@
      "label": "revenue",
      "end": "2019-12-31",
      "successor": 504000000.0,
-     "predecessor": 2361000.0,
+     "predecessor": 1630242000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2127,7 +4261,7 @@
      "label": "revenue",
      "end": "2020-12-31",
      "successor": 754000000.0,
-     "predecessor": 320000.0,
+     "predecessor": 1510825000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2136,7 +4270,7 @@
      "label": "net_income",
      "end": "2019-12-31",
      "successor": 204000000.0,
-     "predecessor": -39247000.0,
+     "predecessor": -203743000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2145,7 +4279,7 @@
      "label": "net_income",
      "end": "2020-12-31",
      "successor": 312000000.0,
-     "predecessor": -98565000.0,
+     "predecessor": 423132000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2154,7 +4288,7 @@
      "label": "assets",
      "end": "2019-12-31",
      "successor": 7787000000.0,
-     "predecessor": 82494000.0,
+     "predecessor": 12041709000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2163,7 +4297,7 @@
      "label": "assets",
      "end": "2020-12-31",
      "successor": 8342000000.0,
-     "predecessor": 50357000.0,
+     "predecessor": 12725852000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2172,7 +4306,7 @@
      "label": "equity_total",
      "end": "2019-12-31",
      "successor": 3724000000.0,
-     "predecessor": 59978000.0,
+     "predecessor": 5282080000.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2181,7 +4315,190 @@
      "label": "equity_total",
      "end": "2020-12-31",
      "successor": 4228000000.0,
-     "predecessor": -25202000.0,
+     "predecessor": 3681272000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1828108",
+   "company": "Aurora Innovation, Inc.",
+   "predecessor": "1819848",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "net_income",
+     "end": "2020-12-31",
+     "successor": -214449000.0,
+     "predecessor": -114164000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2020-12-31",
+     "successor": 618885000.0,
+     "predecessor": 692373510.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2019-12-31",
+     "successor": -82225000.0,
+     "predecessor": -177193000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2020-12-31",
+     "successor": -276579000.0,
+     "predecessor": 5000007.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1964738",
+   "company": "SOLVENTUM CORPORATION",
+   "predecessor": "66740",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2022-12-31",
+     "successor": 8130000000.0,
+     "predecessor": 34229000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "revenue",
+     "end": "2023-12-31",
+     "successor": 8197000000.0,
+     "predecessor": 32681000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2022-12-31",
+     "successor": 1343000000.0,
+     "predecessor": 5777000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2023-12-31",
+     "successor": 1346000000.0,
+     "predecessor": -6995000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2023-12-31",
+     "successor": 13943000000.0,
+     "predecessor": 50580000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2021-12-31",
+     "successor": 12059000000.0,
+     "predecessor": 15117000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2022-12-31",
+     "successor": 11742000000.0,
+     "predecessor": 14770000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2023-12-31",
+     "successor": 11666000000.0,
+     "predecessor": 4868000000.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    }
+   ]
+  },
+  {
+   "cik": "1337634",
+   "company": "STUBHUB HOLDINGS, INC.",
+   "predecessor": "1611046",
+   "ours": "DIFFERENT REPORTING ENTITY",
+   "independent": "DIFFERENT REPORTING ENTITY",
+   "agree": true,
+   "rows": [
+    {
+     "label": "revenue",
+     "end": "2024-12-31",
+     "successor": 1770645000.0,
+     "predecessor": 409342.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "net_income",
+     "end": "2024-12-31",
+     "successor": -2800000.0,
+     "predecessor": -283378.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "assets",
+     "end": "2024-12-31",
+     "successor": 5093585000.0,
+     "predecessor": 1055559.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2023-12-31",
+     "successor": 890221000.0,
+     "predecessor": -151981.0,
+     "equal": false,
+     "ours_equal": false,
+     "agrees": true
+    },
+    {
+     "label": "equity_total",
+     "end": "2024-12-31",
+     "successor": 880564000.0,
+     "predecessor": 150949.0,
      "equal": false,
      "ours_equal": false,
      "agrees": true
@@ -2189,8 +4506,8 @@
    ]
   }
  ],
- "n": 28,
- "agree": 27,
+ "n": 59,
+ "agree": 59,
  "method": "tools/fb70/independent.py first_filed on data.sec.gov companyfacts (separate code from factor_data.extract)",
- "generated": "2026-12-07T23:52:54Z"
+ "generated": "2026-12-08T00:14:37Z"
 }
