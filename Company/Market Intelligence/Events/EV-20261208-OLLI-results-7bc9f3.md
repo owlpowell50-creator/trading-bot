@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001140361-26-047283  Size:
 
 ## AFFECTED MARKETS
 
-- Ollie's Bargain Outlet Holdings, Inc. (OLLI): CIK 1639300, Nasdaq, sector Consumer Discretionary (SIC 5331 Retail-Variety Stores, approximate mapping)
+- [[Ollie's Bargain Outlet Holdings, Inc. (OLLI)|Ollie's Bargain Outlet Holdings, Inc. (OLLI)]]: CIK 1639300, Nasdaq, sector Consumer Discretionary (SIC 5331 Retail-Variety Stores, approximate mapping)
 - Instruments: OLLI, XLY
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001140361-26-047283  Size:
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Ollie's Bargain Outlet Holdings, Inc. (OLLI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Ollie's Bargain Outlet Holdings, Inc. (OLLI)]] · [[00 - Trading Opportunity Agent]]

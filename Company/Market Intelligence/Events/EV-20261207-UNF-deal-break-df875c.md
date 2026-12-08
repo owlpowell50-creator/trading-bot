@@ -39,7 +39,7 @@ FTC and U.S. States File Lawsuit to Block Cintas Acquisition of UniFirst. Classi
 
 ## AFFECTED MARKETS
 
-- UNIFIRST CORP (UNF): CIK 717954, NYSE, sector unmapped (SIC 7200) (SIC 7200 Services-Personal Services, approximate mapping)
+- [[UNIFIRST CORP (UNF)|UNIFIRST CORP (UNF)]]: CIK 717954, NYSE, sector unmapped (SIC 7200) (SIC 7200 Services-Personal Services, approximate mapping)
 - Instruments: UNF
 - Countries: —
 
@@ -116,4 +116,4 @@ FTC and U.S. States File Lawsuit to Block Cintas Acquisition of UniFirst. Classi
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> HIGH (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · UNIFIRST CORP (UNF) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[UNIFIRST CORP (UNF)]] · [[00 - Trading Opportunity Agent]]

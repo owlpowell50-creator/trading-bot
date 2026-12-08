@@ -39,7 +39,7 @@ Sarantis Group acquires Baba brand from Unilever in Hungary. Classified **INSUFF
 
 ## AFFECTED MARKETS
 
-- UNILEVER PLC (UL): CIK 217410, NYSE, sector Materials (SIC 2840 Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics, approximate mapping)
+- [[UNILEVER PLC (UL)|UNILEVER PLC (UL)]]: CIK 217410, NYSE, sector Materials (SIC 2840 Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics, approximate mapping)
 - Instruments: UL, XLB
 - Countries: —
 
@@ -126,4 +126,4 @@ Sarantis Group acquires Baba brand from Unilever in Hungary. Classified **INSUFF
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · UNILEVER PLC (UL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[UNILEVER PLC (UL)]] · [[00 - Trading Opportunity Agent]]

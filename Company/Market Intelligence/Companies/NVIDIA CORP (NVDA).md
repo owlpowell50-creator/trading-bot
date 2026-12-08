@@ -26,7 +26,7 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-08 [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (MEDIUM, BEARISH SCENARIO)
+- 2026-12-08 [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (LOW, NO ACTION)
 - 2026-12-07 [[EV-20261207-NVDA-restatement-or-auditor-d7e730|NVIDIA Files Form NT 10-Q Disclosing Material Weaknesses in Financial Reporting]] (HIGH, BEARISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

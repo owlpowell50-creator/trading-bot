@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001628280-26-077802  Size:
 
 ## AFFECTED MARKETS
 
-- Sunbelt Rentals Holdings, Inc. (SUNB): CIK 2083785, NYSE, sector unmapped (SIC 7359) (SIC 7359 Services-Equipment Rental & Leasing, NEC, approximate mapping)
+- [[Sunbelt Rentals Holdings, Inc. (SUNB)|Sunbelt Rentals Holdings, Inc. (SUNB)]]: CIK 2083785, NYSE, sector unmapped (SIC 7359) (SIC 7359 Services-Equipment Rental & Leasing, NEC, approximate mapping)
 - Instruments: SUNB
 - Countries: United States
 
@@ -122,4 +122,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001628280-26-077802  Size:
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Sunbelt Rentals Holdings, Inc. (SUNB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Sunbelt Rentals Holdings, Inc. (SUNB)]] · [[00 - Trading Opportunity Agent]]

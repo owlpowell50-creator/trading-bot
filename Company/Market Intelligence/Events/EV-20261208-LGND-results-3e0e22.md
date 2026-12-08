@@ -39,7 +39,7 @@ Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance. Class
 
 ## AFFECTED MARKETS
 
-- LIGAND PHARMACEUTICALS INC (LGND): CIK 886163, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[LIGAND PHARMACEUTICALS INC (LGND)|LIGAND PHARMACEUTICALS INC (LGND)]]: CIK 886163, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: LGND, XLV
 - Countries: —
 
@@ -130,4 +130,4 @@ Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance. Class
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> HIGH (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · LIGAND PHARMACEUTICALS INC (LGND) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[LIGAND PHARMACEUTICALS INC (LGND)]] · [[00 - Trading Opportunity Agent]]
