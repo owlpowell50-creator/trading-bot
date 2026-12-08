@@ -1,12 +1,16 @@
 {
- "checked": "2026-12-07T23:15:58+00:00",
- "reference_market_day": "2026-12-07",
+ "checked": "2026-12-08T23:08:43+00:00",
+ "reference_market_day": "2026-12-08",
  "counts": {
-  "OK": 16,
-  "WARN": 40,
+  "OK": 11,
+  "WARN": 45,
   "FAIL": 1
  },
  "stale": [
+  "AUDUSD=X",
+  "CL=F",
+  "DX-Y.NYB",
+  "EURUSD=X",
   "FDFAX",
   "FSCPX",
   "FSDPX",
@@ -14,7 +18,11 @@
   "FSPTX",
   "FSRBX",
   "FSUTX",
+  "GBPUSD=X",
+  "GC=F",
+  "JPY=X",
   "NAESX",
+  "QQQ",
   "VBMFX",
   "VDIGX",
   "VEIEX",
@@ -29,7 +37,9 @@
   "VWEHX",
   "^DJI",
   "^GSPC",
-  "^IXIC"
+  "^IXIC",
+  "^TNX",
+  "^VIX"
  ],
  "failing": [
   {
