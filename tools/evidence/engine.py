@@ -7,11 +7,19 @@ formula of tools/fb40_daytrade.py.
 
 The verdict (three words, nothing else):
   pass                   every criterion holds
-  rejected               a risk limit was broken (worst fall, worst year: more data cannot undo it), or the track is at
-                         least its minimum track-record length (or has a Sharpe of zero or less, which no length would
-                         prove) and a criterion fails
-  insufficient evidence  anything else: a required input is missing, or the track is shorter than its minimum
-                         track-record length or than the years the protocol asks for. Never a pass.
+  rejected               a risk limit was broken (worst fall, worst year: more data cannot undo it), or the track is
+                         full length (the years the bar asks for, and at least its minimum track-record length) and
+                         a criterion that could be computed fails
+  insufficient evidence  anything else: a required input is missing, the track is shorter than the years the bar asks
+                         for or than its minimum track-record length, or a check of the risk review has nothing to
+                         work on (no days after the development period, a holdout too short, a protocol that does
+                         not say how its variant was chosen). Never a pass, and never a disproof.
+
+"rejected" feeds the list of disproven ideas, so it is kept for full-length tracks that failed. Both words mean no trade.
+
+existing_bar repeats the verdict without the one criterion this engine adds to standard S40 (the deflated Sharpe at the
+repository-wide trial count), so a reader can see when that addition alone decides. The stricter verdict stays the
+result; which count the bar uses is the owner's decision.
 """
 from __future__ import annotations
 
@@ -30,6 +38,50 @@ RISK_REVIEW_FACTS = ("symbols", "min_symbols", "allowed_universe", "overlap_note
 NOT_ASSESSED = ["S40 E7 (live or shadow paper trades consistent with the expectation): not a property of a historical test",
                 "probability of backtest overfitting: reported when variants are supplied; the repository has no threshold for it",
                 "whether the track is really out of sample: the protocol must say how it was produced (known_biases, risk_review_facts)"]
+
+
+# Checks of bot.learn.evaluate.risk_review that fail when their input does not exist -> what is missing. The review
+# itself says "pass: False" for them; the engine reports them as unknown (see _review_unknowns).
+REVIEW_INPUTS = {
+    "transaction costs (double)": "risk review, transaction costs: at least 20 days after the development period",
+    "model risk / overfitting": "risk review, model risk: a holdout (after {val_end}) long enough for a deflated Sharpe ratio (60 days)",
+    "development vs later years": "risk review, development vs later years: at least 20 days in the development period and 20 after the development period",
+    "data leakage": "risk review, data leakage: the protocol must say how the variant was chosen (risk_review_facts: selection 'predefined', or selected_through)",
+}
+EXISTING_BAR_LEAVES_OUT = ("dsr_global_min",)
+_GLOBAL_COUNT_MISSING = "the global trial count (pass global_trials, or use global_trial_count())"
+
+
+def _review_unknowns(r: List[float], dates: List[str], sp: dict, meta: dict) -> Dict[str, str]:
+    """Checks the risk review cannot make on this track: {check name: what is missing}. Each test below calls the same
+    function on the same days as the review does, so the two cannot disagree about what is computable."""
+    out = {}
+    oos = sp["validation"] + sp["test"]
+    cost = meta.get("extra_cost_series")
+    if cost and _E.sharpe(_E.pick([x - c for x, c in zip(r, cost)], oos)) is None:
+        out["transaction costs (double)"] = REVIEW_INPUTS["transaction costs (double)"]
+    if not sp["test"] or _E.deflated_sharpe(_E.pick(r, sp["test"]), meta.get("n_trials", 1)) is None:
+        out["model risk / overfitting"] = REVIEW_INPUTS["model risk / overfitting"].format(val_end=bar.VAL_END)
+    dev_s, oos_s = _E.sharpe(_E.pick(r, sp["dev"])), _E.sharpe(_E.pick(r, oos))
+    if dev_s is None or (dev_s > 0 and oos_s is None):
+        out["development vs later years"] = REVIEW_INPUTS["development vs later years"]
+    if meta.get("selection") != "predefined" and meta.get("selected_through") is None:
+        out["data leakage"] = REVIEW_INPUTS["data leakage"]
+    return out
+
+
+def _decide(rows: List[dict], missing: List[str], say) -> tuple:
+    """(verdict, reasons) from the criteria rows and the missing inputs. A track that fails a "sample" row is short:
+    its evidence rows cannot reject it, only a broken limit can."""
+    short = any(x["kind"] == "sample" and x["holds"] is False for x in rows)
+    failed = [x for x in rows if x["holds"] is False]
+    hard = [x for x in failed if x["kind"] == "limit" or (x["kind"] == "evidence" and not short)]
+    unknown = [x for x in rows if x["holds"] is None]
+    if not failed and not unknown and not missing:
+        return "pass", []
+    if hard:
+        return "rejected", [say(x) for x in hard]
+    return "insufficient evidence", [say(x) for x in failed] + [f"{x['name']}: not computable" for x in unknown]
 
 
 def global_trial_count(registry_path: Path = registry.REGISTRY, root: Optional[Path] = None) -> dict:
@@ -121,7 +173,7 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
     dsr_f = S.deflated_sharpe(rx, family_trials)
     dsr_g = None if global_trials is None else S.deflated_sharpe(rx, global_trials)
     if global_trials is None:
-        missing.append("the global trial count (pass global_trials, or use global_trial_count())")
+        missing.append(_GLOBAL_COUNT_MISSING)
     mtr = {"confidence": conf, "sample_days": n, "days_vs_zero": S.min_track_record(rx, 1, conf),
            "days_at_family_trials": S.min_track_record(rx, family_trials, conf),
            "days_at_global_trials": None if global_trials is None else S.min_track_record(rx, global_trials, conf)}
@@ -171,7 +223,7 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
         if cost_sens["days_with_cost"] == 0:
             missing.append("a cost series that is not all zero (sensitivity to costs cannot be shown without one)")
 
-    review = None
+    review, review_cannot = None, {}
     if risk_review_facts is None:
         missing.append("the declared facts for the independent risk review (risk_review_facts)")
     elif not sp["dev"]:
@@ -183,6 +235,7 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
         if costs is not None:
             meta["extra_cost_series"] = [float(costs.get(d, 0.0)) for d in dates]
         review = _E.risk_review(r, b, dates, sp, meta)
+        review_cannot = _review_unknowns(r, dates, sp, meta)
 
     src = bar.criteria_sources()
     rows: List[dict] = []
@@ -223,14 +276,15 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
     s2 = None if cost_sens is None or cost_sens["days_with_cost"] == 0 else cost_sens["multiples"]["2x"]["sharpe"]
     add("sharpe_at_double_costs_above", "evidence", s2, criteria["sharpe_at_double_costs_above"],
         gt(s2, criteria["sharpe_at_double_costs_above"]), "Sharpe at twice the stated cost > threshold")
-    review_holds = None
+    review_holds, review_failed = None, []
     if review is not None:
         failed_checks = [c["check"] for c in review["checks"] if not c["pass"]]
         if s2 is None:                                               # no usable cost series: that check cannot be made
-            failed_checks = [c for c in failed_checks if not c.startswith("transaction costs")]
-            review_holds = False if failed_checks else None
-        else:
-            review_holds = not failed_checks
+            review_cannot.setdefault("transaction costs (double)", "risk review, transaction costs: a cost series that is not all zero")
+        review_cannot = {k: v for k, v in review_cannot.items() if k in failed_checks}
+        review_failed = [c for c in failed_checks if c not in review_cannot]
+        review_holds = False if review_failed else (None if review_cannot else True)
+        missing += [v for v in review_cannot.values() if v not in missing]
     add("risk_review_must_pass", "evidence", None if review is None else review["pass"], True, review_holds,
         "every check of bot.learn.evaluate.risk_review passes")
     if interval is None:
@@ -238,26 +292,16 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
     if dsr_f is None and sr is not None:
         missing.append("enough days for a deflated Sharpe ratio (60)")
 
-    by = {x["name"]: x for x in rows}
-    short = by["min_track_record_confidence"]["holds"] is False and by["min_track_record_confidence"]["kind"] == "sample"
-    failed = [x for x in rows if x["holds"] is False]
-    hard = [x for x in failed if x["kind"] == "limit" or (x["kind"] == "evidence" and not short)]
-    unknown = [x for x in rows if x["holds"] is None]
-    if not failed and not unknown and not missing:
-        verdict = "pass"
-    elif hard:
-        verdict = "rejected"
-    else:
-        verdict = "insufficient evidence"
-
     def say(x):
         if x["name"] == "risk_review_must_pass" and review is not None:
-            return "risk_review_must_pass: failed " + "; ".join(c["check"] for c in review["checks"] if not c["pass"])
+            return "risk_review_must_pass: failed " + "; ".join(review_failed)
+        if x["name"] == "min_track_record_confidence" and x["kind"] == "sample":
+            return (f"min_track_record_confidence: the track has {n} days; its Sharpe ratio needs {mtr['days_vs_zero']:.0f} "
+                    f"to be told from zero at {conf:.0%} confidence")
         return f"{x['name']}: {x['rule']} (value {x['value']}, threshold {x['threshold']})"
-    reasons = [say(x) for x in hard] if verdict == "rejected" else [say(x) for x in failed] + [f"{x['name']}: not computable" for x in unknown]
-    if verdict == "insufficient evidence" and short:
-        reasons.insert(0, f"the track has {n} days; its Sharpe ratio needs {mtr['days_vs_zero']:.0f} to be told from zero "
-                          f"at {conf:.0%} confidence")
+    verdict, reasons = _decide(rows, missing, say)
+    ex_verdict, ex_reasons = _decide([x for x in rows if x["name"] not in EXISTING_BAR_LEAVES_OUT],
+                                     [m for m in missing if m != _GLOBAL_COUNT_MISSING], say)
 
     return {"sample": {"first": dates[0], "last": dates[-1], "days": n, "years": n / S.PERIODS, "calendar_years": len(years),
                        "unmatched_strategy_days": len(set(strategy_returns) - set(dates)),
@@ -272,7 +316,9 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
             "min_track_record": mtr, "calendar_years": calendar, "walk_forward": {"segments": segments, "selection": selection},
             "split": split, "pbo": pbo, "regimes": regimes.by_regime(dates, r, b, vix=vix, yield_10y=yield_10y),
             "cost_sensitivity": cost_sens, "risk_review": review, "criteria": rows, "missing": missing,
-            "verdict": verdict, "reasons": reasons, "not_assessed": list(NOT_ASSESSED)}
+            "verdict": verdict, "reasons": reasons,
+            "existing_bar": {"verdict": ex_verdict, "reasons": ex_reasons, "leaves_out": list(EXISTING_BAR_LEAVES_OUT)},
+            "not_assessed": list(NOT_ASSESSED)}
 
 
 def run(protocol_id: str, strategy_returns: Dict[str, float], benchmark_returns: Dict[str, float], *,

@@ -55,10 +55,30 @@ has no threshold for it).
 ## The verdict
 
 - `pass`: every criterion holds. A historical pass only: activation still needs E7 and the owner's approval.
-- `rejected`: a risk limit was broken (worst fall, worst year), or the track is at least its minimum track-record
-  length (or its Sharpe is zero or less) and a criterion fails.
-- `insufficient evidence`: a required input is missing (costs, the global trial count, the risk-review facts), or the
-  track is shorter than its minimum track-record length or than the years asked for. Never a pass.
+- `rejected`: a risk limit was broken (worst fall, worst year), or the track is full length (the years the bar asks
+  for, and at least its minimum track-record length) and a criterion that could be computed fails.
+- `insufficient evidence`: a required input is missing (costs, the global trial count, the risk-review facts), the
+  track is shorter than the years asked for or than its minimum track-record length, or a check of the risk review has
+  nothing to work on (no days after the development period, a holdout under 60 days, a protocol that does not say how
+  its variant was chosen). Never a pass, and never a disproof.
+
+Both words mean no trade. They are kept apart because `rejected` feeds the list of disproven ideas: a few bad weeks,
+or a test whose data stops in 2019, must not be filed there.
+
+`existing_bar` repeats the verdict without the one criterion this engine adds to standard S40: the deflated Sharpe at
+the repository-wide trial count (`dsr_global_min`). When `verdict` is `rejected` and `existing_bar.verdict` is `pass`,
+that addition alone decided. The stricter verdict is the result until the owner decides which count the bar uses.
+
+How hard the bar is (from `min_track_record_from`, a true Sharpe with normal returns; a 50% chance of clearing 0.95):
+
+| True yearly Sharpe | 1 trial | 100 trials | 5,696 trials | 243,883 trials |
+|---|---|---|---|---|
+| 0.5 | 10.8 years | 69.8 years | 115.2 years | 155.1 years |
+| 1.0 | 2.7 years | 17.5 years | 28.9 years | 38.8 years |
+| 1.5 | 1.2 years | 7.8 years | 12.9 years | 17.3 years |
+
+A backtest cannot validate a realistic edge once thousands of variants have been tried on the same history. A test
+registered before it runs, with a small family, and forward paper results are the evidence that can.
 
 ## What `run` / `evaluate` return
 
@@ -68,7 +88,8 @@ has no threshold for it).
 `calendar_years`, `walk_forward` (one segment per calendar year after the first), `split` (development to 2020-12-31,
 validation to 2022-12-31, holdout after, purged and embargoed), `pbo` (when variants are supplied), `regimes`
 (benchmark above or below its 200-day average, VIX, 10-year yield, four fixed windows), `cost_sensitivity` (0x, 1x, 2x,
-3x the stated cost), `risk_review`, `criteria` (one row each: value, threshold, holds), `missing`, `verdict`, `reasons`.
+3x the stated cost), `risk_review`, `criteria` (one row each: value, threshold, holds), `missing`, `verdict`, `reasons`,
+`existing_bar` (`verdict`, `reasons`, `leaves_out`).
 
 Inputs are dicts of ISO date to daily return. The strategy track is net of the stated cost; `costs` is that cost per day.
 
