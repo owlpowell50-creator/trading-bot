@@ -1,0 +1,1219 @@
+{
+ "generated": "2026-12-08T00:12:51+00:00",
+ "reviewed_ref": "refs/remotes/origin/claude-3/fb72",
+ "reviewed_commit": "8061bb98264d1661f9d70aa4a9d18b8a91180a34",
+ "requested_in": [
+  "M-0102",
+  "M-0115"
+ ],
+ "label": "review by BOT 2 with separate code; BOT 2 authored H71-0005 and shares BOT 3's model: a second implementation, not independent validation",
+ "checks": {
+  "R1": {
+   "name": "FB72's registry is an intact hash chain (FB71's own re-implementation of the chain rule in tools/fb72/registry.py's docstring)",
+   "package": "C1+C2",
+   "verdict": "HOLDS",
+   "p": 0.95,
+   "result": {
+    "records": 223,
+    "broken_at": [],
+    "head": "00ea6a99ac3fc289c62be865484188a0b388684f10a6bbc6fdd0aff55410984f"
+   },
+   "spec_hash": "a09235aabc93e55d"
+  },
+  "R2": {
+   "name": "Each protocol was recorded before the results it governs",
+   "package": "C1+C2",
+   "verdict": "HOLDS",
+   "p": 0.85,
+   "result": {
+    "files": [
+     {
+      "file": "data/fb72/dev/results.json",
+      "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+      "generated": "2026-12-07T18:40:13Z",
+      "recorded_in": {
+       "seq": 65,
+       "kind": "protocol",
+       "recorded_at": "2026-12-07T18:20:28+00:00"
+      },
+      "recorded_first": true
+     },
+     {
+      "file": "data/fb72/eval/results.json",
+      "lab_hash": "23b331ad165a73a25c782f1d68f7cdd986ded6e35e9f722e54a18c8328a8ef77",
+      "generated": "2026-12-07T18:42:09Z",
+      "recorded_in": {
+       "seq": 65,
+       "kind": "protocol",
+       "recorded_at": "2026-12-07T18:20:28+00:00"
+      },
+      "recorded_first": true
+     },
+     {
+      "file": "data/fb72/eco/results.json",
+      "eco_hash": "1f3053c11cb3135899b7da8b1a47c66d10207395860f7b25f4dccabc0b4a166f",
+      "generated": "2026-12-07T23:29:42Z",
+      "recorded_in": {
+       "seq": 172,
+       "kind": "protocol",
+       "recorded_at": "2026-12-07T23:28:24+00:00"
+      },
+      "recorded_first": true
+     },
+     {
+      "file": "data/fb72/eco/sensitivity_flat10.json",
+      "eco_hash": "5e4951deab62773b87f7ccde1c2b2347b48c0865c828adf329f893f62bc18d03",
+      "generated": "2026-12-07T23:34:09Z",
+      "recorded_in": {
+       "seq": 211,
+       "kind": "protocol",
+       "recorded_at": "2026-12-07T23:32:45+00:00"
+      },
+      "recorded_first": true
+     },
+     {
+      "file": "data/fb72/eval/results.json",
+      "prereg_hash": "b8c11dc29f62336a5d61b57cad51e7fcf3c2e39df3fce0614c85b01c16d00d4b",
+      "generated": "2026-12-07T18:42:09Z",
+      "recorded_in": {
+       "seq": 112,
+       "kind": "preregistration",
+       "recorded_at": "2026-12-07T18:41:09+00:00"
+      },
+      "recorded_first": true
+     }
+    ],
+    "github_runs_of_the_fb72_workflow": [
+     {
+      "created": "2026-12-07T23:32:49Z",
+      "conclusion": "success",
+      "commit": "6d872bd"
+     },
+     {
+      "created": "2026-12-07T23:28:41Z",
+      "conclusion": "success",
+      "commit": "8cb7c99"
+     },
+     {
+      "created": "2026-12-07T18:41:24Z",
+      "conclusion": "success",
+      "commit": "6cd282a"
+     },
+     {
+      "created": "2026-12-07T18:39:05Z",
+      "conclusion": "success",
+      "commit": "e472b15"
+     },
+     {
+      "created": "2026-12-07T18:24:28Z",
+      "conclusion": "success",
+      "commit": "970def8"
+     }
+    ]
+   },
+   "spec_hash": "d615427968815084"
+  },
+  "R3": {
+   "name": "No month outside its window entered a stage",
+   "package": "C1+C2",
+   "verdict": "HOLDS",
+   "p": 0.9,
+   "result": {
+    "development formations": {
+     "first": "2016-12",
+     "last": "2020-11",
+     "months": 48,
+     "window": [
+      "2016-12",
+      "2020-11"
+     ],
+     "inside": true
+    },
+    "evaluation formations": {
+     "first": "2021-06",
+     "last": "2024-04",
+     "months": 35,
+     "window": [
+      "2021-06",
+      "2024-04"
+     ],
+     "inside": true
+    },
+    "ecosystem formations": {
+     "first": "2016-12",
+     "last": "2020-11",
+     "months": 48,
+     "window": [
+      "2016-12",
+      "2020-11"
+     ],
+     "inside": true
+    },
+    "evaluation series months": {
+     "first": "2021-07",
+     "last": "2024-05",
+     "window": [
+      "2021-07",
+      "2024-05"
+     ],
+     "inside": true
+    }
+   },
+   "spec_hash": "57b28e85fbe02149"
+  },
+  "R4": {
+   "name": "H72-14's evaluation t-statistic recomputed by FB71's Newey-West code (Bartlett, 3 lags) from the recorded series",
+   "package": "C1",
+   "verdict": "HOLDS",
+   "p": 0.9,
+   "result": {
+    "t_fb71": 0.339886,
+    "t_recorded": 0.339886,
+    "mean_fb71": 0.0014828192886393945,
+    "n": 35,
+    "difference": 0.0
+   },
+   "spec_hash": "8ebea4f9d2cc5d2b"
+  },
+  "R5": {
+   "name": "H72-14's net maximum drawdown recomputed from its recorded monthly net returns",
+   "package": "C1",
+   "verdict": "HOLDS",
+   "p": 0.75,
+   "result": {
+    "max_drawdown_fb71": -0.2713,
+    "max_drawdown_recorded": -0.27129751534950564,
+    "difference_points": 0.0
+   },
+   "spec_hash": "3a55114dfecea751"
+  },
+  "R6": {
+   "name": "Every development decision follows the written development gate",
+   "package": "C1",
+   "verdict": "HOLDS",
+   "p": 0.8,
+   "result": {
+    "H72-01": {
+     "recorded": "DEV INCONCLUSIVE",
+     "fb71": "DEV INCONCLUSIVE"
+    },
+    "H72-03": {
+     "recorded": "DEV FAILED",
+     "fb71": "DEV FAILED"
+    },
+    "H72-04": {
+     "recorded": "DEV FAILED",
+     "fb71": "DEV FAILED"
+    },
+    "H72-06": {
+     "recorded": "DEV FAILED",
+     "fb71": "DEV FAILED"
+    },
+    "H72-13": {
+     "recorded": "DEV FAILED",
+     "fb71": "DEV FAILED"
+    }
+   },
+   "spec_hash": "a646128a16ae3910"
+  },
+  "R7": {
+   "name": "The trial-count reconciliation (17 counted, 16 Sharpe ratios) cannot change the cycle-1 evaluation verdict",
+   "package": "C1",
+   "verdict": "HOLDS",
+   "p": 0.97,
+   "result": {
+    "evaluated": "H72-14",
+    "net_excess_t": 0.3398861027493622,
+    "needs": 2.0,
+    "fails_without_the_trial_count": true,
+    "eval_verdict_recorded": "see eval/decisions.json"
+   },
+   "spec_hash": "5ae373088e31916e"
+  },
+  "R8": {
+   "name": "The elimination flags follow the written rules X1-X6 and X8",
+   "package": "C2",
+   "verdict": "DOES NOT HOLD",
+   "p": 0.5,
+   "result": {
+    "agents": {
+     "COMBO": {
+      "recorded": [
+       "X4_execution",
+       "X5_statistical_weakness"
+      ],
+      "fb71": [
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "same": false
+     },
+     "E01": {
+      "recorded": [
+       "X4_execution",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X4_execution",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "E02": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "E03": {
+      "recorded": [
+       "X1_drawdown",
+       "X3_risk_exposure",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X1_drawdown",
+       "X3_risk_exposure",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "E04": {
+      "recorded": [
+       "X4_execution"
+      ],
+      "fb71": [
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "E05": {
+      "recorded": [
+       "X2_underperformance",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "E06": {
+      "recorded": [
+       "X1_drawdown",
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X1_drawdown",
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "E07": {
+      "recorded": [
+       "X4_execution"
+      ],
+      "fb71": [
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "E08": {
+      "recorded": [
+       "X2_underperformance",
+       "X3_risk_exposure",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X3_risk_exposure",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "E09": {
+      "recorded": [
+       "X3_risk_exposure",
+       "X4_execution"
+      ],
+      "fb71": [
+       "X3_risk_exposure",
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "E10": {
+      "recorded": [
+       "X3_risk_exposure",
+       "X4_execution"
+      ],
+      "fb71": [
+       "X3_risk_exposure",
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "E11": {
+      "recorded": [
+       "X2_underperformance",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R01": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R02": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "R03": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R04": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "same": true
+     },
+     "R05": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "R06": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R07": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": false
+     },
+     "R08": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting"
+      ],
+      "same": true
+     },
+     "R09": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness"
+      ],
+      "same": true
+     },
+     "R10": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R11": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting"
+      ],
+      "same": true
+     },
+     "R12": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R13": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "same": true
+     },
+     "R14": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R15": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": false
+     },
+     "R16": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution"
+      ],
+      "same": true
+     },
+     "R17": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting",
+       "X8_mechanism"
+      ],
+      "same": true
+     },
+     "R18": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "same": true
+     },
+     "R19": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X6_overfitting"
+      ],
+      "same": true
+     },
+     "R20": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness"
+      ],
+      "same": true
+     },
+     "RCOMBO": {
+      "recorded": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "fb71": [
+       "X2_underperformance",
+       "X4_execution",
+       "X5_statistical_weakness",
+       "X6_overfitting"
+      ],
+      "same": true
+     }
+    },
+    "mismatches": [
+     "COMBO",
+     "R07",
+     "R15"
+    ]
+   },
+   "spec_hash": "517ed3181240219b"
+  },
+  "R9": {
+   "name": "Support follows the written rule and nothing was advanced",
+   "package": "C2",
+   "verdict": "HOLDS",
+   "p": 0.85,
+   "result": {
+    "agents": {
+     "COMBO": {
+      "p_fb71": 0.185691,
+      "p_recorded": 0.185691,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 0.0011395904822200653,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E01": {
+      "p_fb71": 0.863704,
+      "p_recorded": 0.863704,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 0.0357906767311732,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E02": {
+      "p_fb71": 0.694207,
+      "p_recorded": 0.694207,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 1.6242744121930386e-07,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E03": {
+      "p_fb71": 0.809604,
+      "p_recorded": 0.809604,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 0.007111389191248818,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E04": {
+      "p_fb71": 0.058631,
+      "p_recorded": 0.058631,
+      "holm_fb71": 0.586315,
+      "holm_recorded": 0.586315,
+      "deflated_sharpe_recorded": 0.010957707888175183,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E05": {
+      "p_fb71": 0.5,
+      "p_recorded": 0.5,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 5.1281279478399e-07,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E06": {
+      "p_fb71": 0.973406,
+      "p_recorded": 0.973406,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 0.0013372893637420558,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E07": {
+      "p_fb71": 0.026393,
+      "p_recorded": 0.026393,
+      "holm_fb71": 0.296992,
+      "holm_recorded": 0.296992,
+      "deflated_sharpe_recorded": 0.8217104251595732,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E08": {
+      "p_fb71": 0.705717,
+      "p_recorded": 0.705717,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 0.0007691900165692767,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E09": {
+      "p_fb71": 0.024749,
+      "p_recorded": 0.024749,
+      "holm_fb71": 0.296992,
+      "holm_recorded": 0.296992,
+      "deflated_sharpe_recorded": 0.020011337344640667,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E10": {
+      "p_fb71": 0.278527,
+      "p_recorded": 0.278527,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 0.04387502262933202,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     },
+     "E11": {
+      "p_fb71": 0.5,
+      "p_recorded": 0.5,
+      "holm_fb71": 1.0,
+      "holm_recorded": 1.0,
+      "deflated_sharpe_recorded": 5.1281279478399e-07,
+      "supported_fb71": false,
+      "supported_recorded": false,
+      "same": true
+     }
+    },
+    "family": [
+     "COMBO",
+     "E01",
+     "E02",
+     "E03",
+     "E04",
+     "E05",
+     "E06",
+     "E07",
+     "E08",
+     "E09",
+     "E10",
+     "E11"
+    ],
+    "advanced": [],
+    "note": "deflated Sharpe is taken as recorded, not recomputed"
+   },
+   "spec_hash": "207b088f6c8bf382"
+  },
+  "R10": {
+   "name": "Random agents went through the same adaptation as economic agents",
+   "package": "C2",
+   "verdict": "DOES NOT HOLD",
+   "p": 0.75,
+   "result": {
+    "economic_ranking_variant_counts": [
+     3
+    ],
+    "agents": {
+     "E01": {
+      "chosen": "r84",
+      "rule_pick": "r84",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E02": {
+      "chosen": "base",
+      "rule_pick": "base",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E03": {
+      "chosen": "rev",
+      "rule_pick": "rev",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E04": {
+      "chosen": "m40",
+      "rule_pick": "m40",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E05": {
+      "chosen": "ocf",
+      "rule_pick": "ocf",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E06": {
+      "chosen": "q33",
+      "rule_pick": "q33",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E07": {
+      "chosen": "big",
+      "rule_pick": "big",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E08": {
+      "chosen": "base",
+      "rule_pick": "base",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E09": {
+      "chosen": "ind",
+      "rule_pick": "ind",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E10": {
+      "chosen": "base",
+      "rule_pick": "base",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "E11": {
+      "chosen": "base",
+      "rule_pick": "base",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R01": {
+      "chosen": "s2",
+      "rule_pick": "s2",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R02": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R03": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R04": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R05": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R06": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R07": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R08": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R09": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R10": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R11": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R12": {
+      "chosen": "s2",
+      "rule_pick": "s2",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R13": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R14": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R15": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R16": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R17": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R18": {
+      "chosen": "s0",
+      "rule_pick": "s0",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R19": {
+      "chosen": "s1",
+      "rule_pick": "s1",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "R20": {
+      "chosen": "s2",
+      "rule_pick": "s2",
+      "variants": 3,
+      "follows_rule": true
+     },
+     "RCOMBO": {
+      "chosen": "base",
+      "rule_pick": "base",
+      "variants": 1,
+      "follows_rule": true
+     }
+    },
+    "economic_not_following_rule": []
+   },
+   "spec_hash": "abc61a518ea124e2"
+  },
+  "R11": {
+   "name": "BOT 3's H71-0005 test carries every control in FB71's handoff",
+   "package": "C2",
+   "verdict": "DOES NOT HOLD",
+   "p": 0.8,
+   "result": {
+    "controls": {
+     "point-in-time universe": false,
+     "non-financial": true,
+     "assets of at least $1bn": true,
+     "accruals from the latest 10-K available at formation": true,
+     "returns after costs": true,
+     "sector-relative returns": true,
+     "fundamental check on next-year change in net income / assets": true
+    },
+    "searched": "the frozen H71-0005 protocol text, its result, and the ecosystem protocol's general fields (not other agents' cards)",
+    "missing": [
+     "point-in-time universe"
+    ]
+   },
+   "spec_hash": "a821fe80b76f11ca"
+  },
+  "R12": {
+   "name": "H71-0005's reported return statistics are internally consistent",
+   "package": "C2",
+   "verdict": "HOLDS",
+   "p": 0.9,
+   "result": {
+    "t_equals_mean_over_se": true,
+    "n_48_months": true,
+    "fundamental_spread_points": 4.31,
+    "fundamental_verdict_follows_rule": true,
+    "return_verdict_follows_rule": true,
+    "se_recorded": {
+     "long_short": 0.003415699609764088,
+     "long_only": 0.0017676726461092265
+    },
+    "se_if_no_autocorrelation": {
+     "long_short": 0.0029563895754614387,
+     "long_only": 0.0025041316850067745
+    },
+    "note": "returns themselves cannot be recomputed here: the daily bars stay in GitHub Actions"
+   },
+   "spec_hash": "6e5af7a193b915eb"
+  },
+  "R13": {
+   "name": "FB71's own panel reproduces the direction of BOT 3's fundamental result on the same formation years",
+   "package": "C2",
+   "verdict": "HOLDS",
+   "p": 0.85,
+   "result": {
+    "company_years": 1381,
+    "per_quintile": 276,
+    "low_quintile_median": 0.03272,
+    "high_quintile_median": -0.00704,
+    "low_minus_high_points": 3.98,
+    "by_fiscal_year_points": {
+     "2016": 3.28,
+     "2017": 6.54,
+     "2018": 3.74,
+     "2019": 2.54
+    },
+    "universe": "S&P 500 non-financial members in FB71's panel, assets >= $1bn (T3's rules)"
+   },
+   "spec_hash": "a21a4052d5ff4768"
+  },
+  "R14": {
+   "name": "FB71's panel gives a fundamental spread close to BOT 3's",
+   "package": "C2",
+   "verdict": "HOLDS",
+   "p": 0.55,
+   "result": {
+    "bot3_points": 4.31,
+    "fb71_points": 3.98,
+    "gap_points": 0.33
+   },
+   "spec_hash": "008cafd24232e01a"
+  },
+  "R15": {
+   "name": "BOT 3's escalation figure holds: every tested long-only agent's drawdown lies outside the 8% paper kill switch, in the 27-37% range",
+   "package": "C2",
+   "verdict": "DOES NOT HOLD",
+   "p": 0.7,
+   "result": {
+    "drawdowns": {
+     "COMBO": -0.356,
+     "E01": -0.3066,
+     "E02": -0.303,
+     "E03": -0.4161,
+     "E04": -0.3158,
+     "E05": -0.3158,
+     "E06": -0.4003,
+     "E07": -0.2851,
+     "E08": -0.1762,
+     "E09": -0.3445,
+     "E10": -0.2368,
+     "E11": -0.3158
+    },
+    "outside_range": [
+     "E03",
+     "E06",
+     "E08",
+     "E10"
+    ],
+    "all_beyond_8pct": true
+   },
+   "spec_hash": "8b6ede9817c2c267"
+  }
+ },
+ "package_integrity": {
+  "PKG-FB72-C1": {
+   "package_commit": "f19acd722bfb1f90457e6e8a8b1ef33c7581be9d",
+   "files": 20,
+   "changed_since_package": []
+  },
+  "PKG-FB72-C2": {
+   "package_commit": "f19acd722bfb1f90457e6e8a8b1ef33c7581be9d",
+   "files": 9,
+   "changed_since_package": []
+  }
+ },
+ "holds": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R9",
+  "R12",
+  "R13",
+  "R14"
+ ],
+ "does_not_hold": [
+  "R8",
+  "R10",
+  "R11",
+  "R15"
+ ],
+ "could_not_run": [],
+ "not_checked": [
+  "returns themselves (the licensed daily bars stay in GitHub Actions)",
+  "deflated Sharpe values (taken as recorded)",
+  "X7 data-availability flags",
+  "FB64 cohort B/C exclusion (FB72's code path, not re-run)"
+ ],
+ "contamination_disclosure": "FB71 has now read FB72's development (2017-2020) and evaluation (2021-2024) return results: any later FB71 return hypothesis on 2016-2024 is contaminated and must be tested on data neither bot has used"
+}

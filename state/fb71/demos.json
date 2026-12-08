@@ -348,6 +348,16 @@
      "investigation": "INV71-0040",
      "question": "Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 1 registered challenges (mean reversion, time, placebo, confounders)?",
      "conclusion": "H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive without company-years carrying a large one-off item?: SURVIVES (stated beforehand: P(survive) = 0.75); {\"full_difference\": -0.0293, \"n_full\": 4919, \"difference_without_one_offs\": -0.0247, \"n_clean\": 4149, \"flagged_company_years\": 620, \"unmeasurable_company_years\": 150, \"share_of_top_quintile_flagged\": 0.1577, \"share_of_bottom_quintile_flagged\": 0.1485}"
+    },
+    {
+     "investigation": "INV71-0044",
+     "question": "Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2 (claude-3/fb72 at 8061bb9) with separate code, and record their bearing on H71-0005",
+     "conclusion": "Review of BOT 3's FB72 packages C1 and C2 (8061bb9): 11 of 15 registered checks hold; not holding: R8, R10, R11, R15. FB72's verdicts are BOT 3's and are not changed: cycle 1's evaluation stays INCONCLUSIVE, cycle 2 advanced nothing. For H71-0005: fundamentals replicated, no return effect after costs; H71-0005 is now CHALLENGED. This is a second implementation by a bot that shares BOT 3's model and authored H71-0005, not independent validation. R1 FB72's registry is an intact hash chain (FB71's own re-implementation of the chain rule in tools/fb72/registry.py's docstring): HOLDS (stated beforehand: P(holds) = 0.95) | R2 Each protocol was recorded before the results it governs: HOLDS (stated beforehand: P(holds) = 0.85) | R3 No month outside its window entered a stage: HOLDS (stated beforehand: P(holds) = 0.90) | R4 H72-14's evaluation t-statistic recomputed by FB71's Newey-West code (Bartlett, 3 lags) from the recorded series: HOLDS (stated beforehand: P(holds) = 0.90) | R5 H72-14's net maximum drawdown recomputed from its recorded monthly net returns: HOLDS (stated beforehand: P(holds) = 0.75) | R6 Every development decision follows the written development gate: HOLDS (stated beforehand: P(holds) = 0.80) | R7 The trial-count reconciliation (17 counted, 16 Sharpe ratios) cannot change the cycle-1 evaluation verdict: HOLDS (stated beforehand: P(holds) = 0.97) | R8 The elimination flags follow the written rules X1-X6 and X8: DOES NOT HOLD (stated beforehand: P(holds) = 0.50) | R9 Support follows the written rule and nothing was advanced: HOLDS (stated beforehand: P(holds) = 0.85) | R10 Random agents went through the same adaptation as economic agents: DOES NOT HOLD (stated beforehand: P(holds) = 0.75) | R11 BOT 3's H71-0005 test carries every control in FB71's handoff: DOES NOT HOLD (stated beforehand: P(holds) = 0.80) | R12 H71-0005's reported return statistics are internally consistent: HOLDS (stated beforehand: P(holds) = 0.90) | R13 FB71's own panel reproduces the direction of BOT 3's fundamental result on the same formation years: HOLDS (stated beforehand: P(holds) = 0.85) | R14 FB71's panel gives a fundamental spread close to BOT 3's: HOLDS (stated beforehand: P(holds) = 0.55) | R15 BOT 3's escalation figure holds: every tested long-only agent's drawdown lies outside the 8% paper kill switch, in the 27-37% range: DOES NOT HOLD (stated beforehand: P(holds) = 0.70)"
+    },
+    {
+     "investigation": "INV71-0045",
+     "question": "R11 follow-up: which universe did BOT 3's H71-0005 test read (from its code), and what do R8, R10 and R15's misses mean?",
+     "conclusion": "H71-0005 is FALSIFIED. R11 follow-up: point-in-time universe in code: True | R8 (post hoc): X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the adaptation t (rank-correlation t) | R10 (post hoc): the only miss is RCOMBO, the random counterpart of COMBO: both combination agents have one variant. FB71's check compared it with the three-variant ranking agents: a gap in FB71's specification, not a defect in FB72 | R15 (post hoc): M-0115's 27-37% is close to cycle 1's range (base variants and the evaluation run: -36.5% to -25.3%); cycle 2's agents ran from -41.6% to -17.6%. Every one is beyond the 8% paper kill switch, so the escalation stands; the range quoted for cycle 2 does not | R12 (post hoc): BOT 3's H71-0005 code uses Newey-West with 6 lags for its twelve overlapping monthly cohorts (the package's other statistics use 3); with t 0.03 no lag choice changes the verdict. Messages for BOT 3: name the universe in the frozen protocol text; X6's 'selection-period t' should say which t; the 27-37% drawdown range is cycle 1's."
     }
    ],
    "evidence": [
@@ -501,18 +511,20 @@
     "acquisitions changing the balance sheet",
     "red team: Is there a simpler explanation? simpler explanation: mean reversion of unusually high or low profits"
    ],
-   "conclusion": "H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive without company-years carrying a large one-off item?: SURVIVES (stated beforehand: P(survive) = 0.75); {\"full_difference\": -0.0293, \"n_full\": 4919, \"difference_without_one_offs\": -0.0247, \"n_clean\": 4149, \"flagged_company_years\": 620, \"unmeasurable_company_years\": 150, \"share_of_top_quintile_flagged\": 0.1577, \"share_of_bottom_quintile_flagged\": 0.1485}",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
+   "conclusion": "H71-0005 is FALSIFIED. R11 follow-up: point-in-time universe in code: True | R8 (post hoc): X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the adaptation t (rank-correlation t) | R10 (post hoc): the only miss is RCOMBO, the random counterpart of COMBO: both combination agents have one variant. FB71's check compared it with the three-variant ranking agents: a gap in FB71's specification, not a defect in FB72 | R15 (post hoc): M-0115's 27-37% is close to cycle 1's range (base variants and the evaluation run: -36.5% to -25.3%); cycle 2's agents ran from -41.6% to -17.6%. Every one is beyond the 8% paper kill switch, so the escalation stands; the range quoted for cycle 2 does not | R12 (post hoc): BOT 3's H71-0005 code uses Newey-West with 6 lags for its twelve overlapping monthly cohorts (the package's other statistics use 3); with t 0.03 no lag choice changes the verdict. Messages for BOT 3: name the universe in the frozen protocol text; X6's 'selection-period t' should say which t; the 27-37% drawdown range is cycle 1's.",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: operating cash flow above a loss usually reflects stock-based pay added back and working capital, not cash conversion; capex fell -41%: free cash flow rose from a capex cut, which is not the accrual mechanism; outside the universe T3 and T8 measured (S&P 500 non-financial companies): the measured effect does not transfer automatically; capex fell -51%: free cash flow rose from a capex cut, which is not the accrual mechanism",
    "hypotheses": {
     "H71-0005": {
-     "status": "READY FOR FORMAL TESTING",
-     "confidence": "HIGH",
+     "status": "FALSIFIED",
+     "confidence": "LOW",
      "path": [
       "DISCOVERED",
       "RESEARCHING",
       "CHALLENGED",
       "PLAUSIBLE BUT UNTESTED",
-      "READY FOR FORMAL TESTING"
+      "READY FOR FORMAL TESTING",
+      "CHALLENGED",
+      "FALSIFIED"
      ]
     }
    },
@@ -520,10 +532,13 @@
     "FB71 rejected D70-0052 (PINS) for a fallback capex concept that appears only in FY2023, a year the detector does not compare; BOT 1 was right"
    ],
    "lessons": [
-    "an artifact check must look only at the figures the claim actually compares"
+    "an artifact check must look only at the figures the claim actually compares",
+    "a stated falsification rule is applied when it is met, even when the fundamental half of a hypothesis replicated: the two halves are kept apart in the record instead of letting the surviving half carry the failed one"
    ],
    "next_task": [
-    "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)"
+    "Red-team follow-up: does the accrual effect survive inside profitability bands? (registered test T8)",
+    "Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12)",
+    "Owner: authorize (or not) a confirmatory look at an accrual-reversal return claim (a new version of H71-0005) on data neither FB71 nor BOT 3 has used; FB71 states P(long-short t >= 2 there) = 0.10 in its forward journal"
    ],
    "records": [
     "INV71-0016",
@@ -533,6 +548,8 @@
     "INV71-0034",
     "INV71-0037",
     "INV71-0040",
+    "INV71-0044",
+    "INV71-0045",
     "H71-0005"
    ]
   },
@@ -1118,7 +1135,7 @@
     "red team: What relevant information is missing? missing: pre-event consensus estimates: NOT available in any allowed source"
    ],
    "conclusion": "This hypothesis is still not ready because we lack credible pre-event estimates: BOT 1's interface has 1 point-in-time estimate among 24 releases. 3 of 5 beats were followed by a loss against SPY, which illustrates the mechanism and proves nothing. Data request to BOT 1: extend the interface's coverage and keep pre-release previews.",
-   "uncertainty": "LOW confidence. Assumptions and gaps: pre-event consensus estimates: NOT available in any allowed source; point-in-time consensus for more than one release; coverage beyond NVDA, COST and V",
+   "uncertainty": "LOW confidence. Assumptions and gaps: point-in-time consensus for more than one release; coverage beyond NVDA, COST and V; pre-event consensus estimates: NOT available in any allowed source",
    "hypotheses": {
     "H71-0007": {
      "status": "EVIDENCE INCOMPLETE",
@@ -1608,7 +1625,7 @@
     "shares issued for an acquisition that adds more earnings"
    ],
    "conclusion": "BOT 1 detector A06 (significant dilution): 8 ideas: NEEDS DATA 5, REJECT 3. Independent re-check: 16 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1.",
-   "uncertainty": "MODERATE confidence. Assumptions and gaps: total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition; total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition",
+   "uncertainty": "MODERATE confidence. Assumptions and gaps: total assets grew +94% in fiscal 2024 (FB71 panel) with diluted shares +53% in fiscal 2025: most likely an acquisition; total assets grew +132% in fiscal 2024 (FB71 panel) with diluted shares +19% in fiscal 2024; a REIT funds property purchases by issuing shares: funds from operations per share, not the share count, decides it (see D10); total assets grew +36% in fiscal 2025 (FB71 panel) with diluted shares +41% in fiscal 2025: most likely an acquisition; total assets grew +50% in fiscal 2025 (BOT 1's metrics) with diluted shares +32% in fiscal 2025: most likely an acquisition",
    "hypotheses": {},
    "mistakes": [],
    "lessons": [],
@@ -2333,7 +2350,7 @@
      "name": "expectations already priced in",
      "explanation": "the price reflected higher expected growth; results that are good but below expectations lower the price (consensus estimates are needed to measure it)",
      "facts": [
-      "22 of 85 S&P 500 companies with net income and cash flow both up 15%+ in their latest year had a lower share price over the 252 days to 2026-12-04; fallers' median earnings-yield rank in sector 0.683, risers' 0.346 (multiples compressed)"
+      "25 of 85 S&P 500 companies with net income and cash flow both up 15%+ in their latest year had a lower share price over the 252 days to 2026-12-07; fallers' median earnings-yield rank in sector 0.562, risers' 0.39649999999999996 (multiples compressed)"
      ],
      "evidence": [
       {

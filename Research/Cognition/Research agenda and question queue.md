@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-items: 52
+items: 56
 tags:
   - type/registry
   - domain/methods
@@ -67,6 +67,10 @@ Every question the loop found, proposed or received, with its ten-criterion scor
 | Q71-0050 | bot1_ideas | 0 | 21 | DONE | FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW) | Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality) after FB71's forensic check of its KEEP ideas (one-off items in SOLV and EW) |
 | Q71-0051 | challenge | 0 | 22 | DONE | self-generated (intake scan) | Challenge cycle: does 'high accruals precede weaker next-year earnings changes (T3)' (H71-0005) survive 1 registered challenges (mean reversion, time, placebo, confounders)? |
 | Q71-0052 | bot1_ideas | 0 | 21 | DONE | FB71's one-off check extended to margin ideas | Re-review BOT 1's FD-70 detector A07 (unexpected change in margins) after FB71's one-off check extended to margin ideas |
+| Q71-0053 | fb72_review | 1 | 21 | DONE | self-generated (intake scan) | Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2 (claude-3/fb72 at 8061bb9) with separate code, and record their bearing on H71-0005 |
+| Q71-0054 | owner_question | 1 | 21 | DEFERRED | proposed by [[INV71-0044 Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2]] | Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12) |
+| Q71-0055 | owner_question | 1 | 21 | DEFERRED | proposed by [[INV71-0044 Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2]] | Owner: authorize (or not) a confirmatory look at an accrual-reversal return claim (a new version of H71-0005) on data neither FB71 nor BOT 3 has used; FB71 states P(long-short t >= 2 there) = 0.10 in  |
+| Q71-0056 | fb72_followup | 0 | 21 | DONE | self-generated (intake scan) | R11 follow-up: which universe did BOT 3's H71-0005 test read (from its code), and what do R8, R10 and R15's misses mean? |
 
 The ten criteria: analytical value, evidence quality, importance of the missing evidence, falsifiability, novelty, economic plausibility, data accessibility, financial significance, research cost and the risk of a misleading conclusion (each 1-3).
 

@@ -66,6 +66,16 @@ def measure() -> dict:
     }
 
 
+def _bot3_row(reg) -> str:
+    rv = _j("fb72_review.json")
+    h5 = reg.hypotheses().get("H71-0005", {}).get("status")
+    if not rv:
+        return "| BOT 3 | proposals P71-01 and P71-02 sent (M-0113); FB72 review not run yet |"
+    return (f"| BOT 3 | FB72 packages C1 and C2 reviewed with separate code: {len(rv['holds'])} of {len(rv['checks'])} pre-registered checks hold (misses explained: "
+            "two gaps in FB71's own check wording, one undocumented universe, one drawdown range) ([[Review of BOT 3's FB72 evidence packages - C1 and C2]]); "
+            f"BOT 3's test of H71-0005: fundamentals replicated, no return effect after costs: H71-0005 {h5}; P71-02 carries a stated probability (0.45) |")
+
+
 def fb711_section(m, names) -> list:
     """FB71.1 (8 Dec 2026): what changed, with its measurements."""
     from . import lessons as LS
@@ -86,7 +96,7 @@ def fb711_section(m, names) -> list:
          "| Intuition | 16 frameworks (6 new), each SIGNAL translated into competing hypotheses, a prediction and an invalidation condition ([[Intuition framework - sixteen ways investors read a company]]) |",
          f"| Research lab | ten perspectives with different methods, run on {len(list((ST / 'lab').glob('*.json')))} companies; disagreements kept; labelled: not independent validation |",
          f"| BOT 1 (FD-70) | 35 current ideas: " + ", ".join(f"{k} {v}" for k, v in (_j('fd70_review.json').get('by_verdict') or {}).items()) + "; both earlier KEEPs withdrawn after a one-off-items check (FB71's own mistake, recorded); priorities by novelty, plausibility, evidence quality, testability |",
-         f"| BOT 3 | proposals P71-01 (accruals, with costs and risks) and P71-02 (one-off items) sent (M-0113); FB72 review not possible: its branch is not on GitHub |",
+         _bot3_row(reg),
          "| Independent assessment | protocol and harness ready ([[Independent assessment protocol - questions FB71 never sees]]); no reviewer chosen yet, so no freeze and no run |",
          "", "> [!warning] FB71.1's improvements are measured on FB71's own tests and data. The independent assessment has not run: until it does, no claim of general improvement is made.", ""]
     return L
@@ -168,11 +178,15 @@ def write() -> dict:
     L += ["## Handoffs", "", "| To | Item | Status |", "|---|---|---|"]
     for p in sorted((ST / "handoffs").glob("*.json")):
         d = json.loads(p.read_text())
-        L.append(f"| BOT 3 | [[{names.get(d['id'], d['id'])}]]: formal test specification (`{p.relative_to(ROOT)}`) | sent ({d.get('coordination_message')}); BOT 3 owns validation |")
+        w = d.get("withdrawn")
+        L.append(f"| BOT 3 | [[{names.get(d['id'], d['id'])}]]: formal test specification (`{p.relative_to(ROOT)}`) | "
+                 + (f"sent ({d.get('coordination_message')}); tested by BOT 3; now {w['status']} ({str(w['at'])[:10]}) |" if w else f"sent ({d.get('coordination_message')}); BOT 3 owns validation |"))
     for r in m["requests"]:
         L.append(f"| {r['to']} | {r['id']}: {r['request'][:160]} | {r['status']} |")
     L += ["", "## Validation results", "",
-          "Nothing is validated. FB71's tests are on fundamentals only; return tests belong to BOT 3. H71-0005 is the only hypothesis ready for one.", ""]
+          "Nothing is validated. FB71's tests are on fundamentals only; return tests belong to BOT 3. "
+          + (f"Ready for one: {', '.join(k for k, h in hs.items() if h['status'] == 'READY FOR FORMAL TESTING')}. " if any(h["status"] == "READY FOR FORMAL TESTING" for h in hs.values()) else "No hypothesis is ready for one now. ")
+          + ("H71-0005 was tested by BOT 3 (FB72, development window): its fundamental premise replicated, its return claim did not, and it is FALSIFIED." if hs.get("H71-0005", {}).get("status") == "FALSIFIED" else ""), ""]
     L += ["## Research-quality benchmark (frozen before any reasoning code)", "",
           f"Held-out set: {f71.get('items')} items, run once at {f71.get('at')}. Development set: 4 items, run during development.", "",
           "| Kind | FB68 (before) | FB71 |", "|---|---|---|"] + [f"| {k} | {f68.get('by_kind', {}).get(k)} | {f71.get('by_kind', {}).get(k)} |" for k in kinds_b]

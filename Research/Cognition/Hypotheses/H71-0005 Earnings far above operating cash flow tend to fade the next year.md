@@ -4,8 +4,8 @@ categories:
 type: hypothesis
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
 id: "H71-0005"
-status: "READY FOR FORMAL TESTING"
-confidence: "HIGH"
+status: "FALSIFIED"
+confidence: "LOW"
 tags:
   - type/strategy
   - domain/methods
@@ -13,7 +13,7 @@ tags:
 
 # H71-0005 Earnings far above operating cash flow tend to fade the next year
 
-> [!info] Status **READY FOR FORMAL TESTING**, evidence support **HIGH**. A research hypothesis, not a strategy: FB71 never calls an idea profitable or approved; only BOT 3's formal test can validate it, and only the owner adopts anything.
+> [!info] Status **FALSIFIED**, evidence support **LOW**. A research hypothesis, not a strategy: FB71 never calls an idea profitable or approved; only BOT 3's formal test can validate it, and only the owner adopts anything.
 
 ## The thirteen fields
 
@@ -42,6 +42,8 @@ Signal: accruals = (net income - operating cash flow) / total assets in the late
 | 2026-12-07T18:20:25+00:00 | RESEARCHING | CHALLENGED | supported on fundamentals, but high-severity objections remain open; investigate them before any strategy test |
 | 2026-12-07T18:20:26+00:00 | CHALLENGED | PLAUSIBLE BUT UNTESTED | follow-up T8 answered the mean-reversion objection |
 | 2026-12-07T18:20:26+00:00 | PLAUSIBLE BUT UNTESTED | READY FOR FORMAL TESTING | fundamental premise survived its registered test and the red-team follow-up; hand to BOT 3 |
+| 2026-12-08T00:12:51+00:00 | READY FOR FORMAL TESTING | CHALLENGED | BOT 3's pre-registered development test (FB72-PROTOCOL-2, returns FB71 never used, point-in-time universe, sector-relative, 10 bp a side) found no return difference after costs: long-short t 0.03, long-only low accruals -0.082%/month; this meets the falsification rules in FB71's handoff and in P71-01. The fundamental premise replicated and stays on record; but the review could not confirm the test's controls or arithmetic (R11/R12): questions sent to BOT 3 |
+| 2026-12-08T00:14:51+00:00 | CHALLENGED | FALSIFIED | the one control R11 could not confirm from the protocol text is in BOT 3's code (FB40's point-in-time universe, eco.py -> lab.py); with R12 holding, the pre-stated rule applies: BOT 3's development test found no return difference after costs, which meets the falsification rules of FB71's handoff and of P71-01. The fundamental premise replicated and stays on record |
 
 ## Confidence history
 
@@ -51,12 +53,15 @@ Signal: accruals = (net income - operating cash flow) / total assets in the late
 | 2026-12-07T18:20:26+00:00 | MODERATE | MODERATE | new evidence | follow-up T8 SUPPORTED |
 | 2026-12-07T23:20:31+00:00 | MODERATE | HIGH | new evidence | survived 5 of 5 registered challenges |
 | 2026-12-07T23:25:32+00:00 | HIGH | HIGH | new evidence | survived 1 of 1 registered challenges |
+| 2026-12-08T00:12:51+00:00 | HIGH | LOW | new evidence | BOT 3's development test found no return effect after costs; the fundamental premise replicated. Confidence is about the hypothesis as handed off, which includes the return claim |
 
 > [!note] new case from BOT 1 (lineage) (2026-12-07T18:47:21+00:00): FD-70 D70-0025 (Edwards Lifesciences Corp (EW, CIK 1099800)): free cash flow rose by +7.6% of assets against net income's -22.6%: an instance of this mechanism; no new hypothesis created
 
 > [!note] new case from BOT 1 (lineage) (2026-12-07T18:47:42+00:00): FD-70 D70-0028 (Solventum Corp (SOLV, CIK 1964738)): accruals rose from -4.9% to +8.3% of assets: net income up, operating cash flow down: an instance of this mechanism; no new hypothesis created
 
 > [!note] related result reported by BOT 3 (not verified: files not on GitHub yet) (2026-12-07T18:54:33+00:00): BOT 3's FB72 (coordination M-0102, branch claude-3/fb72 commit 29034c7, not yet reachable): H72-01 'cash conversion with a weak price' was DEV INCONCLUSIVE (2017-2020, +0.10%/month net of costs, t 0.5) and its revision H72-14 EVAL INCONCLUSIVE (2021-07..2024-05, +0.15%/month, t 0.3). A neighbouring signal (cash conversion combined with a weak price), not H71-0005's accrual quintile spread; BOT 3's formal test of H71-0005 is still pending. Status and confidence unchanged.
+
+> [!note] new evidence: BOT 3's formal test (M-0115) (2026-12-08T00:12:51+00:00): recorded by the FB72 review
 
 ## Debate
 
@@ -99,6 +104,8 @@ Director's decision: supported on fundamentals, but high-severity objections rem
 - [[INV71-0034 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]: BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, KEEP 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review aft
 - [[INV71-0037 Challenge cycle does 'high accruals precede weaker next-year earnings]]: H71-0005's fundamental premise survived 5 of 5 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X1 Time stability: does the accrual spread hold i
 - [[INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings]]: H71-0005's fundamental premise survived 1 of 1 challenges; evidence support now HIGH. This is still a fundamentals-only result: whether prices reflect it is BOT 3's test. X9 One-off items: does the accrual effect survive
+- [[INV71-0044 Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2]]: Review of BOT 3's FB72 packages C1 and C2 (8061bb9): 11 of 15 registered checks hold; not holding: R8, R10, R11, R15. FB72's verdicts are BOT 3's and are not changed: cycle 1's evaluation stays INCONCLUSIVE, cycle 2 adva
+- [[INV71-0045 R11 follow-up which universe did BOT 3's H71-0005 test read (from its]]: H71-0005 is FALSIFIED. R11 follow-up: point-in-time universe in code: True | R8 (post hoc): X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it a
 
 ## Handoff to BOT 3
 

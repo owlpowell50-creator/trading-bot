@@ -520,6 +520,114 @@ def prog_causal(it, reg, ctx):
     return out
 
 
+def prog_fb72_review(it, reg, ctx):
+    """BOT 3 asked for a review of its FB72 evidence packages (M-0102, M-0115). Separate code, read only; FB72's verdicts stay BOT 3's.
+    Decision rule for FB71's own hypothesis H71-0005, written before the review ran: BOT 3's result meets both falsification rules FB71
+    wrote (the handoff's 'no return difference in BOT 3's test after costs' and P71-01's pre-registered, point-in-time, sector-neutral look
+    at returns FB71 never used). If the test carried the handoff's controls (R11) and its statistics are internally consistent (R12),
+    H71-0005 moves to FALSIFIED; otherwise to CHALLENGED, with the open questions sent to BOT 3. The fundamental premise is recorded as
+    replicated either way, and a confirmatory look the owner might authorize would test a new version, not revive this one."""
+    from . import fb72review as RV
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": ["H71-0005"], "findings": [], "explanations": [], "contradictory": []}
+    try:
+        rv = RV.run(reg)
+    except RV.Missing as e:
+        out["missing"].append(str(e))
+        out["conclusion"] = f"stopped at EVIDENCE INCOMPLETE: {e}"
+        out["confidence"] = "n/a"
+        return out
+    for cid, r in rv["checks"].items():
+        out["findings"].append(f"{cid} {r['name']}: {r['verdict']} (stated beforehand: P(holds) = {r['p']:.2f})")
+        if r["verdict"] != "HOLDS":
+            out["contradictory"].append(f"{cid}: " + json.dumps(r["result"], default=str)[:400])
+    h = RV.jget("data/fb72/eco/results.json")["h71_0005"]
+    ls, lo = h["long_short_sector_relative_net"], h["long_only_low_accrual_sector_relative_net"]
+    med = h["mechanism_next_year_change_in_roa_median_by_quintile"]
+    out["evidence"].append({"claim": f"BOT 3's formal test of H71-0005 (development window 2017-2020, FB72-PROTOCOL-2): fundamental spread "
+                                     f"{(med['Q1 (low)'] - med['Q5 (high)']) * 100:+.2f} points (replicated); long-short sector-relative net {ls['mean'] * 100:+.3f}%/month "
+                                     f"(t {ls['t']:.2f}); long-only low accruals {lo['mean'] * 100:+.3f}%/month (t {lo['t']:.2f}): {h['return_verdict']}",
+                            "source": f"data/fb72/eco/results.json via {RV.REF} at {rv['reviewed_commit'][:7]}", "value": h["return_verdict"]})
+    reg.append("HYP_UPDATE", "H71-0005", {"kind": "new evidence: BOT 3's formal test (M-0115)", "note": "recorded by the FB72 review", "fields": {"bot3_formal_test": {
+        "fundamental": "REPLICATED by BOT 3's separate code on a point-in-time universe (development window)",
+        "returns": h["return_verdict"], "long_short_t": ls["t"], "long_only_mean": lo["mean"], "confirmatory_look": h["confirmatory_look"],
+        "contamination": h["contamination"], "review": "state/fb71/fb72_review.json",
+        "reading": "the return claim meets both of FB71's falsification rules (the handoff's and P71-01's); the fundamental premise replicated on BOT 3's separate code"}}})
+    valid = rv["checks"]["R11"]["verdict"] == "HOLDS" and rv["checks"]["R12"]["verdict"] == "HOLDS"
+    cur = reg.hypotheses()["H71-0005"]["status"]
+    why = (f"BOT 3's pre-registered development test (FB72-PROTOCOL-2, returns FB71 never used, point-in-time universe, sector-relative, 10 bp a side) found no "
+           f"return difference after costs: long-short t {ls['t']:.2f}, long-only low accruals {lo['mean'] * 100:+.3f}%/month; this meets the falsification rules in "
+           "FB71's handoff and in P71-01. The fundamental premise replicated and stays on record")
+    if cur == "READY FOR FORMAL TESTING":
+        if valid:
+            reg.move("H71-0005", "FALSIFIED", why, evidence=[f"data/fb72/eco/results.json at {rv['reviewed_commit'][:7]}", "state/fb71/fb72_review.json"])
+        else:
+            reg.move("H71-0005", "CHALLENGED", why + "; but the review could not confirm the test's controls or arithmetic (R11/R12): questions sent to BOT 3")
+            out["next"].append({"kind": "owner_question", "key": "bot3:h71-0005-controls", "question": "Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12)",
+                                "needs": [], "source": "FB72 review"})
+    reg.confidence("H71-0005", "LOW", "BOT 3's development test found no return effect after costs; the fundamental premise replicated. Confidence is about the hypothesis "
+                   "as handed off, which includes the return claim", "new evidence")
+    out["explanations"] = ["the earnings reversal is real but already priced (the market sees through accruals since Sloan 1996 was published)",
+                           "the effect exists but is smaller than the development window's noise (48 months, sd 2%/month: a 0.3%/month effect has t about 1)",
+                           "the effect sits in companies outside the large-cap universe (assets >= $1bn removes the small firms where it was found)"]
+    if "P71-H5-CONFIRM" not in {e["key"] for e in reg.of_type("PREDICTION")}:
+        reg.append("PREDICTION", "P71-H5-CONFIRM", {"id": "P71-H5-CONFIRM", "claim": "an accrual-reversal long-short (sector-relative, after costs, point-in-time universe) shows "
+                   "a return effect on data neither FB71 nor BOT 3 has used", "p": 0.10, "rule": "long-short sector-relative net Newey-West t >= 2.0 under a protocol "
+                   "registered before the look", "due": "only if the owner authorizes the look", "basis": "BOT 3's development t 0.03 and 30 years of publication since Sloan (1996)",
+                   "status": "PENDING"})
+    out["next"].append({"kind": "owner_question", "key": "owner:h71-0005-confirmatory", "question": "Owner: authorize (or not) a confirmatory look at an accrual-reversal return claim (a new version of H71-0005) on data "
+                        "neither FB71 nor BOT 3 has used; FB71 states P(long-short t >= 2 there) = 0.10 in its forward journal", "needs": [], "source": "FB72 review"})
+    held, failed = rv["holds"], rv["does_not_hold"] + rv["could_not_run"]
+    out["conclusion"] = (f"Review of BOT 3's FB72 packages C1 and C2 ({rv['reviewed_commit'][:7]}): {len(held)} of {len(rv['checks'])} registered checks hold"
+                         + (f"; not holding: {', '.join(failed)}" if failed else "") + ". FB72's verdicts are BOT 3's and are not changed: cycle 1's evaluation stays INCONCLUSIVE, "
+                         f"cycle 2 advanced nothing. For H71-0005: fundamentals replicated, no return effect after costs; H71-0005 is now {reg.hypotheses()['H71-0005']['status']}. "
+                         f"This is a second implementation by a bot that shares BOT 3's model and authored H71-0005, not independent validation. " + " | ".join(out["findings"]))
+    out["test"] = {cid: {"verdict": r["verdict"], "p": r["p"]} for cid, r in rv["checks"].items()}
+    out["lessons_applied"] = [x["key"] for x in ctx.get("lessons", [])]
+    out["supersedes"] = it.get("supersedes")
+    out["confidence"] = "MODERATE"
+    return out
+
+
+def prog_fb72_followup(it, reg, ctx):
+    """R11 could not confirm from the protocol text that BOT 3's H71-0005 test used a point-in-time universe. This follow-up reads
+    the code at the reviewed commit; if the universe is point in time, the pre-stated rule's condition is met and H71-0005 moves
+    CHALLENGED -> FALSIFIED. It also records the post-hoc readings of R8, R10 and R15 (labelled, not scored)."""
+    from . import fb72review as RV
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": ["H71-0005"], "findings": [], "explanations": [], "contradictory": []}
+    u, ph = RV.universe_evidence(), RV.posthoc()
+    (ROOT / "state" / "fb71" / "fb72_review_followup.json").write_text(json.dumps({"universe": u, "post_hoc": ph, "label": "post hoc: written after INV71-0044's "
+                                                                                     "results were known; nothing here is scored"}, indent=1, default=str) + "\n")
+    for c in u["chain"]:
+        out["evidence"].append({"claim": f"{c['file']}:{c['line']} `{c['code']}`: {c['means']}", "source": f"{RV.REF} at {u['commit']}", "value": c["line"]})
+    out["findings"] = [f"R11 follow-up: point-in-time universe in code: {u['point_in_time_universe_in_code']}"] + [f"{k} (post hoc): {v['reading']}" for k, v in ph.items()]
+    h = reg.hypotheses()["H71-0005"]
+    r12 = next((e["data"]["verdict"] for e in reg.of_type("TEST_RESULT") if e["key"] == "FB72R-R12"), None)
+    if u["point_in_time_universe_in_code"] and r12 == "HOLDS" and h["status"] == "CHALLENGED":
+        reg.move("H71-0005", "FALSIFIED", "the one control R11 could not confirm from the protocol text is in BOT 3's code (FB40's point-in-time universe, eco.py -> "
+                 "lab.py); with R12 holding, the pre-stated rule applies: BOT 3's development test found no return difference after costs, which meets the "
+                 "falsification rules of FB71's handoff and of P71-01. The fundamental premise replicated and stays on record",
+                 evidence=[f"state/fb71/fb72_review_followup.json", f"{RV.REF} at {u['commit']}"])
+        verdict = "FALSIFIED"
+    else:
+        verdict = h["status"]
+        out["missing"].append("the universe of BOT 3's H71-0005 test could not be confirmed from the code: ask BOT 3")
+    out["conclusion"] = (f"H71-0005 is {verdict}. " + " | ".join(out["findings"]) + ". Messages for BOT 3: name the universe in the frozen protocol text; X6's "
+                         "'selection-period t' should say which t; the 27-37% drawdown range is cycle 1's.")
+    out["lesson"] = ("a stated falsification rule is applied when it is met, even when the fundamental half of a hypothesis replicated: the two halves are kept "
+                     "apart in the record instead of letting the surviving half carry the failed one")
+    out["lessons_applied"] = [x["key"] for x in ctx.get("lessons", [])]
+    out["confidence"] = "MODERATE"
+    return out
+
+
+def _intake_fb72_followup(reg):
+    r11 = next((e["data"] for e in reg.of_type("TEST_RESULT") if e["key"] == "FB72R-R11"), None)
+    if not r11 or r11["verdict"] == "HOLDS" or any(e["data"].get("kind") == "fb72_followup" for e in reg.of_type("INVESTIGATION")):
+        return []
+    return [{"kind": "fb72_followup", "key": "fb72-review:followup:R11", "question": "R11 follow-up: which universe did BOT 3's H71-0005 test read (from its code), and "
+             "what do R8, R10 and R15's misses mean?", "source": "state/fb71/fb72_review.json", "needs": ["read state/fb71/fb72_review.json"]}]
+
+
 def queue_rereview(reg: Registry, det: str, trigger: str, mistake: str, lesson: str, supersedes: list) -> str:
     """Another bot's rebuttal reopens one FD-70 family: a new investigation that supersedes the earlier one."""
     from . import bot1ideas as BI
@@ -549,7 +657,7 @@ def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, super
 
 PROGRAMS = {"challenge": prog_challenge, "causal": prog_causal, "contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
-            "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner}
+            "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner, "fb72_review": prog_fb72_review, "fb72_followup": prog_fb72_followup}
 
 
 # ============================================================================================ the loop
@@ -615,10 +723,24 @@ def _intake_causal(reg):
              "source": "tools/fb71/causal.py", "needs": ["read state/fb71/panel.json.gz", "read state/macro.json"]} for cid, ch in CA.CHAINS.items() if cid not in done]
 
 
+def _intake_fb72(reg):
+    """BOT 3's review request becomes a queue item once its branch is fetched; it supersedes the deferral Q71-0042."""
+    from . import fb72review as RV
+    if any(e["key"].startswith("FB72R-") for e in reg.of_type("TEST_RESULT")):
+        return []
+    try:
+        c = RV.ref_commit()
+    except RV.Missing:
+        return []
+    return [{"kind": "fb72_review", "key": f"fb72-review:{c[:7]}", "supersedes": ["Q71-0042"],
+             "question": f"Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2 (claude-3/fb72 at {c[:7]}) with separate code, and record their bearing on H71-0005",
+             "source": "coordination M-0102, M-0115", "needs": ["read state/fb71/panel.json.gz"]}]
+
+
 def refresh_agenda(reg: Registry) -> list:
     """Add newly found items to the registry (by key), then rank everything not yet done."""
     known = {a.get("key"): a for a in reg.agenda().values()}
-    items = _intake_challenges(reg) + _intake_causal(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
+    items = _intake_challenges(reg) + _intake_causal(reg) + _intake_fb72(reg) + _intake_fb72_followup(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
     items = [i for i in items if not (i["kind"] == "earnings_quality" and not E.nonfinancial(E.company(i["cik"])))]
     for i in items:
         if i["key"] not in known:

@@ -32,7 +32,7 @@ tags:
 
 ## Hypotheses that depend on it
 
-- [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] (READY FOR FORMAL TESTING)
+- [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] (FALSIFIED)
 
 ## Related
 

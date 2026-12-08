@@ -922,9 +922,11 @@ def check_cognition(r: Report):
     bad = []
     for p in (ROOT / "state" / "fb71" / "handoffs").glob("*.json"):
         d = json.loads(p.read_text())
-        if d.get("status") != "READY FOR FORMAL TESTING" or not any("point-in-time" in c for c in d.get("required_controls", [])):
+        now_status = (hs.get(p.stem) or {}).get("status")
+        if d.get("status") != now_status or not any("point-in-time" in c for c in d.get("required_controls", [])) or \
+                (now_status != "READY FOR FORMAL TESTING" and not d.get("withdrawn")):
             bad.append(p.name)
-    r.ok(not bad, "BOT 3 handoffs are READY hypotheses with their required controls" + (f" (bad: {bad})" if bad else ""))
+    r.ok(not bad, "BOT 3 handoffs match their hypothesis' current status and carry their required controls; withdrawn ones say why" + (f" (bad: {bad})" if bad else ""))
     gp = ROOT / "state" / "fb71" / "graph.json"
     if gp.exists():
         ed = json.loads(gp.read_text())["edges"]
@@ -935,13 +937,19 @@ def check_cognition(r: Report):
     incomplete = [e["key"] for e in lessons if not all(e["data"].get(f) for f in ("what_happened", "why", "explanation_status", "do_differently", "enforced_by"))]
     r.ok(lessons and not incomplete, f"FB71.1 failure learning: {len(lessons)} lessons, each with what happened, why, its status, what changes and what enforces it"
          + (f" (incomplete: {incomplete[:3]})" if incomplete else ""))
-    stated = [e for e in reg.of_type("TEST_RESULT") if e["data"].get("kind") in ("challenge", "causal chain")]
-    no_p = [e["key"] for e in stated if e["data"].get("kind") == "challenge" and not e["data"].get("p_survive")]
-    r.ok(not no_p, f"Every challenge and causal chain states its probability before the result ({len(stated)} run)" + (f" (missing: {no_p})" if no_p else ""))
+    stated = [e for e in reg.of_type("TEST_RESULT") if e["data"].get("kind") in ("challenge", "causal chain", "review")]
+    no_p = [e["key"] for e in stated if (e["data"].get("kind") == "challenge" and not e["data"].get("p_survive")) or (e["data"].get("kind") == "review" and not e["data"].get("p"))]
+    first = {}
+    for e in reg.events:
+        if e["type"] in ("TEST_REGISTER", "TEST_RESULT") and e["key"].startswith("FB72R-"):
+            first.setdefault(e["key"], e["type"])
+    late = [k for k, t in first.items() if t != "TEST_REGISTER"]
+    r.ok(not no_p and not late, f"Every challenge, causal chain and review check states its probability before the result ({len(stated)} run)"
+         + (f" (missing: {no_p})" if no_p else "") + (f" (result before registration: {late})" if late else ""))
     need = ("economic_mechanism", "relevant_market", "testable_prediction", "required_data", "investment_horizon", "alternative_explanations", "falsification",
-            "expected_limitations", "transaction_costs", "risk_considerations")
+            "expected_limitations", "transaction_costs", "risk_considerations", "probability_stated")
     badp = [p.name for p in (ROOT / "state" / "fb71" / "proposals").glob("*.json") if not all(json.loads(p.read_text()).get(f) for f in need)]
-    r.ok(not badp, "BOT 3 research proposals carry mechanism, market, prediction, data, horizon, alternatives, falsification, limitations, costs and risks" + (f" (bad: {badp})" if badp else ""))
+    r.ok(not badp, "BOT 3 research proposals carry mechanism, market, prediction, data, horizon, alternatives, falsification, limitations, costs, risks and a stated probability" + (f" (bad: {badp})" if badp else ""))
     sd = ROOT / "state" / "fb71" / "sealed"
     runs = list(sd.glob("answers-*.json")) if sd.exists() else []
     r.ok(all((sd / f"freeze-{json.loads(a.read_text())['label']}.json").exists() for a in runs),

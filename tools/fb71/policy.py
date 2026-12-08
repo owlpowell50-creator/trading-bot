@@ -40,6 +40,7 @@ SOURCES = {
     "state/reality/consensus_*": "BOT 1's FB57 consensus interface (derived surprise numbers, source, time stamp, point-in-time flag)",
     "state/fb68/*": "FB68 research state (defects, contradictions, verdicts, lessons)",
     "state/fb71/*": "FB71's own registry, memory and results",
+    "git:refs/remotes/origin/claude-3/fb72": "BOT 3's FB72 evidence packages, read as git objects of the fetched branch (read only; the review BOT 3 asked for in M-0102 and M-0115)",
     "state/hypotheses.json": "the owner's hypothesis ledger (read only)",
     "Research/*": "research notes", "Wiki/*": "evergreen lessons", "Company/*": "command centers and learning notes",
 }

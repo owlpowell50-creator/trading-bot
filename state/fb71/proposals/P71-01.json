@@ -1,8 +1,8 @@
 {
  "id": "P71-01",
  "hypothesis": "H71-0005",
- "status_in_fb71": "READY FOR FORMAL TESTING",
- "fb71_evidence_support": "HIGH",
+ "status_in_fb71": "FALSIFIED",
+ "fb71_evidence_support": "LOW",
  "title": "Accrual reversal: companies whose earnings run furthest ahead of operating cash flow, tested for later returns",
  "economic_mechanism": "Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
  "relevant_market": "US large caps: S&P 500 non-financial companies with assets of at least $1bn, on a point-in-time membership list (BOT 1's FB69.1 universe or BOT 3's), not today's members",
@@ -50,7 +50,17 @@
   "short-side risk: squeezes and borrow recalls in high-accrual names; a long-only tilt avoids it",
   "crowding: a published anomaly can be traded away; compare the earlier and later halves of the evaluation period"
  ],
- "fb72_context": "BOT 3's FB72 reported (M-0102, not yet verifiable on GitHub) that a neighbouring signal, cash conversion with a weak price (H72-01, H72-14), was INCONCLUSIVE in development and evaluation; FB71 keeps that verdict as it is and proposes the plain accrual signal as a separate, pre-registered test",
+ "fb72_context": "BOT 3's FB72 found a neighbouring signal, cash conversion with a weak price (H72-01, H72-14), INCONCLUSIVE in development and evaluation; FB71 keeps that verdict as it is (its review, INV71-0044, re-derived the development gate and the evaluation t)",
+ "bot3_result": {
+  "fundamental": "REPLICATED by BOT 3's separate code on a point-in-time universe (development window)",
+  "returns": "NO RETURN EFFECT IN DEVELOPMENT",
+  "long_short_t": 0.028,
+  "long_only_mean_per_month": -0.00082,
+  "hypothesis_status_now": "FALSIFIED",
+  "review": "INV71-0044 and INV71-0045 (state/fb71/fb72_review.json, fb72_review_followup.json)",
+  "contamination": "claude-3 has seen cycle 1's H72-01 (cash conversion) and H72-18 results on this window"
+ },
+ "probability_stated": "none before BOT 3's test: FB71 handed H71-0005 over with qualitative confidence only, so its most consequential outcome cannot be scored (lesson fb71:handoff:no-return-probability). For a new version on data neither bot has used FB71 states P(long-short t >= 2) = 0.10 (forward journal P71-H5-CONFIRM)",
  "owner": "BOT 3 (claude-3) tests; the owner decides anything beyond research",
  "not_claimed": "no return, edge or tradability claim"
 }

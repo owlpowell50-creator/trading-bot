@@ -1,10 +1,10 @@
 {
  "stated_beforehand": {
-  "n": 16,
-  "brier": 0.157,
+  "n": 31,
+  "brier": 0.1568,
   "brier_constant_half": 0.25,
-  "mean_p": 0.632,
-  "hit_rate": 0.812,
+  "mean_p": 0.714,
+  "hit_rate": 0.774,
   "reliability": [
    {
     "bin": "0.00-0.40",
@@ -14,21 +14,21 @@
    },
    {
     "bin": "0.40-0.60",
-    "n": 3,
-    "mean_p": 0.467,
-    "observed": 0.667
+    "n": 5,
+    "mean_p": 0.49,
+    "observed": 0.6
    },
    {
     "bin": "0.60-0.80",
-    "n": 8,
-    "mean_p": 0.669,
-    "observed": 0.875
+    "n": 11,
+    "mean_p": 0.686,
+    "observed": 0.727
    },
    {
     "bin": "0.80-1.00",
-    "n": 3,
-    "mean_p": 0.907,
-    "observed": 1.0
+    "n": 13,
+    "mean_p": 0.884,
+    "observed": 0.923
    }
   ],
   "rows": [
@@ -127,9 +127,99 @@
     "p": 0.75,
     "outcome": 1,
     "what": "conclusion survives the challenge"
+   },
+   {
+    "id": "FB72R-R1",
+    "p": 0.95,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R2",
+    "p": 0.85,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R3",
+    "p": 0.9,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R4",
+    "p": 0.9,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R5",
+    "p": 0.75,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R6",
+    "p": 0.8,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R7",
+    "p": 0.97,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R8",
+    "p": 0.5,
+    "outcome": 0,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R9",
+    "p": 0.85,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R10",
+    "p": 0.75,
+    "outcome": 0,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R11",
+    "p": 0.8,
+    "outcome": 0,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R12",
+    "p": 0.9,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R13",
+    "p": 0.85,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R14",
+    "p": 0.55,
+    "outcome": 1,
+    "what": "review check of BOT 3's FB72 packages holds"
+   },
+   {
+    "id": "FB72R-R15",
+    "p": 0.7,
+    "outcome": 0,
+    "what": "review check of BOT 3's FB72 packages holds"
    }
   ],
-  "note": "a small set: with 16 outcomes one surprise moves the score; it shows the direction (over- or under-confidence), not a settled calibration"
+  "note": "a small set: with 31 outcomes one surprise moves the score; it shows the direction (over- or under-confidence), not a settled calibration"
  },
  "out_of_time": {
   "accruals -> next-year earnings fall": {
@@ -258,6 +348,24 @@
    "basis": "forensic revision (INV71-0042): fiscal-2025 operating income holds a $1.55bn item outside gross profit, SG&A and R&D, about as large as the whole rise in net income ($479m to $1,556m); without it, operating income fell from $1.04bn to $0.63bn. If the item does not recur, net income / assets falls next year unless the underlying business recovers sharply",
    "status": "PENDING",
    "revises": "P71-SOLV-2025"
+  },
+  {
+   "id": "P71-H5-CONFIRM",
+   "claim": "an accrual-reversal long-short (sector-relative, after costs, point-in-time universe) shows a return effect on data neither FB71 nor BOT 3 has used",
+   "p": 0.1,
+   "rule": "long-short sector-relative net Newey-West t >= 2.0 under a protocol registered before the look",
+   "due": "only if the owner authorizes the look",
+   "basis": "BOT 3's development t 0.03 and 30 years of publication since Sloan (1996)",
+   "status": "PENDING"
+  },
+  {
+   "id": "P71-02-DEV",
+   "claim": "BOT 3's cash-conversion signal without one-off company-years has a higher development information ratio than the unadjusted signal (P71-02)",
+   "p": 0.45,
+   "rule": "BOT 3's development run of the refinement, if it makes one",
+   "due": "only if BOT 3 runs it",
+   "basis": "stated before any test; FB71 has read H72-01's development result",
+   "status": "PENDING"
   }
  ],
  "fb71_v1": "FB71 v1 recorded LOW / MODERATE / HIGH labels, never probabilities before results: not scorable"

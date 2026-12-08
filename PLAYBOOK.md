@@ -365,6 +365,9 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] `auto: cognition` Every challenge and causal chain carries the probability stated before its result; the specification is committed before the code that runs it
 - [ ] `auto: cognition` BOT 3 proposals carry mechanism, market, prediction, data, horizon, alternatives, falsification, limitations, costs and risks
 - [ ] `auto: cognition` A sealed (independent) run exists only against a recorded freeze, with the reviewer's hash committed before the freeze; FB71's own benchmark is always called a self-test
+- [ ] `auto: cognition` A review of another bot's evidence states its checks and their probabilities (committed) before it runs, reads the other branch as git objects only, and never changes the other bot's verdicts; its misses are explained post hoc and labelled so
+- [ ] A branch is called missing only after an explicit fetch of that ref (this clone fetches only main)
+- [ ] Every BOT 3 proposal states the probability of its testable prediction before BOT 3 runs it; a falsification rule FB71 wrote is applied when it is met
 - [ ] A revised forecast is a new prediction naming the one it revises; both are scored
 - [ ] An earnings-versus-cash idea is checked for one-off items before it is kept
 - [ ] The ten perspectives are labelled as one author's methods over the same data, never as independent validation

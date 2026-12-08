@@ -1,6 +1,6 @@
 {
  "id": "H71-0005",
- "status": "READY FOR FORMAL TESTING",
+ "status": "FALSIFIED",
  "title": "Earnings far above operating cash flow tend to fade the next year",
  "mechanism": "Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.",
  "target_universe": "S&P 500 non-financial companies with assets of at least $1bn",
@@ -74,5 +74,11 @@
   }
  ],
  "owner": "BOT 3 (claude-3) validates; FB71 never approves, promotes or marks it validated",
- "not_claimed": "no return, edge or tradability claim: only that the fundamental premise survived its registered tests"
+ "not_claimed": "no return, edge or tradability claim: only that the fundamental premise survived its registered tests",
+ "withdrawn": {
+  "at": "2026-12-08T00:14:51+00:00",
+  "status": "FALSIFIED",
+  "reason": "the one control R11 could not confirm from the protocol text is in BOT 3's code (FB40's point-in-time universe, eco.py -> lab.py); with R12 holding, the pre-stated rule applies: BOT 3's development test found no return difference after costs, which meets the falsification rules of FB71's handoff and of P71-01. The fundamental premise replicated and stays on record",
+  "note": "this specification is no longer an open request to BOT 3; it is kept as the record of what was handed over"
+ }
 }

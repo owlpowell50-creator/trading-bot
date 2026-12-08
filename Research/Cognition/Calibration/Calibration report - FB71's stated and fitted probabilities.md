@@ -3,8 +3,8 @@ categories:
   - "[[Research]]"
 type: calibration
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-stated_n: 16
-stated_brier: 0.157
+stated_n: 31
+stated_brier: 0.1568
 tags:
   - type/research
   - domain/quantitative
@@ -14,16 +14,16 @@ tags:
 
 Are FB71's probabilities worth their numbers? Three measurements, kept apart.
 
-## 1. Probabilities stated before the result (16)
+## 1. Probabilities stated before the result (31)
 
-Brier score 0.157 (a constant 0.5 scores 0.25; lower is better). Mean stated probability 0.632, observed hit rate 0.812: **under-confident** on this set. a small set: with 16 outcomes one surprise moves the score; it shows the direction (over- or under-confidence), not a settled calibration.
+Brier score 0.1568 (a constant 0.5 scores 0.25; lower is better). Mean stated probability 0.714, observed hit rate 0.774: **under-confident** on this set. a small set: with 31 outcomes one surprise moves the score; it shows the direction (over- or under-confidence), not a settled calibration.
 
 | Bin | n | Mean stated | Observed |
 |---|---|---|---|
 | 0.00-0.40 | 2 | 0.325 | 0.5 |
-| 0.40-0.60 | 3 | 0.467 | 0.667 |
-| 0.60-0.80 | 8 | 0.669 | 0.875 |
-| 0.80-1.00 | 3 | 0.907 | 1.0 |
+| 0.40-0.60 | 5 | 0.49 | 0.6 |
+| 0.60-0.80 | 11 | 0.686 | 0.727 |
+| 0.80-1.00 | 13 | 0.884 | 0.923 |
 
 | Prediction | Stated p | Outcome | What |
 |---|---|---|---|
@@ -43,6 +43,21 @@ Brier score 0.157 (a constant 0.5 scores 0.25; lower is better). Mean stated pro
 | C2-L3 | 0.6 | 0 | link measured as SUPPORTED |
 | C2-L4 | 0.3 | 1 | link measured as SUPPORTED |
 | X9 | 0.75 | 1 | conclusion survives the challenge |
+| FB72R-R1 | 0.95 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R2 | 0.85 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R3 | 0.9 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R4 | 0.9 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R5 | 0.75 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R6 | 0.8 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R7 | 0.97 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R8 | 0.5 | 0 | review check of BOT 3's FB72 packages holds |
+| FB72R-R9 | 0.85 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R10 | 0.75 | 0 | review check of BOT 3's FB72 packages holds |
+| FB72R-R11 | 0.8 | 0 | review check of BOT 3's FB72 packages holds |
+| FB72R-R12 | 0.9 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R13 | 0.85 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R14 | 0.55 | 1 | review check of BOT 3's FB72 packages holds |
+| FB72R-R15 | 0.7 | 0 | review check of BOT 3's FB72 packages holds |
 
 ## 2. Out of time (fitted on 2011-2016, scored on 2018-2023)
 
@@ -72,6 +87,8 @@ The probabilities stayed calibrated on years they never saw, and they beat the b
 | P71-EW-2025 | 0.377 | EW's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0025 (KEEP): cash ahead of earnings; accruals -0.038, quintile 3) | after the next 10-K (about 2027) | PENDING |  | D70-0025 REJECT |
 | P71-T3-FY2025 | 0.941 | among S&P 500 non-financial companies, the top accrual quintile of fiscal 2025 has a lower median next-year change in net income / assets than the bot | after fiscal-2026 10-Ks (about April 2027) | PENDING |  |  |
 | P71-SOLV-2025-r1 | 0.9 | SOLV's net income / assets falls in the fiscal year after 2025-12-31 (FD-70 D70-0028 (KEEP): high accruals; accruals +0.083, quintile 5) | after the next 10-K (about 2027) | PENDING | P71-SOLV-2025 | D70-0028 REJECT |
+| P71-H5-CONFIRM | 0.1 | an accrual-reversal long-short (sector-relative, after costs, point-in-time universe) shows a return effect on data neither FB71 nor BOT 3 has used | only if the owner authorizes the look | PENDING |  |  |
+| P71-02-DEV | 0.45 | BOT 3's cash-conversion signal without one-off company-years has a higher development information ratio than the unadjusted signal (P71-02) | only if BOT 3 runs it | PENDING |  |  |
 
 Claims keep the words they were recorded with. Where FB71 later changed its verdict on the FD-70 idea behind a prediction, the last column shows the verdict now; the prediction is still scored when its filing arrives, because a forecast is judged on what it said.
 

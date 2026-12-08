@@ -89,8 +89,12 @@ def p1(reg):
                                 "sector concentration: test sector-neutral (X4 shows the effect inside sectors)",
                                 "short-side risk: squeezes and borrow recalls in high-accrual names; a long-only tilt avoids it",
                                 "crowding: a published anomaly can be traded away; compare the earlier and later halves of the evaluation period"],
-        "fb72_context": "BOT 3's FB72 reported (M-0102, not yet verifiable on GitHub) that a neighbouring signal, cash conversion with a weak price (H72-01, H72-14), was INCONCLUSIVE "
-                        "in development and evaluation; FB71 keeps that verdict as it is and proposes the plain accrual signal as a separate, pre-registered test",
+        "fb72_context": "BOT 3's FB72 found a neighbouring signal, cash conversion with a weak price (H72-01, H72-14), INCONCLUSIVE in development and evaluation; FB71 keeps "
+                        "that verdict as it is (its review, INV71-0044, re-derived the development gate and the evaluation t)",
+        "bot3_result": _bot3(reg),
+        "probability_stated": "none before BOT 3's test: FB71 handed H71-0005 over with qualitative confidence only, so its most consequential outcome cannot be scored "
+                              "(lesson fb71:handoff:no-return-probability). For a new version on data neither bot has used FB71 states P(long-short t >= 2) = 0.10 "
+                              "(forward journal P71-H5-CONFIRM)",
         "owner": "BOT 3 (claude-3) tests; the owner decides anything beyond research",
         "not_claimed": "no return, edge or tradability claim",
     }
@@ -118,8 +122,27 @@ def p2(reg):
                                  "XBRL line choices differ between companies"],
         "transaction_costs": {"note": "no extra trading: the refinement only removes names from the existing signal"},
         "risk_considerations": ["fewer names, so more concentration", "a development-sample improvement can be noise: the evaluation look decides"],
+        "probability_stated": {"p": P2_P, "claim": "the testable prediction above holds in BOT 3's development sample", "stated": "8 Dec 2026, before any test of the refinement",
+                               "basis": "H72-01's development t was 0.50 with the right sign (FB71 has read it); one-off items are 15-16% of both accrual tails (X9), so "
+                                        "removing them changes the signal at the margin; a coin-flip prior shaded down for the information one-off items may carry",
+                               "journal": "P71-02-DEV"},
         "owner": "BOT 3 (claude-3), only if it judges the refinement worth a development run", "not_claimed": "no return claim",
     }
+
+
+P2_P = 0.45
+
+
+def _bot3(reg):
+    """BOT 3's formal test of H71-0005 as FB71 recorded it (HYP_UPDATE), with the hypothesis' status now."""
+    h = reg.hypotheses().get("H71-0005") or {}
+    ups = [u for u in h.get("updates", []) if "bot3_formal_test" in (u.get("fields") or {})]
+    if not ups:
+        return "not yet tested"
+    t = ups[-1]["fields"]["bot3_formal_test"]
+    return {"fundamental": t["fundamental"], "returns": t["returns"], "long_short_t": round(t["long_short_t"], 3), "long_only_mean_per_month": round(t["long_only_mean"], 5),
+            "hypothesis_status_now": h.get("status"), "review": "INV71-0044 and INV71-0045 (state/fb71/fb72_review.json, fb72_review_followup.json)",
+            "contamination": t["contamination"]}
 
 
 def build() -> dict:
@@ -130,4 +153,8 @@ def build() -> dict:
         p = f(reg)
         (OUT / f"{p['id']}.json").write_text(json.dumps(p, indent=1) + "\n")
         out.append(p["id"])
+    if "P71-02-DEV" not in {e["key"] for e in reg.of_type("PREDICTION")}:
+        reg.append("PREDICTION", "P71-02-DEV", {"id": "P71-02-DEV", "claim": "BOT 3's cash-conversion signal without one-off company-years has a higher development "
+                   "information ratio than the unadjusted signal (P71-02)", "p": P2_P, "rule": "BOT 3's development run of the refinement, if it makes one",
+                   "due": "only if BOT 3 runs it", "basis": "stated before any test; FB71 has read H72-01's development result", "status": "PENDING"})
     return {"proposals": out}

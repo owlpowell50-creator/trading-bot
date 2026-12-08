@@ -45,6 +45,10 @@ def stated(reg) -> dict:
             o = 1 if d["verdict"] == "SURVIVES" else 0
             pairs.append((d["p_survive"], o))
             rows.append({"id": e["key"], "p": d["p_survive"], "outcome": o, "what": "conclusion survives the challenge"})
+        elif d.get("kind") == "review" and d["verdict"] in ("HOLDS", "DOES NOT HOLD"):
+            o = 1 if d["verdict"] == "HOLDS" else 0
+            pairs.append((d["p"], o))
+            rows.append({"id": e["key"], "p": d["p"], "outcome": o, "what": "review check of BOT 3's FB72 packages holds"})
         elif d.get("kind") == "causal chain":
             for lid, x in d["result"].items():
                 if x.get("p_supported") is not None and x["verdict"] in ("SUPPORTED", "WEAK", "CONTRADICTED"):

@@ -68,7 +68,7 @@ one-time gains lift reported earnings without lifting the business; impairments 
 
 the price reflected higher expected growth; results that are good but below expectations lower the price (consensus estimates are needed to measure it).
 
-- 22 of 85 S&P 500 companies with net income and cash flow both up 15%+ in their latest year had a lower share price over the 252 days to 2026-12-04; fallers' median earnings-yield rank in sector 0.683, risers' 0.346 (multiples compressed)
+- 25 of 85 S&P 500 companies with net income and cash flow both up 15%+ in their latest year had a lower share price over the 252 days to 2026-12-07; fallers' median earnings-yield rank in sector 0.562, risers' 0.39649999999999996 (multiples compressed)
 
 | Figure | Value | XBRL concept | Period end | Accession | Filed |
 |---|---|---|---|---|---|

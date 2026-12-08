@@ -22,11 +22,11 @@ Command center: [[00 - Financial Brain 71.0 Autonomous Research Command Center]]
 | [[H71-0002 Short-term and maturing debt decides who pays for a rate rise first]] | EVIDENCE INCOMPLETE | LOW |
 | [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]] | CHALLENGED | MODERATE |
 | [[H71-0004 Companies that spend most of their cash flow on acquisitions earn lower returns afterwards]] | FALSIFIED | LOW |
-| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | HIGH |
+| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | FALSIFIED | LOW |
 | [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]] | CHALLENGED | MODERATE |
 | [[H71-0007 Strong results can still disappoint when expectations were higher]] | EVIDENCE INCOMPLETE | LOW |
 
-Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1
+Statuses: FALSIFIED 3, EVIDENCE INCOMPLETE 2, CHALLENGED 2
 
 ## Mechanism tests (registered before they ran)
 
@@ -85,6 +85,8 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[INV71-0041 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]]
 - [[INV71-0042 Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality)]]
 - [[INV71-0043 Re-review BOT 1's FD-70 detector A07 (unexpected change in margins)]]
+- [[INV71-0044 Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2]]
+- [[INV71-0045 R11 follow-up which universe did BOT 3's H71-0005 test read (from its]]
 
 ## Frameworks
 
@@ -166,3 +168,4 @@ Statuses: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TES
 - [[Research lab - SOLV - ten perspectives]]
 - [[Research proposals for BOT 3 - P71-01 and P71-02]]
 - [[Independent assessment protocol - questions FB71 never sees]]
+- [[Review of BOT 3's FB72 evidence packages - C1 and C2]]
