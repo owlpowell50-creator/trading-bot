@@ -588,6 +588,46 @@ def prog_fb72_review(it, reg, ctx):
     return out
 
 
+def prog_fb72_followup(it, reg, ctx):
+    """R11 could not confirm from the protocol text that BOT 3's H71-0005 test used a point-in-time universe. This follow-up reads
+    the code at the reviewed commit; if the universe is point in time, the pre-stated rule's condition is met and H71-0005 moves
+    CHALLENGED -> FALSIFIED. It also records the post-hoc readings of R8, R10 and R15 (labelled, not scored)."""
+    from . import fb72review as RV
+    out = {"evidence": [], "missing": [], "next": [], "hypotheses": ["H71-0005"], "findings": [], "explanations": [], "contradictory": []}
+    u, ph = RV.universe_evidence(), RV.posthoc()
+    (ROOT / "state" / "fb71" / "fb72_review_followup.json").write_text(json.dumps({"universe": u, "post_hoc": ph, "label": "post hoc: written after INV71-0044's "
+                                                                                     "results were known; nothing here is scored"}, indent=1, default=str) + "\n")
+    for c in u["chain"]:
+        out["evidence"].append({"claim": f"{c['file']}:{c['line']} `{c['code']}`: {c['means']}", "source": f"{RV.REF} at {u['commit']}", "value": c["line"]})
+    out["findings"] = [f"R11 follow-up: point-in-time universe in code: {u['point_in_time_universe_in_code']}"] + [f"{k} (post hoc): {v['reading']}" for k, v in ph.items()]
+    h = reg.hypotheses()["H71-0005"]
+    r12 = next((e["data"]["verdict"] for e in reg.of_type("TEST_RESULT") if e["key"] == "FB72R-R12"), None)
+    if u["point_in_time_universe_in_code"] and r12 == "HOLDS" and h["status"] == "CHALLENGED":
+        reg.move("H71-0005", "FALSIFIED", "the one control R11 could not confirm from the protocol text is in BOT 3's code (FB40's point-in-time universe, eco.py -> "
+                 "lab.py); with R12 holding, the pre-stated rule applies: BOT 3's development test found no return difference after costs, which meets the "
+                 "falsification rules of FB71's handoff and of P71-01. The fundamental premise replicated and stays on record",
+                 evidence=[f"state/fb71/fb72_review_followup.json", f"{RV.REF} at {u['commit']}"])
+        verdict = "FALSIFIED"
+    else:
+        verdict = h["status"]
+        out["missing"].append("the universe of BOT 3's H71-0005 test could not be confirmed from the code: ask BOT 3")
+    out["conclusion"] = (f"H71-0005 is {verdict}. " + " | ".join(out["findings"]) + ". Messages for BOT 3: name the universe in the frozen protocol text; X6's "
+                         "'selection-period t' should say which t; the 27-37% drawdown range is cycle 1's.")
+    out["lesson"] = ("a stated falsification rule is applied when it is met, even when the fundamental half of a hypothesis replicated: the two halves are kept "
+                     "apart in the record instead of letting the surviving half carry the failed one")
+    out["lessons_applied"] = [x["key"] for x in ctx.get("lessons", [])]
+    out["confidence"] = "MODERATE"
+    return out
+
+
+def _intake_fb72_followup(reg):
+    r11 = next((e["data"] for e in reg.of_type("TEST_RESULT") if e["key"] == "FB72R-R11"), None)
+    if not r11 or r11["verdict"] == "HOLDS" or any(e["data"].get("kind") == "fb72_followup" for e in reg.of_type("INVESTIGATION")):
+        return []
+    return [{"kind": "fb72_followup", "key": "fb72-review:followup:R11", "question": "R11 follow-up: which universe did BOT 3's H71-0005 test read (from its code), and "
+             "what do R8, R10 and R15's misses mean?", "source": "state/fb71/fb72_review.json", "needs": ["read state/fb71/fb72_review.json"]}]
+
+
 def queue_rereview(reg: Registry, det: str, trigger: str, mistake: str, lesson: str, supersedes: list) -> str:
     """Another bot's rebuttal reopens one FD-70 family: a new investigation that supersedes the earlier one."""
     from . import bot1ideas as BI
@@ -617,7 +657,7 @@ def queue_correction(reg: Registry, tests: list, defect: str, lesson: str, super
 
 PROGRAMS = {"challenge": prog_challenge, "causal": prog_causal, "contradiction": prog_contradiction, "bot1_package": prog_bot1, "correction": prog_correction, "identity_gap": prog_identity, "bot1_ideas": prog_bot1_ideas, "accounting_check": prog_accounting, "restatement": prog_restatement,
             "earnings_quality": prog_earnings_quality, "mechanism": prog_mechanism, "expectations": prog_mechanism,
-            "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner, "fb72_review": prog_fb72_review}
+            "followup_test": prog_followup, "analogy": prog_analogy, "owner_question": prog_owner, "fb72_review": prog_fb72_review, "fb72_followup": prog_fb72_followup}
 
 
 # ============================================================================================ the loop
@@ -700,7 +740,7 @@ def _intake_fb72(reg):
 def refresh_agenda(reg: Registry) -> list:
     """Add newly found items to the registry (by key), then rank everything not yet done."""
     known = {a.get("key"): a for a in reg.agenda().values()}
-    items = _intake_challenges(reg) + _intake_causal(reg) + _intake_fb72(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
+    items = _intake_challenges(reg) + _intake_causal(reg) + _intake_fb72(reg) + _intake_fb72_followup(reg) + _intake_contradictions() + _intake_bot1(reg) + [i for i in AG.intake() if i["kind"] != "contradiction"]
     items = [i for i in items if not (i["kind"] == "earnings_quality" and not E.nonfinancial(E.company(i["cik"])))]
     for i in items:
         if i["key"] not in known:

@@ -484,3 +484,70 @@ def run(registry=None, with_github: bool = True) -> dict:
                                        "and must be tested on data neither bot has used"}
     OUT.write_text(json.dumps(out, indent=1, default=str) + "\n")
     return out
+
+
+# ================================================================================================ follow-up (after the registered run)
+# Written after INV71-0044's results were known: nothing here is scored, and each reading is labelled post hoc.
+
+def universe_evidence() -> dict:
+    """R11's open question: which universe does BOT 3's H71-0005 test read? Answered from the code at the reviewed commit."""
+    eco = blob("tools/fb72/eco.py").decode().splitlines()
+    lab = blob("tools/fb72/lab.py").decode().splitlines()
+
+    def find(lines, rx, after=0):
+        for i, l in enumerate(lines[after:], start=after):
+            if re.search(rx, l):
+                return i + 1, l.strip()
+        return None, None
+    start, _ = find(eco, r"^def h71_0005\(")
+    p_line, p_txt = find(eco, r"P = W\.panel\(m\)", start or 0)
+    wp_line, wp_txt = find(eco, r"P = D\.panel\(m\)")
+    u_line, u_txt = find(lab, r"self\.universe_fn = universe or Q\.universe_at")
+    dp_line, dp_txt = find(lab, r"for j in self\.U\[m\]")
+    sh_line, sh_txt = find(lab, r"sh = self\.shells\.get")
+    ok = all((start, p_line, wp_line, u_line, dp_line))
+    return {"point_in_time_universe_in_code": ok, "commit": ref_commit()[:7], "chain": [
+        {"file": "tools/fb72/eco.py", "line": p_line, "code": p_txt, "means": "the H71-0005 test reads the ecosystem panel of formation month m"},
+        {"file": "tools/fb72/eco.py", "line": wp_line, "code": wp_txt, "means": "the ecosystem panel is cycle 1's lab panel"},
+        {"file": "tools/fb72/lab.py", "line": dp_line, "code": dp_txt, "means": "the lab panel holds only the members of month m"},
+        {"file": "tools/fb72/lab.py", "line": u_line, "code": u_txt, "means": "membership comes from FB40's point-in-time universe function"},
+        {"file": "tools/fb72/lab.py", "line": sh_line, "code": sh_txt, "means": "FB69.1's SPAC/shell registry removes shells near their closing"}],
+        "finding_for_bot3": "the frozen PROTOCOL-2 text for H71-0005 does not name its universe; the code uses FB40's point-in-time universe: worth one line in the protocol text"}
+
+
+def posthoc() -> dict:
+    r = jget("data/fb72/eco/results.json")
+
+    def fb72_x6(a, kind):
+        f = _flags(a, kind) - {"X6_overfitting"}
+        s, sel = a["survival"], a["variants"][a["chosen"]]["selection"]
+        st = sel["net_excess"].get("t")
+        if ((s["net_excess"]["mean"] or 0) < 0 and st is not None and st >= 1.5) or (s.get("placebo_percentile") is not None and s["placebo_percentile"] < 0.5):
+            f.add("X6_overfitting")
+        return f
+    mm, change = [], []
+    for g in ("agents", "random"):
+        for k, a in r[g].items():
+            if not a.get("survival"):
+                continue
+            rec = {x for x in a.get("eliminated_by", []) if not x.startswith("X7")}
+            if fb72_x6(a, a.get("kind", "rank")) != rec:
+                mm.append(k)
+            if bool(_flags(a, a.get("kind", "rank"))) != bool(rec):
+                change.append(k)
+    dev = jget("data/fb72/dev/results.json")["strategies"]
+    c1 = {k: round(v["max_drawdown_net"], 4) for k, v in dev.items() if k.endswith(":base") and v.get("max_drawdown_net") is not None}
+    c1["H72-14 (evaluation)"] = round(jget("data/fb72/eval/results.json")["strategies"]["H72-14"]["max_drawdown_net"], 4)
+    c2 = {k: round(a["survival"]["max_drawdown_net"], 4) for k, a in r["agents"].items() if a.get("survival")}
+    return {
+        "R8": {"reading": "X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the "
+                          "adaptation t (rank-correlation t)", "mismatches_under_fb72_reading": mm, "survival_changes_under_fb71_reading": change,
+               "consequence": "none: the agents FB71's reading adds X6 to were already eliminated by other criteria" if not change else "survival would change"},
+        "R10": {"reading": "the only miss is RCOMBO, the random counterpart of COMBO: both combination agents have one variant. FB71's check compared it with the "
+                           "three-variant ranking agents: a gap in FB71's specification, not a defect in FB72"},
+        "R15": {"cycle_1_base_drawdowns": c1, "cycle_2_drawdowns": c2,
+                "reading": f"M-0115's 27-37% is close to cycle 1's range (base variants and the evaluation run: {min(c1.values()):.1%} to {max(c1.values()):.1%}); cycle 2's agents ran "
+                           f"from {min(c2.values()):.1%} to {max(c2.values()):.1%}. Every one is beyond the 8% paper kill switch, so the escalation stands; the range "
+                           "quoted for cycle 2 does not"},
+        "R12": {"reading": "BOT 3's H71-0005 code uses Newey-West with 6 lags for its twelve overlapping monthly cohorts (the package's other statistics use 3); "
+                           "with t 0.03 no lag choice changes the verdict"}}
