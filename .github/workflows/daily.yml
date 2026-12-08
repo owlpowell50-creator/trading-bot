@@ -66,13 +66,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh issue create --title "$(cat state/alert_title.txt)" --body-file state/alert.md
       - name: Save notes and account state back to the repo
+        id: save
         if: steps.gate.outputs.skip != '1'
+        # tools/save.sh keeps what another job pushed first and tries again (5 attempts); a plain `git push` here
+        # was refused whenever any other job had pushed since this run's checkout, and the day's record was lost
+        run: bash tools/save.sh "Bot run $(date -u +%Y-%m-%d)" .
+      - name: Tell the owner if the day's record could not be saved
+        if: failure() && steps.save.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "trading-bot"
-          git config user.email "trading-bot@users.noreply.github.com"
-          git add -A
-          git commit -m "Bot run $(date -u +%Y-%m-%d)" || echo "nothing changed"
-          git push
+          printf '%s\n' \
+            "🔴 **Today's run finished, but its results could not be saved to the repository.**" "" \
+            "Any orders it sent are at the broker (paper account). The run record, fills, equity line and notes for today are **not** in the repository, so the bot's own record is behind the account." "" \
+            "- Why: the red Save step in the run log says it: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "- Nothing in the repository was overwritten." \
+            "- To check: today's orders in the Alpaca paper account against state/runs.json." > "$RUNNER_TEMP/save_alert.md"
+          gh issue create --title "🔴 Bot run $(date -u +%Y-%m-%d): the day's record was NOT saved" --body-file "$RUNNER_TEMP/save_alert.md"
       - name: Mark the run red if it was blocked, halted or crashed
         if: steps.gate.outputs.skip != '1' && steps.bot.outputs.code != '0'
         run: |
