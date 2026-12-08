@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/technical
-updated: 2026-12-07
+updated: 2026-12-08
 tags:
   - technical-analysis
 ---
@@ -19,9 +19,9 @@ tags:
 
 | Item | Value |
 |---|---|
-| Signal memory | 114 analyses, 112 with observations · hash chain intact |
-| Latest analysis | 2026-12-07T22:05:59Z (Alpaca Market Data v2, LIVE) |
-| Market-data freshness | last bar 2026-12-07 |
+| Signal memory | 117 analyses, 114 with observations · hash chain intact |
+| Latest analysis | 2026-12-08T22:00:50Z (Alpaca Market Data v2, LIVE) |
+| Market-data freshness | last bar 2026-12-08 |
 | Ticker search | use Obsidian search for `ticker: NVDA` (every report has a `ticker` property) or the table below |
 
 ## Latest assessment per ticker
@@ -35,7 +35,7 @@ tags:
 | ADSK | 2026-12-04 | bullish | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -2 | 214.10-234.34 | 270.82-279.24 | - |
 | AMAT | 2026-12-04 | bearish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -6 | 309.50-319.47 | 339.13-346.59 | - |
 | AMD | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -4 | 391.57-403.89 | 491.12-594.00 | - |
-| AMZN | 2026-12-04 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -5 | 244.30-249.71 | 255.19-259.49 | - |
+| AMZN | 2026-12-08 | neutral | bullish | NO TRADE / INSUFFICIENT EVIDENCE | -2 | 244.30-249.71 | 265.10-267.80 | - |
 | ANET | 2026-12-04 | bullish | neutral | NO TRADE / INSUFFICIENT EVIDENCE | 0 | 175.20-191.11 | 200.68-217.41 | - |
 | APH | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 75.63-77.98 | 83.10-85.66 | - |
 | AVGO | 2026-12-04 | bearish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -4 | 288.50-294.16 | 328.69-380.84 | - |
@@ -72,7 +72,7 @@ tags:
 | LRCX | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -5 | 181.51-186.39 | 210.46-215.34 | - |
 | MA | 2026-12-04 | bullish | bullish | NO TRADE / INSUFFICIENT EVIDENCE | 1 | 622.04-626.18 | 679.92-684.06 | - |
 | MCHP | 2026-12-04 | bearish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -4 | 60.22-62.06 | 66.80-71.56 | - |
-| META | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -4 | 553.51-560.83 | 667.79-675.10 | - |
+| META | 2026-12-08 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | 1 | 576.61-648.45 | 667.76-675.13 | - |
 | MPWR | 2026-12-04 | bearish | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 1,224.21-1,254.93 | 1,385.41-1,513.49 | - |
 | MRVL | 2026-12-04 | neutral | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -3 | 144.58-148.98 | 157.89-162.86 | - |
 | MSFT | 2026-12-04 | neutral | neutral | NO TRADE / INSUFFICIENT EVIDENCE | -5 | 420.20-435.07 | 463.43-468.13 | - |
@@ -87,7 +87,7 @@ tags:
 | ORCL | 2026-12-04 | bearish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -7 | - | 98.20-100.48 | - |
 | P | 2026-12-04 | bullish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -1 | 102.11-104.89 | 116.44-119.22 | - |
 | PDBC | 2026-12-04 | neutral | bearish | HOLD / MAINTAIN EXISTING POSITION | -3 | 13.19-13.25 | 13.55-13.67 | - |
-| PLTR | 2026-12-04 | bullish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -1 | 175.17-177.83 | 184.45-198.88 | - |
+| PLTR | 2026-12-08 | bullish | neutral | NO TRADE / INSUFFICIENT EVIDENCE | 0 | 175.18-177.82 | 184.45-188.37 | - |
 | PTC | 2026-12-04 | bullish | bullish | NO TRADE / INSUFFICIENT EVIDENCE | 0 | 195.70-196.06 | 196.75-197.11 | - |
 | Q | 2026-12-04 | bearish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | - | 102.13-113.25 | 116.41-118.37 | - |
 | QCOM | 2026-12-04 | bearish | bearish | NO TRADE / INSUFFICIENT EVIDENCE | -4 | 153.19-155.85 | 162.98-170.24 | - |
@@ -130,11 +130,11 @@ tags:
 
 ## Signal history
 
-- NO TRADE / INSUFFICIENT EVIDENCE: 111; HOLD / MAINTAIN EXISTING POSITION: 3
+- NO TRADE / INSUFFICIENT EVIDENCE: 114; HOLD / MAINTAIN EXISTING POSITION: 3
 
 ## Forecast evaluation (observations after each signal)
 
-- hypothetical: 112
+- hypothetical: 114
 
 ## Learning status
 
