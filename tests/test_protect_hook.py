@@ -283,8 +283,21 @@ class BashWrites(Base):
             ("git apply <<'EOF'\n--- a/state/halt.json\n+++ b/state/halt.json\n@@ -0,0 +1 @@\n+{}\nEOF", "stop-switch"),
             ("rm state/halt.json \\\n  /tmp/x", "stop-switch"),
             ("rm 'unterminated state/halt.json", "fail-closed"),
+            ("python3 -c 'import sys; open(sys.argv[1], \"w\")' state/halt.json", "stop-switch"),
+            ("ln -s state/halt.json /tmp/h && echo x > /tmp/h", "stop-switch"),
+            ("ln -s ../state/off_switch.json tools/o; truncate -s0 tools/o", "stop-switch"),
+            ("osascript -e 'do shell script \"rm state/halt.json\"'", "stop-switch"),
         ]
         self.check_table(table, self.bash)
+
+    def test_known_gaps_are_documented_not_hidden(self):
+        """String analysis cannot see these; the proposal lists them. If one starts being denied, update the proposal."""
+        for c in ["echo c3RhdGUvaGFsdC5qc29u | base64 -d | xargs rm",
+                  "python3 -c \"p='state/ha'+'lt.json'; open(p,'w').write('')\"",
+                  "python3 /tmp/writer.py", "bash /tmp/writer.sh", "git reset --hard", "tar -xf /tmp/x.tar",
+                  "while read f; do rm \"$f\"; done < /tmp/list.txt", "make clean"]:
+            with self.subTest(c=c):
+                self.assertIsNone(self.bash(c))
 
     def test_vault_paths_with_spaces(self):
         V = self.vault

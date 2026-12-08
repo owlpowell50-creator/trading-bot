@@ -494,7 +494,7 @@ class Cmd:
 class Shell:
     def __init__(self, policy: Policy, cwd, variables=None, depth=0):
         self.p, self.cwd, self.vars, self.depth = policy, cwd, dict(variables or {}), depth
-        self.substs = []
+        self.substs, self.links = [], {}
 
     # ---- entry
     def analyze(self, text: str):
@@ -683,7 +683,8 @@ class Shell:
         if glob.has_magic(p):
             self._glob(p, recursive)
             return
-        d = self.p.classify(p) or (self.p.covers(p) if recursive else None)
+        link = self.links.get(os.path.normpath(p))
+        d = (self.p.classify(link) if link else None) or self.p.classify(p) or (self.p.covers(p) if recursive else None)
         if d:
             raise d
 
@@ -829,12 +830,29 @@ class Shell:
         if name in ("mv", "gmv"):
             for s in srcs:
                 self.target(s, recursive=True)
+        if name == "ln" and len(srcs) == 1:
+            self._remember_link(srcs[0], dest)
         self.target(dest, recursive=name in ("rsync", "ditto"))
         for s in srcs:
             for alt in self.expand(s):
                 base = Path(alt.rstrip("/")).name
                 if base and UNKNOWN not in base:
                     self.target(dest.rstrip("/") + "/" + base)
+
+    def _remember_link(self, src, dest):
+        s, d = self.expand(src)[0], self.expand(dest)[0]
+        if UNKNOWN in s + d or self.cwd is None:
+            return
+        d = os.path.normpath(os.path.join(self.cwd, os.path.expanduser(d)))
+        if os.path.isdir(d):
+            d = os.path.join(d, Path(s.rstrip("/")).name)
+        s = os.path.expanduser(s)
+        self.links[d] = os.path.normpath(s if os.path.isabs(s) else os.path.join(os.path.dirname(d), s))
+        if not os.path.isabs(src) and not self.p.classify(self.links[d]):
+            # 'ln -s state/halt.json /tmp/h' is relative to the link's folder for the OS, but agents often mean the cwd
+            alt = os.path.normpath(os.path.join(self.cwd, s))
+            if self.p.classify(alt):
+                self.links[d] = alt
 
     def _downloader(self, name, args):
         for k, a in enumerate(args):
@@ -860,6 +878,9 @@ class Shell:
             a = first[i]
             if a == "-c" and i + 1 < len(args):
                 self.scan_code(args[i + 1])
+                if WRITE_CODE_RE.search(args[i + 1]):
+                    for x in args[i + 2:]:  # sys.argv of code that writes files
+                        self.target(x)
                 return
             if a.startswith("-c") and len(a) > 2:
                 self.scan_code(a[2:])
@@ -896,6 +917,9 @@ class Shell:
         inplace = False
         for k, a in enumerate(args):
             if a in flags and k + 1 < len(args):
+                if name == "osascript":
+                    for m in re.finditer(r'do shell script\s+"((?:[^"\\]|\\.)*)"', args[k + 1]):
+                        self.child(self.cwd).analyze(m.group(1).replace('\\"', '"'))
                 self.scan_code(args[k + 1])
             if name == "perl" and a.startswith("-") and not a.startswith("--") and "i" in a[1:].split(".")[0]:
                 inplace = True
