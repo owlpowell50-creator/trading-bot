@@ -45,16 +45,19 @@ class Repo(unittest.TestCase):
         self.put("state/runs.json", {"runs": [{"date": d, "status": "NO CHANGE", "equity": 1.0} for d in days]})
         self.put("state/daytrade_live.json", {"days": [{"date": d, "equity": 1.0} for d in days[:-1]],
                                               "last_morning": "2026-12-08", "last_close": "2026-12-07"})
+        cash = lambda since: {"state": "cash", "in_cash": True, "mode": "cash", "since": since, "active": [], "shadow": ["core@v1"]}
+        stopped = {"running": False, "why": "the account is in cash by policy", "start": None, "day": 0, "of": 60, "last_day": None}
         self.put("state/paper_report.json", {
-            "as_of": "2026-12-08", "quarter": {"day": 6, "of": 60, "review_on": "2027-03-01"},
-            "long_term": {"benchmark": {"name": "S&P 500 buy-and-hold"},
-                          "this_quarter": {"return": -0.046, "benchmark_return": -0.017, "excess_return": -0.029,
-                                           "too_early": True},
-                          "this_quarter_with_payouts": {"return": 0.014, "benchmark_return": -0.017,
-                                                        "excess_return": 0.031, "too_early": True}},
-            "day_trader": {"benchmark": {"name": "Half S&P 500, half Nasdaq, bought and held"},
-                           "this_quarter": {"return": 0.008, "benchmark_return": -0.022, "excess_return": 0.030,
-                                            "too_early": True}}})
+            "as_of": "2026-12-08", "quarter": {"running": False, "days_needed": 60, "rule": "..."},
+            "long_term": {"benchmark": {"name": "S&P 500 buy-and-hold"}, "policy": cash("2026-12-04"), "clock": stopped,
+                          "under_current_policy": {"return": -0.046, "benchmark_return": -0.017, "excess_return": -0.029,
+                                                   "too_early": True},
+                          "under_current_policy_with_payouts": {"return": 0.014, "benchmark_return": -0.017,
+                                                                "excess_return": 0.031, "too_early": True}},
+            "day_trader": {"benchmark": {"name": "Half S&P 500, half Nasdaq, bought and held"}, "policy": cash("2026-12-04"),
+                           "clock": stopped,
+                           "under_current_policy": {"return": 0.008, "benchmark_return": -0.022, "excess_return": 0.030,
+                                                    "too_early": True}}})
 
     def put(self, rel: str, value) -> Path:
         p = self.root / rel
@@ -260,12 +263,46 @@ class TheDailyRecords(Repo):
 class TheScoreboardHeadline(Repo):
     def test_the_numbers_come_from_the_paper_report_unchanged(self):
         sb = self.status()["scoreboard"]
-        self.assertEqual((sb["state"], sb["as_of"], sb["quarter_day"], sb["quarter_days"]), ("ok", "2026-12-08", 6, 60))
-        self.assertEqual(sb["long_term"], {"benchmark": "S&P 500 buy-and-hold", "return": -0.046,
-                                           "benchmark_return": -0.017, "excess_return": -0.029,
-                                           "excess_return_with_payouts": 0.031, "too_early": True})
-        self.assertEqual(sb["day_trader"], {"benchmark": "Half S&P 500, half Nasdaq, bought and held", "return": 0.008,
-                                            "benchmark_return": -0.022, "excess_return": 0.030, "too_early": True})
+        self.assertEqual((sb["state"], sb["as_of"], sb["quarter_running"], sb["quarter_days"]), ("ok", "2026-12-08", False, 60))
+        self.assertNotIn("review_on", sb)
+        cash = {"policy": "cash", "in_cash": True, "policy_since": "2026-12-04", "quarter_day": None,
+                "headline": "In cash by policy since 2026-12-04: the evidence quarter is not running."}
+        self.assertEqual(sb["long_term"], {"benchmark": "S&P 500 buy-and-hold", "period": "since the cash policy began",
+                                           "return": -0.046, "benchmark_return": -0.017, "excess_return": -0.029,
+                                           "excess_return_with_payouts": 0.031, "too_early": True, **cash})
+        self.assertEqual(sb["day_trader"], {"benchmark": "Half S&P 500, half Nasdaq, bought and held",
+                                            "period": "since the cash policy began", "return": 0.008,
+                                            "benchmark_return": -0.022, "excess_return": 0.030, "too_early": True, **cash})
+        self.assertEqual(self.status()["lines"], [l for l in self.status()["lines"] if "cash" not in l])  # cash is policy, not a fault
+
+    def test_a_validated_strategy_shows_its_quarter_day(self):
+        report = json.loads((self.root / "state" / "paper_report.json").read_text())
+        report["quarter"]["running"] = True
+        report["long_term"]["policy"] = {"state": "validated", "in_cash": False, "mode": "paper", "since": "2026-11-30",
+                                         "active": ["core@v1"], "shadow": []}
+        report["long_term"]["clock"] = {"running": True, "why": None, "start": "2026-12-01", "day": 6, "of": 60, "last_day": "2027-02-26"}
+        self.put("state/paper_report.json", report)
+        row = self.status()["scoreboard"]["long_term"]
+        self.assertEqual((row["policy"], row["in_cash"], row["quarter_day"], row["period"]), ("validated", False, 6, "under the current strategy"))
+        self.assertEqual(row["headline"], "Trading core@v1 on paper: day 6 of 60 of its evidence quarter.")
+        self.assertTrue(self.status()["scoreboard"]["quarter_running"])
+
+    def test_a_policy_the_report_could_not_read_needs_a_look(self):
+        report = json.loads((self.root / "state" / "paper_report.json").read_text())
+        report["day_trader"]["policy"] = {"state": "unknown", "in_cash": None, "mode": None, "since": None, "active": [], "shadow": []}
+        self.put("state/paper_report.json", report)
+        s = self.status()
+        self.assertEqual(s["scoreboard"]["day_trader"]["policy"], "unknown")
+        self.assertTrue(any(l.startswith("Day trader: what it is set to trade is UNKNOWN") for l in s["lines"]), s["lines"])
+        self.assertEqual(s["overall"], "attention")
+
+    def test_an_old_style_report_is_unknown_not_read_as_cash(self):
+        report = json.loads((self.root / "state" / "paper_report.json").read_text())
+        for key in ("long_term", "day_trader"):
+            report[key].pop("policy")
+        self.put("state/paper_report.json", report)
+        row = self.status()["scoreboard"]["long_term"]
+        self.assertEqual((row["policy"], row["in_cash"]), ("unknown", None))
 
     def test_without_the_paper_report_the_score_is_missing_not_invented(self):
         (self.root / "state" / "paper_report.json").unlink()

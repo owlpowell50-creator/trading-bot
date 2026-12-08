@@ -16,7 +16,7 @@ Sections
   mode        paper or not, from 02 - Risk Limits.md
   data        last day of every price series the live signal uses, and the bot's own data check word for word
   records     whether each account has a record for each of the last 5 trading days before today
-  scoreboard  this quarter against the benchmark, copied from state/paper_report.json
+  scoreboard  each account's policy (in cash or trading) and its figures, copied from state/paper_report.json
   lines       everything above that needs a look, in plain English, most important first
   overall     "ok" when there are no lines, otherwise "attention"
 """
@@ -152,18 +152,36 @@ def scoreboard(root: Path, day: date) -> dict:
     as_of = rec.get("as_of")
     expected = trading_days_before(day, 1)[0]
     out = {"state": "ok" if as_of and str(as_of) >= expected else "old", "file": REPORT, "as_of": as_of,
-           "quarter_day": quarter.get("day"), "quarter_days": quarter.get("of"), "review_on": quarter.get("review_on")}
+           "quarter_running": quarter.get("running"), "quarter_days": quarter.get("days_needed")}
     for key in ("long_term", "day_trader"):
         account = rec.get(key) or {}
-        period = account.get("this_quarter") or {}
-        row = {"benchmark": (account.get("benchmark") or {}).get("name"), "return": period.get("return"),
-               "benchmark_return": period.get("benchmark_return"), "excess_return": period.get("excess_return"),
-               "too_early": period.get("too_early")}
-        with_payouts = account.get("this_quarter_with_payouts")
+        pol = account.get("policy") if isinstance(account.get("policy"), dict) else {}
+        clk = account.get("clock") if isinstance(account.get("clock"), dict) else {}
+        state = pol.get("state") if pol.get("state") in ("cash", "validated", "experimental") else "unknown"
+        period = account.get("under_current_policy") or {}
+        row = {"benchmark": (account.get("benchmark") or {}).get("name"),
+               "period": "since the cash policy began" if state == "cash" else "under the current strategy",
+               "return": period.get("return"), "benchmark_return": period.get("benchmark_return"),
+               "excess_return": period.get("excess_return"), "too_early": period.get("too_early"),
+               "policy": state, "in_cash": {"cash": True, "unknown": None}.get(state, False), "policy_since": pol.get("since"),
+               "quarter_day": clk.get("day") if clk.get("running") else None, "headline": _headline(state, pol, clk)}
+        with_payouts = account.get("under_current_policy_with_payouts")
         if with_payouts:
             row["excess_return_with_payouts"] = with_payouts.get("excess_return")
         out[key] = row
     return out
+
+
+def _headline(state: str, pol: dict, clk: dict) -> str:
+    since = pol.get("since") or "an unrecorded day"
+    active = ", ".join(pol.get("active") or []) or "a strategy"
+    if state == "cash":
+        return f"In cash by policy since {since}: the evidence quarter is not running."
+    if state == "validated" and clk.get("running"):
+        return f"Trading {active} on paper: day {clk.get('day')} of {clk.get('of')} of its evidence quarter."
+    if state in ("validated", "experimental"):
+        return f"Trading {active} on paper as an experiment since {since}: these days do not count towards an evidence quarter."
+    return "What this account is set to trade is unknown: the paper report could not read it."
 
 
 def _lines(s: dict) -> list:
@@ -208,6 +226,10 @@ def _lines(s: dict) -> list:
         out.append(f"Performance against the benchmarks: UNKNOWN. {sb['why']}.")
     elif sb["state"] == "old":
         out.append(f"Performance against the benchmarks is from {sb['as_of']}; it has not been refreshed since.")
+    if sb["state"] in ("ok", "old"):
+        for key in ("long_term", "day_trader"):
+            if sb[key]["policy"] == "unknown":
+                out.append(f"{account_names[key]}: what it is set to trade is UNKNOWN in {REPORT}, so no evidence quarter is counted.")
     return out
 
 
