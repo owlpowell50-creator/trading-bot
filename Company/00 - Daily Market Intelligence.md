@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-08 · **Last successful refresh:** 2026-12-08 13:58 UTC (08:58 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-08 · **Last successful refresh:** 2026-12-08 22:18 UTC (17:18 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 834 | 2026-12-08 13:32 UTC (08:32 New York) |
+| alpaca_news | working | 1056 | 2026-12-08 22:02 UTC (17:02 New York) |
 | fed_press | working | 0 | — |
-| sec_8k | working | 100 | 2026-12-08 13:58 UTC (08:58 New York) |
+| sec_8k | working | 100 | 2026-12-08 22:17 UTC (17:17 New York) |
 
-Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead of re-reported, 27 follow-ups linked.
+Last run: 1156 items processed, 625 new events, 4 duplicate copies linked instead of re-reported, 34 follow-ups linked.
 
 ## Most important developments
 
@@ -35,10 +35,10 @@ Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead
 - **HIGH** [[EV-20261208-GFI-deal-break-52827c|Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-08 12:01 UTC)
 - **HIGH** [[EV-20261208-SAIL-results-ca9b1c|SailPoint, Inc.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:10 UTC)
 - **HIGH** [[EV-20261208-LGND-results-3e0e22|Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:32 UTC)
-- **HIGH** [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (results; BULLISH SCENARIO; 2026-12-08 12:48 UTC)
-- **MEDIUM** [[EV-20261206-RDDT-enforcement-or-litigation-08ddeb|Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-07 02:02 UTC)
-- **MEDIUM** [[EV-20261206-COIN-enforcement-or-litigation-6fa62a|Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-07 02:03 UTC)
-- **MEDIUM** [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]] (restructuring; BEARISH SCENARIO; 2026-12-07 09:32 UTC)
+- **HIGH** [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (results; ALREADY REFLECTED IN PRICE; 2026-12-08 12:48 UTC)
+- **HIGH** [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-08 19:02 UTC)
+- **HIGH** [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:19 UTC)
+- **HIGH** [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:32 UTC)
 - **MEDIUM** [[EV-20261207-UNP-merger-or-acquisition-c27dce|Department of Justice Delays Comment on Union Pacific-Norfolk Southern Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 11:31 UTC)
 
 ## Equities
@@ -50,7 +50,7 @@ Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead
 - **HIGH** [[EV-20261208-GFI-deal-break-52827c|Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-08 12:01 UTC)
 - **HIGH** [[EV-20261208-SAIL-results-ca9b1c|SailPoint, Inc.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:10 UTC)
 - **HIGH** [[EV-20261208-LGND-results-3e0e22|Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:32 UTC)
-- **HIGH** [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (results; BULLISH SCENARIO; 2026-12-08 12:48 UTC)
+- **HIGH** [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (results; ALREADY REFLECTED IN PRICE; 2026-12-08 12:48 UTC)
 
 ## Fixed income
 
@@ -71,7 +71,6 @@ Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]] (restructuring; BEARISH SCENARIO; 2026-12-07 09:32 UTC)
 - **MEDIUM** [[EV-20261207-SM-merger-or-acquisition-5c74f6|SM Energy to Divest Remaining South Texas Assets for $2 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 12:31 UTC)
 - **MEDIUM** [[EV-20261207-OVV-merger-or-acquisition-1d97ad|Ovintiv to Acquire CSV Midstream Solutions for $1.2 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-07 12:32 UTC)
 - **MEDIUM** [[EV-20261207-PLTR-geopolitics-or-trade-2d9e41|Palantir Executive Participates in 2026 Army War College Industry Day]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-08 00:01 UTC)
@@ -79,17 +78,19 @@ Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead
 ## Sector implications
 
 - Communication Services: T
-- Consumer Discretionary: ASO, AZO, COST, OLLI, THO
-- Energy: BP, OVV, SM
-- Financials: COIN, ING, UNH
+- Consumer Discretionary: ASO, AZO, CASY, COST, GME, LULU, OLLI, THO
+- Energy: OVV, SM
+- Financials: AON, ING, UNH
 - Health Care: BSX, LGND, SNY
-- Industrials: AGCO, AVAV, LSTR, NSC, UNP
-- Information Technology: FLUT, META, MGNI, NVDA, PLTR, RBLX, RDDT, SAIL, SPCX, TTD
-- Materials: ALB, BTG, GFI, UL
-- Real Estate: DLR
-- Utilities: ETR
+- Industrials: AGCO, AVAV, LSTR, NSC, UNP, WFRD
+- Information Technology: BRZE, FLUT, META, MGNI, NAVN, NVDA, PLTR, RBLX, SAIL, SNPS, SPCX, TTD
+- Materials: ALB, BTG, GFI, LEU, SMG, UL
+- Real Estate: DLR, O
+- Utilities: ETR, KMI
 - unmapped (SIC 1531): TOL
+- unmapped (SIC 3290): OC
 - unmapped (SIC 3312): MT
+- unmapped (SIC 3600): GE
 - unmapped (SIC 3942): MAT
 - unmapped (SIC 5099): CNM
 - unmapped (SIC 7200): UNF
@@ -105,9 +106,9 @@ Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead
 - [[EV-20261208-GFI-deal-break-52827c|Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261208-SAIL-results-ca9b1c|SailPoint, Inc.: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261208-LGND-results-3e0e22|Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objective]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261206-RDDT-enforcement-or-litigation-08ddeb|Reddit Withdraws Appeal and Agrees to Pay £14.5 Million Fine]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261206-COIN-enforcement-or-litigation-6fa62a|Prosecutors Charge Bronx Man in $6M Coinbase Impersonation Scheme]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objective]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -119,6 +120,7 @@ Last run: 934 items processed, 507 new events, 3 duplicate copies linked instead
 
 ## Alerts (last 7 days)
 
+- 2026-12-08 22:18 UTC: [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (earnings)
 - 2026-12-08 13:58 UTC: [[EV-20261208-FLUT-credit-rating-374d42|Moody's Downgrades Credit Rating for Flutter Entertainment]] (credit)
 - 2026-12-07 22:25 UTC: [[EV-20261207-MAT-credit-event-107b42|MATTEL INC /DE/: 8-K Item 2.04 accelerated obligation]] (filing, credit)
 

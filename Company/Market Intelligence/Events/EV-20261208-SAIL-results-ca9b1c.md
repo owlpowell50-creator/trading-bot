@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001628280-26-077803  Size:
 
 ## AFFECTED MARKETS
 
-- SailPoint, Inc. (SAIL): CIK 2030781, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[SailPoint, Inc. (SAIL)|SailPoint, Inc. (SAIL)]]: CIK 2030781, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: SAIL, XLK
 - Countries: United States
 
@@ -132,4 +132,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001628280-26-077803  Size:
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> HIGH (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SailPoint, Inc. (SAIL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SailPoint, Inc. (SAIL)]] · [[00 - Trading Opportunity Agent]]

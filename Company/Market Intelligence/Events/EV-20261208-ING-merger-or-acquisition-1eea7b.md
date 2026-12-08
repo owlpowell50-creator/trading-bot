@@ -39,7 +39,7 @@ ING Receives Approval to Sell Russian Banking Business. Classified **BULLISH SCE
 
 ## AFFECTED MARKETS
 
-- ING GROEP NV (ING): CIK 1039765, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
+- [[ING GROEP NV (ING)|ING GROEP NV (ING)]]: CIK 1039765, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
 - Instruments: ING, XLF
 - Countries: Russia
 
@@ -126,4 +126,4 @@ ING Receives Approval to Sell Russian Banking Business. Classified **BULLISH SCE
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ING GROEP NV (ING) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ING GROEP NV (ING)]] · [[00 - Trading Opportunity Agent]]

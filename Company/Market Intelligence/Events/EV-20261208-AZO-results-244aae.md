@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001171843-26-007951  Size:
 
 ## AFFECTED MARKETS
 
-- AUTOZONE INC (AZO): CIK 866787, NYSE, sector Consumer Discretionary (SIC 5531 Retail-Auto & Home Supply Stores, approximate mapping)
+- [[AUTOZONE INC (AZO)|AUTOZONE INC (AZO)]]: CIK 866787, NYSE, sector Consumer Discretionary (SIC 5531 Retail-Auto & Home Supply Stores, approximate mapping)
 - Instruments: AZO, XLY
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001171843-26-007951  Size:
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · AUTOZONE INC (AZO) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[AUTOZONE INC (AZO)]] · [[00 - Trading Opportunity Agent]]

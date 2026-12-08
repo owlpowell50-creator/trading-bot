@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-08 13:58 UTC (08:58 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-08 22:18 UTC (17:18 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -28,56 +28,43 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-08 13
 
 ## News today on symbols the bots trade
 
-- AMZN: Bank of America Reaffirms Buy Rating on Amazon (LOW)
-- MU: Bernstein Downgrades Micron Technology to Market-Perform (LOW)
-- JPM: JPMorgan Chase Withdraws Major Holdings Notification for Bodycote Plc (LOW)
-- AAPL: Apple Explores Potential App Store for AI Agents (LOW)
-- META: [[EV-20261207-META-technology-or-product-cbaa7b|Meta to Launch Anti-Grooming Measures on Facebook and Instagram in the UK]] (MEDIUM)
-- LLY: William Blair Initiates Coverage of Eli Lilly and Company with Outperform Rating (LOW)
-- TSLA: Jefferies Adjusts Price Target on Tesla to $435 From $375 (LOW)
-- TSLA: Tesla, Inc.: 8-K Item 8.01 other events (LOW)
-- INTC: Reply S.p.A. and Intel Announce Strategic Collaboration for AWS Cloud Solutions (LOW)
-- QCOM: Fubon Securities Adjusts Price Target on QUALCOMM to $185 From $200 (LOW)
-- CRM: Phillip Securities Upgrades Salesforce to Buy (LOW)
-- BA: Deutsche Bank Adjusts Boeing Price Target to $153 (LOW)
-- AMZN: Space42 and Amazon Leo Announce Partnership for Broadband Services in the UAE (LOW)
-- AMZN: Amazon Participates in Blue Origin's $10 Billion Series A Funding Round (LOW)
-- CRM: Salesforce Insider David Kirk Purchases Shares (LOW)
-- ADBE: JPMorgan Adjusts Price Target on Adobe to $270 From $315 (LOW)
-- ORCL: Oracle Announces Date for Second Quarter Fiscal Year 2027 Earnings Release (LOW)
-- JPM: JPMorgan Chase Faces Regulatory Scrutiny Over AI Agent Liability Clauses (LOW)
-- MA: TD Cowen Adjusts Price Target on Mastercard (LOW)
-- DIS: MoffettNathanson Raises Price Target on The Walt Disney Company (LOW)
-- UBER: Uber and Leap Form Partnership for On-Demand Retail Delivery (LOW)
-- PLTR: NinjaTrader Launches Single Stock Perpetual Futures Including Palantir (LOW)
-- AVGO: StoneX Lowers Broadcom Price Target to $425 (LOW)
-- JPM: JPMORGAN CHASE & CO: 8-K Item 5.02 director or officer change (LOW)
-- LLY: Eli Lilly Increases Quarterly Dividend and Expands Stock Buyback Authorization (LOW)
-- NVDA: [[EV-20261207-NVDA-restatement-or-auditor-d7e730|NVIDIA Files Form NT 10-Q Disclosing Material Weaknesses in Financial Reporting]] (HIGH)
-- UNH: [[EV-20261207-UNH-enforcement-or-litigation-0dfc83|Washington Supreme Court Allows Lawsuit Against Optum Care to Proceed]] (MEDIUM)
-- AAPL: Morgan Stanley Adjusts Apple Price Target to $373 (LOW)
-- PLTR: [[EV-20261207-PLTR-geopolitics-or-trade-2d9e41|Palantir Executive Participates in 2026 Army War College Industry Day]] (pending)
-- COST: [[EV-20261207-COST-results-d82e8d|Truist Securities Updates Costco Fiscal Q1 Sales Estimates]] (pending)
-- ORCL: Citigroup Adjusts Oracle Price Target (pending)
-- NFLX: Stifel Initiates Coverage of Netflix with 'Hold' Rating (pending)
-- UBER: MoffetNathanson Downgrades Uber Technologies to Neutral From Buy (pending)
-- META: Meta Platforms Unveils 'Scam Alert' to Protect WhatsApp Users (pending)
-- NVDA: [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (pending)
-- CRM: Salesforce Collaborates with AICTE to Upskill Students (pending)
-- CRM: Daiwa Securities Adjusts Price Target on Salesforce (pending)
-- BAC: Wells Fargo Adjusts Price Target on Bank of America to $58 From $64 (pending)
-- MSFT: Microsoft, Nvidia, and OpenAI Collaborate on AI Agent Data Interoperability (pending)
-- COST: Analyst Price Target Adjustments for Costco Wholesale Corporation (pending)
-- TSLA: BNP Paribas Downgrades Tesla to Underperform (pending)
-- MU: Analysts Adjust Price Targets for Micron Technology (pending)
-- JPM: Wells Fargo Adjusts Price Target on JPMorgan Chase to $385 From $390 (pending)
-- DIS: Disney China Collaborates on Frozen-Themed Zone in Harbin (pending)
+- PLTR: [[EV-20261207-PLTR-geopolitics-or-trade-2d9e41|Palantir Executive Participates in 2026 Army War College Industry Day]] (MEDIUM)
+- COST: [[EV-20261207-COST-results-d82e8d|Truist Securities Updates Costco Fiscal Q1 Sales Estimates]] (MEDIUM)
+- ORCL: Citigroup Adjusts Oracle Price Target (LOW)
+- NFLX: Stifel Initiates Coverage of Netflix with 'Hold' Rating (LOW)
+- UBER: MoffetNathanson Downgrades Uber Technologies to Neutral From Buy (LOW)
+- META: Meta Platforms Unveils 'Scam Alert' to Protect WhatsApp Users (LOW)
+- NVDA: [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (MEDIUM)
+- CRM: Salesforce Collaborates with AICTE to Upskill Students (LOW)
+- CRM: Daiwa Securities Adjusts Price Target on Salesforce (LOW)
+- BAC: Wells Fargo Adjusts Price Target on Bank of America to $58 From $64 (LOW)
+- MSFT: Microsoft, Nvidia, and OpenAI Collaborate on AI Agent Data Interoperability (LOW)
+- COST: Analyst Price Target Adjustments for Costco Wholesale Corporation (LOW)
+- TSLA: BNP Paribas Downgrades Tesla to Underperform (LOW)
+- MU: Analysts Adjust Price Targets for Micron Technology (LOW)
+- JPM: Wells Fargo Adjusts Price Target on JPMorgan Chase to $385 From $390 (LOW)
+- DIS: Disney China Collaborates on Frozen-Themed Zone in Harbin (LOW)
+- WMT: Fiserv Launches Real-Time Pay by Bank for Walmart Customers (pending)
+- TSLA: Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in Chin (pending)
+- QCOM: Cerence and Qualcomm Collaborate to Bring Generative AI to Production Vehicles (pending)
+- NFLX: Netflix and Expedia Launch 'Going Places with Emily' Campaign (pending)
+- V: Lithic Launches 'Lithic Strata' Using Visa Intelligent Commerce for AI Agent Payments (pending)
+- INTC: Duality Technologies Collaborates with Intel and Red Hat on Sovereign AI (pending)
+- TSLA: Departure of Tesla's Battery Production Chief (pending)
+- COST: My Arcade Launches NAMCO LEGENDARY Micro Player Max Exclusively at Costco (pending)
+- UBER: CVS Pharmacy and Uber Eats Launch Rewards Partnership (pending)
+- AAPL: Apple Launches Managed Financing for iPhone in South Africa (pending)
+- AMD: ADVANCED MICRO DEVICES INC: 8-K Item 5.02 director or officer change (pending)
+- PLTR: Palantir Secures $300 Million AI Software Contract with Poland (pending)
+- BAC: Banks Under Regulatory Scrutiny Over AI Agent Liability (pending)
+- META: Meta Platforms, Inc.: 8-K Item 5.02 director or officer change (pending)
 
-## Results dates announced by companies (2)
+## Results dates announced by companies (3)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
 - 2026-12-10: 51Talk Online Education Group (COE), [announcement](https://en.prnasia.com/releases/global/51talk-online-education-group-to-report-third-quarter-2026-financial-results-on-thursday-december-10-2026-559504.shtml) published 2026-12-08
+- 2026-12-14: CHAMPIONS ONCOLOGY, INC. (CSBR), [announcement](https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/champions-oncology-to-announce-second-quarter-financial-results-on-monday-d-1550244) published 2026-12-08
 - 2027-01-06: CONAGRA BRANDS INC. (CAG), [announcement](https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027) published 2026-12-04
 
 Related: [[00 - Daily Market Intelligence]]

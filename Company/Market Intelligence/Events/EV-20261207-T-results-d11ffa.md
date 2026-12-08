@@ -39,7 +39,7 @@ AT&T Updates Financial Outlook and Capital Allocation Plan. Classified **INSUFFI
 
 ## AFFECTED MARKETS
 
-- AT&T INC. (T): CIK 732717, NYSE, sector Communication Services (SIC 4813 Telephone Communications (No Radiotelephone), approximate mapping)
+- [[AT&T INC. (T)|AT&T INC. (T)]]: CIK 732717, NYSE, sector Communication Services (SIC 4813 Telephone Communications (No Radiotelephone), approximate mapping)
 - Instruments: T, XLC
 - Countries: —
 
@@ -130,4 +130,4 @@ AT&T Updates Financial Outlook and Capital Allocation Plan. Classified **INSUFFI
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> HIGH (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · AT&T INC. (T) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[AT&T INC. (T)]] · [[00 - Trading Opportunity Agent]]

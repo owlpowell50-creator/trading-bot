@@ -573,6 +573,19 @@
    "why": "no edge: about zero per trade before costs and negative at double costs; BUY stocks did worse than the average stock afterwards",
    "evidence": "1547 trades 2016-2026: mean -0.004R (95% -0.146..+0.129), double costs -0.070R, win share 35%; 20 sessions after a BUY the stock trailed the average S&P 500 stock by 0.38% (n=2319). FB45 Technical Market Analyst (claude-2), pre-registered replay TA-HISTORY-PROTOCOL-1, state/technical/backtest.json, 5 Dec 2026; current S&P 500 members (survivorship-biased in its favour)",
    "updated": "2026-12-05"
+  },
+  {
+   "id": "H-047",
+   "idea": "Relative momentum only: CORE without the must-beat-T-bills hurdle (always hold the top 3 risky assets, same inverse-vol weights, vol cap and band)",
+   "key": "3 always assets band beat bills cap core hold hurdle inverse momentum must only relative risky same t top vol weights without",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-08",
+   "status": "testing",
+   "why": "Survived all five pre-registered kill tests (K1 duplicate, K2 both halves, K3 last 30%, K4 double costs, K5 worst years), but only by small margins: Sharpe +0.01 to +0.05, bootstrap p(beat CORE)=0.88 with a 5th-percentile CAGR gap of -0.19 pt/yr. Costs: worse 2022 (-10.8% vs -6.9%) and a slightly deeper worst fall (-18.1% vs -17.6%). Not an adoption case; owner decides. Research desk 2026-12-08.",
+   "evidence": "data/history.csv 1987-01-30..2026-12-08, live settings (vol cap 22.3%, max 60%, band 10%, 10 bp). Sharpe CORE vs REL: full 0.69 vs 0.71 (CAGR 9.46 vs 9.90, DD -17.6 vs -18.1); first half to 2006-12-22 0.81 vs 0.82; second half 0.64 vs 0.66; last 30% from 2014-12-16 0.56 vs 0.61; 2x costs 0.65 vs 0.68. 2008 +20.3 vs +21.8; 2020 +10.2 vs +10.2; 2022 -6.9 vs -10.8. Changes CORE in 102/479 month-ends (21%); average cash 17% vs 4%. 30 Nov 2026 target: CORE REIT 36/COMMOD 31/CASH 33, REL REIT 38/COMMOD 32/US 30.",
+   "updated": "2026-12-08",
+   "variants": 1
   }
  ]
 }

@@ -39,7 +39,7 @@ AGCO Reports Cyber Incident Expected to Materially Impact Q4 and Full-Year Resul
 
 ## AFFECTED MARKETS
 
-- AGCO CORP /DE (AGCO): CIK 880266, NYSE, sector Industrials (SIC 3523 Farm Machinery & Equipment, approximate mapping)
+- [[AGCO CORP DE (AGCO)|AGCO CORP /DE (AGCO)]]: CIK 880266, NYSE, sector Industrials (SIC 3523 Farm Machinery & Equipment, approximate mapping)
 - Instruments: AGCO, XLI
 - Countries: —
 
@@ -130,4 +130,4 @@ AGCO Reports Cyber Incident Expected to Materially Impact Q4 and Full-Year Resul
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · AGCO CORP DE (AGCO) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[AGCO CORP DE (AGCO)]] · [[00 - Trading Opportunity Agent]]
