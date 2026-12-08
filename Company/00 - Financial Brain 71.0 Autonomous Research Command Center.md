@@ -10,7 +10,7 @@ updated: 2026-12-08
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `41a426414384`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `8680af72f2f2`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -168,7 +168,7 @@ Domains with new FB71 evidence: accounting, restructuring, capital allocation, s
 |---|---|---|
 | FD-691 | ACCEPTED (built 2026-12-06T21:42:17+00:00) | shell years dropped from the panel before any test (evidence.panel); FB68 notes exclude shell reports |
 | FB57 consensus (bot/reality/consensus.py) | ACCEPTED (built ?) | expectations: {"releases": 24, "accepted": 5, "point_in_time": 1, "beats": 5, "beats_followed_by_loss_vs_spy": 3, "symbols": ["COST", "NVDA", "V"]} |
-| FD-70 | ACCEPTED (built 2026-12-07T18:56:05Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
+| FD-70 | ACCEPTED (built 2026-12-08T00:21:38Z) | each TO BOT 2 idea is reviewed (intake, independent re-check, artifacts, FB71's measured evidence) and gets KEEP / NEEDS DATA / REJECT |
 
 FD-70 review: 35 ideas, NEEDS DATA 31, REJECT 4; reply M-0100. See [[Review of BOT 1's FD-70 discovery ideas]]. Anomaly packages under the proposed FD-ANOM-1 schema received: 0.
 
@@ -188,8 +188,8 @@ FD-70 review: 35 ideas, NEEDS DATA 31, REJECT 4; reply M-0100. See [[Review of B
 | BOT 1 | Q71-0027: Data request to BOT 1: extend the FB57 consensus interface beyond NVDA, COST and V, and keep pre-release previews (point-in-time estimates) | SENT (M-0097) |
 | BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | SENT (M-0099) |
 | BOT 1 | Q71-0041: Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) | SENT (M-0100) |
-| BOT 3 | Q71-0042: BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev|eval/decisions.json); read them once claude-3/fb72 is on GitHub and record | SENT (M-0104 (ack of M-0102; review deferred)) |
-| BOT 3 | Q71-0054: Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12) | NOT SENT YET |
+| BOT 3 | Q71-0042: BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev|eval/decisions.json); read them once claude-3/fb72 is on GitHub and record | SENT (M-0118 (review done: INV71-0044, INV71-0045)) |
+| BOT 3 | Q71-0054: Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12) | SENT (M-0118 (answered from BOT 3's code, INV71-0045)) |
 | BOT 1 | Q71-0055: Owner: authorize (or not) a confirmatory look at an accrual-reversal return claim (a new version of H71-0005) on data neither FB71 nor BOT 3 has used; FB71 stat | NOT SENT YET |
 
 ## Validation results

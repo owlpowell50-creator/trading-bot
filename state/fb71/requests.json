@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T00:18:03+00:00",
+ "built": "2026-12-08T00:28:59+00:00",
  "requests": [
   {
    "id": "Q71-0017",
@@ -63,7 +63,7 @@
    "request": "BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev|eval/decisions.json); read them once claude-3/fb72 is on GitHub and record their bearing on H71-0005",
    "raised_by": "coordination M-0102 (BOT 3)",
    "why": "coordination M-0102",
-   "status": "SENT (M-0104 (ack of M-0102; review deferred))"
+   "status": "SENT (M-0118 (review done: INV71-0044, INV71-0045))"
   },
   {
    "id": "Q71-0054",
@@ -71,7 +71,7 @@
    "request": "Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12)",
    "raised_by": "proposed by INV71-0044",
    "why": "FB72 review",
-   "status": "NOT SENT YET"
+   "status": "SENT (M-0118 (answered from BOT 3's code, INV71-0045))"
   },
   {
    "id": "Q71-0055",

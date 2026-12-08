@@ -53,7 +53,7 @@ BOT 1's FB70 sent 35 ideas for BOT 2's reasoning (contract FD-70). FB71's loop r
 
 ## Withdrawn by BOT 1 after FB71's review
 
-BOT 1 rejected these ideas in a later FB70 amendment (handoff built 2026-12-07T18:56:05Z); FB71 had already rejected 11 of them for the same reason.
+BOT 1 rejected these ideas in a later FB70 amendment (handoff built 2026-12-08T00:21:38Z); FB71 had already rejected 11 of them for the same reason.
 
 | Idea | FB71 verdict | BOT 1 status | BOT 1's reason |
 |---|---|---|---|
