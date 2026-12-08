@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-07T23:40:28Z",
+ "generated": "2026-12-08T23:43:57Z",
  "strategies": [
   {
    "strategy": "long-term bot",
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-12",
-    "2026-12-07"
+    "2026-12-08"
    ],
-   "observations": 17,
-   "status": "VERIFIED WITH LIMITATIONS",
+   "observations": 18,
+   "status": "DISCREPANCY FOUND",
    "checks": [
     {
      "item": "fill PDBC buy 2026-11-12: quantity",
@@ -213,9 +213,9 @@
     },
     {
      "item": "cash after all fills",
-     "claimed": 1116.77,
+     "claimed": 1115.68,
      "reproduced": 1118.315002,
-     "difference": 1.545002,
+     "difference": 2.635002,
      "tolerance": 1.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -233,14 +233,15 @@
      "source": "net of broker orders vs broker positions"
     },
     {
-     "item": "equity at the snapshot (2026-12-07T19:58)",
-     "claimed": 91793.16,
-     "reproduced": 91794.70754,
-     "difference": 1.54754,
+     "item": "equity at the snapshot (2026-12-08T16:09)",
+     "claimed": 91797.4,
+     "reproduced": 91800.03189,
+     "difference": 2.63189,
      "tolerance": 2.0,
      "unit": "USD",
-     "result": "MATCH",
-     "source": "reproduced cash + broker positions x broker price at the same moment"
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "reproduced cash + broker positions x broker price at the same moment",
+     "note": "the cash difference above carries through"
     },
     {
      "item": "equity 2026-12-01",
@@ -277,9 +278,9 @@
     },
     {
      "item": "return since start",
-     "claimed": -0.0821,
-     "reproduced": -0.082068,
-     "difference": 3.2e-05,
+     "claimed": -0.082,
+     "reproduced": -0.082026,
+     "difference": -2.6e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
      "result": "MATCH",
@@ -297,12 +298,12 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0496,
-     "reproduced": -0.050098,
-     "difference": -0.000498,
+     "claimed": -0.0432,
+     "reproduced": -0.048579,
+     "difference": -0.005379,
      "tolerance": 0.005,
      "unit": "fraction",
-     "result": "MATCH",
+     "result": "DISCREPANCY",
      "source": "data/history.csv SPY adjclose vs the claim's index level"
     },
     {
@@ -316,19 +317,41 @@
      "source": "PDBC drop beyond DBC's move on the ex-date x shares held (an estimate: the fund's notice is not in the repo)"
     }
    ],
-   "matches": 26,
-   "discrepancies": [],
+   "matches": 24,
+   "discrepancies": [
+    {
+     "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
+     "claimed": -0.0432,
+     "reproduced": -0.048579,
+     "difference": -0.005379,
+     "tolerance": 0.005,
+     "unit": "fraction",
+     "result": "DISCREPANCY",
+     "source": "data/history.csv SPY adjclose vs the claim's index level"
+    }
+   ],
    "immaterial": [
     {
      "item": "cash after all fills",
-     "claimed": 1116.77,
+     "claimed": 1115.68,
      "reproduced": 1118.315002,
-     "difference": 1.545002,
+     "difference": 2.635002,
      "tolerance": 1.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
      "source": "start capital - buys + sells (broker orders)",
      "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
+    },
+    {
+     "item": "equity at the snapshot (2026-12-08T16:09)",
+     "claimed": 91797.4,
+     "reproduced": 91800.03189,
+     "difference": 2.63189,
+     "tolerance": 2.0,
+     "unit": "USD",
+     "result": "IMMATERIAL DIFFERENCE",
+     "source": "reproduced cash + broker positions x broker price at the same moment",
+     "note": "the cash difference above carries through"
     },
     {
      "item": "equity 2026-12-01",
@@ -366,7 +389,7 @@
    ],
    "not_reproducible": 0,
    "limitations": [
-    "equity not reproducible on 14 of 17 days: no repo price file for IEFA, PDBC, SGOV, VOO"
+    "equity not reproducible on 15 of 18 days: no repo price file for IEFA, PDBC, SGOV, VOO"
    ],
    "reproduced": {
     "cash": 1118.32,
@@ -374,12 +397,12 @@
      "SGOV": 902.432251
     },
     "realized_pnl": -8228.47,
-    "unrealized_pnl_broker": 23.18,
-    "return": -0.0821,
+    "unrealized_pnl_broker": 28.51,
+    "return": -0.082,
     "worst_fall": -0.0827,
-    "spy_total_return": -0.0501,
-    "turnover_x_avg_equity": 3.673,
-    "annualized_vol_daily": 0.2876,
+    "spy_total_return": -0.0486,
+    "turnover_x_avg_equity": 3.681,
+    "annualized_vol_daily": 0.2792,
     "distribution": {
      "ex_date": "2026-12-03",
      "pdbc_move": -0.2546,
@@ -389,7 +412,7 @@
      "implied_total": 5753.74
     }
    },
-   "statistical_uncertainty": "16 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "statistical_uncertainty": "17 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
    "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
   },
   {
@@ -397,7 +420,7 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-07"
+    "2026-12-08"
    ],
    "observations": 21,
    "status": "VERIFIED WITH LIMITATIONS",
@@ -1170,6 +1193,11 @@
       "date": "2026-12-07",
       "equity_change": -3.91,
       "trades_pnl_closed_that_day": 0.0
+     },
+     {
+      "date": "2026-12-08",
+      "equity_change": 0.0,
+      "trades_pnl_closed_that_day": 0.0
      }
     ]
    },
@@ -1179,7 +1207,7 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-07T23:14:31Z",
+  "checked_at": "2026-12-08T23:07:29Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1194,7 +1222,7 @@
    {
     "item": "long-term: the 1.55 USD cash difference",
     "result": "EXPLAINED",
-    "detail": "REALITY's ledger from the broker's activity history has 1.55 USD less cash than the one from the bots' records: the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells",
+    "detail": "REALITY's ledger from the broker's activity history has 2.64 USD less cash than the one from the bots' records: the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells",
     "source": "state/reality/accounting.json"
    },
    {
@@ -1257,6 +1285,7 @@
   ],
   "found": [
    "cash after all fills",
+   "S&P 500 benchmark over the same dates (SPY total return, independent source)",
    "P&L 2026-12-04 COST LONG",
    "ledger vs broker 2026-12-04 COST",
    "scoreboard P&L since 2026-11-30",

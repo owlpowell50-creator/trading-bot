@@ -1,7 +1,7 @@
 {
  "project": "PROJECT TITAN",
  "versions": "47.0-54.0",
- "updated": "2026-12-07T23:41:09Z",
+ "updated": "2026-12-08T23:44:42Z",
  "owner_session": "claude-2 (T-018)",
  "branch": "claude-2/titan",
  "baseline": {
@@ -13,22 +13,23 @@
    "UNIT TESTED": 2,
    "DEGRADED": 2
   },
-  "requirements_unmet": 20,
-  "computed": "2026-12-07T23:40:25Z",
+  "requirements_unmet": 19,
+  "computed": "2026-12-08T23:43:52Z",
   "note": "same moment, without Titan's security scan and performance audit as evidence",
   "after_titan_evidence": {
-   "requirements_unmet": 18
+   "requirements_unmet": 17
   }
  },
  "real_money": "never: no order code; every proposal goes through the CRO gate as a dry run only",
  "upgrades": {
   "47 adversarial": {
    "status": "IMPLEMENTED",
-   "reviews": 10,
+   "reviews": 11,
    "counts": {
     "CONTESTED": 5,
     "SUPPORTED WITH LIMITATIONS": 3,
-    "REJECTED": 2
+    "REJECTED": 2,
+    "SUPPORTED": 1
    },
    "log": "state/titan/reviews.jsonl"
   },
@@ -55,7 +56,7 @@
   },
   "50 regime": {
    "status": "IMPLEMENTED",
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "labels": {
     "trend": "sideways / transition",
     "volatility": "high",
@@ -76,7 +77,7 @@
   "52 performance": {
    "status": "IMPLEMENTED",
    "results": {
-    "long-term bot": "VERIFIED WITH LIMITATIONS",
+    "long-term bot": "DISCREPANCY FOUND",
     "day trader": "VERIFIED WITH LIMITATIONS"
    }
   },
@@ -98,12 +99,12 @@
   }
  },
  "demonstrations": {
-  "A adversarial": "10 theses: CONTESTED 5, SUPPORTED WITH LIMITATIONS 3, REJECTED 2; H-006 / H-008 contested by the FB46 lab and multiple testing; the COST NO TRADE decision survives (SUPPORTED WITH LIMITATIONS)",
+  "A adversarial": "11 theses: CONTESTED 5, SUPPORTED WITH LIMITATIONS 3, REJECTED 2, SUPPORTED 1; H-006 / H-008 contested by the FB46 lab and multiple testing; the COST NO TRADE decision survives (SUPPORTED WITH LIMITATIONS)",
   "B network": "NVDA -0.4287 from its 2026-10-06 high traced to 15 members, 9 documented links, two hops ['ASML -> TSM -> NVDA']",
   "C experiment": "TX-001 INCONCLUSIVE; TX-002 REJECT",
-  "D regime": "2026-12-07: {'trend': 'sideways / transition', 'volatility': 'high', 'rates': 'stable', 'credit': 'calm', 'liquidity': 'loose', 'correlation': 'low', 'inflation': 'no shock', 'recession': 'not triggered', 'sector stress': 'FSELX'}; sensitivity grouped by the previous month-end's regime",
+  "D regime": "2026-12-08: {'trend': 'sideways / transition', 'volatility': 'high', 'rates': 'stable', 'credit': 'calm', 'liquidity': 'loose', 'correlation': 'low', 'inflation': 'no shock', 'recession': 'not triggered', 'sector stress': 'FSELX'}; sensitivity grouped by the previous month-end's regime",
   "E security": "simulated malicious 8-K: passed True",
-  "F performance audit": "reproduced: [('long-term bot', 'VERIFIED WITH LIMITATIONS'), ('day trader', 'VERIFIED WITH LIMITATIONS')]; planted errors caught True",
+  "F performance audit": "reproduced: [('long-term bot', 'DISCREPANCY FOUND'), ('day trader', 'VERIFIED WITH LIMITATIONS')]; planted errors caught True",
   "G allocation": "7 candidates under 3 assumption sets; CRO dry run rejects under the cash policy",
   "H production control": "failing integration test -> BLOCKED",
   "I workflow": "Should the long-term paper account add semiconductor exposure after NVIDIA's fall? -> NO TRADE (9 stages, journaled)"
@@ -157,11 +158,11 @@
   },
   "contradiction_detection": {
    "before": "no tool compared a thesis with other agents' records",
-   "after": "10 of 10 live theses carry recorded contradictions; statuses {'CONTESTED': 5, 'SUPPORTED WITH LIMITATIONS': 3, 'REJECTED': 2}"
+   "after": "10 of 11 live theses carry recorded contradictions; statuses {'CONTESTED': 5, 'SUPPORTED WITH LIMITATIONS': 3, 'REJECTED': 2, 'SUPPORTED': 1}"
   },
   "calculation_correctness (performance)": {
    "before": "the scoreboard reports the bots' figures without reproducing them",
-   "after": "95 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
+   "after": "93 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
   },
   "security": {
    "before": "check_done scans secrets and the paper/live settings",
@@ -177,7 +178,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "15 workflow runs with identical stage verdicts: False; 15 review rounds with identical statuses: True"
+   "after": "16 workflow runs with identical stage verdicts: False; 15 review rounds with identical statuses: False"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
