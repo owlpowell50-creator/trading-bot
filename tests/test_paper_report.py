@@ -1,6 +1,6 @@
 """tools/paper_report.py: each paper account against its benchmark.
 
-The numbers a person will decide on (excess return, drawdown, Sharpe, hit rate, trades, days into the quarter) are
+The numbers a person will decide on (excess return, drawdown, Sharpe, hit rate, trades, days into the evidence quarter) are
 checked here against values worked out by hand, and the report is checked for being honest about what it cannot say:
 too few days, missing days, a benchmark it could not read.
 
@@ -117,14 +117,67 @@ class Trades(unittest.TestCase):
         self.assertIsNone(t["win_rate"])
 
 
-class TheQuarter(unittest.TestCase):
-    def test_days_into_the_quarter_counts_trading_days(self):
-        q = R.quarter_progress("2026-12-08")
-        self.assertEqual(q["start"], "2026-12-01")
-        self.assertEqual(q["day"], 6)                                  # 1, 2, 3, 4, 7 and 8 December
-        self.assertGreater(q["of"], 55)
-        self.assertEqual(R.quarter_progress("2026-11-30")["day"], 0)   # not started
-        self.assertEqual(R.quarter_progress("2027-06-01")["day"], R.quarter_progress("2027-06-01")["of"])
+CASH = {"bots": {"long-term": {"mode": "cash", "active": [], "shadow": ["core@v1"], "since": "2026-12-02T21:31:54Z", "validated": None},
+                 "day-trader": {"mode": "no-trade", "active": [], "shadow": ["orb-pair@v1"], "since": "2026-12-02T21:31:54Z", "validated": None}}}
+
+
+def trading(mode="paper", active=("core@v1",), since="2026-11-30T14:00:00Z", validated=True):
+    return {"mode": mode, "active": list(active), "shadow": [], "since": since, "validated": validated}
+
+
+class ThePolicy(unittest.TestCase):
+    """What an account is doing by the owner's decision (state/strategy_config.json)."""
+
+    def test_cash_and_no_trade_both_read_as_in_cash_with_the_day_it_began(self):
+        for bot in ("long-term", "day-trader"):
+            pol = R.policy(CASH, bot)
+            self.assertEqual((pol["state"], pol["in_cash"], pol["since"]), ("cash", True, "2026-12-02"), bot)
+        self.assertEqual(R.policy(CASH, "long-term")["shadow"], ["core@v1"])
+
+    def test_a_strategy_trading_on_paper_is_validated_only_when_the_record_says_so(self):
+        self.assertEqual(R.policy({"bots": {"long-term": trading()}}, "long-term")["state"], "validated")
+        for flag in (False, None, "yes"):
+            pol = R.policy({"bots": {"long-term": trading(validated=flag)}}, "long-term")
+            self.assertEqual((pol["state"], pol["in_cash"]), ("experimental", False), flag)
+
+    def test_paper_mode_with_nothing_active_is_in_cash(self):
+        self.assertEqual(R.policy({"bots": {"long-term": trading(active=())}}, "long-term")["state"], "cash")
+
+    def test_a_cash_mode_is_in_cash_even_when_a_strategy_is_still_listed(self):
+        for mode in ("cash", "no-trade"):
+            pol = R.policy({"bots": {"long-term": trading(mode=mode)}}, "long-term")
+            self.assertEqual((pol["state"], pol["in_cash"]), ("cash", True), mode)
+            self.assertFalse(R.clock(pol, "2026-12-08")["running"], mode)
+
+    def test_settings_that_cannot_be_used_are_unknown_not_assumed(self):
+        for cfg in (None, {}, {"bots": {}}, {"bots": {"long-term": "cash"}}, {"bots": {"long-term": {}}}):
+            pol = R.policy(cfg, "long-term")
+            self.assertEqual((pol["state"], pol["in_cash"]), ("unknown", None), cfg)
+
+
+class TheEvidenceClock(unittest.TestCase):
+    """Founder, 8 Dec 2026: the quarter runs only while a strategy that passed the evidence bar trades on paper."""
+
+    def test_it_does_not_run_in_cash_for_an_experiment_or_when_unknown(self):
+        for cfg, word in ((CASH, "cash"), ({"bots": {"long-term": trading(validated=False)}}, "evidence bar"), (None, "could not be read")):
+            c = R.clock(R.policy(cfg, "long-term"), "2026-12-08")
+            self.assertEqual((c["running"], c["day"], c["start"]), (False, 0, None), cfg)
+            self.assertIn(word, c["why"])
+
+    def test_it_starts_on_the_first_trading_day_after_the_strategy_was_switched_on(self):
+        c = R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-27T21:40:00Z")}}, "long-term"), "2026-12-08")
+        self.assertEqual((c["running"], c["start"], c["of"]), (True, "2026-11-30", 60))
+        self.assertEqual(c["day"], 7)                               # 30 Nov, 1, 2, 3, 4, 7 and 8 Dec
+
+    def test_weekends_and_market_holidays_are_not_counted(self):
+        c = R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-25")}}, "long-term"), "2026-11-30")
+        self.assertEqual((c["start"], c["day"]), ("2026-11-27", 2))  # Thanksgiving and the weekend are skipped
+
+    def test_it_stops_counting_at_sixty_and_names_the_last_day(self):
+        c = R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-27")}}, "long-term"), "2027-12-01")
+        self.assertEqual((c["day"], c["of"]), (60, 60))
+        self.assertEqual(c["last_day"], "2027-02-25")               # the 60th trading day from 30 Nov 2026
+        self.assertEqual(R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-27")}}, "long-term"), "2026-11-27")["day"], 0)
 
 
 class TheWholeReport(unittest.TestCase):
@@ -152,6 +205,7 @@ class TheWholeReport(unittest.TestCase):
         rows += [f"SPY,{d},1,1,{v}" for d, v in zip(days, [700.0, 707.0, 700.0, 693.0, 700.0])]
         rows += [f"^IRX,{d},4.2,4.2,4.2" for d in days]
         (self.root / "data" / "history.csv").write_text("\n".join(rows) + "\n")
+        self.write("state/strategy_config.json", CASH)
 
     def write(self, rel, obj):
         (self.root / rel).write_text(json.dumps(obj))
@@ -177,11 +231,54 @@ class TheWholeReport(unittest.TestCase):
         self.assertEqual(dt["since_start"]["from"], "2026-11-30")                    # its starting money, the evening before
         self.assertEqual((dt["trades"]["trades"], dt["trades"]["wins"]), (2, 1))
 
-    def test_this_quarter_starts_from_the_last_record_before_it(self):
+    def test_the_period_under_the_current_policy_starts_from_the_record_on_the_policy_day(self):
         r = R.build(self.root, today="2026-12-04")
-        self.assertEqual(r["quarter"]["day"], 4)
-        self.assertEqual(r["long_term"]["this_quarter"]["from"], "2026-11-30")
-        self.assertAlmostEqual(r["long_term"]["this_quarter"]["return"], -0.02)
+        lt, dt = r["long_term"], r["day_trader"]
+        self.assertEqual((lt["under_current_policy"]["from"], lt["under_current_policy"]["to"]), ("2026-12-02", "2026-12-04"))
+        self.assertAlmostEqual(lt["under_current_policy"]["return"], 98000 / 100500 - 1)
+        self.assertAlmostEqual(lt["under_current_policy"]["benchmark_return"], 0.0)
+        self.assertAlmostEqual(lt["under_current_policy_with_payouts"]["return"], 101000 / 100500 - 1)
+        self.assertAlmostEqual(dt["under_current_policy"]["return"], 100400 / 99900 - 1)
+        self.assertNotIn("this_quarter", lt)
+
+    def test_in_cash_the_report_says_so_and_the_clock_does_not_run(self):
+        r = R.build(self.root, today="2026-12-04")
+        self.assertEqual(r["quarter"], {"running": False, "days_needed": 60, "rule": R.CLOCK_RULE})
+        for key in ("long_term", "day_trader"):
+            self.assertEqual((r[key]["policy"]["in_cash"], r[key]["policy"]["since"]), (True, "2026-12-02"), key)
+            self.assertFalse(r[key]["clock"]["running"], key)
+
+    def test_a_validated_strategy_starts_the_clock_for_its_own_account_only(self):
+        self.write("state/strategy_config.json", {"bots": {**CASH["bots"], "long-term": trading(since="2026-11-30T09:00:00Z")}})
+        r = R.build(self.root, today="2026-12-04")
+        self.assertEqual((r["long_term"]["clock"]["running"], r["long_term"]["clock"]["start"], r["long_term"]["clock"]["day"]),
+                         (True, "2026-12-01", 4))
+        self.assertFalse(r["day_trader"]["clock"]["running"])
+        self.assertTrue(r["quarter"]["running"])
+        self.assertEqual(r["long_term"]["under_current_policy"]["from"], "2026-11-30")
+
+    def test_without_the_strategy_settings_the_policy_is_unknown_and_a_problem(self):
+        (self.root / "state" / "strategy_config.json").unlink()
+        r = R.build(self.root, today="2026-12-04")
+        self.assertEqual((r["long_term"]["policy"]["state"], r["long_term"]["clock"]["running"]), ("unknown", False))
+        self.assertIsNone(r["long_term"]["under_current_policy"]["return"])
+        self.assertTrue(any("strategy_config.json" in p for p in r["problems"]), r["problems"])
+
+    def test_settings_with_no_usable_entry_for_one_account_are_a_named_problem(self):
+        self.write("state/strategy_config.json", {"bots": {"long-term": CASH["bots"]["long-term"]}})
+        r = R.build(self.root, today="2026-12-04")
+        self.assertEqual((r["long_term"]["policy"]["state"], r["day_trader"]["policy"]["state"]), ("cash", "unknown"))
+        named = [p for p in r["problems"] if "no usable entry" in p]
+        self.assertEqual(len(named), 1, r["problems"])
+        self.assertIn("day-trader", named[0])
+
+    def test_each_account_is_measured_from_its_own_policy_day(self):
+        later = dict(CASH["bots"]["day-trader"], since="2026-12-03T21:10:00Z")
+        self.write("state/strategy_config.json", {"bots": {"long-term": CASH["bots"]["long-term"], "day-trader": later}})
+        r = R.build(self.root, today="2026-12-04")
+        self.assertEqual(r["long_term"]["under_current_policy"]["from"], "2026-12-02")
+        self.assertEqual(r["day_trader"]["under_current_policy"]["from"], "2026-12-03")
+        self.assertAlmostEqual(r["day_trader"]["under_current_policy"]["return"], 100400 / 100100 - 1)
 
     def test_days_with_no_record_are_listed_not_hidden(self):
         runs = json.loads((self.root / "state" / "runs.json").read_text())
@@ -210,7 +307,33 @@ class TheWholeReport(unittest.TestCase):
         self.assertIn("# 23 - Paper Performance", note)
         self.assertIn("too early", note.lower())
         self.assertIn("-2.0%", note)                                                 # long-term return
-        self.assertIn("Day 4 of", note)
+
+    def test_the_note_says_plainly_when_an_account_is_in_cash(self):
+        note = R.note(R.build(self.root, today="2026-12-04"))
+        self.assertIn("Both accounts are in cash by policy", note)
+        self.assertEqual(note.count("in cash by policy since 2 Dec 2026"), 2)       # once under each account
+        self.assertIn("evidence quarter is not running", note)
+        self.assertIn("Since the cash policy began", note)
+        self.assertNotIn("This quarter", note)
+        self.assertNotIn("Day 4 of", note)
+
+    def test_the_note_counts_the_days_once_a_validated_strategy_trades(self):
+        self.write("state/strategy_config.json", {"bots": {**CASH["bots"], "long-term": trading(since="2026-11-30T09:00:00Z")}})
+        note = R.note(R.build(self.root, today="2026-12-04"))
+        self.assertIn("day 4 of 60", note)
+        self.assertIn("An evidence quarter is running for the long-term account (day 4 of 60).", note)
+        self.assertNotIn("evidence quarter is not running", note)
+        self.assertIn("core@v1", note)
+        self.assertNotIn("Both accounts are in cash", note)
+        self.assertEqual(note.count("in cash by policy since 2 Dec 2026"), 1)       # the day trader still is
+
+    def test_the_note_marks_an_experiment_as_not_counting(self):
+        self.write("state/strategy_config.json", {"bots": {**CASH["bots"], "long-term": trading(since="2026-11-30", validated=False)}})
+        note = R.note(R.build(self.root, today="2026-12-04"))
+        self.assertIn("experiment", note)
+        self.assertIn("evidence quarter is not running", note)
+        self.assertIn("these days do not count towards an evidence quarter", note)
+        self.assertNotIn("Both accounts are in cash", note)                         # only the day trader is
 
     def test_the_note_gives_both_long_term_readings_when_payouts_are_owed(self):
         note = R.note(R.build(self.root, today="2026-12-04"))
@@ -222,6 +345,14 @@ class TheWholeReport(unittest.TestCase):
         self.assertIn("-$100", note)                                                 # the two trades: +200 and -300
         self.assertNotIn("$-", note)
         self.assertIn("30 Nov 2026 to 4 Dec 2026", note)                             # each table says the days it covers
+
+    def test_one_day_is_not_written_as_one_days(self):
+        self.assertTrue(R._span({"from": "2026-12-04", "to": "2026-12-07", "days": 1}).endswith("(1 day)"))
+        self.assertTrue(R._span({"from": "2026-12-04", "to": "2026-12-08", "days": 2}).endswith("(2 days)"))
+        one = {"return": 0.01, "excess_return": 0.002, "benchmark_return": 0.008, "days": 1, "too_early": True}
+        self.assertNotIn("1 days", R._reading(one, "since it started"))
+        self.assertIn("over 1 day.", R._reading(one, "since it started"))
+        self.assertNotIn("1 days", R._reading(dict(one, excess_return=None), "since it started"))
 
     def test_write_puts_the_two_files_in_the_folder_and_nothing_else(self):
         before = {p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file()}
