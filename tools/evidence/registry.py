@@ -92,6 +92,9 @@ def code_commit(root: Optional[Path] = None) -> dict:
     return {"commit": head or "unknown", "dirty": None if status is None else bool(status)}
 
 
+_git_state = code_commit            # register() and record_result() have a parameter of the same name
+
+
 def _rows(path: Path) -> List[dict]:
     """The registry's entries; BrokenRegistry if it does not verify."""
     v = verify(path)
@@ -194,7 +197,7 @@ def register(spec: dict, registry_path: Path = REGISTRY, root: Optional[Path] = 
     for p in protocols(registry_path):
         if p["content_hash"] == ch:
             raise DuplicateProtocol(f"already registered as {p['protocol_id']}: a protocol is registered once")
-    cc = {"commit": code_commit, "dirty": None} if code_commit is not None else globals()["code_commit"](root)
+    cc = {"commit": code_commit, "dirty": None} if code_commit is not None else _git_state(root)
     body = {"kind": "protocol", "protocol_id": ch[:16], "content_hash": ch, "spec": spec, "data": data,
             "code_commit": cc["commit"], "code_dirty": cc["dirty"]}
     _chain.chain_append(registry_path, body)
@@ -233,7 +236,7 @@ def record_result(protocol_id: str, result: dict, registry_path: Path = REGISTRY
         evaluation = json.loads(_canon(result))
     except (TypeError, ValueError) as e:
         raise ValueError(f"the result is not plain JSON: {e}")
-    cc = {"commit": code_commit, "dirty": None} if code_commit is not None else globals()["code_commit"](root)
+    cc = {"commit": code_commit, "dirty": None} if code_commit is not None else _git_state(root)
     body = {"kind": "result", "protocol_id": protocol_id, "content_hash": protocol["content_hash"], "verdict": result["verdict"],
             "evaluation": evaluation, "data": protocol["data"], "code_commit": cc["commit"], "code_dirty": cc["dirty"]}
     _chain.chain_append(registry_path, body)

@@ -187,6 +187,16 @@ class MissingInputs(unittest.TestCase):
             EN.evaluate(STRONG, BENCH, **dict(FULL, bot="crypto"))
         with self.assertRaises(ValueError):
             EN.evaluate(STRONG, BENCH, **dict(FULL, family_trials=0))
+        with self.assertRaises(ValueError):                                 # the global count includes the family's
+            EN.evaluate(STRONG, BENCH, **dict(FULL, family_trials=300, global_trials=287))
+
+    def test_a_return_that_is_not_a_number_is_refused(self):
+        bad = dict(STRONG)
+        bad[DATES[100]] = float("nan")
+        with self.assertRaises(ValueError):
+            EN.evaluate(bad, BENCH, **FULL)
+        with self.assertRaises(ValueError):
+            EN.evaluate(STRONG, dict(BENCH, **{DATES[5]: float("inf")}), **FULL)
 
     def test_days_must_overlap(self):
         with self.assertRaises(ValueError):
@@ -316,6 +326,10 @@ class OptionalInputs(unittest.TestCase):
         ev = EN.evaluate({d: STRONG[d] for d in dates}, {d: BENCH[d] for d in dates}, variants=variants, **FULL)
         self.assertEqual(ev["pbo"], S.pbo_cscv({k: [v[d] for d in dates] for k, v in variants.items()}))
         self.assertEqual(ev["walk_forward"]["selection"]["picks"][0]["year"], "2013")
+        mat = {k: [v[d] for d in dates] for k, v in variants.items()}
+        src = E.walk_forward_select(mat, E.walk_forward_folds(dates, "2012-12-31", dates[-1], horizon=1, embargo=bar.EMBARGO))
+        self.assertEqual(ev["walk_forward"]["selection"]["picks"], src["picks"])
+        self.assertEqual(ev["walk_forward"]["selection"]["stats"], src["stats"])
 
     def test_risk_free_is_taken_off_before_the_sharpe(self):
         rf = {d: 0.0001 for d in DATES}

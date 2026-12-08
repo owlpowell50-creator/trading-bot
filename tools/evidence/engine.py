@@ -15,6 +15,7 @@ The verdict (three words, nothing else):
 """
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -89,11 +90,16 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
         raise ValueError("family_trials must be a whole number, 1 or more")
     if global_trials is not None and (not isinstance(global_trials, int) or isinstance(global_trials, bool) or global_trials < 1):
         raise ValueError("global_trials must be a whole number, 1 or more, or None when it is not known")
+    if global_trials is not None and global_trials < family_trials:
+        raise ValueError(f"global_trials ({global_trials}) is below family_trials ({family_trials}): the global count includes the family")
     dates = sorted(set(strategy_returns) & set(benchmark_returns))
     if not dates:
         raise ValueError("the strategy and the benchmark share no dates")
     r = [float(strategy_returns[d]) for d in dates]
     b = [float(benchmark_returns[d]) for d in dates]
+    bad = [d for d, x, y in zip(dates, r, b) if not (math.isfinite(x) and math.isfinite(y))]
+    if bad:
+        raise ValueError(f"{len(bad)} day(s) have a return that is not a finite number (first: {bad[0]})")
     if risk_free is not None:
         gap = [d for d in dates if d not in risk_free]
         if gap:
@@ -237,7 +243,7 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
     failed = [x for x in rows if x["holds"] is False]
     hard = [x for x in failed if x["kind"] == "limit" or (x["kind"] == "evidence" and not short)]
     unknown = [x for x in rows if x["holds"] is None]
-    if not failed and not unknown:
+    if not failed and not unknown and not missing:
         verdict = "pass"
     elif hard:
         verdict = "rejected"
