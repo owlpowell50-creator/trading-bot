@@ -86,9 +86,9 @@ def _decide(rows: List[dict], missing: List[str], say) -> tuple:
 
 def global_trial_count(registry_path: Path = registry.REGISTRY, root: Optional[Path] = None) -> dict:
     """Every trial the repository has run: tools.research_index (seven registries) plus the trials declared on the
-    evidence registry. {"total", "research_index", "evidence_registry", "complete", "problems"}; total is None when the
+    evidence registry. {"total", "research_index", "evidence_registry", "by_unit", "complete", "problems"}; total is None when the
     index cannot be imported or a registry it reads is missing, because a lower bound would flatter the result."""
-    out = {"total": None, "research_index": None, "evidence_registry": None, "complete": False, "problems": []}
+    out = {"total": None, "research_index": None, "evidence_registry": None, "by_unit": None, "complete": False, "problems": []}
     try:
         from tools import research_index as RI
     except ImportError as e:
@@ -96,6 +96,7 @@ def global_trial_count(registry_path: Path = registry.REGISTRY, root: Optional[P
         return out
     ix = RI.build(Path(root or ROOT))
     out["research_index"] = ix["trials"]["total"]
+    out["by_unit"] = ix["trials"].get("by_unit")           # variants, tracks, simulated bots...: the count mixes units
     out["complete"] = bool(ix["trials"]["complete"])
     out["problems"] += list(ix["problems"])
     counted_there = any(str(v).endswith("evidence/registry.jsonl") for v in RI.SOURCES.values())

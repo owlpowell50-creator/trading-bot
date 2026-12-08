@@ -4,7 +4,9 @@ existing bar alone.
 "rejected" goes into the list of disproven ideas, so it must mean that a full-length track failed, never that the data
 to judge it was not there. Found by review on 8 Dec 2026: a 60-day track, a track with no days after the development
 period and a protocol that did not say how its variant was chosen were all recorded as rejected."""
+import tempfile
 import unittest
+from pathlib import Path
 
 from bot.learn import evaluate as E
 from tools.evidence import bar, engine as EN, stats as S
@@ -189,6 +191,26 @@ class ExistingBar(unittest.TestCase):
         self.assertEqual((ev["verdict"], ev["existing_bar"]["verdict"]), ("rejected", "rejected"))
         ev = EN.evaluate(STRONG, BENCH, **dict(FULL, costs=None))     # a missing input
         self.assertEqual((ev["verdict"], ev["existing_bar"]["verdict"]), ("insufficient evidence", "insufficient evidence"))
+
+
+class TrialCountUnits(unittest.TestCase):
+    """The repository-wide count mixes units (variants, tracks, simulated bots). The result carries the breakdown."""
+
+    def test_the_count_carries_the_index_s_breakdown_by_unit(self):
+        from unittest import mock
+        from tools import research_index as RI
+        fake = {"trials": {"total": 300, "complete": True, "by_unit": {"variant": 60, "bot": 240}}, "problems": []}
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(RI, "build", return_value=fake):
+            g = EN.global_trial_count(Path(t) / "registry.jsonl")
+        self.assertEqual((g["total"], g["by_unit"]), (300, {"variant": 60, "bot": 240}))
+
+    def test_an_index_without_a_breakdown_gives_none_not_a_guess(self):
+        from unittest import mock
+        from tools import research_index as RI
+        fake = {"trials": {"total": 287, "complete": True}, "problems": []}
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(RI, "build", return_value=fake):
+            g = EN.global_trial_count(Path(t) / "registry.jsonl")
+        self.assertEqual((g["total"], g["by_unit"]), (287, None))
 
 
 if __name__ == "__main__":
