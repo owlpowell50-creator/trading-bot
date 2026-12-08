@@ -1,0 +1,98 @@
+{
+ "modules": "all",
+ "tests_run": 784,
+ "failures": 0,
+ "errors": 0,
+ "skipped": 0,
+ "child_exit": 0,
+ "writes_inside_repository": [
+  {
+   "test": "test_fb631.Adversarial.test_10_guard_refuses_writing_into_the_repository",
+   "path": "state/fb631_leak.json",
+   "events": [
+    "open:w"
+   ],
+   "tracked": false,
+   "refused_by_the_guard": false,
+   "net_change": "none (absent or identical before and after)"
+  },
+  {
+   "test": "test_fb71.Isolation.test_the_guard_refuses_every_kind_of_write_inside_the_repository",
+   "path": "state/fb71/registry.jsonl.x",
+   "events": [
+    "os.rename"
+   ],
+   "tracked": false,
+   "refused_by_the_guard": false,
+   "net_change": "none (absent or identical before and after)"
+  }
+ ],
+ "attempts_refused_by_the_guard": [
+  {
+   "test": "test_fb71.Isolation.test_code_that_catches_exception_cannot_swallow_the_refusal",
+   "path": "state/fb71/_isolation_probe.json",
+   "events": [
+    "open:w"
+   ],
+   "tracked": false,
+   "refused_by_the_guard": true,
+   "net_change": "none (absent or identical before and after)"
+  },
+  {
+   "test": "test_fb71.Isolation.test_the_guard_refuses_every_kind_of_write_inside_the_repository",
+   "path": "state/fb71/_isolation_probe.json",
+   "events": [
+    "open:flags",
+    "open:w",
+    "shutil.copyfile"
+   ],
+   "tracked": false,
+   "refused_by_the_guard": true,
+   "net_change": "none (absent or identical before and after)"
+  },
+  {
+   "test": "test_fb71.Isolation.test_the_guard_refuses_every_kind_of_write_inside_the_repository",
+   "path": "state/fb71/_probe_dir",
+   "events": [
+    "os.mkdir"
+   ],
+   "tracked": false,
+   "refused_by_the_guard": true,
+   "net_change": "none (absent or identical before and after)"
+  },
+  {
+   "test": "test_fb71.Isolation.test_the_guard_refuses_every_kind_of_write_inside_the_repository",
+   "path": "state/fb71/registry.jsonl",
+   "events": [
+    "open:a",
+    "os.remove",
+    "os.rename"
+   ],
+   "tracked": true,
+   "refused_by_the_guard": true,
+   "net_change": "none (absent or identical before and after)"
+  },
+  {
+   "test": "test_fb71.Isolation.test_the_incident_cannot_recur_the_lab_with_default_arguments_is_refused",
+   "path": "state/fb71/lab",
+   "events": [
+    "os.mkdir"
+   ],
+   "tracked": false,
+   "refused_by_the_guard": true,
+   "net_change": "none (absent or identical before and after)"
+  }
+ ],
+ "tests_that_write": [
+  "test_fb631.Adversarial.test_10_guard_refuses_writing_into_the_repository",
+  "test_fb71.Isolation.test_the_guard_refuses_every_kind_of_write_inside_the_repository"
+ ],
+ "tracked_files_touched": [],
+ "working_tree_changed": [],
+ "stderr_tail": "",
+ "scope": "all",
+ "generated": "2026-12-08T00:52:40+00:00",
+ "commit": "39b9a133993c588d818e3e2d6be4f550bd51f835",
+ "method": "PEP 578 audit hook in the test process and its Python children (sitecustomize), plus SHA-256 of every working-tree file before and after",
+ "clean": false
+}

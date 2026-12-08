@@ -1,0 +1,138 @@
+{
+ "id": "INC-71-001",
+ "title": "An FB71.1 self-test wrote a research-state file inside the repository",
+ "status": "CONTAINED, NOT CLOSED: independent closure by the Vault Auditor is pending",
+ "recorded": "2026-12-08",
+ "recorded_by": "claude-2 (BOT 2)",
+ "what_happened": "tests/test_fb71.py (class FB711, test_the_lab_has_ten_perspectives_and_says_it_is_not_independent) called perspectives.lab('MSFT') with its default arguments; the lab always saved its output, so every run of the self-tests wrote state/fb71/lab/MSFT.json. The file was committed with FB71.1 and merged to main.",
+ "timeline": [
+  {
+   "at": "2026-12-07 23:35:43 UTC",
+   "event": "commit bff65dc adds state/fb71/lab/MSFT.json (386 lines; git blob 830bf090abfb17fe88e7579e0d5775511eaf00f0) on claude-2/fb71"
+  },
+  {
+   "at": "2026-12-07 ~23:44 UTC",
+   "event": "merged to main (e26b24d, then b949df9)"
+  },
+  {
+   "at": "2026-12-07 23:54:24 UTC",
+   "event": "commit f5c41e5 removes the file; lab(save=False) for tests; notes render a lab only when the registry holds its LAB event; lesson fb71:software:lab-test-wrote-state recorded"
+  },
+  {
+   "at": "2026-12-08",
+   "event": "FB71.2 Phase 1: every self-test audited for writes inside the repository; enforcing guard and regression tests added (this record)"
+  }
+ ],
+ "affected": {
+  "files_written_by_the_test": [
+   "state/fb71/lab/MSFT.json"
+  ],
+  "genuine_records_overwritten": "none found: the path did not exist before bff65dc (git log --follow shows two commits only: the add and the removal)",
+  "registry": "untouched: no LAB event for MSFT exists (LAB events: SOLV, ON, NVDA); the hash chain verifies",
+  "derived_outputs_checked": {
+   "Command Center lab count at bff65dc, e26b24d, b949df9, f5c41e5": "'run on 3 companies' in all four (the stray file was never counted in a committed note)",
+   "Cognition hub": "no link to an MSFT lab note in any of the four commits",
+   "Research lab - MSFT note": "never committed (git log --all finds no commit for it); it appeared once in the working tree on 8 Dec and was deleted before any commit"
+  },
+  "content_of_the_file": "a real lab computation on the real panel for a company no investigation had chosen; not synthetic data, but a record with no registry event behind it",
+  "workflows": "six workflows run the self-tests in GitHub (daily, fb691, fb692, fb70, news, reality); none committed the file: its history has only the two commits above"
+ },
+ "reproduction": {
+  "method": "git worktrees of earlier commits audited with tools/fb71/isolation.audit (PEP 578 audit hook + SHA-256 of the tree before and after)",
+  "results": {
+   "b949df9 (FB71.1 as merged, before the fix)": {
+    "tests_run": 36,
+    "failures": 0,
+    "errors": 0,
+    "writes_inside_repository": [
+     {
+      "test": "test_fb71.FB711.test_the_lab_has_ten_perspectives_and_says_it_is_not_independent",
+      "path": "state/fb71/lab",
+      "events": [
+       "os.mkdir"
+      ],
+      "tracked": false,
+      "net_change": "rewritten identically or removed again"
+     },
+     {
+      "test": "test_fb71.FB711.test_the_lab_has_ten_perspectives_and_says_it_is_not_independent",
+      "path": "state/fb71/lab/MSFT.json",
+      "events": [
+       "open:w"
+      ],
+      "tracked": true,
+      "net_change": "content changed"
+     }
+    ],
+    "working_tree_changed": [
+     {
+      "path": "state/fb71/lab/MSFT.json",
+      "change": "content changed",
+      "tracked": true
+     }
+    ]
+   },
+   "717e5d0 (FB71.0)": {
+    "tests_run": 27,
+    "failures": 0,
+    "errors": 0,
+    "writes_inside_repository": [],
+    "working_tree_changed": []
+   }
+  }
+ },
+ "audit_of_every_self_test": {
+  "commit": "39b9a133993c588d818e3e2d6be4f550bd51f835",
+  "tests_run": 784,
+  "failures": 0,
+  "errors": 0,
+  "working_tree_changed": [],
+  "tracked_files_touched": [],
+  "writes_or_attempts_not_refused_by_BOT2s_guard": [
+   {
+    "test": "test_fb631.Adversarial.test_10_guard_refuses_writing_into_the_repository",
+    "path": "state/fb631_leak.json",
+    "events": [
+     "open:w"
+    ],
+    "net_change": "none (absent or identical before and after)"
+   },
+   {
+    "test": "test_fb71.Isolation.test_the_guard_refuses_every_kind_of_write_inside_the_repository",
+    "path": "state/fb71/registry.jsonl.x",
+    "events": [
+     "os.rename"
+    ],
+    "net_change": "none (absent or identical before and after)"
+   }
+  ],
+  "attempts_refused_by_the_guard": 5,
+  "reading": "no test changes any file. Two entries remain: BOT 3's test_fb631 guard test attempts state/fb631_leak.json and its own guard refuses it (the file never exists); BOT 2's own guard regression test attempts an os.rename whose destination path is logged by the audit although the guard refused the call at the source path (a reporting gap in tests/_isolation.py: it reports only the first path of a two-path event)."
+ },
+ "same_class_findings_fixed": [
+  "tests/test_titan.py Security.test_guarded_write_refuses_and_audits wrote and removed state/titan/_test_guarded_write.txt inside the repository: now a temporary root (tools/titan/security.guarded_write(root=))",
+  "tests/test_titan.py Security.test_write_scan_finds_a_planted_violation created tools/_titan_scan_fixture/bad.py inside the repository: now a temporary tree (write_scan(root=))"
+ ],
+ "prevention": {
+  "guard": "tests/_isolation.py: while one of BOT 2's eight test modules runs, any open-for-write, create, rename or remove under the repository raises IsolationError (a BaseException) before the file system is touched; attempts are also counted and fail the module at tearDown",
+  "guarded_modules": [
+   "test_fb71",
+   "test_fb68",
+   "test_fb64",
+   "test_fb66",
+   "test_fb67",
+   "test_titan",
+   "test_technical",
+   "test_opportunity"
+  ],
+  "regression_tests": "tests/test_fb71.py class Isolation (5 tests): seven kinds of write refused with the real registry byte-identical afterwards; a handler that catches Exception cannot swallow the refusal; reads and temporary files stay free; the incident itself (lab('MSFT') with defaults) is refused; the audit finds a planted write in a temporary tree and passes a clean one",
+  "synthetic_fixtures": "no tracked file under state/ or data/ is a test fixture by name (demo, synth, fixture, _test, sample); fixtures are generated in temporary directories or live in tests/",
+  "not_covered": "other bots' test modules are not guarded (not BOT 2's files): the audit reports them and changes nothing; non-Python child processes are covered only by the before/after hashes"
+ },
+ "open": [
+  "Vault Auditor: independent closure (re-run `python -m tools.fb71.isolation all` on a clean checkout and compare with isolation_audit_all.json)",
+  "tests/_isolation.py should report every path of a two-path event so the audit shows zero unexplained attempts",
+  "check_done 'cognition' does not yet run the isolation audit; PLAYBOOK has no item for it yet",
+  "BOT 1 and BOT 3 decide whether their modules adopt the guard (proposal, not a change by BOT 2)"
+ ]
+}

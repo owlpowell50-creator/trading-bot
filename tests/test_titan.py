@@ -62,11 +62,9 @@ class Security(Tmp):
         with self.assertRaises(PermissionError):
             SE.guarded_write("RESEARCH WRITER", "state/off_switch.json", "{}", audit_path=audit)
         rel = "state/titan/_test_guarded_write.txt"
-        try:
-            SE.guarded_write("RESEARCH WRITER", rel, "ok", audit_path=audit)
-            self.assertEqual((ROOT / rel).read_text(), "ok")
-        finally:
-            (ROOT / rel).unlink(missing_ok=True)
+        SE.guarded_write("RESEARCH WRITER", rel, "ok", audit_path=audit, root=self.tmp)   # a temporary root: never the repository (INC-71-001)
+        self.assertEqual((self.tmp / rel).read_text(), "ok")
+        self.assertFalse((ROOT / rel).exists())
         rows = chain_read(audit)
         self.assertEqual([r["body"]["allow"] for r in rows], [False, True])
         self.assertTrue(chain_verify(audit)[0])
@@ -81,15 +79,12 @@ class Security(Tmp):
         self.assertTrue(any("$900 million" in f for f in res["facts_kept"]))
 
     def test_write_scan_finds_a_planted_violation(self):
-        pkg = ROOT / "tools" / "_titan_scan_fixture"
-        pkg.mkdir(exist_ok=True)
-        try:
-            (pkg / "bad.py").write_text('from pathlib import Path\nROOT = Path(".")\n(ROOT / "state" / "halt.json").write_text("{}")\n')
-            res = SE.write_scan({"tools/_titan_scan_fixture": "RESEARCH WRITER"})
-            self.assertFalse(res["ok"])
-            self.assertTrue(any(v["target"].endswith("halt.json") for v in res["violations"]))
-        finally:
-            shutil.rmtree(pkg, ignore_errors=True)
+        pkg = self.tmp / "tools" / "_titan_scan_fixture"   # the planted file lives in a temporary tree, never under the repository's tools/
+        pkg.mkdir(parents=True, exist_ok=True)
+        (pkg / "bad.py").write_text('from pathlib import Path\nROOT = Path(".")\n(ROOT / "state" / "halt.json").write_text("{}")\n')
+        res = SE.write_scan({"tools/_titan_scan_fixture": "RESEARCH WRITER"}, root=self.tmp)
+        self.assertFalse(res["ok"])
+        self.assertTrue(any(v["target"].endswith("halt.json") for v in res["violations"]))
 
     def test_real_repo_is_clean(self):
         self.assertTrue(SE.workflow_audit()["ok"], SE.workflow_audit()["issues"])
@@ -494,3 +489,12 @@ class NeverTrades(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------------------------------------------------------ isolation (INC-71-001)
+# No test in this module may write inside the repository: tests/_isolation.py raises at the attempt.
+import sys as _sys  # noqa: E402
+from pathlib import Path as _P  # noqa: E402
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+import _isolation  # noqa: E402
+setUpModule, tearDownModule = _isolation.module_guard(__name__)

@@ -401,3 +401,77 @@ class Loop(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Isolation(unittest.TestCase):
+    """Regression tests for incident INC-71-001 (a self-test wrote state/fb71/lab/MSFT.json)."""
+
+    def test_the_guard_refuses_every_kind_of_write_inside_the_repository(self):
+        import os, shutil
+        import _isolation as ISO
+        probe = ROOT / "state" / "fb71" / "_isolation_probe.json"
+        real = ROOT / "state" / "fb71" / "registry.jsonl"
+        before = real.read_bytes()
+        with ISO.expected_violation() as ev:
+            for attempt in (lambda: probe.write_text("x"), lambda: open(real, "a"), lambda: os.remove(real), lambda: os.rename(real, str(real) + ".x"),
+                            lambda: (ROOT / "state" / "fb71" / "_probe_dir").mkdir(), lambda: shutil.copyfile(real, probe),
+                            lambda: os.open(str(probe), os.O_WRONLY | os.O_CREAT)):
+                with self.assertRaises(ISO.IsolationError):
+                    attempt()
+        self.assertEqual(len(ev.caught), 7)
+        self.assertFalse(probe.exists())
+        self.assertFalse((ROOT / "state" / "fb71" / "_probe_dir").exists())
+        self.assertEqual(real.read_bytes(), before)
+
+    def test_code_that_catches_exception_cannot_swallow_the_refusal(self):
+        import _isolation as ISO
+        with ISO.expected_violation():
+            with self.assertRaises(ISO.IsolationError):
+                try:
+                    (ROOT / "state" / "fb71" / "_isolation_probe.json").write_text("x")
+                except Exception:  # noqa: BLE001 - what a production error handler would do
+                    self.fail("the refusal was swallowed")
+
+    def test_reading_and_temporary_files_stay_free(self):
+        self.assertTrue((ROOT / "state" / "fb71" / "registry.jsonl").read_text())
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "x.json").write_text("{}")
+            self.assertEqual((Path(d) / "x.json").read_text(), "{}")
+
+    @unittest.skipUnless(HAVE_PANEL, "FB71 panel not built")
+    def test_the_incident_cannot_recur_the_lab_with_default_arguments_is_refused(self):
+        import _isolation as ISO
+        from tools.fb71 import perspectives as P
+        target = ROOT / "state" / "fb71" / "lab" / "MSFT.json"
+        with ISO.expected_violation() as ev:
+            with self.assertRaises(ISO.IsolationError):
+                P.lab("MSFT")               # exactly what the FB71.1 test did on 7 Dec 2026
+        self.assertTrue(any(v["path"].startswith("state/fb71/lab") for v in ev.caught))   # stopped at the first touch of the lab folder
+        self.assertFalse(target.exists())
+
+    def test_the_audit_finds_a_planted_write_and_passes_a_clean_tree(self):
+        from tools.fb71 import isolation as IA
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "tests").mkdir()
+            (root / "state").mkdir()
+            (root / "tests" / "test_dirty.py").write_text(
+                "import unittest, pathlib\nR = pathlib.Path(__file__).resolve().parents[1]\n"
+                "class T(unittest.TestCase):\n    def test_w(self):\n        (R / 'state' / 'leak.json').write_text('x')\n")
+            (root / "tests" / "test_clean.py").write_text("import unittest\nclass T(unittest.TestCase):\n    def test_r(self):\n        self.assertTrue(True)\n")
+            dirty = IA.audit(["test_dirty"], root=root)
+            self.assertEqual([w["path"] for w in dirty["writes_inside_repository"]], ["state/leak.json"])
+            self.assertEqual(dirty["writes_inside_repository"][0]["test"], "test_dirty.T.test_w")
+            self.assertEqual([c["path"] for c in dirty["working_tree_changed"]], ["state/leak.json"])
+            (root / "state" / "leak.json").unlink()
+            clean = IA.audit(["test_clean"], root=root)
+            self.assertFalse(clean["writes_inside_repository"] or clean["working_tree_changed"])
+
+
+# ------------------------------------------------------------------------------------------------ isolation (INC-71-001)
+# No test in this module may write inside the repository: tests/_isolation.py raises at the attempt.
+import sys as _sys  # noqa: E402
+from pathlib import Path as _P  # noqa: E402
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+import _isolation  # noqa: E402
+setUpModule, tearDownModule = _isolation.module_guard(__name__)

@@ -555,3 +555,12 @@ class History(TempState):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------------------------------------------------------ isolation (INC-71-001)
+# No test in this module may write inside the repository: tests/_isolation.py raises at the attempt.
+import sys as _sys  # noqa: E402
+from pathlib import Path as _P  # noqa: E402
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+import _isolation  # noqa: E402
+setUpModule, tearDownModule = _isolation.module_guard(__name__)

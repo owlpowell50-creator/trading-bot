@@ -92,13 +92,14 @@ def audit(event: dict, path: Path = None):
     return chain_append(path or AUDIT, {"at": now(), **event})
 
 
-def guarded_write(role, rel_path: str, text: str, approval=None, audit_path=None) -> dict:
-    """Atomic write through the policy. Refusals are audited and raise PermissionError."""
+def guarded_write(role, rel_path: str, text: str, approval=None, audit_path=None, root=None) -> dict:
+    """Atomic write through the policy. Refusals are audited and raise PermissionError.
+    root: tests pass a temporary directory, so no test writes inside the repository (INC-71-001)."""
     d = authorize(role, "write", rel_path, approval)
     audit({"role": role, "action": "write", "target": rel_path, "allow": d["allow"], "reason": d["reason"]}, audit_path)
     if not d["allow"]:
         raise PermissionError(d["reason"])
-    p = ROOT / rel_path
+    p = Path(root or ROOT) / rel_path
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(p.suffix + f".tmp{os.getpid()}")
     tmp.write_text(text)
@@ -148,13 +149,14 @@ def request_action(action: str, target: str, role: str, origin: str, requested_b
 WRITE_RX = re.compile(r"""(?x)(?:ROOT\s*/\s*|Path\(\s*)["']([^"']+)["'](?:\s*/\s*["']([^"']+)["'])?(?:\s*/\s*["']([^"']+)["'])?""")
 
 
-def write_scan(packages=None) -> dict:
+def write_scan(packages=None, root=None) -> dict:
     """Paths each package names next to a write call, checked against its role. Heuristic but conservative: it reads
     every line that both names a repo path and writes (write_text, open(..., 'w'/'a'), write_json, chain_append, os.replace)."""
     packages = packages or PACKAGE_ROLE
+    root = Path(root or ROOT)  # tests scan a temporary tree
     viol, seen = [], {}
     for pkg, role in packages.items():
-        base = ROOT / pkg
+        base = root / pkg
         if not base.exists():
             continue
         for f in base.rglob("*.py"):
@@ -168,7 +170,7 @@ def write_scan(packages=None) -> dict:
                 for tgt in _targets(line, src, consts):
                     seen.setdefault(pkg, set()).add(tgt)
                     if _m(tgt, PROTECTED) and not _m(tgt, ROLES[role].get("append", [])):
-                        viol.append({"package": pkg, "file": str(f.relative_to(ROOT)), "line": ln, "target": tgt,
+                        viol.append({"package": pkg, "file": str(f.relative_to(root)), "line": ln, "target": tgt,
                                      "why": f"{role} writes a protected file"})
     return {"checked": now(), "packages": {k: sorted(v) for k, v in seen.items()}, "violations": viol, "ok": not viol}
 
