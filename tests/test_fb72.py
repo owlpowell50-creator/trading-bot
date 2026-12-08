@@ -369,3 +369,42 @@ class Library(unittest.TestCase):
             if (ROOT / "data/fb72/packages" / pid / "manifest.json").exists():
                 v = L.verify_package(pid)
                 self.assertTrue(v["registry"]["chain_intact"])
+
+
+class SharedFileConflicts(unittest.TestCase):
+    """Regression tests for the 7 Dec 2026 incident: a daily note written with a forced file commit and no existence check."""
+
+    def test_selftest_of_the_safe_write_path(self):
+        from tools.fb72 import vaultsafe as V
+        self.assertEqual(V.selftest(verbose=False), 0)
+
+    def test_a_second_writer_never_replaces_a_daily_note(self):
+        from tools.fb72 import vaultsafe as V
+        own = {"resources": [{"name": "Daily notes", "paths": ["vault:Daily/"], "writer": V.SHARED_APPEND}],
+               "tasks": [{"id": "T-004", "owner": "claude-3", "status": "IN PROGRESS", "files": ["vault:Daily/"]}]}
+        with tempfile.TemporaryDirectory() as d:
+            coord = Path(d) / "Company" / "_coordination"
+            coord.mkdir(parents=True)
+            note = Path(d) / "Daily" / "2026-12-08.md"
+            note.parent.mkdir()
+            note.write_text("## Notes\n\n- written by someone else first\n\n![[Daily.base]]\n")
+            for mode, kw in (("create", {}), ("replace", {"expect_sha": V.sha(note.read_bytes())})):
+                with self.assertRaises(V.Refused):                       # even the folder's task owner cannot replace
+                    V.put(d, str(coord), "claude-3", "Daily/2026-12-08.md", b"MINE", mode, ownership=own, **kw)
+            self.assertIn("written by someone else first", note.read_text())
+            rec = V.put(d, str(coord), "claude-3", "Daily/2026-12-08.md", b"- claude-3 entry", "append", marker="![[Daily.base]]", ownership=own)
+            text = note.read_text()
+            self.assertIn("written by someone else first", text)
+            self.assertLess(text.index("- claude-3 entry"), text.index("![[Daily.base]]"))
+            self.assertEqual((coord / rec["shadow"]).read_text(), "## Notes\n\n- written by someone else first\n\n![[Daily.base]]\n")
+            self.assertTrue(V.journal_verify(str(coord))["chain_intact"])
+
+    def test_owner_resolution_prefers_the_most_specific_claim(self):
+        from tools.fb72 import vaultsafe as V
+        own = {"resources": [{"name": "mirror", "paths": ["vault:Bot/"], "writer": "nobody (GitHub mirror)"}],
+               "tasks": [{"id": "T-003", "owner": "claude-3", "status": "COMPLETE", "files": ["vault:Company/"]},
+                         {"id": "T-9", "owner": "claude-2", "status": "IN PROGRESS", "files": ["vault:Company/Two/"]}]}
+        self.assertEqual(V.resolve_owner(own, "Company/x.md")["owner"], "claude-3")
+        self.assertEqual(V.resolve_owner(own, "vault:Company/Two/y.md")["owner"], "claude-2")
+        self.assertEqual(V.resolve_owner(own, "Bot/z.md")["policy"], "forbidden")
+        self.assertEqual(V.resolve_owner(own, "Notes/n.md")["policy"], "unclaimed")

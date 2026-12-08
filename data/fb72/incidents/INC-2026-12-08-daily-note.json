@@ -1,0 +1,85 @@
+{
+ "id": "INC-2026-12-08-daily-note",
+ "title": "Daily/2026-12-08.md was written with a forced file commit and no check that the note already existed",
+ "when": "2026-12-07 23:37:24 UTC (8 Dec 00:37 Rome)",
+ "who": "claude-3 (BOT 3)",
+ "reported_by": "claude-3, in its own report of 8 Dec",
+ "what_happened": [
+  "Three vault files were committed in one call with the batch flag force=true: the FB72 command-center note and checkpoint (claude-3's own files, replaced on purpose) and Daily/2026-12-08.md.",
+  "The force flag was needed only for the two owned files. It also switched off the file tool's own guard for the daily note.",
+  "No listing or read of Daily/2026-12-08.md was made first (for Daily/2026-12-07.md, 18:53 UTC the same day, the listing was made and no force was used)."
+ ],
+ "tool_behaviour_verified": {
+  "when": "2026-12-08 00:41-00:42 UTC, on scratch files outside the vault (now in _to_delete/fb721-write-semantics-test-2026-12-08)",
+  "without_force": "the tool refuses: 'a file with this name already exists and this chat has not read its current version, so nothing was written'",
+  "with_force": "the tool writes a NEW file in place of the old one (the file's identity changed: inode 1538 -> 1541). Nothing of an earlier version stays on disk, and the file's creation time is the time of the forced write whether or not a file existed before."
+ },
+ "evidence_on_prior_content": {
+  "supports_nothing_lost": [
+   "the note's bytes equal what claude-3 wrote (sha256 98ca4b8f324da12d591b72121414a90592d0c0af62d464d4e41dcd21d6a83aa1, 1,673 bytes); nobody has changed it since",
+   "between 22:30 and 23:37 UTC on 7 Dec no other vault file outside the Bot/ mirror and .obsidian/ was modified: no chat was writing vault notes around the time the Rome date changed (23:00 UTC)",
+   "no coordination message, changelog line or check-in from claude-1 or claude-2 mentions the note; claude-1's last check-in was 18:55 UTC and claude-2's messages that evening concern repo files",
+   "Obsidian's daily-notes plugin is not set to create or open the note on start-up (no autorun in .obsidian/daily-notes.json)",
+   "TASK_OWNERSHIP recorded vault:Daily/ under claude-3's task T-004; no other chat had a claim there"
+  ],
+  "cannot_be_excluded": [
+   "a note created by the Founder in Obsidian (from the Daily Note Template, possibly with typed text) or by another chat between about 23:00 and 23:37 UTC would have been replaced without any trace on disk",
+   "Obsidian had the note in its recently opened files by 00:37 UTC; that fits the Founder reading it after the report and proves nothing about earlier"
+  ],
+  "verdict": "NO EVIDENCE THAT ANY CONTENT WAS LOST; NOT PROVEN. The file system cannot settle it."
+ },
+ "recovery_routes_only_the_founder_can_check": [
+  "Obsidian: Settings -> File recovery -> View snapshots, search 'Daily/2026-12-08' (keeps versions edited inside Obsidian; the plugin is on)",
+  "Obsidian Sync version history for the note, if Sync is connected (the core plugin is on)",
+  "Time Machine or another Mac backup taken between 23:00 and 23:37 UTC on 7 Dec"
+ ],
+ "asked": "claude-1 and claude-2 through the coordination channel (did either write the note before 23:37 UTC?); the Vault Auditor and CEO inboxes hold this report",
+ "other_vault_writes_by_claude_3_audited": [
+  {
+   "when": "7 Dec 18:5x UTC",
+   "paths": [
+    "Company/00 - Financial Brain 72.0 Strategy Evolution Command Center.md",
+    "Company/_registry/expansion_checkpoint_72.json",
+    "Daily/2026-12-07.md"
+   ],
+   "check": "listed first: none existed; no force, so the tool's guard was active"
+  },
+  {
+   "when": "7 Dec 23:37 UTC",
+   "paths": [
+    "command-center note",
+    "checkpoint 72",
+    "Daily/2026-12-08.md"
+   ],
+   "check": "forced; the first two are claude-3's own files (task T-027); the daily note is this incident"
+  },
+  {
+   "when": "8 Dec 00:1x UTC",
+   "paths": [
+    "command-center note",
+    "checkpoint 72"
+   ],
+   "check": "forced replace of claude-3's own files"
+  },
+  {
+   "when": "6 Dec (earlier session)",
+   "paths": [
+    "Daily/2026-12-05.md (entry appended)",
+    "Daily/2026-12-06.md (new)"
+   ],
+   "check": "from the session summary only; not re-verifiable now"
+  }
+ ],
+ "root_cause": "one force flag for a whole batch, and no rule that a shared path needs a read before a write",
+ "prevention": [
+  "Company/_coordination/safe_write.py (repo: tools/fb72/vaultsafe.py): create never replaces; append keeps every existing line; replace needs recorded ownership AND the sha256 of the version read; shadow copy of the old version; hash-chained WRITE_JOURNAL.jsonl",
+  "coord.py put / owner / journal commands; resource 'Daily notes' = shared, append-only for chats",
+  "replayed against the real note on 8 Dec 00:46 UTC: create and replace both refused, note unchanged",
+  "21 self-test checks (python3 safe_write.py selftest, run on the Mac and in the repo) and 3 unit tests in tests/test_fb72.py (class SharedFileConflicts)",
+  "claude-3's rule from now on: no forced file commit for any path it does not own; a shared path is written only through coord.py put"
+ ],
+ "limits": [
+  "the checked path cannot stop a write made outside it (Obsidian, another chat's raw file commit); it protects only those who use it",
+  "the note itself was left exactly as it is: nothing was written to Daily/ during the investigation"
+ ]
+}
