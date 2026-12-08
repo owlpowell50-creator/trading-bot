@@ -39,7 +39,7 @@ The Trade Desk Reports Third-Quarter Results and Increases Share Repurchase Auth
 
 ## AFFECTED MARKETS
 
-- Trade Desk, Inc. (TTD): CIK 1671933, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[Trade Desk, Inc. (TTD)|Trade Desk, Inc. (TTD)]]: CIK 1671933, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: TTD, XLK
 - Countries: —
 
@@ -130,4 +130,4 @@ The Trade Desk Reports Third-Quarter Results and Increases Share Repurchase Auth
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Trade Desk, Inc. (TTD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Trade Desk, Inc. (TTD)]] · [[00 - Trading Opportunity Agent]]

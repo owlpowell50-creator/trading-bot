@@ -42,7 +42,7 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000063276-26-000016  Size:
 
 ## AFFECTED MARKETS
 
-- MATTEL INC /DE/ (MAT): CIK 63276, Nasdaq, sector unmapped (SIC 3942) (SIC 3942 Dolls & Stuffed Toys, approximate mapping)
+- [[MATTEL INC DE (MAT)|MATTEL INC /DE/ (MAT)]]: CIK 63276, Nasdaq, sector unmapped (SIC 3942) (SIC 3942 Dolls & Stuffed Toys, approximate mapping)
 - Instruments: MAT
 - Countries: United States
 
@@ -119,4 +119,4 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000063276-26-000016  Size:
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MATTEL INC DE (MAT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MATTEL INC DE (MAT)]] · [[00 - Trading Opportunity Agent]]

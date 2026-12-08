@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-08 [[EV-20261208-SPCX-enforcement-or-litigation-43cfce|New York Times Sues SpaceX Unit Over Copyrighted Content Used to Train Grok]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-07 [[EV-20261207-SPCX-deal-break-20182b|Tesla and SpaceX Terminate Merger Talks]] (HIGH, BEARISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

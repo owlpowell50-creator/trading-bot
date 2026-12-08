@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000915913-26-000136  Size:
 
 ## AFFECTED MARKETS
 
-- ALBEMARLE CORP (ALB): CIK 915913, NYSE, sector Materials (SIC 2821 Plastic Materials, Synth Resins & Nonvulcan Elastomers, approximate mapping)
+- [[ALBEMARLE CORP (ALB)|ALBEMARLE CORP (ALB)]]: CIK 915913, NYSE, sector Materials (SIC 2821 Plastic Materials, Synth Resins & Nonvulcan Elastomers, approximate mapping)
 - Instruments: ALB, XLB
 - Countries: United States
 
@@ -131,4 +131,4 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000915913-26-000136  Size:
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ALBEMARLE CORP (ALB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ALBEMARLE CORP (ALB)]] · [[00 - Trading Opportunity Agent]]

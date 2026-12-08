@@ -40,7 +40,7 @@ NVIDIA Files Form NT 10-Q Disclosing Material Weaknesses in Financial Reporting.
 
 ## AFFECTED MARKETS
 
-- NVIDIA CORP (NVDA): CIK 1045810, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[NVIDIA CORP (NVDA)|NVIDIA CORP (NVDA)]]: CIK 1045810, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: HYG, LQD, NVDA, XLK
 - Countries: —
 
@@ -147,4 +147,4 @@ NVIDIA Files Form NT 10-Q Disclosing Material Weaknesses in Financial Reporting.
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> HIGH (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NVIDIA CORP (NVDA) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NVIDIA CORP (NVDA)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

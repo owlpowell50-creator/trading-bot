@@ -39,7 +39,7 @@ Sanofi Raises 2026 Financial Guidance and Updates R&D Strategy. Classified **BUL
 
 ## AFFECTED MARKETS
 
-- Sanofi (SNY): CIK 1121404, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Sanofi (SNY)|Sanofi (SNY)]]: CIK 1121404, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: SNY, XLV
 - Countries: —
 
@@ -127,4 +127,4 @@ Sanofi Raises 2026 Financial Guidance and Updates R&D Strategy. Classified **BUL
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Sanofi (SNY) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Sanofi (SNY)]] · [[00 - Trading Opportunity Agent]]

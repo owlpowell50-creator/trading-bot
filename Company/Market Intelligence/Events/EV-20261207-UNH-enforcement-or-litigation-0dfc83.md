@@ -39,7 +39,7 @@ Washington Supreme Court Allows Lawsuit Against Optum Care to Proceed. Classifie
 
 ## AFFECTED MARKETS
 
-- UNITEDHEALTH GROUP INC (UNH): CIK 731766, NYSE, sector Financials (SIC 6324 Hospital & Medical Service Plans, approximate mapping)
+- [[UNITEDHEALTH GROUP INC (UNH)|UNITEDHEALTH GROUP INC (UNH)]]: CIK 731766, NYSE, sector Financials (SIC 6324 Hospital & Medical Service Plans, approximate mapping)
 - Instruments: UNH, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Washington Supreme Court Allows Lawsuit Against Optum Care to Proceed. Classifie
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · UNITEDHEALTH GROUP INC (UNH) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[UNITEDHEALTH GROUP INC (UNH)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

@@ -7,7 +7,7 @@ materiality: MEDIUM
 classification: INSUFFICIENT EVIDENCE
 category: results
 published: 2026-12-07T21:39:50+00:00
-updated: 2026-12-07
+updated: 2026-12-08
 tickers:
   - TOL
 tags:
@@ -20,8 +20,8 @@ tags:
 **EVENT:** Toll Brothers, Inc.: 8-K Item 2.02 results of operations (earnings) (results)  
 **Publication timestamp:** 2026-12-07 21:39 UTC (16:39 New York)  
 **Event timestamp:** 2026-12-07 21:39 UTC (16:39 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
-**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/0000794170-26-000118-index.htm)  
-**Verification status:** primary source (official)  
+**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/0000794170-26-000118-index.htm) · [Fiscal.Ai](https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html)  
+**Verification status:** primary source (official); licensed news wire (Benzinga via Alpaca); reported by Fiscal.Ai, U.S. Securities and Exchange Commission (EDGAR)  
 **New information:** yes: first report of this event in the agent's records  
 **Materiality:** MEDIUM. event type: earnings ('Item 2.02', base MEDIUM); source: official primary source (regulatory filing)
 
@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000794170-26-000118  Size:
 
 ## AFFECTED MARKETS
 
-- Toll Brothers, Inc. (TOL): CIK 794170, NYSE, sector unmapped (SIC 1531) (SIC 1531 Operative Builders, approximate mapping)
+- [[Toll Brothers, Inc. (TOL)|Toll Brothers, Inc. (TOL)]]: CIK 794170, NYSE, sector unmapped (SIC 1531) (SIC 1531 Operative Builders, approximate mapping)
 - Instruments: TOL
 - Countries: United States
 
@@ -116,6 +116,7 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000794170-26-000118  Size:
 ## SOURCES AND CALCULATIONS
 
 - U.S. Securities and Exchange Commission (EDGAR), 2026-12-07 21:39 UTC (16:39 New York): [Toll Brothers, Inc.: 8-K Item 2.02 results of operations (earnings)](https://www.sec.gov/Archives/edgar/data/794170/000079417026000118/0000794170-26-000118-index.htm)
+- Fiscal.Ai, 2026-12-07 23:01 UTC (18:01 New York): [Toll Brothers Reports Fiscal 2026 Fourth Quarter Results](https://www.globenewswire.com/news-release/2026/12/07/3416863/0/en/toll-brothers-reports-fy-2026-fourth-quarter-results.html) (follow-up or related article)
 - Event study: 15 of 16 past events used (SEC EDGAR 8-K item 2.02 filing dates (earnings releases)); used: 2023-02-22, 2023-05-24, 2023-08-23, 2023-12-06, 2024-02-21, 2024-05-22, 2024-08-21, 2024-12-10, 2025-02-19, 2025-05-21, 2025-08-20, 2025-12-09, 2026-02-18, 2026-05-20, 2026-08-19; skipped: 1
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
@@ -124,4 +125,4 @@ Official text (excerpt): Filed:  2026-12-07  AccNo:  0000794170-26-000118  Size:
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Toll Brothers, Inc. (TOL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Toll Brothers, Inc. (TOL)]] · [[00 - Trading Opportunity Agent]]

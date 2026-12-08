@@ -39,7 +39,7 @@ Roblox Director Files Intent to Sell 80,000 Shares. Classified **ALREADY REFLECT
 
 ## AFFECTED MARKETS
 
-- Roblox Corp (RBLX): CIK 1315098, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Roblox Corp (RBLX)|Roblox Corp (RBLX)]]: CIK 1315098, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: RBLX, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Roblox Director Files Intent to Sell 80,000 Shares. Classified **ALREADY REFLECT
 
 - 2026-12-07T22:25:10+00:00: materiality pending -> MEDIUM (analysis 2026-12-07T22:25:10+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Roblox Corp (RBLX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Roblox Corp (RBLX)]] · [[00 - Trading Opportunity Agent]]
