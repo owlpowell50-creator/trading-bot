@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T18:45:55Z",
+ "generated": "2026-12-08T00:21:38Z",
  "price_source_error": null,
  "demos": [
   {
@@ -935,14 +935,14 @@
      "n": 131,
      "source": "driver DFII10 (FRED); target IGV-SPY",
      "through": "2026-12",
-     "slope": -0.000175,
-     "corr": -0.086,
+     "slope": -0.000179,
+     "corr": -0.088,
      "ci": [
-      -0.000411,
+      -0.000412,
       6.7e-05
      ],
      "p": 0.197,
-     "effect_per_sd_of_driver": -0.00379,
+     "effect_per_sd_of_driver": -0.00388,
      "from": "2016-02",
      "regimes": {
       "period": {
@@ -956,10 +956,10 @@
        },
        "2022-2026": {
         "n": 60,
-        "slope": -3.9e-05,
+        "slope": -4.5e-05,
         "ci": [
-         -0.000227,
-         0.000478
+         -0.000228,
+         0.000476
         ]
        }
       },
@@ -988,7 +988,7 @@
        "2026-01"
       ],
       "min": -0.000799,
-      "max": 0.000544
+      "max": 0.000528
      },
      "class_before_holm": "NOT DETECTED",
      "p_holm": 1.0,
@@ -1004,14 +1004,14 @@
      "n": 130,
      "source": "driver DFII10 (FRED); target IGV-SPY",
      "through": "2026-11",
-     "slope": -0.00015,
-     "corr": -0.073,
+     "slope": -0.000153,
+     "corr": -0.075,
      "ci": [
       -0.000501,
       0.000122
      ],
      "p": 0.306,
-     "effect_per_sd_of_driver": -0.00325,
+     "effect_per_sd_of_driver": -0.00332,
      "from": "2016-02",
      "regimes": {
       "period": {
@@ -1072,14 +1072,14 @@
      "n": 131,
      "source": "driver DFII10 (FRED); target QQQ-SPY",
      "through": "2026-12",
-     "slope": -0.000225,
-     "corr": -0.205,
+     "slope": -0.000226,
+     "corr": -0.206,
      "ci": [
       -0.000423,
       -0.000104
      ],
      "p": 0.014,
-     "effect_per_sd_of_driver": -0.00486,
+     "effect_per_sd_of_driver": -0.00489,
      "from": "2016-02",
      "regimes": {
       "period": {
@@ -1093,7 +1093,7 @@
        },
        "2022-2026": {
         "n": 60,
-        "slope": -0.000144,
+        "slope": -0.000145,
         "ci": [
          -0.000327,
          0.000124
@@ -1125,7 +1125,7 @@
        "2026-09"
       ],
       "min": -0.000652,
-      "max": 0.00035
+      "max": 0.000349
      },
      "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
      "p_holm": 0.308,
@@ -1142,14 +1142,14 @@
      "n": 130,
      "source": "driver DFII10 (FRED); target QQQ-SPY",
      "through": "2026-11",
-     "slope": -0.000168,
-     "corr": -0.154,
+     "slope": -0.00017,
+     "corr": -0.155,
      "ci": [
       -0.000296,
-      1.7e-05
+      1.6e-05
      ],
      "p": 0.122,
-     "effect_per_sd_of_driver": -0.00365,
+     "effect_per_sd_of_driver": -0.00369,
      "from": "2016-02",
      "regimes": {
       "period": {
@@ -1285,7 +1285,7 @@
       0.000466
      ],
      "p": 0.614,
-     "effect_per_sd_of_driver": 0.00232,
+     "effect_per_sd_of_driver": 0.00231,
      "from": "2016-02",
      "regimes": {
       "period": {
@@ -1412,14 +1412,14 @@
      "n": 130,
      "source": "driver BAA (FRED); target XLRE-SPY",
      "through": "2026-11",
-     "slope": 6.4e-05,
+     "slope": 6.3e-05,
      "corr": 0.038,
      "ci": [
       -0.000154,
       0.000316
      ],
-     "p": 0.632,
-     "effect_per_sd_of_driver": 0.00131,
+     "p": 0.634,
+     "effect_per_sd_of_driver": 0.00129,
      "from": "2016-02",
      "regimes": {
       "period": {
@@ -1618,8 +1618,8 @@
      {
       "target": "IGV-SPY",
       "lag": 0,
-      "ours": -0.000175,
-      "independent": -0.000175,
+      "ours": -0.000179,
+      "independent": -0.000179,
       "n_ours": 131,
       "n_independent": 131,
       "pass": true
@@ -1627,8 +1627,8 @@
      {
       "target": "IGV-SPY",
       "lag": 1,
-      "ours": -0.00015,
-      "independent": -0.00015,
+      "ours": -0.000153,
+      "independent": -0.000153,
       "n_ours": 130,
       "n_independent": 130,
       "pass": true
@@ -1636,8 +1636,8 @@
      {
       "target": "QQQ-SPY",
       "lag": 0,
-      "ours": -0.000225,
-      "independent": -0.000225,
+      "ours": -0.000226,
+      "independent": -0.000226,
       "n_ours": 131,
       "n_independent": 131,
       "pass": true
@@ -1645,8 +1645,8 @@
      {
       "target": "QQQ-SPY",
       "lag": 1,
-      "ours": -0.000168,
-      "independent": -0.000168,
+      "ours": -0.00017,
+      "independent": -0.00017,
       "n_ours": 130,
       "n_independent": 130,
       "pass": true

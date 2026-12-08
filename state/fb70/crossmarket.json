@@ -10,14 +10,14 @@
    "n": 131,
    "source": "driver DFII10 (FRED); target IGV-SPY",
    "through": "2026-12",
-   "slope": -0.000175,
-   "corr": -0.086,
+   "slope": -0.000179,
+   "corr": -0.088,
    "ci": [
-    -0.000411,
+    -0.000412,
     6.7e-05
    ],
    "p": 0.197,
-   "effect_per_sd_of_driver": -0.00379,
+   "effect_per_sd_of_driver": -0.00388,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -31,10 +31,10 @@
      },
      "2022-2026": {
       "n": 60,
-      "slope": -3.9e-05,
+      "slope": -4.5e-05,
       "ci": [
-       -0.000227,
-       0.000478
+       -0.000228,
+       0.000476
       ]
      }
     },
@@ -63,7 +63,7 @@
      "2026-01"
     ],
     "min": -0.000799,
-    "max": 0.000544
+    "max": 0.000528
    },
    "class_before_holm": "NOT DETECTED",
    "p_holm": 1.0,
@@ -79,14 +79,14 @@
    "n": 130,
    "source": "driver DFII10 (FRED); target IGV-SPY",
    "through": "2026-11",
-   "slope": -0.00015,
-   "corr": -0.073,
+   "slope": -0.000153,
+   "corr": -0.075,
    "ci": [
     -0.000501,
     0.000122
    ],
    "p": 0.306,
-   "effect_per_sd_of_driver": -0.00325,
+   "effect_per_sd_of_driver": -0.00332,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -147,14 +147,14 @@
    "n": 131,
    "source": "driver DFII10 (FRED); target QQQ-SPY",
    "through": "2026-12",
-   "slope": -0.000225,
-   "corr": -0.205,
+   "slope": -0.000226,
+   "corr": -0.206,
    "ci": [
     -0.000423,
     -0.000104
    ],
    "p": 0.014,
-   "effect_per_sd_of_driver": -0.00486,
+   "effect_per_sd_of_driver": -0.00489,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -168,7 +168,7 @@
      },
      "2022-2026": {
       "n": 60,
-      "slope": -0.000144,
+      "slope": -0.000145,
       "ci": [
        -0.000327,
        0.000124
@@ -200,7 +200,7 @@
      "2026-09"
     ],
     "min": -0.000652,
-    "max": 0.00035
+    "max": 0.000349
    },
    "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
    "p_holm": 0.308,
@@ -217,14 +217,14 @@
    "n": 130,
    "source": "driver DFII10 (FRED); target QQQ-SPY",
    "through": "2026-11",
-   "slope": -0.000168,
-   "corr": -0.154,
+   "slope": -0.00017,
+   "corr": -0.155,
    "ci": [
     -0.000296,
-    1.7e-05
+    1.6e-05
    ],
    "p": 0.122,
-   "effect_per_sd_of_driver": -0.00365,
+   "effect_per_sd_of_driver": -0.00369,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -360,7 +360,7 @@
     0.000466
    ],
    "p": 0.614,
-   "effect_per_sd_of_driver": 0.00232,
+   "effect_per_sd_of_driver": 0.00231,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -487,14 +487,14 @@
    "n": 130,
    "source": "driver BAA (FRED); target XLRE-SPY",
    "through": "2026-11",
-   "slope": 6.4e-05,
+   "slope": 6.3e-05,
    "corr": 0.038,
    "ci": [
     -0.000154,
     0.000316
    ],
-   "p": 0.632,
-   "effect_per_sd_of_driver": 0.00131,
+   "p": 0.634,
+   "effect_per_sd_of_driver": 0.00129,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -555,14 +555,14 @@
    "n": 131,
    "source": "driver DCOILWTICO (FRED); target XLI-SPY",
    "through": "2026-12",
-   "slope": 0.013553,
-   "corr": 0.069,
+   "slope": 0.013383,
+   "corr": 0.068,
    "ci": [
-    -0.027127,
+    -0.027224,
     0.050194
    ],
-   "p": 0.483,
-   "effect_per_sd_of_driver": 0.00184,
+   "p": 0.484,
+   "effect_per_sd_of_driver": 0.00182,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -576,9 +576,9 @@
      },
      "2022-2026": {
       "n": 60,
-      "slope": -0.042985,
+      "slope": -0.043658,
       "ci": [
-       -0.096507,
+       -0.09702,
        0.040059
       ]
      }
@@ -627,14 +627,14 @@
    "n": 130,
    "source": "driver DCOILWTICO (FRED); target XLI-SPY",
    "through": "2026-11",
-   "slope": -0.00728,
-   "corr": -0.037,
+   "slope": -0.005957,
+   "corr": -0.031,
    "ci": [
-    -0.047659,
-    0.023416
+    -0.047326,
+    0.02373
    ],
-   "p": 0.759,
-   "effect_per_sd_of_driver": -0.00099,
+   "p": 0.766,
+   "effect_per_sd_of_driver": -0.00081,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -695,14 +695,14 @@
    "n": 131,
    "source": "driver DCOILWTICO (FRED); target JETS-SPY",
    "through": "2026-12",
-   "slope": 0.028078,
-   "corr": 0.056,
+   "slope": 0.027843,
+   "corr": 0.055,
    "ci": [
     -0.109248,
     0.170249
    ],
    "p": 0.633,
-   "effect_per_sd_of_driver": 0.00382,
+   "effect_per_sd_of_driver": 0.00379,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -716,9 +716,9 @@
      },
      "2022-2026": {
       "n": 60,
-      "slope": -0.155061,
+      "slope": -0.155988,
       "ci": [
-       -0.261319,
+       -0.261476,
        0.084701
       ]
      }
@@ -763,14 +763,14 @@
    "n": 130,
    "source": "driver DCOILWTICO (FRED); target JETS-SPY",
    "through": "2026-11",
-   "slope": -0.017608,
-   "corr": -0.035,
+   "slope": -0.015784,
+   "corr": -0.032,
    "ci": [
-    -0.1896,
-    0.076532
+    -0.189361,
+    0.077197
    ],
-   "p": 0.821,
-   "effect_per_sd_of_driver": -0.0024,
+   "p": 0.825,
+   "effect_per_sd_of_driver": -0.00216,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -827,10 +827,10 @@
    "n": 131,
    "source": "driver DCOILWTICO (FRED); target XLE-SPY",
    "through": "2026-12",
-   "slope": 0.270381,
+   "slope": 0.270417,
    "corr": 0.507,
    "ci": [
-    0.159092,
+    0.159105,
     0.466176
    ],
    "p": 0.0,
@@ -848,7 +848,7 @@
      },
      "2022-2026": {
       "n": 60,
-      "slope": 0.431026,
+      "slope": 0.431168,
       "ci": [
        0.331611,
        0.567655
@@ -892,14 +892,14 @@
    "n": 130,
    "source": "driver DCOILWTICO (FRED); target XLE-SPY",
    "through": "2026-11",
-   "slope": -0.055535,
-   "corr": -0.104,
+   "slope": -0.055813,
+   "corr": -0.105,
    "ci": [
     -0.124147,
     0.047576
    ],
    "p": 0.273,
-   "effect_per_sd_of_driver": -0.00759,
+   "effect_per_sd_of_driver": -0.00762,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -1150,17 +1150,17 @@
    "lag": 0,
    "expected_sign": -1,
    "frequency": "monthly",
-   "n": 130,
+   "n": 131,
    "source": "driver DTWEXBGS (FRED); target SPY-IWM",
-   "through": "2026-11",
-   "slope": 0.271795,
-   "corr": 0.14,
+   "through": "2026-12",
+   "slope": 0.269398,
+   "corr": 0.139,
    "ci": [
-    -0.072486,
-    0.623159
+    -0.07657,
+    0.619239
    ],
-   "p": 0.221,
-   "effect_per_sd_of_driver": 0.00433,
+   "p": 0.215,
+   "effect_per_sd_of_driver": 0.00428,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -1173,8 +1173,12 @@
       ]
      },
      "2022-2026": {
-      "n": 59,
-      "insufficient": true
+      "n": 60,
+      "slope": 0.28713,
+      "ci": [
+       -0.080248,
+       0.754384
+      ]
      }
     },
     "inflation": {
@@ -1193,9 +1197,9 @@
     }
    },
    "rolling_36": {
-    "windows": 95,
+    "windows": 96,
     "sign_changes": 3,
-    "share_positive": 0.842,
+    "share_positive": 0.844,
     "first_flips": [
      "2020-01",
      "2023-03",
@@ -1218,14 +1222,14 @@
    "n": 130,
    "source": "driver DTWEXBGS (FRED); target SPY-IWM",
    "through": "2026-11",
-   "slope": -0.012959,
-   "corr": -0.007,
+   "slope": -0.010171,
+   "corr": -0.005,
    "ci": [
-    -0.307647,
-    0.304786
+    -0.306262,
+    0.30497
    ],
-   "p": 0.933,
-   "effect_per_sd_of_driver": -0.00021,
+   "p": 0.934,
+   "effect_per_sd_of_driver": -0.00016,
    "from": "2016-02",
    "regimes": {
     "period": {
@@ -1267,7 +1271,7 @@
      "2020-10",
      "2024-06"
     ],
-    "min": -0.84064,
+    "min": -0.818316,
     "max": 0.676459
    },
    "class_before_holm": "NOT DETECTED",
@@ -1531,14 +1535,14 @@
     "n": 131,
     "source": "driver DFII10 (FRED); target IGV-SPY",
     "through": "2026-12",
-    "slope": -0.000175,
-    "corr": -0.086,
+    "slope": -0.000179,
+    "corr": -0.088,
     "ci": [
-     -0.000411,
+     -0.000412,
      6.7e-05
     ],
     "p": 0.197,
-    "effect_per_sd_of_driver": -0.00379,
+    "effect_per_sd_of_driver": -0.00388,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -1552,10 +1556,10 @@
       },
       "2022-2026": {
        "n": 60,
-       "slope": -3.9e-05,
+       "slope": -4.5e-05,
        "ci": [
-        -0.000227,
-        0.000478
+        -0.000228,
+        0.000476
        ]
       }
      },
@@ -1584,7 +1588,7 @@
       "2026-01"
      ],
      "min": -0.000799,
-     "max": 0.000544
+     "max": 0.000528
     },
     "class_before_holm": "NOT DETECTED",
     "p_holm": 1.0,
@@ -1600,14 +1604,14 @@
     "n": 130,
     "source": "driver DFII10 (FRED); target IGV-SPY",
     "through": "2026-11",
-    "slope": -0.00015,
-    "corr": -0.073,
+    "slope": -0.000153,
+    "corr": -0.075,
     "ci": [
      -0.000501,
      0.000122
     ],
     "p": 0.306,
-    "effect_per_sd_of_driver": -0.00325,
+    "effect_per_sd_of_driver": -0.00332,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -1668,14 +1672,14 @@
     "n": 131,
     "source": "driver DFII10 (FRED); target QQQ-SPY",
     "through": "2026-12",
-    "slope": -0.000225,
-    "corr": -0.205,
+    "slope": -0.000226,
+    "corr": -0.206,
     "ci": [
      -0.000423,
      -0.000104
     ],
     "p": 0.014,
-    "effect_per_sd_of_driver": -0.00486,
+    "effect_per_sd_of_driver": -0.00489,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -1689,7 +1693,7 @@
       },
       "2022-2026": {
        "n": 60,
-       "slope": -0.000144,
+       "slope": -0.000145,
        "ci": [
         -0.000327,
         0.000124
@@ -1721,7 +1725,7 @@
       "2026-09"
      ],
      "min": -0.000652,
-     "max": 0.00035
+     "max": 0.000349
     },
     "class_before_holm": "OBSERVED ASSOCIATION, REGIME-DEPENDENT",
     "p_holm": 0.308,
@@ -1738,14 +1742,14 @@
     "n": 130,
     "source": "driver DFII10 (FRED); target QQQ-SPY",
     "through": "2026-11",
-    "slope": -0.000168,
-    "corr": -0.154,
+    "slope": -0.00017,
+    "corr": -0.155,
     "ci": [
      -0.000296,
-     1.7e-05
+     1.6e-05
     ],
     "p": 0.122,
-    "effect_per_sd_of_driver": -0.00365,
+    "effect_per_sd_of_driver": -0.00369,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -1883,7 +1887,7 @@
      0.000466
     ],
     "p": 0.614,
-    "effect_per_sd_of_driver": 0.00232,
+    "effect_per_sd_of_driver": 0.00231,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2010,14 +2014,14 @@
     "n": 130,
     "source": "driver BAA (FRED); target XLRE-SPY",
     "through": "2026-11",
-    "slope": 6.4e-05,
+    "slope": 6.3e-05,
     "corr": 0.038,
     "ci": [
      -0.000154,
      0.000316
     ],
-    "p": 0.632,
-    "effect_per_sd_of_driver": 0.00131,
+    "p": 0.634,
+    "effect_per_sd_of_driver": 0.00129,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2080,14 +2084,14 @@
     "n": 131,
     "source": "driver DCOILWTICO (FRED); target XLI-SPY",
     "through": "2026-12",
-    "slope": 0.013553,
-    "corr": 0.069,
+    "slope": 0.013383,
+    "corr": 0.068,
     "ci": [
-     -0.027127,
+     -0.027224,
      0.050194
     ],
-    "p": 0.483,
-    "effect_per_sd_of_driver": 0.00184,
+    "p": 0.484,
+    "effect_per_sd_of_driver": 0.00182,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2101,9 +2105,9 @@
       },
       "2022-2026": {
        "n": 60,
-       "slope": -0.042985,
+       "slope": -0.043658,
        "ci": [
-        -0.096507,
+        -0.09702,
         0.040059
        ]
       }
@@ -2152,14 +2156,14 @@
     "n": 130,
     "source": "driver DCOILWTICO (FRED); target XLI-SPY",
     "through": "2026-11",
-    "slope": -0.00728,
-    "corr": -0.037,
+    "slope": -0.005957,
+    "corr": -0.031,
     "ci": [
-     -0.047659,
-     0.023416
+     -0.047326,
+     0.02373
     ],
-    "p": 0.759,
-    "effect_per_sd_of_driver": -0.00099,
+    "p": 0.766,
+    "effect_per_sd_of_driver": -0.00081,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2220,14 +2224,14 @@
     "n": 131,
     "source": "driver DCOILWTICO (FRED); target JETS-SPY",
     "through": "2026-12",
-    "slope": 0.028078,
-    "corr": 0.056,
+    "slope": 0.027843,
+    "corr": 0.055,
     "ci": [
      -0.109248,
      0.170249
     ],
     "p": 0.633,
-    "effect_per_sd_of_driver": 0.00382,
+    "effect_per_sd_of_driver": 0.00379,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2241,9 +2245,9 @@
       },
       "2022-2026": {
        "n": 60,
-       "slope": -0.155061,
+       "slope": -0.155988,
        "ci": [
-        -0.261319,
+        -0.261476,
         0.084701
        ]
       }
@@ -2288,14 +2292,14 @@
     "n": 130,
     "source": "driver DCOILWTICO (FRED); target JETS-SPY",
     "through": "2026-11",
-    "slope": -0.017608,
-    "corr": -0.035,
+    "slope": -0.015784,
+    "corr": -0.032,
     "ci": [
-     -0.1896,
-     0.076532
+     -0.189361,
+     0.077197
     ],
-    "p": 0.821,
-    "effect_per_sd_of_driver": -0.0024,
+    "p": 0.825,
+    "effect_per_sd_of_driver": -0.00216,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2352,10 +2356,10 @@
     "n": 131,
     "source": "driver DCOILWTICO (FRED); target XLE-SPY",
     "through": "2026-12",
-    "slope": 0.270381,
+    "slope": 0.270417,
     "corr": 0.507,
     "ci": [
-     0.159092,
+     0.159105,
      0.466176
     ],
     "p": 0.0,
@@ -2373,7 +2377,7 @@
       },
       "2022-2026": {
        "n": 60,
-       "slope": 0.431026,
+       "slope": 0.431168,
        "ci": [
         0.331611,
         0.567655
@@ -2417,14 +2421,14 @@
     "n": 130,
     "source": "driver DCOILWTICO (FRED); target XLE-SPY",
     "through": "2026-11",
-    "slope": -0.055535,
-    "corr": -0.104,
+    "slope": -0.055813,
+    "corr": -0.105,
     "ci": [
      -0.124147,
      0.047576
     ],
     "p": 0.273,
-    "effect_per_sd_of_driver": -0.00759,
+    "effect_per_sd_of_driver": -0.00762,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2679,17 +2683,17 @@
     "lag": 0,
     "expected_sign": -1,
     "frequency": "monthly",
-    "n": 130,
+    "n": 131,
     "source": "driver DTWEXBGS (FRED); target SPY-IWM",
-    "through": "2026-11",
-    "slope": 0.271795,
-    "corr": 0.14,
+    "through": "2026-12",
+    "slope": 0.269398,
+    "corr": 0.139,
     "ci": [
-     -0.072486,
-     0.623159
+     -0.07657,
+     0.619239
     ],
-    "p": 0.221,
-    "effect_per_sd_of_driver": 0.00433,
+    "p": 0.215,
+    "effect_per_sd_of_driver": 0.00428,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2702,8 +2706,12 @@
        ]
       },
       "2022-2026": {
-       "n": 59,
-       "insufficient": true
+       "n": 60,
+       "slope": 0.28713,
+       "ci": [
+        -0.080248,
+        0.754384
+       ]
       }
      },
      "inflation": {
@@ -2722,9 +2730,9 @@
      }
     },
     "rolling_36": {
-     "windows": 95,
+     "windows": 96,
      "sign_changes": 3,
-     "share_positive": 0.842,
+     "share_positive": 0.844,
      "first_flips": [
       "2020-01",
       "2023-03",
@@ -2747,14 +2755,14 @@
     "n": 130,
     "source": "driver DTWEXBGS (FRED); target SPY-IWM",
     "through": "2026-11",
-    "slope": -0.012959,
-    "corr": -0.007,
+    "slope": -0.010171,
+    "corr": -0.005,
     "ci": [
-     -0.307647,
-     0.304786
+     -0.306262,
+     0.30497
     ],
-    "p": 0.933,
-    "effect_per_sd_of_driver": -0.00021,
+    "p": 0.934,
+    "effect_per_sd_of_driver": -0.00016,
     "from": "2016-02",
     "regimes": {
      "period": {
@@ -2796,7 +2804,7 @@
       "2020-10",
       "2024-06"
      ],
-     "min": -0.84064,
+     "min": -0.818316,
      "max": 0.676459
     },
     "class_before_holm": "NOT DETECTED",
@@ -3063,9 +3071,9 @@
   "INSUFFICIENT DATA": 0
  },
  "tests": 25,
- "generated": "2026-12-07T18:45:46Z",
+ "generated": "2026-12-08T00:21:32Z",
  "data_errors": [],
- "data_generated": "2026-12-07T18:44:40Z",
+ "data_generated": "2026-12-08T00:20:30Z",
  "annual_inputs": {
   "SEMI_CAPEX": {
    "2011": 0.8309273426560491,

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T18:45:46Z",
+ "generated": "2026-12-08T00:21:32Z",
  "records": [
   {
    "id": "C1",
@@ -201,25 +201,25 @@
    "evidence": [
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X1 IGV-SPY lag 0: NOT DETECTED (slope -0.000175, 90% CI [-0.000411, 6.7e-05], Holm p 1.0, n 131)",
+     "claim": "X1 IGV-SPY lag 0: NOT DETECTED (slope -0.000179, 90% CI [-0.000412, 6.7e-05], Holm p 1.0, n 131)",
      "source": "driver DFII10 (FRED); target IGV-SPY",
      "available_at": "2026-12"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X1 IGV-SPY lag 1: NOT DETECTED (slope -0.00015, 90% CI [-0.000501, 0.000122], Holm p 1.0, n 130)",
+     "claim": "X1 IGV-SPY lag 1: NOT DETECTED (slope -0.000153, 90% CI [-0.000501, 0.000122], Holm p 1.0, n 130)",
      "source": "driver DFII10 (FRED); target IGV-SPY",
      "available_at": "2026-11"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X1 QQQ-SPY lag 0: NOT DETECTED (slope -0.000225, 90% CI [-0.000423, -0.000104], Holm p 0.308, n 131)",
+     "claim": "X1 QQQ-SPY lag 0: NOT DETECTED (slope -0.000226, 90% CI [-0.000423, -0.000104], Holm p 0.308, n 131)",
      "source": "driver DFII10 (FRED); target QQQ-SPY",
      "available_at": "2026-12"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X1 QQQ-SPY lag 1: NOT DETECTED (slope -0.000168, 90% CI [-0.000296, 1.7e-05], Holm p 1.0, n 130)",
+     "claim": "X1 QQQ-SPY lag 1: NOT DETECTED (slope -0.00017, 90% CI [-0.000296, 1.6e-05], Holm p 1.0, n 130)",
      "source": "driver DFII10 (FRED); target QQQ-SPY",
      "available_at": "2026-11"
     }
@@ -291,7 +291,7 @@
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X2 XLRE-SPY lag 1: NOT DETECTED (slope 6.4e-05, 90% CI [-0.000154, 0.000316], Holm p 1.0, n 130)",
+     "claim": "X2 XLRE-SPY lag 1: NOT DETECTED (slope 6.3e-05, 90% CI [-0.000154, 0.000316], Holm p 1.0, n 130)",
      "source": "driver BAA (FRED); target XLRE-SPY",
      "available_at": "2026-11"
     },
@@ -356,37 +356,37 @@
    "evidence": [
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X3 XLI-SPY lag 0: NOT DETECTED (slope 0.013553, 90% CI [-0.027127, 0.050194], Holm p 1.0, n 131)",
+     "claim": "X3 XLI-SPY lag 0: NOT DETECTED (slope 0.013383, 90% CI [-0.027224, 0.050194], Holm p 1.0, n 131)",
      "source": "driver DCOILWTICO (FRED); target XLI-SPY",
      "available_at": "2026-12"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X3 XLI-SPY lag 1: NOT DETECTED (slope -0.00728, 90% CI [-0.047659, 0.023416], Holm p 1.0, n 130)",
+     "claim": "X3 XLI-SPY lag 1: NOT DETECTED (slope -0.005957, 90% CI [-0.047326, 0.02373], Holm p 1.0, n 130)",
      "source": "driver DCOILWTICO (FRED); target XLI-SPY",
      "available_at": "2026-11"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X3 JETS-SPY lag 0: NOT DETECTED (slope 0.028078, 90% CI [-0.109248, 0.170249], Holm p 1.0, n 131)",
+     "claim": "X3 JETS-SPY lag 0: NOT DETECTED (slope 0.027843, 90% CI [-0.109248, 0.170249], Holm p 1.0, n 131)",
      "source": "driver DCOILWTICO (FRED); target JETS-SPY",
      "available_at": "2026-12"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X3 JETS-SPY lag 1: NOT DETECTED (slope -0.017608, 90% CI [-0.1896, 0.076532], Holm p 1.0, n 130)",
+     "claim": "X3 JETS-SPY lag 1: NOT DETECTED (slope -0.015784, 90% CI [-0.189361, 0.077197], Holm p 1.0, n 130)",
      "source": "driver DCOILWTICO (FRED); target JETS-SPY",
      "available_at": "2026-11"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X3 XLE-SPY lag 0: OBSERVED ASSOCIATION, STABLE (slope 0.270381, 90% CI [0.159092, 0.466176], Holm p 0.0, n 131)",
+     "claim": "X3 XLE-SPY lag 0: OBSERVED ASSOCIATION, STABLE (slope 0.270417, 90% CI [0.159105, 0.466176], Holm p 0.0, n 131)",
      "source": "driver DCOILWTICO (FRED); target XLE-SPY",
      "available_at": "2026-12"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X3 XLE-SPY lag 1: NOT DETECTED (slope -0.055535, 90% CI [-0.124147, 0.047576], Holm p 1.0, n 130)",
+     "claim": "X3 XLE-SPY lag 1: NOT DETECTED (slope -0.055813, 90% CI [-0.124147, 0.047576], Holm p 1.0, n 130)",
      "source": "driver DCOILWTICO (FRED); target XLE-SPY",
      "available_at": "2026-11"
     }
@@ -488,13 +488,13 @@
    "evidence": [
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X5 SPY-IWM lag 0: NOT DETECTED (slope 0.271795, 90% CI [-0.072486, 0.623159], Holm p 1.0, n 130)",
+     "claim": "X5 SPY-IWM lag 0: NOT DETECTED (slope 0.269398, 90% CI [-0.07657, 0.619239], Holm p 1.0, n 131)",
      "source": "driver DTWEXBGS (FRED); target SPY-IWM",
-     "available_at": "2026-11"
+     "available_at": "2026-12"
     },
     {
      "class": "VERIFIED MARKET OBSERVATION",
-     "claim": "X5 SPY-IWM lag 1: NOT DETECTED (slope -0.012959, 90% CI [-0.307647, 0.304786], Holm p 1.0, n 130)",
+     "claim": "X5 SPY-IWM lag 1: NOT DETECTED (slope -0.010171, 90% CI [-0.306262, 0.30497], Holm p 1.0, n 130)",
      "source": "driver DTWEXBGS (FRED); target SPY-IWM",
      "available_at": "2026-11"
     }
