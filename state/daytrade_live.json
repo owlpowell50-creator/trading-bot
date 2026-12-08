@@ -2656,8 +2656,315 @@
    ],
    "skip": "news: earnings (Oracle Announces Date for Second Quarter Fiscal Year 2027 Earnings Release)",
    "date": "2026-12-07"
+  },
+  {
+   "symbol": "MSFT",
+   "time": "9:50 AM",
+   "price": 474.02,
+   "or_high": 473.15,
+   "or_low": 460.81,
+   "stop": 466.98,
+   "target": 488.1,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 3 % (target first 1.2 % vs stop first 34.4 %).",
+   "p_target": 0.0123,
+   "p_stop": 0.3438,
+   "avg_r": -0.206,
+   "sessions": 42,
+   "hist_trades": 22,
+   "hist_avg_r": -0.069,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "AMZN",
+   "time": "9:50 AM",
+   "price": 261.11,
+   "or_high": 260.23,
+   "or_low": 255.75,
+   "stop": 257.99,
+   "target": 267.35,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 17 % (target first 9.3 % vs stop first 46.7 %).",
+   "p_target": 0.0933,
+   "p_stop": 0.467,
+   "avg_r": -0.114,
+   "sessions": 43,
+   "hist_trades": 26,
+   "hist_avg_r": 0.062,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "NFLX",
+   "time": "9:50 AM",
+   "price": 60.25,
+   "or_high": 60.17,
+   "or_low": 58.98,
+   "stop": 59.58,
+   "target": 61.59,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 11 % (target first 6.3 % vs stop first 50.2 %).",
+   "p_target": 0.0628,
+   "p_stop": 0.5023,
+   "avg_r": -0.218,
+   "sessions": 43,
+   "hist_trades": 18,
+   "hist_avg_r": 0.151,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "CRM",
+   "time": "9:50 AM",
+   "price": 185.21,
+   "or_high": 184.97,
+   "or_low": 181.03,
+   "stop": 183.0,
+   "target": 189.63,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 21 % (target first 15.3 % vs stop first 58.0 %).",
+   "p_target": 0.1526,
+   "p_stop": 0.5803,
+   "avg_r": -0.155,
+   "sessions": 42,
+   "hist_trades": 20,
+   "hist_avg_r": -0.201,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "ADBE",
+   "time": "9:50 AM",
+   "price": 220.08,
+   "or_high": 219.79,
+   "or_low": 214.18,
+   "stop": 216.99,
+   "target": 226.26,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 13 % (target first 6.8 % vs stop first 44.7 %).",
+   "p_target": 0.0683,
+   "p_stop": 0.447,
+   "avg_r": -0.145,
+   "sessions": 42,
+   "hist_trades": 28,
+   "hist_avg_r": -0.492,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "PLTR",
+   "time": "9:50 AM",
+   "price": 185.6,
+   "or_high": 182.7,
+   "or_low": 178.96,
+   "stop": 180.83,
+   "target": 195.14,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 8 % (target first 2.4 % vs stop first 29.4 %).",
+   "p_target": 0.0244,
+   "p_stop": 0.2943,
+   "avg_r": -0.063,
+   "sessions": 43,
+   "hist_trades": 23,
+   "hist_avg_r": -0.14,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "V",
+   "time": "9:55 AM",
+   "price": 435.27,
+   "or_high": 434.48,
+   "or_low": 432.36,
+   "stop": 433.42,
+   "target": 438.97,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 35 % (target first 31.1 % vs stop first 56.8 %).",
+   "p_target": 0.311,
+   "p_stop": 0.5678,
+   "avg_r": 0.111,
+   "sessions": 42,
+   "hist_trades": 24,
+   "hist_avg_r": 0.321,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "MA",
+   "time": "9:55 AM",
+   "price": 675.94,
+   "or_high": 675.31,
+   "or_low": 672.21,
+   "stop": 673.76,
+   "target": 680.3,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 33 % (target first 32.6 % vs stop first 65.4 %).",
+   "p_target": 0.3259,
+   "p_stop": 0.654,
+   "avg_r": 0.008,
+   "sessions": 42,
+   "hist_trades": 26,
+   "hist_avg_r": -0.085,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "UBER",
+   "time": "9:55 AM",
+   "price": 62.95,
+   "or_high": 62.9,
+   "or_low": 62.23,
+   "stop": 62.56,
+   "target": 63.73,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 30 % (target first 28.7 % vs stop first 65.9 %).",
+   "p_target": 0.2871,
+   "p_stop": 0.6591,
+   "avg_r": -0.057,
+   "sessions": 42,
+   "hist_trades": 23,
+   "hist_avg_r": -0.08,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "DIS",
+   "time": "9:55 AM",
+   "price": 133.54,
+   "or_high": 133.53,
+   "or_low": 132.61,
+   "stop": 133.07,
+   "target": 134.48,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 33 % (target first 33.0 % vs stop first 66.0 %).",
+   "p_target": 0.3296,
+   "p_stop": 0.6601,
+   "avg_r": 0.005,
+   "sessions": 42,
+   "hist_trades": 29,
+   "hist_avg_r": 0.463,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "WMT",
+   "time": "10:10 AM",
+   "price": 126.25,
+   "or_high": 126.14,
+   "or_low": 124.92,
+   "stop": 125.53,
+   "target": 127.69,
+   "news": [
+    "earnings"
+   ],
+   "skip": "news: earnings (Walmart Updates AI Shopping Strategy and Membership Bundling)",
+   "date": "2026-12-08"
+  },
+  {
+   "symbol": "AAPL",
+   "time": "10:25 AM",
+   "price": 352.91,
+   "or_high": 352.88,
+   "or_low": 348.17,
+   "stop": 350.52,
+   "target": 357.69,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 16 % (target first 9.8 % vs stop first 52.7 %).",
+   "p_target": 0.098,
+   "p_stop": 0.5269,
+   "avg_r": -0.155,
+   "sessions": 43,
+   "hist_trades": 18,
+   "hist_avg_r": 0.013,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-08"
   }
  ],
- "last_morning": "2026-12-07",
- "last_close": "2026-12-07"
+ "last_morning": "2026-12-08",
+ "last_close": "2026-12-07",
+ "orb_log": [
+  {
+   "date": "2026-12-08",
+   "time": "09:50:18",
+   "symbol": "SPY",
+   "decision": "skip",
+   "why": "breakout up is against the 20-day trend (price 725.00 vs average 733.37)",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      722.09,
+      724.43
+     ],
+     "break": {
+      "bar": "09:45",
+      "side": "buy"
+     },
+     "last_bar": "09:45",
+     "last_close": 725
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      645.74,
+      649.88
+     ],
+     "break": {
+      "bar": "09:45",
+      "side": "buy"
+     },
+     "last_bar": "09:45",
+     "last_close": 650.55
+    },
+    "sma20": 733.375
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "time": "09:50:18",
+   "symbol": "QQQ",
+   "decision": "skip",
+   "why": "breakout up is against the 20-day trend (price 650.55 vs average 659.17)",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      645.74,
+      649.88
+     ],
+     "break": {
+      "bar": "09:45",
+      "side": "buy"
+     },
+     "last_bar": "09:45",
+     "last_close": 650.55
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      722.09,
+      724.43
+     ],
+     "break": {
+      "bar": "09:45",
+      "side": "buy"
+     },
+     "last_bar": "09:45",
+     "last_close": 725
+    },
+    "sma20": 659.1725
+   }
+  }
+ ]
 }
