@@ -9,7 +9,7 @@ CLASSES = {
     "VERIFIED SUCCESSOR": "a predecessor CIK whose first-filed annual figures equal the successor's own comparative figures "
                           "for the same fiscal years: the same reporting entity under a new registrant (holding-company "
                           "reorganisation, redomicile, merger into a new parent where the old parent is the accounting acquirer)",
-    "DIFFERENT REPORTING ENTITY": "a name-matched earlier registrant whose figures do NOT equal the successor's comparatives "
+    "DIFFERENT REPORTING ENTITY": "(amendment 2: name similarity at least 0.5, so one shared word is not a 'match') a name-matched earlier registrant whose figures do NOT equal the successor's comparatives "
                                   "(a merger of equals with another accounting acquirer, a spin-off, a new entity): not mapped",
     "EARLIER TRADING, NO PREDECESSOR": "the symbol traded long before the filer's first report and no predecessor's figures "
                                        "match: another issuer's trading under a reused ticker (LandBridge on L Brands' LB), or a "
@@ -37,6 +37,7 @@ CANDIDATE_RULES = {
     "tokens": "amendment 1: every significant token (4+ letters, not a generic industry word) of the successor's names, not "
               "only the first, is looked up (HF Sinclair -> Sinclair)",
     "max_candidates": 12,
+    "different_entity_min_similarity": 0.5,
     "succession_forms": ["8-K12B", "8-K12G3", "8-K12B/A", "8-K12G3/A"],
 }
 OVERLAP = {"labels": ["revenue", "net_income", "assets", "equity_total"], "rel_tol": 0.005, "contradict": 0.05,

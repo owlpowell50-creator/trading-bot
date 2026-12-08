@@ -240,8 +240,10 @@ def classify_gap(c: str, rec: dict, months: list, idx: dict, P_first: dict, log=
         out["why"] = (f"{x['name']} (CIK {x['cik']}): 2 labels equal but another year differs by more than 5%: not enough to "
                       "merge or to reject")
         return out
-    if any(x["verdict"] == "DIFFERENT REPORTING ENTITY" for x in checked):
-        x = next(x for x in checked if x["verdict"] == "DIFFERENT REPORTING ENTITY")
+    close = [x for x in checked if x["verdict"] == "DIFFERENT REPORTING ENTITY"
+             and x["similarity"] >= PR.CANDIDATE_RULES["different_entity_min_similarity"]]
+    if close:                                  # amendment 2: only a candidate whose name is close counts as a 'match'
+        x = close[0]
         out["class"] = "DIFFERENT REPORTING ENTITY"
         out["why"] = f"{x['name']} (CIK {x['cik']}) matches by name and timing, but its figures differ from the successor's comparatives"
         return out

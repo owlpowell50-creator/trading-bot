@@ -99,8 +99,8 @@ def inspect() -> dict:
         {"defect": "Presenter dated by acceptance time in BOT 3's continuity rule", "status": "KNOWN LIMITATION (frozen code; BOT 3 agreed, M-0095)", "blocks_discovery": False},
         {"defect": "Stale revenue concepts", "status": "PARTLY REPAIRED (100 verified equivalents in v2.1; 96 unverified listed)", "blocks_discovery": False},
         {"defect": "Multi-class share counts", "status": "PARTLY REPAIRED (inconsistent counts dropped, none estimated)", "blocks_discovery": False},
-        {"defect": "No debt, working-capital or segment concepts in the extract", "status": "OPEN (A08 not measurable; A05 uses total liabilities)", "blocks_discovery": False},
-        {"defect": "New holding-company CIKs without predecessor mapping", "status": "OPEN (they sit out until their first report)", "blocks_discovery": False},
+        {"defect": "No debt, working-capital or segment concepts in the extract", "status": "PARTLY REPAIRED (FB69.2 coverage extract: working capital, debt maturities, stock compensation, buybacks, acquisitions -> FB70 amendment 3 detectors A08, A19, A20, A21 and the acquired-growth check; segments still unavailable: XBRL dimensions are not in companyfacts)", "blocks_discovery": False},
+        {"defect": "New holding-company CIKs without predecessor mapping", "status": "REPAIRED IN FB40 v2.2 (FB69.2: predecessors verified by equal reported figures, merged point in time; independent review requested); FB70 still reads v2.1 until that review", "blocks_discovery": False},
     ]
     return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "git": {"head": _git("rev-parse", "--short", "HEAD"), "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),

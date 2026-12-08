@@ -45,11 +45,31 @@ def write(name: str, obj) -> None:
     (STATE / name).write_text(json.dumps(obj, indent=1, default=str) + "\n")
 
 
+COVERAGE = ROOT / "data" / "fb692" / "coverage.json.gz"
+
+
 def load_inputs():
     P = np.load(FD.PRICES, allow_pickle=False)
     with gzip.open(SD.OUT, "rt") as fh:
         D = json.load(fh)
+    if COVERAGE.exists():                     # amendment 3: FB69.2's coverage extract (A08, A19, A20, A21, acquired growth)
+        with gzip.open(COVERAGE, "rt") as fh:
+            D["coverage"] = json.load(fh)
     return P, D
+
+
+def data_version() -> dict:
+    """Amendment 3: the exact input files this run read (sha256), so every consumer can name the data version."""
+    import hashlib
+    out = {}
+    for p in (Path(FD.PRICES), Path(SD.OUT), COVERAGE):
+        if p.exists():
+            h = hashlib.sha256()
+            with open(p, "rb") as fh:
+                for b in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(b)
+            out[str(p.relative_to(ROOT))] = h.hexdigest()
+    return out
 
 
 def selection(P, D) -> dict:
@@ -270,8 +290,15 @@ def run(log=print) -> dict:
         if m.get("fires"):
             anoms.append(_market(m))
     disc = now()
-    used = sum(1 for v in known.values() if v.get("formation_month") == PR.SCAN_MONTH and v.get("subject_type") != "family")
-    gen = GN.candidates(anoms, disc, known, overlap, cap=PR.BUDGET["candidates_per_run"] - used)
+    nd = set(PR.NEW_DETECTOR_CAP["detectors"])
+    month_ideas = [v for v in known.values() if v.get("formation_month") == PR.SCAN_MONTH and v.get("subject_type") != "family"]
+    used = sum(1 for v in month_ideas if v.get("detector") not in nd)
+    used_new = sum(1 for v in month_ideas if v.get("detector") in nd)
+    gen = GN.candidates(anoms, disc, known, overlap, cap=PR.BUDGET["candidates_per_run"] - used,
+                        new_cap=PR.NEW_DETECTOR_CAP["cap"] - used_new)
+    dv = data_version()
+    for c in gen["kept"]:
+        c["data_version"] = dv                 # amendment 3: the exact input files behind the idea
     registered, dupes = [], []
     for c in gen["kept"]:
         c["idea_id"] = R.next_id(known)
@@ -289,7 +316,8 @@ def run(log=print) -> dict:
         R.register_idea(idea, known)
     run_rec = R.record("run", {"what": "discovery run", "scan_month": PR.SCAN_MONTH, "registered": registered,
                                "parked": len(gen["parked"]), "refused": len(gen["refused"]), "duplicates": len(dupes)})
-    write("scan.json", {"generated": disc, "protocol": PR.PROTOCOL_ID, "scan_month": PR.SCAN_MONTH,
+    write("scan.json", {"generated": disc, "protocol": PR.PROTOCOL_ID, "scan_month": PR.SCAN_MONTH, "data_version": dv,
+                        "coverage_loaded": D.get("coverage") is not None,
                         "months": {m: {k: full[m][k] for k in ("counts", "companies", "usable", "status_counts", "blocked", "median_ret12")}
                                    for m in full},
                         "latest_anomalies": latest["anomalies"], "industry_stats": latest["industry_stats"],

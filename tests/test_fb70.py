@@ -345,6 +345,66 @@ class TestCausalAndCrossMarket(unittest.TestCase):
         self.assertEqual(XM.classify(full, {}, 1), "OBSERVED ASSOCIATION, OPPOSITE TO EXPECTED")
 
 
+class TestCoverageDetectors(unittest.TestCase):
+    """Amendment 3: detectors on FB69.2's coverage extract."""
+
+    def cov(self, rows: dict) -> dict:
+        # {concept: {year: value}} -> FB69.2 coverage row (fiscal years end 31 Dec, filed the next February)
+        return {c: {"first": [[f"{y}-12-31", float(v), f"{y + 1}-02-20", f"acc-{y}", "10-K"] for y, v in sorted(ys.items())],
+                    "revisions": []} for c, ys in rows.items()}
+
+    def run_cov(self, years, cov_rows, sic="3600", series=None):
+        recs = {"1": company_rec(annual(years), sic=sic)}
+        D = {"filers": recs, "coverage": {"1": self.cov(cov_rows)}}
+        px = PN.Prices(prices(series or {"A": ("1", path())}))
+        panel = PN.build_panel(px, D, "2026-11", ["1"])
+        return DT.run(panel), panel
+
+    def test_receivables_building_without_sales(self):
+        y = years_with(cogs_2024=600, cogs_2025=620)
+        res, panel = self.run_cov(y, {"AccountsReceivableNetCurrent": {2024: 150, 2025: 260}, "InventoryNet": {2024: 100, 2025: 105},
+                                      "AccountsPayableCurrent": {2024: 80, 2025: 82}})
+        a = [x for x in res["anomalies"] if x["detector"] == "A08"]
+        self.assertTrue(a)
+        self.assertTrue(any(e.get("source", "").endswith("(AccountsReceivableNetCurrent)") for e in a[0]["evidence"]))
+
+    def test_a_missing_concept_stays_missing(self):
+        res, panel = self.run_cov(GOOD, {"AccountsReceivableNetCurrent": {2024: 150, 2025: 260}})
+        self.assertIsNone(panel["companies"]["1"]["cov"]["ccc_0"])
+        self.assertFalse([x for x in res["anomalies"] if x["detector"] == "A08" and "cash conversion" in x["observation"]])
+
+    def test_maturity_wall_stock_comp_and_buybacks(self):
+        y = years_with(shares_wad_2025=104, ocf_2025=200, capex_2025=57, revenue_2025=1150)
+        res, _ = self.run_cov(y, {"LongTermDebt": {2025: 800}, "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": {2025: 300},
+                                  "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo": {2025: 100},
+                                  "ShareBasedCompensation": {2025: 160}, "PaymentsForRepurchaseOfCommonStock": {2025: 60}})
+        dets = {x["detector"] for x in res["anomalies"]}
+        self.assertTrue({"A19", "A20", "A21"} <= dets, dets)
+
+    def test_a_value_filed_after_the_cutoff_is_not_used(self):
+        rows = self.cov({"ShareBasedCompensation": {2025: 160}})
+        rows["ShareBasedCompensation"]["first"][0][2] = "2026-12-15"
+        D = {"filers": {"1": company_rec(annual(GOOD))}, "coverage": {"1": rows}}
+        panel = PN.build_panel(PN.Prices(prices({"A": ("1", path())})), D, "2026-11", ["1"])
+        self.assertIsNone(panel["companies"]["1"]["cov"]["sbc"])
+
+    def test_acquired_growth_is_an_alternative_that_routes_to_evidence(self):
+        y = years_with(revenue_2025=1500)
+        res, _ = self.run_cov(y, {"PaymentsToAcquireBusinessesNetOfCashAcquired": {2025: 400}},
+                              series={"A": ("1", path(last12=-0.4)), **{f"S{i}": (str(10 + i), path()) for i in range(5)}})
+        a = next(x for x in res["anomalies"] if x["detector"] == "A01")
+        self.assertIn("acquired growth", [k["kind"] for k in a["alternatives"]])
+        c = GN.candidates([dict(a, subject_type="company", discovery_check_at="2026-12-01")], "2026-12-07T00:00:00Z", {}, set())
+        self.assertEqual(c["kept"][0]["status"], "GATHER EVIDENCE")
+
+    def test_new_detectors_have_their_own_cap(self):
+        cands = [{"detector": "A01", "subject_id": str(i), "priority": {"score": 9}} for i in range(5)] + \
+                [{"detector": "A08", "subject_id": str(100 + i), "priority": {"score": 9}} for i in range(5)]
+        kept, parked = PZ.apply_budget_split(cands, cap=0)
+        self.assertEqual({c["detector"] for c in kept}, {"A08"})
+        self.assertEqual(len(parked), 5)
+
+
 class TestHygiene(unittest.TestCase):
     def test_fb70_never_reads_reserved_cohorts(self):
         for p in (ROOT / "tools" / "fb70").glob("*.py"):

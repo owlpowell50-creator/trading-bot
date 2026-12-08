@@ -9,7 +9,7 @@ from tools.fb70 import protocol as PR
 
 FINANCIAL_SIC2 = {"60", "61", "62", "63", "64", "65", "67"}
 # detectors whose inputs (gross margin, capex, accruals) are not defined the same way for banks, insurers and REITs
-NOT_FOR_FINANCIALS = {"A02", "A03", "A04", "A07", "A18"}
+NOT_FOR_FINANCIALS = {"A02", "A03", "A04", "A07", "A18", "A08", "A20"}
 
 
 def months_between(a: str, b: str) -> int:
@@ -67,6 +67,11 @@ def alternatives(det: str, x: dict, cutoff: str) -> list:
     if idn.get("kind") == "combined" and pf and pf != "0000" and months_between(pf, cutoff) <= PR.RECENT_COMBINATION_MONTHS:
         out.append({"kind": "recent combination (identity changed)", "evidence": f"FB69.1 identity period from {pf[:10]}",
                     "test": "compare with the accounting predecessor's history; years before the closing describe another entity"})
+    acq = (x.get("cov") or {}).get("acquisitions_to_prior_revenue")
+    if acq is not None and acq >= PR.ACQUIRED_GROWTH_MIN and det in ("A01", "A04", "A07", "A09", "A18", "A06"):
+        out.append({"kind": "acquired growth", "evidence": f"cash paid for acquisitions {acq:.0%} of the prior year's revenue "
+                    f"(PaymentsToAcquireBusinessesNetOfCashAcquired, FB69.2 coverage)",
+                    "test": "organic growth = growth minus the acquired companies' revenue (business-combination note)"})
     rev = (v.get("revenue") or [None, None])
     if len(rev) > 1 and rev[1] is not None and 0 < rev[1] < 50e6:
         out.append({"kind": "small base", "evidence": f"prior-year revenue {rev[1] / 1e6:.1f} million USD",

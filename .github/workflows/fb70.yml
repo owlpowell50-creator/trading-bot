@@ -49,8 +49,16 @@ jobs:
             data/fb691/rawlite.jsonl.gz
           key: fb691-sec-fb70-none
           restore-keys: fb691-sec-
+      - name: Restore FB69.2's coverage extract (amendment 3; the same path list as fb692.yml)
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/fb692/coverage.json.gz
+            data/fb692/predecessors.json.gz
+          key: fb692-data-fb70-none
+          restore-keys: fb692-data-
       - name: The inputs are present
-        run: test -f data/factor/prices.npz && test -f data/fb691/sec.json.gz && ls -la data/factor data/fb691
+        run: test -f data/factor/prices.npz && test -f data/fb691/sec.json.gz && test -f data/fb692/coverage.json.gz && ls -la data/factor data/fb691 data/fb692
       - name: Cross-market data (FRED, sector ETF bars, Treasury auctions; not committed)
         if: inputs.stage != 'demo'
         env:

@@ -89,7 +89,8 @@ def answers(g: dict) -> list:
 
 
 LIMITS = [
-    "Annual 10-K values only (first filed): no quarterly trend, no working capital, debt, segments or backlogs in the extract.",
+    "Annual 10-K values only (first filed): no quarterly trend, segments or backlogs. Working capital, debt maturities, stock "
+    "compensation, buybacks and acquisitions come from FB69.2's coverage extract (amendment 3), where filers tag them.",
     "Prices are FB40's monthly bars: event windows (A16) need daily data the universe does not have here.",
     "Consensus estimates exist for 3 companies and mostly after the release: A10 is not measured; A15 uses company guidance.",
     "Institutional positioning (A13) has no authorized source.",

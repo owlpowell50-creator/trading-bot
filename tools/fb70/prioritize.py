@@ -39,9 +39,17 @@ def route(cand: dict, comp: dict) -> tuple:
     kinds = {a["kind"] for a in cand.get("alternatives") or []}
     if "recent combination (identity changed)" in kinds:
         return "GATHER EVIDENCE", "the company's identity changed recently: compare with its accounting predecessor first"
-    if "acquisition or merger" in kinds:
+    if "acquisition or merger" in kinds or "acquired growth" in kinds:
         return "GATHER EVIDENCE", "assets jumped: rule out an acquisition before reading the change as organic"
     return "TO BOT 2", "verified data, alternatives listed: ready for BOT 2's reasoning and debate"
+
+
+def apply_budget_split(cands: list, cap: int = None, new_cap: int = None) -> tuple:
+    """Amendment 3: detectors added by an amendment get their own cap in the month the amendment applies to."""
+    nd = set(PR.NEW_DETECTOR_CAP["detectors"])
+    k1, p1 = apply_budget([c for c in cands if c["detector"] not in nd], cap)
+    k2, p2 = apply_budget([c for c in cands if c["detector"] in nd], PR.NEW_DETECTOR_CAP["cap"] if new_cap is None else new_cap)
+    return k1 + k2, p1 + p2
 
 
 def apply_budget(cands: list, cap: int = None) -> tuple:

@@ -188,6 +188,53 @@ def company(rec: dict, lists: dict, px: Prices, j: int, t: int, cutoff: str, me:
     return out
 
 
+COV = {"ar": "AccountsReceivableNetCurrent", "inv": "InventoryNet", "ap": "AccountsPayableCurrent", "sbc": "ShareBasedCompensation",
+       "buyback": "PaymentsForRepurchaseOfCommonStock", "acq": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+       "ltd": "LongTermDebt", "due1": "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+       "due2": "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo"}
+
+
+def coverage_metrics(row: dict, cutoff: str, x: dict) -> dict:
+    """Amendment 3: FB69.2's first-filed coverage values for the company's own fiscal years (the same ends as its FB40
+    values), each filed before the cutoff; a missing concept stays missing. Inputs carry their accession."""
+    if not row or x.get("status") != "OK":
+        return {}
+    ends = x.get("fye") or []
+    inputs = {}
+
+    def at(key, k):
+        if k >= len(ends) or not ends[k]:
+            return None
+        e0 = date.fromisoformat(ends[k])
+        for r in ((row.get(COV[key]) or {}).get("first") or []):
+            if r[2] < cutoff and abs((date.fromisoformat(r[0]) - e0).days) <= 20:
+                inputs.setdefault(key, {})[k] = {"end": r[0], "value": r[1], "filed": r[2], "accession": r[3], "concept": COV[key]}
+                return r[1]
+        return None
+    v = x.get("values") or {}
+    rev, cogs = v.get("revenue") or [None] * 3, v.get("cogs") or [None] * 3
+    m = {}
+    for k in (0, 1):
+        R, C = rev[k], cogs[k]
+        ar, inv, ap = at("ar", k), at("inv", k), at("ap", k)
+        dso = ar / R * 365 if ar is not None and R and R > 0 else None
+        dio = inv / C * 365 if inv is not None and C and C > 0 else None
+        dpo = ap / C * 365 if ap is not None and C and C > 0 else None
+        m[f"dso_{k}"], m[f"dio_{k}"], m[f"dpo_{k}"] = dso, dio, dpo
+        m[f"ccc_{k}"] = dso + dio - dpo if None not in (dso, dio, dpo) else None
+    sbc, bb, acq = at("sbc", 0), at("buyback", 0), at("acq", 0)
+    m["sbc"], m["buybacks"], m["acquisitions"] = sbc, bb, acq
+    m["sbc_to_revenue"] = sbc / rev[0] if sbc is not None and rev[0] and rev[0] > 0 else None
+    m["buybacks_to_revenue"] = bb / rev[0] if bb is not None and rev[0] and rev[0] > 0 else None
+    m["acquisitions_to_prior_revenue"] = acq / rev[1] if acq is not None and rev[1] and rev[1] > 0 else None
+    ltd, d1, d2 = at("ltd", 0), at("due1", 0), at("due2", 0)
+    A = (v.get("assets") or [None])[0]
+    m["debt_due_24m_share"] = (d1 + d2) / ltd if None not in (ltd, d1, d2) and ltd > 0 else None
+    m["debt_to_assets"] = ltd / A if ltd is not None and A and A > 0 else None
+    x.setdefault("inputs", {}).update({f"cov:{k}": v_ for k, v_ in inputs.items()})
+    return {k: (round(v_, 4) if isinstance(v_, float) else v_) for k, v_ in m.items()}
+
+
 def build_panel(P_or_px, D: dict, month: str, universe: list, overrides: dict = None, upto: str = None) -> dict:
     """{cik: company metrics + identity} for every filer in the month's universe."""
     px = P_or_px if isinstance(P_or_px, Prices) else Prices(P_or_px, upto=upto)
@@ -201,6 +248,8 @@ def build_panel(P_or_px, D: dict, month: str, universe: list, overrides: dict = 
         j = px.symbol_of(c, t)
         lists = lists_at(rec, cutoff, (overrides or {}).get(c))
         x = company(rec, lists, px, j, t, cutoff, me)
+        if D.get("coverage") is not None:
+            x["cov"] = coverage_metrics(D["coverage"].get(c), cutoff, x)
         ident = rec.get("ident") or {}
         x["cik"], x["symbol"] = c, (px.syms[j] if j is not None else None)
         ent = rec.get("entity")

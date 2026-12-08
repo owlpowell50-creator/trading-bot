@@ -58,11 +58,28 @@ DETECTORS = {
             "rule": "revenue at or above the company's own prior guidance midpoint (published before the release) and a "
                     "next-session return at least 3 points below SPY's, or revenue below the guidance low and a return "
                     "at least 3 points above", "gap_min": 0.03, "family": "event-driven market behaviour"},
+    # amendment 3 (8 Dec 2026): detectors on FB69.2's coverage extract (first-filed annual values of concepts FB40 lacks)
+    "A08": {"name": "working capital absorbing cash",
+            "rule": "cash conversion days (receivable days + inventory days - payable days) up at least 20 days in a year "
+                    "while revenue grew less than 10%, or receivable days up at least 15 while revenue grew less than 5%",
+            "ccc_rise": 20, "dso_rise": 15, "growth_max_ccc": 0.10, "growth_max_dso": 0.05, "family": "earnings quality"},
+    "A19": {"name": "debt maturity wall",
+            "rule": "principal due within 24 months at least 40% of long-term debt, with long-term debt at least 20% of assets",
+            "due_share_min": 0.40, "debt_assets_min": 0.20, "family": "financial distress"},
+    "A20": {"name": "free cash flow that stock compensation more than explains",
+            "rule": "free cash flow positive but below stock-based compensation, with stock compensation at least 10% of revenue",
+            "sbc_rev_min": 0.10, "family": "earnings quality"},
+    "A21": {"name": "buybacks that do not reduce the share count",
+            "rule": "share repurchases at least 3% of revenue in the year while diluted shares still rose at least 2% (split-adjusted)",
+            "buyback_rev_min": 0.03, "shares_growth_min": 0.02, "family": "capital allocation"},
 }
+ACQUIRED_GROWTH_MIN = 0.10   # amendment 3: cash paid for acquisitions >= 10% of prior-year revenue -> an acquired-growth alternative
+NEW_DETECTOR_CAP = {"detectors": ["A08", "A19", "A20", "A21"], "cap": 15,
+                    "rule": "amendment 3: candidates of detectors added by an amendment have their own cap of 15 in the "
+                            "formation month the amendment applies to (they could not be found before); the month's cap of 30 "
+                            "still binds every other detector"}
 # categories the spec lists that this system cannot measure from authorized data: reported, never faked
 NOT_MEASURABLE = {
-    "A08": ("changes in working capital", "the SEC extract (FB40 / FB69.1) carries no current assets, current "
-            "liabilities, receivables or inventory; adding concepts is a data change for a later version"),
     "A10": ("divergence between results and market expectations", "consensus estimates exist for 3 companies only "
             "(PROJECT REALITY, 4 of 5 published after the release); company guidance is used instead (A15)"),
     "A13": ("changes in institutional positioning", "no authorized source of delayed holdings (13F parsing is not built "
@@ -145,5 +162,5 @@ def as_dict() -> dict:
             "priority_weights": PRIORITY_WEIGHTS, "priority_rule": PRIORITY_RULE, "scan_month": SCAN_MONTH,
             "history_months": HISTORY_MONTHS, "etfs": ETFS, "fred": FRED, "tests": TESTS, "regimes": REGIMES,
             "bootstrap": BOOTSTRAP, "rolling_months": ROLLING_MONTHS, "test_classes": TEST_CLASSES,
-            "multiple_testing": MULTIPLE_TESTING, "semi_sic": SEMI_SIC, "semi_supplier_sic": SEMI_SUPPLIER_SIC,
+            "multiple_testing": MULTIPLE_TESTING, "acquired_growth_min": ACQUIRED_GROWTH_MIN, "new_detector_cap": NEW_DETECTOR_CAP, "semi_sic": SEMI_SIC, "semi_supplier_sic": SEMI_SUPPLIER_SIC,
             "hyperscaler_ciks": HYPERSCALER_CIKS, "power_equipment_sic": POWER_EQUIPMENT_SIC}

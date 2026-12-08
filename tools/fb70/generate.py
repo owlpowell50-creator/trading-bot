@@ -77,6 +77,36 @@ T = {
             "data": ["segment disclosures", "management's description of the business", "revenue concept changes (FB69.1)"],
             "horizon": "1-3 years", "chains": []},
 }
+T.update({
+    "A08": {"explanation": "cash is being tied up in receivables or inventory faster than sales grow: customers paying slower, "
+                           "stock building, or revenue pulled forward",
+            "mechanism": "working capital that rises without sales growth consumes cash and often precedes write-downs or a "
+                         "slowdown (channel stuffing, obsolete inventory)",
+            "misprice": "earnings show the sale; only the balance sheet shows the cash not collected",
+            "wrong": ["a deliberate inventory build before a launch or a supply risk", "a large customer's payment timing at the "
+                      "year end", "an acquisition adding receivables"],
+            "data": ["quarterly receivables and inventory (10-Q)", "allowance for doubtful accounts", "next year's cash flow"],
+            "horizon": "3-12 months", "chains": []},
+    "A19": {"explanation": "a large share of debt falls due soon: refinancing at today's rates, or not at all",
+            "mechanism": "refinancing at higher rates cuts earnings; failing to refinance forces asset sales or dilution",
+            "misprice": "maturities sit in a footnote; prices react when the refinancing is announced",
+            "wrong": ["a revolving facility already committed", "cash on hand covers the maturities", "the debt was refinanced after the year end"],
+            "data": ["cash and committed facilities", "8-Ks on new notes after the fiscal year", "credit spreads (C3)"],
+            "horizon": "0-24 months", "chains": ["C3"]},
+    "A20": {"explanation": "free cash flow is positive only because a large expense is paid in stock",
+            "mechanism": "stock compensation is a real cost paid by dilution; cash-based valuations overstate owners' cash",
+            "misprice": "free cash flow screens add back stock compensation",
+            "wrong": ["stock compensation inflated by a one-off grant (an IPO)", "buybacks offset the dilution (see A21)"],
+            "data": ["diluted share count trend", "grant schedules (proxy statement)", "free cash flow after stock compensation"],
+            "horizon": "6-24 months", "chains": []},
+    "A21": {"explanation": "cash spent on buybacks is not shrinking the share count: it absorbs stock compensation",
+            "mechanism": "repurchases that only offset issuance return no capital to owners; per-share value does not rise",
+            "misprice": "buyback headlines read as capital returns",
+            "wrong": ["shares issued for an acquisition in the same year", "buybacks late in the year (the weighted average lags)",
+                      "a convertible settled in shares"],
+            "data": ["shares outstanding at both year ends (cover pages)", "stock compensation", "acquisition share issuance"],
+            "horizon": "6-24 months", "chains": []},
+})
 FAMILY_TESTS = {
     "A01": "relative return over 3, 6 and 12 months after formation vs the company's industry, by formation month",
     "A02": "relative return and next-year free cash flow persistence",
@@ -123,7 +153,7 @@ def candidate(a: dict, idea_id: str, discovered_at: str) -> dict:
             "metrics": a.get("metrics"), "owner": "BOT 1 (claude-1) until handed to BOT 2", "recommendation": "none: a research question, not a signal"}
 
 
-def candidates(anoms: list, discovered_at: str, known: dict, overlap_symbols: set, cap: int = None) -> dict:
+def candidates(anoms: list, discovered_at: str, known: dict, overlap_symbols: set, cap: int = None, new_cap: int = None) -> dict:
     causal_ids = {c["id"] for c in CA.CHAINS}
     out, refused = [], []
     for k, a in enumerate(anoms):
@@ -138,7 +168,7 @@ def candidates(anoms: list, discovered_at: str, known: dict, overlap_symbols: se
         c["priority"] = {"components": comp, "score": PZ.score(comp), "rule": PR.PRIORITY_RULE, "weights": PR.PRIORITY_WEIGHTS}
         c["status"], c["status_why"] = st, why
         out.append(c)
-    kept, parked = PZ.apply_budget(out, cap)
+    kept, parked = PZ.apply_budget_split(out, cap, new_cap)
     return {"kept": kept, "parked": parked, "refused": refused}
 
 

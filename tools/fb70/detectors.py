@@ -10,7 +10,8 @@ from tools.fb70 import evidence as EV
 from tools.fb70 import protocol as PR
 
 PRICE_SOURCE = "FB40 monthly bars (Alpaca SIP, split-adjusted, total-return index; licensed: derived figures only)"
-YEARS_NEEDED = {"A01": 2, "A02": 1, "A03": 1, "A04": 2, "A05": 1, "A06": 1, "A07": 1, "A09": 1, "A18": 2}
+YEARS_NEEDED = {"A01": 2, "A02": 1, "A03": 1, "A04": 2, "A05": 1, "A06": 1, "A07": 1, "A09": 1, "A18": 2,
+                "A08": 1, "A19": 0, "A20": 0, "A21": 1}
 
 
 def _pct(vals: list, v: float) -> float:
@@ -151,6 +152,34 @@ def run(panel: dict, prev_panel: dict = None, stale_concepts: dict = None) -> di
                 out.append(_anomaly("A18", x, panel, f"gross margin moved from {gm[2]:.1%} to {gm[0]:.1%} over two years while revenue "
                                     f"grew {g[0]:+.0%} in the latest year", abs(gm[0] - gm[2]) / D["A18"]["gross_min"],
                                     ["revenue", "gross_profit", "cogs"], price=False))
+        # amendment 3: detectors on FB69.2's coverage extract (only where the panel carries it)
+        cv = x.get("cov") or {}
+        if cv:
+            g0 = (m.get("rev_growth") or [None])[0]
+            if gate("A08", x) and g0 is not None:
+                c0, c1, s0, s1 = cv.get("ccc_0"), cv.get("ccc_1"), cv.get("dso_0"), cv.get("dso_1")
+                hit = None
+                if None not in (c0, c1) and c0 - c1 >= D["A08"]["ccc_rise"] and g0 < D["A08"]["growth_max_ccc"]:
+                    hit = (f"cash conversion went from {c1:.0f} to {c0:.0f} days while revenue grew {g0:+.0%}", (c0 - c1) / D["A08"]["ccc_rise"])
+                elif None not in (s0, s1) and s0 - s1 >= D["A08"]["dso_rise"] and g0 < D["A08"]["growth_max_dso"]:
+                    hit = (f"receivable days went from {s1:.0f} to {s0:.0f} while revenue grew {g0:+.0%}", (s0 - s1) / D["A08"]["dso_rise"])
+                if hit:
+                    out.append(_anomaly("A08", x, panel, hit[0], hit[1], ["revenue", "cogs", "cov:ar", "cov:inv", "cov:ap"], price=False))
+            if gate("A19", x):
+                sh, da = cv.get("debt_due_24m_share"), cv.get("debt_to_assets")
+                if None not in (sh, da) and sh >= D["A19"]["due_share_min"] and da >= D["A19"]["debt_assets_min"]:
+                    out.append(_anomaly("A19", x, panel, f"{sh:.0%} of long-term debt is due within 24 months; long-term debt is {da:.0%} of assets",
+                                        sh / D["A19"]["due_share_min"], ["assets", "cov:ltd", "cov:due1", "cov:due2"]))
+            if gate("A20", x):
+                f0, sbc, sr = (m.get("fcf") or [None])[0], cv.get("sbc"), cv.get("sbc_to_revenue")
+                if None not in (f0, sbc, sr) and 0 < f0 < sbc and sr >= D["A20"]["sbc_rev_min"]:
+                    out.append(_anomaly("A20", x, panel, f"free cash flow {f0 / 1e6:,.0f} million is below stock compensation {sbc / 1e6:,.0f} million "
+                                        f"({sr:.0%} of revenue)", sr / D["A20"]["sbc_rev_min"], ["ocf", "capex", "revenue", "cov:sbc"]))
+            if gate("A21", x):
+                br, dg = cv.get("buybacks_to_revenue"), m.get("diluted_shares_growth")
+                if None not in (br, dg) and br >= D["A21"]["buyback_rev_min"] and dg >= D["A21"]["shares_growth_min"]:
+                    out.append(_anomaly("A21", x, panel, f"buybacks were {br:.1%} of revenue, yet diluted shares rose {dg:+.1%}",
+                                        br / D["A21"]["buyback_rev_min"], ["revenue", "shares_wad", "cov:buyback"]))
     # A09 company vs industry divergence
     by_ind = {}
     for c, x in ok.items():
