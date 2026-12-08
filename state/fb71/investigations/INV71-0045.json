@@ -1,0 +1,133 @@
+{
+ "id": "INV71-0045",
+ "kind": "fb72_followup",
+ "agenda_id": "Q71-0056",
+ "selected_by": "the loop, from its own approved queue (highest tier, then score)",
+ "started": "2026-12-08T00:14:50+00:00",
+ "ended": "2026-12-08T00:14:51+00:00",
+ "question": "R11 follow-up: which universe did BOT 3's H71-0005 test read (from its code), and what do R8, R10 and R15's misses mean?",
+ "original_hypothesis": [
+  "H71-0005"
+ ],
+ "signature": null,
+ "reasoning_chain": [
+  {
+   "step": "observe",
+   "note": "R11 follow-up: which universe did BOT 3's H71-0005 test read (from its code), and what do R8, R10 and R15's misses mean?"
+  },
+  {
+   "step": "why it matters",
+   "note": "tier 0 score 21: {\"analytical_value\": 2, \"evidence_quality\": 2, \"missing_evidence_importance\": 1, \"falsifiability\": 2, \"novelty\": 2, \"economic_plausibility\": 2, \"data_accessibility\": 3, \"financial_significance\": 3, \"research_cost\": 2, \"misleading_risk\": 2}"
+  },
+  {
+   "step": "retrieve existing knowledge",
+   "note": "FB68 retrieval: ['H71-0005 Earnings far above operating cash flow tend to fade the next year', 'D03 - From cash conversion to a test specification for BOT 3', '00 - Financial Brain 71.0 Autonomous Research Command Center', 'Financial Brain 71.0 Cognition hub', \"INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings\"]; memory: 0 prior hypotheses, 0 prior investigations, 0 recorded failures; lessons consulted: none matched"
+  },
+  {
+   "step": "identify missing evidence",
+   "note": "none beyond the stated biases"
+  },
+  {
+   "step": "generate explanations",
+   "note": ""
+  },
+  {
+   "step": "investigate the strongest",
+   "note": "R11 follow-up: point-in-time universe in code: True | R8 (post hoc): X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the adaptation t (rank-correlation t) | R10 (post hoc): the only miss is RCOMBO, the random counterpart of COMBO: both combination agents have one variant. FB71's check compared it with the three-variant ranking agents: a gap in FB71's specification, not a defect in FB72 | R15 (post hoc): M-0115's 27-37% is close to cycle 1's range (base variants and the evaluation run: -36.5% to -25.3%); cycle 2's agents ran from -41.6% to -17.6%. Every one is beyond the 8% paper kill switch, so the escalation stands; the range quoted for cycle 2 does not"
+  },
+  {
+   "step": "search for contradictory evidence",
+   "note": "none found in the allowed sources"
+  },
+  {
+   "step": "investment implications",
+   "note": "none: research only"
+  },
+  {
+   "step": "confidence and uncertainty",
+   "note": "MODERATE"
+  },
+  {
+   "step": "testable hypotheses",
+   "note": "H71-0005"
+  },
+  {
+   "step": "next research task",
+   "note": "none"
+  },
+  {
+   "step": "record",
+   "note": "registry + state/fb71/investigations/INV71-0045.json"
+  },
+  {
+   "step": "update memory",
+   "note": "recall index updated"
+  },
+  {
+   "step": "stop",
+   "note": "question answered within budget"
+  }
+ ],
+ "sources": [
+  "refs/remotes/origin/claude-3/fb72 at 8061bb9",
+  "state/fb71/fb72_review.json"
+ ],
+ "verified_facts": [
+  {
+   "claim": "tools/fb72/eco.py:707 `P = W.panel(m)`: the H71-0005 test reads the ecosystem panel of formation month m",
+   "source": "refs/remotes/origin/claude-3/fb72 at 8061bb9",
+   "value": 707
+  },
+  {
+   "claim": "tools/fb72/eco.py:274 `P = D.panel(m)`: the ecosystem panel is cycle 1's lab panel",
+   "source": "refs/remotes/origin/claude-3/fb72 at 8061bb9",
+   "value": 274
+  },
+  {
+   "claim": "tools/fb72/lab.py:494 `for j in self.U[m]:`: the lab panel holds only the members of month m",
+   "source": "refs/remotes/origin/claude-3/fb72 at 8061bb9",
+   "value": 494
+  },
+  {
+   "claim": "tools/fb72/lab.py:436 `self.universe_fn = universe or Q.universe_at`: membership comes from FB40's point-in-time universe function",
+   "source": "refs/remotes/origin/claude-3/fb72 at 8061bb9",
+   "value": 436
+  },
+  {
+   "claim": "tools/fb72/lab.py:445 `sh = self.shells.get(int(self.L[\"cik_of\"][j]))`: FB69.1's SPAC/shell registry removes shells near their closing",
+   "source": "refs/remotes/origin/claude-3/fb72 at 8061bb9",
+   "value": 445
+  }
+ ],
+ "assumptions": [],
+ "counterarguments": [],
+ "conclusion": "H71-0005 is FALSIFIED. R11 follow-up: point-in-time universe in code: True | R8 (post hoc): X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the adaptation t (rank-correlation t) | R10 (post hoc): the only miss is RCOMBO, the random counterpart of COMBO: both combination agents have one variant. FB71's check compared it with the three-variant ranking agents: a gap in FB71's specification, not a defect in FB72 | R15 (post hoc): M-0115's 27-37% is close to cycle 1's range (base variants and the evaluation run: -36.5% to -25.3%); cycle 2's agents ran from -41.6% to -17.6%. Every one is beyond the 8% paper kill switch, so the escalation stands; the range quoted for cycle 2 does not | R12 (post hoc): BOT 3's H71-0005 code uses Newey-West with 6 lags for its twelve overlapping monthly cohorts (the package's other statistics use 3); with t 0.03 no lag choice changes the verdict. Messages for BOT 3: name the universe in the frozen protocol text; X6's 'selection-period t' should say which t; the 27-37% drawdown range is cycle 1's.",
+ "test_outcomes": null,
+ "mistakes": [],
+ "lessons": [
+  "a stated falsification rule is applied when it is met, even when the fundamental half of a hypothesis replicated: the two halves are kept apart in the record instead of letting the surviving half carry the failed one"
+ ],
+ "future_questions": [],
+ "retrieved_notes": [
+  "H71-0005 Earnings far above operating cash flow tend to fade the next year",
+  "D03 - From cash conversion to a test specification for BOT 3",
+  "00 - Financial Brain 71.0 Autonomous Research Command Center",
+  "Financial Brain 71.0 Cognition hub",
+  "INV71-0040 Challenge cycle does 'high accruals precede weaker next-year earnings"
+ ],
+ "memory_recall": {
+  "mapped_mechanism": null,
+  "prior_hypotheses": [],
+  "prior_investigations": [],
+  "recorded_failures": [],
+  "owner_ledger_check": []
+ },
+ "confidence": "MODERATE",
+ "stop_reason": "question answered within budget",
+ "analogy": null,
+ "debate": null,
+ "redteam": null,
+ "supersedes": null,
+ "lessons_consulted": [],
+ "lessons_applied": []
+}

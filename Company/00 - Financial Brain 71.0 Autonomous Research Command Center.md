@@ -5,12 +5,12 @@ tags:
   - type/dashboard
   - domain/methods
 generated: tools/fb71/dashboard.py (fb71-dashboard-1)
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Financial Brain 71.0 — Autonomous Research Command Center
 
-Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `b949df903dd4`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
+Every number below is read from a file an FB71 step wrote, or measured when this note was generated (repository at `41a426414384`). Regenerate with `python -m tools.fb71 dashboard`. FB71 is research only: it places no order, changes no strategy, approves nothing and claims nothing about returns.
 
 > [!warning] Not an unattended service. The research loop runs when a command starts it (`python -m tools.fb71 run`); no scheduler is installed, so FB71 does not claim to research continuously. The debate roles are scripted role-based analysis (deterministic code, one author, no independent model calls).
 
@@ -18,14 +18,14 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Measure | Value |
 |---|---|
-| Research-loop runs | 13 completed runs; 43 investigations recorded (one run was interrupted and resumed); each run stops by a written rule |
-| Questions in the agenda | 52: bot1_ideas 13, owner_question 9, mechanism 5, challenge 4, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, causal 2, accounting_check 1, expectations 1, analogy 1, correction 1 |
-| Agenda status | DONE 44, DEFERRED 8 |
-| Hypotheses | 7: FALSIFIED 2, EVIDENCE INCOMPLETE 2, CHALLENGED 2, READY FOR FORMAL TESTING 1 |
-| Mechanism tests registered before running | 20 (C1 C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK, C2 C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED, T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED, X1 SURVIVES, X2 SURVIVES, X3 SURVIVES, X4 SURVIVES, X5 SURVIVES, X6 SURVIVES, X7 SURVIVES, X8 SURVIVES, X9 SURVIVES) |
-| Corrections on record | 2 test corrections, 6 investigations that supersede an earlier one |
-| Registry | 513 events, hash chain intact: True |
-| Notes in Research/Cognition | 118 ((hub) 3, Assessment 1, Calibration 1, Causal 2, Challenges 1, Demonstrations 13, Frameworks 11, Graph 2, Hypotheses 7, Investigations 43, Knowledge 14, Lab 3, Lessons 1, Mechanism tests 9, Proposals 1, Questions 6) |
+| Research-loop runs | 15 completed runs; 45 investigations recorded (one run was interrupted and resumed); each run stops by a written rule |
+| Questions in the agenda | 56: bot1_ideas 13, owner_question 11, mechanism 5, challenge 4, contradiction 3, restatement 3, earnings_quality 3, followup_test 2, bot1_package 2, identity_gap 2, causal 2, accounting_check 1, expectations 1, analogy 1, correction 1, fb72_review 1, fb72_followup 1 |
+| Agenda status | DONE 46, DEFERRED 10 |
+| Hypotheses | 7: FALSIFIED 3, EVIDENCE INCOMPLETE 2, CHALLENGED 2 |
+| Mechanism tests registered before running | 35 (C1 C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK, C2 C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED, FB72R-R1 HOLDS, FB72R-R10 DOES NOT HOLD, FB72R-R11 DOES NOT HOLD, FB72R-R12 HOLDS, FB72R-R13 HOLDS, FB72R-R14 HOLDS, FB72R-R15 DOES NOT HOLD, FB72R-R2 HOLDS, FB72R-R3 HOLDS, FB72R-R4 HOLDS, FB72R-R5 HOLDS, FB72R-R6 HOLDS, FB72R-R7 HOLDS, FB72R-R8 DOES NOT HOLD, FB72R-R9 HOLDS, T1 SUPPORTED, T2 NOT SUPPORTED, T3 SUPPORTED, T4 SUPPORTED, T5 FALSIFIED, T6 DESCRIPTIVE ONLY, T7 FALSIFIED, T8 SUPPORTED, T9 SUPPORTED, X1 SURVIVES, X2 SURVIVES, X3 SURVIVES, X4 SURVIVES, X5 SURVIVES, X6 SURVIVES, X7 SURVIVES, X8 SURVIVES, X9 SURVIVES) |
+| Corrections on record | 2 test corrections, 7 investigations that supersede an earlier one |
+| Registry | 570 events, hash chain intact: True |
+| Notes in Research/Cognition | 121 ((hub) 3, Assessment 1, Calibration 1, Causal 2, Challenges 1, Demonstrations 13, Frameworks 11, Graph 2, Hypotheses 7, Investigations 45, Knowledge 14, Lab 3, Lessons 1, Mechanism tests 9, Proposals 1, Questions 6, Reviews 1) |
 | Reasoning graph | 46 concepts, 35 links: MEASURED 24, DOCUMENTED 5, ANECDOTE 3, HYPOTHESISED 1, REJECTED 2 |
 | Held-out benchmark (run once) | FB71 0.84 vs FB68 0.303 (21 vs 4 of 25 items fully passed) |
 | BOT 3 handoffs | 1 |
@@ -35,14 +35,14 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 
 | Part | Measured result |
 |---|---|
-| Failure learning | 73 lessons in the registry (data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 5, reasoning failure 4, data artifact (BOT 1) 2 ...); retrieved before every investigation and recorded in it |
+| Failure learning | 78 lessons in the registry (data artifact 2, falsified hypothesis 3, investigation mistake 9, software failure 5, reasoning failure 5, data artifact (BOT 1) 2 ...); retrieved before every investigation and recorded in it |
 | Challenge cycle | 9 of 9 registered challenges survived; H71-0005's fundamental evidence support raised to HIGH ([[Challenge cycle - FB71's strongest conclusions under attack]]) |
 | Causal chains | C1: C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK; C2: C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED ([[Causal chain C1 - from interest rates to consumer spending]], [[Causal chain C2 - from technology to profitability]]) |
-| Calibration | 16 probabilities stated before results: Brier 0.157 vs 0.25 for a constant 0.5, mean stated 0.632 vs hit rate 0.812 (under-confident, small set); out of time, accruals -> next-year earnings fall: skill +3.6% over the base rate; out of time, return on assets -> next-year return on assets lower: skill +7.2% over the base rate; 4 forward predictions pending |
+| Calibration | 31 probabilities stated before results: Brier 0.1568 vs 0.25 for a constant 0.5, mean stated 0.714 vs hit rate 0.774 (under-confident, small set); out of time, accruals -> next-year earnings fall: skill +3.6% over the base rate; out of time, return on assets -> next-year return on assets lower: skill +7.2% over the base rate; 6 forward predictions pending |
 | Intuition | 16 frameworks (6 new), each SIGNAL translated into competing hypotheses, a prediction and an invalidation condition ([[Intuition framework - sixteen ways investors read a company]]) |
 | Research lab | ten perspectives with different methods, run on 3 companies; disagreements kept; labelled: not independent validation |
 | BOT 1 (FD-70) | 35 current ideas: NEEDS DATA 31, REJECT 4; both earlier KEEPs withdrawn after a one-off-items check (FB71's own mistake, recorded); priorities by novelty, plausibility, evidence quality, testability |
-| BOT 3 | proposals P71-01 (accruals, with costs and risks) and P71-02 (one-off items) sent (M-0113); FB72 review not possible: its branch is not on GitHub |
+| BOT 3 | FB72 packages C1 and C2 reviewed with separate code: 11 of 15 pre-registered checks hold (misses explained: two gaps in FB71's own check wording, one undocumented universe, one drawdown range) ([[Review of BOT 3's FB72 evidence packages - C1 and C2]]); BOT 3's test of H71-0005: fundamentals replicated, no return effect after costs: H71-0005 FALSIFIED; P71-02 carries a stated probability (0.45) |
 | Independent assessment | protocol and harness ready ([[Independent assessment protocol - questions FB71 never sees]]); no reviewer chosen yet, so no freeze and no run |
 
 > [!warning] FB71.1's improvements are measured on FB71's own tests and data. The independent assessment has not run: until it does, no claim of general improvement is made.
@@ -55,11 +55,11 @@ Every number below is read from a file an FB71 step wrote, or measured when this
 | [[H71-0002 Short-term and maturing debt decides who pays for a rate rise first]] | EVIDENCE INCOMPLETE | LOW | DISCOVERED → RESEARCHING → EVIDENCE INCOMPLETE | T2 NOT SUPPORTED |
 | [[H71-0003 The big cloud companies' capital spending is the chip makers' revenue in the same year]] | CHALLENGED | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED | T4 SUPPORTED |
 | [[H71-0004 Companies that spend most of their cash flow on acquisitions earn lower returns afterwards]] | FALSIFIED | LOW | DISCOVERED → RESEARCHING → FALSIFIED | T5 FALSIFIED |
-| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | READY FOR FORMAL TESTING | HIGH | DISCOVERED → RESEARCHING → CHALLENGED → PLAUSIBLE BUT UNTESTED → READY FOR FORMAL TESTING | T3 SUPPORTED |
+| [[H71-0005 Earnings far above operating cash flow tend to fade the next year]] | FALSIFIED | LOW | DISCOVERED → RESEARCHING → CHALLENGED → PLAUSIBLE BUT UNTESTED → READY FOR FORMAL TESTING → CHALLENGED → FALSIFIED | T3 SUPPORTED |
 | [[H71-0006 When the cloud spenders' capex growth slows sharply, chip makers' revenue falls within a year]] | CHALLENGED | MODERATE | DISCOVERED → RESEARCHING → CHALLENGED | T9 SUPPORTED |
 | [[H71-0007 Strong results can still disappoint when expectations were higher]] | EVIDENCE INCOMPLETE | LOW | DISCOVERED → RESEARCHING → EVIDENCE INCOMPLETE → RESEARCHING → EVIDENCE INCOMPLETE | T6 DESCRIPTIVE ONLY |
 
-Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H71-0004. Validated: none (only BOT 3 can).
+Active: H71-0002, H71-0003, H71-0006, H71-0007. Rejected: H71-0001, H71-0004, H71-0005. Validated: none (only BOT 3 can).
 
 ## Investigations (chosen by the loop from its own queue)
 
@@ -108,6 +108,8 @@ Active: H71-0002, H71-0003, H71-0005, H71-0006, H71-0007. Rejected: H71-0001, H7
 | [[INV71-0041 Re-review BOT 1's FD-70 detector A02 (free cash flow improving faster]] | bot1_ideas | BOT 1 detector A02 (free cash flow improving faster than earnings): 9 ideas: NEEDS DATA 8, REJECT 1. Independent re-check: 25 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic |
 | [[INV71-0042 Re-review BOT 1's FD-70 detector A03 (deteriorating earnings quality)]] | bot1_ideas | BOT 1 detector A03 (deteriorating earnings quality): 3 ideas: NEEDS DATA 2, REJECT 1. Independent re-check: 10 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's forensic check of its K |
 | [[INV71-0043 Re-review BOT 1's FD-70 detector A07 (unexpected change in margins)]] | bot1_ideas | BOT 1 detector A07 (unexpected change in margins): 3 ideas: REJECT 2, NEEDS DATA 1. Independent re-check: 36 figures agree, 0 disagree. No idea is a recommendation; verdicts go back to BOT 1. Re-review after FB71's one-off check extended to |
+| [[INV71-0044 Review BOT 3's FB72 evidence packages PKG-FB72-C1 and PKG-FB72-C2]] | fb72_review | Review of BOT 3's FB72 packages C1 and C2 (8061bb9): 11 of 15 registered checks hold; not holding: R8, R10, R11, R15. FB72's verdicts are BOT 3's and are not changed: cycle 1's evaluation stays INCONCLUSIVE, cycle 2 advanced nothing. For H7 |
+| [[INV71-0045 R11 follow-up which universe did BOT 3's H71-0005 test read (from its]] | fb72_followup | H71-0005 is FALSIFIED. R11 follow-up: point-in-time universe in code: True / R8 (post hoc): X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the adaptation t ( |
 
 ## Evidence gaps
 
@@ -178,7 +180,7 @@ FD-70 review: 35 ideas, NEEDS DATA 31, REJECT 4; reply M-0100. See [[Review of B
 
 | To | Item | Status |
 |---|---|---|
-| BOT 3 | [[H71-0005 Earnings far above operating cash flow tend to fade the next year]]: formal test specification (`state/fb71/handoffs/H71-0005.json`) | sent (M-0098); BOT 3 owns validation |
+| BOT 3 | [[H71-0005 Earnings far above operating cash flow tend to fade the next year]]: formal test specification (`state/fb71/handoffs/H71-0005.json`) | sent (M-0098); tested by BOT 3; now FALSIFIED (2026-12-08) |
 | BOT 1 | Q71-0017: Data request to BOT 1: CCI 10-K comparative columns for 2024-12-31 (cost of revenue, gross profit) as re-presented | SENT (M-0097) |
 | BOT 3 | Q71-0018: Hand BOT 3 the utility leverage evidence for FB65 challenger CH-4 (a sector-relative threshold), to be tested only on untouched data | SENT (M-0098) |
 | BOT 1 | Q71-0020: Data request (BOT 1 or the owner): floating-rate share (NOT in XBRL; 10-K debt footnotes) | SENT (M-0097) |
@@ -187,10 +189,12 @@ FD-70 review: 35 ideas, NEEDS DATA 31, REJECT 4; reply M-0100. See [[Review of B
 | BOT 1 | Q71-0030: Data request to BOT 1: predecessor identity for XOM (CIK 2115436), HONA (CIK 2089271), VYLR (CIK 2128626) (FD-691-style identity records) | SENT (M-0099) |
 | BOT 1 | Q71-0041: Reply to BOT 1 with FB71's FD-70 verdicts (state/fb71/fd70_review.json) | SENT (M-0100) |
 | BOT 3 | Q71-0042: BOT 3 (M-0102) invites an independent BOT 2 review of FB72's decisions (data/fb72/dev|eval/decisions.json); read them once claude-3/fb72 is on GitHub and record | SENT (M-0104 (ack of M-0102; review deferred)) |
+| BOT 3 | Q71-0054: Ask BOT 3 about the H71-0005 test's controls or arithmetic that FB71's review could not confirm (R11/R12) | NOT SENT YET |
+| BOT 1 | Q71-0055: Owner: authorize (or not) a confirmatory look at an accrual-reversal return claim (a new version of H71-0005) on data neither FB71 nor BOT 3 has used; FB71 stat | NOT SENT YET |
 
 ## Validation results
 
-Nothing is validated. FB71's tests are on fundamentals only; return tests belong to BOT 3. H71-0005 is the only hypothesis ready for one.
+Nothing is validated. FB71's tests are on fundamentals only; return tests belong to BOT 3. No hypothesis is ready for one now. H71-0005 was tested by BOT 3 (FB72, development window): its fundamental premise replicated, its return claim did not, and it is FALSIFIED.
 
 ## Research-quality benchmark (frozen before any reasoning code)
 

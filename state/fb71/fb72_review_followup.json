@@ -1,0 +1,79 @@
+{
+ "universe": {
+  "point_in_time_universe_in_code": true,
+  "commit": "8061bb9",
+  "chain": [
+   {
+    "file": "tools/fb72/eco.py",
+    "line": 707,
+    "code": "P = W.panel(m)",
+    "means": "the H71-0005 test reads the ecosystem panel of formation month m"
+   },
+   {
+    "file": "tools/fb72/eco.py",
+    "line": 274,
+    "code": "P = D.panel(m)",
+    "means": "the ecosystem panel is cycle 1's lab panel"
+   },
+   {
+    "file": "tools/fb72/lab.py",
+    "line": 494,
+    "code": "for j in self.U[m]:",
+    "means": "the lab panel holds only the members of month m"
+   },
+   {
+    "file": "tools/fb72/lab.py",
+    "line": 436,
+    "code": "self.universe_fn = universe or Q.universe_at",
+    "means": "membership comes from FB40's point-in-time universe function"
+   },
+   {
+    "file": "tools/fb72/lab.py",
+    "line": 445,
+    "code": "sh = self.shells.get(int(self.L[\"cik_of\"][j]))",
+    "means": "FB69.1's SPAC/shell registry removes shells near their closing"
+   }
+  ],
+  "finding_for_bot3": "the frozen PROTOCOL-2 text for H71-0005 does not name its universe; the code uses FB40's point-in-time universe: worth one line in the protocol text"
+ },
+ "post_hoc": {
+  "R8": {
+   "reading": "X6's text says 'the selection-period t' without naming which; FB72's code uses the selection-period net-excess t, FB71 read it as the adaptation t (rank-correlation t)",
+   "mismatches_under_fb72_reading": [],
+   "survival_changes_under_fb71_reading": [],
+   "consequence": "none: the agents FB71's reading adds X6 to were already eliminated by other criteria"
+  },
+  "R10": {
+   "reading": "the only miss is RCOMBO, the random counterpart of COMBO: both combination agents have one variant. FB71's check compared it with the three-variant ranking agents: a gap in FB71's specification, not a defect in FB72"
+  },
+  "R15": {
+   "cycle_1_base_drawdowns": {
+    "H72-01:base": -0.3646,
+    "H72-03:base": -0.3633,
+    "H72-04:base": -0.3106,
+    "H72-06:base": -0.3411,
+    "H72-13:base": -0.2529,
+    "H72-14 (evaluation)": -0.2713
+   },
+   "cycle_2_drawdowns": {
+    "COMBO": -0.356,
+    "E01": -0.3066,
+    "E02": -0.303,
+    "E03": -0.4161,
+    "E04": -0.3158,
+    "E05": -0.3158,
+    "E06": -0.4003,
+    "E07": -0.2851,
+    "E08": -0.1762,
+    "E09": -0.3445,
+    "E10": -0.2368,
+    "E11": -0.3158
+   },
+   "reading": "M-0115's 27-37% is close to cycle 1's range (base variants and the evaluation run: -36.5% to -25.3%); cycle 2's agents ran from -41.6% to -17.6%. Every one is beyond the 8% paper kill switch, so the escalation stands; the range quoted for cycle 2 does not"
+  },
+  "R12": {
+   "reading": "BOT 3's H71-0005 code uses Newey-West with 6 lags for its twelve overlapping monthly cohorts (the package's other statistics use 3); with t 0.03 no lag choice changes the verdict"
+  }
+ },
+ "label": "post hoc: written after INV71-0044's results were known; nothing here is scored"
+}

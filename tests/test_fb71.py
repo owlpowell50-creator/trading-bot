@@ -182,7 +182,7 @@ class Handoffs(unittest.TestCase):
             d = json.loads(p.read_text())
             for k in ("id", "mechanism", "target_universe", "horizon", "signal", "expected_observations", "risks", "confounders", "falsification", "sources", "status"):
                 self.assertTrue(d.get(k), f"{p.name}: {k}")
-            self.assertEqual(d["status"], "READY FOR FORMAL TESTING")
+            self.assertTrue(d["status"] == "READY FOR FORMAL TESTING" or d.get("withdrawn"), f"{p.name}: a handoff that left READY must say why")
             self.assertTrue(any("point-in-time universe" in c for c in d["required_controls"]))
             self.assertTrue(any("after realistic costs" in c for c in d["required_controls"]))
 
@@ -210,6 +210,35 @@ class Bot1Ideas(unittest.TestCase):
 
 
 class FB711(unittest.TestCase):
+    def test_the_fb72_review_maths_and_refusal(self):
+        import hashlib, json as _j
+        from unittest import mock
+        from tools.fb71 import fb72review as RV
+        x = [0.01, -0.02, 0.03, 0.0, 0.015, -0.005, 0.02, -0.01, 0.005, 0.012]
+        r = RV.nw_t(x, lags=0)
+        m = sum(x) / len(x)
+        sd = (sum((v - m) ** 2 for v in x) / len(x)) ** 0.5
+        self.assertAlmostEqual(r["t"], m / (sd / len(x) ** 0.5), places=9)
+        self.assertAlmostEqual(RV.max_drawdown([0.1, -0.5, 0.2]), -0.5, places=9)
+        self.assertEqual(RV.holm({"a": 0.01, "b": 0.04, "c": 0.03}), {"a": 0.03, "c": 0.06, "b": 0.06})
+        prev, recs = "0" * 64, []
+        for i in range(3):
+            rec = {"seq": i + 1, "recorded_at": "t", "by": "x", "kind": "k", "body": {"i": i}, "prev": prev}
+            rec["hash"] = hashlib.sha256((prev + RV._canon({k: rec[k] for k in ("seq", "recorded_at", "by", "kind", "body")})).encode()).hexdigest()
+            prev = rec["hash"]
+            recs.append(rec)
+        good = "\n".join(_j.dumps(r_) for r_ in recs).encode()
+        recs[1]["body"] = {"i": 99}
+        bad = "\n".join(_j.dumps(r_) for r_ in recs).encode()
+        with mock.patch.object(RV, "blob", return_value=good):
+            self.assertTrue(RV.r1({})[1])
+        with mock.patch.object(RV, "blob", return_value=bad):
+            self.assertFalse(RV.r1({})[1])
+        with mock.patch.object(RV, "_git", side_effect=RV.subprocess.CalledProcessError(128, "git")):
+            with self.assertRaises(RV.Missing) as cm:
+                RV.ref_commit()
+            self.assertIn("git fetch origin", str(cm.exception))
+
     def test_lessons_are_complete_and_harvesting_is_idempotent(self):
         import shutil
         from tools.fb71 import lessons as LS

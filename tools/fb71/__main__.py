@@ -16,6 +16,7 @@ python -m tools.fb71 <command>
   lab TICKER            the ten-perspective research lab on one company
   proposals             formal research proposals for BOT 3
   sealed commit|freeze|run   the independent assessment harness (see tools/fb71/sealed.py)
+  fb72review            the review of BOT 3's FB72 packages (run once by the loop; this shows the result)
   verify                registry chain, frozen benchmark, policy self-check
 """
 from __future__ import annotations
@@ -97,6 +98,16 @@ def main(argv):
             print(sealed.run(argv[2], argv[3]))
         else:
             print(sealed.__doc__)
+    elif cmd == "fb72review":
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[2] / "state" / "fb71" / "fb72_review.json"
+        if not p.exists():
+            print("not run yet: fetch claude-3/fb72 (see tools/fb71/fb72review.py) and run the loop")
+        else:
+            d = json.loads(p.read_text())
+            print(f"{d['reviewed_commit'][:7]}: {len(d['holds'])} of {len(d['checks'])} checks hold; not holding: {d['does_not_hold']}; could not run: {d['could_not_run']}")
+            for c, r in d["checks"].items():
+                print(f"  {c} {r['verdict']} (p {r['p']}): {r['name'][:110]}")
     elif cmd == "verify":
         from . import bench, policy
         from .registry import Registry

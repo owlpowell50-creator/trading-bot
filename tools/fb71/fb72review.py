@@ -18,7 +18,8 @@ What this review is and is not:
 - verdicts stay BOT 3's: a failed check is reported to BOT 3 as a finding; FB72's decisions (including the
   INCONCLUSIVE evaluation verdict) are never rewritten by FB71.
 
-    python -m tools.fb71 fb72review [path to a claude-3/fb72 worktree]
+    git fetch origin +refs/heads/claude-3/fb72:refs/remotes/origin/claude-3/fb72   # then the loop runs it once:
+    python -m tools.fb71 run          # queue item fb72_review; python -m tools.fb71 fb72review shows the result
 """
 from __future__ import annotations
 

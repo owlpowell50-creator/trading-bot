@@ -1,8 +1,8 @@
 {
  "project": "Financial Brain 71.0 PROJECT COGNITION",
  "written_by": "claude-2 (BOT 2)",
- "updated": "2026-12-07T23:52:39+00:00",
- "repo_commit": "b949df903dd455e5a9960f48116e2de26784ca26",
+ "updated": "2026-12-08T00:18:04+00:00",
+ "repo_commit": "41a42641438429b5282944897ef0ae20d88dcd40",
  "baseline": {
   "measured_at": "2026-12-07T18:00:37+00:00",
   "repo_commit": "25c50440d653cb3c8238538b47d9e2903cd81f0a",
@@ -140,27 +140,27 @@
   ]
  },
  "registry": {
-  "events": 513,
+  "events": 570,
   "intact": true,
   "broken_at": []
  },
  "events": {
-  "AGENDA_ADD": 52,
-  "AGENDA_STATUS": 141,
-  "INVESTIGATION": 43,
-  "TEST_REGISTER": 20,
-  "TEST_RESULT": 22,
+  "AGENDA_ADD": 56,
+  "AGENDA_STATUS": 149,
+  "INVESTIGATION": 45,
+  "TEST_REGISTER": 35,
+  "TEST_RESULT": 37,
   "HYP_CREATE": 7,
-  "HYP_MOVE": 19,
-  "CONFIDENCE": 16,
+  "HYP_MOVE": 21,
+  "CONFIDENCE": 17,
   "DEBATE": 7,
   "REDTEAM": 7,
-  "RUN": 13,
-  "HYP_UPDATE": 4,
+  "RUN": 15,
+  "HYP_UPDATE": 5,
   "TEST_CORRECTION": 2,
   "BOT1_VERDICT": 80,
-  "LESSON": 73,
-  "PREDICTION": 4,
+  "LESSON": 78,
+  "PREDICTION": 6,
   "LAB": 3
  },
  "hypotheses": {
@@ -181,8 +181,8 @@
    "confidence": "LOW"
   },
   "H71-0005": {
-   "status": "READY FOR FORMAL TESTING",
-   "confidence": "HIGH"
+   "status": "FALSIFIED",
+   "confidence": "LOW"
   },
   "H71-0006": {
    "status": "CHALLENGED",
@@ -194,7 +194,7 @@
   }
  },
  "agenda": {
-  "items": 52,
+  "items": 56,
   "by_kind": {
    "contradiction": 3,
    "accounting_check": 1,
@@ -202,7 +202,7 @@
    "earnings_quality": 3,
    "mechanism": 5,
    "expectations": 1,
-   "owner_question": 9,
+   "owner_question": 11,
    "followup_test": 2,
    "analogy": 1,
    "bot1_package": 2,
@@ -210,17 +210,34 @@
    "identity_gap": 2,
    "bot1_ideas": 13,
    "challenge": 4,
-   "causal": 2
+   "causal": 2,
+   "fb72_review": 1,
+   "fb72_followup": 1
   },
   "by_status": {
-   "DONE": 44,
-   "DEFERRED": 8
+   "DONE": 46,
+   "DEFERRED": 10
   }
  },
- "investigations": 43,
+ "investigations": 45,
  "tests": {
   "C1": "C1-L1 SUPPORTED; C1-L2 WEAK; C1-L3 SUPPORTED; C1-L4 SUPPORTED; C1-L5 WEAK",
   "C2": "C2-L1 NOT MEASURABLE; C2-L2 NOT MEASURABLE; C2-L3 WEAK; C2-L4 SUPPORTED",
+  "FB72R-R1": "HOLDS",
+  "FB72R-R10": "DOES NOT HOLD",
+  "FB72R-R11": "DOES NOT HOLD",
+  "FB72R-R12": "HOLDS",
+  "FB72R-R13": "HOLDS",
+  "FB72R-R14": "HOLDS",
+  "FB72R-R15": "DOES NOT HOLD",
+  "FB72R-R2": "HOLDS",
+  "FB72R-R3": "HOLDS",
+  "FB72R-R4": "HOLDS",
+  "FB72R-R5": "HOLDS",
+  "FB72R-R6": "HOLDS",
+  "FB72R-R7": "HOLDS",
+  "FB72R-R8": "DOES NOT HOLD",
+  "FB72R-R9": "HOLDS",
   "T1": "SUPPORTED",
   "T2": "NOT SUPPORTED",
   "T3": "SUPPORTED",
@@ -301,7 +318,7 @@
   ]
  },
  "notes": {
-  "research_cognition": 118,
+  "research_cognition": 121,
   "wiki_lessons": 3
  },
  "graph": {
@@ -436,15 +453,15 @@
  },
  "fb71_1": {
   "lessons": {
-   "lessons": 73,
+   "lessons": 78,
    "by_kind": {
     "data artifact": 2,
-    "falsified hypothesis": 2,
-    "investigation mistake": 7,
+    "falsified hypothesis": 3,
+    "investigation mistake": 9,
     "software failure": 5,
-    "reasoning failure": 4,
+    "reasoning failure": 5,
     "data artifact (BOT 1)": 2,
-    "interpretation error": 1,
+    "interpretation error": 2,
     "decision process (outcome only)": 1,
     "decision process (research)": 1,
     "decision process (data)": 3,
@@ -454,12 +471,13 @@
     "method lesson (FB71 Wiki)": 4
    },
    "by_status": {
-    "SUPPORTED": 60,
-    "PLAUSIBLE": 13
+    "SUPPORTED": 64,
+    "PLAUSIBLE": 13,
+    "LIKELY": 1
    },
-   "enforced": 67,
+   "enforced": 72,
    "by_source": {
-    "registry": 4,
+    "registry": 5,
     "investigation": 7,
     "agenda": 1,
     "tools/fb71/benchrun.py": 7,
@@ -469,14 +487,17 @@
     "owner's": 38,
     "Wiki/A": 3,
     "Wiki/Measure": 1,
-    "FB71.1": 1
+    "FB71.1": 1,
+    "INV71-0044;": 1,
+    "INV71-0044": 2,
+    "INV71-0044,": 1
    }
   },
   "calibration": {
-   "n": 16,
-   "brier": 0.157,
-   "mean_p": 0.632,
-   "hit_rate": 0.812
+   "n": 31,
+   "brier": 0.1568,
+   "mean_p": 0.714,
+   "hit_rate": 0.774
   },
   "challenges": {
    "X8": "SURVIVES",

@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: registry
 generated: tools/fb71/notes.py (FB71 PROJECT COGNITION; do not edit by hand)
-lessons: 73
+lessons: 78
 tags:
   - type/registry
   - domain/methods
@@ -11,11 +11,11 @@ tags:
 
 # Lessons registry - what the Brain learnt from its failures
 
-73 lessons, each a failure with what happened, why, whether the explanation is supported, what the Brain does differently and what enforces it. They are append-only registry events: a lesson is corrected by a new one, never rewritten. The research loop retrieves the relevant ones before every investigation and records which it consulted.
+78 lessons, each a failure with what happened, why, whether the explanation is supported, what the Brain does differently and what enforces it. They are append-only registry events: a lesson is corrected by a new one, never rewritten. The research loop retrieves the relevant ones before every investigation and records which it consulted.
 
-By kind: data artifact 2, falsified hypothesis 2, investigation mistake 7, software failure 5, reasoning failure 4, data artifact (BOT 1) 2, interpretation error 1, decision process (outcome only) 1, decision process (research) 1, decision process (data) 3, decision process (estimate) 1, decision process (risk) 2, failed strategy (owner's ledger) 38, method lesson (FB71 Wiki) 4.
+By kind: data artifact 2, falsified hypothesis 3, investigation mistake 9, software failure 5, reasoning failure 5, data artifact (BOT 1) 2, interpretation error 2, decision process (outcome only) 1, decision process (research) 1, decision process (data) 3, decision process (estimate) 1, decision process (risk) 2, failed strategy (owner's ledger) 38, method lesson (FB71 Wiki) 4.
 
-Explanation status: SUPPORTED 60, PLAUSIBLE 13. Lessons that name the code, test or check that carries them: 67; the rest are retrieval reminders only.
+Explanation status: SUPPORTED 64, PLAUSIBLE 13, LIKELY 1. Lessons that name the code, test or check that carries them: 72; the rest are retrieval reminders only.
 
 ## FB71's own failures and cross-bot lessons
 
@@ -56,6 +56,11 @@ Explanation status: SUPPORTED 60, PLAUSIBLE 13. Lessons that name the code, test
 | fb71:mistake:INV71-0043:678199d6 | FB71 marked D70-0013 (EW) and D70-0015 (ILMN) NEEDS DATA although the one-off items behind their margin changes were measurable in the filings it already had (EW: $2.78bn below continuing pre-tax income in fiscal 2024; I | measure one-off items before asking for more data: the answer may already be in the income statement | SUPPORTED | measure one-off items before asking for more data: the answer may already be in the income statement | not enforced: a retrieval reminder only |
 | wiki:Measure one-off items before calling an earnings-cash gap an | Measure one-off items before calling an earnings-cash gap an accrual | A gain on a sale or a disposal leaves earnings and cash apart for one year without any accrual that will reverse. Separate the operating residual and below-the- | SUPPORTED | A gain on a sale or a disposal leaves earnings and cash apart for one year without any accrual that will reverse. Separate the operating residual and below-the-line items, against  | Wiki note (a reminder; registered tests hold the evidence) |
 | fb71:software:lab-test-wrote-state | a self-test ran the ten-perspective lab on MSFT and wrote state/fb71/lab/MSFT.json; the file was committed with FB71.1 and, on the next notes run, became a lab note for a company no investigation had chosen | perspectives.lab always saved its output, and the notes generator rendered every file in state/fb71/lab without checking the registry | SUPPORTED | tests call lab(..., save=False); notes render a lab only when the registry holds its LAB event; the stray file was removed | perspectives.lab(save=...), notes.fb711_notes (LAB filter), tests/test_fb71 FB711 lab test |
+| fb71:falsified:H71-0005 | H71-0005 (Earnings far above operating cash flow tend to fade the next year) was falsified: the one control R11 could not confirm from the protocol text is in BOT 3's code (FB40's point-in-time universe, eco.py -> lab.py | the intuition matched a pattern that a control or the data did not support | SUPPORTED | an idea with the same mechanism needs a new reason (different universe, signal or control) before it is re-tested | memory.recall maps re-worded ideas to the falsified mechanism |
+| fb71:mistake:unfetched-branch | on 7 Dec 18:54 UTC FB71 deferred BOT 3's review request (Q71-0042) saying claude-3/fb72 was not on GitHub; GitHub's activity log shows the branch was created at 18:24 UTC. The review waited a day for no reason | this clone's fetch refspec covers only main, so `git branch -r` never lists another bot's branch; FB71 read that list instead of fetching the named ref | SUPPORTED | fetch the named ref explicitly (git fetch origin +refs/heads/B:refs/remotes/origin/B) before calling a branch missing; say 'not fetched' rather than 'not on GitHub' | tools/fb71/fb72review.ref_commit (stops with the fetch command, never with 'missing') |
+| fb71:handoff:no-return-probability | FB71 handed H71-0005 to BOT 3 with qualitative confidence (HIGH evidence support) and no probability for its return claim; BOT 3's test found no return effect, and FB71's most consequential forecast so far cannot be scor | FB71.1's calibration covered challenges and causal links only; the handoff template asked for confidence, not a probability of the outcome BOT 3 would test | SUPPORTED | every BOT 3 proposal states the probability of its testable prediction before BOT 3 runs it, and the probability goes into the forward journal | tools/check_done.py cognition (proposals need probability_stated); proposals.build writes  |
+| fb71:review:spec-gaps | two of FB71's pre-registered review checks missed for reasons in FB71's own specification: R10 compared RCOMBO (a one-variant combination agent) with three-variant ranking agents, and R8 read X6's 'selection-period t' as | the checks were written from rule texts without naming the comparison group or quoting the implementation's reading of an ambiguous phrase | SUPPORTED | a review check names its comparison group, and where a rule's text is ambiguous it states both readings and which one it scores | retrieval reminder only (no code enforces it): this lesson is consulted before reviews |
+| fb71:interpretation:fundamental-is-not-price | H71-0005's fundamental premise survived nine registered challenges and replicated on BOT 3's separate code (low-minus-high +4.3 points; FB71's panel +4.0), yet the return claim showed nothing after costs (long-short t 0. | a mechanism the market has known since 1996 can be real in the accounts and fully reflected in prices; FB71 read 'evidence support HIGH' on fundamentals as supp | LIKELY | keep the fundamental and the return claim as two hypotheses with separate confidence; a published anomaly needs a reason it is still unpriced before it is handed over | retrieval reminder only (no code enforces it) |
 
 ## The owner's dead strategies (38)
 

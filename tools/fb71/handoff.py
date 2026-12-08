@@ -201,6 +201,19 @@ def write_all(reg: Registry = None, now: datetime = None) -> dict:
             s = bot3_spec(h, reg)
             (hd / f"{h['id']}.json").write_text(json.dumps(s, indent=1, default=str) + "\n")
             specs.append(h["id"])
+    hs = reg.hypotheses()
+    for p in sorted(hd.glob("*.json")):  # a handoff whose hypothesis left READY stays on file, marked with what happened (never left stale)
+        hid = p.stem
+        if hid in specs or hid not in hs:
+            continue
+        d = json.loads(p.read_text())
+        h = hs[hid]
+        last = h["history"][-1] if h.get("history") else {}
+        if d.get("status") != h["status"]:
+            d["status"] = h["status"]
+            d["withdrawn"] = {"at": last.get("at"), "status": h["status"], "reason": last.get("reason"),
+                              "note": "this specification is no longer an open request to BOT 3; it is kept as the record of what was handed over"}
+            p.write_text(json.dumps(d, indent=1, default=str) + "\n")
     intake = bot1_intake(now)
     (OUT / "bot1_intake.json").write_text(json.dumps(intake, indent=1, default=str) + "\n")
     from . import bot1ideas as BI

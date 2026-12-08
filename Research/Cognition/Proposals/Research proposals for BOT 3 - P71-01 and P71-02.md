@@ -15,8 +15,8 @@ tags:
 ## P71-01: Accrual reversal: companies whose earnings run furthest ahead of operating cash flow, tested for later returns
 
 - **hypothesis:** H71-0005
-- **status in fb71:** READY FOR FORMAL TESTING
-- **fb71 evidence support:** HIGH
+- **status in fb71:** FALSIFIED
+- **fb71 evidence support:** LOW
 - **economic mechanism:** Accruals (receivables, inventory, deferred costs) reverse: profit recorded before cash arrives is partly given back when estimates are trued up.
 - **relevant market:** US large caps: S&P 500 non-financial companies with assets of at least $1bn, on a point-in-time membership list (BOT 1's FB69.1 universe or BOT 3's), not today's members
 - **testable prediction:** a portfolio of the lowest accrual quintile beats the highest accrual quintile, sector-neutral, over the 12 months after the 10-K is filed; the fundamental premise (weaker next-year earnings for high accruals) is already measured, the return is not
@@ -29,7 +29,9 @@ tags:
 - **expected limitations:** ["the price effect is untested by FB71", "the company-level signal is weak (skill a few per cent over the base rate), so it needs many names", "fundamentals come from today's S&P 500 members (survivorship) until BOT 3 re-runs them point in time", "results may differ after 2024 (the test window ends there)"]
 - **transaction costs:** {"annual_turnover_estimate": "about 56% of each quintile changes every year (median share staying: bottom 51%, top 36%, 14 years)", "costs_to_model": "bot/reality/execution.py's defaults for large caps (half spread 1 bp, slippage 1 bp) as a floor; short borrow costs are not in any allowed source", "rough_floor": "about 4.5 bp a year for a long-short pair at the floor costs (two sides, both legs, 56% turnover): small in absolute terms; whether a return spread exists that clears it, borrow costs and crowding is BOT 3's test"}
 - **risk considerations:** ["factor exposure: control for value, investment, profitability and momentum (FB72's lesson: an avoid list is a factor bet)", "sector concentration: test sector-neutral (X4 shows the effect inside sectors)", "short-side risk: squeezes and borrow recalls in high-accrual names; a long-only tilt avoids it", "crowding: a published anomaly can be traded away; compare the earlier and later halves of the evaluation period"]
-- **fb72 context:** BOT 3's FB72 reported (M-0102, not yet verifiable on GitHub) that a neighbouring signal, cash conversion with a weak price (H72-01, H72-14), was INCONCLUSIVE in development and evaluation; FB71 keeps that verdict as it is and proposes the plain accrual signal as a separate, pre-registered test
+- **fb72 context:** BOT 3's FB72 found a neighbouring signal, cash conversion with a weak price (H72-01, H72-14), INCONCLUSIVE in development and evaluation; FB71 keeps that verdict as it is (its review, INV71-0044, re-derived the development gate and the evaluation t)
+- **bot3 result:** {"fundamental": "REPLICATED by BOT 3's separate code on a point-in-time universe (development window)", "returns": "NO RETURN EFFECT IN DEVELOPMENT", "long_short_t": 0.028, "long_only_mean_per_month": -0.00082, "hypothesis_status_now": "FALSIFIED", "review": "INV71-0044 and INV71-0045 (state/fb71/fb72_review.json, fb72_review_followup.json)", "contamination": "claude-3 has seen cycle 1's H72-01 (cash conversion) and H72-18 results on this window"}
+- **probability stated:** none before BOT 3's test: FB71 handed H71-0005 over with qualitative confidence only, so its most consequential outcome cannot be scored (lesson fb71:handoff:no-return-probability). For a new version on data neither bot has used FB71 states P(long-short t >= 2) = 0.10 (forward journal P71-H5-CONFIRM)
 - **owner:** BOT 3 (claude-3) tests; the owner decides anything beyond research
 - **not claimed:** no return, edge or tradability claim
 
@@ -48,6 +50,7 @@ tags:
 - **expected limitations:** ["3% of company-years lack the lines needed to measure the residual", "XBRL line choices differ between companies"]
 - **transaction costs:** {"note": "no extra trading: the refinement only removes names from the existing signal"}
 - **risk considerations:** ["fewer names, so more concentration", "a development-sample improvement can be noise: the evaluation look decides"]
+- **probability stated:** {"p": 0.45, "claim": "the testable prediction above holds in BOT 3's development sample", "stated": "8 Dec 2026, before any test of the refinement", "basis": "H72-01's development t was 0.50 with the right sign (FB71 has read it); one-off items are 15-16% of both accrual tails (X9), so removing them changes the signal at the margin; a coin-flip prior shaded down for the information one-off items may carry", "journal": "P71-02-DEV"}
 - **owner:** BOT 3 (claude-3), only if it judges the refinement worth a development run
 - **not claimed:** no return claim
 

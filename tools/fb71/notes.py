@@ -185,7 +185,7 @@ def build() -> dict:
         L += [f"# {inv_name(r)}", "", f"> [!info] Chosen by {r['selected_by']} (agenda item {r['agenda_id']}), {r['started']} to {r['ended']} UTC. Stop: {r['stop_reason']}.", "",
               f"**Question.** {r['question']}", "", f"**Conclusion.** {link_for(str(r['conclusion']), names)}", ""]
         if r.get("supersedes"):
-            L += [f"> [!warning] Supersedes {', '.join('[[' + names.get(s, s) + ']]' for s in r['supersedes'])}: the earlier record stays as it was written.", ""]
+            L += [f"> [!warning] Supersedes {', '.join(('[[' + names[s] + ']]') if s in names else f'{s} (queue item)' for s in r['supersedes'])}: the earlier record stays as it was written.", ""]
         L += ["## Reasoning chain (14 steps)", "", "| Step | Note |", "|---|---|"]
         for s in r["reasoning_chain"]:
             L.append(f"| {s['step']} | {link_for(str(s['note'])[:900].replace('|', '/'), names)} |")
@@ -726,4 +726,39 @@ def fb711_notes(W, reg, names, hub, cc):
     L += ["", "## Status", ""] + [f"- {k}: {v}" for k, v in SE.PROTOCOL_STATUS.items()] + ["", "## Related", "", f"- [[{hub}]]", f"- [[{cc}]]"]
     W.put("Assessment", t, L)
     titles.append(t)
+
+    # --- review of BOT 3's FB72 packages
+    rp = ROOT / "state" / "fb71" / "fb72_review.json"
+    if rp.exists():
+        rv = json.loads(rp.read_text())
+        fu_p = ROOT / "state" / "fb71" / "fb72_review_followup.json"
+        fu = json.loads(fu_p.read_text()) if fu_p.exists() else {}
+        t = "Review of BOT 3's FB72 evidence packages - C1 and C2"
+        L = fm("Research", "review", ["type/research", "domain/quantitative", "domain/methods"],
+               {"reviewed_commit": rv["reviewed_commit"][:7], "checks_hold": len(rv["holds"]), "checks": len(rv["checks"])})
+        L += [f"# {t}", "", f"> [!warning] {rv['label']}.", "",
+              f"BOT 3 asked for this review (M-0102, M-0115). FB71 wrote fifteen checks with the probability it gave each beforehand, committed them, then ran them with its own "
+              f"code against `claude-3/fb72` at `{rv['reviewed_commit'][:7]}`, reading BOT 3's files as git objects and changing none. **{len(rv['holds'])} of {len(rv['checks'])} hold.** "
+              "FB72's verdicts are BOT 3's: cycle 1's evaluation stays INCONCLUSIVE and cycle 2 advanced nothing.", "",
+              "## The registered checks", ""]
+        L += _tbl(["Check", "Package", "What", "Stated p", "Verdict"], [[c, r["package"], r["name"][:140], r["p"], r["verdict"]] for c, r in rv["checks"].items()])
+        L += ["", "## What the misses mean (post hoc, not scored)", ""]
+        u = fu.get("universe") or {}
+        if u:
+            L += [f"- **R11** (the H71-0005 test's universe was not named in the frozen protocol text): the code reads FB40's point-in-time universe, "
+                  + " -> ".join(f"`{c['file']}:{c['line']}`" for c in u["chain"]) + ". A documentation gap, not a missing control."]
+        for k, v in (fu.get("post_hoc") or {}).items():
+            L.append(f"- **{k}**: {v['reading']}" + (f"; {v['consequence']}" if v.get("consequence") else ""))
+        r13, r14 = rv["checks"]["R13"]["result"], rv["checks"]["R14"]["result"]
+        L += ["", "## H71-0005, FB71's own hypothesis", "",
+              f"BOT 3's pre-registered development test (2017-2020 returns FB71 never used, point-in-time universe, sector-relative, 10 bp a side): the fundamental "
+              f"premise replicated ({r14['bot3_points']:+.2f} points low-minus-high; FB71's own panel on the same fiscal years {r13['low_minus_high_points']:+.2f}), but the "
+              "long-short return was nil after costs (t 0.03) and the long-only low-accrual book trailed its sectors slightly (t -0.46). That meets the falsification rule FB71 wrote in its "
+              "handoff and in P71-01, so H71-0005 is **FALSIFIED** (INV71-0045). The fundamental result stays on record; a new version on data neither bot has used "
+              "needs the owner and a reason the anomaly would still be unpriced (FB71 states P = 0.10 that it would show an effect).", "",
+              "## Not checked", ""] + [f"- {x}" for x in rv["not_checked"]] + ["", f"> [!note] {rv['contamination_disclosure']}.", "",
+              "## Related", "", f"- [[{hub}]]", f"- [[{names.get('H71-0005', 'H71-0005')}]]", "- [[Research proposals for BOT 3 - P71-01 and P71-02]]",
+              "- [[Calibration report - FB71's stated and fitted probabilities]]", "- [[Lessons registry - what the Brain learnt from its failures]]"]
+        W.put("Reviews", t, L)
+        titles.append(t)
     return titles

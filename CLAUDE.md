@@ -64,7 +64,7 @@ python -m tools.fb68 all | ask "question" | benchmark | reproduce | baseline-che
 python -m tools.fb691 status | evaluate | demo | trust CIK [YYYY-MM] | note   # FB69.1 data repair (PLAYBOOK section 22; full run in GitHub: Actions -> FB69.1)
 python -m tools.fb692 status | matrix | note   # FB69.2 identity continuity (PLAYBOOK section 26; run in GitHub: Actions -> FB69.2)
 python -m tools.fb70 status | foundation | handoff | note   # FB70 market discovery (PLAYBOOK section 23; scan and demos in GitHub: Actions -> FB70)
-python -m tools.fb71 run [N] | ask "question" | idea "text" | bench dev | all | verify | lessons | calibration | lab TICKER | proposals | sealed   # FB71 autonomous research (PLAYBOOK section 24)
+python -m tools.fb71 run [N] | ask "question" | idea "text" | bench dev | all | verify | lessons | calibration | lab TICKER | proposals | sealed | fb72review   # FB71 autonomous research (PLAYBOOK section 24)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea
