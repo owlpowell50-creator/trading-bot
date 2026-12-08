@@ -1,0 +1,1173 @@
+{
+ "vocabulary": "(used the same way everywhere from FB72.1 on):\n  hypothesis      an economic claim with a mechanism (a card, an agent definition, a proposal). Nothing is computed.\n  strategy        an executable rule set for one hypothesis: universe, signal, entry, exit, sizing, costs.\n  variant         one parameter setting of a strategy. The 'base' is the variant decisions use.\n  agent           (cycle 2) a strategy with a fixed adaptation procedure: three preregistered variants, one chosen on the\n                  selection period by a fixed rule, then judged on the survival period.\n  trial           one signal definition whose returns were computed on market data in one research window. The unit of\n                  multiple-testing counts. Running the chosen variant on the survival period continues its trial.\n  control arm     a trial run only to interpret another one (H72-18 beside H72-01). It counts as a trial.\n  formal test     a preregistered decision rule applied once to a named statistic (a development gate, the H72-14\n                  evaluation, BOT 2's H71-0005 test). A formal test uses one or more trials.\n  random control  an agent with random scores put through the same procedure. It measures how often the procedure passes\n                  noise. It is a computation, not a trial of an economic hypothesis, and never enters a deflated Sharpe count.\n  baseline        a portfolio of an already-known factor, shown for comparison. Never a candidate.\n  post-hoc run    a computation added after results were seen. It can inform design; it is never evidence.",
+ "sharpe_definition": "mean / sample sd (n-1) of monthly net excess over the equal-weight universe, not annualised, times the predicted sign",
+ "trials": [
+  {
+   "trial": "C1-D01",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-01",
+   "variant": "base",
+   "role": "base",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": 0.0009738195253696668,
+   "sharpe_raw_sample_sd": 0.049440452570411964,
+   "sharpe_signed": 0.049440452570411964,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.04996364653268467,
+    "deflated_sharpe_block_signed_population_sd": 0.049963646532684654,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.049440452570411964
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-01:base'].series"
+  },
+  {
+   "trial": "C1-D02",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-01",
+   "variant": "top20",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0005811787483476135,
+   "sharpe_raw_sample_sd": -0.027967855281237897,
+   "sharpe_signed": -0.027967855281237897,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.028263819663845835,
+    "deflated_sharpe_block_signed_population_sd": -0.028263819663845835,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.027967855281237873
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-01:top20'].series"
+  },
+  {
+   "trial": "C1-D03",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-01",
+   "variant": "top40",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": 0.000921854338385774,
+   "sharpe_raw_sample_sd": 0.05182842184472449,
+   "sharpe_signed": 0.05182842184472449,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.0523768860268568,
+    "deflated_sharpe_block_signed_population_sd": 0.0523768860268568,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.0518284218447245
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-01:top40'].series"
+  },
+  {
+   "trial": "C1-D04",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-03",
+   "variant": "base",
+   "role": "base",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0015626160965108115,
+   "sharpe_raw_sample_sd": -0.10838484011757953,
+   "sharpe_signed": -0.10838484011757953,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.10953180158340853,
+    "deflated_sharpe_block_signed_population_sd": -0.10953180158340853,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.10838484011757951
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-03:base'].series"
+  },
+  {
+   "trial": "C1-D05",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-03",
+   "variant": "down1",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0015457305281713055,
+   "sharpe_raw_sample_sd": -0.1341345518549191,
+   "sharpe_signed": -0.1341345518549191,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.13555400463122003,
+    "deflated_sharpe_block_signed_population_sd": -0.13555400463122,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.13413455185491904
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-03:down1'].series"
+  },
+  {
+   "trial": "C1-D06",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-03",
+   "variant": "down4",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0013487114825869904,
+   "sharpe_raw_sample_sd": -0.07207565257022125,
+   "sharpe_signed": -0.07207565257022125,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.0728383791289618,
+    "deflated_sharpe_block_signed_population_sd": -0.0728383791289618,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.07207565257022128
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-03:down4'].series"
+  },
+  {
+   "trial": "C1-D07",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-04",
+   "variant": "base",
+   "role": "base",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": 0.0035130383909953294,
+   "sharpe_raw_sample_sd": 0.22741518009768064,
+   "sharpe_signed": 0.22741518009768064,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.22982175695874027,
+    "deflated_sharpe_block_signed_population_sd": 0.22982175695874027,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.22741518009768072
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-04:base'].series"
+  },
+  {
+   "trial": "C1-D08",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-04",
+   "variant": "pts3",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": 0.0006414483684969928,
+   "sharpe_raw_sample_sd": 0.05424417349991779,
+   "sharpe_signed": 0.05424417349991779,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.05481820190354561,
+    "deflated_sharpe_block_signed_population_sd": 0.05481820190354561,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.054244173499917815
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-04:pts3'].series"
+  },
+  {
+   "trial": "C1-D09",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-04",
+   "variant": "pts8",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": 0.0014252966998738468,
+   "sharpe_raw_sample_sd": 0.0563771079856844,
+   "sharpe_signed": 0.0563771079856844,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.05697370775318241,
+    "deflated_sharpe_block_signed_population_sd": 0.05697370775318242,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.05637710798568438
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-04:pts8'].series"
+  },
+  {
+   "trial": "C1-D10",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-06",
+   "variant": "base",
+   "role": "base",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0010741353608236946,
+   "sharpe_raw_sample_sd": -0.09055074602870664,
+   "sharpe_signed": -0.09055074602870664,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.09150898166649808,
+    "deflated_sharpe_block_signed_population_sd": -0.09150898166649811,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.09055074602870662
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-06:base'].series"
+  },
+  {
+   "trial": "C1-D11",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-06",
+   "variant": "bottom25",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0014984983365856448,
+   "sharpe_raw_sample_sd": -0.09916002527539798,
+   "sharpe_signed": -0.09916002527539798,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.10020936693441716,
+    "deflated_sharpe_block_signed_population_sd": -0.10020936693441716,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.09916002527539797
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-06:bottom25'].series"
+  },
+  {
+   "trial": "C1-D12",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-06",
+   "variant": "bottom50",
+   "role": "variant",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": -0.0002825932560804978,
+   "sharpe_raw_sample_sd": -0.042501234849830614,
+   "sharpe_signed": -0.042501234849830614,
+   "recorded": {
+    "lab_develop_population_sd_raw": -0.042950995891780946,
+    "deflated_sharpe_block_signed_population_sd": -0.04295099589178095,
+    "eval_prereg_trial_srs_sample_sd_raw": -0.04250123484983061
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-06:bottom50'].series"
+  },
+  {
+   "trial": "C1-D13",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-13",
+   "variant": "base",
+   "role": "base",
+   "predicted_sign": -1,
+   "months": 48,
+   "mean_net_excess": 0.014713751393379286,
+   "sharpe_raw_sample_sd": 0.4761019858900184,
+   "sharpe_signed": -0.4761019858900184,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.48114024244903636,
+    "deflated_sharpe_block_signed_population_sd": -0.4811402424490364,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.4761019858900184
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-13:base'].series"
+  },
+  {
+   "trial": "C1-D14",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-13",
+   "variant": "top20",
+   "role": "variant",
+   "predicted_sign": -1,
+   "months": 48,
+   "mean_net_excess": 0.011131546033900519,
+   "sharpe_raw_sample_sd": 0.4959943961374258,
+   "sharpe_signed": -0.4959943961374258,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.5012431602544335,
+    "deflated_sharpe_block_signed_population_sd": -0.5012431602544335,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.49599439613742585
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-13:top20'].series"
+  },
+  {
+   "trial": "C1-D15",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-13",
+   "variant": "top5",
+   "role": "variant",
+   "predicted_sign": -1,
+   "months": 48,
+   "mean_net_excess": 0.014815578213729386,
+   "sharpe_raw_sample_sd": 0.4148553267758734,
+   "sharpe_signed": -0.4148553267758734,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.4192454524907762,
+    "deflated_sharpe_block_signed_population_sd": -0.4192454524907762,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.4148553267758734
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-13:top5'].series"
+  },
+  {
+   "trial": "C1-D16",
+   "cycle": 1,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H72-18",
+   "variant": "control",
+   "role": "control arm",
+   "predicted_sign": -1,
+   "months": 48,
+   "mean_net_excess": 0.003234091274277638,
+   "sharpe_raw_sample_sd": 0.27312171511278266,
+   "sharpe_signed": -0.27312171511278266,
+   "recorded": {
+    "lab_develop_population_sd_raw": 0.2760119724806548,
+    "deflated_sharpe_block_signed_population_sd": -0.2760119724806548,
+    "eval_prereg_trial_srs_sample_sd_raw": 0.27312171511278255
+   },
+   "source": "data/fb72/dev/results.json strategies['H72-18:control'].series"
+  },
+  {
+   "trial": "C1-E01",
+   "cycle": 1,
+   "window": "evaluation 2021-07..2024-05",
+   "strategy": "H72-14",
+   "variant": "base",
+   "role": "preregistered child (evaluation only)",
+   "predicted_sign": 1,
+   "months": 35,
+   "mean_net_excess": 0.0014828192886393945,
+   "sharpe_raw_sample_sd": 0.06846056338036074,
+   "sharpe_signed": 0.06846056338036074,
+   "recorded": {
+    "deflated_sharpe_block_signed_population_sd": 0.06946004053166822,
+    "eval_prereg_trial_srs_sample_sd_raw": null
+   },
+   "note": "counted as the 17th trial in the evaluation preregistration; it has no development Sharpe ratio because it never ran on the development window",
+   "source": "data/fb72/eval/results.json strategies['H72-14'].series"
+  },
+  {
+   "trial": "C2-A01",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "COMBO",
+   "variant": "base",
+   "role": "combination agent",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.0010506805014103057,
+   "sharpe_raw_sample_sd": 0.03793428273292863,
+   "sharpe_signed": 0.03793428273292863,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['COMBO'].variants['base'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": -0.0020713033307796806,
+    "sharpe_signed": -0.07881767127568448,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X4_execution",
+     "X5_statistical_weakness"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A02",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E01",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.002484514705836585,
+   "sharpe_raw_sample_sd": 0.10364065280645549,
+   "sharpe_signed": 0.10364065280645549,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E01'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A03",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E01",
+   "variant": "r42",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.0022808096727864238,
+   "sharpe_raw_sample_sd": 0.12491007795928025,
+   "sharpe_signed": 0.12491007795928025,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E01'].variants['r42'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A04",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E01",
+   "variant": "r84",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.003430401049711875,
+   "sharpe_raw_sample_sd": 0.13511357335891178,
+   "sharpe_signed": 0.13511357335891178,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E01'].variants['r84'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": 0.0056614276144016,
+    "sharpe_signed": 0.18370520972341312,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X4_execution",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A05",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E02",
+   "variant": "base",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00045772526042259205,
+   "sharpe_raw_sample_sd": -0.038553081101898055,
+   "sharpe_signed": -0.038553081101898055,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E02'].variants['base'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": -0.007282830589341315,
+    "sharpe_signed": -0.35564536742584546,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X2_underperformance",
+     "X4_execution",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A06",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E02",
+   "variant": "d45",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.004694530988365774,
+   "sharpe_raw_sample_sd": -0.4159212883097212,
+   "sharpe_signed": -0.4159212883097212,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E02'].variants['d45'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A07",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E02",
+   "variant": "d92",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0026347623348400664,
+   "sharpe_raw_sample_sd": -0.19328902025001923,
+   "sharpe_signed": -0.19328902025001923,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E02'].variants['d92'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A08",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E03",
+   "variant": "all",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.0019850472978596347,
+   "sharpe_raw_sample_sd": 0.07533680931871807,
+   "sharpe_signed": 0.07533680931871807,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E03'].variants['all'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A09",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E03",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00032603715533898207,
+   "sharpe_raw_sample_sd": -0.014182379963846263,
+   "sharpe_signed": -0.014182379963846263,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E03'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A10",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E03",
+   "variant": "rev",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.009287642874517447,
+   "sharpe_raw_sample_sd": -0.33687678848123875,
+   "sharpe_signed": -0.33687678848123875,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E03'].variants['rev'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": 0.0018428360333789331,
+    "sharpe_signed": 0.04107291442108755,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X1_drawdown",
+     "X3_risk_exposure",
+     "X4_execution",
+     "X5_statistical_weakness",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A11",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E04",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0035582568487688235,
+   "sharpe_raw_sample_sd": -0.22934133943409024,
+   "sharpe_signed": -0.22934133943409024,
+   "empty_months_selection": 22,
+   "source": "data/fb72/eco/results.json agents['E04'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A12",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E04",
+   "variant": "m25",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0025792005255321254,
+   "sharpe_raw_sample_sd": -0.19173171446770293,
+   "sharpe_signed": -0.19173171446770293,
+   "empty_months_selection": 21,
+   "source": "data/fb72/eco/results.json agents['E04'].variants['m25'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A13",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E04",
+   "variant": "m40",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00024194591154854363,
+   "sharpe_raw_sample_sd": -0.5589546560717336,
+   "sharpe_signed": -0.5589546560717336,
+   "empty_months_selection": 24,
+   "source": "data/fb72/eco/results.json agents['E04'].variants['m40'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": 0.010156357189246705,
+    "sharpe_signed": 0.2826830443486511,
+    "empty_months": 21,
+    "eliminated_by": [
+     "X4_execution"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A14",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E05",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0017341329476276955,
+   "sharpe_raw_sample_sd": -0.3852240509945762,
+   "sharpe_signed": -0.3852240509945762,
+   "empty_months_selection": 22,
+   "source": "data/fb72/eco/results.json agents['E05'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A15",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E05",
+   "variant": "ocf",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00024194591154854363,
+   "sharpe_raw_sample_sd": -0.5589546560717336,
+   "sharpe_signed": -0.5589546560717336,
+   "empty_months_selection": 24,
+   "source": "data/fb72/eco/results.json agents['E05'].variants['ocf'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": -0.0002282102456168262,
+    "sharpe_signed": -1.553168254332689,
+    "empty_months": 24,
+    "eliminated_by": [
+     "X2_underperformance",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A16",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E05",
+   "variant": "one",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0041673062506573854,
+   "sharpe_raw_sample_sd": -0.45627492523709184,
+   "sharpe_signed": -0.45627492523709184,
+   "empty_months_selection": 17,
+   "source": "data/fb72/eco/results.json agents['E05'].variants['one'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A17",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E06",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.010064042792157155,
+   "sharpe_raw_sample_sd": -0.49634461704334837,
+   "sharpe_signed": -0.49634461704334837,
+   "empty_months_selection": 1,
+   "source": "data/fb72/eco/results.json agents['E06'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A18",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E06",
+   "variant": "none",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.009697327381846721,
+   "sharpe_raw_sample_sd": -0.34721091755082395,
+   "sharpe_signed": -0.34721091755082395,
+   "empty_months_selection": 1,
+   "source": "data/fb72/eco/results.json agents['E06'].variants['none'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A19",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E06",
+   "variant": "q33",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.007377772301741573,
+   "sharpe_raw_sample_sd": -0.3557454251821576,
+   "sharpe_signed": -0.3557454251821576,
+   "empty_months_selection": 1,
+   "source": "data/fb72/eco/results.json agents['E06'].variants['q33'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": -0.002981162972735346,
+    "sharpe_signed": -0.08056578796116041,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X1_drawdown",
+     "X2_underperformance",
+     "X4_execution",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A20",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E07",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.0004794873230995855,
+   "sharpe_raw_sample_sd": 0.024269146258745832,
+   "sharpe_signed": 0.024269146258745832,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E07'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A21",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E07",
+   "variant": "big",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.0004794873230995855,
+   "sharpe_raw_sample_sd": 0.024269146258745832,
+   "sharpe_signed": 0.024269146258745832,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E07'].variants['big'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": 0.01993593558295826,
+    "sharpe_signed": 0.728511790015337,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X4_execution"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A22",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E07",
+   "variant": "grow",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.004215667700482961,
+   "sharpe_raw_sample_sd": 0.18265948497385395,
+   "sharpe_signed": 0.18265948497385395,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E07'].variants['grow'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A23",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E08",
+   "variant": "base",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.003757202222706576,
+   "sharpe_raw_sample_sd": -0.17367417900985013,
+   "sharpe_signed": -0.17367417900985013,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E08'].variants['base'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": -0.006926974744546684,
+    "sharpe_signed": -0.12681950693110808,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X2_underperformance",
+     "X3_risk_exposure",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A24",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E08",
+   "variant": "l126",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0038958079791135696,
+   "sharpe_raw_sample_sd": -0.19767280607417068,
+   "sharpe_signed": -0.19767280607417068,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E08'].variants['l126'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A25",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E08",
+   "variant": "l189",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.004437190391713543,
+   "sharpe_raw_sample_sd": -0.21151411535510536,
+   "sharpe_signed": -0.21151411535510536,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E08'].variants['l189'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A26",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E09",
+   "variant": "base",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.005017980109872904,
+   "sharpe_raw_sample_sd": -0.2228851221691206,
+   "sharpe_signed": -0.2228851221691206,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E09'].variants['base'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A27",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E09",
+   "variant": "ind",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0051264383795711875,
+   "sharpe_raw_sample_sd": -0.27395769962431715,
+   "sharpe_signed": -0.27395769962431715,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E09'].variants['ind'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": 0.0062013498079676625,
+    "sharpe_signed": 0.13820634978606974,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X3_risk_exposure",
+     "X4_execution"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A28",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E09",
+   "variant": "ret10",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.008927660398565499,
+   "sharpe_raw_sample_sd": -0.4178548379698283,
+   "sharpe_signed": -0.4178548379698283,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E09'].variants['ret10'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A29",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E10",
+   "variant": "base",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": 0.0038938447541214272,
+   "sharpe_raw_sample_sd": 0.17672715108458728,
+   "sharpe_signed": 0.17672715108458728,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E10'].variants['base'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": 0.007270855459379735,
+    "sharpe_signed": 0.19807916206455983,
+    "empty_months": 0,
+    "eliminated_by": [
+     "X3_risk_exposure",
+     "X4_execution"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A30",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E10",
+   "variant": "l12",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.005785625957288401,
+   "sharpe_raw_sample_sd": -0.23304785865443522,
+   "sharpe_signed": -0.23304785865443522,
+   "empty_months_selection": 2,
+   "source": "data/fb72/eco/results.json agents['E10'].variants['l12'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A31",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E10",
+   "variant": "l3",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.0043964957934459915,
+   "sharpe_raw_sample_sd": -0.1990533212163131,
+   "sharpe_signed": -0.1990533212163131,
+   "empty_months_selection": 0,
+   "source": "data/fb72/eco/results.json agents['E10'].variants['l3'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A32",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12; survival 2019-01..2020-12",
+   "strategy": "E11",
+   "variant": "base",
+   "role": "agent variant (chosen)",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00024194591154854363,
+   "sharpe_raw_sample_sd": -0.5589546560717336,
+   "sharpe_signed": -0.5589546560717336,
+   "empty_months_selection": 24,
+   "source": "data/fb72/eco/results.json agents['E11'].variants['base'].selection (EXEC-2 costs)",
+   "survival": {
+    "months": 24,
+    "mean_net_excess": -0.0002282102456168262,
+    "sharpe_signed": -1.553168254332689,
+    "empty_months": 24,
+    "eliminated_by": [
+     "X2_underperformance",
+     "X5_statistical_weakness",
+     "X6_overfitting",
+     "X8_mechanism"
+    ]
+   }
+  },
+  {
+   "trial": "C2-A33",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E11",
+   "variant": "early",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00024194591154854363,
+   "sharpe_raw_sample_sd": -0.5589546560717336,
+   "sharpe_signed": -0.5589546560717336,
+   "empty_months_selection": 24,
+   "source": "data/fb72/eco/results.json agents['E11'].variants['early'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-A34",
+   "cycle": 2,
+   "window": "development: selection 2017-01..2018-12",
+   "strategy": "E11",
+   "variant": "late",
+   "role": "agent variant",
+   "predicted_sign": 1,
+   "months": 24,
+   "mean_net_excess": -0.00024194591154854363,
+   "sharpe_raw_sample_sd": -0.5589546560717336,
+   "sharpe_signed": -0.5589546560717336,
+   "empty_months_selection": 24,
+   "source": "data/fb72/eco/results.json agents['E11'].variants['late'].selection (EXEC-2 costs)"
+  },
+  {
+   "trial": "C2-F01",
+   "cycle": 2,
+   "window": "development 2017-01..2020-12",
+   "strategy": "H71-0005 (BOT 2)",
+   "variant": "as specified",
+   "role": "formal test (two statistics: long-short and long-only, one decision rule)",
+   "predicted_sign": 1,
+   "months": 48,
+   "mean_net_excess": 9.691578562796251e-05,
+   "sharpe_raw_sample_sd": 0.004731645939481332,
+   "sharpe_signed": 0.004731645939481332,
+   "source": "data/fb72/eco/results.json h71_0005.long_short_sector_relative_net (flat 10 bp a side)"
+  }
+ ],
+ "counts": {
+  "cycle_1": {
+   "hypothesis_cards": 19,
+   "committee_verdicts": {
+    "CHILD": 1,
+    "MERGE": 2,
+    "NEEDS DATA": 4,
+    "REJECT": 2,
+    "TEST": 10
+   },
+   "strategy_specifications": 11,
+   "selected_for_development": 5,
+   "preregistered_child": 1,
+   "trials_on_development_window": 16,
+   "of_which": {
+    "base": 5,
+    "variants": 10,
+    "control_arm": 1
+   },
+   "trials_on_evaluation_window": 1,
+   "registered_trial_count_for_deflated_sharpe": 17,
+   "sharpe_ratios_listed_in_the_preregistration": 16,
+   "hypotheses_with_any_return_computed": [
+    "H72-01",
+    "H72-03",
+    "H72-04",
+    "H72-06",
+    "H72-13",
+    "H72-14",
+    "H72-18"
+   ],
+   "hypotheses_never_measured": [
+    "H72-02",
+    "H72-05",
+    "H72-07",
+    "H72-08",
+    "H72-09",
+    "H72-10",
+    "H72-11",
+    "H72-12",
+    "H72-15",
+    "H72-16",
+    "H72-17",
+    "H72-19"
+   ],
+   "formal_tests": {
+    "development_gates": 5,
+    "evaluation_gate": 1
+   },
+   "challengers_proposed_after_results": 3
+  },
+  "cycle_2": {
+   "economic_agents": 11,
+   "variants_per_agent": 3,
+   "agent_variant_trials": 33,
+   "combination_trials": 1,
+   "formal_tests": 1,
+   "trials_counted_on_the_development_window": 51,
+   "how_51_is_made": "16 (cycle 1 development) + 33 (agent variants) + 1 (combination) + 1 (H71-0005)",
+   "random_control_agents": 20,
+   "random_definitions_computed": 60,
+   "random_combination": 1,
+   "baselines": 6,
+   "population_entries": {
+    "economic": 12,
+    "random": 21,
+    "total": 33
+   },
+   "x4_execution_fired": {
+    "economic": 9,
+    "random": 21,
+    "total": 30,
+    "not_fired_for": [
+     "E05",
+     "E08",
+     "E11"
+    ]
+   },
+   "survivors_preregistered": {
+    "economic": 0,
+    "random": 0
+   },
+   "post_hoc_runs": 1,
+   "post_hoc_would_pass": {
+    "economic": [
+     "E04",
+     "E07"
+    ],
+    "random": [
+     "R05",
+     "R16"
+    ]
+   },
+   "max_drawdown_range_of_economic_entries": [
+    -0.4161310671394175,
+    -0.17615985803944645
+   ]
+  },
+  "windows": {
+   "development 2017-01..2020-12": "used by cycle 1 (16 trials), cycle 2 (34 trials + 1 formal test, 61 random runs, 6 baselines) and one post-hoc re-run",
+   "evaluation 2021-07..2024-05": "opened once (H72-14); factor proxies for the window were also computed and seen",
+   "after 2024-06-28": "never loaded by FB72"
+  }
+ },
+ "reconciliation": [
+  {
+   "item": "17 registered trials vs 16 Sharpe ratios",
+   "where": "data/fb72/eval_prereg.json (n_trials 17, trial_srs 16 values)",
+   "explanation": "16 development definitions each have a Sharpe ratio; the 17th counted trial is H72-14 itself, which never ran on the development window and so has none. The count is right; the list is one short by construction.",
+   "status": "explained, records unchanged"
+  },
+  {
+   "item": "two Sharpe definitions in cycle 1",
+   "where": "lab.develop (population sd) vs decide.eval_plan (sample sd)",
+   "explanation": "about 1% apart (sqrt(48/47)); FB72.1 uses the sample standard deviation everywhere (trials.sharpe_sample)",
+   "status": "defined going forward"
+  },
+  {
+   "item": "raw-sign Sharpe ratios of avoid lists",
+   "where": "trial_srs in the evaluation preregistration; lab.develop's trial list",
+   "explanation": "H72-13 (three variants) and the H72-18 control predicted UNDERperformance but entered the trial variance with raw positive values (+0.41..+0.50, +0.27). Hypothesis-signed they are negative. Signed variance changes H72-14's deflated Sharpe probability from 0.029 to about 0.036: no change of verdict.",
+   "status": "corrected in data/fb72/trials.json; records unchanged"
+  },
+  {
+   "item": "'rejected before testing': 12 or 13",
+   "where": "first FB72 report (12, though its own list summed to 13); scorecard (13)",
+   "explanation": "12 cards never had a return computed (H72-02, H72-05, H72-07, H72-08, H72-09, H72-10, H72-11, H72-12, H72-15, H72-16, H72-17, H72-19). 13 cards were not tested as their own strategy: those 12 plus H72-18, which was merged and measured only as H72-01's control arm. The '12' in the first report was an arithmetic slip against its own list.",
+   "status": "both numbers defined; the first report's '12' was wrong as written"
+  },
+  {
+   "item": "X4 (execution) eliminations: 'every agent' / '30 of 33'",
+   "where": "commit 6d872bd message; one lesson (corrected by registry seq 218)",
+   "explanation": "30 of 33 population entries: 21 of 21 random (20 agents + their combination) and 9 of 12 economic (11 agents + their combination). Not fired for E05, E08, E11.",
+   "status": "clarification recorded (registry, CLARIFICATIONS.md)"
+  },
+  {
+   "item": "'0 of 12 economic, 0 of 21 random' vs '0 of 11, 0 of 20'",
+   "where": "commit 6d872bd subject vs reports and the scorecard",
+   "explanation": "the same result: the commit subject counts the two combination entries, the reports count agents only",
+   "status": "explained"
+  },
+  {
+   "item": "drawdown range '27-37%'",
+   "where": "FB72 cycle-2 report and messages (BOT 2's review item R15)",
+   "explanation": "27.1% to 36.5% is the range of the five ESCALATED cycle-1 strategies (four development bases and the H72-14 evaluation). H72-13's 25.3% belongs to an avoid list and was not escalated. Cycle 2's twelve economic entries ran from 17.6% to 41.6%: all beyond 8%, none advanced, none escalated one by one.",
+   "status": "scope of the range clarified"
+  },
+  {
+   "item": "E05 and E11 'net excess t -22'",
+   "where": "data/fb72/eco/sensitivity_flat10.json",
+   "explanation": "both agents held no stocks in any of the 24 survival months (fewer than 20 qualified), so their series is the universe minus a tiny constant fee; the t-statistic is an artefact of a near-zero variance, not a result",
+   "status": "labelled; an active-month floor is in the next protocol"
+  },
+  {
+   "item": "X6 wording (BOT 2's review item R8)",
+   "where": "eco.ELIM['X6_overfitting'] text: 'the selection-period t'",
+   "explanation": "the code uses the selection-period NET EXCESS t; the text did not say which. Under BOT 2's other reading (rank-correlation t) three already-eliminated entries gain a flag and no survival changes.",
+   "status": "text gap acknowledged; the next protocol names the statistic"
+  },
+  {
+   "item": "H71-0005 universe not named in the protocol text (BOT 2's review item R11)",
+   "where": "eco.protocol_body()['h71_0005']",
+   "explanation": "the code uses FB72's point-in-time FB40 universe (lab.Data.U) as for every agent; the frozen text did not say so",
+   "status": "text gap acknowledged"
+  },
+  {
+   "item": "duplicate decision record",
+   "where": "registry seq 207 and 208",
+   "explanation": "a recording script failed after writing and was run again; seq 209 marks 208 as the duplicate",
+   "status": "already corrected by an appended record"
+  },
+  {
+   "item": "trials listed in the evaluation preregistration",
+   "where": "n_trials 17",
+   "explanation": "see the first item; every trial is now listed by name with its Sharpe ratio in data/fb72/trials.json",
+   "status": "listed"
+  }
+ ],
+ "h72_14_deflated_sharpe_consistent": {
+  "trials": 17,
+  "trial_sharpe_variance_signed_sample": 0.04242730080287529,
+  "dsr": 0.036080245296176094,
+  "recorded_dsr": 0.02915012633239794,
+  "note": "stats.deflated_sharpe itself uses the population sd for the tested series (a 1.5% difference at 35 months); the verdict (far below 0.95) is the same under every reading"
+ }
+}

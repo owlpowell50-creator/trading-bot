@@ -1,0 +1,254 @@
+{
+ "derivation_of_420": {
+  "reported": "about 420 months to detect 0.3%/month",
+  "formula": "months = ((z_gate + z_power) * sd / effect)^2 * VIF",
+  "inputs": {
+   "z_gate": 2.0,
+   "z_power": 0.8416212327266186,
+   "sd": 0.021659466639223864,
+   "effect": 0.003,
+   "VIF": 1.0
+  },
+  "result_months": 420.90625998765904,
+  "assumptions": [
+   "independent months (VIF = 1): the formula used the plain standard deviation, not the Newey-West standard error the gate itself uses",
+   "tracking error fixed at 2.17%/month, the sample value of one 35-month window; it could be higher or lower in another period",
+   "the true effect is constant over time",
+   "the test statistic is normal; with 35-420 months a t-distribution changes little",
+   "a one-sided test at t >= 2.0 (p about 0.023), the gate of FB72-PROTOCOL-1; no allowance for testing several strategies",
+   "80% power: one real edge in five would still be missed",
+   "the design: 50-odd names, long only, against the equal-weight universe gross of costs"
+  ],
+  "with_the_recorded_newey_west_inflation": {
+   "variance_ratio": 1.4199798014057001,
+   "months": 597.6783874676921,
+   "reading": "the evaluation's own Newey-West standard error was larger than the independent-months one; taken at face value the requirement rises from about 420 to about 598 months. The earlier figure was therefore optimistic."
+  },
+  "recorded_inputs": {
+   "months": 35,
+   "mean": 0.0014828192886393945,
+   "sd_sample": 0.021659466639223864,
+   "se_iid": 0.0036611180770580822,
+   "se_newey_west_3_lags": 0.004362694669316476,
+   "variance_ratio_nw_over_iid": 1.4199798014057001,
+   "autocorrelation": {
+    "lag 1": 0.17828527437516098,
+    "lag 2": 0.20187287655639105,
+    "lag 3": -0.015113749814764878
+   },
+   "effective_months": 24.64823792940714,
+   "note": "35 months estimate a variance ratio poorly: with independent months the standard error of a lag-1 autocorrelation is about 0.17, so the ratio is uncertain, not known"
+  }
+ },
+ "sensitivity": {
+  "by_effect_and_power": {
+   "0.10%/month": {
+    "50% power": 1876.5299803826056,
+    "80% power": 3788.1563398889316,
+    "90% power": 5051.891117469573
+   },
+   "0.20%/month": {
+    "50% power": 469.1324950956514,
+    "80% power": 947.0390849722329,
+    "90% power": 1262.9727793673933
+   },
+   "0.30%/month": {
+    "50% power": 208.50333115362287,
+    "80% power": 420.90625998765904,
+    "90% power": 561.321235274397
+   },
+   "0.50%/month": {
+    "50% power": 75.06119921530424,
+    "80% power": 151.52625359555728,
+    "90% power": 202.07564469878292
+   },
+   "0.75%/month": {
+    "50% power": 33.36053298457966,
+    "80% power": 67.34500159802546,
+    "90% power": 89.81139764390356
+   },
+   "1.00%/month": {
+    "50% power": 18.76529980382606,
+    "80% power": 37.88156339888932,
+    "90% power": 50.51891117469573
+   }
+  },
+  "by_tracking_error": {
+   "1.00%/month": 89.7201247809194,
+   "1.50%/month": 201.87028075706866,
+   "2.17%/month": 420.90625998765904,
+   "3.00%/month": 807.4811230282746
+  },
+  "by_autocorrelation": {
+   "rho -0.1": {
+    "vif": 0.8181818181818181,
+    "months": 344.3778490808119
+   },
+   "rho +0.0": {
+    "vif": 1.0,
+    "months": 420.90625998765904
+   },
+   "rho +0.1": {
+    "vif": 1.2222222222222223,
+    "months": 514.440984429361
+   },
+   "rho +0.2": {
+    "vif": 1.4999999999999998,
+    "months": 631.3593899814884
+   },
+   "rho +0.3": {
+    "vif": 1.8571428571428574,
+    "months": 781.6830542627955
+   }
+  },
+  "by_number_of_tests": {
+   "1 tests": {
+    "bonferroni_gate_z": 1.644853625133699,
+    "months": 322.27094379043314
+   },
+   "5 tests": {
+    "bonferroni_gate_z": 2.326347874388028,
+    "months": 523.1363311298355
+   },
+   "17 tests": {
+    "bonferroni_gate_z": 2.754268272877564,
+    "months": 674.0089804707776
+   },
+   "51 tests": {
+    "bonferroni_gate_z": 3.096108752879062,
+    "months": 808.2484345176304
+   },
+   "100 tests": {
+    "bonferroni_gate_z": 3.29052672825886,
+    "months": 890.0301825310729
+   }
+  },
+  "by_gate": {
+   "5% one-sided": 322.3088880750034,
+   "FB72 gate": 420.90625998765904,
+   "1% one-sided": 523.0214463358393,
+   "3 sigma": 769.2758392262468
+  }
+ },
+ "designs": {
+  "long_only_excess": {
+   "24 months": {
+    "mde_80pct_gate_2.0": 0.0125634329502478,
+    "mde_with_nw_inflation": 0.014970951716587178,
+    "power_at_0.3pct": 0.09317496929605112,
+    "power_at_0.5pct": 0.19239882683912435
+   },
+   "35 months": {
+    "mde_80pct_gate_2.0": 0.010403510863287493,
+    "mde_with_nw_inflation": 0.01239712580423293,
+    "power_at_0.3pct": 0.1188851659372715,
+    "power_at_0.5pct": 0.2629435122343863
+   },
+   "48 months": {
+    "mde_80pct_gate_2.0": 0.008883688634102733,
+    "mde_with_nw_inflation": 0.010586061479615176,
+    "power_at_0.3pct": 0.14907903955913498,
+    "power_at_0.5pct": 0.34433803311235756
+   },
+   "60 months": {
+    "mde_80pct_gate_2.0": 0.007945812670718385,
+    "mde_with_nw_inflation": 0.009468461232964616,
+    "power_at_0.3pct": 0.176930816371841,
+    "power_at_0.5pct": 0.4161022716583305
+   },
+   "96 months": {
+    "mde_80pct_gate_2.0": 0.0062817164751239,
+    "mde_with_nw_inflation": 0.007485475858293589,
+    "power_at_0.3pct": 0.26014171949130116,
+    "power_at_0.5pct": 0.6032695349147101
+   },
+   "131 months": {
+    "mde_80pct_gate_2.0": 0.005377473753410406,
+    "mde_with_nw_inflation": 0.0064079539595850755,
+    "power_at_0.3pct": 0.33917767264885335,
+    "power_at_0.5pct": 0.7396129412653177
+   }
+  },
+  "rank_correlation": {
+   "random_scores": {
+    "mean_monthly_ic_sd": 0.03101116791692613,
+    "effective_breadth": 1039.8333802242055,
+    "mde_ic_24m": 0.017987826538979734,
+    "reading": "a score with no structure has a monthly rank correlation that varies like 1/sqrt(names): close to the full cross-section of about 1,000 names"
+   },
+   "economic_scores": {
+    "COMBO": {
+     "ic_sd": 0.09170638896143284,
+     "effective_breadth": 118.90519078143156,
+     "mde_ic_24m": 0.05319369530272016,
+     "mde_ic_60m": 0.03364264686351912
+    },
+    "E01": {
+     "ic_sd": 0.06102982550845877,
+     "effective_breadth": 268.48235184212933,
+     "mde_ic_24m": 0.03539995390986783,
+     "mde_ic_60m": 0.02238889668403306
+    },
+    "E02": {
+     "ic_sd": 0.13142800200375243,
+     "effective_breadth": 57.89275117629201,
+     "mde_ic_24m": 0.0762339589641135,
+     "mde_ic_60m": 0.04821458907568181
+    },
+    "E03": {
+     "ic_sd": 0.08871367712128313,
+     "effective_breadth": 127.06292199553909,
+     "mde_ic_24m": 0.05145779223689652,
+     "mde_ic_60m": 0.03254476536646474
+    },
+    "E06": {
+     "ic_sd": 0.10647575429499934,
+     "effective_breadth": 88.20608555948913,
+     "mde_ic_24m": 0.06176056974042913,
+     "mde_ic_60m": 0.03906081399388604
+    },
+    "E07": {
+     "ic_sd": 0.15767363538960386,
+     "effective_breadth": 40.2236834257153,
+     "mde_ic_24m": 0.09145756814952163,
+     "mde_ic_60m": 0.05784284492251187
+    },
+    "E08": {
+     "ic_sd": 0.27210579492256987,
+     "effective_breadth": 13.50592762993501,
+     "mde_ic_24m": 0.15783319907299828,
+     "mde_ic_60m": 0.09982247989229019
+    },
+    "E09": {
+     "ic_sd": 0.13578430759896953,
+     "effective_breadth": 54.23764646403143,
+     "mde_ic_24m": 0.07876080573129966,
+     "mde_ic_60m": 0.04981270729219011
+    },
+    "E10": {
+     "ic_sd": 0.14483532917832512,
+     "effective_breadth": 47.67063955871535,
+     "mde_ic_24m": 0.08401079201385914,
+     "mde_ic_60m": 0.053133090159695764
+    }
+   },
+   "reading": "an economic score is correlated with common factors, so its monthly rank correlation swings far more than a random score's. Its effective breadth (1 / variance of the monthly IC) is a few dozen to a few hundred independent bets, not 1,000. Counting names as independent observations would overstate the evidence by that ratio.",
+   "why_it_matters": "a rank-correlation test uses every stock, so it has more power than a 50-name portfolio; but the gain is limited by cross-sectional dependence, and it must be judged on the monthly series (Fama-MacBeth style), never on pooled stock-months"
+  }
+ },
+ "winners_curse_expected_max_t_under_null": {
+  "5 trials": 1.7941225779941015,
+  "17 trials": 2.380425736735434,
+  "34 trials": 2.6556959632518784,
+  "51 trials": 2.804220259795698,
+  "100 trials": 3.034854258770293
+ },
+ "rules_for_the_next_protocol": [
+  "state the minimum detectable effect and the power at a plausible effect before a window is opened; record both",
+  "use the Newey-West (or block-bootstrap) standard error in the power statement, not the independent-months one",
+  "set the gate for the number of strategies frozen for the evaluation (family-wise), not for one",
+  "judge a ranking signal on its monthly rank-correlation series and a portfolio on its monthly excess series; never pool stock-months",
+  "do not open an evaluation window for a test whose power at the effect its own hypothesis claims is below 50%",
+  "a failed low-power test is recorded as INCONCLUSIVE, not as evidence against the hypothesis"
+ ]
+}
