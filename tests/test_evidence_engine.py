@@ -260,6 +260,28 @@ class Verdicts(unittest.TestCase):
         self.assertTrue(verdicts <= set(R.VERDICTS))
 
 
+class SmallAndOtherTracks(unittest.TestCase):
+    def test_a_track_of_a_few_days_is_insufficient_evidence_not_an_error(self):
+        dates = DATES[-5:]
+        ev = EN.evaluate({d: 0.01 for d in dates}, {d: 0.0 for d in dates}, **FULL)
+        self.assertEqual(ev["verdict"], "insufficient evidence")
+        self.assertIsNone(ev["strategy"]["sharpe"])
+        self.assertIsNone(ev["excess"]["sharpe_diff_interval"])
+        json.dumps(ev, allow_nan=False)
+
+    def test_the_day_trader_is_held_to_the_kill_switch_drawdown(self):
+        ev = EN.evaluate(STRONG, BENCH, **dict(FULL, bot="day-trader"))
+        row = next(c for c in ev["criteria"] if c["name"] == "worst_fall_limit")
+        self.assertEqual(row["threshold"], bar.WORST_FALL_LIMIT["day-trader"])
+        self.assertEqual(row["holds"], ev["strategy"]["worst_fall"] > bar.WORST_FALL_LIMIT["day-trader"])
+
+    def test_run_takes_the_protocol_s_criteria_not_the_caller_s(self):
+        with self.assertRaises(TypeError):
+            EN.run("0123456789abcdef", STRONG, BENCH, criteria=bar.default_criteria("long-term"))
+        with self.assertRaises(TypeError):
+            EN.run("0123456789abcdef", STRONG, BENCH, family_trials=1)
+
+
 class EdgesOfTheSplit(unittest.TestCase):
     """bot.learn.evaluate.splits raises IndexError for a track that ends before, or within the embargo after, a boundary."""
 

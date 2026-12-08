@@ -224,5 +224,23 @@ class Verify(Base):
         self.assertEqual((out["ok"], out["first_broken"]["record"]), (False, 1))
 
 
+class CommandLine(Base):
+    def test_verify_exit_code(self):
+        import contextlib
+        import io
+        from tools.evidence import __main__ as M
+        self.register()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(M.main(["verify", str(self.reg)]), 0)
+            self.reg.write_text(self.reg.read_text().replace("12-month", "6-month"))
+            self.assertEqual(M.main(["verify", str(self.reg)]), 1)
+
+    def test_package_exports(self):
+        from tools import evidence as EV
+        for name in ("register", "record_result", "verify", "evaluate", "run", "truncation_check", "global_trial_count",
+                     "default_criteria", "family_trials"):
+            self.assertTrue(callable(getattr(EV, name)), name)
+
+
 if __name__ == "__main__":
     unittest.main()
