@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-07
+updated: 2026-12-08
 tags:
   - type/trial
   - department/trading
@@ -17,8 +17,8 @@ tags:
 
 **2026-11-12 → 2026-12-12** · account `alpaca-paper` starting at 100,000 · settings: worst month 15% (vol cap 22.3%), max 80% per ETF, region `us`
 
-> [!success] Day 17: bot -2.5% counting fund payouts vs S&P 500 -5.5%: ahead by 3.0 points
-> Broker figure -8.2% (behind by 2.7 points) leaves out 5,747 of fund payouts Alpaca's paper account never credits; a real account would have them, so the first figure is the fair comparison (the S&P 500 line is a price index, without dividends). Equity 91,793 (broker) · prices through 2026-12-07
+> [!success] Day 18: bot -2.5% counting fund payouts vs S&P 500 -5.3%: ahead by 2.9 points
+> Broker figure -8.2% (behind by 2.9 points) leaves out 5,747 of fund payouts Alpaca's paper account never credits; a real account would have them, so the first figure is the fair comparison (the S&P 500 line is a price index, without dividends). Equity 91,797 (broker) · prices through 2026-12-08
 
 ## Daily log
 
@@ -41,15 +41,16 @@ tags:
 | [[2026-12-03]] | 2026-12-03 | 91,728 | -8.3% | -2.5% | -2.8% | +0.2% |
 | [[2026-12-04]] | 2026-12-04 | 91,951 | -8.0% | -2.3% | -4.0% | +1.7% |
 | [[2026-12-07]] | 2026-12-07 | 91,793 | -8.2% | -2.5% | -5.5% | +3.0% |
+| [[2026-12-08]] | 2026-12-08 | 91,797 | -8.2% | -2.5% | -5.3% | +2.9% |
 
 ```mermaid
 xychart-beta
     title "Return since start (%)"
-    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04", "12-07"]
+    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04", "12-07", "12-08"]
     y-axis "%" -9 --> 1
-    line [-0.0, -0.5, -0.8, -2.8, -3.8, -4.1, -6.3, -5.0, -5.9, -7.0, -5.2, -4.1, -3.8, -2.8, -2.5, -2.3, -2.5]
-    line [0.0, -1.3, -0.8, -4.0, -3.9, -4.2, -7.1, -4.8, -6.2, -8.2, -5.8, -4.6, -3.8, -2.9, -2.8, -4.0, -5.5]
-    line [-0.0, -0.5, -0.8, -2.8, -3.8, -4.1, -6.3, -5.0, -5.9, -7.0, -5.2, -4.1, -3.8, -2.8, -8.3, -8.0, -8.2]
+    line [-0.0, -0.5, -0.8, -2.8, -3.8, -4.1, -6.3, -5.0, -5.9, -7.0, -5.2, -4.1, -3.8, -2.8, -2.5, -2.3, -2.5, -2.5]
+    line [0.0, -1.3, -0.8, -4.0, -3.9, -4.2, -7.1, -4.8, -6.2, -8.2, -5.8, -4.6, -3.8, -2.9, -2.8, -4.0, -5.5, -5.3]
+    line [-0.0, -0.5, -0.8, -2.8, -3.8, -4.1, -6.3, -5.0, -5.9, -7.0, -5.2, -4.1, -3.8, -2.8, -8.3, -8.0, -8.2, -8.2]
 ```
 *Lines: first = **Bot counting payouts** · second = **S&P 500** · third = **Bot (broker)***
 
