@@ -5,6 +5,9 @@ Reused by import (the canonical implementation of each; see tools/evidence/__ini
   deflated_sharpe, expected_max_sharpe                bot.learn.evaluate
   mean_diff_p (block bootstrap p of the mean)         bot.learn.evaluate.block_bootstrap_p
   oos_split (purged, embargoed)                       bot.learn.evaluate.splits + the dates in tools/learn_challengers.py
+                                                      (the source raises IndexError for a track that stops before, or
+                                                      within the embargo after, a boundary; oos_split handles that case
+                                                      by calling the same function on padded dates)
   walk_forward (yearly expanding folds)               bot.learn.evaluate.walk_forward_folds
   walk_forward_select                                 bot.learn.evaluate.walk_forward_select
   holm                                                bot.technical.history.holm
@@ -178,7 +181,19 @@ def holm(pvalues: Dict[str, Optional[float]], alpha: Optional[float] = None) -> 
 def oos_split(dates: List[str]) -> dict:
     """The out-of-sample split the existing protocol uses: development to DEV_END, validation to VAL_END, the rest is the
     holdout; observations at each boundary are purged and embargoed (bot.learn.evaluate.splits)."""
-    return _E.splits(dates, bar.DEV_END, bar.VAL_END, horizon=1, embargo=bar.EMBARGO)
+    try:
+        return _E.splits(dates, bar.DEV_END, bar.VAL_END, horizon=1, embargo=bar.EMBARGO)
+    except IndexError:
+        # The source indexes past the end when a track stops before, or within the embargo after, a boundary. Same
+        # function on the dates followed by placeholder days after every boundary; the placeholders are then dropped.
+        n = len(dates)
+        sp = _E.splits(list(dates) + ["9999-12-31"] * (2 * bar.EMBARGO + 2), bar.DEV_END, bar.VAL_END, horizon=1, embargo=bar.EMBARGO)
+        dev, val, test = ([i for i in sp[k] if i < n] for k in ("dev", "validation", "test"))
+        return {"dev": dev, "validation": val, "test": test,
+                "bounds": {"dev": (dates[0], dates[dev[-1]] if dev else None),
+                           "validation": (dates[val[0]] if val else None, dates[val[-1]] if val else None),
+                           "test": (dates[test[0]] if test else None, dates[-1])},
+                "purged_and_embargoed": n - len(dev) - len(val) - len(test)}
 
 
 def walk_forward(dates: List[str], first_train_end: Optional[str] = None, until: Optional[str] = None) -> list:
