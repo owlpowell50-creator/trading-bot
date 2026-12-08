@@ -116,7 +116,7 @@ def checks(day: str, root: Path = None, runner=None) -> list:
     macro, p_macro = _read("state/macro.json", root)
     out.append(("Recession data refreshed today (state/macro.json)" + why(p_macro),
                 not p_macro and str(macro.get("generated", ""))[:10] >= day))
-    out.append(("Research desk wrote today's note", (root / "Research Desk" / f"Desk Note {day}.md").exists()))
+    out.append(_desk(day, root))
 
     # every stop. A missing file is the normal "not stopped" state; a file that cannot be read is treated as stopped.
     halt, p_halt = _read("state/halt.json", root)
@@ -148,6 +148,30 @@ def checks(day: str, root: Path = None, runner=None) -> list:
                     + ("" if covered else f"; not confirmed: the latest {LIMIT} workflow runs do not reach back to the start of the day"),
                     not failed and covered))
     return out
+
+
+DESK_MISSES = "state/research_desk_misses.json"
+
+
+def _desk(day: str, root: Path) -> tuple:
+    """The research desk is a Claude cloud task, not a GitHub workflow. When its note is missing, the usual cause is the
+    Claude account's usage limit (7 Dec 2026). A day recorded in DESK_MISSES with cause "usage-limit" is labelled as that
+    and does not fail the heartbeat (Founder, 8 Dec 2026); anything else is still a miss."""
+    if (root / "Research Desk" / f"Desk Note {day}.md").exists():
+        return ("Research desk wrote today's note", True)
+    misses, problem = _read(DESK_MISSES, root)
+    rec = ((misses.get("days") or {}) if isinstance(misses.get("days"), dict) else {}).get(day)
+    cause = rec.get("cause") if isinstance(rec, dict) else None
+    if problem == UNREADABLE:
+        return (f"Research desk wrote no note today, and {DESK_MISSES} is unreadable, so no cause can be taken from it", False)
+    if cause == "usage-limit":
+        return (f"Research desk wrote no note today: missed because the Claude account hit its usage limit ({DESK_MISSES}), "
+                "not a broken task", None)
+    if cause:
+        return (f"Research desk wrote no note today (recorded cause: {cause}, {DESK_MISSES})", False)
+    return ("Research desk wrote no note today. It is a Claude cloud task; the usual cause is the account's usage limit "
+            "(as on 7 Dec 2026). Check the task's run history in the Claude app, and record a limit miss in "
+            f"{DESK_MISSES} so it is labelled as one", False)
 
 
 def _publish(text: str, root: Path) -> None:

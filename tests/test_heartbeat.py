@@ -282,5 +282,51 @@ class TheHeartbeatItselfFailsLoudly(Case):
         self.assertEqual(HB.main(["heartbeat.py", "2026-12-05"], root=self.root.path, runner=lister(raises=RuntimeError("unused"))), 0)
 
 
+class ResearchDeskMisses(Case):
+    """Founder, 8 Dec 2026: a desk note missed because of the Claude usage limit is labelled as such, not as a broken task."""
+
+    def setUp(self):
+        super().setUp()
+        (self.root.path / "Research Desk" / f"Desk Note {DAY}.md").unlink()
+
+    def test_a_missing_note_with_no_recorded_cause_still_fails_and_points_at_the_usual_cause(self):
+        text, ok = self.line(self.checks(), "Research desk")
+        self.assertIs(ok, False)
+        self.assertIn("usage limit", text)
+        self.assertIn("run history", text)
+        self.assertNotIn("broken", text.lower().replace("not a broken task", ""))
+
+    def test_a_miss_recorded_as_the_usage_limit_is_labelled_and_does_not_fail_the_day(self):
+        self.root.write("state/research_desk_misses.json", {"days": {DAY: {"cause": "usage-limit", "note": "the account hit its limit"}}})
+        text, ok = self.line(self.checks(), "Research desk")
+        self.assertIsNone(ok)
+        self.assertIn("usage limit", text)
+        self.assertIn("not a broken task", text)
+        code, report = self.run_main()
+        self.assertEqual(code, 0, report)
+        self.assertIn("⏸", report)
+
+    def test_a_miss_recorded_for_another_day_does_not_excuse_today(self):
+        self.root.write("state/research_desk_misses.json", {"days": {"2026-12-07": {"cause": "usage-limit"}}})
+        self.assertIs(self.line(self.checks(), "Research desk")[1], False)
+
+    def test_a_recorded_cause_other_than_the_usage_limit_still_fails(self):
+        self.root.write("state/research_desk_misses.json", {"days": {DAY: {"cause": "task error"}}})
+        text, ok = self.line(self.checks(), "Research desk")
+        self.assertIs(ok, False)
+        self.assertIn("task error", text)
+
+    def test_a_damaged_misses_file_excuses_nothing(self):
+        self.root.write("state/research_desk_misses.json", "{not json")
+        text, ok = self.line(self.checks(), "Research desk")
+        self.assertIs(ok, False)
+        self.assertIn("unreadable", text)
+
+    def test_a_written_note_is_ok_whatever_the_misses_file_says(self):
+        self.root.write(f"Research Desk/Desk Note {DAY}.md", "# desk note\n")
+        self.root.write("state/research_desk_misses.json", {"days": {DAY: {"cause": "usage-limit"}}})
+        self.assertIs(self.line(self.checks(), "Research desk")[1], True)
+
+
 if __name__ == "__main__":
     unittest.main()
