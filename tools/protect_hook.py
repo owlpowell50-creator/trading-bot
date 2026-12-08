@@ -14,6 +14,8 @@ paths, "..", "~" and symlinks, so every clone, worktree and the vault's Bot/ mir
   stop-switch          state/halt.json, state/fb46/kill.json, state/off_switch.json
   risk-control         02 - Risk Limits.md, bot/killswitch.py, bot/cro_gate.py, tools/fb46/cro.py
   strategy-activation  state/strategy_config.json
+  self-protection      tools/protect_hook.py, .claude/settings.json and .claude/settings.local.json in any folder (the
+                       project's, a parent's, the user's): a guard an agent can edit or unregister is no guard
   hash-chain           state/learn/**/*.jsonl, and any existing state/**/*.jsonl whose first line has "prev" and "hash"
                        (an unreadable first line counts as chained: fail closed)
   frozen-research      the FB64 frozen code list, parsed from tools/fb64/protocol.py at run time (CO.DECISION_CODE +
@@ -54,6 +56,7 @@ PATH_KEYS = ("file_path", "notebook_path", "path")
 STOP = [("state", "halt.json"), ("state", "fb46", "kill.json"), ("state", "off_switch.json")]
 RISK = [("02 - Risk Limits.md",), ("bot", "killswitch.py"), ("bot", "cro_gate.py"), ("tools", "fb46", "cro.py")]
 STRATEGY = [("state", "strategy_config.json")]
+SELF = [("tools", "protect_hook.py"), (".claude", "settings.json"), (".claude", "settings.local.json")]
 FROZEN_FALLBACK = [("tools", "fb46"), ("tools", "fb63"), ("tools", "fb631"), ("tools", "fb64"), ("bot", "technical"),
                    ("bot", "opportunity"), ("bot", "reality", "pit.py"), ("tools", "factor_data.py")]
 SECRET_NAMES = {".env", ".envrc", ".netrc", ".pypirc", ".npmrc", ".claude.json", "credentials", "credentials.json",
@@ -66,6 +69,8 @@ WHAT = {
     "stop-switch": "the emergency-stop and off-switch files belong to the owner",
     "risk-control": "risk controls (02 - Risk Limits.md, bot/killswitch.py, bot/cro_gate.py, tools/fb46/cro.py) are never changed by an agent",
     "strategy-activation": "state/strategy_config.json decides which strategy each bot runs",
+    "self-protection": "this is the protect hook itself or a Claude Code settings file (where hooks and permissions are switched "
+                       "on and off); only the owner changes them",
     "hash-chain": "hash-chained research records are append-only and written only by their own modules",
     "frozen-research": "this is frozen research code (the FB64 frozen list in tools/fb64/protocol.py)",
     "secrets": "this is a secrets or credentials file",
@@ -78,6 +83,8 @@ INSTEAD = {
     "risk-control": "write a proposal for the owner (a handoff note); never loosen a check.",
     "strategy-activation": "a strategy change goes through `python -m bot.strategy_config set|rollback` with the owner's written "
                            "approval (PLAYBOOK section 13), run by the owner.",
+    "self-protection": "tell the owner what you would change and why; the owner edits the settings file by hand. A change to "
+                       "the hook's code goes to the owner as a proposal, never as an edit in a working tree.",
     "hash-chain": "append or correct through the owning module (for state/learn: `python -m bot.learn amend`); never edit, truncate, "
                   "move or delete a line or a log.",
     "frozen-research": "copy it to a new versioned file and register an amendment; the frozen file stays byte-identical.",
@@ -220,7 +227,7 @@ class Policy:
         self.frozen = [tuple(_cf(p) for p in Path(f).parts) for f in files] if ok else \
             [tuple(_cf(p) for p in s) for s in FROZEN_FALLBACK]
         self.frozen_names = [Path(f).name for f in files]
-        self.specs = [("stop-switch", STOP), ("risk-control", RISK), ("strategy-activation", STRATEGY)]
+        self.specs = [("stop-switch", STOP), ("risk-control", RISK), ("strategy-activation", STRATEGY), ("self-protection", SELF)]
         self.cspecs = [(r, [tuple(_cf(p) for p in s) for s in specs]) for r, specs in self.specs]
         # representative file names, used for globs, find -name filters and paths whose directory is unknown
         self.names = [(_cf(s[-1]), r) for r, specs in self.specs for s in specs] + [("journal.jsonl", "hash-chain"), (".env", "secrets")]

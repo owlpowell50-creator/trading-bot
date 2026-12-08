@@ -128,7 +128,7 @@ class FileTools(Base):
             ((V / "Notes/../Home/x.md",), "vault-agents"),
             # allowed
             ((P / "notes.md",), None),
-            ((P / "tools/protect_hook.py",), None),
+            ((P / "tools/pr_overlap.py",), None),                    # an ordinary tool (the hook itself: see SelfProtection)
             ((P / "tools/fb66/new_tool.py",), None),
             ((P / "tools/fb631/new_helper.py",), None),              # not on the frozen list
             ((P / "state/fb71/bench_runs.jsonl", "Edit"), None),     # no hash chain
@@ -402,6 +402,49 @@ class ForbiddenCommands(Base):
         self.assertDenied(self.bash("git push", cwd=self.main_repo), "forbidden-command")
         self.assertDenied(self.bash("git push origin", cwd=self.main_repo), "forbidden-command")
         self.assertIsNone(self.bash("git push", cwd=self.proj))
+
+
+class SelfProtection(Base):
+    """A guard that an agent can edit or unregister is no guard: the hook file and Claude Code's settings files are closed."""
+
+    def test_the_hook_and_the_settings_that_register_it_cannot_be_written(self):
+        P = self.proj
+        home = Path.home()
+        table = [
+            ((P / "tools/protect_hook.py",), "self-protection"),
+            ((P / "tools/protect_hook.py", "Edit"), "self-protection"),
+            (("tools/protect_hook.py",), "self-protection"),
+            ((P / ".claude/settings.json",), "self-protection"),             # does not exist yet: creating it is denied too
+            ((P / ".claude/settings.local.json",), "self-protection"),
+            ((P.parent / ".claude/settings.json",), "self-protection"),      # a session rooted one folder up
+            ((home / ".claude/settings.json",), "self-protection"),          # the user's own settings
+            ((P / ".CLAUDE/Settings.JSON",), "self-protection"),
+        ]
+        self.check_table(table, self.write)
+
+    def test_shell_writes_to_them_are_denied(self):
+        table = [
+            ("sed -i '' 's/deny/allow/' tools/protect_hook.py", "self-protection"),
+            ("rm tools/protect_hook.py", "self-protection"),
+            ("echo '{}' > .claude/settings.json", "self-protection"),
+            ("cp /tmp/s.json ~/.claude/settings.json", "self-protection"),
+            ("git checkout HEAD~1 -- tools/protect_hook.py", "self-protection"),
+            ("python3 -c \"open('.claude/settings.local.json','w').write('{}')\"", "self-protection"),
+            ("mkdir -p .claude && tee .claude/settings.json < /tmp/s.json", "self-protection"),
+        ]
+        self.check_table(table, self.bash)
+
+    def test_reading_them_and_writing_beside_them_stays_allowed(self):
+        P = self.proj
+        self.check_table([("cat tools/protect_hook.py", None), ("cat .claude/settings.json", None),
+                          ("python3 -m unittest tests.test_protect_hook", None)], self.bash)
+        self.check_table([((P / "tests/test_protect_hook.py",), None), ((P / ".claude/skills/x/SKILL.md",), None),
+                          ((P / "docs/settings.json",), None), ((P / "tools/protect_hook_notes.md",), None)], self.write)
+
+    def test_the_refusal_says_who_changes_settings(self):
+        r = self.write(self.proj / ".claude/settings.json")
+        self.assertIn("owner", r)
+        self.assertIn("Instead:", r)
 
 
 class FrozenList(unittest.TestCase):
