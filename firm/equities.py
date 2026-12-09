@@ -216,8 +216,12 @@ def run(px: Dict[str, Dict[str, float]], rows: List[Tuple[str, set]], register: 
 
 
 def _score(books: Dict[str, List[float]], rules: Dict[str, str], rf: List[float], dates: List[str],
-           extra_trials: int, changes: Dict[str, int], holdings: Dict[str, list], spy: List[float]) -> dict:
+           extra_trials: int, changes: Dict[str, int], holdings: Dict[str, list], spy: List[float],
+           pool_srs: List[float] = None) -> dict:
     srs = [research.sharpe(books[k], rf) for k in rules]
+    # Of-record deflation uses the spread of Sharpe ratios across every firm trial, so a family with one rule cannot
+    # dodge the multiple-testing penalty (with one trial the spread would be zero and nothing would be deflated).
+    rec_srs = srs + list(pool_srs or [])
     out = {}
     for k, r in books.items():
         if len(r) < 24:
@@ -234,7 +238,7 @@ def _score(books: Dict[str, List[float]], rules: Dict[str, str], rf: List[float]
             res["changes"] = changes[k]
             res["holdings_now"] = holdings[k]
             res["deflated_sharpe_family"] = research.deflated_sharpe(r, srs, rf)
-            res["deflated_sharpe"] = research.deflated_sharpe(r, srs, rf, n_trials=research.REPO_WIDE_TRIALS + extra_trials)
+            res["deflated_sharpe"] = research.deflated_sharpe(r, rec_srs, rf, n_trials=research.REPO_WIDE_TRIALS + extra_trials)
             fails = [g for g, bad in (("oos_sharpe", res["oos_sharpe_ann"] < research.GATES["oos_sharpe"]),
                                       ("deflated_sharpe", res["deflated_sharpe"] < research.GATES["deflated_sharpe"]),
                                       ("max_drawdown", res["max_drawdown"] > research.GATES["max_drawdown"]),
@@ -408,6 +412,31 @@ def note(res: dict) -> str:
         r = res["results"].get(k)
         if r:
             lines.append(f"- **{k}**: {r['rule']} Holds now: {', '.join(r['holdings_now'][:12])}{' …' if len(r['holdings_now']) > 12 else ''}")
+    th = res.get("themes") or {}
+    if th.get("results"):
+        lines += ["", "## Theme baskets (family QF-THEME-1, Oliver's ideas, registered 2026-12-09)", "",
+                  "Picked with today's knowledge, so the history below is flattered by hindsight. The honest test is "
+                  "the months after 2026-12-09, which every weekly run adds.", "",
+                  "| Basket | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) |",
+                  "|---|---|---|---|---|---|---|"]
+        for k2, r in th["results"].items():
+            ds = (f"{r['deflated_sharpe_family']:.3f} / {r['deflated_sharpe']:.3f}" if "deflated_sharpe" in r else "benchmark")
+            cs = f"{r['corr_spy']:.2f}" if r.get("corr_spy") is not None else "n/a"
+            lines.append(f"| {k2} | {pct(r['cagr'])} | {r['sharpe_ann']:.2f} | {r['oos_sharpe_ann']:.2f} | {r['max_drawdown']:.1%} | {cs} | {ds} |")
+    cu = res.get("custom") or {}
+    if cu.get("results"):
+        lines += ["", "## The firm's own strategy (family QF-CUSTOM-1, registered before testing)", "",
+                  "| Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) | Gate |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for k2, r in cu["results"].items():
+            ds = (f"{r['deflated_sharpe_family']:.3f} / {r['deflated_sharpe']:.3f}" if "deflated_sharpe" in r else "benchmark")
+            cs = f"{r['corr_spy']:.2f}" if r.get("corr_spy") is not None else "n/a"
+            lines.append(f"| {k2} | {pct(r['cagr'])} | {r['sharpe_ann']:.2f} | {r['oos_sharpe_ann']:.2f} | "
+                         f"{r['max_drawdown']:.1%} | {cs} | {ds} | {r.get('gate', '')} |")
+        for k2, r in cu["results"].items():
+            if "rule" in r:
+                w = ", ".join(f"{s} {v:.0%}" for s, v in (r.get("weights_now") or {}).items())
+                lines += ["", f"- **{k2}**: {r['rule']} Holds now: {w}"]
     return "\n".join(lines) + "\n"
 
 
@@ -418,11 +447,17 @@ def main() -> int:
     for d, s in rows:
         if d >= START:
             syms |= s
-    syms |= {"SPY", "BIL"} | set(SECTORS)
+    from . import themes
+    syms |= {"SPY", "BIL", "IEF", "TLT", "GLD"} | set(SECTORS) | set(themes.ALL)
     px = fetch_daily(sorted(syms))
     res = run(px, rows)
     res["symbols_requested"], res["symbols_with_data"] = len(syms), len(px)
     res["sectors"] = run_sectors(px)
+    from . import custom
+    pool = [v["sharpe_ann"] / math.sqrt(12) for book in (res["results"], res["sectors"]["results"])
+            for v in book.values() if "gate" in v]
+    res["custom"] = custom.run(px, pool_srs=pool)
+    res["themes"] = themes.run(px, pool_srs=pool)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1))
     NOTES.mkdir(parents=True, exist_ok=True)
