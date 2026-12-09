@@ -1,5 +1,5 @@
 {
- "journal_records": 593,
+ "journal_records": 616,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -56,8 +56,8 @@
    "challengers_rejected": 4,
    "challengers_recommended": 0,
    "forecasts_registered": 118,
-   "forecasts_scored": 107,
-   "skipped_candidates_replayed": 117
+   "forecasts_scored": 118,
+   "skipped_candidates_replayed": 129
   },
   "performance": {
    "day_trades": 21,
@@ -107,34 +107,34 @@
   },
   "forecasts": {
    "registered": 118,
-   "scored": 107,
+   "scored": 118,
    "min_to_judge": 30,
-   "brier": 0.5404,
-   "brier_reference": 0.5428,
-   "log_loss": 0.9128,
-   "skill_score": 0.004,
+   "brier": 0.5317,
+   "brier_reference": 0.5316,
+   "log_loss": 0.897,
+   "skill_score": -0.0,
    "base_rates": {
-    "target": 0.121,
-    "stop": 0.607,
+    "target": 0.11,
+    "stop": 0.619,
     "neither": 0.271
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 83,
-     "mean_forecast": 0.113,
-     "observed_target_first": 0.084
+     "n": 90,
+     "mean_forecast": 0.109,
+     "observed_target_first": 0.078
     },
     {
      "p_target": "0.25-0.30",
-     "n": 14,
-     "mean_forecast": 0.275,
-     "observed_target_first": 0.357
+     "n": 15,
+     "mean_forecast": 0.276,
+     "observed_target_first": 0.333
     },
     {
      "p_target": "0.30-0.35",
-     "n": 8,
-     "mean_forecast": 0.331,
+     "n": 11,
+     "mean_forecast": 0.329,
      "observed_target_first": 0.0
     },
     {
@@ -144,17 +144,17 @@
      "observed_target_first": 0.5
     }
    ],
-   "p_not_better": 0.469,
-   "verdict": "not distinguishable from the base rates (Brier 0.540 vs 0.543, bootstrap p 0.47)"
+   "p_not_better": 0.493,
+   "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 117,
-   "skipped_with_outcome": 117,
+   "skipped_replayed": 129,
+   "skipped_with_outcome": 129,
    "unknown": 0,
-   "skipped_avg_r": -0.201,
+   "skipped_avg_r": -0.239,
    "skipped_ci95": [
-    -0.407,
-    0.005
+    -0.429,
+    -0.048
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -164,12 +164,12 @@
    ],
    "by_reason": {
     "news": {
-     "n": 12,
-     "avg_r": 0.43
+     "n": 13,
+     "avg_r": 0.423
     },
     "time machine": {
-     "n": 105,
-     "avg_r": -0.273
+     "n": 116,
+     "avg_r": -0.313
     }
    },
    "min_to_judge": 30,

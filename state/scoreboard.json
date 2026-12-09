@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "deflation": {
   "variants_tested": 54,
   "backtest_avg_r": 0.0836,
@@ -29,11 +29,11 @@
   "return": -0.082,
   "worst_fall": -0.0827,
   "benchmarks": {
-   "S&P 500": -0.0432,
-   "Nasdaq": -0.0518,
-   "Dow": -0.0292
+   "S&P 500": -0.0442,
+   "Nasdaq": -0.0528,
+   "Dow": -0.0298
   },
-  "vs_sp500": -0.0388,
+  "vs_sp500": -0.0378,
   "payouts_owed": 5746.87,
   "return_with_payouts": -0.0246,
   "worst_fall_with_payouts": -0.0703
@@ -66,7 +66,7 @@
    {
     "condition": "A full quarter of paper trading",
     "status": "pending",
-    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 5 trading days so far"
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 6 trading days so far"
    },
    {
     "condition": "Both bots ran every trading day (2 missed days at most)",
