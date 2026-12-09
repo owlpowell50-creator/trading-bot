@@ -633,9 +633,9 @@
    "area": "long-term",
    "rewrites": 0,
    "created": "2026-12-09",
-   "status": "testing",
-   "why": "Not the pre-registered pick (selection worst fall -31.7% broke the 25% cap). Found post hoc among the highest-Sharpe trials: 1990-2016 holdout 15.2%/yr vs market 9.4%, worst fall -28.5%, beta 0.55, p=0.039 before correcting for the ~6 post-hoc looks (not significant after). French smallest-quintile value portfolio, not yet tested on a tradable fund or after 2016. Needs a forward shadow test; worst fall breaks the 8% kill switch",
-   "evidence": "state/strategy_search/results.json; tools/strategy_search/PREREG.md; note 24 - Strategy Search",
+   "status": "dead",
+   "why": "Failed its pre-registered tradable check (tools/h051/PREREG.md, pushed before the data was seen): 0 of 4 pass lines. Jan 2017-Nov 2025 on IJS (S&P 600 value ETF), VTI 10-month filter, 10 bp a side: 4.3%/yr, Sharpe 0.20, worst fall -36.8% vs VTI buy and hold 14.6%/yr, Sharpe 0.79, -24.8%; the filter also lost to holding IJS (7.2%/yr). Same on VBR, IWN, DFSVX, VISVX (4.4-5.2%/yr). Only AVUV (2020-2025) roughly matched the market (12.8%/yr, Sharpe 0.59 vs 0.72), and a secondary fund cannot rescue the primary. Volatility-scaled versions (5/8/10% targets) cut the worst fall to -15/-24/-30% but earned below T-bills; none keeps drawdowns at the 8% kill switch. Dec 2025-Nov 2026 replay only (no tuning): timed IJS 6.4% vs IJS 16.3%.",
+   "evidence": "state/h051/results.json; tools/h051/PREREG.md; note 25 - Small-Cap Value Check",
    "updated": "2026-12-09",
    "variants": 290
   }
