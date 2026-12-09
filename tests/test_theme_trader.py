@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from firm import theme_trader as t
+from bot import theme_trader as t
 
 
 class Fake:

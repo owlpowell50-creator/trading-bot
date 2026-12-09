@@ -23,8 +23,8 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Dict, Optional
 
-from . import themes
-from bot.data import ROOT
+from firm import themes
+from .data import ROOT
 
 PAPER = "https://paper-api.alpaca.markets"
 DATA = "https://data.alpaca.markets"

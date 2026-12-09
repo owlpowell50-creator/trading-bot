@@ -61,7 +61,7 @@ jobs:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
           THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
-        run: python -m firm themes-trade
+        run: python -m bot.theme_trader
       - name: Save
         if: always() && steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         run: bash tools/save.sh "Theme baskets $(date -u +%F)" state/firm/themes_live.json "Quant Firm/08 - Theme Baskets Live.md"
