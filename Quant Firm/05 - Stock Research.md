@@ -15,10 +15,10 @@ Research only, paper only: nothing here places orders. Family **QF-EQ-1**, 4 rul
 
 | Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Deflated Sharpe (family / of record) | Gate |
 |---|---|---|---|---|---|---|
-| E1-momentum | +12.7% | 0.58 | 0.78 | 21.5% | 0.884 / 0.172 | FAIL: deflated_sharpe |
-| E2-low-vol | +9.0% | 0.54 | 0.50 | 20.7% | 0.847 / 0.153 | FAIL: deflated_sharpe |
-| E3-mom-lowvol | +9.5% | 0.56 | 0.71 | 18.8% | 0.860 / 0.168 | FAIL: deflated_sharpe |
-| E4-momentum-trend | +4.0% | 0.18 | 0.42 | 27.1% | 0.470 / 0.015 | FAIL: deflated_sharpe, max_drawdown |
+| E1-momentum | +12.7% | 0.58 | 0.78 | 21.5% | 0.885 / 0.177 | FAIL: deflated_sharpe |
+| E2-low-vol | +9.0% | 0.54 | 0.50 | 20.7% | 0.848 / 0.157 | FAIL: deflated_sharpe |
+| E3-mom-lowvol | +9.3% | 0.56 | 0.69 | 18.7% | 0.856 / 0.167 | FAIL: deflated_sharpe |
+| E4-momentum-trend | +4.0% | 0.18 | 0.42 | 27.1% | 0.472 / 0.015 | FAIL: deflated_sharpe, max_drawdown |
 | SPY | +14.3% | 0.79 | 1.15 | 23.9% | benchmark |  |
 | EW-members | +11.5% | 0.59 | 0.91 | 27.7% | benchmark |  |
 
@@ -44,5 +44,5 @@ Gates: out-of-sample Sharpe at least 0.3 on the last 30% of months, deflated Sha
 
 - **E1-momentum**: Top 50 S&P 500 members by 12-1 month return (12 months ago to 1 month ago), equal weight, monthly. Holds now: SNDK, MRNA, LITE, MU, STX, DELL, WDC, INTC, MRVL, HPE, AMD, VLO …
 - **E2-low-vol**: Lowest 50 S&P 500 members by 252-day volatility of daily returns, equal weight, monthly. Holds now: BRK.B, REG, ATO, L, FE, FRT, EVRG, DUK, WEC, PNW, O, AFL …
-- **E3-mom-lowvol**: Top 50 by the average of the momentum rank and the low-volatility rank, equal weight, monthly. Holds now: JNJ, NDSN, TRV, KO, BNY, STT, PFG, IEX, HST, CSX, USB, GL …
+- **E3-mom-lowvol**: Top 50 by the average of the momentum rank and the low-volatility rank, equal weight, monthly. Holds now: JNJ, TRV, NDSN, KO, BNY, STT, PFG, HST, IEX, CSX, GL, USB …
 - **E4-momentum-trend**: E1 while SPY closes above its 10-month average at month end, else BIL. Holds now: SNDK, MRNA, LITE, MU, STX, DELL, WDC, INTC, MRVL, HPE, AMD, VLO …
