@@ -71,7 +71,7 @@ def render(msgs: List[dict] = None) -> str:
         last[m["from"]] = m
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">',
          '<defs><radialGradient id="parch" cx="50%" cy="40%"><stop offset="0" stop-color="#fbf5e6"/>'
-         '<stop offset="1" stop-color="#e9dbbc"/></radialGradient></defs>',
+         '<stop offset="1" stop-color="#e9dbbc"/></radialGradient>' + art.DEFS + '</defs>',
          f'<rect width="{W}" height="{H}" fill="url(#parch)"/>',
          f'<rect x="12" y="12" width="{W - 24}" height="{H - 24}" fill="none" stroke="{art.GOLD}" stroke-width="4"/>',
          f'<rect x="22" y="22" width="{W - 44}" height="{H - 44}" fill="none" stroke="{art.GOLD}" stroke-width="1.5" stroke-dasharray="10 4 2 4"/>',

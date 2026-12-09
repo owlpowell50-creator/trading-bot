@@ -69,6 +69,7 @@ def render(agent: str, msgs: List[dict] = None) -> str:
     st = _stats(agent, msgs)
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CW} {CH}" font-family="Helvetica, Arial, sans-serif">',
+        f'<defs>{art.DEFS}</defs>',
         f'<rect width="{CW}" height="{CH}" rx="6" fill="#f4ecd8"/>',
         f'<rect x="8" y="8" width="{CW - 16}" height="{CH - 16}" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>',
         # top band
