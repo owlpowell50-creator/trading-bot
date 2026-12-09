@@ -105,6 +105,10 @@ def cio_agent(res, exe, rev, risk, msgs) -> List[str]:
             msgs.append(bus.send("CIO", "OWNER", "PROPOSAL", f"Paper-trade {res['passed'][0]} on the long-term account",
                                  {"how": "python -m bot.strategy_config set, citing your written approval (PLAYBOOK 13)"}))
             needs.append(f"Proposal: paper-trade {res['passed'][0]} (it passed every gate). Needs your written yes.")
+    mac = risk.get("macro") or {}
+    if mac.get("lights_on", 0) >= 2:
+        needs.append(f"Macro watch: {mac['lights_on']} of {mac['lights']} FRED recession lights are on ({', '.join(mac['on'])}). "
+                     "Data only: nothing changes by itself; consider whether the firm should hold more cash.")
     if exe.get("not_filled") or exe.get("problems"):
         needs.append(f"Execution: {exe['not_filled']} unfilled orders, problems: {exe['problems']}")
     if rev["breaks"]:
@@ -112,6 +116,21 @@ def cio_agent(res, exe, rev, risk, msgs) -> List[str]:
                      f"{playbook.MAX_POSITION:.0%}; the bot's own cap is 60%). Decide whether the playbook should ENFORCE.")
     msgs.append(bus.send("CIO", "OWNER", "REPORT", f"Daily cycle done; {len(needs)} items need you", {"needs_owner": needs}))
     return needs
+
+
+def macro_watch(msgs: List[dict]) -> dict:
+    """Data only: the five FRED recession lights the macro job saves (state/macro.json). Two or more lights on makes
+    Risk raise an ALERT for Oliver; it never changes a position or a rule."""
+    p = FIRM_STATE.parent / "macro.json"
+    try:
+        m = json.loads(p.read_text())
+    except Exception:  # noqa: BLE001
+        return {"available": False}
+    on = [v.get("name", k) for k, v in (m.get("series") or {}).items() if v.get("warn")]
+    out = {"available": True, "lights_on": len(on), "lights": m.get("lights", 5), "on": on, "as_of": m.get("generated")}
+    if len(on) >= 2:
+        msgs.append(bus.send("RISK", "CIO", "ALERT", f"Macro watch: {len(on)} of {out['lights']} recession lights on", out))
+    return out
 
 
 def daily(today: str = None, offline: bool = True) -> dict:
@@ -135,6 +154,7 @@ def daily(today: str = None, offline: bool = True) -> dict:
     exe = execution_agent(msgs)
     rev = review_agent(hist, msgs)
     rsk = risk_agent(msgs)
+    rsk["macro"] = macro_watch(msgs)
     needs = cio_agent(res, exe, rev, rsk, msgs)
     mistakes = [json.loads(x) for x in review.MISTAKES.read_text().splitlines()] if review.MISTAKES.exists() else []
     with report.RUNS.open("a") as f:

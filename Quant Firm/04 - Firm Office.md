@@ -28,3 +28,43 @@ In the Firm tab, click any worker in the temple to pop up its card.
 ![[Cards/GUARD.svg|200]]
 ![[Cards/LONG.svg|200]]
 ![[Cards/DAY.svg|200]]
+
+## The ledger
+
+Paper equity of both bots, from the repo's own records (Charts plugin).
+
+```chart
+type: line
+labels: ['2026-11-12', '2026-11-13', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08']
+series:
+  - title: Long-term bot
+    data: [99989.15, 99470.61, 99230.92, 97159.32, 96244.06, 95888.87, 93690.08, 95020.75, 94050.58, 92968.31, 94848.32, 95944.05, 96242.06, 97191.65, null, 91728.11, 91951.03, 91793.16, 91797.40]
+  - title: Day-trader bot
+    data: [null, null, null, 100235.60, 99957.04, 100663.44, 100361.59, 99917.63, 98799.79, 98236.05, null, null, 97468.65, null, 97465.68, 98546.46, 98285.27, 98281.36, 98281.36]
+tension: 0.25
+width: 100%
+labelColors: true
+fill: false
+beginAtZero: false
+spanGaps: true
+```
+
+| Date | Long-term bot | Day-trader bot |
+|---|---|---|
+| 2026-12-08 | $91,797 | $98,281 |
+| 2026-12-07 | $91,793 | $98,281 |
+| 2026-12-04 | $91,951 | $98,285 |
+| 2026-12-03 | $91,728 | $98,546 |
+| 2026-12-02 |  | $97,466 |
+| 2026-12-01 | $97,192 |  |
+| 2026-11-30 | $96,242 | $97,469 |
+| 2026-11-27 | $95,944 |  |
+| 2026-11-26 | $94,848 |  |
+| 2026-11-25 | $92,968 | $98,236 |
+
+## Weekly reports
+
+```dataview
+TABLE file.mtime AS "Updated" FROM "Bot/Quant Firm/Weekly"
+SORT file.name DESC
+```
