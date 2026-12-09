@@ -360,14 +360,16 @@ def _ledger_md() -> str:
 def write() -> str:
     from . import hierarchy
     NOTES.mkdir(parents=True, exist_ok=True)
-    (NOTES / "Firm Office.svg").write_text(render())
+    from . import office_iso
+    (NOTES / "Firm Office.svg").write_text(office_iso.render())      # the isometric forum (owner's request, 9 Dec 2026)
+    (NOTES / "Firm Courtyard.svg").write_text(render())             # the earlier top-down temple
     (NOTES / "Firm Hierarchy.svg").write_text(hierarchy.render())
     cards.write()
     gallery = "\n".join(f"![[Cards/{a}.svg|200]]" for a in cards.CAST)
     ledger = _ledger_md()
     (NOTES / "04 - Firm Office.md").write_text(
         "---\ncategories:\n  - \"[[Bot docs]]\"\ntags: [firm, office]\ncssclasses: [wide-page]\n---\n"
-        "# Temple of the Firm\n\n"
+        "# Forum of the Firm\n\n"
         "The firm at work, animated, redrawn after every run (weekdays after the US close) and brought into the vault "
         "within minutes. Read-only and paper only: nothing here can trade.\n\n![[Firm Office.svg]]\n\n"
         "## The gods of the firm\n\nWho answers to whom, with each agent's latest word.\n\n![[Firm Hierarchy.svg]]\n\n"
