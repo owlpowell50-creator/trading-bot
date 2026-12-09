@@ -1,0 +1,70 @@
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from firm import theme_trader as t
+
+
+class Fake:
+    def __init__(self, positions=None, acct="PA123"):
+        self.pos, self.acct, self.sent = positions or [], acct, []
+
+    def __call__(self, method, path, body=None, host=None):
+        if path.startswith("/v2/stocks/snapshots"):
+            syms = path.split("symbols=")[1].split("&")[0].split(",")
+            return {s: {"latestTrade": {"p": 100.0}} for s in syms}
+        if path.startswith("/v2/calendar"):
+            return [{"date": "2026-12-31"}]
+        if path == "/v2/account":
+            return {"account_number": self.acct, "equity": "100000"}
+        if path == "/v2/positions":
+            return self.pos
+        if path == "/v2/orders":
+            self.sent.append(body)
+            return {"id": str(len(self.sent))}
+        raise AssertionError(path)
+
+
+class ThemeTrader(unittest.TestCase):
+    def setUp(self):
+        d = Path(tempfile.mkdtemp())
+        self.p = [mock.patch.object(t, "STATE", d / "s.json"), mock.patch.object(t, "NOTE", d / "n.md")]
+        for x in self.p:
+            x.start()
+
+    def tearDown(self):
+        for x in self.p:
+            x.stop()
+
+    def test_target_is_twenty_percent_per_basket(self):
+        w = t.target()
+        self.assertAlmostEqual(sum(w.values()), 1.0)
+        self.assertAlmostEqual(w["GEV"], 0.2 / len(t.themes.BASKETS["T4-us-grid"]))
+
+    def test_first_run_buys_every_name_on_paper(self):
+        f = Fake()
+        row = t.run("2026-12-10", http=f)
+        self.assertTrue(row["rebalanced"])
+        self.assertEqual(len(f.sent), len(t.target()))
+        self.assertTrue(all(o["side"] == "buy" for o in f.sent))
+
+    def test_no_orders_mid_month(self):
+        t.run("2026-12-10", http=Fake())
+        f = Fake(positions=[{"symbol": s, "market_value": str(w * 100000)} for s, w in t.target().items()])
+        t.run("2026-12-11", http=f)
+        self.assertEqual(f.sent, [])
+
+    def test_refuses_other_bots_account_and_keys(self):
+        with self.assertRaises(RuntimeError):
+            t.check_account(Fake(positions=[{"symbol": "SGOV", "market_value": "1"}]))
+        with self.assertRaises(RuntimeError):
+            t.check_account(Fake(acct="123"))
+        with mock.patch.dict(os.environ, {"THEMES_APCA_KEY_ID": "K", "THEMES_APCA_SECRET_KEY": "S", "APCA_API_KEY_ID": "K"}):
+            with self.assertRaises(RuntimeError):
+                t.keys()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -43,6 +43,10 @@ def main(argv):
     if cmd == "equities":
         from . import equities
         return equities.main()
+    if cmd == "themes-trade":
+        from . import theme_trader
+        print(json.dumps(theme_trader.run(), indent=1))
+        return 0
     if cmd == "office":
         from . import office
         print(office.write())
