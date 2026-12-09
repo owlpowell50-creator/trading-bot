@@ -36,4 +36,5 @@ jobs:
           if [ -z "$E" ]; then E=$(python -c "import json;print(json.load(open('state/yearsim/request.json'))['end'])"); fi
           python -m tools.yearsim daytrade --start "$S" --end "$E"
       - name: Save
-        run: bash tools/save.sh "One-year simulation: day trader replay" state/yearsim/daytrade_year.json
+        run: |
+          bash tools/save.sh "One-year simulation - day trader replay" state/yearsim/daytrade_year.json
