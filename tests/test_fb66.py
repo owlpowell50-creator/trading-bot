@@ -40,6 +40,21 @@ class Contracts(unittest.TestCase):
         self.assertTrue(K.cross_identity([a, b], ticker_file=Path("/nonexistent")))
         self.assertEqual(K.cross_identity([a, c], ticker_file=Path("/nonexistent")), [])
 
+    def test_a_recorded_ticker_change_is_accepted_only_from_its_day(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tf, cf = Path(d) / "ciks.tsv", Path(d) / "changes.tsv"
+            tf.write_text("0000000001\tABC\n")
+            cf.write_text("# ticker\told\tnew\tfrom\tsource\nABC\t1\t2\t2026-12-08\ttest\n")
+            run = lambda x: K.cross_identity([x], ticker_file=tf, changes_file=cf)  # noqa: E731
+            self.assertEqual(run(K.identity(2, "ABC", "2026-12-08", "B", "bot 1")), [])   # new registrant, on its day
+            self.assertTrue(run(K.identity(2, "ABC", "2026-12-07", "B", "bot 1")))        # before the change: still an error
+            self.assertTrue(run(K.identity(3, "ABC", "2026-12-09", "C", "bot 1")))        # a third CIK: still an error
+            self.assertEqual(run(K.identity(1, "ABC", "2026-12-09", "A", "bot 1")), [])   # the old CIK still matches the file
+            # two bots disagreeing on the same day is never excused by a change record
+            self.assertTrue(K.cross_identity([K.identity(1, "ABC", "2026-12-09", "A", "bot 1"),
+                                              K.identity(2, "ABC", "2026-12-09", "B", "bot 3")], ticker_file=tf, changes_file=cf))
+
     def test_financial_record_rejects_a_value_available_before_its_filing(self):
         r = json.loads(PIT[0].read_text())["records"][0]
         self.assertEqual(K.check_financial(r), [])
