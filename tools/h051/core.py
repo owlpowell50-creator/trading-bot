@@ -117,6 +117,11 @@ def drawdown_episodes(eq: pd.Series, limit: float = 0.08) -> list[dict]:
     return out
 
 
+def days_down(eq: pd.Series, limit: float = 0.02) -> int:
+    """Trading days on which the daily equity fell `limit` or more (the bots' 2% daily-loss stop)."""
+    return int((eq.pct_change() <= -limit).sum())
+
+
 def metrics(monthly: pd.Series, cash: pd.Series, daily_eq: pd.Series | None = None,
             bench: pd.Series | None = None) -> dict:
     r = monthly.dropna()
