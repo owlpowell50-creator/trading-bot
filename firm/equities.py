@@ -207,8 +207,12 @@ def run(px: Dict[str, Dict[str, float]], rows: List[Tuple[str, set]], register: 
 
 
 def _score(books: Dict[str, List[float]], rules: Dict[str, str], rf: List[float], dates: List[str],
-           extra_trials: int, changes: Dict[str, int], holdings: Dict[str, list], spy: List[float]) -> dict:
+           extra_trials: int, changes: Dict[str, int], holdings: Dict[str, list], spy: List[float],
+           pool_srs: List[float] = None) -> dict:
     srs = [research.sharpe(books[k], rf) for k in rules]
+    # Of-record deflation uses the spread of Sharpe ratios across every firm trial, so a family with one rule cannot
+    # dodge the multiple-testing penalty (with one trial the spread would be zero and nothing would be deflated).
+    rec_srs = srs + list(pool_srs or [])
     out = {}
     for k, r in books.items():
         if len(r) < 24:
@@ -225,7 +229,7 @@ def _score(books: Dict[str, List[float]], rules: Dict[str, str], rf: List[float]
             res["changes"] = changes[k]
             res["holdings_now"] = holdings[k]
             res["deflated_sharpe_family"] = research.deflated_sharpe(r, srs, rf)
-            res["deflated_sharpe"] = research.deflated_sharpe(r, srs, rf, n_trials=research.REPO_WIDE_TRIALS + extra_trials)
+            res["deflated_sharpe"] = research.deflated_sharpe(r, rec_srs, rf, n_trials=research.REPO_WIDE_TRIALS + extra_trials)
             fails = [g for g, bad in (("oos_sharpe", res["oos_sharpe_ann"] < research.GATES["oos_sharpe"]),
                                       ("deflated_sharpe", res["deflated_sharpe"] < research.GATES["deflated_sharpe"]),
                                       ("max_drawdown", res["max_drawdown"] > research.GATES["max_drawdown"]),
