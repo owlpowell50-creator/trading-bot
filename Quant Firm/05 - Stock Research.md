@@ -5,6 +5,12 @@ tags: [firm, research, equities]
 ---
 # Stock Research (Stage 1: S&P 500)
 
+## Verdicts
+
+- **2026-12-09: E1-momentum, E4-momentum-trend RETIRED.** Two independent QuantConnect cross-checks on survivorship-free data found no edge over SPY, matching the Stage 1 FAIL. Live paper bots unchanged.
+  - QuantConnect run `97aa0c81dc11c3641b81d1a74f081953` (top 50 of 500 largest by 12-1 momentum, monthly, next-open fills, signal about 1 month stale): CAGR +17.3%, Sharpe 0.53, worst drop 35.0%, beta 1.18, alpha p 0.26, PSR 2.7%
+  - QuantConnect run `1b2a4c4d095830cfbebe56c5d9e44557` (same picks, month-end signal, market-on-close fills, SHY when SPY below its 200-day average, 2016 to Sep 2026): CAGR +7.8%, Sharpe 0.27, worst drop 25.4%, beta 0.44, alpha p 0.09, PSR 0.2%
+
 Research only, paper only: nothing here places orders. Family **QF-EQ-1**, 4 rules registered before testing. Data through 2026-11-30. Universe: S&P 500, point in time.
 
 | Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Deflated Sharpe (family / of record) | Gate |
