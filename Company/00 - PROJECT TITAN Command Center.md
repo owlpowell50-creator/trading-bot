@@ -3,7 +3,7 @@ categories:
   - "[[Decisions]]"
 type: dashboard
 generated: tools/titan
-updated: 2026-12-08
+updated: 2026-12-09
 tags:
   - titan
   - financial-brain
@@ -51,7 +51,7 @@ tags:
   - Consumer Staples INTEREST_RATE_SENSITIVE 10-year yield (-): FDFAX monthly return on VFINX and 10-year yield: beta -0.021 (t -2.57) in 2000-01..2012-12, -0.0259 (t -2.66) in 2013-01
   - Materials EXPOSED_TO_COMMODITY gold (+): FSDPX monthly return on VFINX and gold: beta 0.3087 (t 5.12) in 2000-09..2012-12, 0.1913 (t 3.61) in 2013-01..2026-11
   - Materials CURRENCY_EXPOSURE US dollar (-): FSDPX monthly return on VFINX and US dollar: beta -0.6075 (t -4.51) in 2000-01..2012-12, -0.4735 (t -3.49) in 2013-01..2
-  - Materials CREDIT_SENSITIVE credit (high yield minus Treasuries) (+): FSDPX monthly return on VFINX and credit (high yield minus Treasuries): beta 0.4359 (t 3.01) in 2000-01..2012-12, 0.5308
+  - Materials CREDIT_SENSITIVE credit (high yield minus Treasuries) (+): FSDPX monthly return on VFINX and credit (high yield minus Treasuries): beta 0.436 (t 3.01) in 2000-01..2012-12, 0.5308 
 - Shock trace (semiconductors): 15 members; links: TSM (SUPPLIES_TO), Samsung Electronics (SUPPLIES_TO), SK Hynix (SUPPLIES_TO), FN (SUPPLIES_TO), AAPL (CUSTOMER_OF), AAPL (CUSTOMER_OF); two hops: ASML -> TSM -> NVDA
 - Observed in 2026-10-06 to 2026-12-04 (Alpaca, derived returns): SPY -6.6%; linked companies TSM -25.7%, FN -33.9%, AAPL +3.8%, ASML -27.8%, NVDA -41.9%; two hops ASML -27.8%; semiconductor members median -16.8%. co-movement in one window is not proof of the mechanism: the whole market moved too
 
@@ -63,10 +63,10 @@ tags:
 
 ## 4. Market regimes
 
-- As of 2026-12-08: trend **sideways / transition**, volatility **high**, rates **stable**, credit **calm**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**, sector stress **FSELX**
-- SPY vs 200-day -1.7%, 20-day vol 25.6% (percentile 96%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5 (up more than 1 pp in 13 weeks), Baa credit label calm (2026-11; licensed series: labels only), NFCI -0.407, sector correlation 0.265, breadth 50%
-- Change points (weekly volatility): 2021-12-13 (10% -> 22%), 2023-04-14 (20% -> 11%), 2024-07-24 (10% -> 13%), 2025-06-10 (18% -> 10%)
-- Analogues: 2000-10-31 (SPY next 63 sessions -3.2%), 2000-02-29 (SPY next 63 sessions +4.0%), 2025-03-31 (SPY next 63 sessions +10.7%)
+- As of 2026-12-09: trend **sideways / transition**, volatility **high**, rates **stable**, credit **calm**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**, sector stress **FSELX**
+- SPY vs 200-day -1.6%, 20-day vol 25.7% (percentile 96%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5 (up more than 1 pp in 13 weeks), Baa credit label calm (2026-11; licensed series: labels only), NFCI -0.423, sector correlation 0.293, breadth 50%
+- Change points (weekly volatility): 2021-12-07 (10% -> 21%), 2023-04-17 (20% -> 11%), 2024-07-25 (10% -> 13%), 2025-06-11 (18% -> 10%)
+- Analogues: 2000-02-29 (SPY next 63 sessions +4.0%), 2000-10-31 (SPY next 63 sessions -3.2%), 2025-03-31 (SPY next 63 sessions +10.7%)
 - Uncertainty: trend is between thresholds: a small move changes the label
 
 | Strategy (bot engine / asset) | Rising rates | Stable rates | Falling rates | High vol | Downtrend |
@@ -82,12 +82,12 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 894 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 990 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
-- long-term bot (PROSPECTIVE PAPER, 2026-11-12 to 2026-12-08): **DISCREPANCY FOUND**, 24 figures reproduced; discrepancies: S&P 500 benchmark over the same dates (SPY total return, independent source)
-- day trader (PROSPECTIVE PAPER, 2026-11-17 to 2026-12-08): **VERIFIED WITH LIMITATIONS**, 69 figures reproduced
+- long-term bot (PROSPECTIVE PAPER, 2026-11-12 to 2026-12-08): **VERIFIED WITH LIMITATIONS**, 25 figures reproduced
+- day trader (PROSPECTIVE PAPER, 2026-11-17 to 2026-12-09): **VERIFIED WITH LIMITATIONS**, 69 figures reproduced
 - Cross-check with REALITY's reconciled ledgers: long-term cash: Titan vs REALITY ledger from the same records: MATCH; long-term: the 1.55 USD cash difference: EXPLAINED (REALITY's ledger from the broker's activity history has 2.64 USD less cash than the one from the bots' records); day trader: account change, REALITY ledger vs Titan's trade P&L: EXPLAINED (the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L exclud)
 - Planted-error test: caught both planted errors: True
 - Self-improvement: INSUFFICIENT EVIDENCE
@@ -105,19 +105,19 @@ tags:
 | D. Risk-balanced (equal risk contributions) | 0.3% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.3% |
 | E. Growth with risk limits | 8.2% | -6.8% | -16.4% | -24.9% | 100% | +4.9% / +3.9% / -1.4% |
 | F. Lower risk (half of each risky holding to T-b | 0.3% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.3% |
-| G. Factor-aware (equal risk from equity, duratio | 8.7% | -6.7% | -17.6% | -26.2% | 100% | +4.7% / +3.7% / -1.2% |
+| G. Factor-aware (equal risk from equity, duratio | 8.7% | -6.7% | -17.6% | -26.2% | 100% | +4.8% / +3.8% / -1.2% |
 
 - Most resilient in stress A: A. Current; cost of no change in that scenario: $0
 - Risk review (FB46 CRO, dry run): B. Lower concentration: approved; C. Defensive (minimum va: rejected; D. Risk-balanced (equal : approved - the cash policy blocks new entries; nothing was sent
 
 ## 8. Production readiness
 
-- ACTIVE 16, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 4, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 2 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpsa7rdehs/test_titan_release_demo.py failed: FAILED (failures=1))
+- ACTIVE 14, DEGRADED 4, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 2, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 4 (see [[00 - Financial Brain Production Readiness]])
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmp8mc7eql8/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 1165 notes in the repo, 779 substantive (300+ words), 1247 broken links, 280 orphans
+- 1267 notes in the repo, 861 substantive (300+ words), 1365 broken links, 337 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -125,7 +125,7 @@ tags:
 
 **Should the long-term paper account add semiconductor exposure after NVIDIA's fall?** -> **NO TRADE**
 
-1. evidence: **COLLECTED** - NVDA -42.9% from its 2026-10-06 swing high to 2026-12-04; semiconductor fund FSELX -24.0% vs S&P 500 fund -5.4% (2026-09 to 2026-12); FB45 rates NVDA NO TRADE / INSUFFICIENT EVIDENCE (mixed or inconcl
+1. evidence: **COLLECTED** - NVDA -42.9% from its 2026-10-06 swing high to 2026-12-04; semiconductor fund FSELX -24.0% vs S&P 500 fund -5.0% (2026-09 to 2026-12); FB45 rates NVDA NO TRADE / INSUFFICIENT EVIDENCE (mixed or inconcl
 2. hypothesis: **FORMED** - buying semiconductor exposure after a fall of 30% or more from a recent high beats the S&P 500 over the next 63 sessions
 3. adversarial review: **CONTESTED** - no written condition that would retire the idea; the FB45 replay of buy signals after pullbacks lagged the same-date universe by -0.0038 over 20 sessions; the technical analyst does not call NVDA a bu
 4. quantitative validation: **NOT SUPPORTED (descriptive)** - 20 episodes since 1985: FSELX beat the S&P 500 fund over the next 63 sessions in 12; mean excess +4.4%. Too few independent episodes for a test; descriptive only
@@ -133,30 +133,30 @@ tags:
 6. portfolio fit: **MEASURED** - long-term paper account volatility 0.3% -> 4.0% with $10,000 (FSELX (sector fund proxy: the repo has no NVDA prices; a single stock is riskier than its sector)); correlation with holdings {}; cash hur
 7. risk review (FB46 CRO, dry run): **REJECT** - failed: Approved strategy active, Portfolio exposure acceptable, Market open
 8. CIO decision (FB46 rule): **NO TRADE** - no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge
-9. production gate (54): **NOT ELIGIBLE** - no validated strategy is active on paper (active: none); ta-signal@1 retired (H-046); a new rule would need a pre-registered test and the owner's approval
+9. production gate (54): **NOT ELIGIBLE** - no validated strategy is active on paper (active: ['core@v1']); ta-signal@1 retired (H-046); a new rule would need a pre-registered test and the owner's approval
 
 ## Questions the Brain can now answer (Phase 10)
 
-1. **Which companies have improving fundamentals but elevated valuation risk?** ANSWERED WITH LIMITATIONS: 68 of 500 S&P 500 companies (price as of 2026-12-08) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most 
+1. **Which companies have improving fundamentals but elevated valuation risk?** ANSWERED WITH LIMITATIONS: 70 of 500 S&P 500 companies (price as of 2026-12-09) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most 
 2. **How would a sharp increase in Treasury yields affect my portfolio?** ANSWERED: The long-term paper account (PDBC, SGOV, VNQ) loses -0.0% in FB42's 2022-style rate scenario and 0.7% replaying Jan-Oct 2022; VNQ (real estate) carries most of it. Measured sector rate sensitivity that is stable in both halves: Consumer Staples (-). Current ra
-3. **Which financial sectors are most exposed to tightening credit conditions?** ANSWERED: Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.4359 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6058 / -0.3964 (t 3.27 / -1.88). Only s
+3. **Which financial sectors are most exposed to tightening credit conditions?** ANSWERED: Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.436 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6059 / -0.3964 (t 3.27 / -1.88). Only st
 4. **Which trading strategies remain robust across multiple market regimes?** ANSWERED WITH LIMITATIONS: Positive average month in every regime with 20+ months (trend, volatility, rates, credit): CORE (bot engine), SPY (bot engine), 60/40 (bot engine), GEM (bot engine), long Treasuries (duration), high-yield bonds (liquidity / credit); not in every regime: none. 
 5. **How does a semiconductor demand shock propagate across related industries?** ANSWERED WITH LIMITATIONS: 15 S&P 500 semiconductor companies directly; documented links to TSM (SUPPLIES_TO), Samsung Electronics (SUPPLIES_TO), SK Hynix (SUPPLIES_TO), FN (SUPPLIES_TO), AAPL (CUSTOMER_OF), AAPL (CUSTOMER_OF), ASML (SUPPLIES_TO), NVDA (COMPETES_WITH); two hops: ASML ->
 6. **Which investment thesis has the weakest supporting evidence?** ANSWERED: H-043 REJECTED (3 high-severity points: the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis); H-006 CONTESTED (2 high-severity points: chosen from 54 variants: the best of many tries is expected to look better than it is;
 7. **Which trading bots have demonstrated genuine out-of-sample improvement?** INSUFFICIENT EVIDENCE: None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospectiv
 8. **Which portfolio allocation is more resilient under the specified stress scenario?** ANSWERED: Under FB42 scenario A (S&P 500 -20% with crisis correlations): A. Current loses 0.0% vs the current 0.0%; turnover 0%, cost $0; the CRO gate rejects the implied orders under the cash policy.
-9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (11 series OK, 45 to inv
+9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Long-term bot (momentum rotation, Alpaca paper): DEGRADED (failing: Alpaca data reachable from GitHub (2026-12-09); both bots on ); Learning journal (FB39): DEGRADED (failing: 5 hash-chained files verified intact 2026-12-09T20:48 schedul); Strategy competition
 10. **Which research conclusions are based on stale or contradictory evidence?** ANSWERED: Contradicted by another record: H-006: Live rule: SPY+QQQ confirmed breakout, 2, H-007: Skill-pack time machine (third-party bre, H-008: CORE: top 3 of 7 assets by 3/6/12-month . Stale outputs: Price files (Yahoo daily: data/history.csv, universe.csv, indexes.
 
 ## Before and after (measured)
 
 - questions_answerable_with_evidence: before 2 fully, 3 partly (of 10); after 9 answered, 1 correctly refused as INSUFFICIENT EVIDENCE
 - contradiction_detection: before no tool compared a thesis with other agents' records; after 10 of 11 live theses carry recorded contradictions; statuses {'CONTESTED': 5, 'SUPPORTED WITH LIMITATIONS': 3, 'REJECTED': 2, 'SUPPORTED': 1}
-- calculation_correctness (performance): before the scoreboard reports the bots' figures without reproducing them; after 93 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary
+- calculation_correctness (performance): before the scoreboard reports the bots' figures without reproducing them; after 94 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 16 workflow runs with identical stage verdicts: False; 15 review rounds with identical statuses: False
+- research reproducibility: before no journal of research runs to compare; after 17 workflow runs with identical stage verdicts: False; 16 review rounds with identical statuses: False
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related

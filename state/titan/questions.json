@@ -3,7 +3,7 @@
   {
    "n": 1,
    "question": "Which companies have improving fundamentals but elevated valuation risk?",
-   "answer": "68 of 500 S&P 500 companies (price as of 2026-12-08) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most expensive first: CSGP (Real Estate, P/E 1729.5, revenue +19%, quality 0.714); PANW (Information Technology, P/E 1177.77, revenue +24%, quality 0.714); AXON (Industrials, P/E 263.19, revenue +33%, quality 0.714); EL (Consumer Staples, P/E 230.36, revenue +5%, quality 0.857); PWR (Industrials, P/E 91.33, revenue +20%, quality 1.0); TWLO (Information Technology, P/E 878.43, revenue +14%, quality 0.857); CEG (Utilities, P/E 32.45, revenue +8%, quality 1.0); BA (Industrials, P/E 66.1, revenue +34%, quality 0.857); COST (Consumer Staples, P/E 52.31, revenue +10%, quality 1.0); CIEN (Information Technology, P/E 310.28, revenue +19%, quality 0.857); MA (Financials, P/E 41.01, revenue +16%, quality 1.0); DASH (Consumer Discretionary, P/E 81.71, revenue +28%, quality 0.833). 30 loss-making companies have no P/E and are left out. 12 of the 68 have a P/E above 100 (CSGP, PANW, AXON, EL, TWLO, CIEN ...): that comes mostly from near-zero latest annual earnings rather than a high price, so an earnings multiple says little about them. Elevated valuation is a risk, not a forecast.",
+   "answer": "70 of 500 S&P 500 companies (price as of 2026-12-09) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most expensive first: CSGP (Real Estate, P/E 1684.0, revenue +19%, quality 0.714); PANW (Information Technology, P/E 1139.67, revenue +24%, quality 0.714); AXON (Industrials, P/E 271.46, revenue +33%, quality 0.714); EL (Consumer Staples, P/E 224.84, revenue +5%, quality 0.857); PWR (Industrials, P/E 94.16, revenue +20%, quality 1.0); TWLO (Information Technology, P/E 861.52, revenue +14%, quality 0.857); CEG (Utilities, P/E 32.75, revenue +8%, quality 1.0); BA (Industrials, P/E 65.48, revenue +34%, quality 0.857); COST (Consumer Staples, P/E 52.08, revenue +10%, quality 1.0); CIEN (Information Technology, P/E 310.88, revenue +19%, quality 0.857); MA (Financials, P/E 40.96, revenue +16%, quality 1.0); DASH (Consumer Discretionary, P/E 80.99, revenue +28%, quality 0.833). 30 loss-making companies have no P/E and are left out. 12 of the 70 have a P/E above 100 (CSGP, PANW, AXON, EL, TWLO, CIEN ...): that comes mostly from near-zero latest annual earnings rather than a high price, so an earnings multiple says little about them. Elevated valuation is a risk, not a forecast.",
    "status": "ANSWERED WITH LIMITATIONS",
    "tools": [
     "tools/titan/data.py valuation",
@@ -16,7 +16,7 @@
    ],
    "uncertainty": "latest annual 10-K values: right for today's snapshot, never for a past date (F-004); shares implied from net income / diluted EPS (not split-checked); financial companies (SIC 6000-6799) have no quality score; loss-making companies have no earnings-based valuation and are not ranked (earnings_yield_pct_in_sector is empty); revenue growth is reported growth: acquisitions count (no organic split)",
    "before_titan": "partly: FB46 CIO scores fundamentals for one ticker, no valuation model",
-   "hash": "dd268c6e4d"
+   "hash": "ce854378f6"
   },
   {
    "n": 2,
@@ -40,7 +40,7 @@
   {
    "n": 3,
    "question": "Which financial sectors are most exposed to tightening credit conditions?",
-   "answer": "Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.4359 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6058 / -0.3964 (t 3.27 / -1.88). Only stable links become graph edges.",
+   "answer": "Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.436 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6059 / -0.3964 (t 3.27 / -1.88). Only stable links become graph edges.",
    "status": "ANSWERED",
    "tools": [
     "tools/titan/network.py sensitivities"
@@ -50,7 +50,7 @@
    ],
    "uncertainty": "sector funds, not companies; association, not causation",
    "before_titan": "no",
-   "hash": "94ca1d6b78"
+   "hash": "a70eb65966"
   },
   {
    "n": 4,
@@ -105,7 +105,7 @@
   {
    "n": 7,
    "question": "Which trading bots have demonstrated genuine out-of-sample improvement?",
-   "answer": "None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospective paper results: long-term bot DISCREPANCY FOUND (17 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck); day trader VERIFIED WITH LIMITATIONS (21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate))",
+   "answer": "None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospective paper results: long-term bot VERIFIED WITH LIMITATIONS (17 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck); day trader VERIFIED WITH LIMITATIONS (21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate))",
    "status": "INSUFFICIENT EVIDENCE",
    "tools": [
     "tools/titan/perf.py"
@@ -117,7 +117,7 @@
    ],
    "uncertainty": "a few weeks of paper trading",
    "before_titan": "partly: the scoreboard reports results but does not reproduce them",
-   "hash": "de7e6d93f2"
+   "hash": "f3321a0ba0"
   },
   {
    "n": 8,
@@ -139,7 +139,7 @@
   {
    "n": 9,
    "question": "Which of my Financial Brain agents are not actually operational?",
-   "answer": "Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (11 series OK, 45 to investigate, 1 failing; failing: PDBC (2026-12-03:); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
+   "answer": "Long-term bot (momentum rotation, Alpaca paper): DEGRADED (failing: Alpaca data reachable from GitHub (2026-12-09); both bots on ); Learning journal (FB39): DEGRADED (failing: 5 hash-chained files verified intact 2026-12-09T20:48 schedul); Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (11 series OK, 45 to investigate, 1 failing; failing: PDBC (2026-12-03:); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
    "status": "ANSWERED",
    "tools": [
     "tools/titan/inventory.py"
@@ -151,7 +151,7 @@
    ],
    "uncertainty": "statuses computed now; a workflow can fail tomorrow",
    "before_titan": "partly: FB46 health checks components, no status ladder",
-   "hash": "22c263c67f"
+   "hash": "36cea69da5"
   },
   {
    "n": 10,
@@ -184,7 +184,7 @@
   },
   "calculation_correctness (performance)": {
    "before": "the scoreboard reports the bots' figures without reproducing them",
-   "after": "93 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
+   "after": "94 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
   },
   "security": {
    "before": "check_done scans secrets and the paper/live settings",
@@ -200,7 +200,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "16 workflow runs with identical stage verdicts: False; 15 review rounds with identical statuses: False"
+   "after": "17 workflow runs with identical stage verdicts: False; 16 review rounds with identical statuses: False"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",

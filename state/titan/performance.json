@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T23:43:57Z",
+ "generated": "2026-12-09T23:45:01Z",
  "strategies": [
   {
    "strategy": "long-term bot",
@@ -9,7 +9,7 @@
     "2026-12-08"
    ],
    "observations": 18,
-   "status": "DISCREPANCY FOUND",
+   "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
      "item": "fill PDBC buy 2026-11-12: quantity",
@@ -298,12 +298,12 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0432,
-     "reproduced": -0.048579,
-     "difference": -0.005379,
+     "claimed": -0.0442,
+     "reproduced": -0.043269,
+     "difference": 0.000931,
      "tolerance": 0.005,
      "unit": "fraction",
-     "result": "DISCREPANCY",
+     "result": "MATCH",
      "source": "data/history.csv SPY adjclose vs the claim's index level"
     },
     {
@@ -317,19 +317,8 @@
      "source": "PDBC drop beyond DBC's move on the ex-date x shares held (an estimate: the fund's notice is not in the repo)"
     }
    ],
-   "matches": 24,
-   "discrepancies": [
-    {
-     "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0432,
-     "reproduced": -0.048579,
-     "difference": -0.005379,
-     "tolerance": 0.005,
-     "unit": "fraction",
-     "result": "DISCREPANCY",
-     "source": "data/history.csv SPY adjclose vs the claim's index level"
-    }
-   ],
+   "matches": 25,
+   "discrepancies": [],
    "immaterial": [
     {
      "item": "cash after all fills",
@@ -400,7 +389,7 @@
     "unrealized_pnl_broker": 28.51,
     "return": -0.082,
     "worst_fall": -0.0827,
-    "spy_total_return": -0.0486,
+    "spy_total_return": -0.0433,
     "turnover_x_avg_equity": 3.681,
     "annualized_vol_daily": 0.2792,
     "distribution": {
@@ -420,7 +409,7 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-08"
+    "2026-12-09"
    ],
    "observations": 21,
    "status": "VERIFIED WITH LIMITATIONS",
@@ -1198,6 +1187,11 @@
       "date": "2026-12-08",
       "equity_change": 0.0,
       "trades_pnl_closed_that_day": 0.0
+     },
+     {
+      "date": "2026-12-09",
+      "equity_change": 0.0,
+      "trades_pnl_closed_that_day": 0.0
      }
     ]
    },
@@ -1207,7 +1201,7 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-08T23:07:29Z",
+  "checked_at": "2026-12-09T23:17:19Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1274,7 +1268,7 @@
  ],
  "self_improvement": {
   "status": "INSUFFICIENT EVIDENCE",
-  "strategy_records": 19,
+  "strategy_records": 20,
   "challenger_records": 27,
   "detail": "no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them)"
  },
@@ -1285,7 +1279,6 @@
   ],
   "found": [
    "cash after all fills",
-   "S&P 500 benchmark over the same dates (SPY total return, independent source)",
    "P&L 2026-12-04 COST LONG",
    "ledger vs broker 2026-12-04 COST",
    "scoreboard P&L since 2026-11-30",

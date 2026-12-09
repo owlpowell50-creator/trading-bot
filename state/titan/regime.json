@@ -1,24 +1,24 @@
 {
- "timestamp": "2026-12-08T23:44:18Z",
- "as_of": "2026-12-08",
+ "timestamp": "2026-12-09T23:45:23Z",
+ "as_of": "2026-12-09",
  "measurements": {
-  "as_of": "2026-12-08",
-  "data_through": "2026-12-08",
+  "as_of": "2026-12-09",
+  "data_through": "2026-12-09",
   "trend": {
-   "spy_vs_200d": -0.017,
-   "200d_slope_20d": 0.0066,
-   "ret_63d": -0.0528,
-   "drawdown_252d": -0.0754
+   "spy_vs_200d": -0.016,
+   "200d_slope_20d": 0.0065,
+   "ret_63d": -0.0458,
+   "drawdown_252d": -0.0741
   },
   "volatility": {
-   "realised_20d": 0.2562,
+   "realised_20d": 0.2572,
    "percentile_252d": 0.961,
    "vix": 18.78
   },
   "rates": {
    "ten_year": 5.066,
    "change_63d_pp": 0.27,
-   "curve_10y_3m_pp": 0.816
+   "curve_10y_3m_pp": 0.823
   },
   "credit": {
    "hy_band": "below 5",
@@ -26,10 +26,10 @@
    "hy_date": "2026-11-27",
    "baa_label": "calm",
    "baa_month": "2026-11",
-   "hy_minus_treasuries_63d": -0.0189
+   "hy_minus_treasuries_63d": -0.0199
   },
   "liquidity": {
-   "nfci": -0.407,
+   "nfci": -0.423,
    "nfci_date": "2026-11-27"
   },
   "recession": {
@@ -37,14 +37,14 @@
    "sahm_date": "2026-11-01"
   },
   "correlation": {
-   "avg_pairwise_63d": 0.265,
+   "avg_pairwise_63d": 0.293,
    "funds": 10
   },
   "breadth": {
    "share_above_200d": 0.5
   },
   "inflation": {
-   "commodities_126d": 0.0117
+   "commodities_126d": 0.0177
   },
   "sector_stress": [
    "FSELX"
@@ -76,40 +76,40 @@
  },
  "change_points": [
   {
-   "week_of": "2021-12-13",
-   "vol_before": 0.099,
-   "vol_after": 0.215
+   "week_of": "2021-12-07",
+   "vol_before": 0.098,
+   "vol_after": 0.208
   },
   {
-   "week_of": "2023-04-14",
-   "vol_before": 0.2,
+   "week_of": "2023-04-17",
+   "vol_before": 0.199,
    "vol_after": 0.11
   },
   {
-   "week_of": "2024-07-24",
-   "vol_before": 0.099,
-   "vol_after": 0.132
+   "week_of": "2024-07-25",
+   "vol_before": 0.1,
+   "vol_after": 0.13
   },
   {
-   "week_of": "2025-06-10",
+   "week_of": "2025-06-11",
    "vol_before": 0.176,
    "vol_after": 0.103
   }
  ],
  "analogues": [
   {
-   "date": "2000-10-31",
-   "distance": 1.06,
-   "spy_next_63_sessions": -0.0322
-  },
-  {
    "date": "2000-02-29",
-   "distance": 1.18,
+   "distance": 1.08,
    "spy_next_63_sessions": 0.0395
   },
   {
+   "date": "2000-10-31",
+   "distance": 1.08,
+   "spy_next_63_sessions": -0.0322
+  },
+  {
    "date": "2025-03-31",
-   "distance": 1.2,
+   "distance": 1.12,
    "spy_next_63_sessions": 0.1074
   }
  ],

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T23:44:47Z",
+ "generated": "2026-12-09T23:45:54Z",
  "roles": {
   "RESEARCH READER": {
    "read": [
@@ -166,7 +166,7 @@
   "state/learn/*.jsonl"
  ],
  "write_scan": {
-  "checked": "2026-12-08T23:44:42Z",
+  "checked": "2026-12-09T23:45:49Z",
   "packages": {
    "tools/titan": [
     "Company/_registry/expansion_checkpoint_titan.json",
@@ -433,6 +433,65 @@
     ]
    },
    {
+    "workflow": "firm-equities.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "firm"
+    ]
+   },
+   {
+    "workflow": "firm-themes.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY",
+     "THEMES_APCA_KEY_ID",
+     "THEMES_APCA_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "bot.theme_trader",
+     "firm"
+    ]
+   },
+   {
+    "workflow": "firm.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "firm"
+    ]
+   },
+   {
+    "workflow": "gh_strategies.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools/gh_strategies/fetch.py"
+    ]
+   },
+   {
+    "workflow": "h051.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.h051",
+     "tools/h051/fetch.py"
+    ]
+   },
+   {
     "workflow": "heartbeat.yml",
     "secrets": [],
     "contents_write": false,
@@ -585,6 +644,19 @@
     "commands": [
      "tools.titan"
     ]
+   },
+   {
+    "workflow": "yearsim.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.yearsim"
+    ]
    }
   ],
   "issues": [],
@@ -618,7 +690,7 @@
   "real_money_disabled": true
  },
  "secret_scan": {
-  "files": 894,
+  "files": 990,
   "hits": [],
   "ok": true
  },
@@ -742,7 +814,7 @@
  },
  "audit_log": {
   "file": "state/titan/security_audit.jsonl",
-  "entries": 180
+  "entries": 192
  },
  "not_enforceable_here": [
   "the Claude chats' own tool permissions (set in the Claude apps by the owner)",
