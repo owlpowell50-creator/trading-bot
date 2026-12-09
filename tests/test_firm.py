@@ -1,0 +1,173 @@
+"""Tests for the Quant Firm layer (firm/). Paper only: nothing here can place an order."""
+from __future__ import annotations
+
+import ast
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import firm                                   # noqa: E402
+from firm import bus, guard, playbook, research   # noqa: E402
+
+PAPER_CFG = {"mode": "alpaca-paper", "live_trading_confirmed": False}
+
+
+class Guard(unittest.TestCase):
+    def test_live_trading_constant_is_false(self):
+        self.assertFalse(firm.LIVE_TRADING)
+
+    def test_live_key_prefix_stops(self):
+        r = guard.check(env={"APCA_API_KEY_ID": "AKXXXXXXXX", "APCA_API_SECRET_KEY": "s"}, cfg=PAPER_CFG,
+                        http=lambda k, s: (True, "x"))
+        self.assertEqual(r["status"], "STOP")
+        self.assertTrue(any("NOT a paper key" in x for x in r["failed"]))
+
+    def test_key_refused_by_paper_host_stops(self):
+        r = guard.check(env={"APCA_DT_KEY_ID": "PKXXXXXXXX", "APCA_DT_SECRET_KEY": "s"}, cfg=PAPER_CFG,
+                        http=lambda k, s: (False, "paper host refused the key: HTTP 401"))
+        self.assertEqual(r["status"], "STOP")
+
+    def test_paper_key_passes(self):
+        r = guard.check(env={"APCA_API_KEY_ID": "PKXXXXXXXX", "APCA_API_SECRET_KEY": "s"}, cfg=PAPER_CFG,
+                        http=lambda k, s: (True, "ok"))
+        self.assertEqual(r["status"], "PASS")
+
+    def test_live_mode_stops(self):
+        r = guard.check(env={}, cfg={"mode": "alpaca-live", "live_trading_confirmed": True})
+        self.assertEqual(r["status"], "STOP")
+
+    def test_report_never_contains_key(self):
+        key = "AKSECRETVALUE123"
+        r = guard.check(env={"APCA_API_KEY_ID": key, "APCA_API_SECRET_KEY": "x"}, cfg=PAPER_CFG)
+        self.assertNotIn(key, str(r))
+
+    def test_real_code_has_only_the_guarded_live_host(self):
+        r = guard.check(env={}, cfg=PAPER_CFG)
+        self.assertTrue(any(x.startswith("code:") for x in r["passed"]), r["failed"])
+
+
+class NoOrderPath(unittest.TestCase):
+    def test_firm_never_posts_to_a_broker(self):
+        for p in (ROOT / "firm").glob("*.py"):
+            src = p.read_text()
+            self.assertNotIn("/v2/orders", src, p.name)
+            self.assertNotIn('"POST"', src, p.name)
+            tree = ast.parse(src)
+            names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | \
+                    {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
+            self.assertFalse({"execute", "submit_order", "place_order"} & names, p.name)
+
+
+class Bus(unittest.TestCase):
+    def test_chain_and_permissions(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "bus.jsonl"
+            bus.send("RESEARCH", "CIO", "REPORT", "x", {"a": 1}, path=p)
+            bus.send("RISK", "CIO", "VETO", "no", {}, path=p)
+            self.assertEqual(bus.verify(p), [])
+            with self.assertRaises(PermissionError):
+                bus.send("RESEARCH", "OWNER", "PROPOSAL", "x", {}, path=p)
+            with self.assertRaises(PermissionError):
+                bus.send("CIO", "RISK", "PROPOSAL", "x", {}, path=p)
+            with self.assertRaises(PermissionError):
+                bus.send("CIO", "OWNER", "DECISION", "x", {}, path=p)
+            lines = p.read_text().splitlines()
+            p.write_text("\n".join([lines[0].replace('"a": 1', '"a": 2')] + lines[1:]) + "\n")
+            self.assertTrue(bus.verify(p))
+
+
+class Playbook(unittest.TestCase):
+    base = {"side": "BUY", "asset": "US", "units": 10, "price": 100, "equity": 100000, "atr": 2.0,
+            "exit_rule": "x", "sma200": 90, "position_value_before": 0, "position_unrealized_pl": 0,
+            "position_value_after": 1000, "portfolio_heat_after": 1000, "drawdown": -0.01, "daily_pnl": 0.0,
+            "cash_before": 50000, "value": 1000, "strategy_status": "passed-gate", "market_open": True,
+            "universe": ("US",)}
+
+    def test_clean_trade_passes(self):
+        self.assertEqual(playbook.breaks(dict(self.base)), [])
+
+    def test_each_rule_can_break(self):
+        cases = {"P1": {"units": 1000}, "P2": {"exit_rule": None}, "P3": {"sma200": 110},
+                 "P4": {"position_value_before": 5000, "position_unrealized_pl": -100},
+                 "P5": {"position_value_after": 30000}, "P6": {"portfolio_heat_after": 7000},
+                 "P7": {"drawdown": -0.09}, "P8": {"days_since_kill_event": 1}, "P9": {"value": 60000},
+                 "P10": {"strategy_status": "none"}, "P11": {"market_open": False}, "P12": {"universe": ("X",)}}
+        for rid, change in cases.items():
+            t = dict(self.base, **change)
+            self.assertIn(rid, playbook.breaks(t), rid)
+
+    def test_missing_data_is_unknown_not_pass(self):
+        t = dict(self.base)
+        del t["sma200"]
+        self.assertEqual(playbook.score(t)["P3"], "UNKNOWN")
+
+    def test_selling_to_cash_is_never_blocked(self):
+        t = dict(self.base, side="SELL", drawdown=-0.5, market_open=True)
+        self.assertEqual(playbook.breaks(t), [])
+
+    def test_limits_come_from_the_kill_switch(self):
+        from bot import killswitch
+        self.assertEqual((killswitch.MAX_DAILY_LOSS, killswitch.MAX_DRAWDOWN, killswitch.MAX_TRADE_RISK), (0.02, 0.08, 0.01))
+
+
+class Research(unittest.TestCase):
+    def _hist(self):
+        import math
+        from datetime import date, timedelta
+        h, d = {}, date(2006, 1, 2)
+        days = []
+        while d < date(2020, 1, 1):
+            if d.weekday() < 5:
+                days.append(d.isoformat())
+            d += timedelta(days=1)
+        for k, t in enumerate(research.UNIVERSE):
+            h[t] = {x: (1, 1, 100 * math.exp(0.0002 * (k + 1) * i + 0.05 * math.sin(i / 50 + k))) for i, x in enumerate(days)}
+        return h
+
+    def test_runs_and_reports_both_counts(self):
+        r = research.run(self._hist(), register=False)
+        for k in research.FAMILY:
+            v = r["results"][k]
+            self.assertLessEqual(v["deflated_sharpe"], v["deflated_sharpe_family"] + 1e-9)
+            self.assertIn("gate", v)
+
+    def test_no_look_ahead_in_weights(self):
+        h = self._hist()
+        ends, px = research.monthly(h)
+        i = 100
+        w1 = research.weights("F3-rotation-top3", px, i, {})
+        cut = {s: p[: i + 1] + [p[i] * 10] * (len(p) - i - 1) for s, p in px.items()}
+        self.assertEqual(w1, research.weights("F3-rotation-top3", cut, i, {}))
+
+    def test_registry_refuses_a_changed_family(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "reg.jsonl"
+            research._register(p)
+            old = dict(research.FAMILY)
+            research.FAMILY["F1-faber-10m"] = "changed"
+            try:
+                with self.assertRaises(RuntimeError):
+                    research._register(p)
+            finally:
+                research.FAMILY.clear()
+                research.FAMILY.update(old)
+
+
+class Office(unittest.TestCase):
+    def test_renders_valid_svg_with_every_desk(self):
+        import xml.dom.minidom
+        from firm import office
+        msgs = [{"from": "RISK", "to": "CIO", "type": "VETO", "subject": "no <risk> & stop", "ts": "2026-12-09T21:30:00"}]
+        svg = office.render({"date": "2026-12-09", "guard": "PASS", "risk": {"account": {}, "stops_present": {}}}, msgs)
+        xml.dom.minidom.parseString(svg)
+        for name, *_ in office.DESKS:
+            self.assertIn(dict((d[0], d[3]) for d in office.DESKS)[name], svg)
+        self.assertIn("PAPER ONLY", svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
