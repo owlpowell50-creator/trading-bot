@@ -1,0 +1,176 @@
+"""The firm's agent hierarchy and its daily cycle.
+
+    OWNER (Oliver)            decides: strategies, rules, limits, schedules, real money. Only one who sends DECISION.
+      |
+      CIO                     runs the cycle, reads every report, PROPOSES to the owner, never trades or adopts.
+      |-- RISK                independent: kill-switch status, limits, VETO power over any proposal; reports to the owner too.
+      |-- RESEARCH            tests the registered strategy family; keeps the shadow books.
+      |-- EXECUTION           checks the bots' own orders and fills (rejections, problems, off-hours, slippage).
+      |-- REVIEW              scores every fill against the playbook; writes mistakes and lessons.
+    GUARD                     outside the chain: proves keys and endpoints are paper; can stop the firm (VETO + ALERT).
+
+Order of the cycle: GUARD -> RESEARCH -> EXECUTION -> REVIEW -> RISK -> CIO. A guard STOP ends the cycle.
+Each step is one function returning a REPORT body; every message goes on the hash-chained bus (firm/bus.py).
+The agents are deterministic code, not language models: the same inputs give the same reports, and every claim in
+a report carries the number it rests on. A Claude session can read the bus and write the CIO memo on top.
+"""
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timezone
+from typing import List
+
+from bot import killswitch
+
+from . import bus, guard, playbook, report, research, review
+from .paths import FIRM_STATE, STATE
+
+
+def _exists(rel: str) -> bool:
+    return (STATE / rel).exists()
+
+
+def research_agent(hist, msgs) -> dict:
+    r = research.run(hist)
+    body = {"family": r["family"], "trials_of_record": r["trials_of_record"], "passed": r["passed"], "lead": r["lead"],
+            "lead_dsr_family": round(r["results"][r["lead"]]["deflated_sharpe_family"], 3),
+            "lead_dsr_of_record": round(r["results"][r["lead"]]["deflated_sharpe"], 3), "data_through": r["data_through"]}
+    msgs.append(bus.send("RESEARCH", "CIO", "REPORT",
+                         f"{len(r['passed'])} of {len(research.FAMILY)} rules pass the gate; lead {r['lead']} "
+                         f"(deflated Sharpe {body['lead_dsr_of_record']} at the trial count of record, "
+                         f"{body['lead_dsr_family']} at the family count)", body))
+    return r
+
+
+def execution_agent(msgs) -> dict:
+    lr = json.loads((STATE / "last_run.json").read_text()) if _exists("last_run.json") else {}
+    rejected = [f for f in lr.get("fills", []) if isinstance(f, dict) and f.get("status") not in (None, "filled")]
+    body = {"last_run": lr.get("date"), "mode": lr.get("mode"), "orders": len(lr.get("orders", []) or []),
+            "fills": len(lr.get("fills", []) or []), "not_filled": len(rejected), "problems": lr.get("problems", []),
+            "dry_run": lr.get("dry_run")}
+    ok = not rejected and not body["problems"] and body["mode"] in ("alpaca-paper", "paper")
+    msgs.append(bus.send("EXECUTION", "CIO", "REPORT" if ok else "ALERT",
+                         f"Last bot run {body['last_run']} in {body['mode']}: {body['orders']} orders, {body['fills']} fills, "
+                         f"{body['not_filled']} not filled, {len(body['problems'])} problems", body))
+    return body
+
+
+def review_agent(hist, msgs) -> dict:
+    rep = review.review(hist)
+    new = review.log_mistakes(rep)
+    body = {"fills_reviewed": len(rep["fills"]), "breaks": rep["breaks"], "unknown": rep["unknown"],
+            "new_records": len(new), "new": [n["lesson"] for n in new][:10]}
+    msgs.append(bus.send("REVIEW", "CIO", "REPORT",
+                         f"{len(rep['fills'])} fills reviewed against {len(playbook.RULES)} rules: {rep['breaks']} breaks, "
+                         f"{rep['unknown']} unknown; {len(new)} new mistake/lesson records", body))
+    return rep
+
+
+def risk_agent(msgs) -> dict:
+    eq = review.load_equity()
+    st = review.account_stats(eq)
+    halts = {"bot halt file": _exists("halt.json"), "risk-officer kill file": _exists("fb46/kill.json"),
+             "owner off switch": _exists("off_switch.json")}
+    body = {"limits": {"daily_loss": killswitch.MAX_DAILY_LOSS, "drawdown": killswitch.MAX_DRAWDOWN,
+                       "risk_per_order": killswitch.MAX_TRADE_RISK}, "account": st, "stops_present": halts}
+    breach = st and (st["current_drawdown"] <= -killswitch.MAX_DRAWDOWN)
+    if breach:
+        msgs.append(bus.send("RISK", "OWNER", "ALERT",
+                             f"Long-term paper account is {st['current_drawdown']:.2%} below its peak, past the "
+                             f"{killswitch.MAX_DRAWDOWN:.0%} drawdown limit; the account holds cash by policy, so no new risk is "
+                             f"being taken. Stops present: {', '.join(k for k, v in halts.items() if v) or 'none'}", body))
+        msgs.append(bus.send("RISK", "CIO", "VETO", "No proposal that adds risk to the long-term account until the owner "
+                             "reviews the drawdown breach", {"current_drawdown": st["current_drawdown"]}))
+    else:
+        msgs.append(bus.send("RISK", "CIO", "REPORT", "Account inside the kill-switch limits", body))
+    body["breach"] = bool(breach)
+    return body
+
+
+def cio_agent(res, exe, rev, risk, msgs) -> List[str]:
+    needs = []
+    if risk.get("breach"):
+        a = risk["account"]
+        needs.append(f"Review the long-term account drawdown: {a['current_drawdown']:.2%} from peak (limit 8%), worst day "
+                     f"{a['worst_day']:.2%}. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch "
+                     "covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). "
+                     "Decide whether the 8% limit should apply to this account too.")
+    if not res["passed"]:
+        lead = res["results"][res["lead"]]
+        needs.append(f"No strategy passes the gate at the trial count of record ({res['trials_of_record']:,}). "
+                     f"{res['lead']} would pass at the family count (deflated Sharpe {lead['deflated_sharpe_family']:.3f}). "
+                     "Your pending decision on which count is the bar of record decides whether it can trade on paper.")
+    else:
+        if not risk.get("breach"):
+            msgs.append(bus.send("CIO", "OWNER", "PROPOSAL", f"Paper-trade {res['passed'][0]} on the long-term account",
+                                 {"how": "python -m bot.strategy_config set, citing your written approval (PLAYBOOK 13)"}))
+            needs.append(f"Proposal: paper-trade {res['passed'][0]} (it passed every gate). Needs your written yes.")
+    if exe.get("not_filled") or exe.get("problems"):
+        needs.append(f"Execution: {exe['not_filled']} unfilled orders, problems: {exe['problems']}")
+    if rev["breaks"]:
+        needs.append(f"Playbook (shadow): {rev['breaks']} rule breaks in past fills, mostly P5 (single holding above "
+                     f"{playbook.MAX_POSITION:.0%}; the bot's own cap is 60%). Decide whether the playbook should ENFORCE.")
+    msgs.append(bus.send("CIO", "OWNER", "REPORT", f"Daily cycle done; {len(needs)} items need you", {"needs_owner": needs}))
+    return needs
+
+
+def daily(today: str = None, offline: bool = True) -> dict:
+    from bot import data
+    today = today or date.today().isoformat()
+    msgs: List[dict] = []
+    g = guard.check(offline=offline)
+    (FIRM_STATE).mkdir(parents=True, exist_ok=True)
+    (FIRM_STATE / "guard_last.json").write_text(json.dumps(g, indent=1))
+    if g["status"] == "STOP" or guard.stopped():
+        if g["status"] == "STOP":
+            guard.STOP_FILE.write_text(json.dumps(g, indent=1))
+        msgs.append(bus.send("GUARD", "OWNER", "ALERT", "Paper guard STOP: the firm did not run", g))
+        return {"status": "STOPPED", "guard": g}
+    msgs.append(bus.send("GUARD", "CIO", "REPORT", f"Paper guard {g['status']}", g))
+    hist = data.load_history()
+    report.quarter(today)
+    res = research_agent(hist, msgs)
+    exe = execution_agent(msgs)
+    rev = review_agent(hist, msgs)
+    rsk = risk_agent(msgs)
+    needs = cio_agent(res, exe, rev, rsk, msgs)
+    mistakes = [json.loads(x) for x in review.MISTAKES.read_text().splitlines()] if review.MISTAKES.exists() else []
+    with report.RUNS.open("a") as f:
+        f.write(json.dumps({"date": today, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                            "guard": g["status"], "needs_owner": len(needs)}) + "\n")
+    sc = report.scorecard(hist, today, mistakes, guard_stops=1 if guard.stopped() else 0)
+    state = {"date": today, "guard": g["status"], "needs_owner": needs, "messages": msgs, "research": {k: res[k] for k in ("passed", "lead")},
+             "risk": rsk, "execution": exe, "scorecard": sc}
+    (FIRM_STATE / "status.json").write_text(json.dumps(state, indent=1, default=str))
+    report.write("00 - Firm Dashboard.md", dashboard(state, res, rev, mistakes))
+    report.write("02 - Firm Playbook.md", playbook.note())
+    report.write("03 - Quarter Scorecard.md", report.scorecard_note(hist, today, sc))
+    if date.fromisoformat(today).weekday() == 4 or sc["finished"]:
+        iso = date.fromisoformat(today).isocalendar()
+        report.write(f"Weekly/{iso[0]}-W{iso[1]:02d}.md", report.weekly_note(hist, today, sc, state))
+    return state
+
+
+def dashboard(state, res, rev, mistakes) -> str:
+    q = state["scorecard"]["quarter"]
+    a = state["risk"]["account"]
+    lines = ["---", "categories:", '  - "[[Bot docs]]"', f"date: {state['date']}", "tags: [firm, dashboard]", "---",
+             "# Quant Firm dashboard (paper only)", "",
+             f"Updated {state['date']}. Quarter {q['start']} to {q['end']}, benchmark {q['benchmark']}.", "",
+             "## Needs Oliver", ""] + ([f"- {x}" for x in state["needs_owner"]] or ["- Nothing today."])
+    lines += ["", "## Accounts", "",
+              f"- Long-term paper account: ${a.get('end', 0):,.0f}, {a.get('return', 0):+.2%} since {a.get('from')}, "
+              f"drawdown {a.get('current_drawdown', 0):.2%} (limit -8%).",
+              f"- Paper guard: **{state['guard']}**; bot mode {state['execution'].get('mode')}. Keys are checked in GitHub, where they live.", "",
+              "## Research family (registered, no tuning)", "",
+              "| Rule | Deflated Sharpe (record) | (family) | Out-of-sample Sharpe | Worst drawdown | Gate |", "|---|---|---|---|---|---|"]
+    for k in research.FAMILY:
+        r = res["results"][k]
+        lines.append(f"| {k} | {r['deflated_sharpe']:.3f} | {r['deflated_sharpe_family']:.3f} | {r['oos_sharpe_ann']:.2f} | "
+                     f"{r['max_drawdown']:.1%} | {r['gate']} |")
+    b = res["results"]["SPY-buy-hold"]
+    lines += [f"| S&P 500 buy and hold | | | {b['oos_sharpe_ann']:.2f} | {b['max_drawdown']:.1%} | benchmark |", "",
+              f"## Post-trade review: {rev['breaks']} playbook breaks in {len(rev['fills'])} fills; {len(mistakes)} records in the mistake log", "",
+              "## Links", "", "- [[01 - Agents and Protocol]]", "- [[02 - Firm Playbook]]", "- [[03 - Quarter Scorecard]]",
+              "- Weekly reports: `Quant Firm/Weekly/`", "- Raw: `state/firm/status.json`, `state/firm/bus.jsonl`, `state/firm/mistakes.jsonl`", ""]
+    return "\n".join(lines)
