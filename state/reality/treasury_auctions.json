@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-12-08T23:07:31Z",
+ "fetched_at": "2026-12-09T23:17:20Z",
  "source": "TreasuryDirect securities web service (https://www.treasurydirect.gov/TA_WS/securities), public domain",
  "approval": "GRANT-0001",
  "days_back": 45,
- "announced": 18,
- "history_rows": 54,
+ "announced": 15,
+ "history_rows": 55,
  "truncated_at_250": [],
  "errors": [],
  "auctions": [
@@ -6277,8 +6277,18 @@
    "offeringAmount": "75000000000",
    "reopening": "No",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-08T11:03:29",
-   "pdfFilenameAnnouncement": "A_20261208_3.pdf"
+   "highDiscountRate": "4.335",
+   "highPrice": "98.567042",
+   "bidToCoverRatio": "2.83",
+   "competitiveAccepted": "74007255000",
+   "indirectBidderAccepted": "43849425000",
+   "directBidderAccepted": "4428160000",
+   "primaryDealerAccepted": "25729670000",
+   "totalAccepted": "82398001800",
+   "totalTendered": "219588511800",
+   "updatedTimestamp": "2026-12-09T11:33:17",
+   "pdfFilenameAnnouncement": "A_20261208_3.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261209_1.pdf"
   },
   {
    "cusip": "912797WP8",
@@ -6498,21 +6508,12 @@
    "window": "last 1-minute bar ending at or before the competitive close -> bar ending 30 minutes after"
   }
  },
- "reaction_bars_sha256": {
-  "UST-2026-12-08-91282CRX1 IEF": "57b2457a623f9e09b0eef7c9c53d2d47cd156a5cda77d3030e4b3fc65c1ef7f8",
-  "UST-2026-12-08-91282CRX1 SPY": "05df9db638e2efb8a3cace1c1f7d39193b19af27cddb4855750abba67158818d"
- },
+ "reaction_bars_sha256": {},
  "summary": {
   "auctions": 216,
-  "with_results": 212,
-  "upcoming_confirmed": 4,
+  "with_results": 213,
+  "upcoming_confirmed": 3,
   "next": [
-   {
-    "id": "UST-2026-12-09-912797XR3",
-    "at": "2026-12-09T16:30:00+00:00",
-    "term": "17-Week",
-    "kind": "Bill"
-   },
    {
     "id": "UST-2026-12-10-912797WP8",
     "at": "2026-12-10T16:30:00+00:00",

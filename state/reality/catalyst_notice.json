@@ -1,27 +1,7 @@
 {
- "built": "2026-12-08T23:07:36Z",
+ "built": "2026-12-09T23:17:23Z",
  "window_days": 7,
  "upcoming": [
-  {
-   "id": "FOMC-2026-12-09",
-   "at": "2026-12-09T19:00:00+00:00",
-   "name": "FOMC statement and projections",
-   "publisher": "Board of Governors of the Federal Reserve System",
-   "kind": "central bank decision",
-   "major": true,
-   "status": "confirmed",
-   "basis": "Federal Reserve meeting calendar",
-   "links": {
-    "bots": [
-     "day trader",
-     "long-term"
-    ],
-    "notes": [
-     "00 - Daily Market Intelligence"
-    ]
-   },
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-  },
   {
    "id": "MACRO-2026-12-10T13:30-9d5e0a",
    "at": "2026-12-10T13:30:00+00:00",
@@ -86,6 +66,23 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-projected-20-Year-2026-12-16",
+   "at": "2026-12-16T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 20-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "tentative",
+   "basis": "last 20-Year auction 2026-11-18 + median gap of the last 6 (28 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [
+     "TLT"
+    ],
+    "bots": []
+   }
   }
  ],
  "note": "information for the bots' operators and the risk officer; not a trading rule or a restriction"

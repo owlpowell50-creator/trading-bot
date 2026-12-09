@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T23:07:36Z",
+ "built": "2026-12-09T23:17:23Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -35480,9 +35480,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797XR3",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-09T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35491,7 +35491,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261209_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.335,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.83,
+    "indirect_share": 0.592501708109563,
+    "direct_share": 0.059834133829176614,
+    "dealer_share": 0.34766415806126033,
+    "allocation_pct": null,
+    "offering_amount": 75000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.029999999999999805,
+    "indirect_share_vs_baseline": -0.04808364681077837,
+    "demand": "weaker than recent auctions"
+   }
   },
   {
    "id": "FOMC-2026-12-09",
@@ -35500,7 +35517,7 @@
    "publisher": "Board of Governors of the Federal Reserve System",
    "kind": "central bank decision",
    "major": true,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "Federal Reserve meeting calendar",
    "links": {
     "bots": [
@@ -35512,6 +35529,22 @@
     ]
    },
    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "id": "8K-NVDA-0001045810-26-000100-5.02",
+   "at": "2026-12-09T21:39:34Z",
+   "name": "NVIDIA CORP: 8-K item 5.02 (director or officer change)",
+   "publisher": "NVIDIA CORP",
+   "kind": "director or officer change",
+   "major": false,
+   "symbol": "NVDA",
+   "status": "historical",
+   "basis": "EDGAR acceptance time of the 8-K and its item codes (what the filing says it is about)",
+   "links": {
+    "bots": [],
+    "accession": "0001045810-26-000100",
+    "company": "NVIDIA CORP"
+   }
   },
   {
    "id": "CO-COE-2026-12-10",
@@ -36009,6 +36042,25 @@
      "day trader (skill-pack@v1 shadow)"
     ]
    }
+  },
+  {
+   "id": "CO-ARE-2027-01-26",
+   "at": "2027-01-26T12:00:00+00:00",
+   "date_only": true,
+   "name": "ALEXANDRIA REAL ESTATE EQUITIES, INC. results",
+   "publisher": "ALEXANDRIA REAL ESTATE EQUITIES, INC.",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "ARE",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261209-ARE-earnings-date-001d1d"
+    ]
+   },
+   "url": "https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027"
   },
   {
    "id": "FOMC-2027-01-27",
@@ -37042,8 +37094,8 @@
   }
  ],
  "counts": {
-  "historical": 1774,
-  "confirmed": 76,
+  "historical": 1777,
+  "confirmed": 75,
   "tentative": 10,
   "scheduled": 0
  },
