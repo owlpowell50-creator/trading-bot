@@ -1,0 +1,47 @@
+# Quant Firm Stage 1 stock research (paper only, research only: it never places orders).
+# Tests the pre-registered S&P 500 family QF-EQ-1 on free data: point-in-time membership (fja05680/sp500, MIT) and
+# Alpaca's free daily bars read with the long-term paper key. The paper guard runs first; keys are never printed.
+# Runs weekly, when the research code changes on main, and on demand.
+name: Quant Firm stock research
+on:
+  schedule:
+    - cron: "0 9 * * 6"        # Saturdays 09:00 UTC
+  push:
+    branches: [main]
+    paths: ["firm/equities.py"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+jobs:
+  equities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Paper guard (stops on any live key or endpoint)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m firm guard
+      - name: S&P 500 research (free data, no orders)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: python -m firm equities
+      - name: Save
+        if: always()
+        run: bash tools/save.sh "Quant Firm stock research $(date -u +%F)" state/firm/equities.json state/firm/registry.jsonl "Quant Firm/05 - Stock Research.md"
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Quant Firm stock research failed $(date -u +%F)" --body "See the run log." || true

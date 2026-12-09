@@ -1,4 +1,4 @@
-"""python -m firm guard [--offline] | daily [--online] | weekly | research | review | verify | status | lean | office"""
+"""python -m firm guard [--offline] | daily [--online] | weekly | research | review | verify | status | lean | office | equities"""
 import json
 import sys
 from datetime import date
@@ -40,6 +40,9 @@ def main(argv):
     if cmd == "lean":
         print(lean_bridge.export(argv[1] if len(argv) > 1 else None))
         return 0
+    if cmd == "equities":
+        from . import equities
+        return equities.main()
     if cmd == "office":
         from . import office
         print(office.write())

@@ -180,5 +180,40 @@ class Office(unittest.TestCase):
         self.assertIn("PROPOSAL", svg)
 
 
+class Equities(unittest.TestCase):
+    def test_point_in_time_members_and_pipeline(self):
+        import random
+        from datetime import date, timedelta
+        from firm import equities
+        rows = equities.parse_members('date,tickers\n2016-01-04,"AAA,BBB,CCC"\n2019-01-02,"AAA,BBB,DDD"\n')
+        self.assertEqual(equities.members_on(rows, "2018-06-01"), {"AAA", "BBB", "CCC"})
+        self.assertEqual(equities.members_on(rows, "2020-01-01"), {"AAA", "BBB", "DDD"})
+        rnd = random.Random(1)
+        days, d = [], date(2016, 1, 4)
+        while d < date(2021, 12, 31):
+            if d.weekday() < 5:
+                days.append(d.isoformat())
+            d += timedelta(days=1)
+        px = {}
+        for s, mu in (("AAA", 0.0006), ("BBB", 0.0001), ("CCC", -0.0002), ("DDD", 0.0003), ("SPY", 0.0003), ("BIL", 0.00008)):
+            p, ser = 100.0, {}
+            for x in days:
+                p *= 1 + mu + rnd.gauss(0, 0.01 if s != "BIL" else 0.0001)
+                ser[x] = p
+            px[s] = ser
+        res = equities.run(px, rows, register=False)
+        self.assertIn("E1-momentum", res["results"])
+        self.assertEqual(res["coverage_by_year"]["2018"], 1.0)
+        self.assertTrue(set(res["results"]["E1-momentum"]["holdings_now"]) <= {"AAA", "BBB", "DDD"})
+        self.assertIn("survivorship", equities.note(res))
+
+    def test_never_trades(self):
+        import inspect
+        from firm import equities
+        src = inspect.getsource(equities)
+        for bad in ("/v2/orders", "submit_order", "paper-api", "api.alpaca.markets/v2/orders"):
+            self.assertNotIn(bad, src)
+
+
 if __name__ == "__main__":
     unittest.main()
