@@ -1,0 +1,1014 @@
+{
+ "window": [
+  "2025-12-09",
+  "2026-12-08"
+ ],
+ "model": "core@v1 (bot.strategies.Core, top-3 momentum rotation)",
+ "settings": {
+  "cost_bps": 10,
+  "no_trade_band": 0.1,
+  "vol_cap": 0.2234,
+  "max_single_asset": 0.8
+ },
+ "core": {
+  "total_return": 0.19015565154127123,
+  "vol": 0.1296158505298949,
+  "sharpe": 1.136306097275571,
+  "beta": 0.5759697385161455,
+  "max_dd": -0.10419820512070821,
+  "max_dd_date": "2026-11-20",
+  "worst_day": -0.036202399402205265,
+  "days_loss_over_2pct": 6,
+  "first_8pct_dd": "2026-11-20",
+  "first_25pct_dd": null,
+  "days": 250
+ },
+ "core_double_costs": {
+  "total_return": 0.18510926723780896,
+  "vol": 0.12961885084830285,
+  "sharpe": 1.1031821041687333,
+  "beta": 0.5751283558516291,
+  "max_dd": -0.10432002876738955,
+  "max_dd_date": "2026-11-20",
+  "worst_day": -0.036202399402205265,
+  "days_loss_over_2pct": 6,
+  "first_8pct_dd": "2026-11-20",
+  "first_25pct_dd": null,
+  "days": 250
+ },
+ "spy": {
+  "total_return": 0.06598673028985047,
+  "vol": 0.15120427822455074,
+  "sharpe": 0.25864637408505825,
+  "beta": 1.0,
+  "max_dd": -0.11459523289992213,
+  "max_dd_date": "2026-11-20",
+  "worst_day": -0.04409175675851884,
+  "days_loss_over_2pct": 4,
+  "first_8pct_dd": "2026-03-27",
+  "first_25pct_dd": null,
+  "days": 250
+ },
+ "cash": {
+  "total_return": 0.037171213564219485
+ },
+ "p_core_beats_spy": 0.18025,
+ "comparison": {
+  "GEM": {
+   "total_return": 0.0591761214948634,
+   "max_dd": -0.14101981062394864
+  },
+  "TREND": {
+   "total_return": 0.07815874837829972,
+   "max_dd": -0.08094410153332854
+  },
+  "60/40": {
+   "total_return": 0.03404305093457349,
+   "max_dd": -0.07429141120381966
+  },
+  "SPY-TREND": {
+   "total_return": -0.03451658389294654,
+   "max_dd": -0.11459523289992224
+  },
+  "ENSEMBLE": {
+   "total_return": 0.09794130118165612,
+   "max_dd": -0.10723960757196338
+  }
+ },
+ "decisions": [
+  {
+   "date": "2026-02-02",
+   "signal_date": "2026-01-30",
+   "until": "2026-03-02",
+   "sessions": 19,
+   "weights": {
+    "INTL": 0.3699,
+    "COMMOD": 0.3544,
+    "GOLD": 0.2757
+   },
+   "previous": {
+    "INTL": 0.3715,
+    "US": 0.3674,
+    "GOLD": 0.2611
+   },
+   "scores": {
+    "GOLD": 0.4661,
+    "INTL": 0.1914,
+    "COMMOD": 0.126,
+    "US": 0.094,
+    "REIT": 0.0358,
+    "BONDS": 0.0338,
+    "CASH": 0.0226,
+    "LONGBONDS": 0.0125
+   },
+   "turnover": 0.738,
+   "cost": 0.00074,
+   "ret_model": 0.08095,
+   "ret_if_no_trade": 0.04062,
+   "ret_spy": -0.01298,
+   "trade_value": 0.04033,
+   "excess_vs_spy": 0.09393,
+   "realized": {
+    "GOLD": 0.1472,
+    "COMMOD": 0.0964,
+    "REIT": 0.0675,
+    "LONGBONDS": 0.0388,
+    "BONDS": 0.0205,
+    "INTL": 0.0187,
+    "US": -0.013
+   },
+   "best_asset": "GOLD",
+   "picks": [
+    "INTL",
+    "COMMOD",
+    "GOLD"
+   ],
+   "picks_in_realized_top3": [
+    "COMMOD",
+    "GOLD"
+   ],
+   "cash_weight": 0.0
+  },
+  {
+   "date": "2026-03-02",
+   "signal_date": "2026-02-27",
+   "until": "2026-05-01",
+   "sessions": 43,
+   "weights": {
+    "INTL": 0.5039,
+    "COMMOD": 0.3414,
+    "GOLD": 0.1547
+   },
+   "previous": {
+    "INTL": 0.3699,
+    "COMMOD": 0.3544,
+    "GOLD": 0.2757
+   },
+   "scores": {
+    "GOLD": 0.5352,
+    "INTL": 0.2126,
+    "COMMOD": 0.1575,
+    "US": 0.0815,
+    "REIT": 0.0577,
+    "BONDS": 0.0403,
+    "LONGBONDS": 0.039,
+    "CASH": 0.0222
+   },
+   "turnover": 0.268,
+   "cost": 0.00027,
+   "ret_model": 0.03892,
+   "ret_if_no_trade": 0.02675,
+   "ret_spy": 0.0528,
+   "trade_value": 0.01216,
+   "excess_vs_spy": -0.01388,
+   "realized": {
+    "COMMOD": 0.1937,
+    "US": 0.0528,
+    "REIT": 0.0121,
+    "INTL": -0.0116,
+    "BONDS": -0.018,
+    "LONGBONDS": -0.0373,
+    "GOLD": -0.1364
+   },
+   "best_asset": "COMMOD",
+   "picks": [
+    "INTL",
+    "COMMOD",
+    "GOLD"
+   ],
+   "picks_in_realized_top3": [
+    "COMMOD"
+   ],
+   "cash_weight": 0.0
+  },
+  {
+   "date": "2026-05-01",
+   "signal_date": "2026-04-30",
+   "until": "2026-06-01",
+   "sessions": 20,
+   "weights": {
+    "US": 0.4951,
+    "COMMOD": 0.3803,
+    "GOLD": 0.1247
+   },
+   "previous": {
+    "INTL": 0.5039,
+    "COMMOD": 0.3414,
+    "GOLD": 0.1547
+   },
+   "scores": {
+    "COMMOD": 0.4136,
+    "GOLD": 0.1659,
+    "US": 0.1373,
+    "INTL": 0.1229,
+    "REIT": 0.1026,
+    "CASH": 0.0217,
+    "BONDS": 0.0086,
+    "LONGBONDS": -0.0121
+   },
+   "turnover": 1.0679,
+   "cost": 0.00107,
+   "ret_model": 0.01133,
+   "ret_if_no_trade": -0.0019,
+   "ret_spy": 0.05258,
+   "trade_value": 0.01323,
+   "excess_vs_spy": -0.04125,
+   "realized": {
+    "US": 0.0526,
+    "INTL": 0.0229,
+    "LONGBONDS": 0.0023,
+    "BONDS": -0.0027,
+    "REIT": -0.0205,
+    "COMMOD": -0.0266,
+    "GOLD": -0.0282
+   },
+   "best_asset": "US",
+   "picks": [
+    "US",
+    "COMMOD",
+    "GOLD"
+   ],
+   "picks_in_realized_top3": [
+    "US"
+   ],
+   "cash_weight": 0.0
+  },
+  {
+   "date": "2026-06-01",
+   "signal_date": "2026-05-29",
+   "until": "2026-11-02",
+   "sessions": 107,
+   "weights": {
+    "US": 0.4846,
+    "INTL": 0.2719,
+    "COMMOD": 0.2435
+   },
+   "previous": {
+    "US": 0.4951,
+    "COMMOD": 0.3803,
+    "GOLD": 0.1247
+   },
+   "scores": {
+    "COMMOD": 0.3184,
+    "US": 0.1724,
+    "INTL": 0.1125,
+    "GOLD": 0.1039,
+    "REIT": 0.0645,
+    "CASH": 0.0215,
+    "BONDS": 0.0014,
+    "LONGBONDS": -0.0114
+   },
+   "turnover": 0.5439,
+   "cost": 0.00054,
+   "ret_model": 0.02017,
+   "ret_if_no_trade": 0.01456,
+   "ret_spy": -0.00347,
+   "trade_value": 0.00561,
+   "excess_vs_spy": 0.02364,
+   "realized": {
+    "COMMOD": 0.0824,
+    "REIT": 0.0281,
+    "INTL": 0.0086,
+    "US": -0.0035,
+    "BONDS": -0.0115,
+    "LONGBONDS": -0.0247,
+    "GOLD": -0.1206
+   },
+   "best_asset": "COMMOD",
+   "picks": [
+    "US",
+    "INTL",
+    "COMMOD"
+   ],
+   "picks_in_realized_top3": [
+    "INTL",
+    "COMMOD"
+   ],
+   "cash_weight": 0.0
+  },
+  {
+   "date": "2026-11-02",
+   "signal_date": "2026-10-30",
+   "until": "2026-12-01",
+   "sessions": 20,
+   "weights": {
+    "US": 0.4291,
+    "INTL": 0.3367,
+    "COMMOD": 0.2342
+   },
+   "previous": {
+    "US": 0.4846,
+    "INTL": 0.2719,
+    "COMMOD": 0.2435
+   },
+   "scores": {
+    "COMMOD": 0.2468,
+    "US": 0.0637,
+    "INTL": 0.0456,
+    "CASH": 0.0217,
+    "REIT": 0.0144,
+    "BONDS": -0.0104,
+    "LONGBONDS": -0.0221,
+    "GOLD": -0.0787
+   },
+   "turnover": 0.1295,
+   "cost": 0.00013,
+   "ret_model": -0.03467,
+   "ret_if_no_trade": -0.03454,
+   "ret_spy": -0.01735,
+   "trade_value": -0.00013,
+   "excess_vs_spy": -0.01731,
+   "realized": {
+    "REIT": -0.0008,
+    "BONDS": -0.0107,
+    "US": -0.0174,
+    "LONGBONDS": -0.0226,
+    "INTL": -0.026,
+    "COMMOD": -0.0783,
+    "GOLD": -0.0858
+   },
+   "best_asset": "REIT",
+   "picks": [
+    "US",
+    "INTL",
+    "COMMOD"
+   ],
+   "picks_in_realized_top3": [
+    "US"
+   ],
+   "cash_weight": 0.0
+  },
+  {
+   "date": "2026-12-01",
+   "signal_date": "2026-11-30",
+   "until": "2026-12-08",
+   "sessions": 5,
+   "weights": {
+    "CASH": 0.4179,
+    "REIT": 0.3585,
+    "COMMOD": 0.2236
+   },
+   "previous": {
+    "US": 0.4291,
+    "INTL": 0.3367,
+    "COMMOD": 0.2342
+   },
+   "scores": {
+    "COMMOD": 0.0837,
+    "REIT": 0.0293,
+    "CASH": 0.0222,
+    "US": 0.0052,
+    "INTL": -0.0002,
+    "BONDS": -0.0119,
+    "LONGBONDS": -0.027,
+    "GOLD": -0.178
+   },
+   "turnover": 1.5529,
+   "cost": 0.00155,
+   "ret_model": -0.00149,
+   "ret_if_no_trade": -0.01503,
+   "ret_spy": -0.02532,
+   "trade_value": 0.01354,
+   "excess_vs_spy": 0.02383,
+   "realized": {
+    "GOLD": 0.0455,
+    "LONGBONDS": 0.0139,
+    "REIT": 0.0099,
+    "BONDS": 0.0071,
+    "INTL": -0.0005,
+    "COMMOD": -0.0171,
+    "US": -0.0253
+   },
+   "best_asset": "GOLD",
+   "picks": [
+    "REIT",
+    "COMMOD"
+   ],
+   "picks_in_realized_top3": [
+    "REIT"
+   ],
+   "cash_weight": 0.4179
+  }
+ ],
+ "pit_check": {
+  "checked": 6,
+  "mismatches": [],
+  "ok": true
+ },
+ "attribution": {
+  "COMMOD": 0.0744,
+  "GOLD": 0.0423,
+  "US": 0.023,
+  "INTL": 0.0224,
+  "REIT": 0.0029,
+  "CASH": 0.0004
+ },
+ "regimes": {
+  "2026-02-02": "normal vol / up / range / rates flat / calm",
+  "2026-03-02": "normal vol / up / range / rates flat / calm",
+  "2026-05-01": "normal vol / up / range / rates flat / calm",
+  "2026-06-01": "normal vol / up / strong trend / rates rising / calm",
+  "2026-11-02": "normal vol / up / range / rates flat / calm",
+  "2026-12-01": "high vol / up / range / rates flat / calm"
+ },
+ "months": [
+  {
+   "month": "2025-12",
+   "core": 0.01592,
+   "spy": 0.00131
+  },
+  {
+   "month": "2026-01",
+   "core": 0.05685,
+   "spy": 0.01474
+  },
+  {
+   "month": "2026-02",
+   "core": 0.0658,
+   "spy": -0.00864
+  },
+  {
+   "month": "2026-03",
+   "core": -0.00114,
+   "spy": -0.04938
+  },
+  {
+   "month": "2026-04",
+   "core": 0.05205,
+   "spy": 0.10505
+  },
+  {
+   "month": "2026-05",
+   "core": 0.00055,
+   "spy": 0.05263
+  },
+  {
+   "month": "2026-06",
+   "core": -0.02527,
+   "spy": -0.01029
+  },
+  {
+   "month": "2026-07",
+   "core": 0.02817,
+   "spy": 0.00035
+  },
+  {
+   "month": "2026-08",
+   "core": 0.03289,
+   "spy": 0.0268
+  },
+  {
+   "month": "2026-09",
+   "core": -0.00267,
+   "spy": -0.00329
+  },
+  {
+   "month": "2026-10",
+   "core": 0.00454,
+   "spy": -0.00906
+  },
+  {
+   "month": "2026-11",
+   "core": -0.05398,
+   "spy": -0.03017
+  },
+  {
+   "month": "2026-12",
+   "core": 0.00824,
+   "spy": -0.01716
+  }
+ ],
+ "curve": {
+  "dates": [
+   "2025-12-09",
+   "2025-12-16",
+   "2025-12-23",
+   "2025-12-31",
+   "2026-01-08",
+   "2026-01-15",
+   "2026-01-23",
+   "2026-01-30",
+   "2026-02-06",
+   "2026-02-13",
+   "2026-02-23",
+   "2026-03-02",
+   "2026-03-09",
+   "2026-03-16",
+   "2026-03-23",
+   "2026-03-30",
+   "2026-04-07",
+   "2026-04-14",
+   "2026-04-21",
+   "2026-04-28",
+   "2026-05-05",
+   "2026-05-12",
+   "2026-05-19",
+   "2026-05-27",
+   "2026-06-03",
+   "2026-06-10",
+   "2026-06-17",
+   "2026-06-25",
+   "2026-07-02",
+   "2026-07-10",
+   "2026-07-17",
+   "2026-07-24",
+   "2026-07-31",
+   "2026-08-07",
+   "2026-08-14",
+   "2026-08-21",
+   "2026-08-28",
+   "2026-09-04",
+   "2026-09-14",
+   "2026-09-21",
+   "2026-09-28",
+   "2026-10-05",
+   "2026-10-12",
+   "2026-10-19",
+   "2026-10-26",
+   "2026-11-02",
+   "2026-11-09",
+   "2026-11-16",
+   "2026-11-23",
+   "2026-12-01",
+   "2026-12-08",
+   "2026-12-08"
+  ],
+  "core": [
+   1.0,
+   1.00858,
+   1.03222,
+   1.01592,
+   1.03804,
+   1.05294,
+   1.07828,
+   1.07368,
+   1.09664,
+   1.10581,
+   1.13348,
+   1.15157,
+   1.14126,
+   1.14969,
+   1.10796,
+   1.12485,
+   1.15683,
+   1.1833,
+   1.172,
+   1.18267,
+   1.2021,
+   1.22632,
+   1.21394,
+   1.19534,
+   1.20829,
+   1.16699,
+   1.17679,
+   1.16343,
+   1.17192,
+   1.189,
+   1.1911,
+   1.19898,
+   1.20581,
+   1.23034,
+   1.24371,
+   1.24658,
+   1.24311,
+   1.25668,
+   1.25374,
+   1.26031,
+   1.24981,
+   1.25276,
+   1.26139,
+   1.25523,
+   1.25547,
+   1.23456,
+   1.22685,
+   1.20207,
+   1.16393,
+   1.19008,
+   1.19016,
+   1.19016
+  ],
+  "spy": [
+   1.0,
+   0.9939,
+   1.01018,
+   1.00131,
+   1.01246,
+   1.01646,
+   1.01204,
+   1.01607,
+   1.01409,
+   1.00106,
+   1.002,
+   1.00786,
+   0.99595,
+   0.98238,
+   0.96497,
+   0.9305,
+   0.97062,
+   1.02251,
+   1.03667,
+   1.04788,
+   1.06566,
+   1.08688,
+   1.08033,
+   1.10496,
+   1.11053,
+   1.06811,
+   1.09097,
+   1.08395,
+   1.09942,
+   1.11444,
+   1.09722,
+   1.09079,
+   1.10275,
+   1.14147,
+   1.14601,
+   1.13033,
+   1.13569,
+   1.13693,
+   1.12319,
+   1.14465,
+   1.13298,
+   1.14662,
+   1.15146,
+   1.13427,
+   1.13262,
+   1.11299,
+   1.11386,
+   1.09501,
+   1.06887,
+   1.09367,
+   1.06599,
+   1.06599
+  ]
+ },
+ "monthly_signals": [
+  {
+   "signal_date": "2025-12-31",
+   "traded": false,
+   "target": {
+    "INTL": 0.43,
+    "US": 0.378,
+    "GOLD": 0.192
+   },
+   "held": {
+    "INTL": 0.371,
+    "US": 0.367,
+    "GOLD": 0.261
+   },
+   "ret_target": 0.04379,
+   "ret_held": 0.04949
+  },
+  {
+   "signal_date": "2026-01-30",
+   "traded": true,
+   "target": {
+    "INTL": 0.46,
+    "COMMOD": 0.359,
+    "GOLD": 0.181
+   },
+   "held": {
+    "INTL": 0.37,
+    "COMMOD": 0.354,
+    "GOLD": 0.276
+   },
+   "ret_target": 0.06581,
+   "ret_held": 0.07455
+  },
+  {
+   "signal_date": "2026-02-27",
+   "traded": true,
+   "target": {
+    "INTL": 0.53,
+    "COMMOD": 0.307,
+    "GOLD": 0.163
+   },
+   "held": {
+    "INTL": 0.504,
+    "COMMOD": 0.341,
+    "GOLD": 0.155
+   },
+   "ret_target": -0.01415,
+   "ret_held": -0.00742
+  },
+  {
+   "signal_date": "2026-03-31",
+   "traded": false,
+   "target": {
+    "INTL": 0.443,
+    "COMMOD": 0.35,
+    "GOLD": 0.207
+   },
+   "held": {
+    "INTL": 0.504,
+    "COMMOD": 0.341,
+    "GOLD": 0.155
+   },
+   "ret_target": 0.03952,
+   "ret_held": 0.04276
+  },
+  {
+   "signal_date": "2026-04-30",
+   "traded": true,
+   "target": {
+    "US": 0.511,
+    "COMMOD": 0.296,
+    "GOLD": 0.193
+   },
+   "held": {
+    "US": 0.495,
+    "COMMOD": 0.38,
+    "GOLD": 0.125
+   },
+   "ret_target": 0.00984,
+   "ret_held": 0.00641
+  },
+  {
+   "signal_date": "2026-05-29",
+   "traded": true,
+   "target": {
+    "US": 0.453,
+    "INTL": 0.289,
+    "COMMOD": 0.259
+   },
+   "held": {
+    "US": 0.485,
+    "INTL": 0.272,
+    "COMMOD": 0.243
+   },
+   "ret_target": -0.03159,
+   "ret_held": -0.0305
+  },
+  {
+   "signal_date": "2026-06-30",
+   "traded": false,
+   "target": {
+    "US": 0.41,
+    "INTL": 0.307,
+    "COMMOD": 0.282
+   },
+   "held": {
+    "US": 0.485,
+    "INTL": 0.272,
+    "COMMOD": 0.243
+   },
+   "ret_target": 0.04036,
+   "ret_held": 0.0352
+  },
+  {
+   "signal_date": "2026-07-31",
+   "traded": false,
+   "target": {
+    "US": 0.418,
+    "INTL": 0.328,
+    "COMMOD": 0.254
+   },
+   "held": {
+    "US": 0.485,
+    "INTL": 0.272,
+    "COMMOD": 0.243
+   },
+   "ret_target": 0.03088,
+   "ret_held": 0.03007
+  },
+  {
+   "signal_date": "2026-08-31",
+   "traded": false,
+   "target": {
+    "US": 0.395,
+    "INTL": 0.36,
+    "COMMOD": 0.246
+   },
+   "held": {
+    "US": 0.485,
+    "INTL": 0.272,
+    "COMMOD": 0.243
+   },
+   "ret_target": -0.00436,
+   "ret_held": -0.00192
+  },
+  {
+   "signal_date": "2026-09-30",
+   "traded": false,
+   "target": {
+    "US": 0.424,
+    "INTL": 0.359,
+    "COMMOD": 0.217
+   },
+   "held": {
+    "US": 0.485,
+    "INTL": 0.272,
+    "COMMOD": 0.243
+   },
+   "ret_target": 0.00302,
+   "ret_held": 0.0026
+  },
+  {
+   "signal_date": "2026-10-30",
+   "traded": true,
+   "target": {
+    "US": 0.393,
+    "INTL": 0.371,
+    "COMMOD": 0.236
+   },
+   "held": {
+    "US": 0.429,
+    "INTL": 0.337,
+    "COMMOD": 0.234
+   },
+   "ret_target": -0.04417,
+   "ret_held": -0.04385
+  },
+  {
+   "signal_date": "2026-11-30",
+   "traded": true,
+   "target": {
+    "REIT": 0.359,
+    "CASH": 0.333,
+    "COMMOD": 0.308
+   },
+   "held": {
+    "CASH": 0.418,
+    "REIT": 0.359,
+    "COMMOD": 0.224
+   },
+   "ret_target": -0.00144,
+   "ret_held": 7e-05
+  }
+ ],
+ "band_effect": {
+  "with_band": 0.19015565154127123,
+  "without_band": 0.16329255880256932,
+  "signals": 12,
+  "trades_with_band": 6,
+  "trades_without_band": 11
+ },
+ "daytrade": null,
+ "day_trader_policy": "CASH / NO-TRADE since 2026-12-04 (state/strategy_config.json): zero trades under the current model",
+ "lessons": [
+  {
+   "lid": "LY-01",
+   "kind": "win",
+   "status": "DISCOVERED",
+   "category": "non-error",
+   "subcategory": "insufficient evidence",
+   "scope": "strategy",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "core@v1 beat SPY by +12.4 points over the year, but one year cannot tell skill from luck",
+   "evidence": "core +19.0% vs SPY +6.6% after 10 bp costs (2025-12-09 to 2026-12-08); block-bootstrap p = 0.18 (one-sided, 21-day blocks); beta 0.58; still +18.5% at double costs",
+   "meaning": "Not evidence of an edge (p well above 0.05; the rules were already replayed on most of this year in note 08). Keep the paper trial running; judge it on the forward quarter, not on this replay.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-02",
+   "kind": "mistake",
+   "status": "HYPOTHESIS PROPOSED",
+   "category": "risk",
+   "subcategory": "poor downside scenario",
+   "scope": "strategy",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "core@v1 fell 10.4% from its peak (low 2026-11-20), past the 8% level of the day trader's kill switch",
+   "evidence": "first 8% drawdown 2026-11-20; long-term halt is 25% so nothing stopped it; SPY's own worst fall in the window -11.5%",
+   "meaning": "The 8% limit does not cover the long-term account today. Whether it should is the owner's open question ('scope of 8% limit for long-only research'). Proposed test, FORWARD only: log the days a long-term 8% trip would have fired and what it would have cost or saved.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-03",
+   "kind": "mistake",
+   "status": "DISCOVERED",
+   "category": "strategy",
+   "subcategory": "regime mismatch",
+   "scope": "regime",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "Monthly momentum lagged sharp stock rebounds: it holds last quarter's winners while SPY snaps back",
+   "evidence": "2026-04 core +5.2% vs SPY +10.5%; 2026-05 core +0.1% vs SPY +5.3%",
+   "meaning": "Expected behaviour of 3/6/12-month momentum (it reacts with a lag of weeks). Not a reason to shorten lookbacks: that would be tuning on this year. Watch the same pattern in forward data.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-04",
+   "kind": "win",
+   "status": "DISCOVERED",
+   "category": "non-error",
+   "subcategory": "ordinary randomness",
+   "scope": "asset",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "The year's gain came mostly from COMMOD and GOLD (61% of it), not from US stocks",
+   "evidence": "contribution to return: COMMOD +7.4%, GOLD +4.2%, US +2.3%, INTL +2.2%, REIT +0.3%, CASH +0.0%",
+   "meaning": "Diversifying into real assets did what it is meant to do this year. Two assets carrying most of the result means the year is one draw; it says little about next year.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-05",
+   "kind": "win",
+   "status": "DISCOVERED",
+   "category": "execution",
+   "subcategory": "unfavourable execution assumption",
+   "scope": "strategy",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "The 10% no-trade band skipped 6 of 12 monthly signals and the account ended +2.7 points vs trading every signal",
+   "evidence": "with band +19.0% (6 trades), without +16.3% (11 trades)",
+   "meaning": "Descriptive only. The band was set before this year; do NOT change it on this result.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-06",
+   "kind": "win",
+   "status": "DISCOVERED",
+   "category": "non-error",
+   "subcategory": "ordinary randomness",
+   "scope": "strategy",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "Best call: the 2026-02-02 switch into INTL, COMMOD, GOLD added +4.0% over keeping the old mix until 2026-03-02",
+   "evidence": "scores at 2026-01-30: {'GOLD': 0.4661, 'INTL': 0.1914, 'COMMOD': 0.126, 'US': 0.094, 'REIT': 0.0358, 'BONDS': 0.0338, 'CASH': 0.0226, 'LONGBONDS': 0.0125}; realised: {'GOLD': 0.1472, 'COMMOD': 0.0964, 'REIT': 0.0675, 'LONGBONDS': 0.0388, 'BONDS': 0.0205, 'INTL': 0.0187, 'US': -0.013}",
+   "meaning": "The rule worked as designed (it followed 3-12 month leaders). One good switch is not a pattern.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-07",
+   "kind": "mistake",
+   "status": "DISCOVERED",
+   "category": "strategy",
+   "subcategory": "regime mismatch",
+   "scope": "strategy",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "Worst call vs SPY: the 2026-05-01 mix (US, COMMOD, GOLD) trailed SPY by 4.1 points until 2026-06-01",
+   "evidence": "model +1.1% vs SPY +5.3%; best asset then US; picks in the realised top 3: ['US']",
+   "meaning": "Momentum picks what led the last months; a turn in leadership costs one to two months. Ordinary for this rule.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-08",
+   "kind": "warning",
+   "status": "DISCOVERED",
+   "category": "process",
+   "subcategory": "parameter change after a loss without evidence",
+   "scope": "general",
+   "bot": "long-term",
+   "strategy": "core@v1",
+   "title": "Do not pick a strategy because it won this replay year",
+   "evidence": "other strategies in the code, same costs: GEM +5.9%, TREND +7.8%, 60/40 +3.4%, SPY-TREND -3.5%, ENSEMBLE +9.8%",
+   "meaning": "Choosing the year's winner would be selection on this data, which the owner ruled out. Any switch goes through PLAYBOOK section 13 with forward evidence.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  },
+  {
+   "lid": "LY-09",
+   "kind": "mistake",
+   "status": "DISCOVERED",
+   "category": "process",
+   "subcategory": "operations",
+   "scope": "general",
+   "bot": "day-trader",
+   "strategy": "orb (daytrade_month rules)",
+   "title": "The day trader's ORB year could not be replayed yet: its market-data keys were empty in the work branch's runs",
+   "evidence": "9 Dec 2026: 'Day trader month simulation' and 'One-year simulation' runs on the work branch got an empty APCA_DT_KEY_ID (MissingKeys); the same secret is present in main's runs (Technical analysis, 8 Dec)",
+   "meaning": "Run Actions -> One-year simulation from main after merge. Under today's policy (cash since 4 Dec 2026) the current day-trader model makes zero trades, so the open question is only what its ORB rules would have done.",
+   "window": [
+    "2025-12-09",
+    "2026-12-08"
+   ],
+   "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first."
+  }
+ ],
+ "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. Nothing here may be tuned or selected on this year; a fix must pass forward shadow data first.",
+ "generated": "2026-12-09"
+}

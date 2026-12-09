@@ -384,6 +384,16 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] Own tests are not called independent validation; review by BOT 2 / BOT 3 is requested through coordination
 - [ ] Consumers' data versions and rules are listed with the code line that shows them; frozen consumers are reported, not edited
 
+## 27. One-year learning simulation (owner request, 9 Dec 2026)
+
+`tools/yearsim` ([[23 - One-Year Learning Simulation]]): the current paper model replayed day by day over the last year (9 Dec 2025 onwards) on real closes, costs included, every decision scored afterwards against SPY and against keeping the old mix; the day trader's ORB rules replayed on real 5-minute bars in GitHub (Actions -> One-year simulation, data-only keys). Mistakes and wins become PROPOSED lessons in the hash-chained `state/yearsim/lessons.jsonl`. `python -m tools.yearsim run | verify | status`. The owner's rule for this data (9 Dec 2026): **replay and learn, no new rules**.
+
+- [ ] No orders, no broker calls except GET bars from the data host (the helper refuses anything else); no strategy, limit, kill switch or off switch touched
+- [ ] Look-ahead check passes: every signal rebuilt from prices cut at its own date matches the replay
+- [ ] Results compared with SPY after costs and at double costs, with a significance test; a one-year lead is not called an edge
+- [ ] Lessons are DISCOVERED or HYPOTHESIS PROPOSED only; nothing tuned or selected on this year; any fix is tested on forward data first
+- [ ] `python -m tools.yearsim verify` reports the lessons chain OK
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

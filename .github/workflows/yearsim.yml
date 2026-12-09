@@ -8,9 +8,6 @@ on:
     inputs:
       start: { description: "First day (YYYY-MM-DD)", required: true, default: "2025-12-09" }
       end: { description: "Last day (YYYY-MM-DD)", required: true, default: "2026-12-08" }
-  push:                        # a branch-only run: GitHub dispatches only workflows that are on main
-    branches: [claude/project-thread-pxvx0q]
-    paths: ["state/yearsim/request.json"]
 permissions:
   contents: write
 concurrency:
@@ -30,11 +27,9 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: |
-          S="${{ github.event.inputs.start }}"; E="${{ github.event.inputs.end }}"
-          if [ -z "$S" ]; then S=$(python -c "import json;print(json.load(open('state/yearsim/request.json'))['start'])"); fi
-          if [ -z "$E" ]; then E=$(python -c "import json;print(json.load(open('state/yearsim/request.json'))['end'])"); fi
-          python -m tools.yearsim daytrade --start "$S" --end "$E"
+        run: python -m tools.yearsim daytrade --start "${{ github.event.inputs.start }}" --end "${{ github.event.inputs.end }}"
+      - name: Rebuild the year report with the day trader's result (proposed lessons only)
+        run: python -m tools.yearsim run
       - name: Save
         run: |
-          bash tools/save.sh "One-year simulation - day trader replay" state/yearsim/daytrade_year.json
+          bash tools/save.sh "One-year simulation - day trader replay and report" state/yearsim "23 - One-Year Learning Simulation.md"
