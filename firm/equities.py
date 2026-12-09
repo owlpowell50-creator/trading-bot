@@ -21,6 +21,7 @@ import csv
 import hashlib
 import io
 import json
+from pathlib import Path
 import math
 import os
 import urllib.parse
@@ -338,10 +339,31 @@ def _register(path=research.REGISTRY, fid: str = FAMILY_ID, fam: dict = None) ->
 
 
 # ------------------------------------------------------------------ report
+VERDICTS = Path(__file__).resolve().parent.parent / "state" / "firm" / "verdicts.jsonl"
+
+
+def _verdicts_md() -> list:
+    """Decisions of record (append-only log): retired rules stay listed with the evidence that retired them."""
+    try:
+        rows = [json.loads(x) for x in VERDICTS.read_text().splitlines() if x.strip()]
+    except Exception:  # noqa: BLE001
+        return []
+    if not rows:
+        return []
+    out = ["## Verdicts", ""]
+    for v in rows:
+        out.append(f"- **{v['date']}: {', '.join(v['rules'])} {v['verdict']}.** {v['why']} Live paper bots unchanged.")
+        for e in v.get("evidence", []):
+            out.append(f"  - {e['source']} run `{e['run']}` ({e['setup']}): CAGR {e['cagr']:+.1%}, Sharpe {e['sharpe']:.2f}, "
+                       f"worst drop {e['max_drawdown']:.1%}, beta {e['beta']:.2f}, alpha p {e['alpha_p']:.2f}, PSR {e['psr']:.1%}")
+    return out + [""]
+
+
 def note(res: dict) -> str:
     pct = lambda v: f"{v:+.1%}" if isinstance(v, (int, float)) else "n/a"  # noqa: E731
     lines = ["---", "categories:", "  - \"[[Bot docs]]\"", "tags: [firm, research, equities]", "---",
              "# Stock Research (Stage 1: S&P 500)", "",
+             *_verdicts_md(),
              f"Research only, paper only: nothing here places orders. Family **{res['family']}**, "
              f"{res['trials']} rules registered before testing. Data through {res.get('data_through')}. "
              f"Universe: {res['universe']}.", "",
