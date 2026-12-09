@@ -1,0 +1,2685 @@
+{
+ "generated": "2026-12-09",
+ "prereg": "tools/strategy_search/PREREG.md (commit 22e5d0d)",
+ "costs": {
+  "per_side": 0.001,
+  "double": 0.002
+ },
+ "sets": {
+  "A": {
+   "set": "A",
+   "round2_walk_forward": {
+    "picks": [
+     {
+      "decided": "1959-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.294549
+     },
+     {
+      "decided": "1960-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.269545
+     },
+     {
+      "decided": "1961-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.274137
+     },
+     {
+      "decided": "1962-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.250561
+     },
+     {
+      "decided": "1963-12",
+      "pick": "A0115",
+      "name": "top 1 industries by 12m return skip 0",
+      "trailing_cagr": 0.267118
+     },
+     {
+      "decided": "1964-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.229859
+     },
+     {
+      "decided": "1965-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.224528
+     },
+     {
+      "decided": "1966-12",
+      "pick": "A0116",
+      "name": "top 1 industries by 12m return skip 0 abs",
+      "trailing_cagr": 0.199136
+     },
+     {
+      "decided": "1967-12",
+      "pick": "A0271",
+      "name": "S1M5 while MKT above 6m average",
+      "trailing_cagr": 0.298892
+     },
+     {
+      "decided": "1968-12",
+      "pick": "A0271",
+      "name": "S1M5 while MKT above 6m average",
+      "trailing_cagr": 0.276177
+     },
+     {
+      "decided": "1969-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.219098
+     },
+     {
+      "decided": "1970-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.236498
+     },
+     {
+      "decided": "1971-12",
+      "pick": "A0228",
+      "name": "S1V5 while own price above 10m average",
+      "trailing_cagr": 0.216838
+     },
+     {
+      "decided": "1972-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.226368
+     },
+     {
+      "decided": "1973-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.188516
+     },
+     {
+      "decided": "1974-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.167335
+     },
+     {
+      "decided": "1975-12",
+      "pick": "A0224",
+      "name": "S1V1 while own price above 10m average",
+      "trailing_cagr": 0.17269
+     },
+     {
+      "decided": "1976-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.201371
+     },
+     {
+      "decided": "1977-12",
+      "pick": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "trailing_cagr": 0.156815
+     },
+     {
+      "decided": "1978-12",
+      "pick": "A0244",
+      "name": "S1M3 while own price above 10m average",
+      "trailing_cagr": 0.104763
+     },
+     {
+      "decided": "1979-12",
+      "pick": "A0278",
+      "name": "S1V5 while MKT above 12m average",
+      "trailing_cagr": 0.155214
+     },
+     {
+      "decided": "1980-12",
+      "pick": "A0106",
+      "name": "top 1 industries by 9m return skip 1 abs",
+      "trailing_cagr": 0.187347
+     },
+     {
+      "decided": "1981-12",
+      "pick": "A0176",
+      "name": "top 5 of 18 style portfolios by 12m abs",
+      "trailing_cagr": 0.176435
+     },
+     {
+      "decided": "1982-12",
+      "pick": "A0278",
+      "name": "S1V5 while MKT above 12m average",
+      "trailing_cagr": 0.20152
+     },
+     {
+      "decided": "1983-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.322508
+     },
+     {
+      "decided": "1984-12",
+      "pick": "A0016",
+      "name": "hold S1V5",
+      "trailing_cagr": 0.353736
+     },
+     {
+      "decided": "1985-12",
+      "pick": "A0016",
+      "name": "hold S1V5",
+      "trailing_cagr": 0.317719
+     },
+     {
+      "decided": "1986-12",
+      "pick": "A0016",
+      "name": "hold S1V5",
+      "trailing_cagr": 0.269098
+     },
+     {
+      "decided": "1987-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.238113
+     },
+     {
+      "decided": "1988-12",
+      "pick": "A0161",
+      "name": "top 1 of 18 style portfolios by 6m",
+      "trailing_cagr": 0.239149
+     },
+     {
+      "decided": "1989-12",
+      "pick": "A0161",
+      "name": "top 1 of 18 style portfolios by 6m",
+      "trailing_cagr": 0.251952
+     },
+     {
+      "decided": "1990-12",
+      "pick": "A0008",
+      "name": "hold Telcm",
+      "trailing_cagr": 0.208903
+     },
+     {
+      "decided": "1991-12",
+      "pick": "A0161",
+      "name": "top 1 of 18 style portfolios by 6m",
+      "trailing_cagr": 0.26331
+     },
+     {
+      "decided": "1992-12",
+      "pick": "A0161",
+      "name": "top 1 of 18 style portfolios by 6m",
+      "trailing_cagr": 0.230801
+     },
+     {
+      "decided": "1993-12",
+      "pick": "A0008",
+      "name": "hold Telcm",
+      "trailing_cagr": 0.198211
+     },
+     {
+      "decided": "1994-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.194135
+     },
+     {
+      "decided": "1995-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.185789
+     },
+     {
+      "decided": "1996-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.191774
+     },
+     {
+      "decided": "1997-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.285566
+     },
+     {
+      "decided": "1998-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.325029
+     },
+     {
+      "decided": "1999-12",
+      "pick": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "trailing_cagr": 0.323303
+     },
+     {
+      "decided": "2000-12",
+      "pick": "A0095",
+      "name": "top 1 industries by 9m return skip 0",
+      "trailing_cagr": 0.259959
+     },
+     {
+      "decided": "2001-12",
+      "pick": "A0210",
+      "name": "BusEq while own price above 10m average",
+      "trailing_cagr": 0.231809
+     },
+     {
+      "decided": "2002-12",
+      "pick": "A0210",
+      "name": "BusEq while own price above 10m average",
+      "trailing_cagr": 0.23189
+     },
+     {
+      "decided": "2003-12",
+      "pick": "A0210",
+      "name": "BusEq while own price above 10m average",
+      "trailing_cagr": 0.248217
+     },
+     {
+      "decided": "2004-12",
+      "pick": "A0210",
+      "name": "BusEq while own price above 10m average",
+      "trailing_cagr": 0.220188
+     },
+     {
+      "decided": "2005-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.172016
+     },
+     {
+      "decided": "2006-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.17768
+     },
+     {
+      "decided": "2007-12",
+      "pick": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "trailing_cagr": 0.170418
+     },
+     {
+      "decided": "2008-12",
+      "pick": "A0205",
+      "name": "Enrgy while MKT above 10m average",
+      "trailing_cagr": 0.174702
+     },
+     {
+      "decided": "2009-12",
+      "pick": "A0233",
+      "name": "S3V5 while MKT above 10m average",
+      "trailing_cagr": 0.168459
+     },
+     {
+      "decided": "2010-12",
+      "pick": "A0268",
+      "name": "S1V5 while MKT above 6m average",
+      "trailing_cagr": 0.197732
+     },
+     {
+      "decided": "2011-12",
+      "pick": "A0268",
+      "name": "S1V5 while MKT above 6m average",
+      "trailing_cagr": 0.188442
+     },
+     {
+      "decided": "2012-12",
+      "pick": "A0268",
+      "name": "S1V5 while MKT above 6m average",
+      "trailing_cagr": 0.192915
+     },
+     {
+      "decided": "2013-12",
+      "pick": "A0268",
+      "name": "S1V5 while MKT above 6m average",
+      "trailing_cagr": 0.166498
+     },
+     {
+      "decided": "2014-12",
+      "pick": "A0098",
+      "name": "top 2 industries by 9m return skip 0 abs",
+      "trailing_cagr": 0.155287
+     },
+     {
+      "decided": "2015-12",
+      "pick": "A0270",
+      "name": "S3M5 while MKT above 6m average",
+      "trailing_cagr": 0.144243
+     },
+     {
+      "decided": "2016-12",
+      "pick": "A0098",
+      "name": "top 2 industries by 9m return skip 0 abs",
+      "trailing_cagr": 0.127018
+     }
+    ],
+    "selection": {
+     "months": 360,
+     "cagr": 0.169142,
+     "vol": 0.171691,
+     "sharpe": 0.642348,
+     "max_dd": -0.323341,
+     "worst_year": -0.271516,
+     "worst_year_at": 1969,
+     "recover_months": 17,
+     "sr_monthly": 0.18543,
+     "skew": -1.41985,
+     "kurt": 9.873284,
+     "beta": 0.750518,
+     "alpha_yr": 0.075165,
+     "excess_vs_bench_mean_m": 0.005271
+    },
+    "holdout": {
+     "months": 324,
+     "cagr": 0.081494,
+     "vol": 0.169316,
+     "sharpe": 0.382252,
+     "max_dd": -0.423154,
+     "worst_year": -0.295699,
+     "worst_year_at": 2001,
+     "recover_months": 136,
+     "sr_monthly": 0.110347,
+     "skew": 0.149383,
+     "kurt": 6.891126,
+     "beta": 0.663169,
+     "alpha_yr": 0.015871,
+     "excess_vs_bench_mean_m": -0.000745
+    },
+    "holdout_p_vs_bench": 0.610278,
+    "deflated_sharpe": {
+     "dsr": 0.827849,
+     "sr0_monthly": 0.127662,
+     "sr0_annual": 0.442234
+    },
+    "holdout_double_cost_cagr": 0.078022,
+    "checks": {
+     "1 holdout CAGR above benchmark": false,
+     "2 holdout worst fall within 25%": false,
+     "3 holdout edge over benchmark p<0.05": false,
+     "4 deflated Sharpe >= 0.95": false,
+     "5 beats benchmark CAGR at double costs": false
+    },
+    "passes": false
+   },
+   "label": "Long US history (Ken French data, 1949-2016)",
+   "windows": {
+    "selection": [
+     "1954-01",
+     "1989-12"
+    ],
+    "holdout": [
+     "1990-01",
+     "2016-12"
+    ]
+   },
+   "trials_total": 290,
+   "trials_eligible": 290,
+   "avg_pairwise_corr": 0.717665,
+   "effective_trials": 83,
+   "var_sr_monthly": 0.001957,
+   "benchmark": {
+    "name": "MKT",
+    "selection": {
+     "months": 432,
+     "cagr": 0.117445,
+     "vol": 0.149741,
+     "sharpe": 0.450999,
+     "max_dd": -0.465491,
+     "worst_year": -0.27814,
+     "worst_year_at": 1974,
+     "recover_months": 27,
+     "sr_monthly": 0.130192,
+     "skew": -0.448137,
+     "kurt": 5.406352
+    },
+    "holdout": {
+     "months": 324,
+     "cagr": 0.094426,
+     "vol": 0.148718,
+     "sharpe": 0.495,
+     "max_dd": -0.504636,
+     "worst_year": -0.368149,
+     "worst_year_at": 2008,
+     "recover_months": 37,
+     "sr_monthly": 0.142894,
+     "skew": -0.648133,
+     "kurt": 4.207309
+    }
+   },
+   "reality_check_any_trial_beats_benchmark": {
+    "p": 0.013993,
+    "best_trial_index": 259,
+    "n": 290,
+    "T": 432
+   },
+   "selection_to_holdout_rank_corr": 0.722113,
+   "pick": {
+    "id": "A0052",
+    "family": "industry momentum",
+    "name": "top 4 industries by 1m return skip 0 abs",
+    "selection": {
+     "months": 432,
+     "cagr": 0.135127,
+     "vol": 0.111737,
+     "sharpe": 0.699312,
+     "max_dd": -0.196962,
+     "worst_year": -0.121428,
+     "worst_year_at": 1973,
+     "recover_months": 7,
+     "sr_monthly": 0.201874,
+     "skew": 0.196576,
+     "kurt": 3.746939,
+     "beta": 0.583311,
+     "alpha_yr": 0.039071,
+     "excess_vs_bench_mean_m": 0.000895,
+     "missing_frac": 0.0,
+     "turnover_yr": 12.962868
+    },
+    "holdout": {
+     "months": 324,
+     "cagr": 0.077764,
+     "vol": 0.1255,
+     "sharpe": 0.436478,
+     "max_dd": -0.33512,
+     "worst_year": -0.232161,
+     "worst_year_at": 2008,
+     "recover_months": 36,
+     "sr_monthly": 0.126,
+     "skew": 0.207424,
+     "kurt": 6.813863,
+     "beta": 0.617135,
+     "alpha_yr": 0.009375,
+     "excess_vs_bench_mean_m": -0.001569,
+     "missing_frac": 0.0,
+     "turnover_yr": 13.952536
+    },
+    "holdout_double_cost_cagr": 0.06292,
+    "holdout_p_vs_bench": 0.841632,
+    "deflated_sharpe_all_trials": {
+     "dsr": 0.939522,
+     "sr0_monthly": 0.127614,
+     "sr0_annual": 0.442067
+    },
+    "deflated_sharpe_effective_trials": {
+     "dsr": 0.973762,
+     "sr0_monthly": 0.109013,
+     "sr0_annual": 0.377632
+    },
+    "luck_p_reality_check": 1.0,
+    "checks": {
+     "1 holdout CAGR above benchmark": false,
+     "2 holdout worst fall within 25%": false,
+     "3 holdout edge over benchmark p<0.05": false,
+     "4 deflated Sharpe >= 0.95 (all trials)": false,
+     "5 beats benchmark CAGR at double costs": false
+    },
+    "passes": false
+   },
+   "top5": [
+    {
+     "id": "A0052",
+     "family": "industry momentum",
+     "name": "top 4 industries by 1m return skip 0 abs",
+     "selection": {
+      "months": 432,
+      "cagr": 0.135127,
+      "vol": 0.111737,
+      "sharpe": 0.699312,
+      "max_dd": -0.196962,
+      "worst_year": -0.121428,
+      "worst_year_at": 1973,
+      "recover_months": 7,
+      "sr_monthly": 0.201874,
+      "skew": 0.196576,
+      "kurt": 3.746939,
+      "beta": 0.583311,
+      "alpha_yr": 0.039071,
+      "excess_vs_bench_mean_m": 0.000895,
+      "missing_frac": 0.0,
+      "turnover_yr": 12.962868
+     },
+     "holdout": {
+      "months": 324,
+      "cagr": 0.077764,
+      "vol": 0.1255,
+      "sharpe": 0.436478,
+      "max_dd": -0.33512,
+      "worst_year": -0.232161,
+      "worst_year_at": 2008,
+      "recover_months": 36,
+      "sr_monthly": 0.126,
+      "skew": 0.207424,
+      "kurt": 6.813863,
+      "beta": 0.617135,
+      "alpha_yr": 0.009375,
+      "excess_vs_bench_mean_m": -0.001569,
+      "missing_frac": 0.0,
+      "turnover_yr": 13.952536
+     },
+     "holdout_double_cost_cagr": 0.06292,
+     "holdout_p_vs_bench": 0.841632,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.939522,
+      "sr0_monthly": 0.127614,
+      "sr0_annual": 0.442067
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.973762,
+      "sr0_monthly": 0.109013,
+      "sr0_annual": 0.377632
+     },
+     "luck_p_reality_check": 1.0,
+     "checks": {
+      "1 holdout CAGR above benchmark": false,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false
+    },
+    {
+     "id": "A0054",
+     "family": "industry momentum",
+     "name": "top 6 industries by 1m return skip 0 abs",
+     "selection": {
+      "months": 432,
+      "cagr": 0.134617,
+      "vol": 0.100104,
+      "sharpe": 0.763386,
+      "max_dd": -0.159521,
+      "worst_year": -0.106757,
+      "worst_year_at": 1973,
+      "recover_months": 8,
+      "sr_monthly": 0.220371,
+      "skew": 0.32714,
+      "kurt": 3.814433,
+      "beta": 0.510199,
+      "alpha_yr": 0.042366,
+      "excess_vs_bench_mean_m": 0.000756,
+      "missing_frac": 0.0,
+      "turnover_yr": 10.237826
+     },
+     "holdout": {
+      "months": 324,
+      "cagr": 0.081259,
+      "vol": 0.11319,
+      "sharpe": 0.499844,
+      "max_dd": -0.294174,
+      "worst_year": -0.167584,
+      "worst_year_at": 2008,
+      "recover_months": 30,
+      "sr_monthly": 0.144293,
+      "skew": 0.316056,
+      "kurt": 6.64581,
+      "beta": 0.559414,
+      "alpha_yr": 0.015416,
+      "excess_vs_bench_mean_m": -0.00142,
+      "missing_frac": 0.0,
+      "turnover_yr": 11.269048
+     },
+     "holdout_double_cost_cagr": 0.069218,
+     "holdout_p_vs_bench": 0.809038,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.975192,
+      "sr0_monthly": 0.127614,
+      "sr0_annual": 0.442067
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.990787,
+      "sr0_monthly": 0.109013,
+      "sr0_annual": 0.377632
+     },
+     "luck_p_reality_check": 1.0,
+     "checks": {
+      "1 holdout CAGR above benchmark": false,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": true,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false
+    },
+    {
+     "id": "A0200",
+     "family": "trend overlay",
+     "name": "NoDur while own price above 10m average",
+     "selection": {
+      "months": 432,
+      "cagr": 0.134602,
+      "vol": 0.117944,
+      "sharpe": 0.666089,
+      "max_dd": -0.232164,
+      "worst_year": -0.081037,
+      "worst_year_at": 1969,
+      "recover_months": 15,
+      "sr_monthly": 0.192283,
+      "skew": -0.550959,
+      "kurt": 8.055478,
+      "beta": 0.557236,
+      "alpha_yr": 0.041209,
+      "excess_vs_bench_mean_m": 0.000926,
+      "missing_frac": 0.0,
+      "turnover_yr": 1.416667
+     },
+     "holdout": {
+      "months": 324,
+      "cagr": 0.090891,
+      "vol": 0.106639,
+      "sharpe": 0.608643,
+      "max_dd": -0.168229,
+      "worst_year": -0.111828,
+      "worst_year_at": 2008,
+      "recover_months": 16,
+      "sr_monthly": 0.1757,
+      "skew": -0.283696,
+      "kurt": 5.681069,
+      "beta": 0.404429,
+      "alpha_yr": 0.03511,
+      "excess_vs_bench_mean_m": -0.00073,
+      "missing_frac": 0.0,
+      "turnover_yr": 1.296296
+     },
+     "holdout_double_cost_cagr": 0.089483,
+     "holdout_p_vs_bench": 0.616877,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.892622,
+      "sr0_monthly": 0.127614,
+      "sr0_annual": 0.442067
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.944915,
+      "sr0_monthly": 0.109013,
+      "sr0_annual": 0.377632
+     },
+     "luck_p_reality_check": 1.0,
+     "checks": {
+      "1 holdout CAGR above benchmark": false,
+      "2 holdout worst fall within 25%": true,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false
+    },
+    {
+     "id": "A0050",
+     "family": "industry momentum",
+     "name": "top 3 industries by 1m return skip 0 abs",
+     "selection": {
+      "months": 432,
+      "cagr": 0.132682,
+      "vol": 0.119185,
+      "sharpe": 0.644704,
+      "max_dd": -0.218463,
+      "worst_year": -0.133825,
+      "worst_year_at": 1973,
+      "recover_months": 7,
+      "sr_monthly": 0.18611,
+      "skew": 0.063152,
+      "kurt": 4.317009,
+      "beta": 0.635216,
+      "alpha_yr": 0.034232,
+      "excess_vs_bench_mean_m": 0.000786,
+      "missing_frac": 0.0,
+      "turnover_yr": 14.968487
+     },
+     "holdout": {
+      "months": 324,
+      "cagr": 0.078531,
+      "vol": 0.137013,
+      "sharpe": 0.415788,
+      "max_dd": -0.413093,
+      "worst_year": -0.226327,
+      "worst_year_at": 2008,
+      "recover_months": 42,
+      "sr_monthly": 0.120028,
+      "skew": 0.344381,
+      "kurt": 6.914614,
+      "beta": 0.661229,
+      "alpha_yr": 0.008304,
+      "excess_vs_bench_mean_m": -0.001388,
+      "missing_frac": 0.0,
+      "turnover_yr": 15.712107
+     },
+     "holdout_double_cost_cagr": 0.061809,
+     "holdout_p_vs_bench": 0.809838,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.885751,
+      "sr0_monthly": 0.127614,
+      "sr0_annual": 0.442067
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.943762,
+      "sr0_monthly": 0.109013,
+      "sr0_annual": 0.377632
+     },
+     "luck_p_reality_check": 1.0,
+     "checks": {
+      "1 holdout CAGR above benchmark": false,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false
+    },
+    {
+     "id": "A0206",
+     "family": "trend overlay",
+     "name": "Enrgy while own price above 10m average",
+     "selection": {
+      "months": 432,
+      "cagr": 0.130853,
+      "vol": 0.142419,
+      "sharpe": 0.551402,
+      "max_dd": -0.224878,
+      "worst_year": -0.107401,
+      "worst_year_at": 1981,
+      "recover_months": 25,
+      "sr_monthly": 0.159176,
+      "skew": 0.086355,
+      "kurt": 7.80451,
+      "beta": 0.510109,
+      "alpha_yr": 0.044116,
+      "excess_vs_bench_mean_m": 0.000901,
+      "missing_frac": 0.0,
+      "turnover_yr": 1.5
+     },
+     "holdout": {
+      "months": 324,
+      "cagr": 0.086531,
+      "vol": 0.145097,
+      "sharpe": 0.452035,
+      "max_dd": -0.288245,
+      "worst_year": -0.141739,
+      "worst_year_at": 2012,
+      "recover_months": 24,
+      "sr_monthly": 0.130491,
+      "skew": 0.213264,
+      "kurt": 5.382823,
+      "beta": 0.344708,
+      "alpha_yr": 0.040203,
+      "excess_vs_bench_mean_m": -0.000672,
+      "missing_frac": 0.0,
+      "turnover_yr": 1.481481
+     },
+     "holdout_double_cost_cagr": 0.084936,
+     "holdout_p_vs_bench": 0.578484,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.740808,
+      "sr0_monthly": 0.127614,
+      "sr0_annual": 0.442067
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.847661,
+      "sr0_monthly": 0.109013,
+      "sr0_annual": 0.377632
+     },
+     "luck_p_reality_check": 1.0,
+     "checks": {
+      "1 holdout CAGR above benchmark": false,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false
+    }
+   ],
+   "family_best": {
+    "buy-hold": {
+     "id": "A0008",
+     "name": "hold Telcm",
+     "sel_cagr": 0.127336,
+     "sel_dd": -0.24596,
+     "hold_cagr": 0.072818,
+     "hold_dd": -0.719399,
+     "trials": 32
+    },
+    "market trend": {
+     "id": "A0040",
+     "name": "MKT 1m return above cash else cash",
+     "sel_cagr": 0.121919,
+     "sel_dd": -0.142808,
+     "hold_cagr": 0.069908,
+     "hold_dd": -0.248793,
+     "trials": 12
+    },
+    "industry momentum": {
+     "id": "A0052",
+     "name": "top 4 industries by 1m return skip 0 abs",
+     "sel_cagr": 0.135127,
+     "sel_dd": -0.196962,
+     "hold_cagr": 0.077764,
+     "hold_dd": -0.33512,
+     "trials": 90
+    },
+    "trend overlay": {
+     "id": "A0200",
+     "name": "NoDur while own price above 10m average",
+     "sel_cagr": 0.134602,
+     "sel_dd": -0.232164,
+     "hold_cagr": 0.090891,
+     "hold_dd": -0.168229,
+     "trials": 62
+    }
+   },
+   "boards": {
+    "primary_cagr_dd25": [
+     {
+      "id": "A0052",
+      "name": "top 4 industries by 1m return skip 0 abs",
+      "sel_cagr": 0.135127,
+      "sel_dd": -0.196962,
+      "sel_sharpe": 0.699312,
+      "hold_cagr": 0.077764,
+      "hold_dd": -0.33512
+     },
+     {
+      "id": "A0054",
+      "name": "top 6 industries by 1m return skip 0 abs",
+      "sel_cagr": 0.134617,
+      "sel_dd": -0.159521,
+      "sel_sharpe": 0.763386,
+      "hold_cagr": 0.081259,
+      "hold_dd": -0.294174
+     },
+     {
+      "id": "A0200",
+      "name": "NoDur while own price above 10m average",
+      "sel_cagr": 0.134602,
+      "sel_dd": -0.232164,
+      "sel_sharpe": 0.666089,
+      "hold_cagr": 0.090891,
+      "hold_dd": -0.168229
+     },
+     {
+      "id": "A0050",
+      "name": "top 3 industries by 1m return skip 0 abs",
+      "sel_cagr": 0.132682,
+      "sel_dd": -0.218463,
+      "sel_sharpe": 0.644704,
+      "hold_cagr": 0.078531,
+      "hold_dd": -0.413093
+     },
+     {
+      "id": "A0206",
+      "name": "Enrgy while own price above 10m average",
+      "sel_cagr": 0.130853,
+      "sel_dd": -0.224878,
+      "sel_sharpe": 0.551402,
+      "hold_cagr": 0.086531,
+      "hold_dd": -0.288245
+     },
+     {
+      "id": "A0239",
+      "name": "S5V5 while MKT above 10m average",
+      "sel_cagr": 0.127919,
+      "sel_dd": -0.209933,
+      "sel_sharpe": 0.563203,
+      "hold_cagr": 0.117357,
+      "hold_dd": -0.348797
+     },
+     {
+      "id": "A0008",
+      "name": "hold Telcm",
+      "sel_cagr": 0.127336,
+      "sel_dd": -0.24596,
+      "sel_sharpe": 0.552772,
+      "hold_cagr": 0.072818,
+      "hold_dd": -0.719399
+     },
+     {
+      "id": "A0217",
+      "name": "Hlth while MKT above 10m average",
+      "sel_cagr": 0.124792,
+      "sel_dd": -0.231872,
+      "sel_sharpe": 0.523776,
+      "hold_cagr": 0.097394,
+      "hold_dd": -0.302954
+     },
+     {
+      "id": "A0040",
+      "name": "MKT 1m return above cash else cash",
+      "sel_cagr": 0.121919,
+      "sel_dd": -0.142808,
+      "sel_sharpe": 0.717866,
+      "hold_cagr": 0.069908,
+      "hold_dd": -0.248793
+     },
+     {
+      "id": "A0199",
+      "name": "NoDur while MKT above 10m average",
+      "sel_cagr": 0.120301,
+      "sel_dd": -0.232164,
+      "sel_sharpe": 0.569766,
+      "hold_cagr": 0.09233,
+      "hold_dd": -0.355945
+     },
+     {
+      "id": "A0212",
+      "name": "Telcm while own price above 10m average",
+      "sel_cagr": 0.117326,
+      "sel_dd": -0.218576,
+      "sel_sharpe": 0.560209,
+      "hold_cagr": 0.101952,
+      "hold_dd": -0.141957
+     },
+     {
+      "id": "A0238",
+      "name": "S5V3 while own price above 10m average",
+      "sel_cagr": 0.116513,
+      "sel_dd": -0.21735,
+      "sel_sharpe": 0.529706,
+      "hold_cagr": 0.093583,
+      "hold_dd": -0.257451
+     },
+     {
+      "id": "A0039",
+      "name": "MKT above 12m average else cash",
+      "sel_cagr": 0.114997,
+      "sel_dd": -0.245634,
+      "sel_sharpe": 0.524253,
+      "hold_cagr": 0.097007,
+      "hold_dd": -0.174028
+     },
+     {
+      "id": "A0042",
+      "name": "MKT 6m return above cash else cash",
+      "sel_cagr": 0.111987,
+      "sel_dd": -0.243101,
+      "sel_sharpe": 0.526514,
+      "hold_cagr": 0.082686,
+      "hold_dd": -0.174028
+     },
+     {
+      "id": "A0237",
+      "name": "S5V3 while MKT above 10m average",
+      "sel_cagr": 0.110669,
+      "sel_dd": -0.21735,
+      "sel_sharpe": 0.489158,
+      "hold_cagr": 0.100109,
+      "hold_dd": -0.297806
+     }
+    ],
+    "cagr_no_limit": [
+     {
+      "id": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "sel_cagr": 0.212897,
+      "sel_dd": -0.375772,
+      "sel_sharpe": 0.838393,
+      "hold_cagr": 0.142806,
+      "hold_dd": -0.581728
+     },
+     {
+      "id": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "sel_cagr": 0.207212,
+      "sel_dd": -0.312139,
+      "sel_sharpe": 0.956383,
+      "hold_cagr": 0.143535,
+      "hold_dd": -0.477152
+     },
+     {
+      "id": "A0028",
+      "name": "hold S3M5",
+      "sel_cagr": 0.205414,
+      "sel_dd": -0.395169,
+      "sel_sharpe": 0.761782,
+      "hold_cagr": 0.129774,
+      "hold_dd": -0.521091
+     },
+     {
+      "id": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "sel_cagr": 0.204632,
+      "sel_dd": -0.336384,
+      "sel_sharpe": 0.808453,
+      "hold_cagr": 0.153688,
+      "hold_dd": -0.28589
+     },
+     {
+      "id": "A0025",
+      "name": "hold S1M5",
+      "sel_cagr": 0.201697,
+      "sel_dd": -0.564548,
+      "sel_sharpe": 0.703532,
+      "hold_cagr": 0.173828,
+      "hold_dd": -0.591042
+     },
+     {
+      "id": "A0016",
+      "name": "hold S1V5",
+      "sel_cagr": 0.190384,
+      "sel_dd": -0.535458,
+      "sel_sharpe": 0.690632,
+      "hold_cagr": 0.147149,
+      "hold_dd": -0.664631
+     },
+     {
+      "id": "A0271",
+      "name": "S1M5 while MKT above 6m average",
+      "sel_cagr": 0.189801,
+      "sel_dd": -0.364085,
+      "sel_sharpe": 0.746232,
+      "hold_cagr": 0.173681,
+      "hold_dd": -0.313654
+     },
+     {
+      "id": "A0281",
+      "name": "S1M5 while MKT above 12m average",
+      "sel_cagr": 0.18924,
+      "sel_dd": -0.345267,
+      "sel_sharpe": 0.748827,
+      "hold_cagr": 0.160126,
+      "hold_dd": -0.301079
+     },
+     {
+      "id": "A0252",
+      "name": "S3M5 while own price above 10m average",
+      "sel_cagr": 0.185261,
+      "sel_dd": -0.338919,
+      "sel_sharpe": 0.762345,
+      "hold_cagr": 0.091052,
+      "hold_dd": -0.321281
+     },
+     {
+      "id": "A0245",
+      "name": "S1M5 while MKT above 10m average",
+      "sel_cagr": 0.183235,
+      "sel_dd": -0.382253,
+      "sel_sharpe": 0.716572,
+      "hold_cagr": 0.162058,
+      "hold_dd": -0.32821
+     }
+    ],
+    "sharpe": [
+     {
+      "id": "A0178",
+      "name": "S1V5 Nov-Apr else cash",
+      "sel_cagr": 0.207212,
+      "sel_dd": -0.312139,
+      "sel_sharpe": 0.956383,
+      "hold_cagr": 0.143535,
+      "hold_dd": -0.477152
+     },
+     {
+      "id": "A0260",
+      "name": "MKT + 1.0x Mom long-short",
+      "sel_cagr": 0.212897,
+      "sel_dd": -0.375772,
+      "sel_sharpe": 0.838393,
+      "hold_cagr": 0.142806,
+      "hold_dd": -0.581728
+     },
+     {
+      "id": "A0246",
+      "name": "S1M5 while own price above 10m average",
+      "sel_cagr": 0.204632,
+      "sel_dd": -0.336384,
+      "sel_sharpe": 0.808453,
+      "hold_cagr": 0.153688,
+      "hold_dd": -0.28589
+     },
+     {
+      "id": "A0179",
+      "name": "S1V3 Nov-Apr else cash",
+      "sel_cagr": 0.171575,
+      "sel_dd": -0.372893,
+      "sel_sharpe": 0.790987,
+      "hold_cagr": 0.107728,
+      "hold_dd": -0.392479
+     },
+     {
+      "id": "A0278",
+      "name": "S1V5 while MKT above 12m average",
+      "sel_cagr": 0.181861,
+      "sel_dd": -0.317307,
+      "sel_sharpe": 0.784452,
+      "hold_cagr": 0.145113,
+      "hold_dd": -0.284842
+     },
+     {
+      "id": "A0262",
+      "name": "MKT + 1.0x HML long-short",
+      "sel_cagr": 0.169834,
+      "sel_dd": -0.275509,
+      "sel_sharpe": 0.764934,
+      "hold_cagr": 0.11332,
+      "hold_dd": -0.644292
+     },
+     {
+      "id": "A0054",
+      "name": "top 6 industries by 1m return skip 0 abs",
+      "sel_cagr": 0.134617,
+      "sel_dd": -0.159521,
+      "sel_sharpe": 0.763386,
+      "hold_cagr": 0.081259,
+      "hold_dd": -0.294174
+     },
+     {
+      "id": "A0243",
+      "name": "S1M3 while MKT above 10m average",
+      "sel_cagr": 0.165883,
+      "sel_dd": -0.334896,
+      "sel_sharpe": 0.763074,
+      "hold_cagr": 0.121712,
+      "hold_dd": -0.287088
+     },
+     {
+      "id": "A0252",
+      "name": "S3M5 while own price above 10m average",
+      "sel_cagr": 0.185261,
+      "sel_dd": -0.338919,
+      "sel_sharpe": 0.762345,
+      "hold_cagr": 0.091052,
+      "hold_dd": -0.321281
+     },
+     {
+      "id": "A0028",
+      "name": "hold S3M5",
+      "sel_cagr": 0.205414,
+      "sel_dd": -0.395169,
+      "sel_sharpe": 0.761782,
+      "hold_cagr": 0.129774,
+      "hold_dd": -0.521091
+     }
+    ],
+    "cagr_dd8": []
+   },
+   "best_in_holdout_posthoc": [
+    {
+     "id": "A0025",
+     "name": "hold S1M5",
+     "hold_cagr": 0.173828,
+     "hold_dd": -0.591042,
+     "sel_cagr": 0.201697
+    },
+    {
+     "id": "A0271",
+     "name": "S1M5 while MKT above 6m average",
+     "hold_cagr": 0.173681,
+     "hold_dd": -0.313654,
+     "sel_cagr": 0.189801
+    },
+    {
+     "id": "A0268",
+     "name": "S1V5 while MKT above 6m average",
+     "hold_cagr": 0.167196,
+     "hold_dd": -0.26459,
+     "sel_cagr": 0.175327
+    },
+    {
+     "id": "A0161",
+     "name": "top 1 of 18 style portfolios by 6m",
+     "hold_cagr": 0.163093,
+     "hold_dd": -0.491365,
+     "sel_cagr": 0.15717
+    },
+    {
+     "id": "A0245",
+     "name": "S1M5 while MKT above 10m average",
+     "hold_cagr": 0.162058,
+     "hold_dd": -0.32821,
+     "sel_cagr": 0.183235
+    }
+   ]
+  },
+  "B": {
+   "set": "B",
+   "round2_walk_forward": {
+    "picks": [
+     {
+      "decided": "1995-12",
+      "pick": "B0211",
+      "name": "FSRBX while above its 200d average",
+      "trailing_cagr": 0.183323
+     },
+     {
+      "decided": "1996-12",
+      "pick": "B0211",
+      "name": "FSRBX while above its 200d average",
+      "trailing_cagr": 0.212761
+     },
+     {
+      "decided": "1997-12",
+      "pick": "B0211",
+      "name": "FSRBX while above its 200d average",
+      "trailing_cagr": 0.271191
+     },
+     {
+      "decided": "1998-12",
+      "pick": "B0016",
+      "name": "hold VGHCX",
+      "trailing_cagr": 0.242114
+     },
+     {
+      "decided": "1999-12",
+      "pick": "B0174",
+      "name": "top 2 of 11 sector funds by 12m",
+      "trailing_cagr": 0.283481
+     },
+     {
+      "decided": "2000-12",
+      "pick": "B0166",
+      "name": "top 1 of 11 sector funds by 9m",
+      "trailing_cagr": 0.392667
+     },
+     {
+      "decided": "2001-12",
+      "pick": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "trailing_cagr": 0.239879
+     },
+     {
+      "decided": "2002-12",
+      "pick": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "trailing_cagr": 0.230581
+     },
+     {
+      "decided": "2003-12",
+      "pick": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "trailing_cagr": 0.24971
+     },
+     {
+      "decided": "2004-12",
+      "pick": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "trailing_cagr": 0.250917
+     },
+     {
+      "decided": "2005-12",
+      "pick": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "trailing_cagr": 0.229578
+     },
+     {
+      "decided": "2006-12",
+      "pick": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "trailing_cagr": 0.228326
+     },
+     {
+      "decided": "2007-12",
+      "pick": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "trailing_cagr": 0.232422
+     },
+     {
+      "decided": "2008-12",
+      "pick": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "trailing_cagr": 0.23709
+     },
+     {
+      "decided": "2009-12",
+      "pick": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "trailing_cagr": 0.2328
+     },
+     {
+      "decided": "2010-12",
+      "pick": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "trailing_cagr": 0.257178
+     },
+     {
+      "decided": "2011-12",
+      "pick": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "trailing_cagr": 0.25775
+     },
+     {
+      "decided": "2012-12",
+      "pick": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "trailing_cagr": 0.221993
+     },
+     {
+      "decided": "2013-12",
+      "pick": "B0048",
+      "name": "GEM 3m, bonds VUSTX",
+      "trailing_cagr": 0.191354
+     },
+     {
+      "decided": "2014-12",
+      "pick": "B0048",
+      "name": "GEM 3m, bonds VUSTX",
+      "trailing_cagr": 0.188181
+     },
+     {
+      "decided": "2015-12",
+      "pick": "B0048",
+      "name": "GEM 3m, bonds VUSTX",
+      "trailing_cagr": 0.145364
+     },
+     {
+      "decided": "2016-12",
+      "pick": "B0203",
+      "name": "bottom 2 asset funds by 36m (skip 12)",
+      "trailing_cagr": 0.122991
+     },
+     {
+      "decided": "2017-12",
+      "pick": "B0048",
+      "name": "GEM 3m, bonds VUSTX",
+      "trailing_cagr": 0.135983
+     },
+     {
+      "decided": "2018-12",
+      "pick": "B0005",
+      "name": "hold FSPTX",
+      "trailing_cagr": 0.198203
+     },
+     {
+      "decided": "2019-12",
+      "pick": "B0004",
+      "name": "hold FSELX",
+      "trailing_cagr": 0.182747
+     },
+     {
+      "decided": "2020-12",
+      "pick": "B0004",
+      "name": "hold FSELX",
+      "trailing_cagr": 0.207998
+     },
+     {
+      "decided": "2021-12",
+      "pick": "B0004",
+      "name": "hold FSELX",
+      "trailing_cagr": 0.276744
+     },
+     {
+      "decided": "2022-12",
+      "pick": "B0210",
+      "name": "FSPTX while above its 200d average",
+      "trailing_cagr": 0.16487
+     },
+     {
+      "decided": "2023-12",
+      "pick": "B0210",
+      "name": "FSPTX while above its 200d average",
+      "trailing_cagr": 0.173709
+     },
+     {
+      "decided": "2024-12",
+      "pick": "B0210",
+      "name": "FSPTX while above its 200d average",
+      "trailing_cagr": 0.197689
+     },
+     {
+      "decided": "2025-12",
+      "pick": "B0210",
+      "name": "FSPTX while above its 200d average",
+      "trailing_cagr": 0.211231
+     }
+    ],
+    "selection": {
+     "months": 120,
+     "cagr": 0.105105,
+     "vol": 0.232143,
+     "sharpe": 0.392604,
+     "max_dd": -0.473445,
+     "worst_year": -0.249308,
+     "worst_year_at": 2001,
+     "recover_months": 46,
+     "sr_monthly": 0.113335,
+     "skew": 0.028311,
+     "kurt": 7.405711,
+     "beta": 0.792946,
+     "alpha_yr": 0.041413,
+     "excess_vs_bench_mean_m": 0.002367
+    },
+    "holdout": {
+     "months": 132,
+     "cagr": 0.089704,
+     "vol": 0.164239,
+     "sharpe": 0.542908,
+     "max_dd": -0.21203,
+     "worst_year": -0.168653,
+     "worst_year_at": 2015,
+     "recover_months": null,
+     "sr_monthly": 0.156724,
+     "skew": 0.482514,
+     "kurt": 3.508549,
+     "beta": 0.361161,
+     "alpha_yr": 0.062285,
+     "excess_vs_bench_mean_m": 0.00125
+    },
+    "report_2017_2025": {
+     "months": 107,
+     "cagr": 0.214147,
+     "vol": 0.240992,
+     "sharpe": 0.834712,
+     "max_dd": -0.408119,
+     "worst_year": -0.352704,
+     "worst_year_at": 2022,
+     "recover_months": 17,
+     "sr_monthly": 0.240961,
+     "skew": -0.256364,
+     "kurt": 4.30214,
+     "beta": 1.183694,
+     "alpha_yr": 0.046592,
+     "excess_vs_bench_mean_m": 0.005882
+    },
+    "replay_2026": {
+     "months": 12,
+     "cagr": 0.028032,
+     "vol": 0.245165,
+     "sharpe": 0.06878,
+     "max_dd": -0.140466,
+     "worst_year": 0.011509,
+     "worst_year_at": 2025,
+     "recover_months": null,
+     "sr_monthly": 0.019855,
+     "skew": 1.40289,
+     "kurt": 5.888117,
+     "beta": 0.868002,
+     "alpha_yr": -0.028066,
+     "excess_vs_bench_mean_m": -0.002908
+    },
+    "holdout_p_vs_bench": 0.377924,
+    "deflated_sharpe": {
+     "dsr": 0.253426,
+     "sr0_monthly": 0.174706,
+     "sr0_annual": 0.6052
+    },
+    "holdout_double_cost_cagr": 0.080599,
+    "checks": {
+     "1 holdout CAGR above benchmark": true,
+     "2 holdout worst fall within 25%": true,
+     "3 holdout edge over benchmark p<0.05": false,
+     "4 deflated Sharpe >= 0.95": false,
+     "5 beats benchmark CAGR at double costs": true
+    },
+    "passes": false
+   },
+   "label": "Tradable funds (data/universe.csv, 1988-2026)",
+   "windows": {
+    "selection": [
+     "1988-01",
+     "2005-12"
+    ],
+    "holdout": [
+     "2006-01",
+     "2016-12"
+    ],
+    "report_2017_2025": [
+     "2017-01",
+     "2025-11"
+    ],
+    "replay_2026": [
+     "2025-12",
+     "2026-11"
+    ]
+   },
+   "trials_total": 233,
+   "trials_eligible": 209,
+   "avg_pairwise_corr": 0.505508,
+   "effective_trials": 104,
+   "var_sr_monthly": 0.003945,
+   "benchmark": {
+    "name": "VFINX",
+    "selection": {
+     "months": 216,
+     "cagr": 0.118175,
+     "vol": 0.140281,
+     "sharpe": 0.555853,
+     "max_dd": -0.448383,
+     "worst_year": -0.221683,
+     "worst_year_at": 2002,
+     "recover_months": null,
+     "sr_monthly": 0.160461,
+     "skew": -0.453463,
+     "kurt": 3.789745
+    },
+    "holdout": {
+     "months": 132,
+     "cagr": 0.075995,
+     "vol": 0.146651,
+     "sharpe": 0.503539,
+     "max_dd": -0.509665,
+     "worst_year": -0.370231,
+     "worst_year_at": 2008,
+     "recover_months": 42,
+     "sr_monthly": 0.145359,
+     "skew": -0.734118,
+     "kurt": 4.908444
+    },
+    "report_2017_2025": {
+     "months": 107,
+     "cagr": 0.151177,
+     "vol": 0.156847,
+     "sharpe": 0.832641,
+     "max_dd": -0.239596,
+     "worst_year": -0.182444,
+     "worst_year_at": 2022,
+     "recover_months": 15,
+     "sr_monthly": 0.240363,
+     "skew": -0.502098,
+     "kurt": 3.570858
+    },
+    "replay_2026": {
+     "months": 12,
+     "cagr": 0.083178,
+     "vol": 0.138865,
+     "sharpe": 0.372487,
+     "max_dd": -0.057285,
+     "worst_year": 0.000494,
+     "worst_year_at": 2025,
+     "recover_months": 1,
+     "sr_monthly": 0.107528,
+     "skew": 1.301307,
+     "kurt": 5.511707
+    }
+   },
+   "reality_check_any_trial_beats_benchmark": {
+    "p": 0.114943,
+    "best_trial_index": 144,
+    "n": 209,
+    "T": 216
+   },
+   "selection_to_holdout_rank_corr": 0.073905,
+   "pick": {
+    "id": "B0170",
+    "family": "sector momentum",
+    "name": "top 3 of 11 sector funds by 9m",
+    "selection": {
+     "months": 216,
+     "cagr": 0.205216,
+     "vol": 0.17916,
+     "sharpe": 0.890453,
+     "max_dd": -0.208791,
+     "worst_year": -0.122552,
+     "worst_year_at": 1990,
+     "recover_months": 10,
+     "sr_monthly": 0.257052,
+     "skew": 0.074398,
+     "kurt": 4.027028,
+     "beta": 0.842738,
+     "alpha_yr": 0.094033,
+     "excess_vs_bench_mean_m": 0.006817,
+     "missing_frac": 0.0,
+     "turnover_yr": 5.155511
+    },
+    "holdout": {
+     "months": 132,
+     "cagr": 0.071165,
+     "vol": 0.182413,
+     "sharpe": 0.414067,
+     "max_dd": -0.506175,
+     "worst_year": -0.357089,
+     "worst_year_at": 2008,
+     "recover_months": 57,
+     "sr_monthly": 0.119531,
+     "skew": -0.680516,
+     "kurt": 4.247913,
+     "beta": 0.984798,
+     "alpha_yr": 0.002601,
+     "excess_vs_bench_mean_m": 0.000123,
+     "missing_frac": 0.0,
+     "turnover_yr": 6.547706
+    },
+    "holdout_double_cost_cagr": 0.064192,
+    "holdout_p_vs_bench": 0.470306,
+    "deflated_sharpe_all_trials": {
+     "dsr": 0.883096,
+     "sr0_monthly": 0.174609,
+     "sr0_annual": 0.604862
+    },
+    "deflated_sharpe_effective_trials": {
+     "dsr": 0.919876,
+     "sr0_monthly": 0.159816,
+     "sr0_annual": 0.553619
+    },
+    "luck_p_reality_check": 0.411294,
+    "checks": {
+     "1 holdout CAGR above benchmark": false,
+     "2 holdout worst fall within 25%": false,
+     "3 holdout edge over benchmark p<0.05": false,
+     "4 deflated Sharpe >= 0.95 (all trials)": false,
+     "5 beats benchmark CAGR at double costs": false
+    },
+    "passes": false,
+    "report_2017_2025": {
+     "months": 107,
+     "cagr": 0.148253,
+     "vol": 0.167876,
+     "sharpe": 0.770255,
+     "max_dd": -0.198881,
+     "worst_year": -0.100805,
+     "worst_year_at": 2022,
+     "recover_months": 4,
+     "sr_monthly": 0.222354,
+     "skew": -0.176727,
+     "kurt": 3.247597,
+     "beta": 0.927325,
+     "alpha_yr": 0.00857,
+     "excess_vs_bench_mean_m": -7.7e-05,
+     "missing_frac": 0.0,
+     "turnover_yr": 4.664817
+    },
+    "replay_2026": {
+     "months": 12,
+     "cagr": 0.105418,
+     "vol": 0.221372,
+     "sharpe": 0.386788,
+     "max_dd": -0.156487,
+     "worst_year": 0.025428,
+     "worst_year_at": 2025,
+     "recover_months": null,
+     "sr_monthly": 0.111656,
+     "skew": 0.396236,
+     "kurt": 3.830236,
+     "beta": 1.270275,
+     "alpha_yr": 0.019962,
+     "excess_vs_bench_mean_m": 0.00283,
+     "missing_frac": 0.0,
+     "turnover_yr": 3.835293
+    }
+   },
+   "top5": [
+    {
+     "id": "B0170",
+     "family": "sector momentum",
+     "name": "top 3 of 11 sector funds by 9m",
+     "selection": {
+      "months": 216,
+      "cagr": 0.205216,
+      "vol": 0.17916,
+      "sharpe": 0.890453,
+      "max_dd": -0.208791,
+      "worst_year": -0.122552,
+      "worst_year_at": 1990,
+      "recover_months": 10,
+      "sr_monthly": 0.257052,
+      "skew": 0.074398,
+      "kurt": 4.027028,
+      "beta": 0.842738,
+      "alpha_yr": 0.094033,
+      "excess_vs_bench_mean_m": 0.006817,
+      "missing_frac": 0.0,
+      "turnover_yr": 5.155511
+     },
+     "holdout": {
+      "months": 132,
+      "cagr": 0.071165,
+      "vol": 0.182413,
+      "sharpe": 0.414067,
+      "max_dd": -0.506175,
+      "worst_year": -0.357089,
+      "worst_year_at": 2008,
+      "recover_months": 57,
+      "sr_monthly": 0.119531,
+      "skew": -0.680516,
+      "kurt": 4.247913,
+      "beta": 0.984798,
+      "alpha_yr": 0.002601,
+      "excess_vs_bench_mean_m": 0.000123,
+      "missing_frac": 0.0,
+      "turnover_yr": 6.547706
+     },
+     "holdout_double_cost_cagr": 0.064192,
+     "holdout_p_vs_bench": 0.470306,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.883096,
+      "sr0_monthly": 0.174609,
+      "sr0_annual": 0.604862
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.919876,
+      "sr0_monthly": 0.159816,
+      "sr0_annual": 0.553619
+     },
+     "luck_p_reality_check": 0.411294,
+     "checks": {
+      "1 holdout CAGR above benchmark": false,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false,
+     "report_2017_2025": {
+      "months": 107,
+      "cagr": 0.148253,
+      "vol": 0.167876,
+      "sharpe": 0.770255,
+      "max_dd": -0.198881,
+      "worst_year": -0.100805,
+      "worst_year_at": 2022,
+      "recover_months": 4,
+      "sr_monthly": 0.222354,
+      "skew": -0.176727,
+      "kurt": 3.247597,
+      "beta": 0.927325,
+      "alpha_yr": 0.00857,
+      "excess_vs_bench_mean_m": -7.7e-05,
+      "missing_frac": 0.0,
+      "turnover_yr": 4.664817
+     },
+     "replay_2026": {
+      "months": 12,
+      "cagr": 0.105418,
+      "vol": 0.221372,
+      "sharpe": 0.386788,
+      "max_dd": -0.156487,
+      "worst_year": 0.025428,
+      "worst_year_at": 2025,
+      "recover_months": null,
+      "sr_monthly": 0.111656,
+      "skew": 0.396236,
+      "kurt": 3.830236,
+      "beta": 1.270275,
+      "alpha_yr": 0.019962,
+      "excess_vs_bench_mean_m": 0.00283,
+      "missing_frac": 0.0,
+      "turnover_yr": 3.835293
+     }
+    },
+    {
+     "id": "B0171",
+     "family": "sector momentum",
+     "name": "top 3 of 11 sector funds by 9m abs",
+     "selection": {
+      "months": 216,
+      "cagr": 0.198816,
+      "vol": 0.178868,
+      "sharpe": 0.861413,
+      "max_dd": -0.21483,
+      "worst_year": -0.142098,
+      "worst_year_at": 1990,
+      "recover_months": 8,
+      "sr_monthly": 0.248669,
+      "skew": 0.099635,
+      "kurt": 4.057452,
+      "beta": 0.832518,
+      "alpha_yr": 0.089364,
+      "excess_vs_bench_mean_m": 0.006361,
+      "missing_frac": 0.0,
+      "turnover_yr": 4.988381
+     },
+     "holdout": {
+      "months": 132,
+      "cagr": 0.078139,
+      "vol": 0.155776,
+      "sharpe": 0.496671,
+      "max_dd": -0.22865,
+      "worst_year": -0.132358,
+      "worst_year_at": 2008,
+      "recover_months": 18,
+      "sr_monthly": 0.143377,
+      "skew": -0.299238,
+      "kurt": 3.335387,
+      "beta": 0.65949,
+      "alpha_yr": 0.028432,
+      "excess_vs_bench_mean_m": 0.000269,
+      "missing_frac": 0.0,
+      "turnover_yr": 6.102805
+     },
+     "holdout_double_cost_cagr": 0.071624,
+     "holdout_p_vs_bench": 0.458908,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.858571,
+      "sr0_monthly": 0.174609,
+      "sr0_annual": 0.604862
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.901201,
+      "sr0_monthly": 0.159816,
+      "sr0_annual": 0.553619
+     },
+     "luck_p_reality_check": 0.468266,
+     "checks": {
+      "1 holdout CAGR above benchmark": true,
+      "2 holdout worst fall within 25%": true,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": false
+     },
+     "passes": false,
+     "report_2017_2025": {
+      "months": 107,
+      "cagr": 0.145577,
+      "vol": 0.165453,
+      "sharpe": 0.76514,
+      "max_dd": -0.191309,
+      "worst_year": -0.123269,
+      "worst_year_at": 2022,
+      "recover_months": 17,
+      "sr_monthly": 0.220877,
+      "skew": -0.201876,
+      "kurt": 3.383375,
+      "beta": 0.913254,
+      "alpha_yr": 0.007663,
+      "excess_vs_bench_mean_m": -0.000305,
+      "missing_frac": 0.0,
+      "turnover_yr": 4.665928
+     },
+     "replay_2026": {
+      "months": 12,
+      "cagr": 0.105418,
+      "vol": 0.221372,
+      "sharpe": 0.386788,
+      "max_dd": -0.156487,
+      "worst_year": 0.025428,
+      "worst_year_at": 2025,
+      "recover_months": null,
+      "sr_monthly": 0.111656,
+      "skew": 0.396236,
+      "kurt": 3.830236,
+      "beta": 1.270275,
+      "alpha_yr": 0.019962,
+      "excess_vs_bench_mean_m": 0.00283,
+      "missing_frac": 0.0,
+      "turnover_yr": 3.835293
+     }
+    },
+    {
+     "id": "B0016",
+     "family": "buy-hold",
+     "name": "hold VGHCX",
+     "selection": {
+      "months": 216,
+      "cagr": 0.197003,
+      "vol": 0.130921,
+      "sharpe": 1.116894,
+      "max_dd": -0.215975,
+      "worst_year": -0.114073,
+      "worst_year_at": 2002,
+      "recover_months": 15,
+      "sr_monthly": 0.32242,
+      "skew": -0.108525,
+      "kurt": 3.508979,
+      "beta": 0.683877,
+      "alpha_yr": 0.092144,
+      "excess_vs_bench_mean_m": 0.005629,
+      "missing_frac": 0.0,
+      "turnover_yr": 0.0
+     },
+     "holdout": {
+      "months": 132,
+      "cagr": 0.103157,
+      "vol": 0.131749,
+      "sharpe": 0.73315,
+      "max_dd": -0.329653,
+      "worst_year": -0.181175,
+      "worst_year_at": 2008,
+      "recover_months": 22,
+      "sr_monthly": 0.211642,
+      "skew": -0.735118,
+      "kurt": 4.594158,
+      "beta": 0.695359,
+      "alpha_yr": 0.04552,
+      "excess_vs_bench_mean_m": 0.001914,
+      "missing_frac": 0.0,
+      "turnover_yr": 0.0
+     },
+     "holdout_double_cost_cagr": 0.103157,
+     "holdout_p_vs_bench": 0.216757,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.980599,
+      "sr0_monthly": 0.174609,
+      "sr0_annual": 0.604862
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.988489,
+      "sr0_monthly": 0.159816,
+      "sr0_annual": 0.553619
+     },
+     "luck_p_reality_check": 0.562219,
+     "checks": {
+      "1 holdout CAGR above benchmark": true,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": true,
+      "5 beats benchmark CAGR at double costs": true
+     },
+     "passes": false,
+     "report_2017_2025": {
+      "months": 107,
+      "cagr": 0.099334,
+      "vol": 0.142796,
+      "sharpe": 0.571549,
+      "max_dd": -0.206254,
+      "worst_year": -0.015588,
+      "worst_year_at": 2024,
+      "recover_months": null,
+      "sr_monthly": 0.164992,
+      "skew": -0.042317,
+      "kurt": 2.47316,
+      "beta": 0.657652,
+      "alpha_yr": -0.004036,
+      "excess_vs_bench_mean_m": -0.004062,
+      "missing_frac": 0.0,
+      "turnover_yr": 0.0
+     },
+     "replay_2026": {
+      "months": 12,
+      "cagr": 0.126885,
+      "vol": 0.136015,
+      "sharpe": 0.673353,
+      "max_dd": -0.060189,
+      "worst_year": -0.008841,
+      "worst_year_at": 2025,
+      "recover_months": 3,
+      "sr_monthly": 0.19438,
+      "skew": 0.153792,
+      "kurt": 2.932343,
+      "beta": 0.150414,
+      "alpha_yr": 0.083708,
+      "excess_vs_bench_mean_m": 0.00331,
+      "missing_frac": 0.0,
+      "turnover_yr": 0.0
+     }
+    },
+    {
+     "id": "B0194",
+     "family": "canary",
+     "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+     "selection": {
+      "months": 216,
+      "cagr": 0.161962,
+      "vol": 0.132464,
+      "sharpe": 0.86768,
+      "max_dd": -0.128255,
+      "worst_year": -0.040961,
+      "worst_year_at": 1994,
+      "recover_months": 3,
+      "sr_monthly": 0.250478,
+      "skew": 0.157607,
+      "kurt": 5.006474,
+      "beta": 0.182234,
+      "alpha_yr": 0.101237,
+      "excess_vs_bench_mean_m": 0.003135,
+      "missing_frac": 0.0,
+      "turnover_yr": 7.222222
+     },
+     "holdout": {
+      "months": 132,
+      "cagr": 0.096225,
+      "vol": 0.18735,
+      "sharpe": 0.530136,
+      "max_dd": -0.266052,
+      "worst_year": -0.145346,
+      "worst_year_at": 2016,
+      "recover_months": null,
+      "sr_monthly": 0.153037,
+      "skew": 0.252477,
+      "kurt": 3.382176,
+      "beta": 0.286997,
+      "alpha_yr": 0.077836,
+      "excess_vs_bench_mean_m": 0.002088,
+      "missing_frac": 0.0,
+      "turnover_yr": 9.272727
+     },
+     "holdout_double_cost_cagr": 0.086257,
+     "holdout_p_vs_bench": 0.328334,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.864265,
+      "sr0_monthly": 0.174609,
+      "sr0_annual": 0.604862
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.905593,
+      "sr0_monthly": 0.159816,
+      "sr0_annual": 0.553619
+     },
+     "luck_p_reality_check": 0.875562,
+     "checks": {
+      "1 holdout CAGR above benchmark": true,
+      "2 holdout worst fall within 25%": false,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": true
+     },
+     "passes": false,
+     "report_2017_2025": {
+      "months": 107,
+      "cagr": 0.059797,
+      "vol": 0.123686,
+      "sharpe": 0.342815,
+      "max_dd": -0.239699,
+      "worst_year": -0.125014,
+      "worst_year_at": 2022,
+      "recover_months": 6,
+      "sr_monthly": 0.098962,
+      "skew": 0.345293,
+      "kurt": 3.744202,
+      "beta": 0.311131,
+      "alpha_yr": 0.001802,
+      "excess_vs_bench_mean_m": -0.007347,
+      "missing_frac": 0.0,
+      "turnover_yr": 10.766355
+     },
+     "replay_2026": {
+      "months": 12,
+      "cagr": 0.272939,
+      "vol": 0.176162,
+      "sharpe": 1.25443,
+      "max_dd": -0.078521,
+      "worst_year": 0.048002,
+      "worst_year_at": 2025,
+      "recover_months": 2,
+      "sr_monthly": 0.362123,
+      "skew": -0.652311,
+      "kurt": 2.897683,
+      "beta": 0.713325,
+      "alpha_yr": 0.184117,
+      "excess_vs_bench_mean_m": 0.014106,
+      "missing_frac": 0.0,
+      "turnover_yr": 2.0
+     }
+    },
+    {
+     "id": "B0195",
+     "family": "canary",
+     "name": "canary (EM + bonds momentum): top 2 risky else best bond fund",
+     "selection": {
+      "months": 216,
+      "cagr": 0.153832,
+      "vol": 0.106447,
+      "sharpe": 0.982822,
+      "max_dd": -0.104745,
+      "worst_year": -0.040961,
+      "worst_year_at": 1994,
+      "recover_months": 6,
+      "sr_monthly": 0.283716,
+      "skew": 0.232869,
+      "kurt": 4.234978,
+      "beta": 0.185407,
+      "alpha_yr": 0.090818,
+      "excess_vs_bench_mean_m": 0.002287,
+      "missing_frac": 0.0,
+      "turnover_yr": 7.198513
+     },
+     "holdout": {
+      "months": 132,
+      "cagr": 0.085878,
+      "vol": 0.157958,
+      "sharpe": 0.536833,
+      "max_dd": -0.187402,
+      "worst_year": -0.084081,
+      "worst_year_at": 2016,
+      "recover_months": null,
+      "sr_monthly": 0.15497,
+      "skew": 0.198455,
+      "kurt": 3.287661,
+      "beta": 0.272251,
+      "alpha_yr": 0.064444,
+      "excess_vs_bench_mean_m": 0.000881,
+      "missing_frac": 0.0,
+      "turnover_yr": 9.144637
+     },
+     "holdout_double_cost_cagr": 0.076094,
+     "holdout_p_vs_bench": 0.39872,
+     "deflated_sharpe_all_trials": {
+      "dsr": 0.945268,
+      "sr0_monthly": 0.174609,
+      "sr0_annual": 0.604862
+     },
+     "deflated_sharpe_effective_trials": {
+      "dsr": 0.965438,
+      "sr0_monthly": 0.159816,
+      "sr0_annual": 0.553619
+     },
+     "luck_p_reality_check": 0.955022,
+     "checks": {
+      "1 holdout CAGR above benchmark": true,
+      "2 holdout worst fall within 25%": true,
+      "3 holdout edge over benchmark p<0.05": false,
+      "4 deflated Sharpe >= 0.95 (all trials)": false,
+      "5 beats benchmark CAGR at double costs": true
+     },
+     "passes": false,
+     "report_2017_2025": {
+      "months": 107,
+      "cagr": 0.074088,
+      "vol": 0.108454,
+      "sharpe": 0.497828,
+      "max_dd": -0.174429,
+      "worst_year": -0.125014,
+      "worst_year_at": 2022,
+      "recover_months": 23,
+      "sr_monthly": 0.14371,
+      "skew": 0.822539,
+      "kurt": 4.621234,
+      "beta": 0.317648,
+      "alpha_yr": 0.012633,
+      "excess_vs_bench_mean_m": -0.006373,
+      "missing_frac": 0.0,
+      "turnover_yr": 10.344819
+     },
+     "replay_2026": {
+      "months": 12,
+      "cagr": 0.181883,
+      "vol": 0.115815,
+      "sharpe": 1.185245,
+      "max_dd": -0.03625,
+      "worst_year": 0.030092,
+      "worst_year_at": 2025,
+      "recover_months": null,
+      "sr_monthly": 0.342151,
+      "skew": 0.467932,
+      "kurt": 2.291644,
+      "beta": 0.243359,
+      "alpha_yr": 0.12476,
+      "excess_vs_bench_mean_m": 0.007132,
+      "missing_frac": 0.0,
+      "turnover_yr": 7.157152
+     }
+    }
+   ],
+   "family_best": {
+    "buy-hold": {
+     "id": "B0016",
+     "name": "hold VGHCX",
+     "sel_cagr": 0.197003,
+     "sel_dd": -0.215975,
+     "hold_cagr": 0.103157,
+     "hold_dd": -0.329653,
+     "trials": 25
+    },
+    "fixed mix": {
+     "id": "B0034",
+     "name": "inverse-vol VFINX/VUSTX/VGPMX/VGSIX",
+     "sel_cagr": 0.114309,
+     "sel_dd": -0.093217,
+     "hold_cagr": 0.080086,
+     "hold_dd": -0.260357,
+     "trials": 10
+    },
+    "S&P trend": {
+     "id": "B0044",
+     "name": "VFINX above 250d average else cash",
+     "sel_cagr": 0.123166,
+     "sel_dd": -0.153751,
+     "hold_cagr": 0.074688,
+     "hold_dd": -0.170071,
+     "trials": 10
+    },
+    "dual momentum": {
+     "id": "B0054",
+     "name": "GEM 9m, bonds VUSTX",
+     "sel_cagr": 0.133453,
+     "sel_dd": -0.153751,
+     "hold_cagr": 0.040552,
+     "hold_dd": -0.332265,
+     "trials": 12
+    },
+    "cross-asset momentum": {
+     "id": "B0143",
+     "name": "top 2 of 11 asset funds by 3/6/12m avg inverse-vol",
+     "sel_cagr": 0.147513,
+     "sel_dd": -0.116667,
+     "hold_cagr": 0.077985,
+     "hold_dd": -0.288654,
+     "trials": 96
+    },
+    "sector momentum": {
+     "id": "B0170",
+     "name": "top 3 of 11 sector funds by 9m",
+     "sel_cagr": 0.205216,
+     "sel_dd": -0.208791,
+     "hold_cagr": 0.071165,
+     "hold_dd": -0.506175,
+     "trials": 24
+    },
+    "low volatility": {
+     "id": "B0181",
+     "name": "lowest-vol 5 sector funds (252d)",
+     "sel_cagr": 0.143714,
+     "sel_dd": -0.175203,
+     "hold_cagr": 0.085029,
+     "hold_dd": -0.449238,
+     "trials": 4
+    },
+    "canary": {
+     "id": "B0194",
+     "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+     "sel_cagr": 0.161962,
+     "sel_dd": -0.128255,
+     "hold_cagr": 0.096225,
+     "hold_dd": -0.266052,
+     "trials": 3
+    },
+    "seasonality": {
+     "id": "B0199",
+     "name": "NAESX Nov-Apr else cash",
+     "sel_cagr": 0.130751,
+     "sel_dd": -0.191003,
+     "hold_cagr": 0.098291,
+     "hold_dd": -0.342619,
+     "trials": 3
+    },
+    "trend overlay": {
+     "id": "B0221",
+     "name": "VGHCX while above its 200d average",
+     "sel_cagr": 0.150049,
+     "sel_dd": -0.203,
+     "hold_cagr": 0.087142,
+     "hold_dd": -0.250925,
+     "trials": 25
+    },
+    "reference": {
+     "id": "B0231",
+     "name": "CORE-like (H-008): top 3 of 6 by 3/6/12m, beat T-bills, inverse-vol",
+     "sel_cagr": 0.10563,
+     "sel_dd": -0.112611,
+     "hold_cagr": 0.11265,
+     "hold_dd": -0.109124,
+     "trials": 3
+    }
+   },
+   "boards": {
+    "primary_cagr_dd25": [
+     {
+      "id": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "sel_cagr": 0.205216,
+      "sel_dd": -0.208791,
+      "sel_sharpe": 0.890453,
+      "hold_cagr": 0.071165,
+      "hold_dd": -0.506175
+     },
+     {
+      "id": "B0171",
+      "name": "top 3 of 11 sector funds by 9m abs",
+      "sel_cagr": 0.198816,
+      "sel_dd": -0.21483,
+      "sel_sharpe": 0.861413,
+      "hold_cagr": 0.078139,
+      "hold_dd": -0.22865
+     },
+     {
+      "id": "B0016",
+      "name": "hold VGHCX",
+      "sel_cagr": 0.197003,
+      "sel_dd": -0.215975,
+      "sel_sharpe": 1.116894,
+      "hold_cagr": 0.103157,
+      "hold_dd": -0.329653
+     },
+     {
+      "id": "B0194",
+      "name": "canary (EM + bonds momentum): top 1 risky else best bond fund",
+      "sel_cagr": 0.161962,
+      "sel_dd": -0.128255,
+      "sel_sharpe": 0.86768,
+      "hold_cagr": 0.096225,
+      "hold_dd": -0.266052
+     },
+     {
+      "id": "B0195",
+      "name": "canary (EM + bonds momentum): top 2 risky else best bond fund",
+      "sel_cagr": 0.153832,
+      "sel_dd": -0.104745,
+      "sel_sharpe": 0.982822,
+      "hold_cagr": 0.085878,
+      "hold_dd": -0.187402
+     },
+     {
+      "id": "B0221",
+      "name": "VGHCX while above its 200d average",
+      "sel_cagr": 0.150049,
+      "sel_dd": -0.203,
+      "sel_sharpe": 0.867414,
+      "hold_cagr": 0.087142,
+      "hold_dd": -0.250925
+     },
+     {
+      "id": "B0196",
+      "name": "canary (EM + bonds momentum): top 3 risky else best bond fund",
+      "sel_cagr": 0.147639,
+      "sel_dd": -0.110003,
+      "sel_sharpe": 0.995645,
+      "hold_cagr": 0.108149,
+      "hold_dd": -0.138402
+     },
+     {
+      "id": "B0143",
+      "name": "top 2 of 11 asset funds by 3/6/12m avg inverse-vol",
+      "sel_cagr": 0.147513,
+      "sel_dd": -0.116667,
+      "sel_sharpe": 0.815181,
+      "hold_cagr": 0.077985,
+      "hold_dd": -0.288654
+     },
+     {
+      "id": "B0181",
+      "name": "lowest-vol 5 sector funds (252d)",
+      "sel_cagr": 0.143714,
+      "sel_dd": -0.175203,
+      "sel_sharpe": 0.920106,
+      "hold_cagr": 0.085029,
+      "hold_dd": -0.449238
+     },
+     {
+      "id": "B0147",
+      "name": "top 3 of 11 asset funds by 3/6/12m avg inverse-vol",
+      "sel_cagr": 0.140199,
+      "sel_dd": -0.108451,
+      "sel_sharpe": 0.870858,
+      "hold_cagr": 0.111581,
+      "hold_dd": -0.186415
+     },
+     {
+      "id": "B0145",
+      "name": "top 2 of 11 asset funds by 3/6/12m avg abs inverse-vol",
+      "sel_cagr": 0.137418,
+      "sel_dd": -0.117618,
+      "sel_sharpe": 0.755388,
+      "hold_cagr": 0.073589,
+      "hold_dd": -0.297701
+     },
+     {
+      "id": "B0212",
+      "name": "FSUTX while above its 200d average",
+      "sel_cagr": 0.137198,
+      "sel_dd": -0.151007,
+      "sel_sharpe": 0.901754,
+      "hold_cagr": 0.088649,
+      "hold_dd": -0.190757
+     },
+     {
+      "id": "B0180",
+      "name": "lowest-vol 3 sector funds (252d)",
+      "sel_cagr": 0.136751,
+      "sel_dd": -0.149995,
+      "sel_sharpe": 0.901387,
+      "hold_cagr": 0.082395,
+      "hold_dd": -0.377345
+     },
+     {
+      "id": "B0069",
+      "name": "top 3 of 11 asset funds by 1m abs inverse-vol",
+      "sel_cagr": 0.135942,
+      "sel_dd": -0.11823,
+      "sel_sharpe": 0.870331,
+      "hold_cagr": 0.078853,
+      "hold_dd": -0.208523
+     },
+     {
+      "id": "B0134",
+      "name": "top 4 of 11 asset funds by 12m equal",
+      "sel_cagr": 0.135904,
+      "sel_dd": -0.099827,
+      "sel_sharpe": 0.85449,
+      "hold_cagr": 0.072648,
+      "hold_dd": -0.254049
+     }
+    ],
+    "cagr_no_limit": [
+     {
+      "id": "B0167",
+      "name": "top 1 of 11 sector funds by 9m abs",
+      "sel_cagr": 0.241045,
+      "sel_dd": -0.375358,
+      "sel_sharpe": 0.828842,
+      "hold_cagr": 0.039627,
+      "hold_dd": -0.444048
+     },
+     {
+      "id": "B0166",
+      "name": "top 1 of 11 sector funds by 9m",
+      "sel_cagr": 0.229894,
+      "sel_dd": -0.375358,
+      "sel_sharpe": 0.783177,
+      "hold_cagr": 0.011033,
+      "hold_dd": -0.621091
+     },
+     {
+      "id": "B0172",
+      "name": "top 1 of 11 sector funds by 12m",
+      "sel_cagr": 0.22708,
+      "sel_dd": -0.322968,
+      "sel_sharpe": 0.765545,
+      "hold_cagr": 0.006084,
+      "hold_dd": -0.561701
+     },
+     {
+      "id": "B0168",
+      "name": "top 2 of 11 sector funds by 9m",
+      "sel_cagr": 0.22477,
+      "sel_dd": -0.270255,
+      "sel_sharpe": 0.832263,
+      "hold_cagr": 0.045312,
+      "hold_dd": -0.546554
+     },
+     {
+      "id": "B0174",
+      "name": "top 2 of 11 sector funds by 12m",
+      "sel_cagr": 0.22337,
+      "sel_dd": -0.374604,
+      "sel_sharpe": 0.822751,
+      "hold_cagr": 0.027826,
+      "hold_dd": -0.569158
+     },
+     {
+      "id": "B0173",
+      "name": "top 1 of 11 sector funds by 12m abs",
+      "sel_cagr": 0.22308,
+      "sel_dd": -0.322968,
+      "sel_sharpe": 0.753425,
+      "hold_cagr": 0.005046,
+      "hold_dd": -0.490005
+     },
+     {
+      "id": "B0169",
+      "name": "top 2 of 11 sector funds by 9m abs",
+      "sel_cagr": 0.217392,
+      "sel_dd": -0.270255,
+      "sel_sharpe": 0.806128,
+      "hold_cagr": 0.061578,
+      "hold_dd": -0.296786
+     },
+     {
+      "id": "B0175",
+      "name": "top 2 of 11 sector funds by 12m abs",
+      "sel_cagr": 0.209746,
+      "sel_dd": -0.374604,
+      "sel_sharpe": 0.772649,
+      "hold_cagr": 0.034634,
+      "hold_dd": -0.449814
+     },
+     {
+      "id": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "sel_cagr": 0.205216,
+      "sel_dd": -0.208791,
+      "sel_sharpe": 0.890453,
+      "hold_cagr": 0.071165,
+      "hold_dd": -0.506175
+     },
+     {
+      "id": "B0171",
+      "name": "top 3 of 11 sector funds by 9m abs",
+      "sel_cagr": 0.198816,
+      "sel_dd": -0.21483,
+      "sel_sharpe": 0.861413,
+      "hold_cagr": 0.078139,
+      "hold_dd": -0.22865
+     }
+    ],
+    "sharpe": [
+     {
+      "id": "B0016",
+      "name": "hold VGHCX",
+      "sel_cagr": 0.197003,
+      "sel_dd": -0.215975,
+      "sel_sharpe": 1.116894,
+      "hold_cagr": 0.103157,
+      "hold_dd": -0.329653
+     },
+     {
+      "id": "B0196",
+      "name": "canary (EM + bonds momentum): top 3 risky else best bond fund",
+      "sel_cagr": 0.147639,
+      "sel_dd": -0.110003,
+      "sel_sharpe": 0.995645,
+      "hold_cagr": 0.108149,
+      "hold_dd": -0.138402
+     },
+     {
+      "id": "B0195",
+      "name": "canary (EM + bonds momentum): top 2 risky else best bond fund",
+      "sel_cagr": 0.153832,
+      "sel_dd": -0.104745,
+      "sel_sharpe": 0.982822,
+      "hold_cagr": 0.085878,
+      "hold_dd": -0.187402
+     },
+     {
+      "id": "B0181",
+      "name": "lowest-vol 5 sector funds (252d)",
+      "sel_cagr": 0.143714,
+      "sel_dd": -0.175203,
+      "sel_sharpe": 0.920106,
+      "hold_cagr": 0.085029,
+      "hold_dd": -0.449238
+     },
+     {
+      "id": "B0151",
+      "name": "top 4 of 11 asset funds by 3/6/12m avg inverse-vol",
+      "sel_cagr": 0.133406,
+      "sel_dd": -0.108059,
+      "sel_sharpe": 0.916322,
+      "hold_cagr": 0.111396,
+      "hold_dd": -0.15453
+     },
+     {
+      "id": "B0212",
+      "name": "FSUTX while above its 200d average",
+      "sel_cagr": 0.137198,
+      "sel_dd": -0.151007,
+      "sel_sharpe": 0.901754,
+      "hold_cagr": 0.088649,
+      "hold_dd": -0.190757
+     },
+     {
+      "id": "B0180",
+      "name": "lowest-vol 3 sector funds (252d)",
+      "sel_cagr": 0.136751,
+      "sel_dd": -0.149995,
+      "sel_sharpe": 0.901387,
+      "hold_cagr": 0.082395,
+      "hold_dd": -0.377345
+     },
+     {
+      "id": "B0170",
+      "name": "top 3 of 11 sector funds by 9m",
+      "sel_cagr": 0.205216,
+      "sel_dd": -0.208791,
+      "sel_sharpe": 0.890453,
+      "hold_cagr": 0.071165,
+      "hold_dd": -0.506175
+     },
+     {
+      "id": "B0137",
+      "name": "top 4 of 11 asset funds by 12m abs inverse-vol",
+      "sel_cagr": 0.128124,
+      "sel_dd": -0.10315,
+      "sel_sharpe": 0.884313,
+      "hold_cagr": 0.073776,
+      "hold_dd": -0.230907
+     },
+     {
+      "id": "B0135",
+      "name": "top 4 of 11 asset funds by 12m inverse-vol",
+      "sel_cagr": 0.130108,
+      "sel_dd": -0.10315,
+      "sel_sharpe": 0.883697,
+      "hold_cagr": 0.076519,
+      "hold_dd": -0.230907
+     }
+    ],
+    "cagr_dd8": [
+     {
+      "id": "B0009",
+      "name": "hold VBMFX",
+      "sel_cagr": 0.075276,
+      "sel_dd": -0.049884,
+      "sel_sharpe": 0.743898,
+      "hold_cagr": 0.041964,
+      "hold_dd": -0.039903
+     },
+     {
+      "id": "B0214",
+      "name": "VBMFX while above its 200d average",
+      "sel_cagr": 0.072734,
+      "sel_dd": -0.044302,
+      "sel_sharpe": 0.698219,
+      "hold_cagr": 0.036662,
+      "hold_dd": -0.039123
+     },
+     {
+      "id": "B0219",
+      "name": "VFITX while above its 200d average",
+      "sel_cagr": 0.065347,
+      "sel_dd": -0.060357,
+      "sel_sharpe": 0.491878,
+      "hold_cagr": 0.031647,
+      "hold_dd": -0.038548
+     },
+     {
+      "id": "B0227",
+      "name": "VIPSX while above its 200d average",
+      "sel_cagr": 0.053658,
+      "sel_dd": -0.053422,
+      "sel_sharpe": 0.274318,
+      "hold_cagr": 0.036511,
+      "hold_dd": -0.058669
+     }
+    ]
+   },
+   "best_in_holdout_posthoc": [
+    {
+     "id": "B0155",
+     "name": "top 1 of 11 sector funds by 3m abs",
+     "hold_cagr": 0.132202,
+     "hold_dd": -0.401154,
+     "sel_cagr": 0.142423
+    },
+    {
+     "id": "B0048",
+     "name": "GEM 3m, bonds VUSTX",
+     "hold_cagr": 0.129373,
+     "hold_dd": -0.21203,
+     "sel_cagr": 0.128269
+    },
+    {
+     "id": "B0103",
+     "name": "top 4 of 11 asset funds by 6m inverse-vol",
+     "hold_cagr": 0.128619,
+     "hold_dd": -0.150531,
+     "sel_cagr": 0.113703
+    },
+    {
+     "id": "B0161",
+     "name": "top 1 of 11 sector funds by 6m abs",
+     "hold_cagr": 0.127881,
+     "hold_dd": -0.252605,
+     "sel_cagr": 0.156495
+    },
+    {
+     "id": "B0154",
+     "name": "top 1 of 11 sector funds by 3m",
+     "hold_cagr": 0.126127,
+     "hold_dd": -0.479338,
+     "sel_cagr": 0.149533
+    }
+   ]
+  }
+ },
+ "trials_total": 523
+}

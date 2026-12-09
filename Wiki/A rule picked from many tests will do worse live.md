@@ -17,6 +17,8 @@ The survival ecosystem (December 2026) showed the same thing at scale. Of 16,391
 
 The learning system's first challenger run (4 Dec 2026) measured it once more, without opening the sealed years. Of 5,242 day-trading kernel and symbol combinations, the 20 with the best 2016-2020 Sharpe averaged 1.29 there and 0.11 in 2021-2022; 6 of the 20 lost money. The very best (a gap-and-go rule on AAPL, Sharpe 1.70, deflated Sharpe 0.65 after 5,242 tries) kept 13% of its Sharpe once it was chosen. See [[Champion vs Challenger]] and lesson [[L-010]].
 
+The strategy search of 9 Dec 2026 tried it on data no earlier study here had used. Of 290 strategies on the Ken French US history, the one with the best 1954-1989 return (within a 25% worst fall) made 13.5% a year there and 7.8% in 1990-2016, below the market's 9.4%. Of 233 fund strategies, the 1988-2005 winner made 20.5% a year, then 7.1% in 2006-2016 against 7.6% for the S&P 500 fund; for funds, a strategy's rank in the first period told almost nothing about its rank in the second (rank correlation 0.07). Re-picking the best backtest every year did no better. See [[24 - Strategy Search]].
+
 ## Why it matters
 
 Live results should be compared with a lowered expectation, not with the best backtest number. Every idea in the ledger should say how many variants were tried, so the luck in the winner can be estimated (a "deflated" result).
