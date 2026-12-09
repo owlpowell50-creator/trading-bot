@@ -64,3 +64,16 @@ filters to cash or Treasuries; dual momentum (US / international / bonds); cross
 absolute filter, equal or inverse-volatility weights); sector momentum; low-volatility selection; volatility
 targeting; canary risk-on / risk-off; seasonality; short- and long-term reversal; trend filter on each fund; and three
 reference rules already in the ledger (CORE H-008, technology trend H-025, growth momentum H-026), counted as trials.
+
+## Round 2 addendum (written 9 Dec 2026 after round 1 results, before round 2 was computed)
+
+Round 1 result: neither set's pick passed (see results.json). Round 2 tests the owner's literal approach, "keep
+searching and take the most profitable one", as a mechanical procedure instead of a single pick, so its out-of-sample
+record shows whether that approach works:
+
+- **Walk-forward picker.** Every December, from all round-1 trials of the set (reference rules excluded), take the one
+  with the highest CAGR over the trailing 120 months among those whose trailing worst fall is within 25%; hold it for
+  the next 12 months; repeat. Costs as in round 1, plus the switching cost between picks.
+- Judged on the same holdout windows, with the same five pass lines (line 4 uses a deflated Sharpe with N = round-1
+  trials + 1). It is one more trial in each set.
+- The selection rule was fixed after round-1 results were seen; this is stated next to every round 2 number.
