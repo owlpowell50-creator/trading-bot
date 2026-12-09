@@ -403,6 +403,17 @@ def note(res: dict) -> str:
         r = res["results"].get(k)
         if r:
             lines.append(f"- **{k}**: {r['rule']} Holds now: {', '.join(r['holdings_now'][:12])}{' …' if len(r['holdings_now']) > 12 else ''}")
+    th = res.get("themes") or {}
+    if th.get("results"):
+        lines += ["", "## Theme baskets (family QF-THEME-1, Oliver's ideas, registered 2026-12-09)", "",
+                  "Picked with today's knowledge, so the history below is flattered by hindsight. The honest test is "
+                  "the months after 2026-12-09, which every weekly run adds.", "",
+                  "| Basket | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) |",
+                  "|---|---|---|---|---|---|---|"]
+        for k2, r in th["results"].items():
+            ds = (f"{r['deflated_sharpe_family']:.3f} / {r['deflated_sharpe']:.3f}" if "deflated_sharpe" in r else "benchmark")
+            cs = f"{r['corr_spy']:.2f}" if r.get("corr_spy") is not None else "n/a"
+            lines.append(f"| {k2} | {pct(r['cagr'])} | {r['sharpe_ann']:.2f} | {r['oos_sharpe_ann']:.2f} | {r['max_drawdown']:.1%} | {cs} | {ds} |")
     cu = res.get("custom") or {}
     if cu.get("results"):
         lines += ["", "## The firm's own strategy (family QF-CUSTOM-1, registered before testing)", "",
@@ -427,7 +438,8 @@ def main() -> int:
     for d, s in rows:
         if d >= START:
             syms |= s
-    syms |= {"SPY", "BIL", "IEF", "TLT", "GLD"} | set(SECTORS)
+    from . import themes
+    syms |= {"SPY", "BIL", "IEF", "TLT", "GLD"} | set(SECTORS) | set(themes.ALL)
     px = fetch_daily(sorted(syms))
     res = run(px, rows)
     res["symbols_requested"], res["symbols_with_data"] = len(syms), len(px)
@@ -436,6 +448,7 @@ def main() -> int:
     pool = [v["sharpe_ann"] / math.sqrt(12) for book in (res["results"], res["sectors"]["results"])
             for v in book.values() if "gate" in v]
     res["custom"] = custom.run(px, pool_srs=pool)
+    res["themes"] = themes.run(px, pool_srs=pool)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1))
     NOTES.mkdir(parents=True, exist_ok=True)

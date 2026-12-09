@@ -30,6 +30,8 @@ BASKETS = {
 }
 BASKETS["T3-musk-plus-ai"] = sorted(set(BASKETS["T1-musk-ecosystem"]) | set(BASKETS["T2-ai-compute-power"]))
 FAMILY = {k: f"Equal weight, monthly, names listed at the time: {', '.join(v)}." for k, v in sorted(BASKETS.items())}
+# Tickers whose earlier history belongs to a different company (data fix, not a rule change): FLY was Fly Leasing until 2021.
+LISTED_FROM = {"FLY": "2025-08-07"}
 ALL = sorted({s for v in BASKETS.values() for s in v} | {"QQQ"})
 
 
@@ -39,6 +41,8 @@ def run(px: Dict[str, Dict[str, float]], register: bool = True, pool_srs=None) -
     if ends and days[-1][:7] == date.today().isoformat()[:7]:
         ends = ends[:-1]
     reg = equities._register(fid=FAMILY_ID, fam=FAMILY) if register else {"family": FAMILY_ID, "trials": len(FAMILY)}
+    px = {s: ({d: v for d, v in ser.items() if d >= LISTED_FROM[s]} if s in LISTED_FROM else ser) for s, ser in px.items()}
+    px = {s: ser for s, ser in px.items() if ser}
     sd = {s: sorted(v) for s, v in px.items()}
 
     def close(s, d):

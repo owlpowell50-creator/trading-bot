@@ -126,7 +126,7 @@ def skeptic(res: dict) -> dict:
     try:
         eq = json.loads((FIRM_STATE / "equities.json").read_text())
         books.append((eq["family"], eq["results"], eq["results"].get("SPY")))
-        for part in ("sectors", "custom"):
+        for part in ("sectors", "custom", "themes"):
             if eq.get(part):
                 books.append((eq[part]["family"], eq[part]["results"], eq[part]["results"].get("SPY")))
     except Exception:  # noqa: BLE001
