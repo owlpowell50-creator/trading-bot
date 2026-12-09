@@ -32,12 +32,12 @@ ZONES = [
     ("SENATE", "SENATVS", (-6.5, -6.5), 2.3, 1.1, [("CIO", 0.6, 0.6)]),
     ("RESEARCH", "ACADEMIA", (-5.0, 3.5), 2.6, 0.45, [("RESEARCH", -1.25, 1.25), ("DATA", 1.25, -1.25)]),
     ("RISK", "PRAETORIVM", (3.5, -5.0), 2.6, 0.45, [("RISK", -1.25, 1.25), ("SKEPTIC", 1.25, -1.25)]),
-    ("EXECUTION", "MERCATVS", (1.5, 8.0), 2.4, 0.45, [("EXECUTION", -1.25, 1.25), ("REVIEW", 1.25, -1.25)]),
+    ("EXECUTION", "MERCATVS", (1.5, 8.0), 2.4, 0.45, [("EXECUTION", -1.25, 1.25), ("THEMES", 1.25, -1.25)]),
     ("GUARD", "CVSTODES", (8.0, 1.5), 2.2, 0.45, [("GUARD", 0, 0)]),
     ("BOTS", "AERARIVM", (7.8, 7.8), 1.9, 0.3, [("LONG", -1.2, 1.2), ("DAY", 1.2, -1.2)]),
 ]
-TITLES = {"CIO": "CIO · chief of staff", "RISK": "Risk (veto)", "RESEARCH": "Research", "EXECUTION": "Execution",
-          "REVIEW": "Review", "SKEPTIC": "Skeptic (audit)", "DATA": "Data Quality", "GUARD": "Paper Guard",
+TITLES = {"CIO": "CIO · chief of staff", "RISK": "Risk (veto)", "RESEARCH": "Research", "EXECUTION": "Trade Desk",
+          "THEMES": "Theme Watch", "SKEPTIC": "Skeptic (audit)", "DATA": "Data Quality", "GUARD": "Paper Guard",
           "LONG": "Long-term bot", "DAY": "Day-trader bot"}
 
 DEFS = (

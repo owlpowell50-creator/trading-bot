@@ -26,13 +26,13 @@ from typing import List, Optional
 from .paths import FIRM_STATE
 
 BUS = FIRM_STATE / "bus.jsonl"
-AGENTS = ("OWNER", "CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA")
+AGENTS = ("OWNER", "CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA", "THEMES")  # REVIEW: old messages only
 ALLOWED = {
-    "REPORT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA"},
+    "REPORT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA", "THEMES"},
     "REQUEST": {"CIO", "OWNER"},
     "PROPOSAL": {"CIO"},
     "VETO": {"RISK", "GUARD", "SKEPTIC"},
-    "ALERT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA"},
+    "ALERT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA", "THEMES"},
     "DECISION": {"OWNER"},
 }
 

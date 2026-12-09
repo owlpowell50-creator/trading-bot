@@ -21,8 +21,8 @@ W, H = 1000, 820
 LOOP = 18.0
 # station: (name, x, y, title)
 DESKS = [("CIO", 500, 236, "CIO"), ("RISK", 684, 240, "Risk (veto)"),
-         ("RESEARCH", 298, 352, "Research"), ("EXECUTION", 702, 352, "Execution"),
-         ("REVIEW", 298, 512, "Review"), ("SKEPTIC", 702, 512, "Skeptic (audit)"),
+         ("RESEARCH", 298, 352, "Research"), ("EXECUTION", 702, 352, "Trade Desk"),
+         ("THEMES", 298, 512, "Theme Watch"), ("SKEPTIC", 702, 512, "Skeptic (audit)"),
          ("DATA", 300, 628, "Data Quality"), ("GUARD", 500, 628, "Paper Guard")]
 OWNER_XY = (500, 130)
 MOSAIC = (500, 392)
