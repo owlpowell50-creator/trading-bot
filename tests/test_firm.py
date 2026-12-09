@@ -165,8 +165,19 @@ class Office(unittest.TestCase):
         svg = office.render({"date": "2026-12-09", "guard": "PASS", "risk": {"account": {}, "stops_present": {}}}, msgs)
         xml.dom.minidom.parseString(svg)
         for name, *_ in office.DESKS:
-            self.assertIn(dict((d[0], d[3]) for d in office.DESKS)[name], svg)
+            self.assertIn(dict((d[0], d[3]) for d in office.DESKS)[name].upper(), svg)
         self.assertIn("PAPER ONLY", svg)
+        self.assertIn("TEMPLE OF THE FIRM", svg)
+
+    def test_hierarchy_renders_every_agent(self):
+        import xml.dom.minidom
+        from firm import hierarchy
+        msgs = [{"from": "CIO", "to": "OWNER", "type": "PROPOSAL", "subject": "a <b> & c", "ts": "2026-12-09T21:30:00"}]
+        svg = hierarchy.render(msgs)
+        xml.dom.minidom.parseString(svg)
+        for _, _, title, _ in hierarchy.NODES.values():
+            self.assertIn(title, svg)
+        self.assertIn("PROPOSAL", svg)
 
 
 if __name__ == "__main__":
