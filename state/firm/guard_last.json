@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-09T22:39:59+00:00",
+ "status": "PASS",
+ "passed": [
+  "firm.LIVE_TRADING is False",
+  "Risk Limits: mode alpaca-paper, live_trading_confirmed false",
+  "code: the only live host is the guarded line in bot/broker.py",
+  "long-term: APCA_API_KEY_ID not in this environment (not checked here)",
+  "day-trader: APCA_DT_KEY_ID not in this environment (not checked here)"
+ ],
+ "failed": [],
+ "keys_checked": 0
+}

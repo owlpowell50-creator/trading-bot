@@ -24,5 +24,19 @@ tags: [firm, playbook]
 | P10 | Trade only strategies that passed the gate or the owner approved as a trial | Pre-registration (research practice) | Stops a backtest-only idea from reaching the account. |
 | P11 | Orders only while the market is open | Execution practice | Off-hours orders fill at stale or gapped prices. |
 | P12 | Only instruments on the approved list | Liquidity and operational risk control | Thin or unknown instruments break sizing and stops. |
+| P13 | Trade in the last 30 minutes before the close | Closing-auction liquidity; backtests use closing prices | Spreads are tightest and fills land near the price the research assumed. |
+| P14 | Rebalance about monthly, not more often | Cost control (Novy-Marx & Velikov 2016, trading costs of anomalies) | Turnover is the silent tax: most paper edges die from costs, not from bad ideas. |
+| P15 | Liquid instruments only (big ETFs, or stocks trading over $50M a day) | Execution practice; capacity research | Illiquid names cost more to trade than the edge is worth. |
+| P16 | Size by volatility: no position above 1.5x the average position's risk | Risk parity (Qian); Turtle unit sizing | Equal money is not equal risk; a volatile asset should get less of it. |
 
+P13 to P16 score fills from 2026-12-10; earlier fills were made under the old schedule.
 UNKNOWN means the data to check the rule was missing for that trade. It is counted, never treated as a pass.
+
+## Firm-level rules
+
+| # | Rule | Where it is checked |
+|---|---|---|
+| F1 | Combine strategies that do not move together (monthly return correlation below 0.5) | Grinold & Kahn, breadth; the research desk reports the correlation of every candidate with CORE |
+| F2 | Only rules registered before testing, judged on data they never saw, after costs | Pre-registration, hold-out testing and the deflated Sharpe ratio (Bailey & Lopez de Prado) |
+| F3 | Stay out of stocks when the market is below its 200-day average (applies to stock strategies) | Faber 2007; same filter as P3, tested as E4 in the stock family |
+| F4 | Real money starts small: at most 10% of the planned amount, stepped up only after 3 months inside every limit | Prop-firm scaling practice; the decision stays Oliver's |

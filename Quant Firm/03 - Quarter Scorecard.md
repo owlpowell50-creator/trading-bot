@@ -23,12 +23,12 @@ Quarter 2026-12-09 to 2027-03-10 (in progress). Benchmark: S&P 500 (SPY adjusted
 | Book | Return | vs S&P 500 | Worst drawdown | Days |
 |---|---|---|---|---|
 | Long-term account (Alpaca paper) |  |  | 0.00% | 0 |
-| Day-trader account (Alpaca paper) |  |  | 0.00% | 0 |
-| Shadow book F1-faber-10m |  |  | 0.00% | 0 |
-| Shadow book F2-dual-momentum |  |  | 0.00% | 0 |
-| Shadow book F3-rotation-top3 |  |  | 0.00% | 0 |
-| Shadow book F4-monthly-breakout |  |  | 0.00% | 0 |
-| Benchmark S&P 500 (SPY) |  |  | 0.00% | 0 |
+| Day-trader account (Alpaca paper) |  |  | 0.00% | 1 |
+| Shadow book F1-faber-10m |  |  | 0.00% | 1 |
+| Shadow book F2-dual-momentum |  |  | 0.00% | 1 |
+| Shadow book F3-rotation-top3 |  |  | 0.00% | 1 |
+| Shadow book F4-monthly-breakout |  |  | 0.00% | 1 |
+| Benchmark S&P 500 (SPY) |  |  | 0.00% | 1 |
 
 > [!warning] What this cannot show
 > One quarter is too short to prove an edge. Passing Part 1 means the firm runs safely on paper.
