@@ -207,6 +207,33 @@ class Equities(unittest.TestCase):
         self.assertTrue(set(res["results"]["E1-momentum"]["holdings_now"]) <= {"AAA", "BBB", "DDD"})
         self.assertIn("survivorship", equities.note(res))
 
+    def test_sector_family_and_profit_rules(self):
+        import random
+        from datetime import date, timedelta
+        from firm import equities, playbook
+        rnd, days, d = random.Random(4), [], date(2016, 1, 4)
+        while d < date(2021, 6, 30):
+            if d.weekday() < 5:
+                days.append(d.isoformat())
+            d += timedelta(days=1)
+        px = {}
+        for s in equities.SECTORS + ["SPY", "BIL"]:
+            p, ser = 100.0, {}
+            for x in days:
+                p *= 1 + 0.0002 + rnd.gauss(0, 0.01)
+                ser[x] = p
+            px[s] = ser
+        res = equities.run_sectors(px, register=False)
+        self.assertEqual(len(res["results"]["S1-sector-top3"]["holdings_now"]) <= 3, True)
+        self.assertIn("corr_spy", res["results"]["S2-sector-top3-volsized"])
+        late = {"date": "2026-12-15", "side": "BUY", "asset": "US", "symbol": "SPY", "ny_minutes": 10 * 60 + 5,
+                "days_since_prev_rebalance": 3, "risk_share_ratio": 2.0}
+        sc = playbook.score(late)
+        self.assertEqual((sc["P13"], sc["P14"], sc["P15"], sc["P16"]), ("BREAK", "BREAK", "PASS", "BREAK"))
+        old = dict(late, date="2026-11-12")
+        sc = playbook.score(old)
+        self.assertEqual((sc["P13"], sc["P14"], sc["P16"]), ("PASS", "PASS", "PASS"))
+
     def test_never_trades(self):
         import inspect
         from firm import equities

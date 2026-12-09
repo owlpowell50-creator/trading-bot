@@ -44,6 +44,12 @@ FAMILY = {
     "E3-mom-lowvol": "Top 50 by the average of the momentum rank and the low-volatility rank, equal weight, monthly.",
     "E4-momentum-trend": "E1 while SPY closes above its 10-month average at month end, else BIL.",
 }
+SECTORS = ["XLK", "XLV", "XLF", "XLY", "XLP", "XLE", "XLI", "XLB", "XLU", "XLRE", "XLC"]
+SECTOR_FAMILY_ID = "QF-SEC-1"
+SECTOR_FAMILY = {
+    "S1-sector-top3": "Top 3 of the 11 SPDR sector ETFs by 12-1 month return, equal weight, monthly; a pick below its 10-month average is replaced by BIL.",
+    "S2-sector-top3-volsized": "S1's picks weighted by inverse 63-day volatility (volatility sizing), monthly.",
+}
 OUT = FIRM_STATE / "equities.json"
 
 
@@ -187,10 +193,23 @@ def run(px: Dict[str, Dict[str, float]], rows: List[Tuple[str, set]], register: 
             b["rets"].append(r - COST * turn)
             b["w"], b["names"] = w, names
     rf = bench["BIL"]
-    srs = [research.sharpe(books[k]["rets"], rf) for k in FAMILY] if dates else []
-    results = {}
-    for k in list(FAMILY) + ["SPY", "EW-members"]:
-        r = books[k]["rets"] if k in FAMILY else bench[k]
+    allb = {k: books[k]["rets"] for k in FAMILY}
+    allb.update({"SPY": bench["SPY"], "EW-members": bench["EW-members"]})
+    results = _score(allb, FAMILY, rf, dates, len(research.FAMILY) + len(FAMILY) + len(SECTOR_FAMILY),
+                     {k: books[k]["changes"] for k in FAMILY}, {k: books[k]["names"][:TOP_N] for k in FAMILY},
+                     bench["SPY"]) if dates else {}
+    cov = {y: round(a / b, 3) if b else None for y, (a, b) in coverage.items()}
+    return {"family": reg["family"], "trials": reg["trials"], "data_through": dates[-1] if dates else None,
+            "universe": "S&P 500, point in time", "coverage_by_year": cov, "results": results,
+            "passed": [k for k in FAMILY if results.get(k, {}).get("gate") == "PASS"],
+            "ran": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+
+def _score(books: Dict[str, List[float]], rules: Dict[str, str], rf: List[float], dates: List[str],
+           extra_trials: int, changes: Dict[str, int], holdings: Dict[str, list], spy: List[float]) -> dict:
+    srs = [research.sharpe(books[k], rf) for k in rules]
+    out = {}
+    for k, r in books.items():
         if len(r) < 24:
             continue
         cut = int(len(r) * 0.7)
@@ -200,38 +219,118 @@ def run(px: Dict[str, Dict[str, float]], rows: List[Tuple[str, set]], register: 
         res = {"months": len(r), "from": dates[0], "to": dates[-1], "cagr": eq ** (12 / len(r)) - 1,
                "sharpe_ann": research.sharpe(r, rf) * math.sqrt(12),
                "oos_sharpe_ann": research.sharpe(r[cut:], rf[cut:]) * math.sqrt(12),
-               "max_drawdown": research.max_drawdown(r)}
-        if k in FAMILY:
-            b = books[k]
-            res["changes"] = b["changes"]
-            res["holdings_now"] = b["names"][:TOP_N]
+               "max_drawdown": research.max_drawdown(r), "corr_spy": _corr(r, spy)}
+        if k in rules:
+            res["changes"] = changes[k]
+            res["holdings_now"] = holdings[k]
             res["deflated_sharpe_family"] = research.deflated_sharpe(r, srs, rf)
-            res["deflated_sharpe"] = research.deflated_sharpe(r, srs, rf, n_trials=research.REPO_WIDE_TRIALS + len(research.FAMILY) + len(FAMILY))
+            res["deflated_sharpe"] = research.deflated_sharpe(r, srs, rf, n_trials=research.REPO_WIDE_TRIALS + extra_trials)
             fails = [g for g, bad in (("oos_sharpe", res["oos_sharpe_ann"] < research.GATES["oos_sharpe"]),
                                       ("deflated_sharpe", res["deflated_sharpe"] < research.GATES["deflated_sharpe"]),
                                       ("max_drawdown", res["max_drawdown"] > research.GATES["max_drawdown"]),
                                       ("min_changes", res["changes"] < research.GATES["min_changes"])) if bad]
             res["gate"] = "PASS" if not fails else "FAIL: " + ", ".join(fails)
-            res["rule"] = FAMILY[k]
-        results[k] = res
-    cov = {y: round(a / b, 3) if b else None for y, (a, b) in coverage.items()}
-    return {"family": reg["family"], "trials": reg["trials"], "data_through": dates[-1] if dates else None,
-            "universe": "S&P 500, point in time", "coverage_by_year": cov, "results": results,
-            "passed": [k for k in FAMILY if results.get(k, {}).get("gate") == "PASS"],
-            "ran": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            res["rule"] = rules[k]
+        out[k] = res
+    return out
 
 
-def _register(path=research.REGISTRY) -> dict:
-    text = json.dumps(FAMILY, sort_keys=True) + json.dumps(research.GATES, sort_keys=True) + START + str(TOP_N) + str(COST)
+def _corr(a: List[float], b: List[float]) -> Optional[float]:
+    n = min(len(a), len(b))
+    if n < 12:
+        return None
+    a, b = a[-n:], b[-n:]
+    ma, mb = sum(a) / n, sum(b) / n
+    va = sum((x - ma) ** 2 for x in a)
+    vb = sum((y - mb) ** 2 for y in b)
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb) if va and vb else None
+
+
+def run_sectors(px: Dict[str, Dict[str, float]], register: bool = True) -> dict:
+    spy = px.get("SPY") or {}
+    days = sorted(spy)
+    ends = month_ends(days)
+    if ends and days and days[-1][:7] == date.today().isoformat()[:7]:
+        ends = ends[:-1]
+    sdays = {s: sorted(v) for s, v in px.items()}
+    reg = _register(fid=SECTOR_FAMILY_ID, fam=SECTOR_FAMILY) if register else {"family": SECTOR_FAMILY_ID, "trials": len(SECTOR_FAMILY)}
+    import bisect
+
+    def close(s, d):
+        if s not in px:
+            return None
+        j = bisect.bisect_right(sdays[s], d) - 1
+        return px[s][sdays[s][j]] if j >= 0 else None
+
+    def vol63(s, d):
+        j = bisect.bisect_right(sdays[s], d)
+        if j < 64:
+            return None
+        c = [px[s][x] for x in sdays[s][j - 64:j]]
+        r = [c[i + 1] / c[i] - 1 for i in range(63)]
+        m = sum(r) / 63
+        return math.sqrt(sum((x - m) ** 2 for x in r) / 62)
+
+    books = {k: [] for k in SECTOR_FAMILY}
+    prev = {k: {} for k in SECTOR_FAMILY}
+    changes = {k: 0 for k in SECTOR_FAMILY}
+    hold = {k: [] for k in SECTOR_FAMILY}
+    rf, spyr, dates = [], [], []
+    for i in range(12, len(ends) - 1):
+        d, nxt = ends[i], ends[i + 1]
+        live = [s for s in SECTORS if s in px and sdays[s][0] <= ends[i - 12]]
+        mom = {}
+        for s in live:
+            a, b = close(s, ends[i - 12]), close(s, ends[i - 1])
+            if a and b:
+                mom[s] = b / a - 1
+        top = sorted(mom, key=lambda s: -mom[s])[:3]
+        picks = []
+        for s in top:
+            sma = [close(s, e) for e in ends[i - 9:i + 1]]
+            picks.append(s if None not in sma and close(s, d) > sum(sma) / len(sma) else "BIL")
+        fwd = lambda s: ((close(s, nxt) / close(s, d) - 1) if close(s, d) and close(s, nxt) else 0.0)  # noqa: E731
+        bil = fwd("BIL")
+        rf.append(bil)
+        spyr.append(fwd("SPY"))
+        dates.append(nxt)
+        w1 = {}
+        for s in picks:
+            w1[s] = w1.get(s, 0) + 1 / 3
+        inv = {s: 1 / (vol63(s, d) or 1e9) if s != "BIL" else 1 / 0.001 for s in picks}
+        tot = sum(inv.values())
+        w2 = {}
+        for s in picks:
+            w2[s] = w2.get(s, 0) + inv[s] / tot / picks.count(s)
+        for k, w in (("S1-sector-top3", w1), ("S2-sector-top3-volsized", w2)):
+            turn = sum(abs(w.get(s, 0) - prev[k].get(s, 0)) for s in set(w) | set(prev[k]))
+            if set(w) != set(prev[k]):
+                changes[k] += 1
+            books[k].append(sum(wt * fwd(s) for s, wt in w.items()) - COST * turn)
+            prev[k], hold[k] = w, sorted(w)
+    if not dates:
+        return {"family": reg["family"], "trials": reg["trials"], "results": {}}
+    allb = dict(books)
+    allb["SPY"] = spyr
+    res = _score(allb, SECTOR_FAMILY, rf, dates, len(research.FAMILY) + len(FAMILY) + len(SECTOR_FAMILY),
+                 changes, hold, spyr)
+    return {"family": reg["family"], "trials": reg["trials"], "data_through": dates[-1], "results": res,
+            "passed": [k for k in SECTOR_FAMILY if res.get(k, {}).get("gate") == "PASS"]}
+
+
+def _register(path=research.REGISTRY, fid: str = FAMILY_ID, fam: dict = None) -> dict:
+    fam = FAMILY if fam is None else fam
+    FAMILY_ID_, FAMILY_ = fid, fam
+    text = json.dumps(fam, sort_keys=True) + json.dumps(research.GATES, sort_keys=True) + START + str(TOP_N) + str(COST)
     h = hashlib.sha256(text.encode()).hexdigest()
     old = [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
     for e in old:
-        if e["family"] == FAMILY_ID:
+        if e["family"] == FAMILY_ID_:
             if e["hash"] != h:
-                raise RuntimeError(f"{FAMILY_ID} changed after registration: register a new family id instead")
+                raise RuntimeError(f"{FAMILY_ID_} changed after registration: register a new family id instead")
             return e
-    e = {"family": FAMILY_ID, "registered": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-         "trials": len(FAMILY), "hash": h, "rules": FAMILY}
+    e = {"family": FAMILY_ID_, "registered": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+         "trials": len(FAMILY_), "hash": h, "rules": FAMILY_}
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as f:
         f.write(json.dumps(e) + "\n")
@@ -261,6 +360,19 @@ def note(res: dict) -> str:
               "Gates: out-of-sample Sharpe at least 0.3 on the last 30% of months, deflated Sharpe at least 0.95, "
               "worst drop at most 25%, at least 10 changes. Costs: 10 bps per unit of turnover. A pass only makes a "
               "rule a candidate: paper trading still needs Oliver's written OK.", ""]
+    sec = res.get("sectors") or {}
+    if sec.get("results"):
+        lines += ["", f"## Sector rotation (family {sec['family']}, the 11 SPDR sector ETFs)", "",
+                  "| Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) | Gate |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for k, r in sec["results"].items():
+            ds = (f"{r['deflated_sharpe_family']:.3f} / {r['deflated_sharpe']:.3f}" if "deflated_sharpe" in r else "benchmark")
+            c = f"{r['corr_spy']:.2f}" if r.get("corr_spy") is not None else "n/a"
+            lines.append(f"| {k} | {pct(r['cagr'])} | {r['sharpe_ann']:.2f} | {r['oos_sharpe_ann']:.2f} | "
+                         f"{r['max_drawdown']:.1%} | {c} | {ds} | {r.get('gate', '')} |")
+        lines += [""] + [f"- **{k}**: {v} Holds now: {', '.join(sec['results'][k].get('holdings_now', []))}"
+                         for k, v in SECTOR_FAMILY.items() if k in sec["results"]]
+    lines += ["", "## Rules and what they hold now", ""]
     for k in FAMILY:
         r = res["results"].get(k)
         if r:
@@ -275,10 +387,11 @@ def main() -> int:
     for d, s in rows:
         if d >= START:
             syms |= s
-    syms |= {"SPY", "BIL"}
+    syms |= {"SPY", "BIL"} | set(SECTORS)
     px = fetch_daily(sorted(syms))
     res = run(px, rows)
     res["symbols_requested"], res["symbols_with_data"] = len(syms), len(px)
+    res["sectors"] = run_sectors(px)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1))
     NOTES.mkdir(parents=True, exist_ok=True)

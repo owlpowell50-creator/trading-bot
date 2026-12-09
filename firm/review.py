@@ -63,6 +63,24 @@ def _open(at: Optional[str]) -> Optional[bool]:
     return 570 <= m < 960
 
 
+def _ny_minutes(at):
+    if not at:
+        return None
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        d = datetime.fromisoformat(str(at).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+        return d.hour * 60 + d.minute
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _days_since_prev(fills, day):
+    from datetime import date as _d
+    prev = sorted({f["date"] for f in fills if f.get("status") == "filled" and f["date"] < day})
+    return None if not prev else (_d.fromisoformat(day) - _d.fromisoformat(prev[-1])).days
+
+
 def review(hist=None, fills=None, equity=None, cfg=None) -> dict:
     if hist is None:
         from bot import data
@@ -99,7 +117,9 @@ def review(hist=None, fills=None, equity=None, cfg=None) -> dict:
              "position_unrealized_pl": (u0 * px - c0) if u0 else 0.0,
              "atr": (atr_frac * px) if atr_frac else None, "exit_rule": "monthly rebalance with trend and volatility caps",
              "drawdown": eq_b / peak - 1 if peak else None, "daily_pnl": eq_b / day_before - 1 if day_before else None,
-             "market_open": _open(f.get("at")), "universe": universe,
+             "market_open": _open(f.get("at")), "universe": universe, "date": f["date"],
+             "symbol": PROXY.get(a, a), "ny_minutes": _ny_minutes(f.get("at")),
+             "days_since_prev_rebalance": _days_since_prev(fills, f["date"]),
              "strategy_status": "owner-approved-trial" if f["date"] < policy_since else (
                  "owner-approved-trial" if lt.get("active") else "none")}
         if sma is not None:
@@ -130,6 +150,15 @@ def review(hist=None, fills=None, equity=None, cfg=None) -> dict:
             fr = _ctx_price(hist, PROXY.get(asset, asset), f["date"])[1]
             heat = None if (fr is None or heat is None) else heat + hc * playbook.STOP_ATR * fr
         t["portfolio_heat_after"] = heat
+        risks = {}
+        for asset, (hu, hc) in held.items():
+            if asset in playbook.RISK_REDUCING or PROXY.get(asset) in playbook.RISK_REDUCING:
+                continue
+            fr = _ctx_price(hist, PROXY.get(asset, asset), f["date"])[1]
+            risks[asset] = None if fr is None else hc * fr
+        if a in risks and risks[a] is not None and None not in risks.values() and len(risks) > 1:
+            avg = sum(risks.values()) / len(risks)
+            t["risk_share_ratio"] = risks[a] / avg if avg else None
         sc = playbook.score(t)
         rows.append({"date": f["date"], "asset": a, "side": side, "value": round(val, 2), "order_id": f.get("order_id"),
                      "score": sc, "breaks": [k for k, v in sc.items() if v == "BREAK"],

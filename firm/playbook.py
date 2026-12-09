@@ -22,6 +22,14 @@ MAX_HEAT = 0.06            # total open risk across positions, share of equity (
 STOP_ATR = 2.0             # assumed stop distance in ATRs when a strategy has no explicit stop (Turtle "2N")
 COOL_OFF_DAYS = 5          # trading days without new risk after a kill-switch event
 RISK_REDUCING = {"CASH", "BIL", "SHV", "SGOV"}
+# Profit rules added on the owner's instruction (9 Dec 2026). They score fills from this date on; earlier fills
+# were made under the old schedule and are marked as not applicable, not as mistakes.
+PROFIT_RULES_FROM = "2026-12-10"
+CLOSE_WINDOW = (15 * 60 + 30, 16 * 60)     # New York minutes: trade in the last 30 minutes before the close
+MIN_DAYS_BETWEEN_REBALANCES = 25           # calendar days: about monthly, to keep costs and turnover low
+RISK_SHARE_MAX = 1.5                       # no position may carry more than 1.5x the average position's risk
+LIQUID = {"SPY", "QQQ", "EFA", "IEF", "TLT", "VNQ", "GLD", "DBC", "PDBC", "BIL", "SHV", "SGOV", "IWM", "VTI", "AGG",
+          "XLK", "XLV", "XLF", "XLY", "XLP", "XLE", "XLI", "XLB", "XLU", "XLRE", "XLC"}
 
 
 @dataclass
@@ -126,6 +134,41 @@ def r12(t):
     return t.get("asset") in t.get("universe", ()) if t.get("universe") else None
 
 
+def _new(t):
+    return str(t.get("date", "")) >= PROFIT_RULES_FROM
+
+
+def r13(t):
+    if not _new(t):
+        return True
+    m = t.get("ny_minutes")
+    return None if m is None else CLOSE_WINDOW[0] <= m <= CLOSE_WINDOW[1]
+
+
+def r14(t):
+    if not _new(t):
+        return True
+    d = t.get("days_since_prev_rebalance")
+    return True if d is None or d == 0 else d >= MIN_DAYS_BETWEEN_REBALANCES
+
+
+def r15(t):
+    if not _buy(t) or not _new(t):
+        return True
+    sym = t.get("symbol") or t.get("asset")
+    if sym in LIQUID:
+        return True
+    adv = t.get("adv_usd")
+    return None if adv is None else adv >= 50e6
+
+
+def r16(t):
+    if not _buy(t) or not _new(t):
+        return True
+    r = t.get("risk_share_ratio")
+    return None if r is None else r <= RISK_SHARE_MAX
+
+
 RULES: List[Rule] = [
     Rule("P1", "Risk at most 1% of equity per trade", "Turtle Traders (Faith, 2007); Van Tharp position sizing",
          "Survival first: a string of 20 losses at 1% costs about 18%, not ruin.", r1),
@@ -151,6 +194,25 @@ RULES: List[Rule] = [
          "Off-hours orders fill at stale or gapped prices.", r11),
     Rule("P12", "Only instruments on the approved list", "Liquidity and operational risk control",
          "Thin or unknown instruments break sizing and stops.", r12),
+    Rule("P13", "Trade in the last 30 minutes before the close", "Closing-auction liquidity; backtests use closing prices",
+         "Spreads are tightest and fills land near the price the research assumed.", r13),
+    Rule("P14", "Rebalance about monthly, not more often", "Cost control (Novy-Marx & Velikov 2016, trading costs of anomalies)",
+         "Turnover is the silent tax: most paper edges die from costs, not from bad ideas.", r14),
+    Rule("P15", "Liquid instruments only (big ETFs, or stocks trading over $50M a day)", "Execution practice; capacity research",
+         "Illiquid names cost more to trade than the edge is worth.", r15),
+    Rule("P16", f"Size by volatility: no position above {RISK_SHARE_MAX}x the average position's risk", "Risk parity (Qian); Turtle unit sizing",
+         "Equal money is not equal risk; a volatile asset should get less of it.", r16),
+]
+# Firm-level rules: checked on the whole book or the roadmap, not on single fills.
+FIRM_RULES = [
+    ("F1", "Combine strategies that do not move together (monthly return correlation below 0.5)",
+     "Grinold & Kahn, breadth; the research desk reports the correlation of every candidate with CORE"),
+    ("F2", "Only rules registered before testing, judged on data they never saw, after costs",
+     "Pre-registration, hold-out testing and the deflated Sharpe ratio (Bailey & Lopez de Prado)"),
+    ("F3", "Stay out of stocks when the market is below its 200-day average (applies to stock strategies)",
+     "Faber 2007; same filter as P3, tested as E4 in the stock family"),
+    ("F4", "Real money starts small: at most 10% of the planned amount, stepped up only after 3 months inside every limit",
+     "Prop-firm scaling practice; the decision stays Oliver's"),
 ]
 BY_ID: Dict[str, Rule] = {r.id: r for r in RULES}
 
@@ -179,5 +241,9 @@ def note() -> str:
              f"{killswitch.MAX_TRADE_RISK:.0%} risk per order.", "",
              "| # | Rule | Source | Why |", "|---|---|---|---|"]
     lines += [f"| {r.id} | {r.name} | {r.source} | {r.why} |" for r in RULES]
-    lines += ["", "UNKNOWN means the data to check the rule was missing for that trade. It is counted, never treated as a pass.", ""]
+    lines += ["", f"P13 to P16 score fills from {PROFIT_RULES_FROM}; earlier fills were made under the old schedule.",
+              "UNKNOWN means the data to check the rule was missing for that trade. It is counted, never treated as a pass.", "",
+              "## Firm-level rules", "", "| # | Rule | Where it is checked |", "|---|---|---|"]
+    lines += [f"| {a} | {b} | {c} |" for a, b, c in FIRM_RULES]
+    lines += [""]
     return "\n".join(lines)
