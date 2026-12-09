@@ -49,6 +49,13 @@
    "why": "With T-bills near 4.8% the hurdle keeps CORE partly in cash; check it earns its keep (added by the research desk 2026-12-08)",
    "kill_if": "duplicate (<15% of month-ends changed), or below CORE's Sharpe in either half, the last 30% or at 2x costs, or >2 pts worse in 2 of 2008/2020/2022",
    "status": "H-047"
+  },
+  {
+   "idea": "Nasdaq-100 as an eighth asset: CORE with QQQ added to its momentum universe",
+   "data": "daily",
+   "why": "The Nasdaq-100 has had the strongest US trends; check whether the rotation can ride them (added by the research desk 2026-12-09)",
+   "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE in either half, the last 30% or at double costs; >2 pt worse in 2 of 2008/2020/2022; worst fall >2 pt deeper",
+   "status": "H-058"
   }
  ]
 }
