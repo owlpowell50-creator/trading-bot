@@ -96,8 +96,25 @@ def timing(hist: Dict[str, Dict[str, tuple]]) -> dict:
     return {"books": books, "spy": spy, "rf": rf, "dates": dates, "now": dict(pos)}
 
 
+def clean(px: Dict[str, Dict[str, float]]) -> Dict[str, Dict[str, float]]:
+    """Data-quality guard (found by the firm's Data Quality check on 9 Dec 2026): free data reuses old tickers for new
+    companies (LLL, PX, MON, POM, STI...) and has a few impossible bars. A series is cut at its first zero or negative
+    price or one-day move above +100% or below -60%; real moves that size in an S&P 500 stock are almost unheard of."""
+    out = {}
+    for s, ser in px.items():
+        keep, prev = {}, None
+        for d in sorted(ser):
+            v = ser[d]
+            if v <= 0 or (prev and not (-0.6 < v / prev - 1 < 1.0)):
+                break
+            keep[d], prev = v, v
+        out[s] = keep
+    return out
+
+
 def stocks(px: Dict[str, Dict[str, float]], rows) -> dict:
     """Daily books for the B rules on point-in-time S&P 500 members (free Alpaca data, 2016 on)."""
+    px = clean(px)
     days = sorted(px["SPY"])
     sd = {s: sorted(v) for s, v in px.items()}
     pos = {s: {d: i for i, d in enumerate(sd[s])} for s in px}
