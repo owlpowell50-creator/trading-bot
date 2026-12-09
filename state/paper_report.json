@@ -1,0 +1,232 @@
+{
+ "generated": "2026-12-08",
+ "as_of": "2026-12-08",
+ "quarter": {
+  "running": false,
+  "days_needed": 60,
+  "rule": "The evidence quarter runs only while a strategy that passed the evidence bar is trading on paper, from the first trading day after it was switched on (the Founder's decision of 8 Dec 2026)."
+ },
+ "min_days_for_a_verdict": 60,
+ "cash_rate_yearly": 0.040719000000000005,
+ "long_term": {
+  "benchmark": {
+   "name": "S&P 500 buy-and-hold",
+   "series": "SPY",
+   "detail": "the SPY fund with dividends reinvested (data/history.csv, adjusted close)"
+  },
+  "since_start": {
+   "from": "2026-11-12",
+   "to": "2026-12-08",
+   "days": 17,
+   "return": -0.0819264302556727,
+   "benchmark_return": -0.04857882502113264,
+   "excess_return": -0.033347605234540056,
+   "max_drawdown": -0.08261935909082219,
+   "benchmark_max_drawdown": -0.08890268385460698,
+   "sharpe": -4.537895379428663,
+   "sharpe_error": 3.9280008928155814,
+   "benchmark_sharpe": -2.638015808889646,
+   "days_ahead": 8,
+   "hit_rate": 0.47058823529411764,
+   "too_early": true
+  },
+  "under_current_policy": {
+   "from": "2026-12-04",
+   "to": "2026-12-08",
+   "days": 2,
+   "return": -0.0016707739569313818,
+   "benchmark_return": -0.010630699923085407,
+   "excess_return": 0.008959925966154025,
+   "max_drawdown": -0.00171682401392248,
+   "benchmark_max_drawdown": -0.010630699923085407,
+   "sharpe": -12.695196997525205,
+   "sharpe_error": 12.895425805358009,
+   "benchmark_sharpe": -14.612596570884325,
+   "days_ahead": 2,
+   "hit_rate": 1.0,
+   "too_early": true
+  },
+  "since_start_with_payouts": {
+   "from": "2026-11-12",
+   "to": "2026-12-08",
+   "days": 17,
+   "return": -0.02445149485798115,
+   "benchmark_return": -0.04857882502113264,
+   "excess_return": 0.024127330163151495,
+   "max_drawdown": -0.07021599550243374,
+   "benchmark_max_drawdown": -0.08890268385460698,
+   "sharpe": -2.117687910864929,
+   "sharpe_error": 3.867225035237965,
+   "benchmark_sharpe": -2.638015808889646,
+   "days_ahead": 9,
+   "hit_rate": 0.5294117647058824,
+   "too_early": true
+  },
+  "under_current_policy_with_payouts": {
+   "from": "2026-12-04",
+   "to": "2026-12-08",
+   "days": 2,
+   "return": -0.0015724942488030136,
+   "benchmark_return": -0.010630699923085407,
+   "excess_return": 0.009058205674282394,
+   "max_drawdown": -0.0016158355095853283,
+   "benchmark_max_drawdown": -0.010630699923085407,
+   "sharpe": -12.823862085969676,
+   "sharpe_error": 12.927213918706252,
+   "benchmark_sharpe": -14.612596570884325,
+   "days_ahead": 2,
+   "hit_rate": 1.0,
+   "too_early": true
+  },
+  "payouts_owed": 5746.87,
+  "missing_days": [
+   "2026-12-02"
+  ],
+  "records": 18,
+  "policy": {
+   "state": "cash",
+   "in_cash": true,
+   "mode": "cash",
+   "since": "2026-12-04",
+   "active": [],
+   "shadow": [
+    "core@v1"
+   ]
+  },
+  "clock": {
+   "running": false,
+   "why": "the account is in cash by policy",
+   "start": null,
+   "day": 0,
+   "of": 60,
+   "last_day": null
+  }
+ },
+ "day_trader": {
+  "benchmark": {
+   "name": "Half S&P 500, half Nasdaq, bought and held",
+   "series": "50% ^GSPC + 50% ^IXIC",
+   "detail": "index levels from state/benchmarks.json, no dividends, bought the evening before the account's first day"
+  },
+  "since_start": {
+   "from": "2026-11-16",
+   "to": "2026-12-07",
+   "days": 12,
+   "return": -0.017186400000000046,
+   "benchmark_return": -0.02703007069786323,
+   "excess_return": 0.009843670697863183,
+   "max_drawdown": -0.03176684603665447,
+   "benchmark_max_drawdown": -0.072723676628482,
+   "sharpe": -4.098376203591521,
+   "sharpe_error": 4.658311065120443,
+   "benchmark_sharpe": -1.3212267353911673,
+   "days_ahead": 6,
+   "hit_rate": 0.5,
+   "too_early": true
+  },
+  "under_current_policy": {
+   "from": "2026-12-04",
+   "to": "2026-12-07",
+   "days": 1,
+   "return": -3.978215657340911e-05,
+   "benchmark_return": -0.012567727666058293,
+   "excess_return": 0.012527945509484884,
+   "max_drawdown": -3.978215657340911e-05,
+   "benchmark_max_drawdown": -0.012567727666058293,
+   "sharpe": null,
+   "sharpe_error": null,
+   "benchmark_sharpe": null,
+   "days_ahead": 1,
+   "hit_rate": 1.0,
+   "too_early": true
+  },
+  "cash_return": 0.0019390000000000002,
+  "missing_days": [
+   "2026-11-27",
+   "2026-12-01"
+  ],
+  "records": 12,
+  "trades": {
+   "trades": 21,
+   "wins": 11,
+   "win_rate": 0.5238095238095238,
+   "pnl": -1700.8700000000001,
+   "avg_r": -0.027619047619047644,
+   "total_r": -0.5800000000000005,
+   "since": null,
+   "by_strategy": {
+    "ORB": {
+     "trades": 19,
+     "wins": 10,
+     "win_rate": 0.5263157894736842,
+     "pnl": -1955.1100000000001,
+     "avg_r": -0.07263157894736846,
+     "total_r": -1.3800000000000008
+    },
+    "Skill pack": {
+     "trades": 2,
+     "wins": 1,
+     "win_rate": 0.5,
+     "pnl": 254.23999999999995,
+     "avg_r": 0.4,
+     "total_r": 0.8
+    }
+   }
+  },
+  "trades_current_rules": {
+   "trades": 7,
+   "wins": 4,
+   "win_rate": 0.5714285714285714,
+   "pnl": 58.20999999999998,
+   "avg_r": -0.0028571428571428597,
+   "total_r": -0.020000000000000018,
+   "since": "2026-11-30",
+   "by_strategy": {
+    "ORB": {
+     "trades": 5,
+     "wins": 3,
+     "win_rate": 0.6,
+     "pnl": -196.02999999999997,
+     "avg_r": -0.16400000000000003,
+     "total_r": -0.8200000000000002
+    },
+    "Skill pack": {
+     "trades": 2,
+     "wins": 1,
+     "win_rate": 0.5,
+     "pnl": 254.23999999999995,
+     "avg_r": 0.4,
+     "total_r": 0.8
+    }
+   }
+  },
+  "policy": {
+   "state": "cash",
+   "in_cash": true,
+   "mode": "no-trade",
+   "since": "2026-12-04",
+   "active": [],
+   "shadow": [
+    "orb-pair@v1",
+    "skill-pack@v1"
+   ]
+  },
+  "clock": {
+   "running": false,
+   "why": "the account is in cash by policy",
+   "start": null,
+   "day": 0,
+   "of": 60,
+   "last_day": null
+  }
+ },
+ "problems": [],
+ "notes": [
+  "Paper money only. Nothing here is a forecast or advice.",
+  "The evidence quarter runs only while a strategy that passed the evidence bar is trading on paper, from the first trading day after it was switched on (the Founder's decision of 8 Dec 2026). `19 - Scoreboard.md` still counts the calendar quarter 1 Dec 2026 to 26 Feb 2027, which this decision replaces.",
+  "The policy day is the day of the owner's instruction; an account's own trades into cash can come a trading day later.",
+  "The long-term account is valued at its morning run (about 10:05 New York) and the benchmark at the day's close, so on any single day the two can differ by a few tenths of a point from timing alone.",
+  "The day trader's benchmark is two index levels without dividends, which flatters the account by roughly 0.1 to 0.3 points a quarter.",
+  "Sharpe ratios under 60 days are noise; the figure after the plus-or-minus sign is one standard error."
+ ]
+}
