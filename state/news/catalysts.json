@@ -1,15 +1,7 @@
 {
- "generated": "2026-12-09T14:35:10+00:00",
+ "generated": "2026-12-09T22:30:57+00:00",
  "for_session": "2026-12-09",
  "upcoming": [
-  {
-   "at": "2026-12-09T19:00:00+00:00",
-   "at_ny": "2026-12-09T14:00:00-05:00",
-   "name": "FOMC statement and projections",
-   "publisher": "Board of Governors of the Federal Reserve System",
-   "note": "14:00 New York, during the session: the day trader's open positions are exposed",
-   "major": true
-  },
   {
    "at": "2026-12-10T13:30:00+00:00",
    "at_ny": "2026-12-10T08:30:00-05:00",
@@ -109,244 +101,172 @@
  ],
  "watch_news": [
   {
-   "symbol": "PLTR",
-   "event_id": "EV-20261207-PLTR-geopolitics-or-trade-2d9e41",
-   "headline": "Palantir Executive Participates in 2026 Army War College Industry Day",
-   "category": "geopolitics or trade",
-   "materiality": "MEDIUM",
-   "published_at": "2026-12-08T00:01:34+00:00"
-  },
-  {
-   "symbol": "COST",
-   "event_id": "EV-20261207-COST-results-d82e8d",
-   "headline": "Truist Securities Updates Costco Fiscal Q1 Sales Estimates",
-   "category": "results",
-   "materiality": "MEDIUM",
-   "published_at": "2026-12-08T01:02:25+00:00"
-  },
-  {
-   "symbol": "ORCL",
-   "event_id": "EV-20261208-ORCL-analyst-action-f5f722",
-   "headline": "Citigroup Adjusts Oracle Price Target",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:31:39+00:00"
-  },
-  {
-   "symbol": "NFLX",
-   "event_id": "EV-20261208-NFLX-analyst-action-c65179",
-   "headline": "Stifel Initiates Coverage of Netflix with 'Hold' Rating",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:31:59+00:00"
-  },
-  {
-   "symbol": "UBER",
-   "event_id": "EV-20261208-h3081ea-analyst-action-70528e",
-   "headline": "MoffetNathanson Downgrades Uber Technologies to Neutral From Buy",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:32:03+00:00"
-  },
-  {
-   "symbol": "META",
-   "event_id": "EV-20261208-META-technology-or-product-3d5659",
-   "headline": "Meta Platforms Unveils 'Scam Alert' to Protect WhatsApp Users",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:32:05+00:00"
-  },
-  {
-   "symbol": "NVDA",
-   "event_id": "EV-20261208-NVDA-enforcement-or-litigation-eae3ad",
-   "headline": "NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement",
-   "category": "enforcement or litigation",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:32:05+00:00"
-  },
-  {
-   "symbol": "CRM",
-   "event_id": "EV-20261208-CRM-technology-or-product-5ded82",
-   "headline": "Salesforce Collaborates with AICTE to Upskill Students",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:32:46+00:00"
-  },
-  {
-   "symbol": "CRM",
-   "event_id": "EV-20261208-CRM-analyst-action-55a67e",
-   "headline": "Daiwa Securities Adjusts Price Target on Salesforce",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:32:46+00:00"
-  },
-  {
-   "symbol": "BAC",
-   "event_id": "EV-20261208-BAC-analyst-action-c9fa74",
-   "headline": "Wells Fargo Adjusts Price Target on Bank of America to $58 From $64",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T11:32:51+00:00"
-  },
-  {
-   "symbol": "MSFT",
-   "event_id": "EV-20261208-MSFT-technology-or-product-302ed1",
-   "headline": "Microsoft, Nvidia, and OpenAI Collaborate on AI Agent Data Interoperability",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T12:31:25+00:00"
-  },
-  {
-   "symbol": "COST",
-   "event_id": "EV-20261208-COST-analyst-action-2a84de",
-   "headline": "Analyst Price Target Adjustments for Costco Wholesale Corporation",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T12:31:29+00:00"
-  },
-  {
-   "symbol": "TSLA",
-   "event_id": "EV-20261208-TSLA-analyst-action-07e071",
-   "headline": "BNP Paribas Downgrades Tesla to Underperform",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T12:31:51+00:00"
-  },
-  {
-   "symbol": "MU",
-   "event_id": "EV-20261208-MU-analyst-action-31e2a1",
-   "headline": "Analysts Adjust Price Targets for Micron Technology",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T12:31:59+00:00"
-  },
-  {
-   "symbol": "JPM",
-   "event_id": "EV-20261208-JPM-analyst-action-2a9d47",
-   "headline": "Wells Fargo Adjusts Price Target on JPMorgan Chase to $385 From $390",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T13:02:11+00:00"
-  },
-  {
-   "symbol": "DIS",
-   "event_id": "EV-20261208-DIS-technology-or-product-dd62fa",
-   "headline": "Disney China Collaborates on Frozen-Themed Zone in Harbin",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T13:02:20+00:00"
-  },
-  {
    "symbol": "WMT",
-   "event_id": "EV-20261208-WMT-technology-or-product-799121",
-   "headline": "Fiserv Launches Real-Time Pay by Bank for Walmart Customers",
+   "event_id": "EV-20261209-WMT-technology-or-product-02ab8b",
+   "headline": "M&M'S POP'd Brownie Crunch Launch at Walmart",
    "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T14:31:24+00:00"
-  },
-  {
-   "symbol": "TSLA",
-   "event_id": "EV-20261208-TSLA-regulatory-or-legal-update-0664f0",
-   "headline": "Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in China",
-   "category": "regulatory or legal update",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T14:31:42+00:00"
-  },
-  {
-   "symbol": "QCOM",
-   "event_id": "EV-20261208-QCOM-technology-or-product-65aa7d",
-   "headline": "Cerence and Qualcomm Collaborate to Bring Generative AI to Production Vehicles",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T14:31:43+00:00"
-  },
-  {
-   "symbol": "NFLX",
-   "event_id": "EV-20261208-NFLX-technology-or-product-86761e",
-   "headline": "Netflix and Expedia Launch 'Going Places with Emily' Campaign",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T14:31:50+00:00"
+   "materiality": "pending",
+   "published_at": "2026-12-09T14:31:20+00:00"
   },
   {
    "symbol": "V",
-   "event_id": "EV-20261208-V-technology-or-product-60133b",
-   "headline": "Lithic Launches 'Lithic Strata' Using Visa Intelligent Commerce for AI Agent Payments",
+   "event_id": "EV-20261209-V-technology-or-product-8222cb",
+   "headline": "Visa Partners with HopeGoo for Travel Benefits in Hong Kong and Macau",
    "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T16:01:37+00:00"
+   "materiality": "pending",
+   "published_at": "2026-12-09T14:31:31+00:00"
   },
   {
-   "symbol": "INTC",
-   "event_id": "EV-20261208-INTC-technology-or-product-db9f5d",
-   "headline": "Duality Technologies Collaborates with Intel and Red Hat on Sovereign AI",
+   "symbol": "MA",
+   "event_id": "EV-20261209-MA-technology-or-product-9c01d7",
+   "headline": "eBay and Bread Financial Launch New Mastercard for U.S. Customers",
    "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T16:01:54+00:00"
+   "materiality": "pending",
+   "published_at": "2026-12-09T14:33:06+00:00"
   },
   {
-   "symbol": "TSLA",
-   "event_id": "EV-20261208-TSLA-management-change-38b811",
-   "headline": "Departure of Tesla's Battery Production Chief",
-   "category": "management change",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T19:01:34+00:00"
-  },
-  {
-   "symbol": "COST",
-   "event_id": "EV-20261208-COST-technology-or-product-f47c9e",
-   "headline": "My Arcade Launches NAMCO LEGENDARY Micro Player Max Exclusively at Costco",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T19:01:36+00:00"
-  },
-  {
-   "symbol": "UBER",
-   "event_id": "EV-20261208-UBER-technology-or-product-d596fb",
-   "headline": "CVS Pharmacy and Uber Eats Launch Rewards Partnership",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T19:02:02+00:00"
-  },
-  {
-   "symbol": "AAPL",
-   "event_id": "EV-20261208-AAPL-technology-or-product-af90e2",
-   "headline": "Apple Launches Managed Financing for iPhone in South Africa",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T20:01:34+00:00"
-  },
-  {
-   "symbol": "AMD",
-   "event_id": "EV-20261208-AMD-management-change-91c390",
-   "headline": "ADVANCED MICRO DEVICES INC: 8-K Item 5.02 director or officer change",
-   "category": "management change",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T21:09:08+00:00"
-  },
-  {
-   "symbol": "PLTR",
-   "event_id": "EV-20261208-PLTR-financing-e45145",
-   "headline": "Palantir Secures $300 Million AI Software Contract with Poland",
-   "category": "financing",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T21:31:26+00:00"
-  },
-  {
-   "symbol": "BAC",
-   "event_id": "EV-20261208-h902a3f-regulatory-or-legal-update-0f8ae7",
-   "headline": "Banks Under Regulatory Scrutiny Over AI Agent Liability",
-   "category": "regulatory or legal update",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T21:31:29+00:00"
+   "symbol": "ORCL",
+   "event_id": "EV-20261209-ORCL-analyst-action-ffe0d2",
+   "headline": "Oppenheimer Adjusts Price Target on Oracle to $225",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-09T14:33:41+00:00"
   },
   {
    "symbol": "META",
-   "event_id": "EV-20261208-META-management-change-32532a",
-   "headline": "Meta Platforms, Inc.: 8-K Item 5.02 director or officer change",
+   "event_id": "EV-20261209-META-technology-or-product-ea7a01",
+   "headline": "UK Competition Authority Investigates Meta Over WhatsApp AI Agent Access",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T16:02:42+00:00"
+  },
+  {
+   "symbol": "BA",
+   "event_id": "EV-20261209-BA-restructuring-583bcc",
+   "headline": "Boeing to Distribute Layoff Notices Amid 737 Production Challenges",
+   "category": "restructuring",
+   "materiality": "pending",
+   "published_at": "2026-12-09T16:03:16+00:00"
+  },
+  {
+   "symbol": "COST",
+   "event_id": "EV-20261209-h7eb823-management-change-7177d3",
+   "headline": "Costain Appoints Jonathan Wareham as Rail Sector Director",
    "category": "management change",
-   "materiality": "LOW",
-   "published_at": "2026-12-08T21:38:52+00:00"
+   "materiality": "pending",
+   "published_at": "2026-12-09T17:31:42+00:00"
+  },
+  {
+   "symbol": "MSFT",
+   "event_id": "EV-20261209-MSFT-technology-or-product-98f539",
+   "headline": "Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:01:14+00:00"
+  },
+  {
+   "symbol": "COST",
+   "event_id": "EV-20261209-COST-technology-or-product-9bc3eb",
+   "headline": "Hypershell Launches AI-Powered Exoskeletons at Costco",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:01:32+00:00"
+  },
+  {
+   "symbol": "UBER",
+   "event_id": "EV-20261209-UBER-technology-or-product-fd5146",
+   "headline": "Uber Launches Reusable Line of Credit for Eligible US Drivers and Couriers",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:02:19+00:00"
+  },
+  {
+   "symbol": "PLTR",
+   "event_id": "EV-20261209-PLTR-technology-or-product-7ab7bf",
+   "headline": "Oracle and Palantir Collaborate on NATO AI Defense Solutions",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:02:22+00:00"
+  },
+  {
+   "symbol": "CRM",
+   "event_id": "EV-20261209-CRM-technology-or-product-e05e56",
+   "headline": "Google Cloud and Salesforce Announce 'Geminiforce' Strategic Partnership",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:02:23+00:00"
+  },
+  {
+   "symbol": "CAT",
+   "event_id": "EV-20261209-CAT-analyst-action-bc7265",
+   "headline": "Baird Adjusts Caterpillar Price Target to $614 From $729",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:02:29+00:00"
+  },
+  {
+   "symbol": "MU",
+   "event_id": "EV-20261209-MU-capital-return-634a1b",
+   "headline": "Micron Technology Share Repurchase Restrictions Expire",
+   "category": "capital return",
+   "materiality": "pending",
+   "published_at": "2026-12-09T19:03:09+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261209-ORCL-technology-or-product-260a74",
+   "headline": "Oracle Collaborates with NATO DIANA on AI-Enabled Defense Innovation",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T20:01:29+00:00"
+  },
+  {
+   "symbol": "TSLA",
+   "event_id": "EV-20261209-TSLA-regulatory-or-legal-update-c7847c",
+   "headline": "German Transport Minister Signals Potential EU Approval for Tesla's Full Self-Driving System",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-09T20:02:35+00:00"
+  },
+  {
+   "symbol": "ADBE",
+   "event_id": "EV-20261209-ADBE-results-4e0ba8",
+   "headline": "ADOBE INC.: 8-K Item 2.02 results of operations (earnings)",
+   "category": "results",
+   "materiality": "pending",
+   "published_at": "2026-12-09T21:05:50+00:00"
+  },
+  {
+   "symbol": "MSFT",
+   "event_id": "EV-20261209-MSFT-shareholder-vote-d78827",
+   "headline": "MICROSOFT CORP: 8-K Item 5.07",
+   "category": "shareholder vote",
+   "materiality": "pending",
+   "published_at": "2026-12-09T21:11:18+00:00"
+  },
+  {
+   "symbol": "AVGO",
+   "event_id": "EV-20261209-AVGO-results-2a85d3",
+   "headline": "Broadcom Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events",
+   "category": "results",
+   "materiality": "pending",
+   "published_at": "2026-12-09T21:17:56+00:00"
+  },
+  {
+   "symbol": "AMZN",
+   "event_id": "EV-20261209-AMZN-technology-or-product-ee77f3",
+   "headline": "FINTECH.TV Launches Programming on Amazon Fire TV",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-09T21:31:36+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261209-NVDA-management-change-eea068",
+   "headline": "NVIDIA CORP: 8-K Item 5.02 director or officer change",
+   "category": "management change",
+   "materiality": "pending",
+   "published_at": "2026-12-09T21:39:34+00:00"
   }
  ],
  "company_dates": [
@@ -380,6 +300,17 @@
    "headline": "Conagra Brands to Release Fiscal 2027 Second Quarter Earnings on January 6, 2027",
    "url": "https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027",
    "published_at": "2026-12-04T19:01:57+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-26",
+   "symbol": "ARE",
+   "name": "ALEXANDRIA REAL ESTATE EQUITIES, INC.",
+   "event_id": "EV-20261209-ARE-earnings-date-001d1d",
+   "headline": "Alexandria Real Estate Equities, Inc. to Hold Its Fourth Quarter and Year End 2026 Operating and Financial Results Conference Call and Webcast on January 26, 20",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027",
+   "published_at": "2026-12-09T14:32:34+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   }

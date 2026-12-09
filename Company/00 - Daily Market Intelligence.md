@@ -11,10 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-09 · **Last successful refresh:** 2026-12-09 14:35 UTC (09:35 New York) · **Window:** events first reported in the 36 hours before it
-
-> [!warning] Not every source answered
-> alpaca_news: no Alpaca keys in this environment. Coverage below is incomplete for those sources.
+**Date:** 2026-12-09 · **Last successful refresh:** 2026-12-09 22:30 UTC (17:30 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -23,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | FAILED | — | — |
-| fed_press | working | 0 | — |
-| sec_8k | working | 99 | 2026-12-09 14:25 UTC (09:25 New York) |
+| alpaca_news | working | 568 | 2026-12-09 22:02 UTC (17:02 New York) |
+| fed_press | working | 2 | 2026-12-09 19:00 UTC (14:00 New York) |
+| sec_8k | working | 100 | 2026-12-09 22:30 UTC (17:30 New York) |
 
-Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 670 items processed, 408 new events, 4 duplicate copies linked instead of re-reported, 10 follow-ups linked.
 
 ## Most important developments
 
@@ -38,11 +35,11 @@ Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead o
 - **HIGH** [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-08 19:02 UTC)
 - **HIGH** [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:19 UTC)
 - **HIGH** [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:32 UTC)
-- **MEDIUM** [[EV-20261208-BTG-results-ad5238|BTG Consulting Reports Interim Financial Results for Period Ending October 31, 2026]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 09:01 UTC)
+- **HIGH** [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; ALREADY REFLECTED IN PRICE; 2026-12-09 12:05 UTC)
+- **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
+- **HIGH** [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-09 21:05 UTC)
 - **MEDIUM** [[EV-20261208-UL-merger-or-acquisition-697df5|Sarantis Group acquires Baba brand from Unilever in Hungary]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-08 11:01 UTC)
 - **MEDIUM** [[EV-20261208-SPCX-enforcement-or-litigation-43cfce|New York Times Sues SpaceX Unit Over Copyrighted Content Used to Train Grok]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-08 11:32 UTC)
-- **MEDIUM** [[EV-20261208-THO-results-778284|THOR INDUSTRIES INC: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD disclosure]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 11:32 UTC)
-- **MEDIUM** [[EV-20261208-DLR-merger-or-acquisition-1bc372|Digital Realty Trust to Buy 65-Acre Land in Germany]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-08 11:32 UTC)
 
 ## Equities
 
@@ -53,23 +50,24 @@ Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead o
 - **HIGH** [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-08 19:02 UTC)
 - **HIGH** [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:19 UTC)
 - **HIGH** [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:32 UTC)
-- **MEDIUM** [[EV-20261208-BTG-results-ad5238|BTG Consulting Reports Interim Financial Results for Period Ending October 31, 2026]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 09:01 UTC)
+- **HIGH** [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; ALREADY REFLECTED IN PRICE; 2026-12-09 12:05 UTC)
 
 ## Fixed income
 
-- nothing material in the window
+- **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
 
 ## Credit
 
+- **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
 - **MEDIUM** [[EV-20261208-FLUT-credit-rating-374d42|Moody's Downgrades Credit Rating for Flutter Entertainment]] (credit rating; INSUFFICIENT EVIDENCE; 2026-12-08 12:32 UTC)
 
 ## Macroeconomics
 
-- nothing material in the window
+- **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
 
 ## FX
 
-- nothing material in the window
+- **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
 
 ## Commodities
 
@@ -77,12 +75,13 @@ Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead o
 
 ## Sector implications
 
-- Consumer Discretionary: ASO, AZO, CASY, GME, LULU, OLLI, THO
+- Consumer Discretionary: ASO, AZO, CASY, CHWY, GME, LULU, OLLI, THO
+- Consumer Staples: CPB
 - Financials: AON, ING
 - Health Care: LGND
 - Industrials: AVAV, LSTR, UNP, WFRD
-- Information Technology: BRZE, FLUT, MGNI, NAVN, SAIL, SNPS, SPCX
-- Materials: BTG, GFI, LEU, SMG, UL
+- Information Technology: ADBE, AVGO, BRZE, FLUT, MGNI, MSFT, MU, NAVN, SAIL, SNPS, SPCX
+- Materials: GFI, LEU, SMG, UL
 - Real Estate: DLR, O
 - Utilities: ETR, KMI
 - unmapped (SIC 3290): OC
@@ -91,6 +90,7 @@ Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead o
 - unmapped (SIC 5099): CNM
 - unmapped (SIC 7359): SUNB
 - unmapped (SIC 7389): BR
+- unmapped (SIC 7990): MTN
 
 ## Trading implications
 
@@ -101,27 +101,28 @@ Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead o
 - [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-BTG-results-ad5238|BTG Consulting Reports Interim Financial Results for Period Ending October 31, 2]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-UL-merger-or-acquisition-697df5|Sarantis Group acquires Baba brand from Unilever in Hungary]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-SPCX-enforcement-or-litigation-43cfce|New York Times Sues SpaceX Unit Over Copyrighted Content Used to Train Grok]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other eve]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
-- nothing that touches the long-term bot's holdings
+- [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]]: touches SGOV (context for the long-term bot; its momentum rule is unchanged)
 
 ## Portfolio risks
 
-- no material event touches the bots' current paper holdings
+- SGOV (Fixed income): [[EV-20261209-market-rate-decision-dc7f40]] (HIGH)
 
 ## Alerts (last 7 days)
 
+- 2026-12-09 22:30 UTC: [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (earnings)
+- 2026-12-09 22:30 UTC: [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (central-bank, portfolio)
 - 2026-12-08 22:18 UTC: [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (earnings)
 - 2026-12-08 13:58 UTC: [[EV-20261208-FLUT-credit-rating-374d42|Moody's Downgrades Credit Rating for Flutter Entertainment]] (credit)
 - 2026-12-07 22:25 UTC: [[EV-20261207-MAT-credit-event-107b42|MATTEL INC /DE/: 8-K Item 2.04 accelerated obligation]] (filing, credit)
 
 ## Upcoming catalysts
 
-- 2026-12-09 14:00 New York: FOMC statement and projections
 - 2026-12-10 08:30 New York: Consumer Price Index
 - 2026-12-10 08:30 New York: Real Earnings
 - 2026-12-10 08:30 New York: Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025
@@ -129,6 +130,7 @@ Last run: 99 items processed, 79 new events, 1 duplicate copies linked instead o
 - 2026-12-16 10:00 New York: Census of Fatal Occupational Injuries
 - 2026-12-16 10:00 New York: Employer Costs for Employee Compensation
 - 2026-12-17 08:30 New York: U.S. Import and Export Price Indexes
+- 2026-12-18 08:30 New York: U.S. International Transactions and Investment Position, 3rd Quarter 2026
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns

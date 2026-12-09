@@ -1,9 +1,37 @@
 {
- "generated": "2026-12-09T14:35:10+00:00",
+ "generated": "2026-12-09T22:30:57+00:00",
  "holdings_as_of": {
   "long-term": "2026-12-08T16:09:58+00:00",
-  "day-trader": "2026-12-08"
+  "day-trader": "2026-12-09"
  },
- "entries": [],
+ "entries": [
+  {
+   "event_id": "EV-20261209-market-rate-decision-dc7f40",
+   "instrument": "SGOV",
+   "bot": "long-term",
+   "market_value": 90681.716887,
+   "exposure": "Fixed income",
+   "materiality": "HIGH",
+   "holdings_as_of": {
+    "long-term": "2026-12-08T16:09:58+00:00",
+    "day-trader": "2026-12-09"
+   },
+   "fb42_scenarios": [
+    {
+     "name": "D1. Interest-rate shock, 7-10y Treasuries -10% (2022 (stocks and bonds fell together))",
+     "loss": -0.04646762402684885,
+     "loss_usd": -4272.915962425438,
+     "as_of": "2026-12-04T16:06 UTC"
+    },
+    {
+     "name": "D2. Interest-rate shock, 7-10y Treasuries -10% (before 2021 (bonds usually rose when stocks fell))",
+     "loss": 0.04140537678753057,
+     "loss_usd": 3807.4185868305694,
+     "as_of": "2026-12-04T16:06 UTC"
+    }
+   ],
+   "note": "routed to the portfolio risk agent (FB42); no rebalancing here"
+  }
+ ],
  "for": "the Portfolio Risk and Crash Protection Agent (FB42); research only, no rebalancing"
 }

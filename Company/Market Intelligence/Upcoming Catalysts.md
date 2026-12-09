@@ -10,11 +10,10 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-09 14:35 UTC (09:35 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-09 22:30 UTC (17:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
-| 2026-12-09 14:00 | FOMC statement and projections | Board of Governors of the Federal Reserve System | 14:00 New York, during the session: the day trader's open positions are exposed |
 | 2026-12-10 08:30 | Consumer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2026-12-10 08:30 | Real Earnings | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2026-12-10 08:30 | Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025 | U.S. Bureau of Economic Analysis | scheduled release |
@@ -30,43 +29,35 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-09 14
 
 ## News today on symbols the bots trade
 
-- PLTR: [[EV-20261207-PLTR-geopolitics-or-trade-2d9e41|Palantir Executive Participates in 2026 Army War College Industry Day]] (MEDIUM)
-- COST: [[EV-20261207-COST-results-d82e8d|Truist Securities Updates Costco Fiscal Q1 Sales Estimates]] (MEDIUM)
-- ORCL: Citigroup Adjusts Oracle Price Target (LOW)
-- NFLX: Stifel Initiates Coverage of Netflix with 'Hold' Rating (LOW)
-- UBER: MoffetNathanson Downgrades Uber Technologies to Neutral From Buy (LOW)
-- META: Meta Platforms Unveils 'Scam Alert' to Protect WhatsApp Users (LOW)
-- NVDA: [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (LOW)
-- CRM: Salesforce Collaborates with AICTE to Upskill Students (LOW)
-- CRM: Daiwa Securities Adjusts Price Target on Salesforce (LOW)
-- BAC: Wells Fargo Adjusts Price Target on Bank of America to $58 From $64 (LOW)
-- MSFT: Microsoft, Nvidia, and OpenAI Collaborate on AI Agent Data Interoperability (LOW)
-- COST: Analyst Price Target Adjustments for Costco Wholesale Corporation (LOW)
-- TSLA: BNP Paribas Downgrades Tesla to Underperform (LOW)
-- MU: Analysts Adjust Price Targets for Micron Technology (LOW)
-- JPM: Wells Fargo Adjusts Price Target on JPMorgan Chase to $385 From $390 (LOW)
-- DIS: Disney China Collaborates on Frozen-Themed Zone in Harbin (LOW)
-- WMT: Fiserv Launches Real-Time Pay by Bank for Walmart Customers (LOW)
-- TSLA: Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in Chin (LOW)
-- QCOM: Cerence and Qualcomm Collaborate to Bring Generative AI to Production Vehicles (LOW)
-- NFLX: Netflix and Expedia Launch 'Going Places with Emily' Campaign (LOW)
-- V: Lithic Launches 'Lithic Strata' Using Visa Intelligent Commerce for AI Agent Payments (LOW)
-- INTC: Duality Technologies Collaborates with Intel and Red Hat on Sovereign AI (LOW)
-- TSLA: Departure of Tesla's Battery Production Chief (LOW)
-- COST: My Arcade Launches NAMCO LEGENDARY Micro Player Max Exclusively at Costco (LOW)
-- UBER: CVS Pharmacy and Uber Eats Launch Rewards Partnership (LOW)
-- AAPL: Apple Launches Managed Financing for iPhone in South Africa (LOW)
-- AMD: ADVANCED MICRO DEVICES INC: 8-K Item 5.02 director or officer change (LOW)
-- PLTR: Palantir Secures $300 Million AI Software Contract with Poland (LOW)
-- BAC: Banks Under Regulatory Scrutiny Over AI Agent Liability (LOW)
-- META: Meta Platforms, Inc.: 8-K Item 5.02 director or officer change (LOW)
+- WMT: M&M'S POP'd Brownie Crunch Launch at Walmart (pending)
+- V: Visa Partners with HopeGoo for Travel Benefits in Hong Kong and Macau (pending)
+- MA: eBay and Bread Financial Launch New Mastercard for U.S. Customers (pending)
+- ORCL: Oppenheimer Adjusts Price Target on Oracle to $225 (pending)
+- META: UK Competition Authority Investigates Meta Over WhatsApp AI Agent Access (pending)
+- BA: Boeing to Distribute Layoff Notices Amid 737 Production Challenges (pending)
+- COST: Costain Appoints Jonathan Wareham as Rail Sector Director (pending)
+- MSFT: [[EV-20261209-MSFT-technology-or-product-98f539|Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows]] (pending)
+- COST: Hypershell Launches AI-Powered Exoskeletons at Costco (pending)
+- UBER: Uber Launches Reusable Line of Credit for Eligible US Drivers and Couriers (pending)
+- PLTR: Oracle and Palantir Collaborate on NATO AI Defense Solutions (pending)
+- CRM: Google Cloud and Salesforce Announce 'Geminiforce' Strategic Partnership (pending)
+- CAT: Baird Adjusts Caterpillar Price Target to $614 From $729 (pending)
+- MU: [[EV-20261209-MU-capital-return-634a1b|Micron Technology Share Repurchase Restrictions Expire]] (pending)
+- ORCL: Oracle Collaborates with NATO DIANA on AI-Enabled Defense Innovation (pending)
+- TSLA: German Transport Minister Signals Potential EU Approval for Tesla's Full Self-Driving Syst (pending)
+- ADBE: [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]] (pending)
+- MSFT: MICROSOFT CORP: 8-K Item 5.07 (pending)
+- AVGO: [[EV-20261209-AVGO-results-2a85d3|Broadcom Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (pending)
+- AMZN: FINTECH.TV Launches Programming on Amazon Fire TV (pending)
+- NVDA: NVIDIA CORP: 8-K Item 5.02 director or officer change (pending)
 
-## Results dates announced by companies (3)
+## Results dates announced by companies (4)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
 - 2026-12-10: 51Talk Online Education Group (COE), [announcement](https://en.prnasia.com/releases/global/51talk-online-education-group-to-report-third-quarter-2026-financial-results-on-thursday-december-10-2026-559504.shtml) published 2026-12-08
 - 2026-12-14: CHAMPIONS ONCOLOGY, INC. (CSBR), [announcement](https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/champions-oncology-to-announce-second-quarter-financial-results-on-monday-d-1550244) published 2026-12-08
 - 2027-01-06: CONAGRA BRANDS INC. (CAG), [announcement](https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027) published 2026-12-04
+- 2027-01-26: ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE), [announcement](https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027) published 2026-12-09
 
 Related: [[00 - Daily Market Intelligence]]

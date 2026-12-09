@@ -1,49 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-09T14:35:10+00:00",
+ "updated": "2026-12-09T22:30:57+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
-   "ok": false,
-   "error": "no Alpaca keys in this environment",
-   "checked": "2026-12-09T14:35:10+00:00"
+   "ok": true,
+   "items": 568,
+   "newest": "2026-12-09T22:02:13+00:00",
+   "checked": "2026-12-09T22:30:57+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 0,
-   "newest": null,
-   "checked": "2026-12-09T14:35:10+00:00"
+   "items": 2,
+   "newest": "2026-12-09T19:00:00+00:00",
+   "checked": "2026-12-09T22:30:57+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 99,
-   "newest": "2026-12-09T14:25:49+00:00",
-   "checked": "2026-12-09T14:35:10+00:00"
+   "items": 100,
+   "newest": "2026-12-09T22:30:11+00:00",
+   "checked": "2026-12-09T22:30:57+00:00"
   }
  },
- "last_refresh": "2026-12-09T14:35:10+00:00",
+ "last_refresh": "2026-12-09T22:30:57+00:00",
  "totals": {
-  "processed": 5641,
-  "no_event_type": 2769,
-  "new_events": 2474,
-  "linked_follow_ups": 217,
-  "duplicates_removed": 24,
+  "processed": 6311,
+  "no_event_type": 3017,
+  "new_events": 2882,
+  "linked_follow_ups": 227,
+  "duplicates_removed": 28,
   "already_known": 157,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 2594,
- "material_events": 73,
+ "events_stored": 3002,
+ "material_events": 81,
  "materiality_counts": {
-  "HIGH": 13,
-  "MEDIUM": 60,
-  "LOW": 2514,
+  "HIGH": 16,
+  "MEDIUM": 65,
+  "LOW": 2921,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261208-GME-results-3e68e9",
- "assessments": 281,
- "outcomes": 251,
+ "latest_material_event": "EV-20261209-AVGO-results-2a85d3",
+ "assessments": 300,
+ "outcomes": 281,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",
