@@ -638,6 +638,84 @@
    "evidence": "state/h051/results.json; tools/h051/PREREG.md; note 25 - Small-Cap Value Check",
    "updated": "2026-12-09",
    "variants": 290
+  },
+  {
+   "id": "H-052",
+   "idea": "Parabolic SAR trend rule from GitHub (je-suis-tm/quant-trading): hold SPY while the SAR (0.02/0.2) is below the close, else cash",
+   "key": "0 02 2 below cash close else from github hold is je parabolic quant rule sar spy suis tm trading trend while",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-09",
+   "status": "dead",
+   "why": "Pre-registered GitHub strategies check 9 Dec 2026 (tools/gh_strategies/PREREG.md), source parameters, no tuning, one of 6 rules tested (Holm-corrected). Post-publication Sep 2018 - Nov 2025 after 10 bp costs, next-open fills: failed 5 of 5 pass lines (1_cagr_beats_spy, 2_sharpe_beats_spy_holm, 3_worst_fall_within_25pct, 4_beats_spy_at_double_costs, 5_beats_spy_in_both_halves).",
+   "evidence": "SPY 2018-09-04..2025-11-26: CAGR 4.2% vs SPY 14.3%; Sharpe 0.19 vs 0.66 (bootstrap p 0.92); worst fall -28.4% vs -32.0%; exposure 61%; double costs CAGR 1.0%. Pre-publication 1993-01-29..2018-08-30: CAGR -2.0%, Sharpe -0.32. Note: 26 - GitHub Strategies Check.",
+   "updated": "2026-12-09",
+   "variants": 1
+  },
+  {
+   "id": "H-053",
+   "idea": "Heikin-Ashi contrarian rule from GitHub (je-suis-tm/quant-trading): buy SPY in thirds on a strengthening bearish HA candle, sell all on a bullish one",
+   "key": "all ashi bearish bullish buy candle contrarian from github ha heikin in je one quant rule sell spy strengthening suis thirds tm trading",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-09",
+   "status": "dead",
+   "why": "Pre-registered GitHub strategies check 9 Dec 2026 (tools/gh_strategies/PREREG.md), source parameters, no tuning, one of 6 rules tested (Holm-corrected). Post-publication Sep 2018 - Nov 2025 after 10 bp costs, next-open fills: failed 5 of 5 pass lines (1_cagr_beats_spy, 2_sharpe_beats_spy_holm, 3_worst_fall_within_25pct, 4_beats_spy_at_double_costs, 5_beats_spy_in_both_halves).",
+   "evidence": "SPY 2018-09-04..2025-11-26: CAGR 2.8% vs SPY 14.3%; Sharpe 0.07 vs 0.66 (bootstrap p 0.99); worst fall -28.8% vs -32.0%; exposure 19%; double costs CAGR 1.3%. Pre-publication 1993-01-29..2018-08-30: CAGR 5.1%, Sharpe 0.30. Note: 26 - GitHub Strategies Check.",
+   "updated": "2026-12-09",
+   "variants": 1
+  },
+  {
+   "id": "H-054",
+   "idea": "Option expiration week from GitHub (QuantConnect strategy library): hold SPY from the Monday open of monthly options-expiry week to the expiry-day open",
+   "key": "day expiration expiry from github hold library monday monthly open option options quantconnect spy strategy to week",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-09",
+   "status": "dead",
+   "why": "Pre-registered GitHub strategies check 9 Dec 2026 (tools/gh_strategies/PREREG.md), source parameters, no tuning, one of 6 rules tested (Holm-corrected). Post-publication Sep 2018 - Nov 2025 after 10 bp costs, next-open fills: failed 4 of 5 pass lines (1_cagr_beats_spy, 2_sharpe_beats_spy_holm, 4_beats_spy_at_double_costs, 5_beats_spy_in_both_halves).",
+   "evidence": "SPY 2018-09-04..2025-11-26: CAGR 1.0% vs SPY 14.3%; Sharpe -0.18 vs 0.66 (bootstrap p 0.98); worst fall -20.3% vs -32.0%; exposure 19%; double costs CAGR -1.4%. Pre-publication 1993-01-29..2018-08-30: CAGR 4.7%, Sharpe 0.31. Note: 26 - GitHub Strategies Check.",
+   "updated": "2026-12-09",
+   "variants": 1
+  },
+  {
+   "id": "H-055",
+   "idea": "January Barometer from GitHub (QuantConnect strategy library): hold SPY in January, then for the rest of the year only if January rose, else T-bills",
+   "key": "barometer bills else for from github hold if in january library only quantconnect rest rose spy strategy t then year",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-09",
+   "status": "dead",
+   "why": "Pre-registered GitHub strategies check 9 Dec 2026 (tools/gh_strategies/PREREG.md), source parameters, no tuning, one of 6 rules tested (Holm-corrected). Post-publication Sep 2018 - Nov 2025 after 10 bp costs, next-open fills: failed 4 of 5 pass lines (1_cagr_beats_spy, 2_sharpe_beats_spy_holm, 4_beats_spy_at_double_costs, 5_beats_spy_in_both_halves).",
+   "evidence": "SPY 2018-09-04..2025-11-26: CAGR 10.2% vs SPY 14.3%; Sharpe 0.64 vs 0.66 (bootstrap p 0.53); worst fall -19.8% vs -32.0%; exposure 62%; double costs CAGR 10.1%. Pre-publication 1993-01-29..2018-08-30: CAGR 7.5%, Sharpe 0.44. Note: 26 - GitHub Strategies Check.",
+   "updated": "2026-12-09",
+   "variants": 1
+  },
+  {
+   "id": "H-056",
+   "idea": "VIX spike entry from GitHub (QuantConnect strategy library): buy SPY when the VIX closes above its 2-year 90th percentile, sell below the 10th",
+   "key": "10th 2 90th above below buy closes entry from github its library percentile quantconnect sell spike spy strategy vix when year",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-09",
+   "status": "dead",
+   "why": "Pre-registered GitHub strategies check 9 Dec 2026 (tools/gh_strategies/PREREG.md), source parameters, no tuning, one of 6 rules tested (Holm-corrected). Post-publication Sep 2018 - Nov 2025 after 10 bp costs, next-open fills: failed 5 of 5 pass lines (1_cagr_beats_spy, 2_sharpe_beats_spy_holm, 3_worst_fall_within_25pct, 4_beats_spy_at_double_costs, 5_beats_spy_in_both_halves).",
+   "evidence": "SPY 2018-09-04..2025-11-26: CAGR 11.3% vs SPY 14.3%; Sharpe 0.54 vs 0.66 (bootstrap p 0.84); worst fall -29.2% vs -32.0%; exposure 78%; double costs CAGR 11.3%. Pre-publication 1993-01-29..2018-08-30: CAGR 7.1%, Sharpe 0.36. Note: 26 - GitHub Strategies Check.",
+   "updated": "2026-12-09",
+   "variants": 1
+  },
+  {
+   "id": "H-057",
+   "idea": "Lunar cycle from GitHub (QuantConnect strategy library): hold emerging-market stocks (EEM) from the last-quarter to the first-quarter moon",
+   "key": "cycle eem emerging first from github hold last library lunar market moon quantconnect quarter stocks strategy to",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-09",
+   "status": "dead",
+   "why": "Pre-registered GitHub strategies check 9 Dec 2026 (tools/gh_strategies/PREREG.md), source parameters, no tuning, one of 6 rules tested (Holm-corrected). Post-publication Sep 2018 - Nov 2025 after 10 bp costs, next-open fills: failed 4 of 5 pass lines (1_cagr_beats_spy, 2_sharpe_beats_spy_holm, 4_beats_spy_at_double_costs, 5_beats_spy_in_both_halves).",
+   "evidence": "EEM 2018-09-04..2025-11-26: CAGR -1.5% vs SPY 14.3%; Sharpe -0.22 vs 0.66 (bootstrap p 0.99); worst fall -22.9% vs -32.0%; exposure 51%; double costs CAGR -3.9%. Pre-publication 2003-04-14..2018-08-30: CAGR 7.0%, Sharpe 0.41. Note: 26 - GitHub Strategies Check.",
+   "updated": "2026-12-09",
+   "variants": 1
   }
  ]
 }
