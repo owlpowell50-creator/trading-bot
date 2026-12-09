@@ -325,6 +325,37 @@ def render(status: dict = None, msgs: List[dict] = None) -> str:
     return "\n".join(p)
 
 
+def _ledger_md() -> str:
+    """Equity curves for the Charts plugin, a table of recent days, and a Dataview list of weekly reports."""
+    import csv
+    lt = []
+    try:
+        with (STATE / "equity.csv").open() as f:
+            lt = [(r["date"], float(r["equity"])) for r in csv.DictReader(f)]
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        dt = json.loads((STATE / "daytrade_live.json").read_text())
+        dtd = {d["date"]: float(d["equity"]) for d in dt.get("days", [])}
+    except Exception:  # noqa: BLE001
+        dtd = {}
+    ltd = dict(lt)
+    days = sorted(set(ltd) | set(dtd))[-90:]
+    fmt = lambda v: "null" if v is None else f"{v:.2f}"  # noqa: E731
+    out = ["## The ledger", "", "Paper equity of both bots, from the repo's own records (Charts plugin).", "",
+           "```chart", "type: line", f"labels: [{', '.join(repr(d) for d in days)}]", "series:",
+           "  - title: Long-term bot", f"    data: [{', '.join(fmt(ltd.get(d)) for d in days)}]",
+           "  - title: Day-trader bot", f"    data: [{', '.join(fmt(dtd.get(d)) for d in days)}]",
+           "tension: 0.25", "width: 100%", "labelColors: true", "fill: false", "beginAtZero: false", "spanGaps: true", "```", "",
+           "| Date | Long-term bot | Day-trader bot |", "|---|---|---|"]
+    for d in reversed(days[-10:]):
+        x, y = ltd.get(d), dtd.get(d)
+        out.append(f"| {d} | {'$' + format(x, ',.0f') if x else ''} | {'$' + format(y, ',.0f') if y else ''} |")
+    out += ["", "## Weekly reports", "", "```dataview", 'TABLE file.mtime AS "Updated" FROM "Bot/Quant Firm/Weekly"',
+            "SORT file.name DESC", "```", ""]
+    return "\n".join(out)
+
+
 def write() -> str:
     from . import hierarchy
     NOTES.mkdir(parents=True, exist_ok=True)
@@ -332,11 +363,12 @@ def write() -> str:
     (NOTES / "Firm Hierarchy.svg").write_text(hierarchy.render())
     cards.write()
     gallery = "\n".join(f"![[Cards/{a}.svg|200]]" for a in cards.CAST)
+    ledger = _ledger_md()
     (NOTES / "04 - Firm Office.md").write_text(
         "---\ncategories:\n  - \"[[Bot docs]]\"\ntags: [firm, office]\ncssclasses: [wide-page]\n---\n"
         "# Temple of the Firm\n\n"
         "The firm at work, animated, redrawn after every run (weekdays after the US close) and brought into the vault "
         "within minutes. Read-only and paper only: nothing here can trade.\n\n![[Firm Office.svg]]\n\n"
         "## The gods of the firm\n\nWho answers to whom, with each agent's latest word.\n\n![[Firm Hierarchy.svg]]\n\n"
-        "## The cards\n\nIn the Firm tab, click any worker in the temple to pop up its card.\n\n" + gallery + "\n")
+        "## The cards\n\nIn the Firm tab, click any worker in the temple to pop up its card.\n\n" + gallery + "\n\n" + ledger)
     return "Quant Firm/Firm Office.svg"
