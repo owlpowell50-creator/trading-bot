@@ -78,9 +78,18 @@ def _get(url: str, headers: dict) -> dict:
         return json.loads(r.read().decode())
 
 
+def data_keys() -> tuple:
+    """Alpaca market-data keys: the long-term paper pair, else the day trader's pair. Only GET requests for bars go to
+    DATA_HOST with them (never the trading API), so either paper account's pair serves. Never printed."""
+    for k, s in (("APCA_API_KEY_ID", "APCA_API_SECRET_KEY"), ("APCA_DT_KEY_ID", "APCA_DT_SECRET_KEY")):
+        if os.environ.get(k) and os.environ.get(s):
+            return os.environ[k], os.environ[s]
+    return "", ""
+
+
 def fetch_daily(symbols: List[str], start: str = START, get: Callable = None) -> Dict[str, Dict[str, float]]:
     """Adjusted daily closes from Alpaca's free data. Keys come from the environment and are never printed."""
-    key, sec = os.environ.get("APCA_API_KEY_ID", ""), os.environ.get("APCA_API_SECRET_KEY", "")
+    key, sec = data_keys()
     headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec}
     get = get or (lambda u: _get(u, headers))
     out: Dict[str, Dict[str, float]] = {}

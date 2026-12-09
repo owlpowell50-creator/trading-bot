@@ -59,6 +59,7 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
           THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
           THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
         run: python -m bot.theme_trader

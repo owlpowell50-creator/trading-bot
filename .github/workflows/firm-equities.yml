@@ -33,9 +33,11 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python -m firm guard
       - name: S&P 500 research (free data, no orders)
-        env:
+        env:                   # market data only; the day trader's pair is the fallback (firm/equities.py data_keys)
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python -m firm equities
       - name: Save
         if: always()

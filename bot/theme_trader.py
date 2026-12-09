@@ -129,7 +129,12 @@ def run(today: Optional[str] = None, http=None) -> dict:
     st = load()
     k = keys()
     live = http or (Client(*k) if k else None)
-    data = http or Client(os.environ.get("APCA_API_KEY_ID", ""), os.environ.get("APCA_API_SECRET_KEY", ""))
+    if http is None:
+        from firm import equities
+        dk = equities.data_keys()     # long-term pair, or the day trader's when the long-term key ID is blank
+        if not all(dk):
+            raise RuntimeError("no Alpaca paper keys for market data")
+    data = http or Client(*dk)
     if live is not None and http is None:
         check_account(live)
     px = last_closes(data, sorted(set(themes.ALL) | {"SPY", "QQQ"}))

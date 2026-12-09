@@ -69,6 +69,7 @@ In set B, the low-drawdown rotations held up in 2006-2016 but not after: the COR
 
 1. **Most profitable proven strategy: none.** After 525 tries and the luck correction, nothing beat buy-and-hold of the US market with confidence on unseen years.
 2. **Best candidate for a forward shadow test:** small-cap value with a 10-month market trend filter ([[H-051]], *testing*). It roughly matched the market's return path with half its beta and about half its worst fall in 1990-2016. It needs a tradable version (a small-cap value ETF), a check on 2017-2026 data, and a forward shadow run before anyone considers it, and it does not fit the 8% kill switch.
+   *Update 9 Dec 2026:* that check failed (0 of 4 pass lines on the IJS ETF, 2017-2025), and H-051 is now *dead*. See [[25 - Small-Cap Value Check]].
 3. **Dead:** the two pre-registered picks and the walk-forward picker ([[H-048]], [[H-049]], [[H-050]]).
 
 Only the owner marks a hypothesis alive or changes what a bot runs.
