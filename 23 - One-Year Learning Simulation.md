@@ -94,8 +94,7 @@ Oliver's QuantConnect momentum test (2017 onwards, top 50 of 500 stocks by momen
 
 Current model: CASH / NO-TRADE since 2026-12-04 (state/strategy_config.json): zero trades under the current model.
 
-> [!todo] Not replayed yet
-> The 5-minute bars need the day trader's market-data keys, which were empty in this branch's runs (main's runs have them). After this branch is merged: Actions -> One-year simulation -> Run, then `python -m tools.yearsim run`.
+What its ORB rules would have done (2025-12-09 to 2026-12-08, Alpaca market data, IEX feed, 5-minute bars): -0.4%, 497 trades, max drawdown -4.2%, expectancy -0.011 R, profit factor 0.98.
 
 ## Mistakes and wins: proposed lessons
 
@@ -133,9 +132,9 @@ Recorded in `state/yearsim/lessons.jsonl` (hash-chained). **None is approved**; 
 > **Evidence:** other strategies in the code, same costs: GEM +5.9%, TREND +7.8%, 60/40 +3.4%, SPY-TREND -3.5%, ENSEMBLE +9.8%
 > **What it means:** Choosing the year's winner would be selection on this data, which the owner ruled out. Any switch goes through PLAYBOOK section 13 with forward evidence.
 
-> [!failure] LY-09 (mistake, DISCOVERED): The day trader's ORB year could not be replayed yet: its market-data keys were empty in the work branch's runs
-> **Evidence:** 9 Dec 2026: 'Day trader month simulation' and 'One-year simulation' runs on the work branch got an empty APCA_DT_KEY_ID (MissingKeys); the same secret is present in main's runs (Technical analysis, 8 Dec)
-> **What it means:** Run Actions -> One-year simulation from main after merge. Under today's policy (cash since 4 Dec 2026) the current day-trader model makes zero trades, so the open question is only what its ORB rules would have done.
+> [!failure] LY-09 (mistake, DISCOVERED): The ORB rules would have made -0.4% on the day-trading account over the year (497 trades, max drawdown -4.2%)
+> **Evidence:** win rate +47%, expectancy -0.011 R, profit factor 0.98; by symbol {'SPY': {'trades': 248, 'pnl': 390.86}, 'QQQ': {'trades': 249, 'pnl': -812.3}}
+> **What it means:** The day trader itself held cash (policy since 4 Dec 2026). This scores what its rule family would have done; it does not reopen the FB40 verdict.
 
 ## Related
 

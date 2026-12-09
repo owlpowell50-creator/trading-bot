@@ -14,7 +14,7 @@
   "total_return": 0.19015565154127123,
   "vol": 0.1296158505298949,
   "sharpe": 1.136306097275571,
-  "beta": 0.5759697385161455,
+  "beta": 0.5759697385161453,
   "max_dd": -0.10419820512070821,
   "max_dd_date": "2026-11-20",
   "worst_day": -0.036202399402205265,
@@ -59,8 +59,8 @@
    "max_dd": -0.14101981062394864
   },
   "TREND": {
-   "total_return": 0.07815874837829972,
-   "max_dd": -0.08094410153332854
+   "total_return": 0.0781587483782995,
+   "max_dd": -0.08094410153332865
   },
   "60/40": {
    "total_return": 0.03404305093457349,
@@ -838,12 +838,91 @@
  ],
  "band_effect": {
   "with_band": 0.19015565154127123,
-  "without_band": 0.16329255880256932,
+  "without_band": 0.16329255880256954,
   "signals": 12,
   "trades_with_band": 6,
   "trades_without_band": 11
  },
- "daytrade": null,
+ "daytrade": {
+  "window": [
+   "2025-12-09",
+   "2026-12-08"
+  ],
+  "trades": 497,
+  "win_rate": 0.47283702213279677,
+  "expectancy_r": -0.011267605633802798,
+  "profit_factor": 0.9798306973111424,
+  "return": -0.0042144000000000625,
+  "max_dd": -0.041981099639813,
+  "first_8pct_dd": null,
+  "days_hit_2pct_stop": 0,
+  "by_symbol": {
+   "SPY": {
+    "trades": 248,
+    "pnl": 390.86
+   },
+   "QQQ": {
+    "trades": 249,
+    "pnl": -812.3
+   }
+  },
+  "by_month": {
+   "2025-12": {
+    "trades": 30,
+    "pnl": 52.39
+   },
+   "2026-01": {
+    "trades": 40,
+    "pnl": 333.98
+   },
+   "2026-02": {
+    "trades": 38,
+    "pnl": 2210.76
+   },
+   "2026-03": {
+    "trades": 44,
+    "pnl": -364.62
+   },
+   "2026-04": {
+    "trades": 42,
+    "pnl": -425.54
+   },
+   "2026-05": {
+    "trades": 40,
+    "pnl": -452.14
+   },
+   "2026-06": {
+    "trades": 41,
+    "pnl": -1293.75
+   },
+   "2026-07": {
+    "trades": 44,
+    "pnl": -685.68
+   },
+   "2026-08": {
+    "trades": 42,
+    "pnl": -457.34
+   },
+   "2026-09": {
+    "trades": 42,
+    "pnl": 266.07
+   },
+   "2026-10": {
+    "trades": 44,
+    "pnl": -378.69
+   },
+   "2026-11": {
+    "trades": 38,
+    "pnl": 722.51
+   },
+   "2026-12": {
+    "trades": 12,
+    "pnl": 50.61
+   }
+  },
+  "source": "Alpaca market data, IEX feed, 5-minute bars",
+  "keys_used": "day-trader keys"
+ },
  "day_trader_policy": "CASH / NO-TRADE since 2026-12-04 (state/strategy_config.json): zero trades under the current model",
  "lessons": [
   {
@@ -994,14 +1073,14 @@
    "lid": "LY-09",
    "kind": "mistake",
    "status": "DISCOVERED",
-   "category": "process",
-   "subcategory": "operations",
-   "scope": "general",
+   "category": "strategy",
+   "subcategory": "signal not validated",
+   "scope": "strategy",
    "bot": "day-trader",
    "strategy": "orb (daytrade_month rules)",
-   "title": "The day trader's ORB year could not be replayed yet: its market-data keys were empty in the work branch's runs",
-   "evidence": "9 Dec 2026: 'Day trader month simulation' and 'One-year simulation' runs on the work branch got an empty APCA_DT_KEY_ID (MissingKeys); the same secret is present in main's runs (Technical analysis, 8 Dec)",
-   "meaning": "Run Actions -> One-year simulation from main after merge. Under today's policy (cash since 4 Dec 2026) the current day-trader model makes zero trades, so the open question is only what its ORB rules would have done.",
+   "title": "The ORB rules would have made -0.4% on the day-trading account over the year (497 trades, max drawdown -4.2%)",
+   "evidence": "win rate +47%, expectancy -0.011 R, profit factor 0.98; by symbol {'SPY': {'trades': 248, 'pnl': 390.86}, 'QQQ': {'trades': 249, 'pnl': -812.3}}",
+   "meaning": "The day trader itself held cash (policy since 4 Dec 2026). This scores what its rule family would have done; it does not reopen the FB40 verdict.",
    "window": [
     "2025-12-09",
     "2026-12-08"
