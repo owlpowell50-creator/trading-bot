@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0000726958-26-000093  Size:
 
 ## AFFECTED MARKETS
 
-- CASEYS GENERAL STORES INC (CASY): CIK 726958, Nasdaq, sector Consumer Discretionary (SIC 5500 Retail-Auto Dealers & Gasoline Stations, approximate mapping)
+- [[CASEYS GENERAL STORES INC (CASY)|CASEYS GENERAL STORES INC (CASY)]]: CIK 726958, Nasdaq, sector Consumer Discretionary (SIC 5500 Retail-Auto Dealers & Gasoline Stations, approximate mapping)
 - Instruments: CASY, XLY
 - Countries: United States
 
@@ -134,4 +134,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0000726958-26-000093  Size:
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CASEYS GENERAL STORES INC (CASY) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CASEYS GENERAL STORES INC (CASY)]] · [[00 - Trading Opportunity Agent]]

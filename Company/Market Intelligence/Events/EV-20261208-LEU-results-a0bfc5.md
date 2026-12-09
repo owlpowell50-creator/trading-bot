@@ -39,7 +39,7 @@ Centrus Energy Announces Accelerated Uranium Enrichment Buildout and Raises 2026
 
 ## AFFECTED MARKETS
 
-- CENTRUS ENERGY CORP (LEU): CIK 1065059, NYSE, sector Materials (SIC 1400 Mining & Quarrying of  Nonmetallic Minerals (No Fuels), approximate mapping)
+- [[CENTRUS ENERGY CORP (LEU)|CENTRUS ENERGY CORP (LEU)]]: CIK 1065059, NYSE, sector Materials (SIC 1400 Mining & Quarrying of  Nonmetallic Minerals (No Fuels), approximate mapping)
 - Instruments: LEU, XLB
 - Countries: —
 
@@ -130,4 +130,4 @@ Centrus Energy Announces Accelerated Uranium Enrichment Buildout and Raises 2026
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CENTRUS ENERGY CORP (LEU) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CENTRUS ENERGY CORP (LEU)]] · [[00 - Trading Opportunity Agent]]

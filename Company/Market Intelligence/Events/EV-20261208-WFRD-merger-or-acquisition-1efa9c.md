@@ -39,7 +39,7 @@ Weatherford International to Acquire Norwegian Reservoir Tech Firm. Classified *
 
 ## AFFECTED MARKETS
 
-- Weatherford International Corp (WFRD): CIK 1603923, Nasdaq, sector Industrials (SIC 3533 Oil & Gas Field Machinery & Equipment, approximate mapping)
+- [[Weatherford International Corp (WFRD)|Weatherford International Corp (WFRD)]]: CIK 1603923, Nasdaq, sector Industrials (SIC 3533 Oil & Gas Field Machinery & Equipment, approximate mapping)
 - Instruments: WFRD, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ Weatherford International to Acquire Norwegian Reservoir Tech Firm. Classified *
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Weatherford International Corp (WFRD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Weatherford International Corp (WFRD)]] · [[00 - Trading Opportunity Agent]]

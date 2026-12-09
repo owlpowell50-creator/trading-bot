@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001193125-26-491035  Size:
 
 ## AFFECTED MARKETS
 
-- SYNOPSYS INC (SNPS): CIK 883241, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[SYNOPSYS INC (SNPS)|SYNOPSYS INC (SNPS)]]: CIK 883241, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: SNPS, XLK
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001193125-26-491035  Size:
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> HIGH (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SYNOPSYS INC (SNPS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SYNOPSYS INC (SNPS)]] · [[00 - Trading Opportunity Agent]]

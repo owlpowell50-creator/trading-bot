@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08T22:18:23+00:00",
- "for_session": "2026-12-08",
+ "generated": "2026-12-09T14:35:10+00:00",
+ "for_session": "2026-12-09",
  "upcoming": [
   {
    "at": "2026-12-09T19:00:00+00:00",
@@ -89,6 +89,22 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "note": "scheduled release",
    "major": false
+  },
+  {
+   "at": "2026-12-23T13:30:00+00:00",
+   "at_ny": "2026-12-23T08:30:00-05:00",
+   "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "note": "08:30 New York, before the open: GDP and PCE inflation can move rates and stocks",
+   "major": true
+  },
+  {
+   "at": "2026-12-23T13:30:00+00:00",
+   "at_ny": "2026-12-23T08:30:00-05:00",
+   "name": "Personal Income and Outlays, November 2026",
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "note": "08:30 New York, before the open: GDP and PCE inflation can move rates and stocks",
+   "major": true
   }
  ],
  "watch_news": [
@@ -145,7 +161,7 @@
    "event_id": "EV-20261208-NVDA-enforcement-or-litigation-eae3ad",
    "headline": "NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement",
    "category": "enforcement or litigation",
-   "materiality": "MEDIUM",
+   "materiality": "LOW",
    "published_at": "2026-12-08T11:32:05+00:00"
   },
   {
@@ -225,7 +241,7 @@
    "event_id": "EV-20261208-WMT-technology-or-product-799121",
    "headline": "Fiserv Launches Real-Time Pay by Bank for Walmart Customers",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T14:31:24+00:00"
   },
   {
@@ -233,7 +249,7 @@
    "event_id": "EV-20261208-TSLA-regulatory-or-legal-update-0664f0",
    "headline": "Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in China",
    "category": "regulatory or legal update",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T14:31:42+00:00"
   },
   {
@@ -241,7 +257,7 @@
    "event_id": "EV-20261208-QCOM-technology-or-product-65aa7d",
    "headline": "Cerence and Qualcomm Collaborate to Bring Generative AI to Production Vehicles",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T14:31:43+00:00"
   },
   {
@@ -249,7 +265,7 @@
    "event_id": "EV-20261208-NFLX-technology-or-product-86761e",
    "headline": "Netflix and Expedia Launch 'Going Places with Emily' Campaign",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T14:31:50+00:00"
   },
   {
@@ -257,7 +273,7 @@
    "event_id": "EV-20261208-V-technology-or-product-60133b",
    "headline": "Lithic Launches 'Lithic Strata' Using Visa Intelligent Commerce for AI Agent Payments",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T16:01:37+00:00"
   },
   {
@@ -265,7 +281,7 @@
    "event_id": "EV-20261208-INTC-technology-or-product-db9f5d",
    "headline": "Duality Technologies Collaborates with Intel and Red Hat on Sovereign AI",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T16:01:54+00:00"
   },
   {
@@ -273,7 +289,7 @@
    "event_id": "EV-20261208-TSLA-management-change-38b811",
    "headline": "Departure of Tesla's Battery Production Chief",
    "category": "management change",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T19:01:34+00:00"
   },
   {
@@ -281,7 +297,7 @@
    "event_id": "EV-20261208-COST-technology-or-product-f47c9e",
    "headline": "My Arcade Launches NAMCO LEGENDARY Micro Player Max Exclusively at Costco",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T19:01:36+00:00"
   },
   {
@@ -289,7 +305,7 @@
    "event_id": "EV-20261208-UBER-technology-or-product-d596fb",
    "headline": "CVS Pharmacy and Uber Eats Launch Rewards Partnership",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T19:02:02+00:00"
   },
   {
@@ -297,7 +313,7 @@
    "event_id": "EV-20261208-AAPL-technology-or-product-af90e2",
    "headline": "Apple Launches Managed Financing for iPhone in South Africa",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T20:01:34+00:00"
   },
   {
@@ -305,7 +321,7 @@
    "event_id": "EV-20261208-AMD-management-change-91c390",
    "headline": "ADVANCED MICRO DEVICES INC: 8-K Item 5.02 director or officer change",
    "category": "management change",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T21:09:08+00:00"
   },
   {
@@ -313,7 +329,7 @@
    "event_id": "EV-20261208-PLTR-financing-e45145",
    "headline": "Palantir Secures $300 Million AI Software Contract with Poland",
    "category": "financing",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T21:31:26+00:00"
   },
   {
@@ -321,7 +337,7 @@
    "event_id": "EV-20261208-h902a3f-regulatory-or-legal-update-0f8ae7",
    "headline": "Banks Under Regulatory Scrutiny Over AI Agent Liability",
    "category": "regulatory or legal update",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T21:31:29+00:00"
   },
   {
@@ -329,7 +345,7 @@
    "event_id": "EV-20261208-META-management-change-32532a",
    "headline": "Meta Platforms, Inc.: 8-K Item 5.02 director or officer change",
    "category": "management change",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-08T21:38:52+00:00"
   }
  ],

@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-08
+updated: 2026-12-09
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-08 22:18 UTC (17:18 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-09 14:35 UTC (09:35 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -25,6 +25,8 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-08 22
 | 2026-12-18 08:30 | U.S. International Transactions and Investment Position, 3rd Quarter 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2026-12-18 10:00 | Work Experience of the Population (Annual) | U.S. Bureau of Labor Statistics | scheduled release |
 | 2026-12-18 10:00 | State Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
+| 2026-12-23 08:30 | GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 | U.S. Bureau of Economic Analysis | 08:30 New York, before the open: GDP and PCE inflation can move rates and stocks |
+| 2026-12-23 08:30 | Personal Income and Outlays, November 2026 | U.S. Bureau of Economic Analysis | 08:30 New York, before the open: GDP and PCE inflation can move rates and stocks |
 
 ## News today on symbols the bots trade
 
@@ -34,7 +36,7 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-08 22
 - NFLX: Stifel Initiates Coverage of Netflix with 'Hold' Rating (LOW)
 - UBER: MoffetNathanson Downgrades Uber Technologies to Neutral From Buy (LOW)
 - META: Meta Platforms Unveils 'Scam Alert' to Protect WhatsApp Users (LOW)
-- NVDA: [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (MEDIUM)
+- NVDA: [[EV-20261208-NVDA-enforcement-or-litigation-eae3ad|NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement]] (LOW)
 - CRM: Salesforce Collaborates with AICTE to Upskill Students (LOW)
 - CRM: Daiwa Securities Adjusts Price Target on Salesforce (LOW)
 - BAC: Wells Fargo Adjusts Price Target on Bank of America to $58 From $64 (LOW)
@@ -44,20 +46,20 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-08 22
 - MU: Analysts Adjust Price Targets for Micron Technology (LOW)
 - JPM: Wells Fargo Adjusts Price Target on JPMorgan Chase to $385 From $390 (LOW)
 - DIS: Disney China Collaborates on Frozen-Themed Zone in Harbin (LOW)
-- WMT: Fiserv Launches Real-Time Pay by Bank for Walmart Customers (pending)
-- TSLA: Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in Chin (pending)
-- QCOM: Cerence and Qualcomm Collaborate to Bring Generative AI to Production Vehicles (pending)
-- NFLX: Netflix and Expedia Launch 'Going Places with Emily' Campaign (pending)
-- V: Lithic Launches 'Lithic Strata' Using Visa Intelligent Commerce for AI Agent Payments (pending)
-- INTC: Duality Technologies Collaborates with Intel and Red Hat on Sovereign AI (pending)
-- TSLA: Departure of Tesla's Battery Production Chief (pending)
-- COST: My Arcade Launches NAMCO LEGENDARY Micro Player Max Exclusively at Costco (pending)
-- UBER: CVS Pharmacy and Uber Eats Launch Rewards Partnership (pending)
-- AAPL: Apple Launches Managed Financing for iPhone in South Africa (pending)
-- AMD: ADVANCED MICRO DEVICES INC: 8-K Item 5.02 director or officer change (pending)
-- PLTR: Palantir Secures $300 Million AI Software Contract with Poland (pending)
-- BAC: Banks Under Regulatory Scrutiny Over AI Agent Liability (pending)
-- META: Meta Platforms, Inc.: 8-K Item 5.02 director or officer change (pending)
+- WMT: Fiserv Launches Real-Time Pay by Bank for Walmart Customers (LOW)
+- TSLA: Tesla Receives Partial Regulatory Approval for Advanced Driver-Assistance Features in Chin (LOW)
+- QCOM: Cerence and Qualcomm Collaborate to Bring Generative AI to Production Vehicles (LOW)
+- NFLX: Netflix and Expedia Launch 'Going Places with Emily' Campaign (LOW)
+- V: Lithic Launches 'Lithic Strata' Using Visa Intelligent Commerce for AI Agent Payments (LOW)
+- INTC: Duality Technologies Collaborates with Intel and Red Hat on Sovereign AI (LOW)
+- TSLA: Departure of Tesla's Battery Production Chief (LOW)
+- COST: My Arcade Launches NAMCO LEGENDARY Micro Player Max Exclusively at Costco (LOW)
+- UBER: CVS Pharmacy and Uber Eats Launch Rewards Partnership (LOW)
+- AAPL: Apple Launches Managed Financing for iPhone in South Africa (LOW)
+- AMD: ADVANCED MICRO DEVICES INC: 8-K Item 5.02 director or officer change (LOW)
+- PLTR: Palantir Secures $300 Million AI Software Contract with Poland (LOW)
+- BAC: Banks Under Regulatory Scrutiny Over AI Agent Liability (LOW)
+- META: Meta Platforms, Inc.: 8-K Item 5.02 director or officer change (LOW)
 
 ## Results dates announced by companies (3)
 

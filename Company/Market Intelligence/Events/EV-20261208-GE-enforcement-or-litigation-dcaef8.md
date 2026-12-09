@@ -39,7 +39,7 @@ Geneva Trader Pleads Guilty to Insider Trading Ahead of 2014 GE-Alstom Deal. Cla
 
 ## AFFECTED MARKETS
 
-- GENERAL ELECTRIC CO (GE): CIK 40545, NYSE, sector unmapped (SIC 3600) (SIC 3600 Electronic & Other Electrical Equipment (No Computer Equip), approximate mapping)
+- [[GENERAL ELECTRIC CO (GE)|GENERAL ELECTRIC CO (GE)]]: CIK 40545, NYSE, sector unmapped (SIC 3600) (SIC 3600 Electronic & Other Electrical Equipment (No Computer Equip), approximate mapping)
 - Instruments: GE
 - Countries: —
 
@@ -116,4 +116,4 @@ Geneva Trader Pleads Guilty to Insider Trading Ahead of 2014 GE-Alstom Deal. Cla
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GENERAL ELECTRIC CO (GE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GENERAL ELECTRIC CO (GE)]] · [[00 - Trading Opportunity Agent]]

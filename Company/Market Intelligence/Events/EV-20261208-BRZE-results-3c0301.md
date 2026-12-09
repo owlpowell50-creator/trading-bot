@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001676238-26-000047  Size:
 
 ## AFFECTED MARKETS
 
-- Braze, Inc. (BRZE): CIK 1676238, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Braze, Inc. (BRZE)|Braze, Inc. (BRZE)]]: CIK 1676238, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: BRZE, XLK
 - Countries: United States
 
@@ -134,4 +134,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001676238-26-000047  Size:
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Braze, Inc. (BRZE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Braze, Inc. (BRZE)]] · [[00 - Trading Opportunity Agent]]

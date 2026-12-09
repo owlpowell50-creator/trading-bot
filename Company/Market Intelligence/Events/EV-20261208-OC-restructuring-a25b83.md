@@ -39,7 +39,7 @@ Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review. Classi
 
 ## AFFECTED MARKETS
 
-- Owens Corning (OC): CIK 1370946, NYSE, sector unmapped (SIC 3290) (SIC 3290 Abrasive, Asbestos & Misc Nonmetallic Mineral Prods, approximate mapping)
+- [[Owens Corning (OC)|Owens Corning (OC)]]: CIK 1370946, NYSE, sector unmapped (SIC 3290) (SIC 3290 Abrasive, Asbestos & Misc Nonmetallic Mineral Prods, approximate mapping)
 - Instruments: OC
 - Countries: —
 
@@ -116,4 +116,4 @@ Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review. Classi
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> HIGH (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Owens Corning (OC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Owens Corning (OC)]] · [[00 - Trading Opportunity Agent]]

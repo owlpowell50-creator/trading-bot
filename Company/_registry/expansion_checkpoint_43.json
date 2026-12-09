@@ -1,45 +1,44 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-08T22:18:23+00:00",
+ "updated": "2026-12-09T14:35:10+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
-   "ok": true,
-   "items": 1056,
-   "newest": "2026-12-08T22:02:03+00:00",
-   "checked": "2026-12-08T22:18:23+00:00"
+   "ok": false,
+   "error": "no Alpaca keys in this environment",
+   "checked": "2026-12-09T14:35:10+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-08T22:18:23+00:00"
+   "checked": "2026-12-09T14:35:10+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 100,
-   "newest": "2026-12-08T22:17:42+00:00",
-   "checked": "2026-12-08T22:18:23+00:00"
+   "items": 99,
+   "newest": "2026-12-09T14:25:49+00:00",
+   "checked": "2026-12-09T14:35:10+00:00"
   }
  },
- "last_refresh": "2026-12-08T22:18:23+00:00",
+ "last_refresh": "2026-12-09T14:35:10+00:00",
  "totals": {
-  "processed": 5542,
-  "no_event_type": 2767,
-  "new_events": 2395,
+  "processed": 5641,
+  "no_event_type": 2769,
+  "new_events": 2474,
   "linked_follow_ups": 217,
-  "duplicates_removed": 23,
-  "already_known": 140,
+  "duplicates_removed": 24,
+  "already_known": 157,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 2515,
+ "events_stored": 2594,
  "material_events": 73,
  "materiality_counts": {
   "HIGH": 13,
   "MEDIUM": 60,
-  "LOW": 2442,
+  "LOW": 2514,
   "INSUFFICIENT EVIDENCE": 0
  },
  "latest_material_event": "EV-20261208-GME-results-3e68e9",

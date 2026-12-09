@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001397187-26-000149  Size:
 
 ## AFFECTED MARKETS
 
-- lululemon athletica inc. (LULU): CIK 1397187, Nasdaq, sector Consumer Discretionary (SIC 2300 Apparel & Other Finishd Prods of  Fabrics & Similar Matl, approximate mapping)
+- [[lululemon athletica inc. (LULU)|lululemon athletica inc. (LULU)]]: CIK 1397187, Nasdaq, sector Consumer Discretionary (SIC 2300 Apparel & Other Finishd Prods of  Fabrics & Similar Matl, approximate mapping)
 - Instruments: LULU, XLY
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-08  AccNo:  0001397187-26-000149  Size:
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · lululemon athletica inc. (LULU) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[lululemon athletica inc. (LULU)]] · [[00 - Trading Opportunity Agent]]
