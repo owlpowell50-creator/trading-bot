@@ -1,10 +1,13 @@
 # Runs the trading bot on GitHub's servers every weekday, even when your Mac is off. (Alpaca paper since 2026-11-12, keys added)
-# 15:05 UTC = 10:05 New York in winter (11:05 in summer) - after the US market opens.
+# Trades near the close (owner's instruction, 9 Dec 2026): the job starts early because GitHub's scheduler can run
+# late, then waits until 15:45 New York, when spreads are tight and prices are close to the closing prices the
+# backtests use. Two cron lines per slot because of daylight saving; the wait step skips anything outside the window.
+#   19:20 UTC = 14:20 New York in winter / 15:20 in summer;  19:40 UTC = 14:40 winter / 15:40 summer (backup)
 name: Trading bot daily run
 on:
   schedule:
-    - cron: "5 15 * * 1-5"
-    - cron: "35 18 * * 1-5"     # backup: GitHub sometimes skips a scheduled run (it missed 2026-11-14)
+    - cron: "20 19 * * 1-5"
+    - cron: "40 19 * * 1-5"     # backup: GitHub sometimes skips a scheduled run (it missed 2026-11-14)
   workflow_dispatch: {}        # "Run workflow" button for a manual run
   # No push trigger: a run on push records today's date, and then today's scheduled run skips itself.
   # No catch-up input either: a run before the open values the account at pre-market prices (on 3 Dec 2026 that was
@@ -18,7 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -31,11 +34,31 @@ jobs:
           if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$last" = "$(date -u +%F)" ]; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Already ran today - nothing to do."
           fi
-      - name: Self-tests
+      - name: Wait for 15:45 New York (skip outside 13:00-15:50 on scheduled runs)
         if: steps.gate.outputs.skip != '1'
+        id: clock
+        run: |
+          python - <<'PY'
+          import os, time
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          ny = datetime.now(ZoneInfo("America/New_York"))
+          mins = ny.hour * 60 + ny.minute
+          manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          out = open(os.environ["GITHUB_OUTPUT"], "a")
+          if not manual and not (13 * 60 <= mins <= 15 * 60 + 50):
+              print(f"New York time {ny:%H:%M} is outside the 13:00-15:50 window: skipping this slot.")
+              out.write("skip=1\n")
+          elif not manual and mins < 15 * 60 + 45:
+              wait = (15 * 60 + 45 - mins) * 60 - ny.second
+              print(f"New York time {ny:%H:%M}: waiting {wait // 60} min for 15:45.")
+              time.sleep(max(0, wait))
+          PY
+      - name: Self-tests
+        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         run: python run.py test
       - name: Daily run (download prices, check, trade if due, write notes)
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         id: bot
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}         # only used in alpaca modes
@@ -52,7 +75,7 @@ jobs:
           exit 0
       - name: Learning journal (record the long-term bot's run; never trades)
         id: learn
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         continue-on-error: true
         run: |
           git fetch -q origin main || true
@@ -66,7 +89,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh issue create --title "$(cat state/alert_title.txt)" --body-file state/alert.md
       - name: Save notes and account state back to the repo
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         run: |
           git config user.name "trading-bot"
           git config user.email "trading-bot@users.noreply.github.com"
@@ -74,7 +97,7 @@ jobs:
           git commit -m "Bot run $(date -u +%Y-%m-%d)" || echo "nothing changed"
           git push
       - name: Mark the run red if it was blocked, halted or crashed
-        if: steps.gate.outputs.skip != '1' && steps.bot.outputs.code != '0'
+        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1' && steps.bot.outputs.code != '0'
         run: |
           echo "Bot exit code ${{ steps.bot.outputs.code }} - see the journal / alert issue"
           exit 1
