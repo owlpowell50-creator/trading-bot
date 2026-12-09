@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-08
+updated: 2026-12-09
 tags:
   - financial-brain-39
   - learning
@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (cash paper policy; CORE as shadow) | 2026-11-12 | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.20% on 2026-12-08 | -7.0% counting payouts; -8.3% broker (to 2026-12-08) | S&P 500 -4.32% to 2026-12-08 (price index) |
+| Long-term (CORE) | 2026-11-12 | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.20% on 2026-12-08 | -7.0% counting payouts; -8.3% broker (to 2026-12-08) | S&P 500 -4.32% to 2026-12-08 (price index) |
 | Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.65 to +0.60) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers

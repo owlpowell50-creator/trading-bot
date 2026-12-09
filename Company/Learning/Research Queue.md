@@ -2,7 +2,7 @@
 type: queue
 categories:
   - "[[Research]]"
-updated: 2026-12-08
+updated: 2026-12-09
 tags:
   - financial-brain-39
   - learning

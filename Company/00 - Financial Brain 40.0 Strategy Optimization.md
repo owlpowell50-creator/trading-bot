@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-08
+updated: 2026-12-09
 tags:
   - financial-brain-40
   - strategy
@@ -78,9 +78,9 @@ Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 comb
 
 | | |
 |---|---|
-| Active paper policy | **CASH paper policy (T-bill fund); experimental shadow trials (no orders): core@v1** |
-| Since | 2026-12-04T21:31:54Z (ACT-long-term-1) |
-| Why | Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) and 0.855 for the live rule's family against the 0.95 bar; the S&P 500 fund fell 51% (outside the 25% limit). The bot holds its T-bill cash fund; the momentum rotation continues as an experimental shadow portfolio (simulated from closing prices, no orders). |
+| Active paper policy | **PAPER: core@v1 (experimental: not validated)** |
+| Since | 2026-12-09T03:37:03Z (ACT-long-term-2) |
+| Why | Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE does not meet the FB40 standard (deflated Sharpe 0.855 for its family vs 0.95). Account was 8.19% below its peak when switched; its halt stays at 25%. |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
 | Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none; 5 Dec addendum: 3 stock-factor tracks on 2017-01 to 2026-11, N = 40, eligible: none |
 | Paper record | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.20% on 2026-12-08 (since 12 Nov 2026; S&P 500 price index -4.32% to 2026-12-08) |
@@ -140,6 +140,7 @@ Limits of this test:
 |---|---|---|---|---|
 | 2026-12-04 21:31 | day-trader | activation | no-trade  | Financial Brain 40.0: no day-trading candidate met the pre-registered standard (FB40-PROTOCOL). Best out-of-sample deflated Sharpe 0.26 agai |
 | 2026-12-04 21:31 | long-term | activation | cash  | Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) a |
+| 2026-12-09 03:37 | long-term | activation | paper core@v1 | Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE do |
 
 Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "..."` restores the previous policy and records that too.
 

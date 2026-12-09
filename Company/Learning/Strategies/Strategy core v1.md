@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-08
+updated: 2026-12-09
 tags:
   - financial-brain-39
   - learning
