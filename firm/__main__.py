@@ -1,4 +1,4 @@
-"""python -m firm guard [--offline] | daily [--online] | weekly | research | review | verify | status | lean"""
+"""python -m firm guard [--offline] | daily [--online] | weekly | research | review | verify | status | lean | office"""
 import json
 import sys
 from datetime import date
@@ -39,6 +39,10 @@ def main(argv):
         return 1 if p else 0
     if cmd == "lean":
         print(lean_bridge.export(argv[1] if len(argv) > 1 else None))
+        return 0
+    if cmd == "office":
+        from . import office
+        print(office.write())
         return 0
     if cmd == "status":
         p = agents.FIRM_STATE / "status.json"

@@ -157,5 +157,17 @@ class Research(unittest.TestCase):
                 research.FAMILY.update(old)
 
 
+class Office(unittest.TestCase):
+    def test_renders_valid_svg_with_every_desk(self):
+        import xml.dom.minidom
+        from firm import office
+        msgs = [{"from": "RISK", "to": "CIO", "type": "VETO", "subject": "no <risk> & stop", "ts": "2026-12-09T21:30:00"}]
+        svg = office.render({"date": "2026-12-09", "guard": "PASS", "risk": {"account": {}, "stops_present": {}}}, msgs)
+        xml.dom.minidom.parseString(svg)
+        for name, *_ in office.DESKS:
+            self.assertIn(dict((d[0], d[3]) for d in office.DESKS)[name], svg)
+        self.assertIn("PAPER ONLY", svg)
+
+
 if __name__ == "__main__":
     unittest.main()

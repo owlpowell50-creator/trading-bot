@@ -36,5 +36,6 @@ Updated 2026-12-09. Quarter 2026-12-09 to 2027-03-10, benchmark S&P 500 (SPY adj
 - [[01 - Agents and Protocol]]
 - [[02 - Firm Playbook]]
 - [[03 - Quarter Scorecard]]
+- [[04 - Firm Office]] (live picture)
 - Weekly reports: `Quant Firm/Weekly/`
 - Raw: `state/firm/status.json`, `state/firm/bus.jsonl`, `state/firm/mistakes.jsonl`

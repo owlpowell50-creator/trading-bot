@@ -125,6 +125,8 @@ def daily(today: str = None, offline: bool = True) -> dict:
         if g["status"] == "STOP":
             guard.STOP_FILE.write_text(json.dumps(g, indent=1))
         msgs.append(bus.send("GUARD", "OWNER", "ALERT", "Paper guard STOP: the firm did not run", g))
+        from . import office
+        office.write()
         return {"status": "STOPPED", "guard": g}
     msgs.append(bus.send("GUARD", "CIO", "REPORT", f"Paper guard {g['status']}", g))
     hist = data.load_history()
@@ -144,6 +146,8 @@ def daily(today: str = None, offline: bool = True) -> dict:
     (FIRM_STATE / "status.json").write_text(json.dumps(state, indent=1, default=str))
     report.write("00 - Firm Dashboard.md", dashboard(state, res, rev, mistakes))
     report.write("02 - Firm Playbook.md", playbook.note())
+    from . import office
+    office.write()
     report.write("03 - Quarter Scorecard.md", report.scorecard_note(hist, today, sc))
     if date.fromisoformat(today).weekday() == 4 or sc["finished"]:
         iso = date.fromisoformat(today).isocalendar()
@@ -171,6 +175,6 @@ def dashboard(state, res, rev, mistakes) -> str:
     b = res["results"]["SPY-buy-hold"]
     lines += [f"| S&P 500 buy and hold | | | {b['oos_sharpe_ann']:.2f} | {b['max_drawdown']:.1%} | benchmark |", "",
               f"## Post-trade review: {rev['breaks']} playbook breaks in {len(rev['fills'])} fills; {len(mistakes)} records in the mistake log", "",
-              "## Links", "", "- [[01 - Agents and Protocol]]", "- [[02 - Firm Playbook]]", "- [[03 - Quarter Scorecard]]",
+              "## Links", "", "- [[01 - Agents and Protocol]]", "- [[02 - Firm Playbook]]", "- [[03 - Quarter Scorecard]]", "- [[04 - Firm Office]] (live picture)",
               "- Weekly reports: `Quant Firm/Weekly/`", "- Raw: `state/firm/status.json`, `state/firm/bus.jsonl`, `state/firm/mistakes.jsonl`", ""]
     return "\n".join(lines)
