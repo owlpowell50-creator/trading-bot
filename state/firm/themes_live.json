@@ -1,0 +1,536 @@
+{
+ "experimental": true,
+ "owner_decision": "2026-12-09: \"start trading them all\" (paper only)",
+ "split": "20% per basket, equal weight inside",
+ "started": "2026-12-09",
+ "sim": {
+  "cash": 100000.0,
+  "units": {}
+ },
+ "sleeves": {
+  "T1-musk-ecosystem": {
+   "cash": 0.0,
+   "units": {
+    "TSLA": 4.067280961667911,
+    "SPCX": 10.352717070595178,
+    "ALB": 17.592160933088216,
+    "SQM": 29.595430465536122,
+    "ON": 22.824275899847077,
+    "NXPI": 5.618545695632143,
+    "STM": 34.91132523390588,
+    "HWM": 6.147698455390763,
+    "ATI": 6.8913238233064575,
+    "SATS": 19.787678212776907,
+    "TMUS": 8.762091686527409,
+    "DELL": 4.0601717452648245,
+    "SMCI": 61.44393241167435,
+    "NVDA": 10.947746406402242
+   }
+  },
+  "T2-ai-compute-power": {
+   "cash": 0.0,
+   "units": {
+    "NVDA": 9.579278105601961,
+    "TSM": 3.70815348788917,
+    "ASML": 0.9656088743317987,
+    "AMZN": 4.869023273931249,
+    "ORCL": 12.66592359914885,
+    "GOOGL": 4.442075337597726,
+    "MSFT": 2.7361877243673938,
+    "AVGO": 4.014258646713126,
+    "AMD": 2.9245238875111133,
+    "MU": 1.739106238521899,
+    "CRWV": 26.746549695089335,
+    "CEG": 5.219206680584551,
+    "VST": 9.30197946122935,
+    "TLN": 3.3472579263067694,
+    "NRG": 12.487512487512488,
+    "D": 18.592890078833854
+   }
+  },
+  "T3-musk-plus-ai": {
+   "cash": 0.0,
+   "units": {
+    "ALB": 8.492767347008105,
+    "AMD": 1.6135304206957866,
+    "AMZN": 2.6863576683758614,
+    "ASML": 0.5327497237692682,
+    "ATI": 3.3268459836651862,
+    "AVGO": 2.2147633912900004,
+    "CEG": 2.8795623065294076,
+    "CRWV": 14.756717073152737,
+    "D": 10.258146250391091,
+    "DELL": 1.9600829115071567,
+    "GOOGL": 2.4508001862608144,
+    "HWM": 2.9678544267403684,
+    "MSFT": 1.5096208134440792,
+    "MU": 0.9595068902189787,
+    "NRG": 6.889662062075856,
+    "NVDA": 5.285118954814876,
+    "NXPI": 2.7124013703051726,
+    "ON": 11.018615951650313,
+    "ORCL": 6.988095778840745,
+    "SATS": 9.55267224065092,
+    "SMCI": 29.662588060808307,
+    "SPCX": 4.9978634133907756,
+    "SQM": 14.287449190258817,
+    "STM": 16.853743216368354,
+    "TLN": 1.8467629938244245,
+    "TMUS": 4.229975296944266,
+    "TSLA": 1.9635149470120947,
+    "TSM": 2.0458777864216113,
+    "VST": 5.132126599298952
+   }
+  },
+  "T4-us-grid": {
+   "cash": 0.0,
+   "units": {
+    "ETN": 5.45043037960885,
+    "GEV": 2.4751142729320885,
+    "HUBB": 4.13985249705553,
+    "PWR": 2.86192636263469,
+    "MYRG": 6.4070118337508575,
+    "MTZ": 10.23002204569751,
+    "PRIM": 27.159337040582844,
+    "VRT": 9.938135108946808,
+    "NVT": 16.17455580626117,
+    "AEP": 14.302877739001087,
+    "NEE": 21.443352024788513
+   }
+  },
+  "T5-space": {
+   "cash": 0.0,
+   "units": {
+    "SPCX": 13.17618536257568,
+    "FLY": 88.90864636585908,
+    "RKLB": 31.59582619136012,
+    "ASTS": 69.21133681697063,
+    "PL": 157.82828282828285,
+    "LUNR": 179.83994245121843,
+    "RDW": 265.42800265428,
+    "SATS": 25.184317725352425,
+    "IRDM": 39.38442149207881,
+    "VSAT": 26.21747394638527,
+    "BKSY": 110.39355301650384
+   }
+  }
+ },
+ "bench": {
+  "SPY": 720.56,
+  "QQQ": 648.45
+ },
+ "history": [
+  {
+   "date": "2026-12-09",
+   "account": {
+    "mode": "alpaca-paper (own account)",
+    "equity": 100000.0
+   },
+   "sleeves": {
+    "T1-musk-ecosystem": 20000.0,
+    "T2-ai-compute-power": 20000.0,
+    "T3-musk-plus-ai": 20000.0,
+    "T4-us-grid": 20000.0,
+    "T5-space": 20000.0
+   },
+   "spy": 720.56,
+   "qqq": 648.45,
+   "rebalanced": true,
+   "orders": 49
+  }
+ ],
+ "orders": [
+  {
+   "date": "2026-12-09",
+   "symbol": "AEP",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "3c5fd7b5-767c-40e7-825e-053440ad963f",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ASTS",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "dc783312-cefd-4688-a1e4-6071e6192853",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "BKSY",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "80f9a404-ea0e-4c99-a34e-e697359478d9",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ETN",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "76cbfdf2-bd6f-4fa1-bb0d-5ae78e8aae1c",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "FLY",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "a54f88c9-b34a-4129-b176-559fac83adcb",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "GEV",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "d979778a-52ae-4a29-8b70-c7edc74f374e",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "HUBB",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "dd83cfc3-e33e-4636-9f85-8461039ce3c0",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "IRDM",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "77313fca-b626-4658-8bae-9be78c80696d",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "LUNR",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "51343e63-ba0e-42bd-a570-32b9ff876dc6",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "MTZ",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "b15f31fb-b5c4-49f3-9b40-a1ab1039b287",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "MYRG",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "b1dea089-2642-476c-8517-5447427ad8a5",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "NEE",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "82fe6151-9e43-4b9c-b78a-41b250672834",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "NVT",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "dc2ef85c-3c8a-4ba4-897a-ce0c729e6383",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "PL",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "1c6ee80b-f24a-409f-9d16-729d577b0203",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "PRIM",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "86284a35-4557-424f-a086-6135cce03a01",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "PWR",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "b9951b4f-3614-4417-a467-90adeb697496",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "RDW",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "80253fd8-da47-4d82-8fe9-40c9da4b17b8",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "RKLB",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "2ce60bfd-c98e-49b9-910e-26a6f59c673e",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "VRT",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "6d1a59c1-3779-41ec-9fff-7bae92e98189",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "VSAT",
+   "side": "buy",
+   "notional": "1809.09",
+   "id": "e9d3257b-ef89-446a-a077-35b1e7b607dd",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "AMD",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "433ebcf9-e98d-49b5-aaa4-7cba3796500d",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "AMZN",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "da9e1357-3e11-47f1-985e-fc2ef0785e15",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ASML",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "57e39853-d80e-4208-b508-7749ae6da023",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "AVGO",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "8c57f084-94f2-420b-b7ba-a2449afc2f60",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "CEG",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "c1c3469e-078a-423b-950b-ba9c70e1aa80",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "CRWV",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "1cddbca4-9142-4ab0-9ca6-321ee0a14c29",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "D",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "2e16be57-79c7-40a3-ab8a-847296bde3f1",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "GOOGL",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "7d0bd42e-f18c-4e88-9c94-4b7f2cac4871",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "MSFT",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "dac5f9fe-621a-499c-a044-016fe341b7a4",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "MU",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "5f07bcf8-c13c-4a5b-b276-fec20e02ec78",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "NRG",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "541f3aa7-1363-4b4c-a720-dfc2eb7ded1d",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ORCL",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "ac30841f-3ac2-42c5-a8bf-9b27905fc7d9",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "TLN",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "11e2ec11-7fbb-4097-ae7f-69bda183179e",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "TSM",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "adf72c1a-d0fc-4362-8714-bd7bbe49be2e",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "VST",
+   "side": "buy",
+   "notional": "1929.96",
+   "id": "3cf9f079-46c4-4045-89eb-4828c69b183a",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ALB",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "400381f1-bf97-4e68-a8f6-0de5b8de1c1f",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ATI",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "eb55b4df-8993-4e1a-8239-223dd158a0d6",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "DELL",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "7c78cc6e-b711-4ef1-b97f-ea6a30ae872d",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "HWM",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "5c349530-0391-4799-b4ca-77e8c5b25498",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "NXPI",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "aab7f351-96e5-4d34-942f-c96758acf7f4",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ON",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "de5ee2fe-93f5-47e2-a3d8-89356879e489",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "SMCI",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "3d7218fe-02cd-40e6-b866-5d749c38114f",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "SQM",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "616869ad-eb1b-4e6c-9ac5-ce2281cfe11c",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "STM",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "85e27cfc-a840-4544-85f6-424591b42ee9",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "TMUS",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "d7030ede-12ef-44c6-947b-59ff9b66430c",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "TSLA",
+   "side": "buy",
+   "notional": "2107.64",
+   "id": "979d3cf2-19db-4780-a182-d0bb9742b7c4",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "NVDA",
+   "side": "buy",
+   "notional": "3351.39",
+   "id": "39ad9c3e-db37-4125-b8a5-0896b65ea225",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "SATS",
+   "side": "buy",
+   "notional": "3916.73",
+   "id": "9f045e50-c826-4fb1-9fb7-c72f82d1c595",
+   "experimental": true
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "SPCX",
+   "side": "buy",
+   "notional": "3916.73",
+   "id": "c1004d24-118d-4413-b9c6-f1bdb9c8e635",
+   "experimental": true
+  }
+ ]
+}
