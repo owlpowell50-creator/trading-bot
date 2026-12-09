@@ -60,6 +60,7 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 ## 2. Test a new trading idea
 
 - [ ] Ledger checked first: `python -c "from bot import ledger; print(ledger.check('<idea>'))"`; dead ideas and ideas out of their 5-rewrite budget are not retested
+- [ ] Precheck run: `python -m tools.autopsy precheck "<idea>"` lists similar ledger entries and failure-log patterns; read them before writing code
 - [ ] The hypothesis is written down before the test: what, why it should work, what result would kill it, how many variants will be tried
 - [ ] No look-ahead: the rule only uses what was known at the moment of entry
 - [ ] Judged on both halves of the history, then the breaker tests: last 30% alone, double costs, worst years (2020, 2022; 2008 for daily data)
@@ -393,6 +394,17 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] Results compared with SPY after costs and at double costs, with a significance test; a one-year lead is not called an edge
 - [ ] Lessons are DISCOVERED or HYPOTHESIS PROPOSED only; nothing tuned or selected on this year; any fix is tested on forward data first
 - [ ] `python -m tools.yearsim verify` reports the lessons chain OK
+
+## 28. Trade autopsy and failure log (owner request, 9 Dec 2026)
+
+`tools/autopsy` ([[27 - Trade Autopsy]]), from the video the owner shared on 9 Dec 2026 (*How to build a self-improving AI trading agent*): every losing trade of a replay gets a primary failure pattern and the tags known at entry; the autopsies go into the hash-chained `state/autopsy/failures.jsonl`, queryable as SQL; a tag becomes a patch proposal only if it is rarer among the winners (permutation test, Holm correction, rule fixed in the code before the run); `precheck` searches the ledger and the failure log before a new strategy is written. `python -m tools.autopsy run | status | query [SQL] | precheck "idea" | verify`. The video's "deploy live" step is not built.
+
+- [ ] `auto: autopsy` No order, broker, strategy, limit, kill-switch or off-switch code in tools/autopsy
+- [ ] `auto: autopsy` The failure log's hash chain is intact; corrections are amendments, never edits
+- [ ] `auto: autopsy` Every patch is HYPOTHESIS PROPOSED or BLOCKED BY LEDGER, with forward shadow acceptance criteria; nothing is adopted
+- [ ] Tags use only what was known at entry (later trades never change earlier tags); outcome patterns are reported apart
+- [ ] A pattern is judged against the winners, not the losers alone ([[A failure pattern counts only if it is rarer among the winners]])
+- [ ] Data from Dec 2025 - Dec 2026 follows the owner's rule: replay and learn, no new rules
 
 ---
 
