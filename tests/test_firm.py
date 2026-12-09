@@ -287,3 +287,16 @@ class Auditors(unittest.TestCase):
         self.assertIn("SKEPTIC", bus.ALLOWED["VETO"])
         self.assertNotIn("DATA", bus.ALLOWED["VETO"])
         self.assertNotIn("SKEPTIC", bus.ALLOWED["PROPOSAL"])
+
+
+class EquityDataKeys(unittest.TestCase):
+    def test_falls_back_to_day_trader_pair(self):
+        import os
+        from unittest import mock
+        from firm import equities as EQ
+        env = {"APCA_API_KEY_ID": "", "APCA_API_SECRET_KEY": "s1", "APCA_DT_KEY_ID": "k2", "APCA_DT_SECRET_KEY": "s2"}
+        with mock.patch.dict(os.environ, env, clear=False):
+            self.assertEqual(EQ.data_keys(), ("k2", "s2"))
+        env.update(APCA_API_KEY_ID="k1")
+        with mock.patch.dict(os.environ, env, clear=False):
+            self.assertEqual(EQ.data_keys(), ("k1", "s1"))
