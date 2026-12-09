@@ -21,8 +21,8 @@ W, H = 1000, 820
 LOOP = 18.0
 # station: (name, x, y, title)
 DESKS = [("CIO", 500, 236, "CIO"), ("RISK", 684, 240, "Risk (veto)"),
-         ("RESEARCH", 298, 352, "Research"), ("EXECUTION", 702, 352, "Execution"),
-         ("REVIEW", 298, 512, "Review"), ("SKEPTIC", 702, 512, "Skeptic (audit)"),
+         ("RESEARCH", 298, 352, "Research"), ("EXECUTION", 702, 352, "Trade Desk"),
+         ("THEMES", 298, 512, "Theme Watch"), ("SKEPTIC", 702, 512, "Skeptic (audit)"),
          ("DATA", 300, 628, "Data Quality"), ("GUARD", 500, 628, "Paper Guard")]
 OWNER_XY = (500, 130)
 MOSAIC = (500, 392)
@@ -369,7 +369,7 @@ def write() -> str:
     ledger = _ledger_md()
     (NOTES / "04 - Firm Office.md").write_text(
         "---\ncategories:\n  - \"[[Bot docs]]\"\ntags: [firm, office]\ncssclasses: [wide-page]\n---\n"
-        "# Forum of the Firm\n\n"
+        "# Basilica of the Firm\n\n"
         "The firm at work, animated, redrawn after every run (weekdays after the US close) and brought into the vault "
         "within minutes. Read-only and paper only: nothing here can trade.\n\n![[Firm Office.svg]]\n\n"
         "## The gods of the firm\n\nWho answers to whom, with each agent's latest word.\n\n![[Firm Hierarchy.svg]]\n\n"

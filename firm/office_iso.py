@@ -29,15 +29,16 @@ def iso(u: float, v: float, z: float = 0.0) -> Tuple[float, float]:
 
 # department platforms: key, label, centre (u, v), half size, height, agents with desk offsets
 ZONES = [
-    ("SENATE", "SENATVS", (-6.5, -6.5), 2.3, 1.1, [("CIO", 0.6, 0.6)]),
-    ("RESEARCH", "ACADEMIA", (-5.0, 3.5), 2.6, 0.45, [("RESEARCH", -1.25, 1.25), ("DATA", 1.25, -1.25)]),
-    ("RISK", "PRAETORIVM", (3.5, -5.0), 2.6, 0.45, [("RISK", -1.25, 1.25), ("SKEPTIC", 1.25, -1.25)]),
-    ("EXECUTION", "MERCATVS", (1.5, 8.0), 2.4, 0.45, [("EXECUTION", -1.25, 1.25), ("REVIEW", 1.25, -1.25)]),
-    ("GUARD", "CVSTODES", (8.0, 1.5), 2.2, 0.45, [("GUARD", 0, 0)]),
-    ("BOTS", "AERARIVM", (7.8, 7.8), 1.9, 0.3, [("LONG", -1.2, 1.2), ("DAY", 1.2, -1.2)]),
+    ("SENATE", "SENATVS", (-5.6, -5.6), 2.1, 0.7, [("CIO", 0.6, 0.6)]),
+    ("RESEARCH", "ACADEMIA", (-4.4, 2.6), 2.5, 0.12, [("RESEARCH", -1.25, 1.25), ("DATA", 1.25, -1.25)]),
+    ("RISK", "PRAETORIVM", (2.6, -4.4), 2.5, 0.12, [("RISK", -1.25, 1.25), ("SKEPTIC", 1.25, -1.25)]),
+    ("EXECUTION", "MERCATVS", (1.2, 6.2), 2.4, 0.12, [("EXECUTION", -1.25, 1.25), ("THEMES", 1.25, -1.25)]),
+    ("GUARD", "CVSTODES", (6.2, 1.2), 2.1, 0.12, [("GUARD", 0, 0)]),
+    ("BOTS", "AERARIVM", (6.4, 6.4), 1.7, 0.12, [("LONG", -1.2, 1.2), ("DAY", 1.2, -1.2)]),
 ]
-TITLES = {"CIO": "CIO · chief of staff", "RISK": "Risk (veto)", "RESEARCH": "Research", "EXECUTION": "Execution",
-          "REVIEW": "Review", "SKEPTIC": "Skeptic (audit)", "DATA": "Data Quality", "GUARD": "Paper Guard",
+HALL = 9.0           # the basilica's floor runs from -HALL to +HALL on both axes
+TITLES = {"CIO": "CIO · chief of staff", "RISK": "Risk (veto)", "RESEARCH": "Research", "EXECUTION": "Trade Desk",
+          "THEMES": "Theme Watch", "SKEPTIC": "Skeptic (audit)", "DATA": "Data Quality", "GUARD": "Paper Guard",
           "LONG": "Long-term bot", "DAY": "Day-trader bot"}
 
 DEFS = (
@@ -141,6 +142,61 @@ def _temple() -> str:
     return "".join(out)
 
 
+def _hall() -> str:
+    """One great basilica, cut away at the front so you can look in: a stepped marble podium, a polished floor with
+    paving lines, two tall back walls with arched windows of warm light and engaged columns, and a colonnade along the
+    open front edges."""
+    Hh, top = HALL, 4.2
+    out = [_slab(0, 0, Hh + 0.9, Hh + 0.9, -0.9, -0.45, top="#cdb994"), _slab(0, 0, Hh + 0.45, Hh + 0.45, -0.45, 0, top="#ddd0b4"),
+           _slab(0, 0, Hh, Hh, 0, 0.001, top="#efe5d2", stroke="#b5a07a")]
+    for k in range(-8, 9, 2):
+        a1, a2 = iso(k, -Hh), iso(k, Hh)
+        b1, b2 = iso(-Hh, k), iso(Hh, k)
+        out.append(f'<line x1="{a1[0]:.0f}" y1="{a1[1]:.0f}" x2="{a2[0]:.0f}" y2="{a2[1]:.0f}" stroke="#d8c8aa" stroke-width="0.8"/>'
+                   f'<line x1="{b1[0]:.0f}" y1="{b1[1]:.0f}" x2="{b2[0]:.0f}" y2="{b2[1]:.0f}" stroke="#d8c8aa" stroke-width="0.8"/>')
+    # back walls: along v = -Hh (upper right) and u = -Hh (upper left)
+    for wall in ("right", "left"):
+        if wall == "right":
+            ends = [(-Hh, -Hh), (Hh, -Hh)]
+            fill = "url(#isoR)"
+        else:
+            ends = [(-Hh, -Hh), (-Hh, Hh)]
+            fill = "url(#isoL)"
+        (u0, v0), (u1, v1) = ends
+        out.append(_poly([iso(u0, v0, 0), iso(u1, v1, 0), iso(u1, v1, top), iso(u0, v0, top)], fill=fill, stroke="#7d6845", stroke_width="1"))
+        out.append(_poly([iso(u0, v0, top), iso(u1, v1, top), iso(u1, v1, top + 0.35), iso(u0, v0, top + 0.35)],
+                         fill="#e9dcc0", stroke="#7d6845", stroke_width="0.8"))
+        for k in range(1, 9):
+            f = k / 9
+            cu, cv = u0 + (u1 - u0) * f, v0 + (v1 - v0) * f
+            if k % 2:                                            # arched window with warm light
+                w = 0.55
+                du, dv = (w * (u1 - u0) / (2 * Hh), w * (v1 - v0) / (2 * Hh))
+                a, b = iso(cu - du, cv - dv, 1.0), iso(cu + du, cv + dv, 1.0)
+                c, d = iso(cu + du, cv + dv, 2.9), iso(cu - du, cv - dv, 2.9)
+                mx, my = iso(cu, cv, 3.35)
+                out.append(f'<path d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} L{c[0]:.1f},{c[1]:.1f} Q{mx:.1f},{my:.1f} {d[0]:.1f},{d[1]:.1f} Z" '
+                           'fill="#ffcf6a" opacity="0.75" stroke="#8a6a32" stroke-width="1"/>')
+            else:                                                # engaged column
+                x0, y0 = iso(cu, cv, 0)
+                out.append(f'<rect x="{x0 - 6:.1f}" y="{y0 - top * K:.1f}" width="12" height="{top * K:.1f}" fill="url(#isoCol)" opacity="0.9"/>')
+        tx, ty = iso((u0 + u1) / 2, (v0 + v1) / 2, top + 0.12)
+        ang = 26.57 if wall == "left" else -26.57
+        out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" '
+                   f'letter-spacing="5" fill="#6b4f22" transform="rotate({ang} {tx:.1f} {ty:.1f})">'
+                   f'{"BASILICA FIRMAE" if wall == "left" else "SPQF · PAPER ONLY"}</text>')
+    return "".join(out)
+
+
+def _front_colonnade() -> str:
+    """Short columns along the open front edges, drawn last so they stand in front of everyone."""
+    out = []
+    for k in range(-8, 9, 4):
+        out.append(_column(HALL - 0.3, k, 0, 1.1, 6))
+        out.append(_column(k, HALL - 0.3, 0, 1.1, 6))
+    return "".join(out)
+
+
 def _roads() -> str:
     """Glowing gold roads from the temple to every platform, with light running along them."""
     out = []
@@ -223,12 +279,7 @@ def render(status: dict = None, msgs: List[dict] = None) -> str:
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">',
          f'<defs>{DEFS}</defs><rect width="{W}" height="{H}" fill="url(#isoSky)"/>']
     # the forum ground: a vast travertine plaza with a faint grid of paving
-    p.append(_slab(0, 0, 10.4, 10.4, -0.6, 0, top="#3d2c1e", stroke="#5a4330"))
-    for k in range(-10, 11, 2):
-        a1, a2 = iso(k, -10.4), iso(k, 10.4)
-        b1, b2 = iso(-10.4, k), iso(10.4, k)
-        p.append(f'<line x1="{a1[0]:.0f}" y1="{a1[1]:.0f}" x2="{a2[0]:.0f}" y2="{a2[1]:.0f}" stroke="#5c4632" stroke-width="0.7"/>'
-                 f'<line x1="{b1[0]:.0f}" y1="{b1[1]:.0f}" x2="{b2[0]:.0f}" y2="{b2[1]:.0f}" stroke="#5c4632" stroke-width="0.7"/>')
+    p.append(_hall())
     p.append(_roads())
     # draw back to front (painter's order by u+v)
     pieces = []
@@ -236,8 +287,7 @@ def render(status: dict = None, msgs: List[dict] = None) -> str:
         z = [_slab(u, v, hs, hs, 0, hz), _slab(u, v, hs - 0.35, hs - 0.35, hz, hz + 0.02, top="url(#isoTess)", stroke="#6b3b1c"),
              _slab(u, v, hs - 0.6, hs - 0.6, hz, hz + 0.04)]
         z.append(_floor_text(u, v + hs - 0.18, hz, label, 14 if len(label) < 10 else 12))
-        for cu, cv in ((-1, -1), (1, -1), (-1, 1)):
-            z.append(_column(u + cu * (hs - 0.2), v + cv * (hs - 0.2), hz, 1.5, 6))
+
         if key == "SENATE":                                   # Oliver's statue at the back of the senate dais
             sx, sy = iso(u - 1.2, v - 1.2, hz)
             z.append(f'<rect x="{sx - 16}" y="{sy - 26}" width="32" height="26" fill="url(#isoCol)" stroke="#8a7550" stroke-width="0.6"/>'
@@ -256,9 +306,9 @@ def render(status: dict = None, msgs: List[dict] = None) -> str:
                 awake = bool(m) and (m.get("ts") or "")[:10] == run_day
             svg, _ = _agent(name, u + du, v + dv, hz, m, awake, week.get(name, 0))
             pieces.append((u + du + v + dv + 0.01, svg))
-        z_last = _column(u + hs - 0.2, v + hs - 0.2, hz, 1.5, 6)    # the front column goes over the agents
-        pieces.append((u + v + 2 * hs, z_last))
+
     pieces.append((0.0, _temple()))
+    pieces.append((99.0, _front_colonnade()))
     p += [s for _, s in sorted(pieces, key=lambda t: t[0])]
     # flying scrolls between agents (the latest messages)
     pos = {}
@@ -281,7 +331,7 @@ def render(status: dict = None, msgs: List[dict] = None) -> str:
     ks_txt = "HALTED" if any_stop else ("limit breached (no halt)" if breach else "armed")
     g_col = "#43a047" if guard.startswith("PASS") else ("#e53935" if guard == "STOP" else "#9e9e9e")
     p.append(f'<text x="{W / 2}" y="44" text-anchor="middle" font-size="28" font-family="Georgia, serif" font-weight="bold" '
-             f'fill="url(#isoGold)" letter-spacing="8" filter="url(#isoGlow)">FORVM OF THE FIRM</text>'
+             f'fill="url(#isoGold)" letter-spacing="8" filter="url(#isoGlow)">BASILICA OF THE FIRM</text>'
              f'<text x="{W / 2}" y="64" text-anchor="middle" font-size="10" fill="#c8b48a" letter-spacing="2">PAPER ONLY · last run '
              f'{escape(run_day or "never")} · {len(msgs)} messages · click any worker for its card</text>')
     for x, label, col, txt in ((90, "KILL SWITCH", ks_col, ks_txt), (W - 90, "PAPER GUARD", g_col, guard)):

@@ -44,28 +44,69 @@ def research_agent(hist, msgs) -> dict:
     return r
 
 
-def execution_agent(msgs) -> dict:
+def execution_agent(msgs, rev=None) -> dict:
+    """The Trade Desk (owner's decision 9 Dec 2026: Execution and Review merged): checks the bots' last orders and fills,
+    and reviews every fill against the playbook, in one message."""
     lr = json.loads((STATE / "last_run.json").read_text()) if _exists("last_run.json") else {}
     rejected = [f for f in lr.get("fills", []) if isinstance(f, dict) and f.get("status") not in (None, "filled")]
     body = {"last_run": lr.get("date"), "mode": lr.get("mode"), "orders": len(lr.get("orders", []) or []),
             "fills": len(lr.get("fills", []) or []), "not_filled": len(rejected), "problems": lr.get("problems", []),
             "dry_run": lr.get("dry_run")}
     ok = not rejected and not body["problems"] and body["mode"] in ("alpaca-paper", "paper")
+    if rev is not None:
+        body["review"] = {"fills_reviewed": len(rev["fills"]), "breaks": rev["breaks"], "unknown": rev["unknown"],
+                          "new_records": len(rev.get("new", []))}
+    rv = (f"; reviewed {len(rev['fills'])} fills: {rev['breaks']} rule breaks, {len(rev.get('new', []))} new lessons"
+          if rev is not None else "")
     msgs.append(bus.send("EXECUTION", "CIO", "REPORT" if ok else "ALERT",
                          f"Last bot run {body['last_run']} in {body['mode']}: {body['orders']} orders, {body['fills']} fills, "
-                         f"{body['not_filled']} not filled, {len(body['problems'])} problems", body))
+                         f"{body['not_filled']} not filled, {len(body['problems'])} problems" + rv, body))
     return body
 
 
-def review_agent(hist, msgs) -> dict:
+def review_agent(hist, msgs=None) -> dict:
+    """The playbook review of every fill; since 9 Dec 2026 the Trade Desk reports it (no message of its own)."""
     rep = review.review(hist)
-    new = review.log_mistakes(rep)
-    body = {"fills_reviewed": len(rep["fills"]), "breaks": rep["breaks"], "unknown": rep["unknown"],
-            "new_records": len(new), "new": [n["lesson"] for n in new][:10]}
-    msgs.append(bus.send("REVIEW", "CIO", "REPORT",
-                         f"{len(rep['fills'])} fills reviewed against {len(playbook.RULES)} rules: {rep['breaks']} breaks, "
-                         f"{rep['unknown']} unknown; {len(new)} new mistake/lesson records", body))
+    rep["new"] = review.log_mistakes(rep)
     return rep
+
+
+def themes_agent(msgs, today: str) -> dict:
+    """Theme Watch (owner's decision 9 Dec 2026): reads the theme basket record (state/firm/themes_live.json) every day.
+    Alerts when the basket run did not happen today, when an order failed, when the record is still simulated (no keys
+    for the theme paper account), or when a basket is 15% or more below its own peak. Paper only; it never trades."""
+    p = FIRM_STATE / "themes_live.json"
+    if not p.exists():
+        msgs.append(bus.send("THEMES", "CIO", "ALERT", "No theme basket record yet: the basket run has not saved anything", {}))
+        return {}
+    st = json.loads(p.read_text())
+    h = st["history"]
+    last = h[-1]
+    peaks = {}
+    for row in h:
+        for b, v in row["sleeves"].items():
+            peaks[b] = max(peaks.get(b, 0), v)
+    since = {b: v / (100_000 / 5) - 1 for b, v in last["sleeves"].items()}
+    dd = {b: 1 - v / peaks[b] for b, v in last["sleeves"].items() if peaks.get(b)}
+    bench = st.get("bench") or {}
+    spy = (last["spy"] / bench["SPY"] - 1) if bench.get("SPY") and last.get("spy") else None
+    errors = [o for o in st.get("orders", []) if o.get("error") and o.get("date") == last["date"]]
+    issues = []
+    if last["date"] != today:
+        issues.append(f"no basket run today (last {last['date']})")
+    if "simulated" in last["account"]["mode"]:
+        issues.append("still a simulated book: the theme paper account's keys are missing")
+    if errors:
+        issues.append(f"{len(errors)} order(s) failed")
+    issues += [f"{b} is {x:.0%} below its peak" for b, x in dd.items() if x >= 0.15]
+    best = max(since, key=since.get) if since else None
+    body = {"date": last["date"], "since_start": since, "spy_since_start": spy, "drawdown": dd, "issues": issues,
+            "account": last["account"]}
+    head = (f"Baskets since {st.get('started')}: best {best} {since[best]:+.1%}, SPY {spy:+.1%}" if best and spy is not None
+            else "Theme baskets checked")
+    msgs.append(bus.send("THEMES", "CIO", "ALERT" if issues else "REPORT",
+                         head + ("; " + "; ".join(issues[:2]) if issues else ""), body))
+    return body
 
 
 def risk_agent(msgs) -> dict:
@@ -164,8 +205,9 @@ def daily(today: str = None, offline: bool = True) -> dict:
     res = research_agent(hist, msgs)
     res["skeptic"] = auditors.skeptic_agent(res, msgs)
     res["data_quality"] = dq
-    exe = execution_agent(msgs)
-    rev = review_agent(hist, msgs)
+    rev = review_agent(hist)
+    exe = execution_agent(msgs, rev)
+    themes_agent(msgs, today)
     rsk = risk_agent(msgs)
     rsk["macro"] = macro_watch(msgs)
     needs = cio_agent(res, exe, rev, rsk, msgs)
