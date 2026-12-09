@@ -1,0 +1,258 @@
+{
+ "strategy": "ORB pair (SPY, QQQ), one-year replay",
+ "window": [
+  "2025-12-09",
+  "2026-12-08"
+ ],
+ "trades": 497,
+ "losers": 258,
+ "avg_r": -0.011267605633802826,
+ "context_missing": 0,
+ "patterns": [
+  {
+   "pattern": "false breakout (stopped later)",
+   "count": 117,
+   "avg_r": -1.0258119658119658,
+   "total_pnl": -11536.15,
+   "last_seen": "2026-12-08"
+  },
+  {
+   "pattern": "false breakout (stopped within 30 min)",
+   "count": 71,
+   "avg_r": -1.0295774647887326,
+   "total_pnl": -5853.62,
+   "last_seen": "2026-12-08"
+  },
+  {
+   "pattern": "breakout faded into the close",
+   "count": 70,
+   "avg_r": -0.41614285714285715,
+   "total_pnl": -3504.6,
+   "last_seen": "2026-12-07"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "late_entry",
+   "meaning": "entered at or after 10:30 New York",
+   "n_tagged": 54,
+   "n_untagged": 443,
+   "share_of_losers": 0.13178294573643412,
+   "share_of_winners": 0.08368200836820083,
+   "loss_rate_tagged": 0.6296296296296297,
+   "loss_rate_untagged": 0.5056433408577878,
+   "avg_r_tagged": -0.1538888888888889,
+   "avg_r_untagged": 0.006117381489841977,
+   "p_one_sided": 0.12896775806048488,
+   "p_holm": 0.9027743064233942,
+   "gap_r": 0.16000627037873089,
+   "candidate": false,
+   "looks_bad_without_base_rate": false
+  },
+  {
+   "tag": "narrow_range",
+   "meaning": "opening range in the narrowest third of all earlier trades (relative to price)",
+   "n_tagged": 166,
+   "n_untagged": 331,
+   "share_of_losers": 0.313953488372093,
+   "share_of_winners": 0.35564853556485354,
+   "loss_rate_tagged": 0.4879518072289157,
+   "loss_rate_untagged": 0.5347432024169184,
+   "avg_r_tagged": 0.05734939759036143,
+   "avg_r_untagged": -0.045679758308157105,
+   "p_one_sided": 0.8750312421894526,
+   "p_holm": 1.0,
+   "gap_r": -0.10302915589851853,
+   "candidate": false,
+   "looks_bad_without_base_rate": true
+  },
+  {
+   "tag": "wide_range",
+   "meaning": "opening range in the widest third of all earlier trades (relative to price)",
+   "n_tagged": 173,
+   "n_untagged": 324,
+   "share_of_losers": 0.35271317829457366,
+   "share_of_winners": 0.34309623430962344,
+   "loss_rate_tagged": 0.5260115606936416,
+   "loss_rate_untagged": 0.5154320987654321,
+   "avg_r_tagged": 0.00797687861271676,
+   "avg_r_untagged": -0.02154320987654322,
+   "p_one_sided": 0.6160959760059985,
+   "p_holm": 1.0,
+   "gap_r": -0.02952008848925998,
+   "candidate": false,
+   "looks_bad_without_base_rate": true
+  },
+  {
+   "tag": "against_trend",
+   "meaning": "long with SPY's last close below its 50-day average, or short above it",
+   "n_tagged": 254,
+   "n_untagged": 243,
+   "share_of_losers": 0.5542635658914729,
+   "share_of_winners": 0.46443514644351463,
+   "loss_rate_tagged": 0.562992125984252,
+   "loss_rate_untagged": 0.4732510288065844,
+   "avg_r_tagged": -0.06657480314960632,
+   "avg_r_untagged": 0.046543209876543194,
+   "p_one_sided": 0.0994751312171957,
+   "p_holm": 0.7958010497375656,
+   "gap_r": 0.11311801302614952,
+   "candidate": false,
+   "looks_bad_without_base_rate": true
+  },
+  {
+   "tag": "gap_open",
+   "meaning": "SPY opened more than 0.5% away from the last close",
+   "n_tagged": 153,
+   "n_untagged": 344,
+   "share_of_losers": 0.3023255813953488,
+   "share_of_winners": 0.3138075313807531,
+   "loss_rate_tagged": 0.5098039215686274,
+   "loss_rate_untagged": 0.5232558139534884,
+   "avg_r_tagged": 0.011437908496732022,
+   "avg_r_untagged": -0.021366279069767454,
+   "p_one_sided": 0.6465883529117721,
+   "p_holm": 1.0,
+   "gap_r": -0.03280418756649948,
+   "candidate": false,
+   "looks_bad_without_base_rate": true
+  },
+  {
+   "tag": "high_vol",
+   "meaning": "SPY's 20-day volatility above its median of the past year",
+   "n_tagged": 243,
+   "n_untagged": 254,
+   "share_of_losers": 0.5,
+   "share_of_winners": 0.4769874476987448,
+   "loss_rate_tagged": 0.5308641975308642,
+   "loss_rate_untagged": 0.5078740157480315,
+   "avg_r_tagged": -0.052551440329218116,
+   "avg_r_untagged": 0.028228346456692904,
+   "p_one_sided": 0.17820544863784055,
+   "p_holm": 1.0,
+   "gap_r": 0.08077978678591102,
+   "candidate": false,
+   "looks_bad_without_base_rate": true
+  },
+  {
+   "tag": "after_losing_day",
+   "meaning": "the strategy lost money on the previous trading day",
+   "n_tagged": 271,
+   "n_untagged": 226,
+   "share_of_losers": 0.5155038759689923,
+   "share_of_winners": 0.5774058577405857,
+   "loss_rate_tagged": 0.4907749077490775,
+   "loss_rate_untagged": 0.5530973451327433,
+   "avg_r_tagged": 0.0521771217712177,
+   "avg_r_untagged": -0.08734513274336284,
+   "p_one_sided": 0.9435141214696325,
+   "p_holm": 1.0,
+   "gap_r": -0.13952225451458053,
+   "candidate": false,
+   "looks_bad_without_base_rate": true
+  },
+  {
+   "tag": "doubled_up",
+   "meaning": "the other symbol was already in a trade the same way that day (one bet, twice)",
+   "n_tagged": 96,
+   "n_untagged": 401,
+   "share_of_losers": 0.19767441860465115,
+   "share_of_winners": 0.18828451882845187,
+   "loss_rate_tagged": 0.53125,
+   "loss_rate_untagged": 0.516209476309227,
+   "avg_r_tagged": -0.03760416666666667,
+   "avg_r_untagged": -0.004962593516209487,
+   "p_one_sided": 0.3859035241189703,
+   "p_holm": 1.0,
+   "gap_r": 0.03264157315045718,
+   "candidate": false,
+   "looks_bad_without_base_rate": false
+  }
+ ],
+ "worst": [
+  {
+   "date": "2026-08-14",
+   "symbol": "SPY",
+   "side": "LONG",
+   "entry_time": "09:55",
+   "exit_time": "10:20",
+   "r": -1.09,
+   "reason": "Stop",
+   "pattern": "false breakout (stopped within 30 min)",
+   "tags": [
+    "narrow_range",
+    "high_vol"
+   ]
+  },
+  {
+   "date": "2025-12-30",
+   "symbol": "SPY",
+   "side": "LONG",
+   "entry_time": "09:50",
+   "exit_time": "10:10",
+   "r": -1.07,
+   "reason": "Stop",
+   "pattern": "false breakout (stopped within 30 min)",
+   "tags": [
+    "narrow_range",
+    "after_losing_day"
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "symbol": "SPY",
+   "side": "LONG",
+   "entry_time": "09:50",
+   "exit_time": "11:15",
+   "r": -1.07,
+   "reason": "Stop",
+   "pattern": "false breakout (stopped later)",
+   "tags": [
+    "narrow_range"
+   ]
+  },
+  {
+   "date": "2026-01-07",
+   "symbol": "SPY",
+   "side": "SHORT",
+   "entry_time": "10:15",
+   "exit_time": "11:00",
+   "r": -1.06,
+   "reason": "Stop",
+   "pattern": "false breakout (stopped later)",
+   "tags": [
+    "narrow_range",
+    "against_trend"
+   ]
+  },
+  {
+   "date": "2026-04-29",
+   "symbol": "SPY",
+   "side": "LONG",
+   "entry_time": "10:15",
+   "exit_time": "11:50",
+   "r": -1.06,
+   "reason": "Stop",
+   "pattern": "false breakout (stopped later)",
+   "tags": [
+    "narrow_range",
+    "high_vol",
+    "after_losing_day",
+    "doubled_up"
+   ]
+  }
+ ],
+ "settings": {
+  "min_tagged": 30,
+  "min_gap_r": 0.1,
+  "alpha_holm": 0.05,
+  "permutations": 4000,
+  "seed": 20261209
+ },
+ "rule": "Owner's rule for Dec 2025 - Dec 2026 data (Oliver, 9 Dec 2026): replay and learn, no new rules. No filter is adopted from this autopsy; a patch must pass forward shadow data first and the owner decides.",
+ "generated": "2026-12-09",
+ "log": {
+  "added": 0,
+  "proposals": []
+ }
+}

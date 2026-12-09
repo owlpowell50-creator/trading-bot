@@ -990,12 +990,34 @@ def check_continuity(r: Report):
     r.ok(note.exists() and "NOT independent validation" in note.read_text(), "The FB69.2 report exists and does not call its own tests independent validation")
 
 
+def check_autopsy(r: Report):
+    """Trade autopsy and failure log (tools/autopsy, PLAYBOOK section 28): research only, chain intact, no adopted patch."""
+    r.head("autopsy")
+    fp = ROOT / "tools" / "autopsy"
+    if not fp.exists():
+        r.warn("tools/autopsy not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "live_trading_confirmed", "strategy_config.set") if w in code]
+    r.ok(not banned, "The autopsy places no order and changes no strategy (tools/autopsy)" + (f" (found: {banned})" if banned else ""))
+    from tools.autopsy import core as AU
+    if not AU.FAILURES.exists():
+        r.warn("The autopsy has not run yet: python -m tools.autopsy run"); return
+    ok, msg = AU.verify()
+    r.ok(ok, f"Autopsy {msg}")
+    recs = AU.failure_log().load()
+    props = [x for x in recs if x["kind"] == "patch_proposal"]
+    r.ok(all(x["data"]["status"] in ("HYPOTHESIS PROPOSED", "BLOCKED BY LEDGER") and "forward" in x["data"]["acceptance"]["data"] for x in props),
+         f"Every patch is only proposed, with forward shadow acceptance criteria ({len(props)} proposals)")
+    note = ROOT / "27 - Trade Autopsy.md"
+    r.ok(note.exists() and "replay and learn, no new rules" in note.read_text(), "The note 27 - Trade Autopsy exists and states the owner's rule for this data")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "tests": check_tests}
+          "autopsy": check_autopsy, "tests": check_tests}
 
 
 def main(argv):
