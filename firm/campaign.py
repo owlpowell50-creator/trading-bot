@@ -166,10 +166,11 @@ def stocks(px: Dict[str, Dict[str, float]], rows) -> dict:
     return {"books": books, "spy": spyr, "rf": rf, "dates": dates, "now": {k: sorted(v)[:12] for k, v in hold.items()}}
 
 
-def score(books: Dict[str, List[float]], spy, rf, dates, pool_srs: List[float], extra_trials: int) -> dict:
+def score(books: Dict[str, List[float]], spy, rf, dates, pool_srs: List[float], extra_trials: int, fam: dict = None) -> dict:
     """Daily books scored like the monthly ones: annualised with 252 days, 30% hold-out, deflated Sharpe at the
     family count and at the trial count of record (pooled Sharpe spread across all firm trials)."""
-    rules = [k for k in books if k in FAMILY]
+    fam = FAMILY if fam is None else fam
+    rules = [k for k in books if k in fam]
     srs = [research.sharpe(books[k], rf) for k in rules]
     rec = srs + [x / math.sqrt(252 / 12) for x in (pool_srs or [])]   # pool is monthly-per-period; scale to daily
     out = {}
@@ -187,7 +188,7 @@ def score(books: Dict[str, List[float]], spy, rf, dates, pool_srs: List[float], 
                "corr_spy": equities._corr(r, spy)}
         mb = sum(spy) / len(spy)
         res["beta"] = (sum((a - sum(r) / len(r)) * (b - mb) for a, b in zip(r, spy)) / sum((b - mb) ** 2 for b in spy))
-        if k in FAMILY:
+        if k in fam:
             res["deflated_sharpe_family"] = research.deflated_sharpe(r, srs, rf)
             res["deflated_sharpe"] = research.deflated_sharpe(r, rec, rf, n_trials=research.REPO_WIDE_TRIALS + extra_trials)
             res["changes"] = sum(1 for i in range(1, len(r)) if (r[i] == rf[i]) != (r[i - 1] == rf[i - 1]))
@@ -195,6 +196,69 @@ def score(books: Dict[str, List[float]], spy, rf, dates, pool_srs: List[float], 
                                       ("deflated_sharpe", res["deflated_sharpe"] < research.GATES["deflated_sharpe"]),
                                       ("max_drawdown", res["max_drawdown"] > research.GATES["max_drawdown"])) if bad]
             res["gate"] = "PASS" if not fails else "FAIL: " + ", ".join(fails)
-            res["rule"] = FAMILY[k]
+            res["rule"] = fam[k]
         out[k] = res
     return out
+
+
+# ------------------------------------------------------------------ niche ideas, each with an economic reason
+NICHE_ID = "QF-NICHE-1"
+NICHE = {
+    "N1-turn-of-month": "Hold SPY from the last trading day of each month through the 3rd trading day of the next, else cash. "
+                        "Reason: salaries, pension and fund inflows arrive around month end (Ariel 1987; McConnell & Xu 2008).",
+    "N2-overnight": "Hold SPY only overnight: buy at the close, sell at the next open, every day; cash during the session. "
+                    "Reason: a premium for carrying overnight risk (Cooper, Cliff & Gulen 2008). Full costs on every round trip.",
+    "N3-vol-managed": "Hold SPY scaled to a 15% yearly volatility target using the last 21 days (weight 15% / realised vol, "
+                      "capped at 1.5x, financed at cash + 1%). Reason: risk is predictable, returns are not (Moreira & Muir 2017).",
+    "N4-firm-blend": "The firm's own design from past trials: N3's volatility-managed SPY while SPY is above its 200-day SMA "
+                     "(trend cut the worst drops in every past test); below it, hold IEF (Treasuries usually rise when stocks "
+                     "crash) instead of cash, plus the turn-of-month days in SPY at weight 1.",
+}
+
+
+def niche(hist: Dict[str, Dict[str, tuple]]) -> dict:
+    allspy = sorted(hist["SPY"])
+    c = [hist["SPY"][d][2] for d in allspy]
+    idx = {d: i for i, d in enumerate(allspy)}
+    days = [d for d in allspy if d >= START and d in hist.get("BIL", {}) and d in hist.get("IEF", {})]
+    books = {k: [] for k in NICHE}
+    pos = {k: 0.0 for k in NICHE}
+    spy, rf, dates = [], [], []
+    for t in range(len(days) - 1):
+        d, n = days[t], days[t + 1]
+        i = idx[d]
+        nd_month_end = n[:7] != d[:7]                      # d is the last trading day of its month
+        k_in = sum(1 for x in days[max(0, t - 5):t + 1] if x[:7] == d[:7])  # trading day number within month (capped)
+        tom = nd_month_end or (k_in <= 2 and t >= 3 and days[t - k_in][:7] != d[:7])
+        r21 = [c[j] / c[j - 1] - 1 for j in range(i - 20, i + 1)]
+        m = sum(r21) / 21
+        vol = math.sqrt(sum((x - m) ** 2 for x in r21) / 20) * math.sqrt(252)
+        vm = min(1.5, 0.15 / vol) if vol > 0 else 1.0
+        up = (_sma(c, i, 200) or 1e18) < c[i]
+        rs = hist["SPY"][n][2] / hist["SPY"][d][2] - 1
+        rb = hist["BIL"][n][2] / hist["BIL"][d][2] - 1
+        ri = hist["IEF"][n][2] / hist["IEF"][d][2] - 1
+        o, cl = hist["SPY"][n][0], hist["SPY"][d][1]           # next open vs today's raw close
+        ron = (o / cl - 1) if (o and cl) else 0.0
+        for k in NICHE:
+            if k == "N1-turn-of-month":
+                w, r = (1.0 if tom else 0.0), None
+            elif k == "N2-overnight":
+                # buy at today's close, sell at tomorrow's open: two trades a day, cash in between
+                books[k].append(ron + 0 * rb - 2 * (COST + SLIP))
+                continue
+            elif k == "N3-vol-managed":
+                w = vm
+            else:
+                w = vm if up else (1.0 if tom else 0.0)
+            turn = abs(w - pos[k])
+            fin = max(0.0, w - 1) * (rb + LEV_SPREAD / 252)
+            if k == "N4-firm-blend" and not up and not tom:
+                books[k].append(ri - (COST + SLIP) * (turn + (1.0 if pos[k] != 0 else 0.0)))
+            else:
+                books[k].append(w * rs + (1 - min(w, 1.0)) * rb - fin - (COST + SLIP) * turn)
+            pos[k] = w
+        spy.append(rs)
+        rf.append(rb)
+        dates.append(n)
+    return {"books": books, "spy": spy, "rf": rf, "dates": dates, "now": dict(pos)}
