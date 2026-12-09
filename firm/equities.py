@@ -403,6 +403,20 @@ def note(res: dict) -> str:
         r = res["results"].get(k)
         if r:
             lines.append(f"- **{k}**: {r['rule']} Holds now: {', '.join(r['holdings_now'][:12])}{' …' if len(r['holdings_now']) > 12 else ''}")
+    cu = res.get("custom") or {}
+    if cu.get("results"):
+        lines += ["", "## The firm's own strategy (family QF-CUSTOM-1, registered before testing)", "",
+                  "| Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) | Gate |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for k2, r in cu["results"].items():
+            ds = (f"{r['deflated_sharpe_family']:.3f} / {r['deflated_sharpe']:.3f}" if "deflated_sharpe" in r else "benchmark")
+            cs = f"{r['corr_spy']:.2f}" if r.get("corr_spy") is not None else "n/a"
+            lines.append(f"| {k2} | {pct(r['cagr'])} | {r['sharpe_ann']:.2f} | {r['oos_sharpe_ann']:.2f} | "
+                         f"{r['max_drawdown']:.1%} | {cs} | {ds} | {r.get('gate', '')} |")
+        for k2, r in cu["results"].items():
+            if "rule" in r:
+                w = ", ".join(f"{s} {v:.0%}" for s, v in (r.get("weights_now") or {}).items())
+                lines += ["", f"- **{k2}**: {r['rule']} Holds now: {w}"]
     return "\n".join(lines) + "\n"
 
 
@@ -413,11 +427,15 @@ def main() -> int:
     for d, s in rows:
         if d >= START:
             syms |= s
-    syms |= {"SPY", "BIL"} | set(SECTORS)
+    syms |= {"SPY", "BIL", "IEF", "TLT", "GLD"} | set(SECTORS)
     px = fetch_daily(sorted(syms))
     res = run(px, rows)
     res["symbols_requested"], res["symbols_with_data"] = len(syms), len(px)
     res["sectors"] = run_sectors(px)
+    from . import custom
+    pool = [v["sharpe_ann"] / math.sqrt(12) for book in (res["results"], res["sectors"]["results"])
+            for v in book.values() if "gate" in v]
+    res["custom"] = custom.run(px, pool_srs=pool)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1))
     NOTES.mkdir(parents=True, exist_ok=True)

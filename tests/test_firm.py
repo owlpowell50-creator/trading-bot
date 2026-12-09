@@ -287,3 +287,26 @@ class Auditors(unittest.TestCase):
         self.assertIn("SKEPTIC", bus.ALLOWED["VETO"])
         self.assertNotIn("DATA", bus.ALLOWED["VETO"])
         self.assertNotIn("SKEPTIC", bus.ALLOWED["PROPOSAL"])
+
+
+class Custom(unittest.TestCase):
+    def test_trend_riskparity_runs_and_one_rule_is_still_deflated(self):
+        import random
+        from datetime import date, timedelta
+        from firm import custom
+        rnd, days, d = random.Random(7), [], date(2016, 1, 4)
+        while d < date(2021, 6, 30):
+            if d.weekday() < 5:
+                days.append(d.isoformat())
+            d += timedelta(days=1)
+        px = {}
+        for s in custom.ASSETS + ["SPY", "BIL"]:
+            p, ser = 100.0, {}
+            for x in days:
+                p *= 1 + 0.0002 + rnd.gauss(0, 0.0001 if s == "BIL" else 0.01)
+                ser[x] = p
+            px[s] = ser
+        alone = custom.run(px, register=False)["results"]["C1-trend-riskparity"]
+        pooled = custom.run(px, register=False, pool_srs=[0.3, -0.1, 0.2, 0.05])["results"]["C1-trend-riskparity"]
+        self.assertAlmostEqual(sum(alone["weights_now"].values()), 1.0, places=2)
+        self.assertLess(pooled["deflated_sharpe"], alone["deflated_sharpe"])
