@@ -5,7 +5,7 @@ tags: [firm, office]
 ---
 # Firm Office
 
-A live picture of the firm, redrawn on every run (weekdays after the US close) and mirrored into the vault every 15 minutes. Desk colours: green report, orange alert, red veto, purple proposal, grey idle. Read-only: nothing here can trade.
+The firm at work, animated. Redrawn after every run (weekdays after the US close) and brought into the vault by the Bot mirror within minutes. Read-only: nothing here can trade.
 
 ![[Firm Office.svg]]
 
