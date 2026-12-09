@@ -1,0 +1,25 @@
+# GitHub strategies check (research only, never trades): download the daily bars the six pre-registered rules need.
+# Runs when the fetch script changes on the research branch, or by hand. Places no orders and starts no bot.
+name: GitHub strategies data
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-b395rd]
+    paths: [tools/gh_strategies/fetch.py, .github/workflows/gh_strategies.yml]
+permissions:
+  contents: write
+concurrency:
+  group: gh-strategies
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Prices (Yahoo daily OHLC and adjusted closes)
+        run: python tools/gh_strategies/fetch.py
+      - run: bash tools/save.sh "GitHub strategies prices $(date -u +%F)" data/gh_strategies/prices.csv
