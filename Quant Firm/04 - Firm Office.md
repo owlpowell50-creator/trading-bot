@@ -26,6 +26,8 @@ In the Firm tab, click any worker in the temple to pop up its card.
 ![[Cards/EXECUTION.svg|200]]
 ![[Cards/REVIEW.svg|200]]
 ![[Cards/GUARD.svg|200]]
+![[Cards/SKEPTIC.svg|200]]
+![[Cards/DATA.svg|200]]
 ![[Cards/LONG.svg|200]]
 ![[Cards/DAY.svg|200]]
 

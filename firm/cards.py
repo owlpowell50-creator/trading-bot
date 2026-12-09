@@ -19,6 +19,8 @@ CAST = {
     "EXECUTION": (4, "TITUS CELER", "MERCATOR", "Quaestor of Execution", "medium", 2, "mohawk", "#2e7d32"),
     "REVIEW": (5, "QUINTUS MEMOR", "CORRECTOR", "Tribune of Review", "short", 1, "sprout", "#5d4037"),
     "GUARD": (6, "SEPTIMUS CUSTOS", "CHARTAE", "Centurion of the Paper Guard", "tall", 1, "bald", "#ef6c00"),
+    "SKEPTIC": (9, "GNAEUS DUBITANS", "SEVERUS", "Advocatus Diaboli · audits every idea", "medium", 1, "combed", "#37474f"),
+    "DATA": (10, "PUBLIUS NUMERIUS", "VERAX", "Curator of the Data", "short", 2, "buzz", "#6d4c41"),
     "LONG": (7, "AULUS LONGINUS", "PATIENS", "Legate of the Long Term (bot)", "tall", 2, "sprout", "#00695c"),
     "DAY": (8, "DIURNUS", "VELOX", "Gladiator of the Day (bot)", "short", 2, "spiky", "#00838f"),
 }
