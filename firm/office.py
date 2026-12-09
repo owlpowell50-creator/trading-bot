@@ -22,7 +22,8 @@ LOOP = 18.0
 # station: (name, x, y, title)
 DESKS = [("CIO", 500, 236, "CIO"), ("RISK", 684, 240, "Risk (veto)"),
          ("RESEARCH", 298, 352, "Research"), ("EXECUTION", 702, 352, "Execution"),
-         ("REVIEW", 298, 512, "Review"), ("GUARD", 500, 628, "Paper Guard")]
+         ("REVIEW", 298, 512, "Review"), ("SKEPTIC", 702, 512, "Skeptic (audit)"),
+         ("DATA", 300, 628, "Data Quality"), ("GUARD", 500, 628, "Paper Guard")]
 OWNER_XY = (500, 130)
 MOSAIC = (500, 392)
 SUN = (7, 5)          # golden-hour light from the upper left: shadows fall down and to the right

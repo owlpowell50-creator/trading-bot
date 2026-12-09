@@ -244,3 +244,46 @@ class Equities(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Auditors(unittest.TestCase):
+    def _hist(self, n=80, gap=None, jump=None):
+        from datetime import date, timedelta
+        days, d = [], date(2026, 8, 3)
+        while len(days) < n:
+            if d.weekday() < 5:
+                days.append(d.isoformat())
+            d += timedelta(days=1)
+        spy = {x: (100.0, 100.0, 100.0 + i * 0.1) for i, x in enumerate(days)}
+        qqq = {x: v for x, v in spy.items() if not (gap and x >= days[-gap])}
+        if jump:
+            qqq[days[-3]] = (150.0, 150.0, 150.0)
+        return {"SPY": spy, "QQQ": qqq}, days[-1]
+
+    def test_data_quality_finds_gaps_jumps_and_staleness(self):
+        from firm import auditors
+        h, last = self._hist()
+        self.assertEqual(auditors.data_quality(h, last, ["SPY", "QQQ"])["issues"], [])
+        h, last = self._hist(gap=10, jump=False)
+        self.assertTrue(any("QQQ: missing 10" in i for i in auditors.data_quality(h, last, ["SPY", "QQQ"])["issues"]))
+        h, last = self._hist(jump=True)
+        self.assertTrue(any("one-day move" in i for i in auditors.data_quality(h, last, ["SPY", "QQQ"])["issues"]))
+        h, _ = self._hist()
+        self.assertTrue(any("stale" in i for i in auditors.data_quality(h, "2027-01-15", ["SPY"])["issues"]))
+
+    def test_skeptic_blocks_what_the_gate_lets_through(self):
+        from firm import auditors
+        good = {"gate": "PASS", "deflated_sharpe": 0.97, "sharpe_ann": 0.9, "oos_sharpe_ann": 0.8, "changes": 40}
+        bench = {"sharpe_ann": 0.7}
+        self.assertEqual(auditors.audit_rule("X", good, "F", bench, set(), {"F"}), [])
+        self.assertTrue(auditors.audit_rule("X", good, "F", bench, {"X"}, {"F"}))                 # retired
+        self.assertTrue(auditors.audit_rule("X", good, "G", bench, set(), {"F"}))                 # never registered
+        self.assertTrue(auditors.audit_rule("X", dict(good, oos_sharpe_ann=0.2), "F", bench, set(), {"F"}))  # fades
+        self.assertTrue(auditors.audit_rule("X", dict(good, sharpe_ann=0.6, oos_sharpe_ann=0.6), "F", bench, set(), {"F"}))  # below SPY
+
+    def test_new_agents_are_on_the_bus_and_skeptic_can_veto(self):
+        self.assertIn("SKEPTIC", bus.AGENTS)
+        self.assertIn("DATA", bus.AGENTS)
+        self.assertIn("SKEPTIC", bus.ALLOWED["VETO"])
+        self.assertNotIn("DATA", bus.ALLOWED["VETO"])
+        self.assertNotIn("SKEPTIC", bus.ALLOWED["PROPOSAL"])

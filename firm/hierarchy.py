@@ -15,22 +15,26 @@ NODES = {
     "GUARD": (170, 200, "PAPER GUARD", "Stops all if a key is live"),
     "CIO": (500, 400, "CIO", "Runs the day · proposes"),
     "RISK": (830, 380, "RISK", "Independent veto"),
-    "RESEARCH": (220, 650, "RESEARCH", "Tests strategies"),
-    "EXECUTION": (500, 650, "EXECUTION", "Watches the bots"),
-    "REVIEW": (780, 650, "REVIEW", "Learns from mistakes"),
+    "SKEPTIC": (170, 400, "SKEPTIC", "Audits every idea · veto"),
+    "DATA": (870, 650, "DATA QUALITY", "Checks the prices"),
+    "RESEARCH": (130, 650, "RESEARCH", "Tests strategies"),
+    "EXECUTION": (380, 650, "EXECUTION", "Watches the bots"),
+    "REVIEW": (625, 650, "REVIEW", "Learns from mistakes"),
     "LONG": (380, 880, "LONG-TERM BOT", "Alpaca paper · monthly"),
     "DAY": (620, 880, "DAY-TRADER BOT", "Alpaca paper · intraday"),
 }
 LINKS = [("OWNER", "CIO"), ("OWNER", "RISK"), ("OWNER", "GUARD"), ("CIO", "RESEARCH"), ("CIO", "EXECUTION"),
-         ("CIO", "REVIEW"), ("EXECUTION", "LONG"), ("EXECUTION", "DAY")]
+         ("CIO", "REVIEW"), ("CIO", "DATA"), ("CIO", "SKEPTIC"), ("EXECUTION", "LONG"), ("EXECUTION", "DAY")]
 SASH = {"OWNER": "#6a1b9a", "CIO": "#9b1b30", "RISK": "#c62828", "GUARD": "#ef6c00", "RESEARCH": "#1565c0",
-        "EXECUTION": "#2e7d32", "REVIEW": "#5d4037", "LONG": "#00695c", "DAY": "#00695c"}
+        "EXECUTION": "#2e7d32", "REVIEW": "#5d4037", "SKEPTIC": "#37474f", "DATA": "#6d4c41", "LONG": "#00695c", "DAY": "#00695c"}
 
 
 def _line(a: str, b: str) -> str:
     x1, y1 = NODES[a][:2]
     x2, y2 = NODES[b][:2]
     y1b, y2t = y1 + 92, y2 - 70
+    if a == "CIO" and b == "SKEPTIC":
+        return (f'<path d="M{x1 - 58},{y1} H{x2 + 58}" fill="none" stroke="{art.GOLD}" stroke-width="3" stroke-dasharray="8 5"/>')
     if a == "OWNER" and b in ("RISK", "GUARD"):
         return (f'<path d="M{x1 + (58 if x2 > x1 else -58)},{y1} H{x2} V{y2t}" fill="none" stroke="{art.GOLD}" stroke-width="3" '
                 f'stroke-dasharray="{"8 5" if b == "GUARD" else "none"}"/>')

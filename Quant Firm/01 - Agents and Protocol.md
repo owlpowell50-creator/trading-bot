@@ -19,10 +19,12 @@ order. Orders go only through the bots' own code, past `bot/killswitch.py` and t
 | **Execution** | Checks the bots' own orders and fills: unfilled, problems, mode | REPORT, ALERT | Send an order |
 | **Review** | Scores every fill against the [[02 - Firm Playbook]]; writes mistakes and lessons | REPORT, ALERT | Edit or delete a past record |
 | **Guard** | Proves every key and endpoint is paper; stops the firm otherwise | VETO, ALERT, REPORT | Be skipped: it runs first |
+| **Skeptic** (added 2026-12-09) | Independent auditor: attacks every rule that passed the gate or came close (too many tests, fades out of sample, too few trades, does not beat SPY, never registered, already retired). Nothing it blocks can be proposed | VETO, ALERT, REPORT | Propose or adopt anything |
+| **Data Quality** (added 2026-12-09) | Checks the prices the bots and research read: stale data, missing days, zero prices, impossible one-day jumps | ALERT, REPORT | Edit data or stop a bot |
 
 ## Daily cycle (weekdays, after the bots' run)
 
-GUARD → RESEARCH → EXECUTION → REVIEW → RISK → CIO. A guard STOP ends the cycle and turns the workflow red.
+GUARD → DATA → RESEARCH → SKEPTIC → EXECUTION → REVIEW → RISK → CIO. A guard STOP ends the cycle and turns the workflow red.
 
 ## Messages
 

@@ -8,8 +8,10 @@
       |-- EXECUTION           checks the bots' own orders and fills (rejections, problems, off-hours, slippage).
       |-- REVIEW              scores every fill against the playbook; writes mistakes and lessons.
     GUARD                     outside the chain: proves keys and endpoints are paper; can stop the firm (VETO + ALERT).
+    SKEPTIC                   independent auditor: attacks every rule that passed or came close; VETO on proposals.
+    DATA                      data quality: stale, missing, zero or jumping prices; ALERT only (firm/auditors.py).
 
-Order of the cycle: GUARD -> RESEARCH -> EXECUTION -> REVIEW -> RISK -> CIO. A guard STOP ends the cycle.
+Order of the cycle: GUARD -> DATA -> RESEARCH -> SKEPTIC -> EXECUTION -> REVIEW -> RISK -> CIO. A guard STOP ends the cycle.
 Each step is one function returning a REPORT body; every message goes on the hash-chained bus (firm/bus.py).
 The agents are deterministic code, not language models: the same inputs give the same reports, and every claim in
 a report carries the number it rests on. A Claude session can read the bus and write the CIO memo on top.
@@ -22,7 +24,7 @@ from typing import List
 
 from bot import killswitch
 
-from . import bus, guard, playbook, report, research, review
+from . import auditors, bus, guard, playbook, report, research, review
 from .paths import FIRM_STATE, STATE
 
 
@@ -95,16 +97,24 @@ def cio_agent(res, exe, rev, risk, msgs) -> List[str]:
                      f"{a['worst_day']:.2%}. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch "
                      "covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). "
                      "Decide whether the 8% limit should apply to this account too.")
-    if not res["passed"]:
+    dq = res.get("data_quality") or {}
+    if dq.get("issues"):
+        needs.append(f"Data quality: {len(dq['issues'])} problem(s) in the price data, first: {dq['issues'][0]}. "
+                     "The bots read the same prices; check before trusting today's numbers.")
+    cleared = [k for k in res["passed"] if k in (res.get("skeptic") or {}).get("cleared", res["passed"])]
+    if res["passed"] and not cleared:
+        needs.append(f"{', '.join(res['passed'])} passed the gate, but the Skeptic blocked it: "
+                     + "; ".join(res["skeptic"]["audited"][res["passed"][0]]["why"]) + ". Nothing is proposed.")
+    elif not res["passed"]:
         lead = res["results"][res["lead"]]
         needs.append(f"No strategy passes the gate at the trial count of record ({res['trials_of_record']:,}). "
                      f"{res['lead']} would pass at the family count (deflated Sharpe {lead['deflated_sharpe_family']:.3f}). "
                      "Your pending decision on which count is the bar of record decides whether it can trade on paper.")
     else:
         if not risk.get("breach"):
-            msgs.append(bus.send("CIO", "OWNER", "PROPOSAL", f"Paper-trade {res['passed'][0]} on the long-term account",
+            msgs.append(bus.send("CIO", "OWNER", "PROPOSAL", f"Paper-trade {cleared[0]} on the long-term account",
                                  {"how": "python -m bot.strategy_config set, citing your written approval (PLAYBOOK 13)"}))
-            needs.append(f"Proposal: paper-trade {res['passed'][0]} (it passed every gate). Needs your written yes.")
+            needs.append(f"Proposal: paper-trade {cleared[0]} (it passed every gate and the Skeptic's audit). Needs your written yes.")
     mac = risk.get("macro") or {}
     if mac.get("lights_on", 0) >= 2:
         needs.append(f"Macro watch: {mac['lights_on']} of {mac['lights']} FRED recession lights are on ({', '.join(mac['on'])}). "
@@ -150,7 +160,10 @@ def daily(today: str = None, offline: bool = True) -> dict:
     msgs.append(bus.send("GUARD", "CIO", "REPORT", f"Paper guard {g['status']}", g))
     hist = data.load_history()
     report.quarter(today)
+    dq = auditors.data_agent(hist, today, research.UNIVERSE, msgs)
     res = research_agent(hist, msgs)
+    res["skeptic"] = auditors.skeptic_agent(res, msgs)
+    res["data_quality"] = dq
     exe = execution_agent(msgs)
     rev = review_agent(hist, msgs)
     rsk = risk_agent(msgs)
@@ -161,7 +174,8 @@ def daily(today: str = None, offline: bool = True) -> dict:
         f.write(json.dumps({"date": today, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                             "guard": g["status"], "needs_owner": len(needs)}) + "\n")
     sc = report.scorecard(hist, today, mistakes, guard_stops=1 if guard.stopped() else 0)
-    state = {"date": today, "guard": g["status"], "needs_owner": needs, "messages": msgs, "research": {k: res[k] for k in ("passed", "lead")},
+    state = {"date": today, "guard": g["status"], "needs_owner": needs, "messages": msgs,
+             "research": {k: res[k] for k in ("passed", "lead", "skeptic")}, "data_quality": dq,
              "risk": rsk, "execution": exe, "scorecard": sc}
     (FIRM_STATE / "status.json").write_text(json.dumps(state, indent=1, default=str))
     report.write("00 - Firm Dashboard.md", dashboard(state, res, rev, mistakes))

@@ -26,13 +26,13 @@ from typing import List, Optional
 from .paths import FIRM_STATE
 
 BUS = FIRM_STATE / "bus.jsonl"
-AGENTS = ("OWNER", "CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD")
+AGENTS = ("OWNER", "CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA")
 ALLOWED = {
-    "REPORT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD"},
+    "REPORT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA"},
     "REQUEST": {"CIO", "OWNER"},
     "PROPOSAL": {"CIO"},
-    "VETO": {"RISK", "GUARD"},
-    "ALERT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD"},
+    "VETO": {"RISK", "GUARD", "SKEPTIC"},
+    "ALERT": {"CIO", "RISK", "RESEARCH", "EXECUTION", "REVIEW", "GUARD", "SKEPTIC", "DATA"},
     "DECISION": {"OWNER"},
 }
 
