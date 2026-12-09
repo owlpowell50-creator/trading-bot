@@ -46,6 +46,10 @@ SPLICE = {
 CASH_SYMBOL = "^IRX"
 CASH_FEE = 0.0007          # yearly cost of holding a T-bill ETF (IB01 TER)
 DOWNLOAD_SYMBOLS = sorted({s for v in SPLICE.values() for s, _ in v} | {CASH_SYMBOL, "BIL"})
+# The series a live signal is built from: the newest leg of each asset, plus the cash rate. sanity_check looks at
+# every one of them; the list is derived from SPLICE so a new asset cannot be left out.
+LIVE_SYMBOLS = [legs[-1][0] for legs in SPLICE.values()] + [CASH_SYMBOL]
+MIN_KEPT_SHARE = 0.98      # a download with fewer than 98% of the days already held is refused and the history kept
 
 ASSET_NAMES = {
     "US": "US stocks (S&P 500)",
@@ -123,7 +127,12 @@ def update_history(path: Path = HISTORY, full: bool = False, log=print) -> dict:
 
     Yahoo re-bases adjusted closes every time a dividend is paid, so the
     whole adjusted series of a symbol is replaced on each update (we re-pull
-    max history; it is a few hundred KB per symbol)."""
+    max history; it is a few hundred KB per symbol).
+
+    A download that would lose history is refused: an empty answer, or one with
+    fewer than MIN_KEPT_SHARE of the days already held, leaves that symbol as it
+    was and is reported as "REJECTED: ...". The kept series then ages, and
+    sanity_check stops trading once it passes the age limit."""
     hist = load_history(path) if path.exists() else {}
     report = {}
     for sym in DOWNLOAD_SYMBOLS:
@@ -135,9 +144,15 @@ def update_history(path: Path = HISTORY, full: bool = False, log=print) -> dict:
             continue
         if sym == CASH_SYMBOL:
             rows = {d: v for d, v in rows.items() if d >= "1985-01-01"}
-        old_last = max(hist.get(sym, {"0": 0}))
+        old = hist.get(sym) or {}
+        if not rows or len(rows) < MIN_KEPT_SHARE * len(old):
+            kept = f"kept {len(old)} days to {max(old)}" if old else "nothing stored"
+            report[sym] = f"REJECTED: the download had {len(rows)} days against {len(old)} already held ({kept})"
+            log(f"  {sym:<6} REJECTED: {len(rows)} days downloaded, {len(old)} already held ({kept})")
+            continue
+        old_last = max(old) if old else "-"
         hist[sym] = rows
-        new_last = max(rows) if rows else "-"
+        new_last = max(rows)
         report[sym] = new_last
         log(f"  {sym:<6} {len(rows):>6} bars, last {new_last} (was {old_last})")
     save_history(hist, path)
@@ -287,7 +302,7 @@ def sanity_check(hist, max_age_days: int = 4, today: Optional[date] = None) -> L
     """Problems that should stop the bot from trading today."""
     today = today or date.today()
     problems = []
-    for sym in ("SPY", "EFA", "IEF", "TLT", "GLD", "VNQ", CASH_SYMBOL):
+    for sym in LIVE_SYMBOLS:
         rows = hist.get(sym)
         if not rows:
             problems.append(f"{sym}: no data")
