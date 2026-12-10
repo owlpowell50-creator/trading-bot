@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000016732-26-000040  Size:
 
 ## AFFECTED MARKETS
 
-- CAMPBELL'S Co (CPB): CIK 16732, Nasdaq, sector Consumer Staples (SIC 2000 Food and Kindred Products, approximate mapping)
+- [[CAMPBELL'S Co (CPB)|CAMPBELL'S Co (CPB)]]: CIK 16732, Nasdaq, sector Consumer Staples (SIC 2000 Food and Kindred Products, approximate mapping)
 - Instruments: CPB, XLP
 - Countries: United States
 
@@ -134,4 +134,4 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000016732-26-000040  Size:
 
 - 2026-12-09T22:30:57+00:00: materiality pending -> MEDIUM (analysis 2026-12-09T22:30:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CAMPBELL'S Co (CPB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CAMPBELL'S Co (CPB)]] · [[00 - Trading Opportunity Agent]]

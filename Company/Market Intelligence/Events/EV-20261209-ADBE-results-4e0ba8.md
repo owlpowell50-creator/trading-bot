@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000796343-26-000177  Size:
 
 ## AFFECTED MARKETS
 
-- ADOBE INC. (ADBE): CIK 796343, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[ADOBE INC. (ADBE)|ADOBE INC. (ADBE)]]: CIK 796343, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: ADBE, XLK
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000796343-26-000177  Size:
 
 - 2026-12-09T22:30:57+00:00: materiality pending -> HIGH (analysis 2026-12-09T22:30:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ADOBE INC. (ADBE) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ADOBE INC. (ADBE)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

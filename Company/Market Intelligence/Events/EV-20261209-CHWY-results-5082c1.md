@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0001628280-26-078019  Size:
 
 ## AFFECTED MARKETS
 
-- Chewy, Inc. (CHWY): CIK 1766502, NYSE, sector Consumer Discretionary (SIC 5961 Retail-Catalog & Mail-Order Houses, approximate mapping)
+- [[Chewy, Inc. (CHWY)|Chewy, Inc. (CHWY)]]: CIK 1766502, NYSE, sector Consumer Discretionary (SIC 5961 Retail-Catalog & Mail-Order Houses, approximate mapping)
 - Instruments: CHWY, XLY
 - Countries: United States
 
@@ -136,4 +136,4 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0001628280-26-078019  Size:
 
 - 2026-12-09T22:30:57+00:00: materiality pending -> HIGH (analysis 2026-12-09T22:30:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Chewy, Inc. (CHWY) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Chewy, Inc. (CHWY)]] · [[00 - Trading Opportunity Agent]]

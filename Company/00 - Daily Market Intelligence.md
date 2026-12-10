@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-09
+updated: 2026-12-10
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-09 · **Last successful refresh:** 2026-12-09 22:30 UTC (17:30 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-10 · **Last successful refresh:** 2026-12-10 14:42 UTC (09:42 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,37 +20,37 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 568 | 2026-12-09 22:02 UTC (17:02 New York) |
+| alpaca_news | working | 1200 | 2026-12-10 14:34 UTC (09:34 New York) |
 | fed_press | working | 2 | 2026-12-09 19:00 UTC (14:00 New York) |
-| sec_8k | working | 100 | 2026-12-09 22:30 UTC (17:30 New York) |
+| sec_8k | working | 100 | 2026-12-10 14:35 UTC (09:35 New York) |
 
-Last run: 670 items processed, 408 new events, 4 duplicate copies linked instead of re-reported, 10 follow-ups linked.
+Last run: 1302 items processed, 664 new events, 2 duplicate copies linked instead of re-reported, 32 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261208-GFI-deal-break-52827c|Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-08 12:01 UTC)
-- **HIGH** [[EV-20261208-SAIL-results-ca9b1c|SailPoint, Inc.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:10 UTC)
-- **HIGH** [[EV-20261208-LGND-results-3e0e22|Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:32 UTC)
-- **HIGH** [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (results; ALREADY REFLECTED IN PRICE; 2026-12-08 12:48 UTC)
-- **HIGH** [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-08 19:02 UTC)
-- **HIGH** [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:19 UTC)
-- **HIGH** [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:32 UTC)
 - **HIGH** [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; ALREADY REFLECTED IN PRICE; 2026-12-09 12:05 UTC)
 - **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
 - **HIGH** [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-09 21:05 UTC)
-- **MEDIUM** [[EV-20261208-UL-merger-or-acquisition-697df5|Sarantis Group acquires Baba brand from Unilever in Hungary]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-08 11:01 UTC)
-- **MEDIUM** [[EV-20261208-SPCX-enforcement-or-litigation-43cfce|New York Times Sues SpaceX Unit Over Copyrighted Content Used to Train Grok]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-08 11:32 UTC)
+- **HIGH** [[EV-20261210-BDX-results-e8d3f4|Becton, Dickinson and Company Announces Long-Term Financial Outlook at 2026 Investor Day]] (results; INSUFFICIENT EVIDENCE; 2026-12-10 13:01 UTC)
+- **HIGH** [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 14:01 UTC)
+- **MEDIUM** [[EV-20261209-CPB-results-0d8ccf|CAMPBELL'S Co: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-09 12:17 UTC)
+- **MEDIUM** [[EV-20261209-MSFT-technology-or-product-98f539|Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows]] (technology or product; ALREADY REFLECTED IN PRICE; 2026-12-09 19:01 UTC)
+- **MEDIUM** [[EV-20261209-MU-capital-return-634a1b|Micron Technology Share Repurchase Restrictions Expire]] (capital return; ALREADY REFLECTED IN PRICE; 2026-12-09 19:03 UTC)
+- **MEDIUM** [[EV-20261209-AVGO-results-2a85d3|Broadcom Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; ALREADY REFLECTED IN PRICE; 2026-12-09 21:17 UTC)
+- **MEDIUM** [[EV-20261210-UEC-results-56792d|URANIUM ENERGY CORP: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD disclosure]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 11:01 UTC)
+- **MEDIUM** [[EV-20261210-META-enforcement-or-litigation-7921ff|EU Top Court Rejects Meta's Appeals Over Information Requests in Facebook Investigations]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-10 11:32 UTC)
+- **MEDIUM** [[EV-20261210-CIEN-results-cccfa2|CIENA CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; INSUFFICIENT EVIDENCE; 2026-12-10 12:13 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261208-GFI-deal-break-52827c|Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-08 12:01 UTC)
-- **HIGH** [[EV-20261208-SAIL-results-ca9b1c|SailPoint, Inc.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:10 UTC)
-- **HIGH** [[EV-20261208-LGND-results-3e0e22|Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 12:32 UTC)
-- **HIGH** [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (results; ALREADY REFLECTED IN PRICE; 2026-12-08 12:48 UTC)
-- **HIGH** [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-08 19:02 UTC)
-- **HIGH** [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:19 UTC)
-- **HIGH** [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]] (results; INSUFFICIENT EVIDENCE; 2026-12-08 21:32 UTC)
 - **HIGH** [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; ALREADY REFLECTED IN PRICE; 2026-12-09 12:05 UTC)
+- **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
+- **HIGH** [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-09 21:05 UTC)
+- **HIGH** [[EV-20261210-BDX-results-e8d3f4|Becton, Dickinson and Company Announces Long-Term Financial Outlook at 2026 Investor Day]] (results; INSUFFICIENT EVIDENCE; 2026-12-10 13:01 UTC)
+- **HIGH** [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 14:01 UTC)
+- **MEDIUM** [[EV-20261209-CPB-results-0d8ccf|CAMPBELL'S Co: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-09 12:17 UTC)
+- **MEDIUM** [[EV-20261209-MSFT-technology-or-product-98f539|Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows]] (technology or product; ALREADY REFLECTED IN PRICE; 2026-12-09 19:01 UTC)
+- **MEDIUM** [[EV-20261209-MU-capital-return-634a1b|Micron Technology Share Repurchase Restrictions Expire]] (capital return; ALREADY REFLECTED IN PRICE; 2026-12-09 19:03 UTC)
 
 ## Fixed income
 
@@ -59,7 +59,7 @@ Last run: 670 items processed, 408 new events, 4 duplicate copies linked instead
 ## Credit
 
 - **HIGH** [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (rate decision; INSUFFICIENT EVIDENCE; 2026-12-09 19:00 UTC)
-- **MEDIUM** [[EV-20261208-FLUT-credit-rating-374d42|Moody's Downgrades Credit Rating for Flutter Entertainment]] (credit rating; INSUFFICIENT EVIDENCE; 2026-12-08 12:32 UTC)
+- **MEDIUM** [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Process]] (bankruptcy; INSUFFICIENT EVIDENCE; 2026-12-10 12:33 UTC)
 
 ## Macroeconomics
 
@@ -75,35 +75,26 @@ Last run: 670 items processed, 408 new events, 4 duplicate copies linked instead
 
 ## Sector implications
 
-- Consumer Discretionary: ASO, AZO, CASY, CHWY, GME, LULU, OLLI, THO
+- Consumer Discretionary: CHWY
 - Consumer Staples: CPB
-- Financials: AON, ING
-- Health Care: LGND
-- Industrials: AVAV, LSTR, UNP, WFRD
-- Information Technology: ADBE, AVGO, BRZE, FLUT, MGNI, MSFT, MU, NAVN, SAIL, SNPS, SPCX
-- Materials: GFI, LEU, SMG, UL
-- Real Estate: DLR, O
-- Utilities: ETR, KMI
-- unmapped (SIC 3290): OC
-- unmapped (SIC 3312): MT
-- unmapped (SIC 3600): GE
-- unmapped (SIC 5099): CNM
-- unmapped (SIC 7359): SUNB
-- unmapped (SIC 7389): BR
-- unmapped (SIC 7990): MTN
+- Health Care: BDX
+- Information Technology: ADBE, AVGO, CIEN, META, MSFT, MU
+- Materials: UEC
+- unmapped (SIC 3140): BIRK
+- unmapped (SIC 3751): HOG
 
 ## Trading implications
 
-- [[EV-20261208-GFI-deal-break-52827c|Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-SAIL-results-ca9b1c|SailPoint, Inc.: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-LGND-results-3e0e22|Ligand Pharmaceuticals Hosts Investor Day and Provides Financial Guidance]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objective]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261208-OC-restructuring-a25b83|Activist Investor Ancora Urges Owens Corning to Conduct Strategic Review]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261208-KMI-results-45210c|Kinder Morgan Forecasts 2027 Adjusted EPS of $1.50]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other eve]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261210-BDX-results-e8d3f4|Becton, Dickinson and Company Announces Long-Term Financial Outlook at 2026 Inve]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261209-CPB-results-0d8ccf|CAMPBELL'S Co: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261209-MSFT-technology-or-product-98f539|Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261209-MU-capital-return-634a1b|Micron Technology Share Repurchase Restrictions Expire]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261209-AVGO-results-2a85d3|Broadcom Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other e]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261210-UEC-results-56792d|URANIUM ENERGY CORP: 8-K Item 2.02 results of operations (earnings); Item 7.01 R]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -115,6 +106,8 @@ Last run: 670 items processed, 408 new events, 4 duplicate copies linked instead
 
 ## Alerts (last 7 days)
 
+- 2026-12-10 14:42 UTC: [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (earnings)
+- 2026-12-10 14:42 UTC: [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Proc]] (credit)
 - 2026-12-09 22:30 UTC: [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (earnings)
 - 2026-12-09 22:30 UTC: [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (central-bank, portfolio)
 - 2026-12-08 22:18 UTC: [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (earnings)
@@ -123,14 +116,14 @@ Last run: 670 items processed, 408 new events, 4 duplicate copies linked instead
 
 ## Upcoming catalysts
 
-- 2026-12-10 08:30 New York: Consumer Price Index
-- 2026-12-10 08:30 New York: Real Earnings
-- 2026-12-10 08:30 New York: Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025
 - 2026-12-15 08:30 New York: Producer Price Index
 - 2026-12-16 10:00 New York: Census of Fatal Occupational Injuries
 - 2026-12-16 10:00 New York: Employer Costs for Employee Compensation
 - 2026-12-17 08:30 New York: U.S. Import and Export Price Indexes
 - 2026-12-18 08:30 New York: U.S. International Transactions and Investment Position, 3rd Quarter 2026
+- 2026-12-18 10:00 New York: Work Experience of the Population (Annual)
+- 2026-12-18 10:00 New York: State Employment and Unemployment (Monthly)
+- 2026-12-23 08:30 New York: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns
@@ -160,4 +153,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-09]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-10]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
