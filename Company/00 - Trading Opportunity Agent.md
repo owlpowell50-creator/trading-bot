@@ -16,7 +16,7 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 1061 · hash chain intact |
+| Agent | operational · records 1075 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
 | Last completed scan | 2026-12-10T15:24:32Z · `watchlist:day-kernels` · day · 1 candidate setup(s) with UNCERTAIN outcome probability; 0 qualified for paper orders |
@@ -39,15 +39,16 @@ Rejected, by first reason: portfolio 1
 - `OPP-20261205-1357-STLD-quality_trend-1a0247` STLD entry 234.00: PENDING
 - `OPP-20261205-1357-STT-quality_trend-494f85` STT entry 169.00: PENDING · amended: REJECTED (correction) (State Street is a bank (SEC SIC 6022): the industrial quality checks (free cash ...)
 - `OPP-20261205-1400-STLD-quality_trend-1a0247` STLD entry 234.00: PENDING
-- `OPP-20261210-1524-QQQ-orb_pair-b300bc` QQQ entry 646.06: not evaluated yet
 
 ## Completed setup outcomes (simulated from bars, not broker fills)
 
-- none yet
+| Setup | Outcome | Net R | Failure mode |
+|---|---|---|---|
+| QQQ orb_pair | FLAT 15:55 | 1.123 | - |
 
 ## Setup evaluation history and learning
 
-- no resolved setups yet
+- `orb-pair@v1`: 1 resolved, 1 with a result, average +1.12R
 
 ### Historical base rates (protocol `OPP-HISTORY-PROTOCOL-1`, written before the replay; 502 symbols, generated 2026-12-05)
 
