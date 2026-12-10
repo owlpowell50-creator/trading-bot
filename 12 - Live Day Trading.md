@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-09
+updated: 2026-12-10
 tags:
   - type/live-day-trading
   - department/trading
@@ -36,7 +36,7 @@ tags:
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 23 of 30) |
+| Trial | 2026-11-17 → 2026-12-17 (day 24 of 30) |
 | Result so far | -1.72% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
@@ -79,6 +79,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-10 | ADBE | 10:10 AM @ 205.85 | 201.25 / 215.05 | — | skipped: news: earnings (Adobe Inc. Reports Fiscal Fourth-Quarter 2026 Results and Provides 2027 Outlook) |
+| 2026-12-10 | AVGO | 9:50 AM @ 342.55 | 332.6 / 362.45 | — | skipped: news: earnings (Broadcom Reports Fiscal Fourth-Quarter 2026 Financial Results and Announces $20 Billion Bu) |
+| 2026-12-10 | TSLA | 9:50 AM @ 357.55 | 353.02 / 366.61 | target 20% / stop 46%, avg R +0.09 | skipped: time machine: close to break-even |
 | 2026-12-08 | AAPL | 10:25 AM @ 352.91 | 350.52 / 357.69 | target 10% / stop 53%, avg R -0.15 | skipped: time machine: strongly toward the stop |
 | 2026-12-08 | WMT | 10:10 AM @ 126.25 | 125.53 / 127.69 | — | skipped: news: earnings (Walmart Updates AI Shopping Strategy and Membership Bundling) |
 | 2026-12-08 | DIS | 9:55 AM @ 133.54 | 133.07 / 134.48 | target 33% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
@@ -116,12 +119,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-12-03 | CAT | 9:55 AM @ 594.89 | 592.3 / 600.07 | target 27% / stop 73%, avg R -0.19 | skipped: time machine: leans toward the stop |
 | 2026-12-03 | ADBE | 9:55 AM @ 217.02 | 215.09 / 220.88 | target 20% / stop 62%, avg R -0.13 | skipped: time machine: leans toward the stop |
 | 2026-12-03 | CRM | 9:55 AM @ 172.66 | 170.25 / 177.48 | — | skipped: news: earnings (Analysts Adjust Price Targets for Salesforce Following Q3 Earnings) |
-| 2026-12-03 | BAC | 9:55 AM @ 47.64 | 47.32 / 48.28 | target 15% / stop 60%, avg R -0.20 | skipped: time machine: leans toward the stop |
-| 2026-12-03 | TSLA | 9:55 AM @ 424.98 | 420.45 / 434.04 | target 25% / stop 49%, avg R +0.12 | skipped: time machine: close to break-even |
-| 2026-12-03 | V | 9:50 AM @ 427.05 | 425.44 / 430.27 | target 39% / stop 55%, avg R +0.26 | **bought 228** (risk $367) |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]

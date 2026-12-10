@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-09
+updated: 2026-12-10
 tags:
   - financial-brain-40
   - strategy
@@ -148,7 +148,7 @@ Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "
 
 | Component | Status | Detail |
 |---|---|---|
-| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-09; orders only to the paper endpoint (tested) |
+| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-10; orders only to the paper endpoint (tested) |
 | Paper broker, long-term | OPERATIONAL | Alpaca paper account; last snapshot — |
 | Scheduler | OPERATIONAL | GitHub Actions: daily run, day-trader morning and close jobs, research jobs (a few runs arrive late) |
 | Intraday market data | OPERATIONAL in GitHub only | Alpaca IEX 5-minute bars and SIP daily bars need the data key, which exists only as a GitHub secret; this workspace cannot fetch them |

@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-09
+updated: 2026-12-10
 tags:
   - financial-brain-39
   - learning
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 616 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 624 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -127,7 +127,7 @@ Groups below 20 trades show no verdict. The regime classification is described i
 
 ## Forecasts and skipped candidates
 
-- Time machine forecasts: 118 registered, 118 scored - worse than the base rates
+- Time machine forecasts: 119 registered, 118 scored - worse than the base rates
 - Skipped skill-pack candidates replayed: 129 (129 with an outcome) - too few outcomes to judge the filter
 - Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.
 
@@ -162,7 +162,7 @@ Details: [[Forecasts and Missed Opportunities]]
 | challengers evaluated | 4 |
 | challengers rejected | 4 |
 | challengers recommended | 0 |
-| forecasts registered | 118 |
+| forecasts registered | 119 |
 | forecasts scored | 118 |
 | skipped candidates replayed | 129 |
 

@@ -2,7 +2,7 @@
 type: forecasts
 categories:
   - "[[Research]]"
-updated: 2026-12-09
+updated: 2026-12-10
 tags:
   - financial-brain-39
   - learning
@@ -12,7 +12,7 @@ tags:
 
 ## The skill pack's time machine
 
-Registered forecasts: 118; scored: 118 (a verdict needs 30). worse than the base rates.
+Registered forecasts: 119; scored: 118 (a verdict needs 30). worse than the base rates.
 
 | Forecast P(target first) | Forecasts | Mean forecast | Observed target first |
 |---|---|---|---|

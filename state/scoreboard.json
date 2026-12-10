@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "deflation": {
   "variants_tested": 54,
   "backtest_avg_r": 0.0836,
@@ -66,12 +66,12 @@
    {
     "condition": "A full quarter of paper trading",
     "status": "pending",
-    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 6 trading days so far"
+    "detail": "2026-12-01 to 2027-02-26; review on 2027-03-01; 7 trading days so far"
    },
    {
     "condition": "Both bots ran every trading day (2 missed days at most)",
     "status": "pending",
-    "detail": "day trader missed 1 (2026-12-01); long-term bot missed 1 (2026-12-02)"
+    "detail": "day trader missed 1 (2026-12-01); long-term bot missed 2 (2026-12-02, 2026-12-09)"
    },
    {
     "condition": "Kill switch never tripped",
