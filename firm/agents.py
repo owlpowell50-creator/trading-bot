@@ -225,6 +225,11 @@ def daily(today: str = None, offline: bool = True) -> dict:
     from . import office
     office.write()
     report.write("03 - Quarter Scorecard.md", report.scorecard_note(hist, today, sc))
+    try:  # Projections page (owner's request 10 Dec 2026); a failure here must not stop the firm's run
+        from . import projections
+        projections.write(today, res.get("results"))
+    except Exception as e:  # noqa: BLE001
+        print(f"projections: not written ({type(e).__name__}: {e})")
     if date.fromisoformat(today).weekday() == 4 or sc["finished"]:
         iso = date.fromisoformat(today).isocalendar()
         report.write(f"Weekly/{iso[0]}-W{iso[1]:02d}.md", report.weekly_note(hist, today, sc, state))
