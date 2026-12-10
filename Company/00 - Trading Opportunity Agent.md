@@ -16,25 +16,30 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 1058 · hash chain intact |
+| Agent | operational · records 1061 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-08T15:09:35Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
-| Data freshness | 34 of 34 securities had session 2026-12-07 |
+| Last completed scan | 2026-12-10T15:24:32Z · `watchlist:day-kernels` · day · 1 candidate setup(s) with UNCERTAIN outcome probability; 0 qualified for paper orders |
+| Data freshness | 34 of 34 securities had session 2026-12-09 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
 
 ## Latest scan
 
-Universe `watchlist:day-kernels` (34 securities) · setups found 0 · rejected 0 · research candidates 0 · qualified for paper 0
+Universe `watchlist:day-kernels` (34 securities) · setups found 2 · rejected 1 · research candidates 1 · qualified for paper 0
 
-NO QUALIFYING SETUPS in the latest scan: staying in cash.
+| Setup | Dir | Entry | Stop | T1 | T2 | R:R after costs | Status | Risk notes |
+|---|---|---|---|---|---|---|---|---|
+| QQQ orb_pair | short | 646.06 | 657.22 | 614.20 | - | 2.811 | CANDIDATE | rule not validated; possible earnings (estimate); Fed/CPI/jobs dates in window; routing closed |
+
+Rejected, by first reason: portfolio 1
 
 ## Pending setups
 
 - `OPP-20261205-1357-STLD-quality_trend-1a0247` STLD entry 234.00: PENDING
 - `OPP-20261205-1357-STT-quality_trend-494f85` STT entry 169.00: PENDING · amended: REJECTED (correction) (State Street is a bank (SEC SIC 6022): the industrial quality checks (free cash ...)
 - `OPP-20261205-1400-STLD-quality_trend-1a0247` STLD entry 234.00: PENDING
+- `OPP-20261210-1524-QQQ-orb_pair-b300bc` QQQ entry 646.06: not evaluated yet
 
 ## Completed setup outcomes (simulated from bars, not broker fills)
 
