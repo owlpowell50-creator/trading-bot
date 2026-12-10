@@ -2,7 +2,7 @@
 type: forecast-evaluation
 categories:
   - "[[Research]]"
-assessments: 312
+assessments: 328
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Forecast Evaluation
 
-312 assessments recorded in `state/news/assessments.jsonl` (hash-chained; the original scenario is never rewritten). An outcome is added once each horizon has passed.
+328 assessments recorded in `state/news/assessments.jsonl` (hash-chained; the original scenario is never rewritten). An outcome is added once each horizon has passed.
 
 | Instrument kind / horizon | Outcomes | Inside the volatility band | Inside bear-bull | Direction as hinted | Median error vs base |
 |---|---|---|---|---|---|

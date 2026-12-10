@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-10T14:42:45+00:00",
+ "updated": "2026-12-10T22:39:24+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 1200,
-   "newest": "2026-12-10T14:34:25+00:00",
-   "checked": "2026-12-10T14:42:45+00:00"
+   "items": 611,
+   "newest": "2026-12-10T22:35:08+00:00",
+   "checked": "2026-12-10T22:39:24+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 2,
-   "newest": "2026-12-09T19:00:00+00:00",
-   "checked": "2026-12-10T14:42:45+00:00"
+   "items": 3,
+   "newest": "2026-12-10T16:45:00+00:00",
+   "checked": "2026-12-10T22:39:24+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-10T14:35:15+00:00",
-   "checked": "2026-12-10T14:42:45+00:00"
+   "newest": "2026-12-10T22:31:05+00:00",
+   "checked": "2026-12-10T22:39:24+00:00"
   }
  },
- "last_refresh": "2026-12-10T14:42:45+00:00",
+ "last_refresh": "2026-12-10T22:39:24+00:00",
  "totals": {
-  "processed": 7613,
-  "no_event_type": 3587,
-  "new_events": 3546,
-  "linked_follow_ups": 259,
-  "duplicates_removed": 30,
-  "already_known": 191,
+  "processed": 8327,
+  "no_event_type": 3871,
+  "new_events": 3919,
+  "linked_follow_ups": 280,
+  "duplicates_removed": 36,
+  "already_known": 221,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 3666,
- "material_events": 86,
+ "events_stored": 4039,
+ "material_events": 93,
  "materiality_counts": {
   "HIGH": 18,
-  "MEDIUM": 68,
-  "LOW": 3580,
+  "MEDIUM": 75,
+  "LOW": 3946,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261210-BIRK-results-52d99f",
- "assessments": 312,
+ "latest_material_event": "EV-20261210-JNJ-FDA-or-regulatory-decision-f6b025",
+ "assessments": 328,
  "outcomes": 300,
  "chain_intact": true,
  "interfaces": {

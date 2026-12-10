@@ -39,7 +39,7 @@ Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance.
 
 ## AFFECTED MARKETS
 
-- Birkenstock Holding plc (BIRK): CIK 1977102, NYSE, sector unmapped (SIC 3140) (SIC 3140 Footwear, (No Rubber), approximate mapping)
+- [[Birkenstock Holding plc (BIRK)|Birkenstock Holding plc (BIRK)]]: CIK 1977102, NYSE, sector unmapped (SIC 3140) (SIC 3140 Footwear, (No Rubber), approximate mapping)
 - Instruments: BIRK
 - Countries: —
 
@@ -117,4 +117,4 @@ Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance.
 
 - 2026-12-10T14:42:45+00:00: materiality pending -> HIGH (analysis 2026-12-10T14:42:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Birkenstock Holding plc (BIRK) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Birkenstock Holding plc (BIRK)]] · [[00 - Trading Opportunity Agent]]

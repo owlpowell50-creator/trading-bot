@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-10 · **Last successful refresh:** 2026-12-10 14:42 UTC (09:42 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-10 · **Last successful refresh:** 2026-12-10 22:39 UTC (17:39 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1200 | 2026-12-10 14:34 UTC (09:34 New York) |
-| fed_press | working | 2 | 2026-12-09 19:00 UTC (14:00 New York) |
-| sec_8k | working | 100 | 2026-12-10 14:35 UTC (09:35 New York) |
+| alpaca_news | working | 611 | 2026-12-10 22:35 UTC (17:35 New York) |
+| fed_press | working | 3 | 2026-12-10 16:45 UTC (11:45 New York) |
+| sec_8k | working | 100 | 2026-12-10 22:31 UTC (17:31 New York) |
 
-Last run: 1302 items processed, 664 new events, 2 duplicate copies linked instead of re-reported, 32 follow-ups linked.
+Last run: 714 items processed, 373 new events, 6 duplicate copies linked instead of re-reported, 21 follow-ups linked.
 
 ## Most important developments
 
@@ -39,7 +39,7 @@ Last run: 1302 items processed, 664 new events, 2 duplicate copies linked instea
 - **MEDIUM** [[EV-20261209-AVGO-results-2a85d3|Broadcom Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; ALREADY REFLECTED IN PRICE; 2026-12-09 21:17 UTC)
 - **MEDIUM** [[EV-20261210-UEC-results-56792d|URANIUM ENERGY CORP: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD disclosure]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 11:01 UTC)
 - **MEDIUM** [[EV-20261210-META-enforcement-or-litigation-7921ff|EU Top Court Rejects Meta's Appeals Over Information Requests in Facebook Investigations]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-10 11:32 UTC)
-- **MEDIUM** [[EV-20261210-CIEN-results-cccfa2|CIENA CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; INSUFFICIENT EVIDENCE; 2026-12-10 12:13 UTC)
+- **MEDIUM** [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Process]] (bankruptcy; INSUFFICIENT EVIDENCE; 2026-12-10 12:33 UTC)
 
 ## Equities
 
@@ -75,10 +75,11 @@ Last run: 1302 items processed, 664 new events, 2 duplicate copies linked instea
 
 ## Sector implications
 
-- Consumer Discretionary: CHWY
+- Consumer Discretionary: CHWY, COST, RH
 - Consumer Staples: CPB
-- Health Care: BDX
-- Information Technology: ADBE, AVGO, CIEN, META, MSFT, MU
+- Financials: HUM, JLL, MFC, TFC
+- Health Care: ALC, BDX, JNJ
+- Information Technology: ADBE, AVGO, META, MSFT, MU
 - Materials: UEC
 - unmapped (SIC 3140): BIRK
 - unmapped (SIC 3751): HOG
@@ -123,7 +124,7 @@ Last run: 1302 items processed, 664 new events, 2 duplicate copies linked instea
 - 2026-12-18 08:30 New York: U.S. International Transactions and Investment Position, 3rd Quarter 2026
 - 2026-12-18 10:00 New York: Work Experience of the Population (Annual)
 - 2026-12-18 10:00 New York: State Employment and Unemployment (Monthly)
-- 2026-12-23 08:30 New York: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026
+- 2026-12-18 10:00 New York: Experimental Quarterly Consumer Spending by State
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns

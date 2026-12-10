@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-10 [[EV-20261210-CIEN-results-cccfa2|CIENA CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-10 [[EV-20261210-CIEN-results-cccfa2|CIENA CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

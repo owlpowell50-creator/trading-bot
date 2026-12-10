@@ -40,7 +40,7 @@ LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset
 
 ## AFFECTED MARKETS
 
-- HARLEY-DAVIDSON, INC. (HOG): CIK 793952, NYSE, sector unmapped (SIC 3751) (SIC 3751 Motorcycles, Bicycles & Parts, approximate mapping)
+- [[HARLEY-DAVIDSON, INC. (HOG)|HARLEY-DAVIDSON, INC. (HOG)]]: CIK 793952, NYSE, sector unmapped (SIC 3751) (SIC 3751 Motorcycles, Bicycles & Parts, approximate mapping)
 - Instruments: HOG, HYG, LQD
 - Countries: —
 
@@ -137,4 +137,4 @@ LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset
 
 - 2026-12-10T14:42:45+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T14:42:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · HARLEY-DAVIDSON, INC. (HOG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[HARLEY-DAVIDSON, INC. (HOG)]] · [[00 - Trading Opportunity Agent]]
