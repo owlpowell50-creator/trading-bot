@@ -56,6 +56,13 @@
    "why": "The Nasdaq-100 has had the strongest US trends; check whether the rotation can ride them (added by the research desk 2026-12-09)",
    "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE in either half, the last 30% or at double costs; >2 pt worse in 2 of 2008/2020/2022; worst fall >2 pt deeper",
    "status": "H-058"
+  },
+  {
+   "idea": "Dual momentum (Antonacci GEM): better of US or foreign stocks by 12-month return while US beats T-bills, else 7-10y Treasuries",
+   "data": "daily",
+   "why": "Best-known published momentum rule (Antonacci 2014); a backtest baseline in bot/strategies.py that had never been through the ledger's kill tests (added by the research desk 2026-12-10)",
+   "kill_if": "Sharpe below CORE in either half, the last 30% or at double costs; >2 pt worse in 2 of 2008/2020/2022; worst fall >2 pt deeper; the 6- or 9-month lookback below CORE",
+   "status": "H-059"
   }
  ]
 }

@@ -729,6 +729,19 @@
    "evidence": "Window 2000-04-01 to 2026-11-11 (QQQ stops updating in data/history.csv on 11 Nov 2026), live settings, 10 bp. Sharpe over T-bills CORE vs +NDX: full 0.74 vs 0.72 (CAGR 9.68% vs 10.14%, worst fall -17.6% vs -22.2%); first half to 2013-07-24 0.81 vs 0.75; second half 0.67 vs 0.69; last 30% from 2018-11-13 0.82 vs 0.74; double costs 0.70 vs 0.68. Years CORE/+NDX: 2008 +20.3/+19.0, 2020 +10.2/+16.6, 2022 -6.9/-7.0 (K5 passed). Changed 177 of 319 month-ends (55%), NDX average weight 16.3%. Block bootstrap: 77.9% chance of a higher CAGR, 5th pct -0.71 pt/yr. Same verdict on the window to 9 Dec 2026.",
    "updated": "2026-12-09",
    "variants": 1
+  },
+  {
+   "id": "H-059",
+   "idea": "Dual momentum (Antonacci GEM): hold the better of US or foreign stocks by 12-month return while US stocks beat T-bills, else 7-10y Treasuries (instead of CORE)",
+   "key": "10y 12 7 antonacci beat better bills by core dual else foreign gem hold instead momentum month or return stocks t treasuries us while",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-10",
+   "status": "dead",
+   "why": "Failed all 6 pre-registered kill tests against CORE (live settings: 22.3% vol cap, 60% max weight, 10% band, 10 bp): lower Sharpe in both halves, the last 30%, at double costs; worse by >2 points in 2008, 2020 and 2022; worst fall -33.7% vs -17.6%; the 6- and 9-month lookbacks are worse still. One asset at a time and slow exits (Q4 2018, 2020, 2022).",
+   "evidence": "1998-2026 (to 9 Dec), signal at month-end close, fill next close: Sharpe over T-bills GEM 0.50 vs CORE 0.73; CAGR 9.03% vs 9.66%; worst fall -33.7% vs -17.6%. Half 1 (to 19 Jun 2012) 0.57 vs 0.77; half 2 0.44 vs 0.69; last 30% (from 4 Apr 2018) 0.33 vs 0.71; double costs 0.48 vs 0.69. 2008 +6.7% vs +17.7%; 2020 -5.8% vs +9.9%; 2022 -17.2% vs -6.9%. GEM-6m 0.44, GEM-9m 0.48. 44 vs 165 rebalances. Research desk 2026-12-10, code bot.strategies.GEM unchanged.",
+   "updated": "2026-12-10",
+   "variants": 3
   }
  ]
 }

@@ -32,6 +32,12 @@ Delays of 1-2 hours are now normal around the US open. Source: GitHub Actions ru
 
 **First day, 3 Dec 2026:** the morning run started at 13:27 UTC (08:27 New York, the 11:20 UTC cron about 2 hours late) and traded the session: one ORB pair trade (QQQ long) and one skill-pack trade (V long). Later triggers queued behind it. One of them started at 10:45 New York and did **not** see the day marker, because a queued run checks out the commit from when it was queued, not the newest one, so it read the state from before the morning session saved it. It did no harm (10:45 had passed, so it opened nothing, and its state commit turned out empty when rebased), but the marker only works if the run reads fresh state. Both day-trader jobs now check out `main` itself (`ref: main`).
 
+**The daily run on 10 Dec 2026** (`.github/workflows/daily.yml`, crons at 19:20 and 19:40 UTC, trading window 13:00-15:50 New York):
+- The two runs began at 20:42 and 20:54 UTC (15:42 and 15:54 New York), so 62 to 94 minutes late.
+- The first run reached its self-tests and stopped there (see [[A check on live data must not block the trading run]]).
+- The backup run arrived 4 minutes after the window closed. It printed "outside the 13:00-15:50 window: skipping this slot" and ended **green**.
+- The result was a missed day that looks like a success in the Actions list (run 48645240922). A late backup run can hide a failure instead of covering for it.
+
 ## Why it matters
 
 Anything time-critical needs slack, a backup trigger, and something that notices when a day was missed. A missed day should raise an alert, not just leave a gap in the record.
@@ -39,5 +45,6 @@ Anything time-critical needs slack, a backup trigger, and something that notices
 ## Related
 
 - [[A save step must fail loudly]]
+- [[A check on live data must not block the trading run]]
 - [[A close is refused while bracket legs still hold the shares]]
 - [[12 - Live Day Trading]]
