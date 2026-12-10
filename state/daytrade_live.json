@@ -2897,9 +2897,59 @@
    "hist_avg_r": 0.013,
    "skip": "time machine: strongly toward the stop",
    "date": "2026-12-08"
+  },
+  {
+   "symbol": "TSLA",
+   "time": "9:50 AM",
+   "price": 357.55,
+   "or_high": 357.16,
+   "or_low": 348.88,
+   "stop": 353.02,
+   "target": 366.61,
+   "news": [
+    "regulatory"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 30 % (target first 20.0 % vs stop first 45.7 %).",
+   "p_target": 0.1996,
+   "p_stop": 0.4573,
+   "avg_r": 0.091,
+   "sessions": 43,
+   "hist_trades": 27,
+   "hist_avg_r": 0.008,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-10"
+  },
+  {
+   "symbol": "AVGO",
+   "time": "9:50 AM",
+   "price": 342.55,
+   "or_high": 341.69,
+   "or_low": 323.5,
+   "stop": 332.6,
+   "target": 362.45,
+   "news": [
+    "capital",
+    "earnings"
+   ],
+   "skip": "news: earnings (Broadcom Reports Fiscal Fourth-Quarter 2026 Financial Results and Announces $20 Billion Bu)",
+   "date": "2026-12-10"
+  },
+  {
+   "symbol": "ADBE",
+   "time": "10:10 AM",
+   "price": 205.85,
+   "or_high": 204.75,
+   "or_low": 197.76,
+   "stop": 201.25,
+   "target": 215.05,
+   "news": [
+    "earnings"
+   ],
+   "skip": "news: earnings (Adobe Inc. Reports Fiscal Fourth-Quarter 2026 Results and Provides 2027 Outlook)",
+   "date": "2026-12-10"
   }
  ],
- "last_morning": "2026-12-08",
+ "last_morning": "2026-12-10",
  "last_close": "2026-12-09",
  "orb_log": [
   {
@@ -3045,6 +3095,134 @@
     },
     "sma20": null
    }
+  },
+  {
+   "date": "2026-12-10",
+   "time": "10:20:06",
+   "symbol": "SPY",
+   "decision": "shadow-enter",
+   "why": "SPY and QQQ broke the same way, with the 20-day trend (experiment: no order)",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      717.93,
+      725.58
+     ],
+     "break": {
+      "bar": "10:10",
+      "side": "sell"
+     },
+     "last_bar": "10:15",
+     "last_close": 716.11
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      646.6,
+      657.22
+     ],
+     "break": {
+      "bar": "10:15",
+      "side": "sell"
+     },
+     "last_bar": "10:15",
+     "last_close": 646.06
+    },
+    "sma20": 730.7
+   },
+   "plan": {
+    "side": "sell",
+    "qty": 52,
+    "ref": 716.11,
+    "stop": 725.58,
+    "target": 693.16,
+    "risk": 492.44,
+    "hi": 725.58,
+    "lo": 717.93,
+    "bar": "10:15",
+    "confirmed": "10:15"
+   },
+   "would_be_order": {
+    "symbol": "SPY",
+    "qty": "52",
+    "side": "sell",
+    "type": "market",
+    "time_in_force": "gtc",
+    "order_class": "bracket",
+    "client_order_id": "orb-20261210-SPY-S-r492",
+    "take_profit": {
+     "limit_price": "693.16"
+    },
+    "stop_loss": {
+     "stop_price": "725.58"
+    }
+   },
+   "half_risk": false
+  },
+  {
+   "date": "2026-12-10",
+   "time": "10:20:06",
+   "symbol": "QQQ",
+   "decision": "shadow-enter",
+   "why": "SPY and QQQ broke the same way, with the 20-day trend (experiment: no order)",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      646.6,
+      657.22
+     ],
+     "break": {
+      "bar": "10:15",
+      "side": "sell"
+     },
+     "last_bar": "10:15",
+     "last_close": 646.06
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      717.93,
+      725.58
+     ],
+     "break": {
+      "bar": "10:10",
+      "side": "sell"
+     },
+     "last_bar": "10:15",
+     "last_close": 716.11
+    },
+    "sma20": 656.638
+   },
+   "plan": {
+    "side": "sell",
+    "qty": 22,
+    "ref": 646.06,
+    "stop": 657.22,
+    "target": 614.2,
+    "risk": 245.52,
+    "hi": 657.22,
+    "lo": 646.6,
+    "bar": "10:15",
+    "confirmed": "10:15"
+   },
+   "would_be_order": {
+    "symbol": "QQQ",
+    "qty": "22",
+    "side": "sell",
+    "type": "market",
+    "time_in_force": "gtc",
+    "order_class": "bracket",
+    "client_order_id": "orb-20261210-QQQ-S-r246",
+    "take_profit": {
+     "limit_price": "614.20"
+    },
+    "stop_loss": {
+     "stop_price": "657.22"
+    }
+   },
+   "half_risk": true
   }
  ]
 }
