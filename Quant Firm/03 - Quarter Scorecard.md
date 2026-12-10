@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2026-12-09
+date: 2026-12-10
 tags: [firm, scorecard]
 ---
 # Quarter scorecard
@@ -23,7 +23,7 @@ Quarter 2026-12-09 to 2027-03-10 (in progress). Benchmark: S&P 500 (SPY adjusted
 | Book | Return | vs S&P 500 | Worst drawdown | Days |
 |---|---|---|---|---|
 | Long-term account (Alpaca paper) |  |  | 0.00% | 0 |
-| Day-trader account (Alpaca paper) |  |  | 0.00% | 1 |
+| Day-trader account (Alpaca paper) | +0.00% |  | 0.00% | 2 |
 | Shadow book F1-faber-10m |  |  | 0.00% | 1 |
 | Shadow book F2-dual-momentum |  |  | 0.00% | 1 |
 | Shadow book F3-rotation-top3 |  |  | 0.00% | 1 |

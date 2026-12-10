@@ -1,12 +1,12 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2026-12-09
+date: 2026-12-10
 tags: [firm, dashboard]
 ---
 # Quant Firm dashboard (paper only)
 
-Updated 2026-12-09. Quarter 2026-12-09 to 2027-03-10, benchmark S&P 500 (SPY adjusted close).
+Updated 2026-12-10. Quarter 2026-12-09 to 2027-03-10, benchmark S&P 500 (SPY adjusted close).
 
 ## Needs Oliver
 
