@@ -816,7 +816,7 @@
   "57": {
    "title": "Catalyst calendar with statuses; expectations vs reality; bots' upcoming-catalyst notice",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "calendar {'historical': 1777, 'confirmed': 75, 'tentative': 10, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); Treasury auctions and consensus: units 57b and 57c",
+   "evidence": "calendar {'historical': 1784, 'confirmed': 74, 'tentative': 11, 'scheduled': 0}; NVIDIA 7/8 press-release revenues validated against XBRL; Visa and Costco release formats not parsed (rejected or not found, never guessed); Treasury auctions and consensus: units 57b and 57c",
    "tests": "7",
    "command": "python -m bot.reality events (GitHub); catalysts",
    "status_at_start": "NOT STARTED"
@@ -824,7 +824,7 @@
   "57b": {
    "title": "Treasury auction calendar (TreasuryDirect, owner's GRANT-0001)",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "216 auctions read (213 held with results, 3 confirmed ahead); every held auction's bidder shares add up to 100%; 31 long-end auctions against a model baseline (no tail: needs when-issued yields), 11 of 20 moved the bond fund with the demand reading (a description, not a rule); the service's live field names differ from its documentation (mapped)",
+   "evidence": "219 auctions read (216 held with results, 3 confirmed ahead); every held auction's bidder shares add up to 100%; 32 long-end auctions against a model baseline (no tail: needs when-issued yields), 11 of 21 moved the bond fund with the demand reading (a description, not a rule); the service's live field names differ from its documentation (mapped)",
    "tests": "test_reality_fresh: TestTreasury (6)",
    "command": "python -m bot.reality treasury (GitHub; daily from 7 Dec)",
    "status_at_start": "MISSING"
@@ -840,7 +840,7 @@
   "59": {
    "title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "long-term RECONCILED, day trader RECONCILED against the broker (2026-12-09T23:17:19Z); daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+   "evidence": "long-term RECONCILED, day trader RECONCILED against the broker (2026-12-10T23:32:01Z); daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
    "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23",
    "command": "python -m bot.reality verify-accounting | review-portfolio",
    "status_at_start": "IMPLEMENTED"
@@ -864,7 +864,7 @@
   "62": {
    "title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 0, resolved: 0 (ingested from the day trader's no-trade decisions by the daily run)",
+   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 2, resolved: 2 (ingested from the day trader's no-trade decisions by the daily run)",
    "tests": "21",
    "command": "audit-strategy NAME; review-performance",
    "status_at_start": "NOT STARTED"
@@ -880,7 +880,7 @@
   "57c": {
    "title": "Consensus expectations with source and timestamp (Alpaca news feed; Fiscal.ai items)",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "5 of the 8 releases inside the feed's archive (it starts April-May 2026; the 16 earlier releases have no items) measured; 2 rejected by the cross-checks (the item's stated actual matched no filed revenue: another figure or period) and 1 not measurable yet (no filed revenue for the quarter); 1 estimate published before its release; 3 of 5 beats were followed by a loss against SPY; estimates stay in the run",
+   "evidence": "5 of the 9 releases inside the feed's archive (it starts April-May 2026; the 15 earlier releases have no items) measured; 2 rejected by the cross-checks (the item's stated actual matched no filed revenue: another figure or period) and 2 not measurable yet (no filed revenue for the quarter); 0 estimate published before its release; 0 of 1 beats were followed by a loss against SPY; estimates stay in the run",
    "tests": "test_reality_fresh: TestConsensus (7)",
    "command": "python -m bot.reality consensus (GitHub; daily on a new results 8-K)",
    "status_at_start": "MISSING"
@@ -896,7 +896,7 @@
   "62b": {
    "title": "Fresh-data checks registered before the data, judged by the daily job",
    "status": "IMPLEMENTED",
-   "evidence": "8 checks in state/reality/forward_checks.jsonl, all registered on 6 Dec 2026 before their first data (results now: {'PENDING': 8}); first judgments from Mon 7 Dec; PROSPECTIVELY VALIDATED needs a check's PASS. The owner's separate 30-day experiment is not started (REQ-0002 pending)",
+   "evidence": "8 checks in state/reality/forward_checks.jsonl, all registered on 6 Dec 2026 before their first data (results now: {'PENDING': 6, 'PASS': 2}); first judgments from Mon 7 Dec; PROSPECTIVELY VALIDATED needs a check's PASS. The owner's separate 30-day experiment is not started (REQ-0002 pending)",
    "tests": "test_reality_fresh: TestForwardChecks (7)",
    "command": "python -m bot.reality forward-checks; daily",
    "status_at_start": "MISSING"
@@ -920,7 +920,7 @@
   },
   "Market catalyst coverage": {
    "before": "BLS, BEA, FOMC official calendars + company dates from news (FB43); 0 expectation sources",
-   "after": "{'historical': 1777, 'confirmed': 75, 'tentative': 10, 'scheduled': 0}; expectation checks on 24 results releases (3 companies); Treasury auctions (216); consensus surprises on 5 releases",
+   "after": "{'historical': 1784, 'confirmed': 74, 'tentative': 11, 'scheduled': 0}; expectation checks on 24 results releases (3 companies); Treasury auctions (219); consensus surprises on 1 releases",
    "how": "calendar sources and statuses"
   },
   "Execution simulator capabilities": {
@@ -979,7 +979,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-09T23:17:23Z",
+ "updated": "2026-12-10T23:32:11Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",

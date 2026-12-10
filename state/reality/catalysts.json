@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09T23:17:23Z",
+ "built": "2026-12-10T23:32:10Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -18053,10 +18053,6 @@
     ],
     "accession": "0000909832-24-000075",
     "company": "COSTCO WHOLESALE CORP /NEW"
-   },
-   "consensus": {
-    "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
    }
   },
   {
@@ -27228,9 +27224,7 @@
     "eps_surprise_pct": null,
     "revenue_direction": "beat",
     "revenue_surprise_pct": 1.027073485174044,
-    "abnormal_return": -0.04155641481935701,
-    "reaction_matches_surprise": false,
-    "reading": "a revenue BEAT followed by a LOSS against SPY: a beat is not a rise"
+    "reaction": "not measured"
    }
   },
   {
@@ -35572,7 +35566,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": true,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [
@@ -35592,7 +35586,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35609,7 +35603,7 @@
    "publisher": "U.S. Bureau of Economic Analysis",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35626,9 +35620,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797WP8",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-10T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35637,7 +35631,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261210_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.105,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.92,
+    "indirect_share": 0.7068923442500442,
+    "direct_share": 0.01903797007787712,
+    "dealer_share": 0.2740696856720786,
+    "allocation_pct": null,
+    "offering_amount": 100000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.02833333333333332,
+    "indirect_share_vs_baseline": 0.07947512653254518,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-10-912797WY9",
@@ -35646,9 +35657,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797WY9",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-10T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35657,7 +35668,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261210_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.2,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.53,
+    "indirect_share": 0.43300837542362586,
+    "direct_share": 0.058285558389877264,
+    "dealer_share": 0.5087060661864968,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.3616666666666668,
+    "indirect_share_vs_baseline": -0.19440884229387317,
+    "demand": "weaker than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-10-912810UY2",
@@ -35666,9 +35694,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": true,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912810UY2",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-10T18:15:00+00:00",
    "links": {
     "instruments": [
@@ -35682,7 +35710,53 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261210_3.pdf",
+   "result": {
+    "high_yield_pct": 5.3,
+    "high_discount_rate_pct": null,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.57,
+    "indirect_share": 0.707840264714711,
+    "direct_share": 0.2108652190259192,
+    "dealer_share": 0.08129451625936981,
+    "allocation_pct": 56.65,
+    "offering_amount": 22000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.125,
+    "indirect_share_vs_baseline": 0.0004197845985068893,
+    "demand": "stronger than recent auctions"
+   },
+   "reaction": {
+    "symbol": "TLT",
+    "return": -0.0007353391751946381,
+    "spy": -0.0021876405800117515,
+    "window": "last 1-minute bar ending at or before the competitive close -> bar ending 30 minutes after"
+   },
+   "reaction_note": "the fund moved AGAINST the demand reading: demand relative to recent auctions does not set the price"
+  },
+  {
+   "id": "ER-COST-0000909832-26-000181",
+   "at": "2026-12-10T21:20:01Z",
+   "name": "COSTCO WHOLESALE CORP /NEW earnings release (8-K item 2.02)",
+   "publisher": "COSTCO WHOLESALE CORP /NEW",
+   "kind": "earnings announcement",
+   "major": true,
+   "symbol": "COST",
+   "status": "historical",
+   "basis": "EDGAR acceptance time of the 8-K (clock verified UTC)",
+   "links": {
+    "bots": [
+     "day trader (skill-pack@v1 shadow)"
+    ],
+    "accession": "0000909832-26-000181",
+    "company": "COSTCO WHOLESALE CORP /NEW"
+   },
+   "consensus": {
+    "status": "NO CONSENSUS",
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+   }
   },
   {
    "id": "CO-CSBR-2026-12-14",
@@ -35704,6 +35778,46 @@
    "url": "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/champions-oncology-to-announce-second-quarter-financial-results-on-monday-d-1550244"
   },
   {
+   "id": "UST-2026-12-14-912797UD7",
+   "at": "2026-12-14T16:30:00+00:00",
+   "name": "Treasury 13-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797UD7",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-14T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
+   "id": "UST-2026-12-14-912797XM4",
+   "at": "2026-12-14T16:30:00+00:00",
+   "name": "Treasury 26-Week Bill auction",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797XM4",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-14T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
    "id": "MACRO-2026-12-15T13:30-7b55ae",
    "at": "2026-12-15T13:30:00+00:00",
    "name": "Producer Price Index",
@@ -35722,6 +35836,26 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-2026-12-15-912797VU8",
+   "at": "2026-12-15T16:30:00+00:00",
+   "name": "Treasury 6-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797VU8",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-15T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
    "id": "MACRO-2026-12-16T15:00-56989a",
@@ -35843,6 +35977,23 @@
    "url": "https://www.bls.gov/schedule/"
   },
   {
+   "id": "MACRO-2026-12-18T15:00-b5dacb",
+   "at": "2026-12-18T15:00:00+00:00",
+   "name": "Experimental Quarterly Consumer Spending by State",
+   "publisher": "U.S. Bureau of Economic Analysis",
+   "kind": "economic release",
+   "major": false,
+   "status": "confirmed",
+   "basis": "official release calendar (iCalendar)",
+   "links": {
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.bea.gov/news/schedule"
+  },
+  {
    "id": "UST-projected-2-Year-2026-12-21",
    "at": "2026-12-21T18:00:00+00:00",
    "date_only": true,
@@ -35927,22 +36078,6 @@
    }
   },
   {
-   "id": "ER-COST-projected-2026-12-28",
-   "at": "2026-12-28T20:17:37+00:00",
-   "name": "COSTCO WHOLESALE CORP /NEW next earnings release (projected)",
-   "publisher": "COSTCO WHOLESALE CORP /NEW",
-   "kind": "earnings announcement",
-   "major": true,
-   "symbol": "COST",
-   "status": "tentative",
-   "basis": "projected: last release + the average gap of the last four (95 days); not announced by the company",
-   "links": {
-    "bots": [
-     "day trader (skill-pack@v1 shadow)"
-    ]
-   }
-  },
-  {
    "id": "MACRO-2026-12-30T15:00-8adbc1",
    "at": "2026-12-30T15:00:00+00:00",
    "name": "Metropolitan Area Employment and Unemployment (Monthly)",
@@ -36011,6 +36146,25 @@
    "url": "https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027"
   },
   {
+   "id": "CO-LW-2027-01-07",
+   "at": "2027-01-07T12:00:00+00:00",
+   "date_only": true,
+   "name": "Lamb Weston Holdings, Inc. results",
+   "publisher": "Lamb Weston Holdings, Inc.",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "LW",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261210-LW-earnings-date-5d9b54"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom/subject/earnings"
+  },
+  {
    "id": "MACRO-2027-01-07T13:30-521ca4",
    "at": "2027-01-07T13:30:00+00:00",
    "name": "U.S. International Trade in Goods and Services, November 2026",
@@ -36026,6 +36180,23 @@
     ]
    },
    "url": "https://www.bea.gov/news/schedule"
+  },
+  {
+   "id": "UST-projected-30-Year-2027-01-07",
+   "at": "2027-01-07T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 30-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "tentative",
+   "basis": "last 30-Year auction 2026-12-10 + median gap of the last 6 (28 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [
+     "TLT"
+    ],
+    "bots": []
+   }
   },
   {
    "id": "ER-V-projected-2027-01-24",
@@ -36225,9 +36396,25 @@
    "url": "https://www.bea.gov/news/schedule"
   },
   {
+   "id": "ER-COST-projected-2027-03-13",
+   "at": "2027-03-13T21:20:01+00:00",
+   "name": "COSTCO WHOLESALE CORP /NEW next earnings release (projected)",
+   "publisher": "COSTCO WHOLESALE CORP /NEW",
+   "kind": "earnings announcement",
+   "major": true,
+   "symbol": "COST",
+   "status": "tentative",
+   "basis": "projected: last release + the average gap of the last four (93 days); not announced by the company",
+   "links": {
+    "bots": [
+     "day trader (skill-pack@v1 shadow)"
+    ]
+   }
+  },
+  {
    "id": "FOMC-2027-03-17",
    "at": "2027-03-17T18:00:00+00:00",
-   "name": "FOMC statement",
+   "name": "FOMC statement and projections",
    "publisher": "Board of Governors of the Federal Reserve System",
    "kind": "central bank decision",
    "major": true,
@@ -36469,7 +36656,7 @@
   {
    "id": "FOMC-2027-06-09",
    "at": "2027-06-09T18:00:00+00:00",
-   "name": "FOMC statement",
+   "name": "FOMC statement and projections",
    "publisher": "Board of Governors of the Federal Reserve System",
    "kind": "central bank decision",
    "major": true,
@@ -36762,7 +36949,7 @@
   {
    "id": "FOMC-2027-09-15",
    "at": "2027-09-15T18:00:00+00:00",
-   "name": "FOMC statement",
+   "name": "FOMC statement and projections",
    "publisher": "Board of Governors of the Federal Reserve System",
    "kind": "central bank decision",
    "major": true,
@@ -36930,7 +37117,7 @@
   {
    "id": "FOMC-2027-11-17",
    "at": "2027-11-17T19:00:00+00:00",
-   "name": "FOMC statement",
+   "name": "FOMC statement and projections",
    "publisher": "Board of Governors of the Federal Reserve System",
    "kind": "central bank decision",
    "major": true,
@@ -37094,9 +37281,9 @@
   }
  ],
  "counts": {
-  "historical": 1777,
-  "confirmed": 75,
-  "tentative": 10,
+  "historical": 1784,
+  "confirmed": 74,
+  "tentative": 11,
   "scheduled": 0
  },
  "sources": [

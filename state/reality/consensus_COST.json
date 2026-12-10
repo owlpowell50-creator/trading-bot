@@ -1,26 +1,8 @@
 {
  "symbol": "COST",
  "provider": "Alpaca news API (Fiscal.ai / Benzinga items)",
- "built": "2026-12-06T13:01:22Z",
+ "built": "2026-12-10T23:32:09Z",
  "rows": [
-  {
-   "release": "2024-12-12T21:18:05Z",
-   "accession": "0000909832-24-000075",
-   "quarter": "2024-09-02..2024-11-24",
-   "items_in_window": 0,
-   "sources_in_window": [],
-   "consensus": null,
-   "assessment": {
-    "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
-   },
-   "rejected_items": [],
-   "free_text_candidates": {
-    "preview": 0,
-    "post": 0
-   },
-   "guidance_surprise": null
-  },
   {
    "release": "2025-03-06T21:21:08Z",
    "accession": "0000909832-25-000012",
@@ -146,9 +128,7 @@
     "eps_surprise_pct": null,
     "revenue_direction": "beat",
     "revenue_surprise_pct": 1.027073485174044,
-    "abnormal_return": -0.04155641481935701,
-    "reaction_matches_surprise": false,
-    "reading": "a revenue BEAT followed by a LOSS against SPY: a beat is not a rise"
+    "reaction": "not measured"
    },
    "rejected_items": [
     {
@@ -181,6 +161,26 @@
      "why": "the item's stated revenue matches no filed revenue concept: another period or company"
     }
    ],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
+   "guidance_surprise": null
+  },
+  {
+   "release": "2026-12-10T21:20:01Z",
+   "accession": "0000909832-26-000181",
+   "quarter": null,
+   "items_in_window": 10,
+   "sources_in_window": [
+    "fiscal.ai"
+   ],
+   "consensus": null,
+   "assessment": {
+    "status": "NO CONSENSUS",
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+   },
+   "rejected_items": [],
    "free_text_candidates": {
     "preview": 0,
     "post": 0

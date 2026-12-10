@@ -1,52 +1,7 @@
 {
- "built": "2026-12-09T23:17:23Z",
+ "built": "2026-12-10T23:32:10Z",
  "window_days": 7,
  "upcoming": [
-  {
-   "id": "MACRO-2026-12-10T13:30-9d5e0a",
-   "at": "2026-12-10T13:30:00+00:00",
-   "name": "Consumer Price Index",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "kind": "economic release",
-   "major": true,
-   "status": "confirmed",
-   "basis": "official release calendar (iCalendar)",
-   "links": {
-    "bots": [
-     "day trader",
-     "long-term"
-    ],
-    "notes": [
-     "00 - Daily Market Intelligence"
-    ]
-   },
-   "url": "https://www.bls.gov/schedule/"
-  },
-  {
-   "id": "UST-2026-12-10-912810UY2",
-   "at": "2026-12-10T18:00:00+00:00",
-   "name": "Treasury 29-Year 11-Month Bond auction (reopening)",
-   "publisher": "U.S. Department of the Treasury",
-   "kind": "Treasury auction",
-   "major": true,
-   "status": "confirmed",
-   "cusip": "912810UY2",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
-   "result_known_from": "2026-12-10T18:15:00+00:00",
-   "links": {
-    "instruments": [
-     "TLT"
-    ],
-    "bots": [
-     "day trader (SPY/QQQ)",
-     "long-term (core@v1 shadow)"
-    ],
-    "notes": [
-     "00 - Daily Market Intelligence"
-    ]
-   },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
-  },
   {
    "id": "MACRO-2026-12-15T13:30-7b55ae",
    "at": "2026-12-15T13:30:00+00:00",

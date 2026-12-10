@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-09
+updated: 2026-12-10
 tags:
   - project-reality
   - control-center
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-09 23:17 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-10 23:32 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 3.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -24,9 +24,9 @@ tags:
 
 - **day-trader**: mode `no-trade`, active none, shadow ['orb-pair@v1', 'skill-pack@v1'] (since 2026-12-04T21:31)
 - **long-term**: mode `paper`, active ['core@v1'], shadow none (since 2026-12-09T03:37)
-- **long-term account**: NAV 91,799.29 at the broker, 97,546.16 counting the distribution Alpaca paper never credits; reconciled (2026-12-09T23:17 UTC)
+- **long-term account**: NAV 91,799.29 at the broker, 97,546.16 counting the distribution Alpaca paper never credits; reconciled (2026-12-10T23:32 UTC)
   - SGOV: 902.43 shares, average cost 100.45, 93% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-09T23:17 UTC)
+- **day-trader account**: NAV 98,281.36 at the broker; reconciled (2026-12-10T23:32 UTC)
 
 ## Readiness for a genuine forward test
 
@@ -36,8 +36,8 @@ tags:
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ✅ Accurate portfolio ledger: reconciled with fresh broker data
-- ❌ Persistent scheduler: 36 GitHub workflows tracked by FB46 health; failed: ['Heartbeat (2026-12-08T00:06 schedule failure)']; not run on main yet: 16
-- ✅ Immutable trade records: 16/16 hash-chained logs intact
+- ❌ Persistent scheduler: 42 GitHub workflows tracked by FB46 health; failed: ['Trading bot daily run (2026-12-09T20:48 schedule failure)', 'Heartbeat (2026-12-09T00:14 schedule failure)']; not run on main yet: 19
+- ✅ Immutable trade records: 17/17 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ✅ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
 - ✅ Kill-switch functionality: bot/killswitch.py with its tests; limits unchanged
@@ -68,19 +68,17 @@ tags:
 - **Prediction calibration**: Brier 0.532 vs climatology 0.532 (NOT better than always forecasting the base rates)
 - **Benchmark comparison**: long-term paper account 2026-11-12 to 2026-12-04 (time-weighted, from its own ledger): -7.76% broker view, -2.01% economic (with the uncredited PDBC distribution); SPY -3.84% over the same sessions; worst drawdown -8.02% / -7.35% vs SPY -8.89%. Three weeks: no conclusion about skill
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 11, 'WARN': 45, 'FAIL': 1}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'QQQ', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-09T23:17:19Z
-- **System uptime**: 19/36 workflows healthy at 2026-12-08T23:08:43+00:00
+- **Data freshness**: FB46 data quality {'OK': 11, 'WARN': 45, 'FAIL': 1}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'QQQ', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-10T23:32:01Z
+- **System uptime**: 20/42 workflows healthy at 2026-12-09T23:18:12+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
 _no claim that the Brain is improving: two to three weeks of paper evidence and no strategy above the out-of-sample bar_
 
 ## Risk warnings and upcoming catalysts
 
-- 2026-12-10T13:30 UTC Consumer Price Index (confirmed; day trader, long-term)
-- 2026-12-10T18:00 UTC Treasury 29-Year 11-Month Bond auction (reopening) (confirmed; day trader (SPY/QQQ), long-term (core@v1 shadow))
 - 2026-12-15T13:30 UTC Producer Price Index (confirmed; day trader, long-term)
 - 2026-12-16T18:00 UTC Treasury 20-Year auction (projected) (tentative; )
-- FB46 health 2026-12-08T23:08: {'HEALTHY': 12, 'DEGRADED': 3, 'UNKNOWN': 2}
+- FB46 health 2026-12-09T23:18: {'HEALTHY': 12, 'DEGRADED': 3, 'UNKNOWN': 2}
 
 ## System failures and blocked parts
 

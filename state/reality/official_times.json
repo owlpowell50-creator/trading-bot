@@ -1,18 +1,23 @@
 {
  "errors": [],
- "checked_at": "2026-12-09T23:17:23Z",
+ "checked_at": "2026-12-10T23:32:10Z",
  "FOMC_last_seen": {
   "published_at": "2026-12-09T19:00:00+00:00",
   "headline": "Federal Reserve issues FOMC statement"
  },
  "CPI_page_now": {
-  "published_at": "2026-11-10T13:30:00+00:00",
-  "seen_at": "2026-12-09T23:17:23Z"
+  "published_at": "2026-12-10T13:30:00+00:00",
+  "seen_at": "2026-12-10T23:32:10Z"
  },
  "FOMC": {
   "published_at": "2026-12-09T19:00:00+00:00",
   "headline": "Federal Reserve issues FOMC statement",
   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
   "source": "Federal Reserve press-release RSS (pubDate)"
+ },
+ "CPI": {
+  "published_at": "2026-12-10T13:30:00+00:00",
+  "source": "BLS CPI news release page (embargo time)",
+  "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
  }
 }

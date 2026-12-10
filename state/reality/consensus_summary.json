@@ -1,32 +1,22 @@
 {
- "built": "2026-12-06T13:01:23Z",
+ "built": "2026-12-10T23:32:09Z",
  "provider": "Alpaca news API (Fiscal.ai / Benzinga items)",
  "by_symbol": {
-  "NVDA": {
-   "releases": 8,
-   "measured": 1,
-   "earliest_item_seen": "2026-05-14T12:00:31Z"
-  },
   "COST": {
    "releases": 8,
    "measured": 1,
    "earliest_item_seen": "2026-05-23T00:00:54Z"
-  },
-  "V": {
-   "releases": 8,
-   "measured": 3,
-   "earliest_item_seen": "2026-04-29T10:31:16Z"
   }
  },
  "summary": {
-  "releases": 24,
-  "with_consensus": 5,
-  "no_consensus": 19,
-  "with_point_in_time_preview": 1,
-  "beats": 5,
-  "beats_with_reaction": 5,
-  "beats_followed_by_loss_vs_spy": 3,
-  "reaction_same_sign_as_surprise": 2,
-  "with_reaction": 5
+  "releases": 8,
+  "with_consensus": 1,
+  "no_consensus": 7,
+  "with_point_in_time_preview": 0,
+  "beats": 1,
+  "beats_with_reaction": 0,
+  "beats_followed_by_loss_vs_spy": 0,
+  "reaction_same_sign_as_surprise": 0,
+  "with_reaction": 0
  }
 }
