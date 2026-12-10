@@ -1,4 +1,4 @@
-"""python -m firm guard [--offline] | daily [--online] | weekly | research | review | verify | status | lean | office | equities"""
+"""python -m firm guard [--offline] | daily [--online] | weekly | research | review | verify | status | lean | office | equities | projections"""
 import json
 import sys
 from datetime import date
@@ -43,6 +43,10 @@ def main(argv):
     if cmd == "equities":
         from . import equities
         return equities.main()
+    if cmd == "projections":
+        from . import projections
+        print(projections.write())
+        return 0
     if cmd == "office":
         from . import office
         print(office.write())
