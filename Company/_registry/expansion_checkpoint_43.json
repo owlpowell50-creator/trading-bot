@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-10T22:39:24+00:00",
+ "updated": "2026-12-11T14:31:47+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 611,
-   "newest": "2026-12-10T22:35:08+00:00",
-   "checked": "2026-12-10T22:39:24+00:00"
+   "items": 1243,
+   "newest": "2026-12-11T14:06:01+00:00",
+   "checked": "2026-12-11T14:31:47+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 3,
    "newest": "2026-12-10T16:45:00+00:00",
-   "checked": "2026-12-10T22:39:24+00:00"
+   "checked": "2026-12-11T14:31:47+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-10T22:31:05+00:00",
-   "checked": "2026-12-10T22:39:24+00:00"
+   "newest": "2026-12-11T14:10:42+00:00",
+   "checked": "2026-12-11T14:31:47+00:00"
   }
  },
- "last_refresh": "2026-12-10T22:39:24+00:00",
+ "last_refresh": "2026-12-11T14:31:47+00:00",
  "totals": {
-  "processed": 8327,
-  "no_event_type": 3871,
-  "new_events": 3919,
-  "linked_follow_ups": 280,
-  "duplicates_removed": 36,
-  "already_known": 221,
+  "processed": 9673,
+  "no_event_type": 4447,
+  "new_events": 4544,
+  "linked_follow_ups": 300,
+  "duplicates_removed": 41,
+  "already_known": 341,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 4039,
- "material_events": 93,
+ "events_stored": 4664,
+ "material_events": 102,
  "materiality_counts": {
-  "HIGH": 18,
-  "MEDIUM": 75,
-  "LOW": 3946,
+  "HIGH": 20,
+  "MEDIUM": 82,
+  "LOW": 4562,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261210-JNJ-FDA-or-regulatory-decision-f6b025",
- "assessments": 328,
- "outcomes": 300,
+ "latest_material_event": "EV-20261211-ASX-merger-or-acquisition-6b8636",
+ "assessments": 346,
+ "outcomes": 505,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

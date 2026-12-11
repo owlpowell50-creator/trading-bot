@@ -39,7 +39,7 @@ Alcon Receives FDA Approval for New Precision1 Multifocal Contact Lens. Classifi
 
 ## AFFECTED MARKETS
 
-- ALCON INC (ALC): CIK 1167379, NYSE, sector Health Care (SIC 3851 Ophthalmic Goods, approximate mapping)
+- [[ALCON INC (ALC)|ALCON INC (ALC)]]: CIK 1167379, NYSE, sector Health Care (SIC 3851 Ophthalmic Goods, approximate mapping)
 - Instruments: ALC, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Alcon Receives FDA Approval for New Precision1 Multifocal Contact Lens. Classifi
 
 - 2026-12-10T22:39:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T22:39:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ALCON INC (ALC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ALCON INC (ALC)]] · [[00 - Trading Opportunity Agent]]

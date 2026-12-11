@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-10  AccNo:  0001104659-26-136259  Size:
 
 ## AFFECTED MARKETS
 
-- RH (RH): CIK 1528849, NYSE, sector Consumer Discretionary (SIC 5712 Retail-Furniture Stores, approximate mapping)
+- [[RH (RH)|RH (RH)]]: CIK 1528849, NYSE, sector Consumer Discretionary (SIC 5712 Retail-Furniture Stores, approximate mapping)
 - Instruments: RH, XLY
 - Countries: United States
 
@@ -134,4 +134,4 @@ Official text (excerpt): Filed:  2026-12-10  AccNo:  0001104659-26-136259  Size:
 
 - 2026-12-10T22:39:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T22:39:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · RH (RH) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[RH (RH)]] · [[00 - Trading Opportunity Agent]]

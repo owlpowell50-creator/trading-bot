@@ -39,7 +39,7 @@ Resolution of $240 Million Class-Action Settlement Involving Truist Financial. C
 
 ## AFFECTED MARKETS
 
-- TRUIST FINANCIAL CORP (TFC): CIK 92230, NYSE, sector Financials (SIC 6021 National Commercial Banks, approximate mapping)
+- [[TRUIST FINANCIAL CORP (TFC)|TRUIST FINANCIAL CORP (TFC)]]: CIK 92230, NYSE, sector Financials (SIC 6021 National Commercial Banks, approximate mapping)
 - Instruments: TFC, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Resolution of $240 Million Class-Action Settlement Involving Truist Financial. C
 
 - 2026-12-10T22:39:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T22:39:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · TRUIST FINANCIAL CORP (TFC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TRUIST FINANCIAL CORP (TFC)]] · [[00 - Trading Opportunity Agent]]

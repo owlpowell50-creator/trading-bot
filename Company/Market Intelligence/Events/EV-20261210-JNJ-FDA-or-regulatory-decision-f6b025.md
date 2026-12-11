@@ -39,7 +39,7 @@ Johnson & Johnson Unit Gets FDA Approval For Blood Cancer Treatments. Classified
 
 ## AFFECTED MARKETS
 
-- JOHNSON & JOHNSON (JNJ): CIK 200406, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[JOHNSON & JOHNSON (JNJ)|JOHNSON & JOHNSON (JNJ)]]: CIK 200406, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: JNJ, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Johnson & Johnson Unit Gets FDA Approval For Blood Cancer Treatments. Classified
 
 - 2026-12-10T22:39:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T22:39:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · JOHNSON & JOHNSON (JNJ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[JOHNSON & JOHNSON (JNJ)]] · [[00 - Trading Opportunity Agent]]

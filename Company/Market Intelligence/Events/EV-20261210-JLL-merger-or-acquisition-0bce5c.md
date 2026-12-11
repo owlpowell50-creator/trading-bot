@@ -39,7 +39,7 @@ Resonance Consultancy Acquires JLL's Global Tourism and Destination Consulting D
 
 ## AFFECTED MARKETS
 
-- JONES LANG LASALLE INC (JLL): CIK 1037976, NYSE, sector Financials (SIC 6531 Real Estate Agents & Managers (For Others), approximate mapping)
+- [[JONES LANG LASALLE INC (JLL)|JONES LANG LASALLE INC (JLL)]]: CIK 1037976, NYSE, sector Financials (SIC 6531 Real Estate Agents & Managers (For Others), approximate mapping)
 - Instruments: JLL, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Resonance Consultancy Acquires JLL's Global Tourism and Destination Consulting D
 
 - 2026-12-10T22:39:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T22:39:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · JONES LANG LASALLE INC (JLL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[JONES LANG LASALLE INC (JLL)]] · [[00 - Trading Opportunity Agent]]

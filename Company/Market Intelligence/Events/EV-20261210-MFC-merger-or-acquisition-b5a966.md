@@ -39,7 +39,7 @@ Manulife Wealth & Asset Management Announces Acquisition of AlphaPrime Financial
 
 ## AFFECTED MARKETS
 
-- MANULIFE FINANCIAL CORP (MFC): CIK 1086888, NYSE, sector Financials (SIC 6311 Life Insurance, approximate mapping)
+- [[MANULIFE FINANCIAL CORP (MFC)|MANULIFE FINANCIAL CORP (MFC)]]: CIK 1086888, NYSE, sector Financials (SIC 6311 Life Insurance, approximate mapping)
 - Instruments: MFC, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Manulife Wealth & Asset Management Announces Acquisition of AlphaPrime Financial
 
 - 2026-12-10T22:39:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-10T22:39:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MANULIFE FINANCIAL CORP (MFC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MANULIFE FINANCIAL CORP (MFC)]] · [[00 - Trading Opportunity Agent]]
