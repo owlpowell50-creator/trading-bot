@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "guard": "PASS",
  "needs_owner": [
   "Review the long-term account drawdown: -8.19% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
@@ -9,14 +9,14 @@
  ],
  "messages": [
   {
-   "n": 10,
-   "ts": "2026-12-10T22:49:09+00:00",
+   "n": 19,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "GUARD",
    "to": "CIO",
    "type": "REPORT",
    "subject": "Paper guard PASS",
    "body": {
-    "at": "2026-12-10T22:49:09+00:00",
+    "at": "2026-12-11T22:39:11+00:00",
     "status": "PASS",
     "passed": [
      "firm.LIVE_TRADING is False",
@@ -29,12 +29,12 @@
     "keys_checked": 0
    },
    "ref": null,
-   "prev": "71167a54e020e419843f4840e58b0519e77c4fc1dabd6776f6ecf3f88e362a1a",
-   "hash": "86adc36870dac369df604acf90938c861d1962642986c087e4cd3703b486d749"
+   "prev": "46607c54bd8aa94c5b148df314410c98d7c9a7dfb2712fcb796103cb3a8811a7",
+   "hash": "ecb6068bc1349e0006a916c2ea12a184f1ea3dbf2006b5cc3a21a4f1f5e82c35"
   },
   {
-   "n": 11,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 20,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "DATA",
    "to": "CIO",
    "type": "ALERT",
@@ -58,12 +58,12 @@
     "newest_bar": "2026-12-09"
    },
    "ref": null,
-   "prev": "86adc36870dac369df604acf90938c861d1962642986c087e4cd3703b486d749",
-   "hash": "aec8506a2262ef82237d14bb7d610c643853c1d1b0750bf9aa2e12113a73e5f4"
+   "prev": "ecb6068bc1349e0006a916c2ea12a184f1ea3dbf2006b5cc3a21a4f1f5e82c35",
+   "hash": "af4e66c67ffec687e1e94076c5a0e667ca807125a722a59bbc2c3fa8178a498d"
   },
   {
-   "n": 12,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 21,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "RESEARCH",
    "to": "CIO",
    "type": "REPORT",
@@ -78,12 +78,12 @@
     "data_through": "2026-12-09"
    },
    "ref": null,
-   "prev": "aec8506a2262ef82237d14bb7d610c643853c1d1b0750bf9aa2e12113a73e5f4",
-   "hash": "7db887f0bb5124082a8b24469022953a6913dd1611b7231b04466aa4f0aa28b7"
+   "prev": "af4e66c67ffec687e1e94076c5a0e667ca807125a722a59bbc2c3fa8178a498d",
+   "hash": "430d7088dc3e7da57a9e2535409664cfd5615ae0f2b9b570343171c1a699cd9b"
   },
   {
-   "n": 13,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 22,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "SKEPTIC",
    "to": "CIO",
    "type": "REPORT",
@@ -193,12 +193,12 @@
     "cleared": []
    },
    "ref": null,
-   "prev": "7db887f0bb5124082a8b24469022953a6913dd1611b7231b04466aa4f0aa28b7",
-   "hash": "27232d5dbfbdcac3d7f165756ff3c7d602077bb3c77f3da0054c73f099e26173"
+   "prev": "430d7088dc3e7da57a9e2535409664cfd5615ae0f2b9b570343171c1a699cd9b",
+   "hash": "a2195e022949e35e2a3fedaefaaa55d8753a0a9a2b69afca590330a759a62847"
   },
   {
-   "n": 14,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 23,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "EXECUTION",
    "to": "CIO",
    "type": "REPORT",
@@ -219,46 +219,46 @@
     }
    },
    "ref": null,
-   "prev": "27232d5dbfbdcac3d7f165756ff3c7d602077bb3c77f3da0054c73f099e26173",
-   "hash": "a1cebb1b7231b49705da83f5ff60caf6839ec27da82e5b0b372839467d6c7491"
+   "prev": "a2195e022949e35e2a3fedaefaaa55d8753a0a9a2b69afca590330a759a62847",
+   "hash": "0ad9ef321cf0118989d22aeef4c19f3a60fff89bdbbd1d9246e1818f1706bf85"
   },
   {
-   "n": 15,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 24,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "THEMES",
    "to": "CIO",
    "type": "REPORT",
-   "subject": "Baskets since 2026-12-09: best T5-space -0.6%, SPY -2.1%",
+   "subject": "Baskets since 2026-12-09: best T2-ai-compute-power -2.1%, SPY -1.9%",
    "body": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "since_start": {
-     "T1-musk-ecosystem": -0.02184699999999995,
-     "T2-ai-compute-power": -0.020460000000000034,
-     "T3-musk-plus-ai": -0.02082700000000004,
-     "T4-us-grid": -0.042545000000000055,
-     "T5-space": -0.006021999999999972
+     "T1-musk-ecosystem": -0.021174000000000026,
+     "T2-ai-compute-power": -0.020518499999999995,
+     "T3-musk-plus-ai": -0.02085400000000004,
+     "T4-us-grid": -0.04467999999999994,
+     "T5-space": -0.03400499999999995
     },
-    "spy_since_start": -0.020615909847895963,
+    "spy_since_start": -0.018853391806372688,
     "drawdown": {
-     "T1-musk-ecosystem": 0.02184699999999995,
-     "T2-ai-compute-power": 0.020460000000000034,
-     "T3-musk-plus-ai": 0.02082700000000004,
-     "T4-us-grid": 0.042545000000000055,
-     "T5-space": 0.006021999999999972
+     "T1-musk-ecosystem": 0.021174000000000026,
+     "T2-ai-compute-power": 0.020518499999999995,
+     "T3-musk-plus-ai": 0.02085400000000004,
+     "T4-us-grid": 0.04467999999999994,
+     "T5-space": 0.03400499999999995
     },
     "issues": [],
     "account": {
      "mode": "alpaca-paper (own account)",
-     "equity": 97608.45
+     "equity": 96984.38
     }
    },
    "ref": null,
-   "prev": "a1cebb1b7231b49705da83f5ff60caf6839ec27da82e5b0b372839467d6c7491",
-   "hash": "6c5e7ce6290a3160d3e024b110ac63f9c5087909afee7434e50b1db8a29f3d29"
+   "prev": "0ad9ef321cf0118989d22aeef4c19f3a60fff89bdbbd1d9246e1818f1706bf85",
+   "hash": "4d9d0a2054d1ca3787adcecbfe9d443072ea6e0b16ff16db0b7ef9aca8767cbe"
   },
   {
-   "n": 16,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 25,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "RISK",
    "to": "OWNER",
    "type": "ALERT",
@@ -292,16 +292,16 @@
      "lights_on": 0,
      "lights": 5,
      "on": [],
-     "as_of": "2026-12-09T23:41:33+00:00"
+     "as_of": "2026-12-10T23:50:05+00:00"
     }
    },
    "ref": null,
-   "prev": "6c5e7ce6290a3160d3e024b110ac63f9c5087909afee7434e50b1db8a29f3d29",
-   "hash": "abebf26e06302fe582d6f732b785c2e705a3286075a952f1758b3ba23d3ba2ca"
+   "prev": "4d9d0a2054d1ca3787adcecbfe9d443072ea6e0b16ff16db0b7ef9aca8767cbe",
+   "hash": "f02a67965ed418161254752953bee78be2a22e275ca265f19471c8256db037f2"
   },
   {
-   "n": 17,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 26,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "RISK",
    "to": "CIO",
    "type": "VETO",
@@ -310,12 +310,12 @@
     "current_drawdown": -0.08192638901320792
    },
    "ref": null,
-   "prev": "abebf26e06302fe582d6f732b785c2e705a3286075a952f1758b3ba23d3ba2ca",
-   "hash": "1302d6fdf737e57f1e5112e25c24be44c7b99c73b87fcce3cfad5c6e44874b4b"
+   "prev": "f02a67965ed418161254752953bee78be2a22e275ca265f19471c8256db037f2",
+   "hash": "becdabf239de5ea0dfe7855f2af4b068913b51dbabea19ed80697686659ca3f0"
   },
   {
-   "n": 18,
-   "ts": "2026-12-10T22:49:10+00:00",
+   "n": 27,
+   "ts": "2026-12-11T22:39:11+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
@@ -329,8 +329,8 @@
     ]
    },
    "ref": null,
-   "prev": "1302d6fdf737e57f1e5112e25c24be44c7b99c73b87fcce3cfad5c6e44874b4b",
-   "hash": "46607c54bd8aa94c5b148df314410c98d7c9a7dfb2712fcb796103cb3a8811a7"
+   "prev": "becdabf239de5ea0dfe7855f2af4b068913b51dbabea19ed80697686659ca3f0",
+   "hash": "76d86e202cc65de9fdb17eb13b09e5cae04dd913a6afd3a7678fbec2ea4a2275"
   }
  ],
  "research": {
@@ -488,7 +488,7 @@
    "lights_on": 0,
    "lights": 5,
    "on": [],
-   "as_of": "2026-12-09T23:41:33+00:00"
+   "as_of": "2026-12-10T23:50:05+00:00"
   }
  },
  "execution": {
@@ -523,7 +523,7 @@
   },
   "ops_pass": true,
   "trading_days": 1,
-  "firm_runs": 2,
+  "firm_runs": 3,
   "finished": false
  }
 }
