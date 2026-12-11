@@ -2,7 +2,7 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-10
-source: "GitHub Actions run 48643079158 (Trading bot daily run, 10 Dec 2026); tests/test_fb66.py lines 23-26; .github/workflows/daily.yml (Self-tests step); local python run.py test, 10 Dec 2026"
+source: "GitHub Actions run 48643079158 (Trading bot daily run, 10 Dec 2026); runs 48871347978 and 48872926177 (11 Dec 2026); tests/test_fb66.py lines 23-26; .github/workflows/daily.yml (Self-tests step); local python run.py test, 10 Dec 2026"
 tags:
   - evergreen
 ---
@@ -18,13 +18,15 @@ On 10 Dec 2026 the 20:42 UTC daily run stopped at its self-tests on one such tes
 - **The result:** one disagreement over one small-cap ticker in a research agent's news file meant the long-term paper account did not run. The account holds only a T-bill fund and never trades CDLR.
 - **The same pattern locally:** run on the evening of 10 Dec, `test_risk42 … test_candidates_are_valid_and_reviewed` also failed because its VIX input was from 2 Dec ("Volatility input is recent"). That test went stale with the calendar, not because the code changed.
 
+**It does not heal by itself.** On 11 Dec 2026 both daily runs (20:41 and 20:50 UTC) stopped at the same test. The news agent had filed CDLR under CIK 2063345 again, now for both 9 Dec and 11 Dec, so the contract found two disagreements instead of one. A live-data failure that nobody fixes repeats every day, and each repeat is another missed trading day. 11 Dec was the long-term bot's fourth missed day of the go-live quarter.
+
 The fix is to keep the two kinds of test apart.
 - **Code tests** (fixed fixtures) gate the trading run.
 - **Data-quality checks** on live outputs run in *Checks* or their own job. They turn red and open an issue, but they do not stop an unrelated bot from trading.
 
 ## Why it matters
 
-A missed day costs the go-live gate more than a bad data row costs the research. The gate allows at most 2 missed days in the paper quarter. 10 Dec was the long-term bot's third (2 Dec, 9 Dec, 10 Dec).
+A missed day costs the go-live gate more than a bad data row costs the research. The gate allows at most 2 missed days in the paper quarter. By 11 Dec 2026 the long-term bot had missed four (2, 9, 10 and 11 Dec), two of them to this one ticker row.
 
 A gate that fails for reasons outside the bot's own code also trains people to ignore red runs. That is the opposite of failing loudly.
 

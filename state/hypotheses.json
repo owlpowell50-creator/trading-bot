@@ -742,6 +742,19 @@
    "evidence": "1998-2026 (to 9 Dec), signal at month-end close, fill next close: Sharpe over T-bills GEM 0.50 vs CORE 0.73; CAGR 9.03% vs 9.66%; worst fall -33.7% vs -17.6%. Half 1 (to 19 Jun 2012) 0.57 vs 0.77; half 2 0.44 vs 0.69; last 30% (from 4 Apr 2018) 0.33 vs 0.71; double costs 0.48 vs 0.69. 2008 +6.7% vs +17.7%; 2020 -5.8% vs +9.9%; 2022 -17.2% vs -6.9%. GEM-6m 0.44, GEM-9m 0.48. 44 vs 165 rebalances. Research desk 2026-12-10, code bot.strategies.GEM unchanged.",
    "updated": "2026-12-10",
    "variants": 3
+  },
+  {
+   "id": "H-060",
+   "idea": "Faber GTAA timing: equal-weight US stocks, foreign stocks, 7-10y Treasuries, real estate and commodities, each held only while its month-end close is above its 10-month average, else T-bills (instead of CORE)",
+   "key": "10 10y 7 above average bills close commodities core each else end equal estate faber foreign gtaa held instead is its month only real stocks t timing treasuries us weight while",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-11",
+   "status": "dead",
+   "why": "Failed 5 of 6 pre-registered kill tests against CORE (live settings): lower Sharpe in both halves, the last 30% and at double costs; >2 pts worse in 2008 and 2020; 8- and 12-month averages also below CORE. Only its worst fall was shallower (-14.6% vs -17.6%). Research desk 2026-12-11, engine bot/backtest.run, signal at month-end close, filled next close.",
+   "evidence": "31 Dec 1997 - 9 Dec 2026. Sharpe full 0.53 vs CORE 0.73; first half 0.56 vs 0.77; second half 0.50 vs 0.69; last 30% (from 4 Apr 2018) 0.42 vs 0.71; double costs 0.48 vs 0.69; CAGR 6.0% vs 9.7%; worst fall -14.6% vs -17.6%; 2008 -4.7% vs +20.3%, 2020 +4.5% vs +10.1%, 2022 -5.8% vs -6.9%; 8m / 12m average Sharpe 0.51 / 0.59; 238 vs 165 rebalances. With CORE's 10% band: Sharpe 0.54, still dead.",
+   "updated": "2026-12-11",
+   "variants": 3
   }
  ]
 }
