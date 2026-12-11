@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-10
+updated: 2026-12-11
 tags:
   - financial-brain-40
   - strategy
@@ -24,7 +24,7 @@ Paper money only. This page answers one question for each bot: is its strategy t
 | Risk limits | unchanged: kill switch 2% day / 8% drawdown / 1% per order (bot/killswitch.py), $500 a trade, $5,000 a day, combined limit 10% below both bots' peak, flat by 15:55, fresh-data rule, owner's off switch |
 | Research status | 21 tracks compared on 2017-2026 (5-minute kernels, 29 trials for the luck adjustment); eligible: none; 5 Dec addendum: 3 pairs (statistical arbitrage) tracks, N = 32, eligible: none |
 | Paper record (orders actually filled) | 21 closed trades since 17 Nov 2026, -$1,701, average -0.03R: too few to judge |
-| Experimental (shadow) record since 7 Dec 2026 | none yet |
+| Experimental (shadow) record since 7 Dec 2026 | orb-pair@v1: 2 entries, average +1.16R |
 
 ### Validation evidence (walk-forward 2017-2026, same data and costs for every candidate)
 
@@ -148,7 +148,7 @@ Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "
 
 | Component | Status | Detail |
 |---|---|---|
-| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-10; orders only to the paper endpoint (tested) |
+| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-11; orders only to the paper endpoint (tested) |
 | Paper broker, long-term | OPERATIONAL | Alpaca paper account; last snapshot — |
 | Scheduler | OPERATIONAL | GitHub Actions: daily run, day-trader morning and close jobs, research jobs (a few runs arrive late) |
 | Intraday market data | OPERATIONAL in GitHub only | Alpaca IEX 5-minute bars and SIP daily bars need the data key, which exists only as a GitHub secret; this workspace cannot fetch them |

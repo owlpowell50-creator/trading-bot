@@ -1,5 +1,5 @@
 {
- "journal_records": 624,
+ "journal_records": 671,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -55,9 +55,9 @@
    "challengers_evaluated": 4,
    "challengers_rejected": 4,
    "challengers_recommended": 0,
-   "forecasts_registered": 119,
-   "forecasts_scored": 118,
-   "skipped_candidates_replayed": 129
+   "forecasts_registered": 137,
+   "forecasts_scored": 119,
+   "skipped_candidates_replayed": 132
   },
   "performance": {
    "day_trades": 21,
@@ -106,24 +106,24 @@
    "note": "21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
   },
   "forecasts": {
-   "registered": 119,
-   "scored": 118,
+   "registered": 137,
+   "scored": 119,
    "min_to_judge": 30,
-   "brier": 0.5317,
-   "brier_reference": 0.5316,
-   "log_loss": 0.897,
-   "skill_score": -0.0,
+   "brier": 0.5311,
+   "brier_reference": 0.5291,
+   "log_loss": 0.896,
+   "skill_score": -0.004,
    "base_rates": {
-    "target": 0.11,
-    "stop": 0.619,
-    "neither": 0.271
+    "target": 0.109,
+    "stop": 0.622,
+    "neither": 0.269
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 90,
-     "mean_forecast": 0.109,
-     "observed_target_first": 0.078
+     "n": 91,
+     "mean_forecast": 0.11,
+     "observed_target_first": 0.077
     },
     {
      "p_target": "0.25-0.30",
@@ -144,17 +144,17 @@
      "observed_target_first": 0.5
     }
    ],
-   "p_not_better": 0.493,
+   "p_not_better": 0.514,
    "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 129,
-   "skipped_with_outcome": 129,
+   "skipped_replayed": 132,
+   "skipped_with_outcome": 132,
    "unknown": 0,
-   "skipped_avg_r": -0.239,
+   "skipped_avg_r": -0.256,
    "skipped_ci95": [
-    -0.429,
-    -0.048
+    -0.443,
+    -0.069
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -164,12 +164,12 @@
    ],
    "by_reason": {
     "news": {
-     "n": 13,
-     "avg_r": 0.423
+     "n": 15,
+     "avg_r": 0.233
     },
     "time machine": {
-     "n": 116,
-     "avg_r": -0.313
+     "n": 117,
+     "avg_r": -0.319
     }
    },
    "min_to_judge": 30,

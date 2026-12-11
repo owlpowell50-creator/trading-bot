@@ -396,6 +396,10 @@
   {
    "date": "2026-12-10",
    "equity": 98281.36
+  },
+  {
+   "date": "2026-12-11",
+   "equity": 98281.36
   }
  ],
  "start": "2026-11-17",
@@ -3327,7 +3331,7 @@
   }
  ],
  "last_morning": "2026-12-11",
- "last_close": "2026-12-10",
+ "last_close": "2026-12-11",
  "orb_log": [
   {
    "date": "2026-12-08",
@@ -3743,6 +3747,78 @@
      "last_close": 705.38
     },
     "sma20": 653.749
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "time": "14:20:13",
+   "symbol": "SPY",
+   "decision": "skip",
+   "why": "SPY and QQQ broke opposite ways (09:55 / 10:20) - no trade today",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      702.75,
+      706.185
+     ],
+     "break": {
+      "bar": "09:55",
+      "side": "sell"
+     },
+     "last_bar": "14:15",
+     "last_close": 708.2
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      631.98,
+      636.45
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "buy"
+     },
+     "last_bar": "14:15",
+     "last_close": 642.05
+    },
+    "sma20": null
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "time": "14:20:13",
+   "symbol": "QQQ",
+   "decision": "skip",
+   "why": "QQQ and SPY broke opposite ways (10:20 / 09:55) - no trade today",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      631.98,
+      636.45
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "buy"
+     },
+     "last_bar": "14:15",
+     "last_close": 642.05
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      702.75,
+      706.185
+     ],
+     "break": {
+      "bar": "09:55",
+      "side": "sell"
+     },
+     "last_bar": "14:15",
+     "last_close": 708.2
+    },
+    "sma20": null
    }
   }
  ]

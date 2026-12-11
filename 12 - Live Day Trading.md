@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-10
+updated: 2026-12-11
 tags:
   - type/live-day-trading
   - department/trading
@@ -36,7 +36,7 @@ tags:
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 24 of 30) |
+| Trial | 2026-11-17 → 2026-12-17 (day 25 of 30) |
 | Result so far | -1.72% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
@@ -79,6 +79,25 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-11 | DIS | 10:35 AM @ 133.58 | 133.03 / 134.68 | target 37% / stop 53%, avg R +0.28 | **bought 735** (risk $404) |
+| 2026-12-11 | ORCL | 10:35 AM @ 98.17 | 96.83 / 100.85 | target 20% / stop 59%, avg R -0.08 | skipped: time machine: leans toward the stop |
+| 2026-12-11 | AVGO | 10:35 AM @ 338.15 | 333.8 / 346.85 | — | skipped: news: earnings (Broadcom Reports October-Quarter Financial Results and Raises AI Revenue Guidance) |
+| 2026-12-11 | META | 10:35 AM @ 677.92 | 669.09 / 695.58 | target 8% / stop 38%, avg R -0.07 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | AMZN | 10:35 AM @ 254.58 | 252.37 / 259.0 | target 14% / stop 54%, avg R -0.12 | skipped: time machine: leans toward the stop |
+| 2026-12-11 | QCOM | 10:25 AM @ 153.95 | 153.16 / 155.53 | target 27% / stop 73%, avg R -0.20 | skipped: time machine: leans toward the stop |
+| 2026-12-11 | MU | 10:25 AM @ 750.53 | 732.95 / 785.69 | target 8% / stop 44%, avg R -0.10 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | NFLX | 10:25 AM @ 60.27 | 59.56 / 61.69 | target 3% / stop 42%, avg R -0.22 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | MA | 10:20 AM @ 664.63 | 661.7 / 670.49 | target 26% / stop 51%, avg R +0.12 | skipped: time machine: close to break-even |
+| 2026-12-11 | V | 10:20 AM @ 432.17 | 429.66 / 437.19 | target 14% / stop 40%, avg R +0.07 | skipped: time machine: leans toward the stop |
+| 2026-12-11 | BAC | 10:10 AM @ 45.56 | 45.25 / 46.18 | target 11% / stop 63%, avg R -0.32 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | JPM | 10:10 AM @ 304.51 | 302.52 / 308.49 | target 14% / stop 63%, avg R -0.28 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | BA | 10:05 AM @ 160.66 | 159.56 / 162.86 | target 21% / stop 70%, avg R -0.24 | skipped: time machine: leans toward the stop |
+| 2026-12-11 | WMT | 10:00 AM @ 126.48 | 125.16 / 129.12 | target 3% / stop 27%, avg R +0.00 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | CRM | 9:55 AM @ 167.51 | 166.72 / 169.09 | target 27% / stop 73%, avg R -0.20 | skipped: time machine: leans toward the stop |
+| 2026-12-11 | INTC | 9:50 AM @ 53.93 | 53.36 / 55.07 | target 29% / stop 71%, avg R -0.13 | skipped: time machine: close to break-even |
+| 2026-12-11 | ADBE | 9:50 AM @ 204.31 | 201.3 / 210.33 | target 6% / stop 47%, avg R -0.21 | skipped: time machine: strongly toward the stop |
+| 2026-12-11 | LLY | 9:50 AM @ 1377.79 | 1369.8 / 1393.77 | target 29% / stop 68%, avg R -0.08 | skipped: time machine: close to break-even |
+| 2026-12-11 | AMD | 9:50 AM @ 409.5 | 406.12 / 416.26 | target 29% / stop 71%, avg R -0.14 | skipped: time machine: close to break-even |
 | 2026-12-10 | ADBE | 10:10 AM @ 205.85 | 201.25 / 215.05 | — | skipped: news: earnings (Adobe Inc. Reports Fiscal Fourth-Quarter 2026 Results and Provides 2027 Outlook) |
 | 2026-12-10 | AVGO | 9:50 AM @ 342.55 | 332.6 / 362.45 | — | skipped: news: earnings (Broadcom Reports Fiscal Fourth-Quarter 2026 Financial Results and Announces $20 Billion Bu) |
 | 2026-12-10 | TSLA | 9:50 AM @ 357.55 | 353.02 / 366.61 | target 20% / stop 46%, avg R +0.09 | skipped: time machine: close to break-even |
@@ -100,28 +119,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-12-07 | AMD | 10:15 AM @ 427.86 | 422.66 / 438.26 | target 28% / stop 67%, avg R -0.08 | skipped: time machine: close to break-even |
 | 2026-12-07 | V | 10:10 AM @ 437.38 | 435.98 / 440.18 | target 36% / stop 60%, avg R +0.14 | skipped: time machine: close to break-even |
 | 2026-12-07 | NFLX | 10:10 AM @ 59.08 | 58.4 / 60.44 | target 4% / stop 45%, avg R -0.23 | skipped: time machine: strongly toward the stop |
-| 2026-12-07 | PLTR | 10:05 AM @ 180.41 | 176.92 / 187.39 | target 6% / stop 40%, avg R -0.09 | skipped: time machine: strongly toward the stop |
-| 2026-12-07 | ADBE | 9:55 AM @ 226.69 | 223.2 / 233.67 | target 4% / stop 38%, avg R -0.14 | skipped: time machine: strongly toward the stop |
-| 2026-12-07 | XOM | 9:55 AM @ 164.69 | 163.86 / 166.35 | target 21% / stop 68%, avg R -0.22 | skipped: time machine: leans toward the stop |
-| 2026-12-07 | QCOM | 9:50 AM @ 159.62 | 158.7 / 161.46 | target 29% / stop 71%, avg R -0.14 | skipped: time machine: close to break-even |
-| 2026-12-07 | MA | 9:50 AM @ 679.0 | 676.72 / 683.56 | target 34% / stop 64%, avg R +0.06 | skipped: time machine: close to break-even |
-| 2026-12-04 | CAT | 10:40 AM @ 590.15 | 586.46 / 597.53 | target 32% / stop 62%, avg R +0.05 | skipped: time machine: close to break-even |
-| 2026-12-04 | UBER | 10:20 AM @ 66.05 | 65.55 / 67.05 | target 22% / stop 56%, avg R -0.01 | skipped: time machine: leans toward the stop |
-| 2026-12-04 | COST | 10:15 AM @ 1113.6 | 1109.05 / 1122.7 | target 34% / stop 50%, avg R +0.27 | **bought 88** (risk $400) |
-| 2026-12-04 | WMT | 10:10 AM @ 128.2 | 127.61 / 129.38 | target 30% / stop 55%, avg R +0.14 | skipped: time machine: close to break-even |
-| 2026-12-04 | QCOM | 10:00 AM @ 165.01 | 163.61 / 167.81 | target 29% / stop 70%, avg R -0.12 | skipped: time machine: close to break-even |
-| 2026-12-04 | XOM | 9:50 AM @ 161.73 | 161.21 / 162.77 | target 34% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
-| 2026-12-03 | QCOM | 10:25 AM @ 166.56 | 165.26 / 169.16 | target 29% / stop 70%, avg R -0.11 | skipped: time machine: close to break-even |
-| 2026-12-03 | INTC | 10:20 AM @ 62.48 | 61.68 / 64.08 | target 26% / stop 66%, avg R -0.10 | skipped: time machine: leans toward the stop |
-| 2026-12-03 | ORCL | 10:20 AM @ 106.18 | 105.37 / 107.8 | target 28% / stop 71%, avg R -0.14 | skipped: time machine: close to break-even |
-| 2026-12-03 | AMD | 10:20 AM @ 478.25 | 471.5 / 491.75 | target 25% / stop 64%, avg R -0.07 | skipped: time machine: close to break-even |
-| 2026-12-03 | WMT | 10:15 AM @ 126.06 | 125.53 / 127.12 | target 33% / stop 55%, avg R +0.17 | skipped: time machine: close to break-even |
-| 2026-12-03 | CAT | 9:55 AM @ 594.89 | 592.3 / 600.07 | target 27% / stop 73%, avg R -0.19 | skipped: time machine: leans toward the stop |
-| 2026-12-03 | ADBE | 9:55 AM @ 217.02 | 215.09 / 220.88 | target 20% / stop 62%, avg R -0.13 | skipped: time machine: leans toward the stop |
-| 2026-12-03 | CRM | 9:55 AM @ 172.66 | 170.25 / 177.48 | — | skipped: news: earnings (Analysts Adjust Price Targets for Salesforce Following Q3 Earnings) |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-11|2026-12-11]] · [[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]
