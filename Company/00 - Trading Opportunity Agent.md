@@ -16,10 +16,10 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 1076 · hash chain intact |
+| Agent | operational · records 1077 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-11T15:13:31Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
+| Last completed scan | 2026-12-11T15:40:29Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
 | Data freshness | 34 of 34 securities had session 2026-12-10 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
