@@ -39,7 +39,7 @@ ASE Technology Subsidiary Acquires Real Estate in San Jose. Classified **INSUFFI
 
 ## AFFECTED MARKETS
 
-- ASE Technology Holding Co., Ltd. (ASX): CIK 1122411, NYSE, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[ASE Technology Holding Co., Ltd. (ASX)|ASE Technology Holding Co., Ltd. (ASX)]]: CIK 1122411, NYSE, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: ASX, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ ASE Technology Subsidiary Acquires Real Estate in San Jose. Classified **INSUFFI
 
 - 2026-12-11T14:31:47+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T14:31:47+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ASE Technology Holding Co., Ltd. (ASX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ASE Technology Holding Co., Ltd. (ASX)]] · [[00 - Trading Opportunity Agent]]

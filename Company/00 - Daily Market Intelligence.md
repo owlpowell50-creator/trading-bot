@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-11 · **Last successful refresh:** 2026-12-11 14:31 UTC (09:31 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-11 · **Last successful refresh:** 2026-12-11 22:30 UTC (17:30 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1243 | 2026-12-11 14:06 UTC (09:06 New York) |
-| fed_press | working | 3 | 2026-12-10 16:45 UTC (11:45 New York) |
-| sec_8k | working | 100 | 2026-12-11 14:10 UTC (09:10 New York) |
+| alpaca_news | working | 468 | 2026-12-11 22:02 UTC (17:02 New York) |
+| fed_press | working | 4 | 2026-12-11 16:00 UTC (11:00 New York) |
+| sec_8k | working | 100 | 2026-12-11 22:29 UTC (17:29 New York) |
 
-Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instead of re-reported, 20 follow-ups linked.
+Last run: 572 items processed, 346 new events, 4 duplicate copies linked instead of re-reported, 16 follow-ups linked.
 
 ## Most important developments
 
@@ -32,6 +32,7 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 - **HIGH** [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 14:01 UTC)
 - **HIGH** [[EV-20261210-PL-results-c17d87|Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 23:02 UTC)
 - **HIGH** [[EV-20261210-GME-merger-or-acquisition-7bd478|GameStop Files to Sell 600 Million Class A Common Shares]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-10 23:03 UTC)
+- **HIGH** [[EV-20261211-CVS-results-92bd34|CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization]] (results; INSUFFICIENT EVIDENCE; 2026-12-11 20:02 UTC)
 - **MEDIUM** [[EV-20261210-UEC-results-56792d|URANIUM ENERGY CORP: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD disclosure]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 11:01 UTC)
 - **MEDIUM** [[EV-20261210-META-enforcement-or-litigation-7921ff|EU Top Court Rejects Meta's Appeals Over Information Requests in Facebook Investigations]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-10 11:32 UTC)
 - **MEDIUM** [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Process]] (bankruptcy; INSUFFICIENT EVIDENCE; 2026-12-10 12:33 UTC)
@@ -39,7 +40,6 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 - **MEDIUM** [[EV-20261210-ALC-FDA-or-regulatory-decision-111c57|Alcon Receives FDA Approval for New Precision1 Multifocal Contact Lens]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-10 17:01 UTC)
 - **MEDIUM** [[EV-20261210-TFC-enforcement-or-litigation-ecd0eb|Resolution of $240 Million Class-Action Settlement Involving Truist Financial]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-10 19:02 UTC)
 - **MEDIUM** [[EV-20261210-MFC-merger-or-acquisition-b5a966|Manulife Wealth & Asset Management Announces Acquisition of AlphaPrime Financial]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-10 19:03 UTC)
-- **MEDIUM** [[EV-20261210-JLL-merger-or-acquisition-0bce5c|Resonance Consultancy Acquires JLL's Global Tourism and Destination Consulting Division]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-10 19:03 UTC)
 
 ## Equities
 
@@ -47,10 +47,10 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 - **HIGH** [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 14:01 UTC)
 - **HIGH** [[EV-20261210-PL-results-c17d87|Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 23:02 UTC)
 - **HIGH** [[EV-20261210-GME-merger-or-acquisition-7bd478|GameStop Files to Sell 600 Million Class A Common Shares]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-10 23:03 UTC)
+- **HIGH** [[EV-20261211-CVS-results-92bd34|CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization]] (results; INSUFFICIENT EVIDENCE; 2026-12-11 20:02 UTC)
 - **MEDIUM** [[EV-20261210-UEC-results-56792d|URANIUM ENERGY CORP: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD disclosure]] (results; ALREADY REFLECTED IN PRICE; 2026-12-10 11:01 UTC)
 - **MEDIUM** [[EV-20261210-META-enforcement-or-litigation-7921ff|EU Top Court Rejects Meta's Appeals Over Information Requests in Facebook Investigations]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-10 11:32 UTC)
 - **MEDIUM** [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Process]] (bankruptcy; INSUFFICIENT EVIDENCE; 2026-12-10 12:33 UTC)
-- **MEDIUM** [[EV-20261210-HUM-results-726098|Humana Forecasts 2027 Adjusted EPS of at Least $20]] (results; INSUFFICIENT EVIDENCE; 2026-12-10 16:02 UTC)
 
 ## Fixed income
 
@@ -75,14 +75,16 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 ## Sector implications
 
 - Consumer Discretionary: COST, GME, RH
+- Consumer Staples: CVS
 - Energy: CVX
-- Financials: HUM, JLL, MFC, TFC
-- Health Care: ALC, BDX, JNJ
+- Financials: HLI, HUM, JLL, MFC, TFC
+- Health Care: ALC, BDX, JNJ, LLY
 - Industrials: CCL
-- Information Technology: ASX, AVGO, LAES, META, NAVN, PL
+- Information Technology: ASX, AVGO, BNAI, FLEX, LAES, META, NAVN, PL
 - Materials: UEC
 - unmapped (SIC 3140): BIRK
 - unmapped (SIC 3751): HOG
+- unmapped (SIC 5070): FERG
 
 ## Trading implications
 
@@ -90,12 +92,12 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 - [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261210-PL-results-c17d87|Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261210-GME-merger-or-acquisition-7bd478|GameStop Files to Sell 600 Million Class A Common Shares]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261211-CVS-results-92bd34|CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261210-UEC-results-56792d|URANIUM ENERGY CORP: 8-K Item 2.02 results of operations (earnings); Item 7.01 R]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261210-META-enforcement-or-litigation-7921ff|EU Top Court Rejects Meta's Appeals Over Information Requests in Facebook Invest]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261210-HUM-results-726098|Humana Forecasts 2027 Adjusted EPS of at Least $20]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261210-ALC-FDA-or-regulatory-decision-111c57|Alcon Receives FDA Approval for New Precision1 Multifocal Contact Lens]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261210-TFC-enforcement-or-litigation-ecd0eb|Resolution of $240 Million Class-Action Settlement Involving Truist Financial]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -107,6 +109,7 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 
 ## Alerts (last 7 days)
 
+- 2026-12-11 22:30 UTC: [[EV-20261211-BNAI-delisting-notice-f2cac8|Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice]] (filing)
 - 2026-12-11 14:31 UTC: [[EV-20261210-PL-results-c17d87|Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance]] (earnings)
 - 2026-12-10 14:42 UTC: [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (earnings)
 - 2026-12-10 14:42 UTC: [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Proc]] (credit)
@@ -114,7 +117,6 @@ Last run: 1346 items processed, 625 new events, 5 duplicate copies linked instea
 - 2026-12-09 22:30 UTC: [[EV-20261209-market-rate-decision-dc7f40|Federal Reserve issues FOMC statement]] (central-bank, portfolio)
 - 2026-12-08 22:18 UTC: [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (earnings)
 - 2026-12-08 13:58 UTC: [[EV-20261208-FLUT-credit-rating-374d42|Moody's Downgrades Credit Rating for Flutter Entertainment]] (credit)
-- 2026-12-07 22:25 UTC: [[EV-20261207-MAT-credit-event-107b42|MATTEL INC /DE/: 8-K Item 2.04 accelerated obligation]] (filing, credit)
 
 ## Upcoming catalysts
 

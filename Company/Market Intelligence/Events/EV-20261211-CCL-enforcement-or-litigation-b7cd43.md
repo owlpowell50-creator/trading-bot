@@ -39,7 +39,7 @@ Carnival Corporation to Pay $10.1 Million Penalty for Pollution Violations. Clas
 
 ## AFFECTED MARKETS
 
-- Carnival Corp Ltd. (CCL): CIK 815097, NYSE, sector Industrials (SIC 4400 Water Transportation, approximate mapping)
+- [[Carnival Corp Ltd. (CCL)|Carnival Corp Ltd. (CCL)]]: CIK 815097, NYSE, sector Industrials (SIC 4400 Water Transportation, approximate mapping)
 - Instruments: CCL, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ Carnival Corporation to Pay $10.1 Million Penalty for Pollution Violations. Clas
 
 - 2026-12-11T14:31:47+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T14:31:47+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Carnival Corp Ltd. (CCL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Carnival Corp Ltd. (CCL)]] · [[00 - Trading Opportunity Agent]]

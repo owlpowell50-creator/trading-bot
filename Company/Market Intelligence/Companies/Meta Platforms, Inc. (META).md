@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-11 [[EV-20261211-META-technology-or-product-ae876e|Meta Launches 'Edits Plus' Subscription for Video Editing App]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 - 2026-12-10 [[EV-20261210-META-enforcement-or-litigation-7921ff|EU Top Court Rejects Meta's Appeals Over Information Requests in Facebook Investigations]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-07 [[EV-20261207-META-technology-or-product-cbaa7b|Meta to Launch Anti-Grooming Measures on Facebook and Instagram in the UK]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 

@@ -39,7 +39,7 @@ Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance. Classif
 
 ## AFFECTED MARKETS
 
-- Planet Labs PBC (PL): CIK 1836833, NYSE, sector Information Technology (SIC 3663 Radio & Tv Broadcasting & Communications Equipment, approximate mapping)
+- [[Planet Labs PBC (PL)|Planet Labs PBC (PL)]]: CIK 1836833, NYSE, sector Information Technology (SIC 3663 Radio & Tv Broadcasting & Communications Equipment, approximate mapping)
 - Instruments: PL, XLK
 - Countries: —
 
@@ -130,4 +130,4 @@ Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance. Classif
 
 - 2026-12-11T14:31:47+00:00: materiality pending -> HIGH (analysis 2026-12-11T14:31:47+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Planet Labs PBC (PL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Planet Labs PBC (PL)]] · [[00 - Trading Opportunity Agent]]

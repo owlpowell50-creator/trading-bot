@@ -39,7 +39,7 @@ Chevron Acquires Lukoil's Stake in Iraq's West Qurna 2 Oilfield. Classified **AL
 
 ## AFFECTED MARKETS
 
-- CHEVRON CORP (CVX): CIK 93410, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
+- [[CHEVRON CORP (CVX)|CHEVRON CORP (CVX)]]: CIK 93410, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
 - Instruments: CVX, XLE
 - Countries: —
 
@@ -126,4 +126,4 @@ Chevron Acquires Lukoil's Stake in Iraq's West Qurna 2 Oilfield. Classified **AL
 
 - 2026-12-11T14:31:47+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T14:31:47+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CHEVRON CORP (CVX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CHEVRON CORP (CVX)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ SEALSQ Updates FY2026 Revenue Guidance and Provides FY2027 Outlook. Classified *
 
 ## AFFECTED MARKETS
 
-- SEALSQ Corp (LAES): CIK 1951222, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[SEALSQ Corp (LAES)|SEALSQ Corp (LAES)]]: CIK 1951222, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: LAES, XLK
 - Countries: —
 
@@ -127,4 +127,4 @@ SEALSQ Updates FY2026 Revenue Guidance and Provides FY2027 Outlook. Classified *
 
 - 2026-12-11T14:31:47+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T14:31:47+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SEALSQ Corp (LAES) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SEALSQ Corp (LAES)]] · [[00 - Trading Opportunity Agent]]
