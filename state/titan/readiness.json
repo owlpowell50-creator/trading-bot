@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T23:54:24Z",
+ "generated": "2026-12-11T23:47:10Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -7,8 +7,8 @@
    "kind": "bot",
    "owner": "claude-1",
    "scope": "paper trading",
-   "status": "INTEGRATION TESTED",
-   "why": "unmet: independent risk review (trading) (FB46 lab gate: SELF-CERTIFIED RISK)",
+   "status": "DEGRADED",
+   "why": "failing: Alpaca data reachable from GitHub (2026-12-11); both bots on no-trade / cash policy 2026-12-11T20:50 schedule failure",
    "tests": {
     "tests/test_bot.py": {
      "ran": 75,
@@ -27,14 +27,14 @@
    },
    "job": {
     "file": "daily.yml",
-    "status": "DEGRADED",
-    "last_run": "2026-12-10T20:54 schedule success",
-    "next_run_utc": "2026-12-11 19:20"
+    "status": "FAILED",
+    "last_run": "2026-12-11T20:50 schedule failure",
+    "next_run_utc": "2026-12-14 19:20"
    },
    "health": {
     "component": "Paper-trading infrastructure",
     "status": "HEALTHY",
-    "detail": "Alpaca data reachable from GitHub (2026-12-10); both bots on no-trade / cash policy",
+    "detail": "Alpaca data reachable from GitHub (2026-12-11); both bots on no-trade / cash policy",
     "evidence": "news probe"
    },
    "outputs": {},
@@ -73,7 +73,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: DEGRADED (2026-12-10T20:54 schedule success); FB46 check HEALTHY; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
+     "detail": "job daily.yml: FAILED (2026-12-11T20:50 schedule failure); FB46 check HEALTHY; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
     },
     {
      "n": 7,
@@ -134,8 +134,8 @@
    "job": {
     "file": "daytrade.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T20:45 schedule success",
-    "next_run_utc": "2026-12-11 11:20"
+    "last_run": "2026-12-11T20:41 schedule success",
+    "next_run_utc": "2026-12-14 11:20"
    },
    "health": {
     "component": "Paper accounting (ledger vs broker fills)",
@@ -179,7 +179,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daytrade.yml: HEALTHY (2026-12-10T20:45 schedule success); FB46 check HEALTHY; written by a workflow run (state/daytrade_live.json)"
+     "detail": "job daytrade.yml: HEALTHY (2026-12-11T20:41 schedule success); FB46 check HEALTHY; written by a workflow run (state/daytrade_live.json)"
     },
     {
      "n": 7,
@@ -307,8 +307,8 @@
    "kind": "engine",
    "owner": "claude-1",
    "scope": "research records",
-   "status": "ACTIVE",
-   "why": "all release requirements met for scope: research records",
+   "status": "DEGRADED",
+   "why": "failing: 5 hash-chained files verified intact 2026-12-11T20:50 schedule failure",
    "tests": {
     "tests/test_learn.py": {
      "ran": 33,
@@ -320,9 +320,9 @@
    },
    "job": {
     "file": "daily.yml",
-    "status": "DEGRADED",
-    "last_run": "2026-12-10T20:54 schedule success",
-    "next_run_utc": "2026-12-11 19:20"
+    "status": "FAILED",
+    "last_run": "2026-12-11T20:50 schedule failure",
+    "next_run_utc": "2026-12-14 19:20"
    },
    "health": {
     "component": "Learning journal integrity (39.0)",
@@ -366,7 +366,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: DEGRADED (2026-12-10T20:54 schedule success); FB46 check HEALTHY; written by a workflow run (state/learn/journal.jsonl)"
+     "detail": "job daily.yml: FAILED (2026-12-11T20:50 schedule failure); FB46 check HEALTHY; written by a workflow run (state/learn/journal.jsonl)"
     },
     {
      "n": 7,
@@ -494,8 +494,8 @@
    "job": {
     "file": "opportunity.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T22:53 schedule success",
-    "next_run_utc": "2026-12-11 12:40"
+    "last_run": "2026-12-11T22:42 schedule success",
+    "next_run_utc": "2026-12-14 12:40"
    },
    "health": null,
    "outputs": {},
@@ -534,7 +534,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job opportunity.yml: HEALTHY (2026-12-10T22:53 schedule success); written by a workflow run (state/learn/opportunities.jsonl)"
+     "detail": "job opportunity.yml: HEALTHY (2026-12-11T22:42 schedule success); written by a workflow run (state/learn/opportunities.jsonl)"
     },
     {
      "n": 7,
@@ -675,13 +675,13 @@
    "job": {
     "file": "news.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T22:39 schedule success",
-    "next_run_utc": "2026-12-11 12:47"
+    "last_run": "2026-12-11T22:29 schedule success",
+    "next_run_utc": "2026-12-14 12:47"
    },
    "health": {
     "component": "News intelligence (FB43)",
     "status": "HEALTHY",
-    "detail": "source probe 2026-12-10T22:39; failing sources: none",
+    "detail": "source probe 2026-12-11T22:30; failing sources: none",
     "evidence": "state/news/status.json"
    },
    "outputs": {},
@@ -720,7 +720,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job news.yml: HEALTHY (2026-12-10T22:39 schedule success); FB46 check HEALTHY; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
+     "detail": "job news.yml: HEALTHY (2026-12-11T22:29 schedule success); FB46 check HEALTHY; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
     },
     {
      "n": 7,
@@ -856,8 +856,8 @@
    "job": {
     "file": "technical.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:25 schedule success",
-    "next_run_utc": "2026-12-11 21:10"
+    "last_run": "2026-12-11T23:12 schedule success",
+    "next_run_utc": "2026-12-14 21:10"
    },
    "health": null,
    "outputs": {},
@@ -896,7 +896,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: HEALTHY (2026-12-10T23:25 schedule success); written by a workflow run (state/learn/technical_signals.jsonl)"
+     "detail": "job technical.yml: HEALTHY (2026-12-11T23:12 schedule success); written by a workflow run (state/learn/technical_signals.jsonl)"
     },
     {
      "n": 7,
@@ -1127,8 +1127,8 @@
    "job": {
     "file": "fb46_health.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:33 schedule success",
-    "next_run_utc": "2026-12-11 22:13"
+    "last_run": "2026-12-11T23:18 schedule success",
+    "next_run_utc": "2026-12-12 22:13"
    },
    "health": null,
    "outputs": {},
@@ -1167,7 +1167,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job fb46_health.yml: HEALTHY (2026-12-10T23:33 schedule success); written by a workflow run (state/fb46/daily_health.json)"
+     "detail": "job fb46_health.yml: HEALTHY (2026-12-11T23:18 schedule success); written by a workflow run (state/fb46/daily_health.json)"
     },
     {
      "n": 7,
@@ -1465,9 +1465,9 @@
    "tests": {},
    "job": {
     "file": "daily.yml",
-    "status": "DEGRADED",
-    "last_run": "2026-12-10T20:54 schedule success",
-    "next_run_utc": "2026-12-11 19:20"
+    "status": "FAILED",
+    "last_run": "2026-12-11T20:50 schedule failure",
+    "next_run_utc": "2026-12-14 19:20"
    },
    "health": {
     "component": "Market data (price files)",
@@ -1511,7 +1511,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "FAIL",
-     "detail": "job daily.yml: DEGRADED (2026-12-10T20:54 schedule success); FB46 check DEGRADED; written by a workflow run (data/history.csv)"
+     "detail": "job daily.yml: FAILED (2026-12-11T20:50 schedule failure); FB46 check DEGRADED; written by a workflow run (data/history.csv)"
     },
     {
      "n": 7,
@@ -1551,13 +1551,13 @@
    "job": {
     "file": "macro.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:49 schedule success",
-    "next_run_utc": "2026-12-11 22:37"
+    "last_run": "2026-12-11T23:39 schedule success",
+    "next_run_utc": "2026-12-14 22:37"
    },
    "health": {
     "component": "Macro data (FRED)",
     "status": "HEALTHY",
-    "detail": "generated 2026-12-10T23:50 (0.0 days ago), errors none",
+    "detail": "generated 2026-12-11T23:39 (0.0 days ago), errors none",
     "evidence": "state/macro.json"
    },
    "outputs": {},
@@ -1572,7 +1572,7 @@
      "n": 2,
      "requirement": "independent tests pass (data-quality checks)",
      "result": "PASS",
-     "detail": "FB46 data check: HEALTHY: generated 2026-12-10T23:50 (0.0 days ago), errors none"
+     "detail": "FB46 data check: HEALTHY: generated 2026-12-11T23:39 (0.0 days ago), errors none"
     },
     {
      "n": 3,
@@ -1596,7 +1596,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job macro.yml: HEALTHY (2026-12-10T23:49 schedule success); FB46 check HEALTHY; written by a workflow run (state/macro.json)"
+     "detail": "job macro.yml: HEALTHY (2026-12-11T23:39 schedule success); FB46 check HEALTHY; written by a workflow run (state/macro.json)"
     },
     {
      "n": 7,
@@ -1721,13 +1721,13 @@
    "job": {
     "file": "technical.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:25 schedule success",
-    "next_run_utc": "2026-12-11 21:10"
+    "last_run": "2026-12-11T23:12 schedule success",
+    "next_run_utc": "2026-12-14 21:10"
    },
    "health": {
     "component": "Paper-trading infrastructure",
     "status": "HEALTHY",
-    "detail": "Alpaca data reachable from GitHub (2026-12-10); both bots on no-trade / cash policy",
+    "detail": "Alpaca data reachable from GitHub (2026-12-11); both bots on no-trade / cash policy",
     "evidence": "news probe"
    },
    "outputs": {},
@@ -1742,7 +1742,7 @@
      "n": 2,
      "requirement": "independent tests pass (data-quality checks)",
      "result": "PASS",
-     "detail": "FB46 data check: HEALTHY: Alpaca data reachable from GitHub (2026-12-10); both bots on no-trade / cash policy"
+     "detail": "FB46 data check: HEALTHY: Alpaca data reachable from GitHub (2026-12-11); both bots on no-trade / cash policy"
     },
     {
      "n": 3,
@@ -1766,7 +1766,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: HEALTHY (2026-12-10T23:25 schedule success); FB46 check HEALTHY; written by a workflow run (state/technical/latest.json)"
+     "detail": "job technical.yml: HEALTHY (2026-12-11T23:12 schedule success); FB46 check HEALTHY; written by a workflow run (state/technical/latest.json)"
     },
     {
      "n": 7,
@@ -1814,8 +1814,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -1854,7 +1854,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1902,8 +1902,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -1942,7 +1942,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1990,8 +1990,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2030,7 +2030,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2078,8 +2078,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2118,7 +2118,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2166,8 +2166,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2206,7 +2206,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2254,8 +2254,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2294,7 +2294,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2342,8 +2342,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2382,7 +2382,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2430,8 +2430,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2470,7 +2470,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2518,8 +2518,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-10T23:51 schedule in_progress",
-    "next_run_utc": "2026-12-11 22:47"
+    "last_run": "2026-12-11T23:43 schedule in_progress",
+    "next_run_utc": "2026-12-14 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2558,7 +2558,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-10T23:51 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-11T23:43 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2702,15 +2702,15 @@
   }
  ],
  "counts": {
-  "INTEGRATION TESTED": 3,
+  "DEGRADED": 5,
+  "INTEGRATION TESTED": 2,
   "PRODUCTION READY FOR AUTHORIZED SCOPE": 3,
-  "ACTIVE": 16,
   "IMPLEMENTED BUT UNTESTED": 1,
-  "DEGRADED": 3,
+  "ACTIVE": 15,
   "UNIT TESTED": 3
  },
- "jobs_checked": "2026-12-10T23:54:13+00:00",
- "actions_minutes_7d": 2464.4,
+ "jobs_checked": "2026-12-11T23:47:00+00:00",
+ "actions_minutes_7d": 2969.4,
  "health_error": null,
  "ladder": [
   "PROPOSED",
