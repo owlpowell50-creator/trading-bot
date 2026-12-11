@@ -2951,9 +2951,382 @@
    ],
    "skip": "news: earnings (Adobe Inc. Reports Fiscal Fourth-Quarter 2026 Results and Provides 2027 Outlook)",
    "date": "2026-12-10"
+  },
+  {
+   "symbol": "AMD",
+   "time": "9:50 AM",
+   "price": 409.5,
+   "or_high": 409.41,
+   "or_low": 402.82,
+   "stop": 406.12,
+   "target": 416.26,
+   "news": [
+    "legal"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 29 % (target first 28.7 % vs stop first 71.3 %).",
+   "p_target": 0.2866,
+   "p_stop": 0.7131,
+   "avg_r": -0.14,
+   "sessions": 43,
+   "hist_trades": 26,
+   "hist_avg_r": 0.127,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "LLY",
+   "time": "9:50 AM",
+   "price": 1377.79,
+   "or_high": 1377.04,
+   "or_low": 1362.55,
+   "stop": 1369.8,
+   "target": 1393.77,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 30 % (target first 28.9 % vs stop first 67.5 %).",
+   "p_target": 0.2888,
+   "p_stop": 0.6753,
+   "avg_r": -0.084,
+   "sessions": 42,
+   "hist_trades": 22,
+   "hist_avg_r": -0.312,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "ADBE",
+   "time": "9:50 AM",
+   "price": 204.31,
+   "or_high": 203.21,
+   "or_low": 199.38,
+   "stop": 201.3,
+   "target": 210.33,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 11 % (target first 5.7 % vs stop first 46.8 %).",
+   "p_target": 0.0566,
+   "p_stop": 0.4684,
+   "avg_r": -0.209,
+   "sessions": 42,
+   "hist_trades": 28,
+   "hist_avg_r": -0.501,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "INTC",
+   "time": "9:50 AM",
+   "price": 53.93,
+   "or_high": 53.82,
+   "or_low": 52.91,
+   "stop": 53.36,
+   "target": 55.07,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 29 % (target first 28.7 % vs stop first 70.7 %).",
+   "p_target": 0.2871,
+   "p_stop": 0.7073,
+   "avg_r": -0.131,
+   "sessions": 43,
+   "hist_trades": 24,
+   "hist_avg_r": -0.073,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "CRM",
+   "time": "9:55 AM",
+   "price": 167.51,
+   "or_high": 167.46,
+   "or_low": 165.98,
+   "stop": 166.72,
+   "target": 169.09,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 26.5 % vs stop first 73.4 %).",
+   "p_target": 0.2654,
+   "p_stop": 0.734,
+   "avg_r": -0.203,
+   "sessions": 42,
+   "hist_trades": 20,
+   "hist_avg_r": -0.205,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "WMT",
+   "time": "10:00 AM",
+   "price": 126.48,
+   "or_high": 125.94,
+   "or_low": 124.38,
+   "stop": 125.16,
+   "target": 129.12,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 9 % (target first 2.7 % vs stop first 27.4 %).",
+   "p_target": 0.0271,
+   "p_stop": 0.2739,
+   "avg_r": 0.002,
+   "sessions": 42,
+   "hist_trades": 24,
+   "hist_avg_r": -0.066,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "BA",
+   "time": "10:05 AM",
+   "price": 160.66,
+   "or_high": 160.15,
+   "or_low": 158.96,
+   "stop": 159.56,
+   "target": 162.86,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 23 % (target first 20.8 % vs stop first 69.7 %).",
+   "p_target": 0.208,
+   "p_stop": 0.6965,
+   "avg_r": -0.236,
+   "sessions": 42,
+   "hist_trades": 22,
+   "hist_avg_r": 0.313,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "JPM",
+   "time": "10:10 AM",
+   "price": 304.51,
+   "or_high": 303.92,
+   "or_low": 301.12,
+   "stop": 302.52,
+   "target": 308.49,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 18 % (target first 13.7 % vs stop first 63.4 %).",
+   "p_target": 0.1367,
+   "p_stop": 0.6343,
+   "avg_r": -0.276,
+   "sessions": 42,
+   "hist_trades": 20,
+   "hist_avg_r": -0.375,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "BAC",
+   "time": "10:10 AM",
+   "price": 45.56,
+   "or_high": 45.42,
+   "or_low": 45.08,
+   "stop": 45.25,
+   "target": 46.18,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 15 % (target first 10.9 % vs stop first 62.7 %).",
+   "p_target": 0.1091,
+   "p_stop": 0.6271,
+   "avg_r": -0.317,
+   "sessions": 42,
+   "hist_trades": 21,
+   "hist_avg_r": -0.588,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "V",
+   "time": "10:20 AM",
+   "price": 432.17,
+   "or_high": 431.98,
+   "or_low": 427.34,
+   "stop": 429.66,
+   "target": 437.19,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 14.2 % vs stop first 40.2 %).",
+   "p_target": 0.142,
+   "p_stop": 0.4017,
+   "avg_r": 0.074,
+   "sessions": 42,
+   "hist_trades": 23,
+   "hist_avg_r": 0.223,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "MA",
+   "time": "10:20 AM",
+   "price": 664.63,
+   "or_high": 664.38,
+   "or_low": 659.02,
+   "stop": 661.7,
+   "target": 670.49,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 34 % (target first 26.3 % vs stop first 51.2 %).",
+   "p_target": 0.2634,
+   "p_stop": 0.5122,
+   "avg_r": 0.119,
+   "sessions": 42,
+   "hist_trades": 25,
+   "hist_avg_r": -0.144,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "NFLX",
+   "time": "10:25 AM",
+   "price": 60.27,
+   "or_high": 60.21,
+   "or_low": 58.92,
+   "stop": 59.56,
+   "target": 61.69,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 6 % (target first 2.6 % vs stop first 42.4 %).",
+   "p_target": 0.0262,
+   "p_stop": 0.4245,
+   "avg_r": -0.224,
+   "sessions": 43,
+   "hist_trades": 18,
+   "hist_avg_r": -0.08,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "MU",
+   "time": "10:25 AM",
+   "price": 750.53,
+   "or_high": 743.7,
+   "or_low": 722.19,
+   "stop": 732.95,
+   "target": 785.69,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 16 % (target first 8.5 % vs stop first 44.1 %).",
+   "p_target": 0.085,
+   "p_stop": 0.4411,
+   "avg_r": -0.1,
+   "sessions": 43,
+   "hist_trades": 23,
+   "hist_avg_r": 0.021,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "QCOM",
+   "time": "10:25 AM",
+   "price": 153.95,
+   "or_high": 153.91,
+   "or_low": 152.41,
+   "stop": 153.16,
+   "target": 155.53,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 26.7 % vs stop first 73.3 %).",
+   "p_target": 0.2669,
+   "p_stop": 0.733,
+   "avg_r": -0.199,
+   "sessions": 42,
+   "hist_trades": 27,
+   "hist_avg_r": -0.422,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "AMZN",
+   "time": "10:35 AM",
+   "price": 254.58,
+   "or_high": 253.92,
+   "or_low": 250.82,
+   "stop": 252.37,
+   "target": 259.0,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 21 % (target first 14.3 % vs stop first 53.9 %).",
+   "p_target": 0.1428,
+   "p_stop": 0.5395,
+   "avg_r": -0.123,
+   "sessions": 43,
+   "hist_trades": 25,
+   "hist_avg_r": -0.135,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "META",
+   "time": "10:35 AM",
+   "price": 677.92,
+   "or_high": 677.27,
+   "or_low": 660.91,
+   "stop": 669.09,
+   "target": 695.58,
+   "news": [],
+   "verdict": "Strongly toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 16 % (target first 7.6 % vs stop first 38.5 %).",
+   "p_target": 0.0759,
+   "p_stop": 0.3847,
+   "avg_r": -0.067,
+   "sessions": 42,
+   "hist_trades": 19,
+   "hist_avg_r": -0.106,
+   "skip": "time machine: strongly toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "AVGO",
+   "time": "10:35 AM",
+   "price": 338.15,
+   "or_high": 337.84,
+   "or_low": 329.77,
+   "stop": 333.8,
+   "target": 346.85,
+   "news": [
+    "earnings"
+   ],
+   "skip": "news: earnings (Broadcom Reports October-Quarter Financial Results and Raises AI Revenue Guidance)",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "ORCL",
+   "time": "10:35 AM",
+   "price": 98.17,
+   "or_high": 98.14,
+   "or_low": 95.51,
+   "stop": 96.83,
+   "target": 100.85,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 20.2 % vs stop first 58.7 %).",
+   "p_target": 0.2015,
+   "p_stop": 0.587,
+   "avg_r": -0.084,
+   "sessions": 42,
+   "hist_trades": 22,
+   "hist_avg_r": -0.075,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-11"
+  },
+  {
+   "symbol": "DIS",
+   "time": "10:35 AM",
+   "price": 133.58,
+   "or_high": 133.53,
+   "or_low": 132.53,
+   "stop": 133.03,
+   "target": 134.68,
+   "news": [
+    "analyst",
+    "people"
+   ],
+   "verdict": "Leans toward the target: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 41 % (target first 37.2 % vs stop first 52.5 %).",
+   "p_target": 0.3723,
+   "p_stop": 0.5253,
+   "avg_r": 0.279,
+   "sessions": 42,
+   "hist_trades": 27,
+   "hist_avg_r": 0.285,
+   "qty": 735,
+   "risk": 404.25,
+   "shadow": true,
+   "date": "2026-12-11"
   }
  ],
- "last_morning": "2026-12-10",
+ "last_morning": "2026-12-11",
  "last_close": "2026-12-10",
  "orb_log": [
   {
@@ -3298,6 +3671,78 @@
      "last_close": 705.39
     },
     "sma20": null
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:25:11",
+   "symbol": "SPY",
+   "decision": "skip",
+   "why": "SPY and QQQ broke opposite ways (09:55 / 10:20) - no trade today",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      702.75,
+      706.185
+     ],
+     "break": {
+      "bar": "09:55",
+      "side": "sell"
+     },
+     "last_bar": "10:20",
+     "last_close": 705.38
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      631.98,
+      636.45
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "buy"
+     },
+     "last_bar": "10:20",
+     "last_close": 637.145
+    },
+    "sma20": 727.8845
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:25:11",
+   "symbol": "QQQ",
+   "decision": "skip",
+   "why": "QQQ and SPY broke opposite ways (10:20 / 09:55) - no trade today",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      631.98,
+      636.45
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "buy"
+     },
+     "last_bar": "10:20",
+     "last_close": 637.145
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      702.75,
+      706.185
+     ],
+     "break": {
+      "bar": "09:55",
+      "side": "sell"
+     },
+     "last_bar": "10:20",
+     "last_close": 705.38
+    },
+    "sma20": 653.749
    }
   }
  ]
