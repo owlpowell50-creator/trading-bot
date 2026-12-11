@@ -1,19 +1,7 @@
 {
- "scan": "SCAN-20261210T1524-day",
- "time": "2026-12-10T15:24:32Z",
+ "scan": "SCAN-20261211T1513-day",
+ "time": "2026-12-11T15:13:31Z",
  "horizon": "day",
  "note": "Research candidates for the bot's records. No bot trades from this file; a rule trades only after the owner adopts it and activates it with bot.strategy_config.",
- "items": [
-  {
-   "id": "OPP-20261210-1524-QQQ-orb_pair-b300bc",
-   "symbol": "QQQ",
-   "rule": "orb-pair@v1",
-   "direction": "short",
-   "entry": 646.06,
-   "stop": 657.22,
-   "target1": 614.2,
-   "status": "CANDIDATE",
-   "routing": "routing closed: day-trader runs 'no-trade' (the owner's no-trade / cash paper policy since 7 Dec 2026); orb-pair@v1 is not an active strategy of day-trader"
-  }
- ]
+ "items": []
 }

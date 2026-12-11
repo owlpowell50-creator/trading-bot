@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/opportunity
-updated: 2026-12-10
+updated: 2026-12-11
 tags:
   - opportunity-agent
 ---
@@ -16,23 +16,19 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 1075 · hash chain intact |
+| Agent | operational · records 1076 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-10T15:24:32Z · `watchlist:day-kernels` · day · 1 candidate setup(s) with UNCERTAIN outcome probability; 0 qualified for paper orders |
-| Data freshness | 34 of 34 securities had session 2026-12-09 |
+| Last completed scan | 2026-12-11T15:13:31Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
+| Data freshness | 34 of 34 securities had session 2026-12-10 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
 
 ## Latest scan
 
-Universe `watchlist:day-kernels` (34 securities) · setups found 2 · rejected 1 · research candidates 1 · qualified for paper 0
+Universe `watchlist:day-kernels` (34 securities) · setups found 0 · rejected 0 · research candidates 0 · qualified for paper 0
 
-| Setup | Dir | Entry | Stop | T1 | T2 | R:R after costs | Status | Risk notes |
-|---|---|---|---|---|---|---|---|---|
-| QQQ orb_pair | short | 646.06 | 657.22 | 614.20 | - | 2.811 | CANDIDATE | rule not validated; possible earnings (estimate); Fed/CPI/jobs dates in window; routing closed |
-
-Rejected, by first reason: portfolio 1
+NO QUALIFYING SETUPS in the latest scan: staying in cash.
 
 ## Pending setups
 
