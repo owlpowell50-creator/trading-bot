@@ -108,6 +108,20 @@ def memory_map(lat: Dict[str, dict]) -> dict:
     return {"nodes": nodes, "edges": edges}
 
 
+def _hunt() -> dict:
+    """The strategy hunt's counts and catalogue table for the "Strategy library" view."""
+    from . import hunt, memory as M
+    try:
+        con = M.connect()
+    except Exception:  # noqa: BLE001 - a missing memory shows as "not tested yet", never as an error
+        con = None
+    try:
+        return {"counts": hunt.counts(con), "table": hunt.table(con), "frozen": (hunt.frozen() or {}).get("frozen_at")}
+    finally:
+        if con is not None:
+            con.close()
+
+
 def write(rep: dict, lat: Dict[str, dict], tracks: Dict[str, Dict[str, float]]):
     NOTES.mkdir(parents=True, exist_ok=True)
     (NOTES / "Cycles").mkdir(exist_ok=True)
@@ -145,13 +159,25 @@ def write(rep: dict, lat: Dict[str, dict], tracks: Dict[str, Dict[str, float]]):
         "portfolio": rep.get("portfolio"), "benchmarks_backtest": rep.get("benchmarks"),
         "rule": "research only: the loop proposes; nothing here trades or changes a bot",
     }
+    status["hunt"] = _hunt()
     STATUS.parent.mkdir(parents=True, exist_ok=True)
     STATUS.write_text(json.dumps(status, indent=1, default=str) + "\n")
     day = (rep.get("finished") or rep["started"])[:10]
-    (NOTES / "Cycles" / f"Cycle {day}.md").write_text(cycle_note(rep, day))
+    (NOTES / "Cycles").mkdir(parents=True, exist_ok=True)
+    note, k = NOTES / "Cycles" / f"Cycle {day}.md", 2
+    while note.exists():                       # a second cycle on the same day gets its own note, never overwrites
+        note, k = NOTES / "Cycles" / f"Cycle {day} ({k}).md", k + 1
+    note.write_text(cycle_note(rep, day))
     HOME.write_text(home_note(rep, status, checks, pms, outcomes))
-    from . import dashboard
+    from . import dashboard, hunt
     dashboard.write(status)
+    try:
+        from . import memory as M
+        con = M.connect()
+        hunt.note(con)
+        con.close()
+    except Exception as e:  # noqa: BLE001 - the note is a view; a failure is printed, the cycle's records stand
+        print(f"strategy library note not written: {e}")
 
 
 def cycle_note(rep: dict, day: str) -> str:

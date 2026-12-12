@@ -2,7 +2,9 @@
 
   cycle [N]                 one loop cycle: N new ideas (default 2), post-mortems, patches, portfolio, report
   status                    the memory counts and the scoreboard, from the files (no test runs)
-  library                   the strategy library
+  library                   the strategy library (the full catalogue, with grade and family)
+  hunt status|shortlist|sources|note|verify     the strategy hunt: counts, the frozen top-20, sources checked,
+                            the Strategy Library note, the hunt logs' hash chains
   memory build|counts|check "idea"|patterns
   english "rule"            read a plain-English rule and say back how it was read (nothing is coded yet)
   confirm E-xxxxxxxx --by "the owner's words, with the date"     code a rule the owner confirmed
@@ -37,8 +39,30 @@ def main(argv) -> int:
         return 0
     if cmd == "library":
         from . import library
-        for e in sorted(library.CATALOG, key=lambda e: e["priority"]):
-            print(f"{e['id']:24} {e['status'][:40]:40} {e['name']}")
+        for e in sorted(library.full(), key=lambda e: (e["family"], e["grade"], e["id"])):
+            print(f"{e['id']:30} {e['family']:15} {e['grade']}  {e['status'][:40]:40} {e['name']}")
+        return 0
+    if cmd == "hunt":
+        from . import hunt, memory as M
+        sub = rest[0] if rest else "status"
+        con = M.connect() if M.DB.exists() else None
+        if sub == "shortlist":
+            fz = hunt.frozen()
+            for r in (fz or {}).get("shortlist", []):
+                print(f"{r['rank']:2} {r['id']:30} {r['grade']} {r['score']['total']:2} {r['module'] or '-':18} {r['why'][:80]}")
+            if not fz:
+                print("no frozen shortlist yet (hunt.freeze() writes state/loop/hunt_shortlist.json)")
+        elif sub == "sources":
+            for s_ in hunt.sources():
+                print(f"{s_['ideas']:3}  {s_['kind']:16} {s_['name']}")
+        elif sub == "note":
+            print(hunt.note(con))
+        elif sub == "verify":
+            v = hunt.verify()
+            print(json.dumps(v, indent=1))
+            return 0 if all(x["ok"] for x in v.values()) else 1
+        else:
+            print(json.dumps({k: v for k, v in hunt.counts(con).items() if k != "by_family_grade"}, indent=1))
         return 0
     if cmd == "memory":
         from . import memory as M

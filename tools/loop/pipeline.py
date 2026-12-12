@@ -91,7 +91,9 @@ def regimes4(dates: List[str], r: List[float], b: List[float], spy: List[Optiona
 
 
 def _universe(m) -> List[str]:
-    return sorted(set(m.UNIVERSE) | {D.CASH, D.BENCHMARK})
+    """What a module's back-test loads: what it may hold, its signal-only series (SIGNALS: VIX levels, OHLC
+    pseudo-series), the cash ETF and the benchmark."""
+    return sorted(set(m.UNIVERSE) | set(getattr(m, "SIGNALS", ())) | {D.CASH, D.BENCHMARK})
 
 
 def build_tracks(m, patches: List[str], end: str = D.LAST_USABLE) -> dict:
@@ -157,7 +159,7 @@ def _spec(m, entry: dict, version: int, patches: List[str], n_grid: int, family:
             "ETF universe fixed in advance: survivors of today's ETF market",
         ] + ([f"patched version: the patch ({', '.join(patches)}) was chosen from trades that ended by {bar.VAL_END}, "
               "so the validation years are not clean for the patch; the holdout is"] if patches else []),
-        "risk_review_facts": {"symbols": sorted(m.UNIVERSE), "min_symbols": 1, "allowed_universe": list(D.RISKY),
+        "risk_review_facts": {"symbols": sorted(m.UNIVERSE), "min_symbols": 1, "allowed_universe": list(D.TRADABLE),
                               "selection": "walk-forward", "selected_through": bar.DEV_END,
                               "overlap_note": "research only; no paper order; the long-term bot is on its own approved policy"},
         "rules": m.RULES, "params_grid": m.GRID, "source_params": m.PARAMS, "patches": patches,

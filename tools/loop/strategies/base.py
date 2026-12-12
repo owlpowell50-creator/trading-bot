@@ -108,3 +108,30 @@ def cap_gross(w: Dict[str, float], cap: float = 1.0) -> Dict[str, float]:
     w = {s: max(0.0, x) for s, x in w.items() if x and x > 0}
     g = sum(w.values())
     return {s: x * cap / g for s, x in w.items()} if g > cap else w
+
+
+def top_k(scores: Dict[str, Optional[float]], k: int, highest_first: bool = True) -> List[str]:
+    """The k symbols with the highest (or lowest) score; symbols without a score are skipped; ties by name."""
+    xs = [(v, s) for s, v in scores.items() if v is not None]
+    xs.sort(key=lambda t: ((-t[0]) if highest_first else t[0], t[1]))
+    return [s for _, s in xs[:k]]
+
+
+def beta(col: Col, mkt: Col, i: int, n: int) -> Optional[float]:
+    """Beta of col's daily returns on mkt's over the n days ending at day i."""
+    if i - n < 1:
+        return None
+    xs, ys = [], []
+    for k in range(i - n + 1, i + 1):
+        a, b, c, d = col[k - 1], col[k], mkt[k - 1], mkt[k]
+        if None in (a, b, c, d):
+            return None
+        ys.append(b / a - 1.0)
+        xs.append(d / c - 1.0)
+    mx, my = sum(xs) / n, sum(ys) / n
+    vx = sum((x - mx) ** 2 for x in xs)
+    return None if vx <= 0 else sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / vx
+
+
+def equal(symbols: List[str]) -> Dict[str, float]:
+    return {s: 1.0 / len(symbols) for s in symbols} if symbols else {}

@@ -37,7 +37,12 @@ def _now() -> str:
 
 def queue(con) -> List[str]:
     tested = {r[0] for r in con.execute("SELECT DISTINCT family FROM experiments WHERE source='loop'")}
-    lib = [e["module"] for e in library.implemented() if f"loop:{e['module']}" not in tested]
+    from . import hunt
+    fz = hunt.frozen() or {}
+    first = [r["module"] for r in fz.get("shortlist", []) if r.get("module")]     # the hunt's frozen shortlist first
+    impl = [e["module"] for e in library.implemented()]
+    lib = [m for m in first if m in impl] + [m for m in impl if m not in first]
+    lib = [m for m in lib if f"loop:{m}" not in tested]
     own = [s for s in all_ids() if s.startswith("user_") and f"loop:{s}" not in tested]
     return lib + own
 
@@ -51,7 +56,11 @@ def latest_versions(log: Path = M.LOG) -> Dict[str, dict]:
     return out
 
 
-def run(max_new: int = MAX_NEW, log: Path = M.LOG, write: bool = True, **kw) -> dict:
+def run(max_new: int = MAX_NEW, log: Path = M.LOG, write: bool = True, overrides: Optional[Dict[str, str]] = None,
+        **kw) -> dict:
+    """`overrides`: {strategy id: why it is genuinely different from the dead idea the memory matched}. Those ideas
+    run first, past the memory's word-overlap check; the reason is written to the experiment log before the test,
+    so the override is on the record whatever the result (the owner's rule: say what the new source adds)."""
     started = _now()
     rep = {"started": started, "tested": [], "killed": [], "patched": [], "survivors": [], "skipped": [], "errors": [],
            "postmortems": [], "risk_problems": RL.verify()}
@@ -61,10 +70,13 @@ def run(max_new: int = MAX_NEW, log: Path = M.LOG, write: bool = True, **kw) -> 
         return rep
     M.build()
     con = M.connect()
-    todo = queue(con)[:max_new]
+    overrides = overrides or {}
+    for sid, why in overrides.items():
+        M.append("memory_override", {"strategy": sid, "why": why}, path=log)
+    todo = list(overrides) + [q for q in queue(con) if q not in overrides][:max(0, max_new - len(overrides))]
     for sid in todo:
         try:
-            rec = P.run_idea(sid, memory_con=con, log_path=log, **kw)
+            rec = P.run_idea(sid, memory_con=con, log_path=log, skip_check=sid in overrides, **kw)
             if rec["status"] == "skipped":
                 rep["skipped"].append({"idea": rec["idea"], "why": rec["reason"]})
                 continue

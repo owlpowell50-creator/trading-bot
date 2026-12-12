@@ -25,11 +25,14 @@ jobs:
         with:
           python-version: "3.11"
       - name: Self-tests of the loop and the locked limits
-        run: python -m unittest tests.test_loop -v
+        run: python -m unittest tests.test_loop tests.test_loop_hunt -v
       - name: Locked limits and memory chain (stops here if anything drifted)
         run: python -m tools.loop verify
       - name: One cycle
         run: python -m tools.loop cycle "${{ github.event.inputs.ideas || '2' }}"
+      - name: Strategy hunt logs (sources, frozen shortlist) and the Strategy Library note
+        if: always()
+        run: python -m tools.loop hunt verify && python -m tools.loop hunt note
       - name: Playbook checks for the loop
         if: always()
         run: python tools/check_done.py loop

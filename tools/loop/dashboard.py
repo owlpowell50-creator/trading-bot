@@ -112,6 +112,43 @@ def _check_row(c: dict) -> str:
     return "<tr>" + "".join(f"<td>{x}</td>" for x in cells) + "</tr>"
 
 
+GRADE_COL = {"A": "#22c55e", "B": "#38bdf8", "C": "#f59e0b", "D": "#ef4444"}
+
+
+def _stage_cls(st: str) -> str:
+    if st.startswith("survivor"):
+        return "ok"
+    if st.startswith(("tested", "already tested")):
+        return "bad"
+    return "mut"
+
+
+def library_view(h: dict) -> str:
+    """The "Strategy library" view: hunt counts, the family x grade matrix and every entry with its pipeline stage."""
+    if not h or not h.get("table"):
+        return '<div class="empty">Strategy library: no catalogue yet</div>'
+    c = h.get("counts") or {}
+    kpi = "".join(f'<div><b>{_e(c.get(k, 0))}</b><span>{lab}</span></div>' for k, lab in (
+        ("sources_checked", "sources checked"), ("ideas_found", "ideas found"), ("catalogued", "catalogued"),
+        ("shortlisted", "shortlisted"), ("tested", "tested"), ("survivors", "survivors"), ("promoted", "promoted")))
+    fg = c.get("by_family_grade") or {}
+    grades = ("A", "B", "C", "D")
+    mat = "<tr><th>family</th>" + "".join(f'<th style="color:{GRADE_COL[g]}">{g}</th>' for g in grades) + "<th>all</th></tr>"
+    for f, row in fg.items():
+        mat += f"<tr><td>{_e(f)}</td>" + "".join(f"<td>{row.get(g, 0) or ''}</td>" for g in grades) + f"<td>{sum(row.values())}</td></tr>"
+    rows = ""
+    for r in h["table"]:
+        g = r["grade"]
+        rows += (f'<tr><td>{_e(r["rank"] or "")}</td><td title="{_e(r.get("grade_why") or "")}">{_e(r["name"])}</td><td>{_e(r["family"])}</td>'
+                 f'<td><b style="color:{GRADE_COL.get(g, MUTED)}">{_e(g)}</b></td><td>{_e(r.get("account") or "–")}</td>'
+                 f'<td class="{_stage_cls(r["stage"])}">{_e(r["stage"])}</td></tr>')
+    return (f'<div class="kpi">{kpi}</div><div class="sub" style="margin-top:8px">Shortlist frozen {_e(h.get("frozen") or "–")} '
+            f'before any of it was tested · grades: A replicated, B one solid study, C weak or practitioner, D social media</div>'
+            f'<div class="grid"><div class="table-wrap"><table>{mat}</table></div>'
+            f'<div class="table-wrap" style="max-height:520px;overflow-y:auto"><table><tr><th>#</th><th>strategy</th><th>family</th>'
+            f'<th>grade</th><th>account</th><th>stage</th></tr>{rows}</table></div></div>')
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -144,7 +181,7 @@ main{{max-width:1180px;margin:0 auto;padding:20px}} h1{{font-size:20px;margin:0 
 .card h2{{font-size:14px;margin:0 0 10px;color:{MUTED};text-transform:uppercase;letter-spacing:.06em}}
 .kpi{{display:flex;gap:18px;flex-wrap:wrap}} .kpi div b{{display:block;font-size:22px}} .kpi div span{{color:{MUTED};font-size:12px}}
 table{{width:100%;border-collapse:collapse;font-size:12px}} td,th{{padding:5px 6px;border-bottom:1px solid #1e293b;text-align:left}}
-th{{color:{MUTED};font-weight:600}} .ok{{color:{GREEN}}} .bad{{color:{RED}}} .empty{{color:{MUTED};padding:18px 0}}
+th{{color:{MUTED};font-weight:600}} .ok{{color:{GREEN}}} .bad{{color:{RED}}} .mut{{color:{MUTED}}} .empty{{color:{MUTED};padding:18px 0}}
 pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bottom:1px solid #1e293b;padding:6px 0}} summary{{cursor:pointer}}
 .agents td:first-child{{white-space:nowrap}} .wide{{grid-column:1/-1}} .table-wrap{{overflow-x:auto}}
 </style></head><body><main>
@@ -162,6 +199,7 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <div class="card wide"><h2>Trial counts and overfitting checks</h2><div class="sub">Repository-wide trials {_e(g.get("total", "–"))}
 ({"complete" if g.get("complete") else "incomplete"}) · pass needs deflated Sharpe ≥ 0.95 at both counts</div><div class="table-wrap"><table>
 <tr><th>idea</th><th>ver</th><th>verdict</th><th>family trials</th><th>DSR family</th><th>global trials</th><th>DSR global</th><th>PBO</th><th>surface</th><th>holdout Sharpe</th></tr>{rows}</table></div></div>
+<div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>
 <div class="card"><h2>Memory map</h2>{memory_svg(status.get("memory_map") or {})}<div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
 </div></main></body></html>

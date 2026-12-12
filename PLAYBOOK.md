@@ -422,6 +422,15 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] An owner's plain-English rule is coded only after his written confirmation of the restatement
 - [ ] Each cycle note lists tested, killed, patched, survivors and errors; numbers come from the run
 
+**Strategy hunt** (owner request 12 Dec 2026). `catalogue.py` holds one entry per strategy in the owner's fields (family, sources, hypothesis and the other side of the trade, exact rules, data and whether it is free, what the source reports with its sample and whether out of sample, evidence grade A-D with the reason, risks, account and limits fit, turnover, stage); the library's first entries are brought to the same fields. `hunt.py` scores the catalogue, freezes the top 20 before any test (`state/loop/hunt_shortlist.json`, its hash in the loop log), logs every source checked (`state/loop/hunt_sources.jsonl`, hash chain) and writes [[Strategy Library]] and the dashboard's *Strategy library* view. Price data for the hunt's ETFs: `tools/loop/fetch.py` (Actions -> *Research loop data*). `python -m tools.loop hunt status | shortlist | sources | note | verify`.
+
+- [ ] `auto: loop` Every catalogue entry has the owner's fields, a known family and an A-D grade; the hunt's logs' chains are intact; the frozen shortlist matches its logged hash
+- [ ] `auto: tests` `tests/test_loop_hunt.py` passes: no look-ahead in any hunt module, long-only unlevered targets, no links in the catalogue, the watcher not connected without a grant
+- [ ] Free and legal sources only; citations and our own summaries, never copied text; paid services only proposed with their cost
+- [ ] Forum and social-media ideas are grade D and never evidence
+- [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
+- [ ] A new host (arXiv's API) goes into the code only after the owner's grant is recorded (`bot/reality/approvals.py`)
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

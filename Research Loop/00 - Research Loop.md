@@ -12,26 +12,26 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-12T17:14:01Z. Agents online: **6/6**.
+Updated 2026-12-12T17:39:47Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
-| Library | yes | 18 entries, 6 coded |
-| Coder | yes | 6 modules import |
+| Library | yes | 58 entries, 17 coded |
+| Coder | yes | 23 modules import |
 | Backtester | yes | prices to 2026-12-09; 0 errors this cycle |
-| Critic | yes | 8 post-mortems this cycle |
-| Memory | yes | log chain intact, 18 records |
+| Critic | yes | 2 post-mortems this cycle |
+| Memory | yes | log chain intact, 67 records |
 | Risk lock | yes | limits as approved; no stop active |
 
 ## Experiment memory
 
-Loop experiments: tested 8, dead 8, survivors 0, inconclusive 0, promoted 0. Whole memory: 240 experiments and ideas from every registry, 258 failure records, 8 post-mortems.
+Loop experiments: tested 27, dead 26, survivors 0, inconclusive 1, promoted 0. Whole memory: 282 experiments and ideas from every registry, 258 failure records, 27 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
-| loop | 8 | 108 |
-| ledger | 66 | 87170 |
-| evidence | 16 | 108 |
+| loop | 27 | 343 |
+| ledger | 78 | 87405 |
+| evidence | 27 | 343 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
 | fb40 | 5 | 178 |
@@ -48,20 +48,44 @@ Loop experiments: tested 8, dead 8, survivors 0, inconclusive 0, promoted 0. Who
 | idea | v | verdict | CAGR | Sharpe | SPY Sharpe | worst fall | deflated Sharpe (family) | (global) | PBO | surface | holdout Sharpe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | loop:bll_ma | 1 | rejected | 7.1% | 0.63 | 0.54 | -17.8% | 0.835 at 12 | 0.368 at 390 | 0.60 | narrow ridge | 0.98 |
+| loop:country_mom | 3 | rejected | 3.3% | 0.21 | 0.54 | -33.1% | 0.089 at 48 | 0.017 at 464 | 0.43 | broad plateau | -0.05 |
+| loop:country_reversal | 1 | rejected | 5.0% | 0.29 | 0.54 | -38.3% | 0.282 at 16 | 0.035 at 480 | 0.25 | narrow ridge | 0.91 |
 | loop:donchian | 1 | rejected | 4.2% | 0.52 | 0.54 | -15.3% | 0.716 at 12 | 0.226 at 403 | 0.47 | narrow ridge | 0.59 |
 | loop:halloween | 1 | rejected | 5.7% | 0.43 | 0.54 | -28.5% | 0.967 at 1 | 0.124 at 405 | - | single point | 0.54 |
+| loop:high52 | 1 | rejected | 9.1% | 0.55 | 0.54 | -37.4% | 0.699 at 16 | 0.228 at 522 | 0.16 | narrow ridge | 0.34 |
+| loop:industry_lead | 2 | rejected | 5.0% | 0.71 | 0.54 | -10.9% | 0.873 at 18 | 0.462 at 567 | 0.39 | narrow ridge | 0.91 |
+| loop:intermediate_mom | 1 | rejected | 4.9% | 0.27 | 0.54 | -52.4% | 0.363 at 9 | 0.026 at 622 | 0.46 | broad plateau | 0.59 |
+| loop:low_beta_sectors | 1 | rejected | 8.7% | 0.56 | 0.54 | -34.4% | 0.761 at 12 | 0.225 at 648 | 0.87 | broad plateau | 0.32 |
+| loop:min_var | 3 | rejected | 3.1% | 0.49 | 0.54 | -6.9% | 0.476 at 36 | 0.153 at 613 | 0.79 | broad plateau | -0.06 |
+| loop:oil_signal | 1 | rejected | 9.2% | 0.56 | 0.54 | -40.6% | 0.761 at 12 | 0.223 at 661 | 0.42 | broad plateau | 1.12 |
 | loop:risk_parity | 1 | rejected | 5.5% | 0.57 | 0.54 | -17.7% | 0.828 at 8 | 0.278 at 414 | 0.75 | broad plateau | 0.77 |
+| loop:seasonality | 2 | rejected | 7.5% | 0.50 | 0.54 | -32.1% | 0.560 at 24 | 0.171 at 548 | 0.22 | broad plateau | 0.58 |
+| loop:sector_mom_ma | 1 | rejected | 9.0% | 0.63 | 0.54 | -22.6% | 0.844 at 12 | 0.327 at 635 | 0.62 | broad plateau | 0.46 |
+| loop:term_spread | 1 | insufficient evidence | 1.9% | 0.20 | 0.54 | -13.1% | 0.278 at 8 | 0.013 at 575 | 0.00 | broad plateau | -0.07 |
+| loop:trend_broad | 2 | rejected | 3.7% | 0.63 | 0.54 | -8.9% | 0.746 at 24 | 0.339 at 506 | 0.19 | broad plateau | 0.50 |
 | loop:tsmom | 1 | rejected | 5.9% | 0.57 | 0.54 | -20.5% | 0.740 at 15 | 0.309 at 316 | 0.87 | narrow ridge | 0.30 |
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 415 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 662 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
 ![bll_ma v1](charts/bll_ma-v1-surface.svg)
+![country_mom v3](charts/country_mom-v3-surface.svg)
+![country_reversal v1](charts/country_reversal-v1-surface.svg)
 ![donchian v1](charts/donchian-v1-surface.svg)
 ![halloween v1](charts/halloween-v1-surface.svg)
+![high52 v1](charts/high52-v1-surface.svg)
+![industry_lead v2](charts/industry_lead-v2-surface.svg)
+![intermediate_mom v1](charts/intermediate_mom-v1-surface.svg)
+![low_beta_sectors v1](charts/low_beta_sectors-v1-surface.svg)
+![min_var v3](charts/min_var-v3-surface.svg)
+![oil_signal v1](charts/oil_signal-v1-surface.svg)
 ![risk_parity v1](charts/risk_parity-v1-surface.svg)
+![seasonality v2](charts/seasonality-v2-surface.svg)
+![sector_mom_ma v1](charts/sector_mom_ma-v1-surface.svg)
+![term_spread v1](charts/term_spread-v1-surface.svg)
+![trend_broad v2](charts/trend_broad-v2-surface.svg)
 ![tsmom v1](charts/tsmom-v1-surface.svg)
 ![volmanaged v3](charts/volmanaged-v3-surface.svg)
 
@@ -72,14 +96,26 @@ Benchmarks over the same window: SPY CAGR 10.6%, Sharpe 0.60, worst fall -55.2%;
 
 Correlation of daily returns, every tested idea (information only):
 
-| | bll_ma | donchian | halloween | risk_parity | tsmom | volmanaged |
-|---|---|---|---|---|---|---|
-| bll_ma | 1.00 | 0.38 | 0.40 | 0.43 | 0.45 | 0.71 |
-| donchian | 0.38 | 1.00 | 0.20 | 0.73 | 0.72 | 0.33 |
-| halloween | 0.40 | 0.20 | 1.00 | 0.43 | 0.14 | 0.31 |
-| risk_parity | 0.43 | 0.73 | 0.43 | 1.00 | 0.61 | 0.32 |
-| tsmom | 0.45 | 0.72 | 0.14 | 0.61 | 1.00 | 0.43 |
-| volmanaged | 0.71 | 0.33 | 0.31 | 0.32 | 0.43 | 1.00 |
+| | bll_ma | country_mom | country_reversal | donchian | halloween | high52 | industry_lead | intermediate_mom | low_beta_sectors | min_var | oil_signal | risk_parity | seasonality | sector_mom_ma | term_spread | trend_broad | tsmom | volmanaged |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bll_ma | 1.00 | 0.63 | 0.54 | 0.38 | 0.40 | 0.69 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.43 | 0.57 | 0.84 | -0.17 | 0.65 | 0.45 | 0.71 |
+| country_mom | 0.63 | 1.00 | 0.52 | 0.36 | 0.29 | 0.46 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.38 | 0.36 | 0.61 | -0.16 | 0.56 | 0.44 | 0.59 |
+| country_reversal | 0.54 | 0.52 | 1.00 | 0.30 | 0.43 | 0.61 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.52 | 0.67 | 0.46 | -0.03 | 0.54 | 0.31 | 0.36 |
+| donchian | 0.38 | 0.36 | 0.30 | 1.00 | 0.20 | 0.30 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.73 | 0.23 | 0.35 | 0.22 | 0.53 | 0.72 | 0.33 |
+| halloween | 0.40 | 0.29 | 0.43 | 0.20 | 1.00 | 0.57 | 0.21 | 0.64 | 0.52 | 0.08 | 0.73 | 0.43 | 0.60 | 0.37 | -0.12 | 0.44 | 0.14 | 0.31 |
+| high52 | 0.69 | 0.46 | 0.61 | 0.30 | 0.57 | 1.00 | 0.39 | 0.71 | 0.87 | 0.20 | 0.78 | 0.58 | 0.80 | 0.72 | -0.13 | 0.74 | 0.32 | 0.49 |
+| industry_lead | 0.55 | 0.38 | 0.37 | 0.25 | 0.21 | 0.39 | 1.00 | 0.28 | 0.31 | 0.40 | 0.33 | 0.24 | 0.35 | 0.50 | -0.08 | 0.35 | 0.31 | 0.68 |
+| intermediate_mom | 0.51 | 0.42 | 0.55 | 0.25 | 0.64 | 0.71 | 0.28 | 1.00 | 0.63 | 0.14 | 0.86 | 0.57 | 0.59 | 0.53 | -0.16 | 0.58 | 0.21 | 0.38 |
+| low_beta_sectors | 0.54 | 0.35 | 0.54 | 0.27 | 0.52 | 0.87 | 0.31 | 0.63 | 1.00 | 0.17 | 0.68 | 0.56 | 0.74 | 0.56 | -0.05 | 0.65 | 0.23 | 0.38 |
+| min_var | 0.33 | 0.25 | 0.16 | 0.46 | 0.08 | 0.20 | 0.40 | 0.14 | 0.17 | 1.00 | 0.13 | 0.36 | 0.16 | 0.28 | 0.14 | 0.35 | 0.54 | 0.45 |
+| oil_signal | 0.59 | 0.42 | 0.54 | 0.24 | 0.73 | 0.78 | 0.33 | 0.86 | 0.68 | 0.13 | 1.00 | 0.56 | 0.69 | 0.58 | -0.20 | 0.59 | 0.21 | 0.49 |
+| risk_parity | 0.43 | 0.38 | 0.52 | 0.73 | 0.43 | 0.58 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 1.00 | 0.52 | 0.42 | 0.23 | 0.73 | 0.61 | 0.32 |
+| seasonality | 0.57 | 0.36 | 0.67 | 0.23 | 0.60 | 0.80 | 0.35 | 0.59 | 0.74 | 0.16 | 0.69 | 0.52 | 1.00 | 0.53 | -0.04 | 0.61 | 0.25 | 0.35 |
+| sector_mom_ma | 0.84 | 0.61 | 0.46 | 0.35 | 0.37 | 0.72 | 0.50 | 0.53 | 0.56 | 0.28 | 0.58 | 0.42 | 0.53 | 1.00 | -0.19 | 0.71 | 0.43 | 0.66 |
+| term_spread | -0.17 | -0.16 | -0.03 | 0.22 | -0.12 | -0.13 | -0.08 | -0.16 | -0.05 | 0.14 | -0.20 | 0.23 | -0.04 | -0.19 | 1.00 | 0.01 | 0.07 | -0.21 |
+| trend_broad | 0.65 | 0.56 | 0.54 | 0.53 | 0.44 | 0.74 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.73 | 0.61 | 0.71 | 0.01 | 1.00 | 0.56 | 0.47 |
+| tsmom | 0.45 | 0.44 | 0.31 | 0.72 | 0.14 | 0.32 | 0.31 | 0.21 | 0.23 | 0.54 | 0.21 | 0.61 | 0.25 | 0.43 | 0.07 | 0.56 | 1.00 | 0.43 |
+| volmanaged | 0.71 | 0.59 | 0.36 | 0.33 | 0.31 | 0.49 | 0.68 | 0.38 | 0.38 | 0.45 | 0.49 | 0.32 | 0.35 | 0.66 | -0.21 | 0.47 | 0.43 | 1.00 |
 
 ## Latest post-mortems
 
@@ -129,73 +165,86 @@ Correlation of daily returns, every tested idea (information only):
 
 **Did the patch survive?** no: v3 rejected; validation Sharpe 0.27 -> 0.77.
 
-### Time-series momentum across asset classes v1: what went wrong
+### Country momentum (single-country ETFs) v1: what went wrong
 
-- Over the whole track it returned 5.9% a year with a worst fall of -20.5%; the verdict was **rejected**.
-- 276 of the 651 trades that ended by 2022-12-31 lost money (an average loss of -3.2% each).
-  - VNQ bought 2008-09-30, sold 2008-10-31: -31.7%
-  - DBC bought 2008-06-30, sold 2008-08-29: -15.7%
-  - DBC bought 2011-08-31, sold 2011-09-30: -14.6%
-
-**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
-
-| tag | trades | mean return | rest | gap | Holm p |
-|---|---|---|---|---|---|
-| bought a falling knife: the price was below its 200-day average and that average was still sinking | 65 | 0.7% | 0.8% | 0.1% | 1.0 |
-| bought below the 200-day average | 84 | 0.9% | 0.7% | -0.2% | 1.0 |
-| bought while the 20-day volatility was above its one-year median | 249 | 0.6% | 0.9% | 0.3% | 1.0 |
-| bought after a losing month (21-day return below zero) | 172 | 0.7% | 0.8% | 0.0% | 1.0 |
-| bought after a run-up: more than 8% above the 50-day average | 34 | 0.8% | 0.8% | -0.0% | 1.0 |
-| bought while the US market (SPY) was below its 200-day average | 100 | 0.6% | 0.8% | 0.2% | 1.0 |
-
-**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise.
-
-### Volatility-managed stock market exposure v3 (patched: below_200d, high_vol): what went wrong
-
-- Over the whole track it returned 6.1% a year with a worst fall of -12.5%; the verdict was **rejected**.
-- 12 of the 31 trades that ended by 2022-12-31 lost money (an average loss of -1.7% each).
-  - SPY bought 2019-04-30, sold 2019-05-31: -6.4%
-  - SPY bought 2007-08-31, sold 2008-01-31: -6.0%
-  - SPY bought 2014-08-29, sold 2014-09-30: -1.4%
+- Over the whole track it returned 1.3% a year with a worst fall of -45.5%; the verdict was **rejected**.
+- 250 of the 557 trades that ended by 2022-12-31 lost money (an average loss of -4.9% each).
+  - EWZ bought 2020-02-28, sold 2020-03-31: -38.6%
+  - EWW bought 2020-02-28, sold 2020-03-31: -31.9%
+  - EWZ bought 2014-08-29, sold 2014-09-30: -19.1%
+- Regimes where it lost money (and did worse than SPY or SPY rose): high volatility: lost -23.4% (SPY -5.4%); window 2020-02 to 2020-03: lost -26.8% (SPY -19.4%).
 
 **The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
 
 | tag | trades | mean return | rest | gap | Holm p |
 |---|---|---|---|---|---|
-| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 3.5% | - | - |
-| bought after a losing month (21-day return below zero) | 5 | 6.2% | 2.9% | -3.2% | - |
-| bought after a run-up: more than 8% above the 50-day average | 0 | - | 3.5% | - | - |
-| bought while the US market (SPY) was below its 200-day average | 0 | - | 3.5% | - | - |
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 77 | 0.7% | 0.5% | -0.2% | 1.0 |
+| bought below the 200-day average | 111 | 0.6% | 0.5% | -0.0% | 1.0 |
+| bought while the 20-day volatility was above its one-year median | 215 | 0.5% | 0.5% | -0.0% | 1.0 |
+| bought after a losing month (21-day return below zero) | 274 | 1.0% | 0.1% | -0.9% | 1.0 |
+| bought after a run-up: more than 8% above the 50-day average | 48 | -0.5% | 0.6% | 1.1% | 0.639 |
+| bought while the US market (SPY) was below its 200-day average | 78 | -0.8% | 0.8% | 1.5% | 0.198 |
 
-**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise.
+**Diagnosis:** the losers share one entry-time trait: bought while the US market (SPY) was below its 200-day average. **Patch (v2):** hold nothing but cash while SPY is below its 200-day average. It is tested as a new version through the whole pipeline and counts as one more trial.
 
-### Variable-length moving-average rule v1: what went wrong
+**Did the patch survive?** no: v2 rejected; validation Sharpe -0.09 -> -0.27.
 
-- Over the whole track it returned 7.1% a year with a worst fall of -17.8%; the verdict was **rejected**.
-- 7 of the 13 trades that ended by 2022-12-31 lost money (an average loss of -4.4% each).
-  - SPY bought 2022-02-02, sold 2022-02-23: -7.7%
-  - SPY bought 2015-10-28, sold 2016-01-07: -6.6%
-  - SPY bought 2018-11-09, sold 2018-11-20: -4.9%
-- Regimes where it lost money (and did worse than SPY or SPY rose): bear: lost -3.0% (SPY 3.4%); high volatility: lost -17.6% (SPY -5.4%).
+### Country momentum (single-country ETFs) v2 (patched: market_below_200d): what went wrong
+
+- Over the whole track it returned 2.6% a year with a worst fall of -32.1%; the verdict was **rejected**.
+- 209 of the 479 trades that ended by 2022-12-31 lost money (an average loss of -4.3% each).
+  - EWZ bought 2014-08-29, sold 2014-09-30: -19.1%
+  - EWW bought 2018-09-28, sold 2018-10-31: -17.9%
+  - EWA bought 2010-04-30, sold 2010-05-28: -14.2%
+- Regimes where it lost money (and did worse than SPY or SPY rose): sideways: lost -18.1% (SPY 25.8%).
 
 **The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
 
 | tag | trades | mean return | rest | gap | Holm p |
 |---|---|---|---|---|---|
-| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 10.3% | - | - |
-| bought below the 200-day average | 0 | - | 10.3% | - | - |
-| bought while the 20-day volatility was above its one-year median | 11 | 10.5% | 9.0% | -1.5% | - |
-| bought after a losing month (21-day return below zero) | 2 | -4.5% | 13.0% | 17.5% | - |
-| bought after a run-up: more than 8% above the 50-day average | 1 | 45.4% | 7.4% | -38.0% | - |
-| bought while the US market (SPY) was below its 200-day average | 0 | - | 10.3% | - | - |
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 38 | 2.3% | 0.6% | -1.7% | 1.0 |
+| bought below the 200-day average | 58 | 2.7% | 0.4% | -2.3% | 1.0 |
+| bought while the 20-day volatility was above its one-year median | 162 | 1.1% | 0.5% | -0.5% | 1.0 |
+| bought after a losing month (21-day return below zero) | 215 | 1.5% | 0.1% | -1.4% | 1.0 |
+| bought after a run-up: more than 8% above the 50-day average | 42 | -1.9% | 1.0% | 2.9% | 0.005 |
 
-**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise.
+**Diagnosis:** the losers share one entry-time trait: bought after a run-up: more than 8% above the 50-day average. **Patch (v3):** do not buy or keep an ETF more than 8% above its 50-day average. It is tested as a new version through the whole pipeline and counts as one more trial.
+
+**Did the patch survive?** no: v3 rejected; validation Sharpe -0.27 -> -0.15.
+
+### Trend following on a broad ETF set v1: what went wrong
+
+- Over the whole track it returned 2.8% a year with a worst fall of -8.6%; the verdict was **rejected**.
+- 994 of the 2358 trades that ended by 2022-12-31 lost money (an average loss of -3.5% each).
+  - SLV bought 2011-08-31, sold 2011-09-30: -28.5%
+  - SLV bought 2011-04-29, sold 2011-06-30: -27.8%
+  - DBC bought 2008-09-30, sold 2008-10-31: -25.1%
+- Regimes where it lost money (and did worse than SPY or SPY rose): sideways: lost -0.6% (SPY 25.8%).
+
+**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
+
+| tag | trades | mean return | rest | gap | Holm p |
+|---|---|---|---|---|---|
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 120 | -0.9% | 0.7% | 1.6% | 0.002 |
+| bought below the 200-day average | 389 | -0.0% | 0.8% | 0.8% | 0.011 |
+| bought while the 20-day volatility was above its one-year median | 1013 | 0.4% | 0.9% | 0.5% | 0.03 |
+| bought after a losing month (21-day return below zero) | 829 | 0.8% | 0.6% | -0.2% | 0.941 |
+| bought after a run-up: more than 8% above the 50-day average | 58 | 0.6% | 0.7% | 0.0% | 0.941 |
+| bought while the US market (SPY) was below its 200-day average | 366 | 0.1% | 0.8% | 0.7% | 0.03 |
+
+**Diagnosis:** the losers share one entry-time trait: bought a falling knife: the price was below its 200-day average and that average was still sinking. **Patch (v2):** do not hold an ETF while it is below a falling 200-day average. It is tested as a new version through the whole pipeline and counts as one more trial.
+
+**Did the patch survive?** no: v2 rejected; validation Sharpe 0.19 -> 0.25.
 
 ## What the failures teach (across strategies)
 
+- patch `high_vol`: tried 3, improved the validation years 3, survived 0
+- patch `stretched`: tried 2, improved the validation years 2, survived 0
 - patch `below_200d`: tried 1, improved the validation years 1, survived 0
-- patch `high_vol`: tried 1, improved the validation years 1, survived 0
-- regimes in which strategies lost money: bear (2 strategies); high volatility (1 strategy)
+- patch `market_below_200d`: tried 1, improved the validation years 0, survived 0
+- patch `falling_knife`: tried 1, improved the validation years 1, survived 0
+- patch `down_month`: tried 1, improved the validation years 1, survived 0
+- regimes in which strategies lost money: bear (3 strategies); high volatility (4 strategies); window 2020-02 to 2020-03 (3 strategies); sideways (6 strategies); window 2022-01 to 2022-10 (1 strategy)
 
 ## Memory map
 
@@ -209,8 +258,34 @@ graph LR
   loop_donchian_v1["loop:donchian@v1 rejected"]
   loop_halloween_v1["loop:halloween@v1 rejected"]
   loop_risk_parity_v1["loop:risk_parity@v1 rejected"]
+  loop_country_mom_v1["loop:country_mom@v1 rejected"]
+  loop_country_mom_v2["loop:country_mom@v2 rejected"]
+  loop_country_mom_v3["loop:country_mom@v3 rejected"]
+  loop_country_reversal_v1["loop:country_reversal@v1 rejected"]
+  loop_trend_broad_v1["loop:trend_broad@v1 rejected"]
+  loop_trend_broad_v2["loop:trend_broad@v2 rejected"]
+  loop_high52_v1["loop:high52@v1 rejected"]
+  loop_seasonality_v1["loop:seasonality@v1 rejected"]
+  loop_seasonality_v2["loop:seasonality@v2 rejected"]
+  loop_industry_lead_v1["loop:industry_lead@v1 rejected"]
+  loop_industry_lead_v2["loop:industry_lead@v2 rejected"]
+  loop_term_spread_v1["loop:term_spread@v1 insufficient evidence"]
+  loop_min_var_v1["loop:min_var@v1 rejected"]
+  loop_min_var_v2["loop:min_var@v2 rejected"]
+  loop_min_var_v3["loop:min_var@v3 rejected"]
+  loop_intermediate_mom_v1["loop:intermediate_mom@v1 rejected"]
+  loop_sector_mom_ma_v1["loop:sector_mom_ma@v1 rejected"]
+  loop_low_beta_sectors_v1["loop:low_beta_sectors@v1 rejected"]
+  loop_oil_signal_v1["loop:oil_signal@v1 rejected"]
   loop_volmanaged_v1 --> loop_volmanaged_v2
   loop_volmanaged_v2 --> loop_volmanaged_v3
+  loop_country_mom_v1 --> loop_country_mom_v2
+  loop_country_mom_v2 --> loop_country_mom_v3
+  loop_trend_broad_v1 --> loop_trend_broad_v2
+  loop_seasonality_v1 --> loop_seasonality_v2
+  loop_industry_lead_v1 --> loop_industry_lead_v2
+  loop_min_var_v1 --> loop_min_var_v2
+  loop_min_var_v2 --> loop_min_var_v3
 ```
 
 ## Library

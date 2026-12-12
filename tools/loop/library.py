@@ -206,17 +206,23 @@ CATALOG: List[dict] = [
 ]
 
 
+def full() -> List[dict]:
+    """The whole catalogue: these entries plus the strategy hunt's (tools/loop/catalogue.py), in one schema."""
+    from . import catalogue
+    return catalogue.everything(CATALOG)
+
+
 def by_id() -> Dict[str, dict]:
-    return {e["id"]: e for e in CATALOG}
+    return {e["id"]: e for e in full()}
 
 
 def implemented() -> List[dict]:
-    return sorted([e for e in CATALOG if e["status"] == "implemented"], key=lambda e: e["priority"])
+    return sorted([e for e in full() if e["status"] == "implemented"], key=lambda e: e.get("priority", 50))
 
 
 def summary() -> dict:
     out: Dict[str, int] = {}
-    for e in CATALOG:
+    for e in full():
         k = e["status"].split(":")[0]
         out[k] = out.get(k, 0) + 1
-    return {"entries": len(CATALOG), "by_status": out}
+    return {"entries": len(full()), "by_status": out}

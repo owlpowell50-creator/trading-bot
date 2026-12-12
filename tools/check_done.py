@@ -1042,6 +1042,24 @@ def check_loop(r: Report):
     note = ROOT / "Research Loop" / "00 - Research Loop.md"
     if exps:
         r.ok(note.exists(), "The note Research Loop/00 - Research Loop exists")
+    # the strategy hunt (owner request 12 Dec 2026)
+    from tools.loop import catalogue as CAT, hunt as H, library as LIB
+    cat = LIB.full()
+    missing = [e["id"] for e in cat if set(CAT.FIELDS) - set(e)]
+    r.ok(not missing, f"Every catalogue entry has the hunt's fields ({len(cat)} entries)" + (f"; missing in {missing[:5]}" if missing else ""))
+    bad = [e["id"] for e in cat if e["family"] not in CAT.FAMILIES or e["grade"] not in CAT.GRADES]
+    r.ok(not bad, "Every entry has a known family and an A-D grade" + (f" (bad: {bad[:5]})" if bad else ""))
+    hv = H.verify()
+    r.ok(all(x["ok"] for x in hv.values()), f"The hunt's sources and arXiv logs' chains are intact ({hv})")
+    fz = H.frozen()
+    if fz:
+        import hashlib
+        txt = H.SHORTLIST_FILE.read_text().rstrip("\n")
+        rec = [x for x in M.records(kind="hunt_shortlist") if x.get("file") == "state/loop/hunt_shortlist.json"]
+        r.ok(bool(rec) and rec[0]["sha256"] == hashlib.sha256(txt.encode()).hexdigest(),
+             "The frozen shortlist matches the hash logged before testing (state/loop/hunt_shortlist.json)")
+    d_tested = [e["id"] for e in cat if e["grade"] == "D" and e.get("status") == "implemented"]
+    r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,

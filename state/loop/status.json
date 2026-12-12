@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-12T17:14:01Z",
+ "generated": "2026-12-12T17:39:47Z",
  "cycle": {
-  "started": "2026-12-12T17:13:36Z",
-  "finished": "2026-12-12T17:14:01Z",
-  "tested": 6,
-  "killed": 6,
-  "patched": 2,
+  "started": "2026-12-12T17:39:37Z",
+  "finished": "2026-12-12T17:39:47Z",
+  "tested": 2,
+  "killed": 2,
+  "patched": 0,
   "survivors": 0,
   "skipped": 0,
   "errors": 0,
@@ -17,14 +17,14 @@
    "name": "Library",
    "role": "strategies from published research",
    "online": true,
-   "detail": "18 entries, 6 coded"
+   "detail": "58 entries, 17 coded"
   },
   {
    "id": "coder",
    "name": "Coder",
    "role": "rules to strategy modules (library and plain English)",
    "online": true,
-   "detail": "6 modules import"
+   "detail": "23 modules import"
   },
   {
    "id": "backtester",
@@ -38,14 +38,14 @@
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "8 post-mortems this cycle"
+   "detail": "2 post-mortems this cycle"
   },
   {
    "id": "memory",
    "name": "Memory",
    "role": "every experiment ever run",
    "online": true,
-   "detail": "log chain intact, 18 records"
+   "detail": "log chain intact, 67 records"
   },
   {
    "id": "risk",
@@ -58,9 +58,9 @@
  "online": 6,
  "of": 6,
  "current": {
-  "experiment": "Risk parity (unlevered) v1",
+  "experiment": "Oil price changes predict stock returns v1",
   "stage": "cycle finished",
-  "next": "tsmom"
+  "next": "low_beta_sectors"
  },
  "accounts": {
   "long-term": [
@@ -496,58 +496,58 @@
    "text": "### Volatility-managed stock market exposure v2 (patched: below_200d): what went wrong\n\n- Over the whole track it returned 7.7% a year with a worst fall of -17.1%; the verdict was **rejected**.\n- 18 of the 43 trades that ended by 2022-12-31 lost money (an average loss of -3.2% each).\n  - SPY bought 2018-11-30, sold 2018-12-31: -8.8%\n  - SPY bought 2022-03-31, sold 2022-04-29: -8.8%\n  - SPY bought 2010-03-31, sold 2010-05-28: -6.5%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 3.2% | - | - |\n| bought while the 20-day volatility was above its one-year median | 18 | 0.7% | 5.0% | 4.3% | 0.086 |\n| bought after a losing month (21-day return below zero) | 13 | 1.8% | 3.8% | 2.0% | 0.255 |\n| bought after a run-up: more than 8% above the 50-day average | 1 | 1.8% | 3.2% | 1.4% | - |\n| bought while the US market (SPY) was below its 200-day average | 0 | - | 3.2% | - | - |\n\n**Diagnosis:** the losers share one entry-time trait: bought while the 20-day volatility was above its one-year median. **Patch (v3):** do not hold an ETF while its 20-day volatility is above its one-year median. It is tested as a new version through the whole pipeline and counts as one more trial."
   },
   {
-   "id": "PM-loop:tsmom@v1",
-   "family": "loop:tsmom",
+   "id": "PM-loop:country_mom@v1",
+   "family": "loop:country_mom",
    "version": 1,
-   "pattern": null,
-   "patch": null,
-   "survived": null,
-   "text": "### Time-series momentum across asset classes v1: what went wrong\n\n- Over the whole track it returned 5.9% a year with a worst fall of -20.5%; the verdict was **rejected**.\n- 276 of the 651 trades that ended by 2022-12-31 lost money (an average loss of -3.2% each).\n  - VNQ bought 2008-09-30, sold 2008-10-31: -31.7%\n  - DBC bought 2008-06-30, sold 2008-08-29: -15.7%\n  - DBC bought 2011-08-31, sold 2011-09-30: -14.6%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 65 | 0.7% | 0.8% | 0.1% | 1.0 |\n| bought below the 200-day average | 84 | 0.9% | 0.7% | -0.2% | 1.0 |\n| bought while the 20-day volatility was above its one-year median | 249 | 0.6% | 0.9% | 0.3% | 1.0 |\n| bought after a losing month (21-day return below zero) | 172 | 0.7% | 0.8% | 0.0% | 1.0 |\n| bought after a run-up: more than 8% above the 50-day average | 34 | 0.8% | 0.8% | -0.0% | 1.0 |\n| bought while the US market (SPY) was below its 200-day average | 100 | 0.6% | 0.8% | 0.2% | 1.0 |\n\n**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise."
+   "pattern": "market_below_200d",
+   "patch": "hold nothing but cash while SPY is below its 200-day average",
+   "survived": false,
+   "text": "### Country momentum (single-country ETFs) v1: what went wrong\n\n- Over the whole track it returned 1.3% a year with a worst fall of -45.5%; the verdict was **rejected**.\n- 250 of the 557 trades that ended by 2022-12-31 lost money (an average loss of -4.9% each).\n  - EWZ bought 2020-02-28, sold 2020-03-31: -38.6%\n  - EWW bought 2020-02-28, sold 2020-03-31: -31.9%\n  - EWZ bought 2014-08-29, sold 2014-09-30: -19.1%\n- Regimes where it lost money (and did worse than SPY or SPY rose): high volatility: lost -23.4% (SPY -5.4%); window 2020-02 to 2020-03: lost -26.8% (SPY -19.4%).\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 77 | 0.7% | 0.5% | -0.2% | 1.0 |\n| bought below the 200-day average | 111 | 0.6% | 0.5% | -0.0% | 1.0 |\n| bought while the 20-day volatility was above its one-year median | 215 | 0.5% | 0.5% | -0.0% | 1.0 |\n| bought after a losing month (21-day return below zero) | 274 | 1.0% | 0.1% | -0.9% | 1.0 |\n| bought after a run-up: more than 8% above the 50-day average | 48 | -0.5% | 0.6% | 1.1% | 0.639 |\n| bought while the US market (SPY) was below its 200-day average | 78 | -0.8% | 0.8% | 1.5% | 0.198 |\n\n**Diagnosis:** the losers share one entry-time trait: bought while the US market (SPY) was below its 200-day average. **Patch (v"
   },
   {
-   "id": "PM-loop:volmanaged@v3",
-   "family": "loop:volmanaged",
-   "version": 3,
-   "pattern": null,
-   "patch": null,
-   "survived": null,
-   "text": "### Volatility-managed stock market exposure v3 (patched: below_200d, high_vol): what went wrong\n\n- Over the whole track it returned 6.1% a year with a worst fall of -12.5%; the verdict was **rejected**.\n- 12 of the 31 trades that ended by 2022-12-31 lost money (an average loss of -1.7% each).\n  - SPY bought 2019-04-30, sold 2019-05-31: -6.4%\n  - SPY bought 2007-08-31, sold 2008-01-31: -6.0%\n  - SPY bought 2014-08-29, sold 2014-09-30: -1.4%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 3.5% | - | - |\n| bought after a losing month (21-day return below zero) | 5 | 6.2% | 2.9% | -3.2% | - |\n| bought after a run-up: more than 8% above the 50-day average | 0 | - | 3.5% | - | - |\n| bought while the US market (SPY) was below its 200-day average | 0 | - | 3.5% | - | - |\n\n**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise."
+   "id": "PM-loop:country_mom@v2",
+   "family": "loop:country_mom",
+   "version": 2,
+   "pattern": "stretched",
+   "patch": "do not buy or keep an ETF more than 8% above its 50-day average",
+   "survived": false,
+   "text": "### Country momentum (single-country ETFs) v2 (patched: market_below_200d): what went wrong\n\n- Over the whole track it returned 2.6% a year with a worst fall of -32.1%; the verdict was **rejected**.\n- 209 of the 479 trades that ended by 2022-12-31 lost money (an average loss of -4.3% each).\n  - EWZ bought 2014-08-29, sold 2014-09-30: -19.1%\n  - EWW bought 2018-09-28, sold 2018-10-31: -17.9%\n  - EWA bought 2010-04-30, sold 2010-05-28: -14.2%\n- Regimes where it lost money (and did worse than SPY or SPY rose): sideways: lost -18.1% (SPY 25.8%).\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 38 | 2.3% | 0.6% | -1.7% | 1.0 |\n| bought below the 200-day average | 58 | 2.7% | 0.4% | -2.3% | 1.0 |\n| bought while the 20-day volatility was above its one-year median | 162 | 1.1% | 0.5% | -0.5% | 1.0 |\n| bought after a losing month (21-day return below zero) | 215 | 1.5% | 0.1% | -1.4% | 1.0 |\n| bought after a run-up: more than 8% above the 50-day average | 42 | -1.9% | 1.0% | 2.9% | 0.005 |\n\n**Diagnosis:** the losers share one entry-time trait: bought after a run-up: more than 8% above the 50-day average. **Patch (v3):** do not buy or keep an ETF more than 8% above its 50-day average. It is tested as a new version through the whole pipeline and coun"
   },
   {
-   "id": "PM-loop:bll_ma@v1",
-   "family": "loop:bll_ma",
+   "id": "PM-loop:trend_broad@v1",
+   "family": "loop:trend_broad",
    "version": 1,
-   "pattern": null,
-   "patch": null,
-   "survived": null,
-   "text": "### Variable-length moving-average rule v1: what went wrong\n\n- Over the whole track it returned 7.1% a year with a worst fall of -17.8%; the verdict was **rejected**.\n- 7 of the 13 trades that ended by 2022-12-31 lost money (an average loss of -4.4% each).\n  - SPY bought 2022-02-02, sold 2022-02-23: -7.7%\n  - SPY bought 2015-10-28, sold 2016-01-07: -6.6%\n  - SPY bought 2018-11-09, sold 2018-11-20: -4.9%\n- Regimes where it lost money (and did worse than SPY or SPY rose): bear: lost -3.0% (SPY 3.4%); high volatility: lost -17.6% (SPY -5.4%).\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 10.3% | - | - |\n| bought below the 200-day average | 0 | - | 10.3% | - | - |\n| bought while the 20-day volatility was above its one-year median | 11 | 10.5% | 9.0% | -1.5% | - |\n| bought after a losing month (21-day return below zero) | 2 | -4.5% | 13.0% | 17.5% | - |\n| bought after a run-up: more than 8% above the 50-day average | 1 | 45.4% | 7.4% | -38.0% | - |\n| bought while the US market (SPY) was below its 200-day average | 0 | - | 10.3% | - | - |\n\n**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise."
+   "pattern": "falling_knife",
+   "patch": "do not hold an ETF while it is below a falling 200-day average",
+   "survived": false,
+   "text": "### Trend following on a broad ETF set v1: what went wrong\n\n- Over the whole track it returned 2.8% a year with a worst fall of -8.6%; the verdict was **rejected**.\n- 994 of the 2358 trades that ended by 2022-12-31 lost money (an average loss of -3.5% each).\n  - SLV bought 2011-08-31, sold 2011-09-30: -28.5%\n  - SLV bought 2011-04-29, sold 2011-06-30: -27.8%\n  - DBC bought 2008-09-30, sold 2008-10-31: -25.1%\n- Regimes where it lost money (and did worse than SPY or SPY rose): sideways: lost -0.6% (SPY 25.8%).\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 120 | -0.9% | 0.7% | 1.6% | 0.002 |\n| bought below the 200-day average | 389 | -0.0% | 0.8% | 0.8% | 0.011 |\n| bought while the 20-day volatility was above its one-year median | 1013 | 0.4% | 0.9% | 0.5% | 0.03 |\n| bought after a losing month (21-day return below zero) | 829 | 0.8% | 0.6% | -0.2% | 0.941 |\n| bought after a run-up: more than 8% above the 50-day average | 58 | 0.6% | 0.7% | 0.0% | 0.941 |\n| bought while the US market (SPY) was below its 200-day average | 366 | 0.1% | 0.8% | 0.7% | 0.03 |\n\n**Diagnosis:** the losers share one entry-time trait: bought a falling knife: the price was below its 200-day average and that average was still sinking. **Patch (v2):** do not hold an ET"
   },
   {
-   "id": "PM-loop:donchian@v1",
-   "family": "loop:donchian",
+   "id": "PM-loop:seasonality@v1",
+   "family": "loop:seasonality",
    "version": 1,
-   "pattern": null,
-   "patch": null,
-   "survived": null,
-   "text": "### Channel (Donchian) breakout v1: what went wrong\n\n- Over the whole track it returned 4.2% a year with a worst fall of -15.3%; the verdict was **rejected**.\n- 846 of the 1848 trades that ended by 2022-12-31 lost money (an average loss of -2.2% each).\n  - VNQ bought 2009-01-02, sold 2009-02-13: -23.3%\n  - EFA bought 2009-01-02, sold 2009-02-13: -15.2%\n  - GLD bought 2008-10-14, sold 2008-10-22: -12.8%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 395 | 0.4% | 0.2% | -0.2% | 1.0 |\n| bought below the 200-day average | 471 | 0.3% | 0.3% | -0.1% | 1.0 |\n| bought while the 20-day volatility was above its one-year median | 873 | 0.3% | 0.3% | 0.0% | 1.0 |\n| bought after a losing month (21-day return below zero) | 492 | 0.2% | 0.3% | 0.1% | 1.0 |\n| bought after a run-up: more than 8% above the 50-day average | 77 | 0.3% | 0.3% | -0.1% | 1.0 |\n| bought while the US market (SPY) was below its 200-day average | 428 | 0.4% | 0.2% | -0.1% | 1.0 |\n\n**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise."
+   "pattern": "stretched",
+   "patch": "do not buy or keep an ETF more than 8% above its 50-day average",
+   "survived": false,
+   "text": "### Same-calendar-month seasonality v1: what went wrong\n\n- Over the whole track it returned 7.2% a year with a worst fall of -32.1%; the verdict was **rejected**.\n- 205 of the 492 trades that ended by 2022-12-31 lost money (an average loss of -3.7% each).\n  - XLE bought 2022-05-31, sold 2022-06-30: -17.1%\n  - XLY bought 2020-02-28, sold 2020-03-31: -14.9%\n  - XLY bought 2022-03-31, sold 2022-04-29: -12.0%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 72 | 2.1% | 0.7% | -1.4% | 1.0 |\n| bought below the 200-day average | 115 | 1.4% | 0.8% | -0.6% | 1.0 |\n| bought while the 20-day volatility was above its one-year median | 249 | 1.4% | 0.5% | -0.9% | 1.0 |\n| bought after a losing month (21-day return below zero) | 181 | 2.1% | 0.3% | -1.8% | 1.0 |\n| bought after a run-up: more than 8% above the 50-day average | 15 | -2.4% | 1.0% | 3.4% | 0.039 |\n| bought while the US market (SPY) was below its 200-day average | 80 | 2.4% | 0.6% | -1.8% | 1.0 |\n\n**Diagnosis:** the losers share one entry-time trait: bought after a run-up: more than 8% above the 50-day average. **Patch (v2):** do not buy or keep an ETF more than 8% above its 50-day average. It is tested as a new version through the whole pipeline and counts as one more trial."
   },
   {
-   "id": "PM-loop:halloween@v1",
-   "family": "loop:halloween",
+   "id": "PM-loop:industry_lead@v1",
+   "family": "loop:industry_lead",
    "version": 1,
-   "pattern": null,
-   "patch": null,
-   "survived": null,
-   "text": "### Halloween indicator (sell in May) v1: what went wrong\n\n- Over the whole track it returned 5.7% a year with a worst fall of -28.5%; the verdict was **rejected**.\n- 4 of the 15 trades that ended by 2022-12-31 lost money (an average loss of -7.7% each).\n  - SPY bought 2021-10-29, sold 2022-04-29: -9.7%\n  - SPY bought 2007-10-31, sold 2008-04-30: -9.7%\n  - SPY bought 2008-10-31, sold 2009-04-30: -8.3%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 2 | 2.2% | 7.1% | 4.9% | - |\n| bought below the 200-day average | 3 | 4.7% | 6.9% | 2.2% | - |\n| bought while the 20-day volatility was above its one-year median | 6 | 9.2% | 4.6% | -4.7% | - |\n| bought after a losing month (21-day return below zero) | 5 | 11.5% | 3.9% | -7.6% | - |\n| bought after a run-up: more than 8% above the 50-day average | 0 | - | 6.4% | - | - |\n| bought while the US market (SPY) was below its 200-day average | 3 | 4.7% | 6.9% | 2.2% | - |\n\n**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise."
+   "pattern": "high_vol",
+   "patch": "do not hold an ETF while its 20-day volatility is above its one-year median",
+   "survived": false,
+   "text": "### Industries lead the stock market v1: what went wrong\n\n- Over the whole track it returned 7.7% a year with a worst fall of -22.9%; the verdict was **rejected**.\n- 11 of the 35 trades that ended by 2022-12-31 lost money (an average loss of -4.2% each).\n  - SPY bought 2020-02-28, sold 2020-03-31: -12.5%\n  - SPY bought 2021-11-30, sold 2022-05-31: -8.8%\n  - SPY bought 2015-03-31, sold 2015-09-30: -6.2%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 3 | 8.8% | 2.7% | -6.1% | - |\n| bought below the 200-day average | 6 | 2.7% | 3.4% | 0.6% | - |\n| bought while the 20-day volatility was above its one-year median | 15 | 1.2% | 4.8% | 3.6% | 0.145 |\n| bought after a losing month (21-day return below zero) | 14 | 1.3% | 4.5% | 3.2% | 0.145 |\n| bought after a run-up: more than 8% above the 50-day average | 0 | - | 3.2% | - | - |\n| bought while the US market (SPY) was below its 200-day average | 6 | 2.7% | 3.4% | 0.6% | - |\n\n**Diagnosis:** the losers share one entry-time trait: bought while the 20-day volatility was above its one-year median. **Patch (v2):** do not hold an ETF while its 20-day volatility is above its one-year median. It is tested as a new version through the whole pipeline and counts as one more trial."
   },
   {
-   "id": "PM-loop:risk_parity@v1",
-   "family": "loop:risk_parity",
+   "id": "PM-loop:min_var@v1",
+   "family": "loop:min_var",
    "version": 1,
-   "pattern": null,
-   "patch": null,
-   "survived": null,
-   "text": "### Risk parity (unlevered) v1: what went wrong\n\n- Over the whole track it returned 5.5% a year with a worst fall of -17.7%; the verdict was **rejected**.\n- 68 of the 196 trades that ended by 2022-12-31 lost money (an average loss of -7.4% each).\n  - VNQ bought 2008-05-30, sold 2009-06-30: -48.8%\n  - DBC bought 2008-05-30, sold 2009-06-30: -43.3%\n  - EFA bought 2008-05-30, sold 2009-06-30: -37.1%\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 42 | 2.4% | 4.0% | 1.6% | 1.0 |\n| bought below the 200-day average | 64 | 4.3% | 3.3% | -0.9% | 1.0 |\n| bought while the 20-day volatility was above its one-year median | 88 | 4.3% | 3.0% | -1.3% | 1.0 |\n| bought after a losing month (21-day return below zero) | 78 | 5.3% | 2.5% | -2.8% | 1.0 |\n| bought after a run-up: more than 8% above the 50-day average | 4 | 2.2% | 3.7% | 1.4% | - |\n| bought while the US market (SPY) was below its 200-day average | 42 | 2.6% | 3.9% | 1.3% | 1.0 |\n\n**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise."
+   "pattern": "down_month",
+   "patch": "do not hold an ETF after a losing month",
+   "survived": false,
+   "text": "### Volatility timing across stocks, bonds and gold v1: what went wrong\n\n- Over the whole track it returned 5.1% a year with a worst fall of -19.5%; the verdict was **rejected**.\n- 56 of the 153 trades that ended by 2022-12-31 lost money (an average loss of -4.4% each).\n  - SPY bought 2008-07-31, sold 2008-11-28: -28.6%\n  - SPY bought 2007-10-31, sold 2008-06-30: -16.0%\n  - SPY bought 2020-02-28, sold 2020-03-31: -12.5%\n- Regimes where it lost money (and did worse than SPY or SPY rose): window 2022-01 to 2022-10: lost -17.9% (SPY -17.7%).\n\n**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):\n\n| tag | trades | mean return | rest | gap | Holm p |\n|---|---|---|---|---|---|\n| bought a falling knife: the price was below its 200-day average and that average was still sinking | 38 | 0.8% | 1.8% | 1.0% | 0.294 |\n| bought below the 200-day average | 56 | 0.4% | 2.2% | 1.8% | 0.194 |\n| bought while the 20-day volatility was above its one-year median | 78 | 0.9% | 2.1% | 1.2% | 0.294 |\n| bought after a losing month (21-day return below zero) | 69 | 0.3% | 2.5% | 2.1% | 0.12 |\n| bought after a run-up: more than 8% above the 50-day average | 5 | 2.7% | 1.5% | -1.2% | - |\n| bought while the US market (SPY) was below its 200-day average | 47 | 0.2% | 2.1% | 1.9% | 0.194 |\n\n**Diagnosis:** the losers share one entry-time trait: bought after a losing month (21-day return below zero). **Patch (v2):** do not hold an ETF after a losing month. I"
   }
  ],
  "memory_map": {
@@ -628,6 +628,193 @@
     "verdict": "rejected",
     "patches": [],
     "protocol_id": "20252b365c093de5"
+   },
+   {
+    "id": "loop:country_mom@v1",
+    "family": "loop:country_mom",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "23722dc347b02cc5"
+   },
+   {
+    "id": "loop:country_mom@v2",
+    "family": "loop:country_mom",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "market_below_200d"
+    ],
+    "protocol_id": "18834e747d00a2d9"
+   },
+   {
+    "id": "loop:country_mom@v3",
+    "family": "loop:country_mom",
+    "version": 3,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "market_below_200d",
+     "stretched"
+    ],
+    "protocol_id": "6ec798ea71956858"
+   },
+   {
+    "id": "loop:country_reversal@v1",
+    "family": "loop:country_reversal",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "5a46a17e992b7bc1"
+   },
+   {
+    "id": "loop:trend_broad@v1",
+    "family": "loop:trend_broad",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "d897a7c0dc66b68e"
+   },
+   {
+    "id": "loop:trend_broad@v2",
+    "family": "loop:trend_broad",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "falling_knife"
+    ],
+    "protocol_id": "8e91cfee18d43bd8"
+   },
+   {
+    "id": "loop:high52@v1",
+    "family": "loop:high52",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "cc2a01a8b95e6e24"
+   },
+   {
+    "id": "loop:seasonality@v1",
+    "family": "loop:seasonality",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "51fd4d5cea7b067f"
+   },
+   {
+    "id": "loop:seasonality@v2",
+    "family": "loop:seasonality",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "stretched"
+    ],
+    "protocol_id": "eec014de598a3b37"
+   },
+   {
+    "id": "loop:industry_lead@v1",
+    "family": "loop:industry_lead",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "36899db62fb09693"
+   },
+   {
+    "id": "loop:industry_lead@v2",
+    "family": "loop:industry_lead",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "high_vol"
+    ],
+    "protocol_id": "ec60797d6cba2c7b"
+   },
+   {
+    "id": "loop:term_spread@v1",
+    "family": "loop:term_spread",
+    "version": 1,
+    "status": "inconclusive",
+    "verdict": "insufficient evidence",
+    "patches": [],
+    "protocol_id": "1d260890d0f17a2b"
+   },
+   {
+    "id": "loop:min_var@v1",
+    "family": "loop:min_var",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "cd8ad51302b753b3"
+   },
+   {
+    "id": "loop:min_var@v2",
+    "family": "loop:min_var",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "down_month"
+    ],
+    "protocol_id": "7000a1785da24bb1"
+   },
+   {
+    "id": "loop:min_var@v3",
+    "family": "loop:min_var",
+    "version": 3,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "down_month",
+     "high_vol"
+    ],
+    "protocol_id": "4327bdbe5ebd8e68"
+   },
+   {
+    "id": "loop:intermediate_mom@v1",
+    "family": "loop:intermediate_mom",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "ef27b87ba7e8361c"
+   },
+   {
+    "id": "loop:sector_mom_ma@v1",
+    "family": "loop:sector_mom_ma",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "e24ba8b416694e2f"
+   },
+   {
+    "id": "loop:low_beta_sectors@v1",
+    "family": "loop:low_beta_sectors",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "9567ec5583e5db5f"
+   },
+   {
+    "id": "loop:oil_signal@v1",
+    "family": "loop:oil_signal",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "b8bb8f5588f201f5"
    }
   ],
   "edges": [
@@ -638,32 +825,61 @@
    [
     "loop:volmanaged@v2",
     "loop:volmanaged@v3"
+   ],
+   [
+    "loop:country_mom@v1",
+    "loop:country_mom@v2"
+   ],
+   [
+    "loop:country_mom@v2",
+    "loop:country_mom@v3"
+   ],
+   [
+    "loop:trend_broad@v1",
+    "loop:trend_broad@v2"
+   ],
+   [
+    "loop:seasonality@v1",
+    "loop:seasonality@v2"
+   ],
+   [
+    "loop:industry_lead@v1",
+    "loop:industry_lead@v2"
+   ],
+   [
+    "loop:min_var@v1",
+    "loop:min_var@v2"
+   ],
+   [
+    "loop:min_var@v2",
+    "loop:min_var@v3"
    ]
   ]
  },
  "memory": {
-  "rows": 240,
+  "rows": 282,
   "by_status": {
-   "dead": 110,
+   "dead": 157,
    "idea": 62,
-   "inconclusive": 31,
+   "inconclusive": 33,
    "lesson": 10,
    "promoted": 2,
    "survivor": 5,
-   "testing": 20
+   "testing": 13
   },
   "loop": {
-   "dead": 8
+   "dead": 26,
+   "inconclusive": 1
   },
   "failures": 258,
-  "postmortems": 8,
+  "postmortems": 27,
   "problems": []
  },
  "trials": {
   "global": {
-   "total": 415,
-   "research_index": 307,
-   "evidence_registry": 108,
+   "total": 662,
+   "research_index": 319,
+   "evidence_registry": 343,
    "by_unit": null,
    "complete": true,
    "problems": []
@@ -687,6 +903,44 @@
     "bench_sharpe": 0.537532651508173,
     "params": "short=5,long=200",
     "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.8351166543628763, threshold 0.95); dsr_global_min: deflated Sharpe at 390 global trial(s) >= threshold (value 0.36781766206835464, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.09024104168094016, threshold 0.1)"
+   },
+   {
+    "family": "loop:country_mom",
+    "version": 3,
+    "verdict": "rejected",
+    "trials_family": 48,
+    "dsr_family": 0.08888128493856484,
+    "trials_global": 464,
+    "dsr_global": 0.017127722632422904,
+    "pbo": 0.43253968253968256,
+    "surface": "broad plateau",
+    "holdout_sharpe": -0.050935417902670116,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.21383552749979345,
+    "cagr": 0.03327787471461696,
+    "worst_fall": -0.3305788723230415,
+    "bench_sharpe": 0.537532651508173,
+    "params": "lookback_months=3,top_k=3",
+    "reason": "worst_fall_limit: worst fall > limit (value -0.3305788723230415, threshold -0.25)"
+   },
+   {
+    "family": "loop:country_reversal",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 16,
+    "dsr_family": 0.2819761420541883,
+    "trials_global": 480,
+    "dsr_global": 0.03462684708088942,
+    "pbo": 0.24603174603174602,
+    "surface": "narrow ridge",
+    "holdout_sharpe": 0.9108674344685475,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.28749773871500184,
+    "cagr": 0.04951723812525377,
+    "worst_fall": -0.38323051037700495,
+    "bench_sharpe": 0.537532651508173,
+    "params": "lookback_months=48,top_k=4",
+    "reason": "worst_fall_limit: worst fall > limit (value -0.38323051037700495, threshold -0.25)"
    },
    {
     "family": "loop:donchian",
@@ -727,6 +981,120 @@
     "reason": "dsr_global_min: deflated Sharpe at 405 global trial(s) >= threshold (value 0.12403874515215241, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.10675730955920193, threshold 0.1); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.40093273900764764, threshold 0.0)"
    },
    {
+    "family": "loop:high52",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 16,
+    "dsr_family": 0.6987055920840821,
+    "trials_global": 522,
+    "dsr_global": 0.2283435171044912,
+    "pbo": 0.15873015873015872,
+    "surface": "narrow ridge",
+    "holdout_sharpe": 0.3369062882207717,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.5451170349195515,
+    "cagr": 0.09134107912507927,
+    "worst_fall": -0.3744491864166082,
+    "bench_sharpe": 0.537532651508173,
+    "params": "window_days=504,top_k=4",
+    "reason": "dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.6987055920840821, threshold 0.95); dsr_global_min: deflated Sharpe at 522 global trial(s) >= threshold (value 0.2283435171044912, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.00758438341137857, threshold 0.1)"
+   },
+   {
+    "family": "loop:industry_lead",
+    "version": 2,
+    "verdict": "rejected",
+    "trials_family": 18,
+    "dsr_family": 0.8728799849977442,
+    "trials_global": 567,
+    "dsr_global": 0.46170155273210417,
+    "pbo": 0.39285714285714285,
+    "surface": "narrow ridge",
+    "holdout_sharpe": 0.9117329473252054,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.7113565435110776,
+    "cagr": 0.04974813510270759,
+    "worst_fall": -0.1093945256139458,
+    "bench_sharpe": 0.537532651508173,
+    "params": "window_months=36,ridge=0.1",
+    "reason": "dsr_family_min: deflated Sharpe at 18 family trial(s) >= threshold (value 0.8728799849977442, threshold 0.95); dsr_global_min: deflated Sharpe at 567 global trial(s) >= threshold (value 0.46170155273210417, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.35579779933117495, threshold 0.0)"
+   },
+   {
+    "family": "loop:intermediate_mom",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 9,
+    "dsr_family": 0.36323455845969743,
+    "trials_global": 622,
+    "dsr_global": 0.02579040816172301,
+    "pbo": 0.4642857142857143,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.5895535745372575,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.27434015791702676,
+    "cagr": 0.04941998286022664,
+    "worst_fall": -0.52365059819457,
+    "bench_sharpe": 0.537532651508173,
+    "params": "far_months=15,top_k=6",
+    "reason": "worst_fall_limit: worst fall > limit (value -0.52365059819457, threshold -0.25); worst_year_limit: worst calendar year > limit (value -0.4028666212093731, threshold -0.25)"
+   },
+   {
+    "family": "loop:low_beta_sectors",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 12,
+    "dsr_family": 0.7607489842893578,
+    "trials_global": 648,
+    "dsr_global": 0.22479113365828557,
+    "pbo": 0.873015873015873,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.31779727271830815,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.5555376598195697,
+    "cagr": 0.0865251166801686,
+    "worst_fall": -0.34436057844728385,
+    "bench_sharpe": 0.537532651508173,
+    "params": "beta_days=504,top_k=3",
+    "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.7607489842893578, threshold 0.95); dsr_global_min: deflated Sharpe at 648 global trial(s) >= threshold (value 0.22479113365828557, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.01800500831139673, threshold 0.1)"
+   },
+   {
+    "family": "loop:min_var",
+    "version": 3,
+    "verdict": "rejected",
+    "trials_family": 36,
+    "dsr_family": 0.47647753870196297,
+    "trials_global": 613,
+    "dsr_global": 0.15274608984241056,
+    "pbo": 0.7936507936507936,
+    "surface": "broad plateau",
+    "holdout_sharpe": -0.05984426530452882,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.49037580773457645,
+    "cagr": 0.031281707922167,
+    "worst_fall": -0.0685264256595206,
+    "bench_sharpe": 0.537532651508173,
+    "params": "cov_days=21,min_stock=0.2",
+    "reason": "dsr_family_min: deflated Sharpe at 36 family trial(s) >= threshold (value 0.47647753870196297, threshold 0.95); dsr_global_min: deflated Sharpe at 613 global trial(s) >= threshold (value 0.15274608984241056, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.047156843773596524, threshold 0.1)"
+   },
+   {
+    "family": "loop:oil_signal",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 12,
+    "dsr_family": 0.7607203152862902,
+    "trials_global": 661,
+    "dsr_global": 0.22301694859660237,
+    "pbo": 0.4166666666666667,
+    "surface": "broad plateau",
+    "holdout_sharpe": 1.1156449069264915,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.555836508998702,
+    "cagr": 0.09178906036985168,
+    "worst_fall": -0.4063495428832745,
+    "bench_sharpe": 0.537532651508173,
+    "params": "lookback_months=1,threshold=0.2",
+    "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.7607203152862902, threshold 0.95); dsr_global_min: deflated Sharpe at 661 global trial(s) >= threshold (value 0.22301694859660237, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.018303857490528985, threshold 0.1)"
+   },
+   {
     "family": "loop:risk_parity",
     "version": 1,
     "verdict": "rejected",
@@ -744,6 +1112,82 @@
     "bench_sharpe": 0.537532651508173,
     "params": "vol_days=21,rebalance_months=1",
     "reason": "dsr_family_min: deflated Sharpe at 8 family trial(s) >= threshold (value 0.8281658715468112, threshold 0.95); dsr_global_min: deflated Sharpe at 414 global trial(s) >= threshold (value 0.277805953728489, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.028056260762724716, threshold 0.1)"
+   },
+   {
+    "family": "loop:seasonality",
+    "version": 2,
+    "verdict": "rejected",
+    "trials_family": 24,
+    "dsr_family": 0.5603396212925407,
+    "trials_global": 548,
+    "dsr_global": 0.17146922529609665,
+    "pbo": 0.21825396825396826,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.5763023692156092,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.5006715470810396,
+    "cagr": 0.07492192301779266,
+    "worst_fall": -0.32078640032012584,
+    "bench_sharpe": 0.537532651508173,
+    "params": "years=10,top_k=4",
+    "reason": "dsr_family_min: deflated Sharpe at 24 family trial(s) >= threshold (value 0.5603396212925407, threshold 0.95); dsr_global_min: deflated Sharpe at 548 global trial(s) >= threshold (value 0.17146922529609665, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.03686110442713342, threshold 0.1)"
+   },
+   {
+    "family": "loop:sector_mom_ma",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 12,
+    "dsr_family": 0.8436691574777323,
+    "trials_global": 635,
+    "dsr_global": 0.3266418919765855,
+    "pbo": 0.6190476190476191,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.46304361493734497,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.6319569772489363,
+    "cagr": 0.0895717787775272,
+    "worst_fall": -0.22603442628705395,
+    "bench_sharpe": 0.537532651508173,
+    "params": "lookback_months=12,top_k=4",
+    "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.8436691574777323, threshold 0.95); dsr_global_min: deflated Sharpe at 635 global trial(s) >= threshold (value 0.3266418919765855, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.09442432574076332, threshold 0.1)"
+   },
+   {
+    "family": "loop:term_spread",
+    "version": 1,
+    "verdict": "insufficient evidence",
+    "trials_family": 8,
+    "dsr_family": 0.2779546257965424,
+    "trials_global": 575,
+    "dsr_global": 0.013067092056674279,
+    "pbo": 0.0,
+    "surface": "broad plateau",
+    "holdout_sharpe": -0.07174829029282906,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.20334016625471826,
+    "cagr": 0.018929684496628463,
+    "worst_fall": -0.1305091625823056,
+    "bench_sharpe": 0.537532651508173,
+    "params": "window_months=60,bond=1",
+    "reason": "min_track_record_confidence: the track has 4633 days; its Sharpe ratio needs 16555 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 8 family trial(s) >= threshold (value 0.2779546257965424, threshold 0.95); dsr_global_min: deflated Sharpe at 575 global trial(s) >= threshold (value 0.013067092056674279, threshold 0.95)"
+   },
+   {
+    "family": "loop:trend_broad",
+    "version": 2,
+    "verdict": "rejected",
+    "trials_family": 24,
+    "dsr_family": 0.7460246763959674,
+    "trials_global": 506,
+    "dsr_global": 0.33932481571930073,
+    "pbo": 0.19444444444444445,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.5010003857704259,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.6276136537352601,
+    "cagr": 0.037306081602638486,
+    "worst_fall": -0.0889642896946875,
+    "bench_sharpe": 0.537532651508173,
+    "params": "lookback_months=12,vol_days=21",
+    "reason": "dsr_family_min: deflated Sharpe at 24 family trial(s) >= threshold (value 0.7460246763959674, threshold 0.95); dsr_global_min: deflated Sharpe at 506 global trial(s) >= threshold (value 0.33932481571930073, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.09008100222708715, threshold 0.1)"
    },
    {
     "family": "loop:tsmom",
@@ -804,5 +1248,836 @@
   "first": "2007-07-03",
   "last": "2025-11-28"
  },
- "rule": "research only: the loop proposes; nothing here trades or changes a bot"
+ "rule": "research only: the loop proposes; nothing here trades or changes a bot",
+ "hunt": {
+  "counts": {
+   "sources_checked": 18,
+   "ideas_found": 62,
+   "catalogued": 58,
+   "shortlisted": 20,
+   "tested": 18,
+   "survivors": 0,
+   "promoted": 0,
+   "by_family_grade": {
+    "momentum": {
+     "A": 3,
+     "B": 5,
+     "C": 1,
+     "D": 0
+    },
+    "mean reversion": {
+     "A": 0,
+     "B": 3,
+     "C": 2,
+     "D": 1
+    },
+    "trend": {
+     "A": 2,
+     "B": 1,
+     "C": 3,
+     "D": 1
+    },
+    "carry": {
+     "A": 2,
+     "B": 1,
+     "C": 0,
+     "D": 0
+    },
+    "value": {
+     "A": 3,
+     "B": 0,
+     "C": 2,
+     "D": 0
+    },
+    "volatility": {
+     "A": 3,
+     "B": 3,
+     "C": 1,
+     "D": 1
+    },
+    "event-driven": {
+     "A": 1,
+     "B": 2,
+     "C": 1,
+     "D": 0
+    },
+    "calendar": {
+     "A": 0,
+     "B": 5,
+     "C": 0,
+     "D": 0
+    },
+    "intraday": {
+     "A": 0,
+     "B": 4,
+     "C": 2,
+     "D": 0
+    },
+    "other": {
+     "A": 0,
+     "B": 2,
+     "C": 3,
+     "D": 0
+    }
+   },
+   "arxiv_seen": 0
+  },
+  "table": [
+   {
+    "id": "AMP2013-COUNTRY-MOM",
+    "name": "Country momentum (single-country ETFs)",
+    "family": "momentum",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "tested: dead (v3)",
+    "rank": 1,
+    "score": 16,
+    "module": "country_mom",
+    "status": "implemented",
+    "grade_why": "momentum replicated in country indexes, currencies, bonds and commodities (AMP 2013; JKP)"
+   },
+   {
+    "id": "FP2014-BAB-SECTORS",
+    "name": "Low beta, long only (sector ETFs)",
+    "family": "volatility",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 2,
+    "score": 15,
+    "module": "low_beta_sectors",
+    "status": "implemented",
+    "grade_why": "low-risk theme replicated (JKP, Robeco's century-long evidence); the long-only sector version keeps part of it"
+   },
+   {
+    "id": "BWG2000-COUNTRY-REV",
+    "name": "Long-horizon country mean reversion",
+    "family": "mean reversion",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 3,
+    "score": 15,
+    "module": "country_reversal",
+    "status": "implemented",
+    "grade_why": "one strong study plus long-run reversal evidence (De Bondt & Thaler 1985); JKP long-term reversal is weaker"
+   },
+   {
+    "id": "CGS2008-ASSET-GROWTH",
+    "name": "Asset growth (investment)",
+    "family": "value",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "shortlisted, blocked",
+    "rank": 4,
+    "score": 14,
+    "module": null,
+    "status": "blocked: needs the FB69 point-in-time stock universe wired into the loop",
+    "grade_why": "replicated (JKP investment theme; HXZ q-factor)"
+   },
+   {
+    "id": "HOP2017-TREND-BROAD",
+    "name": "Trend following on a broad ETF set",
+    "family": "trend",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "tested: dead (v2)",
+    "rank": 5,
+    "score": 14,
+    "module": "trend_broad",
+    "status": "implemented",
+    "grade_why": "trend following positive in each decade since 1880 in the source; replicated by many managers' public track records"
+   },
+   {
+    "id": "NM2013-GP",
+    "name": "Gross profitability (quality)",
+    "family": "value",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "shortlisted, blocked",
+    "rank": 6,
+    "score": 14,
+    "module": null,
+    "status": "blocked: the ETF (QUAL) starts 2013, too short for the 10-year track; the stock version needs FB69 fundamentals",
+    "grade_why": "replicated (JKP profitability/quality themes, AQR quality-minus-junk)"
+   },
+   {
+    "id": "DJM2008-OIL",
+    "name": "Oil price changes predict stock returns",
+    "family": "other",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 7,
+    "score": 14,
+    "module": "oil_signal",
+    "status": "implemented",
+    "grade_why": "one strong study with international evidence"
+   },
+   {
+    "id": "GH2004-52WH",
+    "name": "52-week-high momentum (sector ETFs)",
+    "family": "momentum",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 8,
+    "score": 14,
+    "module": "high52",
+    "status": "implemented",
+    "grade_why": "one strong study (stocks), several confirmations in stocks; the sector-ETF version is not separately replicated"
+   },
+   {
+    "id": "HS2008-SEASONALITY",
+    "name": "Same-calendar-month seasonality",
+    "family": "calendar",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v2)",
+    "rank": 9,
+    "score": 14,
+    "module": "seasonality",
+    "status": "implemented",
+    "grade_why": "replicated in stocks and across asset classes (Keloharju et al. 2016) but JKP's seasonality theme fails their 75% bar"
+   },
+   {
+    "id": "HTV2007-INDUSTRY-LEAD",
+    "name": "Industries lead the stock market",
+    "family": "momentum",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v2)",
+    "rank": 10,
+    "score": 14,
+    "module": "industry_lead",
+    "status": "implemented",
+    "grade_why": "one study; out-of-sample evidence mixed"
+   },
+   {
+    "id": "TERM-SPREAD-BONDS",
+    "name": "Bond duration timing on the yield-curve slope",
+    "family": "carry",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: inconclusive (v1)",
+    "rank": 11,
+    "score": 14,
+    "module": "term_spread",
+    "status": "implemented",
+    "grade_why": "term-premium predictability (Campbell & Shiller 1991; Cochrane & Piazzesi 2005) is well documented in-sample, weaker out of sample"
+   },
+   {
+    "id": "BT1989-PEAD",
+    "name": "Post-earnings-announcement drift",
+    "family": "event-driven",
+    "grade": "A",
+    "account": "long-term / day trading",
+    "stage": "shortlisted, blocked",
+    "rank": 12,
+    "score": 13,
+    "module": null,
+    "status": "blocked: needs a point-in-time earnings-surprise file from the SEC extracts; queued",
+    "grade_why": "replicated for decades, but recent work finds it gone in large caps (Martineau 2022)"
+   },
+   {
+    "id": "FKO2001-VOLTIMING",
+    "name": "Volatility timing across stocks, bonds and gold",
+    "family": "volatility",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v3)",
+    "rank": 13,
+    "score": 13,
+    "module": "min_var",
+    "status": "implemented",
+    "grade_why": "one strong study; related to risk parity (tested, dead)"
+   },
+   {
+    "id": "NM2012-INTERMEDIATE-MOM",
+    "name": "Intermediate-horizon momentum (12 to 7 months ago)",
+    "family": "momentum",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 14,
+    "score": 13,
+    "module": "intermediate_mom",
+    "status": "implemented",
+    "grade_why": "one strong study; later work disputes how much it differs from standard momentum"
+   },
+   {
+    "id": "CMP2012-INSIDERS",
+    "name": "Opportunistic insider buying",
+    "family": "event-driven",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "shortlisted, blocked",
+    "rank": 15,
+    "score": 12,
+    "module": null,
+    "status": "blocked: Form 4 parser not built (BOT 3's data request); queued",
+    "grade_why": "one strong study plus older insider evidence (Lakonishok & Lee 2001)"
+   },
+   {
+    "id": "ERSV2020-DASH-FOR-CASH",
+    "name": "Dash for cash (month-end liquidity needs)",
+    "family": "calendar",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "shortlisted",
+    "rank": 16,
+    "score": 12,
+    "module": null,
+    "status": "catalogued: not coded; the paper's exact payment-day windows were not checked, and it is a close relative of turn of the month (H-024 testing)",
+    "grade_why": "one strong study"
+   },
+   {
+    "id": "KS2018-4.1.1-SECTOR-MA",
+    "name": "Sector momentum with a market moving-average filter (SPDRs)",
+    "family": "momentum",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 17,
+    "score": 12,
+    "module": "sector_mom_ma",
+    "status": "implemented",
+    "grade_why": "industry momentum replicated (Moskowitz & Grinblatt 1999 and later); the MA filter is practitioner"
+   },
+   {
+    "id": "LM2015-PREFOMC",
+    "name": "Pre-FOMC announcement drift",
+    "family": "event-driven",
+    "grade": "B",
+    "account": "day trading / long-term",
+    "stage": "shortlisted, blocked",
+    "rank": 18,
+    "score": 12,
+    "module": null,
+    "status": "blocked: needs the FOMC calendar file (GitHub job from federalreserve.gov); queued",
+    "grade_why": "strong original study, but the drift largely disappeared after 2015 (Kurov, Wolfe & Gilbert)"
+   },
+   {
+    "id": "CMVJ2019-FOMC-CYCLE",
+    "name": "FOMC-cycle even weeks",
+    "family": "calendar",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "shortlisted, blocked",
+    "rank": 19,
+    "score": 11,
+    "module": null,
+    "status": "blocked: needs the FOMC calendar file; queued",
+    "grade_why": "one strong study; post-publication evidence thin"
+   },
+   {
+    "id": "HKS2010-INTRADAY-PERIODICITY",
+    "name": "Intraday return periodicity",
+    "family": "intraday",
+    "grade": "B",
+    "account": "day trading",
+    "stage": "shortlisted, blocked",
+    "rank": 20,
+    "score": 11,
+    "module": null,
+    "status": "blocked: needs minute bars stored; queued",
+    "grade_why": "one strong study"
+   },
+   {
+    "id": "AHXZ2006-LOWVOL",
+    "name": "Low-volatility anomaly",
+    "family": "volatility",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 13,
+    "module": null,
+    "status": "already tested: H-042 dead",
+    "grade_why": "replicated (JKP low risk)"
+   },
+   {
+    "id": "FF1993-VALUE",
+    "name": "Value (book-to-market)",
+    "family": "value",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 16,
+    "module": null,
+    "status": "already tested: value relatives dead (H-051 small value; FB40 factor tests)",
+    "grade_why": "replicated everywhere (JKP value theme), though weak in US large caps 2007-2020"
+   },
+   {
+    "id": "FX-CARRY",
+    "name": "Currency carry",
+    "family": "carry",
+    "grade": "A",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 13,
+    "module": null,
+    "status": "out of scope: FX",
+    "grade_why": "replicated (Lustig, Roussanov & Verdelhan 2011 and many others)"
+   },
+   {
+    "id": "JT1993-XSMOM",
+    "name": "Cross-sectional stock momentum (12-1)",
+    "family": "momentum",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 12,
+    "module": null,
+    "status": "already tested: stock-momentum relatives in the ledger are dead (H-040/H-041 family); the ETF versions below are what our accounts can hold",
+    "grade_why": "replicated across decades, countries and asset classes; survives in HXZ and JKP (momentum theme)"
+   },
+   {
+    "id": "KMPV2018-CARRY",
+    "name": "Carry across asset classes",
+    "family": "carry",
+    "grade": "A",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "out of scope: futures",
+    "grade_why": "replicated across asset classes in the source and in later work"
+   },
+   {
+    "id": "KS2018-4.1-SECTOR",
+    "name": "Sector momentum rotation",
+    "family": "momentum",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 15,
+    "module": null,
+    "status": "already tested: H-048, H-049 dead",
+    "grade_why": "industry momentum replicated"
+   },
+   {
+    "id": "MOP2012-TSMOM",
+    "name": "Time-series momentum across asset classes",
+    "family": "trend",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": null,
+    "score": 15,
+    "module": "tsmom",
+    "status": "already tested: research loop cycle 1, 12 Dec 2026 (H-061 dead)",
+    "grade_why": "replicated over a century (Hurst, Ooi & Pedersen 2017) and in many markets"
+   },
+   {
+    "id": "VRP-OPTIONS",
+    "name": "Volatility risk premium (selling index options)",
+    "family": "volatility",
+    "grade": "A",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "out of scope: options",
+    "grade_why": "replicated: implied volatility exceeds realised on average (Carr & Wu 2009 and many others)"
+   },
+   {
+    "id": "AFP2012-RP",
+    "name": "Risk parity (unlevered)",
+    "family": "other",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": null,
+    "score": 12,
+    "module": "risk_parity",
+    "status": "already tested: research loop cycle 1, 12 Dec 2026 (H-066 dead)",
+    "grade_why": "solid study; the long-only unlevered version is weaker"
+   },
+   {
+    "id": "BBBM2021-LETF-FLOWS",
+    "name": "Leveraged-ETF and option rebalancing flows into the close",
+    "family": "intraday",
+    "grade": "B",
+    "account": "day trading",
+    "stage": "blocked",
+    "rank": null,
+    "score": 9,
+    "module": null,
+    "status": "blocked: needs minute bars stored for back-tests (Alpaca, GitHub job); queued",
+    "grade_why": "one recent study with a clear mechanism"
+   },
+   {
+    "id": "BJ2002-HALLOWEEN",
+    "name": "Halloween indicator (sell in May)",
+    "family": "calendar",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": null,
+    "score": 12,
+    "module": "halloween",
+    "status": "already tested: research loop cycle 1, 12 Dec 2026 (H-065 dead)",
+    "grade_why": "replicated across 37 markets in the source and later samples; JKP seasonality theme weak"
+   },
+   {
+    "id": "BLL1992-VMA",
+    "name": "Variable-length moving-average rule",
+    "family": "trend",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": null,
+    "score": 12,
+    "module": "bll_ma",
+    "status": "already tested: research loop cycle 1, 12 Dec 2026 (H-063 dead)",
+    "grade_why": "replicated on the Dow 1897-1986 but later studies find the edge gone after costs (Sullivan, Timmermann & White 1999)"
+   },
+   {
+    "id": "BSC2015-RISK-MANAGED-MOM",
+    "name": "Risk-managed momentum (volatility-scaled)",
+    "family": "momentum",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "catalogued",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "catalogued: needs a long-short stock momentum portfolio we do not hold",
+    "grade_why": "one strong study, confirmed by Daniel & Moskowitz-style dynamic momentum; long-short stocks"
+   },
+   {
+    "id": "CLOSE-AUCTION-IMBALANCE",
+    "name": "Closing-auction imbalance",
+    "family": "intraday",
+    "grade": "B",
+    "account": "day trading",
+    "stage": "blocked",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "blocked: paid data (proposal only, not signed up)",
+    "grade_why": "studied in market-microstructure papers; data costly"
+   },
+   {
+    "id": "GGR2006-PAIRS",
+    "name": "Pairs trading (distance method)",
+    "family": "mean reversion",
+    "grade": "B",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "out of scope: short selling",
+    "grade_why": "replicated, but profits fell sharply after 2002 (Do & Faff 2010)"
+   },
+   {
+    "id": "GHLZ2018-INTRADAY-MOM",
+    "name": "Market intraday momentum (first half-hour predicts last)",
+    "family": "intraday",
+    "grade": "B",
+    "account": "day trading",
+    "stage": "already tested",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "already tested: H-020 dead",
+    "grade_why": "two studies (Gao et al. 2018; Baltussen et al. 2021 link it to gamma hedging)"
+   },
+   {
+    "id": "KS2018-7.2-VIXBASIS",
+    "name": "VIX futures basis",
+    "family": "volatility",
+    "grade": "B",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 9,
+    "module": null,
+    "status": "out of scope: futures",
+    "grade_why": "documented roll yield; futures only"
+   },
+   {
+    "id": "LS1988-TOM",
+    "name": "Turn of the month",
+    "family": "calendar",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 13,
+    "module": null,
+    "status": "already tested: H-024 (testing; forward shadow)",
+    "grade_why": "replicated over 90 years in the source and abroad; may have weakened"
+   },
+   {
+    "id": "MM2017-VOLMAN",
+    "name": "Volatility-managed stock market exposure",
+    "family": "volatility",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "tested: dead (v3)",
+    "rank": null,
+    "score": 14,
+    "module": "volmanaged",
+    "status": "already tested: research loop cycle 1, 12 Dec 2026 (H-062 dead)",
+    "grade_why": "debated: Cederburg et al. 2020 find it fails out of sample for most factors"
+   },
+   {
+    "id": "N2012-VIX-REVERSAL",
+    "name": "Short-term reversal when the VIX is high",
+    "family": "mean reversion",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "coded, queued",
+    "rank": null,
+    "score": 10,
+    "module": "vix_reversal",
+    "status": "implemented",
+    "grade_why": "one strong study (liquidity provision); short-term reversal itself is replicated but cost-sensitive"
+   },
+   {
+    "id": "A2012-GEM",
+    "name": "Dual momentum (global equities momentum)",
+    "family": "momentum",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "already tested: H-059 dead",
+    "grade_why": "practitioner paper (SSRN)"
+   },
+   {
+    "id": "CA2009-RSI2",
+    "name": "Short-term RSI(2) pullbacks",
+    "family": "mean reversion",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "already tested: H-029 dead",
+    "grade_why": "practitioner book"
+   },
+   {
+    "id": "F2007-GTAA",
+    "name": "Tactical asset allocation with a 10-month average",
+    "family": "trend",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "already tested",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "already tested: H-060 dead",
+    "grade_why": "practitioner paper; one sample"
+   },
+   {
+    "id": "FF-SIZE",
+    "name": "Small-cap premium",
+    "family": "value",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "catalogued",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "catalogued",
+    "grade_why": "fails replication in JKP (size theme below 75%) and HXZ"
+   },
+   {
+    "id": "GAP-FADE",
+    "name": "Fade large opening gaps (SPY)",
+    "family": "intraday",
+    "grade": "C",
+    "account": "day trading",
+    "stage": "catalogued",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "catalogued: queued for the day-trader replay harness (tools/yearsim), not the daily-close pipeline",
+    "grade_why": "practitioner claims; mixed blog evidence"
+   },
+   {
+    "id": "GW2008-VALUATION-TIMING",
+    "name": "Market timing on valuation ratios (dividend yield, CAPE)",
+    "family": "value",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "catalogued",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "catalogued: the evidence is against it",
+    "grade_why": "fails out of sample (Goyal & Welch 2008)"
+   },
+   {
+    "id": "GZ2012-CREDIT-LEAD",
+    "name": "Credit leads stocks (HYG vs IEF)",
+    "family": "other",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "coded, queued",
+    "rank": null,
+    "score": 11,
+    "module": "credit_lead",
+    "status": "implemented",
+    "grade_why": "practitioner rule; the academic link (credit spreads predict activity) is about the economy, not short-term stock timing"
+   },
+   {
+    "id": "IPO-INDEX-ADD",
+    "name": "S&P 500 index additions",
+    "family": "event-driven",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "catalogued",
+    "rank": null,
+    "score": 10,
+    "module": null,
+    "status": "catalogued",
+    "grade_why": "effect shrank to near zero after 2000s (Patel & Welch 2017)"
+   },
+   {
+    "id": "J2017-VIXTS-TIMING",
+    "name": "Equity timing on the VIX term structure",
+    "family": "volatility",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "coded, queued",
+    "rank": null,
+    "score": 9,
+    "module": "vix_ts",
+    "status": "implemented",
+    "grade_why": "practitioner rule; the related academic result (Johnson 2017) is about volatility assets, not stock timing"
+   },
+   {
+    "id": "KS2018-2-OPTIONS",
+    "name": "Option strategies (chapter 2: spreads, straddles, condors...)",
+    "family": "other",
+    "grade": "C",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 7,
+    "module": null,
+    "status": "out of scope: options",
+    "grade_why": "describes payoffs"
+   },
+   {
+    "id": "KS2018-3.13-3MA",
+    "name": "Three moving averages (SPY)",
+    "family": "trend",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "coded, queued",
+    "rank": null,
+    "score": 10,
+    "module": "three_ma",
+    "status": "implemented",
+    "grade_why": "practitioner rule; the two-average version (BLL 1992) is in the literature but its edge faded after costs"
+   },
+   {
+    "id": "KS2018-3.14-PIVOT",
+    "name": "Support and resistance (pivot points)",
+    "family": "other",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "blocked",
+    "rank": null,
+    "score": 9,
+    "module": null,
+    "status": "blocked: needs daily high and low",
+    "grade_why": "not graded"
+   },
+   {
+    "id": "KS2018-3.15-CHANNEL",
+    "name": "Channel (Donchian) breakout",
+    "family": "trend",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": null,
+    "score": 10,
+    "module": "donchian",
+    "status": "already tested: research loop cycle 1, 12 Dec 2026 (H-064 dead)",
+    "grade_why": "practitioner rule; turtle-style track records only"
+   },
+   {
+    "id": "KS2018-4.4-IBS",
+    "name": "Internal bar strength (SPY)",
+    "family": "mean reversion",
+    "grade": "C",
+    "account": "day trading / long-term",
+    "stage": "coded, queued",
+    "rank": null,
+    "score": 9,
+    "module": "ibs",
+    "status": "implemented",
+    "grade_why": "practitioner rule with blog back-tests; no peer-reviewed replication found"
+   },
+   {
+    "id": "ZA2023-ORB",
+    "name": "Opening-range breakout",
+    "family": "intraday",
+    "grade": "C",
+    "account": "day trading",
+    "stage": "already tested",
+    "rank": null,
+    "score": 8,
+    "module": null,
+    "status": "already tested: H-006 (the day trader's rules; 2025-26 replay -0.4%)",
+    "grade_why": "one practitioner study (SSRN), not peer-reviewed"
+   },
+   {
+    "id": "CA2009-RSI2-TQQQ",
+    "name": "RSI(2) dip-buying on leveraged ETFs",
+    "family": "mean reversion",
+    "grade": "D",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 4,
+    "module": null,
+    "status": "out of scope: leverage; the unlevered RSI-2 is dead (H-029)",
+    "grade_why": "social-media back-tests only"
+   },
+   {
+    "id": "FABER-200D-LEVERAGED",
+    "name": "SPY 200-day average with leveraged ETFs (TQQQ/UPRO)",
+    "family": "trend",
+    "grade": "D",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 5,
+    "module": null,
+    "status": "out of scope: leverage breaks the hard limits",
+    "grade_why": "forum and TradingView scripts; back-tests shown are simulated pre-inception leveraged returns"
+   },
+   {
+    "id": "WHEEL-0DTE",
+    "name": "The wheel and 0DTE iron condors",
+    "family": "volatility",
+    "grade": "D",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 2,
+    "module": null,
+    "status": "out of scope: options",
+    "grade_why": "social-media claims"
+   }
+  ],
+  "frozen": "2026-12-12T17:36:45Z"
+ }
 }
