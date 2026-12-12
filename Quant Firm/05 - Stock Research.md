@@ -15,10 +15,10 @@ Research only, paper only: nothing here places orders. Family **QF-EQ-1**, 4 rul
 
 | Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Deflated Sharpe (family / of record) | Gate |
 |---|---|---|---|---|---|---|
-| E1-momentum | +12.8% | 0.59 | 0.80 | 21.2% | 0.887 / 0.177 | FAIL: deflated_sharpe |
-| E2-low-vol | +9.1% | 0.55 | 0.52 | 20.7% | 0.854 / 0.161 | FAIL: deflated_sharpe |
-| E3-mom-lowvol | +9.4% | 0.56 | 0.74 | 19.1% | 0.857 / 0.166 | FAIL: deflated_sharpe |
-| E4-momentum-trend | +4.1% | 0.18 | 0.43 | 26.9% | 0.475 / 0.015 | FAIL: deflated_sharpe, max_drawdown |
+| E1-momentum | +12.8% | 0.59 | 0.80 | 21.2% | 0.886 / 0.175 | FAIL: deflated_sharpe |
+| E2-low-vol | +9.1% | 0.55 | 0.52 | 20.7% | 0.853 / 0.159 | FAIL: deflated_sharpe |
+| E3-mom-lowvol | +9.5% | 0.56 | 0.76 | 19.1% | 0.859 / 0.167 | FAIL: deflated_sharpe |
+| E4-momentum-trend | +4.1% | 0.18 | 0.43 | 26.9% | 0.474 / 0.015 | FAIL: deflated_sharpe, max_drawdown |
 | SPY | +14.3% | 0.79 | 1.15 | 23.9% | benchmark |  |
 | EW-members | +11.6% | 0.59 | 0.91 | 27.6% | benchmark |  |
 
@@ -44,7 +44,7 @@ Gates: out-of-sample Sharpe at least 0.3 on the last 30% of months, deflated Sha
 
 - **E1-momentum**: Top 50 S&P 500 members by 12-1 month return (12 months ago to 1 month ago), equal weight, monthly. Holds now: SNDK, MRNA, LITE, MU, STX, DELL, WDC, INTC, MRVL, HPE, AMD, VLO …
 - **E2-low-vol**: Lowest 50 S&P 500 members by 252-day volatility of daily returns, equal weight, monthly. Holds now: BRK.B, REG, ATO, L, FE, FRT, EVRG, DUK, WEC, PNW, O, AFL …
-- **E3-mom-lowvol**: Top 50 by the average of the momentum rank and the low-volatility rank, equal weight, monthly. Holds now: JNJ, TRV, NDSN, KO, BNY, STT, PFG, HST, IEX, CSX, GL, USB …
+- **E3-mom-lowvol**: Top 50 by the average of the momentum rank and the low-volatility rank, equal weight, monthly. Holds now: JNJ, TRV, NDSN, KO, BNY, STT, PFG, IEX, HST, CSX, USB, GL …
 - **E4-momentum-trend**: E1 while SPY closes above its 10-month average at month end, else BIL. Holds now: SNDK, MRNA, LITE, MU, STX, DELL, WDC, INTC, MRVL, HPE, AMD, VLO …
 
 ## Theme baskets (family QF-THEME-1, Oliver's ideas, registered 2026-12-09)
@@ -53,9 +53,9 @@ Picked with today's knowledge, so the history below is flattered by hindsight. T
 
 | Basket | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) |
 |---|---|---|---|---|---|---|
-| T1-musk-ecosystem | +34.8% | 1.13 | 0.79 | 25.7% | 0.78 | 0.993 / 0.035 |
-| T2-ai-compute-power | +37.5% | 1.35 | 1.27 | 29.7% | 0.82 | 0.999 / 0.135 |
-| T3-musk-plus-ai | +35.6% | 1.30 | 1.11 | 20.0% | 0.85 | 0.999 / 0.103 |
+| T1-musk-ecosystem | +34.8% | 1.13 | 0.79 | 25.7% | 0.78 | 0.993 / 0.036 |
+| T2-ai-compute-power | +37.5% | 1.35 | 1.27 | 29.7% | 0.82 | 0.999 / 0.136 |
+| T3-musk-plus-ai | +35.6% | 1.30 | 1.11 | 20.0% | 0.85 | 0.999 / 0.104 |
 | T4-us-grid | +26.5% | 1.04 | 0.92 | 29.8% | 0.74 | 0.985 / 0.019 |
 | T5-space | +23.2% | 0.61 | 1.06 | 60.5% | 0.46 | 0.815 / 0.000 |
 | SPY | +14.9% | 0.86 | 1.00 | 23.9% | 1.00 | benchmark |
@@ -65,7 +65,7 @@ Picked with today's knowledge, so the history below is flattered by hindsight. T
 
 | Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Correlation with SPY | Deflated Sharpe (family / of record) | Gate |
 |---|---|---|---|---|---|---|---|
-| C1-trend-riskparity | +5.7% | 0.52 | 0.58 | 9.7% | 0.69 | 0.938 / 0.271 | FAIL: deflated_sharpe |
+| C1-trend-riskparity | +5.7% | 0.52 | 0.58 | 9.7% | 0.69 | 0.938 / 0.270 | FAIL: deflated_sharpe |
 | SPY | +14.3% | 0.79 | 1.15 | 23.9% | 1.00 | benchmark |  |
 
 - **C1-trend-riskparity**: Monthly, at the last close of the month: every asset in the 11 SPDR sector ETFs plus IEF, TLT and GLD with 12 months of history gets a weight proportional to 1 / its 63-day volatility (weights sum to 100%); an asset whose close is not above its 10-month average hands its weight to BIL (cash). 10 bps cost per unit of turnover. Holds now: BIL 57%, XLF 8%, XLRE 8%, XLB 7%, XLP 6%, XLV 6%, XLE 5%, XLK 4%
