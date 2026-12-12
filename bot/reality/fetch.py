@@ -267,24 +267,42 @@ def release_numbers(cik: int, accn: str) -> dict:
     return {"document": base + (ex[0] if ex else ""), "note": "no revenue or guidance sentence in the common form"}
 
 
-def reactions(api, symbol: str, times: list[str]) -> dict:
+def capped_end(end: str, at: datetime | None = None) -> str:
+    """Alpaca's free plan refuses SIP data of the last 15 minutes ("subscription does not permit querying recent SIP
+    data"), also when a request merely ENDS in that window or in the future. An end later than 20 minutes ago becomes
+    20 minutes ago; an earlier end is returned as it was given."""
+    at = at or datetime.now(timezone.utc)
+    lim = at - timedelta(minutes=20)
+    e = datetime.fromisoformat(end.replace("Z", "+00:00"))
+    if e.tzinfo is None:
+        e = e.replace(tzinfo=timezone.utc)
+    return end if e <= lim else lim.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def reactions(api, symbol: str, times: list[str], at: datetime | None = None) -> dict:
     """Close-to-close reaction to each release time, the symbol and SPY (split- and dividend-adjusted daily bars,
-    used inside the run and never saved): last close at or before the release -> close of the first session after it."""
+    used inside the run and never saved): last close at or before the release -> close of the first session after it.
+    For a release of the last few days the request stops 20 minutes ago (see capped_end), and a session that has not
+    closed yet (before 16:20 New York on its day) is not used as a close."""
     from datetime import datetime as DT
     from zoneinfo import ZoneInfo
     ny = ZoneInfo("America/New_York")
     if not times:
         return {}
+    at = at or datetime.now(timezone.utc)
     a = (min(times)[:10])
     b = max(times)[:10]
     start = (DT.fromisoformat(a) - timedelta(days=10)).date().isoformat()
-    end = (DT.fromisoformat(b) + timedelta(days=10)).date().isoformat()
+    end = capped_end((DT.fromisoformat(b) + timedelta(days=10)).date().isoformat(), at)
+    now_ny = at.astimezone(ny)
+    closed = now_ny.date() if (now_ny.hour, now_ny.minute) >= (16, 20) else now_ny.date() - timedelta(days=1)
     closes = {}
     hashes = {}
     for s in (symbol, "SPY"):
         bars_, h = bars(api, s, start, end, timeframe="1Day", adjustment="all")
         hashes[s] = h
-        closes[s] = [(DT.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(ny).date().isoformat(), float(x["c"])) for x in bars_]
+        days = [(DT.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(ny).date(), float(x["c"])) for x in bars_]
+        closes[s] = [(d.isoformat(), c) for d, c in days if d <= closed]
     out = {}
     for t in times:
         tt = DT.fromisoformat(t.replace("Z", "+00:00")).astimezone(ny)

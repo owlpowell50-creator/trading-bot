@@ -13,6 +13,7 @@ from bot.reality import brokers as BR
 from bot.reality import consensus as C
 from bot.reality import events as EV
 from bot.reality import execution as X
+from bot.reality import fetch as FT
 from bot.reality import forward as FW
 from bot.reality import forward_checks as FC
 from bot.reality import fresh as FR
@@ -641,6 +642,38 @@ class TestReleaseRevisit(unittest.TestCase):
         self.assertEqual(FR.results_to_refresh(f, {"A-1", "A-2"}, "2026-12-11"), ([], ["A-2"]))
         self.assertEqual(FR.results_to_refresh(f, {"A-1", "A-2"}, "2026-12-16"), ([], ["A-2"]))
         self.assertEqual(FR.results_to_refresh(f, {"A-1", "A-2"}, "2026-12-17"), ([], []))               # 7 days later: left alone
+
+
+class TestReactionToAFreshRelease(unittest.TestCase):
+    def test_the_request_stops_20_minutes_ago_and_an_unfinished_session_is_not_a_close(self):
+        from datetime import datetime as DT, timezone as TZ
+        seen = []
+
+        class Api:                                              # SYNTHETIC daily closes of 9, 10 and 11 Dec 2026
+            def get(self, host, path, q):
+                seen.append(q["end"])
+                px = {"ZZZ": [100, 104, 110], "SPY": [500, 505, 520]}[path.split("/")[3]]
+                return {"bars": [{"t": f"2026-12-{d:02d}T05:00:00Z", "c": c} for d, c in zip((9, 10, 11), px)]}
+
+        # released 10 Dec at 21:20 UTC (16:20 New York, after the close); asked on 11 Dec at 23:15 UTC (18:15 New York)
+        r = FT.reactions(Api(), "ZZZ", ["2026-12-10T21:20:01Z"], at=DT(2026, 12, 11, 23, 15, tzinfo=TZ.utc))
+        self.assertEqual(seen, ["2026-12-11T22:55:00Z"] * 2)                                        # not 20 Dec: recent SIP data is refused
+        x = r["reactions"]["2026-12-10T21:20:01Z"]
+        self.assertAlmostEqual(x["return"], 110 / 104 - 1)                                          # 10 Dec close -> 11 Dec close
+        self.assertAlmostEqual(x["abnormal"], (110 / 104 - 1) - (520 / 505 - 1))
+        # asked during the 11 Dec session (15:00 UTC, 10:00 New York): 11 Dec has no close yet, so no reaction is recorded
+        r2 = FT.reactions(Api(), "ZZZ", ["2026-12-10T21:20:01Z"], at=DT(2026, 12, 11, 15, 0, tzinfo=TZ.utc))
+        self.assertEqual(r2["reactions"], {})
+        # a release of months ago is asked for as before (the end date stays a date)
+        seen.clear()
+        FT.reactions(Api(), "ZZZ", ["2026-09-24T20:17:37Z"], at=DT(2026, 12, 11, 23, 15, tzinfo=TZ.utc))
+        self.assertEqual(seen, ["2026-10-04"] * 2)
+
+
+    def test_a_release_without_consensus_still_keeps_its_measured_reaction(self):
+        a = C.assess(None, {"abnormal": -0.012})
+        self.assertEqual((a["status"], a["abnormal_return"]), ("NO CONSENSUS", -0.012))             # a reaction is not a surprise
+        self.assertNotIn("abnormal_return", C.assess(None, None))
 
 
 class TestEitherPaperKeyReadsMarketData(unittest.TestCase):
