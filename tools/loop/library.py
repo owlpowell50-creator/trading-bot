@@ -5,7 +5,8 @@ text, table or figure of any paper or book is copied. Read the sources at the li
 
 Every entry:
   id            library id (cited by the strategy module's LIBRARY_ID)
-  source        authors, year, title, where published, section, pages, link; `page_note` says what was checked
+  source        authors, year, title, where published, section, pages, link (doi:... or ssrn:..., resolved by
+                doi.org and the SSRN abstract page); `page_note` says what was checked
   hypothesis    why it should work, in plain English (our summary)
   rules         the rules as we code them (the module's RULES is the exact, parameterised version)
   universe      what it trades in our accounts
@@ -17,7 +18,7 @@ Every entry:
 
 On "151 Trading Strategies": the authors' preprint is on SSRN (abstract 3247865) and arXiv (1912.04492, a Spanish
 translation). The 2018 Palgrave/Springer edition is marked RETRACTED by the publisher "due to copyright issues regarding
-the images" (checked 12 Dec 2026 on link.springer.com); we cite section numbers of the preprint and the original
+the images" (checked 12 Dec 2026 on the publisher's site); we cite section numbers of the preprint and the original
 papers those sections point to, and we do not rely on the book's figures. Page numbers are given only where checked.
 """
 from __future__ import annotations
@@ -26,7 +27,7 @@ from typing import Dict, List
 
 KS = {"authors": "Z. Kakushadze, J. A. Serur", "year": 2018, "title": "151 Trading Strategies",
       "where": "SSRN preprint 3247865 (Palgrave edition retracted by the publisher over image copyright)",
-      "url": "https://papers.ssrn.com/abstract=3247865"}
+      "url": "ssrn:3247865"}
 NOT_CHECKED = "abstract-level claim written from our reading; wording and figures not yet checked against the paper"
 
 
@@ -42,7 +43,7 @@ def _paper(authors, year, title, where, pages, url, section="whole paper") -> di
 CATALOG: List[dict] = [
     {"id": "MOP2012-TSMOM", "name": "Time-series momentum across asset classes",
      "source": _paper("T. J. Moskowitz, Y. H. Ooi, L. H. Pedersen", 2012, "Time series momentum",
-                      "Journal of Financial Economics 104(2)", "228-250", "https://doi.org/10.1016/j.jfineco.2011.11.003"),
+                      "Journal of Financial Economics 104(2)", "228-250", "doi:10.1016/j.jfineco.2011.11.003"),
      "also": [_ks("4.6", "Multi-asset trend following"), _ks("10.4", "Trend following (futures)")],
      "hypothesis": "An asset's own past-year return predicts its next month's return: trends persist for months because "
                    "investors under-react to news and then over-react, so holding what has risen over the past year and "
@@ -56,7 +57,7 @@ CATALOG: List[dict] = [
      "overlap": ["H-008 CORE (absolute and relative momentum, alive)", "H-060 Faber timing (dead)"]},
     {"id": "MM2017-VOLMAN", "name": "Volatility-managed stock market exposure",
      "source": _paper("A. Moreira, T. Muir", 2017, "Volatility-managed portfolios", "Journal of Finance 72(4)", "1611-1644",
-                      "https://doi.org/10.1111/jofi.12513"),
+                      "doi:10.1111/jofi.12513"),
      "hypothesis": "Volatility clusters but expected returns do not rise as much as risk when volatility jumps, so holding "
                    "less stock after a volatile month and more after a calm one improves return per unit of risk.",
      "rules": "Monthly: hold SPY at target volatility / last month's realised volatility, at most 100%; rest in cash.",
@@ -67,7 +68,7 @@ CATALOG: List[dict] = [
      "fit": "yes", "status": "implemented", "module": "volmanaged", "priority": 2, "overlap": []},
     {"id": "BLL1992-VMA", "name": "Variable-length moving-average rule",
      "source": _paper("W. Brock, J. Lakonishok, B. LeBaron", 1992, "Simple technical trading rules and the stochastic "
-                      "properties of stock returns", "Journal of Finance 47(5)", "1731-1764", "https://doi.org/10.1111/j.1540-6261.1992.tb04681.x"),
+                      "properties of stock returns", "Journal of Finance 47(5)", "1731-1764", "doi:10.1111/j.1540-6261.1992.tb04681.x"),
      "also": [_ks("3.12", "Two moving averages")],
      "hypothesis": "Prices trend for long enough that being invested while the short average is above the long one and "
                    "out while it is below avoids part of the deep falls at a small cost in missed gains.",
@@ -89,7 +90,7 @@ CATALOG: List[dict] = [
      "fit": "yes", "status": "implemented", "module": "donchian", "priority": 4, "overlap": ["H-052 Parabolic SAR (dead)"]},
     {"id": "BJ2002-HALLOWEEN", "name": "Halloween indicator (sell in May)",
      "source": _paper("S. Bouman, B. Jacobsen", 2002, "The Halloween indicator, 'Sell in May and go away': another puzzle",
-                      "American Economic Review 92(5)", "1618-1635", "https://doi.org/10.1257/000282802762024683"),
+                      "American Economic Review 92(5)", "1618-1635", "doi:10.1257/000282802762024683"),
      "hypothesis": "Stock returns from November to April have been much higher than from May to October in most markets, "
                    "possibly linked to summer holidays; holding stocks only in the winter half keeps most of the return "
                    "with half the time at risk.",
@@ -101,7 +102,7 @@ CATALOG: List[dict] = [
      "overlap": ["H-024 turn of the month (testing)", "H-037 pre-holiday (dead)", "H-055 January Barometer (dead)"]},
     {"id": "AFP2012-RP", "name": "Risk parity (unlevered)",
      "source": _paper("C. S. Asness, A. Frazzini, L. H. Pedersen", 2012, "Leverage aversion and risk parity",
-                      "Financial Analysts Journal 68(1)", "47-59", "https://doi.org/10.2469/faj.v68.n1.1"),
+                      "Financial Analysts Journal 68(1)", "47-59", "doi:10.2469/faj.v68.n1.1"),
      "hypothesis": "Investors who cannot borrow overweight risky assets, so safer assets earn more per unit of risk; a "
                    "portfolio that gives each asset class the same risk earns a better Sharpe ratio than a stock-heavy one.",
      "rules": "Monthly: weight each asset class by the inverse of its recent volatility, adding up to 100%.",
@@ -113,7 +114,7 @@ CATALOG: List[dict] = [
     # --- already in the ledger: the memory stops these from being re-tested
     {"id": "F2007-GTAA", "name": "Tactical asset allocation with a 10-month average",
      "source": _paper("M. T. Faber", 2007, "A quantitative approach to tactical asset allocation",
-                      "Journal of Wealth Management 9(4)", "69-79", "https://doi.org/10.3905/jwm.2007.674809"),
+                      "Journal of Wealth Management 9(4)", "69-79", "doi:10.3905/jwm.2007.674809"),
      "hypothesis": "Holding each asset class only while it is above its 10-month average avoids most of the deep bear markets.",
      "rules": "Monthly: equal-weight five asset classes, each only while its close is above its 10-month average.",
      "universe": "SPY, EFA, IEF, VNQ, DBC", "data": "in data/history.csv",
@@ -122,7 +123,7 @@ CATALOG: List[dict] = [
     {"id": "A2012-GEM", "name": "Dual momentum (global equities momentum)",
      "source": {"authors": "G. Antonacci", "year": 2012, "title": "Risk premia harvesting through dual momentum",
                 "where": "SSRN working paper 2042750", "section": "whole paper", "pages": None, "page_note": "page not checked",
-                "url": "https://papers.ssrn.com/abstract=2042750"},
+                "url": "ssrn:2042750"},
      "also": [_ks("4.1.2", "Dual-momentum sector rotation")],
      "hypothesis": "Relative momentum (which market) plus absolute momentum (is it beating cash) keeps the trend's gains and dodges bear markets.",
      "rules": "Monthly: the better of US and foreign stocks by 12-month return while it beats T-bills, else bonds.",
@@ -132,7 +133,7 @@ CATALOG: List[dict] = [
     {"id": "KS2018-4.1-SECTOR", "name": "Sector momentum rotation",
      "source": _ks("4.1", "Sector momentum rotation"),
      "also": [_paper("T. J. Moskowitz, M. Grinblatt", 1999, "Do industries explain momentum?", "Journal of Finance 54(4)",
-                     "1249-1290", "https://doi.org/10.1111/0022-1082.00146")],
+                     "1249-1290", "doi:10.1111/0022-1082.00146")],
      "hypothesis": "Industries that led over the past months keep leading for a while.",
      "rules": "Monthly: hold the top sector funds by 6-12 month return.", "universe": "sector ETFs",
      "data": "sector ETFs are not in data/history.csv (sector mutual funds are, in data/universe.csv)",
@@ -156,7 +157,7 @@ CATALOG: List[dict] = [
      "fit": "yes", "status": "already tested: H-029 dead", "ledger": "H-029", "priority": 93, "overlap": ["H-029"]},
     {"id": "LS1988-TOM", "name": "Turn of the month",
      "source": _paper("J. Lakonishok, S. Smidt", 1988, "Are seasonal anomalies real? A ninety-year perspective",
-                      "Review of Financial Studies 1(4)", "403-425", "https://doi.org/10.1093/rfs/1.4.403"),
+                      "Review of Financial Studies 1(4)", "403-425", "doi:10.1093/rfs/1.4.403"),
      "hypothesis": "Returns cluster around the turn of the month (pay-day flows).", "rules": "Hold SPY from the last trading day to the third of the next month.",
      "universe": "SPY", "data": "in data/history.csv",
      "reported": {"claim": "Turn-of-the-month, pre-holiday and end-of-December returns are persistently high.", "checked": False, "basis": NOT_CHECKED},
@@ -185,7 +186,7 @@ CATALOG: List[dict] = [
      "overlap": ["BLL1992-VMA"]},
     {"id": "AHXZ2006-LOWVOL", "name": "Low-volatility anomaly",
      "source": _paper("A. Ang, R. J. Hodrick, Y. Xing, X. Zhang", 2006, "The cross-section of volatility and expected returns",
-                      "Journal of Finance 61(1)", "259-299", "https://doi.org/10.1111/j.1540-6261.2006.00836.x"),
+                      "Journal of Finance 61(1)", "259-299", "doi:10.1111/j.1540-6261.2006.00836.x"),
      "also": [_ks("3.4", "Low-volatility anomaly")],
      "hypothesis": "The most volatile stocks earn less than the least volatile ones.",
      "rules": "Hold the least volatile fifth of large US stocks, monthly.", "universe": "large US stocks",

@@ -125,16 +125,19 @@ def _imp_index(root: Path):
 
 def _imp_evidence(root: Path):
     out = []
-    for r in _rows_jsonl(root / "state" / "evidence" / "registry.jsonl"):
+    rows = _rows_jsonl(root / "state" / "evidence" / "registry.jsonl")
+    done = {(r.get("body") or {}).get("protocol_id"): (r.get("body") or {}).get("verdict") for r in rows
+            if (r.get("body") or {}).get("kind") == "result"}
+    for r in rows:
         b = r.get("body") or {}
         if b.get("kind") == "protocol":
             sp = b.get("spec") or {}
+            v = done.get(b["protocol_id"])
             out.append(("evidence", b["protocol_id"], sp.get("hypothesis"), (sp.get("trial_family") or {}).get("name"), None,
-                        None, None, None, None, "testing", "registered", None, (sp.get("trial_family") or {}).get("trials"),
+                        None, None, None, None, LOOP_STATUS.get(v, "testing") if v else "testing", v or "registered", None, (sp.get("trial_family") or {}).get("trials"),
                         None, r.get("recorded_at")))
         elif b.get("kind") == "result":
-            out.append(("evidence", b["protocol_id"] + ":result", None, None, None, b["protocol_id"], None, None, None,
-                        LOOP_STATUS.get(b.get("verdict"), "inconclusive"), b.get("verdict"), None, 0, None, r.get("recorded_at")))
+            continue                                    # the verdict is on the protocol's row
     return out
 
 

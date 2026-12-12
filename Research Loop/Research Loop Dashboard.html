@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research loop</title><style>
+body{margin:0;background:#020617;color:#e2e8f0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px} h1{font-size:20px;margin:0 0 4px} .sub{color:#94a3b8;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:14px;min-width:0}
+.card h2{font-size:14px;margin:0 0 10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
+.kpi{display:flex;gap:18px;flex-wrap:wrap} .kpi div b{display:block;font-size:22px} .kpi div span{color:#94a3b8;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px} td,th{padding:5px 6px;border-bottom:1px solid #1e293b;text-align:left}
+th{color:#94a3b8;font-weight:600} .ok{color:#22c55e} .bad{color:#ef4444} .empty{color:#94a3b8;padding:18px 0}
+pre{white-space:pre-wrap;font-size:12px;color:#cbd5e1} details.pm{border-bottom:1px solid #1e293b;padding:6px 0} summary{cursor:pointer}
+.agents td:first-child{white-space:nowrap} .wide{grid-column:1/-1} .table-wrap{overflow-x:auto}
+</style></head><body><main>
+<h1>Research loop</h1><div class="sub">Updated 2026-12-12T17:14:01Z · research only: the loop proposes, it never trades</div>
+<div class="grid">
+<div class="card"><h2>Agents</h2><svg viewBox="0 0 340 340" width="340" height="340" role="img" aria-label="agent ring"><circle cx="170" cy="170" r="118" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4 6"/><text x="170" y="166" text-anchor="middle" font-size="34" font-weight="700" fill="#e2e8f0">6/6</text><text x="170" y="190" text-anchor="middle" font-size="13" fill="#94a3b8">online</text><g><title>Library: 18 entries, 6 coded</title><circle cx="170.0" cy="52.0" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="3"/><circle cx="191.0" cy="31.0" r="6" fill="#22c55e"/><text x="170.0" y="56.0" text-anchor="middle" font-size="11" fill="#e2e8f0">Library</text></g><g><title>Coder: 6 modules import</title><circle cx="272.2" cy="111.0" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="3"/><circle cx="293.2" cy="90.0" r="6" fill="#22c55e"/><text x="272.2" y="115.0" text-anchor="middle" font-size="11" fill="#e2e8f0">Coder</text></g><g><title>Backtester: prices to 2026-12-09; 0 errors this cycle</title><circle cx="272.2" cy="229.0" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="3"/><circle cx="293.2" cy="208.0" r="6" fill="#22c55e"/><text x="272.2" y="233.0" text-anchor="middle" font-size="11" fill="#e2e8f0">Backtester</text></g><g><title>Critic: 8 post-mortems this cycle</title><circle cx="170.0" cy="288.0" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="3"/><circle cx="191.0" cy="267.0" r="6" fill="#22c55e"/><text x="170.0" y="292.0" text-anchor="middle" font-size="11" fill="#e2e8f0">Critic</text></g><g><title>Memory: log chain intact, 18 records</title><circle cx="67.8" cy="229.0" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="3"/><circle cx="88.8" cy="208.0" r="6" fill="#22c55e"/><text x="67.8" y="233.0" text-anchor="middle" font-size="11" fill="#e2e8f0">Memory</text></g><g><title>Risk lock: limits as approved; no stop active</title><circle cx="67.8" cy="111.0" r="30" fill="#0f172a" stroke="#22c55e" stroke-width="3"/><circle cx="88.8" cy="90.0" r="6" fill="#22c55e"/><text x="67.8" y="115.0" text-anchor="middle" font-size="11" fill="#e2e8f0">Risk lock</text></g></svg>
+<table class="agents"><tr><td class="ok">● Library</td><td>18 entries, 6 coded</td></tr><tr><td class="ok">● Coder</td><td>6 modules import</td></tr><tr><td class="ok">● Backtester</td><td>prices to 2026-12-09; 0 errors this cycle</td></tr><tr><td class="ok">● Critic</td><td>8 post-mortems this cycle</td></tr><tr><td class="ok">● Memory</td><td>log chain intact, 18 records</td></tr><tr><td class="ok">● Risk lock</td><td>limits as approved; no stop active</td></tr></table></div>
+<div class="card"><h2>Now</h2><div class="kpi"><div><b>Risk parity (unlevered) v1</b><span>current experiment</span></div>
+<div><b>cycle finished</b><span>stage</span></div><div><b>tsmom</b><span>next up</span></div></div>
+<h2 style="margin-top:16px">Last cycle</h2><div class="kpi"><div><b>6</b><span>tested</span></div><div><b>6</b><span>killed</span></div><div><b>2</b><span>patched</span></div><div><b>0</b><span>survivors</span></div><div><b>0</b><span>errors</span></div></div>
+<h2 style="margin-top:16px">Experiment memory</h2><div class="kpi"><div><b>8</b><span>loop tested</span></div>
+<div><b>8</b><span>dead</span></div><div><b>0</b><span>alive (survivors)</span></div>
+<div><b>0</b><span>promoted</span></div><div><b>240</b><span>all registries</span></div></div></div>
+<div class="card wide"><h2>Live paper P&amp;L against the benchmarks</h2><div class="grid"><div><svg viewBox="0 0 520 260" width="100%" role="img" aria-label="Paper account: long-term"><line x1="44" x2="476" y1="45.5" y2="45.5" stroke="#334155"/><text x="44" y="16" fill="#e2e8f0" font-size="16" font-weight="600">Paper account: long-term</text><text x="2" y="48" fill="#94a3b8" font-size="13">+0.1%</text><text x="2" y="220" fill="#94a3b8" font-size="13">-10.8%</text><text x="44" y="252" fill="#94a3b8" font-size="13">2026-11-12</text><text x="476" y="252" fill="#94a3b8" font-size="13" text-anchor="end">2026-12-11</text><polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="44.0,45.5 64.6,53.7 85.1,57.4 105.7,90.0 126.3,104.5 146.9,110.0 167.4,144.6 188.0,123.7 208.6,139.0 229.1,156.0 249.7,126.4 270.3,109.2 290.9,104.5 311.4,89.5 352.6,175.5 373.1,172.0 393.7,174.5 414.3,174.4"/><text x="516" y="20" fill="#38bdf8" font-size="13" text-anchor="end">long-term (paper) -8.2%</text><polyline fill="none" stroke="#f59e0b" stroke-width="1.4" points="44.0,45.5 64.6,44.0 85.1,66.2 105.7,91.8 126.3,108.7 146.9,141.8 167.4,170.4 188.0,126.8 208.6,114.1 229.1,109.1 270.3,91.3 290.9,89.8 311.4,86.5 332.0,76.8 352.6,79.8 373.1,91.7 393.7,102.0 414.3,92.4 434.9,92.5 455.4,140.2 476.0,142.7"/><text x="516" y="36" fill="#f59e0b" font-size="13" text-anchor="end">Dow -6.2%</text><polyline fill="none" stroke="#a78bfa" stroke-width="1.4" points="44.0,45.5 64.6,51.9 85.1,82.0 105.7,97.7 126.3,101.2 146.9,131.8 167.4,186.9 188.0,119.1 208.6,126.6 229.1,130.4 270.3,106.6 290.9,96.8 311.4,84.5 332.0,85.1 352.6,84.2 373.1,106.7 393.7,122.2 414.3,115.0 434.9,114.8 455.4,158.6 476.0,152.6"/><text x="516" y="52" fill="#a78bfa" font-size="13" text-anchor="end">S&amp;P 500 -6.8%</text><polyline fill="none" stroke="#94a3b8" stroke-width="1.4" points="44.0,45.5 64.6,59.8 85.1,98.6 105.7,109.9 126.3,103.6 146.9,137.8 167.4,216.0 188.0,124.7 208.6,146.8 229.1,156.0 270.3,122.2 290.9,100.5 311.4,80.6 332.0,87.5 352.6,82.3 373.1,118.7 393.7,141.0 414.3,128.6 434.9,126.3 455.4,171.5 476.0,154.4"/><text x="516" y="68" fill="#94a3b8" font-size="13" text-anchor="end">Nasdaq -6.9%</text></svg></div><div><svg viewBox="0 0 520 260" width="100%" role="img" aria-label="Paper account: day-trader"><line x1="44" x2="476" y1="81.2" y2="81.2" stroke="#334155"/><text x="44" y="16" fill="#e2e8f0" font-size="16" font-weight="600">Paper account: day-trader</text><text x="2" y="48" fill="#94a3b8" font-size="13">+1.9%</text><text x="2" y="220" fill="#94a3b8" font-size="13">-7.0%</text><text x="44" y="252" fill="#94a3b8" font-size="13">2026-11-17</text><text x="476" y="252" fill="#94a3b8" font-size="13" text-anchor="end">2026-12-11</text><polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="44.0,81.2 69.4,86.5 94.8,73.0 120.2,78.8 145.6,87.3 171.1,108.6 196.5,119.4 247.3,134.1 298.1,134.2 323.5,113.5 348.9,118.5 374.4,118.6 399.8,118.6 425.2,118.6 450.6,118.6 476.0,118.6"/><text x="516" y="20" fill="#38bdf8" font-size="13" text-anchor="end">day-trader (paper) -1.9%</text><polyline fill="none" stroke="#f59e0b" stroke-width="1.4" points="44.0,81.2 69.4,102.4 94.8,144.0 120.2,179.8 145.6,125.1 171.1,109.2 196.5,103.0 221.9,80.6 247.3,78.7 272.7,74.5 298.1,62.4 323.5,66.2 348.9,81.1 374.4,94.0 399.8,82.0 425.2,82.1 450.6,142.0 476.0,145.1"/><text x="516" y="36" fill="#f59e0b" font-size="13" text-anchor="end">Dow -3.3%</text><polyline fill="none" stroke="#a78bfa" stroke-width="1.4" points="44.0,81.2 69.4,85.6 94.8,124.2 120.2,193.5 145.6,108.2 171.1,117.6 196.5,122.4 221.9,92.4 247.3,80.1 272.7,64.5 298.1,65.3 323.5,64.1 348.9,92.5 374.4,112.0 399.8,103.0 425.2,102.7 450.6,158.0 476.0,150.3"/><text x="516" y="52" fill="#a78bfa" font-size="13" text-anchor="end">S&amp;P 500 -3.6%</text><polyline fill="none" stroke="#94a3b8" stroke-width="1.4" points="44.0,81.2 69.4,73.2 94.8,116.6 120.2,216.0 145.6,100.0 171.1,128.1 196.5,139.7 221.9,96.8 247.3,69.3 272.7,44.0 298.1,52.8 323.5,46.1 348.9,92.3 374.4,120.8 399.8,105.0 425.2,102.1 450.6,159.5 476.0,137.7"/><text x="516" y="68" fill="#94a3b8" font-size="13" text-anchor="end">Nasdaq -2.9%</text></svg></div></div></div>
+<div class="card wide"><h2>Trial counts and overfitting checks</h2><div class="sub">Repository-wide trials 415
+(complete) · pass needs deflated Sharpe ≥ 0.95 at both counts</div><div class="table-wrap"><table>
+<tr><th>idea</th><th>ver</th><th>verdict</th><th>family trials</th><th>DSR family</th><th>global trials</th><th>DSR global</th><th>PBO</th><th>surface</th><th>holdout Sharpe</th></tr><tr><td>bll_ma</td><td>v1</td><td><span class="bad">rejected</span></td><td>12</td><td>0.84</td><td>390</td><td>0.37</td><td>0.60</td><td>narrow ridge</td><td>0.98</td></tr><tr><td>donchian</td><td>v1</td><td><span class="bad">rejected</span></td><td>12</td><td>0.72</td><td>403</td><td>0.23</td><td>0.47</td><td>narrow ridge</td><td>0.59</td></tr><tr><td>halloween</td><td>v1</td><td><span class="bad">rejected</span></td><td>1</td><td>0.97</td><td>405</td><td>0.12</td><td>–</td><td>single point</td><td>0.54</td></tr><tr><td>risk_parity</td><td>v1</td><td><span class="bad">rejected</span></td><td>8</td><td>0.83</td><td>414</td><td>0.28</td><td>0.75</td><td>broad plateau</td><td>0.77</td></tr><tr><td>tsmom</td><td>v1</td><td><span class="bad">rejected</span></td><td>15</td><td>0.74</td><td>316</td><td>0.31</td><td>0.87</td><td>narrow ridge</td><td>0.30</td></tr><tr><td>volmanaged</td><td>v3</td><td><span class="bad">rejected</span></td><td>60</td><td>0.65</td><td>378</td><td>0.40</td><td>0.74</td><td>broad plateau</td><td>0.71</td></tr></table></div></div>
+<div class="card"><h2>Latest post-mortems</h2><details class="pm"><summary><b>loop:volmanaged v1</b> · pattern: below_200d · patch: do not hold an ETF while it is below its 200-day average · survived: no</summary><pre>### Volatility-managed stock market exposure v1: what went wrong
+
+- Over the whole track it returned 8.4% a year with a worst fall of -32.2%; the verdict was **rejected**.
+- 26 of the 78 trades that ended by 2022-12-31 lost money (an average loss of -5.4% each).
+  - SPY bought 2008-09-30, sold 2008-12-31: -21.6%
+  - SPY bought 2020-02-28, sold 2020-03-31: -12.5%
+  - SPY bought 2022-03-31, sold 2022-04-29: -8.8%
+- Regimes where it lost money (and did worse than SPY or SPY rose): bear: lost -2.2% (SPY 3.4%).
+
+**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
+
+| tag | trades | mean return | rest | gap | Holm p |
+|---|---|---|---|---|---|
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 15 | 0.4% | 2.2% | 1.8% | 0.223 |
+| bought below the 200-day average | 23 | -0.4% | 2.8% | 3.2% | 0.144 |
+| bought while the 20-day volatility was above its one-year median | 43 | 0.7% | 3.3% | 2.6% | 0.157 |
+| bought after a losing month (21-day return below zero) | 36 | 0.8% | 2.8% | 2.1% | 0.223 |
+| bought after a run-up: more than 8% above the 50-day average | 2 | 6.8% | 1.8% | -5.0% | - |
+| bought while the US market (SPY) was below its 200-day average | 23 | -0.4% | 2.8% | 3.2% | 0.144 |
+
+**Diagnosis:** the losers share one entry-time trait: bought below the 200-day average. **Patch (v2):** do not hold an ETF while it is below its 200-day average. It is tested as a new version throug</pre></details><details class="pm"><summary><b>loop:volmanaged v2</b> · pattern: high_vol · patch: do not hold an ETF while its 20-day volatility is above its one-year median · survived: no</summary><pre>### Volatility-managed stock market exposure v2 (patched: below_200d): what went wrong
+
+- Over the whole track it returned 7.7% a year with a worst fall of -17.1%; the verdict was **rejected**.
+- 18 of the 43 trades that ended by 2022-12-31 lost money (an average loss of -3.2% each).
+  - SPY bought 2018-11-30, sold 2018-12-31: -8.8%
+  - SPY bought 2022-03-31, sold 2022-04-29: -8.8%
+  - SPY bought 2010-03-31, sold 2010-05-28: -6.5%
+
+**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
+
+| tag | trades | mean return | rest | gap | Holm p |
+|---|---|---|---|---|---|
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 3.2% | - | - |
+| bought while the 20-day volatility was above its one-year median | 18 | 0.7% | 5.0% | 4.3% | 0.086 |
+| bought after a losing month (21-day return below zero) | 13 | 1.8% | 3.8% | 2.0% | 0.255 |
+| bought after a run-up: more than 8% above the 50-day average | 1 | 1.8% | 3.2% | 1.4% | - |
+| bought while the US market (SPY) was below its 200-day average | 0 | - | 3.2% | - | - |
+
+**Diagnosis:** the losers share one entry-time trait: bought while the 20-day volatility was above its one-year median. **Patch (v3):** do not hold an ETF while its 20-day volatility is above its one-year median. It is tested as a new version through the whole pipeline and counts as one more trial.</pre></details><details class="pm"><summary><b>loop:tsmom v1</b> · pattern: none · patch: none · survived: –</summary><pre>### Time-series momentum across asset classes v1: what went wrong
+
+- Over the whole track it returned 5.9% a year with a worst fall of -20.5%; the verdict was **rejected**.
+- 276 of the 651 trades that ended by 2022-12-31 lost money (an average loss of -3.2% each).
+  - VNQ bought 2008-09-30, sold 2008-10-31: -31.7%
+  - DBC bought 2008-06-30, sold 2008-08-29: -15.7%
+  - DBC bought 2011-08-31, sold 2011-09-30: -14.6%
+
+**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
+
+| tag | trades | mean return | rest | gap | Holm p |
+|---|---|---|---|---|---|
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 65 | 0.7% | 0.8% | 0.1% | 1.0 |
+| bought below the 200-day average | 84 | 0.9% | 0.7% | -0.2% | 1.0 |
+| bought while the 20-day volatility was above its one-year median | 249 | 0.6% | 0.9% | 0.3% | 1.0 |
+| bought after a losing month (21-day return below zero) | 172 | 0.7% | 0.8% | 0.0% | 1.0 |
+| bought after a run-up: more than 8% above the 50-day average | 34 | 0.8% | 0.8% | -0.0% | 1.0 |
+| bought while the US market (SPY) was below its 200-day average | 100 | 0.6% | 0.8% | 0.2% | 1.0 |
+
+**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise.</pre></details><details class="pm"><summary><b>loop:volmanaged v3</b> · pattern: none · patch: none · survived: –</summary><pre>### Volatility-managed stock market exposure v3 (patched: below_200d, high_vol): what went wrong
+
+- Over the whole track it returned 6.1% a year with a worst fall of -12.5%; the verdict was **rejected**.
+- 12 of the 31 trades that ended by 2022-12-31 lost money (an average loss of -1.7% each).
+  - SPY bought 2019-04-30, sold 2019-05-31: -6.4%
+  - SPY bought 2007-08-31, sold 2008-01-31: -6.0%
+  - SPY bought 2014-08-29, sold 2014-09-30: -1.4%
+
+**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
+
+| tag | trades | mean return | rest | gap | Holm p |
+|---|---|---|---|---|---|
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 3.5% | - | - |
+| bought after a losing month (21-day return below zero) | 5 | 6.2% | 2.9% | -3.2% | - |
+| bought after a run-up: more than 8% above the 50-day average | 0 | - | 3.5% | - | - |
+| bought while the US market (SPY) was below its 200-day average | 0 | - | 3.5% | - | - |
+
+**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise.</pre></details><details class="pm"><summary><b>loop:bll_ma v1</b> · pattern: none · patch: none · survived: –</summary><pre>### Variable-length moving-average rule v1: what went wrong
+
+- Over the whole track it returned 7.1% a year with a worst fall of -17.8%; the verdict was **rejected**.
+- 7 of the 13 trades that ended by 2022-12-31 lost money (an average loss of -4.4% each).
+  - SPY bought 2022-02-02, sold 2022-02-23: -7.7%
+  - SPY bought 2015-10-28, sold 2016-01-07: -6.6%
+  - SPY bought 2018-11-09, sold 2018-11-20: -4.9%
+- Regimes where it lost money (and did worse than SPY or SPY rose): bear: lost -3.0% (SPY 3.4%); high volatility: lost -17.6% (SPY -5.4%).
+
+**The evidence** (trades carrying each entry-time tag against the rest; Holm-corrected permutation test):
+
+| tag | trades | mean return | rest | gap | Holm p |
+|---|---|---|---|---|---|
+| bought a falling knife: the price was below its 200-day average and that average was still sinking | 0 | - | 10.3% | - | - |
+| bought below the 200-day average | 0 | - | 10.3% | - | - |
+| bought while the 20-day volatility was above its one-year median | 11 | 10.5% | 9.0% | -1.5% | - |
+| bought after a losing month (21-day return below zero) | 2 | -4.5% | 13.0% | 17.5% | - |
+| bought after a run-up: more than 8% above the 50-day average | 1 | 45.4% | 7.4% | -38.0% | - |
+| bought while the US market (SPY) was below its 200-day average | 0 | - | 10.3% | - | - |
+
+**Diagnosis:** no entry-time trait separates the losing trades from the winners under the fixed rule, so no patch is proposed: a filter chosen anyway would be fitted to noise.</pre></details></div>
+<div class="card"><h2>Memory map</h2><svg viewBox="0 0 520 330" width="100%" role="img" aria-label="memory map"><line x1="294" y1="280" x2="326" y2="280" stroke="#94a3b8" stroke-width="1.5"/><line x1="194" y1="280" x2="226" y2="280" stroke="#94a3b8" stroke-width="1.5"/><text x="6" y="34" fill="#94a3b8" font-size="14">bll_ma</text><g><title>loop:bll_ma@v1: rejected </title><rect x="126" y="17" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="160" y="34" text-anchor="middle" fill="#e2e8f0" font-size="14">v1</text></g><text x="6" y="84" fill="#94a3b8" font-size="14">donchian</text><g><title>loop:donchian@v1: rejected </title><rect x="126" y="67" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="160" y="84" text-anchor="middle" fill="#e2e8f0" font-size="14">v1</text></g><text x="6" y="134" fill="#94a3b8" font-size="14">halloween</text><g><title>loop:halloween@v1: rejected </title><rect x="126" y="117" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="160" y="134" text-anchor="middle" fill="#e2e8f0" font-size="14">v1</text></g><text x="6" y="184" fill="#94a3b8" font-size="14">risk_parity</text><g><title>loop:risk_parity@v1: rejected </title><rect x="126" y="167" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="160" y="184" text-anchor="middle" fill="#e2e8f0" font-size="14">v1</text></g><text x="6" y="234" fill="#94a3b8" font-size="14">tsmom</text><g><title>loop:tsmom@v1: rejected </title><rect x="126" y="217" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="160" y="234" text-anchor="middle" fill="#e2e8f0" font-size="14">v1</text></g><text x="6" y="284" fill="#94a3b8" font-size="14">volmanaged</text><g><title>loop:volmanaged@v1: rejected </title><rect x="126" y="267" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="160" y="284" text-anchor="middle" fill="#e2e8f0" font-size="14">v1</text></g><g><title>loop:volmanaged@v2: rejected below_200d</title><rect x="226" y="267" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="260" y="284" text-anchor="middle" fill="#e2e8f0" font-size="14">v2</text></g><g><title>loop:volmanaged@v3: rejected below_200d, high_vol</title><rect x="326" y="267" width="68" height="24" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="2"/><text x="360" y="284" text-anchor="middle" fill="#e2e8f0" font-size="14">v3</text></g></svg><div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
+</div></main></body></html>
