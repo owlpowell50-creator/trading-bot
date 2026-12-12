@@ -4,7 +4,7 @@ categories:
 tags:
   - financial-brain-46
   - health-check
-updated: 2026-12-11 23:19 UTC
+updated: 2026-12-12 23:08 UTC
 generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 ---
 # Financial Brain 46.0 Daily Health
@@ -15,11 +15,11 @@ generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 > [!success] Nothing needs attention
 > No component failed, every hash-chained log is intact and no automatic stop trigger is active.
 
-**Checked:** 2026-12-11 23:19 UTC. **Kill switches:** 🟢 clear (no stop active).
+**Checked:** 2026-12-12 23:08 UTC. **Kill switches:** 🟢 clear (no stop active).
 
 ## Risk officer decisions since the last check
 
-Since 2026-12-10 23:33 UTC. Every paper order either bot tried to send went through the gate first.
+Since 2026-12-11 23:19 UTC. Every paper order either bot tried to send went through the gate first.
 
 | Bot | Orders reviewed | Approved | Rejected | Last rejections |
 |---|---|---|---|---|
@@ -32,11 +32,11 @@ Since 2026-12-10 23:33 UTC. Every paper order either bot tried to send went thro
 |---|---|---|
 | 🟡 DEGRADED | Market data (price files) | 10 series OK, 46 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fun); stale: AUDUSD=X, CL=F, DX-Y.NYB, EURUSD=X, FDFAX, FSCPX, FSDPX, FSELX, FSPTX,  |
 | 🟡 DEGRADED | SEC data | 8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-data branch holds restated values (F-004) and must not feed backtests |
-| 🟡 DEGRADED | Self-tests and playbook checks (Checks workflow) | 2026-12-11T22:04 push failure |
-| 🟡 DEGRADED | Scheduled jobs | Checks: DEGRADED (2026-12-11T22:04 push failure); Trading bot daily run: FAILED (2026-12-11T20:50 schedule failure); Heartbeat: FAILED (2026-12-11T00:18 schedule failure) |
+| 🟡 DEGRADED | Self-tests and playbook checks (Checks workflow) | 2026-12-12T00:16 push failure |
+| 🟡 DEGRADED | Scheduled jobs | Checks: DEGRADED (2026-12-12T00:16 push failure); Trading bot daily run: FAILED (2026-12-11T20:50 schedule failure); Heartbeat: FAILED (2026-12-12T00:12 schedule failure) |
 | ⚫ UNKNOWN | Trading opportunity agent (FB41) | bot/opportunity present; no functional check defined yet |
 | ⚫ UNKNOWN | Technical analyst (FB45) | bot/technical present; no functional check defined yet |
-| 🟢 HEALTHY | Macro data (FRED) | generated 2026-12-10T23:50 (1.0 days ago), errors none |
+| 🟢 HEALTHY | Macro data (FRED) | generated 2026-12-11T23:39 (1.0 days ago), errors none |
 | 🟢 HEALTHY | News intelligence (FB43) | source probe 2026-12-11T22:30; failing sources: none |
 | 🟢 HEALTHY | Learning journal integrity (39.0) | 5 hash-chained files verified intact |
 | 🟢 HEALTHY | Paper accounting (ledger vs broker fills) | ledger -1,700.87 vs broker -1,700.87 USD (gap -0.00) for trades to 2026-12-04; account change not explained by fills -17.77 |
@@ -56,11 +56,11 @@ Reference market day 2026-12-11: 10 series clean, 46 with items to investigate, 
 
 ## Scheduled jobs
 
-42 workflows; 3 whose last run did not succeed; Actions minutes in the last 7 days: 2970.3.
+42 workflows; 3 whose last run did not succeed; Actions minutes in the last 7 days: 2918.7.
 
-- Checks (`checks.yml`): DEGRADED, 2026-12-11T22:04 push failure; owner claude-1
+- Checks (`checks.yml`): DEGRADED, 2026-12-12T00:16 push failure; owner claude-1
 - Trading bot daily run (`daily.yml`): FAILED, 2026-12-11T20:50 schedule failure; owner claude-1
-- Heartbeat (`heartbeat.yml`): FAILED, 2026-12-11T00:18 schedule failure; owner claude-1
+- Heartbeat (`heartbeat.yml`): FAILED, 2026-12-12T00:12 schedule failure; owner claude-1
 
 ## Hash-chained logs
 
@@ -69,7 +69,7 @@ Reference market day 2026-12-11: 10 series clean, 46 with items to investigate, 
 | `state/fb46/audit_log.jsonl` | 48 | intact |
 | `state/fb46/cio_decisions.jsonl` | 2 | intact |
 | `state/fb46/gate_long-term.jsonl` | 3 | intact |
-| `state/fb46/health_log.jsonl` | 7 | intact |
+| `state/fb46/health_log.jsonl` | 8 | intact |
 | `state/fb46/lab_registry.jsonl` | 8 | intact |
 
 ## If something is red
