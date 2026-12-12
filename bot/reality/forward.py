@@ -195,11 +195,22 @@ def live_status(component: str, root: Path | None = None, at: str | None = None)
         bh = [(k, v) for k, v in ((a or {}).get("accounts") or {}).items() if k.endswith("(broker history)")]
         if not a or not bh or any(v.get("status") == "BLOCKED" for _, v in bh):
             return {"status": "BLOCKED", "why": "no broker activity history (python -m bot.reality fetch runs in GitHub)"}
-        age = at_dt - _ts(a["checked_at"])
+        # freshness is the age of the broker READ each ledger was compared with, not of the comparison: when an
+        # account cannot be read, the file of an earlier day is still on disk and still reconciles (9-11 Dec 2026)
+        reads = {}
+        for k, v in bh:
+            try:
+                reads[k.replace(" (broker history)", "")] = _ts(v["broker_as_of"])
+            except (KeyError, TypeError, ValueError, AttributeError):
+                reads[k.replace(" (broker history)", "")] = _ts(a["checked_at"])      # older files do not record the read time
+        name, oldest = min(reads.items(), key=lambda x: x[1])
+        age = at_dt - oldest
         if age > FRESH["accounting"]:
-            return {"status": "BLOCKED", "why": f"broker data is {age.days} days old"}
+            return {"status": "BLOCKED", "why": f"{name} broker data is {age.days} days old (read {oldest:%Y-%m-%d %H:%M} UTC)"}
         ok = all(v["reconciliation"]["ok"] for _, v in bh)
-        return {"status": "OPERATIONAL" if ok else "BLOCKED", "why": "reconciled with fresh broker data" if ok else "reconciliation failed"}
+        said = ", ".join(f"{k} {t:%Y-%m-%d %H:%M}" for k, t in sorted(reads.items()))
+        return {"status": "OPERATIONAL" if ok else "BLOCKED",
+                "why": f"reconciled with the broker as read (UTC): {said}" if ok else "reconciliation failed"}
     if component == "calendar":
         c = _load(root / "state" / "reality" / "calendar.json")
         if not c:
@@ -296,7 +307,8 @@ def scorecard(root: Path | None = None, replay_summary: dict | None = None) -> d
                                           f"simulated {replay_summary['on_compared_trades']['realistic']:,.0f}, actual {replay_summary['on_compared_trades']['actual']:,.0f}"
                                           if replay_summary else ""),
                               "evidence": "state/costs.json, state/reality/replay_day_trades.json"},
-        "Portfolio reconciliation": {"value": f"long-term {lt.get('reconciliation', {}).get('status')}, day trader {dt.get('reconciliation', {}).get('status')}",
+        "Portfolio reconciliation": {"value": f"long-term {lt.get('reconciliation', {}).get('status')} (broker read {str(lt.get('broker_as_of'))[:16]}), "
+                                              f"day trader {dt.get('reconciliation', {}).get('status')} (broker read {str(dt.get('broker_as_of'))[:16]})",
                                      "evidence": "state/reality/accounting.json"},
         "Risk-limit compliance": {"value": "kill-switch limits unchanged and never loosened; no CRO stop tripped",
                                   "evidence": "state/reality/approved_limits.json, FB46 daily health"},
@@ -354,6 +366,16 @@ def start_experiment(name: str, strategies: list[str], by: str) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------- shadow trials
+def bracket_side_ref(d: dict) -> tuple[str | None, float | None]:
+    """The order side and the reference (entry) price of a journalled shadow decision. The opening-range pair logs
+    planned.side ('buy'/'sell') and planned.ref; the skill pack logs a top-level side ('LONG'/'SHORT') and
+    planned.entry. Nothing is guessed: a decision that states neither shape gives None."""
+    p = d.get("planned") or {}
+    side = p.get("side") or {"LONG": "buy", "SHORT": "sell"}.get(str(d.get("side") or "").upper())
+    ref = p.get("ref") if p.get("ref") is not None else p.get("entry")
+    return (side if side in ("buy", "sell") else None), (float(ref) if ref is not None else None)
+
+
 def ingest_shadow_decisions(root: Path | None = None, path: Path | None = None) -> dict:
     """Every 'shadow-enter' decision the day trader journals in no-trade mode becomes a shadow prediction: the bracket
     it would have placed (side, reference price, stop, target, flat by 15:55 New York). Registered at the bot's own
@@ -376,8 +398,9 @@ def ingest_shadow_decisions(root: Path | None = None, path: Path | None = None) 
         rid = f"PRED-{d.get('version')}-{d['instrument']['ticker']}-{d['decision_ts']}"
         if Log(path or PRED_FILE).get(rid):
             continue
+        side, ref = bracket_side_ref(d)
         predict(d.get("version"), d["instrument"]["ticker"], d["decision_ts"],
-                {"kind": "bracket", "side": p.get("side"), "ref": p.get("ref"), "stop": p.get("stop"), "target": p.get("target"),
+                {"kind": "bracket", "side": side, "ref": ref, "stop": p.get("stop"), "target": p.get("target"),
                  "claim": "the target is reached before the stop, flat by 15:55 New York"}, horizon,
                 {"data_as_of": d["decision_ts"], "journal_record": r["id"],
                  "registration": "the bot's own log at the decision time; committed to the repository after the close"},
@@ -386,39 +409,58 @@ def ingest_shadow_decisions(root: Path | None = None, path: Path | None = None) 
     return {"added": n}
 
 
-def resolve_shadow(fetch_bars, api, path: Path | None = None) -> dict:
+def resolve_shadow(fetch_bars, api, path: Path | None = None, root: Path | None = None) -> dict:
     """GitHub: the outcome of each unresolved shadow bracket from that day's SIP 5-minute bars (simulated level 3 and
-    idealized), as a resolution record. A bracket that reaches both on one bar counts as the stop (ambiguous)."""
+    idealized), as a resolution record. A bracket that reaches both on one bar counts as the stop (ambiguous).
+
+    A prediction stored without its side or reference price (the 11 Dec 2026 skill-pack record: the ingest then read
+    only the opening-range pair's field names) takes them from the journal record it cites, which the bot wrote at
+    the decision; the resolution says so. One prediction that cannot be resolved is reported and does not stop the
+    others."""
     from datetime import datetime as DT, time as TM
     from zoneinfo import ZoneInfo
     from . import replay as RP
     L = Log(path or PRED_FILE)
     done = {r["ref"] for r in L.load() if r["kind"] == "resolution"}
-    out = 0
+    journal = None
+    out, errors = 0, []
     for r in [x for x in L.load() if x["kind"] == "prediction" and x["id"] not in done]:
         d = r["data"]
         o = d["outcome"]
         if o.get("kind") != "bracket" or now() < d["horizon_end"]:
             continue
-        day = DT.fromisoformat(d["predicted_at"][:10]).date()
-        ny = ZoneInfo("America/New_York")
-        a = DT.combine(day, TM(9, 30), ny).astimezone(timezone.utc).isoformat()
-        b = DT.combine(day, TM(16, 0), ny).astimezone(timezone.utc).isoformat()
-        bars, h = fetch_bars(api, d["symbol"], a, b, timeframe="5Min", adjustment="raw", feed="sip")
-        side = o["side"]
-        qty = 100.0
-        real = RP.simulate_trade(side, qty, d["predicted_at"], float(o["stop"]), float(o["target"]), bars)
-        ideal = RP.idealized_trade(side, qty, float(o["ref"]), float(o["stop"]), float(o["target"]),
-                                   [x for x in bars if x["t"] >= d["predicted_at"]])
-        hit = (real.get("exit_why") or "").startswith("target")
-        risk = abs(float(o["ref"]) - float(o["stop"])) * qty
-        L.append("resolution", f"RES-{r['id']}", {"observed": {"exit": real.get("exit_why"), "r_simulated": real.get("pnl", 0) / risk if risk else None,
-                                                               "r_idealized": ideal.get("pnl", 0) / risk if risk else None, "ambiguous": real.get("ambiguous")},
-                                                  "observed_at": d["horizon_end"], "source": f"Alpaca SIP 5-minute bars, sha256 {h[:16]}",
-                                                  "error": 0.0 if hit else 1.0, "valid": d["valid"], "problems": []},
-                 "bot/reality/forward.py", ref=r["id"])
-        out += 1
-    return {"resolved": out}
+        try:
+            side, ref, problems = o.get("side"), o.get("ref"), []
+            if side is None or ref is None:
+                jid = (d.get("evidence") or {}).get("journal_record")
+                if journal is None:
+                    journal = {x.get("id"): x for x in _jsonl((root or ROOT) / "state" / "learn" / "journal.jsonl")}
+                js, jr = bracket_side_ref((journal.get(jid) or {}).get("data") or {})
+                side, ref = side or js, ref if ref is not None else jr
+                if side is None or ref is None:
+                    raise ValueError(f"no side or reference price in the prediction or in the journal record it cites ({jid})")
+                problems.append(f"the prediction record lacks the bracket's side and reference price; both were read from the "
+                                f"journal record it cites ({jid}), written by the bot at the decision")
+            day = DT.fromisoformat(d["predicted_at"][:10]).date()
+            ny = ZoneInfo("America/New_York")
+            a = DT.combine(day, TM(9, 30), ny).astimezone(timezone.utc).isoformat()
+            b = DT.combine(day, TM(16, 0), ny).astimezone(timezone.utc).isoformat()
+            bars, h = fetch_bars(api, d["symbol"], a, b, timeframe="5Min", adjustment="raw", feed="sip")
+            qty = 100.0
+            real = RP.simulate_trade(side, qty, d["predicted_at"], float(o["stop"]), float(o["target"]), bars)
+            ideal = RP.idealized_trade(side, qty, float(ref), float(o["stop"]), float(o["target"]),
+                                       [x for x in bars if x["t"] >= d["predicted_at"]])
+            hit = (real.get("exit_why") or "").startswith("target")
+            risk = abs(float(ref) - float(o["stop"])) * qty
+            L.append("resolution", f"RES-{r['id']}", {"observed": {"exit": real.get("exit_why"), "r_simulated": real.get("pnl", 0) / risk if risk else None,
+                                                                   "r_idealized": ideal.get("pnl", 0) / risk if risk else None, "ambiguous": real.get("ambiguous")},
+                                                      "observed_at": d["horizon_end"], "source": f"Alpaca SIP 5-minute bars, sha256 {h[:16]}",
+                                                      "error": 0.0 if hit else 1.0, "valid": d["valid"], "problems": problems},
+                     "bot/reality/forward.py", ref=r["id"])
+            out += 1
+        except Exception as e:                            # noqa: BLE001 - reported; the other predictions are still resolved
+            errors.append(f"{r['id']}: {type(e).__name__}: {str(e)[:160]}")
+    return {"resolved": out, **({"errors": errors} if errors else {})}
 
 
 def shadow_summary(path: Path | None = None) -> dict:

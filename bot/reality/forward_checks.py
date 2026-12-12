@@ -129,6 +129,19 @@ def amend(check_id: str, note: str, by: str, path: Path | None = None, at: str |
     return rid
 
 
+def finding(check_id: str, note: str, by: str, path: Path | None = None, at: str | None = None) -> str:
+    """A dated note kept next to a registered check while it runs: a defect found in its evidence or in the code that
+    produces it, and what was done. It never changes the statement or the criteria (the registration is not edited
+    and the check is not re-registered); it is there so a later result is read with what happened on the way."""
+    L = Log(path or FILE)
+    if not L.get(check_id):
+        raise ValueError(f"no check {check_id}")
+    n = sum(1 for r in L.load() if r["kind"] == "finding" and r.get("ref") == check_id) + 1
+    rid = f"FIND-{check_id}-{n}"
+    L.append("finding", rid, {"note": note, "by": by, "at": at or now(), "criteria_changed": False}, "bot/reality/forward_checks.py", ref=check_id)
+    return rid
+
+
 def treasury_checks(d: dict, today: str) -> list[dict]:
     """FC-03 / FC-04, built from the first Treasury fetch (before 7 Dec): the announced auctions of 7-11 Dec and the
     projected coupon auctions of the next six weeks, listed by id so they cannot be chosen after the fact."""
@@ -154,7 +167,15 @@ def treasury_checks(d: dict, today: str) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------------------------------- evaluators
+FC01_LEDGERS = ("long-term (broker history)", "day-trader (broker history)")
+
+
 def _fc01(c, root, today):
+    """A session is observed only when BOTH ledgers were reconciled against the broker's own history that day (the
+    statement says 'both paper ledgers'). The daily line leaves out a ledger whose broker was not read after the
+    session closed (bot/reality/fresh.py), and the last line written for a session is the one judged, so a later
+    correction replaces a first line that counted too much. Fewer than the registered minimum of observed sessions
+    is INCOMPLETE, never a PASS; a break on any observed ledger is a FAIL."""
     days = sessions(root, START, c["criteria"]["sessions"])
     hist = [r["data"] for r in Log(root / "state" / "reality" / "accounting_history.jsonl").load() if r.get("kind") == "accounting"]
     seen = {}
@@ -162,11 +183,19 @@ def _fc01(c, root, today):
         if h.get("session") in days:
             seen[h["session"]] = h
     bad = [(d, a) for d, h in seen.items() for a, v in (h.get("accounts") or {}).items() if "broker history" in a and not v.get("ok")]
-    ev = {"sessions": days, "observed": sorted(seen), "breaks": bad}
+    observed = sorted(d for d, h in seen.items() if all(a in (h.get("accounts") or {}) for a in FC01_LEDGERS))
+    missing = {d: (h.get("not_observed") or {a: "no reconciliation in the day's line" for a in FC01_LEDGERS if a not in (h.get("accounts") or {})})
+               for d, h in sorted(seen.items()) if d not in observed}
+    ev = {"sessions": days, "observed": observed, "breaks": bad}
+    if missing:
+        ev["not_observed"] = missing
+        left = [d for d in days if d not in seen and d >= today]
+        if len(observed) + len(left) < c["criteria"]["min_observed"]:
+            ev["cannot_reach_min_observed"] = {"observed": len(observed), "sessions_left": len(left), "needed": c["criteria"]["min_observed"]}
     if bad:
         return "FAIL", ev
     if days and today > days[-1]:
-        return ("PASS" if len(seen) >= c["criteria"]["min_observed"] else "INCOMPLETE"), ev
+        return ("PASS" if len(observed) >= c["criteria"]["min_observed"] else "INCOMPLETE"), ev
     return "PENDING", ev
 
 
@@ -359,12 +388,15 @@ def evaluate(root: Path | None = None, path: Path | None = None, today: str | No
 def status(path: Path | None = None) -> list[dict]:
     L = Log(path or FILE)
     recs = L.load()
-    last, amends = {}, {}
+    last, amends, finds = {}, {}, {}
     for r in recs:
         if r["kind"] == "evaluation":
             last[r["ref"]] = r["data"]
         if r["kind"] == "amendment":
             amends.setdefault(r["ref"], []).append(r["data"]["note"])
+        if r["kind"] == "finding":
+            finds.setdefault(r["ref"], []).append({"at": r["data"]["at"], "note": r["data"]["note"]})
     return [{"id": r["id"], "capability": r["data"]["capability"], "statement": r["data"]["statement"], "registered_at": r["data"]["registered_at"],
              "deadline": r["data"]["deadline"], "result": (last.get(r["id"]) or {}).get("result", "PENDING"),
-             "judged_on": (last.get(r["id"]) or {}).get("judged_on"), "amendments": amends.get(r["id"], [])} for r in recs if r["kind"] == "check"]
+             "judged_on": (last.get(r["id"]) or {}).get("judged_on"), "amendments": amends.get(r["id"], []),
+             "findings": finds.get(r["id"], [])} for r in recs if r["kind"] == "check"]

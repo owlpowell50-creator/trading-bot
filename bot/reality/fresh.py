@@ -75,9 +75,26 @@ def consensus(symbols=None) -> dict:
     return {"by_symbol": out, "summary": s}
 
 
+REVISIT_DAYS = 6          # a results release is looked at again for this many days after EDGAR accepted it
+
+
+def results_to_refresh(filings: dict, known: set, today: str) -> tuple[list, list]:
+    """(new, revisit): results 8-Ks (item 2.02) not seen before, and already-seen ones EDGAR accepted in the last
+    REVISIT_DAYS days. A release is read on the evening it arrives, when the next session has not traded and the
+    scorecards of the following 24 hours are not written yet: read once, its reaction and a consensus item published
+    after it could never be recorded."""
+    from datetime import date
+    res = sorted((v.get("accepted_raw") or "", a) for a, v in filings.items()
+                 if v.get("form") == "8-K" and "2.02" in (v.get("items") or "") and (v.get("accepted_raw") or "") >= "2026-11-01")
+    new = [a for _, a in res if a not in known]
+    t = date.fromisoformat(today)
+    revisit = [a for at, a in res if a in known and 0 <= (t - date.fromisoformat(at[:10])).days <= REVISIT_DAYS]
+    return new, revisit
+
+
 def refresh_earnings() -> dict:
-    """Daily: re-read the three companies' EDGAR records; a results 8-K that is new since the last run gets its
-    release numbers, reaction and consensus."""
+    """Daily: re-read the three companies' EDGAR records; a results 8-K that is new since the last run, or that
+    arrived in the last REVISIT_DAYS days, gets its release numbers, reaction and consensus."""
     from . import fetch as F
     out = {}
     for sym, cik in CONSENSUS_SYMBOLS.items():
@@ -92,10 +109,10 @@ def refresh_earnings() -> dict:
         except Exception as e:                            # noqa: BLE001
             out[sym] = {"error": str(e)[:120]}
             continue
-        new = [a for a, v in pit["filings"].items() if v.get("form") == "8-K" and "2.02" in (v.get("items") or "") and a not in known
-               and (v.get("accepted_raw") or "") >= "2026-11-01"]
-        if new:
-            out[sym] = {"new_results_8k": new, "earnings": F.earnings(cik, sym), "consensus": consensus([sym])["by_symbol"].get(sym)}
+        new, revisit = results_to_refresh(pit["filings"], known, now()[:10])
+        if new or revisit:
+            out[sym] = {"new_results_8k": new, **({"looked_at_again": revisit} if revisit else {}),
+                        "earnings": F.earnings(cik, sym), "consensus": consensus([sym])["by_symbol"].get(sym)}
         else:
             out[sym] = {"new_results_8k": []}
     return out
@@ -158,7 +175,7 @@ def reorg_scan(start: str = "2023-01-01", end: str = "2026-12-05") -> dict:
     counts, the share-class changes found and any failures are saved."""
     from datetime import date
     from . import secmaster as SM
-    api = _api("long-term")
+    api = BR.market_data_client()                           # market data: either paper key
     acts, errors = {}, []
     a = date.fromisoformat(start)
     stop = date.fromisoformat(end)
@@ -193,7 +210,7 @@ def ca_forward(start: str = START) -> dict:
     the master and the ledger on a 100-share holding at cost 100."""
     from . import ledger as L
     from . import secmaster as SM
-    api = _api("long-term")
+    api = BR.market_data_client()                           # market data: either paper key
     end = datetime.now(timezone.utc).date().isoformat()
     acts, token = {}, None
     for _ in range(50):
@@ -301,22 +318,114 @@ def official_times() -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------- accounting history
-def accounting_history(acc: dict) -> dict:
-    """One line per daily run: the session it closes and each ledger's reconciliation result (FC-01)."""
-    from datetime import date
-    cal = json.loads((OUT / "calendar.json").read_text(encoding="utf-8"))
-    today = datetime.now(timezone.utc).date().isoformat()
+BROKER_HISTORY = " (broker history)"
+
+
+def session_close_utc(cal: dict, session: str) -> str | None:
+    """The close of one NYSE session in UTC, from the saved exchange calendar (16:00 New York; 13:00 on half days)."""
+    from zoneinfo import ZoneInfo
+    for x in cal.get("sessions") or []:
+        if isinstance(x, dict) and x.get("date") == session:
+            hh, mm = (x.get("close") or "16:00").replace(":", "")[:2], (x.get("close") or "16:00").replace(":", "")[2:4]
+            dt = datetime.fromisoformat(f"{session}T{hh}:{mm}:00").replace(tzinfo=ZoneInfo("America/New_York"))
+            return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return None
+
+
+def _utc(t) -> datetime | None:
+    try:
+        d = datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def _stale(as_of, close: str | None, session: str) -> str | None:
+    """Why a reconciliation against the broker's own history is not an observation of this session, or None."""
+    a, c = _utc(as_of), _utc(close)
+    if c is None:
+        return f"{session} has no close in the saved exchange calendar"
+    if a is None:
+        return "the time the broker was read is not recorded"
+    if a < c:
+        return (f"the broker was last read at {as_of}, before the close of {session} ({close}): the ledger was compared with an "
+                f"older broker state, which says nothing about this session")
+    return None
+
+
+def accounting_history(acc: dict, out=None, at: str | None = None) -> dict:
+    """One line per daily run: the session it closes and each ledger's reconciliation result (FC-01).
+
+    A reconciliation against the broker's own history counts for a session only if the broker was read after that
+    session closed. When an account cannot be read (9-11 Dec 2026: the long-term key was empty in the run), the saved
+    file of an earlier day is still on disk and still reconciles; that ledger is then left out of the line and listed
+    under `not_observed` with the reason, so the session is not counted as observed."""
+    out = out or OUT
+    at = at or now()
+    cal = json.loads((out / "calendar.json").read_text(encoding="utf-8"))
     days = sorted(s["date"] if isinstance(s, dict) else s for s in cal.get("sessions") or [])
-    done = [d for d in days if d <= today]
-    line = {"session": done[-1] if done else None, "checked_at": now(),
-            "accounts": {k: {"ok": bool((v.get("reconciliation") or {}).get("ok")), "status": (v.get("reconciliation") or {}).get("status")}
-                         for k, v in acc.items() if isinstance(v, dict) and v.get("status") != "BLOCKED"}}
+    done = [d for d in days if d <= at[:10]]
+    session = done[-1] if done else None
+    close = session_close_utc(cal, session) if session else None
+    accounts, missing = {}, {}
+    for k, v in acc.items():
+        if not isinstance(v, dict) or v.get("status") == "BLOCKED":
+            continue
+        why = _stale(v.get("broker_as_of"), close, session) if k.endswith(BROKER_HISTORY) else None
+        if why:
+            missing[k] = why
+            continue
+        accounts[k] = {"ok": bool((v.get("reconciliation") or {}).get("ok")), "status": (v.get("reconciliation") or {}).get("status"),
+                       "broker_as_of": v.get("broker_as_of")}
+    line = {"session": session, "checked_at": at, "accounts": accounts, **({"not_observed": missing} if missing else {})}
     from ..learn.core import Log
-    L = Log(OUT / "accounting_history.jsonl")              # hash-chained like every log in state/reality
+    L = Log(out / "accounting_history.jsonl")               # hash-chained like every log in state/reality
     rid = f"ACC-{line['session']}-{line['checked_at']}"
     if not L.get(rid):
         L.append("accounting", rid, line, "bot/reality/fresh.py")
     return line
+
+
+def correct_accounting_history(out=None, at: str | None = None, start: str = START) -> dict:
+    """Lines written before 12 Dec 2026 do not say when the broker was read. Where the broker file on disk is still
+    older than a session's close, that session's line cannot have used a read made after it: a new line is appended
+    for the session with that ledger moved to `not_observed` (the first line is kept; the last line of a session is
+    the one FC-01 judges). Run while the old broker file is still on disk; a line already corrected is left alone."""
+    from ..learn.core import Log
+    out = out or OUT
+    at = at or now()
+    cal = json.loads((out / "calendar.json").read_text(encoding="utf-8"))
+    L = Log(out / "accounting_history.jsonl")
+    last = {}
+    for r in L.load():
+        if r.get("kind") == "accounting" and (r["data"].get("session") or "") >= start:
+            last[r["data"]["session"]] = r
+    fixed = []
+    for session, r in sorted(last.items()):
+        d = r["data"]
+        if d.get("correction_of") or d.get("not_observed"):
+            continue
+        close = session_close_utc(cal, session)
+        missing = {}
+        for k, v in (d.get("accounts") or {}).items():
+            if not k.endswith(BROKER_HISTORY) or v.get("broker_as_of"):
+                continue                                     # a line that records the read time was judged when written
+            try:
+                read = json.loads((out / f"broker_{k[:-len(BROKER_HISTORY)]}.json").read_text(encoding="utf-8")).get("fetched_at")
+            except (OSError, ValueError):
+                continue                                     # no file: nothing can be shown either way
+            why = _stale(read, close, session)
+            if why and _utc(read) is not None:
+                missing[k] = why
+        if not missing:
+            continue
+        L.append("accounting", f"ACC-{session}-CORRECTION-{at}",
+                 {"session": session, "checked_at": d.get("checked_at"), "corrected_at": at, "correction_of": r["id"],
+                  "accounts": {k: v for k, v in (d.get("accounts") or {}).items() if k not in missing}, "not_observed": missing,
+                  "why": "the first line counted a reconciliation against a broker file read before this session closed"},
+                 "bot/reality/fresh.py (correction)")
+        fixed.append(session)
+    return {"corrected": fixed, "at": at}
 
 
 def forward_checks() -> dict:

@@ -112,6 +112,19 @@ class ReadOnlyAlpaca:
         return out
 
 
+def market_data_client(http=None, env=None, prefer: str = "long-term") -> ReadOnlyAlpaca:
+    """Bars, news, corporate actions and the exchange calendar are the same whichever paper account's key asks for
+    them, so they are read with the first account whose keys are set (the preferred one first). One missing key then
+    stops only that account's own records (its balance, positions and history never come from the other key)."""
+    first = None
+    for acct in [prefer] + [a for a in KEYS if a != prefer]:
+        try:
+            return ReadOnlyAlpaca(acct, http=http, env=env)
+        except MissingKeys as e:
+            first = first or e
+    raise first
+
+
 def _side(s: str) -> str:
     return "buy" if s in ("buy", "buy_to_cover") else "sell"
 

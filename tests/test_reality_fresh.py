@@ -9,10 +9,13 @@ import unittest
 from pathlib import Path
 
 from bot.reality import approvals as AP
+from bot.reality import brokers as BR
 from bot.reality import consensus as C
 from bot.reality import events as EV
 from bot.reality import execution as X
+from bot.reality import forward as FW
 from bot.reality import forward_checks as FC
+from bot.reality import fresh as FR
 from bot.reality import ledger as L
 from bot.reality import level4 as L4
 from bot.reality import secmaster as SM
@@ -440,10 +443,217 @@ class TestForwardChecks(unittest.TestCase):
             FC.amend("FC-05", "too late", "test", path=self.log, at="2026-12-08T13:00:00Z")
         self.assertEqual(FC.status(self.log)[[x["id"] for x in FC.status(self.log)].index("FC-05")]["amendments"], ["wording"])
 
+    def partial(self, days):
+        # the daily run could not read the long-term account: that ledger is left out of the line and the reason is kept
+        from bot.learn.core import Log
+        L = Log(self.root / "state" / "reality" / "accounting_history.jsonl")
+        for d in days:
+            L.append("accounting", f"ACC-{d}-partial", {"session": d, "accounts": {"day-trader (broker history)": {"ok": True}},
+                                                         "not_observed": {"long-term (broker history)": "the broker was last read on 8 Dec"}}, "test")
+
+    def test_a_session_counts_only_when_both_brokers_were_read(self):
+        # 10 sessions; on 9, 10 and 11 Dec only the day trader's broker was read: 7 sessions observed, 9 are needed
+        FC.register(path=self.log)
+        self.hist(["2026-12-07", "2026-12-08"])
+        self.partial(["2026-12-09", "2026-12-10", "2026-12-11"])
+        mid = FC.evaluate(self.root, self.log, today="2026-12-12")["FC-01"]
+        self.assertEqual((mid["result"], mid["evidence"]["observed"]), ("PENDING", ["2026-12-07", "2026-12-08"]))
+        self.assertEqual(sorted(mid["evidence"]["not_observed"]), ["2026-12-09", "2026-12-10", "2026-12-11"])
+        self.assertEqual(mid["evidence"]["cannot_reach_min_observed"], {"observed": 2, "sessions_left": 5, "needed": 9})
+        self.hist(["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"])
+        end = FC.evaluate(self.root, self.log, today="2026-12-19")["FC-01"]
+        self.assertEqual((end["result"], len(end["evidence"]["observed"])), ("INCOMPLETE", 7))     # not a PASS, and not a FAIL: no break was seen
+
+    def test_a_later_line_for_a_session_replaces_its_first_line(self):
+        # ten clean-looking lines, then corrections for three sessions (the last line of a session is the one judged)
+        FC.register(path=self.log)
+        self.hist(["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16",
+                   "2026-12-17", "2026-12-18"])
+        self.partial(["2026-12-09", "2026-12-10", "2026-12-11"])
+        self.assertEqual(FC.evaluate(self.root, self.log, today="2026-12-19")["FC-01"]["result"], "INCOMPLETE")
+
+    def test_a_finding_is_kept_next_to_the_check_and_changes_no_criteria(self):
+        FC.register(path=self.log, at="2026-12-06T13:00:00Z")
+        before = self.log.read_text()
+        rid = FC.finding("FC-01", "three sessions were counted without a broker read", "test", path=self.log, at="2026-12-12T00:30:00Z")
+        self.assertEqual(rid, "FIND-FC-01-1")
+        self.assertTrue(self.log.read_text().startswith(before))                                   # appended, nothing edited
+        st = {x["id"]: x for x in FC.status(self.log)}
+        self.assertEqual(st["FC-01"]["findings"], [{"at": "2026-12-12T00:30:00Z", "note": "three sessions were counted without a broker read"}])
+        self.assertEqual(st["FC-02"]["findings"], [])
+        with self.assertRaises(ValueError):
+            FC.finding("FC-99", "no such check", "test", path=self.log)
+
     def test_treasury_checks_list_the_auctions(self):
         recs = [auction("2026-12-08", cusip="W1"), auction("2026-12-09", cusip="W2"), auction("2026-12-15", cusip="LATER")]
         cs = FC.treasury_checks({"auctions": recs}, "2026-12-06")
         self.assertEqual(cs[0]["criteria"]["auctions"], ["UST-2026-12-08-W1", "UST-2026-12-09-W2"])
+
+
+# ==================================================================================================== 12 Dec 2026 repairs
+def _recon(as_of, ok=True):
+    return {"reconciliation": {"ok": ok, "status": "RECONCILED" if ok else "BREAK"}, "broker_as_of": as_of}
+
+
+class TestBrokerReadAfterTheClose(unittest.TestCase):
+    """A reconciliation is an observation of a session only if the broker was read after that session closed."""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.out = Path(self.d.name)
+        days = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]
+        cal = [{"date": x, "open": "09:30", "close": "16:00"} for x in days] + [{"date": "2026-12-24", "open": "09:30", "close": "13:00"}]
+        (self.out / "calendar.json").write_text(json.dumps({"sessions": cal}))
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def test_the_close_in_utc(self):
+        cal = json.loads((self.out / "calendar.json").read_text())
+        self.assertEqual(FR.session_close_utc(cal, "2026-12-11"), "2026-12-11T21:00:00Z")           # 16:00 New York, EST = UTC-5
+        self.assertEqual(FR.session_close_utc(cal, "2026-12-24"), "2026-12-24T18:00:00Z")           # the 13:00 half day
+        self.assertIsNone(FR.session_close_utc(cal, "2026-12-12"))                                  # a Saturday is not a session
+
+    def test_a_ledger_whose_broker_was_not_read_after_the_close_is_left_out(self):
+        acc = {"long-term": _recon("2026-12-08T16:09:58+00:00"), "long-term (broker history)": _recon("2026-12-08T23:07:26Z"),
+               "day-trader": _recon("the last 'Day trader fill check' run"), "day-trader (broker history)": _recon("2026-12-11T23:17:52Z")}
+        line = FR.accounting_history(acc, out=self.out, at="2026-12-11T23:17:52Z")
+        self.assertEqual(line["session"], "2026-12-11")
+        self.assertEqual(sorted(line["accounts"]), ["day-trader", "day-trader (broker history)", "long-term"])
+        self.assertEqual(line["accounts"]["day-trader (broker history)"], {"ok": True, "status": "RECONCILED", "broker_as_of": "2026-12-11T23:17:52Z"})
+        self.assertIn("2026-12-08T23:07:26Z", line["not_observed"]["long-term (broker history)"])
+        # read one minute before the 21:00 UTC close: still not an observation of that session
+        early = FR.accounting_history({"day-trader (broker history)": _recon("2026-12-14T20:59:00Z")}, out=self.out, at="2026-12-14T23:10:00Z")
+        self.assertEqual((early["accounts"], sorted(early["not_observed"])), ({}, ["day-trader (broker history)"]))
+
+    def test_a_break_seen_on_a_fresh_read_is_still_a_break(self):
+        line = FR.accounting_history({"long-term (broker history)": _recon("2026-12-11T23:17:52Z", ok=False)}, out=self.out, at="2026-12-11T23:17:52Z")
+        self.assertEqual(line["accounts"]["long-term (broker history)"]["ok"], False)
+        self.assertNotIn("not_observed", line)
+
+    def test_old_lines_are_corrected_by_a_new_line_and_never_edited(self):
+        from bot.learn.core import Log
+        H = Log(self.out / "accounting_history.jsonl")
+        four = {k: {"ok": True, "status": "RECONCILED"} for k in ("long-term", "long-term (broker history)", "day-trader", "day-trader (broker history)")}
+        for d, at in (("2026-12-08", "2026-12-08T23:07:29Z"), ("2026-12-09", "2026-12-09T23:17:19Z"), ("2026-12-10", "2026-12-10T23:32:01Z")):
+            H.append("accounting", f"ACC-{d}-{at}", {"session": d, "checked_at": at, "accounts": four}, "bot/reality/fresh.py")
+        (self.out / "broker_long-term.json").write_text(json.dumps({"fetched_at": "2026-12-08T23:07:26Z"}))
+        (self.out / "broker_day-trader.json").write_text(json.dumps({"fetched_at": "2026-12-10T23:32:00Z"}))
+        before = (self.out / "accounting_history.jsonl").read_text()
+        r = FR.correct_accounting_history(out=self.out, at="2026-12-12T00:30:00Z")
+        # 8 Dec: read at 23:07 UTC, after its 21:00 UTC close -> stays. 9 and 10 Dec: the long-term file is still the 8 Dec read.
+        self.assertEqual(r["corrected"], ["2026-12-09", "2026-12-10"])
+        after = (self.out / "accounting_history.jsonl").read_text()
+        self.assertTrue(after.startswith(before))
+        new = [json.loads(x) for x in after[len(before):].splitlines()]
+        self.assertEqual([x["data"]["correction_of"] for x in new], ["ACC-2026-12-09-2026-12-09T23:17:19Z", "ACC-2026-12-10-2026-12-10T23:32:01Z"])
+        self.assertEqual(sorted(new[0]["data"]["accounts"]), ["day-trader", "day-trader (broker history)", "long-term"])
+        self.assertEqual(sorted(new[0]["data"]["not_observed"]), ["long-term (broker history)"])
+        self.assertEqual(FR.correct_accounting_history(out=self.out, at="2026-12-12T00:31:00Z")["corrected"], [])     # once
+        self.assertEqual(Log(self.out / "accounting_history.jsonl").verify(), (True, []))        # the chain is intact
+
+
+class TestLedgerStatusUsesTheBrokerReadTime(unittest.TestCase):
+    def test_a_ledger_reconciled_against_an_old_broker_file_is_not_fresh(self):
+        # the accounting ran on 11 Dec, but the long-term broker file it compared with was read on 8 Dec at 23:07 UTC
+        d = tempfile.TemporaryDirectory()
+        root = Path(d.name)
+        (root / "state" / "reality").mkdir(parents=True)
+        (root / "state" / "reality" / "accounting.json").write_text(json.dumps({"checked_at": "2026-12-11T23:17:52Z", "accounts": {
+            "long-term (broker history)": {"reconciliation": {"ok": True}, "broker_as_of": "2026-12-08T23:07:26Z"},
+            "day-trader (broker history)": {"reconciliation": {"ok": True}, "broker_as_of": "2026-12-11T23:17:52Z"}}}))
+        a = FW.live_status("accounting", root, at="2026-12-12T00:10:00Z")                            # 3 days 1 hour after the oldest read
+        self.assertEqual(a["status"], "OPERATIONAL")
+        self.assertIn("long-term 2026-12-08 23:07", a["why"])                                       # the read times are said, not 'fresh'
+        self.assertIn("day-trader 2026-12-11 23:17", a["why"])
+        b = FW.live_status("accounting", root, at="2026-12-13T12:00:00Z")                            # 4 days 12 hours: past the 4-day limit
+        self.assertEqual(b["status"], "BLOCKED")
+        self.assertIn("long-term", b["why"])
+        d.cleanup()
+
+
+class TestShadowBracketShapes(unittest.TestCase):
+    """The skill pack journals a top-level side and planned.entry; the opening-range pair journals planned.side and planned.ref."""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.root = Path(self.d.name)
+        (self.root / "state" / "learn").mkdir(parents=True)
+        self.pf = self.root / "pred.jsonl"
+        self.rec = {"id": "SK-X", "kind": "decision", "recorded_at": "2026-03-02T22:00:00Z",
+                    "data": {"bot": "day-trader", "version": "skill-pack@v1", "instrument": {"ticker": "ZZZ"}, "action": "shadow-enter",
+                             "side": "LONG", "shadow": True, "planned": {"entry": 100.0, "stop": 99.0, "target": 102.0, "qty": 300},
+                             "decision_ts": "2026-03-02T14:50:00Z"}}
+        (self.root / "state" / "learn" / "journal.jsonl").write_text(json.dumps(self.rec) + "\n")
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    @staticmethod
+    def rising(api, sym, a, b, **kw):
+        # SYNTHETIC 5-minute bars from 09:30 New York on 2 Mar 2026: flat at 100 for four bars, then +0.30 a bar
+        from datetime import datetime as DT, timedelta as TD, timezone as TZ
+        t0 = DT(2026, 3, 2, 14, 30, tzinfo=TZ.utc)
+        px = [100.0] * 4 + [100.0 + 0.3 * i for i in range(1, 60)]
+        return [{"t": (t0 + TD(minutes=5 * i)).isoformat().replace("+00:00", "Z"), "o": p, "h": p + 0.2, "l": p - 0.2, "c": p + 0.1, "v": 1_000_000}
+                for i, p in enumerate(px)], "synthetic"
+
+    def test_a_skill_pack_decision_keeps_its_side_and_entry(self):
+        self.assertEqual(FW.ingest_shadow_decisions(root=self.root, path=self.pf)["added"], 1)
+        o = json.loads(self.pf.read_text().splitlines()[0])["data"]["outcome"]
+        self.assertEqual((o["side"], o["ref"], o["stop"], o["target"]), ("buy", 100.0, 99.0, 102.0))
+        r = FW.resolve_shadow(self.rising, None, path=self.pf, root=self.root)
+        self.assertEqual(r["resolved"], 1)
+        res = json.loads(self.pf.read_text().splitlines()[1])["data"]
+        self.assertTrue(res["observed"]["exit"].startswith("target"))                               # 102 is reached on the way up
+        self.assertEqual((res["error"], res["problems"]), (0.0, []))
+
+    def test_a_prediction_stored_without_side_or_entry_is_resolved_from_the_journal_record_it_cites(self):
+        # the record the 11 Dec 2026 run wrote: the bracket's side and reference price were dropped
+        FW.predict("skill-pack@v1", "ZZZ", "2026-03-02T14:50:00Z",
+                   {"kind": "bracket", "side": None, "ref": None, "stop": 99.0, "target": 102.0, "claim": "target before stop"},
+                   "2026-03-02T20:55:00Z", {"data_as_of": "2026-03-02T14:50:00Z", "journal_record": "SK-X"}, path=self.pf,
+                   recorded_at="2026-03-02T14:50:00Z")
+        self.assertEqual(FW.resolve_shadow(self.rising, None, path=self.pf, root=self.root)["resolved"], 1)
+        res = json.loads(self.pf.read_text().splitlines()[1])["data"]
+        self.assertTrue(res["observed"]["exit"].startswith("target"))
+        self.assertIn("SK-X", res["problems"][0])                                                   # said in the record
+
+    def test_one_prediction_that_cannot_be_resolved_does_not_stop_the_others(self):
+        FW.predict("skill-pack@v1", "AAA", "2026-03-02T14:50:00Z", {"kind": "bracket", "side": None, "ref": None, "stop": 99.0, "target": 102.0},
+                   "2026-03-02T20:55:00Z", {"data_as_of": "2026-03-02T14:50:00Z", "journal_record": "NOT-IN-THE-JOURNAL"}, path=self.pf,
+                   recorded_at="2026-03-02T14:50:00Z")
+        FW.predict("orb-pair@v1", "BBB", "2026-03-02T14:50:00Z", {"kind": "bracket", "side": "buy", "ref": 100.0, "stop": 99.0, "target": 102.0},
+                   "2026-03-02T20:55:00Z", {"data_as_of": "2026-03-02T14:50:00Z"}, path=self.pf, recorded_at="2026-03-02T14:50:00Z")
+        r = FW.resolve_shadow(self.rising, None, path=self.pf, root=self.root)
+        self.assertEqual(r["resolved"], 1)
+        self.assertEqual(len(r["errors"]), 1)
+        self.assertIn("AAA", r["errors"][0])
+
+
+class TestReleaseRevisit(unittest.TestCase):
+    def test_a_release_is_looked_at_again_for_six_days(self):
+        f = {"A-1": {"form": "8-K", "items": "2.02,9.01", "accepted_raw": "2026-09-24T20:17:37.000Z"},
+             "A-2": {"form": "8-K", "items": "2.02,9.01", "accepted_raw": "2026-12-10T21:20:01.000Z"},
+             "A-3": {"form": "8-K", "items": "5.02", "accepted_raw": "2026-12-11T21:00:00.000Z"}}
+        # the day it arrives: new. The next days: known, but looked at again (a scorecard within 24 hours, the next session's close)
+        self.assertEqual(FR.results_to_refresh(f, {"A-1"}, "2026-12-10"), (["A-2"], []))
+        self.assertEqual(FR.results_to_refresh(f, {"A-1", "A-2"}, "2026-12-11"), ([], ["A-2"]))
+        self.assertEqual(FR.results_to_refresh(f, {"A-1", "A-2"}, "2026-12-16"), ([], ["A-2"]))
+        self.assertEqual(FR.results_to_refresh(f, {"A-1", "A-2"}, "2026-12-17"), ([], []))               # 7 days later: left alone
+
+
+class TestEitherPaperKeyReadsMarketData(unittest.TestCase):
+    def test_market_data_uses_the_key_that_is_set(self):
+        dt = {"APCA_DT_KEY_ID": "test-id", "APCA_DT_SECRET_KEY": "test-secret"}
+        lt = {"APCA_API_KEY_ID": "test-id", "APCA_API_SECRET_KEY": "test-secret"}
+        self.assertEqual(BR.market_data_client(env=dt).account, "day-trader")                       # the long-term key is missing
+        self.assertEqual(BR.market_data_client(env={**dt, **lt}).account, "long-term")
+        self.assertEqual(BR.market_data_client(env={**dt, "APCA_API_KEY_ID": "", "APCA_API_SECRET_KEY": "test-secret"}).account, "day-trader")
+        with self.assertRaises(BR.MissingKeys):
+            BR.market_data_client(env={})
+        with self.assertRaises(BR.MissingKeys):                                                      # an account's own data never falls back
+            BR.ReadOnlyAlpaca("long-term", env=dt)
 
 
 if __name__ == "__main__":

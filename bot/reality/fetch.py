@@ -75,7 +75,7 @@ def accounts(env=None, http=None) -> dict:
 
 def calendar(env=None, http=None, start: str = "2015-01-01", end: str = "2027-12-31") -> dict:
     try:
-        api = BR.ReadOnlyAlpaca("long-term", http=http, env=env)
+        api = BR.market_data_client(http=http, env=env)     # the exchange calendar is the same from either paper key
     except BR.MissingKeys as e:
         return {"status": "BLOCKED", "why": str(e)}
     rows = api.get(BR.PAPER, "/v2/calendar", {"start": start, "end": end}) or []
@@ -93,7 +93,7 @@ def corporate_actions(env=None, http=None, symbols=None, start: str = "2024-01-0
                       name: str = "corporate_actions.json") -> dict:
     """All corporate-action types Alpaca reports for these symbols, a year at a time, with the request kept."""
     try:
-        api = BR.ReadOnlyAlpaca("long-term", http=http, env=env)
+        api = BR.market_data_client(http=http, env=env)     # market data: either paper key
     except BR.MissingKeys as e:
         return {"status": "BLOCKED", "why": str(e)}
     syms = sorted(set(symbols or ([v["symbol"] for v in US_INSTRUMENTS.values()] + DT_SYMBOLS)))
@@ -315,7 +315,7 @@ def earnings(cik: int, symbol: str, n: int = 8) -> dict:
         nums = release_numbers(cik, accn)
         rows.append({"accession": accn, "at": acc_raw.replace(".000Z", "Z"), **nums})
     try:
-        api = BR.ReadOnlyAlpaca("long-term")
+        api = BR.market_data_client()                       # daily bars: either paper key
         rx = reactions(api, symbol, [r["at"] for r in rows])
     except (BR.MissingKeys, RuntimeError) as e:
         rx = {"reactions": {}, "error": str(e)[:160]}
