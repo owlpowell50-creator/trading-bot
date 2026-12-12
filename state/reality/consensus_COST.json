@@ -1,7 +1,7 @@
 {
  "symbol": "COST",
  "provider": "Alpaca news API (Fiscal.ai / Benzinga items)",
- "built": "2026-12-12T00:12:04Z",
+ "built": "2026-12-12T00:17:31Z",
  "rows": [
   {
    "release": "2025-03-06T21:21:08Z",
@@ -12,7 +12,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": -0.0662972931142003
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -30,7 +31,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.032263393548826125
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -48,7 +50,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": -0.0347348834490655
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -66,7 +69,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.01073957652356139
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -84,7 +88,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.028903948492312925
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -128,7 +133,9 @@
     "eps_surprise_pct": null,
     "revenue_direction": "beat",
     "revenue_surprise_pct": 1.027073485174044,
-    "reaction": "not measured"
+    "abnormal_return": -0.04155641481935701,
+    "reaction_matches_surprise": false,
+    "reading": "a revenue BEAT followed by a LOSS against SPY: a beat is not a rise"
    },
    "rejected_items": [
     {
@@ -153,7 +160,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.02388574476824079
    },
    "rejected_items": [
     {
@@ -178,7 +186,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": -0.018899736230906017
    },
    "rejected_items": [],
    "free_text_candidates": {

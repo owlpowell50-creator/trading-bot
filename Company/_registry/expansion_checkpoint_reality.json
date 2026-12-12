@@ -840,7 +840,7 @@
   "59": {
    "title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "long-term RECONCILED against the broker as read 2026-12-08T23:07:26Z, day trader RECONCILED against the broker as read 2026-12-12T00:11:57Z; daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+   "evidence": "long-term RECONCILED against the broker as read 2026-12-08T23:07:26Z, day trader RECONCILED against the broker as read 2026-12-12T00:17:17Z; daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
    "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23",
    "command": "python -m bot.reality verify-accounting | review-portfolio",
    "status_at_start": "IMPLEMENTED"
@@ -880,7 +880,7 @@
   "57c": {
    "title": "Consensus expectations with source and timestamp (Alpaca news feed; Fiscal.ai items)",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "5 of the 9 releases inside the feed's archive (it starts April-May 2026; the 15 earlier releases have no items) measured; 2 rejected by the cross-checks (the item's stated actual matched no filed revenue: another figure or period) and 2 not measurable yet (no filed revenue for the quarter); 0 estimate published before its release; 0 of 1 beats were followed by a loss against SPY; estimates stay in the run",
+   "evidence": "5 of the 9 releases inside the feed's archive (it starts April-May 2026; the 15 earlier releases have no items) measured; 2 rejected by the cross-checks (the item's stated actual matched no filed revenue: another figure or period) and 2 not measurable yet (no filed revenue for the quarter); 0 estimate published before its release; 1 of 1 beats were followed by a loss against SPY; estimates stay in the run",
    "tests": "test_reality_fresh: TestConsensus (7)",
    "command": "python -m bot.reality consensus (GitHub; daily on a new results 8-K)",
    "status_at_start": "MISSING"
@@ -979,7 +979,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-12T00:14:14Z",
+ "updated": "2026-12-12T00:17:34Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T00:12:04Z",
+ "fetched_at": "2026-12-12T00:17:29Z",
  "cik": 909832,
  "symbol": "COST",
  "releases": [
@@ -53,9 +53,70 @@
   }
  ],
  "reaction_data": {
-  "error": "GET /v2/stocks/COST/bars: HTTP 403 {\"message\":\"subscription does not permit querying recent SIP data\"}\n"
+  "bars_sha256": {
+   "COST": "23a60f1d2dc0cd93a8e4eb13d49bd38492251f8b091cd3cf02d73512675f8716",
+   "SPY": "f2995a692841efedcec4510933120459642611610e15671822d4cca56c5404d6"
+  },
+  "adjustment": "all (splits and dividends)"
  },
- "reactions": {},
+ "reactions": {
+  "2025-03-06T21:21:08Z": {
+   "return": -0.060688818085267826,
+   "spy": 0.005608475028932469,
+   "abnormal": -0.0662972931142003,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-05-29T20:24:57Z": {
+   "return": 0.031160686748226585,
+   "spy": -0.00110270680059954,
+   "abnormal": 0.032263393548826125,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-09-25T20:16:57Z": {
+   "return": -0.029005236751676877,
+   "spy": 0.005729646697388624,
+   "abnormal": -0.0347348834490655,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2025-12-11T21:22:04Z": {
+   "return": -1.169221415453503e-05,
+   "spy": -0.010751268737715924,
+   "abnormal": 0.01073957652356139,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-03-05T21:19:07Z": {
+   "return": 0.015797439616573206,
+   "spy": -0.01310650887573972,
+   "abnormal": 0.028903948492312925,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-05-28T20:17:32Z": {
+   "return": -0.03906573820774262,
+   "spy": 0.0024906766116143952,
+   "abnormal": -0.04155641481935701,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-09-24T20:17:37Z": {
+   "return": 0.029321235787297617,
+   "spy": 0.005435491019056826,
+   "abnormal": 0.02388574476824079,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  },
+  "2026-12-10T21:20:01Z": {
+   "return": -0.016355315477529997,
+   "spy": 0.00254442075337602,
+   "abnormal": -0.018899736230906017,
+   "window": "last close at or before the release -> close of the next session",
+   "released_in_market_hours": false
+  }
+ },
  "checks": [
   {
    "release": "2025-03-06T21:21:08Z",
@@ -73,10 +134,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.060688818085267826,
+     "spy": 0.005608475028932469,
+     "abnormal": -0.0662972931142003,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -96,10 +162,15 @@
      "usable_before_event": true
     },
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.060688818085267826,
+     "spy": 0.005608475028932469,
+     "abnormal": -0.0662972931142003,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ]
    }
@@ -120,10 +191,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": 0.031160686748226585,
+     "spy": -0.00110270680059954,
+     "abnormal": 0.032263393548826125,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -143,10 +219,15 @@
      "usable_before_event": true
     },
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": 0.031160686748226585,
+     "spy": -0.00110270680059954,
+     "abnormal": 0.032263393548826125,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ]
    }
@@ -167,10 +248,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.029005236751676877,
+     "spy": 0.005729646697388624,
+     "abnormal": -0.0347348834490655,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -182,10 +268,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.029005236751676877,
+     "spy": 0.005729646697388624,
+     "abnormal": -0.0347348834490655,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -207,10 +298,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -1.169221415453503e-05,
+     "spy": -0.010751268737715924,
+     "abnormal": 0.01073957652356139,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -230,10 +326,15 @@
      "usable_before_event": true
     },
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -1.169221415453503e-05,
+     "spy": -0.010751268737715924,
+     "abnormal": 0.01073957652356139,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ]
    }
@@ -254,10 +355,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": 0.015797439616573206,
+     "spy": -0.01310650887573972,
+     "abnormal": 0.028903948492312925,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -277,10 +383,15 @@
      "usable_before_event": true
     },
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": 0.015797439616573206,
+     "spy": -0.01310650887573972,
+     "abnormal": 0.028903948492312925,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ]
    }
@@ -301,10 +412,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.03906573820774262,
+     "spy": 0.0024906766116143952,
+     "abnormal": -0.04155641481935701,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -324,10 +440,15 @@
      "usable_before_event": true
     },
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.03906573820774262,
+     "spy": 0.0024906766116143952,
+     "abnormal": -0.04155641481935701,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ]
    }
@@ -348,10 +469,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": 0.029321235787297617,
+     "spy": 0.005435491019056826,
+     "abnormal": 0.02388574476824079,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -363,10 +489,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": 0.029321235787297617,
+     "spy": 0.005435491019056826,
+     "abnormal": 0.02388574476824079,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -388,10 +519,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.016355315477529997,
+     "spy": 0.00254442075337602,
+     "abnormal": -0.018899736230906017,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
@@ -403,10 +539,15 @@
     "actual": null,
     "expectation": null,
     "surprise": null,
-    "reaction": null,
+    "reaction": {
+     "return": -0.016355315477529997,
+     "spy": 0.00254442075337602,
+     "abnormal": -0.018899736230906017,
+     "window": "last close at or before the release -> close of the next session",
+     "released_in_market_hours": false
+    },
     "same_time_news": null,
     "notes": [
-     "market reaction not measured (no price data for this event in this run)",
      "other news at the same time not checked (the news store keeps recent weeks only)"
     ],
     "expectation_rejected": "no expectation recorded for this event: a surprise cannot be computed (and is not guessed)"
