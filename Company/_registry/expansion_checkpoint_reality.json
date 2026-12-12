@@ -840,7 +840,7 @@
   "59": {
    "title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "long-term RECONCILED against the broker as read 2026-12-08T23:07:26Z, day trader RECONCILED against the broker as read 2026-12-11T23:17:52Z; daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+   "evidence": "long-term RECONCILED against the broker as read 2026-12-08T23:07:26Z, day trader RECONCILED against the broker as read 2026-12-12T00:11:57Z; daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
    "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23",
    "command": "python -m bot.reality verify-accounting | review-portfolio",
    "status_at_start": "IMPLEMENTED"
@@ -864,7 +864,7 @@
   "62": {
    "title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 3, resolved: 2 (ingested from the day trader's no-trade decisions by the daily run)",
+   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 3, resolved: 3 (ingested from the day trader's no-trade decisions by the daily run)",
    "tests": "21",
    "command": "audit-strategy NAME; review-performance",
    "status_at_start": "NOT STARTED"
@@ -979,7 +979,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-12T00:03:06Z",
+ "updated": "2026-12-12T00:12:05Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",

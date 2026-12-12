@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-10T23:32:09Z",
+ "fetched_at": "2026-12-12T00:12:04Z",
  "cik": 909832,
  "symbol": "COST",
  "releases": [
@@ -53,7 +53,7 @@
   }
  ],
  "reaction_data": {
-  "error": "APCA_API_KEY_ID / APCA_API_SECRET_KEY are not set: this runs in GitHub, where the keys are secrets"
+  "error": "GET /v2/stocks/COST/bars: HTTP 403 {\"message\":\"subscription does not permit querying recent SIP data\"}\n"
  },
  "reactions": {},
  "checks": [

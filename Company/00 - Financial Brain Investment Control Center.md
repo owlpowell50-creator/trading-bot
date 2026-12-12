@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-12 00:03 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-12 00:12 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 3.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -26,7 +26,7 @@ tags:
 - **long-term**: mode `paper`, active ['core@v1'], shadow none (since 2026-12-09T03:37)
 - **long-term account**: NAV 91,799.29 at the broker, 97,546.16 counting the distribution Alpaca paper never credits; reconciled against the broker as read 2026-12-08T23:07 UTC
   - SGOV: 902.43 shares, average cost 100.45, 93% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled against the broker as read 2026-12-11T23:17 UTC
+- **day-trader account**: NAV 98,281.36 at the broker; reconciled against the broker as read 2026-12-12T00:11 UTC
 
 ## Readiness for a genuine forward test
 
@@ -35,7 +35,7 @@ tags:
 - ❌ Verified market data: FB46 data quality: {'OK': 10, 'WARN': 46, 'FAIL': 1}; failing: ['PDBC']
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
-- ✅ Accurate portfolio ledger: reconciled with the broker as read (UTC): day-trader 2026-12-11 23:17, long-term 2026-12-08 23:07
+- ✅ Accurate portfolio ledger: reconciled with the broker as read (UTC): day-trader 2026-12-12 00:11, long-term 2026-12-08 23:07
 - ❌ Persistent scheduler: 42 GitHub workflows tracked by FB46 health; failed: ['Trading bot daily run (2026-12-11T20:50 schedule failure)', 'Heartbeat (2026-12-11T00:18 schedule failure)']; not run on main yet: 21
 - ✅ Immutable trade records: 17/17 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
@@ -63,12 +63,12 @@ tags:
 - **Forecast accuracy**: Brier 0.531 over 119 prospective forecasts
 - **Decision-rule compliance**: 23/23 entries within the $500 planned-risk rule; recurring mistakes: position carried overnight (4); risk-limit violation (2)
 - **Execution realism**: measured paper slippage 3.17 bp a round trip vs 2.0 bp assumed; replay of 7 trades: idealized 147, simulated -58, actual 58
-- **Portfolio reconciliation**: long-term RECONCILED (broker read 2026-12-08T23:07), day trader RECONCILED (broker read 2026-12-11T23:17)
+- **Portfolio reconciliation**: long-term RECONCILED (broker read 2026-12-08T23:07), day trader RECONCILED (broker read 2026-12-12T00:11)
 - **Risk-limit compliance**: kill-switch limits unchanged and never loosened; no CRO stop tripped
 - **Prediction calibration**: Brier 0.531 vs climatology 0.529 (NOT better than always forecasting the base rates)
 - **Benchmark comparison**: long-term paper account 2026-11-12 to 2026-12-04 (time-weighted, from its own ledger): -7.76% broker view, -2.01% economic (with the uncredited PDBC distribution); SPY -3.84% over the same sessions; worst drawdown -8.02% / -7.35% vs SPY -8.89%. Three weeks: no conclusion about skill
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 10, 'WARN': 46, 'FAIL': 1}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'PDBC', 'QQQ', 'SGOV', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-11T23:17:52Z
+- **Data freshness**: FB46 data quality {'OK': 10, 'WARN': 46, 'FAIL': 1}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'PDBC', 'QQQ', 'SGOV', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-12T00:11:57Z
 - **System uptime**: 18/42 workflows healthy at 2026-12-11T23:19:08+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
