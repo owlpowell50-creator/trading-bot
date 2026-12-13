@@ -3,7 +3,7 @@
   cycle [N]                 one loop cycle: N new ideas (default 2), post-mortems, patches, portfolio, report
   status                    the memory counts and the scoreboard, from the files (no test runs)
   library                   the strategy library (the full catalogue, with grade and family)
-  hunt status|shortlist|sources|note|verify     the strategy hunt: counts, the frozen top-20, sources checked,
+  hunt status|shortlist|sources|watch|note|verify   the strategy hunt (watch = arXiv, GitHub only): counts, the frozen top-20, sources checked,
                             the Strategy Library note, the hunt logs' hash chains
   memory build|counts|check "idea"|patterns
   english "rule"            read a plain-English rule and say back how it was read (nothing is coded yet)
@@ -55,6 +55,8 @@ def main(argv) -> int:
         elif sub == "sources":
             for s_ in hunt.sources():
                 print(f"{s_['ideas']:3}  {s_['kind']:16} {s_['name']}")
+        elif sub == "watch":
+            print(json.dumps(hunt.watch(), indent=1))
         elif sub == "note":
             print(hunt.note(con))
         elif sub == "verify":

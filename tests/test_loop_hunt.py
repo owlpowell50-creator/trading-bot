@@ -132,9 +132,11 @@ class Watcher(unittest.TestCase):
             b = H.record_arxiv(ps, log)
             self.assertEqual((a["new"], a["flagged_to_read"], b["new"]), (2, 1, 0))
 
-    def test_the_watcher_is_not_connected_without_a_grant(self):
-        with self.assertRaises(PermissionError):
-            H.fetch_arxiv()
+    def test_the_watcher_needs_a_grant(self):
+        from unittest import mock
+        with mock.patch("bot.reality.approvals.valid_grant", return_value=None):
+            with self.assertRaises(PermissionError):
+                H.fetch_arxiv()
 
     def test_sources_log_is_a_chain(self):
         with tempfile.TemporaryDirectory() as d:

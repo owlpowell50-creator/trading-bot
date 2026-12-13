@@ -15,7 +15,7 @@ coded -> tested: dead | survivor (a paper candidate for Claude 3 and the Auditor
 
 Sources log: state/loop/hunt_sources.jsonl (hash chain, tools/fb46/common.py): one record per source checked, with
 what it gave. The arXiv watcher appends new q-fin papers' ids, titles and a keyword family tag to
-state/loop/arxiv_seen.jsonl once it is connected (it needs the owner's recorded grant for the new host first); nothing is catalogued from a title alone: a
+state/loop/arxiv_seen.jsonl (connected under the owner's grant GRANT-0003, 13 Dec 2026); nothing is catalogued from a title alone: a
 paper becomes an entry only after someone reads it and writes the entry here.
 """
 from __future__ import annotations
@@ -210,11 +210,29 @@ def record_arxiv(papers: List[dict], path: Path = ARXIV_SEEN) -> dict:
     return {"fetched": len(papers), "new": len(new), "flagged_to_read": flagged}
 
 
-def fetch_arxiv(max_results: int = 200) -> List[dict]:  # pragma: no cover - not connected yet
-    """Not connected: reaching arXiv's API is a new external host, which needs a CONNECT_EXTERNAL_SERVICE grant
-    recorded in state/reality/approvals.jsonl (bot/reality/approvals.py) before its address goes into the code.
-    Until then the watcher's parser and log are ready and tested, and papers are checked by hand each cycle."""
-    raise PermissionError("arXiv watcher not connected: waiting for the owner's recorded CONNECT_EXTERNAL_SERVICE grant")
+def fetch_arxiv(max_results: int = 200) -> List[dict]:  # pragma: no cover - network, GitHub Actions only
+    """New q-fin papers from arXiv's public API (ids, titles, categories only; free, no account, no key).
+    Connected under the owner's grant GRANT-0003 (CONNECT_EXTERNAL_SERVICE, host export.arxiv.org, 13 Dec 2026)."""
+    import ssl
+    import urllib.request
+    from bot.reality import approvals as AP
+    if not AP.valid_grant("CONNECT_EXTERNAL_SERVICE", {"host": "export.arxiv.org"}):
+        raise PermissionError("arXiv watcher not connected: no valid CONNECT_EXTERNAL_SERVICE grant for export.arxiv.org")
+    q = "+OR+".join(f"cat:{c}" for c in ARXIV_CATS)
+    url = (f"https://export.arxiv.org/api/query?search_query={q}&sortBy=submittedDate&sortOrder=descending"
+           f"&max_results={int(max_results)}")
+    req = urllib.request.Request(url, headers={"User-Agent": "trading-bot-research-loop"})
+    with urllib.request.urlopen(req, timeout=60, context=ssl.create_default_context()) as r:
+        return parse_arxiv_atom(r.read().decode("utf-8", "replace"))
+
+
+def watch() -> dict:  # pragma: no cover - network
+    """One watcher run: fetch, record new papers (title-tagged ones flagged to read), log the source check."""
+    res = record_arxiv(fetch_arxiv())
+    log_source("arXiv q-fin.TR/PM/ST new submissions (scheduled watcher)", "academic", "export.arxiv.org API",
+               f"{res['fetched']} fetched, {res['new']} new, {res['flagged_to_read']} flagged to read by title",
+               res["flagged_to_read"])
+    return res
 
 
 def verify() -> dict:

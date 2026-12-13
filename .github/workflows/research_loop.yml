@@ -30,6 +30,9 @@ jobs:
         run: python -m tools.loop verify
       - name: One cycle
         run: python -m tools.loop cycle "${{ github.event.inputs.ideas || '2' }}"
+      - name: arXiv q-fin watcher (ids and titles only; owner's grant GRANT-0003, 13 Dec 2026)
+        continue-on-error: true
+        run: python -m tools.loop hunt watch
       - name: Strategy hunt logs (sources, frozen shortlist) and the Strategy Library note
         if: always()
         run: python -m tools.loop hunt verify && python -m tools.loop hunt note
