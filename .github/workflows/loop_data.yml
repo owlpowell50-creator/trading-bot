@@ -1,0 +1,27 @@
+# Strategy hunt price data (research only, never trades): daily OHLC bars for sector, style, country, bond, commodity,
+# currency and factor ETFs, written to data/loop/prices.csv. Runs on demand and when the fetch script changes.
+name: Research loop data
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "5 5 * * 1"
+  push:
+    branches: [claude/project-thread-2okb5a]
+    paths: [tools/loop/fetch.py, .github/workflows/loop_data.yml]
+permissions:
+  contents: write
+concurrency:
+  group: loop-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Prices (Yahoo, adjusted OHLC)
+        run: python tools/loop/fetch.py
+      - run: bash tools/save.sh "Research loop prices $(date -u +%F)" data/loop/prices.csv

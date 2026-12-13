@@ -408,6 +408,29 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A pattern is judged against the winners, not the losers alone ([[A failure pattern counts only if it is rarer among the winners]])
 - [ ] Data from Dec 2025 - Dec 2026 follows the owner's rule: replay and learn, no new rules
 
+## 29. Research loop (Financial Brain 73.0, owner request, 12 Dec 2026)
+
+`tools/loop` ([[00 - Research Loop]]): the self-improving research loop. A strategy library from published research (`library.py`: citation, our summary, the rules, universe, data, what the source reports, fit and status; no copied text), one module per strategy (`tools/loop/strategies/`), the owner's own rules in plain English (`english` restates, `confirm` codes it only after his written yes), and one evidence pipeline for all of them (`pipeline.py`, on top of `tools/evidence`): walk-forward parameter choice to 2020 only, validation 2021-2022 and the holdout 2023 to Nov 2025 never used to choose, costs at 1x/2x/3x, deflated Sharpe at the family and repository-wide trial counts, four regimes, a parameter-stability surface, Dec 2025 onward replayed only. The critic (`critic.py`) writes a post-mortem for every loser and at most three patches, each a new version and a new trial. The experiment memory (`memory.py`) is one SQLite database rebuilt from the loop's hash-chained log and every existing registry, which stay where they are. `bot/risk_lock.py` is the read-only view of the hard limits. Scheduled weekdays 05:20 UTC (Actions -> *Research loop*). `python -m tools.loop cycle [N] | status | library | memory ... | english "rule" | confirm E-... --by "..." | risk | verify`.
+
+- [ ] `auto: loop` No order, broker, strategy-switch, stop or off-switch code in tools/loop; it reads the limits only through `bot.risk_lock`
+- [ ] `auto: loop` The locked limits equal their sources and `state/reality/approved_limits.json`; any drift stops the cycle
+- [ ] `auto: loop` The memory log's chain is intact; every experiment has a registered protocol and exactly one result
+- [ ] `auto: loop` Nothing is promoted: a survivor is a candidate for Claude 3's and the Auditor's review and the owner's grant (sections 13 and 17); the ledger gets dead or testing, never alive
+- [ ] `auto: tests` `tests/test_loop.py` passes: no look-ahead, costs, a greedy strategy cut to the limits, a run-time change to the kill switch caught, the generated test of an owner's rule
+- [ ] Memory is checked before any test; a dead idea, the same version twice or a family out of patches is not run
+- [ ] The critic studies only trades that ended by the end of the validation years; a patch is one more trial; "no pattern, no patch"
+- [ ] An owner's plain-English rule is coded only after his written confirmation of the restatement
+- [ ] Each cycle note lists tested, killed, patched, survivors and errors; numbers come from the run
+
+**Strategy hunt** (owner request 12 Dec 2026). `catalogue.py` holds one entry per strategy in the owner's fields (family, sources, hypothesis and the other side of the trade, exact rules, data and whether it is free, what the source reports with its sample and whether out of sample, evidence grade A-D with the reason, risks, account and limits fit, turnover, stage); the library's first entries are brought to the same fields. `hunt.py` scores the catalogue, freezes the top 20 before any test (`state/loop/hunt_shortlist.json`, its hash in the loop log), logs every source checked (`state/loop/hunt_sources.jsonl`, hash chain) and writes [[Strategy Library]] and the dashboard's *Strategy library* view. Price data for the hunt's ETFs: `tools/loop/fetch.py` (Actions -> *Research loop data*). `python -m tools.loop hunt status | shortlist | sources | note | verify`.
+
+- [ ] `auto: loop` Every catalogue entry has the owner's fields, a known family and an A-D grade; the hunt's logs' chains are intact; the frozen shortlist matches its logged hash
+- [ ] `auto: tests` `tests/test_loop_hunt.py` passes: no look-ahead in any hunt module, long-only unlevered targets, no links in the catalogue, the watcher refuses without a grant
+- [ ] Free and legal sources only; citations and our own summaries, never copied text; paid services only proposed with their cost
+- [ ] Forum and social-media ideas are grade D and never evidence
+- [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
+- [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
