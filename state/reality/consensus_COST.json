@@ -1,26 +1,8 @@
 {
  "symbol": "COST",
  "provider": "Alpaca news API (Fiscal.ai / Benzinga items)",
- "built": "2026-12-06T13:01:22Z",
+ "built": "2026-12-12T00:17:31Z",
  "rows": [
-  {
-   "release": "2024-12-12T21:18:05Z",
-   "accession": "0000909832-24-000075",
-   "quarter": "2024-09-02..2024-11-24",
-   "items_in_window": 0,
-   "sources_in_window": [],
-   "consensus": null,
-   "assessment": {
-    "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
-   },
-   "rejected_items": [],
-   "free_text_candidates": {
-    "preview": 0,
-    "post": 0
-   },
-   "guidance_surprise": null
-  },
   {
    "release": "2025-03-06T21:21:08Z",
    "accession": "0000909832-25-000012",
@@ -30,7 +12,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": -0.0662972931142003
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -48,7 +31,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.032263393548826125
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -66,7 +50,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": -0.0347348834490655
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -84,7 +69,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.01073957652356139
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -102,7 +88,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.028903948492312925
    },
    "rejected_items": [],
    "free_text_candidates": {
@@ -173,7 +160,8 @@
    "consensus": null,
    "assessment": {
     "status": "NO CONSENSUS",
-    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": 0.02388574476824079
    },
    "rejected_items": [
     {
@@ -181,6 +169,27 @@
      "why": "the item's stated revenue matches no filed revenue concept: another period or company"
     }
    ],
+   "free_text_candidates": {
+    "preview": 0,
+    "post": 0
+   },
+   "guidance_surprise": null
+  },
+  {
+   "release": "2026-12-10T21:20:01Z",
+   "accession": "0000909832-26-000181",
+   "quarter": null,
+   "items_in_window": 12,
+   "sources_in_window": [
+    "fiscal.ai"
+   ],
+   "consensus": null,
+   "assessment": {
+    "status": "NO CONSENSUS",
+    "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed",
+    "abnormal_return": -0.018899736230906017
+   },
+   "rejected_items": [],
    "free_text_candidates": {
     "preview": 0,
     "post": 0

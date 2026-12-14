@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-10 [[EV-20261210-BDX-results-e8d3f4|Becton, Dickinson and Company Announces Long-Term Financial Outlook at 2026 Investor Day]] (HIGH, INSUFFICIENT EVIDENCE)
 - 2026-12-05 [[EV-20261204-BDX-results-cc86ba|Becton, Dickinson and Company Announces Fiscal 2027 Guidance and $19 Billion Investment Pl]] (HIGH, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

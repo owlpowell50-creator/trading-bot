@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-07T23:14:30Z",
+ "fetched_at": "2026-12-08T23:07:26Z",
  "account": {
   "status": "ACTIVE",
   "currency": "USD",
-  "cash": "1116.77",
-  "equity": "91793.16",
-  "last_equity": "92102.18780463439",
-  "portfolio_value": "91793.16",
-  "long_market_value": "90676.39",
+  "cash": "1115.68",
+  "equity": "91799.29",
+  "last_equity": "91783.04821466743",
+  "portfolio_value": "91799.29",
+  "long_market_value": "90683.61",
   "short_market_value": "0",
   "created_at": "2026-11-12T15:57:43.300894Z"
  },
@@ -15,7 +15,7 @@
   "SGOV": {
    "qty": 902.432250569,
    "avg": 100.454311,
-   "price": 100.48
+   "price": 100.488
   }
  },
  "transactions": [
@@ -479,6 +479,28 @@
    }
   },
   {
+   "at": "2026-12-07T21:00:00Z",
+   "source_id": "20261207000000000::5dd0a6c4-930c-4f97-a8f9-2658e3bc0cc9",
+   "meta": {
+    "activity_type": "FEE",
+    "description": "REG fee for proceed of $52104.86 on 2026-12-07"
+   },
+   "type": "FEE",
+   "symbol": null,
+   "amount": 1.08
+  },
+  {
+   "at": "2026-12-07T21:00:00Z",
+   "source_id": "20261207000000000::6cccbfa7-f62a-4b14-b557-459129ee5d70",
+   "meta": {
+    "activity_type": "FEE",
+    "description": "CAT fee for proceed of 7 trades on 2026-12-07"
+   },
+   "type": "FEE",
+   "symbol": null,
+   "amount": 0.01
+  },
+  {
    "type": "FILL",
    "at": "2026-12-07T19:58:29.961488Z",
    "symbol": "PDBC",
@@ -594,9 +616,9 @@
  "unmapped": [],
  "activity_counts": {
   "JNLC": 1,
-  "FEE": 3,
+  "FEE": 5,
   "FILL": 33
  },
- "activities": 37,
+ "activities": 39,
  "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)"
 }
