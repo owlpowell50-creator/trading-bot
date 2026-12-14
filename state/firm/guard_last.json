@@ -1,13 +1,16 @@
 {
- "at": "2026-12-11T22:39:11+00:00",
- "status": "PASS",
+ "at": "2026-12-14T22:47:57+00:00",
+ "status": "STOP",
  "passed": [
   "firm.LIVE_TRADING is False",
   "Risk Limits: mode alpaca-paper, live_trading_confirmed false",
   "code: the only live host is the guarded line in bot/broker.py",
-  "long-term: APCA_API_KEY_ID not in this environment (not checked here)",
-  "day-trader: APCA_DT_KEY_ID not in this environment (not checked here)"
+  "long-term: APCA_API_KEY_ID starts with 'PK' (paper format)",
+  "day-trader: APCA_DT_KEY_ID starts with 'PK' (paper format)",
+  "day-trader: paper host accepted the key (account status ACTIVE)"
  ],
- "failed": [],
- "keys_checked": 0
+ "failed": [
+  "long-term: paper host refused the key: HTTP 401 (a live key is refused here)"
+ ],
+ "keys_checked": 2
 }
