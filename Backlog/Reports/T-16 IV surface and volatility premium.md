@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-16
-status: finished, PR open, not merged
+status: merged
 pr: 73
 evidence_passed: false
 ---
 # T-16 IV surface + volatility premium: report
 
-Ticket 16 of 19 in [[00 - Backlog]]. Started 2026-12-14 02:22 UTC, finished 2026-12-14 02:44 UTC. Pull request 73 (finished, PR open, not merged).
+Ticket 16 of 19 in [[00 - Backlog]]. Started 2026-12-14 02:22 UTC, finished 2026-12-14 02:44 UTC. Pull request 73 (merged).
 
 ## What was built
 Part A: an implied volatility surface for SPY and QQQ (tools/volsurface): Black-Scholes implied vol with bad-quote filters, forwards from put-call parity, out-of-the-money contracts only, a moneyness-by-tenor grid with skew and term structure, vault charts and a rotating page (`Vol Surface/IV Surface.html`). The data client is GET-only on the free indicative feed with the existing read-only keys. A Vol surface workflow runs weekdays 21:30 UTC. First run (11 Dec quotes): SPY 30-day ATM vol 20.3%, QQQ 28.9%. Part B: a volatility-premium findings report, with no options strategy built.
@@ -32,3 +32,6 @@ tests/test_volsurface.py: 25 tests pass, 2 skipped until a binomial pricer lands
 - Turning options on for a bot is an account and risk-layer change that waits for the owner.
 - The long-term account's options level could not be read because APCA_API_KEY_ID is blank.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 73 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction

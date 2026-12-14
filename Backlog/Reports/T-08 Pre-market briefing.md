@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-08
-status: finished, PR open, not merged
+status: merged
 pr: 58
 evidence_passed: false
 ---
 # T-08 Pre-market briefing: report
 
-Ticket 8 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:21 UTC. Pull request 58 (finished, PR open, not merged).
+Ticket 8 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:21 UTC. Pull request 58 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -30,3 +30,6 @@ tests/test_premarket.py: 30 pass, including the Node test of the home panel. Ful
 
 ## Still open
 - Home page panel waits on Claude 3 (vault-kit/home/README.md).
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 58 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction

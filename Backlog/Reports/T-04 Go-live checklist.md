@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-04
-status: finished, PR open, not merged
+status: merged
 pr: 57
 evidence_passed: false
 ---
 # T-04 Go-live checklist: report
 
-Ticket 4 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:21 UTC. Pull request 57 (finished, PR open, not merged).
+Ticket 4 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:21 UTC. Pull request 57 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -31,3 +31,6 @@ tests/test_golive.py: 35 pass. Full suite 1,071 tests. Full suite: the only fail
 ## Still open
 - Owner approves or changes the 8 thresholds once PR 63 is merged.
 - Conflicts with PR 63 in tools/loop/dashboard.py at merge.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 57 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction
