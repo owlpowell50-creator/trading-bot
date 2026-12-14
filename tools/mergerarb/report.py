@@ -64,8 +64,17 @@ def write() -> Path:
               f"Over {c['period'][0]} to {c['period'][1]} the rule earned {pct(r['strategy']['cagr'])} a year with a worst "
               f"fall of {pct(r['strategy']['worst_fall'])} and a Sharpe ratio of {num(r['strategy']['sharpe'])}, against SPY's "
               f"{pct(r['benchmark']['cagr'])} a year, worst fall {pct(r['benchmark']['worst_fall'])}, Sharpe "
-              f"{num(r['benchmark']['sharpe'])}. Beta to SPY {num(r.get('beta_to_spy'))}; on average "
+              f"{num(r['benchmark']['sharpe'])} (Sharpe ratios over T-bills). Beta to SPY {num(r.get('beta_to_spy'))}; on average "
               f"{pct(r.get('mean_exposure'), 0)} of the money was in deals and the rest in T-bills.", ""]
+        sp = r.get("split") or {}
+        ho, va = sp.get("holdout") or {}, sp.get("validation") or {}
+        L += [f"In plain terms: the money in deals earned roughly the T-bill rate plus a little, with very small swings, "
+              f"and far less than simply holding SPY. In the validation years (2021-2022) it made "
+              f"{pct(va.get('strategy_return'))} against SPY's {pct(va.get('benchmark_return'))}; in the holdout (2023 to "
+              f"Nov 2025) {pct(ho.get('strategy_return'))} against {pct(ho.get('benchmark_return'))}, with a Sharpe ratio over "
+              f"T-bills of {num(ho.get('strategy_sharpe'))}. The harness calls it 'insufficient evidence' rather than "
+              "'rejected' because the excess Sharpe is not below zero over the whole track; it is nowhere near the bar "
+              "(deflated Sharpe far below 0.95) and is not a candidate.", ""] if c["verdict"] != "pass" else []
     h = fam.get("hedged")
     if h:
         r = h["results"]
@@ -123,7 +132,11 @@ def write() -> Path:
             L += [f"Replay {rp['from']} to {rp['to']} (reported only, decides nothing): strategy {pct(rp['strategy_return'])}, "
                   f"SPY {pct(rp['benchmark_return'])}.", ""]
     if es:
-        L += ["## Announcement event study", "", f"Engine: {es.get('engine', 'n/a')}.", ""]
+        L += ["## Announcement event study", "",
+              f"Engine: {es.get('engine', 'n/a')} (market model on SPY, estimation days -250 to -11; day 0 = the "
+              "announcement filing). Groups: deal kind, then 'broken' (terminated or inferred broken) or 'other' "
+              "(completed, topped or pending). The jump happens at the announcement, before the first deal filing the "
+              "strategy waits for: the arbitrageur only gets the remaining spread.", ""]
         if es.get("results"):
             L += ["| Group, window | Deals | Mean CAR | Median CAR | t | Share positive |", "|---|---|---|---|---|---|"]
             for k, v in es["results"].items():

@@ -7,9 +7,10 @@ Which deals qualify (all must hold, using only what was public at the close of t
   Q1 deal type       the first deal filing's terms are all cash (no stock component); a contingent value right on top
                      is allowed (it is ignored: valued at zero)
   Q2 friendly        not hostile or unsolicited, not a blank-check (SPAC) company, not the acquirer's own filing
-  Q3 the symbol      the target's symbol comes from the filing text (not from today's ticker list, which would select
-                     on the outcome) and its price on the entry day is between 60% and 115% of the cash price
-                     (a wrong symbol or a broken parse fails this)
+  Q3 the symbol      the target's symbol comes from the filing text, else from Alpaca's list of active AND delisted
+                     stocks by company name (never from today's ticker list, which would select on the outcome), and
+                     its price just after the filing is between 60% and 115% of the cash price (a wrong symbol or a
+                     broken parse fails this)
   Q4 price           target close >= $5
   Q5 size            20-day average dollar volume before the entry day >= MIN_ADV, and the equity value (record-date
                      shares x cash price) >= $100 million when the filing states the share count
