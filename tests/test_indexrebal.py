@@ -85,6 +85,8 @@ class Calendar(unittest.TestCase):
         self.assertFalse(CAL.is_quarterly_effective("2017-06-20", days))
         with self.assertRaises(ValueError):
             CAL.sp_quarterly(2025, 5)
+        self.assertTrue(CAL.is_quarterly_friday("2009-12-18"))
+        self.assertFalse(CAL.is_quarterly_friday("2009-12-11"))
 
 
 class Matching(unittest.TestCase):

@@ -80,6 +80,12 @@ def quarterly_days(days: List[str]) -> List[int]:
     return out
 
 
+def is_quarterly_friday(d: str) -> bool:
+    """True when d is the third Friday of March, June, September or December (the quarterly trade day)."""
+    y, m = int(d[:4]), int(d[5:7])
+    return m in (3, 6, 9, 12) and sp_quarterly(y, m).isoformat() == d
+
+
 def is_quarterly_effective(effective: str, days: List[str]) -> bool:
     """True when an S&P change's effective date is the first trading day after a quarterly rebalance's third Friday
     (so it was part of the scheduled quarterly rebalance, not an ad hoc change)."""
