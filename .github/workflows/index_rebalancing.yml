@@ -39,4 +39,5 @@ jobs:
           fi
       - name: Study and evidence pipeline (stage in state/indexrebal/ci_stage.txt)
         run: python -m tools.indexrebal ci
-      - run: bash tools/save.sh "Index rebalancing research $(date -u +%F): data and results" data/indexrebal state/indexrebal state/evidence state/learn/holdout.jsonl "Research Loop/Index Rebalancing.md"
+      - name: Save
+        run: bash tools/save.sh "Index rebalancing research $(date -u +%F) - data and results" data/indexrebal state/indexrebal state/evidence state/learn/holdout.jsonl "Research Loop/Index Rebalancing.md"
