@@ -54,6 +54,7 @@ _CASH = [
     # "(the 'Merger Consideration') of $23.50" / "cash consideration of $23.50 per share"
     re.compile(r"(?:cash\s+consideration|offer\s+price|per\s+share\s+merger\s+consideration|merger\s+consideration)[^$.;]{0,60}?(?:of|equal\s+to|is|was)\s+\$\s?(\d{1,4}(?:\.\d{1,4})?)(?!\s*(?:million|billion))", re.I),
 ]
+_EXAMPLE = re.compile(r"(?:for\s+example|if\s+you\s+(?:own|hold)|illustrat)[^.]{0,150}$", re.I)
 _NOT_PER_SHARE = re.compile(r"^\s*(?:million|billion|thousand|in\s+the\s+aggregate|aggregate)", re.I)
 _RATIO = [
     re.compile(r"(\d{1,3}\.\d{2,6})\s+(?:of\s+a\s+)?(?:validly\s+issued,?\s+)?(?:fully\s+paid\s+and\s+nonassessable\s+)?(?:shares?|share)\s+of\s+(?:the\s+)?(?:common\s+stock\s+of\s+)?([A-Z][\w.,&'\- ]{1,80}?)(?:'s)?\s+(?:Class\s+[A-C]\s+)?(?:common\s+(?:stock|shares)|ordinary\s+shares|common\s+units)", re.I),
@@ -80,6 +81,8 @@ def consideration(text: str, window: int = 250_000) -> dict:
             v = _num(m.group(1))
             if not (0.05 <= v <= 5000):
                 continue
+            if _EXAMPLE.search(t[max(0, m.start() - 160):m.start()]):
+                continue          # "if you own 100 shares ... you will receive $143 in cash" is an illustration
             cash[v] += 1
             ctx = t[max(0, m.start() - 250):m.start()]
             if _RTR.search(ctx):
