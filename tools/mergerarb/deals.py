@@ -280,6 +280,37 @@ def exclusions(rec: dict) -> List[str]:
     return why
 
 
+
+def merge_resolicitations(deals: List[dict]) -> List[dict]:
+    """A second deal record of the same target whose first filing came while the first deal was still open, and that
+    ended on the same day, is the SAME deal re-solicited on new terms (Tiffany 2020, Forescout 2020): the first record
+    gets `renegotiated` (from its price to the new one) and the second is excluded so the deal is counted and traded
+    once. A record after a termination is a new deal (a new bidder) and is kept."""
+    by: Dict[int, List[dict]] = {}
+    for d in deals:
+        by.setdefault(d["target_cik"], []).append(d)
+    for rs in by.values():
+        rs.sort(key=lambda d: d["first_filing"]["date"])
+        for a, b in zip(rs, rs[1:]):
+            oa, ob = a["outcome"], b["outcome"]
+            end_a = oa.get("completed_date") or oa.get("date")
+            if not end_a or b["first_filing"]["date"] > end_a:
+                continue
+            if oa["status"] in ("broken",) and oa.get("date") and oa["date"] < b["first_filing"]["date"]:
+                continue
+            same_end = end_a == (ob.get("completed_date") or ob.get("date"))
+            if not same_end:
+                continue
+            ca, cb = (a.get("terms") or {}).get("cash"), (b.get("terms") or {}).get("cash")
+            if ca and cb and abs(cb / ca - 1) > 0.005 and not a.get("renegotiated"):
+                a["renegotiated"] = {"direction": "up" if cb > ca else "down", "from": ca, "to": cb,
+                                     "evidence": f"new deal filing {b['first_filing']['form']} {b['first_filing']['accession']} "
+                                                 f"on {b['first_filing']['date']} while the deal was open"}
+                a["final_cash"] = cb
+            if "re-solicitation of an earlier open deal (counted once)" not in b["excluded"]:
+                b["excluded"].append("re-solicitation of an earlier open deal (counted once)")
+    return deals
+
 _HDR_FB = re.compile(r"FILED BY:\s*COMPANY DATA:\s*COMPANY CONFORMED NAME:\s*(.+?)\s*CENTRAL INDEX KEY:\s*(\d+)", re.S)
 
 

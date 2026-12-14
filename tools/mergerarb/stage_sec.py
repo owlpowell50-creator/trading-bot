@@ -76,6 +76,7 @@ def run(smoke: bool = False) -> int:
             if done % 200 == 0:
                 log(f"{done}/{len(ciks)} companies, {len(deals)} records, {len(failed)} failures, {time.time() - t_start:.0f}s")
     deals.sort(key=lambda d: (d["first_filing"]["date"], d["target_cik"]))
+    DL.merge_resolicitations(deals)
     name = "deals_smoke" if smoke else "deals"
     with open(OUT / f"{name}.jsonl", "w") as fh:
         for d in deals:

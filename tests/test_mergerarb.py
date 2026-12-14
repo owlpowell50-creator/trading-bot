@@ -136,6 +136,18 @@ class TestDeals(unittest.TestCase):
                 {"cik": 2, "accession": "c", "date": "2019-01-10", "form": "PREM14A"}]
         self.assertEqual([len(e) for e in DL.episodes(rows)[2]], [2, 1])
 
+    def test_resolicitation_is_one_deal(self):
+        mk = lambda t0, cash, end: {"target_cik": 9, "first_filing": {"date": t0, "form": "PREM14A", "accession": t0},  # noqa: E731
+                                    "terms": {"cash": cash}, "outcome": {"status": "completed", "date": end},
+                                    "excluded": [], "renegotiated": None}
+        a, b = mk("2019-12-18", 135.0, "2021-01-07"), mk("2020-11-16", 131.5, "2021-01-07")
+        DL.merge_resolicitations([a, b])
+        self.assertEqual((a["renegotiated"]["direction"], a["renegotiated"]["to"]), ("down", 131.5))
+        self.assertTrue(b["excluded"])
+        c, d = mk("2017-01-01", 10.0, "2017-06-01"), mk("2018-01-01", 12.0, "2018-06-01")
+        DL.merge_resolicitations([c, d])
+        self.assertEqual((c["renegotiated"], d["excluded"]), (None, []))
+
     def test_announcement(self):
         fl = [f8k("2018-12-01", "1.01"), f8k("2019-01-05", "1.01"), {"form": "425", "filingDate": "2019-01-04"}]
         self.assertEqual(DL.announcement(fl, "2019-02-01")["date"], "2018-12-01")
