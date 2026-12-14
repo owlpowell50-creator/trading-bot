@@ -38,8 +38,8 @@ FAMILY = {
 }
 FAMILY_ID = "QF-FAMILY-1"
 # Repository-wide trial count, Claude Code session log 8 Dec 2026 (research index, branch claude-code/research-index).
-# The owner has not yet decided which count is the bar of record (decision pending); until he does the firm applies
-# the stricter one, so the gate uses REPO_WIDE_TRIALS and also reports the family-count result.
+# Bar of record: the repository-wide count (decided 14 Dec 2026, recorded in Notion "Decisions waiting on Oliver"), so
+# the gate uses REPO_WIDE_TRIALS; the family-count result is reported for reference only.
 REPO_WIDE_TRIALS = 243884
 
 

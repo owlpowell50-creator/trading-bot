@@ -45,7 +45,9 @@ SPLICE = {
 }
 CASH_SYMBOL = "^IRX"
 CASH_FEE = 0.0007          # yearly cost of holding a T-bill ETF (IB01 TER)
-DOWNLOAD_SYMBOLS = sorted({s for v in SPLICE.values() for s, _ in v} | {CASH_SYMBOL, "BIL"})
+# QQQ is not in the bots' signal; the Quant Firm's research family and benchmarks read it, and without this line its
+# prices stopped on 2026-11-11.
+DOWNLOAD_SYMBOLS = sorted({s for v in SPLICE.values() for s, _ in v} | {CASH_SYMBOL, "BIL", "QQQ"})
 
 ASSET_NAMES = {
     "US": "US stocks (S&P 500)",
