@@ -12,7 +12,7 @@ generated: tools/risk (python -m tools.risk run; never edit by hand)
 
 # Risk Scorecard
 
-> [!info] Measurement only. Generated 2026-12-14T18:47:25Z from `state/risk/scorecard.json`; market data through 2026-12-09. It never changes a limit and never trades.
+> [!info] Measurement only. Generated 2026-12-14T18:56:43Z from `state/risk/scorecard.json`; market data through 2026-12-09. It never changes a limit and never trades.
 
 Five measures for every strategy, both paper bots and the two accounts together: volatility of log returns (daily and ×√252, with a rolling 60-day line), one-day VaR at 95% and 99% three ways (historical, parametric normal, Monte Carlo Student-t), CVaR beyond each VaR, max drawdown with its dates, recovery and the current drawdown, and beta against SPY from R = α + βRm + ε with a rolling 126-day beta.
 
@@ -57,13 +57,6 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 > - The bots' live records are a few weeks long, so their flags are low confidence.
 > - The day trader has been in no-trade mode since 4 Dec 2026; its reference is a one-year replay of the ORB rules (`state/yearsim`), not a backtest of what the account does now.
 > - The loop strategies' current period is the Dec 2025 onward replay the owner allowed for learning only (9 Dec 2026). Nothing here selects or changes a rule.
-
-## Errors
-
-- loop:merger_arb_cash: ModuleNotFoundError: No module named 'tools.loop.strategies.merger_arb_cash'
-- loop:merger_arb_hedged: ModuleNotFoundError: No module named 'tools.loop.strategies.merger_arb_hedged'
-- loop:statarb:residual-ou: ModuleNotFoundError: No module named 'tools.loop.strategies.statarb:residual-ou'
-- loop:cointegration: ModuleNotFoundError: No module named 'tools.loop.strategies.cointegration'
 
 ## Cards
 

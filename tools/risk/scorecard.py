@@ -156,8 +156,14 @@ def loop_tracks() -> List[dict]:
         names = {e["id"]: e["name"] for e in library.full()}
     except Exception:  # noqa: BLE001
         pass
+    import importlib.util
     for fam, rec in sorted(cycle.latest_versions().items()):
         sid = fam.split(":", 1)[1]
+        try:            # records other research tools file in the loop log (pairs, stat arb, merger arb) have no loop
+            if not sid.replace("_", "").isalnum() or importlib.util.find_spec(f"tools.loop.strategies.{sid}") is None:
+                continue    # module to re-run: their own tools report them
+        except (ImportError, ValueError):
+            continue
         item = {"id": f"loop:{sid}", "family": fam, "version": rec["version"], "status": rec.get("status"),
                 "verdict": rec.get("verdict"), "params": rec.get("params"), "patches": rec.get("patches") or [],
                 "name": (rec.get("idea") or names.get(rec.get("library_id")) or sid)}
