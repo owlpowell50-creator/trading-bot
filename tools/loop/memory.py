@@ -15,6 +15,7 @@ rebuilt in seconds); the JSONL log is.
   evidence          state/evidence/registry.jsonl          pre-registered protocols and their results
   autopsy           state/autopsy/failures.jsonl           every losing trade's failure pattern
   yearsim           state/yearsim/lessons.jsonl            proposed lessons from the one-year replay
+  tradelearn        state/tradelearn/proposals.jsonl       rule changes proposed from the bots' own paper trades
   strategy_search   state/strategy_search/results.json     the 525-strategy search (trial count)
   gh_strategies     state/gh_strategies/results.json       the GitHub strategies check
 
@@ -160,6 +161,21 @@ def _imp_lessons(root: Path):
     return out
 
 
+def _imp_tradelearn(root: Path):
+    """Rule changes proposed from the bots' own trades (tools/tradelearn): one row per proposal, its stage as status."""
+    out, props = [], {}
+    for r in _rows_jsonl(root / "state" / "tradelearn" / "proposals.jsonl"):
+        d = r.get("data") or {}
+        if r.get("kind") == "proposal":
+            props[r["id"]] = [d, "idea", r.get("recorded_at")]
+        elif r.get("kind") == "stage" and r.get("ref") in props and d.get("state") == "FAIL":
+            props[r["ref"]][1] = "dead"
+    for pid, (d, status, at) in props.items():
+        out.append(("tradelearn", pid, d.get("rule_text"), d.get("strategy"), None, None, json.dumps(d.get("rule")), None, None,
+                    status, None, json.dumps(d.get("finding")), 1, None, at))
+    return out
+
+
 def _imp_summaries(root: Path):
     out, trials = [], {}
     for name, rel, key in (("strategy_search", "state/strategy_search/results.json", "trials_total"),
@@ -197,13 +213,13 @@ def build(root: Path = ROOT, db: Optional[Path] = None, log: Optional[Path] = No
     sums, sum_trials = _imp_summaries(root)
     ins = "INSERT OR REPLACE INTO experiments VALUES (" + ",".join("?" * 15) + ")"
     for name, rows in (("loop", exps), ("ledger", led or []), ("index", ix_rows), ("evidence", ev),
-                       ("yearsim", _imp_lessons(root)), ("summaries", sums)):
+                       ("yearsim", _imp_lessons(root)), ("tradelearn", _imp_tradelearn(root)), ("summaries", sums)):
         con.executemany(ins, rows)
     con.executemany("INSERT OR REPLACE INTO failures VALUES (?,?,?,?,?,?,?,?,?)", _imp_failures(root))
     con.executemany("INSERT OR REPLACE INTO postmortems VALUES (?,?,?,?,?,?,?,?,?,?)", pms)
     for s, path in (("loop", "state/loop/experiments.jsonl"), ("ledger", "state/hypotheses.json"),
                     ("evidence", "state/evidence/registry.jsonl"), ("autopsy", "state/autopsy/failures.jsonl"),
-                    ("yearsim", "state/yearsim/lessons.jsonl")):
+                    ("yearsim", "state/yearsim/lessons.jsonl"), ("tradelearn", "state/tradelearn/proposals.jsonl")):
         n = con.execute("SELECT COUNT(*) FROM failures WHERE source=?" if s == "autopsy" else
                         "SELECT COUNT(*) FROM experiments WHERE source=?", (s,)).fetchone()[0]
         t = None if s == "autopsy" else con.execute("SELECT COALESCE(SUM(trials),0) FROM experiments WHERE source=?", (s,)).fetchone()[0]

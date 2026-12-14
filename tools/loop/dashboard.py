@@ -149,6 +149,15 @@ def library_view(h: dict) -> str:
             f'<th>grade</th><th>account</th><th>stage</th></tr>{rows}</table></div></div>')
 
 
+def _trade_lessons() -> str:
+    """The open proposals from the bots' own trades (tools/tradelearn, PLAYBOOK section 30); a short message if absent."""
+    try:
+        from tools.tradelearn import dashboard as TL
+        return TL.panel()
+    except Exception as e:  # noqa: BLE001
+        return f'<div class="card wide" id="trade-lessons"><h2>Learning from paper trades</h2><div class="empty">Not available ({_e(type(e).__name__)})</div></div>'
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -199,6 +208,7 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <div class="card wide"><h2>Trial counts and overfitting checks</h2><div class="sub">Repository-wide trials {_e(g.get("total", "–"))}
 ({"complete" if g.get("complete") else "incomplete"}) · pass needs deflated Sharpe ≥ 0.95 at both counts</div><div class="table-wrap"><table>
 <tr><th>idea</th><th>ver</th><th>verdict</th><th>family trials</th><th>DSR family</th><th>global trials</th><th>DSR global</th><th>PBO</th><th>surface</th><th>holdout Sharpe</th></tr>{rows}</table></div></div>
+{_trade_lessons()}
 <div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>
 <div class="card"><h2>Memory map</h2>{memory_svg(status.get("memory_map") or {})}<div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
