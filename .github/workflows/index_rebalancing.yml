@@ -1,0 +1,42 @@
+# Index-rebalancing research (research only, never trades): fetches Wikipedia's S&P 500 change table and Yahoo daily
+# bars (both unreachable from the cloud container), keeps the prices in the Actions cache only, runs the event study
+# and the evidence pipeline (python -m tools.indexrebal ci), and commits our own tables and results.
+name: Index rebalancing research
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-kx0drt]
+    paths: [tools/indexrebal/**, .github/workflows/index_rebalancing.yml, state/indexrebal/ci_stage.txt]
+permissions:
+  contents: write
+concurrency:
+  group: index-rebalancing
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Restore the price cache (Yahoo bars are never committed)
+        uses: actions/cache@v4
+        with:
+          path: data/indexrebal/cache
+          key: indexrebal-prices-${{ hashFiles('data/indexrebal/sp500_changes.csv', 'tools/indexrebal/fetch.py') }}
+          restore-keys: indexrebal-prices-
+      - name: Wikipedia change table
+        run: python -m tools.indexrebal.fetch wiki
+      - name: Prices (only when the events or the fetcher changed)
+        run: |
+          if [ ! -s data/indexrebal/cache/prices.csv.gz ] || [ ! -s data/indexrebal/cache/events.sha ] || ! sha256sum -c --status data/indexrebal/cache/events.sha; then
+            python -m tools.indexrebal.fetch prices
+            sha256sum data/indexrebal/sp500_changes.csv tools/indexrebal/fetch.py > data/indexrebal/cache/events.sha
+          else
+            echo "cache is current"
+          fi
+      - name: Study and evidence pipeline (stage in state/indexrebal/ci_stage.txt)
+        run: python -m tools.indexrebal ci
+      - run: bash tools/save.sh "Index rebalancing research $(date -u +%F): data and results" data/indexrebal state/indexrebal state/evidence state/learn/holdout.jsonl "Research Loop/Index Rebalancing.md"
