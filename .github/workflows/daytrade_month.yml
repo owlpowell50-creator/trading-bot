@@ -23,9 +23,4 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python run.py daytrade-month ${{ github.event.inputs.start && format('--start {0}', github.event.inputs.start) || '' }} ${{ github.event.inputs.end && format('--end {0}', github.event.inputs.end) || '' }}
       - name: Save
-        run: |
-          git config user.name "trading-bot"; git config user.email "trading-bot@users.noreply.github.com"
-          git add state/daytrade_month.json "13 - Day Trading Month Simulation.md"
-          git diff --cached --quiet && exit 0
-          git commit -m "Day trader month simulation"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+        run: bash tools/save.sh "Day trader month simulation" state/daytrade_month.json "13 - Day Trading Month Simulation.md"

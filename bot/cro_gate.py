@@ -11,12 +11,14 @@ gate before each order").
     state/fb46/kill.json. It never writes any of them.
   - Orders that only reduce risk (closing a position, selling into the cash fund) are never blocked by a stop.
   - Every decision is appended to a hash-chained log: state/fb46/gate_<bot>.jsonl.
+  - A stop file that exists but cannot be read counts as a stop (owner's decision, 8 Dec 2026): see _stops_fail_closed.
   - Since 14 Dec 2026 (owner request: "strengthen the locked risk layer") the locked guard bot/risk_guard.pre_order runs
     first: locked limits intact, account not paused, loss limits, fixed exposure limits, owner-approved strategy. It only
     ADDS refusals, fails closed, and never blocks an order that only reduces risk.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -29,6 +31,47 @@ def _cro():
         sys.path.insert(0, str(ROOT))
     from tools.fb46 import cro
     return cro
+
+
+# The stop files the risk officer reads through `paths`: (key in paths, place under the state folder, the flag that means "stopped").
+STOP_FILES = (("kill", "fb46/kill.json", "tripped"), ("halt", "halt.json", "halted"))
+
+
+class _Unreadable:
+    """Stands in for a stop file that exists but cannot be read: it reads as a record that says the stop is on."""
+
+    def __init__(self, flag: str, name: str):
+        self._text = json.dumps({flag: True, "unreadable": True, "at": "time unknown",
+                                 "reason": f"state/{name} exists but cannot be read - treated as {flag}"})
+
+    def read_text(self, *a, **k) -> str:
+        return self._text
+
+    def exists(self) -> bool:
+        return True
+
+
+def _is_record(p: Path) -> bool:
+    try:
+        return isinstance(json.loads(p.read_text()), dict)
+    except Exception:  # noqa: BLE001 - cut-off write, empty file, not JSON, a folder, no permission
+        return False
+
+
+def _stops_fail_closed(paths: Optional[dict], state_dir: Path) -> dict:
+    """`paths`, with every stop file that exists but cannot be read as a record swapped for a stand-in that says the
+    stop is on (owner's decision, 8 Dec 2026). No file still means no stop.
+
+    The risk officer (tools/fb46/cro.py) reads a damaged stop file as "not tripped", and that file is frozen decision
+    code under FB64-PROTOCOL-1, so the rule lives here, on the path every order takes. Handing the officer a stand-in
+    makes its own check 10 refuse the order, so the refusal and its reason land in the same hash-chained log as every
+    other decision, and an order that only reduces risk still goes. The file on disk is never touched."""
+    out = dict(paths or {})
+    for key, rel, flag in STOP_FILES:
+        p = Path(out.get(key) or Path(state_dir) / rel)
+        if p.exists() and not _is_record(p):
+            out[key] = _Unreadable(flag, rel)
+    return out
 
 
 def check(order: dict, state_dir: Path, paths: dict, clock_open: Optional[bool], open_positions: Optional[List[dict]] = None,
@@ -46,7 +89,7 @@ def check(order: dict, state_dir: Path, paths: dict, clock_open: Optional[bool],
     try:
         cro = _cro()
         rec = cro.gate(order, state=Path(state_dir), root=ROOT, data_report=data_report, open_positions=open_positions,
-                       paths=paths, clock_open=clock_open,
+                       paths=_stops_fail_closed(paths, Path(state_dir)), clock_open=clock_open,
                        log_path=(Path(state_dir) / "fb46" / f"gate_{order.get('bot', 'unknown')}.jsonl") if log else None)
         p = rec["payload"]
         if p["decision"].startswith("APPROVE"):

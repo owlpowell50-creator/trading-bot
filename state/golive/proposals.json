@@ -1,0 +1,50 @@
+{
+ "GL-T-1": {
+  "approval_id": "SA-0001",
+  "fingerprint": "ba189d3b6f916e43",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Full quarter: 63 trading days"
+ },
+ "GL-T-2": {
+  "approval_id": "SA-0002",
+  "fingerprint": "b63383a26c6dc116",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Minimum trades: 50 day trades / 3 monthly rebalances"
+ },
+ "GL-T-3": {
+  "approval_id": "SA-0003",
+  "fingerprint": "a6633577e8ab1cb9",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Paper not worse than the backtest: z >= -1.96"
+ },
+ "GL-T-4": {
+  "approval_id": "SA-0004",
+  "fingerprint": "b6ca51ef688da226",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Drawdown inside the limits and inside the backtest's worst"
+ },
+ "GL-T-5": {
+  "approval_id": "SA-0005",
+  "fingerprint": "8f2677175827d78f",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "No unexplained errors; at most 2 missed runs, each explained"
+ },
+ "GL-T-6": {
+  "approval_id": "SA-0006",
+  "fingerprint": "cf0a1627345e8f9c",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Kill switches drilled weekly, every drill passed"
+ },
+ "GL-T-7": {
+  "approval_id": "SA-0007",
+  "fingerprint": "ae8ebead3b23e166",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Paper costs and slippage at most 2x the model"
+ },
+ "GL-T-8": {
+  "approval_id": "SA-0008",
+  "fingerprint": "3e0f8a9eb9e53447",
+  "proposed_at": "2026-12-14T19:43:25Z",
+  "title": "Every trade followed its strategy exactly"
+ }
+}
