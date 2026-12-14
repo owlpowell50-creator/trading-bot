@@ -530,6 +530,61 @@ HUNT: List[dict] = [
       found_via="owner's backlog ticket T-18; London Business School and RePEc abstracts",
       checked=True, basis="AFLN 2011 abstract and the Mitchell & Pulvino and Lewis et al. abstracts read 14 Dec 2026; "
       "Mitchell, Pedersen & Pulvino 2007 from memory (unchecked)"),
+    # feasibility study, backlog ticket T-19 (owner request 14 Dec 2026); note Feasibility/Capital Structure Arbitrage.md
+    C("YU2006-CAPSTRUCT", "Capital structure arbitrage (credit vs equity of the same company)", "other", "B",
+      "one solid study of the CDS-equity trade (Yu 2006) and a broader fixed-income arbitrage study that finds alpha "
+      "(Duarte, Longstaff & Yu 2007); but single trades rarely converged and the two markets often stay apart "
+      "(Kapadia & Pu 2012)",
+      _p("F. Yu", 2006, "How profitable is capital structure arbitrage?", "Financial Analysts Journal 62(5)",
+         "doi:10.2469/faj.v62.n5.4282", "47-62"),
+      "A structural credit model (Merton / CreditGrades) turns a company's share price, share volatility and debt into "
+      "a fair credit spread; when the market's CDS or bond spread is far from it, one of the two markets is wrong and "
+      "the gap should close.",
+      "slower or constrained investors in whichever market is out of line; protection buyers paying for liquidity",
+      "Each day compute the model spread from the stock price, equity volatility and debt per share. If the market "
+      "CDS spread is much wider than the model, sell protection and short delta shares; if much tighter, buy "
+      "protection and buy delta shares. Exit on convergence, a time limit or a stop.",
+      "US companies with liquid single-name CDS (about 250-500 names) or traded bonds, and their stocks", "weeks to months",
+      "daily", "per name, equal weight, levered in practice",
+      "single-name CDS spreads (or corporate bond prices), stock prices, equity volatility, debt per share, recovery rate",
+      "not free: CDS history only from institutional vendors (S&P Global Markit, ICE; licence price not public, not "
+      "quoted); bond trade history from FINRA TRACE Enhanced Historical Data ($2,000 set-up plus $2,000 a year, read "
+      "14 Dec 2026); free: stock prices and debt from SEC filings (FB69), public single-name CDS trade prints since "
+      "14 Feb 2022 (SEC security-based swap dissemination, no ready history), aggregate spreads on FRED (BAA10Y from "
+      "1986; ICE BofA spreads only the last 3 years since Apr 2026); index proxy already in data/loop/prices.csv "
+      "(HYG, LQD, IEF, SPY)",
+      "Convergence trades on CDS vs equity were risky one by one, but an equal-weighted monthly index of them had a "
+      "Sharpe ratio of 0.75 for speculative-grade names, uncorrelated with stock and bond factors.",
+      "2001-2004, 261 North American companies, 135,759 daily CDS quotes", "no",
+      ["crowding", "capacity", "long_short",
+       "non-convergence: CDS and stock moved together weakly (correlation about -5% to -20%); single trades "
+       "rarely converged and often had large drawdowns (Yu 2006)",
+       "May 2005 GM/Ford: equity rose while credit fell on the downgrade; long-credit short-equity trades lost on both legs",
+       "model risk: the fair spread depends on debt, volatility and recovery assumptions",
+       "short side and leverage: needs a short stock or bought protection, and funding that is pulled in a crisis",
+       "information flows from stocks to CDS, not the reverse (Hilscher, Pollet & Wilson 2015), so credit is rarely the "
+       "leading signal"],
+      NO, "does NOT fit: Alpaca has no CDS at all, its Trading API has no bonds, and every version needs a short or "
+      "bought protection while the accounts are long only, no leverage (risk_lock). VERDICT (T-19, 14 Dec 2026): not "
+      "feasible on our accounts; testable with paid data, research only", "medium",
+      "out of scope: no CDS or bonds on Alpaca and needs a short; verdict 14 Dec 2026 (T-19): not feasible on our "
+      "accounts, research test only with paid data (TRACE, $2,000 set-up + $2,000 a year; CDS licence price not public), "
+      "the free index proxy is already catalogued as GZ2012-CREDIT-LEAD (coded, queued)",
+      overlap=["GZ2012-CREDIT-LEAD", "AFLN2011-CONVARB"],
+      also=[_p("J. Duarte, F. A. Longstaff, F. Yu", 2007,
+               "Risk and return in fixed-income arbitrage: nickels in front of a steamroller?",
+               "Review of Financial Studies 20(3)", "doi:10.1093/rfs/hhl026", "769-811"),
+            _p("N. Kapadia, X. Pu", 2012, "Limited arbitrage between equity and credit markets",
+               "Journal of Financial Economics 105(3)", "doi:10.1016/j.jfineco.2011.10.014", "542-564"),
+            _p("J. Hilscher, J. M. Pollet, M. Wilson", 2015,
+               "Are credit default swaps a sideshow? Evidence that information flows from equity to CDS markets",
+               "Journal of Financial and Quantitative Analysis 50(3)", None, "543-567"),
+            _p("W. R. Gebhardt, S. Hvidkjaer, B. Swaminathan", 2005,
+               "Stock and bond market interaction: does momentum spill over?",
+               "Journal of Financial Economics 75(3)", None, "651-690")],
+      found_via="owner's backlog ticket T-19; RePEc/IDEAS abstracts",
+      checked=True, basis="Yu 2006, Duarte, Longstaff & Yu 2007, Kapadia & Pu 2012 and Hilscher, Pollet & Wilson 2015 "
+      "abstracts read 14 Dec 2026; Gebhardt et al. 2005 title only; the May 2005 GM/Ford episode from memory (unchecked)"),
 ]
 
 
