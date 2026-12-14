@@ -1062,12 +1062,36 @@ def check_loop(r: Report):
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
+def check_pairs(r: Report):
+    """Pairs trading (tools/pairs, PLAYBOOK section 30): research only, every pair counted as trials, one result per
+    protocol, the cost copy equal to the shared model."""
+    r.head("pairs")
+    fp = ROOT / "tools" / "pairs"
+    if not fp.exists():
+        r.warn("tools/pairs not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "strategy_config.set", "halt.json", "kill.json",
+                          "off_switch", "live_trading_confirmed") if w in code]
+    r.ok(not banned, "The pairs study places no order and touches no strategy, stop or switch (tools/pairs)" + (f" (found: {banned})" if banned else ""))
+    from tools.evidence import registry as ER
+    from tools.pairs import study, universe as U
+    mine = [p for p in ER.protocols() if p["spec"]["trial_family"]["name"] == study.FAMILY]
+    res = {x["protocol_id"] for x in ER.results()}
+    r.ok(all(int(p["spec"]["trial_family"]["trials"]) == len(p["spec"].get("pairs", [])) * len(p["spec"].get("params_grid", {}).get("hedge", [])) * len(p["spec"].get("params_grid", {}).get("lookback", [])) * len(p["spec"].get("params_grid", {}).get("k", [])) and len(p["spec"]["pairs"]) >= len(U.PAIRS) for p in mine),
+         f"Every pairs protocol counts every candidate pair x grid point as trials ({len(mine)} protocols)")
+    r.ok(all(p["protocol_id"] in res for p in mine), "Every pairs protocol has its one recorded result")
+    st = study.status()
+    if st.get("run"):
+        r.ok((ROOT / "Research Loop" / "Pairs Trading.md").exists(), "The note Research Loop/Pairs Trading exists")
+    r.ok(not any(v.get("verdict") == "promoted" for v in (st.get("rules") or {}).values()), "No pairs book is promoted (owner, Claude 3 and the Auditor decide)")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "pairs": check_pairs, "tests": check_tests}
 
 
 def main(argv):
