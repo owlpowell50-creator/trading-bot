@@ -39,7 +39,7 @@ Ferguson Raises Fiscal 2026 Outlook. Classified **BULLISH SCENARIO**: the text r
 
 ## AFFECTED MARKETS
 
-- Ferguson Enterprises Inc. /DE/ (FERG): CIK 2011641, NYSE, sector unmapped (SIC 5070) (SIC 5070 Wholesale-Hardware & Plumbing & Heating Equipment & Supplies, approximate mapping)
+- [[Ferguson Enterprises Inc. DE (FERG)|Ferguson Enterprises Inc. /DE/ (FERG)]]: CIK 2011641, NYSE, sector unmapped (SIC 5070) (SIC 5070 Wholesale-Hardware & Plumbing & Heating Equipment & Supplies, approximate mapping)
 - Instruments: FERG
 - Countries: —
 
@@ -120,4 +120,4 @@ Ferguson Raises Fiscal 2026 Outlook. Classified **BULLISH SCENARIO**: the text r
 
 - 2026-12-11T22:30:15+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T22:30:15+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Ferguson Enterprises Inc. DE (FERG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Ferguson Enterprises Inc. DE (FERG)]] · [[00 - Trading Opportunity Agent]]

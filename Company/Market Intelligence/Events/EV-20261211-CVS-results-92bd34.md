@@ -39,7 +39,7 @@ CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization. Classi
 
 ## AFFECTED MARKETS
 
-- CVS HEALTH Corp (CVS): CIK 64803, NYSE, sector Consumer Staples (SIC 5912 Retail-Drug Stores and Proprietary Stores, approximate mapping)
+- [[CVS HEALTH Corp (CVS)|CVS HEALTH Corp (CVS)]]: CIK 64803, NYSE, sector Consumer Staples (SIC 5912 Retail-Drug Stores and Proprietary Stores, approximate mapping)
 - Instruments: CVS, XLP
 - Countries: —
 
@@ -130,4 +130,4 @@ CVS Health Provides Guidance on Year-End FSA and HSA Benefit Utilization. Classi
 
 - 2026-12-11T22:30:15+00:00: materiality pending -> HIGH (analysis 2026-12-11T22:30:15+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CVS HEALTH Corp (CVS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CVS HEALTH Corp (CVS)]] · [[00 - Trading Opportunity Agent]]
