@@ -48,6 +48,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `tools/statarb/`, `data/statarb/` | Statistical arbitrage across S&P 500 stocks (owner request 14 Dec 2026): point-in-time membership and Yahoo closes, ETF and PCA residuals, Ornstein-Uhlenbeck s-scores, a market- and sector-hedged long/short book, the shared long/short cost model (`costs.py`), one registered run; needs short selling, so research only (PLAYBOOK "Statistical arbitrage across stocks") |
 | `tools/indexrebal/` | Index rebalancing research (owner request 14 Dec 2026): S&P 500 additions/deletions from Wikipedia's change table with S&P release dates, event studies through `tools/eventlab`, Russell reconstitution and S&P quarterly calendars from the published rules, month-end flows; four rules through the loop's evidence pipeline; Yahoo prices only in the Actions cache; note `Research Loop/Index Rebalancing.md`; research only (PLAYBOOK section 30) |
 | `tools/backlog/`, `Backlog/` | The owner's 19-task backlog of 14 Dec 2026: one ticket per task in his order, hash-chained ledger `state/backlog/tickets.jsonl` (one writer), a short report per finished ticket in `Backlog/Reports/`, hand-off of the tickets to coord.py's owner; bookkeeping only (PLAYBOOK section 32) |
+| `tools/tailrisk/` | Tail-risk portfolio construction (owner request 14 Dec 2026): minimum-CVaR (Rockafellar-Uryasev, CVXPY) vs mean-variance, monthly walk-forward out of sample, both frontiers, weights shown on the loop dashboard as proposals only; protocol log `state/tailrisk/log.jsonl`; note `Research Loop/Tail-Risk Portfolio.md`; research only (PLAYBOOK section 38) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
@@ -98,6 +99,7 @@ python -m tools.eventlab selftest | calibrate | demo | compare STRATEGY | study 
 python -m tools.statarb run | note | status | verify   # statistical arbitrage across stocks (data: Actions -> Stat arb data)
 python -m tools.indexrebal build | ci        # index rebalancing study (PLAYBOOK section 30; prices and the stock part run in GitHub: Actions -> Index rebalancing research)
 python -m tools.backlog status | verify | notes   # the owner's 19-task backlog (PLAYBOOK section 32)
+python -m tools.tailrisk run | status | verify   # tail-risk portfolio construction (PLAYBOOK section 38; needs pip install cvxpy)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea

@@ -42,7 +42,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: PyYAML for the base-file checks, numpy and pandas for the evolution engine's tests
-        run: pip install -q pyyaml numpy pandas
+        run: pip install -q pyyaml numpy pandas cvxpy
       - name: Done-checks (safety, desk, ledger, wiki, vault kit, tests)
         run: |
           python tools/check_done.py all | tee checks.md

@@ -596,6 +596,16 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_backlog.py` passes: order, honest out-of-order starts, required report fields, tampering, secrets, notes
 - [ ] A report states the evidence result plainly; a ticket that tested no strategy says so
 - [ ] A ticket is MERGED only when its pull request is merged on GitHub; corrections are AMEND events
+## 38. Tail-risk portfolio construction (owner request, 14 Dec 2026)
+
+`tools/tailrisk` ([[Tail-Risk Portfolio]]): minimum-CVaR weights (Rockafellar-Uryasev linear programme, CVXPY) against mean-variance on the research loop's multi-asset ETFs, long only, fully invested, each ETF inside the locked cap (`bot.risk_lock`). Monthly walk-forward: weights from the past 756 days only, judged on the month after, with the loop's costs; development, validation, holdout (looked at once per protocol, logged before the numbers exist) and replay shown apart. Both efficient frontiers are drawn in CVaR and volatility space. The weights go to the research-loop dashboard as a **proposal**: a live change needs a strategy version through the version gate, Claude 3's and the Auditor's review and the owner's approval on the approval list. Needs `pip install cvxpy`. `python -m tools.tailrisk run | status | verify`. (Section number chosen to avoid the open PRs' 30-31; renumber at merge.)
+
+- [ ] `auto: tailrisk` Protocol TRP-1 is registered unchanged and the log's chain is intact; every run logged its holdout look first
+- [ ] `auto: tailrisk` No order, broker, strategy-switch, approval-filing, stop or off-switch code; the proposal says no live change is possible
+- [ ] `auto: tailrisk` Every proposed portfolio is inside the locked limits
+- [ ] `auto: tests` `tests/test_tailrisk.py` passes: the LP optimum equals the empirical CVaR, long only and capped, no look-ahead, costs charged, a changed protocol refused
+- [ ] A changed choice (assets, window, level, costs) is a new protocol id, never an edit; the holdout is a fresh test only on the first look
+- [ ] The note says plainly which strategies were included and why, and never presents a rejected strategy as a survivor
 
 ---
 
