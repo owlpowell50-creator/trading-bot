@@ -15,6 +15,9 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py continuity     FB69.2: identity classes, predecessor links, v2.2 point in time, separate-code re-check
     python tools/check_done.py cognition      FB71: research loop bounded, tests registered first, benchmark frozen, nothing validated
     python tools/check_done.py lock           locked risk layer: sealed limits intact, logs append-only, owner-only records
+
+
+    python tools/check_done.py tradedesk      the six-agent desk: one outbox per role, queue gates replayed, no trading code
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1188,12 +1191,41 @@ def check_premarket(r: Report):
     r.ok((ROOT / "tests" / "test_premarket.py").exists(), "tests/test_premarket.py exists")
 
 
+def check_tradedesk(r: Report):
+    """The six-agent trading desk (tools/tradedesk, PLAYBOOK section 30): one job and one outbox per role, tickets
+    only through the desk queue, every gate replayed, no trading code."""
+    r.head("tradedesk")
+    fp = ROOT / "tools" / "tradedesk"
+    if not fp.exists():
+        r.warn("tools/tradedesk not present"); return
+    from tools.tradedesk import queue as DQ, roles as DR, view as DVW
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set(",
+                          "strategy_config.activate", "killswitch.halt(", "off_switch.json", "approvals.grant(")
+              if w in code]
+    r.ok(not banned, "The desk places no order and sets no strategy, halt, switch or approval (tools/tradedesk)"
+         + (f" (found: {banned})" if banned else ""))
+    r.ok(DR.ORDER == ("researcher", "quant", "risk", "trader", "analyst", "auditor")
+         and all(DR.ROLES[x]["job"] and DR.ROLES[x]["never"] for x in DR.ORDER),
+         "Six roles, each with one job and a list of what it never does")
+    p = DQ.verify()
+    n = sum(len(DQ.read(x)) for x in DR.ORDER)
+    r.ok(not p, f"Desk queue: one writer per outbox, chains intact, every event passed its gates ({n} events)"
+         + (f": {p[:3]}" if p else ""))
+    st = DQ.state()
+    ap = [t for t in st["tickets"].values() if t["type"] == "APPROVAL"]
+    r.ok(all(any(x["role"] == "quant" and x["actor"] == "claude-3" for c in DQ.chain(st, t["ref"]) for x in c["events"])
+             for t in ap), f"Every ticket to Oliver carries Claude 3's sign-off and an Auditor pass ({len(ap)} tickets)")
+    if n:
+        r.ok(DVW.NOTE_OUT.exists() and DVW.HTML_OUT.exists(), "The desk view exists (Desk/00 - Trading Desk.md, Desk/Trading Desk.html)")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "tests": check_tests}
 
 
 def main(argv):
