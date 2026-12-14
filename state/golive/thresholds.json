@@ -13,9 +13,9 @@
    "why": "One calendar quarter is about 63 trading days. The clock starts on the approved version's first paper trade; days in cash or no-trade do not count, and a new version starts a new clock (the old version's days are not carried over).",
    "fingerprint": "ba189d3b6f916e43",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0001",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -31,9 +31,9 @@
    "why": "Below about 30-50 trades an average is noise (wiki: A small sample cannot tell skill from luck). A quarter of the day trader is about 55 trades. A monthly rotation makes 3 decisions a quarter, so the long-term count is the most a quarter can give.",
    "fingerprint": "b63383a26c6dc116",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0002",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -47,9 +47,9 @@
    "why": "The backtest expectation is frozen before the quarter starts (expect command). A paper result more than 1.96 standard errors below it (5% one-sided chance by luck) means the live strategy is not the one that was tested.",
    "fingerprint": "a6633577e8ab1cb9",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0003",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -64,9 +64,9 @@
    "why": "The hard limits are unchanged (day trader 8%, long-term 25%, both bots together 10%, read from bot/risk_lock.py and bot/combined.py): touching one fails the check. Stricter for go-live: the paper fall must also stay inside the frozen backtest's own worst fall, and no kill switch may have tripped.",
    "fingerprint": "b6ca51ef688da226",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0004",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -81,9 +81,9 @@
    "why": "A bot that misses days or errors silently cannot be trusted with money. Every miss or error needs a written explanation (explain command); none may be left unexplained.",
    "fingerprint": "8f2677175827d78f",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0005",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -98,9 +98,9 @@
    "why": "A stop that has never been tested is a hope. The drill trips the day trader's kill switch at -2% day and -8% drawdown, refuses an order risking more than 1%, and checks the risk officer's stop and the owner's off switch block both bots, without touching the real files.",
    "fingerprint": "cf0a1627345e8f9c",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0006",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -118,9 +118,9 @@
    "why": "Twice the modelled cost is the double-cost test every strategy already had to survive in research; paper costs above it mean the backtest's returns are not reachable.",
    "fingerprint": "ae8ebead3b23e166",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0007",
+    "text": "waiting for the owner's decision"
    }
   },
   {
@@ -137,9 +137,9 @@
    "why": "The owner's rule: no skipped steps, no overrides. A trade with no decision behind it, a different strategy's tag, a missing stop, a late exit, a size above plan or a signal the bot did not act on fails the check.",
    "fingerprint": "3e0f8a9eb9e53447",
    "approval": {
-    "state": "list unavailable",
-    "approval_id": null,
-    "text": "proposed here; not yet on the owner's approval list"
+    "state": "pending",
+    "approval_id": "SA-0008",
+    "text": "waiting for the owner's decision"
    }
   }
  ]
