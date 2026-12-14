@@ -34,14 +34,8 @@ jobs:
           else
             echo "using the committed revision"
           fi
-      - name: Prices (only when the event table changed)
-        run: |
-          if [ ! -s data/indexrebal/cache/prices.csv.gz ] || [ ! -s data/indexrebal/cache/events.sha ] || ! grep sp500_changes.csv data/indexrebal/cache/events.sha | sha256sum -c --status; then
-            python -m tools.indexrebal.fetch prices
-            sha256sum data/indexrebal/sp500_changes.csv > data/indexrebal/cache/events.sha
-          else
-            echo "cache is current"
-          fi
+      - name: Prices (incremental - only symbols not yet in the cache are downloaded)
+        run: python -m tools.indexrebal.fetch prices
       - name: Study and evidence pipeline (stage in state/indexrebal/ci_stage.txt)
         run: python -m tools.indexrebal ci
       - name: Save

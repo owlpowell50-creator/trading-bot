@@ -122,13 +122,26 @@ def fetch_symbol(sym: str) -> tuple:
     return rows, info
 
 
-def fetch_prices() -> int:
+def fetch_prices(incremental: bool = True) -> int:
+    """All wanted symbols; with `incremental`, symbols already in the cache (and Yahoo's earlier refusals) are kept
+    and only new ones are downloaded."""
     CACHE.mkdir(parents=True, exist_ok=True)
     syms = wanted_symbols()
-    info, failed = {}, []
+    info, failed, old_rows = {}, [], []
+    if incremental and PRICES.exists() and SYMBOLS_JSON.exists():
+        prev = json.loads(SYMBOLS_JSON.read_text()).get("symbols", {})
+        keep = {s for s in syms if s in prev}
+        with gzip.open(PRICES, "rt") as f:
+            old_rows = [r for r in csv.reader(f)][1:]
+        old_rows = [r for r in old_rows if r[0] in keep]
+        info = {s: prev[s] for s in keep}
+        failed = [s for s in keep if prev[s].get("error")]
+        syms = [s for s in syms if s not in keep]
+        print(f"cache: {len(keep)} symbols kept, {len(syms)} to fetch")
     with gzip.open(PRICES, "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["symbol", "date", "adj_open", "adj_close", "close", "volume"])
+        w.writerows(old_rows)
         for k, s in enumerate(syms):
             try:
                 rows, meta = fetch_symbol(s)
@@ -144,9 +157,9 @@ def fetch_prices() -> int:
             time.sleep(0.25)
     SYMBOLS_JSON.write_text(json.dumps({"fetched": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                         "source": "query1.finance.yahoo.com (chart API, adjusted closes)",
-                                        "requested": len(syms), "failed": sorted(failed), "symbols": info},
+                                        "requested": len(info), "failed": sorted(failed), "symbols": info},
                                        indent=0, sort_keys=True) + "\n")
-    print(f"prices: {len(syms) - len(failed)} of {len(syms)} symbols; failed {len(failed)}")
+    print(f"prices: {len(info) - len(failed)} of {len(info)} symbols; failed {len(failed)}")
     return 0 if "SPY" not in failed else 1
 
 

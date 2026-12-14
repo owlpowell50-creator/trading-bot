@@ -93,6 +93,9 @@ class Matching(unittest.TestCase):
         self.assertTrue(match.same_company("Everest Re", "Everest Group, Ltd."))
         self.assertFalse(match.same_company("Ryder System", "Rocket Companies, Inc."))
         self.assertFalse(match.same_company("Teradata", None))
+        self.assertFalse(match.same_company("American Airlines Group", "American Express Company"))
+        self.assertTrue(match.same_company("Google", "Alphabet Inc."))              # renamed, same listing (ALIASES)
+        self.assertTrue(match.same_company("VF Corporation", "V.F. Corporation"))
 
     def test_a_reused_ticker_is_refused(self):
         syms = {"RE": {"long_name": "Some Other Company Inc.", "days": 500, "first": "2000-01-03", "last": "2026-12-01"}}
