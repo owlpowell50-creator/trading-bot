@@ -1,4 +1,4 @@
-"""Pairs trading study (tools/pairs, PLAYBOOK section 30): cointegration tests equal statsmodels', hedge ratios and
+"""Pairs trading study (tools/pairs, PLAYBOOK section 38): cointegration tests equal statsmodels', hedge ratios and
 z-scores are exact and point in time, the book never uses tomorrow's price, costs and borrow are charged, the broker's
 short list is respected, the re-test retires pairs, every pair counts as a trial, and nothing here can trade."""
 import math

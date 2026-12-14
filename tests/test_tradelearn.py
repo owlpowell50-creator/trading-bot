@@ -1,4 +1,4 @@
-"""Learning from the bots' own paper trades (tools/tradelearn, PLAYBOOK section 30)."""
+"""Learning from the bots' own paper trades (tools/tradelearn, PLAYBOOK section 36)."""
 import json
 import re
 import sys

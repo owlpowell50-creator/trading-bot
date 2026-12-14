@@ -1,4 +1,4 @@
-"""Self-tests of the six-agent trading desk (tools/tradedesk, PLAYBOOK section 30). Every test writes to a temporary
+"""Self-tests of the six-agent trading desk (tools/tradedesk, PLAYBOOK section 33). Every test writes to a temporary
 folder, never to state/desk."""
 import json
 import tempfile

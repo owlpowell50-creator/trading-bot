@@ -1,4 +1,4 @@
-"""The six-agent trading desk (owner request 14 Dec 2026, PLAYBOOK section 30).
+"""The six-agent trading desk (owner request 14 Dec 2026, PLAYBOOK section 33).
 
 Researcher -> Quant -> Risk manager -> Auditor -> Oliver; Trader -> Analyst -> Researcher. Each role has one job and
 writes only its own outbox (state/desk/outbox/<role>.jsonl); tickets move between roles through the desk queue, the

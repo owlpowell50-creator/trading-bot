@@ -1,4 +1,4 @@
-"""Market regime detection (tools/regime, PLAYBOOK section 30): no look-ahead, models recover planted regimes, the
+"""Market regime detection (tools/regime, PLAYBOOK section 37): no look-ahead, models recover planted regimes, the
 plain-word naming, the stable interface, the study's timing and costs, and no trading code."""
 import ast
 import csv

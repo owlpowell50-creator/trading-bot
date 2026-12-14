@@ -25,7 +25,7 @@ def write(path: Path = NOTE) -> str:
          "# Market regimes", "",
          "> [!info] Description, not a signal",
          "> This note describes the market; no bot reads it to trade. Switching strategies or sizes by regime is a "
-         "strategy change: it goes through the version gate and Oliver's approval (PLAYBOOK section 30).", ""]
+         "strategy change: it goes through the version gate and Oliver's approval (PLAYBOOK section 37).", ""]
     if t:
         L += [f"## Today: **{t['label']}** (close of {t['date']})", "",
               f"Hidden Markov model, filtered (uses no later data); in this regime since {t.get('since')}. "

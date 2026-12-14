@@ -1,4 +1,4 @@
-# Risk scorecard (tools/risk, PLAYBOOK section 30): volatility, VaR and CVaR three ways, drawdown and beta for every
+# Risk scorecard (tools/risk, PLAYBOOK section 35): volatility, VaR and CVaR three ways, drawdown and beta for every
 # research-loop strategy, both paper bots and the two accounts together; flags any strategy whose beta, CVaR or drawdown
 # left its backtest range. MEASUREMENT ONLY: no keys, no broker, no orders, never changes a limit. It reads files
 # already in the repository. Under a minute a run.

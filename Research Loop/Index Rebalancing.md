@@ -14,7 +14,7 @@ updated: 2026-12-14
 
 > [!info] Research only (owner request, 14 Dec 2026). Nothing here trades, changes a bot or a limit, or marks an idea alive. A rule that passes is only a candidate for Claude 3's and the Auditor's review and the owner's grant.
 
-Generated 2026-12-14T00:58:21Z from `state/indexrebal/`. Code: `tools/indexrebal/` (PLAYBOOK section 30).
+Generated 2026-12-14T00:58:21Z from `state/indexrebal/`. Code: `tools/indexrebal/` (PLAYBOOK section 41).
 
 ## Findings
 

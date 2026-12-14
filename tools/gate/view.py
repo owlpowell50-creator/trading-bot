@@ -111,7 +111,7 @@ def note(path: Optional[Path] = None, cfg_path: Optional[Path] = None, out: Path
         lines.append(f"> - **{b}**: {', '.join(v) if v else 'cash / no-trade policy (no strategy version live)'}")
     lines += ["", "How a version moves: frozen spec → evidence pipeline → gate (beats the live version out of sample, after "
               "costs, same days, overfitting audit passed, trials counted) → shadow beside the live version → the owner's "
-              "approval list → promoted. See [[PLAYBOOK]] section 30.", ""]
+              "approval list → promoted. See [[PLAYBOOK]] section 34.", ""]
     by = {}
     for r in rs:
         by.setdefault(r["strategy"], []).append(r)

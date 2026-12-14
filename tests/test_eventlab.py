@@ -1,4 +1,4 @@
-"""tools/eventlab: the event-driven backtester, its look-ahead guards and the event-study tool (PLAYBOOK section 30).
+"""tools/eventlab: the event-driven backtester, its look-ahead guards and the event-study tool (PLAYBOOK section 41).
 
 The "leak" tests deliberately try to use future data in every way we know of; each attempt must FAIL (raise, or be
 caught by the audit). A leak test that passes quietly would mean the backtester can be fooled."""

@@ -1,5 +1,5 @@
 /* Risk sheet for the vault's Performance view (Home/performance.html). Drop-in for Home/src/js/, owned there by the
-   Home page chat; written by the risk scorecard thread (tools/risk, PLAYBOOK section 30). Measurement only.
+   Home page chat; written by the risk scorecard thread (tools/risk, PLAYBOOK section 35). Measurement only.
 
    It reads state/risk/portfolio.json (about 40 KB, written by `python -m tools.risk run`) and draws one sheet: the
    portfolio table of every strategy, both paper bots and the two accounts together, with the out-of-range flags.

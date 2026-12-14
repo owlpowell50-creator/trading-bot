@@ -1,4 +1,4 @@
-"""python -m tools.candles run | status | note | verify   (PLAYBOOK section 39)"""
+"""python -m tools.candles run | status | note | verify   (PLAYBOOK section 47)"""
 from __future__ import annotations
 
 import json

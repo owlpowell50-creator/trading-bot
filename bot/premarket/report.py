@@ -178,7 +178,7 @@ def note(b: dict) -> str:
         w("\n## Data problems\n")
         for p in b["problems"]:
             w(f"- {p}")
-    w(f"\n---\nEvery briefing is kept in the Pre-Market folder; the latest is [[00 - Pre-Market Briefing]]. How it works: PLAYBOOK section 30. {CONTEXT_ONLY}")
+    w(f"\n---\nEvery briefing is kept in the Pre-Market folder; the latest is [[00 - Pre-Market Briefing]]. How it works: PLAYBOOK section 32. {CONTEXT_ONLY}")
     return "\n".join(L) + "\n"
 
 

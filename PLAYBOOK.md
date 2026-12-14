@@ -135,7 +135,7 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 
 ## 10. Go-live gate: real money (owner's rule, 2 Dec 2026; replaced 14 Dec 2026)
 
-> [!warning] Replaced by section 30 (owner, 14 Dec 2026): the quarter clock now starts only when an **approved** strategy begins paper trading, not on a fixed date. The fixed quarter below is kept for the record; `tools/scoreboard.py` still shows it, the decision follows [[00 - Go-Live Check]].
+> [!warning] Replaced by section 31 (owner, 14 Dec 2026): the quarter clock now starts only when an **approved** strategy begins paper trading, not on a fixed date. The fixed quarter below is kept for the record; `tools/scoreboard.py` still shows it, the decision follows [[00 - Go-Live Check]].
 
 No real money before a **full quarter of paper trading: 1 Dec 2026 to 26 Feb 2027, reviewed on 1 Mar 2027**. `tools/scoreboard.py` tracks each condition every trading day in [[19 - Scoreboard]].
 
@@ -439,7 +439,7 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] `auto: loop` The audit file covers every tested loop family at its latest version
 - [ ] `auto: tests` `tests/test_overfit.py` passes: noise keeps every move but not the order, a real timing edge beats its noise and a fake one does not, a second look is refused or counted, the bar rises with the tries
 - [ ] The audit reads only build-period data for the noise test and PBO; holdout numbers come from the one recorded look
-## 31. Locked risk layer (owner request, 14 Dec 2026)
+## 30. Locked risk layer (owner request, 14 Dec 2026)
 
 `bot/risk_guard.py` ([[00 - Risk Lock]], [[Approval List]]): strategies can change, risk rules cannot. Both bots call the guard through `bot/cro_gate.check` immediately before every paper order, before the FB46 risk officer; it only adds refusals and never blocks an order that only reduces risk. (1) **Max exposure**: the limits already in force are sealed in `state/risklock/limits_lock.jsonl` (2% a day, 8% drawdown, 1% and $500 risk per order, $5,000 risk a day, 80% in one fund, no leverage, 25% long-term drawdown, 10% combined, paper only); `bot/risk_lock.verify` fails when any source file differs from the lock, and then no order that adds risk is sent. (2) **Max drawdown**: a breach pauses that account in `state/risklock/pauses.jsonl`; the bots' own halts are mirrored there, so deleting `state/halt.json` resumes nothing. (3) **Test before deploy** and (4) **human approval**: a strategy update is filed with `python -m bot.risk_guard propose BOT NAME@vN --evidence ID` and is refused unless its evidence passed the evidence pipeline (research-loop experiment, evidence-registry protocol or version gate, plus the overfitting audit when present); `bot.strategy_config` promotions and the guard both require the owner's approval. Only the owner resumes, approves or rejects, or changes a limit: Actions -> *Owner decision* (`bot/owner.py` checks the run; the Checks workflow asks GitHub to confirm every recorded run). core@v1 on the long-term account is grandfathered (owner's GRANT-0002, 9 Dec 2026).
 
@@ -450,7 +450,7 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] No session runs the Owner decision workflow, `run.py resume` or `bot.risk_guard owner`, or edits `state/risklock/` by hand
 - [ ] The dashboard card and [[00 - Risk Lock]] show every limit with the last time it triggered (`python -m bot.risk_guard notes`)
 
-## 30. Go-live readiness (owner request, 14 Dec 2026)
+## 31. Go-live readiness (owner request, 14 Dec 2026)
 
 `tools/golive` ([[00 - Go-Live Check]]): the plan for the owner's real-money decision. **No agent ever switches to real money, opens or connects a real-money account, or changes a risk limit; the owner decides after a full quarter of paper results.** The quarter clock for a paper track (one bot, one strategy version) starts at that version's first paper trade, only when it is active on paper in `state/strategy_config.json` AND approved on the owner's approval list (`bot/approval_list.py`, the risk-lock thread's); never while an account sits in cash or no-trade, and a new version or re-activation starts a new clock. The GO-LIVE CHECK has eight criteria with PROPOSED thresholds (`tools/golive/core.py` THRESHOLDS, GL-T-1..8: 63 trading days; 50 day trades or 3 monthly rebalances; paper not more than 1.96 standard errors below the backtest expectation frozen before the quarter; drawdown inside the hard limits and the backtest's worst, no kill switch tripped; at most 2 missed runs, all misses and errors explained; a passed kill-switch drill every week; costs at most 2x the model; every trade followed its strategy exactly). Each criterion is shown as passed / failing / not yet measurable with its evidence (`Go-Live/Go-Live Check.html`, the research-loop dashboard's Go-live card, this note). Every Friday a report (`Go-Live/Weekly/`): paper P&L for the week and the quarter against the S&P 500, Nasdaq and Dow, progress against the targets, drawdown, trade count and rule-following. When every criterion passes and every threshold is approved, the evidence package (`Go-Live/Evidence/`, hashes in `state/golive/packages.jsonl`) is built, and the check waits. Scheduled weekdays 22:40 UTC (Actions -> *Go-live check*). `python -m tools.golive status | check | drill | weekly | package | propose | verify | explain BOT DATE "..." --by NAME | expect BOT VERSION ...`.
 
@@ -466,7 +466,7 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 
 |---|---|---|---|---|---|
 
-## 30. Pre-market briefing (owner request, 14 Dec 2026)
+## 32. Pre-market briefing (owner request, 14 Dec 2026)
 
 `bot/premarket` (latest note: `Pre-Market/00 - Pre-Market Briefing.md`): every weekday before the US open (Actions -> *Pre-market briefing*, 12:20 UTC = 07:20 New York in winter, 08:20 in summer) one briefing, CONTEXT ONLY. Trend up / down / sideways over 20, 50 and 200 sessions for every ETF and stock the bots trade (one fixed rule: the move must beat half a typical move for the window and the close must be on the same side of its average), the eleven sector ETFs with a price-and-volume flow proxy (not fund-flow data), breadth of the briefing's basket, swing support and resistance, today's releases (BLS, BEA, FOMC from the news agent's calendar) with an impact flag, announced earnings for traded symbols, index rebalances and option expiries (official dates in `data/premarket/index_events.json`, otherwise the provider's rule, marked *estimated by rule*), options positioning for SPY and QQQ from the free indicative feed (put/call open interest, walls, max pain, ATM implied vol, a naive dealer-gamma sign) and the VIX term structure, the game plan read from `state/strategy_config.json`, the owner's approvals and `bot/risk_lock.py`, the market regime when `state/regime/today.json` exists, and the price levels to watch. Writes `state/premarket/latest.json` (its `home` block feeds the home page panel in `vault-kit/home/`, integrated by claude-3), `Pre-Market/Briefing YYYY-MM-DD.md` and `Pre-Market/00 - Pre-Market Briefing.md`, and opens one GitHub Issue with the levels, assigned to the repository owner (yesterday's is closed). `python -m bot.premarket run [--offline] [--date YYYY-MM-DD] | show`.
 
@@ -477,7 +477,7 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] The game plan lists only strategies with the owner's approval; it never proposes a new one
 - [ ] A new data source or host goes through the owner's grant (`python -m bot.reality approvals`) before the workflow uses it
 - [ ] The alert holds public prices only: no account, position size or personal detail
-## 30. Trading desk: six roles, one queue (owner request, 14 Dec 2026)
+## 33. Trading desk: six roles, one queue (owner request, 14 Dec 2026)
 
 `tools/tradedesk` ([[00 - Trading Desk]]): the system organised as a six-role desk. Each role has one job, writes only its own outbox (`state/desk/outbox/<role>.jsonl`, hash-chained, append-only) and hands work on as tickets; the desk queue is the merge of the six outboxes, so no two roles ever write the same file. The roles run the code that already exists (and the pieces other threads are building); they do not copy it.
 
@@ -503,7 +503,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] A session acting in a role uses `act` / `signoff` under its own actor name and writes only that role's outbox; it never edits an outbox by hand
 - [ ] The desk view (`Desk/`, `state/desk/status.json`) is generated, never hand-edited; with no data every panel shows a dash or a short message
 - [ ] The vault's coordination queue (`Company/_coordination`, claude-3's) stays the channel between chats; the desk queue is the repository lane for the six roles, and anything a chat needs to know goes there with `coord.py send`
-## 30. Strategy version gate (owner request, 14 Dec 2026)
+## 34. Strategy version gate (owner request, 14 Dec 2026)
 
 `tools/gate` ([[Version History]]): every strategy has numbered versions (`name@vN`, the same keys as `state/strategy_config.json`), each frozen in `state/gate/versions.jsonl` (hash chain) with its rules, parameters, universe, data period, evidence results and the recipe for its daily track; the spec hash is checked on every read. A version moves: evidence pipeline pass → **gate** → **shadow** → the owner's **approval list** → promoted. The gate (`gate.py`) compares the candidate with the version live on paper for the same bot on the same out-of-sample days (2021-01-01 to 2025-11-28), after costs: Sharpe over cash at least 0.10 higher, the 95% bootstrap interval of the difference above zero, still ahead at double costs, total return not lower, holdout not worse, drawdown inside the bot's limit; plus the candidate's own pipeline pass, the overfitting audit passed (`tools/loop/overfit.py`) and its trials counted. When nothing is live the incumbent is the bot's cash / no-trade policy (`cash-policy-<bot>@v0`). Then the candidate runs in shadow beside the live version (long-term 63 market days, day trader 20 sessions): signals and returns logged every day, nothing traded. A passed shadow is filed on the owner's approval list (`bot/approval_list.py`); only his approval there promotes it, through `bot.strategy_config.activate`. Any version that was live can be restored in one command ([[A new strategy version must beat the live one on the same days after costs]]). Scheduled weekdays 05:00 UTC (Actions -> *Version gate*). `python -m tools.gate seed | daily | show [STRATEGY] | gate KEY | shadow start KEY | shadow run | sync | promote KEY SA-... | reject KEY --why | rollback BOT KEY --why | note | verify`.
 
@@ -514,7 +514,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] The gate is spent only on versions their own pipeline passed; one evaluation per candidate and live version (re-runs return the same record, so the holdout is not re-read)
 - [ ] Every version that stops says why: the pipeline's reason, the gate's failed criteria, the shadow's checks or the owner's reason
 - [ ] The live version changing during a shadow voids the shadow: the candidate goes through the gate again against the new one
-## 30. Risk scorecard (owner request, 14 Dec 2026)
+## 35. Risk scorecard (owner request, 14 Dec 2026)
 
 `tools/risk` ([[Risk Scorecard]]): the same five risk measures for every research-loop strategy (each family's latest version, re-run with its frozen parameters), both paper bots and the two accounts together. Volatility of log returns (daily and ×√252, rolling 60-day line); one-day VaR at 95% and 99% three ways (historical, parametric normal, Monte Carlo Student-t fitted to the track's fat tails, seeded); CVaR beyond each VaR the same three ways; max drawdown with peak, low, recovery date and time, and the current drawdown; beta against SPY from R = α + βRm + ε with alpha, its t and R², and a rolling 126-day beta. Each strategy's beta, CVaR 95% and drawdown on its latest window are flagged when they leave the backtest range (the 5th-95th percentile of the same measure on every same-length window of the backtest; "beyond extremes" when outside anything the backtest saw). Outputs: `state/risk/scorecard.json`, the note [[Risk Scorecard]] (portfolio table and every card), a *Risk* card on each strategy page in `Company/Learning/Strategies/` (written by `bot.learn`), and the *Risk scorecard* card on the loop dashboard. `python -m tools.risk run | show | verify`; GitHub: Actions -> *Risk scorecard*, weekdays 21:50 UTC (owner's decision, 14 Dec 2026) and by hand.
 
@@ -524,7 +524,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] A live record under 15 days is measured, not judged; under 60 days every flag says low confidence
 - [ ] Fund payouts the paper broker never credits are added back from their ex-date (L-003), so a payout is not measured as a loss
 - [ ] The Dec 2025 onward replay is read for measurement only: nothing selects, tunes or changes a rule, and no limit moves because of a flag (only the owner sets limits)
-## 30. Learning from the bots' own paper trades (owner request, 14 Dec 2026)
+## 36. Learning from the bots' own paper trades (owner request, 14 Dec 2026)
 
 `tools/tradelearn` ([[00 - Trade Lessons]]): every paper trade is recorded in full in the hash-chained `state/tradelearn/trades.jsonl` (signal, reason, entry, exit, size, slippage against the research cost model, the market regime at entry, the outcome, rule checks, entry-time features, and what the bots did not store), built from the learning journal that the bots' close job fills. Shadow entries and replayed skipped candidates are separate classes, never mixed with fills. Every Saturday (Actions -> *Trade lessons*) the week's wins and losses are analysed: what winners and losers had in common, rule breaks, slippage problems and regime effects (permutation tests, Holm across every test, no verdict under 20 trades). A finding becomes a PROPOSED rule change in `state/tradelearn/proposals.jsonl` with forward-only acceptance criteria, then goes through the experiment memory and ledger, the evidence pipeline (`tools.evidence`) on trades entered after the proposal, the overfitting audit (`tools.loop.overfit`) and the version gate (`tools.gate`). A stage that cannot run is PENDING, never a pass. The weekly note goes in `Trade Lessons/`; the open proposals are on the research loop dashboard. `python -m tools.tradelearn record | weekly [--week YYYY-Www] | gates | status | verify`.
 
@@ -535,7 +535,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Only entry-time features become proposals; outcome-only patterns are reported apart; rule breaks go to section 4 as bugs
 - [ ] Data from Dec 2025 on follows the owner's rule: replay and learn, no new rules; a proposal is tested only on later trades
 - [ ] A proposal that passes every stage is a candidate for Claude 3's and the Auditor's review and the owner's approval (sections 3 and 13); nothing changes live behaviour
-## 30. Market regimes (owner request, 14 Dec 2026)
+## 37. Market regimes (owner request, 14 Dec 2026)
 
 `tools/regime` ([[Market Regimes]]): today's market regime and its history in plain words (*calm uptrend*, *sideways*, *volatile*, *crash*). Six daily features (S&P 500 one-month return and volatility, trend vs the 200-day average, sector breadth, HYG minus IEF as the credit-spread proxy, VIX over VIX3M), K-Means and a Gaussian hidden Markov model written in numpy, re-fitted on the first trading day of every quarter on earlier days only, a fit never redone (`state/regime/fits.json`). The HMM's word is its filtered probability (no later data). One label source for every tool: `from tools import regime; regime.today() | regime.history(method) | regime.label_on(day)` (standard library; `state/regime/labels.csv`, `today.json`). The study (`study.py`) tests strategies by regime and switching vs always-on, rules fixed on 2010-2020, judged on 2021 to Nov 2025 after costs, each switching portfolio once through the evidence harness. Scheduled weekdays 22:30 UTC (Actions -> *Market regime*). `python -m tools.regime today | study [--register] | note | status | verify`.
 
@@ -545,7 +545,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_regime.py` passes: features and HMM filter unchanged when later data is removed, planted regimes recovered, naming rule, switch costs, label of the previous close
 - [ ] Any regime-based switching or sizing is a strategy change: version gate, Claude 3 and the Auditor, then the owner's written approval (section 13); the ledger gets dead or testing, never alive
 - [ ] The switching study is evaluated once; a new switching rule is a new trial family, written down before it runs
-## 30. Pairs trading (owner request, 14 Dec 2026)
+## 38. Pairs trading (owner request, 14 Dec 2026)
 
 `tools/pairs` ([[Pairs Trading]]): daily pairs trading on same-industry pairs chosen by economic logic before any price was fetched (`universe.py`, 35 pairs). Engle-Granger and Johansen cointegration on the build period only (to 2020-12-31; `coint.py`, standard library, equal to statsmodels to 8 decimals), hedge ratio by rolling least squares or a Kalman filter (`hedge.py`), z-score entries at +-k, exit at 0, stops, a quarterly re-test that retires pairs (`screen.py`), costs and short borrow from the shared long/short model (`costs.py` -> `tools/statarb/costs.py`), Alpaca's shortable list (`data/pairs/shorting.json`, read-only GET), and the evidence pipeline (`study.py`: walk-forward to 2020 only, `tools.evidence.run` once per protocol, holdout register, loop memory, ledger). Data: `data/pairs/prices.csv` (Actions -> *Pairs research data*). `python -m tools.pairs run | status | screen`.
 
@@ -555,7 +555,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Pairs are chosen by economic logic before their prices are seen; adding a pair later means a new protocol and more trials
 - [ ] Cointegration that chooses pairs uses the build period only; the re-test uses only data up to its own day
 - [ ] A surviving book is only a candidate: short selling needs the owner to change a locked limit, and no strategy merges without Claude 3's and the Auditor's review
-## 30. Event-driven backtests and event studies (owner request, 14 Dec 2026)
+## 39. Event-driven backtests and event studies (owner request, 14 Dec 2026)
 
 `tools/eventlab` ([[00 - Event Lab]]): the event-driven backtester and the event-study tool. Events run in time order (market data at the 09:30 open print and the 16:00 close print, fills, the strategy's decision, signals, orders); the strategy sees only a guarded View that raises `LookAheadError` for anything not yet known; an order fills only at a price printed after it was sent (opening and closing auction prices for MOO/MOC, continuous fills for limits and stops); costs are deterministic and listed with every result (auction slippage, half-spread, slippage, square-root impact and a participation cap when volume is known, the SEC fee and FINRA TAF by trade date, short borrow). `audit.lookahead()` re-runs on data cut at sample days and demands the same decisions. `study.run()` gives AR, CAR, AAR, CAAR and the cross-sectional t, Patell, BMP, Kolari-Pynnonen, Corrado rank and generalised sign tests; the index-rebalancing and merger-arbitrage research use it. `engine.evidence_inputs()` hands a track to `tools.evidence`; `adapter.compare()` re-runs a research-loop strategy with realistic fills. `python -m tools.eventlab selftest | calibrate | demo | compare STRATEGY | study EVENTS.csv PRICES.csv`.
 
@@ -568,7 +568,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Every cost that is an assumption is named as one; measured fills are preferred to estimates (state/costs.json)
 - [ ] An event study names its event-date source and timing (before the open, during, after the close) and reports exclusions, clustering and contamination
 - [ ] A backtest or study here is research: a result becomes a trading rule only through the ledger, the evidence pipeline, Claude 3's and the Auditor's review and the owner's grant
-## Statistical arbitrage across stocks (owner request, 14 Dec 2026)
+## 40. Statistical arbitrage across stocks (owner request, 14 Dec 2026)
 
 `tools/statarb` ([[Statistical Arbitrage]]): Oliver's extension of pairs trading to many stocks, coded from Avellaneda and Lee (2010). Data `data/statarb/`: the point-in-time S&P 500 membership since 2006 (fja05680/sp500, MIT) and daily closes and monthly dollar volume of every member Yahoo still serves (Actions -> *Stat arb data*; the missing member-days are counted and stated). Residual returns after SPY and a statistically assigned sector SPDR (`etf`) or 15 eigenportfolios (`pca`), an Ornstein-Uhlenbeck fit, the s-score rules, a book hedged market- and sector-neutral with SPY and the SPDRs, costs from `tools/statarb/costs.py` (spread tiers, square-root impact, borrow; shared with the pairs research). One registered run through `tools.evidence` with the loop's walk-forward and windows; capacity, half-life, turnover and beta reported. The book needs short selling, which the paper accounts' locked limits forbid, so it is research only. `python -m tools.statarb run | note | status | verify`.
 
@@ -578,7 +578,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_statarb.py` passes: no look-ahead in the scores, the OU fit recovers a known half-life, a random walk does not pay after costs, the book's beta is near zero
 - [ ] Numbers in the note come from `state/statarb/result.json`; a rerun is a new protocol
 - [ ] Nothing selected on Dec 2025 onward (replay only); nothing promoted without Claude 3, the Auditor and the owner
-## 30. Index rebalancing research (owner request, 14 Dec 2026)
+## 41. Index rebalancing research (owner request, 14 Dec 2026)
 
 `tools/indexrebal` ([[Index Rebalancing]]): S&P 500 additions and deletions, scheduled rebalances (S&P quarterly, Russell reconstitution) and month-end flows. Events come from Wikipedia's S&P 500 change table (CC BY-SA, pinned revision, announcement dates from the cited S&P releases); prices from Yahoo in GitHub Actions only, kept in the Actions cache, never committed (Actions -> *Index rebalancing research*, stage in `state/indexrebal/ci_stage.txt`: fetch | check | final | done). Event studies use the event lab (`tools/eventlab/study.py`); the four rules run through the research loop's pipeline functions (`evidence_run.py`) and log to `state/indexrebal/experiments.jsonl`; ledger verdicts are proposals in `state/indexrebal/ledger_proposals.json` for the ledger's owner. `python -m tools.indexrebal build | ci`.
 
@@ -587,7 +587,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Free and legal sources only: Wikipedia (with attribution) and public releases; S&P and FTSE Russell membership files are licensed and not used
 - [ ] Survivorship and ticker reuse stated with the counts refused; every number in the note comes from `state/indexrebal/`
 - [ ] Nothing is promoted: the ledger gets dead or testing through its owner, never alive
-## 32. The owner's 19-task backlog (owner request, 14 Dec 2026)
+## 42. The owner's 19-task backlog (owner request, 14 Dec 2026)
 
 `tools/backlog` ([[00 - Backlog]]): bookkeeping for the owner's 19 tasks of 14 Dec 2026, one ticket each, in his order (locked risk rules first, capital structure feasibility last). The tickets live in the hash-chained, append-only `state/backlog/tickets.jsonl`, written only by the backlog thread (actor `backlog-thread`). A ticket is filed only after the one before it, starts only after the one before it reported unless the start records why (tickets 1 to 15 ran in parallel because the prompts arrived before the ordering message), and its REPORT must hold what was built, the test results, the decisions made without asking, and whether any strategy passed the evidence pipeline. `notes` writes `Backlog/00 - Backlog.md`, one note per finished ticket in `Backlog/Reports/`, and the hand-off for the coordination queue (`Backlog/Coordination hand-off.md`, `state/backlog/coord_handoff.json`): coord.py belongs to Claude 3 and accepts only claude-1/2/3 and the oversight roles, so the backlog thread never posts there or edits it. Nothing here builds a task, trades, or changes a strategy, a limit, a stop or a switch. `python -m tools.backlog status | verify | notes | post KIND TICKET --data FILE`.
 
@@ -596,7 +596,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_backlog.py` passes: order, honest out-of-order starts, required report fields, tampering, secrets, notes
 - [ ] A report states the evidence result plainly; a ticket that tested no strategy says so
 - [ ] A ticket is MERGED only when its pull request is merged on GitHub; corrections are AMEND events
-## 38. Tail-risk portfolio construction (owner request, 14 Dec 2026)
+## 43. Tail-risk portfolio construction (owner request, 14 Dec 2026)
 
 `tools/tailrisk` ([[Tail-Risk Portfolio]]): minimum-CVaR weights (Rockafellar-Uryasev linear programme, CVXPY) against mean-variance on the research loop's multi-asset ETFs, long only, fully invested, each ETF inside the locked cap (`bot.risk_lock`). Monthly walk-forward: weights from the past 756 days only, judged on the month after, with the loop's costs; development, validation, holdout (looked at once per protocol, logged before the numbers exist) and replay shown apart. Both efficient frontiers are drawn in CVaR and volatility space. The weights go to the research-loop dashboard as a **proposal**: a live change needs a strategy version through the version gate, Claude 3's and the Auditor's review and the owner's approval on the approval list. Needs `pip install cvxpy`. `python -m tools.tailrisk run | status | verify`. (Section number chosen to avoid the open PRs' 30-31; renumber at merge.)
 
@@ -606,7 +606,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_tailrisk.py` passes: the LP optimum equals the empirical CVaR, long only and capped, no look-ahead, costs charged, a changed protocol refused
 - [ ] A changed choice (assets, window, level, costs) is a new protocol id, never an edit; the holdout is a fresh test only on the first look
 - [ ] The note says plainly which strategies were included and why, and never presents a rejected strategy as a survivor
-## 30. Merger arbitrage (owner request, 14 Dec 2026)
+## 44. Merger arbitrage (owner request, 14 Dec 2026)
 
 `tools/mergerarb` ([[Merger Arbitrage]]): a dataset of announced US deals built from SEC filings only (merger proxies, information statements and tender-offer statements in EDGAR's indexes 2008-2025: cash or stock terms, deal price, expected close, announcement, outcome completed / broken / renegotiated), the exact rules for which deals qualify and how much each may hold (`rules.py`), a daily simulator (`sim.py`), and one evaluation of the rules through the research loop's evidence pipeline (`evaluate.py`). SEC and Alpaca are reached only from GitHub (Actions -> *Merger arbitrage data*, stage named in `data/mergerarb/STAGE`); Alpaca's bars stay in the Actions cache. `python -m tools.mergerarb sec | prices | evaluate | status | verify`.
 
@@ -617,7 +617,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Every grid point is a counted trial; the rule is chosen by walk-forward to 2020 only; Dec 2025 onward is reported only
 - [ ] A short sale (the hedged stock-deal variant) is research only: both accounts are long only
 - [ ] Nothing is promoted; the ledger gets dead or testing
-## 33. Implied volatility surface and volatility premium (owner request, ticket 16, 14 Dec 2026)
+## 45. Implied volatility surface and volatility premium (owner request, ticket 16, 14 Dec 2026)
 
 `tools/volsurface` ([[00 - Vol Surface]], [[Volatility Premium Findings]]). **Part A** builds the SPY and QQQ implied volatility surfaces every weekday after the close (Actions -> *Vol surface*, 21:30 UTC): option chains from the free Alpaca indicative feed through a GET-only, path-allowlisted client (`chain.py`, the read-only `APCA_DT_*` keys), forward and discount per expiry from put-call parity, out-of-the-money mid prices inverted with Black-Scholes by Newton-Raphson inside a bracket with bisection fallback (`bs.py`), bad quotes dropped and counted, a grid on moneyness and tenor (never extrapolated), the 3D surface, skew and term-structure charts and a drag-to-rotate page. The same run reads each paper account's options level (only the options fields are kept). **Part B** measures the VIX against the next 30 days' realised S&P 500 vol since 1990, crash-tests selling defined-risk put spreads (modelled prices) first, and runs one registered evaluation (family `volpremium`). Findings only: no options strategy is built from it without the owner. `python -m tools.volsurface surface | demo | levels | premium | note | verify`.
 
@@ -627,7 +627,7 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_volsurface.py` passes: inversion round trip, bad-quote checks, a known smile recovered, parity forward, no extrapolation, read-only client, the spread loss capped at 1%
 - [ ] Option prices in Part B are labelled as modelled wherever they appear; paid data is proposed with its cost, never bought
 - [ ] Options stay out of both bots: turning on or raising an options level is an account change only the owner makes
-## 32. Quant foundations (owner request, 14 Dec 2026)
+## 46. Quant foundations (owner request, 14 Dec 2026)
 
 The free eBook *Quantitative Finance From Scratch* (QuantFinanceToGo) used as a foundations checklist. `tools/evidence/foundations.py` holds the book's formulas once (returns, compounding, present value, square-root-of-time, volatility, Sharpe over cash, volatility drag, correlation, diversification, frontier, beta/CAPM, Kelly, seeded Monte Carlo, kurtosis, normal vs historical VaR/ES, confidence intervals with Student-t, t tests, regression, half-life, best-of-m Sharpe, costs). `tools/evidence/errorbars.py` adds the "could this be luck?" layer to every evaluation (bootstrap 95% ranges on Sharpe, CAGR and mean return; autocorrelation, Ljung-Box, Lo's Sharpe, variance ratio; volatility drag), reported only, never a pass criterion. `tools/evidence/kelly.py` is Kelly research, a recommendation only: capped at the locked limits, never used to size an order; a sizing change goes through the version gate and the owner's approval list. `tools/pricing/` has bonds, duration, forwards, the yield-curve shape and the binomial tree (`options.price` is the implied-volatility surface's cross-check). Every evaluation now carries a yield-curve-shape regime table. `python -m tools.loop foundations` rebuilds `state/loop/foundations.json`, [[Quant Foundations]] and the dashboard card; `python -m tools.evidence audit-foundations` reprints the before-and-after numbers of the 14 Dec fixes. The study library is in the vault: `Learning/Quant Foundations/`.
 
@@ -636,7 +636,7 @@ The free eBook *Quantitative Finance From Scratch* (QuantFinanceToGo) used as a 
 - [ ] `auto: tests` `tests/test_quant_foundations.py` passes: each chapter's worked example, the fixes, seeded simulations, the tree converging to Black-Scholes
 - [ ] Say what Kelly was computed on (no strategy has survived the pipeline: core@v1 and the tested back-tests, for study)
 - [ ] A formula fix that changes recorded numbers is reported with before-and-after values; registries stay append-only
-## 39. Candlestick patterns and machine learning (owner request, ticket 17, 14 Dec 2026)
+## 47. Candlestick patterns and machine learning (owner request, ticket 17, 14 Dec 2026)
 
 `tools/candles` ([[Candlestick Patterns]]): can machine learning recognise candlestick patterns, and does recognising them predict anything? Candles as numbers (wick and body shares of the day's range, size against the last 20 days, three candles stacked; the `full` set adds each price's place in the 3-day range and the trend before), 17 rule-based patterns with thresholds frozen in `tools/candles/PREREG.md`, multinomial logistic regression and a 64-unit neural network in numpy trained on candles to 2020 and scored on unseen candles 2021 to Nov 2025 (accuracy, balanced accuracy, confusion matrix). The real test: entry next open, exit close 1/5/20 days later, against the same ETF's average over the same calendar year and `tools.regime` label, 20 bp a round trip (40 bp double), random-date and Newey-West p values, Holm over 102 trading trials declared on the evidence registry; choose on 2010-2020, confirm 2021-2022, holdout 2023 to 28 Nov 2025 looked at once, replay after. `python -m tools.candles run | status | note | verify`.
 

@@ -1,4 +1,4 @@
-"""The pre-market briefing (bot/premarket, PLAYBOOK section 30): context only, read only, no look-ahead."""
+"""The pre-market briefing (bot/premarket, PLAYBOOK section 32): context only, read only, no look-ahead."""
 import hashlib
 import json
 import math

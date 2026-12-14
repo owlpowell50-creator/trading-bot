@@ -1,4 +1,4 @@
-"""Candlestick patterns and machine learning (tools/candles, PLAYBOOK section 39)."""
+"""Candlestick patterns and machine learning (tools/candles, PLAYBOOK section 47)."""
 import ast
 import json
 import tempfile

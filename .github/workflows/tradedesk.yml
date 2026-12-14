@@ -1,4 +1,4 @@
-# Trading desk (tools/tradedesk, PLAYBOOK section 30; owner request 14 Dec 2026): the six roles' daily pass.
+# Trading desk (tools/tradedesk, PLAYBOOK section 33; owner request 14 Dec 2026): the six roles' daily pass.
 # Trader and Analyst review yesterday's paper runs, the Researcher queues ideas, the Quant reads the research loop's
 # results, the Risk manager checks the locked limits and vetoes, the Auditor recomputes and verifies every chain.
 # Each role writes only its own outbox under state/desk/outbox/. Governance only: no keys, no broker, no orders, no

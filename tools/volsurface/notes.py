@@ -29,7 +29,7 @@ def write_surface_note(state: Path, vault: Path, levels: dict | None):
          "> [!info] Context only, research only",
          "> Built every weekday after the close from the free Alpaca indicative options feed (delayed 15 minutes, quotes "
          "modified), by inverting Black-Scholes on out-of-the-money mid prices. It trades nothing and no bot reads it. "
-         "Code: `tools/volsurface` (PLAYBOOK section 33). Part B findings: [[Volatility Premium Findings]].", ""]
+         "Code: `tools/volsurface` (PLAYBOOK section 45). Part B findings: [[Volatility Premium Findings]].", ""]
     if not latest:
         L += ["> [!warning] No surface yet", "> The first run happens in GitHub Actions (Actions -> *Vol surface*).", ""]
     else:

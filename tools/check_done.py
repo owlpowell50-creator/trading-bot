@@ -1103,7 +1103,7 @@ def check_loop(r: Report):
 
 
 def check_lock(r: Report):
-    """Locked risk layer (bot/risk_guard.py, PLAYBOOK section 31): limits sealed and intact, pause / approval / trigger
+    """Locked risk layer (bot/risk_guard.py, PLAYBOOK section 30): limits sealed and intact, pause / approval / trigger
     logs chained and append-only, owner-only records, strategy config matches its records, the bots call the guard."""
     r.head("lock")
     from bot import risk_guard as RG
@@ -1136,7 +1136,7 @@ def check_lock(r: Report):
 
 
 def check_golive(r: Report):
-    """Go-live readiness (tools/golive, PLAYBOOK section 30): read-only, logs intact, nothing READY without the owner."""
+    """Go-live readiness (tools/golive, PLAYBOOK section 31): read-only, logs intact, nothing READY without the owner."""
     r.head("golive")
     fp = ROOT / "tools" / "golive"
     if not fp.exists():
@@ -1168,7 +1168,7 @@ def check_golive(r: Report):
 
 
 def check_premarket(r: Report):
-    """Pre-market briefing (bot/premarket, PLAYBOOK section 30): context only, GET-only data client, weekday schedule."""
+    """Pre-market briefing (bot/premarket, PLAYBOOK section 32): context only, GET-only data client, weekday schedule."""
     r.head("premarket")
     fp = ROOT / "bot" / "premarket"
     if not fp.exists():
@@ -1204,7 +1204,7 @@ def check_premarket(r: Report):
 
 
 def check_tradedesk(r: Report):
-    """The six-agent trading desk (tools/tradedesk, PLAYBOOK section 30): one job and one outbox per role, tickets
+    """The six-agent trading desk (tools/tradedesk, PLAYBOOK section 33): one job and one outbox per role, tickets
     only through the desk queue, every gate replayed, no trading code."""
     r.head("tradedesk")
     fp = ROOT / "tools" / "tradedesk"
@@ -1232,7 +1232,7 @@ def check_tradedesk(r: Report):
         r.ok(DVW.NOTE_OUT.exists() and DVW.HTML_OUT.exists(), "The desk view exists (Desk/00 - Trading Desk.md, Desk/Trading Desk.html)")
 
 def check_gate(r: Report):
-    """Strategy version gate (tools/gate, PLAYBOOK section 30): no orders, the switch only through bot.strategy_config,
+    """Strategy version gate (tools/gate, PLAYBOOK section 34): no orders, the switch only through bot.strategy_config,
     every version frozen, the log intact, no promotion without the owner's approval."""
     r.head("gate")
     fp = ROOT / "tools" / "gate"
@@ -1255,7 +1255,7 @@ def check_gate(r: Report):
         r.ok((ROOT / "Research Loop" / "Version History.md").exists(), "The note Research Loop/Version History exists")
 
 def check_risk(r: Report):
-    """Risk scorecard (tools/risk, PLAYBOOK section 30): measurement only, complete, limits untouched."""
+    """Risk scorecard (tools/risk, PLAYBOOK section 35): measurement only, complete, limits untouched."""
     r.head("risk")
     fp = ROOT / "tools" / "risk"
     if not fp.exists():
@@ -1286,7 +1286,7 @@ def check_risk(r: Report):
 
 
 def check_tradelearn(r: Report):
-    """Learning from the bots' own paper trades (tools/tradelearn, PLAYBOOK section 30): research only, chains intact,
+    """Learning from the bots' own paper trades (tools/tradelearn, PLAYBOOK section 36): research only, chains intact,
     every proposal registered with forward acceptance criteria, nothing passed without every stage."""
     r.head("tradelearn")
     fp = ROOT / "tools" / "tradelearn"
@@ -1321,7 +1321,7 @@ def check_tradelearn(r: Report):
 
 
 def check_regime(r: Report):
-    """Market regime detection (tools/regime, PLAYBOOK section 30): research only, point in time, nothing promoted."""
+    """Market regime detection (tools/regime, PLAYBOOK section 37): research only, point in time, nothing promoted."""
     r.head("regime")
     fp = ROOT / "tools" / "regime"
     if not fp.exists():
@@ -1347,7 +1347,7 @@ def check_regime(r: Report):
 
 
 def check_pairs(r: Report):
-    """Pairs trading (tools/pairs, PLAYBOOK section 30): research only, every pair counted as trials, one result per
+    """Pairs trading (tools/pairs, PLAYBOOK section 38): research only, every pair counted as trials, one result per
     protocol, the cost copy equal to the shared model."""
     r.head("pairs")
     fp = ROOT / "tools" / "pairs"
@@ -1371,7 +1371,7 @@ def check_pairs(r: Report):
 
 
 def check_eventlab(r: Report):
-    """Event-driven backtester and event studies (tools/eventlab, PLAYBOOK section 30): research only, the self-test
+    """Event-driven backtester and event studies (tools/eventlab, PLAYBOOK section 39): research only, the self-test
     passes, the leak tests exist, the accounts' limits are the default."""
     r.head("eventlab")
     fp = ROOT / "tools" / "eventlab"
@@ -1429,7 +1429,7 @@ def check_statarb(r: Report):
 
 
 def check_backlog(r: Report):
-    """The owner's 19-task backlog (tools/backlog, PLAYBOOK section 32): ledger intact, one writer, owner's order."""
+    """The owner's 19-task backlog (tools/backlog, PLAYBOOK section 42): ledger intact, one writer, owner's order."""
     r.head("backlog")
     from tools.backlog import ledger as BL, tickets as BT
     if not BL.LEDGER.exists():
@@ -1470,7 +1470,7 @@ def check_tailrisk(r: Report):
 
 
 def check_mergerarb(r: Report):
-    """Merger arbitrage research (tools/mergerarb, PLAYBOOK section 30): no order code, limits read only, no raw price
+    """Merger arbitrage research (tools/mergerarb, PLAYBOOK section 44): no order code, limits read only, no raw price
     data committed, every evaluation registered once."""
     r.head("mergerarb")
     if not (ROOT / "tools" / "mergerarb").exists():
@@ -1486,7 +1486,7 @@ def check_mergerarb(r: Report):
         r.ok(all(f.get("status") != "promoted" for f in fams.values()), "No merger-arbitrage rule is promoted (only the owner's grant does that)")
 
 def check_volsurface(r: Report):
-    """IV surface and volatility premium (tools/volsurface, PLAYBOOK section 33): research only, GET-only client,
+    """IV surface and volatility premium (tools/volsurface, PLAYBOOK section 45): research only, GET-only client,
     derived numbers only, nothing called a candidate while the overfitting audit is absent."""
     r.head("volsurface")
     if not (ROOT / "tools" / "volsurface").exists():
@@ -1508,7 +1508,7 @@ def check_volsurface(r: Report):
 
 
 def check_quant(r: Report):
-    """Quant foundations (PLAYBOOK section 32): research only, Kelly capped at the locked limits, the table built."""
+    """Quant foundations (PLAYBOOK section 46): research only, Kelly capped at the locked limits, the table built."""
     r.head("quant")
     files = [ROOT / "tools" / "evidence" / f for f in ("foundations.py", "errorbars.py", "kelly.py", "foundations_audit.py")]
     files += list((ROOT / "tools" / "pricing").glob("*.py")) + [ROOT / "tools" / "loop" / "foundations.py"]
@@ -1532,7 +1532,7 @@ def check_quant(r: Report):
 
 
 def check_candles(r: Report):
-    """Candlestick patterns and machine learning (tools/candles, PLAYBOOK section 39): research only, results recompute,
+    """Candlestick patterns and machine learning (tools/candles, PLAYBOOK section 47): research only, results recompute,
     one holdout look per version, nothing marked alive."""
     r.head("candles")
     fp = ROOT / "tools" / "candles"

@@ -1,4 +1,4 @@
-"""Index rebalancing research (tools/indexrebal, PLAYBOOK section 30)."""
+"""Index rebalancing research (tools/indexrebal, PLAYBOOK section 41)."""
 import ast
 import random
 import unittest

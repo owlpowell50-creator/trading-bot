@@ -150,7 +150,7 @@ def library_view(h: dict) -> str:
 
 
 def _risk_lock_card() -> str:
-    """The locked risk layer's card (bot/risk_guard.py, PLAYBOOK section 31): every limit, its value and the last time it
+    """The locked risk layer's card (bot/risk_guard.py, PLAYBOOK section 30): every limit, its value and the last time it
     triggered. Read-only; a missing layer shows a message, never an error."""
     try:
         from bot import risk_guard
@@ -178,7 +178,7 @@ def _version_history() -> str:
 
 
 def _trade_lessons() -> str:
-    """The open proposals from the bots' own trades (tools/tradelearn, PLAYBOOK section 30); a short message if absent."""
+    """The open proposals from the bots' own trades (tools/tradelearn, PLAYBOOK section 36); a short message if absent."""
     try:
         from tools.tradelearn import dashboard as TL
         return TL.panel()
@@ -227,7 +227,7 @@ def write(status: dict, out: Path = OUT) -> Path:
     rows = "".join(_check_row(c) for c in tr.get("checks") or [])
     m = status.get("memory") or {}
     loop = m.get("loop") or {}
-    try:                                  # the trading desk's view (tools/tradedesk, PLAYBOOK section 30)
+    try:                                  # the trading desk's view (tools/tradedesk, PLAYBOOK section 33)
         from tools.tradedesk import view as DV
         desk_css, desk = DV.CSS, DV.panel()
     except Exception as x:  # noqa: BLE001

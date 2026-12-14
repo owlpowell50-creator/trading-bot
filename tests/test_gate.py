@@ -1,4 +1,4 @@
-"""The strategy version gate (tools/gate, PLAYBOOK section 30): frozen specs, the gate's criteria, shadow mode, the
+"""The strategy version gate (tools/gate, PLAYBOOK section 34): frozen specs, the gate's criteria, shadow mode, the
 owner's approval list, promotion, rejection and one-step rollback. Every test writes to a temporary registry and a
 temporary strategy switch; the real state/ files and bot/strategy_config.py are never touched."""
 import json

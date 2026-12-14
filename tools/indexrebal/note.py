@@ -197,7 +197,7 @@ def write(path: Path = NOTE) -> Path:
         "# Index rebalancing: additions, deletions, scheduled rebalances and month-end flows", "",
         "> [!info] Research only (owner request, 14 Dec 2026). Nothing here trades, changes a bot or a limit, or marks an "
         "idea alive. A rule that passes is only a candidate for Claude 3's and the Auditor's review and the owner's grant.", "",
-        f"Generated {now} from `state/indexrebal/`. Code: `tools/indexrebal/` (PLAYBOOK section 30).", "",
+        f"Generated {now} from `state/indexrebal/`. Code: `tools/indexrebal/` (PLAYBOOK section 41).", "",
         "## Findings", "", "All four rules were rejected. The flows are real and measurable; none is a rule that beats "
         "holding SPY after costs within the long-only account.", "",
     ] + findings() + ["",
