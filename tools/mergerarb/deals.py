@@ -187,9 +187,10 @@ def build_deal(ep: List[dict], sub: dict, fetch_doc: Callable[[int, str, str], O
     rec["flags"] = fl_
     own = P._tokens(sub.get("name") or "")
     an = c.get("acquirer_name_in_ratio")
-    role = "target"
-    if fl_["acquirer_side"] or (an and own and (P._tokens(an) & own) and c["type"] in ("stock", "mixed", "election")):
-        role = "acquirer"
+    if an and c["type"] in ("stock", "mixed", "election"):
+        role = "acquirer" if (own and (P._tokens(an) & own)) else "target"
+    else:
+        role = "acquirer" if fl_["acquirer_side"] else "target"
     rec["role"] = role
     rec["expected_close"] = P.expected_close(main, defin[0]["filingDate"] if docd else t0)
     if rec["expected_close"]["date"] is None and doc0 and docd:

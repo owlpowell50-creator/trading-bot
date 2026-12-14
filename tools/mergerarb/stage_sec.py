@@ -80,6 +80,14 @@ def run(smoke: bool = False) -> int:
     with open(OUT / f"{name}.jsonl", "w") as fh:
         for d in deals:
             fh.write(json.dumps(d, sort_keys=True) + "\n")
+    if smoke:   # parser debugging: the start of each target filing whose terms or symbol did not parse
+        dd = OUT / "debug"
+        dd.mkdir(exist_ok=True)
+        for d in deals:
+            if d["role"] == "target" and (not d["terms"]["type"] or not d["target_ticker"]):
+                hits = list((S.CACHE / "doc").glob(f"{d['terms_source']}_*.txt.gz"))
+                if hits:
+                    (dd / f"{d['terms_source']}.txt").write_text(S._gz_read(hits[0])[:30_000])
     summ = DL.summary(deals)
     summ.update({"built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "data_end": data_end,
                  "quarters": f"{quarters[0][0]}Q{quarters[0][1]}-{quarters[-1][0]}Q{quarters[-1][1]}",

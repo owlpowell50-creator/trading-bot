@@ -44,4 +44,4 @@ jobs:
           path: data/mergerarb/cache
           key: mergerarb-cache-${{ github.run_id }}
       - name: Save derived results to this branch
-        run: bash tools/save.sh "Merger arbitrage data - ${{ steps.st.outputs.stage }} $(date -u +%F)" data/mergerarb/deals.jsonl data/mergerarb/deals_summary.json data/mergerarb/deals_smoke.jsonl data/mergerarb/deals_smoke_summary.json data/mergerarb/samples data/mergerarb/deal_metrics.jsonl data/mergerarb/deal_metrics_smoke.jsonl data/mergerarb/tracks.json data/mergerarb/tracks_smoke.json data/mergerarb/event_study.json data/mergerarb/prices_summary.json data/mergerarb/prices_smoke_summary.json
+        run: bash tools/save.sh "Merger arbitrage data - ${{ steps.st.outputs.stage }} $(date -u +%F)" data/mergerarb/deals.jsonl data/mergerarb/deals_summary.json data/mergerarb/deals_smoke.jsonl data/mergerarb/deals_smoke_summary.json data/mergerarb/samples data/mergerarb/debug data/mergerarb/deal_metrics.jsonl data/mergerarb/deal_metrics_smoke.jsonl data/mergerarb/tracks.json data/mergerarb/tracks_smoke.json data/mergerarb/event_study.json data/mergerarb/prices_summary.json data/mergerarb/prices_smoke_summary.json
