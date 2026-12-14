@@ -39,7 +39,7 @@ Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid. Classifie
 
 ## AFFECTED MARKETS
 
-- GOLD FIELDS LTD (GFI): CIK 1172724, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
+- [[GOLD FIELDS LTD (GFI)|GOLD FIELDS LTD (GFI)]]: CIK 1172724, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
 - Instruments: GFI, XLB
 - Countries: —
 
@@ -126,4 +126,4 @@ Northern Star Resources Rejects Gold Fields' $25 Billion Takeover Bid. Classifie
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> HIGH (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GOLD FIELDS LTD (GFI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GOLD FIELDS LTD (GFI)]] · [[00 - Trading Opportunity Agent]]

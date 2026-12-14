@@ -936,3 +936,44 @@ class TryToKill(unittest.TestCase):
         self.assertTrue(k["passed"]); self.assertLess(k["sealed_2x"]["avg"], k["sealed"]["avg"])
         bad = good[:200] + [dict(t, r=-0.2) for t in good[200:]]
         self.assertFalse(m.try_to_kill(bad)["passed"])
+
+
+@unittest.skipUnless(__import__("importlib.util").util.find_spec("pandas"), "needs pandas (research environment)")
+class H051Shadow(unittest.TestCase):
+    """H-051 rule code and its forward shadow log (research only)."""
+
+    def _daily(self):
+        import numpy as np
+        import pandas as pd
+        idx = pd.bdate_range("2020-01-01", "2021-12-31")
+        n = len(idx)
+        vti = np.linspace(100, 200, n)
+        vti[-40:] = vti[-41] * 0.7  # a late crash below the 10-month average
+        return pd.DataFrame({"VTI": vti, "IJS": np.linspace(50, 80, n) * (1 + 0.01 * np.sin(np.arange(n))),
+                             "BIL": np.linspace(90, 91, n)}, index=idx)
+
+    def test_signal_uses_month_end_and_turns_off(self):
+        from tools.h051 import core
+        s = core.signal(core.month_ends(self._daily()))
+        self.assertTrue(s.iloc[:9].isna().all())
+        self.assertTrue(bool(s.loc["2021-06"]))
+        self.assertFalse(bool(s.loc["2021-12"]))
+
+    def test_shadow_log_chain_and_late_flag(self):
+        import tempfile
+        from datetime import datetime, timezone
+        from pathlib import Path
+        from tools.h051 import shadow
+        p = Path(tempfile.mkdtemp()) / "s.jsonl"
+        d = self._daily()
+        recs = shadow.run(d, datetime(2021, 12, 1, 7, 15, tzinfo=timezone.utc), p)
+        self.assertEqual([r["kind"] for r in recs], ["signal"])
+        self.assertEqual(recs[0]["applies_to"], "2021-12"); self.assertFalse(recs[0]["late"])
+        self.assertEqual(shadow.run(d, datetime(2021, 12, 2, tzinfo=timezone.utc), p), [])  # nothing twice
+        recs = shadow.run(d, datetime(2022, 1, 3, 20, tzinfo=timezone.utc), p)
+        self.assertEqual([r["kind"] for r in recs], ["resolution", "signal"])
+        self.assertTrue(recs[1]["late"]); self.assertEqual(recs[1]["weights"]["plain"], 0.0)
+        self.assertTrue(shadow.verify(p)[0])
+        lines = p.read_text().splitlines(); lines[0] = lines[0].replace("2021-12", "2021-11")
+        p.write_text("\n".join(lines) + "\n")
+        self.assertFalse(shadow.verify(p)[0])

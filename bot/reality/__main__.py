@@ -105,7 +105,8 @@ def main(argv=None) -> int:
         acc = accounting()
         _print_accounting(acc)
         from . import fresh as FR
-        for name, fn in (("accounting history", lambda: FR.accounting_history(acc)), ("treasury", lambda: FR.treasury(days_back=45)),
+        for name, fn in (("accounting corrections", FR.correct_accounting_history),
+                         ("accounting history", lambda: FR.accounting_history(acc)), ("treasury", lambda: FR.treasury(days_back=45)),
                          ("earnings refresh", FR.refresh_earnings), ("official times", FR.official_times),
                          ("corporate actions from 7 Dec", FR.ca_forward), ("level 4 on new paper orders", FR.level4_forward)):
             try:
@@ -120,6 +121,10 @@ def main(argv=None) -> int:
         F._write("catalyst_notice.json", E.bots_notice(cal))
         print("forward checks:", json.dumps(FR.forward_checks(), default=str))
         N.refresh()
+        return 0
+    if c == "accounting-corrections":
+        from . import fresh as FR
+        print(json.dumps(FR.correct_accounting_history(), indent=1, default=str))
         return 0
     if c in ("treasury", "consensus", "level4", "reorg", "official-times", "ca-forward", "forward-checks", "fresh", "consensus-diagnose", "treasury-raw"):
         from . import fresh as FR

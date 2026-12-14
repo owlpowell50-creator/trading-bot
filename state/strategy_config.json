@@ -16,18 +16,18 @@
    "activation_record": "ACT-day-trader-1"
   },
   "long-term": {
-   "mode": "cash",
-   "active": [],
-   "shadow": [
+   "mode": "paper",
+   "active": [
     "core@v1"
    ],
-   "since": "2026-12-04T21:31:54Z",
-   "why": "Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) and 0.855 for the live rule's family against the 0.95 bar; the S&P 500 fund fell 51% (outside the 25% limit). The bot holds its T-bill cash fund; the momentum rotation continues as an experimental shadow portfolio (simulated from closing prices, no orders).",
-   "approval": "owner's written instruction, Financial Brain 40.0 (chat, 4 Dec 2026 18:17 Rome): if no strategy demonstrates sufficient evidence, activate a safe CASH / NO-TRADE paper policy and label research candidates as experimental; the owner was told this outcome at 19:08 and 19:26 Rome with the option to reply keep, and had not replied by 22:33 Rome",
-   "evidence": "FB40-LT@2026-12-01",
-   "validated": null,
-   "activation_record": "ACT-long-term-1"
+   "shadow": [],
+   "since": "2026-12-09T03:37:03Z",
+   "why": "Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE does not meet the FB40 standard (deflated Sharpe 0.855 for its family vs 0.95). Account was 8.19% below its peak when switched; its halt stays at 25%.",
+   "approval": "Oliver, Claude project thread, 2026-12-09 03:35 UTC: 'paper-trade the top-3 momentum rotation on the long-term account'",
+   "evidence": null,
+   "validated": false,
+   "activation_record": "ACT-long-term-2"
   }
  },
- "updated": "2026-12-04T21:31:54Z"
+ "updated": "2026-12-09T03:37:03Z"
 }
