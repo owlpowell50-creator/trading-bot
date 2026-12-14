@@ -14,8 +14,8 @@ updated: 2026-12-11
 
 | | Spot | ATM vol 30d | ATM vol 1y | Put skew 30d (90% minus ATM) | Term slope (1y minus 30d) | Expiries | Contracts used | Matches Alpaca's own IV (median gap) |
 |---|---|---|---|---|---|---|---|---|
-| SPY | 705.85 | 20.3% | 20.0% | +8.8 pts | -0.3 pts | 25 | 2837 of 8450 | +1.45 pts |
-| QQQ | 641.28 | 28.9% | 25.4% | +7.0 pts | -3.5 pts | 24 | 2646 of 7062 | +1.43 pts |
+| SPY | 705.85 | 19.8% | 19.9% | +8.5 pts | +0.1 pts | 26 | 2879 of 8450 | +1.38 pts |
+| QQQ | 641.28 | 28.1% | 25.3% | +6.7 pts | -2.8 pts | 25 | 2717 of 7062 | +1.16 pts |
 
 Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%20Surface.html)
 
@@ -39,12 +39,12 @@ Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%2
 
 | Date | | ATM 30d | ATM 1y | Put skew 30d | Slope |
 |---|---|---|---|---|---|
-| 2026-12-11 | QQQ | 28.9% | 25.4% | +7.0 pts | -3.5 pts |
-| 2026-12-11 | SPY | 20.3% | 20.0% | +8.8 pts | -0.3 pts |
+| 2026-12-11 | QQQ | 28.1% | 25.3% | +6.7 pts | -2.8 pts |
+| 2026-12-11 | SPY | 19.8% | 19.9% | +8.5 pts | +0.1 pts |
 
 ## Options level of the paper accounts
 
-Checked 2026-12-14T02:38:22Z (read only, GET /v2/account; only the options fields are kept).
+Checked 2026-12-14T02:44:28Z (read only, GET /v2/account; only the options fields are kept).
 
 | Account | Approved level | Trading level | Meaning |
 |---|---|---|---|
