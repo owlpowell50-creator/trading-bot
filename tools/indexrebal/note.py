@@ -155,6 +155,38 @@ def etf_section() -> list:
     return out
 
 
+def findings() -> list:
+    """The headline numbers, read from the result files."""
+    st, e = _j("stock_event_study.json"), _j("etf_event_study.json")
+    out = []
+    if st and st.get("additions"):
+        a = st["additions"]
+        al, er = a["all"], a["by_era"]
+        ta = (a.get("trade_day_anchor") or {}).get("tests") or {}
+        p40 = (ta.get("1,40") or {}).get("p_kp")
+        out.append(f"- **Additions jump overnight.** Day 0 (the first session after the release) {_t(al['car_day0'])}; release to the "
+                   f"funds' auction {_t(al['car_run'])}. The gap is at the first open, so a rule that buys after the release "
+                   f"cannot capture it (see the S&P additions rule below).")
+        eras = ", ".join(f"{g} {pct((v.get('car_day0') or {}).get('mean'))}" for g, v in er.items() if v.get("n") and "replay" not in g)
+        out.append(f"- **By era** (day 0): {eras}. The published decline (about 7.4% in the 1990s to under 1% in the 2010s, "
+                   f"Greenwood & Sammon 2025) shows in 2016-2020; 2021-2025 is larger again, led by a few big movers (median day 0 below the mean).")
+        out.append(f"- **After the effective date additions lag**: 20 days {_t(al['car_post20'])}, 40 days {_t(al['car_post40'])}. "
+                   f"Events cluster on the same dates; the clustering-robust test gives p {num(p40, 2)} for days 1-40, so the reversal "
+                   f"is not established, and exploiting it needs a short sale (the accounts are long only).")
+    if st and st.get("deletions_market_cap"):
+        d = st["deletions_market_cap"]["all"]
+        out.append(f"- **Market-cap deletions rebound** after the effective date: 40 days {_t(d['car_post40'])}, but only stocks still "
+                   f"trading are in the sample (survivorship), events cluster, and the rebound rule did not beat SPY.")
+    if e:
+        r = e["russell_iwm_minus_spy"]["tests"].get("-25,-1") or {}
+        late = ((e["russell_iwm_minus_spy"]["by_group"].get("2021-2025") or {}).get("tests") or {}).get("-25,-1") or {}
+        me = ((e["month_end_spy"].get("by_signal") or {}).get("stocks ahead >2%") or {}).get("0,0")
+        out.append(f"- **Russell run-up**: IWM over SPY in the 25 days before the reconstitution {_lab(r)}; in 2021-2025 {_lab(late)}.")
+        out.append(f"- **Month-end rebalancing flows**: SPY on the last day of months when stocks beat bonds by more than 2% {_t(me)}: "
+                   f"real, but a few basis points a few days a year, less than the cost of switching.")
+    return out
+
+
 def write(path: Path = NOTE) -> Path:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dc = _j("data_check.json") or {}
@@ -166,6 +198,9 @@ def write(path: Path = NOTE) -> Path:
         "> [!info] Research only (owner request, 14 Dec 2026). Nothing here trades, changes a bot or a limit, or marks an "
         "idea alive. A rule that passes is only a candidate for Claude 3's and the Auditor's review and the owner's grant.", "",
         f"Generated {now} from `state/indexrebal/`. Code: `tools/indexrebal/` (PLAYBOOK section 30).", "",
+        "## Findings", "", "All four rules were rejected. The flows are real and measurable; none is a rule that beats "
+        "holding SPY after costs within the long-only account.", "",
+    ] + findings() + ["",
         "## Strategy rules through the evidence pipeline", "",
         "Each rule and its grid were fixed in code before any result existed, registered on the evidence registry and "
         "evaluated once: walk-forward choice to 2020, validation 2021-2022 and the holdout 2023 to 28 Nov 2025 never "
@@ -193,7 +228,8 @@ def write(path: Path = NOTE) -> Path:
         "and S&P's membership files are licensed and not used, so the Russell test is at the ETF level only.",
         "- Not covered: other indexes' single-stock changes (no free structured history was found: Wikipedia has none "
         "for the Nasdaq-100, S&P 400 or 600), intraday auction imbalances (paid data).", "",
-        "## Related", "", "- [[00 - Research Loop]]", "- [[Strategy Library]]", "- [[A rule picked from many tests will do worse live]]", "",
+        "## Related", "", "- [[00 - Research Loop]]", "- [[Strategy Library]]",
+        "- [[The S&P 500 addition jump happens overnight, before a buyer can act]]", "- [[A rule picked from many tests will do worse live]]", "",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")

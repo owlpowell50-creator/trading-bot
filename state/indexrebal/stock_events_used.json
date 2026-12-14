@@ -1,6 +1,12 @@
 {
  "usable": 429,
- "refused": [
+ "refused_reasons": {
+  "coverage": 34,
+  "no Yahoo series": 267,
+  "name mismatch": 50,
+  "outside calendar": 4
+ },
+ "refused_list": [
   {
    "id": "2026-12-04:removed:TECH",
    "why": "TECH: series ends 2026-12-01, before 2026-12-04"
@@ -1422,10 +1428,5 @@
    "why": "outside the price calendar"
   }
  ],
- "refused_reasons": {
-  "coverage": 34,
-  "no Yahoo series": 267,
-  "name mismatch": 50,
-  "outside calendar": 4
- }
+ "refused": 355
 }

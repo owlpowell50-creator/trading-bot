@@ -1,7 +1,7 @@
 """python -m tools.indexrebal <command>
 
   build        parse the committed wikitext into data/indexrebal/sp500_changes.csv
-  ci           what the GitHub job runs; the stage is in state/indexrebal/ci_stage.txt (fetch | check | final)
+  ci           what the GitHub job runs; the stage is in state/indexrebal/ci_stage.txt (fetch | check | final | done)
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def main(argv) -> int:
     if cmd == "ci":
         stage = STAGE.read_text().strip() if STAGE.exists() else "fetch"
         print("stage:", stage)
-        if stage == "fetch":
+        if stage in ("fetch", "done"):      # done: the one evaluation has been recorded; a rerun would be a new protocol
             return 0
         from . import run
         return run.ci(stage)

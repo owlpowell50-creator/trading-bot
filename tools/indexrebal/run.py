@@ -366,7 +366,7 @@ def ci(stage: str) -> int:
         studies = stock_studies(evs, prices, days)
         _dump("stock_event_study.json", studies)
         _dump("stock_events_used.json", {"usable": len(evs), "refused": len(refused), "refused_reasons": _reasons(refused),
-                                         "refused": [{k: r.get(k) for k in ("id", "why")} for r in refused]})
+                                         "refused_list": [{k: r.get(k) for k in ("id", "why")} for r in refused]})
         for r in recs:
             print(r["idea"], r["verdict"], r["reason"][:200])
         from . import note
