@@ -578,6 +578,15 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_statarb.py` passes: no look-ahead in the scores, the OU fit recovers a known half-life, a random walk does not pay after costs, the book's beta is near zero
 - [ ] Numbers in the note come from `state/statarb/result.json`; a rerun is a new protocol
 - [ ] Nothing selected on Dec 2025 onward (replay only); nothing promoted without Claude 3, the Auditor and the owner
+## 30. Index rebalancing research (owner request, 14 Dec 2026)
+
+`tools/indexrebal` ([[Index Rebalancing]]): S&P 500 additions and deletions, scheduled rebalances (S&P quarterly, Russell reconstitution) and month-end flows. Events come from Wikipedia's S&P 500 change table (CC BY-SA, pinned revision, announcement dates from the cited S&P releases); prices from Yahoo in GitHub Actions only, kept in the Actions cache, never committed (Actions -> *Index rebalancing research*, stage in `state/indexrebal/ci_stage.txt`: fetch | check | final | done). Event studies use the event lab (`tools/eventlab/study.py`); the four rules run through the research loop's pipeline functions (`evidence_run.py`) and log to `state/indexrebal/experiments.jsonl`; ledger verdicts are proposals in `state/indexrebal/ledger_proposals.json` for the ledger's owner. `python -m tools.indexrebal build | ci`.
+
+- [ ] `auto: tests` `tests/test_indexrebal.py` passes: the parser on a fixture, the published Russell and quarterly dates, a reused ticker refused by the name check, the event track's gain and costs, no look-ahead in the ETF rules, no order or broker code, prices never committed
+- [ ] Rules and grids fixed in code before any result; each registered and evaluated once; the descriptive event studies after
+- [ ] Free and legal sources only: Wikipedia (with attribution) and public releases; S&P and FTSE Russell membership files are licensed and not used
+- [ ] Survivorship and ticker reuse stated with the counts refused; every number in the note comes from `state/indexrebal/`
+- [ ] Nothing is promoted: the ledger gets dead or testing through its owner, never alive
 
 ---
 
