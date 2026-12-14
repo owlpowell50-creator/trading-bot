@@ -187,6 +187,11 @@ class IBKRBroker:
         self.ib.disconnect()
 
 
+class BrokerKeysRefused(RuntimeError):
+    """Alpaca refused (HTTP 401/403) or never got the account's keys. Only the owner can fix this:
+    the GitHub secrets must be a matching key ID + secret pair from the Alpaca *paper* dashboard."""
+
+
 class AlpacaBroker:
     """Alpaca REST API v2. Market orders in dollar amounts ('notional'), day
     orders only. Run it during US market hours (the scheduler does) so sells
@@ -210,7 +215,7 @@ class AlpacaBroker:
             k = json.loads(self.KEYFILE.read_text())
             key, sec = k.get("key_id"), k.get("secret")
         if not (key and sec) and http is None:
-            raise RuntimeError(f"Alpaca keys not found. Put them in {self.KEYFILE} as "
+            raise BrokerKeysRefused(f"Alpaca keys not found. Put them in {self.KEYFILE} as "
                                '{"key_id": "...", "secret": "..."}')
         self.headers = {"APCA-API-KEY-ID": key or "", "APCA-API-SECRET-KEY": sec or "",
                         "Content-Type": "application/json"}
@@ -223,6 +228,11 @@ class AlpacaBroker:
                 txt = r.read().decode()
                 return json.loads(txt) if txt else {}
         except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                raise BrokerKeysRefused(
+                    f"Alpaca {method} {path}: HTTP {e.code} - the {'live' if 'paper' not in self.base else 'paper'} "
+                    "host refused this account's keys (wrong or mismatched key ID / secret, or a live-account key "
+                    "used on the paper host)") from e
             raise RuntimeError(f"Alpaca {method} {path}: HTTP {e.code} {e.read().decode()[:300]}") from e
 
     def positions(self) -> Dict[str, dict]:

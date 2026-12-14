@@ -2,7 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-09
-source: "GitHub Actions runs of 9 Dec 2026 (Day trader morning 48325568159, Opportunity scan 48324185064, Trading bot daily run 48399843345); bot/daytrade_live.py run(); Research Desk/Desk Note 2026-12-09.md"
+source: "GitHub Actions runs of 9 Dec 2026 (Day trader morning 48325568159, Opportunity scan 48324185064, Trading bot daily run 48399843345) and 14 Dec 2026 (Trading bot daily run 49388028276, Quant Firm theme baskets 49388433117, Reality checks 49393160672); bot/daytrade_live.py run(); Research Desk/Desk Note 2026-12-09.md; Research Desk/Desk Note 2026-12-14.md"
+updated: 2026-12-14
 tags:
   - evergreen
 ---
@@ -18,6 +19,15 @@ On 9 Dec 2026 the GitHub secrets holding the Alpaca key IDs were blank for part 
 - **The day trader's morning job** (12:48 to 15:25 UTC) printed "Day trading is not connected yet", and `run()` returned False. `run.py` still exited 0, so all five runs showed green. The morning session was never watched, and no shadow ORB or skill-pack decision was journaled. The close job at 20:39 UTC, by then with keys, saved a normal-looking "0 trades" review.
 
 The message was written for the first setup, before keys existed. Once the bot is in service, the same message hides a missing secret as a quiet day.
+
+**A key that is present but rejected fails the same way, and it fails in every job that shares it.** On 14 Dec 2026 the long-term key was set (masked `***` in the log), but Alpaca's paper host answered HTTP 401 "unauthorized":
+
+- **The daily run** (20:42 UTC) passed all 1,685 self-tests, then crashed on `GET /v2/positions`. It turned red and opened Issue #89. Its backup slot at 20:57 UTC skipped green because it was outside the 13:00-15:50 New York window.
+- **Quant Firm theme baskets** (20:44 UTC) stopped at its paper guard: "paper host refused the key: HTTP 401".
+- **Reality checks** (21:08 UTC) crashed on `GET /v2/account` with HTTP 401.
+- **The day trader** uses its own key and ran normally.
+
+All three red jobs had one cause. Read every red run of the day before filing three separate faults.
 
 ## Why it matters
 

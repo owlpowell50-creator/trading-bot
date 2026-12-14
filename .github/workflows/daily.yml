@@ -68,7 +68,15 @@ jobs:
           python run.py daily
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          if [ $code -ge 2 ]; then
+          if [ $code -eq 3 ]; then
+            printf '%s\n' \
+              "🔴 **The long-term bot could not reach its Alpaca paper account: the keys were refused or are missing.**" "" \
+              "Nothing was traded and the run was not saved, so the vault shows the long-term figures as stale." "" \
+              "- Fix (owner only): in the repository's Settings -> Secrets and variables -> Actions, re-enter APCA_API_KEY_ID and APCA_API_SECRET_KEY as one matching pair, copied from the Alpaca **paper** dashboard (a live-account key is refused on purpose)." \
+              "- Then re-run: Actions -> Trading bot daily run -> Run workflow." \
+              "- The day trader uses its own keys and is not affected." > state/alert.md
+            echo "🔴 Long-term bot: Alpaca paper keys refused $(date -u +%Y-%m-%d)" > state/alert_title.txt
+          elif [ $code -ge 2 ]; then
             printf '🔴 **The bot crashed.** Open the Actions tab for the error log.\n' > state/alert.md
             echo "🔴 Bot crashed $(date -u +%Y-%m-%d)" > state/alert_title.txt
           fi
