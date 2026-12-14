@@ -21,6 +21,9 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
 
 
     python tools/check_done.py risk           the risk scorecard: measurement only, complete, limits untouched
+
+
+    python tools/check_done.py eventlab       event lab: research only, self-test, leak tests, accounts' limits by default
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1361,12 +1364,37 @@ def check_pairs(r: Report):
     r.ok(not any(v.get("verdict") == "promoted" for v in (st.get("rules") or {}).values()), "No pairs book is promoted (owner, Claude 3 and the Auditor decide)")
 
 
+def check_eventlab(r: Report):
+    """Event-driven backtester and event studies (tools/eventlab, PLAYBOOK section 30): research only, the self-test
+    passes, the leak tests exist, the accounts' limits are the default."""
+    r.head("eventlab")
+    fp = ROOT / "tools" / "eventlab"
+    if not fp.exists():
+        r.warn("tools/eventlab not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The event lab places no order and touches no strategy, stop or switch (tools/eventlab)" + (f" (found: {banned})" if banned else ""))
+    p = subprocess.run([sys.executable, "-m", "tools.eventlab", "selftest"], cwd=ROOT, capture_output=True, text=True)
+    r.ok(p.returncode == 0, "The event lab's self-test passes: engine, look-ahead audit, event study",
+         "\n".join("      " + l for l in (p.stdout + p.stderr).strip().splitlines()[-6:]) if p.returncode else "")
+    t = ROOT / "tests" / "test_eventlab.py"
+    txt = t.read_text() if t.exists() else ""
+    m = re.search(r"class TestLeaksMustFail.*?(?=\nclass )", txt, flags=re.S)
+    n = len(re.findall(r"\n    def test_", m.group(0))) if m else 0
+    r.ok(n >= 8, f"The leak tests exist: {n} deliberate attempts to use future data, each must fail (tests/test_eventlab.py)")
+    from tools.eventlab import engine as EL
+    import inspect
+    r.ok(inspect.signature(EL.run).parameters["limits"].default == "accounts",
+         "The backtester's default limits are the paper accounts' (bot.risk_lock); research mode says account_compliant: False")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "tests": check_tests}
 
 
 def main(argv):
