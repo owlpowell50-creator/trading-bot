@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-11 22:30 UTC (17:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-14 14:40 UTC (09:40 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -27,30 +27,19 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-11 22
 
 ## News today on symbols the bots trade
 
-- META: Meta Expands Muse AI Agent to European Union (LOW)
-- AVGO: [[EV-20261210-AVGO-results-4f6106|Broadcom Reports October-Quarter Financial Results and Raises AI Revenue Guidance]] (MEDIUM)
-- BAC: Bank of America Strategists Warn of Recession Risks for 'Cloud Nine' Stocks (LOW)
-- NFLX: Bernstein Adjusts Netflix Price Target (LOW)
-- UBER: Consumer Watchdog Sues Uber Over Driver Insurance Practices (LOW)
-- UBER: Wells Fargo Downgrades Uber Technologies to Equalweight (LOW)
-- JPM: JPMorgan Chase Advising Albemarle on Potential China Refinery Divestment (LOW)
-- ORCL: Wells Fargo Maintains Oracle Buy Rating and $250 Price Target (LOW)
-- COST: Analysts Adjust Price Targets for Costco Wholesale (LOW)
-- DIS: Morgan Stanley Adjusts Price Target on The Walt Disney Company (LOW)
-- AMZN: Amazon Launches 'Alexa for Shopping' AI Assistant on Amazon.in (LOW)
-- WMT: Lowe's and Walmart Announce Partnership for Appliance Sales (LOW)
-- JPM: JPMorgan Chase Upgrades Roblox Corporation to Buy (LOW)
-- NVDA: President Capital Adjusts NVIDIA Price Target to $185 (LOW)
-- AMD: Hunterbrook Investigation Identifies Potential Compliance Concerns in Servers Using AMD Ch (pending)
-- XOM: Morgan Stanley Adjusts Price Target on Exxon Mobil (pending)
-- META: [[EV-20261211-META-technology-or-product-ae876e|Meta Launches 'Edits Plus' Subscription for Video Editing App]] (pending)
-- CAT: JPMorgan Adjusts Caterpillar Price Target to $880 From $1,000 (pending)
-- PLTR: Humanitarian Organizations Call for World Food Programme to End Palantir Partnership (pending)
-- AMD: AMD and Sabi Announce Collaboration for Brain-AI Interface (pending)
-- ADBE: Barclays Adjusts Adobe Price Target to $215 From $255 (pending)
-- UBER: Uber Drivers File Class Action Lawsuit Over Insurance Charges (pending)
-- AMZN: Amazon Announces AI-Powered Initiatives at Amazon Smbhav in India (pending)
-- LLY: [[EV-20261211-LLY-FDA-or-regulatory-decision-81e633|FDA Approves Lilly's Foundayo (orforglipron) for Type 2 Diabetes]] (pending)
+- COST: Wall Street Analysts Update Ratings and Price Targets for Costco Wholesale Corporation (pending)
+- DIS: James Cameron Departs Disney for Skydance Partnership (pending)
+- AMD: AMD Joins Tech Industry Lobbying Effort Against AI Model Restrictions (pending)
+- TSLA: Tesla Faces Regulatory Impasse for FSD in South Korea (pending)
+- PLTR: Palantir Technologies Unveils Sovereign AI Tools at AIPCon 12 (pending)
+- COST: Jefferies Downgrades Costco Wholesale to Hold From Buy (pending)
+- BA: [[EV-20261214-BA-contract-award-077dbd|Boeing Secures Orders and Lease Agreements in Vietnam]] (pending)
+- TSLA: Investor Gary Black Urges Tesla to Shift Marketing Strategy for FSD (pending)
+- AMD: BofA Global Research Adjusts AMD Price Target (pending)
+- MU: Wedbush Cuts Price Target on Micron Technology to $1,200 From $1,400 (pending)
+- AAPL: Citigroup Raises Apple Price Target to $400 (pending)
+- AMZN: Merry Maids Partners with Amazon MGM Studios for Holiday Campaign (pending)
+- CAT: Truist Securities Adjusts Caterpillar Price Target (pending)
 
 ## Results dates announced by companies (5)
 
