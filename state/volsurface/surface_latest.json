@@ -1,8 +1,8 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-11",
  "summaries": [
   {
-   "date": "2026-12-13",
+   "date": "2026-12-11",
    "underlying": "SPY",
    "spot": 705.85,
    "atm_iv_30d": 0.20314,
@@ -47,7 +47,7 @@
    }
   },
   {
-   "date": "2026-12-13",
+   "date": "2026-12-11",
    "underlying": "QQQ",
    "spot": 641.28,
    "atm_iv_30d": 0.28884,
@@ -91,5 +91,6 @@
    }
   }
  ],
- "errors": []
+ "errors": [],
+ "note": "first run at 02:38 UTC Monday 14 Dec 2026 (Sunday evening in New York) read Friday 11 Dec closing quotes; relabelled from 2026-12-13 to 2026-12-11"
 }

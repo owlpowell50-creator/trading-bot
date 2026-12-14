@@ -26,8 +26,7 @@ import urllib.request
 DATA_HOST = "https://data.alpaca.markets"
 PAPER_HOST = "https://paper-api.alpaca.markets"
 ALLOWED = ("/v2/options/contracts", "/v1beta1/options/snapshots/", "/v2/stocks/snapshots", "/v2/account")
-ACCOUNT_FIELDS = ("options_approved_level", "options_trading_level", "options_buying_power", "status",
-                  "trading_blocked", "shorting_enabled", "multiplier")
+ACCOUNT_FIELDS = ("options_approved_level", "options_trading_level", "status", "trading_blocked")
 
 
 class NotAllowed(PermissionError):
@@ -133,7 +132,7 @@ def option_chain(api: ReadOnly, underlying: str, s0: float, day: str, last_expir
 
 
 def options_level(api: ReadOnly) -> dict:
-    """The account's options fields and nothing else (no account number, no balances beyond options buying power)."""
+    """The account's options level and status and nothing else (no account number, no balance)."""
     r = api.get(PAPER_HOST, "/v2/account") or {}
     return {k: r.get(k) for k in ACCOUNT_FIELDS}
 

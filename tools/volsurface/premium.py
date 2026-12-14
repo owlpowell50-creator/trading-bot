@@ -68,12 +68,8 @@ def spec(har: dict, cut: float) -> dict:
     }
 
 
-SOURCES = {
-    "alpaca_levels": "https://docs.alpaca.markets/docs/options-trading-overview",
-    "alpaca_level3_paper": "https://docs.alpaca.markets/us/changelog/multi-leg-level-3-options-trading-in-paper",
-    "orats_near_eod": "https://orats.com/near-eod-data",
-    "cboe_datashop": "https://datashop.cboe.com/option-quotes-end-of-day-with-calcs",
-}
+SOURCES_FILE = ROOT / "data" / "volsurface" / "sources.json"   # cited pages (read, never fetched by the code)
+SOURCES = json.loads(SOURCES_FILE.read_text()) if SOURCES_FILE.exists() else {}
 
 
 def _month_end(rows):
@@ -197,6 +193,23 @@ def overlay_only(I=None) -> dict:
         r = C.simulate(I["dates"], I["spx"], I["vix"], zero, a, start="1990-03-01", end=Hh.HOLDOUT_END)
         out[n] = {"1990-2025": C.stats(r["returns"])} | {w: C.stats(r["returns"], a_, b_) for w, (a_, b_) in Hh.WINDOWS.items()}
     return _clean(out)
+
+
+def add_qqq(path: Path = OUT) -> dict:
+    """QQQ against ^VXN, descriptive only and outside the registered protocol (the VXN file arrived after it ran):
+    the same gap statistics, with QQQ's own HAR fit to 2020."""
+    r = load(path)
+    px = Hh.load()
+    if not px.get("^VXN"):
+        return r
+    Pq = Hh.panel(px, index="QQQ", ivol="^VXN")
+    hq = Hh.fit_har(Pq["dates"], Pq["feats"], Pq["rv_fwd"])
+    mq = Hh.measure(Pq, hq["beta"], Hh.fit_spread_cut(Pq, hq["beta"]))
+    r["qqq_vxn"] = _clean({"har": hq, "windows": mq["windows"], "crashes": mq["crashes"], "by_spread": mq["by_spread"],
+                           "first": Pq["dates"][0], "added": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                           "note": "descriptive, not part of the registered protocol"})
+    path.write_text(json.dumps(r, indent=1, default=str) + "\n")
+    return r
 
 
 def load(path: Path = OUT):

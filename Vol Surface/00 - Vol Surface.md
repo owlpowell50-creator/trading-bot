@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [volatility, options, research-only]
-updated: 2026-12-13
+updated: 2026-12-11
 ---
 
 # Implied volatility surface (SPY, QQQ)
@@ -10,7 +10,7 @@ updated: 2026-12-13
 > [!info] Context only, research only
 > Built every weekday after the close from the free Alpaca indicative options feed (delayed 15 minutes, quotes modified), by inverting Black-Scholes on out-of-the-money mid prices. It trades nothing and no bot reads it. Code: `tools/volsurface` (PLAYBOOK section 33). Part B findings: [[Volatility Premium Findings]].
 
-## Latest: 2026-12-13
+## Latest: 2026-12-11
 
 | | Spot | ATM vol 30d | ATM vol 1y | Put skew 30d (90% minus ATM) | Term slope (1y minus 30d) | Expiries | Contracts used | Matches Alpaca's own IV (median gap) |
 |---|---|---|---|---|---|---|---|---|
@@ -39,8 +39,8 @@ Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%2
 
 | Date | | ATM 30d | ATM 1y | Put skew 30d | Slope |
 |---|---|---|---|---|---|
-| 2026-12-13 | QQQ | 28.9% | 25.4% | +7.0 pts | -3.5 pts |
-| 2026-12-13 | SPY | 20.3% | 20.0% | +8.8 pts | -0.3 pts |
+| 2026-12-11 | QQQ | 28.9% | 25.4% | +7.0 pts | -3.5 pts |
+| 2026-12-11 | SPY | 20.3% | 20.0% | +8.8 pts | -0.3 pts |
 
 ## Options level of the paper accounts
 
@@ -51,7 +51,7 @@ Checked 2026-12-14T02:38:22Z (read only, GET /v2/account; only the options field
 | day trader paper account | 3 | 3 | level 2 plus spreads (multi-leg, defined risk) |
 | long-term paper account | n/a | n/a | APCA_API_KEY_ID is blank in this environment |
 
-Alpaca's levels: 0 disabled; 1 covered calls and cash-secured puts; 2 adds buying calls and puts; 3 adds call and put spreads ([Alpaca docs](https://docs.alpaca.markets/docs/options-trading-overview)). Changing a level is an account change only the owner makes.
+Alpaca's levels: 0 disabled; 1 covered calls and cash-secured puts; 2 adds buying calls and puts; 3 adds call and put spreads (Alpaca's options trading overview, linked in [[Volatility Premium Findings]]). Changing a level is an account change only the owner makes.
 
 ## Method
 

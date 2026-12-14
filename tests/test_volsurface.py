@@ -196,6 +196,15 @@ class PartB(unittest.TestCase):
         self.assertEqual(r["trades"], [])
 
 
+class SessionDate(unittest.TestCase):
+    def test_weekend_and_evening_map_to_the_last_weekday(self):
+        from datetime import datetime, timezone
+        from tools.volsurface.__main__ import ny_today
+        self.assertEqual(ny_today(datetime(2026, 12, 14, 2, 38, tzinfo=timezone.utc)), "2026-12-11")   # Sunday evening NY
+        self.assertEqual(ny_today(datetime(2026, 12, 14, 21, 30, tzinfo=timezone.utc)), "2026-12-14")  # Monday after close
+        self.assertEqual(ny_today(datetime(2026, 7, 1, 21, 30, tzinfo=timezone.utc)), "2026-07-01")    # summer time
+
+
 class Safety(unittest.TestCase):
     def test_verify_passes_on_repo(self):
         self.assertEqual(verify(), [])

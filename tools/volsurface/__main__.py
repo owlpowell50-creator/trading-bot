@@ -28,14 +28,18 @@ HISTORY_FIELDS = ("date", "underlying", "spot", "atm_iv_30d", "atm_iv_365d", "pu
                   "expiries", "contracts_used", "contracts_in", "alpaca_median_abs_diff", "source")
 
 
-def ny_today() -> str:
-    now = datetime.now(timezone.utc)
+def ny_today(now: datetime | None = None) -> str:
+    """The New York session date whose closing quotes a run reads: today, or the last weekday at a weekend."""
+    now = now or datetime.now(timezone.utc)
     # US Eastern without a tz database: DST from the 2nd Sunday of March to the 1st Sunday of November
     y = now.year
     mar = date(y, 3, 8 + (6 - date(y, 3, 8).weekday()) % 7)
     nov = date(y, 11, 1 + (6 - date(y, 11, 1).weekday()) % 7)
     off = 4 if mar <= now.date() < nov else 5
-    return (now - timedelta(hours=off)).date().isoformat()
+    d = (now - timedelta(hours=off)).date()
+    while d.weekday() >= 5:            # Saturday or Sunday: the quotes are the last weekday's (holidays not handled)
+        d -= timedelta(days=1)
+    return d.isoformat()
 
 
 def synthetic_chain(s0=600.0, day="2026-12-14", r=0.04, q=0.013, seed=7):
@@ -68,10 +72,12 @@ def _write_surface(s: dict, source: str):
     DATA.joinpath(u).mkdir(parents=True, exist_ok=True)
     keep = {k: s[k] for k in ("underlying", "date", "spot", "contracts_in", "contracts_used", "dropped", "expiries",
                               "grid", "term_structure", "alpaca_iv_check")}
-    keep["points"] = [{k: p[k] for k in ("expiry", "days", "K", "k", "iv", "type", "delta")} for p in s["points"]]
     keep["source"] = source
     keep["note"] = "derived numbers only (implied vols, forwards); no bid, ask or trade from the feed is stored"
     DATA.joinpath(u, f"{d}.json").write_text(json.dumps(keep, separators=(",", ":")) + "\n")
+    # every contract's implied vol for the latest day only (overwritten daily, to keep the repository small)
+    pts = [{k: p[k] for k in ("expiry", "days", "K", "k", "iv", "type", "delta")} for p in s["points"]]
+    STATE.joinpath(f"points_latest_{u}.json").write_text(json.dumps({"date": d, "points": pts}, separators=(",", ":")) + "\n")
     hist = STATE / "surface_history.csv"
     rows = []
     if hist.exists():
@@ -195,7 +201,7 @@ def verify() -> list:
     lv = STATE / "options_levels.json"
     if lv.exists():
         t = lv.read_text()
-        for k in ("account_number", "\"id\"", "cash\"", "equity\""):
+        for k in ("account_number", "\"id\"", "cash\"", "equity\"", "buying_power", "portfolio_value"):
             if k in t:
                 probs.append(f"options_levels.json holds {k}: only the options fields may be kept")
     pj = STATE / "premium.json"

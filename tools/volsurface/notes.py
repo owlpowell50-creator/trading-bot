@@ -64,7 +64,7 @@ def write_surface_note(state: Path, vault: Path, levels: dict | None):
             else:
                 L.append(f"| {n} | {a.get('options_approved_level')} | {a.get('options_trading_level')} | {a.get('meaning') or 'n/a'} |")
         L += ["", "Alpaca's levels: 0 disabled; 1 covered calls and cash-secured puts; 2 adds buying calls and puts; 3 adds "
-              "call and put spreads ([Alpaca docs](https://docs.alpaca.markets/docs/options-trading-overview)). "
+              "call and put spreads (Alpaca's options trading overview, linked in [[Volatility Premium Findings]]). "
               "Changing a level is an account change only the owner makes.", ""]
     else:
         L += ["Not checked yet: runs with the surface in GitHub Actions.", ""]
@@ -84,6 +84,28 @@ def write_surface_note(state: Path, vault: Path, levels: dict | None):
           "SPY put's value 3 months out, per the binomial cross-check). Nothing here is a forecast.", "",
           "Related: [[Volatility Premium Findings]] · [[00 - Research Loop]]", ""]
     (vault / "00 - Vol Surface.md").write_text("\n".join(L))
+
+
+def live_check(vault: Path) -> list:
+    """The model's skew against the latest real SPY surface (Part A), when there is one."""
+    from . import crashtest as C, history as Hh
+    st = vault.parent / "state" / "volsurface" / "surface_latest.json"
+    if not st.exists():
+        return []
+    latest = json.loads(st.read_text())
+    spy = next((x for x in latest["summaries"] if x["underlying"] == "SPY"), None)
+    vix = Hh.load(("^VIX",)).get("^VIX", {}).get(latest["date"])
+    if not spy or not vix or spy.get("atm_iv_30d") is None:
+        return []
+    import math
+    m_atm = C.iv_model(1.0, 1.0, vix)
+    m_90 = C.iv_model(math.exp(-0.10), 1.0, vix)
+    return ["## Live check of the price model", "",
+            f"On {latest['date']} (VIX {vix:.2f}), the real SPY surface from Part A against the model used above:", "",
+            "| 30-day | Real (SPY, Alpaca indicative) | Model |", "|---|---|---|",
+            f"| ATM implied vol | {_p(spy['atm_iv_30d'])} ({spy['atm_iv_30d'] / (vix / 100):.2f} x VIX) | {_p(m_atm)} ({C.ATM_RATIO} x VIX) |",
+            f"| Strike 90% of forward minus ATM | {_pp(spy['put_skew_30d'])} | {_pp(m_90 - m_atm)} |", "",
+            "One day is not a calibration; the surface history will be.", ""]
 
 
 def write_premium_note(r: dict, vault: Path):
@@ -162,9 +184,17 @@ def write_premium_note(r: dict, vault: Path):
     for n, x in r["gap"]["by_spread"].items():
         L.append(f"| {n} | {_pp(x['high'].get('mean'))} ({x['high'].get('n')} days) | {_pp(x['low'].get('mean'))} ({x['low'].get('n')} days) |")
     if r.get("qqq_vxn"):
-        q = r["qqq_vxn"]["windows"]
-        L += ["", "QQQ against the VXN (Nasdaq-100 implied vol): " + "; ".join(
-            f"{n}: mean gap {_pp(w['gap'].get('mean'))}" for n, w in q.items() if w["gap"].get("n"))]
+        q = r["qqq_vxn"]
+        L += ["", f"QQQ against the VXN (Nasdaq-100 implied vol, from {q['first']}; descriptive, added after the "
+              "registered run):", "", "| Window | Days | Mean VXN | Mean realised | Mean gap | Gap > 0 | Worst 5% |",
+              "|---|---|---|---|---|---|---|"]
+        for n, w in q["windows"].items():
+            g = w["gap"]
+            if g.get("n"):
+                L.append(f"| {n} | {g['n']} | {_p(w['mean_iv'])} | {_p(w['mean_rv'])} | {_pp(g['mean'])} | "
+                         f"{g['share_positive'] * 100:.0f}% | {_pp(g['p05'])} |")
+        L += ["", "QQQ in the crashes: " + "; ".join(f"{n}: mean gap {_pp(g.get('mean'))}" for n, g in q["crashes"].items()
+                                                    if g.get("n")) + "."]
     else:
         L += ["", "QQQ: the VXN series is fetched by the *Vol surface* workflow (data/volsurface/vxn.csv); it was not "
               "in the repository when this evaluation ran, so the QQQ gap is not measured yet."]
@@ -195,6 +225,7 @@ def write_premium_note(r: dict, vault: Path):
           "could not be committed to this public repository.",
           "- The daily surface from Part A starts collecting real SPY and QQQ skew from 14 Dec 2026. After a few months it "
           "can check the skew assumption here (ATM about 0.87 x VIX, slope 4.4).", "",
+          *live_check(vault),
           "## Proposed next steps (none started)", "",
           f"1. Leave Part B at findings. At the 1% risk limit the premium added {_p(v2.get('cagr'), 2)} a year on top of "
           "cash (modelled), which does not clear the evidence bar or come near SPY.",

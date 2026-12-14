@@ -136,7 +136,16 @@ By VIX level (1990-Nov 2025): the gap is wider when the VIX is high, but so is i
 | holdout 2023 to Nov 2025 | +5.0 pts (291 days) | +2.7 pts (439 days) |
 | replay Dec 2025 on | +3.8 pts (150 days) | +4.6 pts (89 days) |
 
-QQQ: the VXN series is fetched by the *Vol surface* workflow (data/volsurface/vxn.csv); it was not in the repository when this evaluation ran, so the QQQ gap is not measured yet.
+QQQ against the VXN (Nasdaq-100 implied vol, from 2001-01-23; descriptive, added after the registered run):
+
+| Window | Days | Mean VXN | Mean realised | Mean gap | Gap > 0 | Worst 5% |
+|---|---|---|---|---|---|---|
+| fit (to 2020) | 5018 | 25.5% | 21.1% | +4.3 pts | 82% | -7.5 pts |
+| validation 2021-22 | 503 | 27.8% | 24.5% | +3.3 pts | 72% | -7.0 pts |
+| holdout 2023 to Nov 2025 | 730 | 21.1% | 18.5% | +2.6 pts | 81% | -8.8 pts |
+| replay Dec 2025 on | 239 | 24.2% | 21.8% | +2.4 pts | 79% | -14.1 pts |
+
+QQQ in the crashes: 2008 crisis (Sep-Dec 2008): mean gap -4.5 pts; 2008 full bear (Oct 2007-Mar 2009): mean gap +0.6 pts; 2020 Covid crash (Feb 19-Apr 30): mean gap -8.1 pts; 2022 bear market (Jan-Oct): mean gap -0.4 pts; Feb 2018 volatility spike: mean gap -0.5 pts; Aug 2015 flash fall: mean gap +3.8 pts; Aug 2024 carry unwind: mean gap -1.2 pts; Apr 2025 tariff fall: mean gap -5.4 pts.
 
 ## 3. The registered evaluation
 
@@ -169,6 +178,17 @@ See [[00 - Vol Surface]] for the levels read from both paper accounts. Alpaca's 
 - Real historical option quotes are not free. Everything in sections 1 and 3 uses modelled prices from the VIX with an assumed skew; real crash-day quotes were wider and the skew steeper, which would most likely make the spread seller's results worse.
 - ORATS near-end-of-day history (every strike, NBBO, from 2007) costs $599 one time, $99 a month after ([orats.com](https://orats.com/near-eod-data)). Cboe DataShop sells end-of-day quotes per symbol ([datashop](https://datashop.cboe.com/option-quotes-end-of-day-with-calcs)). Not bought: spending waits for the owner, and licensed data could not be committed to this public repository.
 - The daily surface from Part A starts collecting real SPY and QQQ skew from 14 Dec 2026. After a few months it can check the skew assumption here (ATM about 0.87 x VIX, slope 4.4).
+
+## Live check of the price model
+
+On 2026-12-11 (VIX 23.25), the real SPY surface from Part A against the model used above:
+
+| 30-day | Real (SPY, Alpaca indicative) | Model |
+|---|---|---|
+| ATM implied vol | 20.3% (0.87 x VIX) | 20.2% (0.87 x VIX) |
+| Strike 90% of forward minus ATM | +8.8 pts | +10.2 pts |
+
+One day is not a calibration; the surface history will be.
 
 ## Proposed next steps (none started)
 
