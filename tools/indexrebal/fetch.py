@@ -20,6 +20,7 @@ import json
 import ssl
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -45,6 +46,11 @@ def _get(url: str, retries: int = 4) -> bytes:
         try:
             with urllib.request.urlopen(req, timeout=40, context=ssl.create_default_context()) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (400, 404):          # no such symbol: retrying will not help
+                break
+            time.sleep(2 ** a + 1)
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 ** a + 1)

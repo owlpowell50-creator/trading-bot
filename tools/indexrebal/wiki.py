@@ -162,7 +162,8 @@ def constituents(wikitext: str) -> List[dict]:
     return out
 
 
-def write_events(rows: List[dict], path: Path = EVENTS_CSV) -> Path:
+def write_events(rows: List[dict], path: Optional[Path] = None) -> Path:
+    path = path or EVENTS_CSV
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
@@ -172,7 +173,8 @@ def write_events(rows: List[dict], path: Path = EVENTS_CSV) -> Path:
     return path
 
 
-def read_events(path: Path = EVENTS_CSV) -> List[dict]:
+def read_events(path: Optional[Path] = None) -> List[dict]:
+    path = path or EVENTS_CSV
     with path.open() as f:
         return list(csv.DictReader(f))
 

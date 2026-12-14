@@ -219,7 +219,10 @@ def _stock_T(evs, prices, days, name: str, grid: dict) -> dict:
     spy = [prices["SPY"].get(d, (None, None))[1] for d in days]
     spy_open = [prices["SPY"].get(d, (None, None))[0] for d in days]
     loop = D.prices([D.CASH, D.BENCHMARK], "1993-01-01", "2099-12-31")
-    bil = [loop[D.CASH].get(d) for d in days]
+    bil, last = [], None
+    for d in days:                       # the cash ETF's close, carried over a day it has no print
+        last = loop[D.CASH].get(d, last)
+        bil.append(last)
     runs = {}
     for p in SF.grid_points(grid):
         tr = EB.trades_add(evs, px, p) if name == "sp_add_run" else EB.trades_del(evs, px, p, len(days))
@@ -234,7 +237,7 @@ def _cut(T: dict, end: str) -> dict:
     return {"days": T["days"][:n], "closes": {k: v[:n] for k, v in T["closes"].items()}, "runs": runs}
 
 
-def stock_evaluations(evs, prices, days, write: bool = True, **kw) -> List[dict]:
+def stock_evaluations(evs, prices, days, write: bool = True, data: Optional[List[dict]] = None, **kw) -> List[dict]:
     from .fetch import PRICES, SYMBOLS_JSON
     out = []
     i0 = next(i for i, d in enumerate(days) if d >= D.START)
@@ -243,7 +246,7 @@ def stock_evaluations(evs, prices, days, write: bool = True, **kw) -> List[dict]
     evs = [dict(e, ann_i=None if e.get("ann_i") is None else e["ann_i"] - shift, last_i=None if e.get("last_i") is None else e["last_i"] - shift,
                 eff_i=None if e.get("eff_i") is None else e["eff_i"] - shift) for e in evs]
     evs = [e for e in evs if (e["last_i"] or 0) > 0]
-    data = [{"path": "data/indexrebal/sp500_changes.csv", "what": "S&P 500 changes parsed from Wikipedia (CC BY-SA)"},
+    data = data or [{"path": "data/indexrebal/sp500_changes.csv", "what": "S&P 500 changes parsed from Wikipedia (CC BY-SA)"},
             {"path": str(SYMBOLS_JSON.relative_to(ROOT)), "what": "Yahoo symbols requested and their names"},
             {"path": str(PRICES.relative_to(ROOT)), "what": "Yahoo daily bars (GitHub Actions cache only, never committed)"}] + D.file_hash_inputs()
     for name, nm, hyp, rules, grid, params in (

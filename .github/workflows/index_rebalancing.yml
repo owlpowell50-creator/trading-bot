@@ -25,15 +25,20 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/indexrebal/cache
-          key: indexrebal-prices-${{ hashFiles('data/indexrebal/sp500_changes.csv', 'tools/indexrebal/fetch.py') }}
+          key: indexrebal-prices-${{ hashFiles('data/indexrebal/sp500_changes.csv') }}-${{ github.run_id }}
           restore-keys: indexrebal-prices-
-      - name: Wikipedia change table
-        run: python -m tools.indexrebal.fetch wiki
-      - name: Prices (only when the events or the fetcher changed)
+      - name: Wikipedia change table (pinned once fetched; refreshed only in stage fetch)
         run: |
-          if [ ! -s data/indexrebal/cache/prices.csv.gz ] || [ ! -s data/indexrebal/cache/events.sha ] || ! sha256sum -c --status data/indexrebal/cache/events.sha; then
+          if [ "$(cat state/indexrebal/ci_stage.txt)" = fetch ] || [ ! -s data/indexrebal/source/historical_components_of_the_sp500.wikitext ]; then
+            python -m tools.indexrebal.fetch wiki
+          else
+            echo "using the committed revision"
+          fi
+      - name: Prices (only when the event table changed)
+        run: |
+          if [ ! -s data/indexrebal/cache/prices.csv.gz ] || [ ! -s data/indexrebal/cache/events.sha ] || ! grep sp500_changes.csv data/indexrebal/cache/events.sha | sha256sum -c --status; then
             python -m tools.indexrebal.fetch prices
-            sha256sum data/indexrebal/sp500_changes.csv tools/indexrebal/fetch.py > data/indexrebal/cache/events.sha
+            sha256sum data/indexrebal/sp500_changes.csv > data/indexrebal/cache/events.sha
           else
             echo "cache is current"
           fi
