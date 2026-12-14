@@ -168,6 +168,15 @@ def golive_panel() -> str:
         return '<div class="empty">Go-live check: not run yet</div>'
 
 
+def _version_history() -> str:
+    """The strategy version gate's card (tools/gate/view.py): every version per strategy, its stage and why."""
+    try:
+        from tools.gate import view
+        return view.card()
+    except Exception as e:  # noqa: BLE001 - the dashboard never breaks on one card
+        return f'<div class="empty">Version history unavailable: {_e(type(e).__name__)}</div>'
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -231,6 +240,7 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <tr><th>idea</th><th>ver</th><th>verdict</th><th>family trials</th><th>DSR family</th><th>global trials</th><th>DSR global</th><th>PBO</th><th>surface</th><th>holdout Sharpe</th></tr>{rows}</table></div></div>
 <div class="card wide" id="go-live"><h2>Go-live check (real-money readiness)</h2>{golive_panel()}</div>
 <div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
+<div class="card wide" id="version-history"><h2>Version history</h2>{_version_history()}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>
 <div class="card"><h2>Memory map</h2>{memory_svg(status.get("memory_map") or {})}<div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
 {_overfit_card(status)}
