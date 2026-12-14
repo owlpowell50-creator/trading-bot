@@ -696,12 +696,12 @@ class Shell:
             raise d
 
     def _glob(self, pattern: str, recursive: bool):
-        for m in glob.glob(pattern)[:500]:
+        for m in sorted(glob.glob(pattern))[:500]:  # sorted: the same rule is reported on every file system
             d = self.p.classify(m) or (self.p.covers(m) if recursive else None)
             if d:
                 raise d
         head, base = os.path.split(pattern)
-        dirs = glob.glob(head)[:200] if glob.has_magic(head) else [head]
+        dirs = sorted(glob.glob(head))[:200] if glob.has_magic(head) else [head]
         for dname in dirs:
             for name, _rule in self.p.names:
                 if fnmatch.fnmatchcase(name, _cf(base)):
