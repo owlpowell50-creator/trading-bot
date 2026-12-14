@@ -225,8 +225,8 @@
 "XTO",
 "YHOO"
 ],
-"fetched": "2026-12-14T00:52:28Z",
-"requested": 646,
+"fetched": "2026-12-14T00:54:54Z",
+"requested": 639,
 "source": "query1.finance.yahoo.com (chart API, adjusted closes)",
 "symbols": {
 "AA": {
@@ -325,14 +325,6 @@
 "last": "2026-12-11",
 "long_name": "ADT Inc.",
 "short_name": "ADT Inc.",
-"type": "EQUITY"
-},
-"AEP": {
-"days": 14359,
-"first": "1970-01-02",
-"last": "2026-12-11",
-"long_name": "American Electric Power Company, Inc.",
-"short_name": "American Electric Power Company",
 "type": "EQUITY"
 },
 "AES": {
@@ -716,6 +708,14 @@
 },
 "BJS": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/BJS?period1=0&period2=1797207355&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BKNG": {
+"days": 6969,
+"first": "1999-03-31",
+"last": "2026-12-11",
+"long_name": "Booking Holdings Inc.",
+"short_name": "Booking Holdings Inc. Common St",
+"type": "EQUITY"
 },
 "BKR": {
 "days": 9998,
@@ -1340,14 +1340,6 @@
 "DTV": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/DTV?period1=0&period2=1797207831&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
 },
-"DUK": {
-"days": 11781,
-"first": "1980-03-17",
-"last": "2026-12-11",
-"long_name": "Duke Energy Corporation",
-"short_name": "Duke Energy Corporation (Holdin",
-"type": "EQUITY"
-},
 "DV": {
 "days": 1,
 "first": "2026-11-27",
@@ -1784,14 +1776,6 @@
 "GAS": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/GAS?period1=0&period2=1797208068&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
 },
-"GD": {
-"days": 14359,
-"first": "1970-01-02",
-"last": "2026-12-11",
-"long_name": "General Dynamics Corporation",
-"short_name": "General Dynamics Corporation",
-"type": "EQUITY"
-},
 "GDDY": {
 "days": 2944,
 "first": "2015-03-31",
@@ -1924,14 +1908,6 @@
 },
 "HAR": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/HAR?period1=0&period2=1797208141&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
-},
-"HBAN": {
-"days": 11781,
-"first": "1980-03-17",
-"last": "2026-12-11",
-"long_name": "Huntington Bancshares Incorporated",
-"short_name": "Huntington Bancshares Incorpora",
-"type": "EQUITY"
 },
 "HBI": {
 "error": "'close'"
@@ -2198,14 +2174,6 @@
 "long_name": "iShares Russell 2000 ETF",
 "short_name": "iShares Russell 2000 Index Fund",
 "type": "ETF"
-},
-"J": {
-"days": 11781,
-"first": "1980-03-17",
-"last": "2026-12-11",
-"long_name": "Jacobs Solutions Inc.",
-"short_name": "Jacobs Solutions Inc.",
-"type": "EQUITY"
 },
 "JBHT": {
 "days": 10848,
@@ -2608,6 +2576,14 @@
 "MEE": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/MEE?period1=0&period2=1797208576&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
 },
+"META": {
+"days": 3663,
+"first": "2012-05-18",
+"last": "2026-12-11",
+"long_name": "Meta Platforms, Inc.",
+"short_name": "Meta Platforms, Inc.",
+"type": "EQUITY"
+},
 "MFE": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/MFE?period1=0&period2=1797208587&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
 },
@@ -2742,14 +2718,6 @@
 "last": "2026-12-11",
 "long_name": "MSCI Inc.",
 "short_name": "MSCI Inc.",
-"type": "EQUITY"
-},
-"MSI": {
-"days": 14359,
-"first": "1970-01-02",
-"last": "2026-12-11",
-"long_name": "Motorola Solutions, Inc.",
-"short_name": "Motorola Solutions, Inc.",
 "type": "EQUITY"
 },
 "MTCH": {
@@ -3295,14 +3263,6 @@
 "last": "2026-12-11",
 "long_name": "ResMed Inc.",
 "short_name": "ResMed Inc.",
-"type": "EQUITY"
-},
-"ROK": {
-"days": 11328,
-"first": "1981-12-31",
-"last": "2026-12-11",
-"long_name": "Rockwell Automation, Inc.",
-"short_name": "Rockwell Automation, Inc.",
 "type": "EQUITY"
 },
 "ROL": {
@@ -3868,14 +3828,6 @@
 "TWX": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/TWX?period1=0&period2=1797209326&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
 },
-"TXN": {
-"days": 13747,
-"first": "1972-06-01",
-"last": "2026-12-11",
-"long_name": "Texas Instruments Incorporated",
-"short_name": "Texas Instruments Incorporated",
-"type": "EQUITY"
-},
 "TYC": {
 "error": "https://query1.finance.yahoo.com/v8/finance/chart/TYC?period1=0&period2=1797209337&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
 },
@@ -4124,14 +4076,6 @@
 "last": "2026-12-11",
 "long_name": "Workday, Inc.",
 "short_name": "Workday, Inc.",
-"type": "EQUITY"
-},
-"WDC": {
-"days": 12128,
-"first": "1978-10-31",
-"last": "2026-12-11",
-"long_name": "Western Digital Corporation",
-"short_name": "Western Digital Corporation",
 "type": "EQUITY"
 },
 "WFM": {
