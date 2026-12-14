@@ -149,6 +149,15 @@ def library_view(h: dict) -> str:
             f'<th>grade</th><th>account</th><th>stage</th></tr>{rows}</table></div></div>')
 
 
+def _foundations_card() -> str:
+    """Error bars, autocorrelation, volatility drag and Kelly (tools/loop/foundations.py; card id quant-foundations)."""
+    try:
+        from . import foundations
+        return foundations.card()
+    except Exception as e:  # noqa: BLE001 - a broken card never breaks the page
+        return f'<div class="card wide" id="quant-foundations"><div class="empty">quant foundations card unavailable: {_e(e)}</div></div>'
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -202,6 +211,7 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>
 <div class="card"><h2>Memory map</h2>{memory_svg(status.get("memory_map") or {})}<div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
+{_foundations_card()}
 </div></main></body></html>
 """
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -10,6 +10,8 @@
   confirm E-xxxxxxxx --by "the owner's words, with the date"     code a rule the owner confirmed
   risk                      the locked risk limits, where each lives, and the drift check
   verify                    the memory log's hash chain and the risk lock (exit 1 on any problem)
+  foundations [--show]      error bars, autocorrelation, volatility drag, fat tails and Kelly for every tested strategy,
+                            core@v1 and SPY (state/loop/foundations.json, note, dashboard card); --show prints the table
 """
 from __future__ import annotations
 
@@ -102,6 +104,20 @@ def main(argv) -> int:
         p = RL.verify()
         print("drift check:", "ok" if not p else "; ".join(p))
         return 1 if p else 0
+    if cmd == "foundations":
+        from . import foundations as QF
+        if "--show" in rest:
+            print(QF.show())
+            return 0
+        data = QF.build()
+        QF.save(data)
+        from . import dashboard, report
+        try:
+            dashboard.write(json.loads(report.STATUS.read_text()))
+        except (OSError, ValueError) as e:
+            print("dashboard not rewritten:", e)
+        print(QF.show(data))
+        return 0
     if cmd == "verify":
         from bot import risk_lock as RL
         from . import memory as M

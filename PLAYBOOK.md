@@ -431,6 +431,16 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 32. Quant foundations (owner request, 14 Dec 2026)
+
+The free eBook *Quantitative Finance From Scratch* (QuantFinanceToGo) used as a foundations checklist. `tools/evidence/foundations.py` holds the book's formulas once (returns, compounding, present value, square-root-of-time, volatility, Sharpe over cash, volatility drag, correlation, diversification, frontier, beta/CAPM, Kelly, seeded Monte Carlo, kurtosis, normal vs historical VaR/ES, confidence intervals with Student-t, t tests, regression, half-life, best-of-m Sharpe, costs). `tools/evidence/errorbars.py` adds the "could this be luck?" layer to every evaluation (bootstrap 95% ranges on Sharpe, CAGR and mean return; autocorrelation, Ljung-Box, Lo's Sharpe, variance ratio; volatility drag), reported only, never a pass criterion. `tools/evidence/kelly.py` is Kelly research, a recommendation only: capped at the locked limits, never used to size an order; a sizing change goes through the version gate and the owner's approval list. `tools/pricing/` has bonds, duration, forwards, the yield-curve shape and the binomial tree (`options.price` is the implied-volatility surface's cross-check). Every evaluation now carries a yield-curve-shape regime table. `python -m tools.loop foundations` rebuilds `state/loop/foundations.json`, [[Quant Foundations]] and the dashboard card; `python -m tools.evidence audit-foundations` reprints the before-and-after numbers of the 14 Dec fixes. The study library is in the vault: `Learning/Quant Foundations/`.
+
+- [ ] `auto: quant` Nothing in the foundations, error-bar, Kelly or pricing modules places an order or writes a limit; Kelly's recommendation never exceeds `bot.risk_lock.LIMITS`
+- [ ] `auto: quant` `state/loop/foundations.json` exists and lists core@v1, SPY and every tested loop family
+- [ ] `auto: tests` `tests/test_quant_foundations.py` passes: each chapter's worked example, the fixes, seeded simulations, the tree converging to Black-Scholes
+- [ ] Say what Kelly was computed on (no strategy has survived the pipeline: core@v1 and the tested back-tests, for study)
+- [ ] A formula fix that changes recorded numbers is reported with before-and-after values; registries stay append-only
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
