@@ -66,8 +66,20 @@ class Sandbox(unittest.TestCase):
         (self.state / "equity.csv").write_text("date,equity\n2031-03-01,100000\n2031-03-02,100000\n")
         (self.state / "daytrade_live.json").write_text(json.dumps({"start_equity": 100000.0, "days": [
             {"date": "2031-03-01", "equity": 100000.0}, {"date": "2031-03-03", "equity": 100000.0}]}))
+        # the overfitting audit (tools/loop/overfit.py) reads the sandbox's own audit file, never the repository's
+        self.overfit = self.state / "loop" / "overfit.json"
+        try:
+            from tools.loop import overfit as OF
+            real = OF.verdict_for
+            self._of = unittest.mock.patch.object(OF, "verdict_for",
+                                                  lambda family, version=None, path=None: real(family, version, path=self.overfit))
+            self._of.start()
+        except ImportError:
+            self._of = None
 
     def tearDown(self):
+        if self._of:
+            self._of.stop()
         LC.STATE = self.saved
         self._d.cleanup()
 
@@ -85,13 +97,18 @@ class Sandbox(unittest.TestCase):
     def go(self, order, **kw):
         return RG.pre_order(order, root=self.root, **kw)
 
-    def add_passing_experiment(self, name="newidea", version=1, verdict="pass"):
+    def add_passing_experiment(self, name="newidea", version=1, verdict="pass", audited=True):
         p = self.state / "loop" / "experiments.jsonl"
         p.parent.mkdir(exist_ok=True)
         eid = f"loop:{name}@v{version}:abcd"
         with p.open("a") as f:
             f.write(json.dumps({"seq": 1, "body": {"experiment_id": eid, "family": f"loop:{name}", "version": version,
                                                    "verdict": verdict}}) + "\n")
+        if audited:                                                     # the overfitting audit found nothing
+            a = json.loads(self.overfit.read_text()) if self.overfit.exists() else {"strategies": {}}
+            a["strategies"][f"loop:{name}"] = {"family": f"loop:{name}", "version": version, "passed": True,
+                                               "verdict": "no sign of overfitting"}
+            self.overfit.write_text(json.dumps(a))
         return eid
 
 
@@ -344,6 +361,14 @@ class ApprovalCannotBeBypassed(Sandbox):
         self.assertIsNone(AL.approved("day-trader", "good@v3", self.P["approvals"], self.root))
         with self.assertRaises(ValueError):
             AL.decide(pid, "approve", "again", self.P["approvals"], env=OWNER_ENV)                 # decided once
+
+    def test_a_pass_the_overfitting_audit_has_not_cleared_cannot_be_approved(self):
+        """With the overfitting audit merged (PR 68), a loop pass that the audit has not cleared is refused."""
+        eid = self.add_passing_experiment("unaudited", 2, audited=False)
+        pid = AL.propose("day-trader", "unaudited@v2", [eid], "", "t", self.P["approvals"], root=self.root)["id"]
+        with self.assertRaises(PermissionError):
+            AL.decide(pid, "approve", "t", self.P["approvals"], env=OWNER_ENV)
+        self.assertIsNone(AL.approved("day-trader", "unaudited@v2", self.P["approvals"], self.root))
 
     def test_grandfathered_core_runs_only_on_the_long_term_account(self):
         self.assertEqual(AL.approved("long-term", "core@v1", self.P["approvals"], self.root)["status"], "grandfathered")

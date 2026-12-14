@@ -1074,7 +1074,7 @@ def check_loop(r: Report):
                 if e["family"] not in latest or e["version"] > latest[e["family"]]:
                     latest[e["family"]] = e["version"]
             rows = (data or {}).get("strategies") or {}
-            stale = sorted(f for f, v in latest.items() if (rows.get(f) or {}).get("version") != v)
+            stale = sorted(f for f, v in latest.items() if _loop_runnable(f) and (rows.get(f) or {}).get("version") != v)
             r.ok(data is not None and not stale, "The overfitting audit covers every tested family at its latest version"
                  + (f" (missing or stale: {stale}; run python -m tools.loop overfit)" if stale else ""))
     except Exception as e:  # noqa: BLE001
@@ -1100,6 +1100,19 @@ def check_loop(r: Report):
              "The frozen shortlist matches the hash logged before testing (state/loop/hunt_shortlist.json)")
     d_tested = [e["id"] for e in cat if e["grade"] == "D" and e.get("status") == "implemented"]
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
+
+
+def _loop_runnable(family: str) -> bool:
+    """A family the research loop can re-run itself (a module in tools/loop/strategies). Records that other research
+    tools (pairs, stat arb, merger arb) file in the loop's experiment log are checked by their own sections."""
+    import importlib.util
+    name = str(family).split(":", 1)[-1]
+    if not name.replace("_", "").isalnum():
+        return False
+    try:
+        return importlib.util.find_spec(f"tools.loop.strategies.{name}") is not None
+    except (ImportError, ValueError):
+        return False
 
 
 def check_lock(r: Report):
@@ -1277,7 +1290,7 @@ def check_risk(r: Report):
     r.ok(not p, f"The scorecard is complete: {len(sc['entities'])} entities, five measures, VaR and CVaR three ways, three flags"
          + (f" ({p[:3]})" if p else ""))
     from tools.loop import cycle
-    fams = {f"loop:{f.split(':', 1)[1]}" for f in cycle.latest_versions()}
+    fams = {f"loop:{f.split(':', 1)[1]}" for f in cycle.latest_versions() if _loop_runnable(f)}
     have = {e["id"] for e in sc["entities"]} | {e["id"] for e in sc.get("errors", [])}
     r.ok(fams <= have, f"Every loop family is scored ({len(fams)})" + (f"; missing {sorted(fams - have)}" if fams - have else ""))
     r.ok(not sc.get("errors"), "No track failed to build" + (f": {sc['errors'][:2]}" if sc.get("errors") else ""))
@@ -1526,7 +1539,7 @@ def check_quant(r: Report):
     if data is None:
         r.warn("state/loop/foundations.json not built yet: python -m tools.loop foundations"); return
     names = {x["name"] for x in data["rows"]}
-    fams = {f"{f.split(':', 1)[1]} v{x['version']}" for f, x in QF.latest_versions().items()}
+    fams = {f"{f.split(':', 1)[1]} v{x['version']}" for f, x in QF.latest_versions().items() if _loop_runnable(f)}
     r.ok(any(n.startswith("core@v1") for n in names) and fams <= names,
          f"The foundations table covers core@v1, SPY and every tested loop family ({len(names)} rows)")
 

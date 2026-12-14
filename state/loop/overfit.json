@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T00:22:23Z",
+ "generated": "2026-12-14T18:50:00Z",
  "rule": "research only: the audit judges evidence, it chooses and trades nothing",
  "settings": {
   "draws_per_kind": 20,
@@ -31,9 +31,9 @@
   }
  ],
  "tries": {
-  "repository": 662,
+  "repository": 1761,
   "extra_looks": 21,
-  "total": 683,
+  "total": 1782,
   "complete": true
  },
  "loop_wide": {
@@ -142,7 +142,7 @@
    0,
    0
   ],
-  "bar_global": 1.3
+  "bar_global": 1.38
  },
  "looks": {
   "ok": true,
@@ -183,7 +183,7 @@
     "extra_looks": 0,
     "total": 12
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -424,7 +424,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.9,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.6,
@@ -439,8 +439,8 @@
      "value": 0.835
     },
     "global": {
-     "tries": 683,
-     "value": 0.307
+     "tries": 1782,
+     "value": 0.219
     },
     "recorded": {
      "family": {
@@ -594,14 +594,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.31 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.22 at 1782 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "be95c0f91659e4ba",
-   "audited_at": "2026-12-14T00:22:13Z"
+   "record": "6f04958c3ecdddcc",
+   "audited_at": "2026-12-14T18:49:49Z"
   },
   "loop:country_mom": {
    "family": "loop:country_mom",
@@ -614,7 +614,7 @@
     "extra_looks": 3,
     "total": 51
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 4,
     "used": true,
@@ -918,7 +918,7 @@
    "rules_tried": 48,
    "bar": {
     "family": 1.07,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.3,
@@ -933,8 +933,8 @@
      "value": 0.085
     },
     "global": {
-     "tries": 683,
-     "value": 0.013
+     "tries": 1782,
+     "value": 0.006
     },
     "recorded": {
      "family": {
@@ -1098,8 +1098,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.01 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -1109,8 +1109,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "43fd3e3179337dab",
-   "audited_at": "2026-12-14T00:22:13Z"
+   "record": "dbc33c913ddc3326",
+   "audited_at": "2026-12-14T18:49:49Z"
   },
   "loop:country_reversal": {
    "family": "loop:country_reversal",
@@ -1123,7 +1123,7 @@
     "extra_looks": 1,
     "total": 17
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -1377,7 +1377,7 @@
    "rules_tried": 16,
    "bar": {
     "family": 0.95,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.19,
@@ -1392,8 +1392,8 @@
      "value": 0.273
     },
     "global": {
-     "tries": 683,
-     "value": 0.027
+     "tries": 1782,
+     "value": 0.014
     },
     "recorded": {
      "family": {
@@ -1547,8 +1547,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.03 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -1558,8 +1558,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "b826f50c953a2c52",
-   "audited_at": "2026-12-14T00:22:13Z"
+   "record": "3b380d2bb703b97b",
+   "audited_at": "2026-12-14T18:49:50Z"
   },
   "loop:credit_lead": {
    "family": "loop:credit_lead",
@@ -1572,7 +1572,7 @@
     "extra_looks": 0,
     "total": 0
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -1809,7 +1809,7 @@
    "rules_tried": 8,
    "bar": {
     "family": 0.45,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "verdict": "not tested by the pipeline yet",
@@ -1827,8 +1827,8 @@
    "pbo": 0.3016,
    "deflated_sharpe": null,
    "regime_change": null,
-   "record": "49a9184c39b64cce",
-   "audited_at": "2026-12-14T00:22:13Z"
+   "record": "48d64574c435480c",
+   "audited_at": "2026-12-14T18:49:50Z"
   },
   "loop:donchian": {
    "family": "loop:donchian",
@@ -1841,7 +1841,7 @@
     "extra_looks": 0,
     "total": 12
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -2082,7 +2082,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.9,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.64,
@@ -2097,8 +2097,8 @@
      "value": 0.716
     },
     "global": {
-     "tries": 683,
-     "value": 0.181
+     "tries": 1782,
+     "value": 0.119
     },
     "recorded": {
      "family": {
@@ -2252,14 +2252,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.18 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.12 at 1782 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "f44332cbad73d74a",
-   "audited_at": "2026-12-14T00:22:15Z"
+   "record": "19c9e7b60ed73fa2",
+   "audited_at": "2026-12-14T18:49:51Z"
   },
   "loop:halloween": {
    "family": "loop:halloween",
@@ -2272,7 +2272,7 @@
     "extra_looks": 0,
     "total": 1
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -2494,7 +2494,7 @@
    "rules_tried": 1,
    "bar": {
     "family": 0.45,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.46,
@@ -2509,8 +2509,8 @@
      "value": 0.967
     },
     "global": {
-     "tries": 683,
-     "value": 0.095
+     "tries": 1782,
+     "value": 0.057
     },
     "recorded": {
      "family": {
@@ -2664,14 +2664,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.09 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.06 at 1782 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "aa3e3b9d324d9ddd",
-   "audited_at": "2026-12-14T00:22:15Z"
+   "record": "2507bcf502c7d6cf",
+   "audited_at": "2026-12-14T18:49:51Z"
   },
   "loop:high52": {
    "family": "loop:high52",
@@ -2684,7 +2684,7 @@
     "extra_looks": 1,
     "total": 17
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -2938,7 +2938,7 @@
    "rules_tried": 16,
    "bar": {
     "family": 0.95,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.56,
@@ -2953,8 +2953,8 @@
      "value": 0.689
     },
     "global": {
-     "tries": 683,
-     "value": 0.205
+     "tries": 1782,
+     "value": 0.137
     },
     "recorded": {
      "family": {
@@ -3108,8 +3108,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.20 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.14 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -3119,8 +3119,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "ee3773cf33da5acf",
-   "audited_at": "2026-12-14T00:22:15Z"
+   "record": "6e408b4a441156cf",
+   "audited_at": "2026-12-14T18:49:52Z"
   },
   "loop:ibs": {
    "family": "loop:ibs",
@@ -3133,7 +3133,7 @@
     "extra_looks": 0,
     "total": 0
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -3306,8 +3306,8 @@
        0.41,
        -0.107,
        0.486,
-       0.076,
-       0.328,
+       0.08,
+       0.326,
        0.24,
        0.408,
        0.723,
@@ -3336,8 +3336,8 @@
        16,
        21,
        22,
-       42,
-       25,
+       40,
+       27,
        27,
        17,
        15,
@@ -3374,7 +3374,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.45,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "verdict": "not tested by the pipeline yet",
@@ -3392,8 +3392,8 @@
    "pbo": 0.1825,
    "deflated_sharpe": null,
    "regime_change": null,
-   "record": "8745e12dd7774111",
-   "audited_at": "2026-12-14T00:22:16Z"
+   "record": "65784dfba82f0bf0",
+   "audited_at": "2026-12-14T18:49:52Z"
   },
   "loop:industry_lead": {
    "family": "loop:industry_lead",
@@ -3406,7 +3406,7 @@
     "extra_looks": 2,
     "total": 20
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -3671,7 +3671,7 @@
    "rules_tried": 18,
    "bar": {
     "family": 0.97,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.68,
@@ -3686,8 +3686,8 @@
      "value": 0.863
     },
     "global": {
-     "tries": 683,
-     "value": 0.44
+     "tries": 1782,
+     "value": 0.337
     },
     "recorded": {
      "family": {
@@ -3846,8 +3846,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.44 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.34 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -3857,8 +3857,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "6def47800819fdac",
-   "audited_at": "2026-12-14T00:22:16Z"
+   "record": "3ba90636597ed577",
+   "audited_at": "2026-12-14T18:49:53Z"
   },
   "loop:intermediate_mom": {
    "family": "loop:intermediate_mom",
@@ -3871,7 +3871,7 @@
     "extra_looks": 1,
     "total": 10
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -4118,7 +4118,7 @@
    "rules_tried": 9,
    "bar": {
     "family": 0.88,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.21,
@@ -4133,8 +4133,8 @@
      "value": 0.343
     },
     "global": {
-     "tries": 683,
-     "value": 0.024
+     "tries": 1782,
+     "value": 0.012
     },
     "recorded": {
      "family": {
@@ -4293,8 +4293,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.02 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -4304,8 +4304,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "43fa91f786e868cb",
-   "audited_at": "2026-12-14T00:22:17Z"
+   "record": "59be339463a7f272",
+   "audited_at": "2026-12-14T18:49:54Z"
   },
   "loop:low_beta_sectors": {
    "family": "loop:low_beta_sectors",
@@ -4318,7 +4318,7 @@
     "extra_looks": 1,
     "total": 13
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -4568,7 +4568,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.91,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.58,
@@ -4583,8 +4583,8 @@
      "value": 0.749
     },
     "global": {
-     "tries": 683,
-     "value": 0.22
+     "tries": 1782,
+     "value": 0.149
     },
     "recorded": {
      "family": {
@@ -4743,8 +4743,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.22 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.15 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -4754,8 +4754,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "b05345d55a378c0a",
-   "audited_at": "2026-12-14T00:22:19Z"
+   "record": "807a37e63c919517",
+   "audited_at": "2026-12-14T18:49:56Z"
   },
   "loop:min_var": {
    "family": "loop:min_var",
@@ -4768,7 +4768,7 @@
     "extra_looks": 3,
     "total": 39
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 4,
     "used": true,
@@ -5060,7 +5060,7 @@
    "rules_tried": 36,
    "bar": {
     "family": 1.04,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.66,
@@ -5075,8 +5075,8 @@
      "value": 0.464
     },
     "global": {
-     "tries": 683,
-     "value": 0.145
+     "tries": 1782,
+     "value": 0.092
     },
     "recorded": {
      "family": {
@@ -5235,8 +5235,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.15 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.09 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -5246,8 +5246,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "0b7551f0d7e6ec2e",
-   "audited_at": "2026-12-14T00:22:20Z"
+   "record": "a78171d046a74b66",
+   "audited_at": "2026-12-14T18:49:57Z"
   },
   "loop:oil_signal": {
    "family": "loop:oil_signal",
@@ -5260,7 +5260,7 @@
     "extra_looks": 1,
     "total": 13
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -5510,7 +5510,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.91,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.51,
@@ -5525,8 +5525,8 @@
      "value": 0.749
     },
     "global": {
-     "tries": 683,
-     "value": 0.22
+     "tries": 1782,
+     "value": 0.149
     },
     "recorded": {
      "family": {
@@ -5680,8 +5680,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.22 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.15 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -5691,8 +5691,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "6f6361897193427a",
-   "audited_at": "2026-12-14T00:22:20Z"
+   "record": "1c61de047bdb4bf3",
+   "audited_at": "2026-12-14T18:49:57Z"
   },
   "loop:risk_parity": {
    "family": "loop:risk_parity",
@@ -5705,7 +5705,7 @@
     "extra_looks": 0,
     "total": 8
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -5738,8 +5738,8 @@
      "v1|vol_days=21,rebalance_months=3": 0.722,
      "v1|vol_days=63,rebalance_months=1": 0.697,
      "v1|vol_days=252,rebalance_months=3": 0.673,
-     "v1|vol_days=126,rebalance_months=3": 0.669,
      "v1|vol_days=126,rebalance_months=1": 0.669,
+     "v1|vol_days=126,rebalance_months=3": 0.669,
      "v1|vol_days=63,rebalance_months=3": 0.656,
      "v1|vol_days=252,rebalance_months=1": 0.633
     },
@@ -5942,7 +5942,7 @@
    "rules_tried": 8,
    "bar": {
     "family": 0.85,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.61,
@@ -5957,8 +5957,8 @@
      "value": 0.828
     },
     "global": {
-     "tries": 683,
-     "value": 0.23
+     "tries": 1782,
+     "value": 0.156
     },
     "recorded": {
      "family": {
@@ -6117,14 +6117,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.23 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.16 at 1782 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "b009e3d5d9b5eb72",
-   "audited_at": "2026-12-14T00:22:20Z"
+   "record": "d903cdb7ed3b4a20",
+   "audited_at": "2026-12-14T18:49:57Z"
   },
   "loop:seasonality": {
    "family": "loop:seasonality",
@@ -6137,7 +6137,7 @@
     "extra_looks": 2,
     "total": 26
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -6408,7 +6408,7 @@
    "rules_tried": 24,
    "bar": {
     "family": 1.0,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.48,
@@ -6423,8 +6423,8 @@
      "value": 0.547
     },
     "global": {
-     "tries": 683,
-     "value": 0.155
+     "tries": 1782,
+     "value": 0.1
     },
     "recorded": {
      "family": {
@@ -6583,8 +6583,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.16 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.10 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -6594,8 +6594,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "daf73c1b53c395b0",
-   "audited_at": "2026-12-14T00:22:20Z"
+   "record": "0eb24bbc43c160b4",
+   "audited_at": "2026-12-14T18:49:57Z"
   },
   "loop:sector_mom_ma": {
    "family": "loop:sector_mom_ma",
@@ -6608,7 +6608,7 @@
     "extra_looks": 1,
     "total": 13
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -6858,7 +6858,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.91,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.7,
@@ -6873,8 +6873,8 @@
      "value": 0.834
     },
     "global": {
-     "tries": 683,
-     "value": 0.319
+     "tries": 1782,
+     "value": 0.229
     },
     "recorded": {
      "family": {
@@ -7033,8 +7033,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.32 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.23 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -7044,8 +7044,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "15e448d477bfa99e",
-   "audited_at": "2026-12-14T00:22:21Z"
+   "record": "b25750010f5c94e8",
+   "audited_at": "2026-12-14T18:49:58Z"
   },
   "loop:term_spread": {
    "family": "loop:term_spread",
@@ -7058,7 +7058,7 @@
     "extra_looks": 1,
     "total": 9
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -7304,7 +7304,7 @@
    "rules_tried": 8,
    "bar": {
     "family": 0.86,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.54,
@@ -7319,8 +7319,8 @@
      "value": 0.258
     },
     "global": {
-     "tries": 683,
-     "value": 0.011
+     "tries": 1782,
+     "value": 0.005
     },
     "recorded": {
      "family": {
@@ -7479,8 +7479,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.01 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -7490,8 +7490,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "177a741b9d6ac588",
-   "audited_at": "2026-12-14T00:22:21Z"
+   "record": "100a6fe4b668d40c",
+   "audited_at": "2026-12-14T18:49:58Z"
   },
   "loop:three_ma": {
    "family": "loop:three_ma",
@@ -7504,7 +7504,7 @@
     "extra_looks": 0,
     "total": 0
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -7745,7 +7745,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.45,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "verdict": "not tested by the pipeline yet",
@@ -7763,8 +7763,8 @@
    "pbo": 0.3611,
    "deflated_sharpe": null,
    "regime_change": null,
-   "record": "838c74b308b12d81",
-   "audited_at": "2026-12-14T00:22:21Z"
+   "record": "62ca7f6c01f9f511",
+   "audited_at": "2026-12-14T18:49:58Z"
   },
   "loop:trend_broad": {
    "family": "loop:trend_broad",
@@ -7777,7 +7777,7 @@
     "extra_looks": 2,
     "total": 26
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -8048,7 +8048,7 @@
    "rules_tried": 24,
    "bar": {
     "family": 1.0,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.71,
@@ -8063,8 +8063,8 @@
      "value": 0.735
     },
     "global": {
-     "tries": 683,
-     "value": 0.307
+     "tries": 1782,
+     "value": 0.219
     },
     "recorded": {
      "family": {
@@ -8218,8 +8218,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.31 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.22 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -8229,8 +8229,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "e1b3522a89baf0d4",
-   "audited_at": "2026-12-14T00:22:22Z"
+   "record": "a1d74aec43d225ec",
+   "audited_at": "2026-12-14T18:49:59Z"
   },
   "loop:tsmom": {
    "family": "loop:tsmom",
@@ -8243,7 +8243,7 @@
     "extra_looks": 0,
     "total": 15
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -8487,7 +8487,7 @@
    "rules_tried": 15,
    "bar": {
     "family": 0.93,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.55,
@@ -8502,8 +8502,8 @@
      "value": 0.74
     },
     "global": {
-     "tries": 683,
-     "value": 0.233
+     "tries": 1782,
+     "value": 0.158
     },
     "recorded": {
      "family": {
@@ -8662,14 +8662,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.23 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.16 at 1782 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "4273311d569f5f11",
-   "audited_at": "2026-12-14T00:22:22Z"
+   "record": "d7514ea4be8818c4",
+   "audited_at": "2026-12-14T18:49:59Z"
   },
   "loop:vix_reversal": {
    "family": "loop:vix_reversal",
@@ -8682,7 +8682,7 @@
     "extra_looks": 0,
     "total": 0
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -8923,7 +8923,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.45,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "verdict": "not tested by the pipeline yet",
@@ -8941,8 +8941,8 @@
    "pbo": 0.6984,
    "deflated_sharpe": null,
    "regime_change": null,
-   "record": "8b5053e24db4bfc3",
-   "audited_at": "2026-12-14T00:22:22Z"
+   "record": "ee46acedb9442cea",
+   "audited_at": "2026-12-14T18:50:00Z"
   },
   "loop:vix_ts": {
    "family": "loop:vix_ts",
@@ -8955,7 +8955,7 @@
     "extra_looks": 0,
     "total": 0
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -9196,7 +9196,7 @@
    "rules_tried": 12,
    "bar": {
     "family": 0.45,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "verdict": "not tested by the pipeline yet",
@@ -9214,8 +9214,8 @@
    "pbo": 0.8214,
    "deflated_sharpe": null,
    "regime_change": null,
-   "record": "625076925af10b6f",
-   "audited_at": "2026-12-14T00:22:22Z"
+   "record": "a4333bb3739dd229",
+   "audited_at": "2026-12-14T18:50:00Z"
   },
   "loop:volmanaged": {
    "family": "loop:volmanaged",
@@ -9228,7 +9228,7 @@
     "extra_looks": 2,
     "total": 62
    },
-   "tries_global": 683,
+   "tries_global": 1782,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -9535,7 +9535,7 @@
    "rules_tried": 60,
    "bar": {
     "family": 1.09,
-    "global": 1.3,
+    "global": 1.38,
     "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
    },
    "is_sharpe": 0.6,
@@ -9550,8 +9550,8 @@
      "value": 0.643
     },
     "global": {
-     "tries": 683,
-     "value": 0.337
+     "tries": 1782,
+     "value": 0.244
     },
     "recorded": {
      "family": {
@@ -9710,8 +9710,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 683 tries",
-     "text": "deflated Sharpe 0.34 at 683 tries; the bar is 0.95"
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.24 at 1782 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -9721,8 +9721,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "a362defd24081d03",
-   "audited_at": "2026-12-14T00:22:23Z"
+   "record": "437b14854181d8f9",
+   "audited_at": "2026-12-14T18:50:00Z"
   }
  }
 }
