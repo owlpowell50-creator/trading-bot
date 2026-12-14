@@ -227,6 +227,25 @@ class TestSim(unittest.TestCase):
         c = SIM.simulate(days, cash, [lab], PRM, max_trade_risk=0.01)
         self.assertEqual(a["returns"], c["returns"])
 
+    def test_hedged_leg_earns_the_spread_whatever_the_acquirer_does(self):
+        import random
+        rnd = random.Random(1)
+        n = 300
+        days, cash = [f"D{i:04d}" for i in range(n)], [None] + [0.0] * (n - 1)
+        a = [50.0]
+        for i in range(1, n):
+            a.append(a[-1] * (1 + rnd.gauss(0, 0.02)))
+        tc = [0.5 * a[i] / (1 + (0.05 * max(0, 150 - i) / 100 if i >= 50 else 0.05)) for i in range(n)]
+        tr = [None] + [tc[i] / tc[i - 1] - 1 for i in range(1, n)]
+        ar = [None] + [a[i] / a[i - 1] - 1 for i in range(1, n)]
+        p = {"id": "h", "kind": "hedged", "signal_i": 49, "i0": 0, "close": tc[:151] + [None] * (n - 151),
+             "ret": tr[:151] + [None] * (n - 151), "dvol": [x * 1e6 for x in tc], "acq_close": a, "acq_ret": ar,
+             "ratio": 0.5, "cash": 0.0, "unaffected": tc[0] * 0.8, "exp_close_i": None, "term_i": None, "last_i": 150,
+             "equity_value": None, "flags": {}, "outcome": "completed"}
+        t = SIM.simulate(days, cash, [p], PRM, max_trade_risk=0.01)["trades"][0]
+        self.assertAlmostEqual(t["spread"], 0.05, places=6)
+        self.assertTrue(0.035 < t["return"] < 0.05, t["return"])     # the spread less costs and borrow
+
     def test_spread_bounds_and_regulatory_filter(self):
         days, cash, _ = synth()
         wide = cash_panel("w", 50, entry_px=14.0, unaffected=13.0)   # 43% spread: the market expects a break
