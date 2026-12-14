@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-14",
  "synthetic": false,
- "sessions": 2747,
+ "sessions": 2752,
  "from": "2016-01-04",
- "to": "2026-12-04",
+ "to": "2026-12-11",
  "symbols": [
   "SPY",
   "QQQ",
@@ -44,70 +44,67 @@
  "families": {
   "ORB": {
    "genotypes": 48,
-   "best_mean_bp_per_symbol_day": -1.165,
-   "median_mean_bp_per_symbol_day": -2.028
+   "best_mean_bp_per_symbol_day": -1.146,
+   "median_mean_bp_per_symbol_day": -2.053
   },
   "ORB_PAIR": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": 1.637,
-   "median_mean_bp_per_symbol_day": 0.694
+   "best_mean_bp_per_symbol_day": 1.691,
+   "median_mean_bp_per_symbol_day": 0.721
   },
   "SKILL_CORE": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": -0.689,
-   "median_mean_bp_per_symbol_day": -1.085
+   "best_mean_bp_per_symbol_day": -0.726,
+   "median_mean_bp_per_symbol_day": -1.118
   },
   "VWAP_REVERT": {
    "genotypes": 8,
-   "best_mean_bp_per_symbol_day": 0.113,
-   "median_mean_bp_per_symbol_day": -1.227
+   "best_mean_bp_per_symbol_day": 0.101,
+   "median_mean_bp_per_symbol_day": -1.241
   },
   "VWAP_TREND": {
    "genotypes": 8,
-   "best_mean_bp_per_symbol_day": -0.529,
-   "median_mean_bp_per_symbol_day": -1.714
+   "best_mean_bp_per_symbol_day": -0.627,
+   "median_mean_bp_per_symbol_day": -1.72
   },
   "RSI": {
    "genotypes": 27,
-   "best_mean_bp_per_symbol_day": 0.157,
-   "median_mean_bp_per_symbol_day": -4.947
+   "best_mean_bp_per_symbol_day": 0.151,
+   "median_mean_bp_per_symbol_day": -4.888
   },
   "STOCHASTIC": {
    "genotypes": 18,
-   "best_mean_bp_per_symbol_day": -8.008,
-   "median_mean_bp_per_symbol_day": -10.741
+   "best_mean_bp_per_symbol_day": -7.971,
+   "median_mean_bp_per_symbol_day": -10.751
   },
   "MACD": {
    "genotypes": 9,
-   "best_mean_bp_per_symbol_day": -1.983,
-   "median_mean_bp_per_symbol_day": -11.863
+   "best_mean_bp_per_symbol_day": -2.009,
+   "median_mean_bp_per_symbol_day": -11.889
   },
   "GAP": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": 0.105,
-   "median_mean_bp_per_symbol_day": -0.294
+   "best_mean_bp_per_symbol_day": 0.121,
+   "median_mean_bp_per_symbol_day": -0.295
   },
   "INTRADAY_MOMENTUM": {
    "genotypes": 4,
-   "best_mean_bp_per_symbol_day": -3.555,
-   "median_mean_bp_per_symbol_day": -3.654
+   "best_mean_bp_per_symbol_day": -3.539,
+   "median_mean_bp_per_symbol_day": -3.646
   },
   "RANDOM": {
    "genotypes": 20,
-   "best_mean_bp_per_symbol_day": -3.089,
-   "median_mean_bp_per_symbol_day": -3.534
+   "best_mean_bp_per_symbol_day": -3.303,
+   "median_mean_bp_per_symbol_day": -3.572
   }
  },
  "live_orb_pair": {
-  "days_traded": 1306,
-  "mean_bp_per_day": 2.591,
-  "mean_bp_per_trade_day": 5.449,
-  "sharpe": 0.77,
+  "days_traded": 0,
+  "mean_bp_per_day": 0.0,
+  "mean_bp_per_trade_day": null,
+  "sharpe": null,
   "check": {
-   "trades": 2371,
-   "avg_r": 0.08358255464638568,
-   "first_half_avg_r": 0.002036506098263798,
-   "second_half_avg_r": 0.14784772865301268
+   "error": "Alpaca GET /v2/stocks/bars?symbols=SPY%2CQQQ&timeframe=5Min&feed=sip&adjustment=raw&start=2026-12-05T12%3A00%3A00Z&end=2026-12-14T02%3A00%3A00Z&limit=10000&sort=asc: HTTP 403 {\"message\":\"subscription does not permit querying recent SIP data\"}\n"
   },
   "research_says": {
    "all": {
@@ -140,13 +137,13 @@
   }
  },
  "live_skill_core": {
-  "days_traded": 2739,
-  "mean_bp_per_day": -6.953,
-  "mean_bp_per_trade_day": -6.973,
-  "sharpe": -0.941,
-  "trades": 8116,
-  "avg_r": -0.0544
+  "days_traded": 2744,
+  "mean_bp_per_day": -7.168,
+  "mean_bp_per_trade_day": -7.189,
+  "sharpe": -0.97,
+  "trades": 8131,
+  "avg_r": -0.0559
  },
- "npz_mb": 43.7,
- "seconds": 110
+ "npz_mb": 43.8,
+ "seconds": 140
 }
