@@ -118,7 +118,8 @@ class TestDeals(unittest.TestCase):
 
     def test_announcement(self):
         fl = [f8k("2018-12-01", "1.01"), f8k("2019-01-05", "1.01"), {"form": "425", "filingDate": "2019-01-04"}]
-        self.assertEqual(DL.announcement(fl, "2019-02-01")["date"], "2019-01-04")
+        self.assertEqual(DL.announcement(fl, "2019-02-01")["date"], "2018-12-01")
+        self.assertEqual(DL.announcement(fl[1:], "2019-02-01")["date"], "2019-01-04")
         self.assertEqual(DL.announcement(fl[:2], "2019-02-01")["date"], "2018-12-01")
         self.assertEqual(DL.announcement([], "2019-02-01")["date"], "2019-02-01")
 

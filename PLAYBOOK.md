@@ -431,6 +431,18 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 30. Merger arbitrage (owner request, 14 Dec 2026)
+
+`tools/mergerarb` ([[Merger Arbitrage]]): a dataset of announced US deals built from SEC filings only (merger proxies, information statements and tender-offer statements in EDGAR's indexes 2008-2025: cash or stock terms, deal price, expected close, announcement, outcome completed / broken / renegotiated), the exact rules for which deals qualify and how much each may hold (`rules.py`), a daily simulator (`sim.py`), and one evaluation of the rules through the research loop's evidence pipeline (`evaluate.py`). SEC and Alpaca are reached only from GitHub (Actions -> *Merger arbitrage data*, stage named in `data/mergerarb/STAGE`); Alpaca's bars stay in the Actions cache. `python -m tools.mergerarb sec | prices | evaluate | status | verify`.
+
+- [ ] `auto: mergerarb` No order, broker-write, strategy-switch, stop or off-switch code in tools/mergerarb; limits read only through `bot.risk_lock`
+- [ ] `auto: mergerarb` No price series committed under `data/mergerarb` (only derived spreads, returns and counts)
+- [ ] `auto: tests` `tests/test_mergerarb.py` passes: parsing, outcomes, no look-ahead, the outcome label unused by the rules, a break capped near 1% of equity, the 100% limit
+- [ ] Deals enter on their first deal filing, whatever happened later; the symbol comes from the filing text or Alpaca's asset names, never from today's ticker list (it would select on the outcome)
+- [ ] Every grid point is a counted trial; the rule is chosen by walk-forward to 2020 only; Dec 2025 onward is reported only
+- [ ] A short sale (the hedged stock-deal variant) is research only: both accounts are long only
+- [ ] Nothing is promoted; the ledger gets dead or testing
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
