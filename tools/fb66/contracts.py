@@ -112,10 +112,26 @@ def identity_from_technical(idn: dict, as_of: str) -> Optional[dict]:
     return identity(int(str(idn["cik"])), idn["symbol"], as_of, idn.get("name") or "", f"FB45 identity ({idn.get('provider')})")
 
 
-def cross_identity(ids: List[dict], ticker_file: Optional[Path] = None, file_day: str = "2026-11-30", window_days: int = 31) -> List[str]:
+def ticker_changes(path: Optional[Path] = None) -> dict:
+    """tools/cik_changes.tsv: {TICKER: [(new_cik, from_day), ...]} for tickers that moved to a new SEC registrant after
+    the ticker file was taken. Lines starting with # are comments."""
+    p = path if path is not None else ROOT / "tools" / "cik_changes.tsv"
+    out = {}
+    if p and p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            parts = line.split("\t")
+            if line.startswith("#") or len(parts) < 4:
+                continue
+            out.setdefault(parts[0].strip().upper(), []).append((int(parts[2]), date.fromisoformat(parts[3].strip())))
+    return out
+
+
+def cross_identity(ids: List[dict], ticker_file: Optional[Path] = None, file_day: str = "2026-11-30", window_days: int = 31,
+                   changes_file: Optional[Path] = None) -> List[str]:
     """The same ticker on the same day must mean the same company in every bot (a ticker can move to another company
     later: that is why the day is part of the key). Identities dated within `window_days` of the SEC ticker file
-    (tools/ciks.tsv, BOT 1) are also compared with it."""
+    (tools/ciks.tsv, BOT 1) are also compared with it, except a recorded ticker change (tools/cik_changes.tsv) on or
+    after its day. The same-day check between bots is never relaxed."""
     seen, e = {}, []
     for x in ids:
         k = (x["ticker"], x["as_of"])
@@ -130,8 +146,11 @@ def cross_identity(ids: List[dict], ticker_file: Optional[Path] = None, file_day
             if len(parts) == 2:
                 sec.setdefault(parts[1].strip().upper(), set()).add(int(parts[0]))
         fd = date.fromisoformat(file_day)
+        moved = ticker_changes(changes_file)
         for x in ids:
             d = _day(x["as_of"])
+            if d and any(x["cik"] == c and d >= since for c, since in moved.get(x["ticker"], [])):
+                continue
             if d and abs((d - fd).days) <= window_days and x["ticker"] in sec and x["cik"] not in sec[x["ticker"]]:
                 e.append(f"{x['ticker']} on {x['as_of']}: CIK {x['cik']} ({x['source']}) but the SEC ticker file says {sorted(sec[x['ticker']])}")
     return e

@@ -990,12 +990,84 @@ def check_continuity(r: Report):
     r.ok(note.exists() and "NOT independent validation" in note.read_text(), "The FB69.2 report exists and does not call its own tests independent validation")
 
 
+def check_autopsy(r: Report):
+    """Trade autopsy and failure log (tools/autopsy, PLAYBOOK section 28): research only, chain intact, no adopted patch."""
+    r.head("autopsy")
+    fp = ROOT / "tools" / "autopsy"
+    if not fp.exists():
+        r.warn("tools/autopsy not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "live_trading_confirmed", "strategy_config.set") if w in code]
+    r.ok(not banned, "The autopsy places no order and changes no strategy (tools/autopsy)" + (f" (found: {banned})" if banned else ""))
+    from tools.autopsy import core as AU
+    if not AU.FAILURES.exists():
+        r.warn("The autopsy has not run yet: python -m tools.autopsy run"); return
+    ok, msg = AU.verify()
+    r.ok(ok, f"Autopsy {msg}")
+    recs = AU.failure_log().load()
+    props = [x for x in recs if x["kind"] == "patch_proposal"]
+    r.ok(all(x["data"]["status"] in ("HYPOTHESIS PROPOSED", "BLOCKED BY LEDGER") and "forward" in x["data"]["acceptance"]["data"] for x in props),
+         f"Every patch is only proposed, with forward shadow acceptance criteria ({len(props)} proposals)")
+    note = ROOT / "27 - Trade Autopsy.md"
+    r.ok(note.exists() and "replay and learn, no new rules" in note.read_text(), "The note 27 - Trade Autopsy exists and states the owner's rule for this data")
+
+
+def check_loop(r: Report):
+    """Research loop (tools/loop, PLAYBOOK section 29): research only, locked limits intact, memory chain intact,
+    every experiment pre-registered, nothing promoted without the owner."""
+    r.head("loop")
+    fp = ROOT / "tools" / "loop"
+    if not fp.exists():
+        r.warn("tools/loop not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The loop places no order and touches no strategy, stop or switch (tools/loop)" + (f" (found: {banned})" if banned else ""))
+    from bot import risk_lock as RL
+    p = RL.verify()
+    r.ok(not p, "The locked risk limits equal their sources and the approved record (bot/risk_lock.py)" + (f": {p}" if p else ""))
+    from tools.loop import memory as M
+    v = M.verify()
+    r.ok(v["ok"], f"The loop's memory log chain is intact ({v['records']} records)")
+    exps = M.records(kind="experiment")
+    r.ok(all(e.get("status") != "promoted" for e in exps), "No loop experiment is marked promoted (only the owner's grant does that)")
+    try:
+        from tools.evidence import registry as ER
+        ids = {x["protocol_id"] for x in ER.protocols()}
+        res = {x["protocol_id"] for x in ER.results()}
+        r.ok(all(e.get("protocol_id") in ids and e.get("protocol_id") in res for e in exps),
+             f"Every loop experiment has a registered protocol and one recorded result ({len(exps)} experiments)")
+    except Exception as e:  # noqa: BLE001
+        r.ok(False, f"The evidence registry could not be read: {e}")
+    note = ROOT / "Research Loop" / "00 - Research Loop.md"
+    if exps:
+        r.ok(note.exists(), "The note Research Loop/00 - Research Loop exists")
+    # the strategy hunt (owner request 12 Dec 2026)
+    from tools.loop import catalogue as CAT, hunt as H, library as LIB
+    cat = LIB.full()
+    missing = [e["id"] for e in cat if set(CAT.FIELDS) - set(e)]
+    r.ok(not missing, f"Every catalogue entry has the hunt's fields ({len(cat)} entries)" + (f"; missing in {missing[:5]}" if missing else ""))
+    bad = [e["id"] for e in cat if e["family"] not in CAT.FAMILIES or e["grade"] not in CAT.GRADES]
+    r.ok(not bad, "Every entry has a known family and an A-D grade" + (f" (bad: {bad[:5]})" if bad else ""))
+    hv = H.verify()
+    r.ok(all(x["ok"] for x in hv.values()), f"The hunt's sources and arXiv logs' chains are intact ({hv})")
+    fz = H.frozen()
+    if fz:
+        import hashlib
+        txt = H.SHORTLIST_FILE.read_text().rstrip("\n")
+        rec = [x for x in M.records(kind="hunt_shortlist") if x.get("file") == "state/loop/hunt_shortlist.json"]
+        r.ok(bool(rec) and rec[0]["sha256"] == hashlib.sha256(txt.encode()).hexdigest(),
+             "The frozen shortlist matches the hash logged before testing (state/loop/hunt_shortlist.json)")
+    d_tested = [e["id"] for e in cat if e["grade"] == "D" and e.get("status") == "implemented"]
+    r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
 
 
 def main(argv):

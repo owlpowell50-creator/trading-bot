@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-08 [[EV-20261208-UNP-merger-or-acquisition-a89def|Union Pacific Files Response to STB Regarding Merger Proceeding Integrity]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-08 [[EV-20261208-UNP-enforcement-or-litigation-cc3136|Union Pacific Seeks to Overturn $100 Million Arbitration Award to BLET]] (MEDIUM, BEARISH SCENARIO)
 - 2026-12-07 [[EV-20261207-UNP-merger-or-acquisition-c27dce|Department of Justice Delays Comment on Union Pacific-Norfolk Southern Merger]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-05 [[EV-20261205-UNP-merger-or-acquisition-e7ecd9|Union Pacific and BNSF Propose Extended Regulatory Review Schedule]] (LOW, NO ACTION)
