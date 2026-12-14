@@ -1,0 +1,307 @@
+{
+ "frozen_at": "2026-12-12T17:36:45Z",
+ "n": 20,
+ "rule": "score = grade (A8 B6 C4 D0) + data (3/1/0) + account fit (2/1/0) + cost (2/1/0) + novelty (2/1/0); entries out of scope or already tested excluded (tools/loop/hunt.py)",
+ "shortlist": [
+  {
+   "grade": "A",
+   "id": "AMP2013-COUNTRY-MOM",
+   "module": "country_mom",
+   "rank": 1,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 2,
+    "grade": 8,
+    "novelty": 2,
+    "total": 16
+   },
+   "why": "grade A (momentum replicated in country indexes, currencies, bonds and commodities (AMP 2013; JKP)); data in hand; medium turnover"
+  },
+  {
+   "grade": "A",
+   "id": "FP2014-BAB-SECTORS",
+   "module": "low_beta_sectors",
+   "rank": 2,
+   "score": {
+    "cost": 2,
+    "data": 3,
+    "fit": 2,
+    "grade": 8,
+    "novelty": 0,
+    "total": 15
+   },
+   "why": "grade A (low-risk theme replicated (JKP, Robeco's century-long evidence); the long-only sector vers); data in hand; low turnover; overlaps a tested idea"
+  },
+  {
+   "grade": "B",
+   "id": "BWG2000-COUNTRY-REV",
+   "module": "country_reversal",
+   "rank": 3,
+   "score": {
+    "cost": 2,
+    "data": 3,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 2,
+    "total": 15
+   },
+   "why": "grade B (one strong study plus long-run reversal evidence (De Bondt & Thaler 1985); JKP long-term r); data in hand; low turnover"
+  },
+  {
+   "grade": "A",
+   "id": "CGS2008-ASSET-GROWTH",
+   "module": null,
+   "rank": 4,
+   "score": {
+    "cost": 2,
+    "data": 1,
+    "fit": 2,
+    "grade": 8,
+    "novelty": 1,
+    "total": 14
+   },
+   "why": "grade A (replicated (JKP investment theme; HXZ q-factor)); data free but not stored yet; low turnover"
+  },
+  {
+   "grade": "A",
+   "id": "HOP2017-TREND-BROAD",
+   "module": "trend_broad",
+   "rank": 5,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 2,
+    "grade": 8,
+    "novelty": 0,
+    "total": 14
+   },
+   "why": "grade A (trend following positive in each decade since 1880 in the source; replicated by many manag); data in hand; medium turnover; overlaps a tested idea"
+  },
+  {
+   "grade": "A",
+   "id": "NM2013-GP",
+   "module": null,
+   "rank": 6,
+   "score": {
+    "cost": 2,
+    "data": 1,
+    "fit": 2,
+    "grade": 8,
+    "novelty": 1,
+    "total": 14
+   },
+   "why": "grade A (replicated (JKP profitability/quality themes, AQR quality-minus-junk)); data free but not stored yet; low turnover"
+  },
+  {
+   "grade": "B",
+   "id": "DJM2008-OIL",
+   "module": "oil_signal",
+   "rank": 7,
+   "score": {
+    "cost": 2,
+    "data": 3,
+    "fit": 1,
+    "grade": 6,
+    "novelty": 2,
+    "total": 14
+   },
+   "why": "grade B (one strong study with international evidence); data in hand; low turnover"
+  },
+  {
+   "grade": "B",
+   "id": "GH2004-52WH",
+   "module": "high52",
+   "rank": 8,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 2,
+    "total": 14
+   },
+   "why": "grade B (one strong study (stocks), several confirmations in stocks; the sector-ETF version is not ); data in hand; medium turnover"
+  },
+  {
+   "grade": "B",
+   "id": "HS2008-SEASONALITY",
+   "module": "seasonality",
+   "rank": 9,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 2,
+    "total": 14
+   },
+   "why": "grade B (replicated in stocks and across asset classes (Keloharju et al. 2016) but JKP's seasonalit); data in hand; medium turnover"
+  },
+  {
+   "grade": "B",
+   "id": "HTV2007-INDUSTRY-LEAD",
+   "module": "industry_lead",
+   "rank": 10,
+   "score": {
+    "cost": 2,
+    "data": 3,
+    "fit": 1,
+    "grade": 6,
+    "novelty": 2,
+    "total": 14
+   },
+   "why": "grade B (one study; out-of-sample evidence mixed); data in hand; low turnover"
+  },
+  {
+   "grade": "B",
+   "id": "TERM-SPREAD-BONDS",
+   "module": "term_spread",
+   "rank": 11,
+   "score": {
+    "cost": 2,
+    "data": 3,
+    "fit": 1,
+    "grade": 6,
+    "novelty": 2,
+    "total": 14
+   },
+   "why": "grade B (term-premium predictability (Campbell & Shiller 1991; Cochrane & Piazzesi 2005) is well do); data in hand; low turnover"
+  },
+  {
+   "grade": "A",
+   "id": "BT1989-PEAD",
+   "module": null,
+   "rank": 12,
+   "score": {
+    "cost": 0,
+    "data": 1,
+    "fit": 2,
+    "grade": 8,
+    "novelty": 2,
+    "total": 13
+   },
+   "why": "grade A (replicated for decades, but recent work finds it gone in large caps (Martineau 2022)); data free but not stored yet; high turnover"
+  },
+  {
+   "grade": "B",
+   "id": "FKO2001-VOLTIMING",
+   "module": "min_var",
+   "rank": 13,
+   "score": {
+    "cost": 2,
+    "data": 3,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 0,
+    "total": 13
+   },
+   "why": "grade B (one strong study; related to risk parity (tested, dead)); data in hand; low turnover; overlaps a tested idea"
+  },
+  {
+   "grade": "B",
+   "id": "NM2012-INTERMEDIATE-MOM",
+   "module": "intermediate_mom",
+   "rank": 14,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 1,
+    "total": 13
+   },
+   "why": "grade B (one strong study; later work disputes how much it differs from standard momentum); data in hand; medium turnover"
+  },
+  {
+   "grade": "B",
+   "id": "CMP2012-INSIDERS",
+   "module": null,
+   "rank": 15,
+   "score": {
+    "cost": 1,
+    "data": 1,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 2,
+    "total": 12
+   },
+   "why": "grade B (one strong study plus older insider evidence (Lakonishok & Lee 2001)); data free but not stored yet; medium turnover"
+  },
+  {
+   "grade": "B",
+   "id": "ERSV2020-DASH-FOR-CASH",
+   "module": null,
+   "rank": 16,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 1,
+    "grade": 6,
+    "novelty": 1,
+    "total": 12
+   },
+   "why": "grade B (one strong study); data in hand; medium turnover"
+  },
+  {
+   "grade": "B",
+   "id": "KS2018-4.1.1-SECTOR-MA",
+   "module": "sector_mom_ma",
+   "rank": 17,
+   "score": {
+    "cost": 1,
+    "data": 3,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 0,
+    "total": 12
+   },
+   "why": "grade B (industry momentum replicated (Moskowitz & Grinblatt 1999 and later); the MA filter is prac); data in hand; medium turnover; overlaps a tested idea"
+  },
+  {
+   "grade": "B",
+   "id": "LM2015-PREFOMC",
+   "module": null,
+   "rank": 18,
+   "score": {
+    "cost": 2,
+    "data": 1,
+    "fit": 1,
+    "grade": 6,
+    "novelty": 2,
+    "total": 12
+   },
+   "why": "grade B (strong original study, but the drift largely disappeared after 2015 (Kurov, Wolfe & Gilber); data free but not stored yet; low turnover"
+  },
+  {
+   "grade": "B",
+   "id": "CMVJ2019-FOMC-CYCLE",
+   "module": null,
+   "rank": 19,
+   "score": {
+    "cost": 1,
+    "data": 1,
+    "fit": 1,
+    "grade": 6,
+    "novelty": 2,
+    "total": 11
+   },
+   "why": "grade B (one strong study; post-publication evidence thin); data free but not stored yet; medium turnover"
+  },
+  {
+   "grade": "B",
+   "id": "HKS2010-INTRADAY-PERIODICITY",
+   "module": null,
+   "rank": 20,
+   "score": {
+    "cost": 0,
+    "data": 1,
+    "fit": 2,
+    "grade": 6,
+    "novelty": 2,
+    "total": 11
+   },
+   "why": "grade B (one strong study); data free but not stored yet; high turnover"
+  }
+ ]
+}

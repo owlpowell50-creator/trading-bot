@@ -40,7 +40,7 @@ Palantir Executive Participates in 2026 Army War College Industry Day. Classifie
 
 ## AFFECTED MARKETS
 
-- Palantir Technologies Inc. (PLTR): CIK 1321655, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Palantir Technologies Inc. (PLTR)|Palantir Technologies Inc. (PLTR)]]: CIK 1321655, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: —
 
@@ -157,4 +157,4 @@ Palantir Executive Participates in 2026 Army War College Industry Day. Classifie
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Palantir Technologies Inc. (PLTR) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Palantir Technologies Inc. (PLTR)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

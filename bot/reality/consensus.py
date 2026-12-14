@@ -362,7 +362,10 @@ def surprise(m: dict, revenue: float | None = None) -> dict | None:
 def assess(s: dict | None, reaction: dict | None) -> dict:
     """Surprise against the observed reaction. A beat is never read as a rise."""
     if not s or ("eps" not in s and "revenue" not in s):
-        return {"status": "NO CONSENSUS", "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"}
+        r = {"status": "NO CONSENSUS", "why": "no item in the release window states an analyst estimate that passes the cross-checks: none is guessed"}
+        if reaction and reaction.get("abnormal") is not None:
+            r["abnormal_return"] = reaction["abnormal"]      # the measured reaction is kept; without an estimate there is no surprise to read it against
+        return r
     lead = s.get("eps") or s.get("revenue")
     metric = "EPS" if "eps" in s else "revenue"
     r = {"status": "MEASURED", "metric": metric, "eps_direction": (s.get("eps") or {}).get("direction"),

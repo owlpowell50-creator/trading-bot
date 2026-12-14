@@ -1,6 +1,6 @@
 {
  "version": "fb66-contracts-1",
- "checked_at": "2026-12-06T12:59:40+00:00",
+ "checked_at": "2026-12-14T18:56:13+00:00",
  "contracts": {
   "CI-1": {
    "name": "company identity",
@@ -23,7 +23,7 @@
     },
     {
      "source": "FB45 state/learn/technical_signals.jsonl identities",
-     "checked": 89,
+     "checked": 124,
      "ok": true,
      "errors": [],
      "error_count": 0
@@ -34,7 +34,7 @@
      "ok": true,
      "errors": [],
      "error_count": 0,
-     "note": "476 identities; 13 ticker-days seen by two producers; 444 compared with tools/ciks.tsv (file of 2026-11-30, +-31 days)"
+     "note": "4506 identities; 35 ticker-days seen by two producers; 4474 compared with tools/ciks.tsv (file of 2026-11-30, +-31 days)"
     }
    ]
   },
@@ -87,7 +87,7 @@
     },
     {
      "source": "FB43 article published_at",
-     "checked": 305,
+     "checked": 306,
      "ok": true,
      "errors": [],
      "error_count": 0
@@ -293,14 +293,14 @@
    "sources": [
     {
      "source": "ledger ids (state/hypotheses.json)",
-     "checked": 46,
+     "checked": 78,
      "ok": true,
      "errors": [],
      "error_count": 0
     },
     {
      "source": "FB45 signal ids",
-     "checked": 112,
+     "checked": 173,
      "ok": true,
      "errors": [],
      "error_count": 0
@@ -370,6 +370,41 @@
     },
     {
      "source": "Company/_registry/expansion_checkpoint_64_67.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_68.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_69_1.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_69_2.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_70.json",
+     "checked": 1,
+     "ok": true,
+     "errors": [],
+     "error_count": 0
+    },
+    {
+     "source": "Company/_registry/expansion_checkpoint_71.json",
      "checked": 1,
      "ok": true,
      "errors": [],
