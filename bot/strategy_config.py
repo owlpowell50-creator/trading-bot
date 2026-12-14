@@ -104,10 +104,22 @@ def _require_owner_grant(bot: str, active, what: str, approvals_path=None) -> No
             path=approvals_path)
 
 
+def _require_approval_list(bot: str, active, approval_list_path=None) -> None:
+    """Locked risk layer (owner request 14 Dec 2026): every strategy promoted to paper orders must have passed the
+    evidence pipeline and been approved by the owner on the approval list (bot/approval_list.py)."""
+    from . import approval_list as AL
+    missing = [s for s in sorted(active or []) if not AL.approved(bot, s, approval_list_path)]
+    if missing:
+        raise PermissionError(f"{bot}: {', '.join(missing)} not approved by the owner on the approval list "
+                              "(it must pass the evidence pipeline, be filed with python -m bot.risk_guard propose, and be "
+                              "approved in Actions -> Owner decision); nothing changed")
+
+
 def activate(bot: str, mode: str, active=None, shadow=None, why: str = "", approval: str = "", evidence=None, path=None,
-             validated: bool = False, approvals_path=None) -> dict:
+             validated: bool = False, approvals_path=None, approval_list_path=None) -> dict:
     """Set a bot's paper policy. The previous configuration is kept in the activation record. Promoting strategies to
-    active paper orders also needs the owner's recorded grant; moving to no-trade or cash never does."""
+    active paper orders also needs the owner's approval on the approval list (after the evidence pipeline) and his
+    recorded grant; moving to no-trade or cash never does."""
     if not why or not approval:
         raise ValueError("an activation needs a reason and an approval reference (the owner's instruction)")
     p = path or FILE
@@ -116,6 +128,7 @@ def activate(bot: str, mode: str, active=None, shadow=None, why: str = "", appro
         cfg = copy.deepcopy(DEFAULT)
     old = copy.deepcopy(cfg["bots"][bot])
     if _promotion(old, mode, active):
+        _require_approval_list(bot, active, approval_list_path)
         _require_owner_grant(bot, active, f"activate {bot} {mode} {sorted(active or [])}", approvals_path)
     new = {"mode": mode, "active": list(active or []), "shadow": list(shadow or []), "since": now_utc(), "why": why,
            "approval": approval, "evidence": evidence,
@@ -132,7 +145,7 @@ def activate(bot: str, mode: str, active=None, shadow=None, why: str = "", appro
     return new
 
 
-def rollback(bot: str, why: str, path=None, approvals_path=None) -> dict:
+def rollback(bot: str, why: str, path=None, approvals_path=None, approval_list_path=None) -> dict:
     """Restore the configuration in force before the bot's latest activation (recorded as a new activation)."""
     from .learn.core import strategies_log
     acts = [r for r in strategies_log().load() if r["kind"] == "activation" and r["data"]["bot"] == bot]
@@ -143,6 +156,7 @@ def rollback(bot: str, why: str, path=None, approvals_path=None) -> dict:
     cfg = load(p)
     old = copy.deepcopy(cfg["bots"][bot])
     if _promotion(old, prev.get("mode"), prev.get("active")):
+        _require_approval_list(bot, prev.get("active"), approval_list_path)
         _require_owner_grant(bot, prev.get("active"), f"rollback {bot} to {prev.get('mode')} {sorted(prev.get('active') or [])}",
                              approvals_path)
     restored = dict(prev, since=now_utc(), why=f"rollback: {why}")

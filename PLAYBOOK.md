@@ -431,6 +431,17 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 31. Locked risk layer (owner request, 14 Dec 2026)
+
+`bot/risk_guard.py` ([[00 - Risk Lock]], [[Approval List]]): strategies can change, risk rules cannot. Both bots call the guard through `bot/cro_gate.check` immediately before every paper order, before the FB46 risk officer; it only adds refusals and never blocks an order that only reduces risk. (1) **Max exposure**: the limits already in force are sealed in `state/risklock/limits_lock.jsonl` (2% a day, 8% drawdown, 1% and $500 risk per order, $5,000 risk a day, 80% in one fund, no leverage, 25% long-term drawdown, 10% combined, paper only); `bot/risk_lock.verify` fails when any source file differs from the lock, and then no order that adds risk is sent. (2) **Max drawdown**: a breach pauses that account in `state/risklock/pauses.jsonl`; the bots' own halts are mirrored there, so deleting `state/halt.json` resumes nothing. (3) **Test before deploy** and (4) **human approval**: a strategy update is filed with `python -m bot.risk_guard propose BOT NAME@vN --evidence ID` and is refused unless its evidence passed the evidence pipeline (research-loop experiment, evidence-registry protocol or version gate, plus the overfitting audit when present); `bot.strategy_config` promotions and the guard both require the owner's approval. Only the owner resumes, approves or rejects, or changes a limit: Actions -> *Owner decision* (`bot/owner.py` checks the run; the Checks workflow asks GitHub to confirm every recorded run). core@v1 on the long-term account is grandfathered (owner's GRANT-0002, 9 Dec 2026).
+
+- [ ] `auto: lock` The sealed lock's chain is intact and every limit equals its source, the approved record and the lock (`python -m bot.risk_guard check`)
+- [ ] `auto: lock` The pause, approval and trigger logs are hash-chained and append-only against main; every resume, decision and limit change carries the owner's Owner decision run
+- [ ] `auto: lock` `state/strategy_config.json` matches each bot's latest activation record; every active strategy is approved on the list or grandfathered
+- [ ] `auto: tests` `tests/test_risk_guard.py` passes: limits cannot be edited at run time or in a file without blocking orders, the pause survives a deleted halt file or a forged resume, a strategy without passing evidence or the owner's approval cannot trade
+- [ ] No session runs the Owner decision workflow, `run.py resume` or `bot.risk_guard owner`, or edits `state/risklock/` by hand
+- [ ] The dashboard card and [[00 - Risk Lock]] show every limit with the last time it triggered (`python -m bot.risk_guard notes`)
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

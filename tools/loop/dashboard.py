@@ -149,6 +149,16 @@ def library_view(h: dict) -> str:
             f'<th>grade</th><th>account</th><th>stage</th></tr>{rows}</table></div></div>')
 
 
+def _risk_lock_card() -> str:
+    """The locked risk layer's card (bot/risk_guard.py, PLAYBOOK section 31): every limit, its value and the last time it
+    triggered. Read-only; a missing layer shows a message, never an error."""
+    try:
+        from bot import risk_guard
+        return risk_guard.limits_html()
+    except Exception as e:  # noqa: BLE001
+        return f'<div class="empty">Locked risk limits unavailable ({_e(type(e).__name__)})</div>'
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -195,6 +205,7 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <h2 style="margin-top:16px">Experiment memory</h2><div class="kpi"><div><b>{sum(loop.values()) if loop else 0}</b><span>loop tested</span></div>
 <div><b>{loop.get("dead", 0)}</b><span>dead</span></div><div><b>{loop.get("survivor", 0)}</b><span>alive (survivors)</span></div>
 <div><b>0</b><span>promoted</span></div><div><b>{_e(m.get("rows", "–"))}</b><span>all registries</span></div></div></div>
+<div class="card wide" id="risk-lock"><h2>Locked risk limits</h2>{_risk_lock_card()}</div>
 <div class="card wide"><h2>Live paper P&amp;L against the benchmarks</h2><div class="grid">{acct_charts}</div></div>
 <div class="card wide"><h2>Trial counts and overfitting checks</h2><div class="sub">Repository-wide trials {_e(g.get("total", "–"))}
 ({"complete" if g.get("complete") else "incomplete"}) · pass needs deflated Sharpe ≥ 0.95 at both counts</div><div class="table-wrap"><table>
