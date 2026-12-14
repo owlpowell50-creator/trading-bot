@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-01
-status: finished, PR open, not merged
+status: merged
 pr: 63
 evidence_passed: false
 ---
 # T-01 Locked risk rules: report
 
-Ticket 1 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:23 UTC. Pull request 63 (finished, PR open, not merged).
+Ticket 1 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:23 UTC. Pull request 63 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -31,3 +31,6 @@ tests/test_risk_guard.py: 30 new tests pass. Full suite 1,066 tests. Full suite:
 ## Still open
 - Agents use the owner's GitHub login, so the owner should add himself as required reviewer on Settings > Environments > owner.
 - Review by Claude 3 and the Auditor, then the owner's merge (merge first: other tickets gate on it).
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 63 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction

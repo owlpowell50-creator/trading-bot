@@ -16,29 +16,29 @@ One ticket per task, in the owner's order. Written by `python -m tools.backlog n
 
 | # | Ticket | State | Pull request | Passed the evidence pipeline |
 |---|---|---|---|---|
-| 1 | [[T-01 Locked risk rules]] | finished, PR open, not merged | PR 63 | no |
-| 2 | [[T-02 Overfitting audit]] | finished, PR open, not merged | PR 68 | no |
-| 3 | [[T-03 Risk scorecard]] | finished, PR open, not merged | PR 61 | no |
-| 4 | [[T-04 Go-live checklist]] | finished, PR open, not merged | PR 57 | no |
-| 5 | [[T-05 Version gate]] | finished, PR open, not merged | PR 60 | no |
-| 6 | [[T-06 Six-agent desk]] | finished, PR open, not merged | PR 59 | no |
-| 7 | [[T-07 Trade analysis]] | finished, PR open, not merged | PR 62 | no |
-| 8 | [[T-08 Pre-market briefing]] | finished, PR open, not merged | PR 58 | no |
-| 9 | [[T-09 Pairs]] | finished, PR open, not merged | PR 65 | no |
-| 10 | [[T-10 Stat arb]] | finished, PR open, not merged | PR 67 | no |
-| 11 | [[T-11 Regime clustering]] | finished, PR open, not merged | PR 64 | no |
-| 12 | [[T-12 Event-driven backtester]] | finished, PR open, not merged | PR 66 | no |
-| 13 | [[T-13 Index rebalancing]] | finished, PR open, not merged | PR 69 | no |
-| 14 | [[T-14 Merger arbitrage]] | finished, PR open, not merged | PR 72 | no |
-| 15 | [[T-15 CVaR optimisation]] | finished, PR open, not merged | PR 71 | no |
-| 16 | [[T-16 IV surface and volatility premium]] | finished, PR open, not merged | PR 73 | no |
-| 17 | [[T-17 Candlestick ML]] | finished, PR open, not merged | PR 76 | no |
-| 18 | [[T-18 Convertible arb feasibility]] | finished, PR open, not merged | PR 77 | no |
-| 19 | [[T-19 Capital structure feasibility]] | finished, PR open, not merged | PR 78 | no |
+| 1 | [[T-01 Locked risk rules]] | merged | PR 63 | no |
+| 2 | [[T-02 Overfitting audit]] | merged | PR 68 | no |
+| 3 | [[T-03 Risk scorecard]] | merged | PR 61 | no |
+| 4 | [[T-04 Go-live checklist]] | merged | PR 57 | no |
+| 5 | [[T-05 Version gate]] | merged | PR 60 | no |
+| 6 | [[T-06 Six-agent desk]] | merged | PR 59 | no |
+| 7 | [[T-07 Trade analysis]] | merged | PR 62 | no |
+| 8 | [[T-08 Pre-market briefing]] | merged | PR 58 | no |
+| 9 | [[T-09 Pairs]] | merged | PR 65 | no |
+| 10 | [[T-10 Stat arb]] | merged | PR 67 | no |
+| 11 | [[T-11 Regime clustering]] | merged | PR 64 | no |
+| 12 | [[T-12 Event-driven backtester]] | merged | PR 66 | no |
+| 13 | [[T-13 Index rebalancing]] | merged | PR 69 | no |
+| 14 | [[T-14 Merger arbitrage]] | merged | PR 72 | no |
+| 15 | [[T-15 CVaR optimisation]] | merged | PR 71 | no |
+| 16 | [[T-16 IV surface and volatility premium]] | merged | PR 73 | no |
+| 17 | [[T-17 Candlestick ML]] | merged | PR 76 | no |
+| 18 | [[T-18 Convertible arb feasibility]] | merged | PR 77 | no |
+| 19 | [[T-19 Capital structure feasibility]] | merged | PR 78 | no |
 
 ## Final tally
 
-All 19 tickets reported by 2026-12-14 03:53 UTC. Pull requests open: 19; merged: 0. Strategies that passed the evidence pipeline: 0.
+All 19 tickets reported by 2026-12-14 03:53 UTC. Pull requests open: 0; merged: 19. Strategies that passed the evidence pipeline: 0.
 
 ### Still open, by ticket
 

@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-06
-status: finished, PR open, not merged
+status: merged
 pr: 59
 evidence_passed: false
 ---
 # T-06 Six-agent desk: report
 
-Ticket 6 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:21 UTC. Pull request 59 (finished, PR open, not merged).
+Ticket 6 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:21 UTC. Pull request 59 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -31,3 +31,6 @@ tests/test_tradedesk.py: 27 pass. Full suite 1,063 tests. Full suite: the only f
 ## Still open
 - The owner picks an independent Auditor.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 59 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction
