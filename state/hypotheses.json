@@ -1067,6 +1067,19 @@
    "evidence": "2016-01-05 to 2025-11-28, protocol 9bb371cd821aa5fc: CAGR 1.6%, worst fall -5.2%, Sharpe -0.27 vs SPY 0.76; deflated Sharpe (global count) 0.0; grid 16; research only (needs a short)",
    "updated": "2026-12-14",
    "variants": 16
+  },
+  {
+   "id": "H-085",
+   "idea": "Rank buffer for CORE: keep a held asset while it ranks in the top 4 and beats T-bills; new entries only from the top 3",
+   "key": "3 4 asset beats bills buffer core entries for from held in it keep new only rank ranks t top while",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "Fails K1 (second half), K2 (last 30%), K3 (double costs) and K6 (top-5 buffer). The buffer cut turnover 27% (2.33 to 1.71 a year) and saved 0.13 points a year of costs, but gave up 0.81 points a year of return: it holds fading assets too long (2020: -1.6% vs CORE +10.1%). Not a duplicate: picks differed at 29% of month-ends. Research desk 2026-12-14.",
+   "evidence": "31 Dec 1997 - 14 Dec 2026, live config (vol cap 22.3%, max weight 80%, 10% band, 10 bp a side), Sharpe on total returns. Full: CORE 0.923 (9.60% CAGR, -17.6% worst fall) vs buffer-4 0.870 (8.79%, -15.6%). First half to 20 Jun 2012: 1.000 vs 1.018. Second half: 0.843 vs 0.720. Last 30% from 6 Apr 2018: 0.937 (10.28%) vs 0.688 (7.30%). Double costs: 0.878 vs 0.836. 2008/2020/2022: CORE +20.3/+10.1/-6.9%, buffer +19.8/-1.6/-6.0%. Buffer-5: 0.814, -19.2% worst fall.",
+   "updated": "2026-12-14",
+   "variants": 2
   }
  ]
 }

@@ -70,6 +70,13 @@
    "why": "Best-known published trend-timing rule (Faber 2007); TREND is a backtest baseline in bot/strategies.py that had never been through the ledger's kill tests (added by the research desk 2026-12-11)",
    "kill_if": "Sharpe below CORE in either half, the last 30% or at double costs; >2 pt worse in 2 of 2008/2020/2022; worst fall >2 pt deeper; the 8- or 12-month average below CORE",
    "status": "H-060"
+  },
+  {
+   "idea": "Rank buffer for CORE: keep a held asset while it ranks in the top 4 and beats T-bills; new entries only from the top 3",
+   "data": "daily",
+   "why": "A buffer cuts turnover from assets flickering around rank 3; costs are the skeptic's first argument (added by the research desk 2026-12-14)",
+   "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE's in either half, the last 30% or at double costs; >2 points worse in 2+ of 2008/2020/2022; worst fall >2 points deeper; top-5 version below CORE",
+   "status": "H-085"
   }
  ]
 }
