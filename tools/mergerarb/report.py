@@ -158,7 +158,8 @@ def write() -> Path:
           "five years, and earlier crises (2008) are in the deal counts but not in the back-test.",
           "- The hedged stock-deal variant needs a short sale; both paper accounts are long only, so it is research only.",
           "", "## Related", "", "- [[00 - Research Loop]]", "- [[Strategy Library]]", "- [[02 - Risk Limits]]",
-          "- [[A rule picked from many tests will do worse live]]", ""]
+          "- [[A rule picked from many tests will do worse live]]",
+          "- [[A merger-arbitrage break costs about nine completed deals]]", ""]
     NOTE.parent.mkdir(parents=True, exist_ok=True)
     NOTE.write_text("\n".join(L))
     return NOTE

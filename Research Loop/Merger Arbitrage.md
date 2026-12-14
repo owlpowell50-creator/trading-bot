@@ -226,3 +226,4 @@ Engine: tools.eventlab (market model on SPY, estimation days -250 to -11; day 0 
 - [[Strategy Library]]
 - [[02 - Risk Limits]]
 - [[A rule picked from many tests will do worse live]]
+- [[A merger-arbitrage break costs about nine completed deals]]
