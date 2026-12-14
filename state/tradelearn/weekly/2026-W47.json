@@ -1,0 +1,461 @@
+{
+ "candidates": [],
+ "from": "2026-11-16",
+ "generated": "2026-12-14T00:13:29Z",
+ "groups": {
+  "counterfactual day-trader": {
+   "bot": "day-trader",
+   "class": "counterfactual",
+   "losers_had": [
+    {
+     "feature": "regime rates",
+     "gap": 0.238,
+     "mean": -0.738,
+     "mean_rest": -0.059,
+     "n": 21,
+     "n_rest": 3,
+     "share_of_losses": 0.905,
+     "share_of_wins": 0.667,
+     "value": "flat",
+     "win_rate": 0.095
+    }
+   ],
+   "regimes": [
+    {
+     "mean": -0.738,
+     "n": 21,
+     "part": "rates",
+     "value": "flat",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.095
+    },
+    {
+     "mean": -0.059,
+     "n": 3,
+     "part": "rates",
+     "value": "rising",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.333
+    },
+    {
+     "mean": -0.653,
+     "n": 24,
+     "part": "strength",
+     "value": "range",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.125
+    },
+    {
+     "mean": -0.653,
+     "n": 24,
+     "part": "stress",
+     "value": "calm",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.125
+    },
+    {
+     "mean": -0.633,
+     "n": 15,
+     "part": "trend",
+     "value": "down",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.133
+    },
+    {
+     "mean": -0.686,
+     "n": 9,
+     "part": "trend",
+     "value": "up",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.111
+    },
+    {
+     "mean": -0.653,
+     "n": 24,
+     "part": "volatility",
+     "value": "high",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.125
+    }
+   ],
+   "rule_breaks": {
+    "by_kind": {},
+    "cost_of_breaks_usd": 0.0,
+    "list": [],
+    "mean_with_breaks": null,
+    "mean_without": -0.653,
+    "trades": 24,
+    "trades_with_breaks": 0
+   },
+   "slippage": {
+    "measured": 0,
+    "note": "no measured fills (shadow and replayed trades have none; long-term fills store no reference price)"
+   },
+   "summary": {
+    "losses": 21,
+    "mean": -0.653,
+    "metric": "R",
+    "total_pnl_usd": null,
+    "trades": 24,
+    "win_rate": 0.125,
+    "wins": 3
+   },
+   "tested": 4,
+   "week": {
+    "losses": 21,
+    "mean": -0.653,
+    "metric": "R",
+    "total_pnl_usd": null,
+    "trades": 24,
+    "win_rate": 0.125,
+    "wins": 3
+   },
+   "winners_had": [
+    {
+     "feature": "news",
+     "gap": 0.429,
+     "mean": -0.444,
+     "mean_rest": -1.0,
+     "n": 15,
+     "n_rest": 9,
+     "share_of_losses": 0.571,
+     "share_of_wins": 1.0,
+     "value": "no news flagged",
+     "win_rate": 0.2
+    },
+    {
+     "feature": "regime trend",
+     "gap": 0.048,
+     "mean": -0.633,
+     "mean_rest": -0.686,
+     "n": 15,
+     "n_rest": 9,
+     "share_of_losses": 0.619,
+     "share_of_wins": 0.667,
+     "value": "down",
+     "win_rate": 0.133
+    }
+   ]
+  },
+  "paper day-trader": {
+   "bot": "day-trader",
+   "class": "paper",
+   "losers_had": [
+    {
+     "feature": "regime trend",
+     "gap": 0.667,
+     "mean": -1.05,
+     "mean_rest": 0.937,
+     "n": 2,
+     "n_rest": 6,
+     "share_of_losses": 0.667,
+     "share_of_wins": 0.0,
+     "value": "down",
+     "win_rate": 0.0
+    },
+    {
+     "feature": "side",
+     "gap": 0.667,
+     "mean": -1.05,
+     "mean_rest": 0.937,
+     "n": 2,
+     "n_rest": 6,
+     "share_of_losses": 0.667,
+     "share_of_wins": 0.0,
+     "value": "LONG",
+     "win_rate": 0.0
+    },
+    {
+     "feature": "symbol",
+     "gap": 0.267,
+     "mean": 0.015,
+     "mean_rest": 0.865,
+     "n": 4,
+     "n_rest": 4,
+     "share_of_losses": 0.667,
+     "share_of_wins": 0.4,
+     "value": "QQQ",
+     "win_rate": 0.5
+    }
+   ],
+   "regimes": [
+    {
+     "mean": 0.377,
+     "n": 6,
+     "part": "rates",
+     "value": "flat",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.667
+    },
+    {
+     "mean": 0.63,
+     "n": 2,
+     "part": "rates",
+     "value": "rising",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.5
+    },
+    {
+     "mean": 0.44,
+     "n": 8,
+     "part": "strength",
+     "value": "range",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.625
+    },
+    {
+     "mean": 0.44,
+     "n": 8,
+     "part": "stress",
+     "value": "calm",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.625
+    },
+    {
+     "mean": -1.05,
+     "n": 2,
+     "part": "trend",
+     "value": "down",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.0
+    },
+    {
+     "mean": 0.937,
+     "n": 6,
+     "part": "trend",
+     "value": "up",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.833
+    },
+    {
+     "mean": 0.44,
+     "n": 8,
+     "part": "volatility",
+     "value": "high",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.625
+    }
+   ],
+   "rule_breaks": {
+    "by_kind": {
+     "position carried overnight": 1
+    },
+    "cost_of_breaks_usd": 316.75,
+    "list": [
+     {
+      "breaks": [
+       "position carried overnight: entered 2026-11-18, closed 2026-11-19 at 10:36 New York; the rule is flat by 15:55"
+      ],
+      "result": 2.22,
+      "trade": "DT-2026-11-18-orb-SPY-1450"
+     }
+    ],
+    "mean_with_breaks": 2.22,
+    "mean_without": 0.186,
+    "trades": 8,
+    "trades_with_breaks": 1
+   },
+   "slippage": {
+    "measured": 0,
+    "note": "no measured fills (shadow and replayed trades have none; long-term fills store no reference price)"
+   },
+   "summary": {
+    "losses": 3,
+    "mean": 0.44,
+    "metric": "R",
+    "total_pnl_usd": 364.06,
+    "trades": 8,
+    "win_rate": 0.625,
+    "wins": 5
+   },
+   "tested": 0,
+   "week": {
+    "losses": 3,
+    "mean": 0.44,
+    "metric": "R",
+    "total_pnl_usd": 364.06,
+    "trades": 8,
+    "win_rate": 0.625,
+    "wins": 5
+   },
+   "winners_had": [
+    {
+     "feature": "regime trend",
+     "gap": 0.667,
+     "mean": 0.937,
+     "mean_rest": -1.05,
+     "n": 6,
+     "n_rest": 2,
+     "share_of_losses": 0.333,
+     "share_of_wins": 1.0,
+     "value": "up",
+     "win_rate": 0.833
+    },
+    {
+     "feature": "side",
+     "gap": 0.667,
+     "mean": 0.937,
+     "mean_rest": -1.05,
+     "n": 6,
+     "n_rest": 2,
+     "share_of_losses": 0.333,
+     "share_of_wins": 1.0,
+     "value": "SHORT",
+     "win_rate": 0.833
+    },
+    {
+     "feature": "same-way trade earlier that day",
+     "gap": 0.333,
+     "mean": 0.64,
+     "mean_rest": -0.96,
+     "n": 7,
+     "n_rest": 1,
+     "share_of_losses": 0.667,
+     "share_of_wins": 1.0,
+     "value": "no",
+     "win_rate": 0.714
+    },
+    {
+     "feature": "session",
+     "gap": 0.333,
+     "mean": 0.64,
+     "mean_rest": -0.96,
+     "n": 7,
+     "n_rest": 1,
+     "share_of_losses": 0.667,
+     "share_of_wins": 1.0,
+     "value": "09:30-10:30 NY",
+     "win_rate": 0.714
+    },
+    {
+     "feature": "symbol",
+     "gap": 0.267,
+     "mean": 0.865,
+     "mean_rest": 0.015,
+     "n": 4,
+     "n_rest": 4,
+     "share_of_losses": 0.333,
+     "share_of_wins": 0.6,
+     "value": "SPY",
+     "win_rate": 0.75
+    },
+    {
+     "feature": "regime rates",
+     "gap": 0.133,
+     "mean": 0.377,
+     "mean_rest": 0.63,
+     "n": 6,
+     "n_rest": 2,
+     "share_of_losses": 0.667,
+     "share_of_wins": 0.8,
+     "value": "flat",
+     "win_rate": 0.667
+    }
+   ]
+  }
+ },
+ "missing": {
+  "exit reason (stop, target or close-out was not stored)": 7,
+  "signal time (the fill time is used; backfilled record)": 8,
+  "slippage (no fill-versus-signal measurement in state/costs.json)": 8,
+  "stop level": 8
+ },
+ "new_proposals": [],
+ "rules": {
+  "ALPHA": 0.05,
+  "MIN_GROUP": 20,
+  "MIN_TEST": 5,
+  "PERMUTATIONS": 4000,
+  "SEED": 20261214,
+  "WATCH_P": 0.1
+ },
+ "tests": [
+  {
+   "feature": "news",
+   "mean": -1.0,
+   "mean_rest": -0.444,
+   "n": 9,
+   "n_rest": 15,
+   "p": 0.2529,
+   "p_holm": 1.0,
+   "share_of_losses": 0.429,
+   "share_of_wins": 0.0,
+   "test": "counterfactual day-trader | news = news flagged",
+   "value": "news flagged",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.0
+  },
+  {
+   "feature": "news",
+   "mean": -0.444,
+   "mean_rest": -1.0,
+   "n": 15,
+   "n_rest": 9,
+   "p": 0.2694,
+   "p_holm": 1.0,
+   "share_of_losses": 0.571,
+   "share_of_wins": 1.0,
+   "test": "counterfactual day-trader | news = no news flagged",
+   "value": "no news flagged",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.2
+  },
+  {
+   "feature": "regime trend",
+   "mean": -0.633,
+   "mean_rest": -0.686,
+   "n": 15,
+   "n_rest": 9,
+   "p": 0.8415,
+   "p_holm": 1.0,
+   "share_of_losses": 0.619,
+   "share_of_wins": 0.667,
+   "test": "counterfactual day-trader | regime trend = down",
+   "value": "down",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.133
+  },
+  {
+   "feature": "regime trend",
+   "mean": -0.686,
+   "mean_rest": -0.633,
+   "n": 9,
+   "n_rest": 15,
+   "p": 0.8363,
+   "p_holm": 1.0,
+   "share_of_losses": 0.381,
+   "share_of_wins": 0.333,
+   "test": "counterfactual day-trader | regime trend = up",
+   "value": "up",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.111
+  }
+ ],
+ "tests_run": 4,
+ "this_week": {
+  "counterfactual day-trader": {
+   "losses": 21,
+   "mean": -0.653,
+   "metric": "R",
+   "total_pnl_usd": null,
+   "trades": 24,
+   "win_rate": 0.125,
+   "wins": 3
+  },
+  "paper day-trader": {
+   "losses": 3,
+   "mean": 0.44,
+   "metric": "R",
+   "total_pnl_usd": 364.06,
+   "trades": 8,
+   "win_rate": 0.625,
+   "wins": 5
+  }
+ },
+ "to": "2026-11-22",
+ "trades_this_week": 32,
+ "trades_to_date": 32,
+ "tries_to_date": 4,
+ "watch": [],
+ "week": "2026-W47"
+}

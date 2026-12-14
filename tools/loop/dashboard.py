@@ -177,6 +177,15 @@ def _version_history() -> str:
         return f'<div class="empty">Version history unavailable: {_e(type(e).__name__)}</div>'
 
 
+def _trade_lessons() -> str:
+    """The open proposals from the bots' own trades (tools/tradelearn, PLAYBOOK section 30); a short message if absent."""
+    try:
+        from tools.tradelearn import dashboard as TL
+        return TL.panel()
+    except Exception as e:  # noqa: BLE001
+        return f'<div class="card wide" id="trade-lessons"><h2>Learning from paper trades</h2><div class="empty">Not available ({_e(type(e).__name__)})</div></div>'
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -242,6 +251,9 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 
 
 {__import__("tools.risk.cards", fromlist=["panel"]).panel()}
+
+
+{_trade_lessons()}
 <div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
 <div class="card wide" id="version-history"><h2>Version history</h2>{_version_history()}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>

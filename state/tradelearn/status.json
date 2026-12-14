@@ -1,0 +1,33 @@
+{
+ "generated": "2026-12-14T00:22:56Z",
+ "kpi": {
+  "other": 119,
+  "paper": 25,
+  "rule_breaks": 4,
+  "tests": 25,
+  "this_week": 26
+ },
+ "note": "2026-W50 Trade Lessons",
+ "proposals": [],
+ "watch": [
+  {
+   "mean": -0.824,
+   "mean_rest": 0.696,
+   "n": 10,
+   "n_rest": 11,
+   "p": 0.0142,
+   "p_holm": 0.35,
+   "test": "paper day-trader | regime trend = down"
+  },
+  {
+   "mean": -0.575,
+   "mean_rest": -0.214,
+   "n": 34,
+   "n_rest": 83,
+   "p": 0.0895,
+   "p_holm": 1.0,
+   "test": "counterfactual day-trader | news = news flagged"
+  }
+ ],
+ "week": "2026-W50"
+}

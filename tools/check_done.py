@@ -1276,12 +1276,47 @@ def check_risk(r: Report):
     r.ok(note.exists(), "The note Research Loop/Risk Scorecard exists")
 
 
+def check_tradelearn(r: Report):
+    """Learning from the bots' own paper trades (tools/tradelearn, PLAYBOOK section 30): research only, chains intact,
+    every proposal registered with forward acceptance criteria, nothing passed without every stage."""
+    r.head("tradelearn")
+    fp = ROOT / "tools" / "tradelearn"
+    if not fp.exists():
+        r.warn("tools/tradelearn not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config", "halt.json",
+                          "kill.json", "off_switch", "live_trading_confirmed") if w in code]
+    r.ok(not banned, "Trade learning places no order and touches no strategy, stop or switch (tools/tradelearn)" + (f" (found: {banned})" if banned else ""))
+    from tools.tradelearn import proposals as TP, record as TR
+    if not TR.TRADES.exists():
+        r.warn("No trade records yet: python -m tools.tradelearn weekly"); return
+    ok, probs = TR.verify()
+    r.ok(ok, f"The trade records' hash chain is intact ({len(TR.trades_log().load())} records)" + (f": {probs[:2]}" if probs else ""))
+    trades = TR.all_trades()
+    need = ("signal", "reason", "entry", "exit", "size", "slippage", "regime", "outcome", "rules", "features", "missing")
+    bad = [t["trade"] for t in trades if set(need) - set(t)]
+    r.ok(not bad, f"Every trade record has signal, reason, entry, exit, size, slippage, regime, outcome and rule checks ({len(trades)} trades)"
+         + (f"; incomplete: {bad[:3]}" if bad else ""))
+    r.ok(all(t["class"] in TR.CLASSES for t in trades), "Every record is paper, shadow or counterfactual (never mixed)")
+    if TP.PROPOSALS.exists():
+        ok2, p2 = TP.log().verify()
+        r.ok(ok2, "The proposals log's hash chain is intact" + (f": {p2[:2]}" if p2 else ""))
+        props = TP.fold()
+        r.ok(all("forward" in p["acceptance"]["data"] and p["acceptance"]["min_forward_trades"] >= TP.MIN_FORWARD_TRADES
+                 for p in props.values()), f"Every proposal has forward-only acceptance criteria written before any stage ({len(props)} proposals)")
+        r.ok(all(p["status"].startswith("PASSED") == all(p["stages"][s]["state"] == "PASS" for s in TP.STAGES) for p in props.values()),
+             "No proposal counts as passed unless memory, evidence, overfitting audit and version gate all passed")
+    notes = list((ROOT / "Trade Lessons").glob("*-W* Trade Lessons.md"))
+    r.ok(bool(notes) and (ROOT / "Trade Lessons" / "00 - Trade Lessons.md").exists(), f"Weekly lessons notes exist ({len(notes)}) with the index note")
+    r.ok(all("no new rules" in n.read_text() for n in notes), "Every weekly note states the owner's rule for this data")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "tests": check_tests}
 
 
 def main(argv):

@@ -41,6 +41,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `tools/tradedesk/`, `Desk/` | Six-agent trading desk (owner request 14 Dec 2026): Researcher, Quant, Risk manager, Trader, Analyst, Auditor, each with one job and its own hash-chained outbox (`state/desk/outbox/<role>.jsonl`); tickets move only through the desk queue (the merge of the outboxes) with gates replayed by `verify` (Claude 3's sign-off and an Auditor pass before anything reaches the owner); daily pass in GitHub (Actions -> Trading desk); desk view `Desk/` and the loop dashboard's *Trading desk* card; governance only, never trades (PLAYBOOK section 30) |
 | `tools/gate/` | Strategy version gate (owner request 14 Dec 2026): every strategy version frozen with its spec (`state/gate/versions.jsonl`, hash chain), the gate against the version live on paper (out of sample, after costs, same days, overfitting audit, trials), shadow runs, filing on the owner's approval list, promotion and one-step rollback through `bot.strategy_config`; note `Research Loop/Version History.md` and the dashboard's *Version history* card; never trades (PLAYBOOK section 30) |
 | `tools/risk/`, `Research Loop/Risk Scorecard.md` | Risk scorecard (owner request 14 Dec 2026): volatility, VaR and CVaR (historical, parametric, Monte Carlo), drawdown with dates and recovery, beta and alpha vs SPY with rolling lines, for every loop strategy, both paper bots and the combined accounts; flags beta, CVaR or drawdown outside the backtest range; Risk card on each strategy page and on the loop dashboard; `state/risk/scorecard.json`; measurement only, never changes a limit, never trades (PLAYBOOK section 30) |
+| `tools/tradelearn/`, `Trade Lessons/` | Learning from the bots' own paper trades (owner request 14 Dec 2026): full trade records (`state/tradelearn/trades.jsonl`), weekly win/loss analysis (Saturday, Actions -> Trade lessons), proposed rule changes through memory, evidence on forward trades, overfitting audit and version gate (`state/tradelearn/proposals.jsonl`), weekly note, dashboard panel; research only, never trades (PLAYBOOK section 30) |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
@@ -58,7 +59,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 
 ```bash
 python run.py test                         # self-tests
-python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | technical | reality | titan | validation | atlas | foundation | discovery | cognition | autopsy | loop | premarket | tests)
+python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | technical | reality | titan | validation | atlas | foundation | discovery | cognition | autopsy | loop | tradelearn | tests)
 python -m bot.learn run | verify | lessons | demo   # the learning journal (PLAYBOOK section 12)
 python -m bot.news run | retype | catalysts | brief | selftest   # market intelligence (PLAYBOOK section 15; network steps run in GitHub)
 python -m bot.strategy_config show         # which strategy each bot runs on paper (PLAYBOOK section 13)
@@ -84,6 +85,7 @@ python -m bot.premarket run [--offline] [--date D] | show   # pre-market briefin
 python -m tools.tradedesk status | step [ROLE|all] | verify | view | roles | act ROLE KIND --actor NAME ... | signoff IDEA --actor claude-3   # the six-agent desk (PLAYBOOK section 30)
 python -m tools.gate daily | show [STRATEGY] | gate KEY | sync | rollback BOT KEY --why "..." | verify   # strategy version gate (PLAYBOOK section 30; Actions -> Version gate)
 python -m tools.risk run | show | verify      # risk scorecard (PLAYBOOK section 30; Actions -> Risk scorecard)
+python -m tools.tradelearn record | weekly [--week YYYY-Www] | gates | status | verify   # learn from paper trades (PLAYBOOK section 30; weekly: Actions -> Trade lessons)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea

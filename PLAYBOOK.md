@@ -524,6 +524,17 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] A live record under 15 days is measured, not judged; under 60 days every flag says low confidence
 - [ ] Fund payouts the paper broker never credits are added back from their ex-date (L-003), so a payout is not measured as a loss
 - [ ] The Dec 2025 onward replay is read for measurement only: nothing selects, tunes or changes a rule, and no limit moves because of a flag (only the owner sets limits)
+## 30. Learning from the bots' own paper trades (owner request, 14 Dec 2026)
+
+`tools/tradelearn` ([[00 - Trade Lessons]]): every paper trade is recorded in full in the hash-chained `state/tradelearn/trades.jsonl` (signal, reason, entry, exit, size, slippage against the research cost model, the market regime at entry, the outcome, rule checks, entry-time features, and what the bots did not store), built from the learning journal that the bots' close job fills. Shadow entries and replayed skipped candidates are separate classes, never mixed with fills. Every Saturday (Actions -> *Trade lessons*) the week's wins and losses are analysed: what winners and losers had in common, rule breaks, slippage problems and regime effects (permutation tests, Holm across every test, no verdict under 20 trades). A finding becomes a PROPOSED rule change in `state/tradelearn/proposals.jsonl` with forward-only acceptance criteria, then goes through the experiment memory and ledger, the evidence pipeline (`tools.evidence`) on trades entered after the proposal, the overfitting audit (`tools.loop.overfit`) and the version gate (`tools.gate`). A stage that cannot run is PENDING, never a pass. The weekly note goes in `Trade Lessons/`; the open proposals are on the research loop dashboard. `python -m tools.tradelearn record | weekly [--week YYYY-Www] | gates | status | verify`.
+
+- [ ] `auto: tradelearn` No order, broker, strategy-switch, stop or off-switch code in tools/tradelearn
+- [ ] `auto: tradelearn` Both hash chains intact; corrections are amendments; every record has every field (missing data named, never filled in)
+- [ ] `auto: tradelearn` Every proposal has forward-only acceptance criteria written before any stage; none counts as passed unless all four stages passed
+- [ ] `auto: tests` `tests/test_tradelearn.py` passes
+- [ ] Only entry-time features become proposals; outcome-only patterns are reported apart; rule breaks go to section 4 as bugs
+- [ ] Data from Dec 2025 on follows the owner's rule: replay and learn, no new rules; a proposal is tested only on later trades
+- [ ] A proposal that passes every stage is a candidate for Claude 3's and the Auditor's review and the owner's approval (sections 3 and 13); nothing changes live behaviour
 
 ---
 
