@@ -178,7 +178,7 @@ def pick_ticker(mentions: List[dict], company_name: str, other_name: Optional[st
         s = 0
         if own & words:
             s += 2
-        if re.search(r"\b(our|company's|the company)\b[^.]{0,80}(common stock|shares)", ctx):
+        if re.search(r"\b(our|company's|the company|partnership's)\b[^.]{0,80}(common stock|shares|common units|units|ads)", ctx):
             s += 2
         if oth and (oth & words) and not (own & words):
             s -= 3

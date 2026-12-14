@@ -31,6 +31,10 @@ jobs:
           path: data/mergerarb/cache
           key: mergerarb-cache-${{ github.run_id }}
           restore-keys: mergerarb-cache-
+      - name: Borrow the event-study tool from its branch (read only, never committed from here)
+        run: |
+          git fetch -q origin claude/project-thread-s6mg46 && git archive FETCH_HEAD tools/eventlab | tar -x || echo "eventlab not available: the stage uses its fallback"
+          git status --short | head -5
       - name: Run the stage (research only, no orders)
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
