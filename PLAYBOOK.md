@@ -431,6 +431,18 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 30. Strategy version gate (owner request, 14 Dec 2026)
+
+`tools/gate` ([[Version History]]): every strategy has numbered versions (`name@vN`, the same keys as `state/strategy_config.json`), each frozen in `state/gate/versions.jsonl` (hash chain) with its rules, parameters, universe, data period, evidence results and the recipe for its daily track; the spec hash is checked on every read. A version moves: evidence pipeline pass → **gate** → **shadow** → the owner's **approval list** → promoted. The gate (`gate.py`) compares the candidate with the version live on paper for the same bot on the same out-of-sample days (2021-01-01 to 2025-11-28), after costs: Sharpe over cash at least 0.10 higher, the 95% bootstrap interval of the difference above zero, still ahead at double costs, total return not lower, holdout not worse, drawdown inside the bot's limit; plus the candidate's own pipeline pass, the overfitting audit passed (`tools/loop/overfit.py`) and its trials counted. When nothing is live the incumbent is the bot's cash / no-trade policy (`cash-policy-<bot>@v0`). Then the candidate runs in shadow beside the live version (long-term 63 market days, day trader 20 sessions): signals and returns logged every day, nothing traded. A passed shadow is filed on the owner's approval list (`bot/approval_list.py`); only his approval there promotes it, through `bot.strategy_config.activate`. Any version that was live can be restored in one command ([[A new strategy version must beat the live one on the same days after costs]]). Scheduled weekdays 05:00 UTC (Actions -> *Version gate*). `python -m tools.gate seed | daily | show [STRATEGY] | gate KEY | shadow start KEY | shadow run | sync | promote KEY SA-... | reject KEY --why | rollback BOT KEY --why | note | verify`.
+
+- [ ] `auto: gate` No order, broker, stop or off-switch code in tools/gate; the only switch it calls is `bot.strategy_config.activate`
+- [ ] `auto: gate` The version log's chain is intact and every version's spec matches its hash (frozen specs are never edited; a new rule or parameter is a new version)
+- [ ] `auto: gate` Every promotion names the owner's approval on the approval list, and names a version its bot can actually run (anything else waits as "approved, needs engineering" for Claude 3 and the Auditor)
+- [ ] `auto: tests` `tests/test_gate.py` passes: better version passes, worse fails, double costs and a short track fail, a missing audit fails closed, cash policy as incumbent, shadow logs only days after its start, refused or rejected proposals are logged, promotion and one-step rollback
+- [ ] The gate is spent only on versions their own pipeline passed; one evaluation per candidate and live version (re-runs return the same record, so the holdout is not re-read)
+- [ ] Every version that stops says why: the pipeline's reason, the gate's failed criteria, the shadow's checks or the owner's reason
+- [ ] The live version changing during a shadow voids the shadow: the candidate goes through the gate again against the new one
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

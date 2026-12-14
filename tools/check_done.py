@@ -1062,12 +1062,35 @@ def check_loop(r: Report):
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
+def check_gate(r: Report):
+    """Strategy version gate (tools/gate, PLAYBOOK section 30): no orders, the switch only through bot.strategy_config,
+    every version frozen, the log intact, no promotion without the owner's approval."""
+    r.head("gate")
+    fp = ROOT / "tools" / "gate"
+    if not fp.exists():
+        r.warn("tools/gate not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "halt.json", "kill.json",
+                          "off_switch", "live_trading_confirmed:", "strategy_config.json\").write") if w in code]
+    r.ok(not banned, "The gate places no order and writes no stop, switch or config file directly (tools/gate)" + (f" (found: {banned})" if banned else ""))
+    from tools.gate import registry as GR, decisions as GD
+    v = GR.verify()
+    r.ok(v["ok"], f"The version log's chain is intact and every version keeps its frozen spec ({v['records']} records)" +
+         (f": {v['problems'][:3]}" if v["problems"] else ""))
+    prom = [x for x in GR.records("decision") if x["data"].get("outcome") == "promoted"]
+    r.ok(all(x["data"].get("approval") for x in prom), f"Every promotion names the owner's approval ({len(prom)} promotions)")
+    r.ok(all(x["data"]["key"] in GD.RUNNABLE[x["data"]["bot"]] for x in prom),
+         "Every promoted version is one its bot can actually run")
+    vs = GR.versions()
+    if vs:
+        r.ok((ROOT / "Research Loop" / "Version History.md").exists(), "The note Research Loop/Version History exists")
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "gate": check_gate, "tests": check_tests}
 
 
 def main(argv):
