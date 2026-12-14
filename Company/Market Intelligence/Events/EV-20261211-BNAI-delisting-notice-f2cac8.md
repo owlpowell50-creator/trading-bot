@@ -3,11 +3,11 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261211-BNAI-delisting-notice-f2cac8
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: delisting notice
 published: 2026-12-11T22:29:44+00:00
-updated: 2026-12-11
+updated: 2026-12-14
 tickers:
   - BNAI
 tags:
@@ -20,17 +20,17 @@ tags:
 **EVENT:** Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice (delisting notice)  
 **Publication timestamp:** 2026-12-11 22:29 UTC (17:29 New York)  
 **Event timestamp:** 2026-12-11 22:29 UTC (17:29 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
-**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/1838163/000149315226056487/0001493152-26-056487-index.htm)  
+**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/1838163/000149315226056487/0001493152-26-056487-index.htm) · [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/1838163/000149315226056491/0001493152-26-056491-index.htm)  
 **Verification status:** primary source (official)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: delisting notice ('Item 3.01', base MEDIUM); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: delisting notice ('Item 3.01', base MEDIUM); disclosure ('Item 8.01', base LOW); source: official primary source (regulatory filing); observed abnormal move -12.86% (-0.5 standard deviations, BNAI vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-11  AccNo:  0001493152-26-056487  Size:  289 KB
  Item 3.01: Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing
@@ -42,13 +42,13 @@ Official text (excerpt): Filed:  2026-12-11  AccNo:  0001493152-26-056487  Size:
 
 ## AFFECTED MARKETS
 
-- Brand Engagement Network Inc. (BNAI): CIK 1838163, Nasdaq, sector Information Technology (SIC 7373 Services-Computer Integrated Systems Design, approximate mapping)
+- [[Brand Engagement Network Inc. (BNAI)|Brand Engagement Network Inc. (BNAI)]]: CIK 1838163, Nasdaq, sector Information Technology (SIC 7373 Services-Computer Integrated Systems Design, approximate mapping)
 - Instruments: BNAI, XLK
 - Countries: United States
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** no price reaction measured
+- **Observed so far:** BNAI -10.52% from the 2026-12-11 close to the 2026-12-14 close (1 session(s)); abnormal vs SPY -12.86% (-0.5 standard deviations)
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -62,29 +62,11 @@ Official text (excerpt): Filed:  2026-12-11  AccNo:  0001493152-26-056487  Size:
 
 ## PRICE MOVEMENT SCENARIOS
 
-### BNAI
-
-- **Current verified price:** 15.88 (close of 2026-12-11; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 13.01 to 19.38 (+-19.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 10.17 to 24.80 (+-44.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 6.51 to 38.72 (+-89.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 156.07 (close of 2026-12-11; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 152.03 to 160.22 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 147.18 to 165.50 (+-5.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 138.80 to 175.49 (+-11.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Security:** not applicable
 - **Potential direction:** none
 - **Time horizon:** not applicable
@@ -122,11 +104,14 @@ Official text (excerpt): Filed:  2026-12-11  AccNo:  0001493152-26-056487  Size:
 ## SOURCES AND CALCULATIONS
 
 - U.S. Securities and Exchange Commission (EDGAR), 2026-12-11 22:29 UTC (17:29 New York): [Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice](https://www.sec.gov/Archives/edgar/data/1838163/000149315226056487/0001493152-26-056487-index.htm)
+- U.S. Securities and Exchange Commission (EDGAR), 2026-12-11 22:30 UTC (17:30 New York): [Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice; Item 8.01 other events](https://www.sec.gov/Archives/edgar/data/1838163/000149315226056491/0001493152-26-056491-index.htm) (duplicate of U.S. Securities and Exchange Commission (EDGAR) 2026-12-11T22:29:44+00:00)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-11T22:30:15+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T22:30:15+00:00)
+- 2026-12-14T14:40:57+00:00: materiality MEDIUM -> LOW (analysis 2026-12-14T14:40:57+00:00)
+- 2026-12-14T14:40:57+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Brand Engagement Network Inc. (BNAI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Brand Engagement Network Inc. (BNAI)]] · [[00 - Trading Opportunity Agent]]
