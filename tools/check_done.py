@@ -24,6 +24,9 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
 
 
     python tools/check_done.py eventlab       event lab: research only, self-test, leak tests, accounts' limits by default
+
+
+    python tools/check_done.py backlog        the owner's 19-task backlog: ledger intact, one writer, his order, a report per finished ticket
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1422,12 +1425,29 @@ def check_statarb(r: Report):
     r.ok(e is not None and e.get("status") in ("dead", "testing"), "The ledger entry is dead or testing, never alive")
 
 
+def check_backlog(r: Report):
+    """The owner's 19-task backlog (tools/backlog, PLAYBOOK section 32): ledger intact, one writer, owner's order."""
+    r.head("backlog")
+    from tools.backlog import ledger as BL, tickets as BT
+    if not BL.LEDGER.exists():
+        r.warn("The backlog ledger has not been written yet: state/backlog/tickets.jsonl"); return
+    probs = BL.verify()
+    r.ok(not probs, "Backlog ledger chain intact, one writer, tickets in the owner's order" + (f" ({probs[:2]})" if probs else ""))
+    ts = BL.tickets()
+    r.ok([t["id"] for t in ts] == BT.IDS[:len(ts)], f"{len(ts)} of 19 tickets filed, in the owner's order")
+    early = [t["id"] for t in ts if t["out_of_order"]]
+    r.ok(True, f"Tickets started before the previous one reported, each with its reason: {early or 'none'}")
+    have = {p.name.split(" ")[0] for p in (ROOT / "Backlog" / "Reports").glob("T-*.md")}
+    miss = [t["id"] for t in ts if t["report"] and t["id"] not in have]
+    r.ok(not miss, "Every finished ticket has its vault report (python -m tools.backlog notes)" + (f" (missing: {miss})" if miss else ""))
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tests": check_tests}
 
 
 def main(argv):

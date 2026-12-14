@@ -587,6 +587,15 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Free and legal sources only: Wikipedia (with attribution) and public releases; S&P and FTSE Russell membership files are licensed and not used
 - [ ] Survivorship and ticker reuse stated with the counts refused; every number in the note comes from `state/indexrebal/`
 - [ ] Nothing is promoted: the ledger gets dead or testing through its owner, never alive
+## 32. The owner's 19-task backlog (owner request, 14 Dec 2026)
+
+`tools/backlog` ([[00 - Backlog]]): bookkeeping for the owner's 19 tasks of 14 Dec 2026, one ticket each, in his order (locked risk rules first, capital structure feasibility last). The tickets live in the hash-chained, append-only `state/backlog/tickets.jsonl`, written only by the backlog thread (actor `backlog-thread`). A ticket is filed only after the one before it, starts only after the one before it reported unless the start records why (tickets 1 to 15 ran in parallel because the prompts arrived before the ordering message), and its REPORT must hold what was built, the test results, the decisions made without asking, and whether any strategy passed the evidence pipeline. `notes` writes `Backlog/00 - Backlog.md`, one note per finished ticket in `Backlog/Reports/`, and the hand-off for the coordination queue (`Backlog/Coordination hand-off.md`, `state/backlog/coord_handoff.json`): coord.py belongs to Claude 3 and accepts only claude-1/2/3 and the oversight roles, so the backlog thread never posts there or edits it. Nothing here builds a task, trades, or changes a strategy, a limit, a stop or a switch. `python -m tools.backlog status | verify | notes | post KIND TICKET --data FILE`.
+
+- [ ] `auto: backlog` The ledger's chain is intact, it has one writer, and the tickets are filed in the owner's order
+- [ ] `auto: backlog` Every finished ticket has its report note
+- [ ] `auto: tests` `tests/test_backlog.py` passes: order, honest out-of-order starts, required report fields, tampering, secrets, notes
+- [ ] A report states the evidence result plainly; a ticket that tested no strategy says so
+- [ ] A ticket is MERGED only when its pull request is merged on GitHub; corrections are AMEND events
 
 ---
 
