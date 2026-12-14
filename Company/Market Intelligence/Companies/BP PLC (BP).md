@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-14 [[EV-20261214-BP-merger-or-acquisition-073268|BP Agrees to Sell North Sea Oil and Gas Business to Serica Energy]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-07 [[EV-20261207-BP-restructuring-bf8e2a|BP to Exit Mexico Fuel Business, Sell Retail and Wholesale Platforms]] (MEDIUM, BEARISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
