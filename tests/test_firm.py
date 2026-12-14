@@ -323,3 +323,25 @@ class EquityDataKeys(unittest.TestCase):
         env.update(APCA_API_KEY_ID="k1")
         with mock.patch.dict(os.environ, env, clear=False):
             self.assertEqual(EQ.data_keys(), ("k1", "s1"))
+
+
+class Projections(unittest.TestCase):
+    """Owner's request 10 Dec 2026: the Projections page is rebuilt from the records every night."""
+
+    def test_note_shows_ranges_live_pace_and_waiting_books(self):
+        from firm import projections
+        case = projections._case(0.30, 1.2)
+        self.assertAlmostEqual(case["middle"], (0.30 + projections.LONG_RUN) / 2)
+        lo, mid, hi = projections._range(100_000, case, 1.0)
+        self.assertLess(lo, mid)
+        self.assertLess(mid, hi)
+        path = [(f"2026-12-{d:02d}", 100_000 + d * 100) for d in range(1, 31)]
+        b = {"date": "2026-12-30", "quarter_end": "2027-03-10", "spy_case": projections._case(0.15, 0.86),
+             "books": [{"name": "Theme account (all 5)", "path": path, "case": case},
+                       {"name": "Long-term account (CORE)", "path": [("2026-12-30", 0.0)], "waiting": True,
+                        "case": case}]}
+        text = projections.note(b)
+        self.assertIn("a year pace", text)
+        self.assertIn("no CORE run since 9 Dec yet", text)
+        self.assertIn("```chart", text)
+        self.assertNotIn("order", projections.__doc__.lower().replace("nothing here trades", ""))
