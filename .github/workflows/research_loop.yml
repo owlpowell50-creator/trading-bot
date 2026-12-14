@@ -33,6 +33,7 @@ jobs:
       - name: Overfitting audit (noise, holdout once, tries, PBO, regime change; about three minutes)
         run: python -m tools.loop overfit --draws 20
       - name: arXiv q-fin watcher (ids and titles only; owner's grant GRANT-0003, 13 Dec 2026)
+        id: arxiv
         continue-on-error: true
         run: python -m tools.loop hunt watch
       - name: Strategy hunt logs (sources, frozen shortlist) and the Strategy Library note
@@ -45,3 +46,8 @@ jobs:
         if: always()
         run: |
           bash tools/save.sh "Research loop cycle $(date -u +%F)" state/loop state/evidence state/learn/holdout.jsonl state/hypotheses.json Hypotheses "Research Loop"
+      - name: Mark the run red if the arXiv watcher failed (the cycle itself was saved)
+        if: steps.arxiv.outcome == 'failure'
+        run: |
+          echo "arXiv watcher failed - see its log above (the research cycle was saved)"
+          exit 1
