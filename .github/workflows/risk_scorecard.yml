@@ -2,10 +2,12 @@
 # research-loop strategy, both paper bots and the two accounts together; flags any strategy whose beta, CVaR or drawdown
 # left its backtest range. MEASUREMENT ONLY: no keys, no broker, no orders, never changes a limit. It reads files
 # already in the repository. Under a minute a run.
-# Run by hand for now (Actions -> Risk scorecard -> Run workflow). A daily schedule is the owner's decision
-# (schedules are owner-only); the line to add after his yes is:   schedule: [{cron: "50 21 * * 1-5"}]
+# Weekdays 21:50 UTC, after the US close and the bots' runs, and by hand (Actions -> Risk scorecard -> Run workflow).
+# Schedule set on the owner's decision in the project thread, 14 Dec 2026 ("Yes, weekdays 21:50 UTC").
 name: Risk scorecard
 on:
+  schedule:
+    - cron: "50 21 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
