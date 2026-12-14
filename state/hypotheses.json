@@ -1080,6 +1080,32 @@
    "evidence": "31 Dec 1997 - 14 Dec 2026, live config (vol cap 22.3%, max weight 80%, 10% band, 10 bp a side), Sharpe on total returns. Full: CORE 0.923 (9.60% CAGR, -17.6% worst fall) vs buffer-4 0.870 (8.79%, -15.6%). First half to 20 Jun 2012: 1.000 vs 1.018. Second half: 0.843 vs 0.720. Last 30% from 6 Apr 2018: 0.937 (10.28%) vs 0.688 (7.30%). Double costs: 0.878 vs 0.836. 2008/2020/2022: CORE +20.3/+10.1/-6.9%, buffer +19.8/-1.6/-6.0%. Buffer-5: 0.814, -19.2% worst fall.",
    "updated": "2026-12-14",
    "variants": 2
+  },
+  {
+   "id": "H-086",
+   "idea": "Research loop: Three moving averages (SPY) (KS2018-3.13-3MA)",
+   "key": "13 3 3ma averages ks2018 loop moving research spy three",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "v1 rejected: dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.7656955396378238, threshold 0.95); dsr_global_min: deflated Sharpe at 247462 global trial(s) >= threshold (value 0.015544119906801435, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.03678293147991318, threshold 0.1)",
+   "evidence": "2007-07-03 to 2025-11-28, protocol 0928c97ee781c0e4: CAGR 5.7%, worst fall -18.1%, Sharpe 0.57 vs SPY 0.54; deflated Sharpe (global count) 0.016; grid 12 per version",
+   "updated": "2026-12-14",
+   "variants": 12
+  },
+  {
+   "id": "H-087",
+   "idea": "Research loop: Short-term reversal when the VIX is high (N2012-VIX-REVERSAL)",
+   "key": "high is loop n2012 research reversal short term vix when",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "v1 rejected: worst_fall_limit: worst fall > limit (value -0.2659879436153889, threshold -0.25)",
+   "evidence": "2007-07-03 to 2025-11-28, protocol 08c549b8c919301d: CAGR 3.4%, worst fall -26.6%, Sharpe 0.24 vs SPY 0.54; deflated Sharpe (global count) 0.0; grid 12 per version",
+   "updated": "2026-12-14",
+   "variants": 12
   }
  ]
 }
