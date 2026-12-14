@@ -989,6 +989,19 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol b8bb8f5588f201f5: CAGR 9.2%, worst fall -40.6%, Sharpe 0.56 vs SPY 0.54; deflated Sharpe (global count) 0.223; grid 12 per version",
    "updated": "2026-12-12",
    "variants": 12
+  },
+  {
+   "id": "H-079",
+   "idea": "Switch strategies or position size by market regime (HMM and K-Means labels from tools/regime: cash in crash, size by regime, one library strategy per regime)",
+   "key": "by cash crash from hmm in k labels library market means one or per position regime size strategies strategy switch tools",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "0 of 78 switching rules (fixed on 2010-2020) beat always-on out of sample 2021 to Nov 2025 after costs and Holm; both switch portfolios rejected by the evidence harness (protocols f2c4830fecb98429, 6ff3b5caa465abd1). Days after stress labels held the rebounds.",
+   "evidence": "HMM switch 7.3%/yr vs SPY 14.7%/yr OOS (Sharpe over cash 0.38 vs 0.70), Holm p 1.0; K-Means switch 0.3%/yr; deflated Sharpe 0.72 (39 trials) and 0.28 (78); state/regime/study.json, 14 Dec 2026",
+   "updated": "2026-12-14",
+   "variants": 78
   }
  ]
 }

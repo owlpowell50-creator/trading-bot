@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-09",
+  "label": "sideways",
+  "model": "hmm",
+  "kmeans_label": "sideways",
+  "models_agree": true,
+  "probabilities": {
+    "calm uptrend": 0.0,
+    "sideways": 0.9042,
+    "volatile": 0.0958,
+    "crash": 0.0
+  },
+  "features": {
+    "spy_1m_return_pct": -4.17,
+    "spy_1m_volatility_pct": 25.7,
+    "spy_vs_200d_pct": -1.6,
+    "sectors_above_200d_pct": 67.0,
+    "hyg_minus_ief_3m_pct": -2.29,
+    "vix_over_vix3m": 0.939
+  },
+  "feature_names": {
+    "ret": "S&P 500 one-month return",
+    "vol": "S&P 500 one-month volatility",
+    "trend": "S&P 500 vs its 200-day average",
+    "breadth": "sectors above their 200-day average",
+    "credit": "high-yield bonds vs Treasuries, 3 months",
+    "vix_ts": "VIX vs 3-month VIX"
+  },
+  "fit": {
+    "refit": "2026-10-01",
+    "data_through": "2026-09-30",
+    "n_days": 4837,
+    "next_refit": "first trading day of the next quarter"
+  },
+  "state_means": {
+    "kmeans": {
+      "calm uptrend": {
+        "features": {
+          "hyg_minus_ief_3m_pct": 2.64,
+          "sectors_above_200d_pct": 92.0,
+          "spy_1m_return_pct": 3.1,
+          "spy_1m_volatility_pct": 9.8,
+          "spy_vs_200d_pct": 9.16,
+          "vix_over_vix3m": 0.848
+        },
+        "share_of_fit_days": 0.474
+      },
+      "crash": {
+        "features": {
+          "hyg_minus_ief_3m_pct": -24.15,
+          "sectors_above_200d_pct": 1.0,
+          "spy_1m_return_pct": -13.66,
+          "spy_1m_volatility_pct": 66.8,
+          "spy_vs_200d_pct": -23.88,
+          "vix_over_vix3m": 1.133
+        },
+        "share_of_fit_days": 0.02
+      },
+      "sideways": {
+        "features": {
+          "hyg_minus_ief_3m_pct": 1.1,
+          "sectors_above_200d_pct": 76.0,
+          "spy_1m_return_pct": 0.42,
+          "spy_1m_volatility_pct": 15.5,
+          "spy_vs_200d_pct": 4.34,
+          "vix_over_vix3m": 0.927
+        },
+        "share_of_fit_days": 0.342
+      },
+      "volatile": {
+        "features": {
+          "hyg_minus_ief_3m_pct": -4.46,
+          "sectors_above_200d_pct": 24.0,
+          "spy_1m_return_pct": -2.65,
+          "spy_1m_volatility_pct": 25.7,
+          "spy_vs_200d_pct": -7.12,
+          "vix_over_vix3m": 0.991
+        },
+        "share_of_fit_days": 0.163
+      }
+    },
+    "hmm": {
+      "calm uptrend": {
+        "features": {
+          "hyg_minus_ief_3m_pct": 2.46,
+          "sectors_above_200d_pct": 97.0,
+          "spy_1m_return_pct": 2.02,
+          "spy_1m_volatility_pct": 10.1,
+          "spy_vs_200d_pct": 9.73,
+          "vix_over_vix3m": 0.872
+        },
+        "share_of_fit_days": 0.419
+      },
+      "crash": {
+        "features": {
+          "hyg_minus_ief_3m_pct": -14.29,
+          "sectors_above_200d_pct": 0.0,
+          "spy_1m_return_pct": -7.29,
+          "spy_1m_volatility_pct": 53.4,
+          "spy_vs_200d_pct": -24.11,
+          "vix_over_vix3m": 1.061
+        },
+        "share_of_fit_days": 0.033
+      },
+      "sideways": {
+        "features": {
+          "hyg_minus_ief_3m_pct": 0.5,
+          "sectors_above_200d_pct": 76.0,
+          "spy_1m_return_pct": 1.09,
+          "spy_1m_volatility_pct": 13.2,
+          "spy_vs_200d_pct": 5.13,
+          "vix_over_vix3m": 0.896
+        },
+        "share_of_fit_days": 0.327
+      },
+      "volatile": {
+        "features": {
+          "hyg_minus_ief_3m_pct": -1.42,
+          "sectors_above_200d_pct": 38.0,
+          "spy_1m_return_pct": -0.39,
+          "spy_1m_volatility_pct": 23.2,
+          "spy_vs_200d_pct": -3.39,
+          "vix_over_vix3m": 0.95
+        },
+        "share_of_fit_days": 0.221
+      }
+    }
+  },
+  "since": "2026-07-31",
+  "built": "2026-12-14T00:15:13Z",
+  "note": "A description of the market at the last close, from the HMM (filtered: no later data). It is not a trading signal; no bot reads it to trade. Regime switching is a strategy change: version gate and the owner's approval first."
+}

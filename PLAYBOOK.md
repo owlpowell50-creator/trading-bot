@@ -431,6 +431,17 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 30. Market regimes (owner request, 14 Dec 2026)
+
+`tools/regime` ([[Market Regimes]]): today's market regime and its history in plain words (*calm uptrend*, *sideways*, *volatile*, *crash*). Six daily features (S&P 500 one-month return and volatility, trend vs the 200-day average, sector breadth, HYG minus IEF as the credit-spread proxy, VIX over VIX3M), K-Means and a Gaussian hidden Markov model written in numpy, re-fitted on the first trading day of every quarter on earlier days only, a fit never redone (`state/regime/fits.json`). The HMM's word is its filtered probability (no later data). One label source for every tool: `from tools import regime; regime.today() | regime.history(method) | regime.label_on(day)` (standard library; `state/regime/labels.csv`, `today.json`). The study (`study.py`) tests strategies by regime and switching vs always-on, rules fixed on 2010-2020, judged on 2021 to Nov 2025 after costs, each switching portfolio once through the evidence harness. Scheduled weekdays 22:30 UTC (Actions -> *Market regime*). `python -m tools.regime today | study [--register] | note | status | verify`.
+
+- [ ] `auto: regime` No order, broker, strategy-switch, stop or off-switch code in tools/regime
+- [ ] `auto: regime` Every fit used only days before its refit date; every label comes from a fit made on or before its day
+- [ ] `auto: regime` today.json says it is a description, not a trading signal; no bot reads it to trade
+- [ ] `auto: tests` `tests/test_regime.py` passes: features and HMM filter unchanged when later data is removed, planted regimes recovered, naming rule, switch costs, label of the previous close
+- [ ] Any regime-based switching or sizing is a strategy change: version gate, Claude 3 and the Auditor, then the owner's written approval (section 13); the ledger gets dead or testing, never alive
+- [ ] The switching study is evaluated once; a new switching rule is a new trial family, written down before it runs
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
