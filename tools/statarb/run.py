@@ -141,7 +141,7 @@ def betas(dates: List[str], r: List[float], panel: D.Panel, idx: Dict[str, int])
             "alpha_annual": float(b[0] * 252)}
 
 
-def measures(sim: dict, dates: List[str], start: str, end: str) -> dict:
+def measures(sim: dict, dates: List[str], start: str, end: str, cash: Optional[Dict[str, float]] = None) -> dict:
     k = [i for i, d in enumerate(sim["dates"]) if start <= d <= end]
     yrs = len(k) / 252
     closed = [c for c in sim["closed"] if c["entry"] and start <= c["entry"] <= end]
@@ -167,7 +167,8 @@ def measures(sim: dict, dates: List[str], start: str, end: str) -> dict:
         "turnover": {"stock_per_year_x_capital": ts / yrs, "etf_hedge_per_year_x_capital": te / yrs,
                      "stock_per_year_x_gross": (ts / yrs) / max(np.mean(gross_exp), 1e-9)},
         "costs": {"trading_bps_per_year": cost / yrs * 1e4, "borrow_bps_per_year": borrow / yrs * 1e4,
-                  "gross_minus_cash_bps_per_year": (sum(sim["gross"][i] for i in k) / yrs) * 1e4},
+                  "gross_minus_cash_bps_per_year": (sum(sim["gross"][i] - (cash or {}).get(sim["dates"][i], 0.0)
+                                                        for i in k) / yrs) * 1e4},
     }
 
 
@@ -280,8 +281,8 @@ def run(*, panel: Optional[D.Panel] = None, registry_path: Path = EV.REGISTRY, l
         reasons.append("the parameter surface is a sharp peak: not a pass")
     sim_f = runs[frozen]
     cash_d = dict(zip(dates, cash))
-    meas = {"development_2007_2020": measures(sim_f, dates, START, bar.DEV_END),
-            "after_2020_to_last_usable": measures(sim_f, dates, "2021-01-01", LAST_USABLE)}
+    meas = {"development_2007_2020": measures(sim_f, dates, START, bar.DEV_END, cash_d),
+            "after_2020_to_last_usable": measures(sim_f, dates, "2021-01-01", LAST_USABLE, cash_d)}
     capa = capacity(sim_f, cash_d, START, LAST_USABLE)
     beta = betas(dates, Wf["returns"], panel, idx)
     beta_holdout = betas([d for d in dates if d >= HOLDOUT[0]], [r for d, r in zip(dates, Wf["returns"]) if d >= HOLDOUT[0]], panel, idx)

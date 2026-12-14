@@ -63,6 +63,23 @@ def write(out: dict) -> Path:
     a("> Research only. This book needs short selling, which the paper accounts' locked limits forbid "
       "(`bot/risk_lock.py`: long only), so it could not be run on paper even if it passed. Nothing here is promoted: a "
       "survivor would only be a candidate for Claude 3's and the Auditor's review and Oliver's decision.\n")
+    m1_ = s["measures"]["development_2007_2020"]
+    m2_ = s["measures"]["after_2020_to_last_usable"]
+    gross_ = m1_["costs"]["gross_minus_cash_bps_per_year"]
+    cost_ = m1_["costs"]["trading_bps_per_year"] + m1_["costs"]["borrow_bps_per_year"]
+    cs_ = (s.get("cost_sensitivity") or {}).get("multiples") or {}
+    a("**In plain words.** " + (
+        f"The idea works before costs and not after them. In 2007-2020 the hedged book earned about "
+        f"{gross_ / 100:.1f}% a year over cash before costs, and trading and borrowing took {cost_ / 100:.1f}% of it (after 2020: "
+        f"{m2_['costs']['gross_minus_cash_bps_per_year'] / 100:.1f}% earned, "
+        f"{(m2_['costs']['trading_bps_per_year'] + m2_['costs']['borrow_bps_per_year']) / 100:.1f}% costs), "
+        f"because the signal lives for days (median half-life {_f(m1_['half_life_days_at_entry']['median'], 1)} days) and so the "
+        f"book turns over about {m1_['turnover']['stock_per_year_x_capital']:.0f} times its capital a year. "
+        f"What is left (Sharpe {_f(st['sharpe'])} against SPY's {_f(bm['sharpe'])}) cannot be told from luck, does not "
+        f"survive doubled costs, and shrinks to nothing above about {_m(cap['largest_capital_keeping_half_the_sharpe'])} "
+        f"of capital. The market neutrality did work: beta to SPY {_f(be['beta_spy'])}. The pipeline's word is "
+        f"\"{out['verdict']}\" only because a Sharpe this close to zero would need decades more data to judge; "
+        f"on every performance line it fails.") + "\n")
     a("## What was tested\n")
     a("Oliver's request of 14 Dec 2026: extend pairs trading into statistical arbitrage across many stocks. Coded from "
       "Avellaneda and Lee (2010), *Statistical arbitrage in the US equities market* (Quantitative Finance 10(7); SSRN "
@@ -88,6 +105,8 @@ def write(out: dict) -> Path:
       f"Walk-forward picks: {', '.join(f'{y}: {v}' for y, v in sorted(s['walk_forward_picks'].items()))}. Frozen: "
       f"**{out['params']}**. Validation 2021-2022 and the holdout Jan 2023 to 28 Nov 2025 chose nothing.\n")
     a("## Results (walk-forward track, net of all costs)\n")
+    a("The track uses the paper's own setting (pca, entry 1.25) until 2009 and the walk-forward pick after; "
+      "Sharpe as the evidence harness computes it.\n")
     a("| | Strategy | SPY |")
     a("|---|---|---|")
     a(f"| Period | {out['period'][0]} to {out['period'][1]} | same days |")
@@ -121,6 +140,7 @@ def write(out: dict) -> Path:
         ("Average longs / shorts held", None, None, None),
         ("Stock turnover per year (x capital)", m1["turnover"]["stock_per_year_x_capital"], m2["turnover"]["stock_per_year_x_capital"], _f),
         ("Hedge turnover per year (x capital)", m1["turnover"]["etf_hedge_per_year_x_capital"], m2["turnover"]["etf_hedge_per_year_x_capital"], _f),
+        ("Earned over cash before costs (bp of capital a year)", m1["costs"]["gross_minus_cash_bps_per_year"], m2["costs"]["gross_minus_cash_bps_per_year"], lambda x: _f(x, 0)),
         ("Trading costs (bp of capital a year)", m1["costs"]["trading_bps_per_year"], m2["costs"]["trading_bps_per_year"], lambda x: _f(x, 0)),
         ("Borrow (bp of capital a year)", m1["costs"]["borrow_bps_per_year"], m2["costs"]["borrow_bps_per_year"], lambda x: _f(x, 0)),
         ("Hit rate (price moved the traded way)", m1["hit_rate_price_direction"], m2["hit_rate_price_direction"], _p),
@@ -140,7 +160,7 @@ def write(out: dict) -> Path:
       f"{_f(be['rolling_126d']['max'])}; correlation with SPY {_f(be['corr_spy'])}. Largest sector-ETF beta (made "
       f"orthogonal to SPY): {_f(be['max_abs_sector_beta'], 3)}. Yearly betas: "
       + ", ".join(f"{y} {_f(v)}" for y, v in sorted(be["beta_spy_by_year"].items())) + ".\n")
-    a("**Capacity** (same trades, re-priced; impact grows with the square root of trade size over dollar volume):\n")
+    a("**Capacity** (the frozen pick's book over the whole period, same trades re-priced; impact grows with the square root of trade size over dollar volume):\n")
     a("| Capital | CAGR | Sharpe over cash |")
     a("|---|---|---|")
     for k, v in cap["by_capital"].items():
@@ -149,6 +169,17 @@ def write(out: dict) -> Path:
     a(f"\nLargest capital keeping at least half the $1M Sharpe: {_m(cap['largest_capital_keeping_half_the_sharpe'])}. "
       f"At $1M a trade is a median {_p(pa['median'], 4)} of the stock's daily dollar volume (95th percentile "
       f"{_p(pa['p95'], 3)}).\n")
+    scd = s.get("scorecard")
+    if scd:
+        ba, dd = scd["beta_alpha"], scd["drawdown"]
+        a(f"**Risk scorecard** (measures from {scd['module']}): beta {_f(ba['beta'], 3)} (alpha {_p(ba['alpha_annual'])} a "
+          f"year, t {_f(ba['alpha_t'])}, R-squared {_f(ba['r2'], 3)}); in the holdout beta {_f(scd['beta_alpha_holdout']['beta'], 3)}; "
+          f"rolling 126-day beta {_f(scd['rolling_beta_126']['min'])} to {_f(scd['rolling_beta_126']['max'])}; volatility "
+          f"{_p(scd['volatility'].get('annual'))} a year (SPY {_p(scd['spy_for_comparison']['volatility'].get('annual'))}); "
+          f"max drawdown {_p(dd['max'])} from {dd['peak']} to {dd['low']}.\n")
+    a("**Overfitting audit**: the evidence harness's deflated Sharpe (above), probability of backtest overfitting "
+      f"{_f(pbo.get('pbo'))} over the 6 books (0.5 = the in-sample best is no better than a coin flip out of sample), "
+      "and the minimum track record. The overfitting-audit thread's extra checks were not on any branch when this ran.\n")
     a("## What could make these numbers wrong\n")
     a(f"- **Survivorship**: {_p(sv['share_missing'])} of S&P 500 member-days from {s['measures']['development_2007_2020']['period'][0][:4]} "
       f"to 2025 have no prices ({sv['tickers_without_prices']} tickers: mostly companies taken over or bankrupt, which "

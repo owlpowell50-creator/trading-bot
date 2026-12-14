@@ -34,6 +34,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `tools/yearsim/` | One-year learning simulation (owner request 9 Dec 2026): the current paper model and the day trader's ORB rules replayed over the last year, every decision scored vs SPY after costs, mistakes and wins as PROPOSED lessons (`state/yearsim/lessons.jsonl`); note `23 - One-Year Learning Simulation.md`; replay and learn, no new rules; research only (PLAYBOOK section 27) |
 | `tools/autopsy/` | Trade autopsy and failure log (owner request 9 Dec 2026, from a video): every losing trade of a replay gets a failure pattern and entry-time tags, hash-chained `state/autopsy/failures.jsonl` queryable as SQL, base-rate test against the winners before any patch is proposed, `precheck` before writing a strategy; note `27 - Trade Autopsy.md`; research only, never trades (PLAYBOOK section 28) |
 | `tools/loop/`, `Research Loop/`, `bot/risk_lock.py` | Financial Brain 73.0 research loop (owner request 12 Dec 2026): strategy library from published research with one module per strategy, the owner's plain-English rules (coded only after his confirmation), the evidence pipeline on top of `tools/evidence` (walk-forward, costs, deflated Sharpe, regimes, parameter surface, sealed holdout), the strategy hunt's graded catalogue (`catalogue.py`, `hunt.py`, note `Research Loop/Strategy Library.md`), the critic's post-mortems and versioned patches, the experiment memory (SQLite rebuilt from every registry; `state/loop/experiments.jsonl`), the portfolio check and the dashboard; `bot/risk_lock.py` = read-only view of the hard limits; research only, proposes, never trades (PLAYBOOK section 29) |
+| `tools/statarb/`, `data/statarb/` | Statistical arbitrage across S&P 500 stocks (owner request 14 Dec 2026): point-in-time membership and Yahoo closes, ETF and PCA residuals, Ornstein-Uhlenbeck s-scores, a market- and sector-hedged long/short book, the shared long/short cost model (`costs.py`), one registered run; needs short selling, so research only (PLAYBOOK "Statistical arbitrage across stocks") |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
 | `tests/test_bot.py` | Self-tests: `python run.py test` |
@@ -51,7 +52,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 
 ```bash
 python run.py test                         # self-tests
-python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | technical | reality | titan | validation | atlas | foundation | discovery | cognition | autopsy | loop | tests)
+python tools/check_done.py all             # every playbook check (or: safety | desk | ledger | wiki | vault-kit | evolution | learning | opportunity | news | technical | reality | titan | validation | atlas | foundation | discovery | cognition | autopsy | loop | statarb | tests)
 python -m bot.learn run | verify | lessons | demo   # the learning journal (PLAYBOOK section 12)
 python -m bot.news run | retype | catalysts | brief | selftest   # market intelligence (PLAYBOOK section 15; network steps run in GitHub)
 python -m bot.strategy_config show         # which strategy each bot runs on paper (PLAYBOOK section 13)
@@ -70,6 +71,7 @@ python -m tools.fb70 status | foundation | handoff | note   # FB70 market discov
 python -m tools.fb71 run [N] | ask "question" | idea "text" | bench dev | all | verify | lessons | calibration | lab TICKER | proposals | sealed | fb72review   # FB71 autonomous research (PLAYBOOK section 24)
 python -m tools.yearsim run | verify | status   # one-year learning simulation (PLAYBOOK section 27; day trader part: Actions -> One-year simulation)
 python -m tools.autopsy run | query [SQL] | precheck "idea" | verify   # trade autopsy and failure log (PLAYBOOK section 28)
+python -m tools.statarb run | note | status | verify   # statistical arbitrage across stocks (data: Actions -> Stat arb data)
 python -m tools.loop cycle [N] | status | library | hunt status|shortlist|sources|note|verify | memory check "idea" | english "rule" | confirm E-... --by "..." | risk | verify   # research loop and strategy hunt (PLAYBOOK section 29; scheduled: Actions -> Research loop)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
