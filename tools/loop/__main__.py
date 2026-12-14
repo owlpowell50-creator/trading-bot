@@ -8,6 +8,9 @@
   memory build|counts|check "idea"|patterns
   english "rule"            read a plain-English rule and say back how it was read (nothing is coded yet)
   confirm E-xxxxxxxx --by "the owner's words, with the date"     code a rule the owner confirmed
+  overfit [--draws N] [--only a,b] [--workers N]   the overfitting audit (noise, holdout once, tries, PBO, regime
+                            change): state/loop/overfit.json, the note and the dashboard's Overfitting check panel
+  overfit show|looks|verify the verdicts, the holdout look log, its hash chain
   risk                      the locked risk limits, where each lives, and the drift check
   verify                    the memory log's hash chain and the risk lock (exit 1 on any problem)
 """
@@ -94,6 +97,38 @@ def main(argv) -> int:
             return 2
         i = rest.index("--by")
         print(json.dumps(E.confirm(rest[0], " ".join(rest[i + 1:])), indent=1))
+        return 0
+    if cmd == "overfit":
+        from . import overfit as OF
+        sub = rest[0] if rest and not rest[0].startswith("--") else "run"
+        if sub == "verify":
+            v = OF.verify()
+            print(json.dumps(v, indent=1))
+            return 0 if v["ok"] else 1
+        if sub == "looks":
+            for x in OF.looks():
+                print(f"{x['family']:28} look {x['look_number']}  v{x['version'] or '-'}  {x['at']}{'' if x['time_known'] else ' (latest possible time)'}"
+                      f"  {'formal' if x['formal'] else 'informal'}  {x['by']}")
+            return 0
+        if sub == "show":
+            d = OF.load_out() or {}
+            for f, r in sorted((d.get("strategies") or {}).items()):
+                print(f"{f:28} v{r.get('version') or '-'}  {r['verdict']}")
+            return 0
+        opt = lambda k, dflt: rest[rest.index(k) + 1] if k in rest else dflt
+        out = OF.run(int(opt("--draws", OF.DRAWS)), [x for x in opt("--only", "").split(",") if x] or None,
+                     int(opt("--workers", 0)) or None)
+        from . import cycle, dashboard
+        try:
+            st = json.loads(cycle.STATUS.read_text())
+        except (OSError, ValueError):
+            st = {}
+        st["overfit"] = OF.status_summary(out)
+        cycle.STATUS.write_text(json.dumps(st, indent=1, default=str) + "\n")
+        dashboard.write(st)
+        for f, r in sorted(out["strategies"].items()):
+            print(f"{f:28} v{r.get('version') or '-'}  {r['verdict']}")
+        print(json.dumps({k: out["loop_wide"].get(k) for k in ("rules", "winner", "winner_sharpe", "bar_global")}, default=str))
         return 0
     if cmd == "risk":
         from bot import risk_lock as RL

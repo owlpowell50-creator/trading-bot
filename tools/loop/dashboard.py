@@ -213,8 +213,15 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>
 <div class="card"><h2>Memory map</h2>{memory_svg(status.get("memory_map") or {})}<div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
+{_overfit_card(status)}
 </div></main></body></html>
 """
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
     return out
+
+
+def _overfit_card(status: dict) -> str:
+    """The "Overfitting check" panel (tools/loop/overfit.py), from the audit's own file."""
+    from . import overfit
+    return overfit.panel()
