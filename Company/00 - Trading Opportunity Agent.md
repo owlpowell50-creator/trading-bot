@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/opportunity
-updated: 2026-12-08
+updated: 2026-12-14
 tags:
   - opportunity-agent
 ---
@@ -16,11 +16,11 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 1018 · hash chain intact |
+| Agent | operational · records 1088 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-08T15:09:35Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
-| Data freshness | 34 of 34 securities had session 2026-12-07 |
+| Last completed scan | 2026-12-14T15:34:17Z · `watchlist:day-kernels` · day · NO QUALIFYING SETUPS: staying in cash is the recommendation |
+| Data freshness | 33 of 34 securities had session 2026-12-11 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
 
@@ -38,11 +38,13 @@ NO QUALIFYING SETUPS in the latest scan: staying in cash.
 
 ## Completed setup outcomes (simulated from bars, not broker fills)
 
-- none yet
+| Setup | Outcome | Net R | Failure mode |
+|---|---|---|---|
+| QQQ orb_pair | FLAT 15:55 | 1.123 | - |
 
 ## Setup evaluation history and learning
 
-- no resolved setups yet
+- `orb-pair@v1`: 1 resolved, 1 with a result, average +1.12R
 
 ### Historical base rates (protocol `OPP-HISTORY-PROTOCOL-1`, written before the replay; 502 symbols, generated 2026-12-05)
 

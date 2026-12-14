@@ -39,7 +39,7 @@ Aon Updates Full-Year 2026 Financial Guidance Following USI Acquisition. Classif
 
 ## AFFECTED MARKETS
 
-- Aon plc (AON): CIK 315293, NYSE, sector Financials (SIC 6411 Insurance Agents, Brokers & Service, approximate mapping)
+- [[Aon plc (AON)|Aon plc (AON)]]: CIK 315293, NYSE, sector Financials (SIC 6411 Insurance Agents, Brokers & Service, approximate mapping)
 - Instruments: AON, XLF
 - Countries: —
 
@@ -130,4 +130,4 @@ Aon Updates Full-Year 2026 Financial Guidance Following USI Acquisition. Classif
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Aon plc (AON) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Aon plc (AON)]] · [[00 - Trading Opportunity Agent]]

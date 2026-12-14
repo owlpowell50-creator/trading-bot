@@ -39,7 +39,7 @@ Director Brian E. Sandoval Acquires Dividend Equivalent Rights at Scotts Miracle
 
 ## AFFECTED MARKETS
 
-- SCOTTS MIRACLE-GRO CO (SMG): CIK 825542, NYSE, sector Materials (SIC 2870 Agricultural Chemicals, approximate mapping)
+- [[SCOTTS MIRACLE-GRO CO (SMG)|SCOTTS MIRACLE-GRO CO (SMG)]]: CIK 825542, NYSE, sector Materials (SIC 2870 Agricultural Chemicals, approximate mapping)
 - Instruments: SMG, XLB
 - Countries: —
 
@@ -126,4 +126,4 @@ Director Brian E. Sandoval Acquires Dividend Equivalent Rights at Scotts Miracle
 
 - 2026-12-08T22:18:23+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T22:18:23+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SCOTTS MIRACLE-GRO CO (SMG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SCOTTS MIRACLE-GRO CO (SMG)]] · [[00 - Trading Opportunity Agent]]
