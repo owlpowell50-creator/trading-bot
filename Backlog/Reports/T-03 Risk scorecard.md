@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-03
-status: finished, PR open, not merged
+status: merged
 pr: 61
 evidence_passed: false
 ---
 # T-03 Risk scorecard: report
 
-Ticket 3 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:22 UTC. Pull request 61 (finished, PR open, not merged).
+Ticket 3 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:22 UTC. Pull request 61 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -30,3 +30,6 @@ tests/test_risk_scorecard.py: 22 pass. Full suite: the only failures are the 2 a
 
 ## Still open
 - Install the schedule the owner chose; the home page sheet waits on Claude 3.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 61 merged by the owner on 14 Dec 2026 at 19:43 UTC, with the rest of the build wave (merge PR 84).

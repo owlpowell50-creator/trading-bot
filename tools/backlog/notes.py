@@ -68,7 +68,8 @@ def _closing(ts: List[dict]) -> List[str]:
            f"{sum(t['status'] == 'REPORTED' for t in ts)}; merged: {sum(t['status'] == 'MERGED' for t in ts)}. "
            f"Strategies that passed the evidence pipeline: "
            f"{sum(t['report']['evidence']['passed'] for t in ts)}.", "",
-           "### Still open, by ticket", ""]
+           ("### Open items as each ticket reported them (merge-order and review items were settled by the merge)"
+            if all(t["status"] == "MERGED" for t in ts) else "### Still open, by ticket"), ""]
     for t in ts:
         for o in t["report"].get("open") or []:
             out.append(f"- {t['id']} ({'PR ' + str(t['report']['pr']) if t['report'].get('pr') else '-'}): {o}")

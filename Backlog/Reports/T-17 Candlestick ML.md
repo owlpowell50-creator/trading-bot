@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-17
-status: finished, PR open, not merged
+status: merged
 pr: 76
 evidence_passed: false
 ---
 # T-17 Candlestick ML: report
 
-Ticket 17 of 19 in [[00 - Backlog]]. Started 2026-12-14 02:49 UTC, finished 2026-12-14 03:13 UTC. Pull request 76 (finished, PR open, not merged).
+Ticket 17 of 19 in [[00 - Backlog]]. Started 2026-12-14 02:49 UTC, finished 2026-12-14 03:13 UTC. Pull request 76 (merged).
 
 ## What was built
 Candlestick pattern research (tools/candles): a pre-registration (PREREG.md) committed before the run; 17 pattern rules on 58 ETFs; a numpy neural network (64 hidden units) and a logistic regression that recognise the patterns; a forward test entering at the next open and exiting 1, 5 or 20 days later, against the same ETF's mean over the same calendar year and the regime label, with 20 bp round-trip costs; a note, a wiki lesson and a dead-verdict ledger proposal for claude-1.
@@ -30,3 +30,6 @@ tests/test_candles.py: 23 pass (no look-ahead, entry timing, a planted edge is f
 ## Still open
 - Rerun needs PRs 64 and 66 merged.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 76 merged by the owner on 14 Dec 2026 at 19:43 UTC, with the rest of the build wave (merge PR 84).

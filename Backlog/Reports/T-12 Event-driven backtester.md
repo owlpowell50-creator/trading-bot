@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-12
-status: finished, PR open, not merged
+status: merged
 pr: 66
 evidence_passed: false
 ---
 # T-12 Event-driven backtester: report
 
-Ticket 12 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:29 UTC. Pull request 66 (finished, PR open, not merged).
+Ticket 12 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:29 UTC. Pull request 66 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -30,3 +30,6 @@ tests/test_eventlab.py: 44 pass, including 11 deliberate leak attempts that must
 
 ## Still open
 - Ticket 13 depends on this merging first.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 66 merged by the owner on 14 Dec 2026 at 19:43 UTC, with the rest of the build wave (merge PR 84).

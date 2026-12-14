@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-18
-status: finished, PR open, not merged
+status: merged
 pr: 77
 evidence_passed: false
 ---
 # T-18 Convertible arb feasibility: report
 
-Ticket 18 of 19 in [[00 - Backlog]]. Started 2026-12-14 03:14 UTC, finished 2026-12-14 03:32 UTC. Pull request 77 (finished, PR open, not merged).
+Ticket 18 of 19 in [[00 - Backlog]]. Started 2026-12-14 03:14 UTC, finished 2026-12-14 03:32 UTC. Pull request 77 (merged).
 
 ## What was built
 A convertible arbitrage feasibility study: the note `Feasibility/Convertible Arbitrage.md` (mechanics, data sources, what the broker supports, a free proxy, risks including the 2005 and 2008 crowding unwinds), one catalogue entry AFLN2011-CONVARB marked out of scope with its verdict (excluded from the hunt ranking; the frozen shortlist unchanged), the regenerated strategy library note. No trading code, no back-test, no evaluation window used.
@@ -29,3 +29,6 @@ tests/test_convarb_feasibility.py (5) and tests/test_loop_hunt.py: 17 pass. Full
 ## Still open
 - Buying TRACE data would be a spending decision for the owner.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 77 merged by the owner on 14 Dec 2026 at 19:43 UTC, with the rest of the build wave (merge PR 84).

@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-19
-status: finished, PR open, not merged
+status: merged
 pr: 78
 evidence_passed: false
 ---
 # T-19 Capital structure feasibility: report
 
-Ticket 19 of 19 in [[00 - Backlog]]. Started 2026-12-14 03:33 UTC, finished 2026-12-14 03:53 UTC. Pull request 78 (finished, PR open, not merged).
+Ticket 19 of 19 in [[00 - Backlog]]. Started 2026-12-14 03:33 UTC, finished 2026-12-14 03:53 UTC. Pull request 78 (merged).
 
 ## What was built
 A capital structure arbitrage feasibility study: the note `Feasibility/Capital Structure Arbitrage.md` (mechanics, free data, what the broker supports, the proxy, risks, research), one catalogue entry YU2006-CAPSTRUCT marked out of scope with its verdict, and the entry added to the strategy library note. Built on PR 77's branch so the two do not conflict; merge 77 first. No trading code, no back-test, no evaluation window used.
@@ -30,3 +30,6 @@ tests/test_capstruct_feasibility.py: 5 pass (plus T-18's 5). Full suite 1,114 te
 - Merge PR 77 first.
 - The strategy library note was hand-merged, not regenerated; check it against the generator at merge.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 78's head (6a71998) is on main since the owner's merge of the build wave on 14 Dec 2026 at 19:43 UTC (commit f28f7e7, merge PR 84); GitHub still showed PR 78 as open when this was recorded.

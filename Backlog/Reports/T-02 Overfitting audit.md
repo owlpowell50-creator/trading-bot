@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-02
-status: finished, PR open, not merged
+status: merged
 pr: 68
 evidence_passed: false
 ---
 # T-02 Overfitting audit: report
 
-Ticket 2 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:32 UTC. Pull request 68 (finished, PR open, not merged).
+Ticket 2 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:32 UTC. Pull request 68 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -30,3 +30,6 @@ tests/test_overfit.py: 15 pass; tests/test_loop.py: 19 pass. Full suite 1,051 te
 
 ## Still open
 - Review by Claude 3 and the Auditor; merge with PR 63 first.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 68 merged by the owner on 14 Dec 2026 at 19:43 UTC, with the rest of the build wave (merge PR 84).

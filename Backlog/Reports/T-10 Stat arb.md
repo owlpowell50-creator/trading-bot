@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-10
-status: finished, PR open, not merged
+status: merged
 pr: 67
 evidence_passed: false
 ---
 # T-10 Stat arb: report
 
-Ticket 10 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:32 UTC. Pull request 67 (finished, PR open, not merged).
+Ticket 10 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 00:32 UTC. Pull request 67 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 13 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -30,3 +30,6 @@ tests/test_statarb.py: 10 pass. Full suite: the only failures are the 2 already 
 
 ## Still open
 - Ledger H-079 collides with ticket 11.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 67 merged by the owner on 14 Dec 2026 at 19:43 UTC, with the rest of the build wave (merge PR 84).
