@@ -172,6 +172,11 @@ def write(status: dict, out: Path = OUT) -> Path:
     rows = "".join(_check_row(c) for c in tr.get("checks") or [])
     m = status.get("memory") or {}
     loop = m.get("loop") or {}
+    try:                                  # the trading desk's view (tools/tradedesk, PLAYBOOK section 30)
+        from tools.tradedesk import view as DV
+        desk_css, desk = DV.CSS, DV.panel()
+    except Exception as x:  # noqa: BLE001
+        desk_css, desk = "", f'<div class="empty">Trading desk view unavailable ({_e(type(x).__name__)})</div>'
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research loop</title><style>
 body{{margin:0;background:#020617;color:{INK};font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}}
@@ -184,6 +189,7 @@ table{{width:100%;border-collapse:collapse;font-size:12px}} td,th{{padding:5px 6
 th{{color:{MUTED};font-weight:600}} .ok{{color:{GREEN}}} .bad{{color:{RED}}} .mut{{color:{MUTED}}} .empty{{color:{MUTED};padding:18px 0}}
 pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bottom:1px solid #1e293b;padding:6px 0}} summary{{cursor:pointer}}
 .agents td:first-child{{white-space:nowrap}} .wide{{grid-column:1/-1}} .table-wrap{{overflow-x:auto}}
+{desk_css}
 </style></head><body><main>
 <h1>Research loop</h1><div class="sub">Updated {_e(status.get("generated") or "–")} · research only: the loop proposes, it never trades</div>
 <div class="grid">
@@ -195,6 +201,7 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <h2 style="margin-top:16px">Experiment memory</h2><div class="kpi"><div><b>{sum(loop.values()) if loop else 0}</b><span>loop tested</span></div>
 <div><b>{loop.get("dead", 0)}</b><span>dead</span></div><div><b>{loop.get("survivor", 0)}</b><span>alive (survivors)</span></div>
 <div><b>0</b><span>promoted</span></div><div><b>{_e(m.get("rows", "–"))}</b><span>all registries</span></div></div></div>
+<div class="card wide" id="trading-desk">{desk}</div>
 <div class="card wide"><h2>Live paper P&amp;L against the benchmarks</h2><div class="grid">{acct_charts}</div></div>
 <div class="card wide"><h2>Trial counts and overfitting checks</h2><div class="sub">Repository-wide trials {_e(g.get("total", "–"))}
 ({"complete" if g.get("complete") else "incomplete"}) · pass needs deflated Sharpe ≥ 0.95 at both counts</div><div class="table-wrap"><table>

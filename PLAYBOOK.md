@@ -431,6 +431,34 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 30. Trading desk: six roles, one queue (owner request, 14 Dec 2026)
+
+`tools/tradedesk` ([[00 - Trading Desk]]): the system organised as a six-role desk. Each role has one job, writes only its own outbox (`state/desk/outbox/<role>.jsonl`, hash-chained, append-only) and hands work on as tickets; the desk queue is the merge of the six outboxes, so no two roles ever write the same file. The roles run the code that already exists (and the pieces other threads are building); they do not copy it.
+
+| Role | Job | Held by | Runs | Opens | Never |
+|---|---|---|---|---|---|
+| Researcher | Finds and writes up strategy ideas | claude-1 | loop catalogue, hunt, FB70 | IDEA → Quant | tests or tunes; marks alive |
+| Quant | Exact rules and backtests through the evidence pipeline | claude-3 | loop pipeline and cycle, tools/evidence | RISK_REVIEW → Risk (only after Claude 3's `signoff`) | chooses on validation or holdout years; promotes |
+| Risk manager | Locked limits, kill switch, risk officer, scorecard; vetoes | workflow | bot/risk_lock, killswitch, cro_gate, the scorecard when merged | AUDIT → Auditor; VETO on any ticket | loosens, raises or deletes a limit; clears a stop |
+| Trader | Executes only approved strategies on paper | workflow (the bots' own runs) | bot/live.py, bot/daytrade_live.py, strategy_config, approvals | TRADE_REVIEW → Analyst | places an order outside the bots; runs anything unapproved; real money |
+| Analyst | Reviews every trade, finds mistakes, proposes rule changes | claude-2 | firm review, autopsy, trade review, learning journal | RULE_CHANGE → Researcher | changes a rule; edits a record; approves a lesson |
+| Auditor | Checks results and code before anything merges | workflow (recompute) or a reviewer | check_done, loop memory and evidence registry (read), firm auditors | APPROVAL → Oliver | audits its own work; calls a same-model review independent; approves |
+
+The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Oliver answers outside the queue: a PROMOTE_STRATEGY_TO_PAPER grant in the approvals registry with his own words, then `python -m bot.strategy_config set` (section 13). The Trader then checks every day that each active strategy carries its approval and activation record and that both accounts are paper.
+
+**How independent is the Auditor?** The scheduled Auditor is deterministic code that re-reads the loop's memory and the evidence registry, checks the ticket's numbers against the record, the protocol registered before its result and the bar, and verifies every hash chain: independent of the Quant's code path, not of the data or of whoever wrote both (label `recompute`). A Claude session in the role is a same-model review (label `same-model`), never called independent. Only a different model or a person (`different-model`, `human`) is independent. The queue refuses an auditor verdict without its label and an auditor who worked on the ticket's chain.
+
+`python -m tools.tradedesk status | step [ROLE|all] | verify | view | roles | act ROLE KIND --actor NAME ... | signoff IDEA --actor claude-3`. Scheduled weekdays 05:00 UTC (Actions -> *Trading desk*), before the research loop, so the loop dashboard's *Trading desk* card is fresh each morning.
+
+- [ ] `auto: tradedesk` No order, broker, strategy-switch, halt, off-switch or approval-grant code in tools/tradedesk
+- [ ] `auto: tradedesk` Six roles, each with one job, one outbox and a never-list
+- [ ] `auto: tradedesk` The desk queue verifies: each outbox holds only its own role's events, chains intact, and replaying the queue passes every gate (routes, assignee only, closed tickets closed, AUDIT after a risk pass, APPROVAL after an auditor pass with Claude 3's sign-off, auditor independence)
+- [ ] `auto: tradedesk` Every ticket to Oliver carries Claude 3's sign-off and an Auditor pass
+- [ ] `auto: tests` `tests/test_tradedesk.py` passes
+- [ ] A session acting in a role uses `act` / `signoff` under its own actor name and writes only that role's outbox; it never edits an outbox by hand
+- [ ] The desk view (`Desk/`, `state/desk/status.json`) is generated, never hand-edited; with no data every panel shows a dash or a short message
+- [ ] The vault's coordination queue (`Company/_coordination`, claude-3's) stays the channel between chats; the desk queue is the repository lane for the six roles, and anything a chat needs to know goes there with `coord.py send`
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
