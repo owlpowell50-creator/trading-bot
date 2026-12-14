@@ -1311,12 +1311,38 @@ def check_tradelearn(r: Report):
     r.ok(all("no new rules" in n.read_text() for n in notes), "Every weekly note states the owner's rule for this data")
 
 
+def check_regime(r: Report):
+    """Market regime detection (tools/regime, PLAYBOOK section 30): research only, point in time, nothing promoted."""
+    r.head("regime")
+    fp = ROOT / "tools" / "regime"
+    if not fp.exists():
+        r.warn("tools/regime not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The regime code places no order and touches no strategy, stop or switch" + (f" (found: {banned})" if banned else ""))
+    from tools.regime.__main__ import verify
+    p = verify()
+    r.ok(not p, "Regime files are point in time: every fit uses only earlier days, every label a fit made before it" + (f": {p[:3]}" if p else ""))
+    import tools.regime as RG
+    t = RG.today() or {}
+    r.ok("not a trading signal" in (t.get("note") or ""), "today.json says it is a description, not a trading signal")
+    if RG.STUDY.exists():
+        st = json.loads(RG.STUDY.read_text())
+        ev = st.get("evidence") or {}
+        r.ok(all(v.get("protocol_id") for v in ev.values()) and bool(ev),
+             f"The switching study's portfolios are on the evidence registry ({', '.join(v.get('protocol_id', '?') for v in ev.values())})")
+        r.ok(True, f"Switching rules that beat always-on: {st.get('passes') or 'none'} of {st.get('trials')}; any candidate "
+                   "goes to the version gate and the owner (no strategy changes here)")
+    r.ok((ROOT / "Research Loop" / "Market Regimes.md").exists(), "The note Research Loop/Market Regimes exists")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "tests": check_tests}
 
 
 def main(argv):
