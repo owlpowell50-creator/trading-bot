@@ -1,0 +1,4281 @@
+{
+"failed": [
+"ABK",
+"ABMD",
+"ABS",
+"ACAS",
+"ACE",
+"ADS",
+"AET",
+"AGN",
+"AKS",
+"ALLE|",
+"ALTR",
+"ALXN",
+"ANDV",
+"ANR",
+"APOL",
+"ARG",
+"ARNC",
+"ATVI",
+"AVP",
+"AYE",
+"BCR",
+"BHI",
+"BIG",
+"BJS",
+"BMC",
+"BMS",
+"BRCM",
+"BS",
+"BXLT",
+"CA",
+"CBE",
+"CCE",
+"CCR",
+"CDAY",
+"CELG",
+"CEPH",
+"CERN",
+"CFC",
+"CFN",
+"CHK",
+"CMA",
+"CMCSK",
+"COG",
+"COL",
+"COV",
+"CPGX",
+"CSC",
+"CTLT",
+"CTRA",
+"CTX",
+"CTXS",
+"CVC",
+"CVG",
+"CVH",
+"CXO",
+"DAY",
+"DF",
+"DFS",
+"DISCA",
+"DISCK",
+"DISH",
+"DJ",
+"DLPH",
+"DNB",
+"DNR",
+"DO",
+"DPS",
+"DRE",
+"DTV",
+"DWDP",
+"EK",
+"ENDP",
+"ESRX",
+"ESV",
+"ETFC",
+"EVHC",
+"FBHS",
+"FDC",
+"FDO",
+"FL",
+"FLIR",
+"FLT",
+"FNM",
+"FRC",
+"FRE",
+"FRX",
+"FSR",
+"FTR",
+"GAS",
+"GGP",
+"GLK",
+"GMCR",
+"GPS",
+"GR",
+"GRA",
+"HAR",
+"HBI",
+"HCBK",
+"HES",
+"HFC",
+"HNG",
+"HNZ",
+"HOLX",
+"HOT",
+"HPH",
+"HRS",
+"HSP",
+"IGT",
+"IPG",
+"ITT|",
+"JCP|",
+"JDSU",
+"JEC",
+"JNPR",
+"JNS",
+"JNY",
+"JOY",
+"JOYG",
+"JWN",
+"K",
+"KFT",
+"KORS",
+"KRFT",
+"KSE",
+"KSU",
+"LDW",
+"LEH",
+"LLL",
+"LLTC",
+"LM",
+"LO",
+"LSI",
+"LUK",
+"LVLT",
+"LXK",
+"MDP",
+"MEE",
+"MFE",
+"MHS",
+"MIL",
+"MJN",
+"MNK",
+"MOLX",
+"MON",
+"MRO",
+"MWW",
+"MXIM",
+"NBL",
+"NCC",
+"NCR",
+"NLSN",
+"NOVL",
+"NSM",
+"NVLS",
+"NYX",
+"ODP",
+"OMX",
+"PBCT",
+"PCP",
+"PDCO",
+"PETM",
+"PGN",
+"PLL",
+"PTV",
+"PXD",
+"QEP",
+"QTRN",
+"RAD",
+"RAI",
+"RDC",
+"RE",
+"RHT",
+"RRD",
+"RSH",
+"RTN",
+"RX",
+"SAI",
+"SBL",
+"SCG",
+"SEE",
+"SIAL",
+"SIVB",
+"SLR",
+"SMS",
+"SNI",
+"SRCL",
+"STJ",
+"STR",
+"SVU",
+"SWN",
+"SWY",
+"TEG",
+"TFCF",
+"TFCFA",
+"TGNA",
+"TIE",
+"TIF",
+"TLAB",
+"TRB",
+"TSG",
+"TSO",
+"TSS",
+"TWC",
+"TWTR",
+"TWX",
+"TYC",
+"UA-C",
+"VAR",
+"VIAB",
+"WBA",
+"WCG",
+"WFM",
+"WFR",
+"WIN",
+"WLP",
+"WLTW",
+"WPX",
+"WYN",
+"X",
+"XEC",
+"XL",
+"XLNX",
+"XTO",
+"YHOO"
+],
+"fetched": "2026-12-14T00:52:28Z",
+"requested": 646,
+"source": "query1.finance.yahoo.com (chart API, adjusted closes)",
+"symbols": {
+"AA": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "Alcoa Corporation",
+"short_name": "Alcoa Corporation",
+"type": "EQUITY"
+},
+"AAL": {
+"days": 5336,
+"first": "2005-09-27",
+"last": "2026-12-11",
+"long_name": "American Airlines Group Inc.",
+"short_name": "American Airlines Group, Inc.",
+"type": "EQUITY"
+},
+"AAP": {
+"days": 6299,
+"first": "2001-11-29",
+"last": "2026-12-11",
+"long_name": "Advance Auto Parts, Inc.",
+"short_name": "Advance Auto Parts Inc.",
+"type": "EQUITY"
+},
+"ABBV": {
+"days": 3508,
+"first": "2013-01-02",
+"last": "2026-12-11",
+"long_name": "AbbVie Inc.",
+"short_name": "AbbVie Inc.",
+"type": "EQUITY"
+},
+"ABK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ABK?period1=0&period2=1797207087&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ABMD": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ABMD?period1=0&period2=1797207098&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ABNB": {
+"days": 1508,
+"first": "2020-12-10",
+"last": "2026-12-11",
+"long_name": "Airbnb, Inc.",
+"short_name": "Airbnb, Inc.",
+"type": "EQUITY"
+},
+"ABS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ABS?period1=0&period2=1797207109&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ACAS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ACAS?period1=0&period2=1797207119&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ACE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ACE?period1=0&period2=1797207130&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ACGL": {
+"days": 7863,
+"first": "1995-09-14",
+"last": "2026-12-11",
+"long_name": "Arch Capital Group Ltd.",
+"short_name": "Arch Capital Group Ltd.",
+"type": "EQUITY"
+},
+"ACN": {
+"days": 6388,
+"first": "2001-07-19",
+"last": "2026-12-11",
+"long_name": "Accenture plc",
+"short_name": "Accenture plc",
+"type": "EQUITY"
+},
+"ACT": {
+"days": 1316,
+"first": "2021-09-16",
+"last": "2026-12-11",
+"long_name": "Enact Holdings, Inc.",
+"short_name": "Enact Holdings, Inc.",
+"type": "EQUITY"
+},
+"ADCT": {
+"days": 1652,
+"first": "2020-05-18",
+"last": "2026-12-11",
+"long_name": "ADC Therapeutics SA",
+"short_name": "ADC Therapeutics SA",
+"type": "EQUITY"
+},
+"ADS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ADS?period1=0&period2=1797207143&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ADT": {
+"days": 2237,
+"first": "2018-01-19",
+"last": "2026-12-11",
+"long_name": "ADT Inc.",
+"short_name": "ADT Inc.",
+"type": "EQUITY"
+},
+"AEP": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "American Electric Power Company, Inc.",
+"short_name": "American Electric Power Company",
+"type": "EQUITY"
+},
+"AES": {
+"days": 1,
+"first": "2026-12-04",
+"last": "2026-12-04",
+"long_name": "The AES Corp",
+"short_name": "The AES Corporation",
+"type": "EQUITY"
+},
+"AET": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/AET?period1=0&period2=1797207155&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"AGN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/AGN?period1=0&period2=1797207166&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"AIG": {
+"days": 13601,
+"first": "1973-01-02",
+"last": "2026-12-11",
+"long_name": "American International Group, Inc.",
+"short_name": "American International Group, I",
+"type": "EQUITY"
+},
+"AIV": {
+"days": 8153,
+"first": "1994-07-22",
+"last": "2026-12-11",
+"long_name": "Apartment Investment and Management Company",
+"short_name": "Apartment Investment and Manage",
+"type": "EQUITY"
+},
+"AJG": {
+"days": 10703,
+"first": "1984-06-20",
+"last": "2026-12-11",
+"long_name": "Arthur J. Gallagher & Co.",
+"short_name": "Arthur J. Gallagher & Co.",
+"type": "EQUITY"
+},
+"AKS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/AKS?period1=0&period2=1797207178&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ALB": {
+"days": 8257,
+"first": "1994-02-22",
+"last": "2026-12-11",
+"long_name": "Albemarle Corporation",
+"short_name": "Albemarle Corporation",
+"type": "EQUITY"
+},
+"ALGN": {
+"days": 6506,
+"first": "2001-01-30",
+"last": "2026-12-11",
+"long_name": "Align Technology, Inc.",
+"short_name": "Align Technology, Inc.",
+"type": "EQUITY"
+},
+"ALK": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Alaska Air Group, Inc.",
+"short_name": "Alaska Air Group, Inc.",
+"type": "EQUITY"
+},
+"ALLE": {
+"days": 3286,
+"first": "2013-11-18",
+"last": "2026-12-11",
+"long_name": "Allegion plc",
+"short_name": "Allegion plc",
+"type": "EQUITY"
+},
+"ALLE|": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ALLE%7C?period1=0&period2=1797207191&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ALTR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ALTR?period1=0&period2=1797207201&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ALXN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ALXN?period1=0&period2=1797207212&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"AMCR": {
+"days": 3666,
+"first": "2012-05-15",
+"last": "2026-12-11",
+"long_name": "Amcor plc",
+"short_name": "Amcor plc",
+"type": "EQUITY"
+},
+"AMD": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Advanced Micro Devices, Inc.",
+"short_name": "Advanced Micro Devices, Inc.",
+"type": "EQUITY"
+},
+"AME": {
+"days": 10683,
+"first": "1984-07-19",
+"last": "2026-12-11",
+"long_name": "AMETEK, Inc.",
+"short_name": "AMETEK, Inc.",
+"type": "EQUITY"
+},
+"AMG": {
+"days": 7308,
+"first": "1997-11-21",
+"last": "2026-12-11",
+"long_name": "Affiliated Managers Group, Inc.",
+"short_name": "Affiliated Managers Group, Inc.",
+"type": "EQUITY"
+},
+"AMTM": {
+"days": 557,
+"first": "2024-09-24",
+"last": "2026-12-11",
+"long_name": "Amentum Holdings, Inc.",
+"short_name": "Amentum Holdings, Inc.",
+"type": "EQUITY"
+},
+"AMZN": {
+"days": 7441,
+"first": "1997-05-15",
+"last": "2026-12-11",
+"long_name": "Amazon.com, Inc.",
+"short_name": "Amazon.com, Inc.",
+"type": "EQUITY"
+},
+"AN": {
+"days": 9214,
+"first": "1990-05-11",
+"last": "2026-12-11",
+"long_name": "AutoNation, Inc.",
+"short_name": "AutoNation, Inc.",
+"type": "EQUITY"
+},
+"ANDV": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ANDV?period1=0&period2=1797207226&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ANET": {
+"days": 3149,
+"first": "2014-06-06",
+"last": "2026-12-11",
+"long_name": "Arista Networks, Inc.",
+"short_name": "Arista Networks, Inc.",
+"type": "EQUITY"
+},
+"ANF": {
+"days": 7601,
+"first": "1996-09-26",
+"last": "2026-12-11",
+"long_name": "Abercrombie & Fitch Co.",
+"short_name": "Abercrombie & Fitch Company",
+"type": "EQUITY"
+},
+"ANR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ANR?period1=0&period2=1797207238&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ANSS": {
+"days": 14,
+"first": "2026-11-23",
+"last": "2026-12-11",
+"long_name": "Leverage Shares 1X Short Anthropic Daily ETF",
+"short_name": "Leverage Shares 1X Short Anthro",
+"type": "ETF"
+},
+"AOS": {
+"days": 10885,
+"first": "1983-09-30",
+"last": "2026-12-11",
+"long_name": "A. O. Smith Corporation",
+"short_name": "A.O. Smith Corporation",
+"type": "EQUITY"
+},
+"APC": {
+"days": 210,
+"first": "2026-02-12",
+"last": "2026-12-11",
+"long_name": "ARKO Petroleum Corp.",
+"short_name": "ARKO Petroleum Corp.",
+"type": "EQUITY"
+},
+"APO": {
+"days": 3950,
+"first": "2011-03-30",
+"last": "2026-12-11",
+"long_name": "Apollo Global Management, Inc.",
+"short_name": "Apollo Global Management, Inc. ",
+"type": "EQUITY"
+},
+"APOL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/APOL?period1=0&period2=1797207250&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"APP": {
+"days": 1423,
+"first": "2021-04-15",
+"last": "2026-12-11",
+"long_name": "AppLovin Corporation",
+"short_name": "Applovin Corporation",
+"type": "EQUITY"
+},
+"ARE": {
+"days": 7433,
+"first": "1997-05-28",
+"last": "2026-12-11",
+"long_name": "Alexandria Real Estate Equities, Inc.",
+"short_name": "Alexandria Real Estate Equities",
+"type": "EQUITY"
+},
+"ARES": {
+"days": 3173,
+"first": "2014-05-02",
+"last": "2026-12-11",
+"long_name": "Ares Management Corporation",
+"short_name": "Ares Management Corporation",
+"type": "EQUITY"
+},
+"ARG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ARG?period1=0&period2=1797207262&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ARNC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ARNC?period1=0&period2=1797207273&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ATI": {
+"days": 6801,
+"first": "1999-11-29",
+"last": "2026-12-11",
+"long_name": "ATI Inc.",
+"short_name": "ATI Inc.",
+"type": "EQUITY"
+},
+"ATO": {
+"days": 10824,
+"first": "1983-12-28",
+"last": "2026-12-11",
+"long_name": "Atmos Energy Corporation",
+"short_name": "Atmos Energy Corporation",
+"type": "EQUITY"
+},
+"ATVI": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ATVI?period1=0&period2=1797207284&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"AV": {
+"days": 153,
+"first": "2026-05-06",
+"last": "2026-12-11",
+"long_name": "Corgi Aerospace & Commercial Aviation ETF",
+"short_name": "Corgi Aerospace & Commercial Av",
+"type": "ETF"
+},
+"AVB": {
+"days": 1,
+"first": "2026-08-14",
+"last": "2026-08-14",
+"long_name": "AvalonBay Communities Inc",
+"short_name": "AvalonBay Communities, Inc.",
+"type": "EQUITY"
+},
+"AVGO": {
+"days": 4365,
+"first": "2009-08-06",
+"last": "2026-12-11",
+"long_name": "Broadcom Inc.",
+"short_name": "Broadcom Inc.",
+"type": "EQUITY"
+},
+"AVP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/AVP?period1=0&period2=1797207296&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"AWK": {
+"days": 4690,
+"first": "2008-04-23",
+"last": "2026-12-11",
+"long_name": "American Water Works Company, Inc.",
+"short_name": "American Water Works Company, I",
+"type": "EQUITY"
+},
+"AXON": {
+"days": 6409,
+"first": "2001-06-19",
+"last": "2026-12-11",
+"long_name": "Axon Enterprise, Inc.",
+"short_name": "Axon Enterprise, Inc.",
+"type": "EQUITY"
+},
+"AYE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/AYE?period1=0&period2=1797207308&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"AYI": {
+"days": 6297,
+"first": "2001-12-03",
+"last": "2026-12-11",
+"long_name": "Acuity Inc.",
+"short_name": "Acuity Inc.",
+"type": "EQUITY"
+},
+"BAC": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Bank of America Corporation",
+"short_name": "Bank of America Corporation",
+"type": "EQUITY"
+},
+"BBBY": {
+"days": 104,
+"first": "2026-07-17",
+"last": "2026-12-11",
+"long_name": "Bed Bath & Beyond, Inc.",
+"short_name": "Bed Bath & Beyond, Inc.",
+"type": "EQUITY"
+},
+"BBWI": {
+"days": 11265,
+"first": "1982-04-01",
+"last": "2026-12-11",
+"long_name": "Bath & Body Works, Inc.",
+"short_name": "Bath & Body Works, Inc.",
+"type": "EQUITY"
+},
+"BC": {
+"days": 11328,
+"first": "1981-12-31",
+"last": "2026-12-11",
+"long_name": "Brunswick Corporation",
+"short_name": "Brunswick Corporation",
+"type": "EQUITY"
+},
+"BCR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BCR?period1=0&period2=1797207321&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BE": {
+"days": 2108,
+"first": "2018-07-25",
+"last": "2026-12-11",
+"long_name": "Bloom Energy Corporation",
+"short_name": "Bloom Energy Corporation",
+"type": "EQUITY"
+},
+"BEAM": {
+"days": 1722,
+"first": "2020-02-06",
+"last": "2026-12-11",
+"long_name": "Beam Therapeutics Inc.",
+"short_name": "Beam Therapeutics Inc.",
+"type": "EQUITY"
+},
+"BG": {
+"days": 6378,
+"first": "2001-08-02",
+"last": "2026-12-11",
+"long_name": "Bunge Global SA",
+"short_name": "Bunge Limited",
+"type": "EQUITY"
+},
+"BHF": {
+"days": 2366,
+"first": "2017-07-17",
+"last": "2026-12-11",
+"long_name": "Brighthouse Financial, Inc.",
+"short_name": "Brighthouse Financial, Inc.",
+"type": "EQUITY"
+},
+"BHI": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BHI?period1=0&period2=1797207333&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BIG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BIG?period1=0&period2=1797207344&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BIO": {
+"days": 11794,
+"first": "1980-02-27",
+"last": "2026-12-11",
+"long_name": "Bio-Rad Laboratories, Inc.",
+"short_name": "Bio-Rad Laboratories, Inc.",
+"type": "EQUITY"
+},
+"BJS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BJS?period1=0&period2=1797207355&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BKR": {
+"days": 9998,
+"first": "1987-04-06",
+"last": "2026-12-11",
+"long_name": "Baker Hughes Company",
+"short_name": "Baker Hughes Company",
+"type": "EQUITY"
+},
+"BLDR": {
+"days": 5399,
+"first": "2005-06-28",
+"last": "2026-12-11",
+"long_name": "Builders FirstSource, Inc.",
+"short_name": "Builders FirstSource, Inc.",
+"type": "EQUITY"
+},
+"BLK": {
+"days": 6841,
+"first": "1999-10-01",
+"last": "2026-12-11",
+"long_name": "BlackRock, Inc.",
+"short_name": "BlackRock, Inc.",
+"type": "EQUITY"
+},
+"BMC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BMC?period1=0&period2=1797207367&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BMS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BMS?period1=0&period2=1797207377&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BR": {
+"days": 4964,
+"first": "2007-03-22",
+"last": "2026-12-11",
+"long_name": "Broadridge Financial Solutions, Inc.",
+"short_name": "Broadridge Financial Solutions,",
+"type": "EQUITY"
+},
+"BRCM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BRCM?period1=0&period2=1797207388&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BRO": {
+"days": 11552,
+"first": "1981-02-11",
+"last": "2026-12-11",
+"long_name": "Brown & Brown, Inc.",
+"short_name": "Brown & Brown, Inc.",
+"type": "EQUITY"
+},
+"BS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BS?period1=0&period2=1797207400&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"BTU": {
+"days": 2438,
+"first": "2017-04-03",
+"last": "2026-12-11",
+"long_name": "Peabody Energy Corporation",
+"short_name": "Peabody Energy Corporation",
+"type": "EQUITY"
+},
+"BUD": {
+"days": 4390,
+"first": "2009-07-01",
+"last": "2026-12-11",
+"long_name": "Anheuser-Busch InBev SA/NV",
+"short_name": "Anheuser-Busch Inbev SA Sponsor",
+"type": "EQUITY"
+},
+"BWA": {
+"days": 8390,
+"first": "1993-08-13",
+"last": "2026-12-11",
+"long_name": "BorgWarner Inc.",
+"short_name": "BorgWarner Inc.",
+"type": "EQUITY"
+},
+"BX": {
+"days": 4900,
+"first": "2007-06-22",
+"last": "2026-12-11",
+"long_name": "Blackstone Inc.",
+"short_name": "Blackstone Inc.",
+"type": "EQUITY"
+},
+"BXLT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/BXLT?period1=0&period2=1797207412&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CA": {
+"error": "'close'"
+},
+"CAG": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Conagra Brands, Inc.",
+"short_name": "ConAgra Brands, Inc.",
+"type": "EQUITY"
+},
+"CAM": {
+"days": 299,
+"first": "2025-10-06",
+"last": "2026-12-11",
+"long_name": "AB California Intermediate Municipal ETF",
+"short_name": "AB California Intermediate Muni",
+"type": "ETF"
+},
+"CARR": {
+"days": 1693,
+"first": "2020-03-19",
+"last": "2026-12-11",
+"long_name": "Carrier Global Corporation",
+"short_name": "Carrier Global Corporation",
+"type": "EQUITY"
+},
+"CASY": {
+"days": 10871,
+"first": "1983-10-20",
+"last": "2026-12-11",
+"long_name": "Casey's General Stores, Inc.",
+"short_name": "Caseys General Stores, Inc.",
+"type": "EQUITY"
+},
+"CB": {
+"days": 8488,
+"first": "1993-03-25",
+"last": "2026-12-11",
+"long_name": "Chubb Limited",
+"short_name": "Chubb Limited",
+"type": "EQUITY"
+},
+"CBE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CBE?period1=0&period2=1797207426&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CBOE": {
+"days": 4150,
+"first": "2010-06-15",
+"last": "2026-12-11",
+"long_name": "Cboe Global Markets, Inc.",
+"short_name": "Cboe Global Markets, Inc.",
+"type": "EQUITY"
+},
+"CCE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CCE?period1=0&period2=1797207437&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CCI": {
+"days": 7124,
+"first": "1998-08-18",
+"last": "2026-12-11",
+"long_name": "Crown Castle Inc.",
+"short_name": "Crown Castle Inc.",
+"type": "EQUITY"
+},
+"CCK": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Crown Holdings, Inc.",
+"short_name": "Crown Holdings, Inc.",
+"type": "EQUITY"
+},
+"CCL": {
+"days": 9922,
+"first": "1987-07-24",
+"last": "2026-12-11",
+"long_name": "Carnival Corporation Ltd.",
+"short_name": "Carnival Corporation Ltd.",
+"type": "EQUITY"
+},
+"CCR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CCR?period1=0&period2=1797207449&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CDAY": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CDAY?period1=0&period2=1797207460&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CDNS": {
+"days": 9953,
+"first": "1987-06-10",
+"last": "2026-12-11",
+"long_name": "Cadence Design Systems, Inc.",
+"short_name": "Cadence Design Systems, Inc.",
+"type": "EQUITY"
+},
+"CDW": {
+"days": 3386,
+"first": "2013-06-27",
+"last": "2026-12-11",
+"long_name": "CDW Corporation",
+"short_name": "CDW Corporation",
+"type": "EQUITY"
+},
+"CE": {
+"days": 5508,
+"first": "2005-01-21",
+"last": "2026-12-11",
+"long_name": "Celanese Corporation",
+"short_name": "Celanese Corporation",
+"type": "EQUITY"
+},
+"CEG": {
+"days": 1230,
+"first": "2022-01-19",
+"last": "2026-12-11",
+"long_name": "Constellation Energy Corporation",
+"short_name": "Constellation Energy Corporatio",
+"type": "EQUITY"
+},
+"CELG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CELG?period1=0&period2=1797207472&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CEPH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CEPH?period1=0&period2=1797207483&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CERN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CERN?period1=0&period2=1797207493&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CFC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CFC?period1=0&period2=1797207504&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CFG": {
+"days": 3073,
+"first": "2014-09-24",
+"last": "2026-12-11",
+"long_name": "Citizens Financial Group, Inc.",
+"short_name": "Citizens Financial Group, Inc.",
+"type": "EQUITY"
+},
+"CFN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CFN?period1=0&period2=1797207515&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CHD": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Church & Dwight Co., Inc.",
+"short_name": "Church & Dwight Company, Inc.",
+"type": "EQUITY"
+},
+"CHK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CHK?period1=0&period2=1797207526&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CHTR": {
+"days": 4261,
+"first": "2010-01-05",
+"last": "2026-12-11",
+"long_name": "Charter Communications, Inc.",
+"short_name": "Charter Communications, Inc.",
+"type": "EQUITY"
+},
+"CIEN": {
+"days": 7508,
+"first": "1997-02-07",
+"last": "2026-12-11",
+"long_name": "Ciena Corporation",
+"short_name": "Ciena Corporation",
+"type": "EQUITY"
+},
+"CLF": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Cleveland-Cliffs Inc.",
+"short_name": "Cleveland-Cliffs Inc.",
+"type": "EQUITY"
+},
+"CMA": {
+"error": "'close'"
+},
+"CMCSA": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Comcast Corporation",
+"short_name": "Comcast Corporation",
+"type": "EQUITY"
+},
+"CMCSK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CMCSK?period1=0&period2=1797207539&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CMG": {
+"days": 5253,
+"first": "2006-01-26",
+"last": "2026-12-11",
+"long_name": "Chipotle Mexican Grill, Inc.",
+"short_name": "Chipotle Mexican Grill, Inc.",
+"type": "EQUITY"
+},
+"CNC": {
+"days": 6289,
+"first": "2001-12-13",
+"last": "2026-12-11",
+"long_name": "Centene Corporation",
+"short_name": "Centene Corporation",
+"type": "EQUITY"
+},
+"CNX": {
+"days": 6948,
+"first": "1999-04-30",
+"last": "2026-12-11",
+"long_name": "CNX Resources Corporation",
+"short_name": "CNX Resources Corporation",
+"type": "EQUITY"
+},
+"COG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/COG?period1=0&period2=1797207552&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"COHR": {
+"days": 9873,
+"first": "1987-10-02",
+"last": "2026-12-11",
+"long_name": "Coherent Corp.",
+"short_name": "Coherent Corp.",
+"type": "EQUITY"
+},
+"COIN": {
+"days": 1424,
+"first": "2021-04-14",
+"last": "2026-12-11",
+"long_name": "Coinbase Global, Inc.",
+"short_name": "Coinbase Global, Inc.",
+"type": "EQUITY"
+},
+"COL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/COL?period1=0&period2=1797207563&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"COO": {
+"days": 11060,
+"first": "1983-01-21",
+"last": "2026-12-11",
+"long_name": "The Cooper Companies, Inc.",
+"short_name": "The Cooper Companies, Inc.",
+"type": "EQUITY"
+},
+"COTY": {
+"days": 3396,
+"first": "2013-06-13",
+"last": "2026-12-11",
+"long_name": "Coty Inc.",
+"short_name": "Coty Inc.",
+"type": "EQUITY"
+},
+"COV": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/COV?period1=0&period2=1797207575&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CPB": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "The Campbell's Company",
+"short_name": "The Campbell's Company",
+"type": "EQUITY"
+},
+"CPGX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CPGX?period1=0&period2=1797207587&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CPRI": {
+"days": 3769,
+"first": "2011-12-15",
+"last": "2026-12-11",
+"long_name": "Capri Holdings Limited",
+"short_name": "Capri Holdings Limited",
+"type": "EQUITY"
+},
+"CPRT": {
+"days": 8240,
+"first": "1994-03-17",
+"last": "2026-12-11",
+"long_name": "Copart, Inc.",
+"short_name": "Copart, Inc.",
+"type": "EQUITY"
+},
+"CPT": {
+"days": 8406,
+"first": "1993-07-22",
+"last": "2026-12-11",
+"long_name": "Camden Property Trust",
+"short_name": "Camden Property Trust",
+"type": "EQUITY"
+},
+"CPWR": {
+"days": 5037,
+"first": "2006-12-04",
+"last": "2026-12-11",
+"long_name": "Ocean Thermal Energy Corporation",
+"short_name": "Ocean Thermal Energy Corp.",
+"type": "EQUITY"
+},
+"CRH": {
+"days": 9424,
+"first": "1989-07-13",
+"last": "2026-12-11",
+"long_name": "CRH plc",
+"short_name": "CRH PLC",
+"type": "EQUITY"
+},
+"CRL": {
+"days": 6657,
+"first": "2000-06-23",
+"last": "2026-12-11",
+"long_name": "Charles River Laboratories International, Inc.",
+"short_name": "Charles River Laboratories Inte",
+"type": "EQUITY"
+},
+"CRM": {
+"days": 5655,
+"first": "2004-06-23",
+"last": "2026-12-11",
+"long_name": "Salesforce, Inc.",
+"short_name": "Salesforce, Inc.",
+"type": "EQUITY"
+},
+"CRWD": {
+"days": 1887,
+"first": "2019-06-12",
+"last": "2026-12-11",
+"long_name": "CrowdStrike Holdings, Inc.",
+"short_name": "CrowdStrike Holdings, Inc.",
+"type": "EQUITY"
+},
+"CSC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CSC?period1=0&period2=1797207602&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CSGP": {
+"days": 7157,
+"first": "1998-07-01",
+"last": "2026-12-11",
+"long_name": "CoStar Group, Inc.",
+"short_name": "CoStar Group, Inc.",
+"type": "EQUITY"
+},
+"CSRA": {
+"days": 86,
+"first": "2026-08-12",
+"last": "2026-12-11",
+"long_name": "Cohen & Steers Real Assets Active ETF",
+"short_name": "Cohen & Steers Real Assets Acti",
+"type": "ETF"
+},
+"CTLT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CTLT?period1=0&period2=1797207613&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CTRA": {
+"error": "'close'"
+},
+"CTVA": {
+"days": 1899,
+"first": "2019-05-24",
+"last": "2026-12-11",
+"long_name": "Corteva, Inc.",
+"short_name": "Corteva, Inc.",
+"type": "EQUITY"
+},
+"CTX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CTX?period1=0&period2=1797207624&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CTXS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CTXS?period1=0&period2=1797207634&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CVC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CVC?period1=0&period2=1797207645&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CVG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CVG?period1=0&period2=1797207655&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CVH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CVH?period1=0&period2=1797207666&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CVNA": {
+"days": 2420,
+"first": "2017-04-28",
+"last": "2026-12-11",
+"long_name": "Carvana Co.",
+"short_name": "Carvana Co.",
+"type": "EQUITY"
+},
+"CXO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/CXO?period1=0&period2=1797207677&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"CZR": {
+"days": 3075,
+"first": "2014-09-22",
+"last": "2026-12-11",
+"long_name": "Caesars Entertainment, Inc.",
+"short_name": "Caesars Entertainment, Inc.",
+"type": "EQUITY"
+},
+"DAL": {
+"days": 4935,
+"first": "2007-05-03",
+"last": "2026-12-11",
+"long_name": "Delta Air Lines, Inc.",
+"short_name": "Delta Air Lines, Inc.",
+"type": "EQUITY"
+},
+"DASH": {
+"days": 1509,
+"first": "2020-12-09",
+"last": "2026-12-11",
+"long_name": "DoorDash, Inc.",
+"short_name": "DoorDash, Inc.",
+"type": "EQUITY"
+},
+"DAY": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DAY?period1=0&period2=1797207689&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DD": {
+"days": 13747,
+"first": "1972-06-01",
+"last": "2026-12-11",
+"long_name": "DuPont de Nemours, Inc.",
+"short_name": "DuPont de Nemours, Inc.",
+"type": "EQUITY"
+},
+"DDOG": {
+"days": 1818,
+"first": "2019-09-19",
+"last": "2026-12-11",
+"long_name": "Datadog, Inc.",
+"short_name": "Datadog, Inc.",
+"type": "EQUITY"
+},
+"DECK": {
+"days": 8346,
+"first": "1993-10-15",
+"last": "2026-12-11",
+"long_name": "Deckers Outdoor Corporation",
+"short_name": "Deckers Outdoor Corporation",
+"type": "EQUITY"
+},
+"DELL": {
+"days": 2595,
+"first": "2016-08-17",
+"last": "2026-12-11",
+"long_name": "Dell Technologies Inc.",
+"short_name": "Dell Technologies Inc.",
+"type": "EQUITY"
+},
+"DF": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DF?period1=0&period2=1797207702&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DFS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DFS?period1=0&period2=1797207713&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DG": {
+"days": 4295,
+"first": "2009-11-13",
+"last": "2026-12-11",
+"long_name": "Dollar General Corporation",
+"short_name": "Dollar General Corporation",
+"type": "EQUITY"
+},
+"DIS": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "The Walt Disney Company",
+"short_name": "Walt Disney Company (The)",
+"type": "EQUITY"
+},
+"DISCA": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DISCA?period1=0&period2=1797207725&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DISCK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DISCK?period1=0&period2=1797207735&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DISH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DISH?period1=0&period2=1797207746&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DJ": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DJ?period1=0&period2=1797207756&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DLPH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DLPH?period1=0&period2=1797207766&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DLR": {
+"days": 5565,
+"first": "2004-10-29",
+"last": "2026-12-11",
+"long_name": "Digital Realty Trust, Inc.",
+"short_name": "Digital Realty Trust, Inc.",
+"type": "EQUITY"
+},
+"DLTR": {
+"days": 7996,
+"first": "1995-03-07",
+"last": "2026-12-11",
+"long_name": "Dollar Tree, Inc.",
+"short_name": "Dollar Tree, Inc.",
+"type": "EQUITY"
+},
+"DNB": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DNB?period1=0&period2=1797207778&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DNR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DNR?period1=0&period2=1797207788&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DO?period1=0&period2=1797207799&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DOW": {
+"days": 1945,
+"first": "2019-03-20",
+"last": "2026-12-11",
+"long_name": "Dow Inc.",
+"short_name": "Dow Inc.",
+"type": "EQUITY"
+},
+"DPS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DPS?period1=0&period2=1797207810&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DPZ": {
+"days": 5642,
+"first": "2004-07-13",
+"last": "2026-12-11",
+"long_name": "Domino's Pizza, Inc.",
+"short_name": "Domino's Pizza Inc",
+"type": "EQUITY"
+},
+"DRE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DRE?period1=0&period2=1797207821&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DTV": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DTV?period1=0&period2=1797207831&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DUK": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Duke Energy Corporation",
+"short_name": "Duke Energy Corporation (Holdin",
+"type": "EQUITY"
+},
+"DV": {
+"days": 1,
+"first": "2026-11-27",
+"last": "2026-11-27",
+"long_name": "DoubleVerify Holdings Inc",
+"short_name": "DoubleVerify Holdings, Inc.",
+"type": "EQUITY"
+},
+"DWDP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/DWDP?period1=0&period2=1797207842&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"DXC": {
+"days": 11328,
+"first": "1981-12-31",
+"last": "2026-12-11",
+"long_name": "DXC Technology Company",
+"short_name": "DXC Technology Company",
+"type": "EQUITY"
+},
+"DXCM": {
+"days": 5451,
+"first": "2005-04-14",
+"last": "2026-12-11",
+"long_name": "DexCom, Inc.",
+"short_name": "DexCom, Inc.",
+"type": "EQUITY"
+},
+"DYN": {
+"days": 1567,
+"first": "2020-09-17",
+"last": "2026-12-11",
+"long_name": "Dyne Therapeutics, Inc.",
+"short_name": "Dyne Therapeutics, Inc.",
+"type": "EQUITY"
+},
+"EA": {
+"days": 1,
+"first": "2026-08-04",
+"last": "2026-08-04",
+"long_name": "Electronic Arts Inc",
+"short_name": "Electronic Arts Inc.",
+"type": "EQUITY"
+},
+"ECHO": {
+"days": 4767,
+"first": "2008-01-02",
+"last": "2026-12-11",
+"long_name": "EchoStar Corporation",
+"short_name": "EchoStar Corporation",
+"type": "EQUITY"
+},
+"EG": {
+"days": 7850,
+"first": "1995-10-03",
+"last": "2026-12-11",
+"long_name": "Everest Group, Ltd.",
+"short_name": "Everest Group, Ltd.",
+"type": "EQUITY"
+},
+"EK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/EK?period1=0&period2=1797207856&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"EMC": {
+"days": 899,
+"first": "2023-05-15",
+"last": "2026-12-11",
+"long_name": "Global X Emerging Markets Great Consumer ETF",
+"short_name": "Global X Emerging Markets Great",
+"type": "ETF"
+},
+"EME": {
+"days": 8035,
+"first": "1995-01-10",
+"last": "2026-12-11",
+"long_name": "EMCOR Group, Inc.",
+"short_name": "EMCOR Group, Inc.",
+"type": "EQUITY"
+},
+"EMN": {
+"days": 8305,
+"first": "1993-12-14",
+"last": "2026-12-11",
+"long_name": "Eastman Chemical Company",
+"short_name": "Eastman Chemical Company",
+"type": "EQUITY"
+},
+"ENDP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ENDP?period1=0&period2=1797207868&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ENPH": {
+"days": 3697,
+"first": "2012-03-30",
+"last": "2026-12-11",
+"long_name": "Enphase Energy, Inc.",
+"short_name": "Enphase Energy, Inc.",
+"type": "EQUITY"
+},
+"EP": {
+"days": 6823,
+"first": "1999-10-27",
+"last": "2026-12-11",
+"long_name": "Empire Petroleum Corporation",
+"short_name": "Empire Petroleum Corporation",
+"type": "EQUITY"
+},
+"EPAM": {
+"days": 3733,
+"first": "2012-02-08",
+"last": "2026-12-11",
+"long_name": "EPAM Systems, Inc.",
+"short_name": "EPAM Systems, Inc.",
+"type": "EQUITY"
+},
+"EQIX": {
+"days": 6623,
+"first": "2000-08-11",
+"last": "2026-12-11",
+"long_name": "Equinix, Inc.",
+"short_name": "Equinix, Inc.",
+"type": "EQUITY"
+},
+"EQT": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "EQT Corporation",
+"short_name": "EQT Corporation",
+"type": "EQUITY"
+},
+"ERIE": {
+"days": 7851,
+"first": "1995-10-02",
+"last": "2026-12-11",
+"long_name": "Erie Indemnity Company",
+"short_name": "Erie Indemnity Company",
+"type": "EQUITY"
+},
+"ESRX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ESRX?period1=0&period2=1797207882&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ESS": {
+"days": 8185,
+"first": "1994-06-07",
+"last": "2026-12-11",
+"long_name": "Essex Property Trust, Inc.",
+"short_name": "Essex Property Trust, Inc.",
+"type": "EQUITY"
+},
+"ESV": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ESV?period1=0&period2=1797207893&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ETFC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ETFC?period1=0&period2=1797207903&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ETSY": {
+"days": 2933,
+"first": "2015-04-16",
+"last": "2026-12-11",
+"long_name": "Etsy, Inc.",
+"short_name": "Etsy, Inc.",
+"type": "EQUITY"
+},
+"EVHC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/EVHC?period1=0&period2=1797207914&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"EVRG": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Evergy, Inc.",
+"short_name": "Evergy, Inc.",
+"type": "EQUITY"
+},
+"EW": {
+"days": 6719,
+"first": "2000-03-27",
+"last": "2026-12-11",
+"long_name": "Edwards Lifesciences Corporation",
+"short_name": "Edwards Lifesciences Corporatio",
+"type": "EQUITY"
+},
+"EXE": {
+"days": 1467,
+"first": "2021-02-10",
+"last": "2026-12-11",
+"long_name": "Expand Energy Corporation",
+"short_name": "Expand Energy Corporation",
+"type": "EQUITY"
+},
+"EXPE": {
+"days": 5383,
+"first": "2005-07-21",
+"last": "2026-12-11",
+"long_name": "Expedia Group, Inc.",
+"short_name": "Expedia Group, Inc.",
+"type": "EQUITY"
+},
+"EXR": {
+"days": 5618,
+"first": "2004-08-16",
+"last": "2026-12-11",
+"long_name": "Extra Space Storage Inc.",
+"short_name": "Extra Space Storage Inc",
+"type": "EQUITY"
+},
+"FANG": {
+"days": 3561,
+"first": "2012-10-12",
+"last": "2026-12-11",
+"long_name": "Diamondback Energy, Inc.",
+"short_name": "Diamondback Energy, Inc.",
+"type": "EQUITY"
+},
+"FAST": {
+"days": 9903,
+"first": "1987-08-20",
+"last": "2026-12-11",
+"long_name": "Fastenal Company",
+"short_name": "Fastenal Company",
+"type": "EQUITY"
+},
+"FB": {
+"days": 369,
+"first": "2025-06-26",
+"last": "2026-12-11",
+"long_name": "ProShares S&P 500 Dynamic Daily Buffer ETF",
+"short_name": "ProShares S&P 500 Dynamic Buffe",
+"type": "ETF"
+},
+"FBHS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FBHS?period1=0&period2=1797207929&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FDC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FDC?period1=0&period2=1797207940&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FDO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FDO?period1=0&period2=1797207950&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FDS": {
+"days": 7663,
+"first": "1996-06-28",
+"last": "2026-12-11",
+"long_name": "FactSet Research Systems Inc.",
+"short_name": "FactSet Research Systems Inc.",
+"type": "EQUITY"
+},
+"FDX": {
+"days": 12269,
+"first": "1978-04-12",
+"last": "2026-12-11",
+"long_name": "FedEx Corporation",
+"short_name": "FedEx Corporation",
+"type": "EQUITY"
+},
+"FDXF": {
+"days": 139,
+"first": "2026-05-27",
+"last": "2026-12-11",
+"long_name": "FedEx Freight Holding Company, Inc.",
+"short_name": "FedEx Freight Holding Company, ",
+"type": "EQUITY"
+},
+"FERG": {
+"days": 4261,
+"first": "2010-01-05",
+"last": "2026-12-11",
+"long_name": "Ferguson Enterprises Inc.",
+"short_name": "Ferguson Enterprises Inc.",
+"type": "EQUITY"
+},
+"FFIV": {
+"days": 6924,
+"first": "1999-06-04",
+"last": "2026-12-11",
+"long_name": "F5, Inc.",
+"short_name": "F5, Inc.",
+"type": "EQUITY"
+},
+"FHN": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "First Horizon Corporation",
+"short_name": "First Horizon Corporation",
+"type": "EQUITY"
+},
+"FICO": {
+"days": 9924,
+"first": "1987-07-22",
+"last": "2026-12-11",
+"long_name": "Fair Isaac Corporation",
+"short_name": "Fair Isaac Corporation",
+"type": "EQUITY"
+},
+"FII": {
+"days": 8,
+"first": "2026-12-02",
+"last": "2026-12-11",
+"long_name": "Rex Fang & Innovation Growth & Income ETF",
+"short_name": "REX FANG & Innovation Growth & Income ETF",
+"type": "EQUITY"
+},
+"FIX": {
+"days": 7411,
+"first": "1997-06-27",
+"last": "2026-12-11",
+"long_name": "Comfort Systems USA, Inc.",
+"short_name": "Comfort Systems USA, Inc.",
+"type": "EQUITY"
+},
+"FL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FL?period1=0&period2=1797207965&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FLEX": {
+"days": 8239,
+"first": "1994-03-18",
+"last": "2026-12-11",
+"long_name": "Flex Ltd.",
+"short_name": "Flex Ltd.",
+"type": "EQUITY"
+},
+"FLIR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FLIR?period1=0&period2=1797207976&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FLR": {
+"days": 6545,
+"first": "2000-12-01",
+"last": "2026-12-11",
+"long_name": "Fluor Corporation",
+"short_name": "Fluor Corporation",
+"type": "EQUITY"
+},
+"FLS": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Flowserve Corporation",
+"short_name": "Flowserve Corporation",
+"type": "EQUITY"
+},
+"FLT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FLT?period1=0&period2=1797207988&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FMC": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "FMC Corporation",
+"short_name": "FMC Corporation",
+"type": "EQUITY"
+},
+"FNM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FNM?period1=0&period2=1797208000&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FOSL": {
+"days": 8478,
+"first": "1993-04-08",
+"last": "2026-12-11",
+"long_name": "Fossil Group, Inc.",
+"short_name": "Fossil Group, Inc.",
+"type": "EQUITY"
+},
+"FOX": {
+"days": 1950,
+"first": "2019-03-13",
+"last": "2026-12-11",
+"long_name": "Fox Corporation",
+"short_name": "Fox Corporation",
+"type": "EQUITY"
+},
+"FOXA": {
+"days": 1951,
+"first": "2019-03-12",
+"last": "2026-12-11",
+"long_name": "Fox Corporation",
+"short_name": "Fox Corporation",
+"type": "EQUITY"
+},
+"FRC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FRC?period1=0&period2=1797208012&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FRE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FRE?period1=0&period2=1797208022&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FRT": {
+"days": 13517,
+"first": "1973-05-03",
+"last": "2026-12-11",
+"long_name": "Federal Realty Investment Trust",
+"short_name": "Federal Realty Investment Trust",
+"type": "EQUITY"
+},
+"FRX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FRX?period1=0&period2=1797208034&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FSLR": {
+"days": 5047,
+"first": "2006-11-17",
+"last": "2026-12-11",
+"long_name": "First Solar, Inc.",
+"short_name": "First Solar, Inc.",
+"type": "EQUITY"
+},
+"FSR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FSR?period1=0&period2=1797208045&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FTI": {
+"days": 6411,
+"first": "2001-06-15",
+"last": "2026-12-11",
+"long_name": "TechnipFMC plc",
+"short_name": "TechnipFMC plc",
+"type": "EQUITY"
+},
+"FTNT": {
+"days": 4292,
+"first": "2009-11-18",
+"last": "2026-12-11",
+"long_name": "Fortinet, Inc.",
+"short_name": "Fortinet, Inc.",
+"type": "EQUITY"
+},
+"FTR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/FTR?period1=0&period2=1797208057&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"FTV": {
+"days": 2626,
+"first": "2016-07-05",
+"last": "2026-12-11",
+"long_name": "Fortive Corporation",
+"short_name": "Fortive Corporation",
+"type": "EQUITY"
+},
+"GAS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/GAS?period1=0&period2=1797208068&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"GD": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "General Dynamics Corporation",
+"short_name": "General Dynamics Corporation",
+"type": "EQUITY"
+},
+"GDDY": {
+"days": 2944,
+"first": "2015-03-31",
+"last": "2026-12-11",
+"long_name": "GoDaddy Inc.",
+"short_name": "GoDaddy Inc.",
+"type": "EQUITY"
+},
+"GEHC": {
+"days": 1001,
+"first": "2022-12-15",
+"last": "2026-12-11",
+"long_name": "GE HealthCare Technologies Inc.",
+"short_name": "GE HealthCare Technologies Inc.",
+"type": "EQUITY"
+},
+"GENZ": {
+"days": 4752,
+"first": "2008-01-24",
+"last": "2026-12-11",
+"long_name": "VanEck Digital Native Economy ETF",
+"short_name": "VanEck Digital Native Economy E",
+"type": "ETF"
+},
+"GEV": {
+"days": 681,
+"first": "2024-03-27",
+"last": "2026-12-11",
+"long_name": "GE Vernova Inc.",
+"short_name": "GE Vernova Inc.",
+"type": "EQUITY"
+},
+"GGP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/GGP?period1=0&period2=1797208082&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"GHC": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Graham Holdings Company",
+"short_name": "Graham Holdings Company",
+"type": "EQUITY"
+},
+"GLK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/GLK?period1=0&period2=1797208093&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"GM": {
+"days": 4040,
+"first": "2010-11-18",
+"last": "2026-12-11",
+"long_name": "General Motors Company",
+"short_name": "General Motors Company",
+"type": "EQUITY"
+},
+"GMCR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/GMCR?period1=0&period2=1797208104&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"GME": {
+"days": 6248,
+"first": "2002-02-13",
+"last": "2026-12-11",
+"long_name": "GameStop Corp.",
+"short_name": "GameStop Corporation",
+"type": "EQUITY"
+},
+"GNRC": {
+"days": 4235,
+"first": "2010-02-11",
+"last": "2026-12-11",
+"long_name": "Generac Holdings Inc.",
+"short_name": "Generac Holdlings Inc.",
+"type": "EQUITY"
+},
+"GNW": {
+"days": 5674,
+"first": "2004-05-25",
+"last": "2026-12-11",
+"long_name": "Genworth Financial, Inc.",
+"short_name": "Genworth Financial Inc",
+"type": "EQUITY"
+},
+"GOOGL": {
+"days": 5615,
+"first": "2004-08-19",
+"last": "2026-12-11",
+"long_name": "Alphabet Inc.",
+"short_name": "Alphabet Inc.",
+"type": "EQUITY"
+},
+"GPN": {
+"days": 6516,
+"first": "2001-01-16",
+"last": "2026-12-11",
+"long_name": "Global Payments Inc.",
+"short_name": "Global Payments Inc.",
+"type": "EQUITY"
+},
+"GPS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/GPS?period1=0&period2=1797208118&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"GR": {
+"error": "'close'"
+},
+"GRA": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/GRA?period1=0&period2=1797208128&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"GRMN": {
+"days": 6540,
+"first": "2000-12-08",
+"last": "2026-12-11",
+"long_name": "Garmin Ltd.",
+"short_name": "Garmin Ltd.",
+"type": "EQUITY"
+},
+"GRN": {
+"days": 1819,
+"first": "2019-09-18",
+"last": "2026-12-11",
+"long_name": "iPath Series B Carbon ETN",
+"short_name": "iPath Series B Carbon Exchange-",
+"type": "ETF"
+},
+"GT": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "The Goodyear Tire & Rubber Company",
+"short_name": "The Goodyear Tire & Rubber Comp",
+"type": "EQUITY"
+},
+"HAR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HAR?period1=0&period2=1797208141&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HBAN": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Huntington Bancshares Incorporated",
+"short_name": "Huntington Bancshares Incorpora",
+"type": "EQUITY"
+},
+"HBI": {
+"error": "'close'"
+},
+"HCA": {
+"days": 3964,
+"first": "2011-03-10",
+"last": "2026-12-11",
+"long_name": "HCA Healthcare, Inc.",
+"short_name": "HCA Healthcare, Inc.",
+"type": "EQUITY"
+},
+"HCBK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HCBK?period1=0&period2=1797208153&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HES": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HES?period1=0&period2=1797208164&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HFC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HFC?period1=0&period2=1797208174&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HII": {
+"days": 3956,
+"first": "2011-03-22",
+"last": "2026-12-11",
+"long_name": "Huntington Ingalls Industries, Inc.",
+"short_name": "Huntington Ingalls Industries, ",
+"type": "EQUITY"
+},
+"HLT": {
+"days": 3269,
+"first": "2013-12-12",
+"last": "2026-12-11",
+"long_name": "Hilton Worldwide Holdings Inc.",
+"short_name": "Hilton Worldwide Holdings Inc.",
+"type": "EQUITY"
+},
+"HNG": {
+"error": "'close'"
+},
+"HNZ": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HNZ?period1=0&period2=1797208186&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HOG": {
+"days": 10187,
+"first": "1986-07-08",
+"last": "2026-12-11",
+"long_name": "Harley-Davidson, Inc.",
+"short_name": "Harley-Davidson, Inc.",
+"type": "EQUITY"
+},
+"HOLX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HOLX?period1=0&period2=1797208197&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HONA": {
+"days": 126,
+"first": "2026-06-15",
+"last": "2026-12-11",
+"long_name": "Honeywell Aerospace Inc.",
+"short_name": "Honeywell Aerospace Inc.",
+"type": "EQUITY"
+},
+"HOOD": {
+"days": 1350,
+"first": "2021-07-29",
+"last": "2026-12-11",
+"long_name": "Robinhood Markets, Inc.",
+"short_name": "Robinhood Markets, Inc.",
+"type": "EQUITY"
+},
+"HOT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HOT?period1=0&period2=1797208209&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HP": {
+"days": 11633,
+"first": "1980-10-15",
+"last": "2026-12-11",
+"long_name": "Helmerich & Payne, Inc.",
+"short_name": "Helmerich & Payne, Inc.",
+"type": "EQUITY"
+},
+"HPE": {
+"days": 2804,
+"first": "2015-10-19",
+"last": "2026-12-11",
+"long_name": "Hewlett Packard Enterprise Company",
+"short_name": "Hewlett Packard Enterprise Comp",
+"type": "EQUITY"
+},
+"HPH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HPH?period1=0&period2=1797208221&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HRB": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "H&R Block, Inc.",
+"short_name": "H&R Block, Inc.",
+"type": "EQUITY"
+},
+"HRL": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Hormel Foods Corporation",
+"short_name": "Hormel Foods Corporation",
+"type": "EQUITY"
+},
+"HRS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HRS?period1=0&period2=1797208233&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HSIC": {
+"days": 7827,
+"first": "1995-11-03",
+"last": "2026-12-11",
+"long_name": "Henry Schein, Inc.",
+"short_name": "Henry Schein, Inc.",
+"type": "EQUITY"
+},
+"HSP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/HSP?period1=0&period2=1797208244&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"HST": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Host Hotels & Resorts, Inc.",
+"short_name": "Host Hotels & Resorts, Inc.",
+"type": "EQUITY"
+},
+"HUBB": {
+"days": 13624,
+"first": "1972-06-05",
+"last": "2026-12-11",
+"long_name": "Hubbell Incorporated",
+"short_name": "Hubbell Inc",
+"type": "EQUITY"
+},
+"HWM": {
+"days": 2542,
+"first": "2016-11-01",
+"last": "2026-12-11",
+"long_name": "Howmet Aerospace Inc.",
+"short_name": "Howmet Aerospace Inc.",
+"type": "EQUITY"
+},
+"IBKR": {
+"days": 4934,
+"first": "2007-05-04",
+"last": "2026-12-11",
+"long_name": "Interactive Brokers Group, Inc.",
+"short_name": "Interactive Brokers Group, Inc.",
+"type": "EQUITY"
+},
+"ICE": {
+"days": 5300,
+"first": "2005-11-16",
+"last": "2026-12-11",
+"long_name": "Intercontinental Exchange, Inc.",
+"short_name": "Intercontinental Exchange Inc.",
+"type": "EQUITY"
+},
+"IDXX": {
+"days": 8933,
+"first": "1991-06-21",
+"last": "2026-12-11",
+"long_name": "IDEXX Laboratories, Inc.",
+"short_name": "IDEXX Laboratories, Inc.",
+"type": "EQUITY"
+},
+"IEX": {
+"days": 9452,
+"first": "1989-06-02",
+"last": "2026-12-11",
+"long_name": "IDEX Corporation",
+"short_name": "IDEX Corporation",
+"type": "EQUITY"
+},
+"IGT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/IGT?period1=0&period2=1797208260&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ILMN": {
+"days": 6633,
+"first": "2000-07-28",
+"last": "2026-12-11",
+"long_name": "Illumina, Inc.",
+"short_name": "Illumina, Inc.",
+"type": "EQUITY"
+},
+"INCY": {
+"days": 8332,
+"first": "1993-11-04",
+"last": "2026-12-11",
+"long_name": "Incyte Corporation",
+"short_name": "Incyte Corporation",
+"type": "EQUITY"
+},
+"INFO": {
+"days": 545,
+"first": "2024-10-10",
+"last": "2026-12-11",
+"long_name": "Harbor PanAgora Dynamic Large Cap Core ETF",
+"short_name": "Harbor PanAgora Dynamic Large C",
+"type": "ETF"
+},
+"INTU": {
+"days": 8497,
+"first": "1993-03-12",
+"last": "2026-12-11",
+"long_name": "Intuit Inc.",
+"short_name": "Intuit Inc.",
+"type": "EQUITY"
+},
+"INVH": {
+"days": 2480,
+"first": "2017-02-01",
+"last": "2026-12-11",
+"long_name": "Invitation Homes Inc.",
+"short_name": "Invitation Homes Inc.",
+"type": "EQUITY"
+},
+"IPG": {
+"error": "'close'"
+},
+"IPGP": {
+"days": 5030,
+"first": "2006-12-13",
+"last": "2026-12-11",
+"long_name": "IPG Photonics Corporation",
+"short_name": "IPG Photonics Corporation",
+"type": "EQUITY"
+},
+"IQV": {
+"days": 3420,
+"first": "2013-05-09",
+"last": "2026-12-11",
+"long_name": "IQVIA Holdings Inc.",
+"short_name": "IQVIA Holdings, Inc.",
+"type": "EQUITY"
+},
+"IR": {
+"days": 2410,
+"first": "2017-05-12",
+"last": "2026-12-11",
+"long_name": "Ingersoll Rand Inc.",
+"short_name": "Ingersoll Rand Inc.",
+"type": "EQUITY"
+},
+"IT": {
+"days": 8354,
+"first": "1993-10-05",
+"last": "2026-12-11",
+"long_name": "Gartner, Inc.",
+"short_name": "Gartner, Inc.",
+"type": "EQUITY"
+},
+"ITT|": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/ITT%7C?period1=0&period2=1797208276&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"IWM": {
+"days": 6676,
+"first": "2000-05-26",
+"last": "2026-12-11",
+"long_name": "iShares Russell 2000 ETF",
+"short_name": "iShares Russell 2000 Index Fund",
+"type": "ETF"
+},
+"J": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Jacobs Solutions Inc.",
+"short_name": "Jacobs Solutions Inc.",
+"type": "EQUITY"
+},
+"JBHT": {
+"days": 10848,
+"first": "1983-11-22",
+"last": "2026-12-11",
+"long_name": "J.B. Hunt Transport Services, Inc.",
+"short_name": "J.B. Hunt Transport Services, I",
+"type": "EQUITY"
+},
+"JBL": {
+"days": 8462,
+"first": "1993-05-03",
+"last": "2026-12-11",
+"long_name": "Jabil Inc.",
+"short_name": "Jabil Inc.",
+"type": "EQUITY"
+},
+"JCP|": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JCP%7C?period1=0&period2=1797208289&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JDSU": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JDSU?period1=0&period2=1797208300&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JEC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JEC?period1=0&period2=1797208310&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JEF": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Jefferies Financial Group Inc.",
+"short_name": "Jefferies Financial Group Inc.",
+"type": "EQUITY"
+},
+"JKHY": {
+"days": 10344,
+"first": "1985-11-20",
+"last": "2026-12-11",
+"long_name": "Jack Henry & Associates, Inc.",
+"short_name": "Jack Henry & Associates, Inc.",
+"type": "EQUITY"
+},
+"JNJ": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "Johnson & Johnson",
+"short_name": "Johnson & Johnson",
+"type": "EQUITY"
+},
+"JNPR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JNPR?period1=0&period2=1797208323&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JNS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JNS?period1=0&period2=1797208333&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JNY": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JNY?period1=0&period2=1797208344&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JOY": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JOY?period1=0&period2=1797208354&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JOYG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JOYG?period1=0&period2=1797208365&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"JWN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/JWN?period1=0&period2=1797208375&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"K": {
+"error": "'close'"
+},
+"KBH": {
+"days": 10169,
+"first": "1986-08-01",
+"last": "2026-12-11",
+"long_name": "KB Home",
+"short_name": "KB Home",
+"type": "EQUITY"
+},
+"KDP": {
+"days": 4680,
+"first": "2008-05-07",
+"last": "2026-12-11",
+"long_name": "Keurig Dr Pepper Inc.",
+"short_name": "Keurig Dr Pepper Inc.",
+"type": "EQUITY"
+},
+"KEYS": {
+"days": 3055,
+"first": "2014-10-20",
+"last": "2026-12-11",
+"long_name": "Keysight Technologies, Inc.",
+"short_name": "Keysight Technologies Inc.",
+"type": "EQUITY"
+},
+"KFT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/KFT?period1=0&period2=1797208388&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"KG": {
+"days": 4681,
+"first": "2008-05-06",
+"last": "2026-12-11",
+"long_name": "Kestrel Group Ltd",
+"short_name": "Kestrel Group, Ltd.",
+"type": "EQUITY"
+},
+"KHC": {
+"days": 2878,
+"first": "2015-07-06",
+"last": "2026-12-11",
+"long_name": "The Kraft Heinz Company",
+"short_name": "The Kraft Heinz Company",
+"type": "EQUITY"
+},
+"KKR": {
+"days": 4129,
+"first": "2010-07-15",
+"last": "2026-12-11",
+"long_name": "KKR & Co. Inc.",
+"short_name": "KKR & Co. Inc.",
+"type": "EQUITY"
+},
+"KMI": {
+"days": 3982,
+"first": "2011-02-11",
+"last": "2026-12-11",
+"long_name": "Kinder Morgan, Inc.",
+"short_name": "Kinder Morgan, Inc.",
+"type": "EQUITY"
+},
+"KMX": {
+"days": 7511,
+"first": "1997-02-04",
+"last": "2026-12-11",
+"long_name": "CarMax, Inc.",
+"short_name": "CarMax Inc",
+"type": "EQUITY"
+},
+"KO": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "The Coca-Cola Company",
+"short_name": "Coca-Cola Company (The)",
+"type": "EQUITY"
+},
+"KORS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/KORS?period1=0&period2=1797208402&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"KRFT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/KRFT?period1=0&period2=1797208412&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"KSE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/KSE?period1=0&period2=1797208422&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"KSS": {
+"days": 8703,
+"first": "1992-05-19",
+"last": "2026-12-11",
+"long_name": "Kohl's Corporation",
+"short_name": "Kohl's Corporation",
+"type": "EQUITY"
+},
+"KSU": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/KSU?period1=0&period2=1797208434&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"KVUE": {
+"days": 1,
+"first": "2026-10-30",
+"last": "2026-10-30",
+"long_name": "Kenvue Inc",
+"short_name": "Kenvue Inc.",
+"type": "EQUITY"
+},
+"LDOS": {
+"days": 5070,
+"first": "2006-10-17",
+"last": "2026-12-11",
+"long_name": "Leidos Holdings, Inc.",
+"short_name": "Leidos Holdings, Inc.",
+"type": "EQUITY"
+},
+"LDW": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LDW?period1=0&period2=1797208445&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LEG": {
+"days": 1,
+"first": "2026-08-26",
+"last": "2026-08-26",
+"long_name": "Leggett & Platt Inc",
+"short_name": "Leggett & Platt, Incorporated",
+"type": "EQUITY"
+},
+"LEH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LEH?period1=0&period2=1797208456&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LIFE": {
+"days": 220,
+"first": "2026-01-29",
+"last": "2026-12-11",
+"long_name": "Ethos Technologies Inc.",
+"short_name": "Ethos Technologies Inc.",
+"type": "EQUITY"
+},
+"LII": {
+"days": 6886,
+"first": "1999-07-29",
+"last": "2026-12-11",
+"long_name": "Lennox International Inc.",
+"short_name": "Lennox International, Inc.",
+"type": "EQUITY"
+},
+"LITE": {
+"days": 2865,
+"first": "2015-07-23",
+"last": "2026-12-11",
+"long_name": "Lumentum Holdings Inc.",
+"short_name": "Lumentum Holdings Inc.",
+"type": "EQUITY"
+},
+"LKQ": {
+"days": 5834,
+"first": "2003-10-06",
+"last": "2026-12-11",
+"long_name": "LKQ Corporation",
+"short_name": "LKQ Corporation",
+"type": "EQUITY"
+},
+"LLL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LLL?period1=0&period2=1797208469&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LLTC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LLTC?period1=0&period2=1797208480&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LM?period1=0&period2=1797208490&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LNC": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Lincoln National Corporation",
+"short_name": "Lincoln National Corporation",
+"type": "EQUITY"
+},
+"LNT": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Alliant Energy Corporation",
+"short_name": "Alliant Energy Corporation",
+"type": "EQUITY"
+},
+"LO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LO?period1=0&period2=1797208502&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LRCX": {
+"days": 10735,
+"first": "1984-05-04",
+"last": "2026-12-11",
+"long_name": "Lam Research Corporation",
+"short_name": "Lam Research Corporation",
+"type": "EQUITY"
+},
+"LSI": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LSI?period1=0&period2=1797208513&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LUK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LUK?period1=0&period2=1797208524&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LULU": {
+"days": 4876,
+"first": "2007-07-27",
+"last": "2026-12-11",
+"long_name": "lululemon athletica inc.",
+"short_name": "lululemon athletica inc.",
+"type": "EQUITY"
+},
+"LUMN": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Lumen Technologies, Inc.",
+"short_name": "Lumen Technologies, Inc.",
+"type": "EQUITY"
+},
+"LVLT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LVLT?period1=0&period2=1797208535&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LVS": {
+"days": 5533,
+"first": "2004-12-15",
+"last": "2026-12-11",
+"long_name": "Las Vegas Sands Corp.",
+"short_name": "Las Vegas Sands Corp.",
+"type": "EQUITY"
+},
+"LW": {
+"days": 2535,
+"first": "2016-11-10",
+"last": "2026-12-11",
+"long_name": "Lamb Weston Holdings, Inc.",
+"short_name": "Lamb Weston Holdings, Inc.",
+"type": "EQUITY"
+},
+"LXK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/LXK?period1=0&period2=1797208547&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"LYB": {
+"days": 4183,
+"first": "2010-04-28",
+"last": "2026-12-11",
+"long_name": "LyondellBasell Industries N.V.",
+"short_name": "LyondellBasell Industries NV",
+"type": "EQUITY"
+},
+"LYV": {
+"days": 5276,
+"first": "2005-12-21",
+"last": "2026-12-11",
+"long_name": "Live Nation Entertainment, Inc.",
+"short_name": "Live Nation Entertainment, Inc.",
+"type": "EQUITY"
+},
+"M": {
+"days": 8775,
+"first": "1992-02-05",
+"last": "2026-12-11",
+"long_name": "Macy's, Inc.",
+"short_name": "Macy's Inc",
+"type": "EQUITY"
+},
+"MAA": {
+"days": 8273,
+"first": "1994-01-28",
+"last": "2026-12-11",
+"long_name": "Mid-America Apartment Communities, Inc.",
+"short_name": "Mid-America Apartment Communiti",
+"type": "EQUITY"
+},
+"MAC": {
+"days": 8245,
+"first": "1994-03-10",
+"last": "2026-12-11",
+"long_name": "The Macerich Company",
+"short_name": "Macerich Company (The)",
+"type": "EQUITY"
+},
+"MAT": {
+"days": 12727,
+"first": "1976-06-17",
+"last": "2026-12-11",
+"long_name": "Mattel, Inc.",
+"short_name": "Mattel, Inc.",
+"type": "EQUITY"
+},
+"MBC": {
+"days": 1005,
+"first": "2022-12-09",
+"last": "2026-12-11",
+"long_name": "MasterBrand, Inc.",
+"short_name": "MasterBrand, Inc.",
+"type": "EQUITY"
+},
+"MBI": {
+"days": 9938,
+"first": "1987-07-01",
+"last": "2026-12-11",
+"long_name": "MBIA Inc.",
+"short_name": "MBIA Inc.",
+"type": "EQUITY"
+},
+"MCK": {
+"days": 8075,
+"first": "1994-11-10",
+"last": "2026-12-11",
+"long_name": "McKesson Corporation",
+"short_name": "McKesson Corporation",
+"type": "EQUITY"
+},
+"MDLZ": {
+"days": 6413,
+"first": "2001-06-13",
+"last": "2026-12-11",
+"long_name": "Mondelez International, Inc.",
+"short_name": "Mondelez International, Inc.",
+"type": "EQUITY"
+},
+"MDP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MDP?period1=0&period2=1797208565&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MDY": {
+"days": 7955,
+"first": "1995-05-04",
+"last": "2026-12-11",
+"long_name": "State Street SPDR S&P MIDCAP 400 ETF Trust",
+"short_name": "State Street SPDR S&P MIDCAP 40",
+"type": "ETF"
+},
+"MEE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MEE?period1=0&period2=1797208576&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MFE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MFE?period1=0&period2=1797208587&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MGM": {
+"days": 9727,
+"first": "1988-05-02",
+"last": "2026-12-11",
+"long_name": "MGM Resorts International",
+"short_name": "MGM Resorts International",
+"type": "EQUITY"
+},
+"MHK": {
+"days": 8736,
+"first": "1992-04-01",
+"last": "2026-12-11",
+"long_name": "Mohawk Industries, Inc.",
+"short_name": "Mohawk Industries, Inc.",
+"type": "EQUITY"
+},
+"MHS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MHS?period1=0&period2=1797208599&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MI": {
+"days": 2777,
+"first": "2015-11-25",
+"last": "2026-12-11",
+"long_name": "NFT Limited",
+"short_name": "NFT Limited",
+"type": "EQUITY"
+},
+"MIL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MIL?period1=0&period2=1797208610&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MJN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MJN?period1=0&period2=1797208620&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MKTX": {
+"days": 5560,
+"first": "2004-11-05",
+"last": "2026-12-11",
+"long_name": "MarketAxess Holdings Inc.",
+"short_name": "MarketAxess Holdings, Inc.",
+"type": "EQUITY"
+},
+"MLM": {
+"days": 8259,
+"first": "1994-02-17",
+"last": "2026-12-11",
+"long_name": "Martin Marietta Materials, Inc.",
+"short_name": "Martin Marietta Materials, Inc.",
+"type": "EQUITY"
+},
+"MMI": {
+"days": 3298,
+"first": "2013-10-31",
+"last": "2026-12-11",
+"long_name": "Marcus & Millichap, Inc.",
+"short_name": "Marcus & Millichap, Inc.",
+"type": "EQUITY"
+},
+"MNK": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MNK?period1=0&period2=1797208632&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MNST": {
+"days": 10332,
+"first": "1985-12-09",
+"last": "2026-12-11",
+"long_name": "Monster Beverage Corporation",
+"short_name": "Monster Beverage Corporation",
+"type": "EQUITY"
+},
+"MOH": {
+"days": 5900,
+"first": "2003-07-02",
+"last": "2026-12-11",
+"long_name": "Molina Healthcare, Inc.",
+"short_name": "Molina Healthcare Inc",
+"type": "EQUITY"
+},
+"MOLX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MOLX?period1=0&period2=1797208644&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MON": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MON?period1=0&period2=1797208654&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MOS": {
+"days": 9794,
+"first": "1988-01-26",
+"last": "2026-12-11",
+"long_name": "The Mosaic Company",
+"short_name": "Mosaic Company (The)",
+"type": "EQUITY"
+},
+"MPC": {
+"days": 3890,
+"first": "2011-06-24",
+"last": "2026-12-11",
+"long_name": "Marathon Petroleum Corporation",
+"short_name": "Marathon Petroleum Corporation",
+"type": "EQUITY"
+},
+"MPWR": {
+"days": 5550,
+"first": "2004-11-19",
+"last": "2026-12-11",
+"long_name": "Monolithic Power Systems, Inc.",
+"short_name": "Monolithic Power Systems, Inc.",
+"type": "EQUITY"
+},
+"MRNA": {
+"days": 2014,
+"first": "2018-12-07",
+"last": "2026-12-11",
+"long_name": "Moderna, Inc.",
+"short_name": "Moderna, Inc.",
+"type": "EQUITY"
+},
+"MRO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MRO?period1=0&period2=1797208667&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MRVL": {
+"days": 6652,
+"first": "2000-06-30",
+"last": "2026-12-11",
+"long_name": "Marvell Technology, Inc.",
+"short_name": "Marvell Technology, Inc.",
+"type": "EQUITY"
+},
+"MSCI": {
+"days": 4798,
+"first": "2007-11-15",
+"last": "2026-12-11",
+"long_name": "MSCI Inc.",
+"short_name": "MSCI Inc.",
+"type": "EQUITY"
+},
+"MSI": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "Motorola Solutions, Inc.",
+"short_name": "Motorola Solutions, Inc.",
+"type": "EQUITY"
+},
+"MTCH": {
+"days": 8534,
+"first": "1993-01-19",
+"last": "2026-12-11",
+"long_name": null,
+"short_name": "Match Group, Inc.",
+"type": "EQUITY"
+},
+"MTD": {
+"days": 7313,
+"first": "1997-11-14",
+"last": "2026-12-11",
+"long_name": "Mettler-Toledo International Inc.",
+"short_name": "Mettler-Toledo International, I",
+"type": "EQUITY"
+},
+"MUR": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Murphy Oil Corporation",
+"short_name": "Murphy Oil Corporation",
+"type": "EQUITY"
+},
+"MWW": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MWW?period1=0&period2=1797208681&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"MXIM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/MXIM?period1=0&period2=1797208691&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NAVI": {
+"days": 3183,
+"first": "2014-04-17",
+"last": "2026-12-11",
+"long_name": "Navient Holdings, Inc.",
+"short_name": "Navient Holdings, Inc.",
+"type": "EQUITY"
+},
+"NBL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NBL?period1=0&period2=1797208702&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NBR": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Nabors Industries Ltd.",
+"short_name": "Nabors Industries Ltd.",
+"type": "EQUITY"
+},
+"NCC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NCC?period1=0&period2=1797208713&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NCLH": {
+"days": 3496,
+"first": "2013-01-18",
+"last": "2026-12-11",
+"long_name": "Norwegian Cruise Line Holdings Ltd.",
+"short_name": "Norwegian Cruise Line Holdings ",
+"type": "EQUITY"
+},
+"NCR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NCR?period1=0&period2=1797208724&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NDSN": {
+"days": 11780,
+"first": "1980-03-18",
+"last": "2026-12-11",
+"long_name": "Nordson Corporation",
+"short_name": "Nordson Corporation",
+"type": "EQUITY"
+},
+"NE": {
+"days": 1385,
+"first": "2021-06-09",
+"last": "2026-12-11",
+"long_name": "Noble Corporation plc",
+"short_name": "Noble Corporation plc A",
+"type": "EQUITY"
+},
+"NFLX": {
+"days": 6179,
+"first": "2002-05-23",
+"last": "2026-12-11",
+"long_name": "Netflix, Inc.",
+"short_name": "Netflix, Inc.",
+"type": "EQUITY"
+},
+"NFX": {
+"days": 112,
+"first": "2026-07-07",
+"last": "2026-12-11",
+"long_name": "Corgi NFLX 2x Daily ETF",
+"short_name": "Corgi NFLX 2x Daily ETF",
+"type": "ETF"
+},
+"NKTR": {
+"days": 8209,
+"first": "1994-05-03",
+"last": "2026-12-11",
+"long_name": "Nektar Therapeutics",
+"short_name": "Nektar Therapeutics",
+"type": "EQUITY"
+},
+"NLSN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NLSN?period1=0&period2=1797208737&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NOV": {
+"days": 7578,
+"first": "1996-10-29",
+"last": "2026-12-11",
+"long_name": "NOV Inc.",
+"short_name": "NOV Inc.",
+"type": "EQUITY"
+},
+"NOVL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NOVL?period1=0&period2=1797208748&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NOW": {
+"days": 3634,
+"first": "2012-06-29",
+"last": "2026-12-11",
+"long_name": "ServiceNow, Inc.",
+"short_name": "ServiceNow, Inc.",
+"type": "EQUITY"
+},
+"NSM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NSM?period1=0&period2=1797208759&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NVLS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/NVLS?period1=0&period2=1797208770&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"NVR": {
+"days": 10429,
+"first": "1985-07-22",
+"last": "2026-12-11",
+"long_name": "NVR, Inc.",
+"short_name": "NVR, Inc.",
+"type": "EQUITY"
+},
+"NWL": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Newell Brands Inc.",
+"short_name": "Newell Brands Inc.",
+"type": "EQUITY"
+},
+"NWS": {
+"days": 3392,
+"first": "2013-06-19",
+"last": "2026-12-11",
+"long_name": "News Corporation",
+"short_name": "News Corporation",
+"type": "EQUITY"
+},
+"NWSA": {
+"days": 3392,
+"first": "2013-06-19",
+"last": "2026-12-11",
+"long_name": "News Corporation",
+"short_name": "News Corporation",
+"type": "EQUITY"
+},
+"NXPI": {
+"days": 4113,
+"first": "2010-08-06",
+"last": "2026-12-11",
+"long_name": "NXP Semiconductors N.V.",
+"short_name": "NXP Semiconductors N.V.",
+"type": "EQUITY"
+},
+"NYT": {
+"days": 13517,
+"first": "1973-05-03",
+"last": "2026-12-11",
+"long_name": "The New York Times Company",
+"short_name": "New York Times Company (The)",
+"type": "EQUITY"
+},
+"NYX": {
+"error": "'close'"
+},
+"O": {
+"days": 8092,
+"first": "1994-10-18",
+"last": "2026-12-11",
+"long_name": "Realty Income Corporation",
+"short_name": "Realty Income Corporation",
+"type": "EQUITY"
+},
+"ODFL": {
+"days": 8846,
+"first": "1991-10-24",
+"last": "2026-12-11",
+"long_name": "Old Dominion Freight Line, Inc.",
+"short_name": "Old Dominion Freight Line, Inc.",
+"type": "EQUITY"
+},
+"ODP": {
+"error": "'close'"
+},
+"OGN": {
+"days": 1,
+"first": "2026-12-10",
+"last": "2026-12-10",
+"long_name": "Organon & Co.",
+"short_name": "Organon & Co.",
+"type": "EQUITY"
+},
+"OI": {
+"days": 8813,
+"first": "1991-12-11",
+"last": "2026-12-11",
+"long_name": "O-I Glass, Inc.",
+"short_name": "O-I Glass, Inc.",
+"type": "EQUITY"
+},
+"OKTA": {
+"days": 2434,
+"first": "2017-04-07",
+"last": "2026-12-11",
+"long_name": "Okta, Inc.",
+"short_name": "Okta, Inc.",
+"type": "EQUITY"
+},
+"OMX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/OMX?period1=0&period2=1797208788&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ON": {
+"days": 6694,
+"first": "2000-05-02",
+"last": "2026-12-11",
+"long_name": "ON Semiconductor Corporation",
+"short_name": "ON Semiconductor Corporation",
+"type": "EQUITY"
+},
+"OTIS": {
+"days": 1693,
+"first": "2020-03-19",
+"last": "2026-12-11",
+"long_name": "Otis Worldwide Corporation",
+"short_name": "Otis Worldwide Corporation",
+"type": "EQUITY"
+},
+"P": {
+"days": 2813,
+"first": "2015-10-06",
+"last": "2026-12-11",
+"long_name": "Everpure, Inc.",
+"short_name": "Everpure, Inc.",
+"type": "EQUITY"
+},
+"PANW": {
+"days": 3620,
+"first": "2012-07-20",
+"last": "2026-12-11",
+"long_name": "Palo Alto Networks, Inc.",
+"short_name": "Palo Alto Networks, Inc.",
+"type": "EQUITY"
+},
+"PAYC": {
+"days": 3185,
+"first": "2014-04-15",
+"last": "2026-12-11",
+"long_name": "Paycom Software, Inc.",
+"short_name": "Paycom Software, Inc.",
+"type": "EQUITY"
+},
+"PBCT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PBCT?period1=0&period2=1797208801&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PBI": {
+"days": 13747,
+"first": "1972-06-01",
+"last": "2026-12-11",
+"long_name": "Pitney Bowes Inc.",
+"short_name": "Pitney Bowes Inc.",
+"type": "EQUITY"
+},
+"PCG": {
+"days": 13747,
+"first": "1972-06-01",
+"last": "2026-12-11",
+"long_name": "PG&E Corporation",
+"short_name": "Pacific Gas & Electric Co.",
+"type": "EQUITY"
+},
+"PCL": {
+"days": 342,
+"first": "2025-08-05",
+"last": "2026-12-11",
+"long_name": "PGIM Corporate Bond 10+ Year ETF",
+"short_name": "PGIM Corporate Bond 10+ Year ET",
+"type": "ETF"
+},
+"PCLN": {
+"days": 291,
+"first": "2025-10-16",
+"last": "2026-12-11",
+"long_name": "Pictet Cleaner Planet ETF",
+"short_name": "Pictet Cleaner Planet ETF",
+"type": "ETF"
+},
+"PCP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PCP?period1=0&period2=1797208814&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PCS": {
+"days": 344,
+"first": "2025-08-01",
+"last": "2026-12-11",
+"long_name": "PGIM Corporate Bond 0-5 Year ETF",
+"short_name": "PGIM Corporate Bond 0-5 Year ET",
+"type": "ETF"
+},
+"PDCO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PDCO?period1=0&period2=1797208825&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PENN": {
+"days": 8192,
+"first": "1994-05-26",
+"last": "2026-12-11",
+"long_name": "PENN Entertainment, Inc.",
+"short_name": "PENN Entertainment, Inc.",
+"type": "EQUITY"
+},
+"PETM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PETM?period1=0&period2=1797208835&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PGN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PGN?period1=0&period2=1797208846&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PKG": {
+"days": 6759,
+"first": "2000-01-28",
+"last": "2026-12-11",
+"long_name": "Packaging Corporation of America",
+"short_name": "Packaging Corporation of Americ",
+"type": "EQUITY"
+},
+"PLL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PLL?period1=0&period2=1797208857&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PLTR": {
+"days": 1558,
+"first": "2020-09-30",
+"last": "2026-12-11",
+"long_name": "Palantir Technologies Inc.",
+"short_name": "Palantir Technologies Inc.",
+"type": "EQUITY"
+},
+"PNR": {
+"days": 13517,
+"first": "1973-05-03",
+"last": "2026-12-11",
+"long_name": "Pentair plc",
+"short_name": "Pentair plc.",
+"type": "EQUITY"
+},
+"PODD": {
+"days": 4927,
+"first": "2007-05-15",
+"last": "2026-12-11",
+"long_name": "Insulet Corporation",
+"short_name": "Insulet Corporation",
+"type": "EQUITY"
+},
+"POM": {
+"days": 297,
+"first": "2025-10-08",
+"last": "2026-12-11",
+"long_name": "Pomdoctor Limited",
+"short_name": "POMDOCTOR LIMITED",
+"type": "EQUITY"
+},
+"POOL": {
+"days": 7842,
+"first": "1995-10-13",
+"last": "2026-12-11",
+"long_name": "Pool Corporation",
+"short_name": "Pool Corporation",
+"type": "EQUITY"
+},
+"PRGO": {
+"days": 8809,
+"first": "1991-12-17",
+"last": "2026-12-11",
+"long_name": "Perrigo Company plc",
+"short_name": "Perrigo Company plc",
+"type": "EQUITY"
+},
+"PSX": {
+"days": 3689,
+"first": "2012-04-12",
+"last": "2026-12-11",
+"long_name": "Phillips 66",
+"short_name": "Phillips 66",
+"type": "EQUITY"
+},
+"PTC": {
+"days": 9320,
+"first": "1989-12-08",
+"last": "2026-12-11",
+"long_name": "PTC Inc.",
+"short_name": "PTC Inc.",
+"type": "EQUITY"
+},
+"PTV": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PTV?period1=0&period2=1797208872&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PVH": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "PVH Corp.",
+"short_name": "PVH Corp.",
+"type": "EQUITY"
+},
+"PXD": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/PXD?period1=0&period2=1797208883&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"PYPL": {
+"days": 2878,
+"first": "2015-07-06",
+"last": "2026-12-11",
+"long_name": "PayPal Holdings, Inc.",
+"short_name": "PayPal Holdings, Inc.",
+"type": "EQUITY"
+},
+"Q": {
+"days": 284,
+"first": "2025-10-27",
+"last": "2026-12-11",
+"long_name": "Qnity Electronics, Inc.",
+"short_name": "Qnity Electronics, Inc.",
+"type": "EQUITY"
+},
+"QEP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/QEP?period1=0&period2=1797208894&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"QRVO": {
+"days": 1,
+"first": "2026-10-02",
+"last": "2026-10-02",
+"long_name": "Qorvo, Inc.",
+"short_name": "Qorvo, Inc.",
+"type": "EQUITY"
+},
+"QTRN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/QTRN?period1=0&period2=1797208905&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"R": {
+"days": 11833,
+"first": "1980-01-02",
+"last": "2026-12-11",
+"long_name": "Ryder System, Inc.",
+"short_name": "Ryder System, Inc.",
+"type": "EQUITY"
+},
+"RAD": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RAD?period1=0&period2=1797208916&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RAI": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RAI?period1=0&period2=1797208926&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RCL": {
+"days": 8465,
+"first": "1993-04-28",
+"last": "2026-12-11",
+"long_name": "Royal Caribbean Cruises Ltd.",
+"short_name": "Royal Caribbean Cruises Ltd.",
+"type": "EQUITY"
+},
+"RDC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RDC?period1=0&period2=1797208937&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RDDT": {
+"days": 685,
+"first": "2024-03-21",
+"last": "2026-12-11",
+"long_name": "Reddit, Inc.",
+"short_name": "Reddit, Inc.",
+"type": "EQUITY"
+},
+"RE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RE?period1=0&period2=1797208948&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"REG": {
+"days": 8336,
+"first": "1993-10-29",
+"last": "2026-12-11",
+"long_name": "Regency Centers Corporation",
+"short_name": "Regency Centers Corporation",
+"type": "EQUITY"
+},
+"REGN": {
+"days": 8990,
+"first": "1991-04-02",
+"last": "2026-12-11",
+"long_name": "Regeneron Pharmaceuticals, Inc.",
+"short_name": "Regeneron Pharmaceuticals, Inc.",
+"type": "EQUITY"
+},
+"RHI": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Robert Half Inc.",
+"short_name": "Robert Half Inc.",
+"type": "EQUITY"
+},
+"RHT": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RHT?period1=0&period2=1797208960&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RIG": {
+"days": 8443,
+"first": "1993-05-28",
+"last": "2026-12-11",
+"long_name": "Transocean Ltd.",
+"short_name": "Transocean Ltd (Switzerland)",
+"type": "EQUITY"
+},
+"RJF": {
+"days": 10948,
+"first": "1983-07-01",
+"last": "2026-12-11",
+"long_name": "Raymond James Financial, Inc.",
+"short_name": "Raymond James Financial, Inc.",
+"type": "EQUITY"
+},
+"RKT": {
+"days": 1596,
+"first": "2020-08-06",
+"last": "2026-12-11",
+"long_name": "Rocket Companies, Inc.",
+"short_name": "Rocket Companies, Inc.",
+"type": "EQUITY"
+},
+"RMD": {
+"days": 7935,
+"first": "1995-06-02",
+"last": "2026-12-11",
+"long_name": "ResMed Inc.",
+"short_name": "ResMed Inc.",
+"type": "EQUITY"
+},
+"ROK": {
+"days": 11328,
+"first": "1981-12-31",
+"last": "2026-12-11",
+"long_name": "Rockwell Automation, Inc.",
+"short_name": "Rockwell Automation, Inc.",
+"type": "EQUITY"
+},
+"ROL": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Rollins, Inc.",
+"short_name": "Rollins, Inc.",
+"type": "EQUITY"
+},
+"ROST": {
+"days": 10416,
+"first": "1985-08-08",
+"last": "2026-12-11",
+"long_name": "Ross Stores, Inc.",
+"short_name": "Ross Stores, Inc.",
+"type": "EQUITY"
+},
+"RRC": {
+"days": 11715,
+"first": "1980-06-19",
+"last": "2026-12-11",
+"long_name": "Range Resources Corporation",
+"short_name": "Range Resources Corporation",
+"type": "EQUITY"
+},
+"RRD": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RRD?period1=0&period2=1797208976&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RSH": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RSH?period1=0&period2=1797208986&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RSP": {
+"days": 5943,
+"first": "2003-05-01",
+"last": "2026-12-11",
+"long_name": "Invesco S&P 500 Equal Weight ETF",
+"short_name": "Invesco S&P 500 Equal Weight ET",
+"type": "ETF"
+},
+"RTN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RTN?period1=0&period2=1797208998&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"RX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/RX?period1=0&period2=1797209008&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"S": {
+"days": 1370,
+"first": "2021-06-30",
+"last": "2026-12-11",
+"long_name": "SentinelOne, Inc.",
+"short_name": "SentinelOne, Inc.",
+"type": "EQUITY"
+},
+"SAI": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SAI?period1=0&period2=1797209019&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SATS": {
+"days": 38,
+"first": "2026-10-20",
+"last": "2026-12-11",
+"long_name": "Strive, Inc.",
+"short_name": "Strive, Inc. - 15.00% Series A ",
+"type": "EQUITY"
+},
+"SBAC": {
+"days": 6916,
+"first": "1999-06-16",
+"last": "2026-12-11",
+"long_name": "SBA Communications Corporation",
+"short_name": "SBA Communications Corporation",
+"type": "EQUITY"
+},
+"SBL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SBL?period1=0&period2=1797209031&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SBNY": {
+"days": 584,
+"first": "2024-08-15",
+"last": "2026-12-11",
+"long_name": "Signature Bank",
+"short_name": "Signature Bank (New York, NY)",
+"type": "EQUITY"
+},
+"SBUX": {
+"days": 8676,
+"first": "1992-06-26",
+"last": "2026-12-11",
+"long_name": "Starbucks Corporation",
+"short_name": "Starbucks Corporation",
+"type": "EQUITY"
+},
+"SCG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SCG?period1=0&period2=1797209042&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SE": {
+"days": 2298,
+"first": "2017-10-20",
+"last": "2026-12-11",
+"long_name": "Sea Limited",
+"short_name": "Sea Limited",
+"type": "EQUITY"
+},
+"SEDG": {
+"days": 2947,
+"first": "2015-03-26",
+"last": "2026-12-11",
+"long_name": "SolarEdge Technologies, Inc.",
+"short_name": "SolarEdge Technologies, Inc.",
+"type": "EQUITY"
+},
+"SEE": {
+"error": "'close'"
+},
+"SGP": {
+"days": 214,
+"first": "2026-02-06",
+"last": "2026-12-11",
+"long_name": "SpyGlass Pharma, Inc.",
+"short_name": "SpyGlass Pharma, Inc.",
+"type": "EQUITY"
+},
+"SHLD": {
+"days": 815,
+"first": "2023-09-14",
+"last": "2026-12-11",
+"long_name": "Global X Defense Tech ETF",
+"short_name": "Global X Defense Tech ETF",
+"type": "ETF"
+},
+"SIAL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SIAL?period1=0&period2=1797209055&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SIG": {
+"days": 9676,
+"first": "1988-07-14",
+"last": "2026-12-11",
+"long_name": "Signet Jewelers Limited",
+"short_name": "Signet Jewelers Limited",
+"type": "EQUITY"
+},
+"SII": {
+"days": 4229,
+"first": "2010-02-22",
+"last": "2026-12-11",
+"long_name": "Sprott Inc.",
+"short_name": "Sprott Inc.",
+"type": "EQUITY"
+},
+"SIVB": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SIVB?period1=0&period2=1797209067&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SLE": {
+"days": 8,
+"first": "2026-12-02",
+"last": "2026-12-11",
+"long_name": "Super League Enterprise Inc",
+"short_name": "Super League Enterprise, Inc.",
+"type": "EQUITY"
+},
+"SLG": {
+"days": 7377,
+"first": "1997-08-15",
+"last": "2026-12-11",
+"long_name": "SL Green Realty Corp.",
+"short_name": "SL Green Realty Corp",
+"type": "EQUITY"
+},
+"SLM": {
+"days": 10890,
+"first": "1983-09-23",
+"last": "2026-12-11",
+"long_name": "SLM Corporation",
+"short_name": "SLM Corporation",
+"type": "EQUITY"
+},
+"SLR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SLR?period1=0&period2=1797209080&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SMCI": {
+"days": 4959,
+"first": "2007-03-29",
+"last": "2026-12-11",
+"long_name": "Super Micro Computer, Inc.",
+"short_name": "Super Micro Computer, Inc.",
+"type": "EQUITY"
+},
+"SMS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SMS?period1=0&period2=1797209091&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SN": {
+"days": 847,
+"first": "2023-07-31",
+"last": "2026-12-11",
+"long_name": "SharkNinja, Inc.",
+"short_name": "SharkNinja, Inc.",
+"type": "EQUITY"
+},
+"SNDK": {
+"days": 460,
+"first": "2025-02-13",
+"last": "2026-12-11",
+"long_name": "Sandisk Corporation",
+"short_name": "Sandisk Corporation",
+"type": "EQUITY"
+},
+"SNI": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SNI?period1=0&period2=1797209102&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SNPS": {
+"days": 8761,
+"first": "1992-02-26",
+"last": "2026-12-11",
+"long_name": "Synopsys, Inc.",
+"short_name": "Synopsys, Inc.",
+"type": "EQUITY"
+},
+"SO": {
+"days": 11328,
+"first": "1981-12-31",
+"last": "2026-12-11",
+"long_name": "The Southern Company",
+"short_name": "Southern Company (The)",
+"type": "EQUITY"
+},
+"SOLS": {
+"days": 289,
+"first": "2025-10-20",
+"last": "2026-12-11",
+"long_name": "Solstice Advanced Materials, Inc.",
+"short_name": "Solstice Advanced Materials Inc",
+"type": "EQUITY"
+},
+"SOLV": {
+"days": 682,
+"first": "2024-03-26",
+"last": "2026-12-11",
+"long_name": "Solventum Corporation",
+"short_name": "Solventum Corporation",
+"type": "EQUITY"
+},
+"SPLS": {
+"days": 228,
+"first": "2026-01-16",
+"last": "2026-12-11",
+"long_name": "PIMCO US Stocks PLUS Active Bond Exchange Traded Fund",
+"short_name": "PIMCO US Stocks PLUS Active Bon",
+"type": "ETF"
+},
+"SPY": {
+"days": 8526,
+"first": "1993-01-29",
+"last": "2026-12-11",
+"long_name": "State Street SPDR S&P 500 ETF Trust",
+"short_name": "State Street SPDR S&P 500 ETF T",
+"type": "ETF"
+},
+"SRCL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SRCL?period1=0&period2=1797209117&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"STE": {
+"days": 8695,
+"first": "1992-06-01",
+"last": "2026-12-11",
+"long_name": "STERIS plc",
+"short_name": "STERIS plc (Ireland)",
+"type": "EQUITY"
+},
+"STI": {
+"days": 1159,
+"first": "2022-05-02",
+"last": "2026-12-11",
+"long_name": "Solidion Technology, Inc.",
+"short_name": "Solidion Technology, Inc.",
+"type": "EQUITY"
+},
+"STJ": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/STJ?period1=0&period2=1797209129&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"STLD": {
+"days": 7560,
+"first": "1996-11-22",
+"last": "2026-12-11",
+"long_name": "Steel Dynamics, Inc.",
+"short_name": "Steel Dynamics, Inc.",
+"type": "EQUITY"
+},
+"STR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/STR?period1=0&period2=1797209140&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"STX": {
+"days": 6039,
+"first": "2002-12-11",
+"last": "2026-12-11",
+"long_name": "Seagate Technology Holdings plc",
+"short_name": "Seagate Technology Holdings PLC",
+"type": "EQUITY"
+},
+"STZ": {
+"days": 8747,
+"first": "1992-03-17",
+"last": "2026-12-11",
+"long_name": "Constellation Brands, Inc.",
+"short_name": "Constellation Brands, Inc.",
+"type": "EQUITY"
+},
+"SUN": {
+"days": 3577,
+"first": "2012-09-20",
+"last": "2026-12-11",
+"long_name": "Sunoco LP",
+"short_name": "Sunoco LP",
+"type": "EQUITY"
+},
+"SVU": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SVU?period1=0&period2=1797209152&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SWKS": {
+"days": 10648,
+"first": "1984-09-07",
+"last": "2026-12-11",
+"long_name": "Skyworks Solutions, Inc.",
+"short_name": "Skyworks Solutions, Inc.",
+"type": "EQUITY"
+},
+"SWN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SWN?period1=0&period2=1797209164&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SWY": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/SWY?period1=0&period2=1797209174&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"SYF": {
+"days": 3111,
+"first": "2014-07-31",
+"last": "2026-12-11",
+"long_name": "Synchrony Financial",
+"short_name": "Synchrony Financial",
+"type": "EQUITY"
+},
+"T": {
+"days": 10849,
+"first": "1983-11-21",
+"last": "2026-12-11",
+"long_name": "AT&T Inc.",
+"short_name": "AT&T Inc.",
+"type": "EQUITY"
+},
+"TAP": {
+"days": 12984,
+"first": "1975-06-12",
+"last": "2026-12-11",
+"long_name": "Molson Coors Beverage Company",
+"short_name": "Molson Coors Beverage Company",
+"type": "EQUITY"
+},
+"TDC": {
+"days": 4831,
+"first": "2007-10-01",
+"last": "2026-12-11",
+"long_name": "Teradata Corporation",
+"short_name": "Teradata Corporation",
+"type": "EQUITY"
+},
+"TDG": {
+"days": 5220,
+"first": "2006-03-15",
+"last": "2026-12-11",
+"long_name": "TransDigm Group Incorporated",
+"short_name": "Transdigm Group Incorporated",
+"type": "EQUITY"
+},
+"TDY": {
+"days": 6804,
+"first": "1999-11-23",
+"last": "2026-12-11",
+"long_name": "Teledyne Technologies Incorporated",
+"short_name": "Teledyne Technologies Incorpora",
+"type": "EQUITY"
+},
+"TE": {
+"days": 1740,
+"first": "2020-01-10",
+"last": "2026-12-11",
+"long_name": "T1 Energy Inc.",
+"short_name": "T1 Energy Inc.",
+"type": "EQUITY"
+},
+"TECH": {
+"days": 1,
+"first": "2026-12-01",
+"last": "2026-12-01",
+"long_name": "Bio-Techne Corp",
+"short_name": "Bio-Techne Corp",
+"type": "EQUITY"
+},
+"TEG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TEG?period1=0&period2=1797209190&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TEL": {
+"days": 4906,
+"first": "2007-06-14",
+"last": "2026-12-11",
+"long_name": "TE Connectivity plc",
+"short_name": "TE Connectivity plc",
+"type": "EQUITY"
+},
+"TER": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Teradyne, Inc.",
+"short_name": "Teradyne, Inc.",
+"type": "EQUITY"
+},
+"TFCF": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TFCF?period1=0&period2=1797209202&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TFCFA": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TFCFA?period1=0&period2=1797209212&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TFX": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Teleflex Incorporated",
+"short_name": "Teleflex Incorporated",
+"type": "EQUITY"
+},
+"TGNA": {
+"error": "'close'"
+},
+"THC": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Tenet Healthcare Corporation",
+"short_name": "Tenet Healthcare Corporation",
+"type": "EQUITY"
+},
+"TIE": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TIE?period1=0&period2=1797209224&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TIF": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TIF?period1=0&period2=1797209235&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TKO": {
+"days": 6829,
+"first": "1999-10-19",
+"last": "2026-12-11",
+"long_name": "TKO Group Holdings, Inc.",
+"short_name": "TKO Group Holdings, Inc.",
+"type": "EQUITY"
+},
+"TLAB": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TLAB?period1=0&period2=1797209246&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TMC": {
+"days": 1320,
+"first": "2021-09-10",
+"last": "2026-12-11",
+"long_name": "TMC the metals company Inc.",
+"short_name": "TMC the metals company Inc.",
+"type": "EQUITY"
+},
+"TMUS": {
+"days": 4945,
+"first": "2007-04-19",
+"last": "2026-12-11",
+"long_name": "T-Mobile US, Inc.",
+"short_name": "T-Mobile US, Inc.",
+"type": "EQUITY"
+},
+"TPL": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Texas Pacific Land Corporation",
+"short_name": "Texas Pacific Land Corporation",
+"type": "EQUITY"
+},
+"TRB": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TRB?period1=0&period2=1797209258&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TRGP": {
+"days": 4028,
+"first": "2010-12-07",
+"last": "2026-12-11",
+"long_name": "Targa Resources Corp.",
+"short_name": "Targa Resources, Inc.",
+"type": "EQUITY"
+},
+"TRIP": {
+"days": 3775,
+"first": "2011-12-07",
+"last": "2026-12-11",
+"long_name": "Tripadvisor, Inc.",
+"short_name": "TripAdvisor, Inc.",
+"type": "EQUITY"
+},
+"TRMB": {
+"days": 9166,
+"first": "1990-07-20",
+"last": "2026-12-11",
+"long_name": "Trimble Inc.",
+"short_name": "Trimble Inc.",
+"type": "EQUITY"
+},
+"TSCO": {
+"days": 8259,
+"first": "1994-02-17",
+"last": "2026-12-11",
+"long_name": "Tractor Supply Company",
+"short_name": "Tractor Supply Company",
+"type": "EQUITY"
+},
+"TSG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TSG?period1=0&period2=1797209271&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TSLA": {
+"days": 4140,
+"first": "2010-06-29",
+"last": "2026-12-11",
+"long_name": "Tesla, Inc.",
+"short_name": "Tesla, Inc.",
+"type": "EQUITY"
+},
+"TSO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TSO?period1=0&period2=1797209282&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TSS": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TSS?period1=0&period2=1797209293&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TTD": {
+"days": 2571,
+"first": "2016-09-21",
+"last": "2026-12-11",
+"long_name": "The Trade Desk, Inc.",
+"short_name": "The Trade Desk, Inc.",
+"type": "EQUITY"
+},
+"TTWO": {
+"days": 7463,
+"first": "1997-04-15",
+"last": "2026-12-11",
+"long_name": "Take-Two Interactive Software, Inc.",
+"short_name": "Take-Two Interactive Software, ",
+"type": "EQUITY"
+},
+"TWC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TWC?period1=0&period2=1797209304&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TWLO": {
+"days": 2633,
+"first": "2016-06-23",
+"last": "2026-12-11",
+"long_name": "Twilio Inc.",
+"short_name": "Twilio Inc.",
+"type": "EQUITY"
+},
+"TWTR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TWTR?period1=0&period2=1797209315&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TWX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TWX?period1=0&period2=1797209326&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TXN": {
+"days": 13747,
+"first": "1972-06-01",
+"last": "2026-12-11",
+"long_name": "Texas Instruments Incorporated",
+"short_name": "Texas Instruments Incorporated",
+"type": "EQUITY"
+},
+"TYC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/TYC?period1=0&period2=1797209337&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"TYL": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Tyler Technologies, Inc.",
+"short_name": "Tyler Technologies, Inc.",
+"type": "EQUITY"
+},
+"UA": {
+"days": 2697,
+"first": "2016-03-23",
+"last": "2026-12-11",
+"long_name": "Under Armour, Inc.",
+"short_name": "Under Armour, Inc.",
+"type": "EQUITY"
+},
+"UA-C": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/UA-C?period1=0&period2=1797209349&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"UAA": {
+"days": 5298,
+"first": "2005-11-18",
+"last": "2026-12-11",
+"long_name": "Under Armour, Inc.",
+"short_name": "Under Armour, Inc.",
+"type": "EQUITY"
+},
+"UAL": {
+"days": 5246,
+"first": "2006-02-06",
+"last": "2026-12-11",
+"long_name": "United Airlines Holdings, Inc.",
+"short_name": "United Airlines Holdings, Inc.",
+"type": "EQUITY"
+},
+"UBER": {
+"days": 1909,
+"first": "2019-05-10",
+"last": "2026-12-11",
+"long_name": "Uber Technologies, Inc.",
+"short_name": "Uber Technologies, Inc.",
+"type": "EQUITY"
+},
+"UDR": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "UDR, Inc.",
+"short_name": "UDR, Inc.",
+"type": "EQUITY"
+},
+"UHS": {
+"days": 11450,
+"first": "1981-07-09",
+"last": "2026-12-11",
+"long_name": "Universal Health Services, Inc.",
+"short_name": "Universal Health Services, Inc.",
+"type": "EQUITY"
+},
+"ULTA": {
+"days": 4813,
+"first": "2007-10-25",
+"last": "2026-12-11",
+"long_name": "Ulta Beauty, Inc.",
+"short_name": "Ulta Beauty, Inc.",
+"type": "EQUITY"
+},
+"UNM": {
+"days": 10101,
+"first": "1986-11-06",
+"last": "2026-12-11",
+"long_name": "Unum Group",
+"short_name": "Unum Group",
+"type": "EQUITY"
+},
+"URBN": {
+"days": 8329,
+"first": "1993-11-09",
+"last": "2026-12-11",
+"long_name": "Urban Outfitters, Inc.",
+"short_name": "Urban Outfitters, Inc.",
+"type": "EQUITY"
+},
+"URI": {
+"days": 7290,
+"first": "1997-12-18",
+"last": "2026-12-11",
+"long_name": "United Rentals, Inc.",
+"short_name": "United Rentals, Inc.",
+"type": "EQUITY"
+},
+"USL": {
+"days": 4784,
+"first": "2007-12-06",
+"last": "2026-12-11",
+"long_name": "United States 12 Month Oil Fund, LP",
+"short_name": "United States 12 Month Oil",
+"type": "ETF"
+},
+"V": {
+"days": 4714,
+"first": "2008-03-19",
+"last": "2026-12-11",
+"long_name": "Visa Inc.",
+"short_name": "Visa Inc.",
+"type": "EQUITY"
+},
+"VAR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/VAR?period1=0&period2=1797209366&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"VEEV": {
+"days": 3309,
+"first": "2013-10-16",
+"last": "2026-12-11",
+"long_name": "Veeva Systems Inc.",
+"short_name": "Veeva Systems Inc.",
+"type": "EQUITY"
+},
+"VFC": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "V.F. Corporation",
+"short_name": "V.F. Corporation",
+"type": "EQUITY"
+},
+"VIAB": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/VIAB?period1=0&period2=1797209377&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"VICI": {
+"days": 2249,
+"first": "2018-01-02",
+"last": "2026-12-11",
+"long_name": "VICI Properties Inc.",
+"short_name": "VICI Properties Inc.",
+"type": "EQUITY"
+},
+"VLTO": {
+"days": 801,
+"first": "2023-10-04",
+"last": "2026-12-11",
+"long_name": "Veralto Corporation",
+"short_name": "Veralto Corp",
+"type": "EQUITY"
+},
+"VNO": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Vornado Realty Trust",
+"short_name": "Vornado Realty Trust",
+"type": "EQUITY"
+},
+"VNT": {
+"days": 1562,
+"first": "2020-09-24",
+"last": "2026-12-11",
+"long_name": "Vontier Corporation",
+"short_name": "Vontier Corporation",
+"type": "EQUITY"
+},
+"VRSK": {
+"days": 4322,
+"first": "2009-10-07",
+"last": "2026-12-11",
+"long_name": "Verisk Analytics, Inc.",
+"short_name": "Verisk Analytics, Inc.",
+"type": "EQUITY"
+},
+"VRT": {
+"days": 2102,
+"first": "2018-08-02",
+"last": "2026-12-11",
+"long_name": "Vertiv Holdings Co",
+"short_name": "Vertiv Holdings, LLC",
+"type": "EQUITY"
+},
+"VRTX": {
+"days": 8911,
+"first": "1991-07-24",
+"last": "2026-12-11",
+"long_name": "Vertex Pharmaceuticals Incorporated",
+"short_name": "Vertex Pharmaceuticals Incorpor",
+"type": "EQUITY"
+},
+"VST": {
+"days": 2561,
+"first": "2016-10-05",
+"last": "2026-12-11",
+"long_name": "Vistra Corp.",
+"short_name": "Vistra Corp.",
+"type": "EQUITY"
+},
+"VTR": {
+"days": 7449,
+"first": "1997-05-05",
+"last": "2026-12-11",
+"long_name": "Ventas, Inc.",
+"short_name": "Ventas, Inc.",
+"type": "EQUITY"
+},
+"VYLR": {
+"days": 51,
+"first": "2026-10-01",
+"last": "2026-12-11",
+"long_name": "Vylor Inc.",
+"short_name": "Vylor Inc.",
+"type": "EQUITY"
+},
+"WAB": {
+"days": 7925,
+"first": "1995-06-16",
+"last": "2026-12-11",
+"long_name": "Westinghouse Air Brake Technologies Corporation",
+"short_name": "Westinghouse Air Brake Technolo",
+"type": "EQUITY"
+},
+"WB": {
+"days": 3183,
+"first": "2014-04-17",
+"last": "2026-12-11",
+"long_name": "Weibo Corporation",
+"short_name": "Weibo Corporation",
+"type": "EQUITY"
+},
+"WBA": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WBA?period1=0&period2=1797209393&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WBD": {
+"days": 1,
+"first": "2026-10-05",
+"last": "2026-10-05",
+"long_name": "Warner Bros. Discovery Inc",
+"short_name": "Warner Bros. Discovery, Inc. - ",
+"type": "EQUITY"
+},
+"WCG": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WCG?period1=0&period2=1797209404&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WDAY": {
+"days": 3561,
+"first": "2012-10-12",
+"last": "2026-12-11",
+"long_name": "Workday, Inc.",
+"short_name": "Workday, Inc.",
+"type": "EQUITY"
+},
+"WDC": {
+"days": 12128,
+"first": "1978-10-31",
+"last": "2026-12-11",
+"long_name": "Western Digital Corporation",
+"short_name": "Western Digital Corporation",
+"type": "EQUITY"
+},
+"WFM": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WFM?period1=0&period2=1797209416&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WFR": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WFR?period1=0&period2=1797209426&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WHR": {
+"days": 13567,
+"first": "1973-02-21",
+"last": "2026-12-11",
+"long_name": "Whirlpool Corporation",
+"short_name": "Whirlpool Corporation",
+"type": "EQUITY"
+},
+"WIN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WIN?period1=0&period2=1797209437&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WLP": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WLP?period1=0&period2=1797209447&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WLTW": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WLTW?period1=0&period2=1797209458&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WPX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WPX?period1=0&period2=1797209468&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"WRB": {
+"days": 13397,
+"first": "1973-10-23",
+"last": "2026-12-11",
+"long_name": "W. R. Berkley Corporation",
+"short_name": "W.R. Berkley Corporation",
+"type": "EQUITY"
+},
+"WSM": {
+"days": 10945,
+"first": "1983-07-07",
+"last": "2026-12-11",
+"long_name": "Williams-Sonoma, Inc.",
+"short_name": "Williams-Sonoma, Inc.",
+"type": "EQUITY"
+},
+"WST": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "West Pharmaceutical Services, Inc.",
+"short_name": "West Pharmaceutical Services, I",
+"type": "EQUITY"
+},
+"WTW": {
+"days": 6414,
+"first": "2001-06-12",
+"last": "2026-12-11",
+"long_name": "Willis Towers Watson Public Limited Company",
+"short_name": "Willis Towers Watson Public Lim",
+"type": "EQUITY"
+},
+"WU": {
+"days": 5081,
+"first": "2006-10-02",
+"last": "2026-12-11",
+"long_name": "The Western Union Company",
+"short_name": "Western Union Company (The)",
+"type": "EQUITY"
+},
+"WYN": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/WYN?period1=0&period2=1797209482&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"X": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/X?period1=0&period2=1797209492&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"XEC": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/XEC?period1=0&period2=1797209502&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"XL": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/XL?period1=0&period2=1797209513&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"XLNX": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/XLNX?period1=0&period2=1797209523&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"XRAY": {
+"days": 9909,
+"first": "1987-08-12",
+"last": "2026-12-11",
+"long_name": "DENTSPLY SIRONA Inc.",
+"short_name": "DENTSPLY SIRONA Inc.",
+"type": "EQUITY"
+},
+"XRX": {
+"days": 14359,
+"first": "1970-01-02",
+"last": "2026-12-11",
+"long_name": "Xerox Holdings Corporation",
+"short_name": "Xerox Holdings Corporation",
+"type": "EQUITY"
+},
+"XTO": {
+"error": "'close'"
+},
+"XYL": {
+"days": 3813,
+"first": "2011-10-13",
+"last": "2026-12-11",
+"long_name": "Xylem Inc.",
+"short_name": "Xylem Inc.",
+"type": "EQUITY"
+},
+"XYZ": {
+"days": 2781,
+"first": "2015-11-19",
+"last": "2026-12-11",
+"long_name": "Block, Inc.",
+"short_name": "Block, Inc.",
+"type": "EQUITY"
+},
+"YHOO": {
+"error": "https://query1.finance.yahoo.com/v8/finance/chart/YHOO?period1=0&period2=1797209536&interval=1d&events=div%2Csplit&includeAdjustedClose=true: HTTP Error 404: Not Found"
+},
+"ZBRA": {
+"days": 8895,
+"first": "1991-08-15",
+"last": "2026-12-11",
+"long_name": "Zebra Technologies Corporation",
+"short_name": "Zebra Technologies Corporation",
+"type": "EQUITY"
+},
+"ZION": {
+"days": 11781,
+"first": "1980-03-17",
+"last": "2026-12-11",
+"long_name": "Zions Bancorporation, National Association",
+"short_name": "Zions Bancorporation N.A.",
+"type": "EQUITY"
+},
+"ZTS": {
+"days": 3487,
+"first": "2013-02-01",
+"last": "2026-12-11",
+"long_name": "Zoetis Inc.",
+"short_name": "Zoetis Inc.",
+"type": "EQUITY"
+}
+}
+}
