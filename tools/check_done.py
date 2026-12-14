@@ -1062,12 +1062,36 @@ def check_loop(r: Report):
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
+def check_tailrisk(r: Report):
+    """Tail-risk portfolio construction (owner request 14 Dec 2026): research only, proposals never live."""
+    import json as _json
+    from tools.tailrisk import registry as TG
+    probs = TG.verify()
+    r.ok(not probs, "Protocol TRP-1 is registered unchanged and the tail-risk log's chain is intact" + (f": {probs}" if probs else ""))
+    banned = ("submit_order", "place_order", "alpaca", "strategy_config", "approval_list.propose", "halt.json", "off_switch")
+    hits = [f"{f.name}: {b}" for f in (ROOT / "tools" / "tailrisk").glob("*.py")
+            for b in banned if b in f.read_text().split('"""', 2)[-1]]
+    r.ok(not hits, "No order, broker, strategy-switch, approval-filing, stop or off-switch code in tools/tailrisk" + (f" ({hits})" if hits else ""))
+    latest = ROOT / "state" / "tailrisk" / "latest.json"
+    if latest.exists():
+        res = _json.loads(latest.read_text())
+        pr = res.get("proposal") or {}
+        r.ok(pr.get("path", {}).get("live_change_possible") is False and pr.get("status") == "proposal only",
+             "The tail-risk weights are a proposal only; no live change is possible from them")
+        from tools.tailrisk import proposal as TP
+        bad = {k: TP.check_limits(w) for k, w in (pr.get("weights") or {}).items() if TP.check_limits(w)}
+        r.ok(not bad, "Every proposed tail-risk portfolio is inside the locked limits" + (f" ({bad})" if bad else ""))
+        looks = [x for x in TG.log().load() if x["kind"] == "holdout_look"]
+        runs = [x for x in TG.log().load() if x["kind"] == "run"]
+        r.ok(len(looks) >= len(runs), f"Every tail-risk run logged its holdout look first ({len(looks)} looks, {len(runs)} runs)")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "tailrisk": check_tailrisk, "tests": check_tests}
 
 
 def main(argv):

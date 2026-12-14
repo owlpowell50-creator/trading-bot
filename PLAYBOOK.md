@@ -431,6 +431,17 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 38. Tail-risk portfolio construction (owner request, 14 Dec 2026)
+
+`tools/tailrisk` ([[Tail-Risk Portfolio]]): minimum-CVaR weights (Rockafellar-Uryasev linear programme, CVXPY) against mean-variance on the research loop's multi-asset ETFs, long only, fully invested, each ETF inside the locked cap (`bot.risk_lock`). Monthly walk-forward: weights from the past 756 days only, judged on the month after, with the loop's costs; development, validation, holdout (looked at once per protocol, logged before the numbers exist) and replay shown apart. Both efficient frontiers are drawn in CVaR and volatility space. The weights go to the research-loop dashboard as a **proposal**: a live change needs a strategy version through the version gate, Claude 3's and the Auditor's review and the owner's approval on the approval list. Needs `pip install cvxpy`. `python -m tools.tailrisk run | status | verify`. (Section number chosen to avoid the open PRs' 30-31; renumber at merge.)
+
+- [ ] `auto: tailrisk` Protocol TRP-1 is registered unchanged and the log's chain is intact; every run logged its holdout look first
+- [ ] `auto: tailrisk` No order, broker, strategy-switch, approval-filing, stop or off-switch code; the proposal says no live change is possible
+- [ ] `auto: tailrisk` Every proposed portfolio is inside the locked limits
+- [ ] `auto: tests` `tests/test_tailrisk.py` passes: the LP optimum equals the empirical CVaR, long only and capped, no look-ahead, costs charged, a changed protocol refused
+- [ ] A changed choice (assets, window, level, costs) is a new protocol id, never an edit; the holdout is a fresh test only on the first look
+- [ ] The note says plainly which strategies were included and why, and never presents a rejected strategy as a survivor
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
