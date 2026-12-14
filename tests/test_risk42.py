@@ -6,6 +6,7 @@ import math
 import sys
 import tempfile
 import unittest
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 try:
@@ -19,6 +20,10 @@ sys.path.insert(0, str(HERE))
 
 from tools.risk42 import data as D, engine as E, hedges as H, rebalance as RB, review as RV, scenarios as SC  # noqa: E402
 from tools.risk42 import __main__ as CLI  # noqa: E402
+
+
+def _d(s: str) -> date:
+    return datetime.strptime(s, "%Y-%m-%d").date()
 
 
 def port(w, value=100_000.0, name="test"):
@@ -201,8 +206,22 @@ class Agent(unittest.TestCase):
             self.assertAlmostEqual(w.sum(), 1, places=6)
             self.assertTrue((w >= 0).all())
         m = E.Model(p)
-        rv = RV.review(m, SC.scenario_set(m, analogs=False), H.plan(m, 100_000), cands)
+        hedge = H.plan(m, 100_000)
+        # Judge the calculations as of the committed data's own date: the freshness rows compare the price files
+        # with the clock, so without this the test turns red whenever a price file is a week old (14 Dec 2026).
+        # Freshness itself is tested in test_review_flags_stale_inputs.
+        asof = min(_d(m.window["to"]), _d(hedge["inputs"]["vix_date"]))
+        rv = RV.review(m, SC.scenario_set(m, analogs=False), hedge, cands, today=asof)
         self.assertEqual(rv["fails"], 0, [r for r in rv["rows"] if r["result"] == "FAIL"])
+
+    def test_review_flags_stale_inputs(self):
+        m = E.Model(port({"SPY": 0.6, "IEF": 0.3, "CASH": 0.1}))
+        hedge = H.plan(m, 100_000)
+        late = max(_d(m.window["to"]), _d(hedge["inputs"]["vix_date"])) + timedelta(days=RV.MAX_DATA_AGE_DAYS + 1)
+        rv = RV.review(m, [], hedge, None, today=late)
+        failed = {r["check"] for r in rv["rows"] if r["result"] == "FAIL"}
+        self.assertIn("Market data is fresh", failed)
+        self.assertIn("Volatility input is recent", failed)
 
     def test_review_rejects_a_broken_calculation(self):
         m = E.Model(port({"SPY": 0.6, "IEF": 0.4}))
