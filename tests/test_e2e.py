@@ -5,6 +5,7 @@ import json
 import math
 import tempfile
 import unittest
+import unittest.mock
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -79,6 +80,12 @@ class DayTraderCycle(unittest.TestCase):
     def run_session(self, cfg):
         self._d = tempfile.TemporaryDirectory()
         d = Path(self._d.name)
+        # the locked risk layer (bot/risk_guard.pre_order) is tested in tests/test_risk_guard.py; this synthetic session
+        # tests the day trader's own cycle and the risk officer, so the guard is set aside here
+        from bot import risk_guard
+        _g = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
+        _g.start()
+        self.addCleanup(_g.stop)
         saved = (dl.STATE, dl.ALERT, OFF.FILE, SC.FILE, dl.et_now, dl.time.sleep, KS.peak_equity, CR.check, CR.status)
         clock, posts = FakeClock("09:44"), []
         try:
@@ -174,6 +181,10 @@ class StrategyConfig(unittest.TestCase):
         # PROJECT REALITY 61.0: going back to paper ORDERS is a promotion and needs the owner's recorded grant
         ap = Path(self._d.name) / "approvals.jsonl"
         from bot.reality import approvals as AP
+        # the owner's approval list (bot/approval_list.py) is tested in tests/test_risk_guard.py; here only the grant
+        _al = unittest.mock.patch.object(SC, "_require_approval_list", lambda *a, **k: None)
+        _al.start()
+        self.addCleanup(_al.stop)
         with self.assertRaises(PermissionError):
             SC.rollback("day-trader", "test rollback", path=self.f, approvals_path=ap)
         self.assertEqual(SC.get("day-trader", self.f)["mode"], "no-trade")                  # refused: nothing changed

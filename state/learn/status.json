@@ -1,10 +1,10 @@
 {
- "journal_records": 570,
+ "journal_records": 730,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
  "challenger_evaluations": 4,
- "holdout_touches": 15,
+ "holdout_touches": 55,
  "recurring_mistakes": [
   {
    "category": "execution",
@@ -55,16 +55,16 @@
    "challengers_evaluated": 4,
    "challengers_rejected": 4,
    "challengers_recommended": 0,
-   "forecasts_registered": 118,
-   "forecasts_scored": 97,
-   "skipped_candidates_replayed": 106
+   "forecasts_registered": 147,
+   "forecasts_scored": 137,
+   "skipped_candidates_replayed": 150
   },
   "performance": {
    "day_trades": 21,
    "avg_r": -0.028,
    "ci95": [
-    -0.65,
-    0.6
+    -0.69,
+    0.64
    ],
    "win_rate": 0.52,
    "pnl_usd": -1700.87,
@@ -74,8 +74,8 @@
      "n": 5,
      "avg_r": -0.164,
      "ci95": [
-      -0.88,
-      0.55
+      -1.18,
+      0.85
      ],
      "win_rate": 0.6,
      "enough": false
@@ -85,8 +85,8 @@
      "n": 14,
      "avg_r": -0.04,
      "ci95": [
-      -0.89,
-      0.81
+      -0.98,
+      0.9
      ],
      "win_rate": 0.5,
      "enough": false
@@ -96,8 +96,8 @@
      "n": 2,
      "avg_r": 0.4,
      "ci95": [
-      -2.7,
-      3.5
+      -19.68,
+      20.48
      ],
      "win_rate": 0.5,
      "enough": false
@@ -106,70 +106,70 @@
    "note": "21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
   },
   "forecasts": {
-   "registered": 118,
-   "scored": 97,
+   "registered": 147,
+   "scored": 137,
    "min_to_judge": 30,
-   "brier": 0.5387,
-   "brier_reference": 0.5527,
-   "log_loss": 0.9097,
-   "skill_score": 0.025,
+   "brier": 0.5344,
+   "brier_reference": 0.5301,
+   "log_loss": 0.9112,
+   "skill_score": -0.008,
    "base_rates": {
-    "target": 0.134,
-    "stop": 0.598,
-    "neither": 0.268
+    "target": 0.109,
+    "stop": 0.62,
+    "neither": 0.27
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 77,
-     "mean_forecast": 0.114,
-     "observed_target_first": 0.091
+     "n": 102,
+     "mean_forecast": 0.11,
+     "observed_target_first": 0.078
     },
     {
      "p_target": "0.25-0.30",
-     "n": 12,
-     "mean_forecast": 0.274,
-     "observed_target_first": 0.417
+     "n": 21,
+     "mean_forecast": 0.276,
+     "observed_target_first": 0.286
     },
     {
      "p_target": "0.30-0.35",
-     "n": 7,
-     "mean_forecast": 0.33,
+     "n": 11,
+     "mean_forecast": 0.329,
      "observed_target_first": 0.0
     },
     {
      "p_target": "0.35-0.40",
-     "n": 1,
-     "mean_forecast": 0.393,
-     "observed_target_first": 1.0
+     "n": 3,
+     "mean_forecast": 0.375,
+     "observed_target_first": 0.333
     }
    ],
-   "p_not_better": 0.348,
-   "verdict": "not distinguishable from the base rates (Brier 0.539 vs 0.553, bootstrap p 0.35)"
+   "p_not_better": 0.534,
+   "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 106,
-   "skipped_with_outcome": 106,
+   "skipped_replayed": 150,
+   "skipped_with_outcome": 150,
    "unknown": 0,
-   "skipped_avg_r": -0.147,
+   "skipped_avg_r": -0.237,
    "skipped_ci95": [
-    -0.37,
-    0.076
+    -0.418,
+    -0.056
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
    "taken_ci95": [
-    -2.697,
-    3.497
+    -19.676,
+    20.476
    ],
    "by_reason": {
     "news": {
-     "n": 11,
-     "avg_r": 0.56
+     "n": 16,
+     "avg_r": 0.349
     },
     "time machine": {
-     "n": 95,
-     "avg_r": -0.228
+     "n": 134,
+     "avg_r": -0.307
     }
    },
    "min_to_judge": 30,

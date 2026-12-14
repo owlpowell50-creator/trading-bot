@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-10 [[EV-20261210-COST-results-1e0b83|COSTCO WHOLESALE CORP /NEW: 8-K Item 2.02 results of operations (earnings)]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-08 [[EV-20261207-COST-results-d82e8d|Truist Securities Updates Costco Fiscal Q1 Sales Estimates]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-04 [[EV-20261204-COST-analyst-action-715b10|Raymond James Adjusts Costco Wholesale Price Target to $1,200 From $1,050]] (LOW, NO ACTION)
 

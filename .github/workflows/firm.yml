@@ -1,0 +1,40 @@
+# Quant Firm daily cycle (paper only). Runs after the bots' daily run; reads their state, never places orders.
+# The paper guard runs first with the Alpaca keys from GitHub secrets: any key that is not paper stops the firm
+# (red run + Issue). Keys are never printed. Fridays also write the weekly report.
+name: Quant Firm daily
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"     # 21:30 UTC = after the US close and after the bots' runs
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: trading-bot           # same group as the bots: never at the same time as a bot run
+  cancel-in-progress: false
+jobs:
+  firm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Paper guard (stops on any live key or endpoint)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m firm guard
+      - name: Daily cycle (no keys needed)
+        run: python -m firm daily
+      - name: Save
+        if: always()
+        run: bash tools/save.sh "Quant Firm $(date -u +%F)" state/firm "Quant Firm"
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Quant Firm stopped $(date -u +%F)" --body "The firm's daily run failed or the paper guard stopped it. See the run log and state/firm/guard_last.json." || true

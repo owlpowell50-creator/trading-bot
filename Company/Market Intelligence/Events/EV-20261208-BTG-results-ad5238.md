@@ -39,7 +39,7 @@ BTG Consulting Reports Interim Financial Results for Period Ending October 31, 2
 
 ## AFFECTED MARKETS
 
-- B2GOLD CORP (BTG): CIK 1429937, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
+- [[B2GOLD CORP (BTG)|B2GOLD CORP (BTG)]]: CIK 1429937, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
 - Instruments: BTG, XLB
 - Countries: —
 
@@ -127,4 +127,4 @@ BTG Consulting Reports Interim Financial Results for Period Ending October 31, 2
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · B2GOLD CORP (BTG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[B2GOLD CORP (BTG)]] · [[00 - Trading Opportunity Agent]]

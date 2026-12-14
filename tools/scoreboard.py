@@ -213,7 +213,10 @@ def write_note(r: dict):
          "## Both bots together", "",
          f"- Combined equity ${r['combined'].get('combined_equity') or 0:,.0f}, {pc(r['combined'].get('drawdown'))} from the combined peak (limit -10%). "
          f"Long-term bot in US stocks: {r['combined'].get('lt_us_stock_share', 0):.0%}" + (" - long day trades at half risk." if r['combined'].get('same_direction_halving') else "."), "",
-         f"## Go-live gate (quarter {g['quarter'][0]} to {g['quarter'][1]}, review {g['review_on']})", "", f"**{g['verdict']}.**", ""]
+         f"## Go-live gate (quarter {g['quarter'][0]} to {g['quarter'][1]}, review {g['review_on']})", "",
+         "> [!warning] Replaced on 14 Dec 2026 by the owner's rule: the quarter clock starts only when an approved strategy begins "
+         "paper trading. The real-money decision follows [[00 - Go-Live Check]]; the fixed quarter below is kept for the record.", "",
+         f"**{g['verdict']}.**", ""]
     L += [f"- {icon.get(c['status'], '•')} {c['condition']}: {c['detail']}" for c in g["conditions"]]
     L += ["", g["note"], "", "Related: [[A small sample cannot tell skill from luck]] · [[A rule picked from many tests will do worse live]] · [[PLAYBOOK]]", ""]
     NOTE.write_text("\n".join(L))

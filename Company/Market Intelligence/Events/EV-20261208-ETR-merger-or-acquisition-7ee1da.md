@@ -39,7 +39,7 @@ Entergy Announces Agreement to Acquire Cottonwood Power Plant. Classified **INSU
 
 ## AFFECTED MARKETS
 
-- ENTERGY CORP /DE/ (ETR): CIK 65984, NYSE, sector Utilities (SIC 4911 Electric Services, approximate mapping)
+- [[ENTERGY CORP DE (ETR)|ENTERGY CORP /DE/ (ETR)]]: CIK 65984, NYSE, sector Utilities (SIC 4911 Electric Services, approximate mapping)
 - Instruments: ETR, XLU
 - Countries: —
 
@@ -126,4 +126,4 @@ Entergy Announces Agreement to Acquire Cottonwood Power Plant. Classified **INSU
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ENTERGY CORP DE (ETR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ENTERGY CORP DE (ETR)]] · [[00 - Trading Opportunity Agent]]

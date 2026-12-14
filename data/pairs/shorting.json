@@ -1,0 +1,681 @@
+{
+ "account": "day-trader",
+ "assets": {
+  "ABT": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "ABT",
+   "tradable": true
+  },
+  "ADI": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "ADI",
+   "tradable": true
+  },
+  "AEP": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "AEP",
+   "tradable": true
+  },
+  "AMAT": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "AMAT",
+   "tradable": true
+  },
+  "AVB": {
+   "easy_to_borrow": false,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": false,
+   "shortable": false,
+   "status": "inactive",
+   "symbol": "AVB",
+   "tradable": false
+  },
+  "BAC": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "BAC",
+   "tradable": true
+  },
+  "BIL": {
+   "easy_to_borrow": true,
+   "exchange": "ARCA",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "BIL",
+   "tradable": true
+  },
+  "CAT": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "CAT",
+   "tradable": true
+  },
+  "CHD": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "CHD",
+   "tradable": true
+  },
+  "CL": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "CL",
+   "tradable": true
+  },
+  "CLX": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "CLX",
+   "tradable": true
+  },
+  "CSX": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "CSX",
+   "tradable": true
+  },
+  "CVX": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "CVX",
+   "tradable": true
+  },
+  "DAL": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "DAL",
+   "tradable": true
+  },
+  "DE": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "DE",
+   "tradable": true
+  },
+  "DUK": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "DUK",
+   "tradable": true
+  },
+  "ELV": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "ELV",
+   "tradable": true
+  },
+  "EQR": {
+   "error": "GET /v2/assets/EQR: HTTP 404 {\"code\":40410000,\"message\":\"asset not found for EQR\"}",
+   "symbol": "EQR"
+  },
+  "EWA": {
+   "easy_to_borrow": false,
+   "exchange": "ARCA",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": false,
+   "status": "active",
+   "symbol": "EWA",
+   "tradable": true
+  },
+  "EWC": {
+   "easy_to_borrow": true,
+   "exchange": "ARCA",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "EWC",
+   "tradable": true
+  },
+  "EXR": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "EXR",
+   "tradable": true
+  },
+  "FDX": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "FDX",
+   "tradable": true
+  },
+  "GDX": {
+   "easy_to_borrow": true,
+   "exchange": "ARCA",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "GDX",
+   "tradable": true
+  },
+  "GLD": {
+   "easy_to_borrow": true,
+   "exchange": "ARCA",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "GLD",
+   "tradable": true
+  },
+  "GS": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "GS",
+   "tradable": true
+  },
+  "HAL": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "HAL",
+   "tradable": true
+  },
+  "HD": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "HD",
+   "tradable": true
+  },
+  "HSY": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "HSY",
+   "tradable": true
+  },
+  "JPM": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "JPM",
+   "tradable": true
+  },
+  "KMB": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "KMB",
+   "tradable": true
+  },
+  "KO": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "KO",
+   "tradable": true
+  },
+  "LMT": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "LMT",
+   "tradable": true
+  },
+  "LOW": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "LOW",
+   "tradable": true
+  },
+  "LRCX": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "LRCX",
+   "tradable": true
+  },
+  "MA": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MA",
+   "tradable": true
+  },
+  "MCD": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MCD",
+   "tradable": true
+  },
+  "MDLZ": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MDLZ",
+   "tradable": true
+  },
+  "MDT": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MDT",
+   "tradable": true
+  },
+  "MPC": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MPC",
+   "tradable": true
+  },
+  "MRK": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MRK",
+   "tradable": true
+  },
+  "MS": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "MS",
+   "tradable": true
+  },
+  "NOC": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "NOC",
+   "tradable": true
+  },
+  "NSC": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "NSC",
+   "tradable": true
+  },
+  "NUE": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "NUE",
+   "tradable": true
+  },
+  "PEP": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "PEP",
+   "tradable": true
+  },
+  "PFE": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "PFE",
+   "tradable": true
+  },
+  "PG": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "PG",
+   "tradable": true
+  },
+  "PNC": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "PNC",
+   "tradable": true
+  },
+  "PSA": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "PSA",
+   "tradable": true
+  },
+  "SLB": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "SLB",
+   "tradable": true
+  },
+  "SO": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "SO",
+   "tradable": true
+  },
+  "SPY": {
+   "easy_to_borrow": true,
+   "exchange": "ARCA",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "SPY",
+   "tradable": true
+  },
+  "STLD": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "STLD",
+   "tradable": true
+  },
+  "T": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "T",
+   "tradable": true
+  },
+  "TGT": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "TGT",
+   "tradable": true
+  },
+  "TXN": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "TXN",
+   "tradable": true
+  },
+  "UAL": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "UAL",
+   "tradable": true
+  },
+  "UNH": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "UNH",
+   "tradable": true
+  },
+  "UNP": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "UNP",
+   "tradable": true
+  },
+  "UPS": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "UPS",
+   "tradable": true
+  },
+  "USB": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "USB",
+   "tradable": true
+  },
+  "V": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "V",
+   "tradable": true
+  },
+  "VLO": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "VLO",
+   "tradable": true
+  },
+  "VZ": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "VZ",
+   "tradable": true
+  },
+  "WMT": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "WMT",
+   "tradable": true
+  },
+  "XEL": {
+   "easy_to_borrow": true,
+   "exchange": "NASDAQ",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "XEL",
+   "tradable": true
+  },
+  "XOM": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "XOM",
+   "tradable": true
+  },
+  "YUM": {
+   "easy_to_borrow": true,
+   "exchange": "NYSE",
+   "fractionable": true,
+   "marginable": true,
+   "shortable": true,
+   "status": "active",
+   "symbol": "YUM",
+   "tradable": true
+  }
+ },
+ "fetched": "2026-12-14T00:07:20Z",
+ "source": "Alpaca paper GET /v2/assets/{symbol}"
+}

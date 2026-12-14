@@ -11,6 +11,9 @@ gate before each order").
     state/fb46/kill.json. It never writes any of them.
   - Orders that only reduce risk (closing a position, selling into the cash fund) are never blocked by a stop.
   - Every decision is appended to a hash-chained log: state/fb46/gate_<bot>.jsonl.
+  - Since 14 Dec 2026 (owner request: "strengthen the locked risk layer") the locked guard bot/risk_guard.pre_order runs
+    first: locked limits intact, account not paused, loss limits, fixed exposure limits, owner-approved strategy. It only
+    ADDS refusals, fails closed, and never blocks an order that only reduces risk.
 """
 from __future__ import annotations
 
@@ -31,6 +34,15 @@ def _cro():
 def check(order: dict, state_dir: Path, paths: dict, clock_open: Optional[bool], open_positions: Optional[List[dict]] = None,
           data_report: Optional[dict] = None, log: bool = True) -> Tuple[bool, str, Optional[dict]]:
     """(may the order go?, why not, the risk-review record). Any error inside the gate = (False, reason, None)."""
+    try:
+        from . import risk_guard
+        ok, why = risk_guard.pre_order(order, open_positions, log=log, state=Path(state_dir),
+                                       overrides={k: (paths or {}).get(k) for k in ("config", "halt")})
+        if not ok:
+            return False, "locked risk layer: " + why, None
+    except Exception as e:  # noqa: BLE001 - the locked guard failing = no new risk
+        if not _reduces_risk(order):
+            return False, f"the locked risk guard could not run ({type(e).__name__}: {str(e)[:160]}), so the order was not sent", None
     try:
         cro = _cro()
         rec = cro.gate(order, state=Path(state_dir), root=ROOT, data_report=data_report, open_positions=open_positions,

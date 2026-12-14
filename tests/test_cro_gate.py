@@ -30,6 +30,23 @@ CASH_LT = {"paper_only": True, "bots": {"day-trader": {"mode": "no-trade", "acti
                                         "long-term": {"mode": "cash", "active": [], "shadow": ["core@v1"]}}}
 
 
+_GUARD = None
+
+
+def setUpModule():
+    """These tests isolate the FB46 risk officer. The locked risk layer that runs before it (bot/risk_guard.pre_order,
+    owner request 14 Dec 2026) needs its own sealed records and approvals, and is tested in tests/test_risk_guard.py,
+    including that the bots call it first; here it is set aside so the risk officer's own checks are what is tested."""
+    global _GUARD
+    from bot import risk_guard
+    _GUARD = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
+    _GUARD.start()
+
+
+def tearDownModule():
+    _GUARD.stop()
+
+
 def trip(state_dir: Path):
     cro.trip("SYNTHETIC test stop", "test", Path(state_dir))
 
@@ -39,6 +56,10 @@ class DayTraderSession(unittest.TestCase):
 
     def session(self, cfg, before=None):
         import test_e2e as E
+        from bot import risk_guard                     # set aside here too, for modules that reuse this session
+        _g = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
+        _g.start()
+        self.addCleanup(_g.stop)
         self._d = tempfile.TemporaryDirectory()
         d = Path(self._d.name)
         saved = (dl.STATE, dl.ALERT, OFF.FILE, SC.FILE, KS.HALT_FILE, dl.et_now, dl.time.sleep, KS.peak_equity, E.CR.check, E.CR.status)

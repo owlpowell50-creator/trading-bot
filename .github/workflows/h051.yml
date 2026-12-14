@@ -1,0 +1,33 @@
+# H-051 forward shadow log (research only, never trades): on the 1st of each month, before the US open, download
+# small-value fund prices and write the month's signal to state/h051/shadow.jsonl. Places no orders and starts no bot.
+name: H-051 shadow log
+on:
+  schedule:
+    - cron: "15 7 1 * *"
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-pygo7g]
+    paths: [tools/h051/fetch.py, .github/workflows/h051.yml]
+permissions:
+  contents: write
+concurrency:
+  group: h051
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q pandas numpy
+      - name: Prices (Yahoo adjusted closes)
+        run: python tools/h051/fetch.py
+      - run: bash tools/save.sh "H-051 prices $(date -u +%F)" data/h051/prices.csv
+      - name: Shadow signal for the coming month
+        if: github.event_name != 'push'
+        run: python -m tools.h051 shadow
+      - if: github.event_name != 'push'
+        run: bash tools/save.sh "H-051 shadow log $(date -u +%F)" state/h051/shadow.jsonl

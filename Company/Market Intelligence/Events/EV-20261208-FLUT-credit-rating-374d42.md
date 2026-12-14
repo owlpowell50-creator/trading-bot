@@ -40,7 +40,7 @@ Moody's Downgrades Credit Rating for Flutter Entertainment. Classified **INSUFFI
 
 ## AFFECTED MARKETS
 
-- Flutter Entertainment plc (FLUT): CIK 1635327, NYSE, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[Flutter Entertainment plc (FLUT)|Flutter Entertainment plc (FLUT)]]: CIK 1635327, NYSE, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: FLUT, HYG, LQD, XLK
 - Countries: —
 
@@ -147,4 +147,4 @@ Moody's Downgrades Credit Rating for Flutter Entertainment. Classified **INSUFFI
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Flutter Entertainment plc (FLUT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Flutter Entertainment plc (FLUT)]] · [[00 - Trading Opportunity Agent]]

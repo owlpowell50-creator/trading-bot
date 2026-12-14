@@ -8,7 +8,7 @@ Trading bot - command line.
   python3 run.py backtest         re-run the 1997-today evaluation and rewrite "03 - Backtest Report"
   python3 run.py update-data      download fresh prices only
   python3 run.py status           account, holdings, drawdown
-  python3 run.py resume           clear a drawdown halt after you have reviewed it
+  python3 run.py resume           owner only: clear a drawdown halt (runs only inside Actions -> Owner decision)
   python3 run.py start-trial      fresh paper account + 30-day scorecard vs the S&P 500
   python3 run.py test             run the self-tests
 
@@ -159,6 +159,13 @@ def cmd_daily(args):
     run["weights_after"] = dict(run["weights_before"])
     if breach and not state.get("halted"):
         state["halted"] = True
+        if not args.dry_run:
+            try:                                   # locked risk layer: the pause stays until the owner resumes it
+                from bot import pause
+                pause.pause("long-term", f"drawdown {dd:.1%} hit the {cfg['max_drawdown_halt']:.0%} halt", "long-term bot",
+                            limit="MAX_DRAWDOWN_HALT_LONG_TERM", equity=equity, peak=peak)
+            except Exception as e:  # noqa: BLE001 - the bot's own halt above still stops it
+                run["problems"].append(f"pause log not written: {type(e).__name__}")
         run["problems"].append(f"drawdown {dd:.1%} hit the {cfg['max_drawdown_halt']:.0%} halt - "
                                "review, then run `python3 run.py resume`")
     # 3. signal
@@ -557,6 +564,18 @@ def cmd_status(args):
 
 
 def cmd_resume(args):
+    """Owner only (locked risk layer, 14 Dec 2026): the resume is recorded by the owner's own workflow run
+    (Actions -> Owner decision -> resume-long-term), which also clears this halt. Anywhere else it is refused."""
+    from bot import owner, pause
+    try:
+        owner.context()
+    except owner.NotOwner as e:
+        print(f"Refused: {e}")
+        return 1
+    if pause.status("long-term")["paused"]:
+        rec = pause.resume("long-term", getattr(args, "reason", None) or "owner resume")
+        print(f"Resumed by the owner ({rec['id']}): {rec['data']['cleared']}")
+        return 0
     st_ = load_state()
     st_["halted"] = False
     hist = equity_history()
@@ -639,7 +658,7 @@ def main():
     b.add_argument("--sims", type=int, default=2000)
     sub.add_parser("update-data")
     sub.add_parser("status")
-    sub.add_parser("resume")
+    sub.add_parser("resume").add_argument("--reason", default="")
     sub.add_parser("notes")
     tr = sub.add_parser("start-trial")
     tr.add_argument("--days", type=int, default=30)

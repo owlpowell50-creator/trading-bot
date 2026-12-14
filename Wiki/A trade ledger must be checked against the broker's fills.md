@@ -26,3 +26,4 @@ Every review, lesson and verdict reads the ledger. When the ledger and the accou
 - [[A paper account that skips dividends understates a fund strategy]]
 - [[12 - Live Day Trading]]
 - [[L-001]]
+- [[A reconciliation says nothing about a day the broker was not read]]

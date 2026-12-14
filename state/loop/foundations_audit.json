@@ -1,0 +1,774 @@
+{
+ "F1_risk_review_over_cash": [
+  {
+   "track": "bll_ma v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.97"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.774 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.67 in development, 0.99 after (kept 148%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.65"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.489 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.6 in development, 0.67 after (kept 110%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "country_mom v3",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.07"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.104 with 16 trials"
+    },
+    "development vs later years": {
+     "pass": false,
+     "detail": "Sharpe 0.34 in development, 0.16 after (kept 45%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": false,
+     "detail": "Sharpe after doubling costs -0.18"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.03 with 16 trials"
+    },
+    "development vs later years": {
+     "pass": false,
+     "detail": "Sharpe 0.3 in development, -0.09 after (kept -30%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "country_reversal v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.69"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.595 with 16 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.23 in development, 0.69 after (kept 308%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.5"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.397 with 16 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.19 in development, 0.5 after (kept 261%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "donchian v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.56"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.705 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.75 in development, 0.63 after (kept 83%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.09"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.251 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": false,
+     "detail": "Sharpe 0.64 in development, 0.15 after (kept 24%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "halloween v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.59"
+    },
+    "model risk / overfitting": {
+     "pass": true,
+     "detail": "deflated Sharpe on the holdout 0.961 with 1 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.51 in development, 0.6 after (kept 118%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.29"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.828 with 1 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.46 in development, 0.31 after (kept 67%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "high52 v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.62"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.262 with 16 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.6 in development, 0.66 after (kept 110%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.4"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.109 with 16 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.56 in development, 0.45 after (kept 80%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "industry_lead v2",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 1.23"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.9 with 9 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.8 in development, 1.29 after (kept 161%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.67"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.504 with 9 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.68 in development, 0.74 after (kept 108%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "intermediate_mom v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.61"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.514 with 9 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.24 in development, 0.64 after (kept 270%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.42"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.3 with 9 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.21 in development, 0.46 after (kept 218%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "low_beta_sectors v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.71"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.338 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.63 in development, 0.71 after (kept 113%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.46"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.13 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.58 in development, 0.46 after (kept 79%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "min_var v3",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.71"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.451 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.82 in development, 0.84 after (kept 103%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": false,
+     "detail": "Sharpe after doubling costs -0.03"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.039 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": false,
+     "detail": "Sharpe 0.66 in development, 0.1 after (kept 14%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "oil_signal v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.88"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.811 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.55 in development, 0.88 after (kept 158%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.66"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.601 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.51 in development, 0.66 after (kept 129%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "risk_parity v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.79"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.825 with 8 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.69 in development, 0.79 after (kept 114%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.4"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.443 with 8 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.61 in development, 0.41 after (kept 67%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "seasonality v2",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.65"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.443 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.52 in development, 0.74 after (kept 141%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.45"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.246 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.48 in development, 0.54 after (kept 114%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "sector_mom_ma v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.59"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.405 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.75 in development, 0.63 after (kept 84%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.35"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.188 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.7 in development, 0.39 after (kept 56%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "term_spread v1",
+   "verdict_recorded": "insufficient evidence",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.2"
+    },
+    "model risk / overfitting": {
+     "pass": true,
+     "detail": "deflated Sharpe on the holdout 0.997 with 8 trials"
+    },
+    "development vs later years": {
+     "pass": false,
+     "detail": "Sharpe 0.73 in development, 0.23 after (kept 32%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": false,
+     "detail": "Sharpe after doubling costs -0.65"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.057 with 8 trials"
+    },
+    "development vs later years": {
+     "pass": false,
+     "detail": "Sharpe 0.54 in development, -0.62 after (kept -116%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "trend_broad v2",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 1.12"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.799 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.87 in development, 1.17 after (kept 135%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.37"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.206 with 12 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.71 in development, 0.42 after (kept 59%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "tsmom v1",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.8"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.352 with 15 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.62 in development, 0.87 after (kept 139%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.49"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.103 with 15 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.55 in development, 0.55 after (kept 101%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  },
+  {
+   "track": "volmanaged v3",
+   "verdict_recorded": "rejected",
+   "before": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 1.14"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.649 with 20 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.68 in development, 1.18 after (kept 173%)"
+    }
+   },
+   "after": {
+    "transaction costs (double)": {
+     "pass": true,
+     "detail": "Sharpe after doubling costs 0.7"
+    },
+    "model risk / overfitting": {
+     "pass": false,
+     "detail": "deflated Sharpe on the holdout 0.24 with 20 trials"
+    },
+    "development vs later years": {
+     "pass": true,
+     "detail": "Sharpe 0.6 in development, 0.73 after (kept 122%)"
+    }
+   },
+   "review_pass_before": false,
+   "review_pass_after": false
+  }
+ ],
+ "F2_cagr_years": {
+  "track": "CORE back-test 1997-06 to 2025-11-28 (bot/backtest.py)",
+  "points": 7171,
+  "years_before": 28.456349206349206,
+  "years_after": 28.452380952380953,
+  "cagr_before": 0.09477491844578645,
+  "cagr_after": 0.09478874427119521
+ },
+ "F3_t_intervals": [
+  {
+   "avg_r": 0.4,
+   "sd": 1.1,
+   "n": 5,
+   "before_1.96": [
+    -0.5641747946342396,
+    1.3641747946342395
+   ],
+   "after_t": [
+    -0.9658303980241393,
+    1.7658303980241392
+   ],
+   "t_value": 2.7764451051977908,
+   "width_ratio": 1.4165796550844996
+  },
+  {
+   "avg_r": 0.15,
+   "sd": 1.0,
+   "n": 12,
+   "before_1.96": [
+    -0.4157928670380858,
+    0.7157928670380859
+   ],
+   "after_t": [
+    -0.4853696873306397,
+    0.7853696873306397
+   ],
+   "t_value": 2.200985160091639,
+   "width_ratio": 1.1229722471702182
+  },
+  {
+   "avg_r": 0.1,
+   "sd": 1.0,
+   "n": 30,
+   "before_1.96": [
+    -0.25783882874343134,
+    0.4578388287434313
+   ],
+   "after_t": [
+    -0.27340613675809966,
+    0.4734061367580996
+   ],
+   "t_value": 2.0452296421327016,
+   "width_ratio": 1.0435036859172988
+  },
+  {
+   "avg_r": 0.05,
+   "sd": 1.0,
+   "n": 250,
+   "before_1.96": [
+    -0.07395900646091227,
+    0.17395900646091228
+   ],
+   "after_t": [
+    -0.07456444874834163,
+    0.17456444874834165
+   ],
+   "t_value": 1.969536867640349,
+   "width_ratio": 1.0048842137793375
+  }
+ ],
+ "yield_curve_regime": {
+  "feature": "10-year minus 3-month Treasury yield (^TNX - ^IRX), percentage points, previous close",
+  "labels": {
+   "inverted": "< 0",
+   "flat": "0 to 0.5",
+   "normal": "> 0.5"
+  },
+  "periods": {
+   "build 1980-2020": {
+    "from": "1980-01-01",
+    "to": "2020-12-31",
+    "days": 10338,
+    "by_shape": {
+     "inverted": {
+      "days": 689,
+      "mean_annual": 0.025626495217792596,
+      "vol_annual": 0.16470745256994093,
+      "sharpe_over_bill": -0.36791256952609436,
+      "next_year_return_median": -0.03903257651080122,
+      "next_year_worst_fall_median": -0.1776626814981732,
+      "next_year_samples": 138
+     },
+     "flat": {
+      "days": 948,
+      "mean_annual": 0.08959594496828932,
+      "vol_annual": 0.19132563661537924,
+      "sharpe_over_bill": 0.2101426345421915,
+      "next_year_return_median": 0.14068536614161342,
+      "next_year_worst_fall_median": -0.17766268149817294,
+      "next_year_samples": 190
+     },
+     "normal": {
+      "days": 8701,
+      "mean_annual": 0.13201141012033066,
+      "vol_annual": 0.1821773399893211,
+      "sharpe_over_bill": 0.521896984991526,
+      "next_year_return_median": 0.14451896126799135,
+      "next_year_worst_fall_median": -0.10038470102375674,
+      "next_year_samples": 1741
+     }
+    },
+    "inverted_vs_rest_daily_mean": {
+     "t": -0.9830316534100942,
+     "p_normal": 0.3255918601139859,
+     "note": "daily returns overlap in regimes that last months: the effective sample is far smaller than the day count, so this p value is optimistic"
+    }
+   },
+   "after the build period, 2021-2025-11": {
+    "from": "2021-01-01",
+    "to": "2025-11-28",
+    "days": 1233,
+    "by_shape": {
+     "inverted": {
+      "days": 524,
+      "mean_annual": 0.18204697524646393,
+      "vol_annual": 0.14157386676487674,
+      "sharpe_over_bill": 0.9354754979221976,
+      "next_year_return_median": 0.2312458216034764,
+      "next_year_worst_fall_median": -0.09974319330420478,
+      "next_year_samples": 102
+     },
+     "flat": {
+      "days": 304,
+      "mean_annual": 0.21021022358558858,
+      "vol_annual": 0.20170074441932123,
+      "sharpe_over_bill": 0.8495440753255163,
+      "next_year_return_median": 0.14082927791030175,
+      "next_year_worst_fall_median": -0.1288302100815899,
+      "next_year_samples": 15
+     },
+     "normal": {
+      "days": 405,
+      "mean_annual": 0.06813120977976288,
+      "vol_annual": 0.1838548573791862,
+      "sharpe_over_bill": 0.3479522578931357,
+      "next_year_return_median": -0.04983395074908836,
+      "next_year_worst_fall_median": -0.21284777315433978,
+      "next_year_samples": 81
+     }
+    },
+    "inverted_vs_rest_daily_mean": {
+     "t": 0.3513918169289546,
+     "p_normal": 0.7252944206245036,
+     "note": "daily returns overlap in regimes that last months: the effective sample is far smaller than the day count, so this p value is optimistic"
+    }
+   }
+  }
+ }
+}

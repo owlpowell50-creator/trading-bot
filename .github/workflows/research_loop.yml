@@ -1,0 +1,53 @@
+# Research loop (tools/loop, PLAYBOOK section 29): every weekday morning, the next ideas from the strategy library (or
+# the owner's confirmed plain-English rules) go through the evidence pipeline; losers get a post-mortem and at most
+# three patches; the experiment memory, the portfolio check, the cycle note and the dashboard file are updated.
+# Research only: no keys, no broker, no orders, no strategy change. It reads only files already in the repository
+# (data/history.csv is refreshed by the bots' own data jobs). About two minutes a run (public repo: free minutes).
+# The owner asked for this schedule on 12 Dec 2026 ("Schedule the loop on GitHub Actions ... on a regular cycle").
+name: Research loop
+on:
+  schedule:
+    - cron: "20 5 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      ideas: { description: "New ideas this cycle", required: true, default: "2" }
+permissions:
+  contents: write
+concurrency:
+  group: research-loop
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests of the loop and the locked limits
+        run: python -m unittest tests.test_loop tests.test_loop_hunt tests.test_overfit -v
+      - name: Locked limits and memory chain (stops here if anything drifted)
+        run: python -m tools.loop verify
+      - name: One cycle
+        run: python -m tools.loop cycle "${{ github.event.inputs.ideas || '2' }}"
+      - name: Overfitting audit (noise, holdout once, tries, PBO, regime change; about three minutes)
+        run: python -m tools.loop overfit --draws 20
+      - name: arXiv q-fin watcher (ids and titles only; owner's grant GRANT-0003, 13 Dec 2026)
+        id: arxiv
+        continue-on-error: true
+        run: python -m tools.loop hunt watch
+      - name: Strategy hunt logs (sources, frozen shortlist) and the Strategy Library note
+        if: always()
+        run: python -m tools.loop hunt verify && python -m tools.loop hunt note
+      - name: Playbook checks for the loop
+        if: always()
+        run: python tools/check_done.py loop
+      - name: Save
+        if: always()
+        run: |
+          bash tools/save.sh "Research loop cycle $(date -u +%F)" state/loop state/evidence state/learn/holdout.jsonl state/hypotheses.json Hypotheses "Research Loop"
+      - name: Mark the run red if the arXiv watcher failed (the cycle itself was saved)
+        if: steps.arxiv.outcome == 'failure'
+        run: |
+          echo "arXiv watcher failed - see its log above (the research cycle was saved)"
+          exit 1

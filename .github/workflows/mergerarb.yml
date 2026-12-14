@@ -1,0 +1,51 @@
+# Merger-arbitrage research data (research only, never trades). Runs the stage named in data/mergerarb/STAGE when that
+# file or the tool changes on the research branch, or on demand. "sec": EDGAR (public) -> the deal dataset.
+# "prices": Alpaca daily bars of the deal targets, read only with the market-data keys; the bars stay in the Actions
+# cache (exchange data is never committed); only derived per-deal numbers and return tracks are saved.
+name: Merger arbitrage data
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-5zphwz]
+    paths: [data/mergerarb/STAGE]
+permissions:
+  contents: write
+concurrency:
+  group: mergerarb
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Which stage
+        id: st
+        run: echo "stage=$(head -1 data/mergerarb/STAGE)" >> "$GITHUB_OUTPUT"
+      - name: Restore the download cache
+        uses: actions/cache/restore@v5
+        with:
+          path: data/mergerarb/cache
+          key: mergerarb-cache-${{ github.run_id }}
+          restore-keys: mergerarb-cache-
+      - name: Borrow the event-study tool from its branch (read only, never committed from here)
+        run: |
+          git fetch -q origin claude/project-thread-s6mg46 && git archive FETCH_HEAD tools/eventlab | tar -x || echo "eventlab not available: the stage uses its fallback"
+          git status --short | head -5
+      - name: Run the stage (research only, no orders)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.mergerarb ${{ steps.st.outputs.stage }}
+      - name: Keep the download cache
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: data/mergerarb/cache
+          key: mergerarb-cache-${{ github.run_id }}
+      - name: Save derived results to this branch
+        run: bash tools/save.sh "Merger arbitrage data - ${{ steps.st.outputs.stage }} $(date -u +%F)" data/mergerarb/deals.jsonl data/mergerarb/deals_summary.json data/mergerarb/deals_smoke.jsonl data/mergerarb/deals_smoke_summary.json data/mergerarb/samples data/mergerarb/debug data/mergerarb/deal_metrics.jsonl data/mergerarb/deal_metrics_smoke.jsonl data/mergerarb/tracks.json data/mergerarb/tracks_smoke.json data/mergerarb/event_study.json data/mergerarb/prices_summary.json data/mergerarb/prices_smoke_summary.json

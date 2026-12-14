@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-08
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -60,6 +60,11 @@ SPY and QQQ must both close a 5-minute bar outside their 09:30-09:45 range the s
 - first half 2016-2020 flat (+0.002R)
 
 **Reason for this version:** pair confirmation and the trend filter beat single-symbol breakouts in both halves of the history
+
+## Risk
+
+> [!note]- Risk
+> No daily return track for this yet, so there is no risk card. Measurement only (`python -m tools.risk run`).
 
 ## Role changes
 

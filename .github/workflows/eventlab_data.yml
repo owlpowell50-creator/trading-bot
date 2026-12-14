@@ -1,0 +1,26 @@
+# Event lab demonstration prices (research only, never trades): daily bars with volume for SPY and the three companies
+# whose earnings releases PROJECT REALITY records, written to data/eventlab/prices.csv. Runs on demand and when the
+# fetch script changes.
+name: Event lab data
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-s6mg46]
+    paths: [tools/eventlab/fetch.py, .github/workflows/eventlab_data.yml]
+permissions:
+  contents: write
+concurrency:
+  group: eventlab-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Prices (Yahoo, daily bars with volume)
+        run: python tools/eventlab/fetch.py
+      - run: bash tools/save.sh "Event lab prices $(date -u +%F)" data/eventlab/prices.csv

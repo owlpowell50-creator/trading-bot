@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-08
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -54,6 +54,11 @@ orb-pair@v1 with trend_filter = None (without the 20-day trend filter: more trad
 - kernel replay at 1x notional per ETF, not the exact live sizing
 
 **Reason for this version:** without the 20-day trend filter: more trades
+
+## Risk
+
+> [!note]- Risk
+> No daily return track for this yet, so there is no risk card. Measurement only (`python -m tools.risk run`).
 
 ## Role changes
 
