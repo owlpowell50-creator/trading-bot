@@ -1120,12 +1120,44 @@ def check_lock(r: Report):
         r.ok((ROOT / "Risk Lock" / n).exists(), f"Risk Lock/{n} exists", "run: python -m bot.risk_guard notes")
 
 
+def check_golive(r: Report):
+    """Go-live readiness (tools/golive, PLAYBOOK section 30): read-only, logs intact, nothing READY without the owner."""
+    r.head("golive")
+    fp = ROOT / "tools" / "golive"
+    if not fp.exists():
+        r.warn("tools/golive not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "api.alpaca", "strategy_config.set",
+                          "live_trading_confirmed: true", "set_on(", "recover(") if w in code]
+    r.ok(not banned, "The go-live check places no order and changes no strategy, stop, switch or limit (tools/golive)"
+         + (f" (found: {banned})" if banned else ""))
+    from tools.golive import core as GC, records as GR
+    v = GR.verify()
+    r.ok(all(x["ok"] for x in v.values()), f"The go-live logs' chains are intact ({ {k: x['records'] for k, x in v.items()} or 'none yet'})")
+    ids = [t["id"] for t in GC.THRESHOLDS]
+    r.ok(ids == [f"GL-T-{i}" for i in range(1, 9)] and all(t.get("why") and t.get("unit") for t in GC.THRESHOLDS),
+         "Eight thresholds GL-T-1..8, each with its unit and reason")
+    st = GC.j(GC.STATUS)
+    if not st:
+        r.warn("The go-live check has not run yet: python -m tools.golive check"); return
+    bad = [t["bot"] for t in st.get("tracks", []) if t.get("ready") and not st.get("thresholds_all_approved")]
+    r.ok(not bad, "No track is READY while any threshold waits for the owner's approval")
+    allowed = {"passed", "failing", "not yet measurable"}
+    r.ok(all(c["status"] in allowed for t in st.get("tracks", []) for c in t["criteria"]),
+         "Every criterion is passed, failing or not yet measurable, with evidence")
+    from bot import risk_lock as RL
+    r.ok(not str(RL.LIMITS["MODE"]).endswith("-live") and str(RL.LIMITS["LIVE_TRADING_CONFIRMED"]).lower() == "false",
+         "Paper mode: the go-live check never switches on real money")
+    note = ROOT / "Go-Live" / "00 - Go-Live Check.md"
+    r.ok(note.exists(), "The note Go-Live/00 - Go-Live Check exists")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "tests": check_tests}
 
 
 def main(argv):
