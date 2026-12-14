@@ -40,7 +40,7 @@ python3 coord.py task --session claude-3 --id B-12 --status "IN REVIEW" --verifi
 python3 coord.py claim --session claude-3 --id B-13 --name "Backlog T-13: Index rebalancing"
 python3 coord.py task --session claude-3 --id B-13 --status "IN REVIEW" --verification "PR 69" --notes "Backlog/Reports/T-13 Index rebalancing.md"
 python3 coord.py claim --session claude-3 --id B-14 --name "Backlog T-14: Merger arbitrage"
-python3 coord.py task --session claude-3 --id B-14 --status "IN PROGRESS" --verification "not finished" --notes "Backlog/00 - Backlog.md"
+python3 coord.py task --session claude-3 --id B-14 --status "IN REVIEW" --verification "PR 72" --notes "Backlog/Reports/T-14 Merger arbitrage.md"
 python3 coord.py claim --session claude-3 --id B-15 --name "Backlog T-15: CVaR optimisation"
 python3 coord.py task --session claude-3 --id B-15 --status "IN REVIEW" --verification "PR 71" --notes "Backlog/Reports/T-15 CVaR optimisation.md"
 python3 coord.py claim --session claude-3 --id B-16 --name "Backlog T-16: IV surface + volatility premium"
