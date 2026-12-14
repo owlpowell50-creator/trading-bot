@@ -1389,12 +1389,45 @@ def check_eventlab(r: Report):
          "The backtester's default limits are the paper accounts' (bot.risk_lock); research mode says account_compliant: False")
 
 
+def check_statarb(r: Report):
+    """Statistical arbitrage (tools/statarb, PLAYBOOK "Statistical arbitrage across stocks"): research only, registered,
+    survivorship stated, never alive."""
+    r.head("statarb")
+    fp = ROOT / "tools" / "statarb"
+    if not fp.exists():
+        r.warn("tools/statarb not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "Stat arb places no order and touches no strategy, stop or switch (tools/statarb)" + (f" (found: {banned})" if banned else ""))
+    import csv as _csv
+    mem = ROOT / "data" / "statarb" / "membership.csv"
+    rows = list(_csv.DictReader(mem.open())) if mem.exists() else []
+    r.ok(bool(rows) and all(x["ticker"] and x["start"] and (not x["end"] or x["end"] >= x["start"]) for x in rows),
+         f"The point-in-time membership file is well formed ({len(rows)} rows)")
+    res = ROOT / "state" / "statarb" / "result.json"
+    if not res.exists():
+        r.warn("no stat arb run yet"); return
+    out = json.loads(res.read_text())
+    from tools.evidence import registry as ER
+    pid = out.get("protocol_id")
+    r.ok(pid in {x["protocol_id"] for x in ER.protocols()} and sum(1 for x in ER.results() if x["protocol_id"] == pid) == 1,
+         f"The stat arb result names a registered protocol with one result ({pid})")
+    sv = (out.get("results") or {}).get("survivorship") or {}
+    note = ROOT / "Research Loop" / "Statistical Arbitrage.md"
+    r.ok(sv.get("share_missing") is not None and note.exists() and "Survivorship" in note.read_text(),
+         "The survivorship gap is in the result and the note")
+    from bot import ledger as _L
+    e = _L.find(_L.load(), "Statistical arbitrage: residual OU s-score across S&P 500 stocks, market- and sector-hedged")
+    r.ok(e is not None and e.get("status") in ("dead", "testing"), "The ledger entry is dead or testing, never alive")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "tests": check_tests}
 
 
 def main(argv):

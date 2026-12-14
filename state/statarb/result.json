@@ -1,0 +1,928 @@
+{
+ "experiment_id": "loop:statarb:residual-ou@v1:1344bbb7fc73e510",
+ "family": "loop:statarb:residual-ou",
+ "idea": "Statistical arbitrage (residual OU s-score) v1",
+ "library_id": "AL2010-STATARB",
+ "params": "method=etf,s_open=1.5",
+ "parent": null,
+ "patches": [],
+ "period": [
+  "2007-07-02",
+  "2025-11-28"
+ ],
+ "protocol_id": "1344bbb7fc73e510",
+ "reason": "min_track_record_confidence: the track has 4634 days; its Sharpe ratio needs 92427 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 6 family trial(s) >= threshold (value 0.17570063473047287, threshold 0.95); dsr_global_min: deflated Sharpe at 668 global trial(s) >= threshold (value 0.0028002008212988927, threshold 0.95)",
+ "recorded_at": "2026-12-14T00:22:31Z",
+ "results": {
+  "amendments": [
+   {
+    "at": "2026-12-14T00:23:23Z",
+    "what": "measures.costs.gross_minus_cash_bps_per_year recomputed: the first run left the cash return in (label said minus cash); same simulation, nothing else changed"
+   }
+  ],
+  "benchmark": {
+   "cagr": 0.10611813218910471,
+   "sharpe": 0.5398282226037644,
+   "sharpe_se": 0.23372855772449358,
+   "total_return": 5.389415489297311,
+   "volatility": 0.19964397253575497,
+   "worst_fall": -0.5518929769515258
+  },
+  "beta": {
+   "alpha_annual": 7.997785559381255e-05,
+   "beta_spy": 0.030909912449957222,
+   "beta_spy_by_year": {
+    "2007": -0.004524131106612838,
+    "2008": 0.032116393418246805,
+    "2009": 0.0025517681973250576,
+    "2010": 0.009184035708288919,
+    "2011": 0.0339764404813713,
+    "2012": 0.001689925593215335,
+    "2013": -0.0026082264656002133,
+    "2014": 0.03342872274811733,
+    "2015": 0.03057800807317468,
+    "2016": 0.03869495423152353,
+    "2017": 0.040855422918038585,
+    "2018": 0.013971649797082106,
+    "2019": 0.005610187495909642,
+    "2020": 0.07067016359902341,
+    "2021": 0.057060164953281346,
+    "2022": 0.05578775531013119,
+    "2023": 0.027593612898068266,
+    "2024": -0.031007655886066396,
+    "2025": 0.011821384249261388
+   },
+   "beta_spy_se": 0.0028982248902956966,
+   "corr_spy": 0.15481516670782497,
+   "max_abs_sector_beta": 0.02602378814972419,
+   "rolling_126d": {
+    "max": 0.12050193102376806,
+    "median": 0.02051065288639585,
+    "min": -0.04044053758934563,
+    "n": 215
+   },
+   "sector_betas": {
+    "XLB": {
+     "beta": 0.01943241182651648,
+     "se": 0.00551029950767231
+    },
+    "XLE": {
+     "beta": 0.0043484621086397265,
+     "se": 0.0033484985967874403
+    },
+    "XLF": {
+     "beta": 0.0017146048935178012,
+     "se": 0.004051199781462812
+    },
+    "XLI": {
+     "beta": 0.010843711744415339,
+     "se": 0.0072014142849559145
+    },
+    "XLK": {
+     "beta": -0.005540679335576477,
+     "se": 0.008366086103689014
+    },
+    "XLP": {
+     "beta": -0.02602378814972419,
+     "se": 0.0069361595281843165
+    },
+    "XLU": {
+     "beta": -0.0017327645127273522,
+     "se": 0.004571688270061514
+    },
+    "XLV": {
+     "beta": 0.008225510985685467,
+     "se": 0.006461053468718638
+    },
+    "XLY": {
+     "beta": 0.023843578999950574,
+     "se": 0.006174492870144646
+    }
+   }
+  },
+  "beta_holdout": {
+   "alpha_annual": 0.009274323888101182,
+   "beta_spy": 0.005933498114924921,
+   "beta_spy_by_year": {
+    "2023": 0.027593612898068266,
+    "2024": -0.031007655886066396,
+    "2025": 0.011821384249261388
+   },
+   "beta_spy_se": 0.010317280547405978,
+   "corr_spy": 0.021309891945768197,
+   "max_abs_sector_beta": 0.04734595812370236,
+   "rolling_126d": {
+    "max": 0.047472334689861236,
+    "median": -0.005916354871641816,
+    "min": -0.03855759516782149,
+    "n": 29
+   },
+   "sector_betas": {
+    "XLB": {
+     "beta": 0.01894773106674297,
+     "se": 0.01812176982216689
+    },
+    "XLE": {
+     "beta": -0.010992824607275162,
+     "se": 0.009872019065044419
+    },
+    "XLF": {
+     "beta": -0.02671019479580892,
+     "se": 0.021239125205407237
+    },
+    "XLI": {
+     "beta": 0.00016029308913144232,
+     "se": 0.02440039919870108
+    },
+    "XLK": {
+     "beta": -0.029346483382283437,
+     "se": 0.03025681945305809
+    },
+    "XLP": {
+     "beta": 0.04734595812370236,
+     "se": 0.01952354944324351
+    },
+    "XLU": {
+     "beta": -0.007454743303499066,
+     "se": 0.012478759191665969
+    },
+    "XLV": {
+     "beta": -0.033646669700936514,
+     "se": 0.01840468452432057
+    },
+    "XLY": {
+     "beta": -0.01516261656801456,
+     "se": 0.01750179202714947
+    }
+   }
+  },
+  "calendar_years": {
+   "positive_years": 9,
+   "worst_year": {
+    "return": -0.03456175889266688,
+    "year": "2022"
+   },
+   "years": {
+    "2007": {
+     "benchmark_return": -0.01825828096205684,
+     "days": 127,
+     "strategy_return": 0.015567990353568373,
+     "strategy_sharpe": -0.331277150024794
+    },
+    "2008": {
+     "benchmark_return": -0.3679475948904054,
+     "days": 253,
+     "strategy_return": 0.04531061467776065,
+     "strategy_sharpe": 0.5557942162534254
+    },
+    "2009": {
+     "benchmark_return": 0.26351860736070254,
+     "days": 252,
+     "strategy_return": -0.007326593770707657,
+     "strategy_sharpe": -0.23756761585911113
+    },
+    "2010": {
+     "benchmark_return": 0.1505604975772037,
+     "days": 252,
+     "strategy_return": -0.0020896643870680354,
+     "strategy_sharpe": -0.06482976432983786
+    },
+    "2011": {
+     "benchmark_return": 0.018949679841763434,
+     "days": 252,
+     "strategy_return": -0.0027696466198817715,
+     "strategy_sharpe": -0.07736757469245212
+    },
+    "2012": {
+     "benchmark_return": 0.15990277766354088,
+     "days": 250,
+     "strategy_return": -0.010624478583322383,
+     "strategy_sharpe": -0.46647092779271104
+    },
+    "2013": {
+     "benchmark_return": 0.3230804687361504,
+     "days": 252,
+     "strategy_return": -0.01984598982736474,
+     "strategy_sharpe": -0.8390942955414318
+    },
+    "2014": {
+     "benchmark_return": 0.1346357411799355,
+     "days": 252,
+     "strategy_return": -0.014493972862527071,
+     "strategy_sharpe": -0.5968457222914375
+    },
+    "2015": {
+     "benchmark_return": 0.012346626672492311,
+     "days": 252,
+     "strategy_return": 0.011123925011116809,
+     "strategy_sharpe": 0.48097419694061666
+    },
+    "2016": {
+     "benchmark_return": 0.11997736936348291,
+     "days": 252,
+     "strategy_return": -0.017703909675309326,
+     "strategy_sharpe": -0.5879618664679451
+    },
+    "2017": {
+     "benchmark_return": 0.21705143761815449,
+     "days": 251,
+     "strategy_return": -0.004144022219768839,
+     "strategy_sharpe": -0.482664327900999
+    },
+    "2018": {
+     "benchmark_return": -0.045687364407759445,
+     "days": 251,
+     "strategy_return": 0.014836182700892486,
+     "strategy_sharpe": -0.06891896977175868
+    },
+    "2019": {
+     "benchmark_return": 0.3122365707111443,
+     "days": 252,
+     "strategy_return": 0.03290559981439567,
+     "strategy_sharpe": 0.45234400994969814
+    },
+    "2020": {
+     "benchmark_return": 0.18331482462284954,
+     "days": 253,
+     "strategy_return": 0.122831488221119,
+     "strategy_sharpe": 1.3157400881752117
+    },
+    "2021": {
+     "benchmark_return": 0.2872888770816302,
+     "days": 252,
+     "strategy_return": -0.0010364101847052387,
+     "strategy_sharpe": 0.021833289158675145
+    },
+    "2022": {
+     "benchmark_return": -0.1817529251310026,
+     "days": 251,
+     "strategy_return": -0.03456175889266688,
+     "strategy_sharpe": -0.9089435966719793
+    },
+    "2023": {
+     "benchmark_return": 0.26175541714185324,
+     "days": 250,
+     "strategy_return": 0.043932378082596646,
+     "strategy_sharpe": -0.1279928730257566
+    },
+    "2024": {
+     "benchmark_return": 0.2488658288574852,
+     "days": 252,
+     "strategy_return": 0.04575929110486787,
+     "strategy_sharpe": -0.11134933449285765
+    },
+    "2025": {
+     "benchmark_return": 0.17625280973158652,
+     "days": 228,
+     "strategy_return": 0.0786036482683965,
+     "strategy_sharpe": 0.8977894769711839
+    }
+   }
+  },
+  "capacity": {
+   "by_capital": {
+    "100000": {
+     "cagr": 0.023229517995235982,
+     "capital": 100000.0,
+     "excess_over_cash_per_year": 0.01115998887857559,
+     "sharpe_over_cash": 0.264587828904244
+    },
+    "1000000": {
+     "cagr": 0.01896333460112709,
+     "capital": 1000000.0,
+     "excess_over_cash_per_year": 0.006980899362036798,
+     "sharpe_over_cash": 0.16557819512226502
+    },
+    "10000000": {
+     "cagr": 0.005588562555512544,
+     "capital": 10000000.0,
+     "excess_over_cash_per_year": -0.006234542055957688,
+     "sharpe_over_cash": -0.1480621366999889
+    },
+    "100000000": {
+     "cagr": -0.0355676994956835,
+     "capital": 100000000.0,
+     "excess_over_cash_per_year": -0.048025437221345585,
+     "sharpe_over_cash": -1.1440477207439814
+    },
+    "1000000000": {
+     "cagr": -0.1550054119512444,
+     "capital": 1000000000.0,
+     "excess_over_cash_per_year": -0.18017985140129042,
+     "sharpe_over_cash": -4.293733599096099
+    },
+    "250000000": {
+     "cagr": -0.06922646019720002,
+     "capital": 250000000.0,
+     "excess_over_cash_per_year": -0.08354356843166114,
+     "sharpe_over_cash": -1.9931360741220472
+    },
+    "50000000": {
+     "cagr": -0.0181476686891181,
+     "capital": 50000000.0,
+     "excess_over_cash_per_year": -0.030124345024631093,
+     "sharpe_over_cash": -0.716793195941544
+    },
+    "500000000": {
+     "cagr": -0.10576055959955577,
+     "capital": 500000000.0,
+     "excess_over_cash_per_year": -0.12357162745500574,
+     "sharpe_over_cash": -2.949444433162549
+    }
+   },
+   "largest_capital_keeping_half_the_sharpe": 1000000.0,
+   "participation_of_adv_at_base_capital": {
+    "base_capital": 1000000.0,
+    "max": 0.002023706212803713,
+    "median": 6.031363088057901e-05,
+    "p95": 0.000224124794486124
+   },
+   "rule": "impact = sigma x sqrt(trade / previous month's median dollar volume); capacity = the largest tested capital whose Sharpe over cash is at least half the Sharpe at $1M (only if that is positive)"
+  },
+  "cost_sensitivity": {
+   "days_with_cost": 4634,
+   "multiples": {
+    "0x": {
+     "cagr": 0.04307627598903685,
+     "sharpe": 0.7568148436919591,
+     "total_return": 1.171761529155559,
+     "worst_fall": -0.0995780461655853
+    },
+    "1x": {
+     "cagr": 0.015421256696702912,
+     "sharpe": 0.0855734067964164,
+     "total_return": 0.325003923659285,
+     "worst_fall": -0.12854656183081004
+    },
+    "2x": {
+     "cagr": -0.011503903399711635,
+     "sharpe": -0.5868290705054444,
+     "total_return": -0.19165813156347478,
+     "worst_fall": -0.35170493278029047
+    },
+    "3x": {
+     "cagr": -0.03771837808159495,
+     "sharpe": -1.25972521770973,
+     "total_return": -0.506887677610812,
+     "worst_fall": -0.53602131657936
+    }
+   },
+   "stated_cost_total": 0.4942069263495564
+  },
+  "deflated_sharpe": {
+   "family": {
+    "trials": 6,
+    "value": 0.17570063473047287
+   },
+   "global": {
+    "trials": 668,
+    "value": 0.0028002008212988927
+   }
+  },
+  "excess": {
+   "cagr": -0.0906968754924018,
+   "mean_diff_p": 0.9980009995002499,
+   "sharpe_diff": -0.454254815807348,
+   "total_return": -5.064411565638026
+  },
+  "fetch": {
+   "asked": 974,
+   "failed_count": 283,
+   "fetched_at": "2026-12-14T00:14:26Z",
+   "first_date": "2006-01-03",
+   "got": 691,
+   "last_date": "2026-12-11",
+   "source": "query1.finance.yahoo.com v8 chart, adjusted close"
+  },
+  "frozen_params": "method=etf,s_open=1.5",
+  "grid": {
+   "method=etf,s_open=1.0": {
+    "cagr_all": 0.01372372068875527,
+    "gross_cagr_all": 0.044716212047955395,
+    "sharpe_over_cash_2007_2020": 0.14083496049196456,
+    "sharpe_over_cash_all": 0.043365774116463134,
+    "worst_fall_all": -0.1590261905199135
+   },
+   "method=etf,s_open=1.25": {
+    "cagr_all": 0.016505581106262435,
+    "gross_cagr_all": 0.04596400129301226,
+    "sharpe_over_cash_2007_2020": 0.23263466309353004,
+    "sharpe_over_cash_all": 0.10365849853456233,
+    "worst_fall_all": -0.12397767243542412
+   },
+   "method=etf,s_open=1.5": {
+    "cagr_all": 0.018963171827217185,
+    "gross_cagr_all": 0.045011628661703273,
+    "sharpe_over_cash_2007_2020": 0.2639757472063361,
+    "sharpe_over_cash_all": 0.1655752917957523,
+    "worst_fall_all": -0.14649999742906694
+   },
+   "method=pca,s_open=1.0": {
+    "cagr_all": 0.00917620022355048,
+    "gross_cagr_all": 0.042547766176846746,
+    "sharpe_over_cash_2007_2020": 0.031001417129131185,
+    "sharpe_over_cash_all": -0.09236645778859293,
+    "worst_fall_all": -0.14768110677168678
+   },
+   "method=pca,s_open=1.25": {
+    "cagr_all": 0.008148874610379053,
+    "gross_cagr_all": 0.040250311341351486,
+    "sharpe_over_cash_2007_2020": -0.019784830567227286,
+    "sharpe_over_cash_all": -0.1258443676226418,
+    "worst_fall_all": -0.13110843977299724
+   },
+   "method=pca,s_open=1.5": {
+    "cagr_all": 0.01151707624960907,
+    "gross_cagr_all": 0.040215215713609975,
+    "sharpe_over_cash_2007_2020": 0.1436852411197242,
+    "sharpe_over_cash_all": -0.024439319959546978,
+    "worst_fall_all": -0.10483789363439655
+   }
+  },
+  "harness_verdict": "insufficient evidence",
+  "loop_problems": [],
+  "measures": {
+   "after_2020_to_last_usable": {
+    "costs": {
+     "borrow_bps_per_year": 20.18492803774085,
+     "gross_minus_cash_bps_per_year": 213.4512178207473,
+     "trading_bps_per_year": 227.63988390285715
+    },
+    "half_life_days_at_entry": {
+     "median": 4.134624193002635,
+     "n": 10355,
+     "p25": 2.746067376524983,
+     "p75": 6.237242499446468
+    },
+    "hit_rate_price_direction": 0.5439884113954612,
+    "holding_days": {
+     "mean": 11.282858522452921,
+     "median": 9.0,
+     "p25": 5.0,
+     "p75": 15.0
+    },
+    "period": [
+     "2021-01-04",
+     "2025-11-28"
+    ],
+    "positions": {
+     "mean_gross_stock_exposure": 0.9455961070559611,
+     "mean_long": 48.76155717761557,
+     "mean_short": 45.798053527980535
+    },
+    "round_trips": 10355,
+    "round_trips_per_year": 2116.3503649635036,
+    "turnover": {
+     "etf_hedge_per_year_x_capital": 31.51320237760015,
+     "stock_per_year_x_capital": 42.41083574923917,
+     "stock_per_year_x_gross": 44.85089927165834
+    },
+    "years": 4.892857142857143
+   },
+   "development_2007_2020": {
+    "costs": {
+     "borrow_bps_per_year": 17.764841508866912,
+     "gross_minus_cash_bps_per_year": 361.7325311370201,
+     "trading_bps_per_year": 236.3906437914751
+    },
+    "half_life_days_at_entry": {
+     "median": 4.167568517373066,
+     "n": 25778,
+     "p25": 2.7664937794794673,
+     "p75": 6.357838150336626
+    },
+    "hit_rate_price_direction": 0.5606718907595624,
+    "holding_days": {
+     "mean": 10.959965862363255,
+     "median": 9.0,
+     "p25": 5.0,
+     "p75": 15.0
+    },
+    "period": [
+     "2007-07-02",
+     "2020-12-31"
+    ],
+    "positions": {
+     "mean_gross_stock_exposure": 0.8302499264922081,
+     "mean_long": 44.79329608938548,
+     "mean_short": 38.23169655983534
+    },
+    "round_trips": 25778,
+    "round_trips_per_year": 1910.0429285504265,
+    "turnover": {
+     "etf_hedge_per_year_x_capital": 29.546531022581515,
+     "stock_per_year_x_capital": 38.23968782900263,
+     "stock_per_year_x_gross": 46.05804422117164
+    },
+    "years": 13.496031746031745
+   }
+  },
+  "min_track_record": {
+   "confidence": 0.95,
+   "days_at_family_trials": 296284.76923200383,
+   "days_at_global_trials": 781658.6577617282,
+   "days_vs_zero": 92426.8436839103,
+   "sample_days": 4634
+  },
+  "missing": [],
+  "pbo": {
+   "best_in_sample_lost_out_of_sample": 0.09126984126984126,
+   "blocks": 10,
+   "combinations": 252,
+   "days_used": 4630,
+   "median_logit": -0.2876820724517809,
+   "pbo": 0.5079365079365079,
+   "variants": 6
+  },
+  "probabilistic_sharpe": 0.6436625713310855,
+  "reasons": [
+   "min_track_record_confidence: the track has 4634 days; its Sharpe ratio needs 92427 to be told from zero at 95% confidence",
+   "dsr_family_min: deflated Sharpe at 6 family trial(s) >= threshold (value 0.17570063473047287, threshold 0.95)",
+   "dsr_global_min: deflated Sharpe at 668 global trial(s) >= threshold (value 0.0028002008212988927, threshold 0.95)",
+   "sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.454254815807348, threshold 0.1)",
+   "sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -1.0551367105526066, threshold 0.0)",
+   "sharpe_at_double_costs_above: Sharpe at twice the stated cost > threshold (value -0.5868290705054444, threshold 0.0)",
+   "risk_review_must_pass: failed model risk / overfitting; operational"
+  ],
+  "regimes": {
+   "benchmark_vs_200_day_average": {
+    "above": {
+     "benchmark_return": 4.146822434235164,
+     "benchmark_sharpe": 0.9568427937052479,
+     "days": 3506,
+     "excess_return": -4.113068841732556,
+     "mean_daily_excess": -0.0004905820374157828,
+     "strategy_return": 0.03375359250260823,
+     "strategy_sharpe": 0.08819752191196684
+    },
+    "below": {
+     "benchmark_return": 0.3443432381951388,
+     "benchmark_sharpe": 0.40420974884581196,
+     "days": 928,
+     "excess_return": -0.1101523288075954,
+     "mean_daily_excess": -0.00033054217634172044,
+     "strategy_return": 0.2341909093875434,
+     "strategy_sharpe": 0.9766431415588711
+    },
+    "unlabelled_days": 200
+   },
+   "ten_year_yield": {
+    "supplied": false
+   },
+   "vix": {
+    "supplied": false
+   },
+   "windows": {
+    "2000-03 to 2002-10": {
+     "benchmark_return": null,
+     "benchmark_sharpe": null,
+     "days": 0,
+     "excess_return": null,
+     "mean_daily_excess": null,
+     "strategy_return": null,
+     "strategy_sharpe": null
+    },
+    "2007-10 to 2009-03": {
+     "benchmark_return": -0.45961311980118236,
+     "benchmark_sharpe": -0.8789264170398305,
+     "days": 378,
+     "excess_return": 0.48978785311394746,
+     "mean_daily_excess": 0.0014208716053654953,
+     "strategy_return": 0.0301747333127651,
+     "strategy_sharpe": 0.4060796023700646
+    },
+    "2020-02 to 2020-03": {
+     "benchmark_return": -0.19415321822538623,
+     "benchmark_sharpe": -1.6627050030083645,
+     "days": 41,
+     "excess_return": 0.23899752044679845,
+     "mean_daily_excess": 0.005493951321579875,
+     "strategy_return": 0.044844302221412224,
+     "strategy_sharpe": 1.7432156454298084
+    },
+    "2022-01 to 2022-10": {
+     "benchmark_return": -0.17744374057856538,
+     "benchmark_sharpe": -0.8443154898414176,
+     "days": 209,
+     "excess_return": 0.13917441872527325,
+     "mean_daily_excess": 0.0006356500541918922,
+     "strategy_return": -0.038269321853292126,
+     "strategy_sharpe": -0.8145464349022147
+    }
+   }
+  },
+  "replay_after_last_usable": {
+   "benchmark_return": 0.04318025842483797,
+   "days": 260,
+   "from": "2025-12-01",
+   "rule": "owner, 9 Dec 2026: replay and learn, no new rules; this period decides nothing",
+   "strategy_return": 0.06429058934678555,
+   "to": "2026-12-11"
+  },
+  "risk_review": {
+   "checks": [
+    {
+     "check": "drawdown",
+     "detail": "worst fall -12.9% (champion -55.2%, limit -25%)",
+     "pass": true
+    },
+    {
+     "check": "concentration",
+     "detail": "11 symbol(s): S&P 500 point-in-time members, SPY, XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY",
+     "pass": true
+    },
+    {
+     "check": "exposure overlap",
+     "detail": "research only; no paper order; neither bot can short",
+     "pass": true
+    },
+    {
+     "check": "transaction costs (double)",
+     "detail": "Sharpe after doubling costs 0.05",
+     "pass": true
+    },
+    {
+     "check": "liquidity",
+     "detail": "all symbols in the liquid universe",
+     "pass": true
+    },
+    {
+     "check": "model risk / overfitting",
+     "detail": "deflated Sharpe on the holdout 0.816 with 6 trials",
+     "pass": false
+    },
+    {
+     "check": "development vs later years",
+     "detail": "Sharpe 0.32 in development, 0.59 after (kept 185%)",
+     "pass": true
+    },
+    {
+     "check": "data leakage",
+     "detail": "chosen with data up to 2020-12-31; development ends 2020-12-31",
+     "pass": true
+    },
+    {
+     "check": "worst case",
+     "detail": "worst calendar year 2022: -3.5%",
+     "pass": true
+    },
+    {
+     "check": "operational",
+     "detail": "needs: short selling of stocks and ETFs (the paper accounts are long only by the locked limits)",
+     "pass": false
+    },
+    {
+     "check": "unintended changes",
+     "detail": "declared [], found []",
+     "pass": true
+    }
+   ],
+   "pass": false,
+   "reviewer": "evaluate.risk_review (independent of the proposal)"
+  },
+  "scorecard": {
+   "beta_alpha": {
+    "alpha_annual": 0.012724311999048023,
+    "alpha_daily": 5.04933015835239e-05,
+    "alpha_t": 1.3679826328690787,
+    "beta": 0.028037445215344067,
+    "corr": 0.13910076115039802,
+    "n": 4634,
+    "r2": 0.01934902175262008
+   },
+   "beta_alpha_holdout": {
+    "alpha_annual": 0.0561682704983583,
+    "alpha_daily": 0.0002228899622950726,
+    "alpha_t": 2.2013034651157066,
+    "beta": 0.005243357210724376,
+    "corr": 0.01880391544579748,
+    "n": 730,
+    "r2": 0.00035358723609270104
+   },
+   "cvar": {
+    "95": {
+     "historical": 0.00540161905861312,
+     "monte_carlo": 0.005791167350778856,
+     "parametric": 0.0051463618694890575
+    },
+    "99": {
+     "historical": 0.008671465193030173,
+     "monte_carlo": 0.009199530103930795,
+     "parametric": 0.0066621880748955935
+    }
+   },
+   "drawdown": {
+    "current": 0.0,
+    "current_peak": null,
+    "days_under": 0,
+    "low": "2020-03-18",
+    "max": 0.12854656183081004,
+    "n": 4634,
+    "peak": "2009-08-11",
+    "peak_to_recovery_days": 2683,
+    "recovered": "2020-04-08",
+    "recovery_days": 15
+   },
+   "module": "tools/risk/metrics.py (risk scorecard thread, branch claude/project-thread-ckssmd at 14fb9344)",
+   "rolling_beta_126": {
+    "last": -0.02154825177766458,
+    "max": 0.13761857029010255,
+    "min": -0.061336286046379127
+   },
+   "spy_for_comparison": {
+    "drawdown": {
+     "current": 0.005818664133530604,
+     "current_peak": "2025-10-29",
+     "days_under": 21,
+     "low": "2009-03-09",
+     "max": 0.5518929769515258,
+     "n": 4634,
+     "peak": "2007-10-09",
+     "peak_to_recovery_days": 1224,
+     "recovered": "2012-08-16",
+     "recovery_days": 869
+    },
+    "var": {
+     "95": {
+      "historical": 0.018696527447475048,
+      "monte_carlo": 0.01938829240870383,
+      "parametric": 0.020097800238079864
+     },
+     "99": {
+      "historical": 0.03669896402602747,
+      "monte_carlo": 0.032708613236375604,
+      "parametric": 0.02846700327557373
+     }
+    },
+    "volatility": {
+     "annual": 0.19980240201744737,
+     "daily": 0.012586368264083709,
+     "n": 4634
+    }
+   },
+   "var": {
+    "95": {
+     "historical": 0.0035807013444519946,
+     "monte_carlo": 0.003970584221377861,
+     "parametric": 0.004093716655824271
+    },
+    "99": {
+     "historical": 0.006511906024454543,
+     "monte_carlo": 0.006718992375398988,
+     "parametric": 0.005809922653445343
+    }
+   },
+   "volatility": {
+    "annual": 0.04017570343360051,
+    "daily": 0.002530831429342636,
+    "n": 4634
+   }
+  },
+  "sector_check": {
+   "agree": 338,
+   "date": "2026-12-11",
+   "share": 0.7130801687763713,
+   "stocks_compared": 474
+  },
+  "split": {
+   "bounds": {
+    "dev": [
+     "2007-07-02",
+     "2020-12-31"
+    ],
+    "test": [
+     "2023-01-10",
+     "2025-11-28"
+    ],
+    "validation": [
+     "2021-01-11",
+     "2022-12-30"
+    ]
+   },
+   "development": {
+    "benchmark_return": 2.272721258800712,
+    "benchmark_sharpe": 0.49362333770260247,
+    "days": 3401,
+    "first": "2007-07-02",
+    "last": "2020-12-31",
+    "strategy_return": 0.16674788779428518,
+    "strategy_sharpe": 0.15690935698036104
+   },
+   "holdout": {
+    "benchmark_return": 0.8275482704279247,
+    "benchmark_sharpe": 1.126869144530268,
+    "days": 725,
+    "first": "2023-01-10",
+    "last": "2025-11-28",
+    "strategy_return": 0.1766449397965062,
+    "strategy_sharpe": 0.2385487257160273
+   },
+   "out_of_sample": {
+    "benchmark_return": 0.8877301218711462,
+    "benchmark_sharpe": 0.6681296374879031,
+    "days": 1223,
+    "first": "2021-01-11",
+    "last": "2025-11-28",
+    "strategy_return": 0.1350835483435433,
+    "strategy_sharpe": -0.07666805873100181
+   },
+   "purged_and_embargoed": 10,
+   "sharpe_kept_out_of_sample": -0.4886136824880219,
+   "validation": {
+    "benchmark_return": 0.03293037585766534,
+    "benchmark_sharpe": 0.14765937695149858,
+    "days": 498,
+    "first": "2021-01-11",
+    "last": "2022-12-30",
+    "strategy_return": -0.03532194806374467,
+    "strategy_sharpe": -0.47840559796570276
+   }
+  },
+  "strategy": {
+   "cagr": 0.015421256696702912,
+   "sharpe": 0.0855734067964164,
+   "sharpe_se": 0.23236843183181016,
+   "total_return": 0.325003923659285,
+   "volatility": 0.04024066364735969,
+   "worst_fall": -0.12854656183081004
+  },
+  "surface": {
+   "band": 0.1,
+   "best": 0.2639757472063361,
+   "best_at": "method=etf,s_open=1.5",
+   "best_minus_its_neighbourhood": 0.05054386339980599,
+   "plateau_share": 0.3333333333333333,
+   "points": 6,
+   "shape": "broad plateau",
+   "worst": -0.019784830567227286
+  },
+  "surface_scores": {
+   "method=etf,s_open=1.0": 0.14083496049196456,
+   "method=etf,s_open=1.25": 0.23263466309353004,
+   "method=etf,s_open=1.5": 0.2639757472063361,
+   "method=pca,s_open=1.0": 0.031001417129131185,
+   "method=pca,s_open=1.25": -0.019784830567227286,
+   "method=pca,s_open=1.5": 0.1436852411197242
+  },
+  "survivorship": {
+   "examples": [
+    "AABA",
+    "ABC",
+    "ABKFQ",
+    "ABMD",
+    "ACAS",
+    "ACS",
+    "ADS",
+    "AET",
+    "AGN",
+    "AKS",
+    "ALTR",
+    "ALXN",
+    "ANDV",
+    "ANRZQ",
+    "ANTM",
+    "APOL",
+    "ARG",
+    "ARNC",
+    "ASN",
+    "ATGE",
+    "ATVI",
+    "AVP",
+    "AW",
+    "AYE",
+    "BCR"
+   ],
+   "member_days": 2324203,
+   "member_days_without_prices": 419042,
+   "note": "companies acquired or bankrupt are mostly missing (Yahoo no longer serves them)",
+   "share_missing": 0.18029492260357635,
+   "tickers_without_prices": 250
+  },
+  "trial_counts": {
+   "by_unit": null,
+   "complete": true,
+   "evidence_registry": 349,
+   "problems": [],
+   "research_index": 319,
+   "total": 668
+  },
+  "verdict": "insufficient evidence",
+  "walk_forward_picks": {
+   "2010": "method=etf,s_open=1.5",
+   "2011": "method=etf,s_open=1.5",
+   "2012": "method=etf,s_open=1.5",
+   "2013": "method=etf,s_open=1.5",
+   "2014": "method=etf,s_open=1.5",
+   "2015": "method=etf,s_open=1.5",
+   "2016": "method=etf,s_open=1.5",
+   "2017": "method=etf,s_open=1.5",
+   "2018": "method=etf,s_open=1.5",
+   "2019": "method=etf,s_open=1.5",
+   "2020": "method=etf,s_open=1.5"
+  }
+ },
+ "status": "inconclusive",
+ "trials": 6,
+ "verdict": "insufficient evidence",
+ "version": 1
+}

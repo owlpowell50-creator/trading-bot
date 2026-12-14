@@ -568,6 +568,16 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] Every cost that is an assumption is named as one; measured fills are preferred to estimates (state/costs.json)
 - [ ] An event study names its event-date source and timing (before the open, during, after the close) and reports exclusions, clustering and contamination
 - [ ] A backtest or study here is research: a result becomes a trading rule only through the ledger, the evidence pipeline, Claude 3's and the Auditor's review and the owner's grant
+## Statistical arbitrage across stocks (owner request, 14 Dec 2026)
+
+`tools/statarb` ([[Statistical Arbitrage]]): Oliver's extension of pairs trading to many stocks, coded from Avellaneda and Lee (2010). Data `data/statarb/`: the point-in-time S&P 500 membership since 2006 (fja05680/sp500, MIT) and daily closes and monthly dollar volume of every member Yahoo still serves (Actions -> *Stat arb data*; the missing member-days are counted and stated). Residual returns after SPY and a statistically assigned sector SPDR (`etf`) or 15 eigenportfolios (`pca`), an Ornstein-Uhlenbeck fit, the s-score rules, a book hedged market- and sector-neutral with SPY and the SPDRs, costs from `tools/statarb/costs.py` (spread tiers, square-root impact, borrow; shared with the pairs research). One registered run through `tools.evidence` with the loop's walk-forward and windows; capacity, half-life, turnover and beta reported. The book needs short selling, which the paper accounts' locked limits forbid, so it is research only. `python -m tools.statarb run | note | status | verify`.
+
+- [ ] `auto: statarb` No order, broker, strategy-switch, stop or off-switch code in tools/statarb
+- [ ] `auto: statarb` The result names a registered protocol with one recorded result; the ledger entry is dead or testing, never alive
+- [ ] `auto: statarb` The membership file is well formed and the survivorship gap is stated in the result and the note
+- [ ] `auto: tests` `tests/test_statarb.py` passes: no look-ahead in the scores, the OU fit recovers a known half-life, a random walk does not pay after costs, the book's beta is near zero
+- [ ] Numbers in the note come from `state/statarb/result.json`; a rerun is a new protocol
+- [ ] Nothing selected on Dec 2025 onward (replay only); nothing promoted without Claude 3, the Auditor and the owner
 
 ---
 
