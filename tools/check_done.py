@@ -1152,12 +1152,48 @@ def check_golive(r: Report):
     r.ok(note.exists(), "The note Go-Live/00 - Go-Live Check exists")
 
 
+def check_premarket(r: Report):
+    """Pre-market briefing (bot/premarket, PLAYBOOK section 30): context only, GET-only data client, weekday schedule."""
+    r.head("premarket")
+    fp = ROOT / "bot" / "premarket"
+    if not fp.exists():
+        r.warn("bot/premarket not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "'POST'", 'method="POST"', '"DELETE"', "strategy_config.set",
+                          "set_off(", "set_on(", "killswitch.halt", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The briefing places no order and changes no strategy, stop or switch (bot/premarket)"
+         + (f" (found: {banned})" if banned else ""))
+    from bot.premarket import data as PD
+    api = PD.ReadOnly(http=lambda url: {})
+    refused = 0
+    for host, path in ((PD.PAPER_HOST, "/v2/orders"), (PD.PAPER_HOST, "/v2/positions"), (PD.PAPER_HOST, "/v2/account")):
+        try:
+            api.get(host, path)
+        except PD.NotAllowed:
+            refused += 1
+    r.ok(refused == 3 and not hasattr(api, "post"), "The briefing's broker client is GET-only and refuses orders, positions and the account")
+    wf = ROOT / ".github" / "workflows" / "premarket.yml"
+    txt = wf.read_text() if wf.exists() else ""
+    r.ok(bool(re.search(r'cron:\s*"\d+ (1[0-3]) \* \* 1-5"', txt)),
+         "Workflow premarket.yml runs on weekdays before the US open (10:00-13:59 UTC)")
+    r.ok("--assignee" in txt and "secrets.APCA_API" not in txt,
+         "Alerts go to the repository owner as an assigned issue; only the read-only market-data keys are used")
+    lj = ROOT / "state" / "premarket" / "latest.json"
+    if lj.exists():
+        try:
+            d = json.loads(lj.read_text())
+            r.ok("home" in d and "Context only" in (d.get("context_only") or ""), f"state/premarket/latest.json is readable ({d.get('date')})")
+        except Exception as e:  # noqa: BLE001
+            r.ok(False, f"state/premarket/latest.json unreadable: {e}")
+    r.ok((ROOT / "tests" / "test_premarket.py").exists(), "tests/test_premarket.py exists")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tests": check_tests}
 
 
 def main(argv):

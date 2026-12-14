@@ -1,0 +1,9 @@
+{
+  "about": "Official index event dates the pre-market briefing shows (bot/premarket/events.py). Add a row when a provider publishes a date; rows here are 'official', recurring rule dates are 'estimated by rule'.",
+  "events": [
+    {"date": "2026-12-11", "kind": "russell", "name": "Russell US indexes semi-annual reconstitution, effective after the close", "impact": "HIGH", "time_ny": "after close",
+     "basis": "FTSE Russell press release, 1 Sep 2026", "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule"},
+    {"date": "2026-12-14", "kind": "russell-open", "name": "Markets open with the reconstituted Russell US indexes", "impact": "LOW", "time_ny": "09:30",
+     "basis": "FTSE Russell press release, 1 Sep 2026", "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule"}
+  ]
+}

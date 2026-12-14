@@ -466,4 +466,18 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 
 ---
 
+## 30. Pre-market briefing (owner request, 14 Dec 2026)
+
+`bot/premarket` (latest note: `Pre-Market/00 - Pre-Market Briefing.md`): every weekday before the US open (Actions -> *Pre-market briefing*, 12:20 UTC = 07:20 New York in winter, 08:20 in summer) one briefing, CONTEXT ONLY. Trend up / down / sideways over 20, 50 and 200 sessions for every ETF and stock the bots trade (one fixed rule: the move must beat half a typical move for the window and the close must be on the same side of its average), the eleven sector ETFs with a price-and-volume flow proxy (not fund-flow data), breadth of the briefing's basket, swing support and resistance, today's releases (BLS, BEA, FOMC from the news agent's calendar) with an impact flag, announced earnings for traded symbols, index rebalances and option expiries (official dates in `data/premarket/index_events.json`, otherwise the provider's rule, marked *estimated by rule*), options positioning for SPY and QQQ from the free indicative feed (put/call open interest, walls, max pain, ATM implied vol, a naive dealer-gamma sign) and the VIX term structure, the game plan read from `state/strategy_config.json`, the owner's approvals and `bot/risk_lock.py`, the market regime when `state/regime/today.json` exists, and the price levels to watch. Writes `state/premarket/latest.json` (its `home` block feeds the home page panel in `vault-kit/home/`, integrated by claude-3), `Pre-Market/Briefing YYYY-MM-DD.md` and `Pre-Market/00 - Pre-Market Briefing.md`, and opens one GitHub Issue with the levels, assigned to the repository owner (yesterday's is closed). `python -m bot.premarket run [--offline] [--date YYYY-MM-DD] | show`.
+
+- [ ] `auto: premarket` No order, strategy, stop or switch code in bot/premarket; the broker client is GET-only on an allowlist of market-data paths
+- [ ] `auto: premarket` The workflow runs on weekdays before the open and sends the levels only to the repository owner; only the read-only market-data keys are used
+- [ ] `auto: tests` `tests/test_premarket.py` passes: no bar from the briefing day is used, the trend and level rules, NY-time events, options maths, a stopped risk layer means no orders, a holiday sends no alert, no protected file changes, the home panel's view
+- [ ] Every section says NO DATA with the reason when its data is missing; nothing is filled in by guess
+- [ ] The game plan lists only strategies with the owner's approval; it never proposes a new one
+- [ ] A new data source or host goes through the owner's grant (`python -m bot.reality approvals`) before the workflow uses it
+- [ ] The alert holds public prices only: no account, position size or personal detail
+
+---
+
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
