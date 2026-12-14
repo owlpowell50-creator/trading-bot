@@ -2,3 +2,4 @@
 # A row lets the FB66 identity contract (CI-1) accept new_cik for the ticker on and after `from`; before that day only ciks.tsv counts.
 # ticker	old_cik	new_cik	from	source
 BN	1001085	2161815	2026-12-08	SEC company ticker file as read by FB43 on 2026-12-08 ("Brookfield Corp Ltd."); Brookfield corporate simplification approved by shareholders July 2026 (bn.brookfield.com press release). Exact effective date not verified from EDGAR: 2026-12-08 is the first day a bot saw it.
+CDLR	1978867	2063345	2026-12-09	SEC EDGAR, read 2026-12-14: CIK 2063345 "Cadeler plc" holds ticker CDLR on NYSE in the SEC company ticker file; the old registrant CIK 1978867 "Cadeler A/S" filed a 15-12G (end of registration) on 2026-12-09. Same company, new holding company.
