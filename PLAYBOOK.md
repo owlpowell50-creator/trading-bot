@@ -545,6 +545,16 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] `auto: tests` `tests/test_regime.py` passes: features and HMM filter unchanged when later data is removed, planted regimes recovered, naming rule, switch costs, label of the previous close
 - [ ] Any regime-based switching or sizing is a strategy change: version gate, Claude 3 and the Auditor, then the owner's written approval (section 13); the ledger gets dead or testing, never alive
 - [ ] The switching study is evaluated once; a new switching rule is a new trial family, written down before it runs
+## 30. Pairs trading (owner request, 14 Dec 2026)
+
+`tools/pairs` ([[Pairs Trading]]): daily pairs trading on same-industry pairs chosen by economic logic before any price was fetched (`universe.py`, 35 pairs). Engle-Granger and Johansen cointegration on the build period only (to 2020-12-31; `coint.py`, standard library, equal to statsmodels to 8 decimals), hedge ratio by rolling least squares or a Kalman filter (`hedge.py`), z-score entries at +-k, exit at 0, stops, a quarterly re-test that retires pairs (`screen.py`), costs and short borrow from the shared long/short model (`costs.py` -> `tools/statarb/costs.py`), Alpaca's shortable list (`data/pairs/shorting.json`, read-only GET), and the evidence pipeline (`study.py`: walk-forward to 2020 only, `tools.evidence.run` once per protocol, holdout register, loop memory, ledger). Data: `data/pairs/prices.csv` (Actions -> *Pairs research data*). `python -m tools.pairs run | status | screen`.
+
+- [ ] `auto: pairs` No order code in tools/pairs; the only broker call is the read-only asset list through `bot/reality/brokers.py`
+- [ ] `auto: pairs` Every protocol in family `pairs:cointegration` declares trials = every candidate pair x every grid point, and has exactly one result
+- [ ] `auto: tests` `tests/test_pairs.py` passes: tests equal statsmodels', no look-ahead in signals or the book, costs and borrow charged, unshortable legs blocked, retirement
+- [ ] Pairs are chosen by economic logic before their prices are seen; adding a pair later means a new protocol and more trials
+- [ ] Cointegration that chooses pairs uses the build period only; the re-test uses only data up to its own day
+- [ ] A surviving book is only a candidate: short selling needs the owner to change a locked limit, and no strategy merges without Claude 3's and the Auditor's review
 
 ---
 
