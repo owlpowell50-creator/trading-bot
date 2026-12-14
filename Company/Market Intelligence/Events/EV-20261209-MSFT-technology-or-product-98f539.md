@@ -39,7 +39,7 @@ Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows. Classif
 
 ## AFFECTED MARKETS
 
-- MICROSOFT CORP (MSFT): CIK 789019, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[MICROSOFT CORP (MSFT)|MICROSOFT CORP (MSFT)]]: CIK 789019, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: MSFT, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Optimizely Integrates Microsoft AI Model to Enhance Marketing Workflows. Classif
 
 - 2026-12-09T22:30:57+00:00: materiality pending -> MEDIUM (analysis 2026-12-09T22:30:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MICROSOFT CORP (MSFT) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MICROSOFT CORP (MSFT)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

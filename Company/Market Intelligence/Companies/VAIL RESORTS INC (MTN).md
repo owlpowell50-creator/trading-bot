@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-09 [[EV-20261209-MTN-results-cc980b|VAIL RESORTS INC: 8-K Item 2.02 results of operations (earnings)]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-09 [[EV-20261209-MTN-results-cc980b|VAIL RESORTS INC: 8-K Item 2.02 results of operations (earnings)]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

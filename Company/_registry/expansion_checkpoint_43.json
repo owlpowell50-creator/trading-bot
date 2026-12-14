@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-09T22:30:57+00:00",
+ "updated": "2026-12-14T14:40:57+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 568,
-   "newest": "2026-12-09T22:02:13+00:00",
-   "checked": "2026-12-09T22:30:57+00:00"
+   "items": 1541,
+   "newest": "2026-12-14T14:34:02+00:00",
+   "checked": "2026-12-14T14:40:57+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 2,
-   "newest": "2026-12-09T19:00:00+00:00",
-   "checked": "2026-12-09T22:30:57+00:00"
+   "newest": "2026-12-11T16:00:00+00:00",
+   "checked": "2026-12-14T14:40:57+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-09T22:30:11+00:00",
-   "checked": "2026-12-09T22:30:57+00:00"
+   "newest": "2026-12-14T14:37:00+00:00",
+   "checked": "2026-12-14T14:40:57+00:00"
   }
  },
- "last_refresh": "2026-12-09T22:30:57+00:00",
+ "last_refresh": "2026-12-14T14:40:57+00:00",
  "totals": {
-  "processed": 6311,
-  "no_event_type": 3017,
-  "new_events": 2882,
-  "linked_follow_ups": 227,
-  "duplicates_removed": 28,
-  "already_known": 157,
+  "processed": 11888,
+  "no_event_type": 5471,
+  "new_events": 5680,
+  "linked_follow_ups": 328,
+  "duplicates_removed": 52,
+  "already_known": 357,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 3002,
- "material_events": 81,
+ "events_stored": 5800,
+ "material_events": 112,
  "materiality_counts": {
-  "HIGH": 16,
-  "MEDIUM": 65,
-  "LOW": 2921,
+  "HIGH": 23,
+  "MEDIUM": 89,
+  "LOW": 5688,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261209-AVGO-results-2a85d3",
- "assessments": 300,
- "outcomes": 281,
+ "latest_material_event": "EV-20261214-BHF-merger-or-acquisition-a494a9",
+ "assessments": 367,
+ "outcomes": 610,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-10 [[EV-20261210-NAVN-results-869a99|Navan Reports Fiscal Third-Quarter Results and Raises Full-Year Outlook]] (MEDIUM, BULLISH SCENARIO)
 - 2026-12-08 [[EV-20261208-NAVN-results-860968|Navan, Inc.: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD discl]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

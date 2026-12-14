@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-09T23:18:12+00:00",
- "reference_market_day": "2026-12-09",
+ "checked": "2026-12-14T09:59:21+00:00",
+ "reference_market_day": "2026-12-14",
  "counts": {
-  "OK": 11,
-  "WARN": 45,
+  "OK": 7,
+  "WARN": 49,
   "FAIL": 1
  },
  "stale": [
@@ -22,18 +22,25 @@
   "GC=F",
   "JPY=X",
   "NAESX",
+  "PDBC",
   "QQQ",
+  "SGOV",
   "VBMFX",
   "VDIGX",
   "VEIEX",
   "VEIPX",
+  "VFINX",
+  "VFITX",
   "VGENX",
   "VGHCX",
   "VGPMX",
+  "VGSIX",
+  "VGTSX",
   "VIGRX",
   "VIMSX",
   "VIPSX",
   "VIVAX",
+  "VUSTX",
   "VWEHX",
   "^DJI",
   "^GSPC",
@@ -46,7 +53,7 @@
    "symbol": "PDBC",
    "issues": [
     "2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fund's adjusted price",
-    "1 one-day moves above 15% to investigate (latest 2026-12-03 -25.5%)"
+    "stale: last bar 2026-12-04, 6 market days behind 2026-12-14"
    ]
   }
  ]

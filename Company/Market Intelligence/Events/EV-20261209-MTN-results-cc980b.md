@@ -3,11 +3,11 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261209-MTN-results-cc980b
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: results
 published: 2026-12-09T21:06:33+00:00
-updated: 2026-12-09
+updated: 2026-12-10
 tickers:
   - MTN
 tags:
@@ -20,17 +20,17 @@ tags:
 **EVENT:** VAIL RESORTS INC: 8-K Item 2.02 results of operations (earnings) (results)  
 **Publication timestamp:** 2026-12-09 21:06 UTC (16:06 New York)  
 **Event timestamp:** 2026-12-09 21:06 UTC (16:06 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
-**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/812011/000081201126000180/0000812011-26-000180-index.htm)  
-**Verification status:** primary source (official)  
+**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/812011/000081201126000180/0000812011-26-000180-index.htm) · [Fiscal.Ai](https://www.prnewswire.com/news-releases/vail-resorts-reports-first-quarter-fiscal-2027-and-season-pass-sales-results-reaffirms-fiscal-2027-guidance-and-announces-2027-capital-plan-302962459.html)  
+**Verification status:** primary source (official); licensed news wire (Benzinga via Alpaca); reported by Fiscal.Ai, U.S. Securities and Exchange Commission (EDGAR)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: earnings ('Item 2.02', base MEDIUM); source: official primary source (regulatory filing)
+**Materiality:** LOW. event type: earnings ('Item 2.02', base MEDIUM); source: official primary source (regulatory filing); observed abnormal move -0.67% (-0.3 standard deviations, MTN vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-VAIL RESORTS INC: 8-K Item 2.02 results of operations (earnings). Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+VAIL RESORTS INC: 8-K Item 2.02 results of operations (earnings). Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 Official text (excerpt): Filed:  2026-12-09  AccNo:  0000812011-26-000180  Size:  565 KB
  Item 2.02: Results of Operations and Financial Condition
@@ -43,15 +43,15 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000812011-26-000180  Size:
 
 ## AFFECTED MARKETS
 
-- VAIL RESORTS INC (MTN): CIK 812011, NYSE, sector unmapped (SIC 7990) (SIC 7990 Services-Miscellaneous Amusement & Recreation, approximate mapping)
+- [[VAIL RESORTS INC (MTN)|VAIL RESORTS INC (MTN)]]: CIK 812011, NYSE, sector unmapped (SIC 7990) (SIC 7990 Services-Miscellaneous Amusement & Recreation, approximate mapping)
 - Instruments: MTN
 - Countries: United States
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** no price reaction measured
-- **Intraday / next session:** past 15 comparable events: median abnormal move -0.41%, typical size 3.58%, up 47% of the time
-- **Next week:** median abnormal move over 5 sessions -0.90% (20th-80th: -5.40% to +3.75%)
+- **Observed so far:** MTN -0.61% from the 2026-12-09 close to the 2026-12-10 close (1 session(s)); abnormal vs SPY -0.67% (-0.3 standard deviations)
+- **Intraday / next session:** no comparable sample
+- **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
 - **Market regime:** SPY below its 200-session average; 20-session volatility 27% a year, higher than 96% of the past year (stress) (as of the 2026-12-09 close, before the event)
 
@@ -63,22 +63,11 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000812011-26-000180  Size:
 
 ## PRICE MOVEMENT SCENARIOS
 
-### MTN
-
-- **Current verified price:** 137.15 (close of 2026-12-09; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **next session:** bear 130.74 (-4.7%) · base 136.58 (-0.4%) · bull 141.40 (+3.1%)
-- **one week:** bear 129.74 (-5.4%) · base 135.92 (-0.9%) · bull 142.29 (+3.7%)
-- **one month:** bear 128.35 (-6.4%) · base 139.04 (+1.4%) · bull 144.90 (+5.7%)
-- **Model:** 15 past comparable events of MTN (abnormal moves vs SPY, market model); prices are the pre-event close (137.15 on 2026-12-09) x (1 + that percentile); market moves come on top; made before the first session that can react
-- **Volatility band, next session:** 134.49 to 139.86 (+-2.0%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 131.28 to 143.29 (+-4.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 125.66 to 149.70 (+-8.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Security:** not applicable
 - **Potential direction:** none
 - **Time horizon:** not applicable
@@ -116,12 +105,14 @@ Official text (excerpt): Filed:  2026-12-09  AccNo:  0000812011-26-000180  Size:
 ## SOURCES AND CALCULATIONS
 
 - U.S. Securities and Exchange Commission (EDGAR), 2026-12-09 21:06 UTC (16:06 New York): [VAIL RESORTS INC: 8-K Item 2.02 results of operations (earnings)](https://www.sec.gov/Archives/edgar/data/812011/000081201126000180/0000812011-26-000180-index.htm)
-- Event study: 15 of 16 past events used (SEC EDGAR 8-K item 2.02 filing dates (earnings releases)); used: 2023-03-10, 2023-06-09, 2023-09-29, 2023-12-08, 2024-03-12, 2024-06-07, 2024-09-27, 2024-12-10, 2025-03-11, 2025-06-06, 2025-09-30, 2025-12-11, 2026-03-10, 2026-06-09, 2026-09-29; skipped: 1
+- Fiscal.Ai, 2026-12-09 23:02 UTC (18:02 New York): [Vail Resorts Reports First Quarter Fiscal 2027 Results and Announces 2027 Capital Plan](https://www.prnewswire.com/news-releases/vail-resorts-reports-first-quarter-fiscal-2027-and-season-pass-sales-results-reaffirms-fiscal-2027-guidance-and-announces-2027-capital-plan-302962459.html) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-09T22:30:57+00:00: materiality pending -> MEDIUM (analysis 2026-12-09T22:30:57+00:00)
+- 2026-12-10T14:42:45+00:00: materiality MEDIUM -> LOW (analysis 2026-12-10T14:42:45+00:00)
+- 2026-12-10T14:42:45+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · VAIL RESORTS INC (MTN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[VAIL RESORTS INC (MTN)]] · [[00 - Trading Opportunity Agent]]
