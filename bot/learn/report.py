@@ -11,6 +11,7 @@ from datetime import date
 from statistics import fmean
 
 from ..data import ROOT
+from .tdist import t_critical
 from .core import (COMPANY, LEARNING, REGISTRY, Log, challengers_log, fold_lessons, holdout_log, journal, lessons_log,
                    now_utc, strategies_log, versions)
 
@@ -19,11 +20,13 @@ VERSION = "39.0"
 
 
 def _ci(v):
+    """95% range of the average R: Student-t with n - 1 degrees of freedom (1.96 was too narrow for small groups)."""
     if len(v) < 2:
         return None
     m = fmean(v)
     sd = (sum((a - m) ** 2 for a in v) / (len(v) - 1)) ** 0.5
-    return (round(m - 1.96 * sd / len(v) ** 0.5, 2), round(m + 1.96 * sd / len(v) ** 0.5, 2))
+    t = t_critical(len(v) - 1)
+    return (round(m - t * sd / len(v) ** 0.5, 2), round(m + t * sd / len(v) ** 0.5, 2))
 
 
 def _usd(x):
@@ -202,6 +205,7 @@ def strategy_note(v: dict, evals: list | None = None) -> str:
                f"{e['validation']['challenger']['sharpe']} (champion {e['validation']['champion']['sharpe']}) |",
                f"| champion vs challenger | {e['decision']}: {e['reason']} |"]
     L_ += ["", "## Limitations", ""] + [f"- {x}" for x in v.get("limitations", [])] + ["", f"**Reason for this version:** {v.get('reason')}", ""]
+    L_ += __import__("tools.risk.cards", fromlist=["card_for_strategy"]).card_for_strategy(v["strategy"], v["version"])
     if v.get("roles"):
         L_ += ["## Role changes", ""] + [f"- {r['at'][:10]}: {r['role']} - {r['why']}" for r in v["roles"]] + [""]
     L_ += ["Versions are never overwritten: a change is a new version with its own record.", "",

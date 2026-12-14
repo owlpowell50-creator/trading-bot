@@ -159,10 +159,14 @@ def holdout_touches(H: Log, dataset: str, period: tuple, family: str | None = No
 
 
 # ------------------------------------------------------------------------------------------------ independent risk review
-def risk_review(cand: list, champ: list, dates: list, sp: dict, meta: dict) -> dict:
+def risk_review(cand: list, champ: list, dates: list, sp: dict, meta: dict, cand_excess: list | None = None) -> dict:
     """Independent of the proposal: recomputes from raw daily returns and the declared facts in `meta`
-    (symbols, allowed universe, cost series, selection window, declared parameter changes, actual diff)."""
+    (symbols, allowed universe, cost series, selection window, declared parameter changes, actual diff).
+    `cand_excess` (optional, same days) is the candidate's return minus the risk-free rate: when given, every
+    Sharpe-type check (double costs, deflated Sharpe, development vs later years) uses it, as the Sharpe ratio is
+    defined over cash (book chapter 8); drawdown and calendar-year checks always use the raw returns."""
     checks = []
+    sx = cand if cand_excess is None else cand_excess
 
     def add(name, ok, detail):
         checks.append({"check": name, "pass": bool(ok), "detail": detail})
@@ -176,7 +180,7 @@ def risk_review(cand: list, champ: list, dates: list, sp: dict, meta: dict) -> d
     add("exposure overlap", True, meta.get("overlap_note", "no overlap declared with the other bot"))
     cost = meta.get("extra_cost_series")
     if cost:
-        c2 = [x - c if x is not None else None for x, c in zip(cand, cost)]
+        c2 = [x - c if x is not None else None for x, c in zip(sx, cost)]
         s2 = sharpe(pick(c2, sp["validation"] + sp["test"]))
         add("transaction costs (double)", s2 is not None and s2 > 0, f"Sharpe after doubling costs {s2 if s2 is None else round(s2, 2)}")
     else:
@@ -185,10 +189,10 @@ def risk_review(cand: list, champ: list, dates: list, sp: dict, meta: dict) -> d
     add("liquidity", not allowed or set(syms) <= allowed, "all symbols in the liquid universe" if not allowed or set(syms) <= allowed
         else f"outside the universe: {sorted(set(syms) - allowed)}")
     n_trials = meta.get("n_trials", 1)
-    dsr = deflated_sharpe(pick(cand, sp["test"]), n_trials) if sp["test"] else None
+    dsr = deflated_sharpe(pick(sx, sp["test"]), n_trials) if sp["test"] else None
     add("model risk / overfitting", dsr is not None and dsr >= meta.get("dsr_min", 0.95),
         f"deflated Sharpe on the holdout {dsr if dsr is None else round(dsr, 3)} with {n_trials} trials")
-    is_s, oos_s = sharpe(pick(cand, sp["dev"])), sharpe(pick(cand, sp["validation"] + sp["test"]))
+    is_s, oos_s = sharpe(pick(sx, sp["dev"])), sharpe(pick(sx, sp["validation"] + sp["test"]))
     if is_s is not None and is_s <= 0:
         add("development vs later years", False, f"Sharpe {is_s:.2f} in development (2016-2020), "
             f"{oos_s if oos_s is None else round(oos_s, 2)} after: the record rests on the later years only")

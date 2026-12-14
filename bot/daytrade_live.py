@@ -439,8 +439,14 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
     except Exception as e:  # noqa: BLE001
         log(f"combined risk status unavailable: {e}")
     h = KS.halted()
+    try:                    # locked risk layer: mirror the halt into the pause log; only the owner's run resumes it
+        from . import risk_guard as RG
+        RG.sync_legacy(RG.paths(state=STATE.parent, overrides={"halt": KS.HALT_FILE}))
+    except Exception as e:  # noqa: BLE001 - the halt itself still stops new trades
+        log(f"pause log not synced: {type(e).__name__}")
     if h and not flatten_at:
-        log(f"TRADING HALTED since {h.get('at')}: {h.get('reason')} - no new trades until a person deletes state/halt.json")
+        log(f"TRADING HALTED since {h.get('at')}: {h.get('reason')} - no new trades until the owner resumes the account "
+            "(Actions -> Owner decision -> resume-day-trader)")
     from . import strategy_config as SC
     dt_cfg = SC.get("day-trader")
     no_trade = dt_cfg["mode"] == "no-trade"

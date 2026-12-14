@@ -100,6 +100,19 @@ class LongTermOrders(unittest.TestCase):
         self.assertIn("VOO order o1 ended as rejected", str(cm.exception))
 
 
+def setUpModule():
+    """The day trader's orders go through bot/cro_gate.check, which since the locked risk layer (PR 63) runs
+    bot/risk_guard.pre_order first. That guard is tested in tests/test_risk_guard.py; here it is set aside the same way
+    tests/test_cro_gate.py does, so what is tested is the order the bot builds."""
+    import test_cro_gate as CG
+    CG.setUpModule()
+
+
+def tearDownModule():
+    import test_cro_gate as CG
+    CG.tearDownModule()
+
+
 class DayTraderOrders(unittest.TestCase):
     """bot/daytrade_live.py on the synthetic morning of tests/test_e2e.py: SPY and QQQ both break up, with the trend."""
 

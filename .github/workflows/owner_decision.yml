@@ -1,0 +1,65 @@
+# The owner's decisions for the locked risk layer (owner request 14 Dec 2026). OWNER ONLY: agents never run this
+# workflow (CLAUDE.md). From the GitHub app or website: Actions -> "Owner decision" -> Run workflow (on main).
+#
+#   resume-day-trader, resume-long-term: resume an account that its loss limit paused (also clears the bot's halt)
+#   approve / reject                       decide an item on the approval list (target = its ID, e.g. SA-0001)
+#   set-limit                              change one locked limit (target = its name, value = the new value); the code
+#                                          change is a separate reviewed commit, and until both agree no order that adds
+#                                          risk is sent
+#
+# The code refuses unless this run was started by hand, on main, by the repository owner (bot/owner.py), and the Checks
+# workflow asks GitHub to check every recorded run. For a second lock, add yourself as a required reviewer of the
+# "owner" environment (Settings -> Environments -> owner): GitHub then waits for your click before this job runs.
+name: Owner decision
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        required: true
+        type: choice
+        options: ["resume-day-trader", "resume-long-term", "approve", "reject", "set-limit"]
+      target:
+        description: "approve/reject: the approval-list ID (SA-0001). set-limit: the limit's name. Resume: leave empty."
+        required: false
+        default: ""
+      value:
+        description: "set-limit only: the new value"
+        required: false
+        default: ""
+      reason:
+        description: "Why (kept in the record)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: owner-decision
+  cancel-in-progress: false
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: owner
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Record the decision
+        env:
+          ACTION: ${{ github.event.inputs.action }}
+          TARGET: ${{ github.event.inputs.target }}
+          VALUE: ${{ github.event.inputs.value }}
+          REASON: ${{ github.event.inputs.reason }}
+        run: |
+          if [ -n "$VALUE" ]; then
+            python -m bot.risk_guard owner "$ACTION" --target "$TARGET" --value "$VALUE" --reason "$REASON"
+          else
+            python -m bot.risk_guard owner "$ACTION" --target "$TARGET" --reason "$REASON"
+          fi
+      - name: Save it
+        env:
+          ACTION: ${{ github.event.inputs.action }}
+        run: |
+          bash tools/save.sh "Owner decision: $ACTION (owner, GitHub Actions run $GITHUB_RUN_ID)" state/risklock state/halt.json state/runs.json "Risk Lock"

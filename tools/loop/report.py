@@ -160,6 +160,8 @@ def write(rep: dict, lat: Dict[str, dict], tracks: Dict[str, Dict[str, float]]):
         "rule": "research only: the loop proposes; nothing here trades or changes a bot",
     }
     status["hunt"] = _hunt()
+    from . import overfit as OF
+    status["overfit"] = OF.status_summary(OF.load_out())      # the last audit (python -m tools.loop overfit)
     STATUS.parent.mkdir(parents=True, exist_ok=True)
     STATUS.write_text(json.dumps(status, indent=1, default=str) + "\n")
     day = (rep.get("finished") or rep["started"])[:10]

@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -54,6 +54,11 @@ orb-pair@v1 with target_x_range = None (no target: hold every breakout to the 15
 - kernel replay at 1x notional per ETF, not the exact live sizing
 
 **Reason for this version:** no target: hold every breakout to the 15:55 flatten
+
+## Risk
+
+> [!note]- Risk
+> No daily return track for this yet, so there is no risk card. Measurement only (`python -m tools.risk run`).
 
 ## Role changes
 

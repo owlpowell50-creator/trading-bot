@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -49,6 +49,11 @@ GAP kernel {"gap": 0.005, "mode": "go"} on AAPL: the best development-period (20
 - chosen as the maximum of a large search: selection bias expected
 
 **Reason for this version:** Example E: what a broad search finds when it is judged on its own training data
+
+## Risk
+
+> [!note]- Risk
+> No daily return track for this yet, so there is no risk card. Measurement only (`python -m tools.risk run`).
 
 ## Role changes
 

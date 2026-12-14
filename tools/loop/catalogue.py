@@ -488,6 +488,103 @@ HUNT: List[dict] = [
       "large-cap stocks", "minutes", "daily", "small", "auction imbalance feeds", "not free: exchange imbalance data is paid",
       "Imbalances predict closing price moves.", "2010s", "no", ["capacity", "costs"], DT, "fits the day trader", "high",
       "blocked: paid data (proposal only, not signed up)", found_via="market-structure search"),
+    # feasibility study, backlog ticket T-18 (owner request 14 Dec 2026); note Feasibility/Convertible Arbitrage.md
+    C("AFLN2011-CONVARB", "Convertible arbitrage (long convertible bond, short the stock)", "other", "B",
+      "several studies agree convertibles were issued cheap and a buy-and-delta-hedge factor explains the funds' returns; "
+      "but the return pays for liquidity and leverage, and it crashed in 2005 and 2008",
+      _p("V. Agarwal, W. Fung, Y. C. Loon, N. Y. Naik", 2011,
+         "Risk and return in convertible arbitrage: evidence from the convertible bond market",
+         "Journal of Empirical Finance 18(2)", "repec:eee:empfin:v:18:y:2011:i:2:p:175-194", "175-194"),
+      "Issuers sell convertibles below fair value to raise money fast; an arbitrageur who buys the bond and shorts "
+      "delta shares of the stock earns the cheapness, the coupon and the bond's long volatility, and passes the equity "
+      "risk on to the stock market.",
+      "issuers who need funding quickly and accept a discount; outright convertible buyers forced to sell in crises",
+      "Buy a convertible bond trading below its model value (bond floor plus conversion option); short delta shares of "
+      "the stock and re-hedge as delta moves; exit when the gap closes or the credit worsens.",
+      "US convertible bonds (about 400 liquid issues) and their stocks", "months", "daily delta re-hedge",
+      "per issue, levered 3-5x in practice",
+      "convertible bond prices and terms (conversion ratio, call/put schedule, coupon), stock prices, borrow cost, credit spreads",
+      "not free: daily bond prices only in TRACE history (FINRA Enhanced Historical Data, $2,000 set-up plus $2,000 a "
+      "year, read 14 Dec 2026); terms free but unstructured in SEC filings; free proxy: convertible ETFs CWB (from "
+      "Apr 2009) and ICVT (from Jun 2015) on Yahoo, not yet in data/loop/prices.csv",
+      "A strategy that buys convertibles and hedges the equity risk explains much of convertible-arbitrage hedge fund "
+      "returns, with out-of-sample support; the return is pay for funding issuers and for bearing crash and supply risk.",
+      "1990s-2000s (US convertibles and hedge fund indices)", "partly: the paper's own out-of-sample tests",
+      ["crowding", "capacity", "long_short",
+       "credit: a convertible is corporate debt of usually unrated or high-yield issuers",
+       "liquidity: dealer market; immediate sale cost about 10% in fall 2008 (Lewis, Munyan & Verwijmeren 2024)",
+       "short side: borrow recall, buy-ins, short-sale bans (Sept 2008) and squeezes break the hedge",
+       "leverage: funds deleveraged together in 2005 and 2008 (Mitchell & Pulvino 2012)"],
+      NO, "does NOT fit: Alpaca's Trading API has no bonds and its Broker API bonds exclude convertibles; the stock "
+      "leg is a short and the accounts are long only (risk_lock). VERDICT (T-18, 14 Dec 2026): not feasible on our "
+      "accounts; testable with paid data, research only", "medium",
+      "out of scope: no convertibles on Alpaca and needs a short; verdict 14 Dec 2026 (T-18): not feasible on our "
+      "accounts, research test only with paid data (TRACE, $2,000 set-up + $2,000 a year), free ETF proxy testable now "
+      "but research only",
+      also=[_p("M. Mitchell, T. Pulvino", 2012, "Arbitrage crashes and the speed of capital",
+               "Journal of Financial Economics 104(3)", "doi:10.1016/j.jfineco.2011.09.002", "469-490"),
+            _p("C. Lewis, B. Munyan, P. Verwijmeren", 2024, "Convertible debt arbitrage crashes revisited",
+               "Journal of Financial and Quantitative Analysis 59(4)", "doi:10.1017/S0022109023000583", "1926-1962"),
+            _p("M. Mitchell, L. H. Pedersen, T. Pulvino", 2007, "Slow moving capital",
+               "American Economic Review 97(2)", "doi:10.1257/aer.97.2.215", "215-220")],
+      found_via="owner's backlog ticket T-18; London Business School and RePEc abstracts",
+      checked=True, basis="AFLN 2011 abstract and the Mitchell & Pulvino and Lewis et al. abstracts read 14 Dec 2026; "
+      "Mitchell, Pedersen & Pulvino 2007 from memory (unchecked)"),
+    # feasibility study, backlog ticket T-19 (owner request 14 Dec 2026); note Feasibility/Capital Structure Arbitrage.md
+    C("YU2006-CAPSTRUCT", "Capital structure arbitrage (credit vs equity of the same company)", "other", "B",
+      "one solid study of the CDS-equity trade (Yu 2006) and a broader fixed-income arbitrage study that finds alpha "
+      "(Duarte, Longstaff & Yu 2007); but single trades rarely converged and the two markets often stay apart "
+      "(Kapadia & Pu 2012)",
+      _p("F. Yu", 2006, "How profitable is capital structure arbitrage?", "Financial Analysts Journal 62(5)",
+         "doi:10.2469/faj.v62.n5.4282", "47-62"),
+      "A structural credit model (Merton / CreditGrades) turns a company's share price, share volatility and debt into "
+      "a fair credit spread; when the market's CDS or bond spread is far from it, one of the two markets is wrong and "
+      "the gap should close.",
+      "slower or constrained investors in whichever market is out of line; protection buyers paying for liquidity",
+      "Each day compute the model spread from the stock price, equity volatility and debt per share. If the market "
+      "CDS spread is much wider than the model, sell protection and short delta shares; if much tighter, buy "
+      "protection and buy delta shares. Exit on convergence, a time limit or a stop.",
+      "US companies with liquid single-name CDS (about 250-500 names) or traded bonds, and their stocks", "weeks to months",
+      "daily", "per name, equal weight, levered in practice",
+      "single-name CDS spreads (or corporate bond prices), stock prices, equity volatility, debt per share, recovery rate",
+      "not free: CDS history only from institutional vendors (S&P Global Markit, ICE; licence price not public, not "
+      "quoted); bond trade history from FINRA TRACE Enhanced Historical Data ($2,000 set-up plus $2,000 a year, read "
+      "14 Dec 2026); free: stock prices and debt from SEC filings (FB69), public single-name CDS trade prints since "
+      "14 Feb 2022 (SEC security-based swap dissemination, no ready history), aggregate spreads on FRED (BAA10Y from "
+      "1986; ICE BofA spreads only the last 3 years since Apr 2026); index proxy already in data/loop/prices.csv "
+      "(HYG, LQD, IEF, SPY)",
+      "Convergence trades on CDS vs equity were risky one by one, but an equal-weighted monthly index of them had a "
+      "Sharpe ratio of 0.75 for speculative-grade names, uncorrelated with stock and bond factors.",
+      "2001-2004, 261 North American companies, 135,759 daily CDS quotes", "no",
+      ["crowding", "capacity", "long_short",
+       "non-convergence: CDS and stock moved together weakly (correlation about -5% to -20%); single trades "
+       "rarely converged and often had large drawdowns (Yu 2006)",
+       "May 2005 GM/Ford: equity rose while credit fell on the downgrade; long-credit short-equity trades lost on both legs",
+       "model risk: the fair spread depends on debt, volatility and recovery assumptions",
+       "short side and leverage: needs a short stock or bought protection, and funding that is pulled in a crisis",
+       "information flows from stocks to CDS, not the reverse (Hilscher, Pollet & Wilson 2015), so credit is rarely the "
+       "leading signal"],
+      NO, "does NOT fit: Alpaca has no CDS at all, its Trading API has no bonds, and every version needs a short or "
+      "bought protection while the accounts are long only, no leverage (risk_lock). VERDICT (T-19, 14 Dec 2026): not "
+      "feasible on our accounts; testable with paid data, research only", "medium",
+      "out of scope: no CDS or bonds on Alpaca and needs a short; verdict 14 Dec 2026 (T-19): not feasible on our "
+      "accounts, research test only with paid data (TRACE, $2,000 set-up + $2,000 a year; CDS licence price not public), "
+      "the free index proxy is already catalogued as GZ2012-CREDIT-LEAD (coded, queued)",
+      overlap=["GZ2012-CREDIT-LEAD", "AFLN2011-CONVARB"],
+      also=[_p("J. Duarte, F. A. Longstaff, F. Yu", 2007,
+               "Risk and return in fixed-income arbitrage: nickels in front of a steamroller?",
+               "Review of Financial Studies 20(3)", "doi:10.1093/rfs/hhl026", "769-811"),
+            _p("N. Kapadia, X. Pu", 2012, "Limited arbitrage between equity and credit markets",
+               "Journal of Financial Economics 105(3)", "doi:10.1016/j.jfineco.2011.10.014", "542-564"),
+            _p("J. Hilscher, J. M. Pollet, M. Wilson", 2015,
+               "Are credit default swaps a sideshow? Evidence that information flows from equity to CDS markets",
+               "Journal of Financial and Quantitative Analysis 50(3)", None, "543-567"),
+            _p("W. R. Gebhardt, S. Hvidkjaer, B. Swaminathan", 2005,
+               "Stock and bond market interaction: does momentum spill over?",
+               "Journal of Financial Economics 75(3)", None, "651-690")],
+      found_via="owner's backlog ticket T-19; RePEc/IDEAS abstracts",
+      checked=True, basis="Yu 2006, Duarte, Longstaff & Yu 2007, Kapadia & Pu 2012 and Hilscher, Pollet & Wilson 2015 "
+      "abstracts read 14 Dec 2026; Gebhardt et al. 2005 title only; the May 2005 GM/Ford episode from memory (unchecked)"),
 ]
 
 

@@ -2,7 +2,7 @@
 type: scoreboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-11
+updated: 2026-12-14
 generated: tools/scoreboard.py
 tags:
   - trading-bot
@@ -36,10 +36,12 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Go-live gate (quarter 2026-12-01 to 2027-02-26, review 2027-03-01)
 
+> [!warning] Replaced on 14 Dec 2026 by the owner's rule: the quarter clock starts only when an approved strategy begins paper trading. The real-money decision follows [[00 - Go-Live Check]]; the fixed quarter below is kept for the record.
+
 **Not ready: see the conditions not met.**
 
-- ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 8 trading days so far
-- ❌ Both bots ran every trading day (2 missed days at most): day trader missed 1 (2026-12-01); long-term bot missed 3 (2026-12-02, 2026-12-09, 2026-12-10)
+- ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 9 trading days so far
+- ❌ Both bots ran every trading day (2 missed days at most): day trader missed 1 (2026-12-01); long-term bot missed 4 (2026-12-02, 2026-12-09, 2026-12-10, 2026-12-11)
 - ⏳ Kill switch never tripped: never tripped
 - ⏳ Day trader not worse than its backtest: too early: 7 trades under the current rules; a verdict needs 30+, a firm one about 250
 - ⏳ Day trader made money over the quarter, after costs: 5 trades, +2.0R

@@ -16,6 +16,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -37,6 +38,24 @@ LONG = {"bot": "long-term", "mode": "paper", "strategy": "core@v1", "symbol": "S
         "held_qty": 0, "cash_equivalent": False, "equity": 100000.0, "weight_after": 0.30, "gross_after": 0.90,
         "time": "2026-12-08T15:00:00Z", "data_as_of": "2026-12-07"}
 CLOSING = {"side": "sell", "qty": 1, "held_qty": 5}                         # sells part of a position the bot holds
+
+
+
+_GUARD = None
+
+
+def setUpModule():
+    """The locked risk layer (bot/risk_guard.pre_order, owner request 14 Dec 2026) runs before the risk officer and needs
+    its own sealed records and approvals; it is tested in tests/test_risk_guard.py. It is set aside here, as in
+    tests/test_cro_gate.py, so what is tested is how the gate reads a damaged stop file."""
+    global _GUARD
+    from bot import risk_guard
+    _GUARD = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
+    _GUARD.start()
+
+
+def tearDownModule():
+    _GUARD.stop()
 
 
 class Tmp(unittest.TestCase):

@@ -1,0 +1,487 @@
+{
+ "generated": "2026-12-14",
+ "thresholds": [
+  {
+   "id": "GL-T-1",
+   "key": "quarter_days",
+   "title": "Full quarter: 63 trading days",
+   "value": {
+    "trading_days": 63
+   },
+   "unit": "NYSE trading days of paper trading by the same approved strategy version",
+   "why": "One calendar quarter is about 63 trading days. The clock starts on the approved version's first paper trade; days in cash or no-trade do not count, and a new version starts a new clock (the old version's days are not carried over).",
+   "fingerprint": "ba189d3b6f916e43",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-2",
+   "key": "min_trades",
+   "title": "Minimum trades: 50 day trades / 3 monthly rebalances",
+   "value": {
+    "day-trader": 50,
+    "long-term": 3,
+    "long-term_with_orders": 2
+   },
+   "unit": "closed trades (day trader); month-end rebalance decisions, of which at least 2 placed orders (long-term)",
+   "why": "Below about 30-50 trades an average is noise (wiki: A small sample cannot tell skill from luck). A quarter of the day trader is about 55 trades. A monthly rotation makes 3 decisions a quarter, so the long-term count is the most a quarter can give.",
+   "fingerprint": "b63383a26c6dc116",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-3",
+   "key": "oos_consistency",
+   "title": "Paper not worse than the backtest: z >= -1.96",
+   "value": {
+    "z_min": -1.96
+   },
+   "unit": "paper mean minus the frozen backtest mean, in standard errors of the backtest's own spread",
+   "why": "The backtest expectation is frozen before the quarter starts (expect command). A paper result more than 1.96 standard errors below it (5% one-sided chance by luck) means the live strategy is not the one that was tested.",
+   "fingerprint": "a6633577e8ab1cb9",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-4",
+   "key": "drawdown",
+   "title": "Drawdown inside the limits and inside the backtest's worst",
+   "value": {
+    "backtest_worst_multiple": 1.0,
+    "never_halted": true
+   },
+   "unit": "worst fall from the paper account's peak during the quarter",
+   "why": "The hard limits are unchanged (day trader 8%, long-term 25%, both bots together 10%, read from bot/risk_lock.py and bot/combined.py): touching one fails the check. Stricter for go-live: the paper fall must also stay inside the frozen backtest's own worst fall, and no kill switch may have tripped.",
+   "fingerprint": "b6ca51ef688da226",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-5",
+   "key": "runs",
+   "title": "No unexplained errors; at most 2 missed runs, each explained",
+   "value": {
+    "max_missed_days": 2,
+    "max_unexplained": 0
+   },
+   "unit": "trading days in the quarter without the bot's daily record, and runs that reported an error",
+   "why": "A bot that misses days or errors silently cannot be trusted with money. Every miss or error needs a written explanation (explain command); none may be left unexplained.",
+   "fingerprint": "8f2677175827d78f",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-6",
+   "key": "kill_drill",
+   "title": "Kill switches drilled weekly, every drill passed",
+   "value": {
+    "max_age_days": 7,
+    "min_drills_per_week": 1
+   },
+   "unit": "kill-switch drills (the real stop code against temporary files)",
+   "why": "A stop that has never been tested is a hope. The drill trips the day trader's kill switch at -2% day and -8% drawdown, refuses an order risking more than 1%, and checks the risk officer's stop and the owner's off switch block both bots, without touching the real files.",
+   "fingerprint": "cf0a1627345e8f9c",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-7",
+   "key": "costs",
+   "title": "Paper costs and slippage at most 2x the model",
+   "value": {
+    "max_multiple": 2.0,
+    "min_measured": {
+     "day-trader": 20,
+     "long-term": 6
+    }
+   },
+   "unit": "measured average round-trip cost (day trader) or slippage against the decision price (long-term), in bp",
+   "why": "Twice the modelled cost is the double-cost test every strategy already had to survive in research; paper costs above it mean the backtest's returns are not reachable.",
+   "fingerprint": "ae8ebead3b23e166",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-8",
+   "key": "rule_following",
+   "title": "Every trade followed its strategy exactly",
+   "value": {
+    "min_share": 1.0,
+    "max_overrides": 0,
+    "max_skipped": 0,
+    "max_unverifiable": 0
+   },
+   "unit": "trades checked against the strategy's own journaled decision",
+   "why": "The owner's rule: no skipped steps, no overrides. A trade with no decision behind it, a different strategy's tag, a missing stop, a late exit, a size above plan or a signal the bot did not act on fails the check.",
+   "fingerprint": "3e0f8a9eb9e53447",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  }
+ ],
+ "thresholds_all_approved": false,
+ "approval_list_available": false,
+ "tracks": [
+  {
+   "bot": "long-term",
+   "mode": "paper",
+   "since": "2026-12-09",
+   "days_needed": 63,
+   "version": "core@v1",
+   "started": false,
+   "days_done": 0,
+   "approval": "the owner's approval list is not on main yet, so no strategy counts as approved",
+   "why": "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+   "criteria": [
+    {
+     "id": "GL-T-1",
+     "key": "quarter_days",
+     "name": "Full quarter: 63 trading days",
+     "status": "not yet measurable",
+     "value": 1,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):",
+      "quarter ends 2027-03-11, owner's review from -",
+      "the owner's approval list is not on main yet, so no strategy counts as approved"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-2",
+     "key": "min_trades",
+     "name": "Minimum trades: 50 day trades / 3 monthly rebalances",
+     "status": "not yet measurable",
+     "value": 0,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):",
+      "0 month-end rebalance decisions by core@v1 since 2026-12-09, 0 with orders (state/learn/journal.jsonl)"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-3",
+     "key": "oos_consistency",
+     "name": "Paper not worse than the backtest: z >= -1.96",
+     "status": "not yet measurable",
+     "value": null,
+     "progress": "clock not started \u00b7 preview: failing",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
+      "no backtest expectation for core@v1 was frozen before its quarter began on 2026-12-09 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first"
+     ],
+     "preview_status": "failing"
+    },
+    {
+     "id": "GL-T-4",
+     "key": "drawdown",
+     "name": "Drawdown inside the limits and inside the backtest's worst",
+     "status": "not yet measurable",
+     "value": 0.0,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):",
+      "worst fall from the paper peak since 2026-12-09: 0.0% (hard limit -25%, bot/risk_lock.py)",
+      "both bots together: 0.0% (limit -10%, bot/combined.py)",
+      "backtest worst: none frozen (needed to pass)",
+      "kill switches: never tripped in the quarter"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-5",
+     "key": "runs",
+     "name": "No unexplained errors; at most 2 missed runs, each explained",
+     "status": "not yet measurable",
+     "value": {
+      "missed": 3,
+      "errors": 0,
+      "unexplained": 3
+     },
+     "progress": "clock not started \u00b7 preview: failing",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
+      "3 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11",
+      "runs reporting an error: none",
+      "unexplained: 2026-12-09, 2026-12-10, 2026-12-11 (explain with python -m tools.golive explain)"
+     ],
+     "preview_status": "failing"
+    },
+    {
+     "id": "GL-T-6",
+     "key": "kill_drill",
+     "name": "Kill switches drilled weekly, every drill passed",
+     "status": "not yet measurable",
+     "value": {
+      "drills": 0,
+      "last_age_days": 0
+     },
+     "progress": "clock not started \u00b7 preview: failing",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
+      "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
+      "latest drill 2026-12-14T00:11:12Z: passed, 0 days old (max 7)",
+      "weeks without a passed drill: 2026-W50"
+     ],
+     "preview_status": "failing"
+    },
+    {
+     "id": "GL-T-7",
+     "key": "costs",
+     "name": "Paper costs and slippage at most 2x the model",
+     "status": "not yet measurable",
+     "value": null,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):",
+      "the long-term bot does not yet record the price it decided at, so its slippage cannot be measured: it needs a decision price on each order (bot/live.py) before this criterion can pass",
+      "model 10 bp a side (02 - Risk Limits.md cost_bps)"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-8",
+     "key": "rule_following",
+     "name": "Every trade followed its strategy exactly",
+     "status": "not yet measurable",
+     "value": {
+      "checked": 0,
+      "compliant": 0,
+      "overrides": 0,
+      "skipped": 0,
+      "rule": 0,
+      "unverifiable": 0
+     },
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run",
+      "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):",
+      "0 of 0 trades followed core@v1 exactly since 2026-12-09",
+      "overrides 0, skipped steps 0, rules broken 0, unverifiable 0"
+     ],
+     "preview_status": "not yet measurable"
+    }
+   ],
+   "counts": {
+    "passed": 0,
+    "failing": 0,
+    "not yet measurable": 8
+   },
+   "ready": false,
+   "verdict": "Clock not started"
+  },
+  {
+   "bot": "day-trader",
+   "mode": "no-trade",
+   "since": "2026-12-04",
+   "days_needed": 63,
+   "version": null,
+   "started": false,
+   "days_done": 0,
+   "why": "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+   "criteria": [
+    {
+     "id": "GL-T-1",
+     "key": "quarter_days",
+     "name": "Full quarter: 63 trading days",
+     "status": "not yet measurable",
+     "value": 9,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: not yet measurable):",
+      "quarter ends 2027-03-03, owner's review from -"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-2",
+     "key": "min_trades",
+     "name": "Minimum trades: 50 day trades / 3 monthly rebalances",
+     "status": "not yet measurable",
+     "value": 5,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: not yet measurable):",
+      "5 closed paper trades by any strategy since 2026-12-01 (state/daytrade_live.json, matched to their journal decisions)"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-3",
+     "key": "oos_consistency",
+     "name": "Paper not worse than the backtest: z >= -1.96",
+     "status": "not yet measurable",
+     "value": null,
+     "progress": "clock not started \u00b7 preview: failing",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: failing):",
+      "no backtest expectation for any strategy was frozen before its quarter began on 2026-12-01 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first"
+     ],
+     "preview_status": "failing"
+    },
+    {
+     "id": "GL-T-4",
+     "key": "drawdown",
+     "name": "Drawdown inside the limits and inside the backtest's worst",
+     "status": "not yet measurable",
+     "value": -0.0027,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: not yet measurable):",
+      "worst fall from the paper peak since 2026-12-01: -0.3% (hard limit -8%, bot/risk_lock.py)",
+      "both bots together: -2.4% (limit -10%, bot/combined.py)",
+      "backtest worst: none frozen (needed to pass)",
+      "kill switches: never tripped in the quarter"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-5",
+     "key": "runs",
+     "name": "No unexplained errors; at most 2 missed runs, each explained",
+     "status": "not yet measurable",
+     "value": {
+      "missed": 1,
+      "errors": 0,
+      "unexplained": 1
+     },
+     "progress": "clock not started \u00b7 preview: failing",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: failing):",
+      "9 trading days due since 2026-12-01; missed: 2026-12-01",
+      "runs reporting an error: none",
+      "unexplained: 2026-12-01 (explain with python -m tools.golive explain)"
+     ],
+     "preview_status": "failing"
+    },
+    {
+     "id": "GL-T-6",
+     "key": "kill_drill",
+     "name": "Kill switches drilled weekly, every drill passed",
+     "status": "not yet measurable",
+     "value": {
+      "drills": 0,
+      "last_age_days": 0
+     },
+     "progress": "clock not started \u00b7 preview: failing",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: failing):",
+      "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
+      "latest drill 2026-12-14T00:11:12Z: passed, 0 days old (max 7)",
+      "weeks without a passed drill: 2026-W49, 2026-W50"
+     ],
+     "preview_status": "failing"
+    },
+    {
+     "id": "GL-T-7",
+     "key": "costs",
+     "name": "Paper costs and slippage at most 2x the model",
+     "status": "not yet measurable",
+     "value": 3.63,
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: not yet measurable):",
+      "model 2 bp a round trip; limit 4 bp",
+      "measured 3.63 bp over 5 trades since 2026-12-01 (state/costs.json, tools/costs.py)",
+      "needs 20+ measured trades"
+     ],
+     "preview_status": "not yet measurable"
+    },
+    {
+     "id": "GL-T-8",
+     "key": "rule_following",
+     "name": "Every trade followed its strategy exactly",
+     "status": "not yet measurable",
+     "value": {
+      "checked": 5,
+      "compliant": 5,
+      "overrides": 0,
+      "skipped": 0,
+      "rule": 0,
+      "unverifiable": 0
+     },
+     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "evidence": [
+      "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
+      "Preview over 2026-12-01 to 2026-12-11, counted toward no quarter (would be: not yet measurable):",
+      "5 of 5 trades followed any strategy exactly since 2026-12-01",
+      "overrides 0, skipped steps 0, rules broken 0, unverifiable 0"
+     ],
+     "preview_status": "not yet measurable"
+    }
+   ],
+   "counts": {
+    "passed": 0,
+    "failing": 0,
+    "not yet measurable": 8
+   },
+   "ready": false,
+   "verdict": "Clock not started"
+  }
+ ],
+ "pre_quarter": {
+  "long-term": {
+   "missed_since_1_dec": [
+    "2026-12-02",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+   ],
+   "last_record": "2026-12-08"
+  },
+  "day-trader": {
+   "missed_since_1_dec": [
+    "2026-12-01"
+   ],
+   "last_record": "2026-12-11"
+  },
+  "last_drill": {
+   "at": "2026-12-14T00:11:12Z",
+   "passed": true
+  }
+ },
+ "earliest_review": {
+  "if_first_trade_on": "2026-12-15",
+  "quarter_end": "2027-03-17",
+  "review_on": "2027-03-18"
+ },
+ "rule": "The owner decides on real money after a full quarter of paper results. No agent switches to real money, opens or connects a real-money account, or changes a risk limit."
+}
